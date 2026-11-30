@@ -4428,6 +4428,1323 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "803657 Effect[0] aura 22 SPELL_AURA_MOD_RESISTANCE, MiscValue 1 (Physical), BasePoints 284 + 1 = +285 (${$m1+0}); Effect[1] aura 29 SPELL_AURA_MOD_STAT, MiscValue -1 (all primary stats), BasePoints 11 + 1 = +12 ($s2); DurationIndex 30 (1800000 ms); Effect[0] and [1] target 56 TARGET_UNIT_CASTER_AREA_RAID, radius index 23. A grouped ally player is the cast target (ADR 0212); the ally's stat is read before and after one real cast. Reference search 2026-11-30: ~/CoaServer/reference snapshots and coa-history grep for 803657/Greater Beetle Pheromones: see report.md; the installed Spell.dbc governs (Ranger twin 523493/523513 has the same effect values and a proven entry shape). The ally's armor gains 285 from the aura plus 2 per Agility point (Player::UpdateArmor adds GetStat(STAT_AGILITY) * 2, StatSystem.cpp:394) on the +12 Agility of effect 1: 285 + 24 = 309."
+    },
+    {
+      "spell": 805102,
+      "name": "Molt (applies 15 stacks of Exposed Flesh)",
+      "kind": "metric_delta",
+      "variant": "stacks_applied",
+      "label_suffix": "stacks_applied",
+      "quote": "Shatters your exoskeleton, instantly applying 15 stacks of Exposed Flesh",
+      "trigger_spell": 805102,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "phase_auras": [
+        [
+          803183,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 805095
+      },
+      "before_expected": 0,
+      "expected": 15,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Molt 805102 Effect[0] SPELL_EFFECT_ASCENSION_MODIFY_AURA_STACKS, MiscValue 15, dummied at load (AscensionVenomancerContracts.cpp:76-77); AscensionVenomancerAbilities.cpp:316-317 calls Expose(player, 15, true), which sets Exposed Flesh 805095 to 15 stacks (AscensionVenomancer.cpp Expose; Spell.dbc StackAmount 10, the server sets 15 as the tooltip states). ManaCost 0. Beetle Form 803183 is the spell's CasterAuraSpell and is set by the harness as a precondition fixture (the subject of the claim is a different effect). Arm: the uncast control reads 0 stacks of 805095 on the caster, one real Molt cast reads 15 stacks 300 ms later. Reference search 2026-11-30: coa-history spell 805102 (186 logs): 0 events; ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Molt listed with 15 stacks and +30% movement speed for 8 seconds; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 300680,
+      "name": "Cover (Harden clears Exposed Flesh)",
+      "kind": "metric_delta",
+      "variant": "harden_clears",
+      "label_suffix": "harden_clears",
+      "quote": "Casting Harden now clears Exposed Flesh.",
+      "trigger_spell": 800892,
+      "target": "caster",
+      "phase_auras": [
+        [
+          803183,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          805095,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 805095
+      },
+      "before_expected": 5,
+      "expected": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Cover 300680 is a passive with no effect data of its own for this clause; AscensionVenomancerAbilities.cpp:203-204 calls ClearExposed(player) after a real Harden 800892 cast when the caster has 300680 (AscensionVenomancer.cpp:273-280 removes Exposed Flesh 805095). Harden needs Beetle Form 803183 (CasterAuraSpell), set by the harness together with 5 stacks of Exposed Flesh as precondition fixtures. Arm: Harden cast before learning Cover leaves the 5 stacks (control, 5 read), Harden cast after learning Cover leaves 0. Reference search 2026-11-30: coa-history spell 300680 (186 logs): 0 events; ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Cover: 'Casting Harden now clears Exposed Flesh.'; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 705876,
+      "name": "Beetle Poison (Wicked Poison stacks a second time)",
+      "kind": "metric_delta",
+      "variant": "wicked_stacks",
+      "label_suffix": "wicked_stacks",
+      "quote": "Allows Wicked Poison to stack an additional time.",
+      "trigger_spell": 705985,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "setup_casts": [
+        705985
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 600,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 705985,
+        "caster": "caster"
+      },
+      "before_expected": 1,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Beetle Poison 705876 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, MiscValue 31 (SPELLMOD_MAX_AURA_STACKS, SpellDefines.h), BasePoints 0 + DieSides 1 = +1, class mask word 2 131072 = SpellFamilyFlags[2] of Wicked Poison 705985 (Spell.dbc StackAmount 1); SpellInfo::CalcMaxAuraStacks (SpellInfo.cpp:1478-1491) adds the modifier to the stack cap. Arm: Wicked Poison 705985 is cast twice by the caster at the dummy (one setup cast, one trigger cast, 600 ms and 1700 ms apart), once before and once after Beetle Poison is learned: the stacks of 705985 from the caster read 1 (control) and 2. A stacked count of 3 or more would also fail. Reference search 2026-11-30: coa-history spell 705876, 705985 (186 logs): 705876: 0 events (passive); 705985: 54022 periodic damage events in 74 logs, 13868 aura applications; ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Beetle Poison: 'Allows Wicked Poison to stack an additional time.'; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 560248,
+      "name": "Impale (the stun aura lands on a humanoid)",
+      "kind": "metric_delta",
+      "variant": "stun_aura",
+      "label_suffix": "stun_aura",
+      "quote": "and stunning them for $520663d.",
+      "trigger_spell": 560248,
+      "cast_in_before": false,
+      "target": "dummy",
+      "target_entry": 6,
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 520663,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Impale 560248 Effect[1] SPELL_EFFECT_ASCENSION_TRIGGER_SPELL_DELAYED triggers 520663 (BasePoints 499), whose Effect[0] is aura 12 SPELL_AURA_MOD_STUN (EffectMechanic 12), DurationIndex 551 ($520663d is read by the data label). CasterAuraSpell 803183 (Beetle Form, set by the harness as a precondition fixture), ManaCostPercentage 14 (the harness holds the mana). Arm: a real Impale cast at the Kobold Vermin 6 dummy (humanoid, in the cone 3 yd in front); the stun aura 520663 from the caster reads 0 before the cast (uncast control) and 1 at 1500 ms. Reference search 2026-11-30: coa-history spell 560248 (186 logs): 923 damage events, 354 casts in 10 logs; ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Impale: 'impaling all enemies in a 15 yd line ... and stunning them for 3.5 seconds'; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 707320,
+      "name": "Poisonous (periodic ticks of Expulsion critically strike under forced spell crit)",
+      "kind": "metric_delta",
+      "variant": "periodic_crit",
+      "label_suffix": "periodic_crit",
+      "quote": "and allows periodic damage dealt by Expulsion to critically strike.",
+      "trigger_spell": 807598,
+      "target": "caster",
+      "cast_power": 1000,
+      "setup_casts": [
+        803183
+      ],
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 1
+      },
+      "force_crit": "melee",
+      "metric": "spell_damage_count",
+      "measure_actor": "caster",
+      "fields": {
+        "spell": 807598,
+        "target": "dummy",
+        "critical": true
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 5500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Poisonous 707320 Effect[1] aura 286 SPELL_AURA_ABILITY_PERIODIC_CRIT with class mask word 2 4 = SpellFamilyFlags[2] 4 of Expulsion 807598; AuraEffect::CalcPeriodicCritChance (SpellAuraEffects.cpp:1180-1210) gives a periodic tick a crit chance only through that aura, from Unit::SpellDoneCritChance. Expulsion is DmgClass 2 (SPELL_DAMAGE_CLASS_MELEE), so the crit chance is the melee one and the entry forces melee crit rating (force_crit melee; a spell crit rating gives 0 on this spell, measured in the first attempts). Expulsion needs Beetle Form and Rage: Beetle Form 803183 is cast for real and the Rage is refilled after it (refill_power_after_setup_casts), then Expulsion is cast for real. Arm: critical Expulsion ticks of 807598 at the dummy over the 5 ticks of one cast read 0 before Poisonous is learned (control: no periodic tick can crit) and 5 after it. Reference search 2026-11-30: coa-history spell 707320 (186 logs): 0 events (passive); ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Poisonous: 'allows periodic damage dealt by Expulsion to critically strike.'; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 805103,
+      "name": "Reformed (clearing 1 Exposed Flesh stack heals)",
+      "kind": "metric_delta",
+      "variant": "heal_1",
+      "label_suffix": "heal_1",
+      "quote": "Clearing Exposed Flesh stacks inside Beetle Form now restores health based on stacks cleared.",
+      "trigger_spell": 803197,
+      "target": "caster",
+      "caster_health_pct": 10,
+      "phase_auras": [
+        [
+          803183,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          805095,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 805348,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 70,
+      "after_at_least": 66,
+      "after_at_most": 74,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Reformed 805103 Effect[0] aura 42 triggers Reform 805348 (Effect[0] SPELL_EFFECT_HEAL, BasePoints 9, DieSides 3, RealPointsPerLevel 0.5, BaseLevel 1; 'Heals for $s1'); AscensionVenomancer.cpp:273-280 (ClearExposed) casts 805348 with BasePoints stacks x Amount(805348) when the caster has 805103 and Beetle Form. Amount at level 60 is 9 + int(59 x 0.5) + die 1 to 3 = 39 to 41 per stack. The tooltip gives no figure ('based on stacks cleared'), so the check is the scaling: 1 stack and 10 stacks (entry heal_10) are cleared by a real Regrow Exoskeleton 803197 cast (Beetle Form 803183 and the Exposed Flesh stacks are harness fixtures), the caster held at 10% health so no heal is overheal, and aura 984954 (Reg's Test Aura: Effect[1] aura 57 SPELL_AURA_MOD_SPELL_CRIT_CHANCE -1000%, Effect[0] aura 52 +100% weapon crit) set on the caster in both phases (a precondition: the natural spell crit chance gave critical Reform heals of x1.5, 105 for 1 stack and 643 for 10, that flipped two pairs; 64481 is a weapon-crit aura and did not remove them). Reform heals read 68 to 72 for 1 stack and 431 to 441 for 10: a slope of about 40 per stack (the 39 to 41 of the DBC) plus a constant 28 to 32 that the DBC does not state (a possible cause, not proven: Copy() casts 805348 with SPELLVALUE_BASE_POINT0 = stacks x Amount, and SpellEffectInfo::CalcValue then adds the level term int(59 x 0.5) = 29 and a second die roll of 1 to 3 to that value; recorded as an observation, not a claim). Bands 66 to 74 and 417 to 446 exclude 0 (control reads 0 before the learn) and a doubled heal. Reference search 2026-11-30: coa-history spell 805103, 805348 (186 logs): 805103: 0 events (passive); ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Reformed: 'Clearing Exposed Flesh stacks inside Beetle Form now restores health based on stacks cleared.'; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 805103,
+      "name": "Reformed (clearing 10 Exposed Flesh stacks heals)",
+      "kind": "metric_delta",
+      "variant": "heal_10",
+      "label_suffix": "heal_10",
+      "quote": "Clearing Exposed Flesh stacks inside Beetle Form now restores health based on stacks cleared.",
+      "trigger_spell": 803197,
+      "target": "caster",
+      "caster_health_pct": 10,
+      "phase_auras": [
+        [
+          803183,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          805095,
+          10,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 805348,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 430,
+      "after_at_least": 417,
+      "after_at_most": 446,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Second arm of heal_1 (10 stacks of Exposed Flesh cleared by Regrow Exoskeleton 803197): Reform heal 390 to 410 (10 x 39 to 41) plus the constant offset described in heal_1, read 431 to 441 in the exploratory and counted runs; band 417 to 446 excludes the control (0 before the learn), the 1-stack heal (about 70) and a doubled heal (about 860). Reference search 2026-11-30: coa-history spell 805103, 805348 (186 logs): 805103: 0 events (passive); ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Reformed: 'Clearing Exposed Flesh stacks inside Beetle Form now restores health based on stacks cleared.'; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 804993,
+      "name": "Empowered Exoskeleton (Chitin Rush costs no Rage)",
+      "kind": "cost_gate",
+      "variant": "free_rush",
+      "label_suffix": "free_rush",
+      "quote": "Removes the Rage cost of Chitin Rush",
+      "gated_spell": 803570,
+      "resource": "power",
+      "reduction": 150,
+      "target": "dummy",
+      "cast_auras": [
+        {
+          "spell": 803570,
+          "auras": [
+            803183
+          ],
+          "reason": "Chitin Rush 803570 needs Beetle Form 803183 on the caster (CasterAuraSpell); precondition fixture set before every cast, the subject is the cost effect of 804993"
+        }
+      ],
+      "observe_source": "Empowered Exoskeleton 804993 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 14 (SPELLMOD_COST), BasePoints -101 + 1 = -100%, class mask word 2 33554432 = SpellFamilyFlags[2] of Chitin Rush 803570 (Spell.dbc PowerType 1, ManaCost 150 rage units, CasterAuraSpell 803183). Beetle Form is set by the harness before every attempt (cast_auras, a precondition fixture). Arms: with 0 Rage and the passive unknown the cast is refused with SPELL_FAILED_NO_POWER (85); with 804993 learned it goes through (0). Rank 803570 is the one tested; the ranks 803641 to 803644 share the effect and the class mask (subset rule G-23: one effect, one mask). The range half of the clause is a data label with a standing alert (D5) and is not part of this claim. Reference search 2026-11-30: coa-history spell 804993 (186 logs): 0 events (passive); ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Empowered Exoskeleton: 'Removes the Rage cost of Chitin Rush and increases its range by 5 yds.'; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 300974,
+      "name": "Charmed Plating (does not stack with Shrouded Stars 704785)",
+      "kind": "taken_hit",
+      "variant": "no_stack",
+      "label_suffix": "no_stack",
+      "judge": "damage_ratio",
+      "expected": 1.0,
+      "quote": "Does not stack with similar effects.",
+      "strike_spell": 92559,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 10,
+      "arms": [
+        {
+          "name": "control",
+          "learn": [
+            300974
+          ],
+          "unlearn": [
+            704785
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 300974,
+              "equals": 1
+            }
+          ]
+        },
+        {
+          "name": "treatment",
+          "learn": [
+            300974,
+            704785
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 300974,
+              "equals": 1
+            },
+            {
+              "metric": "aura",
+              "spell": 704785,
+              "equals": 1
+            }
+          ]
+        }
+      ],
+      "observe_source": "spell_group 2000185 (stack_rule 3, SPELL_GROUP_STACK_RULE_EXCLUSIVE_SAME_EFFECT) holds Charmed Plating 300974 (rev_20260910_14_venomancer_completion.sql:903-904), Shrouded Stars 704785 and 560002, 704434 and others (rev_20260909_10_raid_damage_reduction_group.sql, rev_20260909_12_cultist_completion.sql); 300974 Effect[0] is aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN, MiscValue 1 widened to all schools at load (AscensionVenomancerContracts.cpp:169-170), BasePoints -4 + 1 = -3% ($s1 = 3), the same -3% as Shrouded Stars 704785 (Cultist taken_hit entries 560002 no_stack and partner_alone are the precedent). A passive striker casts Void Zone 92559 (1000 Physical, DmgClass 0, never misses or crits) at the caster. Control: 300974 alone. Treatment: 300974 and 704785 both learned: the hit ratio of treatment over control is 1.0 (stacked: 0.97). Entry partner_alone shows that 704785 is active by itself (0.97). Reference search 2026-11-30: coa-history spell 300974 (186 logs): 0 events (passive); ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Charmed Plating: 'Reduces damage taken by all party and raid members by -3%. Does not stack with similar effects.' (snapshot sign convention); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 300974,
+      "name": "Charmed Plating (partner 704785 alone reduces damage by 3%)",
+      "kind": "taken_hit",
+      "variant": "partner_alone",
+      "label_suffix": "partner_alone",
+      "judge": "damage_ratio",
+      "expected": 0.97,
+      "quote": "Does not stack with similar effects.",
+      "strike_spell": 92559,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 10,
+      "arms": [
+        {
+          "name": "control",
+          "unlearn": [
+            300974,
+            704785
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 704785,
+              "equals": 0
+            }
+          ]
+        },
+        {
+          "name": "treatment",
+          "learn": [
+            704785
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 704785,
+              "equals": 1
+            }
+          ]
+        }
+      ],
+      "observe_source": "Partner-alone control of no_stack: Shrouded Stars 704785 alone (Charmed Plating unlearned) reduces Void Zone 92559 damage taken by 3% (ratio 0.97, aura 87 BasePoints -4 + 1), so the partner is active on its own and the 1.0 of no_stack is a cap, not a missing effect. Reference search 2026-11-30: coa-history spell 300974 (186 logs): 0 events (passive); ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Charmed Plating: 'Does not stack with similar effects.'; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 800895,
+      "name": "Catalyst (no out of combat Rage decay while active)",
+      "kind": "metric_delta",
+      "variant": "rage_hold",
+      "label_suffix": "rage_hold",
+      "quote": "Prevents out of combat Rage decay for its duration.",
+      "trigger_spell": 800895,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "setup_casts": [
+        803183
+      ],
+      "setup_wait_ms": 1600,
+      "phase_power": [
+        1,
+        0,
+        0
+      ],
+      "phase_power_in_uncast_before": true,
+      "metric": "power",
+      "fields": {
+        "power": 1
+      },
+      "before_expected": 0,
+      "expected": 450,
+      "wait_ms": 6500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Catalyst 800895 Effect[2] aura 94 SPELL_AURA_INTERRUPT_REGEN, which Player::Regenerate (Player.cpp:2017-2024) reads to skip the out of combat Rage decay (-2 Rage per 2 s tick); Effect[0] aura 24 periodic energize 1 Rage (BasePoints 49 + 1 = 50 units = 5 Rage) every 1000 ms plus the immediate 15 Rage of 803640 (AscensionVenomancerCatalyst.cpp, Beetle Form). Power reads are in tenths of Rage (450 = 45.0). Beetle Form 803183 is cast for real (setup cast), Rage starts at 0 (phase_power), the uncast control reads 0, Catalyst is cast: after 6500 ms the Rage reads 450 = 15 + 6 ticks x 5 with no decay (a decay of one 20-unit step would read 430). Control entry rage_decay: the same Rage without Catalyst decays out of combat. Reference search 2026-11-30: coa-history spell 800895 (186 logs): 0 events; ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Catalyst: 'Generates 15 Rage plus 5 every 1 sec ... Prevents out of combat Rage decay for its duration.'; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 800895,
+      "name": "Catalyst (control: Rage decays out of combat without it)",
+      "kind": "metric_delta",
+      "variant": "rage_decay",
+      "label_suffix": "rage_decay",
+      "quote": "Prevents out of combat Rage decay for its duration.",
+      "trigger_spell": 60235,
+      "gate_spell": 800895,
+      "target": "caster",
+      "phase_auras": [
+        [
+          803183,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_power": [
+        1,
+        450,
+        450
+      ],
+      "metric": "power",
+      "fields": {
+        "power": 1
+      },
+      "before_expected": 390,
+      "expected": 390,
+      "tolerance": 15,
+      "wait_ms": 6500,
+      "expire_ms": 500,
+      "observe_source": "Control of rage_hold: Beetle Form 803183 set by the harness, Rage set to 450 units (45.0) right before the cast, no Catalyst: Player::Regenerate (Player.cpp:2017-2024) decays Rage by 20 units per 2 s out of combat, so 6500 ms later the Rage reads 390 (three decay steps, 60 units) in both phases (band 375 to 405 excludes 450, no decay). The trigger is the harmless refused Greatness 60235 (SPELL_FAILED_NOT_SHAPESHIFT in Beetle Form, the harness needs a trigger cast to place the reads; no void_on_cast_failure here, the refusal is expected and changes no power). Reference search 2026-11-30: coa-history spell 800895 (186 logs): 0 events; ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Catalyst: 'Prevents out of combat Rage decay for its duration.'; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 630934,
+      "name": "Corrosive Bile (the next Widowmaker after Facemelter deals 20% more damage)",
+      "kind": "hit_ratio",
+      "variant": "bite_damage",
+      "label_suffix": "bite_damage",
+      "quote": "After using Facemelter, your next Widowmaker within $631226d now deals $631226s1% increased damage",
+      "metric": "spell_damage_total",
+      "expected": 1.2,
+      "observe_spell": 804961,
+      "cast_power": 100,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 800871,
+            "target": "dummy",
+            "power": 100
+          }
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          630934
+        ],
+        "casts": [
+          {
+            "spell": 800871,
+            "target": "dummy",
+            "power": 100
+          }
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "parts": 4,
+      "second_hit_expected": 1.0,
+      "void_on_cast_failure": true,
+      "expected_source": "Corrosive Bite 631226 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, BasePoints 19 + 1 = +20% ($631226s1), class mask word 1 65536 = SpellFamilyFlags[1] of Widowmaker 804961; the expected mean ratio of Widowmaker hits with Corrosive Bite over without is 1.20 (band: the larger of 5% of 20 and 2 points).",
+      "observe_source": "Both arms cast Facemelter 800871 at the dummy before every Widowmaker 804961 (AscensionVenomancerAbilities.cpp:205-206 casts 631226 when the caster has 630934 after a Facemelter cast; Select(631226) consumes it on the next Widowmaker), the treatment arm with Corrosive Bile 630934 learned, so Facemelter's own effects cancel; non-critical hits, 823764 (no resist) in both arms. Measured +19.1% to +19.3% (99% interval 18.5 to 19.9), inside the band 17.4 to 22.6: the +20% modifier does not scale the whole hit (observation), a second Widowmaker without a new Facemelter reads 1.00 ('your next'). Facemelter and Widowmaker need Spider Form (CasterAuraSpell 804972), set by the harness. Reference search 2026-11-30: coa-history spell 630934, 631226 (186 logs): 0 events (passive and helper); ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Corrosive Bile: 'After using Facemelter, your next Widowmaker within 15 seconds now deals 20% increased damage and strikes 2 additional nearby enemies.'; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 630934,
+      "name": "Corrosive Bile (the Widowmaker after Facemelter strikes 2 additional nearby enemies)",
+      "kind": "fixed_count",
+      "variant": "widowmaker_extra",
+      "label_suffix": "widowmaker_extra",
+      "quote": "and strikes 2 additional nearby enemies.",
+      "expected": 2,
+      "radius": 8,
+      "far_dummy": true,
+      "metric": "aura",
+      "cast_spell": 804961,
+      "target_rank": 800884,
+      "repeats": 3,
+      "count_primary": false,
+      "auras": [
+        [
+          823764,
+          1
+        ]
+      ],
+      "learn": [
+        630934
+      ],
+      "setup_casts": [
+        [
+          800871,
+          "primary"
+        ]
+      ],
+      "settle_ms": 1100,
+      "radius_reason": "AscensionVenomancerAbilities.cpp:256-267 copies the Widowmaker hit (504794) to up to 2 enemies within Nearby(target, 8 yd) of the primary and applies the healing reduction 800884 to each; the Widowmaker itself applies 800884 to the primary (:253), so the aura 800884 from the caster is read on every dummy: the extras that were struck carry it. Three candidate dummies stand inside 8 yd of the primary and one beyond it.",
+      "observe_source": "Facemelter 800871 is cast for real at the primary before every Widowmaker 804961 (setup cast), which gives the caster Corrosive Bite 631226 through Corrosive Bile 630934; Corrosive Bile is learned between the arms (the before arm is the control: no extra dummy carries 800884). Measured: exactly 2 of the 3 additional dummies carry 800884, none beyond 8 yd, in both runs. Reference search 2026-11-30: coa-history spell 630934 (186 logs): 0 events; ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Corrosive Bile: '... strikes 2 additional nearby enemies.'; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 805140,
+      "name": "Cunning of the Nerub'ar (damage dealt +10% in Spider Form)",
+      "kind": "hit_ratio",
+      "variant": "spider_damage",
+      "label_suffix": "spider_damage",
+      "quote": "Augments your Spider Form, increasing your damage dealt by $800389s3%",
+      "metric": "spell_damage_total",
+      "expected": 1.1,
+      "observe_spell": 502903,
+      "cast_power": 100,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            800841,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            800841,
+            1
+          ]
+        ],
+        "learn": [
+          805140
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "parts": 4,
+      "void_on_cast_failure": true,
+      "expected_source": "Nerubian Spider Form 800389 Effect[2] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, MiscValue 127, BasePoints 9 + 1 = +10% ($800389s3); the expected mean ratio of Venom Fang hits with Cunning of the Nerub'ar over without is 1.10 (band: the larger of 5% of 10 and 2 points).",
+      "observe_source": "AscensionVenomancer.cpp:385 (Refresh) casts 800389 on a Spider Form caster that has 805140. Non-critical Venom Fang 502903 hits at the dummy, Spider Form 800841 and the no-resist aura 823764 set in both arms, Cunning learned in the treatment arm only: measured +9.7% to +9.97% (99% interval 9.2 to 10.4, 664 trials per arm), inside the band 7.6 to 12.4. A variant without the Spider Form aura (the harness fixture adds the CasterAuraSpell) read the same +9.9%. Reference search 2026-11-30: coa-history spell 805140, 800389 (186 logs): 0 events (passive and helper); ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Cunning of the Nerub'ar: 'increasing your damage dealt by 10% and causing it to allow your Nerubian Sting to stack 1 additional time.'; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 805140,
+      "name": "Cunning of the Nerub'ar (Nerubian Sting stacks 4 times in Spider Form)",
+      "kind": "metric_delta",
+      "variant": "sting_stacks",
+      "label_suffix": "sting_stacks",
+      "quote": "and causing it to allow your Nerubian Sting to stack $800389s2 additional time.",
+      "trigger_spell": 502911,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 100,
+      "setup_casts": [
+        502911,
+        502911,
+        502911
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 1700,
+      "refill_power_after_setup_casts": {
+        "power": 3
+      },
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 502911,
+        "caster": "caster"
+      },
+      "before_expected": 3,
+      "expected": 4,
+      "tolerance": 0,
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Nerubian Spider Form 800389 Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, MiscValue 31 (SPELLMOD_MAX_AURA_STACKS), BasePoints 0 + 1 = +1 ($800389s2), class mask word 1 2048 = SpellFamilyFlags[1] of Nerubian Sting 502911 (Spell.dbc StackAmount 3); AscensionVenomancer.cpp:385 casts 800389 on a Spider Form caster that has 805140. Arm: Spider Form 800841 set by the harness (precondition fixture), Nerubian Sting 502911 cast four times at the dummy 1700 ms apart (3 setup casts, Energy refilled after each, and the trigger cast): the stacks from the caster read 3 before Cunning is learned (control) and 4 after. Reference search 2026-11-30: coa-history spell 805140, 800389, 502911 (186 logs): 805140 and 800389: 0 events; ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Cunning of the Nerub'ar: '... to stack 1 additional time.'; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 707620,
+      "name": "Protogenesis (stack_apply)",
+      "kind": "metric_delta",
+      "variant": "stack_apply",
+      "label_suffix": "stack_apply",
+      "quote": "Critical strikes dealt with direct damage now apply Protogenesis to you",
+      "trigger_spell": 502903,
+      "target": "dummy",
+      "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 100,
+      "force_crit": "spell",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 504404
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Protogenesis 707620 Effect[0] aura 42 triggers Protogenesis 504404 (periodic heal 8, amplitude 2500 ms, DurationIndex 1 = 10000 ms, StackAmount 10, BasePoints 3 + DieSides 1, RealPointsPerLevel 0.75, BaseLevel and SpellLevel 27); AscensionVenomancerEvents.cpp:106 accepts a critical, non-periodic damage event of the caster and :275-281 casts 504404, removes it at the stack cap and cuts Regrow Exoskeleton 805094 by 504403's 3000 ms. Venom Fang 502903 (instant, 35 Energy, DmgClass 1) is cast at the dummy with Spider Form 800841 and the no-resist aura 823764 set by the harness (preconditions), spell crit forced (force_crit spell, Spell crit rating), Energy refilled after each setup cast. Before the passive is learned the same crits leave 0. Arm: one forced critical Venom Fang reads 1 stack of 504404 on the caster after the learn. Reference search 2026-11-30: coa-history spell 707620, 504404 (186 logs): 707620: 0 events (passive); 504404: 28219 periodic heal events in 76 logs, 17974 dose applications, up to 10 stacks, tick max 760 mean 216 (a geared player, not the 28 of the reference character); ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Protogenesis: 'Heals for 20 over 10 seconds ... At 10 stacks, all stacks are consumed' (older state); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 707620,
+      "name": "Protogenesis (stacks_nine)",
+      "kind": "metric_delta",
+      "variant": "stacks_nine",
+      "label_suffix": "stacks_nine",
+      "quote": "all stacks are consumed",
+      "trigger_spell": 502903,
+      "target": "dummy",
+      "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 100,
+      "force_crit": "spell",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 504404
+      },
+      "before_expected": 0,
+      "expected": 9,
+      "tolerance": 0,
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Protogenesis 707620 Effect[0] aura 42 triggers Protogenesis 504404 (periodic heal 8, amplitude 2500 ms, DurationIndex 1 = 10000 ms, StackAmount 10, BasePoints 3 + DieSides 1, RealPointsPerLevel 0.75, BaseLevel and SpellLevel 27); AscensionVenomancerEvents.cpp:106 accepts a critical, non-periodic damage event of the caster and :275-281 casts 504404, removes it at the stack cap and cuts Regrow Exoskeleton 805094 by 504403's 3000 ms. Venom Fang 502903 (instant, 35 Energy, DmgClass 1) is cast at the dummy with Spider Form 800841 and the no-resist aura 823764 set by the harness (preconditions), spell crit forced (force_crit spell, Spell crit rating), Energy refilled after each setup cast. Before the passive is learned the same crits leave 0. Arm: nine forced critical casts (8 setup casts and the trigger cast, 1700 ms apart) read 9 stacks: the stacks accumulate and the aura is not consumed below the cap of 10. Reference search 2026-11-30: coa-history spell 707620, 504404 (186 logs): 504404: 17974 dose applications in 75 logs; ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Protogenesis: 'stacking 10 times'; the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "setup_casts": [
+        502903,
+        502903,
+        502903,
+        502903,
+        502903,
+        502903,
+        502903,
+        502903
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 1700,
+      "refill_power_after_setup_casts": {
+        "power": 3
+      }
+    },
+    {
+      "spell": 707620,
+      "name": "Protogenesis (stacks_consumed)",
+      "kind": "metric_delta",
+      "variant": "stacks_consumed",
+      "label_suffix": "stacks_consumed",
+      "quote": "all stacks are consumed",
+      "trigger_spell": 502903,
+      "target": "dummy",
+      "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 100,
+      "force_crit": "spell",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 504404
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Protogenesis 707620 Effect[0] aura 42 triggers Protogenesis 504404 (periodic heal 8, amplitude 2500 ms, DurationIndex 1 = 10000 ms, StackAmount 10, BasePoints 3 + DieSides 1, RealPointsPerLevel 0.75, BaseLevel and SpellLevel 27); AscensionVenomancerEvents.cpp:106 accepts a critical, non-periodic damage event of the caster and :275-281 casts 504404, removes it at the stack cap and cuts Regrow Exoskeleton 805094 by 504403's 3000 ms. Venom Fang 502903 (instant, 35 Energy, DmgClass 1) is cast at the dummy with Spider Form 800841 and the no-resist aura 823764 set by the harness (preconditions), spell crit forced (force_crit spell, Spell crit rating), Energy refilled after each setup cast. Before the passive is learned the same crits leave 0. Arm: ten forced critical casts read 0 stacks of 504404 on the caster (entry applications_ten reads 10 applications, so the zero is a consumption and not a missing effect; entry stacks_nine reads 9 after nine). Reference search 2026-11-30: coa-history spell 707620, 504404 (186 logs): 504404: 4635 aura removals in 75 logs; ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Protogenesis: 'At 10 stacks, all stacks are consumed'; the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "setup_casts": [
+        502903,
+        502903,
+        502903,
+        502903,
+        502903,
+        502903,
+        502903,
+        502903,
+        502903
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 1700,
+      "refill_power_after_setup_casts": {
+        "power": 3
+      }
+    },
+    {
+      "spell": 707620,
+      "name": "Protogenesis (applications_ten)",
+      "kind": "metric_delta",
+      "variant": "applications_ten",
+      "label_suffix": "applications_ten",
+      "quote": "all stacks are consumed",
+      "trigger_spell": 502903,
+      "target": "dummy",
+      "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 100,
+      "force_crit": "spell",
+      "metric": "aura_apply_count",
+      "fields": {
+        "spell": 504404
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "tolerance": 0,
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Protogenesis 707620 Effect[0] aura 42 triggers Protogenesis 504404 (periodic heal 8, amplitude 2500 ms, DurationIndex 1 = 10000 ms, StackAmount 10, BasePoints 3 + DieSides 1, RealPointsPerLevel 0.75, BaseLevel and SpellLevel 27); AscensionVenomancerEvents.cpp:106 accepts a critical, non-periodic damage event of the caster and :275-281 casts 504404, removes it at the stack cap and cuts Regrow Exoskeleton 805094 by 504403's 3000 ms. Venom Fang 502903 (instant, 35 Energy, DmgClass 1) is cast at the dummy with Spider Form 800841 and the no-resist aura 823764 set by the harness (preconditions), spell crit forced (force_crit spell, Spell crit rating), Energy refilled after each setup cast. Before the passive is learned the same crits leave 0. Arm: ten forced critical casts apply 504404 ten times (aura_apply_count 10, 0 before the learn): the companion read of stacks_consumed. Reference search 2026-11-30: coa-history spell 707620, 504404 (186 logs): 504404: 4636 aura applications in 75 logs; ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Protogenesis: 'stacking 10 times'; the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "setup_casts": [
+        502903,
+        502903,
+        502903,
+        502903,
+        502903,
+        502903,
+        502903,
+        502903,
+        502903
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 1700,
+      "refill_power_after_setup_casts": {
+        "power": 3
+      }
+    },
+    {
+      "spell": 707620,
+      "name": "Protogenesis (heal_total)",
+      "kind": "metric_delta",
+      "variant": "heal_total",
+      "label_suffix": "heal_total",
+      "quote": "stacking $504404u times.@s:504404:0@",
+      "trigger_spell": 502903,
+      "target": "dummy",
+      "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 100,
+      "force_crit": "spell",
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 504404,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 112,
+      "tolerance": 0,
+      "wait_ms": 11000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Protogenesis 707620 Effect[0] aura 42 triggers Protogenesis 504404 (periodic heal 8, amplitude 2500 ms, DurationIndex 1 = 10000 ms, StackAmount 10, BasePoints 3 + DieSides 1, RealPointsPerLevel 0.75, BaseLevel and SpellLevel 27); AscensionVenomancerEvents.cpp:106 accepts a critical, non-periodic damage event of the caster and :275-281 casts 504404, removes it at the stack cap and cuts Regrow Exoskeleton 805094 by 504403's 3000 ms. Venom Fang 502903 (instant, 35 Energy, DmgClass 1) is cast at the dummy with Spider Form 800841 and the no-resist aura 823764 set by the harness (preconditions), spell crit forced (force_crit spell, Spell crit rating), Energy refilled after each setup cast. Before the passive is learned the same crits leave 0. Arm: one forced critical cast; the caster is held at 10% health so the heal is effective; the periodic heal 504404 over its 10000 ms (wait 11000 ms) reads 112 = 4 ticks x 28 (3 + int(33 x 0.75) + 1 = 28 at level 60), the $o1 of the tooltip, 0 before the learn. Reference search 2026-11-30: coa-history spell 707620, 504404 (186 logs): 504404: 28219 periodic heal events in 76 logs (live ticks of a geared player, mean 216, are not the reference character's); ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Protogenesis: 'Heals for 20 over 10 seconds' (older state; the DBC governs); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "caster_health_pct": 10
+    },
+    {
+      "spell": 806603,
+      "name": "Acidfang (every critical strike grants a stack)",
+      "kind": "metric_delta",
+      "variant": "crit_stacks",
+      "label_suffix": "crit_stacks",
+      "quote": "and critical strikes a $806604h% chance, to grant a stack of Acidfang.",
+      "trigger_spell": 502903,
+      "target": "dummy",
+      "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 100,
+      "force_crit": "spell",
+      "setup_casts": [
+        502903,
+        502903
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 1700,
+      "refill_power_after_setup_casts": {
+        "power": 3
+      },
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 806602
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Venom Fang 502903 (instant, direct) is cast three times at the dummy, spell crit forced (force_crit spell), Spider Form 800841 and 823764 set by the harness, Energy refilled after the setup casts: every critical hit grants one stack of Acidfang 806602 (806604's ProcChance 100 = $806604h), so three crits read 3 stacks after the learn and 0 before it (control). Acidfang 806603 Effect[0] aura 42 triggers Acidfang 806602 (StackAmount 10, DurationIndex 8 = 15000 ms): AscensionVenomancerEvents.cpp:115-118 grants a stack on a critical hit (ProcChance of 806604 = 100) or a periodic tick (ProcChance 40). 806602 Effect[0] ADD_PCT_MODIFIER SPELLMOD_DURATION BasePoints -2 + 1 = -1 ($s1 = 1 per stack), Effect[1] aura 108 BasePoints -3 + 1 = -2 ($s2 = 2 per stack); AscensionVenomancerAbilities.cpp:399-408 scales the duration and period of the next Facemelter 800871 (Spell.dbc DurationIndex 8 = 15000 ms, amplitude 3000) and AscensionVenomancerAuras.cpp:341-346 its period. Facemelter needs Spider Form (CasterAuraSpell 804972) and Energy, set by the harness; the no-resist aura 823764 is set in both phases (preconditions). Reference search 2026-11-30: coa-history spell 806603, 806602, 806604 (186 logs): 806603 and 806604: 0 events; 806602: 6 dose applications in 2 logs; ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Acidfang: 'critical strikes a 100% chance, to grant a stack of Acidfang'; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 806603,
+      "name": "Acidfang (duration_1)",
+      "kind": "metric_delta",
+      "variant": "duration_1",
+      "label_suffix": "duration_1",
+      "quote": "to grant a stack of Acidfang.@s:806602:0@",
+      "trigger_spell": 800871,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          806602,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 100,
+      "cast_in_before": false,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 800871,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 14800,
+      "tolerance": 30,
+      "wait_ms": 100,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Acidfang 806603 Effect[0] aura 42 triggers Acidfang 806602 (StackAmount 10, DurationIndex 8 = 15000 ms): AscensionVenomancerEvents.cpp:115-118 grants a stack on a critical hit (ProcChance of 806604 = 100) or a periodic tick (ProcChance 40). 806602 Effect[0] ADD_PCT_MODIFIER SPELLMOD_DURATION BasePoints -2 + 1 = -1 ($s1 = 1 per stack), Effect[1] aura 108 BasePoints -3 + 1 = -2 ($s2 = 2 per stack); AscensionVenomancerAbilities.cpp:399-408 scales the duration and period of the next Facemelter 800871 (Spell.dbc DurationIndex 8 = 15000 ms, amplitude 3000) and AscensionVenomancerAuras.cpp:341-346 its period. Facemelter needs Spider Form (CasterAuraSpell 804972) and Energy, set by the harness; the no-resist aura 823764 is set in both phases (preconditions). Arm: Acidfang 806602 set to 1 stack on the caster in the after phase only (a precondition fixture: the subject is the effect of the stack, the proc rolls are other claims; the first attempt showed a Facemelter left on the dummy by the before phase distorts the read, so the before phase does not cast), one real Facemelter cast at the dummy; the remaining duration 100 ms later reads 14800 to 14813 = 15000 x (1 - 1%) - 100 ms, band +-30 ms (2% would read 14700). Reference search 2026-11-30: coa-history spell 806602 (186 logs): 6 dose applications in 2 logs; ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Acidfang: 'within 15 seconds has -1% reduced duration and ticks -2% faster'; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 806603,
+      "name": "Acidfang (duration_10)",
+      "kind": "metric_delta",
+      "variant": "duration_10",
+      "label_suffix": "duration_10",
+      "quote": "to grant a stack of Acidfang.@s:806602:0@",
+      "trigger_spell": 800871,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          806602,
+          10,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 100,
+      "cast_in_before": false,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 800871,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 13450,
+      "tolerance": 30,
+      "wait_ms": 100,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Acidfang 806603 Effect[0] aura 42 triggers Acidfang 806602 (StackAmount 10, DurationIndex 8 = 15000 ms): AscensionVenomancerEvents.cpp:115-118 grants a stack on a critical hit (ProcChance of 806604 = 100) or a periodic tick (ProcChance 40). 806602 Effect[0] ADD_PCT_MODIFIER SPELLMOD_DURATION BasePoints -2 + 1 = -1 ($s1 = 1 per stack), Effect[1] aura 108 BasePoints -3 + 1 = -2 ($s2 = 2 per stack); AscensionVenomancerAbilities.cpp:399-408 scales the duration and period of the next Facemelter 800871 (Spell.dbc DurationIndex 8 = 15000 ms, amplitude 3000) and AscensionVenomancerAuras.cpp:341-346 its period. Facemelter needs Spider Form (CasterAuraSpell 804972) and Energy, set by the harness; the no-resist aura 823764 is set in both phases (preconditions). Arm: 10 stacks set on the caster in the after phase only, one real Facemelter cast; the remaining duration 100 ms later reads 13450 to 13475 = 15000 x (1 - 10%) - 100 ms, band +-30 ms (20% would read 11900). Reference search 2026-11-30: coa-history spell 806602 (186 logs): 6 dose applications in 2 logs; ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Acidfang: '... has -1% reduced duration'; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 806603,
+      "name": "Acidfang (ticks_control)",
+      "kind": "metric_delta",
+      "variant": "ticks_control",
+      "label_suffix": "ticks_control",
+      "quote": "to grant a stack of Acidfang.@s:806602:0@",
+      "trigger_spell": 800871,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          806602,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 100,
+      "cast_in_before": false,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 800871,
+        "target": "dummy",
+        "periodic": true
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 7300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Acidfang 806603 Effect[0] aura 42 triggers Acidfang 806602 (StackAmount 10, DurationIndex 8 = 15000 ms): AscensionVenomancerEvents.cpp:115-118 grants a stack on a critical hit (ProcChance of 806604 = 100) or a periodic tick (ProcChance 40). 806602 Effect[0] ADD_PCT_MODIFIER SPELLMOD_DURATION BasePoints -2 + 1 = -1 ($s1 = 1 per stack), Effect[1] aura 108 BasePoints -3 + 1 = -2 ($s2 = 2 per stack); AscensionVenomancerAbilities.cpp:399-408 scales the duration and period of the next Facemelter 800871 (Spell.dbc DurationIndex 8 = 15000 ms, amplitude 3000) and AscensionVenomancerAuras.cpp:341-346 its period. Facemelter needs Spider Form (CasterAuraSpell 804972) and Energy, set by the harness; the no-resist aura 823764 is set in both phases (preconditions). Control of ticks_fast_high and ticks_fast_low: no Acidfang stack (after_auras 0), one real Facemelter cast at the dummy; its periodic ticks of 800871 read 2 at 7300 ms (period 3000 ms: ticks at 3000 and 6000). Reference search 2026-11-30: coa-history spell 806602 (186 logs): 6 dose applications in 2 logs; ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Acidfang: '... ticks -2% faster'; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 806603,
+      "name": "Acidfang (ticks_fast_high)",
+      "kind": "metric_delta",
+      "variant": "ticks_fast_high",
+      "label_suffix": "ticks_fast_high",
+      "quote": "to grant a stack of Acidfang.@s:806602:0@",
+      "trigger_spell": 800871,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          806602,
+          10,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 100,
+      "cast_in_before": false,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 800871,
+        "target": "dummy",
+        "periodic": true
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 7300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Acidfang 806603 Effect[0] aura 42 triggers Acidfang 806602 (StackAmount 10, DurationIndex 8 = 15000 ms): AscensionVenomancerEvents.cpp:115-118 grants a stack on a critical hit (ProcChance of 806604 = 100) or a periodic tick (ProcChance 40). 806602 Effect[0] ADD_PCT_MODIFIER SPELLMOD_DURATION BasePoints -2 + 1 = -1 ($s1 = 1 per stack), Effect[1] aura 108 BasePoints -3 + 1 = -2 ($s2 = 2 per stack); AscensionVenomancerAbilities.cpp:399-408 scales the duration and period of the next Facemelter 800871 (Spell.dbc DurationIndex 8 = 15000 ms, amplitude 3000) and AscensionVenomancerAuras.cpp:341-346 its period. Facemelter needs Spider Form (CasterAuraSpell 804972) and Energy, set by the harness; the no-resist aura 823764 is set in both phases (preconditions). 10 stacks (2% each, 20%: period 2400 ms, ticks at 2400, 4800 and 7200 ms): the periodic ticks of 800871 read 3 at 7300 ms against 2 in ticks_control (a -10% period would give 2, a -25% period 3: bracketed by ticks_fast_low). Reference search 2026-11-30: coa-history spell 806602 (186 logs): 6 dose applications in 2 logs; ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Acidfang: '... ticks -2% faster'; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 806603,
+      "name": "Acidfang (ticks_fast_low)",
+      "kind": "metric_delta",
+      "variant": "ticks_fast_low",
+      "label_suffix": "ticks_fast_low",
+      "quote": "to grant a stack of Acidfang.@s:806602:0@",
+      "trigger_spell": 800871,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          806602,
+          10,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 100,
+      "cast_in_before": false,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 800871,
+        "target": "dummy",
+        "periodic": true
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 6900,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Acidfang 806603 Effect[0] aura 42 triggers Acidfang 806602 (StackAmount 10, DurationIndex 8 = 15000 ms): AscensionVenomancerEvents.cpp:115-118 grants a stack on a critical hit (ProcChance of 806604 = 100) or a periodic tick (ProcChance 40). 806602 Effect[0] ADD_PCT_MODIFIER SPELLMOD_DURATION BasePoints -2 + 1 = -1 ($s1 = 1 per stack), Effect[1] aura 108 BasePoints -3 + 1 = -2 ($s2 = 2 per stack); AscensionVenomancerAbilities.cpp:399-408 scales the duration and period of the next Facemelter 800871 (Spell.dbc DurationIndex 8 = 15000 ms, amplitude 3000) and AscensionVenomancerAuras.cpp:341-346 its period. Facemelter needs Spider Form (CasterAuraSpell 804972) and Energy, set by the harness; the no-resist aura 823764 is set in both phases (preconditions). 10 stacks (period 2400 ms): the periodic ticks of 800871 read 2 at 6900 ms (a period of 2250 ms, -25%, gives 3 ticks by 6750 ms), bracketing the period between 2300 and 2450 ms together with ticks_fast_high. Reference search 2026-11-30: coa-history spell 806602 (186 logs): 6 dose applications in 2 logs; ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Acidfang: '... ticks -2% faster'; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 806603,
+      "name": "Acidfang (stacks_consumed)",
+      "kind": "metric_delta",
+      "variant": "stacks_consumed",
+      "label_suffix": "stacks_consumed",
+      "quote": "to grant a stack of Acidfang.@s:806602:0@",
+      "trigger_spell": 800871,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          806602,
+          10,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 100,
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 806602
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 100,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Acidfang 806603 Effect[0] aura 42 triggers Acidfang 806602 (StackAmount 10, DurationIndex 8 = 15000 ms): AscensionVenomancerEvents.cpp:115-118 grants a stack on a critical hit (ProcChance of 806604 = 100) or a periodic tick (ProcChance 40). 806602 Effect[0] ADD_PCT_MODIFIER SPELLMOD_DURATION BasePoints -2 + 1 = -1 ($s1 = 1 per stack), Effect[1] aura 108 BasePoints -3 + 1 = -2 ($s2 = 2 per stack); AscensionVenomancerAbilities.cpp:399-408 scales the duration and period of the next Facemelter 800871 (Spell.dbc DurationIndex 8 = 15000 ms, amplitude 3000) and AscensionVenomancerAuras.cpp:341-346 its period. Facemelter needs Spider Form (CasterAuraSpell 804972) and Energy, set by the harness; the no-resist aura 823764 is set in both phases (preconditions). 10 stacks set in the after phase only; before_trigger_reads confirms 806602 is on the caster right before the cast (a precondition read), one real Facemelter cast leaves 0 stacks 100 ms later: 'the next' Facemelter consumes the stacks (AscensionVenomancerAbilities.cpp:43-50, VenomancerFinite). Reference search 2026-11-30: coa-history spell 806602 (186 logs): 6 dose applications, 3 removals in 3 logs; ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Acidfang: 'The next Rotfang, Withering Venom, or Facemelter within 15 seconds'; the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "before_trigger_reads": [
+        {
+          "spell": 806602,
+          "expected": 1,
+          "actor": "caster"
+        }
+      ]
+    },
+    {
+      "spell": 706271,
+      "name": "Death Spray (the next Venom Fang deals 20% more damage)",
+      "kind": "hit_ratio",
+      "variant": "spray_damage",
+      "label_suffix": "spray_damage",
+      "quote": "and increase its damage by $706272s2%.",
+      "metric": "spell_damage_total",
+      "expected": 1.2,
+      "observe_spell": 502903,
+      "cast_power": 100,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            800841,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            800841,
+            1
+          ],
+          [
+            706272,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "parts": 4,
+      "second_hit_expected": 1.0,
+      "void_on_cast_failure": true,
+      "expected_source": "Death Spray 706272 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, BasePoints 19 + 1 = +20% ($706272s2), class mask word 1 16384 = SpellFamilyFlags[1] of Venom Fang 502903 (Spell.dbc); the expected mean ratio of Venom Fang hits with the aura over without is 1.20 (band: the larger of 5% of 20 and 2 points).",
+      "observe_source": "The aura 706272 is the effect of the proc; it is set on the caster in the treatment arm (a precondition fixture: the claim here is what the aura does to the next Venom Fang, the 5% proc is its own entry spray_rate); Spider Form 800841 and the no-resist aura 823764 in both arms; non-critical Venom Fang 502903 hits: measured +19.9% to +20.0% (99% interval 19.2 to 20.7), inside the band; a second Venom Fang without a new aura reads 1.00 ('your next'; the aura is consumed by AscensionVenomancerAbilities.cpp:43-50, VenomancerFinite). Widow's Kiss 807600, also named by the tooltip, is not tested by this entry. Reference search 2026-11-30: coa-history spell 706271, 706272 (186 logs): 0 events; ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Death Spray: '... within 8 seconds and increase its damage by 20%. Can occur only once every 2 sec.'; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 706271,
+      "name": "Death Spray (the aura makes the next Venom Fang free)",
+      "kind": "cost_gate",
+      "variant": "spray_free",
+      "label_suffix": "spray_free",
+      "quote": "to remove the Energy cost from your next Venom Fang",
+      "gated_spell": 502903,
+      "resource": "power",
+      "reduction": 35,
+      "target": "dummy",
+      "talent_aura": 706272,
+      "cast_auras": [
+        {
+          "spell": 502903,
+          "auras": [
+            800841
+          ],
+          "reason": "Venom Fang 502903 needs Spider Form 800841 on the caster (CasterAuraSpell); precondition fixture set before every cast, the subject is the cost effect of 706272"
+        }
+      ],
+      "observe_source": "Death Spray 706272 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 14 (SPELLMOD_COST), BasePoints -101 + 1 = -100% on the class mask of Venom Fang 502903 (Spell.dbc ManaCost 35 Energy, PowerType 3); the aura 706272 is set by the harness as talent_aura (a precondition: the proc roll is the entry spray_rate), Spider Form 800841 before every attempt (cast_auras). Arms: with 0 Energy and no aura the cast is refused (85, control); with the aura set it is read present (1) and the cast goes through (0). Widow's Kiss 807600 (also named by the tooltip) is not tested here. Reference search 2026-11-30: coa-history spell 706271, 706272 (186 logs): 0 events; ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Death Spray: 'remove the Energy cost from your next Venom Fang or Widow's Kiss within 8 seconds'; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 706271,
+      "kind": "flat_chance_rate",
+      "variant": "spray_rate",
+      "label_suffix": "spray_rate",
+      "name": "Death Spray (a periodic tick grants the free Venom Fang 5% of the time)",
+      "quote": "Periodic damage dealt now has a $h% chance to remove the Energy cost from your next Venom Fang or Widow's Kiss",
+      "chance_pct": 5,
+      "trigger_spell": 705985,
+      "trigger_target": "dummy",
+      "attempt_auras": [
+        {
+          "spell": 823764,
+          "stacks": 1,
+          "source": "caster aura 823764 (target resistance -9999 on the magic schools): no Wicked Poison tick is fully resisted, so every logged tick is a damage event the proc check sees (a precondition fixture, not the claim)"
+        }
+      ],
+      "stop_trigger_aura": true,
+      "cast_wait_ms": 2200,
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 705985,
+        "target": "dummy",
+        "periodic": true
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 706272
+      },
+      "cycles": 75,
+      "unlearned_cycles": 2,
+      "trials_per_cycle": 1,
+      "parts": 10,
+      "streams": 8,
+      "isolation": {
+        "reach_yd": 0,
+        "source": "Wicked Poison 705985 has one target (EffectImplicitTargetA 6, no radius, no chain); each stream's caster casts it at its own dummy by id and the 823764 fixture is an aura on the caster only; Death Spray 706272 is a caster aura and the passive 706271 an own-caster proc (aura_ascension_venomancer_event accepts only the owner's own outgoing event, AscensionVenomancerEvents.cpp Check); nobody is grouped.",
+        "wards": []
+      },
+      "observe_source": "Death Spray 706271 Effect[0] aura 42 triggers 706272, ProcChance 5 = $h; AscensionVenomancerEvents.cpp:100 accepts a periodic damage event of the caster through Chance(player, 706271, 2000): roll_chance_i(5) and a 2000 ms internal cooldown scheduled only after a success (AscensionVenomancer.cpp:220-228); Chance rolls ignore spell mods (no forced roll), so the rate is counted. Each cycle casts Wicked Poison 705985 at the dummy (aura 705985 ends after 6000 ms, tick every 1500 ms), waits 2200 ms for its first tick and removes the aura (stop_trigger_aura); a cycle is longer than 2000 ms so the cooldown never blocks the next trial. Trial: periodic damage events of 705985 at the dummy; event: casts of 706272. 8 streams, 10 parts, 75 cycles. Reference search 2026-11-30: coa-history spell 706271, 706272, 705985 (186 logs): 706271 and 706272: 0 events; 705985: 54022 periodic damage events in 74 logs; ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Death Spray: 'Periodic damage dealt now has a 5% chance'; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 806603,
+      "kind": "flat_chance_rate",
+      "variant": "acid_rate",
+      "label_suffix": "acid_rate",
+      "name": "Acidfang (a periodic tick grants a stack of Acidfang 40% of the time)",
+      "quote": "Periodic damage dealt now has a $h% chance,",
+      "chance_pct": 40,
+      "trigger_spell": 705985,
+      "trigger_target": "dummy",
+      "attempt_auras": [
+        {
+          "spell": 823764,
+          "stacks": 1,
+          "source": "caster aura 823764 (target resistance -9999 on the magic schools): no Wicked Poison tick is fully resisted, so every logged tick is a damage event the proc check sees (a precondition fixture, not the claim)"
+        }
+      ],
+      "stop_trigger_aura": true,
+      "cast_wait_ms": 1700,
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 705985,
+        "target": "dummy",
+        "periodic": true
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 806602
+      },
+      "cycles": 370,
+      "unlearned_cycles": 2,
+      "trials_per_cycle": 1,
+      "parts": 10,
+      "streams": 8,
+      "isolation": {
+        "reach_yd": 0,
+        "source": "Wicked Poison 705985 has one target (EffectImplicitTargetA 6, no radius, no chain); each stream's caster casts it at its own dummy by id and the 823764 fixture is an aura on the caster only; Acidfang 806602 is a caster aura and the passive 806603 an own-caster proc (aura_ascension_venomancer_event accepts only the owner's own outgoing event, AscensionVenomancerEvents.cpp Check); nobody is grouped.",
+        "wards": []
+      },
+      "observe_source": "Acidfang 806603 Effect[0] aura 42 triggers 806602, ProcChance 40 = $h; AscensionVenomancerEvents.cpp:115-118 accepts a periodic damage event of the caster through Chance(player, 806603) (roll_chance_i(40), no cooldown); the spell_proc row has Chance 100 (rev_20261003_10_coa_script_rolled_proc_chance.sql) so the script's roll is the only one. Chance rolls ignore spell mods (no forced roll), so the rate is counted. Each cycle casts Wicked Poison 705985 at the dummy (tick every 1500 ms), waits 1700 ms for its first tick and removes the aura (stop_trigger_aura). Trial: periodic damage events of 705985 at the dummy (Wicked Poison ticks never critically strike, so no tick is a critical proc); event: casts of Acidfang 806602. 8 streams, 10 parts, 370 cycles = 29600 trials (flip-proof need 29139 at 40%). Reference search 2026-11-30: coa-history spell 806603, 806602, 705985 (186 logs): 806603: 0 events; 806602: 6 dose applications in 2 logs; 705985: 54022 periodic damage events in 74 logs; ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Acidfang: 'Periodic damage dealt now has a 40% chance'; the installed /srv/coa/server-data/dbc Spell.dbc governs."
     }
   ],
   "player_observations": [],
