@@ -1526,6 +1526,292 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "807740 Effect[0] 68 SPELL_EFFECT_INTERRUPT_CAST. The dummy channels Evocation 12051 in both phases (target_casts_before): casting reads 1 in the uncast control and 0 500 ms after a real Siphon Essence (Cave In 500615 shape)."
+    },
+    {
+      "spell": 567532,
+      "name": "Doomrend (requires Soul Infusion)",
+      "kind": "caster_aura_gate",
+      "quote": "Requires Soul Infusion",
+      "observe_source": "Lot D shape (Soulrend 572342, M-r1-5). Spell.dbc 567532 Doomrend has CasterAuraSpell 803031 (Soul Infusion); caster_aura_gate attempts 567532 without Soul Infusion (refused with SPELL_FAILED_CASTER_AURASTATE) and with it set (accepted)."
+    },
+    {
+      "spell": 567532,
+      "name": "Doomrend (consumes 3 Reaped Souls)",
+      "kind": "metric_delta",
+      "variant": "consumes",
+      "label_suffix": "consumes",
+      "quote": "Consumes 3 Reaped Souls",
+      "trigger_spell": 567532,
+      "target": "dummy",
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 500363
+      },
+      "before_expected": 3,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          500363,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          803031,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Lot D shape (Soulrend 572342 consumes, M-r1-5). Doomrend 567532 is not in REAPER_ALL_SOUL_CONSUMERS, so ConsumeReaperSouls takes the requiresSoulInfusion branch (AscensionCompat.cpp:3990-3995): unless every target avoided the cast it casts the Soul Infusion remover (561290 removes Reaped Soul 500363, Soul Infusion 803031 and Soul Fragment 805077, rev_20261018_81 header). Reaped Soul x3 and Soul Infusion set as phase fixtures: 3 uncast, 0 1000 ms after a real cast."
+    },
+    {
+      "spell": 504014,
+      "name": "Soulslam (requires Soul Infusion)",
+      "kind": "caster_aura_gate",
+      "quote": "Requires Soul Infusion",
+      "observe_source": "Lot D shape (Soulrend 572342, M-r1-5). Spell.dbc 504014 Soulslam has CasterAuraSpell 803031 (Soul Infusion); caster_aura_gate attempts 504014 without Soul Infusion (refused with SPELL_FAILED_CASTER_AURASTATE) and with it set (accepted)."
+    },
+    {
+      "spell": 504014,
+      "name": "Soulslam (consumes 3 Reaped Souls)",
+      "kind": "metric_delta",
+      "variant": "consumes",
+      "label_suffix": "consumes",
+      "quote": "Consumes 3 Reaped Souls",
+      "trigger_spell": 504014,
+      "target": "dummy",
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 500363
+      },
+      "before_expected": 3,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          500363,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          803031,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Lot D shape (Soulrend 572342 consumes, M-r1-5). Soulslam 504014 is not in REAPER_ALL_SOUL_CONSUMERS, so ConsumeReaperSouls takes the requiresSoulInfusion branch (AscensionCompat.cpp:3990-3995): unless every target avoided the cast it casts the Soul Infusion remover (561290 removes Reaped Soul 500363, Soul Infusion 803031 and Soul Fragment 805077, rev_20261018_81 header). Reaped Soul x3 and Soul Infusion set as phase fixtures: 3 uncast, 0 1000 ms after a real cast. 823764 removes the dummy's resistance; the horror half of the cast does not land on the horror-immune dummy, the damage does, so the cast is not avoided."
+    },
+    {
+      "spell": 500434,
+      "name": "Slaughter (only below 35% health)",
+      "kind": "metric_delta",
+      "variant": "below_35",
+      "label_suffix": "below_35",
+      "quote": "Only usable on enemies below 35% health.",
+      "trigger_spell": 500434,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "phase_target_health_pct": [
+        90,
+        20
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 500434
+      },
+      "before_expected": 111,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "observe_source": "Slaughter 500434 TargetAuraState 13 (AURA_STATE_HEALTHLESS_35_PERCENT). The dummy at 90% health refuses the cast (SPELL_FAILED_TARGET_AURASTATE 111) and at 20% accepts it (0), both phases casting at the dummy."
+    },
+    {
+      "spell": 504560,
+      "name": "Crimson Wraith (critical damage +10%)",
+      "kind": "hit_ratio",
+      "variant": "crit_damage",
+      "label_suffix": "crit_damage",
+      "quote": "Increases your critical stike damage by $s1%.",
+      "observe_spell": 573303,
+      "expected": 1.1,
+      "critical": true,
+      "force_crit": "melee",
+      "control": {},
+      "treatment": {
+        "learn": [
+          504560
+        ]
+      },
+      "trials": 40,
+      "void_on_cast_failure": true,
+      "expected_source": "504560 Effect[0] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, MiscValue 127 (all schools), BasePoints 9 + 1 = 10 ($s1). Unit::SpellCriticalDamageBonus (Unit.cpp) applies AddPct(crit_bonus, 10) to the whole crit total (2x of a melee hit), so a crit does 2.2x instead of 2.0x: whole-hit ratio 1.1 (Felsworn Elemental Bane 704607 crit_damage shape). Forced melee crits of Reap 573303, critical hits only, without and with 504560 learned; a same-spell ratio run under M-r1-10."
+    },
+    {
+      "spell": 504880,
+      "name": "Crimson Wraith (critical damage +20%)",
+      "kind": "hit_ratio",
+      "variant": "crit_damage",
+      "label_suffix": "crit_damage",
+      "quote": "Increases your critical stike damage by $s1%.",
+      "observe_spell": 573303,
+      "expected": 1.2,
+      "critical": true,
+      "force_crit": "melee",
+      "control": {},
+      "treatment": {
+        "learn": [
+          504880
+        ]
+      },
+      "trials": 40,
+      "void_on_cast_failure": true,
+      "expected_source": "504880 Effect[0] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, MiscValue 127 (all schools), BasePoints 19 + 1 = 20 ($s1). Unit::SpellCriticalDamageBonus (Unit.cpp) applies AddPct(crit_bonus, 20) to the whole crit total (2x of a melee hit), so a crit does 2.4x instead of 2.0x: whole-hit ratio 1.2 (Felsworn Elemental Bane 704607 crit_damage shape). Forced melee crits of Reap 573303, critical hits only, without and with 504880 learned; a same-spell ratio run under M-r1-10."
+    },
+    {
+      "spell": 504014,
+      "name": "Soulslam (horrifies a non-immune enemy for 3 sec)",
+      "kind": "metric_delta",
+      "variant": "horror",
+      "label_suffix": "horror",
+      "quote": "and horrifying them in place for $d.",
+      "trigger_spell": 504014,
+      "target": "dummy",
+      "target_entry": 299,
+      "measure_actor": "dummy",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "phase_auras": [
+        [
+          803031,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500363,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 504014,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 2860,
+      "expiry_wait_ms": 230,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          2850,
+          3000
+        ],
+        "expired": [
+          3000,
+          3150
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Soulslam 504014 Effect[0] aura 12 SPELL_AURA_MOD_STUN with EffectMechanic[0] 24 (horror), DurationIndex 27 = 3000 ms ($d), TARGET_UNIT_SRC_AREA_ENEMY. The stock dummy 36 has CreatureImmunitiesId -93 (FEAR|HORROR, triage H), so the target is creature 299 (the Bloodmage Hemostasis 681304 horror target, M-r1-16 b). Soul Infusion, 3 Reaped Souls and 823764 set at each phase start. The aura is on the target 2860 ms after the cast and gone at the expiry read about 3090 ms (G-19 band 150 ms); 0 uncast."
+    },
+    {
+      "spell": 801335,
+      "name": "Hungering Scythe (Crow's Harvest +15% inside Deathwind)",
+      "kind": "hit_ratio",
+      "variant": "crows_harvest",
+      "label_suffix": "crows_harvest",
+      "quote": "and Crow's Harvest now deals $s2% additional damage to enemies inside.",
+      "expected": 1.15,
+      "observe_spell": 504537,
+      "cast_power": 300,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 502994,
+            "target": "dummy",
+            "power": 300
+          }
+        ],
+        "casts_wait_ms": 1600
+      },
+      "treatment": {
+        "learn": [
+          801335
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 502994,
+            "target": "dummy",
+            "power": 300
+          }
+        ],
+        "casts_wait_ms": 1600
+      },
+      "critical": false,
+      "trials": 40,
+      "void_on_cast_failure": true,
+      "expected_source": "801335 Effect[1] aura 107 SPELLMOD_EFFECT3 (MiscValue 23), BasePoints 14 + 1 = +15 on mask word 1 0x20000000 = Deathwind 502994, whose Effect[2] aura 271 SPELL_AURA_MOD_DAMAGE_FROM_CASTER (base 0) masks Crow's Harvest (EffectSpellClassMask[6] 0x00200000 = 504537 SpellFamilyFlags[0]). Each trial: a real Deathwind at the dummy, then Crow's Harvest 1600 ms later; the treatment arm has 801335 learned. Expected non-critical hit ratio 1.15 (a same-spell ratio, M-r1-10).",
+      "parts": 4
+    },
+    {
+      "spell": 805205,
+      "name": "Darkrend Scythe (additional applications do not refresh)",
+      "kind": "last_application_expiry",
+      "label_suffix": "no_refresh",
+      "quote": "Additional applications do not refresh the duration.",
+      "gate_spell": 805205,
+      "trigger_spell": 504537,
+      "aura": 704256,
+      "expected_ms": 10000,
+      "control_window_ms": 500,
+      "window_ms": 11500,
+      "poll_ms": 50,
+      "repeat": {
+        "count": 3,
+        "every_ms": 1600
+      },
+      "no_refresh": true,
+      "observe_source": "Darkrend Scythe 805205 Effect[0] aura 42 (ProcChance 100) triggers the bleed 704256 (DurationIndex 1 = 10000 ms, StackAmount 5) on Crow's Harvest and Doomrend damage. Crow's Harvest 504537 cast 3 times 1600 ms apart at the dummy (Witch Hunter 560226 no_refresh shape): without the talent no application; with it exactly one application is counted while the stacks rise to 3, and the bleed ends about 10000 ms after the first application (G-19 band), not after the last."
     }
   ],
   "player_observations": [],
