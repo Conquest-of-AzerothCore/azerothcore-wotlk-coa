@@ -19,6 +19,7 @@ SPELLS = {
     505326: {'coefficient': 0.2, 'minimum': 20},
     570097: {'coefficient': 0.36, 'minimum': 6, 'read': 'probe'},
     573053: {'coefficient': 0.08, 'minimum': 15},
+    704299: {'coefficient': 0.18, 'minimum': 15},
     803742: {'coefficient': 0.5, 'minimum': 12},
     806147: {'coefficient': 0.25, 'minimum': 12},
     806844: {'coefficient': 0.4, 'minimum': 20},
