@@ -3016,6 +3016,44 @@ class CastLeechRatioScenarioTests(unittest.TestCase):
             cast_leech_ratio_spec({**argent_blade_entry(), 'damage_also_spell': OFF_HAND_STRIKE,
                                    'prelude_casts': [802276]})
 
+    def test_damage_spell_reads_another_spell_than_the_cast_in_both_arms_of_a_prelude(self):
+        entry = {**argent_blade_entry(), 'expected': 0.4, 'prelude_casts': [802276], 'damage_spell': OFF_HAND_STRIKE}
+        scenario, expectations = cast_leech_ratio_scenario(CLASS_FILE, cast_leech_ratio_spec(entry))
+        run.validate(scenario)
+        steps = scenario['steps']
+        damage = [step for step in steps if step.get('metric') == 'spell_damage_total']
+        self.assertEqual([step['spell'] for step in damage], [OFF_HAND_STRIKE, OFF_HAND_STRIKE])
+        self.assertEqual([step['label'] for step in damage],
+                         [expectations[0].model['damage_baseline_label'], expectations[0].model['damage_label']])
+        self.assertEqual([step['spell'] for step in steps if step.get('action') == 'cast'],
+                         [ARGENT_BLADE_CAST, 802276, ARGENT_BLADE_CAST])
+        self.assertIn(f'spell_damage_total of {OFF_HAND_STRIKE}', scenario['contract'])
+
+    def test_without_damage_spell_or_wait_the_scenario_is_unchanged(self):
+        plain, plain_expectations = cast_leech_ratio_scenario(CLASS_FILE, cast_leech_ratio_spec(argent_blade_entry()))
+        named, named_expectations = cast_leech_ratio_scenario(CLASS_FILE, cast_leech_ratio_spec(
+            {**argent_blade_entry(), 'damage_spell': ARGENT_BLADE_CAST, 'wait_ms': 0}))
+        self.assertEqual(plain, named)
+        self.assertEqual(plain_expectations, named_expectations)
+
+    def test_wait_ms_waits_over_the_ticks_after_every_cast_before_its_reads(self):
+        entry = {**argent_blade_entry(), 'expected': 0.4, 'prelude_casts': [802276], 'wait_ms': 10500}
+        scenario, _ = cast_leech_ratio_scenario(CLASS_FILE, cast_leech_ratio_spec(entry))
+        run.validate(scenario)
+        steps = scenario['steps']
+        strikes = [index for index, step in enumerate(steps)
+                   if step.get('action') == 'cast' and step['spell'] == ARGENT_BLADE_CAST]
+        ticks = [index for index, step in enumerate(steps) if step.get('label', '').endswith(' ticks')]
+        reads = [index for index, step in enumerate(steps) if step.get('metric') == 'spell_damage_total']
+        self.assertEqual([steps[index]['ms'] for index in ticks], [10500, 10500])
+        for strike, tick, read in zip(strikes, ticks, reads):
+            self.assertLess(strike, tick)
+            self.assertLess(tick, read)
+        self.assertIn('10500 ms over its periodic ticks', scenario['contract'])
+        for wait in (-1, 1.5, True):
+            with self.subTest(wait=wait), self.assertRaises(ValueError):
+                cast_leech_ratio_spec({**argent_blade_entry(), 'wait_ms': wait})
+
     def test_ignores_caster_heal_modifiers_reads_the_dbc_attribute(self):
         self.assertTrue(ignores_caster_heal_modifiers(RECORDS, ARGENT_BLADE_HEAL))
         self.assertFalse(ignores_caster_heal_modifiers(RECORDS, TITANSTRIKE_MAX_RANK))

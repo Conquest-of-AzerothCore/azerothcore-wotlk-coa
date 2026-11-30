@@ -1072,12 +1072,18 @@ class CastLeechRatioSpec:
     damage_also_spell: int = 0
     prelude_casts: tuple[int, ...] = ()
     dummy_distance: float | None = None
+    damage_spell: int = 0
+    wait_ms: int = 0
 
     def __post_init__(self):
         if not self.cast_spell:
             object.__setattr__(self, 'cast_spell', self.spell)
+        if not self.damage_spell:
+            object.__setattr__(self, 'damage_spell', self.cast_spell)
         if self.damage_also_spell and (self.auras or self.prelude_casts):
             raise ValueError(f'{self.spell} cast_leech_ratio: damage_also_spell has no control arm read')
+        if isinstance(self.wait_ms, bool) or not isinstance(self.wait_ms, int) or self.wait_ms < 0:
+            raise ValueError(f'{self.spell} cast_leech_ratio: wait_ms {self.wait_ms!r} is a whole number of ms from 0')
 
 
 def cast_leech_ratio_scenario(class_file: dict, spec: CastLeechRatioSpec) -> tuple[dict, list[Expectation]]:
@@ -1104,12 +1110,14 @@ def cast_leech_ratio_scenario(class_file: dict, spec: CastLeechRatioSpec) -> tup
         steps += required_target_health_steps(facts, dummy['id'])
         steps.append({'action': 'cast', 'actor': CASTER, 'spell': spec.cast_spell, 'target': dummy['id']})
         steps.append({'action': 'wait', 'ms': facts.cast_time_ms + CAST_MARGIN_MS})
+        if spec.wait_ms:
+            steps.append({'action': 'wait', 'label': f'{prefix} ticks', 'ms': spec.wait_ms})
         return steps
 
     def reads(labels: tuple[str, str]) -> list[dict]:
         also = ([measurement(damage_also_label, CASTER, 'spell_damage_total', spell=spec.damage_also_spell,
                              target=dummy['id'])] if damage_also_label else [])
-        return [measurement(labels[0], CASTER, 'spell_damage_total', spell=spec.cast_spell, target=dummy['id']),
+        return [measurement(labels[0], CASTER, 'spell_damage_total', spell=spec.damage_spell, target=dummy['id']),
                 *also, measurement(labels[1], CASTER, 'spell_heal_total', spell=spec.heal_spell, target=CASTER)]
 
     def prelude() -> list[dict]:
@@ -1150,6 +1158,12 @@ def cast_leech_ratio_scenario(class_file: dict, spec: CastLeechRatioSpec) -> tup
                     f'self-heal spell {spec.heal_spell}\'s spell_heal_total from that one cast; the heal is judged '
                     f'against the sum of both strikes\' damage, once the reference character\'s known heal-done '
                     f'modifiers are folded in.')
+    if spec.damage_spell != spec.cast_spell:
+        contract += (f' The damage read is the spell_damage_total of {spec.damage_spell}, the strike each cast of '
+                     f'{spec.cast_spell} lands, not of {spec.cast_spell} itself.')
+    if spec.wait_ms:
+        contract += (f' Every cast is followed by {spec.wait_ms} ms over its periodic ticks before the damage and '
+                     f'heal totals are read.')
     scenario = {
         'schema': 1,
         'name': f'Conformance {class_file["name"]} {spec.name} {spec.spell} behaviour cast leech ratio'
@@ -1179,7 +1193,8 @@ def cast_leech_ratio_spec(entry: dict) -> CastLeechRatioSpec:
                               tuple((int(spell), int(stacks)) for spell, stacks in entry.get('auras', ())),
                               entry.get('label_suffix', ''), entry.get('damage_also_spell', 0),
                               tuple(int(spell) for spell in entry.get('prelude_casts', ())),
-                              None if entry.get('dummy_distance') is None else float(entry['dummy_distance']))
+                              None if entry.get('dummy_distance') is None else float(entry['dummy_distance']),
+                              int(entry.get('damage_spell', 0)), entry.get('wait_ms', 0))
 
 
 @dataclass(frozen=True)
