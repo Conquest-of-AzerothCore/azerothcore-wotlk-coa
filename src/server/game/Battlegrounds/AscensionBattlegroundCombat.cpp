@@ -11,6 +11,7 @@
 #include "SpellMgr.h"
 #include "Unit.h"
 #include <atomic>
+#include <optional>
 #include <unordered_map>
 #include <unordered_set>
 
@@ -51,35 +52,47 @@ namespace
             rank->BaseLevel, rank->SpellLevel, rank->MaxLevel };
     }
 
-    bool SpellSkipsCatchUp(SpellInfo const* spell, bool healing, bool absorb)
+    Policy::CatchUpSkipReason CatchUpSkipReasonOf(SpellInfo const* spell, bool healing, bool absorb)
     {
         if (spell->HasAura(SPELL_AURA_PERIODIC_DAMAGE_PERCENT))
-            return true;
+            return Policy::CatchUpSkipReason::PeriodicDamagePercent;
 
         if (spell->AscensionInheritsResolvedAmount)
-            return true;
+            return Policy::CatchUpSkipReason::InheritedAmount;
 
         uint8 const channel = absorb ? BG_CATCH_UP_SKIP_ABSORB
             : (healing ? BG_CATCH_UP_SKIP_HEAL : BG_CATCH_UP_SKIP_DAMAGE);
         if ((spell->AscensionBattlegroundCatchUpSkip & channel) != 0)
-            return true;
+            return Policy::CatchUpSkipReason::ExplicitChannel;
 
         if (healing && (spell->HasEffect(SPELL_EFFECT_HEALTH_LEECH) || spell->HasAura(SPELL_AURA_PERIODIC_LEECH)))
-            return true;
+            return Policy::CatchUpSkipReason::Leech;
 
-        if (healing && (spell->HasEffect(SPELL_EFFECT_HEAL_PCT) || spell->HasEffect(SPELL_EFFECT_HEAL_MAX_HEALTH) ||
-            spell->HasAura(SPELL_AURA_OBS_MOD_HEALTH)))
-            return true;
+        if (healing && (spell->HasEffect(SPELL_EFFECT_HEAL_MAX_HEALTH) || spell->HasAura(SPELL_AURA_OBS_MOD_HEALTH)))
+            return Policy::CatchUpSkipReason::MaxHealthHeal;
 
-        return false;
+        if (healing && spell->HasEffect(SPELL_EFFECT_HEAL_PCT))
+            return Policy::CatchUpSkipReason::PercentHealthHeal;
+
+        return Policy::CatchUpSkipReason::None;
     }
 
-    bool ShouldScale(Unit const* source, Unit const* target, SpellInfo const* spell, bool healing, bool absorb)
+    bool SpellSkipsCatchUp(SpellInfo const* spell, bool healing, bool absorb)
+    {
+        return CatchUpSkipReasonOf(spell, healing, absorb) != Policy::CatchUpSkipReason::None;
+    }
+
+    bool PairScales(Unit const* source, Unit const* target, bool healing)
     {
         if (!source || !target || AscensionBattlegroundCombat::SharedTopLevel(source, target) == 0)
             return false;
 
-        if (source->IsHostileTo(target) == healing)
+        return source->IsHostileTo(target) != healing;
+    }
+
+    bool ShouldScale(Unit const* source, Unit const* target, SpellInfo const* spell, bool healing, bool absorb)
+    {
+        if (!PairScales(source, target, healing))
             return false;
 
         if (spell && SpellSkipsCatchUp(spell, healing, absorb))
@@ -165,12 +178,17 @@ namespace
         if (!healing && effect != SPELL_EFFECT_SCHOOL_DAMAGE && !IsWeaponEffect(effect))
             return entry;
 
-        if (!ShouldScale(caster, target, spell, healing, false))
+        if (!PairScales(caster, target, healing))
+            return entry;
+
+        std::optional<float> const appliedRatio =
+            Policy::StatTermAppliedRatio(CatchUpSkipReasonOf(spell, healing, false), ratio);
+        if (!appliedRatio)
             return entry;
 
         entry.effectMask = StatTermEffectMask(spell, effIndex);
         entry.factors = Policy::ComputeStatTermFactors(StatTermLevelValues(player, ownLevel),
-            StatTermLevelValues(player, liftLevel), ownLevel, liftLevel, ratio);
+            StatTermLevelValues(player, liftLevel), ownLevel, liftLevel, *appliedRatio);
         entry.active = true;
         return entry;
     }

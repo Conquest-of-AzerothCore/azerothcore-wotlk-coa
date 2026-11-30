@@ -611,6 +611,23 @@ static void ComputesStatTermFactors()
         0.001f));
 }
 
+static void AppliesTheRatioTheOutputPathApplies()
+{
+    CHECK(StatTermAppliedRatio(CatchUpSkipReason::None, 1.5137f) == 1.5137f);
+    CHECK(StatTermAppliedRatio(CatchUpSkipReason::PercentHealthHeal, 1.4171f) == 1.0f);
+    for (CatchUpSkipReason neutral : { CatchUpSkipReason::PeriodicDamagePercent, CatchUpSkipReason::InheritedAmount,
+        CatchUpSkipReason::ExplicitChannel, CatchUpSkipReason::Leech, CatchUpSkipReason::MaxHealthHeal })
+        CHECK(!StatTermAppliedRatio(neutral, 1.4171f));
+
+    StatTermFactors const skipped = ComputeStatTermFactors(NeutralStatLevel, NeutralStatLevel, 20, 29,
+        *StatTermAppliedRatio(CatchUpSkipReason::PercentHealthHeal, 1.4171f));
+    CHECK(Near(skipped.spellPower, 102.5f / 67.5f, 0.0001f));
+    CHECK(Near(skipped.attackPower, 250.0f / 168.5f, 0.0001f));
+    StatTermFactors const scaled = ComputeStatTermFactors(NeutralStatLevel, NeutralStatLevel, 20, 29,
+        *StatTermAppliedRatio(CatchUpSkipReason::None, 1.4171f));
+    CHECK(Near(scaled.spellPower, 102.5f / 67.5f / 1.4171f, 0.0001f));
+}
+
 static bool AllStatTermFactorsAreOne(StatTermFactors const& factors)
 {
     if (factors.attackPower != 1.0f || factors.rangedAttackPower != 1.0f || factors.spellPower != 1.0f
@@ -862,6 +879,7 @@ int main()
     InterpolatesStatTermBudgets();
     ComputesStatTermFactors();
     StatTermFactorsAreNeutralWithoutALift();
+    AppliesTheRatioTheOutputPathApplies();
     StatTermFactorsAreNeutralOutsideTheMeasuredLevels();
     PrimaryStatFactorsFollowTheLevelTables();
     MatchesOnlyTheTopActiveStatTermEntry();

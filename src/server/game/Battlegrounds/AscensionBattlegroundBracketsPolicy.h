@@ -621,6 +621,30 @@ namespace AscensionBattlegroundBracketsPolicy
         return factors;
     }
 
+    enum class CatchUpSkipReason : std::uint8_t
+    {
+        None,
+        PeriodicDamagePercent,
+        InheritedAmount,
+        ExplicitChannel,
+        Leech,
+        MaxHealthHeal,
+        PercentHealthHeal
+    };
+
+    inline std::optional<float> StatTermAppliedRatio(CatchUpSkipReason reason, float ratio)
+    {
+        switch (reason)
+        {
+            case CatchUpSkipReason::None:
+                return ratio;
+            case CatchUpSkipReason::PercentHealthHeal:
+                return 1.0f;
+            default:
+                return std::nullopt;
+        }
+    }
+
     inline float StatTermKindFactorOf(StatTermFactors const& factors, StatTermKind kind)
     {
         switch (kind)
