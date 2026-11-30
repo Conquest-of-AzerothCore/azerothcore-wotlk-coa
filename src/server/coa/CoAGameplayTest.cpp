@@ -4504,6 +4504,8 @@ private:
             return unit->HasUnitState(UNIT_STATE_ROOT);
         if (metric == "stunned")
             return unit->HasUnitState(UNIT_STATE_STUNNED);
+        if (metric == "distracted")
+            return unit->HasUnitState(UNIT_STATE_DISTRACTED);
         if (metric == "school_prohibited")
         {
             Creature const* creature = unit->ToCreature();
