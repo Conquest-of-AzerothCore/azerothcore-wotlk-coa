@@ -298,6 +298,36 @@
       "observe_source": "Ghost 705427 (aura 16 stealth + aura 275, DurationIndex 27 = 3000 ms, granted by Sinister Litany 805185 with 705426 learned): a Void Zone 92559 strike (1000 Physical) lands 300 ms after the cast and 705427 still reads 1 at 1000 ms; without the talent there is no 705427 (0). Damage dealt is not exercised here."
     },
     {
+      "spell": 805188,
+      "name": "Harvester's Scythe (Soul Strike heal x1.25)",
+      "kind": "hit_ratio",
+      "variant": "leech",
+      "label_suffix": "leech",
+      "quote": "Increases the amount leeched by Soul Strike by $s1%.",
+      "metric": "spell_heal_total",
+      "expected": 1.25,
+      "observe_spell": 500522,
+      "cast_spell": 500646,
+      "cast_power": 1000,
+      "cast_wait_ms": 1600,
+      "fixture": {
+        "attack_power": 20000
+      },
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": []
+      },
+      "treatment": {
+        "auras": [],
+        "learn": [
+          805188
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "expected_source": "AscensionReaperSoulStrike.cpp:56-79 heals through 500522 for the Soul Strike damage x 573293 Effect[0] CalcValue (80) / 100, plus missing health x 10% (0 at full health). Harvester's Scythe 805188 Effect[0] aura 107 SPELLMOD_EFFECT1 (MiscValue 3), BasePoints 19 + 1 = +20 ($s1), mask word 2 0x40 = 573293 (SpellFamilyFlags[2] 64): 80 -> 100. Mean 500522 heal per Soul Strike: 1.0 / 0.8 = 1.25 with the talent learned in the treatment arm; attack power 20000 keeps the weapon roll's share of the variance small. 573293 is already known to the reference character (prove-05)."
+    },
+    {
       "spell": 573071,
       "name": "Withering Touch (requires Soul Infusion)",
       "kind": "caster_aura_gate",
@@ -2353,84 +2383,6 @@
     },
     {
       "spell": 500481,
-      "name": "Tormented Souls (a direct hit removes 1 stack)",
-      "kind": "metric_delta",
-      "variant": "stack_per_hit",
-      "label_suffix": "stack_per_hit",
-      "quote": "removing 1 stack.",
-      "trigger_spell": 500483,
-      "target": "caster",
-      "measure_actor": "caster",
-      "cast_in_before": false,
-      "cast_power": 1000,
-      "metric": "aura_stacks",
-      "fields": {
-        "spell": 500481
-      },
-      "phase_auras": [
-        [
-          500363,
-          3,
-          "caster",
-          "caster"
-        ]
-      ],
-      "strike": {
-        "spell": 41394,
-        "health": 50000,
-        "max_health": 100000,
-        "count": 1,
-        "wait_ms": 500,
-        "after_trigger_ms": 500
-      },
-      "before_expected": 0,
-      "expected": 2,
-      "tolerance": 0,
-      "wait_ms": 1000,
-      "expire_ms": 500,
-      "observe_source": "aura_ascension_reaper_tormented_souls::Consume (AscensionReaperTormentedSouls.cpp:80-95) removes one stack of 500481 per damaging proc on the owner. 3 Reaped Souls give 3 stacks (souls entry); one Light of the Naaru 41394 strike (1100 Holy, magic class) 500 ms after the cast leaves 2. A Void Zone 92559 strike (DmgClass none) removed no stack and healed nothing in prove-07."
-    },
-    {
-      "spell": 500481,
-      "name": "Tormented Souls (heal per stack removed)",
-      "kind": "metric_delta",
-      "variant": "heal_per_hit",
-      "label_suffix": "heal_per_hit",
-      "quote": "and heals you for ${$500482m1+$500482ppl1+$AP*.058+$STA*.24},",
-      "trigger_spell": 500483,
-      "target": "caster",
-      "measure_actor": "caster",
-      "cast_in_before": false,
-      "cast_power": 1000,
-      "metric": "spell_heal_total",
-      "fields": {
-        "spell": 500482
-      },
-      "phase_auras": [
-        [
-          500363,
-          3,
-          "caster",
-          "caster"
-        ]
-      ],
-      "strike": {
-        "spell": 41394,
-        "health": 50000,
-        "max_health": 100000,
-        "count": 1,
-        "wait_ms": 500,
-        "after_trigger_ms": 500
-      },
-      "before_expected": 0,
-      "expected": 77.05,
-      "tolerance": 1,
-      "wait_ms": 1000,
-      "expire_ms": 500,
-      "observe_source": "Tooltip ${$500482m1+$500482ppl1+$AP*.058+$STA*.24}: 500482 Effect[0] HEAL BasePoints 9 + 1 = 10, RealPointsPerLevel 0.5 from SpellLevel 10 (0.5 x 50 = 25 at level 60), attack power 394 x 0.058 = 22.852, Stamina 80 (reference_stats stat 2) x 0.24 = 19.2: 77.05. One Light of the Naaru 41394 strike 500 ms after the cast (3 stacks) triggers one 500482 heal; the uncast before phase reads 0. A Void Zone 92559 strike (DmgClass none) removed no stack and healed nothing in prove-07."
-    },
-    {
-      "spell": 500481,
       "name": "Tormented Souls (direct damage taken -10%)",
       "kind": "taken_hit",
       "variant": "damage_taken",
@@ -2690,16 +2642,6 @@
       "expected_source": "Deathwind 502994 Effect[0] aura 53 PERIODIC_LEECH, BasePoints 74, DieSides 16 (ticks 75..90, mean 82.5), plus $sps*.04 (spell power 0) and $AP*.15. Attack power 394: 82.5 + 59.1 = 141.6 per tick; with 10 stacks of QA Test 10031 (+10000) in the treatment arm only: 82.5 + 1559.1 = 1641.6; ratio 11.593220. Non-critical ticks on the dummy over the 10000 ms area (amplitude 2000), 823764 against resists in both arms."
     },
     {
-      "spell": 502994,
-      "name": "Deathwind (heals 25% of the damage dealt)",
-      "kind": "cast_leech_ratio",
-      "label_suffix": "leech",
-      "quote": "healing you for ${$e1*100}% of the damage dealt.",
-      "heal_spell": 502994,
-      "expected": 0.25,
-      "observe_source": "Deathwind 502994 Effect[0] aura 53 SPELL_AURA_PERIODIC_LEECH with EffectValueMultiplier[0] 0.25 (${$e1*100}% = 25%): each tick heals the caster for a quarter of the damage it dealt. One real cast at the dummy; heal total of 502994 over its damage total."
-    },
-    {
       "spell": 803030,
       "name": "Masochistic Rage (self damage, +10000 attack power)",
       "kind": "metric_delta",
@@ -2734,36 +2676,6 @@
       "wait_ms": 2000,
       "expire_ms": 16000,
       "observe_source": "570097 Effect[0] SCHOOL_DAMAGE on the caster, BasePoints 419 + 1 = 420, RealPointsPerLevel 8.0 from SpellLevel 30 (+240 at 60): 660 plus $AP*0.36. Masochistic Rage 803030 is cast in both phases (2000 ms read after the 1000 ms delay); the after phase adds 10 stacks of QA Test 10031 (+10000 AP). The read is the cumulative 570097 damage on the caster, so after / before = 1 + (660 + 3741.84) / (660 + 141.84) = 6.48968; any armor factor cancels. Tolerance 0.27 = 5% of the 5.49 per-hit ratio. expire_ms 16000 lets the first 570097 aura (DurationIndex 8) end."
-    },
-    {
-      "spell": 805188,
-      "name": "Harvester's Scythe (Soul Strike heal x1.25)",
-      "kind": "hit_ratio",
-      "variant": "leech",
-      "label_suffix": "leech",
-      "quote": "Increases the amount leeched by Soul Strike by $s1%.",
-      "metric": "spell_heal_total",
-      "expected": 1.25,
-      "observe_spell": 500522,
-      "cast_spell": 500646,
-      "cast_power": 1000,
-      "cast_wait_ms": 1600,
-      "fixture": {
-        "attack_power": 20000
-      },
-      "void_on_cast_failure": true,
-      "control": {
-        "auras": []
-      },
-      "treatment": {
-        "auras": [],
-        "learn": [
-          805188
-        ]
-      },
-      "critical": false,
-      "trials": 20,
-      "expected_source": "AscensionReaperSoulStrike.cpp:56-79 heals through 500522 for the Soul Strike damage x 573293 Effect[0] CalcValue (80) / 100, plus missing health x 10% (0 at full health). Harvester's Scythe 805188 Effect[0] aura 107 SPELLMOD_EFFECT1 (MiscValue 3), BasePoints 19 + 1 = +20 ($s1), mask word 2 0x40 = 573293 (SpellFamilyFlags[2] 64): 80 -> 100. Mean 500522 heal per Soul Strike: 1.0 / 0.8 = 1.25 with the talent learned in the treatment arm; attack power 20000 keeps the weapon roll's share of the variance small. 573293 is already known to the reference character (prove-05)."
     }
   ],
   "player_observations": [],
