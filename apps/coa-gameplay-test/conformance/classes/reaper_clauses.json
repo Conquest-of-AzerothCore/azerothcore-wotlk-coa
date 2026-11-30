@@ -214,12 +214,13 @@
     "clause": "Reduces the damage taken by party and raid members by $s1%.",
     "labels": [
       "300969 effect_value e0 #0",
-      "300969 behaviour_party_stat_ratio party_damage_taken"
+      "300969 behaviour_party_stat_ratio party_damage_taken",
+      "300969 behaviour_hit_ratio party_taken"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-40"
+    "source_prove": "close2/prove-01"
   },
   {
     "spell": 300969,
@@ -318,12 +319,13 @@
       "301986 effect_value e0 #0",
       "301986 behaviour_metric_delta scythe_modifier",
       "301986 behaviour_metric_delta scythe_modifier_held",
-      "301986 behaviour_metric_delta scythe_modifier_gone"
+      "301986 behaviour_metric_delta scythe_modifier_gone",
+      "301986 behaviour_hit_ratio soul_strike_scythe"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-28"
+    "source_prove": "close2/prove-02"
   },
   {
     "spell": 301986,
@@ -411,12 +413,13 @@
     "clause": "Cannot be used on the same target more than once every $500377d.",
     "labels": [
       "500359 behaviour_metric_delta same_target_refused",
-      "500359 spell_duration 500377 #2"
+      "500359 spell_duration 500377 #2",
+      "500359 behaviour_metric_delta same_target_expired"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-09"
+    "source_prove": "rowE/20261130-214441+20261130-214614"
   },
   {
     "spell": 500434,
@@ -434,9 +437,13 @@
     "clause": "Eradicate an enemy with your scythe, dealing $s2% Weapon Damage plus $s1.",
     "labels": [
       "500434 effect_value e1 #0",
-      "500434 effect_value e0 #1"
+      "500434 effect_value e0 #1",
+      "500434 behaviour_hit_ratio ap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "close2/prove-01"
   },
   {
     "spell": 500434,
@@ -576,12 +583,13 @@
     "labels": [
       "301986 behaviour_metric_delta scythe_modifier",
       "301986 behaviour_metric_delta scythe_modifier_held",
-      "301986 behaviour_metric_delta scythe_modifier_gone"
+      "301986 behaviour_metric_delta scythe_modifier_gone",
+      "301986 behaviour_hit_ratio soul_strike_scythe"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-28"
+    "source_prove": "close2/prove-02"
   },
   {
     "spell": 500484,
@@ -1073,9 +1081,15 @@
   {
     "spell": 504269,
     "clause": "Scales with modifiers to Ghost Claw.",
-    "labels": [],
+    "labels": [
+      "504269 behaviour_metric_delta ghost_mod",
+      "504269 behaviour_metric_delta ghost_mod_control"
+    ],
     "kind": "claim",
-    "note": "No data label (ready lane, 2026-11-30): the ledger generator (conformance.py ledger --class 30 at this head, server DBC set 4e4ed9ba) emits no label for this clause, which carries no $ token. Its data reading is the mentor's M-r6-6 mask comparison (Wraith Claw 807234 shares SpellFamilyFlags[2] 0x01000000 with Ghost Claw 803985, so every class mask that names Ghost Claw also reaches Wraith Claw), which no label kind reads. A behaviour proof is possible (a fixture modifier on that bit with a Ghost Claw control, M-r6-6) and not built, so the claim stays unproven."
+    "note": "No data label: the clause carries no $ token. Behaviour route M-r12-4 (close1 prove-02): the learned Ghost Claw cooldown modifier Death Comes Once 680997 (SPELLMOD_COOLDOWN on SpellFamilyFlags[2] 0x01000000) keeps Wraith Claw 807234 charges available (ghost_mod 3 casts), the control without it refuses the third cast (ghost_mod_control 2).",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02"
   },
   {
     "spell": 504309,
@@ -1167,23 +1181,26 @@
     "clause": "Increases all damage dealt by party and raid members by $s1%.",
     "labels": [
       "520371 effect_value e0 #0",
-      "520371 behaviour_party_stat_ratio"
+      "520371 behaviour_party_stat_ratio",
+      "520371 behaviour_hit_ratio party_damage"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-09"
+    "source_prove": "close2/prove-01"
   },
   {
     "spell": 520371,
     "clause": "Does not stack with similar effects.",
     "labels": [
-      "520371 behaviour_group_stack_cap"
+      "520371 behaviour_group_stack_cap",
+      "520371 behaviour_hit_ratio partner_alone",
+      "520371 behaviour_hit_ratio stack_cap"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-09"
+    "source_prove": "close2/prove-01"
   },
   {
     "spell": 520862,
@@ -1224,9 +1241,14 @@
     "spell": 524735,
     "clause": "Strike enemies around you, dealing ${$m1+0}% Weapon Damage and generating Runic Power.",
     "labels": [
-      "524735 effect_value 505170e0 #0"
+      "524735 effect_value 505170e0 #0",
+      "524735 behaviour_hit_ratio thresh_per_cast",
+      "524735 behaviour_hit_ratio thresh_per_cast mean_ratio"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "close2/prove-02"
   },
   {
     "spell": 524735,
@@ -1269,12 +1291,14 @@
     "labels": [
       "524735 spell_duration 525304 #2",
       "524735 effect_value 525304e0 #3",
-      "524735 behaviour_metric_delta reliquary_cooldown"
+      "524735 behaviour_metric_delta reliquary_cooldown",
+      "524735 behaviour_metric_delta reliquary_cut_early",
+      "524735 behaviour_metric_delta reliquary_cut_late"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-32"
+    "source_prove": "close2/prove-01"
   },
   {
     "spell": 524939,
@@ -1282,12 +1306,13 @@
     "labels": [
       "524939 effect_value #0",
       "524939 behaviour_metric_delta str_amount",
-      "524939 behaviour_metric_delta soul_strike_value"
+      "524939 behaviour_metric_delta soul_strike_value",
+      "524939 behaviour_hit_ratio soul_strike_damage"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-16"
+    "source_prove": "rowE/20261130-214441+20261130-214614"
   },
   {
     "spell": 560412,
@@ -1319,10 +1344,11 @@
       "560422 behaviour_metric_delta rite_power",
       "560422 effect_value e1 #0"
     ],
+    "effectiveness_of": 578129,
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-08"
+    "source_prove": "close2/prove-01"
   },
   {
     "spell": 560434,
@@ -1516,10 +1542,11 @@
       "561082 behaviour_metric_delta ghost_speed",
       "803997 behaviour_metric_delta ghost_speed_control"
     ],
+    "promise_of": "Movement speed increased by $561093s1% while dead.",
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-29"
+    "source_prove": "close2/prove-01"
   },
   {
     "spell": 561083,
@@ -1793,12 +1820,14 @@
     "clause": "Reduces the cooldown of Deathstalker, Soulstone Lure, and Soul Shear by $s1%.",
     "labels": [
       "561342 behaviour_metric_delta deathstalker_cooldown",
-      "561342 effect_value e0 #0"
+      "561342 effect_value e0 #0",
+      "561342 behaviour_metric_delta deathstalker_cut_early",
+      "561342 behaviour_metric_delta deathstalker_cut_late"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-05"
+    "source_prove": "close2/prove-01"
   },
   {
     "spell": 561358,
@@ -1825,7 +1854,9 @@
       "561376 behaviour_metric_delta lure_taunt_gone",
       "561376 behaviour_metric_delta lure_taunt_again",
       "561376 behaviour_metric_delta lure_held",
-      "561376 behaviour_metric_delta lure_gone"
+      "561376 behaviour_metric_delta lure_gone",
+      "561376 behaviour_metric_delta lure_period_2",
+      "561376 behaviour_metric_delta lure_period_3"
     ],
     "kind": "claim",
     "evidence": "behaviour",
@@ -1880,12 +1911,13 @@
     "clause": "Direct critical strikes made against enemies within a Gravesite now deals ${$300979m1*$<scalingbp>+$AP*0.36} Shadow damage.",
     "labels": [
       "572213 effect_value 300979e0 #1",
-      "572213 behaviour_metric_delta own_gravesite"
+      "572213 behaviour_metric_delta own_gravesite",
+      "572213 behaviour_hit_ratio ap"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-25"
+    "source_prove": "final/20261130-212541+20261130-212640"
   },
   {
     "spell": 572213,
@@ -2191,7 +2223,8 @@
     "labels": [
       "572342 behaviour_hit_ratio ap",
       "572342 effect_value e0 #0",
-      "572342 behaviour_hit_ratio sp"
+      "572342 behaviour_hit_ratio sp",
+      "572342 behaviour_metric_delta applied_hit"
     ],
     "kind": "claim",
     "text_source": {
@@ -2318,9 +2351,11 @@
         "claim": "All raid and party members pass through a rite",
         "labels": [
           "578130 behaviour_metric_delta party_member",
-          "578130 behaviour_metric_delta raid_member"
+          "578130 behaviour_metric_delta raid_member",
+          "578130 behaviour_metric_delta party_aura",
+          "578130 behaviour_metric_delta raid_aura"
         ],
-        "evidence": "data"
+        "evidence": "behaviour"
       },
       {
         "claim": "increasing their Strength by $s2",
@@ -2332,14 +2367,15 @@
       {
         "claim": "for $d",
         "labels": [
-          "578130 behaviour_metric_delta duration"
+          "578130 behaviour_metric_delta duration",
+          "578130 behaviour_metric_delta lasts"
         ],
-        "evidence": "data"
+        "evidence": "behaviour"
       }
     ],
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-11"
+    "source_prove": "close2/prove-01"
   },
   {
     "spell": 680298,
@@ -2350,9 +2386,11 @@
         "claim": "Perform a resolving rite upon all allies",
         "labels": [
           "680298 behaviour_metric_delta party_member",
-          "680298 behaviour_metric_delta raid_member"
+          "680298 behaviour_metric_delta raid_member",
+          "680298 behaviour_metric_delta party_aura",
+          "680298 behaviour_metric_delta raid_aura"
         ],
-        "evidence": "data"
+        "evidence": "behaviour"
       },
       {
         "claim": "increasing their Stamina by $s1",
@@ -2364,14 +2402,15 @@
       {
         "claim": "for $d",
         "labels": [
-          "680298 behaviour_metric_delta duration"
+          "680298 behaviour_metric_delta duration",
+          "680298 behaviour_metric_delta lasts"
         ],
-        "evidence": "data"
+        "evidence": "behaviour"
       }
     ],
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-11"
+    "source_prove": "close2/prove-01"
   },
   {
     "spell": 680337,
@@ -2811,7 +2850,6 @@
     "spell": 705424,
     "clause": "Spectre Stride now deals an additional ${($705425d*1000/$705425T1)*($m1)}% of its damage dealt over $705425d.",
     "labels": [
-      "705424 effect_value e0 #0",
       "705424 spell_duration 705425 #1",
       "705424 705425 behaviour_ratio anima_ambush",
       "705424 behaviour_metric_delta anima_ticks"
@@ -2819,7 +2857,11 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-26"
+    "source_prove": "prove-26",
+    "dropped_labels": [
+      "705424 effect_value e0 #0"
+    ],
+    "reason": "The label compares the CalcValue read of $m1 (25) with the whole token ${($705425d*1000/$705425T1)*($m1)} (125), so it judges a value the effect does not hold. The claim states the whole 125% over $705425d; the behaviour label 705424 705425 behaviour_ratio anima_ambush measures it (1.2493 against 1.25) and 705424 behaviour_metric_delta anima_ticks measures the 5 ticks, both ok in both class-end pair runs 20261130-194357 and 20261130-200137 (build 7c0d42b3), with 705424 spell_duration 705425 #1 ok (5000 ms). Guide 11.1: the stated value is linked to the measuring labels that pass in the same runs; a ledger-only correction re-audited on the count-of-record pair counts at once (G-17). Mentor M-r13-3."
   },
   {
     "spell": 705426,
@@ -3982,12 +4024,13 @@
     "clause": "Shock an enemy's soul, sapping them for $d.",
     "labels": [
       "803989 aura_duration_ms #0",
-      "803989 behaviour_metric_delta sap_duration"
+      "803989 behaviour_metric_delta sap_duration",
+      "803989 behaviour_metric_delta sap_lasts"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-27"
+    "source_prove": "postpair/20261130-203333+20261130-203512"
   },
   {
     "spell": 803989,
@@ -4135,14 +4178,17 @@
     "clause": "causing $s2% Weapon Damage plus $s1 Frost damage.",
     "labels": [
       "503531 effect_value e1 #1",
-      "503531 aura_amount e1 #1",
       "503531 effect_value #2",
       "503531 behaviour_hit_ratio ap"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-47"
+    "source_prove": "prove-47",
+    "dropped_labels": [
+      "503531 aura_amount e1 #1"
+    ],
+    "reason": "Mentor M-r14-3: Dreadwake 503531 Effect[1] is 31 SPELL_EFFECT_WEAPON_PERCENT_DAMAGE (BasePoints 79 + 1 = 80, $s2), not an aura; its EffectApplyAuraName[1] 133 is a leftover field the engine never applies, so no aura amount exists to read (measured 0 against 80 in both class-end pair runs). The generator emits aura_amount whenever the effect's aura name is nonzero (values.py:890). $s2 is measured by 503531 effect_value e1 #1 (80, ok both runs) and its applied share by 503531 behaviour_hit_ratio ap (guide 11.1, a label drop is judged by the claim text: the dropped label measures no value the claim states)."
   },
   {
     "spell": 803995,
@@ -4726,7 +4772,8 @@
     "clause": "Dispelling this effect causes the dispeller to instantly take ${$805089m1+$AP*2} Shadow Damage.",
     "labels": [
       "805196 effect_value 805089e0 #2",
-      "805196 behaviour_metric_delta dispeller_damage"
+      "805196 behaviour_metric_delta dispeller_damage",
+      "805196 behaviour_metric_delta dispeller_hit"
     ],
     "kind": "claim",
     "evidence": "behaviour",

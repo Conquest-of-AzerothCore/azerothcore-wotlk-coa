@@ -1531,6 +1531,71 @@ class ValueReagentsTest(unittest.TestCase):
                 value_reagent_entry({VALUE_REAGENTS_KEY: [bad]}, 802281)
 
 
+class AreaAuraSettleTest(unittest.TestCase):
+    def test_settle_ms_is_a_bounded_whole_number(self):
+        from values import MAX_VALUE_SETTLE_MS, VALUE_REAGENTS_KEY, value_reagent_entry, value_settle_ms
+        for good in (0, 1000, MAX_VALUE_SETTLE_MS):
+            entries = {VALUE_REAGENTS_KEY: [{'spell': 705413, 'destination_unit': TARGET, 'settle_ms': good}]}
+            with self.subTest(good=good):
+                self.assertEqual(value_reagent_entry(entries, 705413), ((), TARGET))
+                self.assertEqual(value_settle_ms(entries, 705413), good)
+        self.assertEqual(value_reagent_entry({VALUE_REAGENTS_KEY: [{'spell': 705413, 'settle_ms': 1000}]}, 705413),
+                         ((), None))
+        self.assertEqual(value_settle_ms({VALUE_REAGENTS_KEY: [{'spell': 705413, 'destination_unit': TARGET}]},
+                                         705413), 0)
+        self.assertEqual(value_settle_ms({}, 705413), 0)
+        for bad in (-1, MAX_VALUE_SETTLE_MS + 1, True, 1000.0, '1000', None):
+            entries = {VALUE_REAGENTS_KEY: [{'spell': 705413, 'destination_unit': TARGET, 'settle_ms': bad}]}
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                value_reagent_entry(entries, 705413)
+        with self.assertRaises(ValueError):
+            value_reagent_entry({VALUE_REAGENTS_KEY: [{'spell': 705413, 'settle_ms': 0}]}, 705413)
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+    def test_settle_waits_after_a_speed_zero_ground_aura_cast_before_the_reads(self):
+        from values import AREA_AURA_SETTLE_LABEL, MISSILE_WAIT_LABEL, VALUE_REAGENTS_KEY
+        reaper = load_class_file(30)
+        grounds = ClassSpell(705413, 'Harvesting Grounds', (705413,), 705413, 1, False)
+        plain = {**reaper, VALUE_REAGENTS_KEY: [{'spell': 705413, 'destination_unit': TARGET}]}
+        zero = {**reaper, VALUE_REAGENTS_KEY: [{'spell': 705413, 'destination_unit': TARGET, 'settle_ms': 0}]}
+        settled = {**reaper, VALUE_REAGENTS_KEY: [{'spell': 705413, 'destination_unit': TARGET, 'settle_ms': 1000}]}
+        plain_scenario, plain_expectations, _ = value_scenario(plain, grounds, 705413)
+        zero_scenario, zero_expectations, _ = value_scenario(zero, grounds, 705413)
+        self.assertEqual(json.dumps(plain_scenario, sort_keys=True), json.dumps(zero_scenario, sort_keys=True))
+        self.assertEqual(plain_expectations, zero_expectations)
+        self.assertFalse(any(step.get('label') == AREA_AURA_SETTLE_LABEL for step in plain_scenario['steps']))
+        scenario, expectations, _ = value_scenario(settled, grounds, 705413)
+        self.assertEqual(expectations, plain_expectations)
+        steps = scenario['steps']
+        cast = next(index for index, step in enumerate(steps) if step.get('action') == 'cast')
+        self.assertEqual(steps[cast]['destination_unit'], TARGET)
+        self.assertFalse(any(step.get('label') == MISSILE_WAIT_LABEL for step in steps))
+        self.assertEqual(steps[cast + 1], {'action': 'wait', 'label': AREA_AURA_SETTLE_LABEL, 'ms': 1000})
+        self.assertEqual(steps[cast + 2]['label'], '705413 cast_failure')
+        self.assertEqual(steps[:cast + 1] + steps[cast + 2:], plain_scenario['steps'])
+        aura_reads = [step for step in steps[cast + 1:] if step.get('metric', '').startswith('aura')]
+        self.assertTrue(aura_reads)
+        self.assertTrue(all(step['actor'] == TARGET for step in aura_reads))
+        self.assertEqual([creature['id'] for creature in scenario['creatures']], [TARGET])
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+    def test_settle_is_refused_without_a_speed_zero_ground_aura_cast(self):
+        from values import VALUE_REAGENTS_KEY
+        witch_hunter = load_class_file(15)
+        caltrops = ClassSpell(503679, 'Caltrops', (503679,), 503679, 14, False)
+        with self.assertRaises(ValueError):
+            value_scenario({**witch_hunter, VALUE_REAGENTS_KEY: [
+                {'spell': 503679, 'destination_unit': TARGET, 'settle_ms': 1000}]}, caltrops, 503679)
+        dark_tonic = ClassSpell(680491, 'Dark Tonic', (680491,), 680491, 10, False)
+        with self.assertRaises(ValueError):
+            value_scenario({**witch_hunter, VALUE_REAGENTS_KEY: [{'spell': 680491, 'settle_ms': 1000}]},
+                           dark_tonic, 680491)
+        passive = ClassSpell(562225, 'Night Hunter', (562225,), 562225, 1, True)
+        with self.assertRaises(ValueError):
+            value_scenario({**witch_hunter, VALUE_REAGENTS_KEY: [{'spell': 562225, 'settle_ms': 1000}]},
+                           passive, 562225)
+
+
 class MissileWaitAtDummyTest(unittest.TestCase):
     def test_non_boolean_missile_wait_at_dummy_is_refused(self):
         from values import MISSILE_WAIT_AT_DUMMY_KEY, missile_wait_at_dummy

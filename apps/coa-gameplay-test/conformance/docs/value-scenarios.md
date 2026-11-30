@@ -81,6 +81,15 @@ A hostile missile (`Speed` > 0) cast from a ranged distance is waited for before
 ADR 0680). At the 3 yd melee distance it is waited for only when the class file sets
 `"missile_wait_at_melee_distance": true`: the engine still delays the hit by `floor(max(dist, 5) / Speed x 1000)` ms
 (`Spell.cpp` `AddUnitTarget`), so Ranger Crippling Shot 804725 (Speed 55) waits 591 ms (ADR 1345).
+A persistent area aura (`SPELL_EFFECT_PERSISTENT_AREA_AURA` 27) cast with `Speed` 0 has no missile to wait for: the
+dynamic object applies its aura on the aura's first update in a later map update (`m_updateTargetMapInterval`
+starts at 0, then refreshes every `UPDATE_TARGET_MAP_INTERVAL` 500 ms, `SpellAuras.cpp`), after the reads that follow
+the cast. A `value_reagents` entry may then set `"settle_ms"` (whole ms
+in [0, 5000], default 0 = no step), which adds a `wait` labelled `area aura settle` after the cast (and any cast time
+or missile wait) and before the `cast_failure` and aura reads; the duration judge counts that wait in its elapsed
+window. The key is refused on a rank without effect 27, with `Speed` > 0, or without a generated cast (ADR 1433).
+Reaper: Harvesting Grounds 705413 (`TARGET_DEST_DYNOBJ_ENEMY`) takes
+`{"spell": 705413, "destination_unit": "dummy", "settle_ms": 1000}`, so the aura is read on the dummy inside the ground.
 A rank whose record names a `TargetAuraState` gets a health fixture on its hostile target before the cast
 (`required_target_health_steps`, `values.py`): `AURA_STATE_HEALTHLESS_35_PERCENT` (13) sets the target to 30% of its
 max health, strictly below the 35% gate and above any lower-threshold check that might also apply, then waits 1000

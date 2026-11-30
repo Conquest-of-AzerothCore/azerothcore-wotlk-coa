@@ -121,7 +121,7 @@ class aura_ascension_reaper_harvesting_grounds : public AuraScript
             return;
         DynamicObject* ground = aura->GetDynobjOwner();
         if (!ground->IsInWorld() || !ground->IsInMap(target) || !ground->InSamePhase(target) ||
-            ground->IsWithinDistInMap(target, ground->GetRadius()))
+            ground->IsWithinDistInMap(target, ground->GetRadius(), true, false))
             return;
         target->GetMotionMaster()->MoveJump(ground->GetPositionX(), ground->GetPositionY(),
             ground->GetPositionZ(), 20.0f, 5.0f);
