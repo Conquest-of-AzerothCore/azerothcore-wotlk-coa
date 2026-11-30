@@ -39,8 +39,9 @@ global risk, else Ranger side) still governs ADRs 0017, 0027 to 0029, 0031, 0035
   id-gated diminishing returns rows (Blackjack 520568, Whipvine Arrow 806342).
 - Claims 275 and 390 stay status 2 under the new ruling; the count of record is unchanged.
 - Main's scenarios are the behaviour evidence: `class-buff-category-aura-and-cooldown-crit`,
-  `class-buff-support-haste-one-at-a-time`, `class-buff-support-crit-banner-and-horn` and `ranger-horn-of-war-party-crit`
-  (M-r50 runs <pending>).
+  `class-buff-support-haste-one-at-a-time`, `class-buff-support-crit-banner-and-horn` and `ranger-horn-of-war-party-crit`.
+  On build 20261130-055955 (worldserver sha256 f06492783645c9fafd1d065459f3197b07b1d1dd711e199a495f855855a41c9d), runs 20261130-060233 and 20261130-060338, `class-buff-category-aura-and-cooldown-crit`, `class-buff-support-haste-one-at-a-time` and
+  `ranger-horn-of-war-party-crit` passed in both runs. `class-buff-support-crit-banner-and-horn` fails on this build in both runs, at its SETUP step (Horn of War does not reach the ally that already holds the Banner of Conquest aura). That is a defect on main, not on this branch: the branch changes nothing in the data or code of that path. Since #13264 (d65192a8e0) the ally receives Horn of War only through the Ranger's raid area aura, `Aura::UpdateTargetMap` skips a target whose existing aura fails `CanStackWith` (exclusive group rule), and the scenario's replacement expectation predates #13264 (#13237 ran without it). A diagnostic variant confirmed it: the ally keeps the Banner and has no Horn of War. The scenario is main's to fix.
 
 ## References searched
 

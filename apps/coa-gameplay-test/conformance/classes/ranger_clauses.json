@@ -4107,7 +4107,7 @@
     "clause": "Does not stack with similar effects.",
     "labels": [],
     "kind": "claim",
-    "reason": "Owner ruling 2026-11-30 (reversal of Q-rg-10 for the Horns, Ranger ADR 0047): main's #13237 rule. Horn of War 800086 is a support crit buff in spell_group 2113005 (rule 1): it keeps one with Banner of Conquest 500264 and the other support crit buffs and stacks with permanent auras (Slayer 300968) and cooldowns. Held by main scenarios class-buff-support-crit-banner-and-horn and class-buff-category-aura-and-cooldown-crit."
+    "reason": "Owner ruling 2026-11-30 (reversal of Q-rg-10 for the Horns, Ranger ADR 0047): main's #13237 rule. Horn of War 800086 is a support crit buff in spell_group 2113005 (rule 1): it keeps one with Banner of Conquest 500264 and the other support crit buffs and stacks with permanent auras (Slayer 300968) and cooldowns. Held by main scenario class-buff-category-aura-and-cooldown-crit; main scenario class-buff-support-crit-banner-and-horn fails on main (#13237 with #13264)."
   },
   {
     "spell": 800086,
