@@ -727,6 +727,130 @@
         }
       },
       "internal_cooldown_ms": 0
+    },
+    {
+      "aura": 574354,
+      "name": "Vulnerability",
+      "tooltip": "|cFF66DDFFLevel 40 Passive|r\r\nWhile |cffffffffBlight Venom|r is active, your auto attacks now have a $h% chance to apply it.\r\n\r\nIn addition, your offensive critical strikes now increase the target's spell damage taken by $572056s1% for $572056d.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "trigger": {
+        "action": "attack"
+      },
+      "trigger_text": "your auto attacks",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 805896,
+      "events_per_proc": 1,
+      "attempt_auras": [
+        {
+          "spell": 805776,
+          "stacks": 1,
+          "source": "precondition fixture, not the subject: Blight Venom 805776 is active (\"While Blight Venom is active\"), set before every swing interval; the subject is the chance of an auto attack to apply it"
+        }
+      ],
+      "residual_target": 0.001,
+      "min_detectable": 5,
+      "min_parts": 10,
+      "proc_spell_source": "574354 Effect proc and the script casts Blight Venom helper 805896 on the target of an auto attack while 805776 is on the owner (AscensionVenomancerEvents.cpp:192-194, Cast(player,target,805896)); Spell.dbc.",
+      "handler": "rev_20260910_14_venomancer_completion.sql:24 (574354: ProcFlags 1048575, SpellTypeMask 7, SpellPhaseMask 2, HitMask 32767, AttributesMask 2) with Chance 100 set by rev_20261003_10_coa_script_rolled_proc_chance.sql so the script roll is the only one, and aura_ascension_venomancer_event (AscensionVenomancerEvents.cpp:83: Check case 574354 passes a damage event of a main-hand auto attack of the owner while 805776 is on it and rolls Chance(player, 574354), roll_chance_i of the DBC ProcChance 10). Trigger: auto attacks at the dummy; each landed main-hand hit is one trial. Reference search 2026-11-30 (coa-history spell, 186 logs): 574354: 0 events (passive); 572056: 3 SPELL_AURA_REFRESH in 2 logs; 805896: 193196 periodic damage events in 88 logs; bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Vulnerability 29-77-10-6 \"While Blight Venom is active, your auto attacks now have a 10% chance to apply it\"; installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "dbc": {
+        "574354": {
+          "ProcChance": 10,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "574354": {
+          "ProcFlags": 1048575,
+          "SpellTypeMask": 7,
+          "SpellPhaseMask": 2,
+          "HitMask": 32767,
+          "AttributesMask": 2,
+          "Chance": 100,
+          "Cooldown": 0
+        }
+      },
+      "internal_cooldown_ms": 0
+    },
+    {
+      "aura": 500230,
+      "name": "Bile Eruption",
+      "tooltip": "Triggering a |cffffffffVenom|r now has a $h% chance to generate you 5 Energy.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "trigger": {
+        "action": "cast",
+        "spell": 805895
+      },
+      "trial_casts": true,
+      "trigger_text": "Triggering a Venom",
+      "event_metric": "spell_energize_count",
+      "proc_spell": 525041,
+      "events_per_proc": 1,
+      "energize_amounts": [
+        {
+          "power": 3,
+          "expected": 5,
+          "source": "500230 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL EffectTriggerSpell 525041, whose Effect[0] SPELL_EFFECT_ENERGIZE (MiscValue 3, Energy) has BasePoints 4 + 1 = 5 and whose Description is the tooltip text \"generate you 5 Energy\"; the code energizes 5 Energy (AscensionVenomancerAbilities.cpp:167-168)"
+        }
+      ],
+      "residual_target": 0.001,
+      "min_detectable": 5,
+      "min_parts": 10,
+      "proc_spell_source": "500230 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL EffectTriggerSpell 525041 (Bile Eruption energize, Effect[0] SPELL_EFFECT_ENERGIZE Energy, 5); the script energizes the owner with 525041, an energize log, no cast (AscensionVenomancerAbilities.cpp:167-168); Spell.dbc.",
+      "handler": "venomancer_spells::OnSpellCast (AscensionVenomancerAbilities.cpp:167-168): every cast of a Venom spell (AscensionVenomancer.cpp:161-164: 630869, 805894, 805895, 805896, 805897, 706000, triggered or not) by the owner rolls Chance(player, 500230), roll_chance_i of the DBC ProcChance 25 (the spell_proc row of 500230 is deleted by rev_20260910_14_venomancer_completion.sql:2), and energizes 5 Energy. The trigger is Debilitating Venom helper 805895 (instant, a slow on the target, Venom() true); each completed cast at the dummy is one trial. Reference search 2026-11-30 (coa-history spell, 186 logs): 500230: 0 events (passive); 525041: 1 SPELL_ENERGIZE of 5 in 1 log; bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Bile Eruption 29-77-4-7 \"Triggering a Venom now has a 25% chance to generate you 5 Energy\"; installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "dbc": {
+        "500230": {
+          "ProcChance": 25,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {},
+      "internal_cooldown_ms": 0
+    },
+    {
+      "aura": 706036,
+      "name": "Vile Fangs",
+      "tooltip": "Periodic damage dealt now has a $h% chance to generate a |cff66ff66Brood Mark|r.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "trigger": {
+        "action": "cast",
+        "spell": 804982
+      },
+      "trigger_text": "Periodic damage dealt",
+      "event_metric": "aura_stacks",
+      "stack_aura": 804972,
+      "stack_set": 0,
+      "stack_per_cast": 0,
+      "attempt_auras": [
+        {
+          "spell": 804972,
+          "stacks": 0,
+          "source": "precondition fixture, not the subject: the Brood Mark counter 804972 is reset to 0 before every Wilt cast so that each cast's gained marks are counted cleanly (Wilt 804982 gives no mark itself)"
+        }
+      ],
+      "events_per_proc": 1,
+      "proc_spell": 804972,
+      "residual_target": 0.001,
+      "min_detectable": 5,
+      "min_parts": 10,
+      "proc_spell_source": "706036 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL EffectTriggerSpell 804972; the gain is the resource rule {class 29, no spell, Brood Mark 804972, 1 stack, PeriodicDamageTick, enabling aura 706036, chance 10} (AscensionCustomResourceData.h:341-342, AscensionClassContracts26To32Data.h:87); Spell.dbc.",
+      "handler": "AscensionCompat.cpp:3688-3730 (OnPeriodicDamageTick: a periodic damage tick of a player of a custom class on a hostile target applies every PeriodicDamageTick rule whose enabling aura is on the player, ApplyGainRule; the rule of 706036 is 1 stack of 804972 at chance 10 = the DBC ProcChance). Trigger: Wilt 804982 (cost 0, 18000 ms, 3000 ms ticks, no mark of its own); each damage tick on the dummy is one trial. Reference search 2026-11-30 (coa-history spell, 186 logs): 706036: 0 events (passive); 804972: 4 SPELL_AURA_APPLIED_DOSE in 1 log; bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Vile Fangs 29-77-1-3 \"Periodic damage dealt now has a 10% chance to generate a Brood Mark\"; installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "dbc": {
+        "706036": {
+          "ProcChance": 10,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {},
+      "internal_cooldown_ms": 0
     }
   ],
   "triggers": [],
@@ -4428,6 +4552,1150 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "803657 Effect[0] aura 22 SPELL_AURA_MOD_RESISTANCE, MiscValue 1 (Physical), BasePoints 284 + 1 = +285 (${$m1+0}); Effect[1] aura 29 SPELL_AURA_MOD_STAT, MiscValue -1 (all primary stats), BasePoints 11 + 1 = +12 ($s2); DurationIndex 30 (1800000 ms); Effect[0] and [1] target 56 TARGET_UNIT_CASTER_AREA_RAID, radius index 23. A grouped ally player is the cast target (ADR 0212); the ally's stat is read before and after one real cast. Reference search 2026-11-30: ~/CoaServer/reference snapshots and coa-history grep for 803657/Greater Beetle Pheromones: see report.md; the installed Spell.dbc governs (Ranger twin 523493/523513 has the same effect values and a proven entry shape). The ally's armor gains 285 from the aura plus 2 per Agility point (Player::UpdateArmor adds GetStat(STAT_AGILITY) * 2, StatSystem.cpp:394) on the +12 Agility of effect 1: 285 + 24 = 309."
+    },
+    {
+      "spell": 706026,
+      "name": "Bugging (the damage bonus lasts 4 seconds after leaving Skulk)",
+      "kind": "metric_delta",
+      "variant": "after_leaving",
+      "label_suffix": "after_leaving",
+      "quote": "and for 4 seconds after leaving it",
+      "trigger_spell": 800843,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "after_trigger_casts": [
+        {
+          "spell": 803183,
+          "delay_ms": 1500
+        }
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 707358
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 3100,
+      "expiry_wait_ms": 1300,
+      "after_expiry_expected": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionVenomancer.cpp:403-407 (Refresh, every 500 ms: with Skulk 800843 and 706026 the helper 707358 is applied and set to 4000 ms; once Skulk is gone it is no longer refreshed). 707358 Effect[0] aura 79 MOD_DAMAGE_PERCENT_DONE 30. Skulk is cast for real, then Beetle Form 803183 is cast for real 1500 ms later: the Spider Form is replaced and AscensionVenomancerAuras.cpp:221-226 removes Skulk with it, whose removal applies the helper for 4000 ms (:215-219); about 3.2 s after that cast the helper is still on the caster and about 4.5 s after it, it is gone (the before phase makes no cast: control 0). Reference search 2026-11-30: coa-history spell 706026 and 707358 (0 events (passive and helper)); bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Bugging 29-77-8-7a \"Harmful spells cast out of Skulk increase the damage you deal to the enemy by 30% for 4 seconds\" (older wording); installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 706026,
+      "name": "DIAG diag_beetle_fail",
+      "kind": "metric_delta",
+      "variant": "diag_beetle_fail",
+      "label_suffix": "diag_beetle_fail",
+      "quote": "and for 4 seconds after leaving it",
+      "trigger_spell": 800843,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "after_trigger_casts": [
+        {
+          "spell": 803183,
+          "delay_ms": 1500
+        }
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 803183
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1200,
+      "expire_ms": 500,
+      "observe_source": "diag"
+    },
+    {
+      "spell": 706026,
+      "name": "DIAG diag_skulk_fail",
+      "kind": "metric_delta",
+      "variant": "diag_skulk_fail",
+      "label_suffix": "diag_skulk_fail",
+      "quote": "and for 4 seconds after leaving it",
+      "trigger_spell": 800843,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "after_trigger_casts": [
+        {
+          "spell": 803183,
+          "delay_ms": 1500
+        }
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 800843
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1200,
+      "expire_ms": 500,
+      "observe_source": "diag"
+    },
+    {
+      "spell": 92143,
+      "name": "Brood Marks (Venom Fang applies a Brood Mark)",
+      "kind": "metric_delta",
+      "variant": "applies_mark",
+      "label_suffix": "applies_mark",
+      "quote": "Your Venom Fang now applies a Brood Mark",
+      "trigger_spell": 502903,
+      "target": "dummy",
+      "cast_power": 100,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804972
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionCustomResourceData.h:327-342 (class 29 Brood Mark 804972 gain rules) and AscensionClassContracts26To32Data.h:80-88 name 92143 as the aura that enables the gain on Venom Fang 800880 and its ranks 502896-502904: 1 stack of Brood Mark 804972 (StackAmount 5) on the first successful damaging hit. Venom Fang 502903 (instant, 35 Energy, hostile) is cast at the dummy before the passive is learned (control: 0 stacks on the caster) and after it (1 stack). Reference search 2026-11-30: coa-history spell 92143 and 804972 (92143: 0 events (passive); 804972: 4 SPELL_AURA_APPLIED_DOSE in 1 log); bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Brood Marks 29-77-10-0 \"Your Venom Fang now applies a Brood Mark for 15 seconds, stacking 5 times\"; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 504705,
+      "gate_spell": 807600,
+      "name": "Widow's Kiss (applies a Brood Mark)",
+      "kind": "metric_delta",
+      "variant": "applies_mark",
+      "label_suffix": "applies_mark",
+      "quote": "Applies 1 Brood Mark",
+      "trigger_spell": 504705,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "cast_power": 100,
+      "setup_casts": [
+        502903,
+        502903
+      ],
+      "setup_wait_ms": 1600,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804972
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Widow's Kiss 504705 (Description 'Applies 1 Brood Mark', Effect[2] SPELL_EFFECT_TRIGGER_SPELL 804972; AscensionCustomResourceData.h:327-342 (class 29 Brood Mark 804972 gain rules) and AscensionClassContracts26To32Data.h:80-88 row for 504705 with no enabling aura: 1 stack of 804972). With the passive 807600 learned at the start and two real Venom Fang casts (Widow's Kiss is refused below two Venom Fang counts, AscensionVenomancerAbilities.cpp:73), one real cast of 504705 at the dummy leaves 1 Brood Mark on the caster; the before phase withholds the cast (control: 0). Venom Fang gives no mark here (92143 is not learned). Reference search 2026-11-30: coa-history spell 807600 and 504705 (0 events (passive and ability)); bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Widow's Kiss 29-77-4-1 'Applies 1 Brood Mark'; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 807600,
+      "name": "Widow's Kiss (the third Venom Fang is Widow's Kiss)",
+      "kind": "metric_delta",
+      "variant": "third_becomes_kiss",
+      "label_suffix": "third_becomes_kiss",
+      "quote": "Every 3rd Venom Fang becomes Widow's Kiss",
+      "trigger_spell": 504705,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "cast_power": 100,
+      "setup_casts": [
+        502903,
+        502903
+      ],
+      "setup_wait_ms": 1600,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 504705,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "observe_source": "AscensionVenomancerAbilities.cpp:73-76 (OnSpellCheckCast: with 807600 learned, Widow's Kiss 504705 is refused with SPELL_FAILED_CANT_DO_THAT_RIGHT_NOW (173) unless the counter 807244 has 2 stacks, and Venom Fang is refused with 173 once it has 2) and :217-218 (a completed Venom Fang adds a stack of 807244). Arm: the passive 807600 is learned at the start, two real Venom Fang 502903 casts (1600 ms apart) at the dummy, then one real cast of 504705: one landed hit of 504705 on the dummy (the before phase withholds the cast: 0). Control entries second_not_kiss (one Venom Fang: the cast of 504705 is refused) and fang_replaced (two Venom Fang: a third one is refused). Reference search 2026-11-30: coa-history spell 807600 and 504705 (0 events (passive and ability); 807244: 2 SPELL_AURA_APPLIED in 1 log); bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Widow's Kiss 29-77-4-1 \"Every 3rd Venom Fang becomes Widow's Kiss\"; installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "refill_power_after_setup_casts": {
+        "power": 3
+      }
+    },
+    {
+      "spell": 807600,
+      "name": "Widow's Kiss (not castable after a single Venom Fang)",
+      "kind": "metric_delta",
+      "variant": "second_not_kiss",
+      "label_suffix": "second_not_kiss",
+      "quote": "Every 3rd Venom Fang becomes Widow's Kiss",
+      "trigger_spell": 504705,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "cast_power": 100,
+      "setup_casts": [
+        502903
+      ],
+      "setup_wait_ms": 1600,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 504705
+      },
+      "before_expected": 0,
+      "expected": 173,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "observe_source": "AscensionVenomancerAbilities.cpp:73-76 (OnSpellCheckCast: with 807600 learned, Widow's Kiss 504705 is refused with SPELL_FAILED_CANT_DO_THAT_RIGHT_NOW (173) unless the counter 807244 has 2 stacks, and Venom Fang is refused with 173 once it has 2) and :217-218 (a completed Venom Fang adds a stack of 807244). Control of third_becomes_kiss: one real Venom Fang, then 504705 is refused with 173 (SPELL_FAILED_CANT_DO_THAT_RIGHT_NOW, SharedDefines.h:1223). Reference search 2026-11-30: coa-history spell 807600 and 504705 (0 events (passive and ability); 807244: 2 SPELL_AURA_APPLIED in 1 log); bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Widow's Kiss 29-77-4-1 \"Every 3rd Venom Fang becomes Widow's Kiss\"; installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "refill_power_after_setup_casts": {
+        "power": 3
+      }
+    },
+    {
+      "spell": 807600,
+      "name": "Widow's Kiss (the third Venom Fang cast lands as Widow's Kiss)",
+      "kind": "metric_delta",
+      "variant": "fang_replaced",
+      "label_suffix": "fang_replaced",
+      "quote": "Every 3rd Venom Fang becomes Widow's Kiss",
+      "trigger_spell": 502903,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "cast_power": 100,
+      "setup_casts": [],
+      "setup_wait_ms": 1600,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 504705,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "observe_source": "AscensionVenomancerAbilities.cpp:73-76 (OnSpellCheckCast: with 807600 learned, Widow's Kiss 504705 is refused with SPELL_FAILED_CANT_DO_THAT_RIGHT_NOW (173) unless the counter 807244 has 2 stacks, and Venom Fang is refused with 173 once it has 2) and :217-218 (a completed Venom Fang adds a stack of 807244). Three real casts of Venom Fang 502903 at the dummy 1600 ms apart (the trigger and two after_trigger_casts, natural Energy regeneration keeps the third above Widow's Kiss's 40): the hit that lands on the third is Widow's Kiss 504705 (the button is replaced, Player::SetTemporarySpellReplacement from AscensionVenomancer.cpp:418-427); the before phase makes no cast (control: 0). Reference search 2026-11-30: coa-history spell 807600 and 504705 (0 events (passive and ability); 807244: 2 SPELL_AURA_APPLIED in 1 log); bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Widow's Kiss 29-77-4-1 \"Every 3rd Venom Fang becomes Widow's Kiss\"; installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "after_trigger_casts": [
+        {
+          "spell": 502903,
+          "delay_ms": 1600,
+          "target": "dummy"
+        },
+        {
+          "spell": 502903,
+          "delay_ms": 1600,
+          "target": "dummy"
+        }
+      ]
+    },
+    {
+      "spell": 807600,
+      "name": "Widow's Kiss (a hit is above the highest Venom Fang hit)",
+      "kind": "metric_delta",
+      "variant": "damage_over_fang",
+      "label_suffix": "damage_over_fang",
+      "quote": "dealing increased damage",
+      "trigger_spell": 504705,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "cast_power": 100,
+      "setup_casts": [
+        502903,
+        502903
+      ],
+      "setup_wait_ms": 1600,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 504705,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 308,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "observe_source": "AscensionVenomancerAbilities.cpp:73-76 (OnSpellCheckCast: with 807600 learned, Widow's Kiss 504705 is refused with SPELL_FAILED_CANT_DO_THAT_RIGHT_NOW (173) unless the counter 807244 has 2 stacks, and Venom Fang is refused with 173 once it has 2) and :217-218 (a completed Venom Fang adds a stack of 807244). The tooltip names no figure for \"increased damage\" against the Venom Fang it replaces: Venom Fang 502903 rolls 280..307 at the reference stats (batch-0 verdict \"502903 effect_value e0 #0\", ${$m1+0+$spn*.4}), so one hit of 504705 at or above 308 is above any Venom Fang hit. The figure of the 504705 tooltip itself (${$m1+0+$sps*.5+$AP*0.3}) is the separate alert D2 (measured 442 against 162.4) and is not judged here. Reference search 2026-11-30: coa-history spell 807600 and 504705 (0 events (passive and ability); 807244: 2 SPELL_AURA_APPLIED in 1 log); bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Widow's Kiss 29-77-4-1 \"Every 3rd Venom Fang becomes Widow's Kiss\"; installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "refill_power_after_setup_casts": {
+        "power": 3
+      },
+      "after_at_least": 308,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 807600,
+      "name": "Widow's Kiss (main-hand attack time shortens by 20%)",
+      "kind": "metric_delta",
+      "variant": "haste",
+      "label_suffix": "haste",
+      "quote": "and granting you increased haste.",
+      "trigger_spell": 504705,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "cast_power": 100,
+      "setup_casts": [
+        502903,
+        502903
+      ],
+      "setup_wait_ms": 1600,
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 1,
+      "expected": 0.8333,
+      "tolerance": 0.02,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "observe_source": "AscensionVenomancerAbilities.cpp:73-76 (OnSpellCheckCast: with 807600 learned, Widow's Kiss 504705 is refused with SPELL_FAILED_CANT_DO_THAT_RIGHT_NOW (173) unless the counter 807244 has 2 stacks, and Venom Fang is refused with 173 once it has 2) and :217-218 (a completed Venom Fang adds a stack of 807244). Widow's Kiss 804118 Effect[1] aura 138 SPELL_AURA_MOD_MELEE_HASTE, BasePoints 19 + 1 = 20 ($804118s2); the main-hand attack time after one real cast over the attack time before it is 1/1.20 = 0.8333 (control: the before phase withholds the cast). Reference search 2026-11-30: coa-history spell 807600 and 504705 (0 events (passive and ability); 807244: 2 SPELL_AURA_APPLIED in 1 log); bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Widow's Kiss 29-77-4-1 \"Every 3rd Venom Fang becomes Widow's Kiss\"; installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "refill_power_after_setup_casts": {
+        "power": 3
+      },
+      "expected_ratio": 0.8333,
+      "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 807600,
+      "name": "Widow's Kiss (scales with a Venom Fang modifier: Potency +15%)",
+      "kind": "hit_ratio",
+      "variant": "scales",
+      "label_suffix": "scales",
+      "quote": "Every 3rd Venom Fang becomes Widow's Kiss",
+      "expected": 1.15,
+      "observe_spell": 504705,
+      "cast_power": 100,
+      "critical": false,
+      "trials": 40,
+      "control": {
+        "auras": [
+          [
+            807600,
+            1
+          ],
+          [
+            807244,
+            2
+          ],
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            807600,
+            1
+          ],
+          [
+            807244,
+            2
+          ],
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          503854
+        ]
+      },
+      "expected_source": "Potency 503854 ($s1 = 15): \"Increases the damage dealt by Venom Fang by $s1%\" (Effect[0] aura 108 ADD_PCT_MODIFIER, BasePoints 14 + 1 = 15, class mask word 0 = 16, word 1 = 16384; batch-0 verdict \"503854 e0 spell_modifier 502903\" +150 = +15%). The 504705 tooltip says \"Scales with modifiers to Venom Fang\", so a Widow's Kiss hit with Potency learned over one without it is 1.15 (band: the larger of 5% of the 15 point bonus and 2 points). Each trial sets 807600 and two stacks of the counter 807244 (precondition fixtures: Widow's Kiss is refused below them) and casts 504705 at the dummy; 823764 removes partial resists. Reference search 2026-11-30: coa-history spell 807600 and 504705 (0 events (passive and ability); 807244: 2 SPELL_AURA_APPLIED in 1 log); bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Widow's Kiss 29-77-4-1 \"Every 3rd Venom Fang becomes Widow's Kiss\"; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 706270,
+      "name": "Blistering Fangs (5 Brood Marks consumed)",
+      "kind": "metric_delta",
+      "variant": "refund_five",
+      "label_suffix": "refund_five",
+      "quote": "Casting spells that consume Brood Marks now refunds",
+      "trigger_spell": 804961,
+      "target": "dummy",
+      "cast_power": 60,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          804972,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 572584
+      },
+      "before_expected": 0,
+      "expected": 30,
+      "tolerance": 0,
+      "wait_ms": 400,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionVenomancerAbilities.cpp:209-212 (a spender that consumed 5 or more Brood Marks, with 706270 learned, energizes the owner by Amount(572584) Energy through spell 572584: Effect[0] of 572584 gives $572584s1 = 30). Widowmaker 804961 (Description: consumes Brood Marks, 20 Energy, instant, melee range, CasterAuraSpell 804972) is the spender; the Brood Mark stacks are a precondition fixture (harness set_aura at the start of both phases), the passive is the variable. The refund is read as the logged energize of 572584 (spell_energize_total, the nominal gain before the cap). Arm: five stacks: the energize log of 572584 reads 30 after the learn and 0 before it (control: no passive). Reference search 2026-11-30: coa-history spell 706270 and 572584 (706270: 0 events (passive); 572584: 1 SPELL_ENERGIZE of 30 in 1 log); bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Blistering Fangs 29-77-6-5 \"refunds 30 Energy when used with at least 5 Brood Marks\"; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 706270,
+      "name": "Blistering Fangs (4 Brood Marks consumed)",
+      "kind": "metric_delta",
+      "variant": "no_refund_four",
+      "label_suffix": "no_refund_four",
+      "quote": "Casting spells that consume Brood Marks now refunds",
+      "trigger_spell": 804961,
+      "target": "dummy",
+      "cast_power": 60,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          804972,
+          4,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 572584
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 400,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionVenomancerAbilities.cpp:209-212 (a spender that consumed 5 or more Brood Marks, with 706270 learned, energizes the owner by Amount(572584) Energy through spell 572584: Effect[0] of 572584 gives $572584s1 = 30). Widowmaker 804961 (Description: consumes Brood Marks, 20 Energy, instant, melee range, CasterAuraSpell 804972) is the spender; the Brood Mark stacks are a precondition fixture (harness set_aura at the start of both phases), the passive is the variable. The refund is read as the logged energize of 572584 (spell_energize_total, the nominal gain before the cap). Arm: four stacks (control for \"at least 5\"): no energize of 572584 in either phase. Reference search 2026-11-30: coa-history spell 706270 and 572584 (706270: 0 events (passive); 572584: 1 SPELL_ENERGIZE of 30 in 1 log); bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Blistering Fangs 29-77-6-5 \"refunds 30 Energy when used with at least 5 Brood Marks\"; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 707382,
+      "name": "Essence of Decay (a critical Widow's Kiss applies 2 Brood Marks)",
+      "kind": "metric_delta",
+      "variant": "crit_mark",
+      "label_suffix": "crit_mark",
+      "quote": "Critical strikes with Widow's Kiss now apply 1 additional Brood Mark.",
+      "trigger_spell": 504705,
+      "gate_spell": 707382,
+      "target": "dummy",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807600,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807244,
+          2,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          804972,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804972
+      },
+      "before_expected": 1,
+      "expected": 2,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionVenomancerEvents.cpp:105 and :274 (a critical damage event of Widow's Kiss 504705 adds one stack of Brood Mark 804972 through Resource(player,Brood,1)). Widow's Kiss needs 807600 and two stacks of the counter 807244 (AscensionVenomancerAbilities.cpp:73), both precondition fixtures set by the harness at the start of both phases; the Brood Mark stacks are cleared before the treatment cast. Reference search 2026-11-30: coa-history spell 707382 and 504705 (0 events (passive and ability)); bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Essence of Decay 29-77-5-4 \"Critical strikes with Widow's Kiss now apply 1 additional Brood Mark\"; installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "force_crit": "spell"
+    },
+    {
+      "spell": 707382,
+      "name": "Essence of Decay (control: a Widow's Kiss that is not critical applies 1)",
+      "kind": "metric_delta",
+      "variant": "control_no_crit",
+      "label_suffix": "control_no_crit",
+      "quote": "Critical strikes with Widow's Kiss now apply 1 additional Brood Mark.",
+      "trigger_spell": 504705,
+      "gate_spell": 707382,
+      "target": "dummy",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807600,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807244,
+          2,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          804972,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804972
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "expected_gain": 0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionVenomancerEvents.cpp:105 and :274 (a critical damage event of Widow's Kiss 504705 adds one stack of Brood Mark 804972 through Resource(player,Brood,1)). Widow's Kiss needs 807600 and two stacks of the counter 807244 (AscensionVenomancerAbilities.cpp:73), both precondition fixtures set by the harness at the start of both phases; the Brood Mark stacks are cleared before the treatment cast. Reference search 2026-11-30: coa-history spell 707382 and 504705 (0 events (passive and ability)); bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Essence of Decay 29-77-5-4 \"Critical strikes with Widow's Kiss now apply 1 additional Brood Mark\"; installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "uncritical_casts": {
+        "casts": 4,
+        "min_uncritical": 2
+      }
+    },
+    {
+      "spell": 502911,
+      "name": "Nerubian Sting (applies a Brood Mark)",
+      "kind": "metric_delta",
+      "variant": "applies_mark",
+      "label_suffix": "applies_mark",
+      "quote": "Applies 1 Brood Mark",
+      "trigger_spell": 502911,
+      "cast_in_before": false,
+      "target": "dummy",
+      "cast_power": 100,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804972
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionCustomResourceData.h:335-336 and AscensionClassContracts26To32Data.h:84 (ranks 502905-502911 give 1 stack of Brood Mark 804972 on the first successful damaging hit, no enabling aura). One real cast of Nerubian Sting 502911 at the dummy (Spider Form is set by the harness as the spell's CasterAuraSpell): 1 stack on the caster; the before phase makes no cast (control: 0). Reference search 2026-11-30: coa-history spell 502911 and 502905 (0 events (no rank cast in the logs)); bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Nerubian Sting 29-77-6-2 \"Applies 1 Brood Mark ... stacking up to 3 times\"; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 707090,
+      "name": "Withering Venom (applies a Brood Mark)",
+      "kind": "metric_delta",
+      "variant": "applies_mark",
+      "label_suffix": "applies_mark",
+      "quote": "Applies 1 Brood Mark",
+      "trigger_spell": 707090,
+      "cast_in_before": false,
+      "target": "dummy",
+      "cast_power": 100,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804972
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionCustomResourceData.h:337-338 and AscensionClassContracts26To32Data.h:85-86 (ranks 707084-707090 give 1 stack of Brood Mark 804972 on the first successful hostile target). One real cast of Withering Venom 707090 at the dummy: 1 stack on the caster; the before phase makes no cast (control: 0). Reference search 2026-11-30: coa-history spell 707090 and 706962 (0 events (no rank cast in the logs)); bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Withering Venom 29-77-2-2 \"Damage is dealt slowly at first, and builds up over time\"; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 707090,
+      "name": "Withering Venom (the first tick deals the stated amount)",
+      "kind": "metric_delta",
+      "variant": "first_tick",
+      "label_suffix": "first_tick",
+      "quote": "dealing ${$m1+0+$spn*0.2} Nature damage",
+      "trigger_spell": 707090,
+      "cast_in_before": false,
+      "target": "dummy",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 707090,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 370,
+      "tolerance": 18.5,
+      "wait_ms": 3600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "707090 Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, BasePoints 369 (CalcValue 370, DieSides 1), EffectAmplitude 3000, DurationIndex 86 (21000 ms: 7 ticks); AscensionVenomancerAuras.cpp:348-358 (UpdateTick sets tick n to the base amount times min(15, n)). Spell power is held at the reference (0 Nature spell power, so $spn*0.2 adds 0) and spell crit is removed (984954) so a tick is the amount. One real cast at the dummy, read 3600 ms later: one tick landed (the second is due at 6000 ms): 370 within 5% (18.5); the before phase makes no cast (control: 0). Reference search 2026-11-30: coa-history spell 707090 and 706962 (0 events (no rank cast in the logs)); bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Withering Venom 29-77-2-2 \"Damage is dealt slowly at first, and builds up over time\"; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 707090,
+      "name": "Withering Venom (the damage over 21 s is above seven flat ticks)",
+      "kind": "metric_delta",
+      "variant": "grows",
+      "label_suffix": "grows",
+      "quote": "Damage dealt increases over time.",
+      "trigger_spell": 707090,
+      "cast_in_before": false,
+      "target": "dummy",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 707090,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 2591,
+      "after_at_least": 2591,
+      "tolerance": 0,
+      "wait_ms": 21600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "707090 Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, BasePoints 369 (CalcValue 370, DieSides 1), EffectAmplitude 3000, DurationIndex 86 (21000 ms: 7 ticks); AscensionVenomancerAuras.cpp:348-358 (UpdateTick sets tick n to the base amount times min(15, n)). Spell power is held at the reference (0 Nature spell power, so $spn*0.2 adds 0) and spell crit is removed (984954) so a tick is the amount. The tooltip states the direction and no law: seven ticks of the stated 370 are 2590, so a total of 2591 or more over the 21000 ms duration (read at 21600 ms) is damage that increased over time (control: the before phase makes no cast, 0). Reference search 2026-11-30: coa-history spell 707090 and 706962 (0 events (no rank cast in the logs)); bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Withering Venom 29-77-2-2 \"Damage is dealt slowly at first, and builds up over time\"; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 502911,
+      "name": "Nerubian Sting (the DoT deals five ticks of the stated amount)",
+      "kind": "metric_delta",
+      "variant": "dot_total",
+      "label_suffix": "dot_total",
+      "quote": "Sting an enemy, dealing ${$m2+0+$sps*0.25} Shadow damage",
+      "trigger_spell": 502911,
+      "cast_in_before": false,
+      "target": "dummy",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 502911,
+        "target": "dummy",
+        "periodic": true
+      },
+      "before_expected": 0,
+      "expected": 1202.5,
+      "after_at_least": 1110,
+      "after_at_most": 1295,
+      "tolerance": 0,
+      "wait_ms": 15600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "502911 Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, BasePoints 221, DieSides 38 (CalcValue 222..259 at level 60, the spell level), EffectAmplitude 3000, DurationIndex 8 (15000 ms): the tooltip ${($d*1000/$T1)*($m1+0+$sps*.1)} is 5 ticks of $m1 at 0 Shadow spell power (the reference stats), 1110..1295. One real cast at the dummy, the periodic damage of 502911 read 15600 ms later, with spell crit removed (984954) and partial resists removed (823764); fewer ticks or a doubled amount fall outside; the before phase makes no cast (control: 0). Reference search 2026-11-30: coa-history spell 502911 and 502905 (0 events (no rank cast in the logs)); bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Nerubian Sting 29-77-6-2 \"an additional 20 + 50% shadow SP over 15 seconds, stacking up to 3 times\" (older state); installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 630932,
+      "name": "Tunneler (the Spindlebind button is the 2-charge Spindlebind)",
+      "kind": "metric_delta",
+      "variant": "replaces",
+      "label_suffix": "replaces",
+      "quote": "Your Spindlebind now has 2 charges",
+      "trigger_spell": 502895,
+      "target": "dummy",
+      "cast_power": 100,
+      "metric": "knows_spell",
+      "fields": {
+        "spell": 504706
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1200,
+      "expire_ms": 1000,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionVenomancer.cpp:418-427 (Refresh: with 630932 the 2-charge Spindlebind 504706 is learned and replaces every known Spindlebind rank through SetTemporarySpellReplacement); Spell.dbc 504706 (Description \"2 Charges, 25 sec recharge\", SpellCharges row 504706, category 341). Spindlebind 502895 is cast before the passive is learned (control: the caster does not know 504706) and after it (it does). Reference search 2026-11-30: coa-history spell 630932 and 504706 (0 events (passive and ability)); bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Tunneler 29-77-6-7 \"Your Spindlebind now has 2 charges, a 25 sec cooldown, and deals increased damage\"; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 504706,
+      "name": "Tunneler (Spindlebind 2 charges, 25 sec recharge)",
+      "kind": "charge_recharge",
+      "quote": "2 Charges, 25 sec recharge",
+      "max_charges": 2,
+      "recharge_ms": 25000,
+      "target": "dummy",
+      "observe_source": "AscensionVenomancer.cpp:418-427 (Refresh: with 630932 the 2-charge Spindlebind 504706 is learned and replaces every known Spindlebind rank through SetTemporarySpellReplacement); Spell.dbc 504706 (Description \"2 Charges, 25 sec recharge\", SpellCharges row 504706, category 341). The harness learns 504706, casts it twice (two charges), is refused on the third attempt and reads the charge again at the 25 s recharge (5% window). Reference search 2026-11-30: coa-history spell 630932 and 504706 (0 events (passive and ability)); bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Tunneler 29-77-6-7 \"Your Spindlebind now has 2 charges, a 25 sec cooldown, and deals increased damage\"; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 504706,
+      "gate_spell": 630932,
+      "name": "Tunneler (roots an enemy behind the caster)",
+      "kind": "metric_delta",
+      "variant": "root_behind",
+      "label_suffix": "root_behind",
+      "quote": "Emit webs at all enemies behind you, rooting them",
+      "trigger_spell": 504706,
+      "target": "dummy",
+      "dummy_distance": 5,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "metric": "aura",
+      "fields": {
+        "spell": 504706,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionVenomancer.cpp:418-427 (Refresh: with 630932 the 2-charge Spindlebind 504706 is learned and replaces every known Spindlebind rank through SetTemporarySpellReplacement); Spell.dbc 504706 (Description \"2 Charges, 25 sec recharge\", SpellCharges row 504706, category 341). 504706 Effect[1] aura 26 SPELL_AURA_MOD_ROOT on the enemies behind the caster. The dummy stands 5 yd from the caster, behind it (the caster is relocated 10 yd past it) or in front of it; the aura 504706 from the caster on the dummy is read 600 ms after one real cast (the before phase makes no cast). Reference search 2026-11-30: coa-history spell 630932 and 504706 (0 events (passive and ability)); bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Tunneler 29-77-6-7 \"Your Spindlebind now has 2 charges, a 25 sec cooldown, and deals increased damage\"; installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "relocate_before_trigger": {
+        "dx": 10
+      }
+    },
+    {
+      "spell": 504706,
+      "gate_spell": 630932,
+      "name": "Tunneler (does not root an enemy in front)",
+      "kind": "metric_delta",
+      "variant": "root_front",
+      "label_suffix": "root_front",
+      "quote": "Emit webs at all enemies behind you, rooting them",
+      "trigger_spell": 504706,
+      "target": "dummy",
+      "dummy_distance": 5,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "metric": "aura",
+      "fields": {
+        "spell": 504706,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionVenomancer.cpp:418-427 (Refresh: with 630932 the 2-charge Spindlebind 504706 is learned and replaces every known Spindlebind rank through SetTemporarySpellReplacement); Spell.dbc 504706 (Description \"2 Charges, 25 sec recharge\", SpellCharges row 504706, category 341). 504706 Effect[1] aura 26 SPELL_AURA_MOD_ROOT on the enemies behind the caster. The dummy stands 5 yd from the caster, behind it (the caster is relocated 10 yd past it) or in front of it; the aura 504706 from the caster on the dummy is read 600 ms after one real cast (the before phase makes no cast). Reference search 2026-11-30: coa-history spell 630932 and 504706 (0 events (passive and ability)); bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Tunneler 29-77-6-7 \"Your Spindlebind now has 2 charges, a 25 sec cooldown, and deals increased damage\"; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 504706,
+      "gate_spell": 630932,
+      "name": "Tunneler (one hit is above the highest Spindlebind hit)",
+      "kind": "metric_delta",
+      "variant": "damage_over_base",
+      "label_suffix": "damage_over_base",
+      "quote": "inflicting ${$m1+0+$spn*0.65} Nature damage",
+      "trigger_spell": 504706,
+      "target": "dummy",
+      "dummy_distance": 5,
+      "relocate_before_trigger": {
+        "dx": 10
+      },
+      "cast_in_before": false,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 504706,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 501,
+      "after_at_least": 501,
+      "tolerance": 0,
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionVenomancer.cpp:418-427 (Refresh: with 630932 the 2-charge Spindlebind 504706 is learned and replaces every known Spindlebind rank through SetTemporarySpellReplacement); Spell.dbc 504706 (Description \"2 Charges, 25 sec recharge\", SpellCharges row 504706, category 341). The tooltip names no figure for \"increased damage\" against the Spindlebind it replaces: Spindlebind 502895 reads 392..500 at the reference stats (batch-0 verdict \"502895 effect_value e0 #1\", ${$m1+0+$spn*0.4}), so one hit of 504706 at or above 501 is above any Spindlebind hit. The tooltip value of 504706 (522..547, label \"630932 effect_value 504706e0 #1\") is a separate data label. Reference search 2026-11-30: coa-history spell 630932 and 504706 (0 events (passive and ability)); bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Tunneler 29-77-6-7 \"Your Spindlebind now has 2 charges, a 25 sec cooldown, and deals increased damage\"; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 574353,
+      "name": "Virulent Opening (Facemelter tick, enemy at 90% health)",
+      "kind": "hit_ratio",
+      "variant": "above75",
+      "label_suffix": "above75",
+      "quote": "Increases the periodic damage dealt by your Facemelter and Rotfang by $s1%",
+      "expected": 1.3,
+      "observe_spell": 800871,
+      "cast_power": 100,
+      "cast_wait_ms": 3100,
+      "critical": false,
+      "trials": 50,
+      "parts": 4,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "control": {
+        "auras": [
+          [
+            804972,
+            1
+          ],
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_health_pct": 90
+      },
+      "treatment": {
+        "auras": [
+          [
+            804972,
+            1
+          ],
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          574353
+        ],
+        "target_health_pct": 90
+      },
+      "expected_source": "AscensionVenomancerContracts.cpp:420-422 (DamageFactor, periodic damage of Facemelter 800871 and Rotfang 804977 is multiplied by 1 + Amount(574353)/100 while the target health is above 75%; 574353 Effect[0] BasePoints 29 + 1 = 30). Facemelter (30 Energy, CasterAuraSpell 804972: one Brood Mark is a precondition fixture of both arms, so the mark multiplier is the same in both) deals one tick per 3000 ms; each trial casts it at the dummy held at the stated health and reads its damage after one tick (3100 ms); the caster's spell power is held at 20000 (harness fixture, precondition) so that the integer truncation of a tick (a tick of 21 becomes 27 with 30%, +28.6%) is negligible. Arm: above 75%: 90% health, the tick with the passive over the tick without it is 1.30. Reference search 2026-11-30: coa-history spell 574353 and 800871 (0 events (passive); 800871: 0 events); bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Virulent Opening 29-77-3-6 \"by 30% while the enemy is above 75% health\"; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 574353,
+      "name": "Virulent Opening (Facemelter tick, enemy at 60% health)",
+      "kind": "hit_ratio",
+      "variant": "below75",
+      "label_suffix": "below75",
+      "quote": "Increases the periodic damage dealt by your Facemelter and Rotfang by $s1%",
+      "expected": 1.0,
+      "observe_spell": 800871,
+      "cast_power": 100,
+      "cast_wait_ms": 3100,
+      "critical": false,
+      "trials": 50,
+      "parts": 4,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "control": {
+        "auras": [
+          [
+            804972,
+            1
+          ],
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_health_pct": 60
+      },
+      "treatment": {
+        "auras": [
+          [
+            804972,
+            1
+          ],
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          574353
+        ],
+        "target_health_pct": 60
+      },
+      "expected_source": "AscensionVenomancerContracts.cpp:420-422 (DamageFactor, periodic damage of Facemelter 800871 and Rotfang 804977 is multiplied by 1 + Amount(574353)/100 while the target health is above 75%; 574353 Effect[0] BasePoints 29 + 1 = 30). Facemelter (30 Energy, CasterAuraSpell 804972: one Brood Mark is a precondition fixture of both arms, so the mark multiplier is the same in both) deals one tick per 3000 ms; each trial casts it at the dummy held at the stated health and reads its damage after one tick (3100 ms); the caster's spell power is held at 20000 (harness fixture, precondition) so that the integer truncation of a tick (a tick of 21 becomes 27 with 30%, +28.6%) is negligible. Arm: control: 60% health, the ratio is 1.0. Reference search 2026-11-30: coa-history spell 574353 and 800871 (0 events (passive); 800871: 0 events); bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Virulent Opening 29-77-3-6 \"by 30% while the enemy is above 75% health\"; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 805933,
+      "name": "Black Widow (Widowmaker, enemy at 30% health)",
+      "kind": "hit_ratio",
+      "variant": "damage_below35",
+      "label_suffix": "damage_below35",
+      "quote": "In addition, your Widowmaker now deals $s2% increased damage",
+      "expected": 1.2,
+      "observe_spell": 804961,
+      "cast_power": 100,
+      "critical": false,
+      "trials": 24,
+      "control": {
+        "auras": [
+          [
+            804972,
+            1
+          ],
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_health_pct": 30
+      },
+      "treatment": {
+        "auras": [
+          [
+            804972,
+            1
+          ],
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          805933
+        ],
+        "target_health_pct": 30
+      },
+      "expected_source": "AscensionVenomancerContracts.cpp:426-427 (DamageFactor: Widowmaker 804961 damage is multiplied by 1 + Amount(805933, effect 1)/100 while the target health is below 35%; 805933 Effect[1] BasePoints 19 + 1 = 20) and AscensionVenomancerEvents.cpp:113 and :299 (a damage event of the owner on a target below 35% health reduces the cooldown of Noxious Empowerment 804964 by abs(Amount(805934)) = 2000 ms). Arm: below 35%: 30% health, the hit with the passive over the hit without it is 1.20. Reference search 2026-11-30: coa-history spell 805933, 805934 and 804964 (0 events (passive, helper and cooldown spell)); bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Black Widow 29-77-4-6b \"reduces the cooldown of Noxious Empowerment by -2 sec ... Widowmaker now deals 20% increased damage to enemies below 35% health\"; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 805933,
+      "name": "Black Widow (Widowmaker, enemy at 60% health)",
+      "kind": "hit_ratio",
+      "variant": "damage_above35",
+      "label_suffix": "damage_above35",
+      "quote": "In addition, your Widowmaker now deals $s2% increased damage",
+      "expected": 1.0,
+      "observe_spell": 804961,
+      "cast_power": 100,
+      "critical": false,
+      "trials": 24,
+      "control": {
+        "auras": [
+          [
+            804972,
+            1
+          ],
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_health_pct": 60
+      },
+      "treatment": {
+        "auras": [
+          [
+            804972,
+            1
+          ],
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          805933
+        ],
+        "target_health_pct": 60
+      },
+      "expected_source": "AscensionVenomancerContracts.cpp:426-427 (DamageFactor: Widowmaker 804961 damage is multiplied by 1 + Amount(805933, effect 1)/100 while the target health is below 35%; 805933 Effect[1] BasePoints 19 + 1 = 20) and AscensionVenomancerEvents.cpp:113 and :299 (a damage event of the owner on a target below 35% health reduces the cooldown of Noxious Empowerment 804964 by abs(Amount(805934)) = 2000 ms). Arm: control: 60% health, the ratio is 1.0. Reference search 2026-11-30: coa-history spell 805933, 805934 and 804964 (0 events (passive, helper and cooldown spell)); bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Black Widow 29-77-4-6b \"reduces the cooldown of Noxious Empowerment by -2 sec ... Widowmaker now deals 20% increased damage to enemies below 35% health\"; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 805933,
+      "kind": "metric_delta",
+      "quote": "Damage dealt to enemies below 35% health now reduces the cooldown of Noxious Empowerment by",
+      "trigger_spell": 502903,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "target_health_pct": 30,
+      "cast_power": 100,
+      "setup_casts": [
+        804964
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Black Widow (Noxious Empowerment cooldown modified, enemy at 30% health)",
+      "variant": "cooldown_cut_below35",
+      "label_suffix": "cooldown_cut_below35",
+      "metric": "spell_cooldown_modify_count",
+      "fields": {
+        "spell": 804964
+      },
+      "expected": 1,
+      "observe_source": "AscensionVenomancerEvents.cpp:113 and :299 (805933: a damage event of the owner on a target below 35% health runs Reduce(player,804964,abs(Amount(805934))), 805934 Effect[0] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN, BasePoints -2001 + 1 = -2000: 2000 ms); Noxious Empowerment 804964 RecoveryTime 180000 ms. Arm: at 30% health the cast of Venom Fang cuts 2000 ms off the cooldown. Noxious Empowerment is cast for real, then Venom Fang 502903 at the dummy; the server sends one SMSG_MODIFY_COOLDOWN for 804964 per shortening that leaves the cooldown running (Player::ModifySpellCooldown), counted 500 ms later: 1 (the before phase makes no cast: 0). Reference search 2026-11-30: coa-history spell 805933, 805934 and 804964 (0 events: passive, helper and cooldown spell); bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Black Widow 29-77-4-6b \"Damage dealt to enemies below 35% health now reduces the cooldown of Noxious Empowerment by -2 sec\"; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 805933,
+      "kind": "metric_delta",
+      "quote": "Damage dealt to enemies below 35% health now reduces the cooldown of Noxious Empowerment by",
+      "trigger_spell": 502903,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "target_health_pct": 30,
+      "cast_power": 100,
+      "setup_casts": [
+        804964
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Black Widow (Noxious Empowerment cooldown left, enemy at 30% health)",
+      "variant": "cooldown_below35",
+      "label_suffix": "cooldown_below35",
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 804964
+      },
+      "expected": 175882,
+      "after_at_least": 175400,
+      "after_at_most": 176400,
+      "observe_source": "AscensionVenomancerEvents.cpp:113 and :299 (805933: a damage event of the owner on a target below 35% health runs Reduce(player,804964,abs(Amount(805934))), 805934 Effect[0] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN, BasePoints -2001 + 1 = -2000: 2000 ms); Noxious Empowerment 804964 RecoveryTime 180000 ms. Arm: at 30% health the cast of Venom Fang cuts 2000 ms off the cooldown. Noxious Empowerment is cast for real, then Venom Fang 502903 at the dummy; the remaining cooldown is read 500 ms later: about 180000 - 2400 elapsed - 2000 cut = 175882 ms with the cut and 2000 ms more without it (the batch-run readings were 175882 and 177882 ms; the band of 1000 ms excludes no cut and a double cut; the before phase makes no cast: 0). Reference search 2026-11-30: coa-history spell 805933, 805934 and 804964 (0 events: passive, helper and cooldown spell); bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Black Widow 29-77-4-6b \"Damage dealt to enemies below 35% health now reduces the cooldown of Noxious Empowerment by -2 sec\"; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 805933,
+      "kind": "metric_delta",
+      "quote": "Damage dealt to enemies below 35% health now reduces the cooldown of Noxious Empowerment by",
+      "trigger_spell": 502903,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "target_health_pct": 60,
+      "cast_power": 100,
+      "setup_casts": [
+        804964
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Black Widow (Noxious Empowerment cooldown modified, enemy at 60% health)",
+      "variant": "cooldown_cut_above35",
+      "label_suffix": "cooldown_cut_above35",
+      "metric": "spell_cooldown_modify_count",
+      "fields": {
+        "spell": 804964
+      },
+      "expected": 0,
+      "observe_source": "AscensionVenomancerEvents.cpp:113 and :299 (805933: a damage event of the owner on a target below 35% health runs Reduce(player,804964,abs(Amount(805934))), 805934 Effect[0] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN, BasePoints -2001 + 1 = -2000: 2000 ms); Noxious Empowerment 804964 RecoveryTime 180000 ms. Arm: control: at 60% health the cooldown keeps all its time. Noxious Empowerment is cast for real, then Venom Fang 502903 at the dummy; the server sends one SMSG_MODIFY_COOLDOWN for 804964 per shortening that leaves the cooldown running (Player::ModifySpellCooldown), counted 500 ms later: 0 (the before phase makes no cast: 0). Reference search 2026-11-30: coa-history spell 805933, 805934 and 804964 (0 events: passive, helper and cooldown spell); bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Black Widow 29-77-4-6b \"Damage dealt to enemies below 35% health now reduces the cooldown of Noxious Empowerment by -2 sec\"; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 805933,
+      "kind": "metric_delta",
+      "quote": "Damage dealt to enemies below 35% health now reduces the cooldown of Noxious Empowerment by",
+      "trigger_spell": 502903,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "target_health_pct": 60,
+      "cast_power": 100,
+      "setup_casts": [
+        804964
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Black Widow (Noxious Empowerment cooldown left, enemy at 60% health)",
+      "variant": "cooldown_above35",
+      "label_suffix": "cooldown_above35",
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 804964
+      },
+      "expected": 177882,
+      "after_at_least": 177400,
+      "after_at_most": 178400,
+      "observe_source": "AscensionVenomancerEvents.cpp:113 and :299 (805933: a damage event of the owner on a target below 35% health runs Reduce(player,804964,abs(Amount(805934))), 805934 Effect[0] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN, BasePoints -2001 + 1 = -2000: 2000 ms); Noxious Empowerment 804964 RecoveryTime 180000 ms. Arm: control: at 60% health the cooldown keeps all its time. Noxious Empowerment is cast for real, then Venom Fang 502903 at the dummy; the remaining cooldown is read 500 ms later: about 180000 - 2400 elapsed - 2000 cut = 177882 ms with the cut and 2000 ms more without it (the batch-run readings were 175882 and 177882 ms; the band of 1000 ms excludes no cut and a double cut; the before phase makes no cast: 0). Reference search 2026-11-30: coa-history spell 805933, 805934 and 804964 (0 events: passive, helper and cooldown spell); bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Black Widow 29-77-4-6b \"Damage dealt to enemies below 35% health now reduces the cooldown of Noxious Empowerment by -2 sec\"; installed /srv/coa/server-data/dbc Spell.dbc governs."
     }
   ],
   "player_observations": [],
