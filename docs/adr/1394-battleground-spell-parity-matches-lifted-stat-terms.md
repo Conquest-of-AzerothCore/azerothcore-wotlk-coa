@@ -1,4 +1,4 @@
-# 1344. Battleground spell parity matches lifted stat terms
+# 1394. Battleground spell parity matches lifted stat terms
 
 - Status: proposed (provisional number, renumbered at merge)
 - Date: 2026-11-30
@@ -7,8 +7,8 @@
 
 Inside a non-arena battleground a player below the wide bracket top is lifted: health and armor follow the top level,
 and the output ratio R (lifted bare health over own bare health, `AscensionBattlegroundCombat::ScaledOutput`) multiplies
-the player's damage and heals against players. Lever 1 (ADR 1336) rebases the base points of ranked spells and lever 2
-(ADR 1337) the class tuning auras. The other parts of a spell, `coefficient x stat`, still read the player's own-level
+the player's damage and heals against players. Lever 1 (ADR 1392) rebases the base points of ranked spells and lever 2
+(ADR 1393) the class tuning auras. The other parts of a spell, `coefficient x stat`, still read the player's own-level
 attack power, spell power, healing power and primary stats, and R multiplies them. A term grows like its stat while R
 grows like health, so a lifted term lands at `R / G` of the top's, with `G` the growth of the stat from the own level to
 the lift level.
