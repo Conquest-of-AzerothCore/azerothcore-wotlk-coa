@@ -22,6 +22,7 @@ enum TimeSpells : uint32
     Overcorrection = 707657,
     OvercorrectionHeal = 561231,
     Recovery = 800857,
+    IdealTimeBuff = 807210,
     RenewalAeon = 806290,
     ResilienceAeon = 806291,
     ProtectionAeon = 806292,
@@ -289,6 +290,10 @@ public:
             {
                 aura->SetScriptValue(Fortify, 0);
                 ApplyRapidAcceleration(player, target, aura);
+                AuraEffect const* periodic = aura->GetEffect(EFFECT_0);
+                if (!spell->IsTriggered() && periodic && periodic->GetCritChance() >= 100.0f)
+                    if (Aura* ideal = player->GetAura(IdealTimeBuff))
+                        ideal->DropCharge();
             }
             if (!spell->IsTriggered() && player->HasAura(KeepAccelerating))
                 SpreadRecovery(player, target, KeepAcceleratingSpread);

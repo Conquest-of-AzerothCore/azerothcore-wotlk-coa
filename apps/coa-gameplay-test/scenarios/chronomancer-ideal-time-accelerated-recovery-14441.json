@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "name": "Accelerated Recovery spends Ideal Time's guaranteed critical strike (#14441)",
+  "contract": [
+    "#14441: Ideal Time's buff 807210 reads 'Your next ability is guaranteed to critically strike'. Its effect 1",
+    "is a flat +100 SPELLMOD_CRITICAL_CHANCE on class mask word 1 0x10000000, which is Accelerated Recovery",
+    "800857, a HoT with no direct heal whose ticks can crit once Impeccable Timing 560949 allows periodic crits.",
+    "Applying the HoT snapshots that +100 into its periodic crit chance, so the whole HoT crits, but the buff was",
+    "never spent: its only consumer is a spell_proc row that needs a damaging or healing critical hit, which an",
+    "aura-only cast never produces, and Player::RemoveSpellMods skips spells with a spell_proc row. One",
+    "Accelerated Recovery cast that takes the guaranteed crit must spend the buff: the first HoT's tick crit",
+    "chance is at least 100 and the buff is gone, and a second Accelerated Recovery on another target gets an",
+    "ordinary tick crit chance below 100."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "chronomancer",
+      "race": 1,
+      "class": 22,
+      "level": 80
+    },
+    {
+      "id": "ally",
+      "race": 1,
+      "class": 1,
+      "level": 80
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login settle",
+      "ms": 3000
+    },
+    {
+      "action": "group",
+      "actor": "chronomancer",
+      "target": "ally"
+    },
+    {
+      "action": "learn",
+      "actor": "chronomancer",
+      "spell": 800857
+    },
+    {
+      "action": "learn",
+      "actor": "chronomancer",
+      "spell": 560949
+    },
+    {
+      "action": "set_aura",
+      "label": "Ideal Time's buff as its 30-second periodic grant would leave it",
+      "actor": "chronomancer",
+      "spell": 807210,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "Ideal Time's buff is present before the ability",
+      "actor": "chronomancer",
+      "metric": "aura",
+      "spell": 807210,
+      "equals": 1
+    },
+    {
+      "action": "cast",
+      "actor": "chronomancer",
+      "spell": 800857,
+      "target": "chronomancer"
+    },
+    {
+      "action": "assert",
+      "label": "Accelerated Recovery is applied",
+      "actor": "chronomancer",
+      "metric": "aura",
+      "spell": 800857,
+      "caster": "chronomancer",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "The buffed HoT is guaranteed to crit",
+      "actor": "chronomancer",
+      "metric": "aura_crit_chance",
+      "spell": 800857,
+      "caster": "chronomancer",
+      "effect": 0,
+      "min": 100
+    },
+    {
+      "action": "assert",
+      "label": "That Accelerated Recovery spent Ideal Time's buff",
+      "actor": "chronomancer",
+      "metric": "aura",
+      "spell": 807210,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "wait",
+      "label": "Clear the global cooldown",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "actor": "chronomancer",
+      "spell": 800857,
+      "target": "ally"
+    },
+    {
+      "action": "assert",
+      "label": "The next Accelerated Recovery is applied",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 800857,
+      "caster": "chronomancer",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "The next Accelerated Recovery is not guaranteed to crit",
+      "actor": "ally",
+      "metric": "aura_crit_chance",
+      "spell": 800857,
+      "caster": "chronomancer",
+      "effect": 0,
+      "max": 99
+    }
+  ]
+}
