@@ -41,6 +41,9 @@ a database that already holds the row drops it when the updater reapplies the ch
 
 ## Consequences
 
-- *Greater Man'ari Intuition* stacks with the other members of `2110004`, as in the live logs.
+- *Greater Man'ari Intuition* stacks with *Greater Beetle Pheromones* (`803657`) and *Greater Footpad's Adaptation*
+  (`523513`), as in the live logs.
+- `2110004` no longer makes it exclusive with its other members either. The logs show nothing about those pairs; that
+  follows the choice `rev_20261009_50` had made, not an observation.
 - It still does not stack with *Mark of the Wild* (`1089`), and keeps the same-caster exclusivity of `1154`.
 - Every database converges on the same rows, whatever order it applied the two migrations in.
