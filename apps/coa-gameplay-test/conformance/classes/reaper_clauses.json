@@ -1305,12 +1305,13 @@
     "labels": [
       "524939 effect_value #0",
       "524939 behaviour_metric_delta str_amount",
-      "524939 behaviour_metric_delta soul_strike_value"
+      "524939 behaviour_metric_delta soul_strike_value",
+      "524939 behaviour_hit_ratio soul_strike_damage"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-16"
+    "source_prove": "final/20261130-212541+20261130-212640"
   },
   {
     "spell": 560412,
@@ -1909,12 +1910,13 @@
     "clause": "Direct critical strikes made against enemies within a Gravesite now deals ${$300979m1*$<scalingbp>+$AP*0.36} Shadow damage.",
     "labels": [
       "572213 effect_value 300979e0 #1",
-      "572213 behaviour_metric_delta own_gravesite"
+      "572213 behaviour_metric_delta own_gravesite",
+      "572213 behaviour_hit_ratio ap"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-25"
+    "source_prove": "final/20261130-212541+20261130-212640"
   },
   {
     "spell": 572213,

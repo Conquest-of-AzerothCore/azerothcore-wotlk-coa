@@ -16,6 +16,7 @@ PROBE_BASE = 1000.0
 SAMPLE = re.compile(r'^(\w+) (\d+) (total|count) #(\d+)$')
 
 SPELLS = {
+    300979: {'coefficient': 0.36, 'minimum': 15},
     505326: {'coefficient': 0.2, 'minimum': 20},
     570097: {'coefficient': 0.36, 'minimum': 6, 'base': 660.0, 'armor_constant': 5500.0},
     573053: {'coefficient': 0.08, 'minimum': 15},
