@@ -1,0 +1,229 @@
+{
+  "schema": 1,
+  "name": "Blackrock Depths: Princess Moira stays silent when she dies before Emperor Thaurissan (#14158)",
+  "contract": "#14158: when Emperor Dagran Thaurissan (9019) died, his script made Princess Moira Bronzebeard (8929) evade, emote 'is visibly shaken by the death of Emperor Thaurissan' and turn friendly, even when she was already dead. The reaction now happens only while Moira is alive.",
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "dead_moira",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "live_moira",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "dead_moira",
+      "value": 50000000,
+      "maximum": 50000000
+    },
+    {
+      "action": "dungeon_difficulty_packet",
+      "actor": "dead_moira",
+      "value": 0
+    },
+    {
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "action": "teleport",
+      "actor": "dead_moira",
+      "map": 230,
+      "x": 1370.0,
+      "y": -831.6,
+      "z": -87.6
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_phase",
+      "label": "Join world phase 1",
+      "actor": "dead_moira",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL (dead_moira): Blackrock Depths on Normal",
+      "actor": "dead_moira",
+      "metric": "map_difficulty",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL (dead_moira): Moira is spawned and alive",
+      "actor": "dead_moira",
+      "metric": "nearby_creature_count",
+      "entry": 8929,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL (dead_moira): Thaurissan is spawned and alive",
+      "actor": "dead_moira",
+      "metric": "nearby_creature_count",
+      "entry": 9019,
+      "equals": 1
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "dead_moira",
+      "entry": 8929,
+      "kill": true,
+      "radius": 40
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL (dead_moira): Moira is dead before the Emperor",
+      "actor": "dead_moira",
+      "metric": "nearby_creature_count",
+      "entry": 8929,
+      "equals": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "dead_moira",
+      "metric": "monster_chat_count",
+      "save_as": "chats_dead_moira"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "dead_moira",
+      "entry": 9019,
+      "kill": true,
+      "radius": 40
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: a dead Moira says nothing when the Emperor dies",
+      "actor": "dead_moira",
+      "metric": "monster_chat_count",
+      "relative_to": "chats_dead_moira",
+      "equals": 0
+    },
+    {
+      "action": "set_health",
+      "actor": "live_moira",
+      "value": 50000000,
+      "maximum": 50000000
+    },
+    {
+      "action": "dungeon_difficulty_packet",
+      "actor": "live_moira",
+      "value": 0
+    },
+    {
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "action": "teleport",
+      "actor": "live_moira",
+      "map": 230,
+      "x": 1370.0,
+      "y": -831.6,
+      "z": -87.6
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_phase",
+      "label": "Join world phase 1",
+      "actor": "live_moira",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL (live_moira): Blackrock Depths on Normal",
+      "actor": "live_moira",
+      "metric": "map_difficulty",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL (live_moira): Moira is spawned and alive",
+      "actor": "live_moira",
+      "metric": "nearby_creature_count",
+      "entry": 8929,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL (live_moira): Thaurissan is spawned and alive",
+      "actor": "live_moira",
+      "metric": "nearby_creature_count",
+      "entry": 9019,
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "live_moira",
+      "metric": "monster_chat_count",
+      "save_as": "chats_live_moira"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "live_moira",
+      "entry": 9019,
+      "kill": true,
+      "radius": 40
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: a living Moira is visibly shaken when the Emperor dies",
+      "actor": "live_moira",
+      "metric": "monster_chat_count",
+      "relative_to": "chats_live_moira",
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: a living Moira turns friendly",
+      "actor": "live_moira",
+      "metric": "nearby_creature_can_attack",
+      "entry": 8929,
+      "equals": 0
+    }
+  ]
+}

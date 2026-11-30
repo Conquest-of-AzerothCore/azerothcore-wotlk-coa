@@ -32,6 +32,7 @@ constexpr uint32 SPELL_LIMBO = 800845;
 constexpr uint32 SPELL_SOULBENDER = 804004;
 constexpr uint32 SPELL_SOULBENDER_ENERGIZE = 355463;
 constexpr uint32 SPELL_DECIMATE = 500523;
+constexpr uint32 SPELL_WRAITHBLADE = 805258;
 
 class reaper_spell_contracts : public GlobalScript
 {
@@ -43,6 +44,9 @@ public:
     {
         if (!info || info->SpellFamilyName != 36)
             return;
+
+        if (sSpellMgr->GetFirstSpellInChain(info->Id) == SPELL_WRAITHBLADE)
+            info->AscensionIgnoreAbsorbAndResistance = true;
 
         if (info->Id == SPELL_SOULBENDER &&
             info->Effects[EFFECT_0].ApplyAuraName == SPELL_AURA_PROC_TRIGGER_SPELL &&

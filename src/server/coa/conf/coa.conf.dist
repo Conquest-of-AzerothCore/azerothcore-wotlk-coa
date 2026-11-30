@@ -1117,6 +1117,58 @@ CoA.CallboardContracts.MinTokenCost = 50
 CoA.DungeonTuning.Enable = 1
 
 #
+#    CoA.DungeonDifficulty.Heroic.Health
+#    CoA.DungeonDifficulty.Heroic.PhysicalDamage
+#    CoA.DungeonDifficulty.Heroic.MagicDamage
+#        Description: Realm-wide difficulty of Heroic 5-man dungeons, in percent of the current
+#                     creature health, physical damage and magic damage there (100 = unchanged,
+#                     range 5-1100). Normal, Mythic, Mythic+, raids and the open world keep their
+#                     values, and creatures owned or summoned by players are never scaled.
+#                     Damage follows a `.reload config` at once; health applies to creatures as they
+#                     spawn, not to creatures already alive. Works whatever CoA.DungeonTuning.Enable
+#                     says. `.mythic damage N` and `.mythic health N` add N percent on top of it,
+#                     multiplied: with 100 here `.mythic damage 50` equals 150 here, with 200 here
+#                     it gives 300. The defaults keep the values calibrated on Ascension live;
+#                     another value is a deliberate deviation from them.
+#        Default:     100, 100, 100
+
+CoA.DungeonDifficulty.Heroic.Health = 100
+CoA.DungeonDifficulty.Heroic.PhysicalDamage = 100
+CoA.DungeonDifficulty.Heroic.MagicDamage = 100
+
+#
+#    CoA.DungeonDifficulty.Heroic.MapHealth
+#    CoA.DungeonDifficulty.Heroic.MapPhysicalDamage
+#    CoA.DungeonDifficulty.Heroic.MapMagicDamage
+#        Description: Per-dungeon values for the three settings above, as "mapId:percent" entries
+#                     separated by spaces and/or ';', for example "34:150 36:120". An entry replaces
+#                     the setting above for that map, it does not multiply it; a kind without an
+#                     entry for a map keeps the setting above. Same range 5-1100, plain numbers
+#                     only: an entry that is malformed or not above 0 is logged as an error at
+#                     load and ignored. Empty = no overrides. Heroic dungeon maps:
+#                     33 Shadowfang Keep; 34 Stormwind Stockade; 36 Deadmines; 43 Wailing Caverns; 47 Razorfen Kraul;
+#                     48 Blackfathom Deeps; 70 Uldaman; 90 Gnomeregan; 109 Sunken Temple; 129 Razorfen Downs;
+#                     189 Scarlet Monastery; 209 Zul'Farrak; 229 Blackrock Spire; 230 Blackrock Depths;
+#                     269 Opening of the Dark Portal; 289 Scholomance; 329 Stratholme; 349 Maraudon;
+#                     389 Ragefire Chasm; 429 Dire Maul; 540 Hellfire Citadel: The Shattered Halls;
+#                     542 Hellfire Citadel: The Blood Furnace; 543 Hellfire Citadel: Ramparts;
+#                     545 Coilfang: The Steamvault; 546 Coilfang: The Underbog; 547 Coilfang: The Slave Pens;
+#                     552 Tempest Keep: The Arcatraz; 553 Tempest Keep: The Botanica; 554 Tempest Keep: The Mechanar;
+#                     555 Auchindoun: Shadow Labyrinth; 556 Auchindoun: Sethekk Halls; 557 Auchindoun: Mana-Tombs;
+#                     558 Auchindoun: Auchenai Crypts; 560 The Escape From Durnholde; 574 Utgarde Keep;
+#                     575 Utgarde Pinnacle; 576 The Nexus; 578 The Oculus; 585 Magister's Terrace;
+#                     595 The Culling of Stratholme; 599 Halls of Stone; 600 Drak'Tharon Keep; 601 Azjol-Nerub;
+#                     602 Halls of Lightning; 604 Gundrak; 608 Violet Hold; 619 Ahn'kahet: The Old Kingdom;
+#                     632 The Forge of Souls; 645 Blackrock Caverns; 650 Trial of the Champion; 658 Pit of Saron;
+#                     668 Halls of Reflection; 936 Vaults of the Inquisition; 937 Road to De Other Side;
+#                     1912 TorWatha.
+#        Default:     "" (none)
+
+CoA.DungeonDifficulty.Heroic.MapHealth = ""
+CoA.DungeonDifficulty.Heroic.MapPhysicalDamage = ""
+CoA.DungeonDifficulty.Heroic.MapMagicDamage = ""
+
+#
 #    CoA.DungeonNormal.Enable
 #        Description: Normal tuning of the Ascension boss kits in 5-man dungeons. The kit spells listed
 #                     in coa_dungeon_normal_spell_damage deal Ascension's Normal rank damage (casters

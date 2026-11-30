@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Resource talents grant their live-tree 1% bonuses (#84)",
-  "contract": "Live tree: 1% per resource point/stack; Superconductor counts Static depleted.",
+  "contract": "Live tree: 1% per resource point/stack; Superconductor counts Static depleted; under Charged Conduit (803790) it counts the Static held, which the cast does not consume (#14285).",
   "timeout_ms": 90000,
   "players": [
     {
@@ -588,8 +588,8 @@
       "metric": "health",
       "relative_to": "before_free_arm",
       "ratio_to": "base_arm_damage",
-      "min": 0.91,
-      "max": 1.09,
+      "min": 1.10,
+      "max": 1.31,
       "within_ms": 6000,
       "actor": "enemy"
     },
