@@ -4407,6 +4407,45 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "561358 Effect[0] aura 112 rewritten by ApplyAscensionConditionalCombatContracts (AscensionConditionalCombat.cpp:83-113, AscensionConditionalCombatData.h:82-85) to OVERRIDE_CLASS_SCRIPTS selector 21011 ASCENSION_STATE_MASKED_SHADOW_CRIT, condition 2 (target below 20% health), BasePoints 29 + 1 = 30 ($s1), class mask 258/1073743936/33554436 (Soul Strike 500646 SpellFamilyFlags[1] 2048, Shadow). Unit::SpellTakenCritChance adds GetAscensionConditionalCombatModifier (Unit.cpp:10733-10735, case :4526-4529). The harness reads SpellTakenCritChance of Soul Strike against the dummy. control: dummy at 30% then 29% health: no change with the talent. Readback (data): a crit_rate pair for a 15-point difference needs about 3450 hits per arm (99% Newcombe half-width under 2 points), beyond one scenario."
+    },
+    {
+      "spell": 805181,
+      "name": "Eater of Souls (no re-trigger while active: the protection keeps its first timer)",
+      "kind": "metric_delta",
+      "variant": "no_retrigger",
+      "label_suffix": "no_retrigger",
+      "quote": "This will not trigger while already active.",
+      "trigger_spell": 500646,
+      "gate_spell": 805181,
+      "target": "dummy",
+      "setup_casts": [
+        500646,
+        500484,
+        500646,
+        500646
+      ],
+      "setup_wait_ms": 1600,
+      "phase_auras": [
+        [
+          500363,
+          2,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 805182
+      },
+      "before_expected": 0,
+      "expected": 3100,
+      "after_at_least": 2000,
+      "after_at_most": 4500,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 12000,
+      "void_on_cast_failure": true,
+      "observe_source": "ApplyEaterOfSouls (AscensionReaperTalents.cpp:164-169) casts 805182 (DurationIndex 1 = 10000 ms) when the Reaped Soul stacks rise to 3 and only while 805182 is absent. 2 souls set; setup: Soul Strike (third soul, 805182 cast), Spectral Scythe 500484 (consumes the souls), two Soul Strikes (1 and 2 souls), 1600 ms apart; the timed Soul Strike raises the souls to 3 again about 6400 ms after the first application. 500 ms later 805182's remaining duration reads about 10000 - 6900 = 3100 ms with the talent (the first timer kept), inside [2000, 4500]; a re-trigger would read about 9500. Without the talent 805182 is absent (0)."
     }
   ],
   "player_observations": [],
