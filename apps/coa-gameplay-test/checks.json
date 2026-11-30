@@ -583,6 +583,15 @@
     {
       "script": "check_reaper_power_coefficients.py",
       "scenarios": [
+        "reaper-gravesite-power-arms"
+      ],
+      "args": [
+        "300979"
+      ]
+    },
+    {
+      "script": "check_reaper_power_coefficients.py",
+      "scenarios": [
         "reaper-wraithblade-power-arms"
       ],
       "args": [
