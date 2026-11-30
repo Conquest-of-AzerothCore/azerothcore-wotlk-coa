@@ -196,20 +196,20 @@ checked on, and their accuracy for other classes and specializations is unknown.
   in `AscensionTemplarContracts.cpp`), so its terms get the factors of the tick. Chakra of Light keeps own-level terms,
   as a different spell never matches; it is on the explicit skip list, so its frame is inactive anyway. The Starcaller's
   Starfire Shot reads Starfire Shot 801977 effect 0, which has no coefficient row.
-- Reach at this revision: the spell power, healing power and attack power bonuses of the server's damage and heal
-  bonus calculation (`SpellDamageBonusDone`, `SpellHealingBonusDone`, the flat spell power of `MeleeDamageBonusDone`),
-  and the stat reads of the `ModifySpellEffectBaseValue` hooks of every CoA class with such a read, where the player
-  casts the spell. Finished classes: the coefficient tables of the Necromancer, Witch Hunter, Templar (with Divine
-  Trample), Witch Doctor, Sun Cleric, Cultist and Felsworn (with the Felsworn `Shadowflame` helper), the Sun Cleric
-  Horusath Blast attack power talent term, Justice fire spell power difference and Devotion bonus
-  (`AscensionSunClericDevotion.cpp`), the Felsworn Ruin spell power and Agility talent terms, and the Primalist Seismic
-  Smash and Mountain Fury terms. Other classes: the coefficient tables of the Pyromancer, Starcaller, Tinker,
-  Venomancer (with an ally's Envenomed Jet, read through `StatTermSpellPower` and `StatTermAttackPower` on the ally) and
-  Knight of Xoroth, the Barbarian Throw Weapon Agility, Ancestral Strike and Crush Strength and Shattered Spear ranged
-  attack power terms, the Bloodmage Spirit, Stamina and Agility terms of its `HEAL` and Shadow Strength effects, the
-  Chronomancer Singularity Core spell power and ranged attack power terms, the Guardian Spiked Reinforcement Stamina
-  term and the Ranger Quick-Witted attack power term. The weapon damage of weapon strikes with its attack power part,
-  and the flat points of ranked weapon effects.
+- Reach at this revision: the spell power, healing power and attack power bonuses of the server's damage and heal bonus
+  calculation (`SpellDamageBonusDone`, `SpellHealingBonusDone`, the flat spell power of `MeleeDamageBonusDone`), and the
+  stat reads of those `ModifySpellEffectBaseValue` hooks that feed a direct damage, direct heal or weapon effect the
+  player casts (the reads left live are listed below). Finished classes: the coefficient tables of the Necromancer,
+  Witch Hunter, Templar (with Divine Trample), Witch Doctor, Sun Cleric, Cultist and Felsworn (with the Felsworn
+  `Shadowflame` helper), the Sun Cleric Horusath Blast attack power talent term, Justice fire spell power difference and
+  Devotion bonus (`AscensionSunClericDevotion.cpp`), the Felsworn Ruin spell power and Agility talent terms, and the
+  Primalist Seismic Smash and Mountain Fury terms. Other classes: the coefficient tables of the Pyromancer, Starcaller,
+  Tinker, Venomancer (with an ally's Envenomed Jet, read through `StatTermSpellPower` and `StatTermAttackPower` on the
+  ally) and Knight of Xoroth, the Barbarian Throw Weapon Agility, Ancestral Strike and Crush Strength and Shattered
+  Spear ranged attack power terms, the Bloodmage Spirit, Stamina and Agility terms of its `HEAL` and Shadow Strength
+  effects, the Chronomancer Singularity Core spell power and ranged attack power terms, the Guardian Spiked
+  Reinforcement Stamina term and the Ranger Quick-Witted attack power term. The weapon damage of weapon strikes with its
+  attack power part, and the flat points of ranked weapon effects.
   Spells cast by a summoned unit or device never open an active frame (the caster is not a player, or the original
   caster differs), so their terms keep own-level values even where the read is converted: the Primalist's Lesser
   Spirit Charge 572830 (cast only by the spirit, `AscensionPrimalistLifeSpirit.cpp`; its two reads are converted but
@@ -294,5 +294,43 @@ checked on, and their accuracy for other classes and specializations is unknown.
   form-replaced or disarmed weapon damage, the Starcaller arcane term of weapon damage, the weapon factor `F_w` apart
   from the fixed-damage sword of Smite Evil (the other windows cover the weapon roll), the Chronomancer Singularity Core
   terms (a proc-triggered normalized weapon strike whose window would need a ranged weapon model), and the Guardian
-  Spiked Reinforcement Stamina term (its hits carry a dynamic Guardian modifier that the chain does not model: off 555
-  against 549 derived, while the on/off ratio 0.846 matches the factor's 0.848).
+  Spiked Reinforcement Stamina term (off 555 against 549 derived, while the on/off ratio 0.846 matches the factor's
+  0.848; the probable cause, not fully recomputed, is the native attack power coefficient 0.06 of its
+  `spell_bonus_data` row 803131, which the derivation omits: 549 x (762 + 0.06 x 140) / 762 = 555 with the probe's
+  effect value 762 and attack power 140).
+  Barbarian Ancestral Strike and Bloodmage Shadow Strength were replaced by Shattered Spear and Vitality for Later in
+  the other-class scenarios because their hits exceed the plain derivation, by x2.71 and x1.19. Neither is a doubled
+  factor: Ancestral Strike also carries the native attack power coefficient 0.4 of its rank head's `spell_bonus_data`
+  row 801576 and the Barbarian "Slower Weapons" multiplier (weapon delay / 2700, `AscensionBarbarianCompletion.cpp`);
+  Shadow Strength carries an extra term of about 0.1 x attack power, most likely an attack power coefficient spell
+  modifier whose source aura was not identified.
+
+## Measured result
+
+Production-like measurement at the head that added the persistence scenarios, three states, one run per state, on the
+estimated levelling-gear fixture (a replay of the Squidbots gearing rule on this server's item data, not validated
+against real levelling gear); lift to 59, own levels 10 to 45, 82 rows (class, spell, own level), ratio of the lifted
+player's output to the top player's. Counts are below 0.90 / within 0.90-1.10 / above 1.10; the 72-row subset leaves
+out Void Shield and Solar Prayer.
+
+| State | 82 rows | 72-row subset |
+|---|---|---|
+| all keys off | 7 / 34 / 41 | 7 / 29 / 36 |
+| levers 1 and 2 | 9 / 51 / 22 | 5 / 50 / 17 |
+| levers 1, 2 and 3 | 3 / 71 / 8 | 3 / 66 / 3 |
+
+Solar Prayer at own levels 10 / 15 / 20 / 29 / 45 moves from 0.736 / 0.757 / 0.775 / 0.804 / 0.910 (levers 1 and 2)
+to 0.995 / 0.998 / 1.002 / 1.005 / 0.998 (levers 1, 2 and 3). Rows still outside 0.90-1.10 with all three levers:
+
+- Void Shield (Cultist) 10 / 15 / 20 / 29 / 45, 1.599 / 1.480 / 1.382 / 1.265 / 1.135: an absorb, which this lever
+  does not cover.
+- Burrow Bolt (Witch Hunter) 10 (0.783) and 20 (1.157): a single-rank spell with per-level points whose base points
+  keep the own-level value (a later lever).
+- Noctis Blade (Witch Hunter) 20 (1.111) and 29 (1.151): the shared attack power and weapon tables grow faster than
+  this tank kit's own stats (it scales with parry rating, which is not modelled).
+- Dawnsear (Sun Cleric) 11 (0.851) and Argent Blade (Templar) 13 (0.838): the level-11 and level-13 arms wear the
+  level-10 gear fixture while the tables interpolate for their own level, a measurement artefact.
+
+Within the band but not explained: Witch Doctor Hexfire 29 moves from 1.062 to 0.912, 0.051 below the arithmetic
+prediction 0.963 and beyond its statistical bound 0.036. A change of the tooltip's spell power branch (Fire over Nature)
+under scaled reads is a hypothesis, not checked.

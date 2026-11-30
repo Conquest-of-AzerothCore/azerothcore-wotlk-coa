@@ -519,7 +519,8 @@ CoA.Battleground.WideBrackets.ClassTuning.FollowLiftLevel = 0
 #                     outside its table, block value, maximum health, maximum mana and combat rating
 #                     bonuses, stat terms that feed an aura amount, an absorb, a health leech or a
 #                     resource effect, stat terms computed by individual spell handlers, a flat bonus
-#                     that another spell passes to a weapon strike, weapon damage that a shapeshift form
+#                     that another spell passes to a weapon strike, spells whose amount is copied from
+#                     another spell, weapon damage that a shapeshift form
 #                     replaces with a level-based value, the base damage of a disarmed main hand, the
 #                     ammunition damage of classes that use ammunition and the other spells the output
 #                     ratio does not scale (such as the Templar spells it leaves out on purpose). The
