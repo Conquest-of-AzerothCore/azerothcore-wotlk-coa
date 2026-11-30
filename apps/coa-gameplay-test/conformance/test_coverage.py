@@ -33,6 +33,7 @@ from passives import PASSIVE_DELTA, POWER_NAMES, RATING_NAMES
 from procs import PROC_CHECK
 from triggers import TRIGGER_CHECK
 from values import GAP_CLOSER_DISTANCE, Expectation
+import coverage as coverage_module
 
 CLASS = {'class_id': 19, 'class_name': 'Templar', 'level': 60}
 CLASS_AURA = 887007
@@ -2313,6 +2314,27 @@ class WitchHunterExtraMetricsEvidenceTest(unittest.TestCase):
             label = f'1 behaviour_metric_delta {metric}_form_guard'
             read = judged(label, BEHAVIOUR_METRIC_DELTA, metric, contrast=LEARNED_CONTRAST)
             self.assertEqual(evidence_of([claim('Deals 50 Fire damage while in this form.', label)], [read])[0], [DATA])
+
+
+
+class GeneratedMetricEvidenceTests(unittest.TestCase):
+    def expectation(self, check: str, **model) -> Expectation:
+        return Expectation(f'1 {check}', check, 1, 1, None, '1', 'rule', model)
+
+    def test_spell_charges_reads_back_like_cooldown_ms(self):
+        self.assertEqual(METRIC_EVIDENCE['spell_charges'], READBACK)
+        self.assertEqual(METRIC_EVIDENCE['spell_charges'], METRIC_EVIDENCE['cooldown_ms'])
+
+    def test_a_judged_metric_without_an_evidence_class_is_refused_at_generation(self):
+        with self.assertRaisesRegex(EvidenceError, "metric 'no_such_metric' has no evidence class"):
+            coverage_module.require_generated_metric_evidence(
+                [self.expectation(BEHAVIOUR_METRIC_DELTA, metric='no_such_metric')])
+
+    def test_known_metrics_and_checks_judged_without_a_metric_pass(self):
+        coverage_module.require_generated_metric_evidence([
+            self.expectation(BEHAVIOUR_METRIC_DELTA, metric='spell_charges'),
+            self.expectation(BEHAVIOUR_METRIC_DELTA, metric='no_such_metric', evidence_metric='aura'),
+            self.expectation(BEHAVIOUR_CHARGE_RECHARGE, metric='no_such_metric')])
 
 
 if __name__ == '__main__':
