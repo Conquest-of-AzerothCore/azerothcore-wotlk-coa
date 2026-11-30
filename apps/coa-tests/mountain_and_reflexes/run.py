@@ -34,7 +34,7 @@ struct AuraScript
     uint32 caster = 1;
     uint8 stacks = 1;
     bool prevented = false;
-    Hook DoCheckProc, OnEffectProc, AfterEffectApply;
+    Hook DoCheckProc, OnEffectProc, AfterEffectApply, AfterEffectRemove;
     virtual bool Validate(SpellInfo const*) { return true; }
     virtual void Register() { }
     bool ValidateSpellInfo(std::initializer_list<uint32>) { return true; }
@@ -53,6 +53,8 @@ constexpr int GLOBALHOOK_ON_LOAD_SPELL_CUSTOM_ATTR = 1;
 #define AuraCheckProcFn(...) 0
 #define AuraEffectProcFn(...) 0
 #define AuraEffectApplyFn(...) 0
+#define AuraEffectRemoveFn(...) 0
+constexpr int UNITHOOK_ON_HEALTH_CHANGED = 7;
 '''
 
 
@@ -78,7 +80,14 @@ def main():
         enums.extend(native.extractor.extract(source, r"enum " + name + r"\b") + ";" for name in names)
     code = (HERE.parent / "pooled_vitality/harness.cpp").read_text().replace("// NATIVE_ENUMS", "\n".join(enums))
     code = "#define MAX_SPELLMOD 32\n" + code
-    code = code.replace("struct EffectRecord {", "struct EffectRecord { int32 value=25; int32 CalcValue(Unit const*) const { return value; }")
+    code = code.replace("struct EffectRecord {", "struct EffectRecord { int32 value=25; uint32 ApplyAuraName = 0; "
+                        "int32 CalcValue(Unit const*) const { return value; } "
+                        "bool IsAura(AuraType aura) const { return ApplyAuraName == uint32(aura); }")
+    code = code.replace("SpellInfo const* GetSpellInfo(uint32 id) {", "SpellInfo const* AssertSpellInfo(uint32 id) "
+                        "{ return &rows.at(id); }\n    SpellInfo const* GetSpellInfo(uint32 id) {")
+    code = code.replace("virtual void ModifySpellEffectBaseValue(Unit const*, SpellInfo const*, uint8, float&) { }",
+                        "virtual void ModifySpellEffectBaseValue(Unit const*, SpellInfo const*, uint8, float&) { }\n"
+                        "    virtual void OnHealthChanged(Unit*) { }")
     code = code.replace("std::array<EffectRecord, 3> Effects{};", "std::array<EffectRecord, 3> Effects{}; std::array<uint32,3> SpellFamilyFlags{};")
     code = code.replace("struct Player;", "struct Creature { bool IsTotem() const { return false; } bool isWorldBoss() const { return false; } }; struct Player;")
     code = code.replace("virtual Player* ToPlayer() { return nullptr; }", """virtual Player* ToPlayer() { return nullptr; }
@@ -88,7 +97,9 @@ def main():
         float GetTotalAuraModifier(AuraType) const { return 0; }
         bool HealthBelowPct(uint32 pct) const { return uint64(health)*100 < uint64(maxHealth)*pct; }
         bool IsValidAttackTarget(Unit* target) const { return target != this && target->IsAlive(); }
-        bool IsFriendlyTo(Unit* target) const { return target == this; }""")
+        bool IsFriendlyTo(Unit* target) const { return target == this; }
+        bool HasAura(uint32 id, uint32 owner) const { return HasAura(id) && auras.at(id).caster == owner; }
+        void AddAura(uint32 id, Unit* target) { target->auras[id] = {guid, 1}; }""")
     code = code.replace("Player* ToPlayer() override { return this; }", """Player* ToPlayer() override { return this; }
         Player const* ToPlayer() const override { return this; }
         float GetRealDodge() const { return 7; }""")
