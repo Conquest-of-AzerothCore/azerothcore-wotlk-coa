@@ -85,6 +85,21 @@ appendix).
 - Trust order: server data and owner rulings, then live captures, then official pages, then fan-written notes.
 - No ADR found. ADRs 0286-0289 record such searches.
 - The order differs from `references/sources.md`; conformance work uses the order above.
+- Amended by G-44 (proposed) for the expected server value when the DBC and the tooltip text disagree.
+
+**G-44. Expected values: live logs, then DBC values, then tooltip text.** Proposed (Reaper PR, for the owner's
+review). 2026-11-30, owner, in the Reaper (class 30) pass; amends G-11.
+- Provisional number: a common ruling added on the Reaper branch; the owner numbers it at merge (ADR 0583).
+- The expected server value comes from the live combat logs when they hold the spell, then from the server DBC set,
+  then from the tooltip text.
+- When the tooltip text diverges from the DBC, the server follows the DBC: the claim is judged against the DBC value
+  and recorded at status 2 with a "text-align" note, and the client text is aligned in a separate client-text change
+  (lab render first, D-217).
+- Exceptions: coefficients and CoA server-side rules, which have no DBC field, take the tooltip unless the live logs
+  contradict it; DBC silence is not a contrary value (a condition the DBC cannot express is built from the text).
+- Scope: retroactive inside the Reaper (owner ruling Q-r7-2), forward for every later class; the finished classes'
+  recorded decisions stay as merged. It supersedes O-37 (Sun Cleric ADR 0044) for later cases.
+- Recorded in Reaper ADR 0029. G-1 still governs the reading of the text where the DBC states nothing contrary.
 
 **G-12. "No path" needs every grant path.** 2026-11-11, mentor. A conclusion that a spell cannot be obtained lists every
 table and code path that can grant it:
