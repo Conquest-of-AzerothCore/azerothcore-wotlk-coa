@@ -6971,6 +6971,7 @@
         ]
       },
       "critical": false,
+      "trials": 20,
       "void_on_cast_failure": true,
       "expected_source": "Spectre's Call 705386 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectMiscValue[0] 22 SPELLMOD_DOT, EffectBasePoints[0] 14 + 1 = +15% ($s1 is Effect[0]), EffectSpellClassMask word 1 536872960 holds Deathwind (SpellFamilyFlags[1] 536870912). Deathwind Rank 7 502994 (SpellLevel 59, the level-60 rank) is a persistent area (Effect[0] 27, aura 53 PERIODIC_LEECH every 2000 ms, DurationIndex 1 = 10000 ms, 300 Runic Power). Each trial casts it at the dummy (10 yd) and waits 10500 ms, so its five ticks land and no cloud of one trial ticks in the next. Non-critical ticks without the talent (control) and with it: expected mean ratio 1.15 (band 5% of the value). beeg spellpen 823764 on the caster in both arms. Reference search 2026-11-30: coa-history 705386: 0 events in 186 logs; nothing found beyond the tooltip and the DBC. Attack power is held at 20000 by the harness fixture in both arms (prove-02: at the reference 394 AP the die and roll spread left Murder and Deathwind at insufficient_trials), so the AP term dominates the roll; the percent modifier scales the whole hit, so the ratio is unchanged.",
       "fixture": {
@@ -7009,6 +7010,7 @@
         ]
       },
       "critical": false,
+      "trials": 20,
       "void_on_cast_failure": true,
       "expected_source": "Spectre's Call 707802 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectMiscValue[0] 22 SPELLMOD_DOT, EffectBasePoints[0] 29 + 1 = +30% ($s1 is Effect[0]), EffectSpellClassMask word 1 536872960 holds Deathwind (SpellFamilyFlags[1] 536870912). Deathwind Rank 7 502994 (SpellLevel 59, the level-60 rank) is a persistent area (Effect[0] 27, aura 53 PERIODIC_LEECH every 2000 ms, DurationIndex 1 = 10000 ms, 300 Runic Power). Each trial casts it at the dummy (10 yd) and waits 10500 ms, so its five ticks land and no cloud of one trial ticks in the next. Non-critical ticks without the talent (control) and with it: expected mean ratio 1.3 (band 5% of the value). beeg spellpen 823764 on the caster in both arms. Reference search 2026-11-30: coa-history 707802: 0 events in 186 logs; nothing found beyond the tooltip and the DBC. Attack power is held at 20000 by the harness fixture in both arms (prove-02: at the reference 394 AP the die and roll spread left Murder and Deathwind at insufficient_trials), so the AP term dominates the roll; the percent modifier scales the whole hit, so the ratio is unchanged.",
       "fixture": {
@@ -9743,6 +9745,7 @@
         ]
       },
       "critical": false,
+      "trials": 20,
       "void_on_cast_failure": true,
       "expected_source": "Ghostly Magic 807889 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectMiscValue[1] 0 SPELLMOD_DAMAGE, EffectBasePoints[1] 19 + 1 = +20% on word 0 8388608 = SpellFamilyFlags[0] of Soul Bolt Damage 500627, the hit of Reliquary of the Lost 500631 (Effect[1] aura 23 periodic trigger 500629 every 50 ms, bolts launched over 5 sec). Reliquary needs Reaped Soul 500363 (CasterAuraSpell): 3 stacks set before every trial in both arms (precondition fixture). Each trial casts Reliquary with the dummy 8 yd ahead and waits 5500 ms. Non-critical 500627 hits without and with 807889: mean ratio 1.2, band 5%. Attack power fixture 20000 ($AP*.4 term) and 823764 in both arms. Reference search 2026-11-30: coa-history 500631: 2199 SPELL_ENERGIZE in 20 logs; nothing found beyond the tooltip and the DBC. Gap G-3 closed: the prove pilot caps the kept trials at the one-scenario limit (ADR 1393)."
     },
@@ -9791,6 +9794,7 @@
         ]
       },
       "critical": false,
+      "trials": 20,
       "void_on_cast_failure": true,
       "expected_source": "Purgatory 504047 Effect[0] aura 108 SPELLMOD_DAMAGE, EffectBasePoints[0] 19 + 1 = +20% on EffectSpellClassMask word 0 8388608 = SpellFamilyFlags[0] of Soul Bolt Damage 500627 (the hit of Reliquary of the Lost 500631) and word 1 8192 (Soulrend, the soulrend entry). Ghostly Magic Reliquary shape (prove-14, ok both runs): Reliquary cast at an 8 yd dummy, 5500 ms per trial, 3 Reaped Souls 500363 before every trial (Reliquary CasterAuraSpell), 823764 removes resists, attack power fixture 20000; one 504047 stack set in the treatment arm only (the gain itself is the gain entry, claim 73). Non-critical Soul Bolt hits: ratio 1.2. Kept trials capped at the one-scenario limit (ADR 1393). Reference search 2026-11-30: coa-history Purgatory 504047 applied 28 and 13 doses in 1 log, 'Soul Bolt Damage' 0 events: no damage figure."
     },
@@ -9926,6 +9930,42 @@
       "critical": false,
       "trials": 20,
       "expected_source": "Owner ruling Q-c1-3 revised (2026-11-30, owner rule: live logs, then DBC, then tooltip; P/flow/brief-common.md): Soul Harvest 573050 keeps the DBC per-level points. 573050 Effect[0] 9 SPELL_EFFECT_HEALTH_LEECH, EffectBasePoints 0, EffectDieSides 1, EffectRealPointsPerLevel 0.85, BaseLevel 2 / SpellLevel 2: SpellEffectInfo::CalcValue (SpellInfo.cpp:478-497) at level 60 gives 0 + int(58 x 0.85) = 49, + the 1-point roll = 50; spell_bonus_data {573050, direct 0.1, ap 0.05} (rev_20260914_14_mountain_and_reflexes.sql) adds 0.05 x AP (spell power 0 at the reference). Attack power 394: 50 + 19.7 = 69.7; with QA Test +1000 Melee and Ranged AP 10031 (Effect[0] aura 99 +1000) in the treatment arm only: 50 + 69.7 = 119.7; ratio 1.717360. The tooltip's $m1+0 alone (20.7 / 70.7, ratio 3.415) is excluded: text-align case. 573050 is cast directly at the dummy (the blast both parents name: Soul Harvest 504012 Effect[0] aura 42 EffectTriggerSpell 573050, claim 63, and Spiritual Reflexes 705436 'dodging an attack unleashes Soul Harvest', claim 209; both tooltips embed 573050's text with @s:573050:0@); 823764 removes resists; non-critical hits. Reference search 2026-11-30: coa-history 573050: 0 events in 186 logs ('Soul Harvest' matches only Soul Harvester 804312 auras): no live figure, so the DBC value is the expectation."
+    },
+    {
+      "spell": 573050,
+      "kind": "hit_ratio",
+      "name": "Soul Harvest blast (+1000 spell power, claims 63 and 209)",
+      "variant": "blast_sp",
+      "label_suffix": "blast_sp",
+      "quote": "Blasts your target for ${$m1+0+$AP*0.05+$sps*0.1} Shadow Damage,",
+      "expected": 2.44928,
+      "observe_spell": 573050,
+      "cast_wait_ms": 1600,
+      "weapon_set": "Soul",
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "expected_source": "SP audit M-r11-7, expected written before the run: the $sps*0.1 term of ${$m1+0+$AP*0.05+$sps*0.1}. spell_bonus_data {573050, direct_bonus 0.1, ap_bonus 0.05} (rev_20260914_14_mountain_and_reflexes.sql:17): Unit::SpellDamageBonusDone (Unit.cpp:10014-10060) adds int32(0.05 x AP) and int32(SP x 0.1 x CalculateLevelPenalty); 573050 SpellLevel 2 >= MaxLevel 0, so the level penalty is 1.0 (Unit.cpp:3710-3711). Base 50 (EffectBasePoints 0 + DieSides 1, RealPointsPerLevel 0.85 from BaseLevel 2: +49 at level 60, owner ruling Q-c1-3 v2), AP 394: 50 + 19 = 69 (measured 69 by blast_ap); QA Test +1000 SP 10030 (aura 345 SPELL_AURA_ASCENSION_MOD_SPELL_POWER_FLAT, EffectMiscValue 127 covers Shadow) in the treatment arm only: 69 + 100 = 169, ratio 2.44928 (unrounded 169.7 / 69.7 = 2.43472, inside the same band). Readings that must alert: no SP term 1.0, a 0.05 SP term 1.72. 823764 removes resists in both arms; non-critical hits; 573050 cast directly at the dummy (blast_ap shape)."
     },
     {
       "spell": 804054,
@@ -18036,6 +18076,57 @@
       "expected_source": "Soulrend 572342 Effect[0] SCHOOL_DAMAGE BasePoints 431, DieSides 33 (rolls 432..464, mean 448), plus $AP*.36 and $sps*.297 (spell power 0 at the reference). Attack power 394: 448 + 141.84 = 589.84; with QA Test +1000 AP 10031 in the treatment arm only: 448 + 501.84 = 949.84; ratio 1.610335. Soul Infusion 803031 and 3 Reaped Souls 500363 are set before every trial (the cast needs and consumes them); 823764 removes resists in both arms. Non-critical hits at the dummy in melee range."
     },
     {
+      "spell": 572342,
+      "name": "Soulrend (damage, +1000 spell power)",
+      "kind": "hit_ratio",
+      "variant": "sp",
+      "label_suffix": "sp",
+      "quote": "Rend an enemies soul, dealing ${$m1+0+$AP*.36+$sps*.297} Shadow damage,",
+      "expected": 1.504244,
+      "observe_spell": 572342,
+      "cast_wait_ms": 1600,
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            500363,
+            3
+          ],
+          [
+            803031,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            500363,
+            3
+          ],
+          [
+            803031,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "expected_source": "SP audit M-r11-7, expected written before the run: the $sps*.297 term of ${$m1+0+$AP*.36+$sps*.297}. Soulrend 572342 Effect[0] SCHOOL_DAMAGE BasePoints 431, DieSides 33 (432..464, mean 448), SchoolMask 32 Shadow; AP 394 adds int32(0.36 x 394) = 141 (control 589, measured 589.0 by the ap entry). 572342 SpellLevel 60, MaxLevel 67 at level 60: CalculateLevelPenalty 1.0 (Unit.cpp:3713-3723: no penalty below 20, factor (60 + 6) / 60 capped at 1). QA Test +1000 SP 10030 (aura 345, EffectMiscValue 127) in the treatment arm only: + int32(1000 x 0.297) = 297, 886 against 589, ratio 1.504244. Readings that must alert: no SP term 1.0. Soul Infusion 803031 and 3 Reaped Souls 500363 before every trial (the ap entry shape); 823764 removes resists in both arms; non-critical hits."
+    },
+    {
       "spell": 807721,
       "name": "Ghastly Screech (damage at the end, +1000 attack power)",
       "kind": "hit_ratio",
@@ -19099,6 +19190,43 @@
       "critical": false,
       "trials": 20,
       "expected_source": "Deathwind 502994 Effect[0] aura 53 PERIODIC_LEECH, BasePoints 74, DieSides 16 (ticks 75..90, mean 82.5), plus $sps*.04 (spell power 0) and $AP*.15. Attack power 394: 82.5 + 59.1 = 141.6 per tick; with 10 stacks of QA Test 10031 (+10000) in the treatment arm only: 82.5 + 1559.1 = 1641.6; ratio 11.593220. Non-critical ticks on the dummy over the 10000 ms area (amplitude 2000), 823764 against resists in both arms."
+    },
+    {
+      "spell": 502994,
+      "name": "Deathwind (tick damage, +10000 spell power)",
+      "kind": "hit_ratio",
+      "variant": "sp",
+      "label_suffix": "sp",
+      "quote": "enemies in the area take ${$m1+0+$sps*.04+$AP*.15} Frost damage,",
+      "expected": 3.826855,
+      "observe_spell": 502994,
+      "cast_power": 1000,
+      "cast_wait_ms": 10500,
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            10
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "parts": 3,
+      "expected_source": "SP audit M-r11-7, expected written before the run: the $sps*.04 term of ${$m1+0+$sps*.04+$AP*.15} per tick. Deathwind 502994 Effect[0] aura 53 PERIODIC_LEECH every 2000 ms, BasePoints 74, DieSides 16 (75..90, mean 82.5), SchoolMask 16 Frost; AP 394 adds int32(0.15 x 394) = 59 per tick (control 141.5; the ap entry measured 140.7). AscensionReaperDeathwind.cpp:47-49 sets IgnoreSpellLevelPenalty for the level-59 rank, so the spell power term has no level penalty (Unit.cpp:3707). 10 stacks of QA Test +1000 SP 10030 (aura 345, EffectMiscValue 127 covers Frost; StackAmount 50) in the treatment arm only: + int32(0.04 x 10000) = 400 per tick, 541.5 against 141.5, ratio 3.826855. Readings that must alert: no SP term 1.0, a 0.03 term 3.12, a 0.05 term 4.53. Non-critical ticks on the dummy over the 10000 ms area, 823764 against resists in both arms (the ap entry shape). Sizing: the lot-ready prove-01 pilot sized 35 trials per arm and run 1 needed 30 (insufficient_trials, half-width 8.17 above 7.07), while one scenario holds 22, so 3 pooled parts (ADR 0195)."
     },
     {
       "spell": 803030,
@@ -20596,5 +20724,147 @@
     "807740": "Harvest",
     "807888": "Harvest",
     "807889": "Soul"
-  }
+  },
+  "value_links": [
+    {
+      "label": "300565 effect_value #1",
+      "checked_by": [
+        "300565 behaviour_metric_delta fragment_rate"
+      ],
+      "arithmetic": "$h = 300565 ProcChance 15 (server DBC set 4e4ed9ba); fragment_rate measures the Soul Fragment 805077 casts per landed Soul Strike, 0 events unlearned, its 99% interval inside the band [0.13, 0.17] (lot C prove-27: 0.1536)"
+    },
+    {
+      "label": "301193 effect_value #0",
+      "checked_by": [
+        "301193 proc_rate"
+      ],
+      "arithmetic": "$h = 301193 ProcChance 8 (server DBC set 4e4ed9ba); 301193 proc_rate measures the extra Soul Bolt 500618 casts per Reliquary of the Lost cast, 0 events without the talent, its 99% interval inside the band [0.06, 0.10] (lot B prove-34: 0.0800)"
+    },
+    {
+      "label": "301986 effect_value #1",
+      "checked_by": [
+        "301986 behaviour_metric_delta scythe_rate"
+      ],
+      "arithmetic": "$h = 301986 ProcChance 10 (server DBC set 4e4ed9ba); scythe_rate measures the Spectral Scythe 500576 casts per Reaped Soul generated, 0 events unlearned, its 99% interval inside the band [0.08, 0.12] (lot C prove-28: 0.1010)"
+    },
+    {
+      "label": "500286 effect_value #0",
+      "checked_by": [
+        "500286 proc_rate avoided"
+      ],
+      "arithmetic": "$h = 500286 ProcChance 50 (server DBC set 4e4ed9ba); 500286 proc_rate avoided measures the Soul Fragment 805077 casts per dodged or parried swing (spell_proc Chance 50 agrees), its 99% interval inside the band [0.475, 0.525] (lot C prove-30: 0.5012)"
+    },
+    {
+      "label": "561127 effect_value #1",
+      "checked_by": [
+        "561127 proc_rate"
+      ],
+      "arithmetic": "$h = 561127 ProcChance 8 (server DBC set 4e4ed9ba); 561127 proc_rate measures the 705964 casts per dual-wield melee hit, its 99% interval inside the band [0.06, 0.10] (lot B prove-29: 0.0814)"
+    },
+    {
+      "label": "561340 effect_value #1",
+      "checked_by": [
+        "561340 proc_rate"
+      ],
+      "arithmetic": "$h = 561340 ProcChance 15 (server DBC set 4e4ed9ba); 561340 proc_rate measures the 705964 casts per dual-wield melee hit, its 99% interval inside the band [0.13, 0.17] (lot B prove-29: 0.1555)"
+    },
+    {
+      "label": "573039 effect_value #0",
+      "checked_by": [
+        "573039 behaviour_metric_delta proc_rate"
+      ],
+      "arithmetic": "$h = 573039 ProcChance 5 (server DBC set 4e4ed9ba); proc_rate measures the Extinction grants per direct Physical hit, 0 events unlearned, its 99% interval inside the band [0.03, 0.07] (lot A prove-32: 0.0431)"
+    },
+    {
+      "label": "705403 effect_value #0",
+      "checked_by": [
+        "705403 behaviour_metric_delta refund_rate"
+      ],
+      "arithmetic": "$h = 705403 ProcChance 40 (server DBC set 4e4ed9ba); refund_rate measures the Reaped Soul refunds per Soulrend, 0 events unlearned, its 99% interval inside the band [0.38, 0.42] (lot C prove-28: 0.3967)"
+    },
+    {
+      "label": "705414 effect_value #0",
+      "checked_by": [
+        "705414 proc_rate"
+      ],
+      "arithmetic": "$h = 705414 ProcChance 20 (server DBC set 4e4ed9ba); 705414 proc_rate measures the free repeat casts of Slaughter 500434 per player Slaughter cast, its 99% interval inside the band [0.18, 0.22] (lot A prove-32: 0.2045)"
+    },
+    {
+      "label": "301213 effect_value #0",
+      "checked_by": [
+        "301213 cost_gate 500646 soul_strike without",
+        "301213 cost_gate 500646 soul_strike with",
+        "301213 cost_gate 500646 soul_strike beyond"
+      ],
+      "arithmetic": "$/10s;s1 = (301213 Effect[0] aura 107 SPELLMOD_COST EffectBasePoints -101 + DieSides 1 = -100) / 10 = 10 Runic Power off Soul Strike 500646 (ManaCost 400, 40 shown; server DBC set 4e4ed9ba); the cost gate discriminates the 100 exactly: 300 Runic Power refused without the talent, accepted with it, 299 refused with it (lot C prove-01)"
+    },
+    {
+      "label": "504014 effect_value #0",
+      "checked_by": [
+        "504014 behaviour_metric_delta damage_base",
+        "504014 behaviour_metric_delta damage_ap"
+      ],
+      "arithmetic": "${$AP*0.342}: 504014 Effect[1] SCHOOL_DAMAGE base 2 (EffectBasePoints 1 + DieSides 1, server DBC set 4e4ed9ba) plus int(0.342 x AP): 136 at the reference AP 394 (damage_base, 134..138) and 3556 at AP 10394 (damage_ap, 3552..3560), so the AP slope is (3556 - 136) / 10000 = 0.342 (lot A prove-18)"
+    },
+    {
+      "label": "524939 effect_value #0",
+      "checked_by": [
+        "524939 behaviour_metric_delta str_amount",
+        "524939 behaviour_metric_delta soul_strike_value"
+      ],
+      "arithmetic": "${$STR*0.3} at the reference Strength 84 = 25.2 -> int 25 (aura_ascension_reaper_jailers_will_helper::Calculate, AscensionReaperTalentProcs.cpp:105-109): str_amount reads the 578264 SPELLMOD_EFFECT2 amount 25 exactly (0.25 gives 21, 0.35 gives 29) and soul_strike_value Soul Strike effect 1 at 157 without and 182 with the talent (lot C prove-16)"
+    },
+    {
+      "label": "561376 aura_duration_ms #0",
+      "checked_by": [
+        "561376 behaviour_metric_delta lure_held",
+        "561376 behaviour_metric_delta lure_gone"
+      ],
+      "arithmetic": "$d = 561376 DurationIndex 8 = SpellDuration 15000 ms (server DBC set 4e4ed9ba), the summon duration of the lure 557911: lure_held reads it present at 14580 ms and lure_gone absent at 15400 ms after the cast, an end bracketed within 3% (lot C prove-49)"
+    },
+    {
+      "label": "573425 aura_duration_ms #0",
+      "checked_by": [
+        "573425 behaviour_metric_delta visage_lifetime",
+        "573425 behaviour_metric_delta visage_gone"
+      ],
+      "arithmetic": "$d = 573425 DurationIndex 1 = SpellDuration 10000 ms (server DBC set 4e4ed9ba), the summon duration of Uncanny Likeness 840000: present at 9509 ms (window 9450..9900) and gone at 10509 ms (window 10450..10900) of game time after the cast (lot B prove-27)"
+    },
+    {
+      "label": "704193 effect_value #3",
+      "checked_by": [
+        "500523 behaviour_metric_delta cone_cap"
+      ],
+      "arithmetic": "$i of the embedded Decimate text (704193 Description @s:500523:0@; the sibling labels read 500523e0/e1) = 500523 MaxAffectedTargets 10 (server DBC set 4e4ed9ba; 704193 has 0): cone_cap counts exactly 10 Decimate hits over the primary and 11 area dummies inside the cone (lot C prove-50)"
+    },
+    {
+      "label": "804053 effect_value #0",
+      "checked_by": [
+        "804053 behaviour_metric_delta speed"
+      ],
+      "arithmetic": "$560362s3 = 560362 EffectBasePoints[2] 29 + 1 = 30 (server DBC set 4e4ed9ba; the reader stops at 560362 Effect[2] 0), the same +30 the server applies through 560591 Effect[2] aura 31 MOD_INCREASE_SPEED BasePoints 29 (AscensionReaperTalents.cpp:612-642): speed reads run_speed_rate 1.04 = 1.3 x 0.8 in Underwalk exactly (0.8 without the talent, claim 256; lot B prove-26)"
+    },
+    {
+      "label": "805181 aura_amplitude_ms #2",
+      "checked_by": [
+        "805181 behaviour_metric_delta heal_ticks",
+        "805181 spell_duration 805182 #3"
+      ],
+      "arithmetic": "$805182t1 = 805182 EffectAmplitude[0] 2000 ms over DurationIndex 1 = 10000 ms, AttributesEx5 0 (server DBC set 4e4ed9ba): heal_ticks counts exactly 5 heals of 805183 (a 2500 ms period gives 4, 1667 ms gives 6) with the duration read by 805181 spell_duration 805182 #3 (lot C prove-39)"
+    },
+    {
+      "label": "805716 effect_value #1",
+      "checked_by": [
+        "805716 behaviour_metric_delta shield_cap"
+      ],
+      "arithmetic": "$i = 805716 MaxAffectedTargets 8 (server DBC set 4e4ed9ba; Spell.cpp:1414 keeps at most that many): shield_cap reads exactly 8 shields over the caster and nine grouped allies inside 20 yd (lot C prove-45)"
+    },
+    {
+      "label": "807740 aura_duration_ms #1",
+      "checked_by": [
+        "807740 behaviour_expiry lockout"
+      ],
+      "arithmetic": "$d = 807740 DurationIndex 27 = SpellDuration 3000 ms (server DBC set 4e4ed9ba): lockout reads the Arcane school prohibited 2876..2926 ms after the interrupt and free 3026..3126 ms after it, an end inside 2876..3126 ms (lot A prove-27)"
+    }
+  ]
 }
