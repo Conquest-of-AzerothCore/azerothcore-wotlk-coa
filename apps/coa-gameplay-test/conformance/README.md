@@ -53,7 +53,10 @@ python3 -B conformance.py rerun [--class N]... [--records FILE] [--out DIR] [--g
 
 `--class` narrows the selection (an unfinished class is refused). `--out` must be new or empty; it defaults to
 `<worktree>/.cache/conformance/rerun/<UTC YYYYmmdd-HHMMSS>`. `--gameplay-jobs` defaults to 2; `--gameplay-db-workers`
-and `--settings` are passed to `verify_all.py`.
+and `--settings` are passed to `verify_all.py`. The command always passes `--gameplay-cpu-spread`, which starts each
+simulated worldserver pinned to one L3 cache group and pins nothing on a CPU with a single L3 (see
+`docs/coa/verification.md`, Several simulated servers); `rerun.json` `gameplay` records `cpu_spread` and each
+server's `cpu_affinity`.
 
 The records map is a JSON object from `<class_name>/<generation>` to the compare output directory of its count of
 record, relative paths resolved against the map's folder:

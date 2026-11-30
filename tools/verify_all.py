@@ -6,7 +6,8 @@ Stages run in order: source, build, unit, harness, gameplay. --stages and --skip
 Gameplay runs by default in one worldserver on a simulated clock, with --gameplay-lanes concurrent cases and
 --gameplay-db-workers character database workers at READ-COMMITTED isolation; --gameplay-jobs N runs N such
 worldservers, each with its own world-cache slot, and spreads exclusive cases over them. Accelerated failures
-remain failed; --gameplay-real-pace-rerun explicitly enables slower same-server diagnostics. --gameplay-clock real
+remain failed; --gameplay-real-pace-rerun explicitly enables slower same-server diagnostics; --gameplay-cpu-spread
+pins each simulated worldserver to one L3 cache group of the CPU (Linux). --gameplay-clock real
 runs the real-clock reference instead: --gameplay-jobs parallel worldservers, one case at a time each, with one
 character database worker and isolated single-mode reruns.
 Settings come from the optional conf/verify-all.json plus auto-detection. --plan prints the resolved plan as JSON
@@ -120,6 +121,7 @@ class Context:
     gameplay_db_workers: int = 1
     gameplay_real_pace_rerun: bool = False
     gameplay_copy_workers: int | None = None
+    gameplay_cpu_spread: bool = False
 
 
 def absolute(value, base):
@@ -1006,6 +1008,8 @@ def gameplay_command(context):
     if context.gameplay_clock == SIMULATED_CLOCK:
         command += ['--clock', SIMULATED_CLOCK, '--lanes', context.gameplay_lanes,
                     '--character-db-workers', context.gameplay_db_workers]
+        if context.gameplay_cpu_spread:
+            command.append('--cpu-spread')
     if context.gameplay_copy_workers:
         command += ['--copy-workers', context.gameplay_copy_workers]
     if context.gameplay_real_pace_rerun:
@@ -1287,6 +1291,7 @@ def stage_plan(name, context):
         plan['clock'] = context.gameplay_clock
         plan['lanes'] = context.gameplay_lanes
         plan['db_workers'] = context.gameplay_db_workers
+        plan['cpu_spread'] = context.gameplay_cpu_spread
     return plan
 
 
@@ -1359,6 +1364,9 @@ def parser():
                         help='Asynchronous character database workers of the simulated-clock worldserver '
                              f'(default: settings gameplay_db_workers or {DEFAULT_GAMEPLAY_DB_WORKERS}; the real clock '
                              'keeps 1)')
+    result.add_argument('--gameplay-cpu-spread', action='store_true',
+                        help='Pin simulated-clock worldserver k to the CPUs of L3 cache group k mod <groups> '
+                             '(default: off; Linux; requires --gameplay-clock simulated)')
     result.add_argument('--output', type=Path, help='New or empty result directory')
     world = result.add_mutually_exclusive_group()
     world.add_argument('--fresh-databases', dest='world_databases', action='store_const', const='fresh',
@@ -1413,6 +1421,9 @@ def check_gameplay_concurrency(args):
     if args.gameplay_clock == REAL_CLOCK and args.gameplay_db_workers not in (None, 1):
         raise ValueError('--gameplay-db-workers above 1 requires --gameplay-clock simulated; real-clock worldservers '
                          'keep one character database worker')
+    if args.gameplay_clock == REAL_CLOCK and args.gameplay_cpu_spread:
+        raise ValueError('--gameplay-cpu-spread requires --gameplay-clock simulated; real-clock worldservers '
+                         'start unpinned')
 
 
 def gameplay_concurrency(args, raw, cpu):
@@ -1450,7 +1461,8 @@ def prepare(args, root, environment):
     scenarios = resolve_scenarios(args) if 'gameplay' in stages else []
     context = Context(root, raw, settings, output, stages, jobs, gameplay_jobs, args.gameplay_clock, gameplay_lanes,
                       args.base, scenarios, harness, environment, args.world_databases,
-                      gameplay_db_workers(args, raw), args.gameplay_real_pace_rerun, raw.get('gameplay_copy_workers'))
+                      gameplay_db_workers(args, raw), args.gameplay_real_pace_rerun, raw.get('gameplay_copy_workers'),
+                      args.gameplay_cpu_spread)
     check_command_length(context)
     if not args.plan:
         context.output = claim_output(requested, root)

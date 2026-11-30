@@ -27,6 +27,7 @@ MACHINE = {'start': {'load_average': [1.5, 2.0, 2.5], 'worldservers': 0, 'cpus':
            'end': {'load_average': [3.0, 2.5, 2.0], 'worldservers': 1, 'cpus': 32}}
 GAMEPLAY = {'jobs': 2, 'lanes': 2, 'clock': 'simulated', 'binary_sha256': BUILD,
             'counts': {'passed': 6, 'failed': 0, 'not_run': 0}}
+PINNED = [[0, 1, 4, 5], [2, 3, 6, 7]]
 SELECTED = ('templar-all', 'templar-stack', 'necromancer-all')
 ALL_NAMES = [entry.name for entry in rerun_entries()]
 RECORD_KEYS = {entry.name: entry.record_key for entry in rerun_entries()}
@@ -108,7 +109,11 @@ class FakeRunner:
                 json.dumps({'scenario_sha256': hashlib.sha256(file.read_bytes()).hexdigest(),
                             'binary_sha256': BUILD}), encoding='utf-8')
         (output / 'gameplay').mkdir(parents=True, exist_ok=True)
-        (output / 'gameplay' / 'gameplay.json').write_text(json.dumps(GAMEPLAY), encoding='utf-8')
+        spread = '--gameplay-cpu-spread' in command
+        played = {**GAMEPLAY, 'simulation': {'cpu_spread': spread},
+                  'servers': [{'slot': slot, 'cpu_affinity': cpus if spread else None}
+                              for slot, cpus in enumerate(PINNED)]}
+        (output / 'gameplay' / 'gameplay.json').write_text(json.dumps(played), encoding='utf-8')
         report = output / 'report.json'
         report.write_text(json.dumps({'seconds': REPORT_SECONDS, 'machine': MACHINE,
                                       'stages': {'build': {'status': 'passed', 'seconds': BUILD_SECONDS},
@@ -198,6 +203,7 @@ class SelectionTest(RerunCase):
         command = verify[0]
         self.assertEqual(argument(command, '--stages'), 'build,gameplay')
         self.assertEqual(argument(command, '--gameplay-jobs'), '2')
+        self.assertEqual(command.count('--gameplay-cpu-spread'), 1)
         self.assertEqual(command[-1], f'@{self.out / SCENARIO_LIST}')
         expected = [str(self.out / 'generated' / name / 'scenarios' / f'{scenario_key(name, number)}.json')
                     for name in SELECTED for number in (0, 1)]
@@ -380,7 +386,7 @@ class RecordTest(RerunCase):
         self.assertEqual(document['cases'], 6)
         self.assertEqual(document['minutes_per_1000_cases'], round(600 / 60 / 6 * 1000, 2))
         self.assertEqual(document['machine'], MACHINE)
-        self.assertEqual(document['gameplay'], GAMEPLAY)
+        self.assertEqual(document['gameplay'], {**GAMEPLAY, 'cpu_spread': True, 'cpu_affinity': PINNED})
         self.assertEqual(document['finished_classes'], len(FINISHED_CLASSES))
         self.assertEqual(document['selected'], list(SELECTED))
         self.assertIsInstance(document['head'], str)

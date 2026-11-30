@@ -75,6 +75,14 @@ At this tree `snapshots.py` lists 9 finished classes (Ranger included) and 10 ge
   it stays advisory, as ADR 0591 decided.
 - A written scaling protocol measures 2, 4 and 8 simulated servers on Necromancer with the machine free; the default
   `RERUN_GAMEPLAY_JOBS` changes only from that curve, in a later change unless the window comes before publication.
+- The gameplay runner can spread its simulated worldservers over the CPU's L3 cache groups: `batch.py --cpu-spread`
+  (opt-in, Linux, simulated clock) reads the groups from `/sys/devices/system/cpu/cpu*/cache/index*/` (`level` 3,
+  `shared_cpu_list`), keeps the CPUs the runner may use, orders them by lowest CPU and starts the worldserver of slot
+  `k` with the affinity of group `k` mod the group count. `verify_all.py --gameplay-cpu-spread` passes it on the
+  simulated clock and is refused with the real clock; `rerun` always passes it, and `rerun.json` records
+  `cpu_spread` and each server's `cpu_affinity`. Fewer than two groups, another platform, an unreadable topology or a
+  failed affinity call pin nothing and never fail the run. Only the test runner's own servers are placed: the game
+  server's code, configuration and binary do not change.
 
 ## Consequences
 
@@ -90,6 +98,20 @@ At this tree `snapshots.py` lists 9 finished classes (Ranger included) and 10 ge
 - The 112.7 min reference covers 8 classes and 26,833 cases, the one-invocation rerun 9 classes and 29,113 files: the
   two are compared by minutes per 1,000 cases. The measured wall time of the first one-invocation rerun is added here
   when measured.
+- L3 spread, on a Ryzen 9 5950X (two chiplets, one 32 MiB L3 each), Necromancer, 2026-11-30
+  (`.agents/plans/faster-test-execution/scaling/results.md` and `diagnosis.md`):
+  - measured: full reruns with 4 unpinned servers took 537.9 and 521.0 s of gameplay, 1.15x and 1.19x faster than the
+    two 2-server runs' mean of 618.6 s; the kernel kept 96-100% of the world-thread samples on one chiplet, where
+    each tick took 1.80x as long at 4 servers as at 2 (IPC 1.33 to 0.745);
+  - measured: on a 934-case subset, the same 4 servers pinned two per chiplet from outside the runner (`taskset`)
+    cut gameplay from 159.4 to 113.9 s (-28.5%) and the case span from 119.4 to 74.5 s (-37.6%); against 2 servers
+    the span speed-up went from 1.15x to 1.85x;
+  - derived: a full Necromancer rerun at 4 pinned servers would take about 368 s of gameplay instead of 529 s, 1.68x
+    the 2-server speed; with two L3 groups, more than 4 servers put 3 or more world threads on one L3 again;
+  - not yet measured: the runner option itself; the intervention pinned from outside, and the first run with
+    `--cpu-spread` is still to come. Tests: `CpuTopologyTests` and the `cpu_spread` tests in `test_batch.py`,
+    `test_cpu_spread_reaches_the_simulated_runner_only` in `tools/test_verify_all.py`, and the `--gameplay-cpu-spread`
+    assertions in `test_rerun.py`.
 - Phase 3 of the design reuses `rerun_entries`, `RerunOptions` and `rerun_invocation` to narrow the selection.
 - The `docs/coa/class-conformance.md` 14.5 rule, `docs/coa/verification.md` and the conformance README name the one
   command.

@@ -124,7 +124,8 @@ def scenario_files(entries: list[RerunEntry], manifests: dict, generated: Path) 
 
 def verify_command(options: RerunOptions, out: Path) -> list[str]:
     command = [sys.executable, '-B', str(options.worktree / 'tools' / 'verify_all.py'), '--stages', 'build,gameplay',
-               '--output', str(out / 'verify-all'), '--gameplay-jobs', str(options.gameplay_jobs)]
+               '--output', str(out / 'verify-all'), '--gameplay-jobs', str(options.gameplay_jobs),
+               '--gameplay-cpu-spread']
     if options.gameplay_db_workers is not None:
         command += ['--gameplay-db-workers', str(options.gameplay_db_workers)]
     if options.settings is not None:
@@ -157,6 +158,8 @@ def gameplay_run(document: dict, log: Path, out: Path) -> dict:
     except (OSError, ValueError):
         raise RerunStop(f'{out / "verify-all"} holds no readable gameplay/gameplay.json ({log})') from None
     document['gameplay'] = {key: played.get(key) for key in ('jobs', 'lanes', 'clock', 'binary_sha256', 'counts')}
+    document['gameplay'].update(cpu_spread=(played.get('simulation') or {}).get('cpu_spread'),
+                                cpu_affinity=[server.get('cpu_affinity') for server in played.get('servers') or []])
     if not played.get('binary_sha256'):
         raise RerunStop(f'{out / "verify-all"}/gameplay/gameplay.json names no binary_sha256 to judge')
     return summary

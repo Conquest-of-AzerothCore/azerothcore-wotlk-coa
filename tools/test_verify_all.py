@@ -1017,6 +1017,27 @@ class GameplayTests(WorkspaceTest):
         self.assertEqual(verify_all.parser().parse_args(['--gameplay-lanes', '15']).gameplay_lanes, 15)
         self.assertEqual(verify_all.parser().parse_args(['--gameplay-db-workers', '32']).gameplay_db_workers, 32)
 
+    def test_cpu_spread_reaches_the_simulated_runner_only(self):
+        workspace = self.workspace()
+        plan = self.planned_gameplay(workspace, [])
+        self.assertFalse(plan['cpu_spread'])
+        self.assertNotIn('--cpu-spread', plan['commands'][0])
+        plan = self.planned_gameplay(workspace, ['--gameplay-cpu-spread', '--gameplay-jobs', '4'])
+        self.assertTrue(plan['cpu_spread'])
+        command = plan['commands'][0]
+        self.assertEqual(command.count('--cpu-spread'), 1)
+        batch = verify_all.gameplay_module('batch')
+        args = batch.resolve_clock(batch.parser().parse_args(command[3:]))
+        self.assertEqual((args.clock, args.jobs, args.cpu_spread), ('simulated', 4, True))
+        status, stdout, stderr = self.run_main(workspace, ['--stages', 'gameplay', '--gameplay-clock', 'real',
+                                                          '--gameplay-cpu-spread'])
+        self.assertEqual((status, stdout), (verify_all.USAGE_ERROR, ''))
+        self.assertIn('--gameplay-cpu-spread requires --gameplay-clock simulated', stderr)
+        self.assertFalse((workspace.root / '.cache').exists())
+        real = workspace.context(gameplay_clock=verify_all.REAL_CLOCK, gameplay_cpu_spread=True)
+        self.assertNotIn('--cpu-spread', verify_all.gameplay_command(real))
+        self.assertFalse(verify_all.parser().parse_args([]).gameplay_cpu_spread)
+
     def test_simulated_clock_accepts_several_jobs(self):
         workspace = self.workspace()
         for arguments, (lanes, jobs) in [(['--gameplay-jobs', '4'], (15, 4)),

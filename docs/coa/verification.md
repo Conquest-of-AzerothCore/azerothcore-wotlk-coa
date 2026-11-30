@@ -214,13 +214,16 @@ disable the others, so pair it with `--stages`; a filter for a stage that is not
 - `--gameplay-clock simulated|real` (default `simulated`), `--gameplay-lanes N` (1-15, default 15, simulated
   only) and `--gameplay-db-workers N` (1-32, default `gameplay_db_workers`, simulated only): see
   [Gameplay queue mode](#gameplay-queue-mode) and [Character database](#character-database).
+- `--gameplay-cpu-spread` (default off, simulated only, Linux): starts simulated worldserver `k` pinned to the CPUs
+  of L3 cache group `k` mod the number of groups; see [Several simulated servers](#several-simulated-servers).
 
 Companion scenarios required by a registered numerical check are added to any gameplay selection. All selected
 definitions are validated before a server starts. `--jobs N` sets build, unit and harness parallelism;
 `--gameplay-jobs N` sets the number of gameplay worldservers: 1 by default on the simulated clock
 ([several simulated servers](#several-simulated-servers)), `gameplay_jobs` on the real clock. When the gameplay
-stage is selected, a `--gameplay-lanes` or `--gameplay-db-workers` above 1 is rejected with the real clock; the
-`gameplay_jobs` setting applies only to the real clock and `gameplay_db_workers` only to the simulated clock.
+stage is selected, a `--gameplay-lanes` or `--gameplay-db-workers` above 1, or `--gameplay-cpu-spread`, is rejected
+with the real clock; the `gameplay_jobs` setting applies only to the real clock and `gameplay_db_workers` only to
+the simulated clock.
 
 ```sh
 python -B tools/verify_all.py --stages source --base origin/main
@@ -514,6 +517,25 @@ A simulated server that exits before it becomes ready fails the batch when the r
 (`--gameplay-jobs` above 1 and more than one queued case), because its cases would otherwise run silently on fewer
 servers; a run that starts one server restarts it as before. Its slot's world copy is dropped, since the SQL
 updater may already have changed it before the startup barrier, and the next run copies it again.
+
+On a CPU with several L3 caches, the kernel can place the world thread of every server on the same L3, where the
+servers evict each other's data. `--gameplay-cpu-spread` (`batch.py --cpu-spread`, default off) reads the L3 groups
+from `/sys/devices/system/cpu/cpu*/cache/index*/` (the `level` 3 entry's `shared_cpu_list`), keeps the CPUs the
+runner may run on (`os.sched_getaffinity(0)`), orders the groups by their lowest CPU and starts the server of slot
+`k` with its CPU affinity set to group `k` mod the number of groups; the server's threads inherit it. The runner
+sets the affinity on the thread that starts the server just before the start and restores it right after, so no
+other process is pinned; single-mode reruns start unpinned. Nothing is pinned on a host other than Linux, with
+fewer than two groups or when the topology cannot be read; a failed affinity call starts that server unpinned.
+Neither fails the run: `gameplay.json` records each server's `cpu_affinity` (the CPU list, or null) with a
+`cpu_affinity_error` when a call failed, and `simulation` records `cpu_spread` (asked or not), `cpu_groups` and
+`cpu_spread_skipped` (why nothing was pinned). The gameplay log prints a `CPU SPREAD` line.
+
+Measured on a Ryzen 9 5950X (two 8-core chiplets with one 32 MiB L3 each) on 2026-11-30, Necromancer cases: without
+pinning, the kernel kept every world thread on one chiplet, and 4 servers were only 1.15x and 1.19x faster than 2 in
+full reruns. On a 934-case subset with the 4 servers pinned two per chiplet from outside the runner (`taskset`), the
+case span fell from 119.4 to 74.5 s, 1.85x faster than 2 servers instead of 1.15x; derived for a full Necromancer
+rerun, about 368 s of gameplay instead of 529 s. With two L3 groups, a fifth server puts three world threads on one
+L3 again. On a CPU with one L3 the option pins nothing.
 
 Every server costs memory and MySQL resources. Measured on one workstation on 2026-10-25 with the vanilla dungeon
 set and the default 16 character database workers (measurements, not guarantees): about 7,700 prepared statements
