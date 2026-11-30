@@ -1,5 +1,7 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 #include "AscensionReaperTalents.h"
+#include "CellImpl.h"
+#include "GridNotifiersImpl.h"
 #include "Player.h"
 #include "ScriptMgr.h"
 #include "Spell.h"
@@ -9,6 +11,7 @@
 #include "SpellScript.h"
 #include <algorithm>
 #include <limits>
+#include <list>
 
 namespace
 {
@@ -41,6 +44,7 @@ enum ReaperSecondarySpells : uint32
     SPELL_LAMENTING_HEAL = 807420,
     SPELL_SHADE = 573038,
     SPELL_DEATHSTALKER = 804054,
+    SPELL_DEATHSTALKER_SPEED = 807775,
     SPELL_ANXIETY = 807776,
     SPELL_DARKREND_SCYTHE = 805205,
     SPELL_DARKREND_BLEED = 704256
@@ -119,6 +123,47 @@ public:
             (aura->GetId() == SPELL_HARD_BARGAIN || aura->GetId() == SPELL_TORMENTED_SOULS))
             player->RemoveAurasDueToSpell(SPELL_HARD_BARGAIN_HELPER, player->GetGUID());
     }
+};
+
+class reaper_deathstalker_break : public UnitScript
+{
+public:
+    reaper_deathstalker_break() : UnitScript("reaper_deathstalker_break", true, {UNITHOOK_ON_DAMAGE}) { }
+
+    void OnDamage(Unit* attacker, Unit* victim, uint32& damage) override
+    {
+        Player* player = attacker ? attacker->ToPlayer() : nullptr;
+        if (!player || !victim || victim == player || !damage || player->getClass() != CLASS_REAPER ||
+            !player->HasAura(SPELL_DEATHSTALKER_SPEED, player->GetGUID()))
+            return;
+
+        player->RemoveAurasDueToSpell(SPELL_DEATHSTALKER_SPEED, player->GetGUID());
+        if (victim->HasAura(SPELL_DEATHSTALKER, player->GetGUID()))
+        {
+            victim->RemoveAurasDueToSpell(SPELL_DEATHSTALKER, player->GetGUID());
+            return;
+        }
+
+        std::list<Unit*> marked;
+        MarkedBy check(player);
+        Acore::UnitListSearcher<MarkedBy> searcher(player, marked, check);
+        Cell::VisitObjects(player, searcher, player->GetVisibilityRange());
+        for (Unit* unit : marked)
+            unit->RemoveAurasDueToSpell(SPELL_DEATHSTALKER, player->GetGUID());
+    }
+
+private:
+    struct MarkedBy
+    {
+        explicit MarkedBy(Player const* caster) : _caster(caster) { }
+
+        bool operator()(Unit* unit) const
+        {
+            return unit->HasAura(SPELL_DEATHSTALKER, _caster->GetGUID());
+        }
+
+        Player const* _caster;
+    };
 };
 
 class reaper_secondary_hits : public AllSpellScript
@@ -392,6 +437,7 @@ public:
 void AddSC_AscensionReaperSecondary()
 {
     new reaper_ghost_speed();
+    new reaper_deathstalker_break();
     new reaper_hard_bargain();
     new reaper_secondary_hits();
     new reaper_secondary_metadata();

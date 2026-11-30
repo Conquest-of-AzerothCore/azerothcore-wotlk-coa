@@ -2586,6 +2586,10 @@ Options with a module:
   spells at itself for real in the after phase only, before the trigger (ADR 1409, provisional)
 - [`lurker`](metric_delta_options/lurker.md): a second stationary creature with self-set auras, the caster's
   `can_detect` of it or its `can_detect` of the caster (ADR 1410, provisional)
+- [`aura_state_before_trigger`](metric_delta_options/aura_state_before_trigger.md): a wait of at least 100 ms, then
+  a unit's `has_aura_state` read right before each trigger cast, a mismatch is unmeasured (ADR 1414, provisional)
+- [`target_reaction`](metric_delta_options/target_reaction.md): the dummy's react state, defensive or aggressive
+  instead of the harness's passive default (ADR 1417, provisional)
 - [`vehicle_landed`](metric_delta_options/vehicle_landed.md): the strike spell's aura applications on the caster
   counted outside every timed interval, a phase whose strikes did not all apply is unmeasured (ADR 1231)
 - [`before_aura_absent`](metric_delta_options/before_aura_absent.md): an aura the owned creature must not hold at

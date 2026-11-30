@@ -704,6 +704,27 @@ class HitRatioPilotTest(unittest.TestCase):
         trials, _ = pilot.size([self.verdict('a', status='ok', sized_trials=5, trial_limit=111)])
         self.assertEqual(trials, {'a': 20})
 
+    def test_the_pilot_sizes_hit_ratio_entries_only_including_their_rate_modes(self):
+        from behaviours import hit_ratio_entry_label
+        from pilot import sizable_labels
+        rate = {'spell': 1, 'kind': 'hit_ratio', 'label_suffix': 'crit', 'rate': 'critical', 'expected_points': 20}
+        banded = [{'spell': spell, 'kind': kind, 'label_suffix': 'band'} for spell, kind in (
+            (2, 'flat_chance_rate'), (3, 'stack_chance_rate'), (4, 'aura_keep_rate'), (5, 'cooldown_reset_rate'))]
+        self.assertEqual(sizable_labels([rate, *banded]), [hit_ratio_entry_label(rate)])
+
+    def test_a_sized_rate_half_width_is_tighter_than_half_the_band_and_judged_on_the_reading(self):
+        from bonus import Bonus, bonus_band, bonus_status, sized_trials
+        from procs import rate_band
+        for points in (20.0, 50.0, 80.0):
+            with self.subTest(points=points):
+                self.assertAlmostEqual(bonus_band(points), rate_band(points / 100) * 100)
+                pilot_half = 4 * bonus_band(points)
+                sized = sized_trials(Bonus(points, pilot_half, points, 20))
+                half = pilot_half * (20 / sized) ** 0.5
+                self.assertLessEqual(half, 0.4 * bonus_band(points) + 1e-9)
+                self.assertGreater(half, 0.39 * bonus_band(points))
+                self.assertEqual(bonus_status(Bonus(points + 0.9 * bonus_band(points), half, points, sized))[0], 'ok')
+
 
 if __name__ == '__main__':
     unittest.main()
