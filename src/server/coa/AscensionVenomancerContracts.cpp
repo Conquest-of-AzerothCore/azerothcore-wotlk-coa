@@ -239,6 +239,8 @@ void ApplyContracts(SpellInfo* info)
         info->Effects[1].DieSides = 0;
         info->Effects[2].Effect = 0;
     }
+    if (id == 803202)
+        info->Effects[EFFECT_0].RealPointsPerLevel = 0.0f;
     if (id == 805932)
         info->Effects[1].Effect = 0;
     if (id == 680764)
