@@ -392,8 +392,12 @@ public:
                 if (Named(info,706962) && player->HasAura(706038))
                     sp *= 1 + Amount(706038) / 100.0f;
                 if (Named(info,800946))
-                    if (AuraEffect const* talent = player->GetAuraEffectOfRankedSpell(560194,EFFECT_1))
-                        sp *= 1 + talent->GetAmount() / 100.0f;
+                    for (uint32 rank : {561349u,560194u})
+                        if (AuraEffect const* talent = player->GetAuraEffect(rank,EFFECT_1))
+                        {
+                            sp *= 1 + talent->GetAmount() / 100.0f;
+                            break;
+                        }
                 if (info->Id == 504543)
                     sp = State(player).mushroomCoefficient;
                 if (info->Id == 560202 || Named(info,800899) || Named(info,800901))

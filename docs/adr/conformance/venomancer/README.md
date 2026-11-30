@@ -13,3 +13,4 @@ never renumbered once published. Decisions that bind every class stay in `docs/a
 | [0004](0004-venomancer-spindlebind-spell-power-coefficient.md) | Spindlebind takes its 40% spell power coefficient | accepted |
 | [0005](0005-venomancer-toxic-expulsion-o37-damage.md) | Toxic Expulsion deals its displayed damage (O-37) | accepted |
 | [0006](0006-venomancer-death-spray-keeps-its-passive.md) | Death Spray keeps its passive when its buff lands | accepted |
+| [0007](0007-venomancer-serpents-embrace-rank-2-scaling.md) | Serpent's Embrace rank 2 raises Serpent's Fang's spell power scaling | accepted |
