@@ -1218,6 +1218,58 @@ class ExcludedTriggerCastOtherEventSpellTest(unittest.TestCase):
         self.assertNotIn('minus the completed player casts', verdict.explanation)
 
 
+
+BEYOND_DEATH, REAPED_SOUL = 301193, 500363
+
+
+def self_trigger_entry(**changes) -> dict:
+    entry = {'aura': BEYOND_DEATH, 'name': 'Beyond Death', 'chance_token': '$h', 'band': True, 'baseline': True,
+             'trigger': {'action': 'cast', 'spell': RELIQUARY_OF_THE_LOST, 'target': 'self'},
+             'trigger_text': 'Reliquary of the Lost', 'event_metric': 'spell_cast_count',
+             'proc_spell': RELIQUARY_FIRST_BOLT, 'events_per_proc': 1, 'events_exclude_trigger_casts': True,
+             'trial_casts': True,
+             'attempt_auras': [{'spell': REAPED_SOUL, 'stacks': 1, 'source': 'one bolt per cast'}],
+             'dbc': {str(BEYOND_DEATH): {'ProcChance': 8, 'ProcFlags': 0, 'ProcCharges': 0}},
+             'internal_cooldown_ms': 0}
+    entry.update(changes)
+    return entry
+
+
+@unittest.skipUnless(Path('/srv/coa/server-data/dbc').is_dir(), 'client DBC set not found')
+class SelfCastTriggerTest(unittest.TestCase):
+    def scenario(self, entry: dict) -> tuple[dict, list]:
+        from profile import load_class_file
+        return proc_scenario(load_class_file(30), entry)
+
+    def trigger_casts(self, scenario: dict) -> list[dict]:
+        return [step for step in scenario['steps']
+                if step.get('action') == 'cast' and step.get('spell') == RELIQUARY_OF_THE_LOST]
+
+    def test_without_the_option_a_self_cast_trigger_is_refused(self):
+        entry = self_trigger_entry(trigger={'action': 'cast', 'spell': RELIQUARY_OF_THE_LOST})
+        with self.assertRaisesRegex(Unmodelled, 'is not cast at an enemy'):
+            self.scenario(entry)
+
+    def test_a_self_trigger_is_cast_with_no_explicit_target_and_counts_completed_casts(self):
+        scenario, expectations = self.scenario(self_trigger_entry())
+        casts = self.trigger_casts(scenario)
+        self.assertTrue(casts)
+        self.assertTrue(all('target' not in step for step in casts))
+        trials = next(step for step in scenario['steps'] if step.get('label') == f'{BEYOND_DEATH} proc trials')
+        self.assertEqual(trials['metric'], 'spell_cast_count')
+        self.assertIn('baseline', expectations[0].model)
+        self.assertIn(f'completed casts of {RELIQUARY_OF_THE_LOST} on the caster', expectations[0].rule)
+
+    def test_a_self_trigger_needs_completed_casts_or_added_landed_hits_as_trials(self):
+        with self.assertRaisesRegex(ValueError, 'whose trials are its completed casts'):
+            self.scenario(self_trigger_entry(trial_casts=False))
+
+    def test_a_hostile_spell_is_not_a_self_trigger(self):
+        entry = self_trigger_entry(trigger={'action': 'cast', 'spell': 500627, 'target': 'self'})
+        with self.assertRaisesRegex(Unmodelled, 'is not a self cast'):
+            self.scenario(entry)
+
+
 DUSK_BLADE, DUSK_BLADE_OFF_HAND = 802258, 803502
 OFF_HAND_TRIALS = '92111 proc trials spell_damage_count 803502'
 OFF_HAND_BASELINE = '92111 proc baseline trials 803502'

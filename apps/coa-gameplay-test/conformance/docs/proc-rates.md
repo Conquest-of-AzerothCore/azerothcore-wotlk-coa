@@ -8,7 +8,9 @@ A `procs` entry of the class file describes one proc aura:
 | `tooltip` | its `Description[enUS]`, copied verbatim from the client DBC |
 | `chance_token` | the `$h` or `$<id>h` token of the tooltip that shows the chance |
 | `trigger` | `{"action": "attack", "spell": 0}` for auto attacks, `{"action": "cast", "spell": <rank>}` for a cast at |
-| | `dummy`, with `"target": "ally"` for a cast at a second player, or `{"action": "taken_hit", "spell": <id>, |
+| | `dummy`, with `"target": "ally"` for a cast at a second player, with `"target": "self"` for a self cast (no explicit |
+| | target; the spell must name no enemy or ally target, and the trials are its completed casts `trial_casts` or the |
+| | landed hits of `trigger_lands_no_hit`, ADR 1425), or `{"action": "taken_hit", "spell": <id>, |
 | | "striker_entry": <entry>}`: a stationary striker casts `spell` at the caster (full health before every strike) and |
 | | each damage event of it on the caster is a trial; `baseline` runs the strikes before the learn (ADR 0710) |
 | | or `{"action": "avoided", "striker_entry", "swing_ms", "dodge", "parry", "strikers", "striker_auras"}`: dodged and |
