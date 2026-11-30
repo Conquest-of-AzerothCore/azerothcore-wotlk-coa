@@ -2248,7 +2248,8 @@ def metric_delta_scenario(class_file: dict, spec: MetricDeltaSpec) -> tuple[dict
                  (enemy_cast_steps() if spec.enemy_casts_in_before else []) +
                  [measurement(before_label, spec.measure_actor, spec.metric, **spec.fields), gate_learn_step] +
                  [{'action': 'wait', 'label': 'let the first effect fully expire', 'ms': spec.expire_ms}] +
-                 cast_steps() + [measurement(after_label, spec.measure_actor, spec.metric, **spec.fields)])
+                 cast_steps(apply_setup_casts='setup_only_before' not in dict(spec.options)) +
+                 [measurement(after_label, spec.measure_actor, spec.metric, **spec.fields)])
     if spec.forced_chance is not None:
         steps = with_forced_chance(steps, spec, len(base_steps(class_file)), before_label, after_label)
         contract += (f' A forcing fixture raises the roll of {spec.forced_chance[0]} by {FORCED_CHANCE_PERCENT}% '
