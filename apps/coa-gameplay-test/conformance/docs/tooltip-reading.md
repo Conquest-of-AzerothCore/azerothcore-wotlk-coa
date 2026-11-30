@@ -103,6 +103,30 @@ from `CasterStats`. A tooltip with no `$`/`@` token at all, or a `readout.unread
 `@ext:...:ext@` note, is `generic: ` instead (never a number either way, so never guessed; see "No-combat scenario
 of a rank" below).
 
+### Client token reads a class opts into (`token_reads`, ADR 1396)
+
+A class file's `token_reads` list switches on reads of tokens the client prints but the reader leaves unreadable by
+default, so finished classes keep their scenarios. `profile.character_of` copies the list into
+`CasterStats.token_reads`; an unknown name is an error.
+
+| Name | Token | Value | Kind |
+|---|---|---|---|
+| `misc_value` | `$qN`, `$<id>qN`, and `$qN` inside `${...}` | `EffectMiscValue[N-1]` (`QuestTextParser.cpp` case `Q`) | `misc_value`, no `effect_index` |
+| `first_effect` | `$a`, `$x`, `$q` (with or without an id) without a digit | effect 1, as the client when no digit follows | as the token with `1` |
+| `chain_targets` | standalone `$xN`, `$<id>xN` | `EffectChainTarget[N-1]` (ADR 1330 switch) | `count` |
+| `proc_charges` | `$n`, `$<id>n`, and `$n` inside `${...}` | `ProcCharges` | `count` |
+| `numberless_conditionals` | `$?...[A][B]` whose branches read no value and no unreadable entry | nothing | none |
+| `bonus_healing` | `$bh`, `$BH` | `healing_power` read for schools 1 to 6, used when all six are equal | as `$SP` |
+
+A `misc_value` token is never compared with `CalcValue` (a resurrection's `$q1` mana is not its health effect): the
+value scenario reports it `unmodelled`, and a behaviour label (`peaceful_resurrect`, `cast_combat` with
+`resurrect_amounts`) measures it. `bonus_healing` adds six `healing_power` reads to the class's value scenarios
+(`profile.healing_power_steps`); `caster_stats_from` sets `bonus_healing` from them, `structure_stats` sets the 1.0
+placeholder, so the generated and compared token lists agree. The client field is
+`SpellBaseHealingBonusDone(SPELL_SCHOOL_MASK_ALL)` (`StatSystem.cpp:288`); six equal one-school reads stand for it.
+Values stay before player modifiers. Still unreadable: `$oN` of a rolled effect (the client prints a spread), a
+hasted `$tN`, `$b`, and `$<name>` without a variable record.
+
 ### Level-scaled points
 
 Points with a non-zero `EffectRealPointsPerLevel` read `EffectBasePoints + 1 + EffectRealPointsPerLevel ×

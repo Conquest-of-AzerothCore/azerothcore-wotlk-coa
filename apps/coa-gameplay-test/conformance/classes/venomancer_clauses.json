@@ -474,7 +474,7 @@
       {
         "claim": "within $503857a yds.",
         "labels": [
-          "503851 effect_value #4"
+          "503851 effect_radius 503857e0 #4"
         ]
       }
     ],
@@ -1371,7 +1371,8 @@
     "spell": 520848,
     "clause": "Pray to Shadra and honor the venomcult, allowing you to bring a dead ally back to life with $s1 health",
     "labels": [
-      "520848 effect_value e0 #0"
+      "520848 effect_value e0 #0",
+      "520848 behaviour_cast_combat peaceful health"
     ],
     "kind": "claim"
   },
@@ -1379,14 +1380,17 @@
     "spell": 520848,
     "clause": "and $q1 mana.",
     "labels": [
-      "520848 effect_value #1"
+      "520848 behaviour_cast_combat peaceful mana"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "C-token-1: \"520848 behaviour_cast_combat peaceful mana\" (peaceful_resurrect, counted pair 2/2 ok) reads the accepted ally's mana at 1030 = EffectMiscValue[0] ($q1, ADR 1396 misc_value read), regeneration off, with the no-offer control. The value label \"520848 effect_value #1\" (unmodelled misc_value token) is dropped for this measuring label."
   },
   {
     "spell": 520848,
     "clause": "Cannot be cast when in combat.",
-    "labels": [],
+    "labels": [
+      "520848 behaviour_cast_combat peaceful refusal"
+    ],
     "kind": "claim"
   },
   {
@@ -1818,13 +1822,13 @@
       {
         "claim": "over $630869d",
         "labels": [
-          "630868 spell_duration 630869 #3"
+          "630868 spell_duration 630869 #4"
         ]
       },
       {
         "claim": "for ${$630869m1*$<scalingbp>+$bh*0.092}",
         "labels": [
-          "630868 effect_value #4"
+          "630868 effect_value 630869e0 #3"
         ]
       }
     ],
@@ -4148,7 +4152,7 @@
     "spell": 502947,
     "clause": "Bring the glory of Shadra to an ally, healing them for ${$m2+0+$BH*0.263078},",
     "labels": [
-      "502947 effect_value #2"
+      "502947 effect_value e1 #0"
     ],
     "kind": "claim"
   },
@@ -4159,19 +4163,20 @@
       {
         "claim": "every $804088t1 sec",
         "labels": [
-          "502947 aura_amplitude_ms #0"
+          "502947 aura_amplitude_ms #2"
         ]
       },
       {
         "claim": "for $d.",
         "labels": [
-          "502947 aura_duration_ms #1"
+          "502947 aura_duration_ms #3"
         ]
       },
       {
         "claim": "plus ${$m1+0+$bh*0.131086}",
         "labels": [
-          "502947 effect_value #3"
+          "502947 effect_value e0 #1",
+          "502947 aura_amount e0 #1"
         ]
       }
     ],
@@ -4575,19 +4580,20 @@
       {
         "claim": "every $t1 sec",
         "labels": [
-          "502973 aura_amplitude_ms #0"
+          "502973 aura_amplitude_ms #1"
         ]
       },
       {
         "claim": "for $d.",
         "labels": [
-          "502973 aura_duration_ms #1"
+          "502973 aura_duration_ms #2"
         ]
       },
       {
         "claim": "Envelop an ally with a restorative balm, healing them for ${$m1+0+$BH*0.251685}",
         "labels": [
-          "502973 effect_value #2"
+          "502973 effect_value e0 #0",
+          "502973 aura_amount e0 #0"
         ]
       }
     ],
@@ -4606,7 +4612,7 @@
       {
         "claim": "Rapidly heal an ally for $o1",
         "labels": [
-          "502981 effect_value #1"
+          "502981 effect_value #2"
         ]
       }
     ],
@@ -4622,7 +4628,7 @@
     "spell": 502981,
     "clause": "and heal them for ${$803529m1+$803529ppl1+$BH*0.244572}.",
     "labels": [
-      "502981 effect_value #2"
+      "502981 effect_value 803529e0 #1"
     ],
     "kind": "claim"
   },
@@ -4813,7 +4819,7 @@
     "spell": 801152,
     "clause": "Envelop an ally in an emerald veil, healing them for ${$m1+0+$BH*0.95}",
     "labels": [
-      "801152 effect_value #2"
+      "801152 effect_value e0 #0"
     ],
     "kind": "claim"
   },
@@ -4821,8 +4827,8 @@
     "spell": 801152,
     "clause": "and shielding them, absorbing up to ${$m2+0+$SPN*0.95} damage.",
     "labels": [
-      "801152 effect_value e1 #0",
-      "801152 aura_amount e1 #0"
+      "801152 effect_value e1 #1",
+      "801152 aura_amount e1 #1"
     ],
     "kind": "claim"
   },
@@ -4830,7 +4836,7 @@
     "spell": 801152,
     "clause": "Lasts $d.",
     "labels": [
-      "801152 aura_duration_ms #1"
+      "801152 aura_duration_ms #2"
     ],
     "kind": "claim"
   },
@@ -4855,7 +4861,7 @@
       {
         "claim": "for ${$560202m1+$560202ppl1+$bh*0.42}.",
         "labels": [
-          "552783 effect_value #2"
+          "552783 effect_value 560202e0 #2"
         ]
       }
     ],
@@ -4899,7 +4905,7 @@
     "spell": 803183,
     "clause": "and your maximum health by $803216q2% of your Intellect and Agility.",
     "labels": [
-      "803183 effect_value #4"
+      "803183 effect_value #1"
     ],
     "kind": "claim"
   },
@@ -4910,7 +4916,7 @@
       {
         "claim": "your damage taken is reduced by $807726s1%,",
         "labels": [
-          "803183 effect_value 807726e0 #1"
+          "803183 effect_value 807726e0 #2"
         ]
       },
       {
@@ -4924,7 +4930,7 @@
     "spell": 803183,
     "clause": "and your threat generated is increased by $807726s2%,",
     "labels": [
-      "803183 effect_value 807726e1 #2"
+      "803183 effect_value 807726e1 #3"
     ],
     "kind": "claim"
   },
@@ -4932,7 +4938,7 @@
     "spell": 803183,
     "clause": "plus an additional $807726s3% from Nature damage dealt.",
     "labels": [
-      "803183 effect_value 807726e2 #3"
+      "803183 effect_value 807726e2 #4"
     ],
     "kind": "claim"
   },
@@ -5059,15 +5065,16 @@
     "spell": 503172,
     "clause": "Smash an enemy and up to $x enemies with your claw,",
     "labels": [
-      "503172 effect_value #2"
+      "503172 behaviour_fixed_count"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "C-token-1: \"503172 behaviour_fixed_count\" (fixed_count, counted pair 2/2 ok) strikes the primary and exactly 2 of 3 extra dummies within 10 yd, none beyond: EffectChainTarget[0] 3 ($x, read as effect 1 by the ADR 1396 first_effect and chain_targets reads) counts the primary. Live logs never show more than 3 targets per cast (826 casts with 3). The value label \"503172 effect_value #0\" ($x, unmodelled: count token without a no-combat metric) is dropped for this measuring label."
   },
   {
     "spell": 503172,
     "clause": "dealing ${$m1+0} Nature damage, scaling with your Stamina.",
     "labels": [
-      "503172 effect_value e0 #0"
+      "503172 effect_value e0 #1"
     ],
     "kind": "claim"
   },
@@ -5075,7 +5082,7 @@
     "spell": 503172,
     "clause": "Generates $/10;800001s3 Rage.",
     "labels": [
-      "503172 effect_value 800001e2 #1"
+      "503172 effect_value 800001e2 #2"
     ],
     "kind": "claim"
   },
@@ -5573,13 +5580,13 @@
       {
         "claim": "over $630869d.",
         "labels": [
-          "804963 spell_duration 630869 #3"
+          "804963 spell_duration 630869 #4"
         ]
       },
       {
         "claim": "Heal a random ally for ${$630869m1*$<scalingbp>+$bh*0.092}",
         "labels": [
-          "804963 effect_value #4"
+          "804963 effect_value 630869e0 #3"
         ]
       }
     ],
@@ -6450,7 +6457,10 @@
     "spell": 807675,
     "clause": "Bring a dead ally back to life with $s1 health",
     "labels": [
-      "807675 effect_value e0 #0"
+      "807675 effect_value e0 #0",
+      "807675 cast_combat revive alive before",
+      "807675 cast_combat revive alive after",
+      "807675 cast_combat revive health after"
     ],
     "kind": "claim"
   },
@@ -6458,14 +6468,18 @@
     "spell": 807675,
     "clause": "and $q1 mana.",
     "labels": [
-      "807675 effect_value #1"
+      "807675 cast_combat revive mana after"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "C-token-1: \"807675 cast_combat revive mana after\" (cast_combat revive with resurrect_amounts, counted pair 2/2 ok) reads the accepted ally's mana at 1030 = EffectMiscValue[0] ($q1, ADR 1396 misc_value read) after an in-combat cast. The value label \"807675 effect_value #1\" (unmodelled misc_value token) is dropped for this measuring label."
   },
   {
     "spell": 807675,
     "clause": "Can be used in combat.",
-    "labels": [],
+    "labels": [
+      "807675 cast_combat combat",
+      "807675 cast_combat cast_failure"
+    ],
     "kind": "claim"
   },
   {

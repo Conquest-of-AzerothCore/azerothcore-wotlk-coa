@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 from typing import Mapping
 
-from tooltip import SKILL_PER_LEVEL, CasterStats
+from tooltip import BONUS_HEALING, SKILL_PER_LEVEL, TOKEN_READS, CasterStats
 
 CLASSES_DIR = Path(__file__).resolve().parent / 'classes'
 FIXTURE_CLASSES_DIR = Path(__file__).resolve().parent / 'fixtures' / 'classes'
@@ -52,6 +52,10 @@ def measurement(label: str, actor: str, metric: str, **fields) -> dict:
 
 def spell_power_label(school: int) -> str:
     return f'spell_power {school}'
+
+
+def healing_power_label(school: int) -> str:
+    return f'healing_power {school}'
 
 
 def stat_label(stat: int) -> str:
@@ -390,9 +394,35 @@ def weapon_subclass(class_file: dict) -> int | None:
     return weapon['subclass'] if weapon else None
 
 
+TOKEN_READS_KEY = 'token_reads'
+
+
+def token_reads(class_file: dict) -> frozenset[str]:
+    names = frozenset(class_file.get(TOKEN_READS_KEY, ()))
+    unknown = names - TOKEN_READS
+    if unknown:
+        raise ValueError(f'{TOKEN_READS_KEY} names unknown reads {sorted(unknown)}; known: {sorted(TOKEN_READS)}')
+    return names
+
+
+def healing_power_steps(class_file: dict) -> list[dict]:
+    if BONUS_HEALING not in token_reads(class_file):
+        return []
+    return [measurement(healing_power_label(school), CASTER, 'healing_power', school=school)
+            for school in SPELL_POWER_SCHOOLS]
+
+
+def measured_bonus_healing(measured: Mapping[str, float], class_file: dict) -> float | None:
+    if BONUS_HEALING not in token_reads(class_file):
+        return None
+    reads = {measured.get(healing_power_label(school)) for school in SPELL_POWER_SCHOOLS}
+    return None if None in reads or len(reads) != 1 else float(reads.pop())
+
+
 def character_of(class_file: dict, skills: dict[int, float]) -> dict:
     return {'level': class_file['level'], 'skills': skills, 'weapon_subclass': weapon_subclass(class_file),
-            'race': class_file.get('race'), 'class_id': class_file.get('class_id')}
+            'race': class_file.get('race'), 'class_id': class_file.get('class_id'),
+            'token_reads': token_reads(class_file)}
 
 
 def caster_stats_from(measured: Mapping[str, float], class_file: dict,
@@ -405,4 +435,5 @@ def caster_stats_from(measured: Mapping[str, float], class_file: dict,
         sp_by_school={school: measured[spell_power_label(school)] for school in SPELL_POWER_SCHOOLS},
         stats={stat: measured[stat_label(stat)] for stat in STATS},
         known_spells=known_spells,
+        bonus_healing=measured_bonus_healing(measured, class_file),
         **character_of(class_file, skills))

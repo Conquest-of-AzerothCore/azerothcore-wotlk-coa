@@ -537,5 +537,34 @@ class OffHandGrantTests(unittest.TestCase):
                 profile.off_hand_weapon({'off_hand_weapons': [{**self.WEAPON, 'grants': grants}]}, 30754)
 
 
+class TokenReadsTest(unittest.TestCase):
+    CLASS_FILE = {'level': 60, 'race': 1, 'class_id': 29}
+
+    def measured(self, healing):
+        values = {'attack_power': 1.0, 'ranged_attack_power': 1.0}
+        values.update({f'spell_power {school}': 0.0 for school in range(1, 7)})
+        values.update({f'stat {stat}': 0.0 for stat in range(5)})
+        values.update({f'healing_power {school}': amount for school, amount in zip(range(1, 7), healing)})
+        return values
+
+    def test_a_class_without_token_reads_keeps_every_switch_off(self):
+        caster = profile.caster_stats_from(self.measured([30.0] * 6), self.CLASS_FILE)
+        self.assertEqual(caster.token_reads, frozenset())
+        self.assertIsNone(caster.bonus_healing)
+        self.assertEqual(profile.healing_power_steps(self.CLASS_FILE), [])
+
+    def test_an_unknown_token_read_is_refused(self):
+        with self.assertRaises(ValueError):
+            profile.token_reads({**self.CLASS_FILE, 'token_reads': ['misc_value', 'guess']})
+
+    def test_bonus_healing_reads_six_equal_school_reads_or_nothing(self):
+        class_file = {**self.CLASS_FILE, 'token_reads': ['bonus_healing']}
+        steps = profile.healing_power_steps(class_file)
+        self.assertEqual([(step['label'], step['metric'], step['school']) for step in steps],
+                         [(f'healing_power {school}', 'healing_power', school) for school in range(1, 7)])
+        self.assertEqual(profile.caster_stats_from(self.measured([30.0] * 6), class_file).bonus_healing, 30.0)
+        self.assertIsNone(profile.caster_stats_from(self.measured([30.0] * 5 + [40.0]), class_file).bonus_healing)
+        self.assertIsNone(profile.caster_stats_from(self.measured([30.0] * 5), class_file).bonus_healing)
+
 if __name__ == '__main__':
     unittest.main()

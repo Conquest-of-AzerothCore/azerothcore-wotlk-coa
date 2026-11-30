@@ -5,8 +5,9 @@ import tempfile
 import unittest
 from unittest import mock
 
-from tooltip import (MAX_EXPANSION_DEPTH, PER_TICK, CasterStats, DataSet, Displayed, ForcedPoints, Records, Tooltip,
-                     Unreadable, client_spell_level, period_reading, read_tooltip, weapon_skill_spells)
+from tooltip import (MAX_EXPANSION_DEPTH, PER_TICK, TOKEN_READS, CasterStats, DataSet, Displayed, ForcedPoints,
+                     Readout, Records, Tooltip, Unreadable, client_spell_level, period_reading, read_tooltip,
+                     weapon_skill_spells)
 from compare import banded_status, margin_of
 import schemas
 from streamed import streamed_field, streamed_texts
@@ -540,6 +541,10 @@ FIXTURE_SPELLS = {
          'EffectChainTarget[0]': 4},
     85: {'Description[enUS]': 'Heals for ${$m1+$bh*0.5}, ${$m1+$BH*0.5}, and ${$m1+$Bh*0.5}.',
          'EffectBasePoints[0]': 99, 'EffectDieSides[0]': 1},
+    86: {'Description[enUS]': 'Revives with $q1 mana, $87q2%, ${$q1/10} and $q; hits $x targets within $a yds '
+                              'and $87a yds, $n charges. $?a90[|cffffffff][|cffff3232]Coloured|r.',
+         'EffectMiscValue[0]': 1030, 'EffectChainTarget[0]': 3, 'EffectRadiusIndex[0]': 7, 'ProcCharges': 2},
+    87: {'Description[enUS]': 'Helper.', 'EffectMiscValue[1]': 500, 'EffectRadiusIndex[0]': 7},
 }
 FIXTURE_VARIABLES = {
     1: '$bonus=${$m1*2+$PL}\r\n',
@@ -781,6 +786,46 @@ class FixtureTooltipTest(unittest.TestCase):
         ])
         self.assertEqual(readout.unreadable, ['${$m1+$Bh*0.5}'])
 
+
+    def test_client_token_reads_stay_unreadable_without_the_class_switches(self):
+        readout = read_tooltip(self.dbc, 86, FIXTURE_CASTER)
+        self.assertEqual(readout.values, [])
+        self.assertEqual(readout.unreadable, [
+            '$q1', '$87q2', '${$q1/10}', '$q', '$x', '$a', '$87a', '$n',
+            '$?a90[|cffffffff][|cffff3232] [$?a90[|cffffffff][|cffff3232] uses an unhandled $? operator (only a '
+            'single sN/SN atom is read)]'])
+
+    def test_client_token_reads_follow_the_class_switches(self):
+        reader = replace(FIXTURE_CASTER, token_reads=frozenset(TOKEN_READS))
+        readout = read_tooltip(self.dbc, 86, reader)
+        self.assertEqual(readout.values, [
+            Displayed('$q1', 1030.0, None, 'misc_value', None),
+            Displayed('$87q2', 500.0, None, 'misc_value', None),
+            Displayed('${$q1/10}', 103.0, None, 'flat', None),
+            Displayed('$q', 1030.0, None, 'misc_value', None),
+            Displayed('$x', 3.0, None, 'count', None),
+            Displayed('$a', 8.0, 0, 'radius_yards', 86),
+            Displayed('$87a', 8.0, None, 'radius_yards', 87),
+            Displayed('$n', 2.0, None, 'count', None),
+        ])
+        self.assertEqual(readout.unreadable, [])
+
+    def test_each_client_token_read_is_its_own_switch(self):
+        misc_only = replace(FIXTURE_CASTER, token_reads=frozenset({'misc_value'}))
+        readout = read_tooltip(self.dbc, 86, misc_only)
+        self.assertEqual([value.text for value in readout.values], ['$q1', '$87q2', '${$q1/10}'])
+        self.assertEqual(readout.unreadable[:5], ['$q', '$x', '$a', '$87a', '$n'])
+        chain_only = replace(FIXTURE_CASTER, token_reads=frozenset({'chain_targets', 'first_effect'}))
+        readout = read_tooltip(self.dbc, 86, chain_only)
+        self.assertEqual([value.text for value in readout.values], ['$x', '$a', '$87a'])
+
+    def test_a_conditional_with_a_number_in_a_branch_is_not_numberless(self):
+        reader = replace(FIXTURE_CASTER, token_reads=frozenset({'numberless_conditionals'}))
+        tooltip = Tooltip(Records(self.dbc), 10, reader)
+        readout = tooltip.read('Deals $?a90[$s2][no] damage.')
+        self.assertEqual(readout.values, [])
+        self.assertEqual(len(readout.unreadable), 1)
+        self.assertEqual(tooltip.read('Deals $?a90[|cffffffff][]damage.'), Readout([], []))
 
 class StreamedTextTests(unittest.TestCase):
     def updates(self, files: dict[str, str]) -> Path:
