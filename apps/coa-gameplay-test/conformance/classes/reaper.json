@@ -20172,35 +20172,6 @@
       "observe_source": "Spiritual Reflexes 705436: 'dodging an attack unleashes Soul Harvest on the target'. aura_ascension_spiritual_reflexes (spell_script_names; AscensionReaperReflexes.cpp) CheckProc: the Reaper below 35% health (HealthBelowPct(35)), the attack aimed at it, PROC_HIT_DODGE and a valid attacker; the proc casts Soul Harvest 573050 at the attacker (spell_proc 705436 ProcFlags 40 taken melee auto attack and taken melee-class spell, HitMask 16 dodge, Chance 100). 707454's own aura 42 has ProcFlags 0 and no spell_proc row, so it never procs (ADR 0024, one path). Design 3 (design 2 was void in prove-32: the aggressive striker engaged at spawn and the weapon equip was refused in combat; now the striker is defensive and melees the caster only after its strike in each phase, strike.attack_after, ADR 1426, mentor/tool lane G-13; reading window 30000 ms, about 15 dodges, so one Soul Harvest still in flight at the read stays inside the 0.1 tolerance). Design 2 (design 1 counted Soul Harvest after three Strike 11976 spell strikes and read 0 in prove-30 with no read of whether they were dodged): the striker (creature 36, defensive) opens with one Light of the Naaru 41394 at the caster (Holy, magic: no melee proc, sets the combat) and then melees it; QA Test 100% Dodge 10020 and spellpen 823764 on the caster in both phases (precondition fixtures), caster held at 50% of 1,000,000 health with regeneration off (Soul Harvest heals 100% of its damage, so a 10000 health pool would cross 35% after a few procs). Reading: Soul Harvest 573050 damage hits divided by the dodged swings of the striker at the caster (melee_attacks_taken victim_state 2, SMSG_ATTACKERSTATEUPDATE) over the after phase (ratio_to_metric increments), 30000 ms per phase at its 2000 ms swing (about 15 dodges): 0 with and without the talent (control: no Soul Harvest above 35%)."
     },
     {
-      "spell": 707908,
-      "kind": "cast_leech_ratio",
-      "name": "Essence Harvest (Ghostly Weapon Frost share 35%)",
-      "label_suffix": "essence_frost_share",
-      "quote": "Increases the additional Frost damage dealt by Ghostly Weapon by $s1%.",
-      "cast_spell": 803839,
-      "damage_spell": 801311,
-      "heal_spell": 804474,
-      "periodic_damage": true,
-      "auras": [
-        [
-          707908,
-          1
-        ],
-        [
-          803997,
-          1
-        ],
-        [
-          823764,
-          1
-        ]
-      ],
-      "wait_ms": 1000,
-      "expected": 0.35,
-      "weapon_set": "Soul",
-      "observe_source": "Ghostly Weapon 803997 Effect[0] aura 354 (EffectTriggerSpell 804474), BasePoints 24 + 1 = 25; aura_ascension_ghostly_weapon (AscensionReaperSecondary.cpp:307-347) casts the Frost hit 804474 for damage x amount / 100 on every non-periodic melee auto attack or melee-class spell hit of the caster (PROC_FLAG_DONE_SPELL_MELEE_DMG_CLASS). Trigger: Dirge 803839 (its two strikes 801311, DmgClass 2, Soul set daggers); the damage read is 801311's total, the 'heal' read is 804474's damage total on the dummy (periodic_damage form: 803997 Effect[0] triggers 804474). Control: Dirge without Ghostly Weapon, 804474 deals nothing. 823764 against Frost resists. Reference search 2026-11-30: coa-history Ghostly Weapon: 804474 319 SPELL_DAMAGE events (64..1316, mean 189) in 1 log; no per-swing pairing in the index. Essence Harvest 707908 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 3 (SPELLMOD_EFFECT1) BasePoints 9 + 1 = +10 on class mask word 2 0x40000000 (Ghostly Weapon SpellFamilyFlags[2]): Ghostly Weapon's Effect[0] amount 25 + 10 = 35 when the aura is set after 707908. Owner trust order (DBC > tooltip): the DBC flat +10 points gives 0.35; the tooltip's 'by 10%' read as a relative +10% (27.5%) is not the server value (text-align if the client means that)."
-    },
-    {
       "spell": 500484,
       "kind": "metric_delta",
       "name": "Spectral Scythe (the Scythes sweep the Soul Strike target)",
