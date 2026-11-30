@@ -1,0 +1,4518 @@
+[
+  {
+    "spell": 92142,
+    "clause": "Level 10 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 92142,
+    "clause": "Direct damage dealt now has a $h% chance to reset the cooldown of Serpent's Fang and grant you Rot Lich and allies Replenishment.",
+    "labels": [
+      "92142 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 92142,
+    "clause": "Your next Serpent's Fang within $706032d is free of cost.",
+    "labels": [
+      "92142 spell_duration 706032 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 92142,
+    "clause": "Replenishes $s1% of maximum mana per 5 sec for $1257669d.",
+    "labels": [
+      "92142 effect_value 1257670e0 #2",
+      "92142 spell_duration 1257669 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 92143,
+    "clause": "Level 10 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 92143,
+    "clause": "Your Venom Fang now applies a Brood Mark, stacking $804972u times.",
+    "labels": [
+      "92143 max_stacks 804972 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 92143,
+    "clause": "Some abilities will consume them for an additional effect.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 92144,
+    "clause": "Level 10 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 92144,
+    "clause": "Hostile attacks against you now have a $805098h% chance to grant a stack of Exposed Flesh.",
+    "labels": [
+      "92144 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 92144,
+    "clause": "Generates $/10;805100s1 Rage",
+    "labels": [
+      "92144 effect_value 805100e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 92144,
+    "clause": "and increases your Physical Damage taken $s1% for $d,",
+    "labels": [
+      "92144 effect_value 805095e0 #2",
+      "92144 spell_duration 805095 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 92144,
+    "clause": "stacking $u times.",
+    "labels": [
+      "92144 max_stacks 805095 #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300664,
+    "clause": "Increases your Intellect and Agility by $s1%.",
+    "labels": [
+      "300664 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300665,
+    "clause": "Increases your Intellect and Agility by $s1%.",
+    "labels": [
+      "300665 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300678,
+    "clause": "Facemelter now ticks $s2% faster",
+    "labels": [
+      "300678 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300678,
+    "clause": "and the duration is increased by $/1000;s1 sec.",
+    "labels": [
+      "300678 effect_value e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300680,
+    "clause": "Casting Harden now clears Exposed Flesh.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 300682,
+    "clause": "Increases the damage of Blight Venom by $s1%.",
+    "labels": [
+      "300682 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300685,
+    "clause": "Increases the bonus healing scaling of Serpent's Fang, Mending Mist, and Shadra's Balm by $s1%.",
+    "labels": [
+      "300685 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300855,
+    "clause": "Envenoms the weapons of all nearby allies for $d,",
+    "labels": [
+      "300855 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300855,
+    "clause": "giving them a $h% chance to launch a jet of poison at their target whenever they deal damage,",
+    "labels": [
+      "300855 effect_value #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300855,
+    "clause": "dealing ${$803178m1+$803178ppl1+$spn*0.1+$AP*0.1} Nature damage.",
+    "labels": [
+      "300855 effect_value 803178e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300959,
+    "clause": "Increases the spell haste of all party and raid members by $s1%.",
+    "labels": [
+      "300959 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300959,
+    "clause": "Does not stack with similar effects.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 300959,
+    "clause": "In addition, the range of your Rot spells is increased by $s2%",
+    "labels": [
+      "300959 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300959,
+    "clause": "and the threat they generate is reduced by $s3%.",
+    "labels": [
+      "300959 effect_value e2 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300974,
+    "clause": "Reduces damage taken by all party and raid members by $s1%.",
+    "labels": [
+      "300974 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300974,
+    "clause": "Does not stack with similar effects.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 300974,
+    "clause": "In addition, reduces your chance to be hit by spells by $s2%.",
+    "labels": [
+      "300974 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 301364,
+    "clause": "Increases the damage of Blight Venom by $s1%.",
+    "labels": [
+      "301364 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 500219,
+    "clause": "Level 50 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 500219,
+    "clause": "When you cast any spell you now have a $h% chance to gain Cycle of Decay.",
+    "labels": [
+      "500219 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 500219,
+    "clause": "In addition, periodic damage dealt by Spore and Wilt can now critically strike.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 500219,
+    "clause": "Your Venom Bolt is now castable while moving and casts $800861s1% faster for $800861d.",
+    "labels": [
+      "500219 effect_value 800861e0 #1",
+      "500219 spell_duration 800861 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 500230,
+    "clause": "Triggering a Venom now has a $h% chance to generate you 5 Energy.",
+    "labels": [
+      "500230 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 503799,
+    "clause": "Casting spells that consume Brood Marks now has a $s1% chance to refund their Brood Mark cost.",
+    "labels": [
+      "503799 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 503812,
+    "clause": "Dealing damage with Barbed Stinger now increases the target's Nature damage taken by $570153s1% for $570153d.",
+    "labels": [
+      "503812 effect_value 570153e0 #0",
+      "503812 spell_duration 570153 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 503850,
+    "clause": "Increases your damage and healing against targets below 35% health by $s1%.",
+    "labels": [
+      "503850 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 503851,
+    "clause": "For $d,",
+    "labels": [
+      "503851 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 503851,
+    "clause": "all periodic damage dealt now has a $h% chance to burst dealing ${$503857m1*$<scalingbp>+$sps*0.2} Shadow damage to $503857i enemies within $503857a yds.",
+    "labels": [
+      "503851 effect_value #1",
+      "503851 effect_value 503857e0 #2",
+      "503851 effect_value #3",
+      "503851 effect_value #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 503852,
+    "clause": "Increases the critical strike chance of Widow's Kiss on Diseased targets by $s1%.",
+    "labels": [
+      "503852 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 503854,
+    "clause": "Increases the damage dealt by Venom Fang by $s1%",
+    "labels": [
+      "503854 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 503854,
+    "clause": "and causes it to increase the target's chance to be critically struck by spells by $572055s1% for $572055d.",
+    "labels": [
+      "503854 effect_value 572055e0 #1",
+      "503854 spell_duration 572055 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 503856,
+    "clause": "Damage and healing done now has a $h% chance to apply Curse of Shadra for $504377d.",
+    "labels": [
+      "503856 effect_value #0",
+      "503856 spell_duration 504377 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 503856,
+    "clause": "Dealing damage or healing with Serpent's Fang, Claw Strike, or Venom Fang on an enemy that is cursed will deal damage or heal them for an additional $504792s1% of the value",
+    "labels": [
+      "503856 effect_value 504792e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 503856,
+    "clause": "and heal you for ${$504376m1+$504376ppl1}.",
+    "labels": [
+      "503856 effect_value 504376e0 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 503907,
+    "clause": "Shapeshifting frees you from root and snare effects.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 503918,
+    "clause": "Casting Green Salve now also refunds you $504797s1% of your base mana.",
+    "labels": [
+      "503918 effect_value 504797e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 503919,
+    "clause": "Increases the damage of Wilt by $s2%",
+    "labels": [
+      "503919 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 503919,
+    "clause": "and it now increases the chance to hit the target with spells by $572059s1% for $572059d.",
+    "labels": [
+      "503919 effect_value 572059e0 #1",
+      "503919 spell_duration 572059 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 503923,
+    "clause": "Draw power from the Serpent Lord's Ring instantly regenerating $s3% of your maximum mana",
+    "labels": [
+      "503923 effect_value e2 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 503923,
+    "clause": "and causing your Mycosis to trigger no cooldown and be free of cost for $d.",
+    "labels": [
+      "503923 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 503930,
+    "clause": "Increases Mycosis's damage through Fungal Growth stacks by $s1%.",
+    "labels": [
+      "503930 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 503960,
+    "clause": "Direct damage taken now has a $h% chance to generate $/10;503953s1 Rage",
+    "labels": [
+      "503960 effect_value #0",
+      "503960 effect_value 503953e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 503960,
+    "clause": "and $503953s2% base mana.",
+    "labels": [
+      "503960 effect_value 503953e1 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 503960,
+    "clause": "Can only occur once per sec.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 503970,
+    "clause": "Increases your critical strike chance by $s1%.",
+    "labels": [
+      "503970 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 503976,
+    "clause": "Critical strikes with Venom Bolt, Hivebreak, or Venom Fang now increase your movement speed by $503977s1% for $503977d.",
+    "labels": [
+      "503976 effect_value 503977e0 #0",
+      "503976 spell_duration 503977 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504322,
+    "clause": "Level 50 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 504322,
+    "clause": "Your Venom Fang now costs $s1% less Energy when while Widow's Kiss is active.",
+    "labels": [
+      "504322 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504322,
+    "clause": "Reduces the chance enemies have to detect you while using Skulk.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 504326,
+    "clause": "Increases the duration of your Venoms by $s1%.",
+    "labels": [
+      "504326 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504335,
+    "clause": "Wrap your target in a cocoon, stunning them for $d.",
+    "labels": [
+      "504335 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504339,
+    "clause": "Level 40 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 504339,
+    "clause": "Casting Green Salve or Serpent's Fang now has a $h% chance to refresh a charge of Alkahest.",
+    "labels": [
+      "504339 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 578310,
+    "clause": "2 Charges,",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 578310,
+    "clause": "12 sec recharge",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 578310,
+    "clause": "Bless an ally with Shadra's grace, healing them for ${$m1+0+$bh*0.314397}",
+    "labels": [
+      "578310 effect_value #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 578310,
+    "clause": "and extending the duration of Shadra's Prayer on them by $/1000;s2 sec.",
+    "labels": [
+      "578310 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504344,
+    "clause": "Summon a Fungarian to attack an enemy, dealing ${$503929m1*$<scalingbp>+$SP*0.65} Nature damage, and instantly apply Debilitating Venom to your target.",
+    "labels": [
+      "504344 effect_value 503929e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504344,
+    "clause": "Lasts $d.",
+    "labels": [
+      "504344 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504344,
+    "clause": "Movement speed slowed by $s1% for $d.",
+    "labels": [
+      "504344 effect_value 805895e0 #2",
+      "504344 spell_duration 805895 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504344,
+    "clause": "Can be used in any form.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 504347,
+    "clause": "Embrace Shadra's blessing, granting you immunity to all silence and interrupt effects and allowing you to cast your spells while moving for $504346d.",
+    "labels": [
+      "504347 spell_duration 504346 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504348,
+    "clause": "Allies within $a1 yds receive $s1% more healing.",
+    "labels": [
+      "504348 effect_radius e0 #0",
+      "504348 effect_value e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504348,
+    "clause": "Does not stack with similar effects.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 504348,
+    "clause": "In addition, your Antivenom now dispels $s2 additional effect.",
+    "labels": [
+      "504348 effect_value e1 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504352,
+    "clause": "Envelop an ally in Shadra's grace, reducing all damage taken by $s1%",
+    "labels": [
+      "504352 effect_value e0 #0",
+      "504352 aura_amount e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504352,
+    "clause": "and causing direct damage taken to restore $504351s1% maximum health for $d.",
+    "labels": [
+      "504352 effect_value 504351e0 #1",
+      "504352 aura_duration_ms #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504355,
+    "clause": "Damage dealt by Spore now reduces the cooldown of Decay by $/1000;504354s1 sec.",
+    "labels": [
+      "504355 effect_value 504354e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504356,
+    "clause": "Casting Shadra's Aid on an ally now also casts it on yourself.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 504356,
+    "clause": "In addition, each stack of Mycelial Healing now also increases the amount absorbed by Emerald Veil on the target by $s2%.",
+    "labels": [
+      "504356 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504361,
+    "clause": "Harmful critical strikes now increase the duration of Wilt by $/1000;504360s1 sec.",
+    "labels": [
+      "504361 effect_value 504360e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504375,
+    "clause": "Critical strikes with Venom Fang and Nerubian Sting now deals an additional $s1% of their direct damage instantly as Nature damage.",
+    "labels": [
+      "504375 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504375,
+    "clause": "Damage dealt in this way has a $h% chance to extend the duration of Rotfang by $/1000;504795s1 sec.",
+    "labels": [
+      "504375 effect_value #1",
+      "504375 effect_value 504795e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504393,
+    "clause": "Increases the critical strike chance of all Beetle Form abilities by $s1%.",
+    "labels": [
+      "504393 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504400,
+    "clause": "Increases the rage generated by your damage dealt by $s1%.",
+    "labels": [
+      "504400 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504402,
+    "clause": "Your Barbed Stinger and Chitin Rush now applies Wicked Poison.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 504402,
+    "clause": "Deals ${$m1*$<scalingbp>+$sps*0.0566667+$AP*0.032} Shadow Damage every $t1 sec for $d.",
+    "labels": [
+      "504402 effect_value 705985e0 #0",
+      "504402 aura_amplitude_ms #1",
+      "504402 spell_duration 705985 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504406,
+    "clause": "Taking direct damage has a $h% chance to retaliate for $s1% of the damage taken.",
+    "labels": [
+      "504406 effect_value #0",
+      "504406 effect_value e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504407,
+    "clause": "Increases the damage of Venomtip Poison by $s1%.",
+    "labels": [
+      "504407 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504704,
+    "clause": "Increases critical damage dealt by Widow's Kiss, Widowmaker and Venom Fang by $s1% against Poisoned targets.",
+    "labels": [
+      "504704 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504736,
+    "clause": "Your Serpent's Fang now increases the healing of your next 2 Alkahests by $504737s2%.",
+    "labels": [
+      "504736 effect_value 504737e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504798,
+    "clause": "Level 30 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 504798,
+    "clause": "Teaches you Vizier Form.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 504798,
+    "clause": "Shapeshift into Vizier Form, allowing you to cast Shadra's Prayer while moving and causing your periodic healing to have a $560281h% chance to grant allies Replenishment.",
+    "labels": [
+      "504798 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504798,
+    "clause": "Allows your heal over time effects to critically strike and makes you immune to polymorph effects.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 504798,
+    "clause": "Replenishes $s1% of maximum mana per 5 sec for $1257669d.",
+    "labels": [
+      "504798 effect_value 1257670e0 #1",
+      "504798 spell_duration 1257669 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504799,
+    "clause": "Reduces the threat generated by your healing spells by $s1%",
+    "labels": [
+      "504799 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504799,
+    "clause": "and increases your periodic healing by $s2%.",
+    "labels": [
+      "504799 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504837,
+    "clause": "Reduces the Rage cost of Venomtip Poison by $/10;s1.",
+    "labels": [
+      "504837 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504855,
+    "clause": "When you kill an enemy that yields experience or honor they now spawn a Mushroom beneath them.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 504855,
+    "clause": "Can only occur once per sec.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 504855,
+    "clause": "Drop a Mushroom near the target that explodes after 2 sec,",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 504855,
+    "clause": "dealing ${$m1*$<scalingbp>+$SP*.35} Plague Damage to all nearby enemies.",
+    "labels": [
+      "504855 effect_value 504543e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504867,
+    "clause": "Create pustules that swell and then burst, disorienting a target enemy for $d.",
+    "labels": [
+      "504867 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504867,
+    "clause": "All of your Venomancer poison effects are purged from the target, dealing damage equal to their remaining duration at the end of the duration.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 504898,
+    "clause": "Increases your critical strike chance by $s1%.",
+    "labels": [
+      "504898 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 505204,
+    "clause": "Reduces the threat generated by your healing spells by $s1%",
+    "labels": [
+      "505204 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 505204,
+    "clause": "and increases your periodic healing by $s2%.",
+    "labels": [
+      "505204 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520153,
+    "clause": "Inject an ally with a powerful magic antidote, dispelling $s1 curse effects from them.",
+    "labels": [
+      "520153 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520307,
+    "clause": "Shapeshift into a Venom Spitter, increasing your movement speed by $s2%, allowing you to hover, and slowing your falling speed.",
+    "labels": [
+      "520307 effect_value e1 #0",
+      "520307 aura_amount e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520307,
+    "clause": "While falling, you can control your direction and will slowly descend downwards.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 520307,
+    "clause": "Can only be used outdoors.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 520848,
+    "clause": "Pray to Shadra and honor the venomcult, allowing you to bring a dead ally back to life with $s1 health",
+    "labels": [
+      "520848 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520848,
+    "clause": "and $q1 mana.",
+    "labels": [
+      "520848 effect_value #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520848,
+    "clause": "Cannot be cast when in combat.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 560188,
+    "clause": "Allows $s1% of your mana to regenerate while in combat.",
+    "labels": [
+      "560188 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560194,
+    "clause": "Increases the damage of Serpent's Fang and its spell power scaling by $s1%.",
+    "labels": [
+      "560194 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560195,
+    "clause": "Increases the healing of Serpent's Fang by $s1% and Serpent's Fang can no longer miss.",
+    "labels": [
+      "560195 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560200,
+    "clause": "Effective periodic healing with Shadra's Balm now has a $h% chance to make your next Alkahest within $560201d instant and cost no mana.",
+    "labels": [
+      "560200 effect_value #0",
+      "560200 spell_duration 560201 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560247,
+    "clause": "Leeches ${$704271m1+$704271ppl1+$SP*.1+$AP*0.03} health from nearby enemies every $t1 sec for $d.",
+    "labels": [
+      "560247 effect_value 704271e0 #0",
+      "560247 aura_amplitude_ms #1",
+      "560247 aura_duration_ms #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560248,
+    "clause": "Fire spikes through the floor impaling all enemies in a $a1 yd line for ${$m1+0+$sps*0.510714} Shadow damage",
+    "labels": [
+      "560248 effect_radius e0 #0",
+      "560248 effect_value e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560248,
+    "clause": "and stunning them for $520663d.",
+    "labels": [
+      "560248 spell_duration 520663 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560264,
+    "clause": "Dealing periodic damage now has a $h% chance to make your next Hivebreak within $560265d free of cost",
+    "labels": [
+      "560264 effect_value #0",
+      "560264 spell_duration 560265 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560264,
+    "clause": "and deal $560265s1% increased damage.",
+    "labels": [
+      "560264 effect_value 560265e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560266,
+    "clause": "Increases the damage dealt by Expulsion by $s1%.",
+    "labels": [
+      "560266 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560282,
+    "clause": "Increases your chance to resist poison and disease effects by $s1%.",
+    "labels": [
+      "560282 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 561349,
+    "clause": "Increases the damage of Serpent's Fang and its spell power scaling by $s1%.",
+    "labels": [
+      "561349 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 570123,
+    "clause": "Grant an ally magical wings, slows their falling speed for $d.",
+    "labels": [
+      "570123 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 570336,
+    "clause": "Level 20 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 570336,
+    "clause": "Increases your spell damage by $s1% of your Intellect",
+    "labels": [
+      "570336 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 570336,
+    "clause": "and your haste rating by $s2% of your Intellect.",
+    "labels": [
+      "570336 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 572304,
+    "clause": "Inject an enemy with myotoxins, removing $s1 enrage effect,",
+    "labels": [
+      "572304 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 572304,
+    "clause": "repeating every $t2 sec for $d.",
+    "labels": [
+      "572304 aura_amplitude_ms #1",
+      "572304 aura_duration_ms #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 573307,
+    "clause": "Damage dealt by your Wilt now applies Lethargy to affected enemies.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 573307,
+    "clause": "Reduces an enemy's chance to hit by $503952s1%",
+    "labels": [
+      "573307 effect_value 503952e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 573307,
+    "clause": "and increases their Nature Damage taken from you by $s3% for $d.",
+    "labels": [
+      "573307 effect_value 804979e2 #1",
+      "573307 spell_duration 804979 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 573307,
+    "clause": "Dispelling this effect increases the dispeller's resource costs by $801013s1% for $801013d.",
+    "labels": [
+      "573307 effect_value 801013e0 #3",
+      "573307 spell_duration 801013 #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 574353,
+    "clause": "Increases the periodic damage dealt by your Facemelter and Rotfang by $s1% while the enemy is above 75% health.",
+    "labels": [
+      "574353 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 574354,
+    "clause": "Level 40 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 574354,
+    "clause": "While Blight Venom is active, your auto attacks now have a $h% chance to apply it.",
+    "labels": [
+      "574354 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 574354,
+    "clause": "In addition, your offensive critical strikes now increase the target's spell damage taken by $572056s1% for $572056d.",
+    "labels": [
+      "574354 effect_value 572056e0 #1",
+      "574354 spell_duration 572056 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 578320,
+    "clause": "Increases your Energy and mana regeneration rate by $s1%.",
+    "labels": [
+      "578320 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 630868,
+    "clause": "Activate Rejuvenating Venom for $d,",
+    "labels": [
+      "630868 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 630868,
+    "clause": "giving your casts a $h% chance to heal a random ally within $630869a1 yds of your target for ${$630869m1*$<scalingbp>+$bh*0.092} over $630869d.",
+    "labels": [
+      "630868 effect_value #1",
+      "630868 effect_radius 630869e0 #2",
+      "630868 spell_duration 630869 #3",
+      "630868 effect_value #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 630868,
+    "clause": "You can have a maximum of 2 unique Venoms active at a time.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 630872,
+    "clause": "Clear your currently active Venoms.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 630872,
+    "clause": "Can be used in any form.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 630900,
+    "clause": "Increases the amount of times Brood Marks can stack by $s1.",
+    "labels": [
+      "630900 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 630932,
+    "clause": "Your Spindlebind now has 2 charges,",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 630932,
+    "clause": "a 25 sec cooldown, and deals increased damage.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 630932,
+    "clause": "2 Charges,",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 630932,
+    "clause": "25 sec recharge",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 630932,
+    "clause": "Emit webs at all enemies behind you, rooting them for $d",
+    "labels": [
+      "630932 spell_duration 504706 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 630932,
+    "clause": "and inflicting ${$m1+0+$spn*0.65} Nature damage.",
+    "labels": [
+      "630932 effect_value 504706e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 630934,
+    "clause": "After using Facemelter, your next Widowmaker within $631226d now deals $631226s1% increased damage",
+    "labels": [
+      "630934 spell_duration 631226 #0",
+      "630934 effect_value 631226e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 630934,
+    "clause": "and strikes 2 additional nearby enemies.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 680312,
+    "clause": "Give your allies spider pheromones, increasing their Agility by $s1.",
+    "labels": [
+      "680312 effect_value e0 #0",
+      "680312 aura_amount e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680312,
+    "clause": "Lasts $d.",
+    "labels": [
+      "680312 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680312,
+    "clause": "Can be used in any form.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 680763,
+    "clause": "Casting Serpent's Fang now spawns a Mushroom below the target that will explode after 2 sec,",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 680763,
+    "clause": "dealing ${$504543m1*$<scalingbp>+$SP*.125} Nature damage to nearby enemies.",
+    "labels": [
+      "680763 effect_value 504543e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680767,
+    "clause": "Extend the duration of Shadra's Balm and Mending Mist by $/1000;s1 sec on all allies within $a1 yds.",
+    "labels": [
+      "680767 effect_value e0 #0",
+      "680767 effect_radius e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680768,
+    "clause": "Direct healing done by Alkahest now spreads an active Shadra's Balm from the primary target to a nearby ally.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 680794,
+    "clause": "Increases the proc chance of all Venoms by $s1%.",
+    "labels": [
+      "680794 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680797,
+    "clause": "Rejuvenating Venom will now affect 1 additional nearby ally.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 680800,
+    "clause": "Level 10 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 680800,
+    "clause": "Healing done by Serpent's Fang now applies Shadra's Vigil to allies.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 680800,
+    "clause": "The next 5 instances of periodic healing by you on this target will heal them for an additional $s1% of the value.",
+    "labels": [
+      "680800 effect_value 505203e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680871,
+    "clause": "Each stack of Nerubian Sting now increases the damage dealt to the target by your Widowmaker and Venom Fang by $s1%.",
+    "labels": [
+      "680871 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 681047,
+    "clause": "Level 50 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 681047,
+    "clause": "Every $502946t3 sec,",
+    "labels": [
+      "681047 aura_amplitude_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 681047,
+    "clause": "your Shadra's Prayer will now restore $800874s1% of the target's maximum mana,",
+    "labels": [
+      "681047 effect_value 800874e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 681047,
+    "clause": "$800874s2 Energy or Focus,",
+    "labels": [
+      "681047 effect_value 800874e1 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 681047,
+    "clause": "$/10;800874s3 Rage",
+    "labels": [
+      "681047 effect_value 800874e2 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 681047,
+    "clause": "and $/10;567591s1 Runic Power.",
+    "labels": [
+      "681047 effect_value 567591e0 #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 681048,
+    "clause": "Increases the proc chance of Rejuvenating Venom by $s1%.",
+    "labels": [
+      "681048 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 681052,
+    "clause": "Reduce all damage taken while in Beetle Form by $s1%",
+    "labels": [
+      "681052 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 681052,
+    "clause": "and increases your movement speed while in Spider Form by $s2%.",
+    "labels": [
+      "681052 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 681054,
+    "clause": "Fungal Assailant now summons $s1 additional Fungarians.",
+    "labels": [
+      "681054 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 681057,
+    "clause": "Reduces the cast time and increases the mana cost of Decay by $s2%.",
+    "labels": [
+      "681057 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 681059,
+    "clause": "Your Serpent's Fang now strikes 2 additional nearby enemies.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 681315,
+    "clause": "Increases the duration of Rejuvenating Venom by $/1000;s1 sec",
+    "labels": [
+      "681315 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 681315,
+    "clause": "and increases its tick rate by $s2%.",
+    "labels": [
+      "681315 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 681320,
+    "clause": "Casting Green Salve now resets the cooldown of Serpent's Fang and removes the cost of your next Serpent's Fang for $681321d.",
+    "labels": [
+      "681320 spell_duration 681321 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 681443,
+    "clause": "Increases the Nature Resistance of all party and raid members by ${$m3}.",
+    "labels": [
+      "681443 effect_value e2 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 681443,
+    "clause": "Does not stack with similar effects.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 681492,
+    "clause": "Reduce all damage taken while in Beetle Form by $s1%",
+    "labels": [
+      "681492 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 681492,
+    "clause": "and increases your movement speed while in Spider Form by $s2%.",
+    "labels": [
+      "681492 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704235,
+    "clause": "Disarm an enemy's melee weapons with your claws for $d",
+    "labels": [
+      "704235 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704235,
+    "clause": "and apply Weakening Venom to them for $/1000;s3 sec.",
+    "labels": [
+      "704235 effect_value e2 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704235,
+    "clause": "Deals ${$706000m2+$706000ppl2+$SP*.125} Shadow Damage",
+    "labels": [
+      "704235 effect_value 706000e1 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704235,
+    "clause": "and reduces attack power by ${-($m1+0)}.",
+    "labels": [
+      "704235 effect_value 706000e0 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704264,
+    "clause": "Augments Beetle Form into a Spider Lord, reducing damage taken by $805139s3%,",
+    "labels": [
+      "704264 effect_value 805139e2 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704264,
+    "clause": "and while Locust Swarm is active your summons now gain $s1% increased haste and damage.",
+    "labels": [
+      "704264 effect_value e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704264,
+    "clause": "Casting Hivebreak and Carapace Crash now has a $h% chance,",
+    "labels": [
+      "704264 effect_value #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704264,
+    "clause": "and melee auto attacks now have a $560988h% chance,",
+    "labels": [
+      "704264 effect_value #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704264,
+    "clause": "to summon 1 Scarab to aid you in combat for $560989d.",
+    "labels": [
+      "704264 spell_duration 560989 #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705876,
+    "clause": "Allows Wicked Poison to stack an additional time.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 705949,
+    "clause": "Reduces the cost of shapeshift spells by $s3%.",
+    "labels": [
+      "705949 effect_value e2 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705957,
+    "clause": "Doubles the duration, cooldown, and healing of Green Salve.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 705957,
+    "clause": "In addition, it now seeks another nearby ally to heal every 6 sec, instead of at the end of the duration.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 705959,
+    "clause": "Hivebreak now consumes $/1000;803202s2 sec of Venomtip Poison's duration to gush toxic slime,",
+    "labels": [
+      "705959 effect_value 803202e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705959,
+    "clause": "dealing ${$803202m1} Nature damage to $803202i enemies within $803202a1 yds.",
+    "labels": [
+      "705959 effect_value 803202e0 #1",
+      "705959 effect_value #2",
+      "705959 effect_radius 803202e0 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705961,
+    "clause": "Whenever you take Magic damage, reduce damage taken by that magic school by $503989s1% for $503989d.",
+    "labels": [
+      "705961 effect_value 503989e0 #0",
+      "705961 spell_duration 503989 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705961,
+    "clause": "Can only occur once every 30 sec per school of magic.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 705962,
+    "clause": "Increases your haste by $s2%.",
+    "labels": [
+      "705962 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705966,
+    "clause": "Increases your total armor by $s1%.",
+    "labels": [
+      "705966 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705966,
+    "clause": "In addition, while Spider or Beetle form is active your attacks are unable to be parried or dodged.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 705967,
+    "clause": "When a stack of Exposed Flesh is applied you are now healed for $s1% of your maximum health.",
+    "labels": [
+      "705967 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705969,
+    "clause": "Dodging an attack now generates $/10;572909s1 Rage.",
+    "labels": [
+      "705969 effect_value 572909e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705970,
+    "clause": "Level 20 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 705970,
+    "clause": "Increases all primary attributes by $s1% while in Beetle Form.",
+    "labels": [
+      "705970 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705970,
+    "clause": "In addition, increases your hit rating by $s2% of all primary attributes.",
+    "labels": [
+      "705970 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705973,
+    "clause": "Reduces the cooldown of Chitin Rush by $/1000;s1 sec",
+    "labels": [
+      "705973 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705973,
+    "clause": "and increases its damage by $s2%.",
+    "labels": [
+      "705973 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705975,
+    "clause": "Increases the effectiveness of your Venoms by $s1%.",
+    "labels": [
+      "705975 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705980,
+    "clause": "Damage dealt by Chitin Rush now increases your dodge chance by $561230s1% for $561230d,",
+    "labels": [
+      "705980 effect_value 561230e0 #0",
+      "705980 spell_duration 561230 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705980,
+    "clause": "stacking $561230u times.",
+    "labels": [
+      "705980 max_stacks 561230 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705982,
+    "clause": "Critical strikes with Chitin Rush, Carapace Crash, and Hivebreak now apply Wicked Poison.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 705982,
+    "clause": "Deals ${$m1*$<scalingbp>+$sps*0.0566667+$AP*0.032} Shadow Damage every $t1 sec for $d.",
+    "labels": [
+      "705982 effect_value 705985e0 #0",
+      "705982 aura_amplitude_ms #1",
+      "705982 spell_duration 705985 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705991,
+    "clause": "Allows Exposed Flesh to stack $s1 additional times",
+    "labels": [
+      "705991 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705991,
+    "clause": "and increase your Physical damage taken by $s2% less.",
+    "labels": [
+      "705991 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705993,
+    "clause": "Damage and effective healing done now has an $h% chance to grant Tome of Ahn'kahet for $504341d.",
+    "labels": [
+      "705993 effect_value #0",
+      "705993 spell_duration 504341 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705993,
+    "clause": "The next spell has its costs reduced by $s1%.",
+    "labels": [
+      "705993 effect_value 504341e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705996,
+    "clause": "Increases the effectiveness of your Pheromones by $s1%",
+    "labels": [
+      "705996 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705996,
+    "clause": "and their duration by $s2%.",
+    "labels": [
+      "705996 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705998,
+    "clause": "Direct damage taken now has a $h% chance to create a pool of Beetle Slime under the enemy.",
+    "labels": [
+      "705998 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705998,
+    "clause": "Deals ${$m1+0} Nature Damage to up to $i enemies within $a1 yds every $t1 sec for $d.",
+    "labels": [
+      "705998 effect_value 704347e0 #1",
+      "705998 effect_value #2",
+      "705998 effect_radius 704347e0 #3",
+      "705998 aura_amplitude_ms #4",
+      "705998 spell_duration 704347 #5"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705998,
+    "clause": "Can only occur once every 3 sec.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 705999,
+    "clause": "Reduces the amount of Rage drained by Carapace Regeneration by $/10;s1.",
+    "labels": [
+      "705999 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706001,
+    "clause": "Carapace Crash now creates a pool of Beetle Slime under each enemy struck.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 706001,
+    "clause": "Deals ${$m1+0} Nature Damage to up to $i enemies within $a1 yds every $t1 sec for $d.",
+    "labels": [
+      "706001 effect_value 704347e0 #0",
+      "706001 effect_value #1",
+      "706001 effect_radius 704347e0 #2",
+      "706001 aura_amplitude_ms #3",
+      "706001 spell_duration 704347 #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706002,
+    "clause": "Increases your maximum health and your dodge chance by $s1%.",
+    "labels": [
+      "706002 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706006,
+    "clause": "Reduces the Rage cost of Hivebreak and Carapace Crash by $/10;s1",
+    "labels": [
+      "706006 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706006,
+    "clause": "and increases your chance to hit by $s2%.",
+    "labels": [
+      "706006 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706007,
+    "clause": "Serpent's Fang now increases the damage of subsequent Serpent's Fangs by $572767s1% for $572767d,",
+    "labels": [
+      "706007 effect_value 572767e0 #0",
+      "706007 spell_duration 572767 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706007,
+    "clause": "stacking up to $572767u times.",
+    "labels": [
+      "706007 max_stacks 572767 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706009,
+    "clause": "Increases the healing of Shadra's Prayer, Green Salve, and Alkahest by $s1%.",
+    "labels": [
+      "706009 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706010,
+    "clause": "Increases the healing of Shadra's Prayer, Green Salve, and Alkahest by $s1%.",
+    "labels": [
+      "706010 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706012,
+    "clause": "Your Wilt now strikes an additional nearby enemy.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 706014,
+    "clause": "Allies affected by Shadra's Balm now have a $800903s1% increased chance to resist poison and curse effects.",
+    "labels": [
+      "706014 effect_value 800903e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706015,
+    "clause": "Increases your healing done by $s1% on allies below 35% health or if they are Poisoned.",
+    "labels": [
+      "706015 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706016,
+    "clause": "Allows all critical heals to increase periodic healing the target receives from you by $706017s1% for $706017d.",
+    "labels": [
+      "706016 effect_value 706017e0 #0",
+      "706016 spell_duration 706017 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706018,
+    "clause": "Direct healing done now has a $h% chance to grant you 5 sec of Serpent Lord's Amulet. @ext: If Serpent Lord's Amulet is already active, triggering this will instead extend its duration by 5 seconds. This cannot extend it past its maximum duration.:ext@",
+    "labels": [
+      "706018 effect_value #0",
+      "706018 effect_value 800914e0 #1",
+      "706018 effect_value 800914e1 #2",
+      "706018 spell_duration 800914 #3",
+      "706018 effect_value #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706021,
+    "clause": "Increases your critical strike chance and critical healing done by $s1% for $d",
+    "labels": [
+      "706021 effect_value e0 #0",
+      "706021 aura_amount e0 #0",
+      "706021 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706021,
+    "clause": "and instantly restore $706022s1% of your maximum mana, but consumes all stacks of Mycelial Healing on all nearby allies.",
+    "labels": [
+      "706021 effect_value 706022e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706021,
+    "clause": "While active, all periodic critical strikes heal for an additional $s3% of the healing done.",
+    "labels": [
+      "706021 effect_value e2 #3",
+      "706021 aura_amount e2 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706023,
+    "clause": "Level 40 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 706023,
+    "clause": "Mycosis is now enhanced based on your currently active Venom.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 706023,
+    "clause": "Debilitating Venom: Reduces the cast time by $s1%.",
+    "labels": [
+      "706023 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706023,
+    "clause": "Blight Venom: Extends the duration of Spore on the target by $/1000;706454s1 sec.",
+    "labels": [
+      "706023 effect_value 706454e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706023,
+    "clause": "Adrenal Venom: Strikes $s3 additional nearby target.",
+    "labels": [
+      "706023 effect_value e2 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706025,
+    "clause": "Increases the damage of Venom Bolt by $s1%",
+    "labels": [
+      "706025 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706025,
+    "clause": "and its critical strike chance by $s2%.",
+    "labels": [
+      "706025 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706026,
+    "clause": "While in Skulk, and for 4 seconds after leaving it, you deal $707358s1% increased damage.",
+    "labels": [
+      "706026 effect_value 707358e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706027,
+    "clause": "Reduces the cost of all spells and abilities by $s1%.",
+    "labels": [
+      "706027 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706030,
+    "clause": "Periodic damage dealt now has a $h% chance to reduce the cooldown of Serpent's Fang",
+    "labels": [
+      "706030 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706030,
+    "clause": "and Fungal Assailant by 20% of the remaining cooldown.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 706033,
+    "clause": "Increases the critical strike chance of Venom Fang and Nerubian Sting by $s1%.",
+    "labels": [
+      "706033 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706035,
+    "clause": "Critical strikes now have a $h% chance to increase the healing of your next Shadra's Prayer by $504211s1%",
+    "labels": [
+      "706035 effect_value #0",
+      "706035 effect_value 504211e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706035,
+    "clause": "and make it instant cast for $504211d.",
+    "labels": [
+      "706035 spell_duration 504211 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706035,
+    "clause": "Can only occur once per 5 sec.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 706036,
+    "clause": "Periodic damage dealt now has a $h% chance to generate a Brood Mark.",
+    "labels": [
+      "706036 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706038,
+    "clause": "Increases the spell power scaling of Withering Venom by $s1%.",
+    "labels": [
+      "706038 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706209,
+    "clause": "Increases your spell critical damage by $s2%.",
+    "labels": [
+      "706209 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706211,
+    "clause": "Level 20 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 706211,
+    "clause": "Increases your spell critical strike rating and your healing power by $s2% of your Intellect.",
+    "labels": [
+      "706211 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706270,
+    "clause": "Casting spells that consume Brood Marks now refunds $572584s1 Energy when used with at least 5 Brood Marks on your target.",
+    "labels": [
+      "706270 effect_value 572584e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706271,
+    "clause": "Periodic damage dealt now has a $h% chance to remove the Energy cost from your next Venom Fang or Widow's Kiss within $706272d",
+    "labels": [
+      "706271 effect_value #0",
+      "706271 spell_duration 706272 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706271,
+    "clause": "and increase its damage by $706272s2%.",
+    "labels": [
+      "706271 effect_value 706272e1 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706271,
+    "clause": "Can occur only once every 2 sec.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 706370,
+    "clause": "Your Wilt now has a $h% chance when it deals damage to strike again as Shadow damage.",
+    "labels": [
+      "706370 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706455,
+    "clause": "You now apply Fungic to enemies affected by Lethargy, dealing an additional 20% of the damage dealt by your Venom Bolt or Serpent's Fang as Nature damage over $706456d,",
+    "labels": [
+      "706455 spell_duration 706456 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706455,
+    "clause": "stacking up to $706456u times.",
+    "labels": [
+      "706455 max_stacks 706456 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706477,
+    "clause": "Your Serpent's Fang now heals up to $s1 additional nearby allies and Alkahest now heals an additional nearby target.",
+    "labels": [
+      "706477 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706937,
+    "clause": "Reduces the cast time of Shadra's Prayer and Emerald Veil by $s3%",
+    "labels": [
+      "706937 effect_value e2 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706937,
+    "clause": "and your spell pushback suffered from damaging attacks by $s2%.",
+    "labels": [
+      "706937 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706938,
+    "clause": "Healing done by Alkahest now causes your next Emerald Veil to be instant cast.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 706940,
+    "clause": "Level 30 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 706940,
+    "clause": "Teaches you Weaver Form.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 706940,
+    "clause": "Shapeshift into Weaver Form, reducing spell pushback suffered from damaging attacks by $804981s2%,",
+    "labels": [
+      "706940 effect_value 804981e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706940,
+    "clause": "and giving periodic damage dealt a $804981h% chance to restore $681289s1% of your base mana.",
+    "labels": [
+      "706940 effect_value #1",
+      "706940 effect_value 681289e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706940,
+    "clause": "Allows your periodic effects to benefit from spell haste and makes you immune to polymorph effects.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 706942,
+    "clause": "Increases the duration of your Venomancer periodic damage effects by $/1000;s2 sec.",
+    "labels": [
+      "706942 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706945,
+    "clause": "Your Serpent's Fang now refreshes a charge of Alkahest.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 706955,
+    "clause": "Increases your Armor contribution from mail by $s1%.",
+    "labels": [
+      "706955 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706956,
+    "clause": "Each time you spawn a Mushroom, you now reduce the cooldown of Decay by $/1000;707564s1 sec.",
+    "labels": [
+      "706956 effect_value 707564e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706956,
+    "clause": "In addition, increases the amount of targets affected by Decay by $s2.",
+    "labels": [
+      "706956 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707090,
+    "clause": "Applies 1 Brood Mark",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 707090,
+    "clause": "Inject an enemy with a devastating venom, dealing ${$m1+0+$spn*0.2} Nature damage every $t1 sec for $d.",
+    "labels": [
+      "707090 effect_value e0 #0",
+      "707090 aura_amount e0 #0",
+      "707090 aura_amplitude_ms #1",
+      "707090 aura_duration_ms #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707090,
+    "clause": "Damage dealt increases over time.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 707224,
+    "clause": "Your Mycosis now enrages your Fungarians for $805431d,",
+    "labels": [
+      "707224 spell_duration 805431 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707224,
+    "clause": "increasing its damage and attack speed by $805431s1% for $805431d.",
+    "labels": [
+      "707224 effect_value 805431e0 #1",
+      "707224 spell_duration 805431 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707233,
+    "clause": "Periodic damage now has an $h% chance to cause you to launch webs at your target, wrapping them in a Suffocating Coil.",
+    "labels": [
+      "707233 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707233,
+    "clause": "Launch a beam of webbing at an enemy, inflicting ${$m2*$<scalingbp>+$spn*0.12} Nature damage every $t2 sec for $d.",
+    "labels": [
+      "707233 effect_value 707234e1 #1",
+      "707233 spell_duration 707234 #2",
+      "707233 effect_value #6"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707233,
+    "clause": "After $d,",
+    "labels": [
+      "707233 spell_duration 707234 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707233,
+    "clause": "if Spore is active on the target, drop a Mushroom below them that will explode after 2 sec,",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 707233,
+    "clause": "dealing ${$504543m1+$504543ppl1+$spn*.125} Nature damage to all enemies within $504543a1 yds.",
+    "labels": [
+      "707233 effect_value 504543e0 #4",
+      "707233 effect_radius 504543e0 #5"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707320,
+    "clause": "Level 40 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 707320,
+    "clause": "Increases your spell damage by $s1% of your attack power and allows periodic damage dealt by Expulsion to critically strike.",
+    "labels": [
+      "707320 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707382,
+    "clause": "Critical strikes with Widow's Kiss now apply 1 additional Brood Mark.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 707563,
+    "clause": "Increases your Nature damage by $s1%",
+    "labels": [
+      "707563 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707563,
+    "clause": "and healing done by $s2%.",
+    "labels": [
+      "707563 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707574,
+    "clause": "Reduces the cooldown of Green Salve by $/1000;s2 sec",
+    "labels": [
+      "707574 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707574,
+    "clause": "and increases the healing done at the end of the duration by $s1%.",
+    "labels": [
+      "707574 effect_value e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707620,
+    "clause": "Level 50 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 707620,
+    "clause": "Critical strikes dealt with direct damage now apply Protogenesis to you, stacking $504404u times.",
+    "labels": [
+      "707620 max_stacks 504404 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707620,
+    "clause": "Heals for $o1 over $d.",
+    "labels": [
+      "707620 effect_value #1",
+      "707620 spell_duration 504404 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707620,
+    "clause": "At $504404u stacks,",
+    "labels": [
+      "707620 max_stacks 504404 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707620,
+    "clause": "all stacks are consumed and the cooldown of Expulsion is reduced by $/1000;504403s1 sec.",
+    "labels": [
+      "707620 effect_value 504403e0 #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707668,
+    "clause": "Augments Spider Form into a Brood Lord, causing your Brood Mark spenders to launch webs at the target, sticking to them for $712455d.",
+    "labels": [
+      "707668 spell_duration 712455 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707668,
+    "clause": "Each webbed target has their movement speed slowed by $712456s1%.",
+    "labels": [
+      "707668 effect_value 712456e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707668,
+    "clause": "Critically striking an enemy who is webbed summons $807702s1 Spiderlings to aid you in combat for $807702d.",
+    "labels": [
+      "707668 spell_duration 807702 #2",
+      "707668 effect_value #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707692,
+    "clause": "Create a magic edict with an ally, increasing their spell power by $s1.",
+    "labels": [
+      "707692 effect_value e0 #0",
+      "707692 aura_amount e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707726,
+    "clause": "Increases the critical healing of Shadra's Prayer and Emerald Veil by $s1%.",
+    "labels": [
+      "707726 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707868,
+    "clause": "Reduces the cast time of Shadra's Prayer and Emerald Veil by $s3%",
+    "labels": [
+      "707868 effect_value e2 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707868,
+    "clause": "and your spell pushback suffered from damaging attacks by $s2%.",
+    "labels": [
+      "707868 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707869,
+    "clause": "Increases the critical healing of Shadra's Prayer and Emerald Veil by $s1%.",
+    "labels": [
+      "707869 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707870,
+    "clause": "Increases the damage of Venom Bolt by $s1%",
+    "labels": [
+      "707870 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707870,
+    "clause": "and its critical strike chance by $s2%.",
+    "labels": [
+      "707870 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707871,
+    "clause": "Increases the duration of your Venomancer periodic damage effects by $/1000;s2 sec.",
+    "labels": [
+      "707871 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707872,
+    "clause": "Increases your Armor contribution from mail by $s1%.",
+    "labels": [
+      "707872 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707873,
+    "clause": "Increases your maximum health and your dodge chance by $s1%",
+    "labels": [
+      "707873 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707874,
+    "clause": "Reduces the Rage cost of Hivebreak and Carapace Crash by $/10;s1",
+    "labels": [
+      "707874 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707874,
+    "clause": "and increases your chance to hit by $s2%.",
+    "labels": [
+      "707874 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 712459,
+    "clause": "Create a magic edict with an ally, increasing their spell power by $s1.",
+    "labels": [
+      "712459 effect_value e0 #0",
+      "712459 aura_amount e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 712480,
+    "clause": "Increases the damage of Venom Bolt by $s1%",
+    "labels": [
+      "712480 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 712480,
+    "clause": "and its critical strike chance by $s2%.",
+    "labels": [
+      "712480 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800841,
+    "clause": "Shapeshift into Spider Form, allowing the use of abilities that require this form, increasing your movement speed by $s1%, and making you immune to polymorph effects.",
+    "labels": [
+      "800841 effect_value e0 #0",
+      "800841 aura_amount e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800843,
+    "clause": "Skulk through the shadows, entering stealth.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 800843,
+    "clause": "Lasts until cancelled.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 800843,
+    "clause": "While Skulking, your next Venom Fang$?s807600[ or Widow's Kiss][] has no cost and deals ${$800906m1+$800906ppl1}% increased damage, scaling with your level.",
+    "labels": [
+      "800843 effect_value 800906e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800848,
+    "clause": "Skitter forward a long distance.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 800848,
+    "clause": "Can be used 3 times within $d before triggering a cooldown.",
+    "labels": [
+      "800848 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800848,
+    "clause": "Usable while Skulking.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 573334,
+    "clause": "Spew poison on an enemy, dealing ${$m1+0+$spn*.814} Nature damage$?s560282[ and reducing healing received by $800868s1% for $800868d, stacking $800868u times][].",
+    "labels": [
+      "573334 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 502947,
+    "clause": "Bring the glory of Shadra to an ally, healing them for ${$m2+0+$BH*0.263078},",
+    "labels": [
+      "502947 effect_value #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 502947,
+    "clause": "plus ${$m1+0+$bh*0.131086} every $804088t1 sec for $d.",
+    "labels": [
+      "502947 aura_amplitude_ms #0",
+      "502947 aura_duration_ms #1",
+      "502947 effect_value #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 572901,
+    "clause": "$?a800841[][]Requires Spider Form",
+    "labels": [
+      "572901 effect_value #6"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 572901,
+    "clause": "Consumes Brood Marks",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 572901,
+    "clause": "Spray poison upon an enemy and nearby enemies, dealing Nature damage over $d.",
+    "labels": [
+      "572901 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 572901,
+    "clause": "1 Mark: ${(($d*1000/$T1)*(139+0+$spn*.15))*1.25} Nature damage.",
+    "labels": [
+      "572901 effect_value #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 572901,
+    "clause": "2 Marks: ${(($d*1000/$T1)*(139+0+$spn*.15))*1.60} Nature damage.",
+    "labels": [
+      "572901 effect_value #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 572901,
+    "clause": "3 Marks: ${(($d*1000/$T1)*(139+0+$spn*.15))*2.05} Nature damage.",
+    "labels": [
+      "572901 effect_value #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 572901,
+    "clause": "4 Marks: ${(($d*1000/$T1)*(139+0+$spn*.15))*2.60} Nature damage.",
+    "labels": [
+      "572901 effect_value #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 572901,
+    "clause": "5 Marks: ${(($d*1000/$T1)*(139+0+$spn*.15))*3.50} Nature damage.",
+    "labels": [
+      "572901 effect_value #5"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800878,
+    "clause": "Casting Burrow will now apply Skulk to you if you are in Spider Form.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 800878,
+    "clause": "While Skulk is active every $T2 sec you reduce the cooldown of Burrow by $/1000;802825S1 sec.",
+    "labels": [
+      "800878 aura_amplitude_ms #0",
+      "800878 effect_value 802825e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 502903,
+    "clause": "$?s807600[Applies 1 Brood Mark\r\n][]Bite an enemy for ${$m1+0+$spn*.4} Nature damage.",
+    "labels": [
+      "502903 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 502911,
+    "clause": "Applies 1 Brood Mark",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 502911,
+    "clause": "Sting an enemy, dealing ${$m2+0+$sps*0.25} Shadow damage",
+    "labels": [
+      "502911 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 502911,
+    "clause": "and an additional ${($d*1000/$T1)*($m1+0+$sps*.1)} over $d,",
+    "labels": [
+      "502911 effect_value #1",
+      "502911 aura_duration_ms #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 502911,
+    "clause": "stacking up to $u times.",
+    "labels": [
+      "502911 max_stacks 502911 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 502895,
+    "clause": "Emit webs at all enemies behind you, rooting them for $d",
+    "labels": [
+      "502895 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 502895,
+    "clause": "and inflicting ${$m1+0+$spn*0.4} Nature damage.",
+    "labels": [
+      "502895 effect_value e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800892,
+    "clause": "Harden your carapace, reducing damage taken by 45%,",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 800892,
+    "clause": "decaying quickly over $800960d",
+    "labels": [
+      "800892 spell_duration 800960 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800892,
+    "clause": "and healing for $680839s1% maximum health each time a stack is removed.",
+    "labels": [
+      "800892 effect_value 680839e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800892,
+    "clause": "Taking Physical Damage during this time will cause it to decay faster.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 800892,
+    "clause": "Leaving Beetle Form will cancel this effect.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 800894,
+    "clause": "Increases your maximum mana, Energy, and Rage by $s1%.",
+    "labels": [
+      "800894 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800895,
+    "clause": "Generates $/10;803640s1 Rage plus $/10;s1 every $t1 sec",
+    "labels": [
+      "800895 effect_value 803640e0 #0",
+      "800895 effect_value e0 #1",
+      "800895 aura_amount e0 #1",
+      "800895 aura_amplitude_ms #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800895,
+    "clause": "and reduces the cost of all of your spells and abilities by $s2% for $d.",
+    "labels": [
+      "800895 effect_value e1 #3",
+      "800895 aura_amount e1 #3",
+      "800895 aura_duration_ms #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800895,
+    "clause": "Prevents out of combat Rage decay for its duration.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 502957,
+    "clause": "Spread a precarious mist to up to $i allies within $a1 yds,",
+    "labels": [
+      "502957 effect_value #0",
+      "502957 effect_radius e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 502957,
+    "clause": "healing them for ${$m1+0+$bh*0.15} every $t1 sec for $d.",
+    "labels": [
+      "502957 aura_amplitude_ms #2",
+      "502957 aura_duration_ms #3",
+      "502957 effect_value #7"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 502957,
+    "clause": "After $/1000;S2 sec,",
+    "labels": [
+      "502957 effect_value e1 #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 502957,
+    "clause": "up to $803545i allies within $803545a1 yds are healed for an additional ${$803545m1+$803545ppl1+$BH*.33}.",
+    "labels": [
+      "502957 effect_value #5",
+      "502957 effect_radius 803545e0 #6",
+      "502957 effect_value #8"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 502973,
+    "clause": "Envelop an ally with a restorative balm, healing them for ${$m1+0+$BH*0.251685} every $t1 sec for $d.",
+    "labels": [
+      "502973 aura_amplitude_ms #0",
+      "502973 aura_duration_ms #1",
+      "502973 effect_value #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 502981,
+    "clause": "Rapidly heal an ally for $o1 over $d.",
+    "labels": [
+      "502981 aura_duration_ms #0",
+      "502981 effect_value #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 502981,
+    "clause": "$?s705957[After $t2 sec,][At the end of the duration,] this will seek another nearby ally with the lowest health",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 502981,
+    "clause": "and heal them for ${$803529m1+$803529ppl1+$BH*0.244572}.",
+    "labels": [
+      "502981 effect_value #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800905,
+    "clause": "Cure $803680s1 poison effect on the target,",
+    "labels": [
+      "800905 effect_value 803680e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800905,
+    "clause": "repeating every $t1 seconds for $d.",
+    "labels": [
+      "800905 aura_amplitude_ms #1",
+      "800905 aura_duration_ms #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800910,
+    "clause": "Apply Wilt and Spore to up to $i enemies at target location",
+    "labels": [
+      "800910 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800910,
+    "clause": "and drop a Mushroom that will explode after 2 sec,",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 800910,
+    "clause": "dealing ${$504543m1+$504543ppl1+$spn*.25} Nature damage to nearby enemies.",
+    "labels": [
+      "800910 effect_value 504543e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800914,
+    "clause": "Draw power from the Serpent Lord's Amulet, increasing your spell haste by $s1%",
+    "labels": [
+      "800914 effect_value e0 #0",
+      "800914 aura_amount e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800914,
+    "clause": "and reduces your mana costs by $s2% for $d.",
+    "labels": [
+      "800914 effect_value e1 #1",
+      "800914 aura_amount e1 #1",
+      "800914 aura_duration_ms #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800921,
+    "clause": "$?a520890[][]Requires Skulking",
+    "labels": [
+      "800921 effect_value #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800921,
+    "clause": "Embed yourself into an enemy or ally player for $d, becoming immune to all damage, but unable to attack or cast spells.",
+    "labels": [
+      "800921 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800921,
+    "clause": "At the end of the duration, or upon casting Parasite: Unburrow, you reappear at their location.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 800921,
+    "clause": "If they are an enemy, you inflict them with Parasite Poison.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 800921,
+    "clause": "Movement speed slowed by $s1%.",
+    "labels": [
+      "800921 effect_value 807758e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800921,
+    "clause": "Unable to critically strike.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 800921,
+    "clause": "Lasts $d.",
+    "labels": [
+      "800921 spell_duration 807758 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800921,
+    "clause": "Not usable in combat.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 800921,
+    "clause": "This ability goes on cooldown upon exiting your target.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 801152,
+    "clause": "Envelop an ally in an emerald veil, healing them for ${$m1+0+$BH*0.95}",
+    "labels": [
+      "801152 effect_value #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801152,
+    "clause": "and shielding them, absorbing up to ${$m2+0+$SPN*0.95} damage.",
+    "labels": [
+      "801152 effect_value e1 #0",
+      "801152 aura_amount e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801152,
+    "clause": "Lasts $d.",
+    "labels": [
+      "801152 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 552783,
+    "clause": "Launch vile poison at an enemy, dealing ${$m1+0+$spn*1.3} Nature damage",
+    "labels": [
+      "552783 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 552783,
+    "clause": "and healing up to $?s706477[${$560202i+$706477m1}][$560202i] allies near them for ${$560202m1+$560202ppl1+$bh*0.42}.",
+    "labels": [
+      "552783 effect_value #1",
+      "552783 effect_value #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803650,
+    "clause": "Inject an ally with spider pheromones, increasing their Agility by $s1.",
+    "labels": [
+      "803650 effect_value e0 #0",
+      "803650 aura_amount e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803650,
+    "clause": "Lasts $d.",
+    "labels": [
+      "803650 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803183,
+    "clause": "Shapeshift into Beetle Form, allowing the use of abilities that require this form and increasing your armor contribution by $803216s3%",
+    "labels": [
+      "803183 effect_value 803216e2 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803183,
+    "clause": "and your maximum health by $803216q2% of your Intellect and Agility.",
+    "labels": [
+      "803183 effect_value #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803183,
+    "clause": "While active, you are immune to polymorph effects, your damage taken is reduced by $807726s1%,",
+    "labels": [
+      "803183 effect_value 807726e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803183,
+    "clause": "and your threat generated is increased by $807726s2%,",
+    "labels": [
+      "803183 effect_value 807726e1 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803183,
+    "clause": "plus an additional $807726s3% from Nature damage dealt.",
+    "labels": [
+      "803183 effect_value 807726e2 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 572038,
+    "clause": "Pierce an enemy with your front leg, dealing ${$m1+0+$spn*.35+$AP*0.15} Nature damage.",
+    "labels": [
+      "572038 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 572038,
+    "clause": "$?s705959[\r\n\r\nConsumes $/1000;803202s2 sec of Venomtip Poison's duration to cause $803202s1 Nature damage to nearby enemies.][]",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 503160,
+    "clause": "Spray poison on an enemy and all enemies near them, dealing ${$m1+0+$spn*0.11+$AP*0.1} Nature damage",
+    "labels": [
+      "503160 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 503160,
+    "clause": "and reducing their attack speed by $572058s1% for $572058d.",
+    "labels": [
+      "503160 effect_value 572058e0 #1",
+      "503160 spell_duration 572058 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803196,
+    "clause": "Clears Exposed Flesh stacks and flings a Barbed Stinger into an enemy for $803206d,",
+    "labels": [
+      "803196 spell_duration 803206 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803196,
+    "clause": "plus an additional $/1000;805095s2 sec per cleared stack.",
+    "labels": [
+      "803196 effect_value 805095e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803196,
+    "clause": "Recasting this ability on the same target will rip the stinger out, pulling them to you and dealing Nature damage, scaling based on how long the stinger was left in them.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 803197,
+    "clause": "Clears Exposed Flesh stacks to reduce your damage taken by $s1% for $d",
+    "labels": [
+      "803197 effect_value e0 #0",
+      "803197 aura_amount e0 #0",
+      "803197 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803197,
+    "clause": "and an additional $/1000;805095s2 sec per stack.",
+    "labels": [
+      "803197 effect_value 805095e1 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 503172,
+    "clause": "Smash an enemy and up to $x enemies with your claw,",
+    "labels": [
+      "503172 effect_value #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 503172,
+    "clause": "dealing ${$m1+0} Nature damage, scaling with your Stamina.",
+    "labels": [
+      "503172 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 503172,
+    "clause": "Generates $/10;800001s3 Rage.",
+    "labels": [
+      "503172 effect_value 800001e2 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 573063,
+    "clause": "Slam your body against the ground dealing ${$m1+0+$AP*0.140625+$spn*.2} Nature damage to enemies within $a1 yds.",
+    "labels": [
+      "573063 effect_value e0 #0",
+      "573063 effect_radius e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803210,
+    "clause": "Reduces all damage taken by $s2%,",
+    "labels": [
+      "803210 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803210,
+    "clause": "but damage taken now has a $h% chance to shatter your exoskeleton, removing this damage reduction effect.",
+    "labels": [
+      "803210 effect_value #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803210,
+    "clause": "When your exoskeleton shatters you regenerate $803211o2% of your maximum health over $803211d, after this duration your exoskeleton regenerates.",
+    "labels": [
+      "803210 effect_value #2",
+      "803210 spell_duration 803211 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803212,
+    "clause": "Shapeshift into Sea Serpent form, increasing swim speed by $s1% and allowing the Venomancer to breathe underwater.",
+    "labels": [
+      "803212 effect_value e0 #0",
+      "803212 aura_amount e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803525,
+    "clause": "Lay a clutch of eggs in front of you for $d,",
+    "labels": [
+      "803525 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803525,
+    "clause": "enemies who walk over the eggs take ${$807611m1*$<scalingbp>+$spn*1.5} Nature damage",
+    "labels": [
+      "803525 effect_value 807611e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803525,
+    "clause": "and are rooted for $803724d (6 sec vs players), and then attacked by Spiderlings.",
+    "labels": [
+      "803525 spell_duration 803724 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803525,
+    "clause": "Damage caused may interrupt the effect.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 803525,
+    "clause": "You can have a maximum of 6 Brood Traps active at once.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 803525,
+    "clause": "Usable while Skulking.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 803525,
+    "clause": "Cannot be used in combat.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 803644,
+    "clause": "Rush forward and strike enemies in your path, dealing ${$m1+0+$spn*.5+$AP*0.140625} Nature damage.",
+    "labels": [
+      "803644 effect_value e0 #0",
+      "803644 aura_amount e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803644,
+    "clause": "Damage dealt generates increased threat.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 803655,
+    "clause": "Increase the friendly target's armor by ${$m1+0}",
+    "labels": [
+      "803655 effect_value e0 #0",
+      "803655 aura_amount e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803655,
+    "clause": "and all primary stats by $s2 for $d.",
+    "labels": [
+      "803655 effect_value e1 #1",
+      "803655 aura_amount e1 #1",
+      "803655 aura_duration_ms #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803655,
+    "clause": "@ext:Does not stack with other similar effects.:ext@",
+    "labels": [
+      "803655 effect_value #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803657,
+    "clause": "Increase all nearby party and raid member's armor by ${$m1+0}",
+    "labels": [
+      "803657 effect_value e0 #0",
+      "803657 aura_amount e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803657,
+    "clause": "and all primary stats by $s2 for $d.",
+    "labels": [
+      "803657 effect_value e1 #1",
+      "803657 aura_amount e1 #1",
+      "803657 aura_duration_ms #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803657,
+    "clause": "@ext:Does not stack with other similar effects.:ext@",
+    "labels": [
+      "803657 effect_value #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804342,
+    "clause": "Level 20 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 804342,
+    "clause": "Increases your spell damage by $s1% of your Intellect",
+    "labels": [
+      "804342 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804342,
+    "clause": "and your hit rating by $s3% of your Intellect.",
+    "labels": [
+      "804342 effect_value e2 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804687,
+    "clause": "Reduces the duration of all poison effects used on you by $s1%,",
+    "labels": [
+      "804687 effect_value e0 #0",
+      "804687 aura_amount e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804687,
+    "clause": "and reduces all periodic Magic damage taken by $s2%.",
+    "labels": [
+      "804687 effect_value e1 #1",
+      "804687 aura_amount e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 573342,
+    "clause": "$?a800841[][]Requires Spider Form",
+    "labels": [
+      "573342 effect_value #6"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 573342,
+    "clause": "Consumes Brood Marks",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 573342,
+    "clause": "Inject shadow venom into an enemy, dealing Shadow damage and reducing their healing received by 50% for $800884d.",
+    "labels": [
+      "573342 spell_duration 800884 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 573342,
+    "clause": "1 Mark: ${(35+$sps*0.45)*1.25} Shadow damage.",
+    "labels": [
+      "573342 effect_value #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 573342,
+    "clause": "2 Marks: ${(35+$sps*0.45)*1.60} Shadow damage.",
+    "labels": [
+      "573342 effect_value #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 573342,
+    "clause": "3 Marks: ${(35+$sps*0.45)*2.05} Shadow damage.",
+    "labels": [
+      "573342 effect_value #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 573342,
+    "clause": "4 Marks: ${(35+$sps*0.45)*2.60} Shadow damage.",
+    "labels": [
+      "573342 effect_value #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 573342,
+    "clause": "5 Marks: ${(35+$sps*0.45)*3.50} Shadow damage.",
+    "labels": [
+      "573342 effect_value #5"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804962,
+    "clause": "Increases your movement speed by $s1% for $d.",
+    "labels": [
+      "804962 effect_value e0 #0",
+      "804962 aura_amount e0 #0",
+      "804962 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804962,
+    "clause": "Leaving Spider Form will cancel this effect.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 804962,
+    "clause": "Usable while Skulking.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 804963,
+    "clause": "Embrace Shadra's lifeblood, reducing your damage taken and pushback from casting spells by $s2% and causing all damage taken to cast Rejuvenating Venom.",
+    "labels": [
+      "804963 effect_value e1 #0",
+      "804963 aura_amount e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804963,
+    "clause": "Lasts for $d.",
+    "labels": [
+      "804963 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804963,
+    "clause": "Heal a random ally within $630869a1 yds of your target for ${$630869m1*$<scalingbp>+$bh*0.092} over $630869d.",
+    "labels": [
+      "804963 effect_radius 630869e0 #2",
+      "804963 spell_duration 630869 #3",
+      "804963 effect_value #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804964,
+    "clause": "Enrage for $d,",
+    "labels": [
+      "804964 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804964,
+    "clause": "increasing your chance to trigger Venoms by $s1%,",
+    "labels": [
+      "804964 effect_value e0 #1",
+      "804964 aura_amount e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804964,
+    "clause": "your Energy regeneration by $s3%,",
+    "labels": [
+      "804964 effect_value e2 #2",
+      "804964 aura_amount e2 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804964,
+    "clause": "and increasing your damage dealt by $s2% for $d.",
+    "labels": [
+      "804964 effect_value e1 #3",
+      "804964 aura_amount e1 #3",
+      "804964 aura_duration_ms #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804968,
+    "clause": "The swarm stirs within you, preparing you for battle, instantly generating $s1 Rage or Energy.",
+    "labels": [
+      "804968 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804968,
+    "clause": "Usable while Skulking.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 804969,
+    "clause": "Increases the effectiveness of Brood Marks by $s1%",
+    "labels": [
+      "804969 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804969,
+    "clause": "and your hit chance by $s2%.",
+    "labels": [
+      "804969 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804970,
+    "clause": "Emerge from the shadows and horrify all nearby enemies for $d.",
+    "labels": [
+      "804970 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804975,
+    "clause": "Increases your Shadow damage dealt and your critical strike chance with Shadow spells by $s1%.",
+    "labels": [
+      "804975 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807605,
+    "clause": "$?a800841[][]Requires Spider Form",
+    "labels": [
+      "807605 effect_value #6"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807605,
+    "clause": "Consumes Brood Marks",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 807605,
+    "clause": "Inject venom into an enemy that rots them from the inside out, dealing Plague damage over $d.",
+    "labels": [
+      "807605 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807605,
+    "clause": "1 Mark: ${(($d*1000/$T1)*(79+0+$SP*.22))*1.25} Plague damage.",
+    "labels": [
+      "807605 effect_value #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807605,
+    "clause": "2 Marks: ${(($d*1000/$T1)*(79+0+$SP*.22))*1.60} Plague damage.",
+    "labels": [
+      "807605 effect_value #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807605,
+    "clause": "3 Marks: ${(($d*1000/$T1)*(79+0+$SP*.22))*2.05} Plague damage.",
+    "labels": [
+      "807605 effect_value #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807605,
+    "clause": "4 Marks: ${(($d*1000/$T1)*(79+0+$SP*.22))*2.60} Plague damage.",
+    "labels": [
+      "807605 effect_value #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807605,
+    "clause": "5 Marks: ${(($d*1000/$T1)*(79+0+$SP*.22))*3.50} Plague damage.",
+    "labels": [
+      "807605 effect_value #5"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807605,
+    "clause": "Damage dealt pierces resistances.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 804978,
+    "clause": "Designate the area around you as your Lair for $d.",
+    "labels": [
+      "804978 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804978,
+    "clause": "Enemies are unable to target into or out of the Lair and their movement speed is slowed by $s1%.",
+    "labels": [
+      "804978 effect_value e0 #1",
+      "804978 aura_amount e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 620072,
+    "clause": "Wilt the life of an enemy with vile poison, dealing $o1 Nature damage over $d.",
+    "labels": [
+      "620072 aura_duration_ms #0",
+      "620072 effect_value #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 572869,
+    "clause": "Inject an enemy with parasitic spores, dealing ${$m2+0+$spn*.175} Shadow damage,",
+    "labels": [
+      "572869 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 572869,
+    "clause": "plus an additional $o1 over $d.",
+    "labels": [
+      "572869 aura_duration_ms #1",
+      "572869 effect_value #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 572869,
+    "clause": "After $807153t1 sec,",
+    "labels": [
+      "572869 aura_amplitude_ms #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 572869,
+    "clause": "drop a Mushroom below the target that explodes after 2 sec,",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 572869,
+    "clause": "dealing ${$504543m1*$<scalingbp>+$spn*.25} Nature damage to nearby enemies.",
+    "labels": [
+      "572869 effect_value 504543e0 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804984,
+    "clause": "Increases the damage of your poison effects by $s1% against enemies above 50% health.",
+    "labels": [
+      "804984 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 572156,
+    "clause": "Fungus grows throughout the body of an enemy, dealing ${$m1+0+$spn*.65} Nature damage",
+    "labels": [
+      "572156 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 572156,
+    "clause": "and applying a shield that absorbs the next ${$m2+0+$SP*2} healing done to them for $d.",
+    "labels": [
+      "572156 effect_value e1 #1",
+      "572156 aura_amount e1 #1",
+      "572156 aura_duration_ms #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 572156,
+    "clause": "Deals $804971s2% increased damage for each stack of Fungal Growth on the target.",
+    "labels": [
+      "572156 effect_value 804971e1 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804987,
+    "clause": "Shadow and Nature damage dealt now has a $h% chance to increase periodic damage you deal to the target by $804971s1% for $804971d,",
+    "labels": [
+      "804987 effect_value #0",
+      "804987 effect_value 804971e0 #1",
+      "804987 spell_duration 804971 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804987,
+    "clause": "stacking $804971u times.",
+    "labels": [
+      "804987 max_stacks 804971 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804989,
+    "clause": "Fungal Assailant now spawns 3 Mushrooms below the target.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 804989,
+    "clause": "Drop a Mushroom near the target that explodes after 2 sec,",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 804989,
+    "clause": "dealing ${$m1*$<scalingbp>+$SP*.35} Plague Damage to all nearby enemies.",
+    "labels": [
+      "804989 effect_value 504543e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804993,
+    "clause": "Removes the Rage cost of Chitin Rush and increases its range by $s2 yds.",
+    "labels": [
+      "804993 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805093,
+    "clause": "Increases the critical strike chance of Chitin Rush by $s1%",
+    "labels": [
+      "805093 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805093,
+    "clause": "and its critical damage by $s2%.",
+    "labels": [
+      "805093 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807598,
+    "clause": "Clears Exposed Flesh stacks to poison nearby enemies for $d,",
+    "labels": [
+      "807598 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807598,
+    "clause": "and an additional $/1000;805095s2 sec per cleared stack,",
+    "labels": [
+      "807598 effect_value 805095e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807598,
+    "clause": "dealing ${$m1+0+$spn*0.1+$AP*0.05} Nature damage every $t1 sec.",
+    "labels": [
+      "807598 effect_value e0 #2",
+      "807598 aura_amount e0 #2",
+      "807598 aura_amplitude_ms #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805096,
+    "clause": "Inject an enemy with nullifying toxin, interrupting them and preventing any spell from that school from being cast for $d.",
+    "labels": [
+      "805096 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805097,
+    "clause": "Taunts an enemy target to attack you for $d.",
+    "labels": [
+      "805097 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805097,
+    "clause": "If the target is tauntable and not currently targeting you, you trigger your current Venoms.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 805102,
+    "clause": "Shatters your exoskeleton, instantly applying 15 stacks of Exposed Flesh",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 805102,
+    "clause": "and increasing your movement speed by $s3% for $d.",
+    "labels": [
+      "805102 effect_value e2 #0",
+      "805102 aura_amount e2 #0",
+      "805102 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805103,
+    "clause": "Level 30 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 805103,
+    "clause": "Clearing Exposed Flesh stacks inside Beetle Form now restores health based on stacks cleared.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 805104,
+    "clause": "Augments Spider Form into a Serpent Lord, giving some of your Spider Form abilities a 1 second cast time",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 805104,
+    "clause": "and $800293s1 yds of increased range.",
+    "labels": [
+      "805104 effect_value 800293e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805104,
+    "clause": "Damage is increased when attacking an enemy past $b yds by $s1%",
+    "labels": [
+      "805104 effect_value e0 #1",
+      "805104 effect_value #7"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805104,
+    "clause": "and spell pushback from enemy attacks is reduced by $800293s2%.",
+    "labels": [
+      "805104 effect_value 800293e1 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805104,
+    "clause": "Increases the damage of Withering Venom by $s3% and causes it to create a Miasma.",
+    "labels": [
+      "805104 effect_value e2 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805104,
+    "clause": "Create an $a yd cloud of poison at a location for $d,",
+    "labels": [
+      "805104 spell_duration 570208 #4",
+      "805104 effect_value #8"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805104,
+    "clause": "causing ${$m1*$<scalingbp>+$spn*0.125} Nature Damage to $i enemies within it every $t1 sec$?s573307[ and applying Lethargy to them][].",
+    "labels": [
+      "805104 effect_value #5",
+      "805104 aura_amplitude_ms #6",
+      "805104 effect_value #9"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805140,
+    "clause": "Augments your Spider Form, increasing your damage dealt by $800389s3%",
+    "labels": [
+      "805140 effect_value 800389e2 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805140,
+    "clause": "and causing it to allow your Nerubian Sting to stack $800389s2 additional time.",
+    "labels": [
+      "805140 effect_value 800389e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805141,
+    "clause": "Shapeshift into Wasp Form, increasing movement speed by $805142s2% and allowing you to fly.",
+    "labels": [
+      "805141 effect_value 805142e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805141,
+    "clause": "Can only shapeshift into Wasp Form in Outland or Northrend, and cannot be used in Combat.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 805238,
+    "clause": "Increases the damage of your Mushrooms by $s1% and teaches you Mycelial Ring.",
+    "labels": [
+      "805238 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805238,
+    "clause": "Create a ring beneath you for $681291d that deals ${$681291m1+$681291ppl2} Nature damage every $681291t1 sec to enemies inside",
+    "labels": [
+      "805238 spell_duration 681291 #1",
+      "805238 effect_value 681291e0 #2",
+      "805238 aura_amplitude_ms #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805238,
+    "clause": "and immediately grows 12 Mushrooms in a circle around you.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 805238,
+    "clause": "At the end of the duration, up to $681301i allies inside are healed for ${$681301m1+$681301ppl1+$spn*0.65}.",
+    "labels": [
+      "805238 effect_value #4",
+      "805238 effect_value 681301e0 #5"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805238,
+    "clause": "Can be used in any form.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 805238,
+    "clause": "@ext::ext@",
+    "labels": [
+      "805238 effect_value 504543e0 #6"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807675,
+    "clause": "Bring a dead ally back to life with $s1 health",
+    "labels": [
+      "807675 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807675,
+    "clause": "and $q1 mana.",
+    "labels": [
+      "807675 effect_value #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807675,
+    "clause": "Can be used in combat.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 807675,
+    "clause": "Not usable in arena.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 805731,
+    "clause": "Activate Debilitating Venom for $d,",
+    "labels": [
+      "805731 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805731,
+    "clause": "giving your casts a $h% chance to inject a target",
+    "labels": [
+      "805731 effect_value #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805731,
+    "clause": "and enemies around them with a crippling venom that slows their movement speed by $805895s1% for $805895d.",
+    "labels": [
+      "805731 effect_value 805895e0 #2",
+      "805731 spell_duration 805895 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805731,
+    "clause": "You can have a maximum of 2 unique Venoms active at a time.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 805775,
+    "clause": "Activate Adrenal Venom for $d,",
+    "labels": [
+      "805775 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805775,
+    "clause": "giving your casts a $h% chance to increase your haste by $805894s1% for $805894d,",
+    "labels": [
+      "805775 effect_value #1",
+      "805775 effect_value 805894e0 #2",
+      "805775 spell_duration 805894 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805775,
+    "clause": "stacking $805894u times.",
+    "labels": [
+      "805775 max_stacks 805894 #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805775,
+    "clause": "You can have a maximum of 2 unique Venoms active at a time.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 805776,
+    "clause": "Activate Blight Venom for $d,",
+    "labels": [
+      "805776 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805776,
+    "clause": "giving your harmful spells and abilities a $h% chance to poison an enemy dealing ${($805896d*1000/$805896T1)*($805896m1*$<scalingbp>+$SP*.18)} Shadow Damage over $805896d.",
+    "labels": [
+      "805776 effect_value #1",
+      "805776 effect_value 805896e0 #2",
+      "805776 spell_duration 805896 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805776,
+    "clause": "You can have a maximum of 2 unique Venoms active at a time.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 805777,
+    "clause": "Activate Nullifying Venom for $d,",
+    "labels": [
+      "805777 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805777,
+    "clause": "giving your casts a $h% chance to reduce an enemy's casting speed by $805897s1% for $805897d.",
+    "labels": [
+      "805777 effect_value #1",
+      "805777 effect_value 805897e0 #2",
+      "805777 spell_duration 805897 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805777,
+    "clause": "You can have a maximum of 2 unique Venoms active at a time.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 805778,
+    "clause": "Activate Weakening Venom for $d,",
+    "labels": [
+      "805778 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805778,
+    "clause": "giving your casts a $h% chance to deal ${$706000m2+$706000ppl2+$SP*.125} Shadow damage",
+    "labels": [
+      "805778 effect_value #1",
+      "805778 effect_value 706000e1 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805778,
+    "clause": "and reduce an enemy's attack power by ${-($706000ppl1+$706000m1)} for $706000d.",
+    "labels": [
+      "805778 effect_value 706000e0 #3",
+      "805778 spell_duration 706000 #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805778,
+    "clause": "You can have a maximum of 2 unique Venoms active at a time.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 805884,
+    "clause": "For $d,",
+    "labels": [
+      "805884 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805884,
+    "clause": "your Intellect and Spirit are doubled and all critical periodic healing done by you restores $681289s1% of your missing mana.",
+    "labels": [
+      "805884 effect_value 681289e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805900,
+    "clause": "Reduces the cast time of Venom Bolt by $/1000;S1 sec.",
+    "labels": [
+      "805900 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805931,
+    "clause": "3 Charges,",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 805931,
+    "clause": "20 sec recharge",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 805931,
+    "clause": "Regenerate your carapace, reducing your Physical damage taken by $s1%",
+    "labels": [
+      "805931 effect_value e0 #0",
+      "805931 aura_amount e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805931,
+    "clause": "and restoring $802325s1% maximum health every $t2 sec,",
+    "labels": [
+      "805931 effect_value 802325e0 #1",
+      "805931 aura_amplitude_ms #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805931,
+    "clause": "draining $/10;s3 Rage every tick to remain active,",
+    "labels": [
+      "805931 effect_value e2 #3",
+      "805931 aura_amount e2 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805931,
+    "clause": "stacking $u times.",
+    "labels": [
+      "805931 max_stacks 805931 #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805933,
+    "clause": "Damage dealt to enemies below 35% health now reduces the cooldown of Noxious Empowerment by $/1000;805934s1 sec.",
+    "labels": [
+      "805933 effect_value 805934e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805933,
+    "clause": "In addition, your Widowmaker now deals $s2% increased damage to enemies below 35% health.",
+    "labels": [
+      "805933 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806154,
+    "clause": "Burrow beneath the ground for $d, becoming immune to all physical attacks and spells, but unable to move or act for the duration.",
+    "labels": [
+      "806154 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806154,
+    "clause": "While burrowed, you can choose a new location within 30 yds to unburrow.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 806449,
+    "clause": "All effective healing done now increases your periodic healing done to an ally by $806454s1% for $806454d,",
+    "labels": [
+      "806449 effect_value 806454e0 #0",
+      "806449 spell_duration 806454 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806449,
+    "clause": "stacking $806454u times.",
+    "labels": [
+      "806449 max_stacks 806454 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806603,
+    "clause": "Level 30 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 806603,
+    "clause": "Periodic damage dealt now has a $h% chance,",
+    "labels": [
+      "806603 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806603,
+    "clause": "and critical strikes a $806604h% chance, to grant a stack of Acidfang.",
+    "labels": [
+      "806603 effect_value #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806603,
+    "clause": "The next Rotfang, Withering Venom, or Facemelter within $d has $s1% reduced duration",
+    "labels": [
+      "806603 spell_duration 806602 #2",
+      "806603 effect_value 806602e0 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806603,
+    "clause": "and ticks $s2% faster,",
+    "labels": [
+      "806603 effect_value 806602e1 #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806603,
+    "clause": "stacking $u times.",
+    "labels": [
+      "806603 max_stacks 806602 #5"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807243,
+    "clause": "Withering Venom now deals an additional ${$807242m1*$<scalingbp>+$sps*0.725} Shadow damage at the end of its duration.",
+    "labels": [
+      "807243 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807600,
+    "clause": "Every 3rd Venom Fang becomes Widow's Kiss, dealing increased damage and granting you increased haste.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 807600,
+    "clause": "Applies 1 Brood Mark",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 807600,
+    "clause": "Bite an enemy for ${$m1+0+$sps*.5+$AP*0.3} Shadow damage,",
+    "labels": [
+      "807600 effect_value 504705e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807600,
+    "clause": "increasing your haste by $804118s2% for $804118d.",
+    "labels": [
+      "807600 effect_value 804118e1 #1",
+      "807600 spell_duration 804118 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807600,
+    "clause": "Scales with modifiers to Venom Fang.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 807601,
+    "clause": "Increases the tick rate of Rotfang by $s1% and allows its periodic damage dealt to critically strike.",
+    "labels": [
+      "807601 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807610,
+    "clause": "Reduces the cooldown of Noxious Empowerment by $/1000;s1 sec.",
+    "labels": [
+      "807610 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807759,
+    "clause": "Lure an enemy, attracting their attention for $d and forcing players to move.",
+    "labels": [
+      "807759 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807759,
+    "clause": "Does not break stealth.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 807920,
+    "clause": "Increases your Shadow damage dealt and your critical strike chance with Shadow spells by $s1%.",
+    "labels": [
+      "807920 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 808082,
+    "clause": "Encases a friendly target in a venomous chrysalis for $d,",
+    "labels": [
+      "808082 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 808082,
+    "clause": "storing $s1% of the effective healing you deal to them.",
+    "labels": [
+      "808082 effect_value e0 #1",
+      "808082 aura_amount e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 808082,
+    "clause": "When the chrysalis matures, each of the next $808083n direct attacks against the target heals them for the stored amount.",
+    "labels": [
+      "808082 effect_value #2"
+    ],
+    "kind": "claim"
+  }
+]
