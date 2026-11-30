@@ -413,7 +413,8 @@
     "clause": "Cannot be used on the same target more than once every $500377d.",
     "labels": [
       "500359 behaviour_metric_delta same_target_refused",
-      "500359 spell_duration 500377 #2"
+      "500359 spell_duration 500377 #2",
+      "500359 behaviour_metric_delta same_target_expired"
     ],
     "kind": "claim",
     "evidence": "behaviour",

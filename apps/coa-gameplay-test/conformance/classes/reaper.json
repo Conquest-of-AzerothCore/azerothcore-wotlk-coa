@@ -15435,7 +15435,7 @@
       "variant": "soul_strike_damage",
       "label_suffix": "soul_strike_damage",
       "quote": "Soul Strike now deals ${$STR*0.3} increased damage, scaling with Strength.",
-      "expected": 1.09593,
+      "expected": 1.08453,
       "observe_spell": 500646,
       "cast_power": 1000,
       "control": {
@@ -15466,7 +15466,7 @@
           25
         ]
       ],
-      "expected_source": "Design 2 for claim 96 (mentor M-r13-3; design 1 = the str_amount and soul_strike_value readbacks). 524939 Effect[0] aura 23 PERIODIC_TRIGGER_SPELL 578264 every 2000 ms; 578264 Effect[0] aura 107 ADD_FLAT_MODIFIER SPELLMOD_EFFECT2 on Soul Strike 500646 with the amount int(Strength x 0.3) (aura_ascension_reaper_jailers_will_helper::Calculate, AscensionReaperTalentProcs.cpp:105-109): ${$STR*0.3} at the reference Strength 84 = 25.2 -> 25, computed before the run. Soul Strike 500646: Effect[0] 31 WEAPON_PERCENT_DAMAGE 75% then Effect[1] 121 NORMALIZED_WEAPON_DMG 157 Shadow; Spell::EffectWeaponDmg applies the percent to the weapon roll first and adds the fixed bonus after it (SpellEffects.cpp, effects in index order; Shadow school, so no weapon_total_pct), so the talent adds 25 per hit before the melee damage multipliers, none at the reference character. Control mean: the class hit model of 500646 at the reference stats and Harvest set, 260.62 per non-critical hit (pair final01 hit_mean ok, 894 hits, 'modifiers none'). Expected per-hit ratio (260.62 + 25) / 260.62 = 1.09593 (+9.593%); the G-19 band is the 2-point floor, +7.593% to +11.593%: a talent adding nothing (+0%) or 0.2 x Strength (16, +6.14%) alerts. Non-critical hits of 500646 at the dummy without the talent (control) and with 524939 learned (treatment); two warmup Soul Strikes per arm (3200 ms) let the first 578264 tick land before the start reading, and treatment_amounts reads 578264 effect 0 = 25 before every treatment cast. beeg spellpen 823764 on the caster in both arms removes partial resists. Reference search 2026-11-30: coa-history Jailer's Will 0 events in 186 logs; Soul Strike 500646 14 SPELL_DAMAGE in 5 logs (285 to 2868, gear and talents unknown, no Strength figure): evidence of live hits, not of the +0.3 x Strength term; nothing found beyond the tooltip, the DBC and the code. Sizing before the run: the hit model sigma 24.68 per hit (9.47% of 260.62) gives a 99% half-width of about 2.6 x 9.47 x sqrt(2 / n) points, at most 0.8 of the 1-point power limit from n = 1894 per arm: 13 parts of 154 trials (trial limit 164), 2002 per arm.",
+      "expected_source": "Design 2 for claim 96 (mentor M-r13-3; design 1 = the str_amount and soul_strike_value readbacks). 524939 Effect[0] aura 23 PERIODIC_TRIGGER_SPELL 578264 every 2000 ms; 578264 Effect[0] aura 107 ADD_FLAT_MODIFIER SPELLMOD_EFFECT2 on Soul Strike 500646 with the amount int(Strength x 0.3) (aura_ascension_reaper_jailers_will_helper::Calculate, AscensionReaperTalentProcs.cpp:105-109): ${$STR*0.3} at the reference Strength 84 = 25.2 -> 25, computed before the run. Soul Strike 500646: Effect[0] 31 WEAPON_PERCENT_DAMAGE 75% then Effect[1] 121 NORMALIZED_WEAPON_DMG 157 Shadow; Spell::EffectWeaponDmg applies the percent to the weapon roll first and adds the fixed bonus after it (SpellEffects.cpp, effects in index order; Shadow school, so no weapon_total_pct), so the talent adds 25 per hit before the melee damage multipliers, none at the reference character. Control mean (corrected, mentor M-r14-2): both arms carry beeg spellpen 823764, so the hit is unresisted; the class hit model of 500646 at the reference stats and Harvest set with the resistance mitigation removed (hits.rank_hit with 500646 in unresisted_rank_hits, computed by the tool, P/flow/rowE/unresisted_b.py) gives 295.75 per non-critical hit (sigma 6.92; the resisted model 260.62 is the hit_mean label's dummy without 823764). Expected per-hit ratio (295.75 + 25) / 295.75 = 1.08453 (+8.453%); the G-19 band is the 2-point floor, +6.453% to +10.453%: a talent adding nothing (+0%), 0.2 x Strength (16, +5.41%) or 0.4 x Strength (33, +11.16%) alerts. Non-critical hits of 500646 at the dummy without the talent (control) and with 524939 learned (treatment); two warmup Soul Strikes per arm (3200 ms) let the first 578264 tick land before the start reading, and treatment_amounts reads 578264 effect 0 = 25 before every treatment cast. beeg spellpen 823764 on the caster in both arms removes partial resists. Reference search 2026-11-30: coa-history Jailer's Will 0 events in 186 logs; Soul Strike 500646 14 SPELL_DAMAGE in 5 logs (285 to 2868, gear and talents unknown, no Strength figure): evidence of live hits, not of the +0.3 x Strength term; nothing found beyond the tooltip, the DBC and the code. Sizing kept from design 2: 13 parts of 154 trials (trial limit 164), 2002 per arm; the unresisted sigma 6.92 per hit (2.34% of 295.75) gives a 99% half-width of about 2.6 x 2.34 x sqrt(2 / 2002) = 0.19 points, well inside the 1-point power limit.",
       "warmup": [
         500646,
         500646
@@ -20338,6 +20338,37 @@
       "wait_ms": 500,
       "expire_ms": 500,
       "observe_source": "Scythe Rush 500359 leaves the marker 500377 (aura 4, DurationIndex 18 = 20000 ms, $500377d) on its target; AscensionCompat.cpp:3418-3426 refuses a Scythe Rush at a target holding the caster's marker with SPELL_FAILED_TARGET_AURASTATE (111). The second cast is made 1500 ms after the first, with its cooldown reset and the caster stepped 12 yd back (minimum range 8): refused with 111. expire_ms 500 keeps the first phase's marker on the dummy, so the after phase reads 111 again inside the 20000 ms (prove-08 with expire_ms 21000 read 111 then 0)."
+    },
+    {
+      "spell": 500359,
+      "name": "Scythe Rush (accepted again once the 20 sec marker ends)",
+      "kind": "metric_delta",
+      "variant": "same_target_expired",
+      "label_suffix": "same_target_expired",
+      "quote": "Cannot be used on the same target more than once every $500377d.",
+      "trigger_spell": 500359,
+      "target": "dummy",
+      "dummy_distance": 12,
+      "cast_in_before": true,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 500359
+      },
+      "after_trigger_casts": [
+        {
+          "spell": 500359,
+          "delay_ms": 1500,
+          "target": "dummy",
+          "relocate_dx": -12,
+          "in_before": true
+        }
+      ],
+      "before_expected": 111,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 21000,
+      "observe_source": "Contrast of the same_target_refused entry (mentor M-r14-1; lot D prove-08 shape). Scythe Rush 500359 leaves the marker 500377 (aura 4, DurationIndex 18 = 20000 ms, $500377d) on its target; AscensionCompat.cpp:3418-3426 refuses a Scythe Rush at a target holding the caster's marker with SPELL_FAILED_TARGET_AURASTATE (111). First phase: the rush from 12 yd lands, the second cast 1500 ms later from 12 yd back (minimum range 8, cooldown reset) is refused with 111. expire_ms 21000 outlasts the 20000 ms marker. Second phase: the caster stands where the first phase's charge ended (the relocate steps sum to 0), so its first cast is refused SPELL_FAILED_TOO_CLOSE (128) and places no marker; the second cast from 12 yd back meets an expired marker and is accepted: cast_failure 0 (a new cast clears the last reason). Expected before the run: 111 then 0; a marker that outlived 20 sec reads 111 in both phases. Prove-08 (lot D, uncounted, build 3a76e64f) read 111 then 0, cast_failures [cast 2: 111, cast 3: 128]."
     },
     {
       "spell": 502994,
