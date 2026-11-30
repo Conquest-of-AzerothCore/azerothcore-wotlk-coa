@@ -4967,6 +4967,36 @@
       "expected_source": "Darkrend Scythe bleed 704256 (aura 3 PERIODIC_DAMAGE, Amplitude 2000, DurationIndex 1 = 10000 ms, mechanic 15 bleed): per tick ${$704256m1*$<scalingbp>+$AP*0.085}, the c0 model's tick at AP 394 is 89.28 (roll 56..57 x scalingbp 0.9875 = 55.79, plus 0.085 x 394 = 33.49). Treatment adds Attack Power 980 35785 (fixture): 55.79 + 0.085 x 1374 = 172.58. Expected tick ratio 172.58 / 89.28 = 1.933; a tick without the AP term reads 1.0. 805205 learned in both arms; each trial casts Doomrend 567532 (Soul Infusion 803031 set before it) at the dummy, whose hit applies one stack (spell_proc rev_20260917_70), and waits 10500 ms so the stack expires before the next trial. Group C AP contrast of triage alert 344 (M-r1-16 c). Reaper ADR 0003 addendum 3 (M-r6-1): ap_dot_bonus 0.085 on 704256; pre-fix prove-15 read 0.9982 / 0.9991."
     },
     {
+      "spell": 805205,
+      "kind": "hit_period",
+      "name": "Darkrend Scythe (bleed ticks every 2 sec)",
+      "variant": "bleed_period",
+      "label_suffix": "bleed_period",
+      "quote": "Physical damage every $704256t1 sec for $704256d,",
+      "trigger_spell": 567532,
+      "hit_spell": 704256,
+      "expected_ms": 2000,
+      "window": [
+        0,
+        7000
+      ],
+      "poll_ms": 1,
+      "learn": [
+        805205
+      ],
+      "fixtures": [
+        [
+          803031,
+          "caster"
+        ],
+        [
+          823764,
+          "caster"
+        ]
+      ],
+      "observe_source": "Darkrend Scythe 805205 Effect[0] aura 42 (ProcChance 100) triggers the bleed 704256 (Effect[0] aura 3 PERIODIC_DAMAGE, EffectAmplitude[0] 2000 ms = $704256t1, DurationIndex 1 = 10000 ms; server DBC set 4e4ed9ba) from Doomrend damage (spell_proc rev_20260917_70). One real Doomrend 567532 at the dummy with 805205 learned (Soul Infusion 803031 set, the bleed_ap shape; 823764 against resists); the 704256 ticks on the dummy are polled over [0, 7000] ms (ticks at 2, 4 and 6 s) and their mean period is judged against 2000 ms. Hit_period shape of Deathwind 502994 tick_period. Postpair close of claim 344 (aura_amplitude_ms #1 unmodelled in pair final01)."
+    },
+    {
       "spell": 707899,
       "name": "Blood Frenzy (tick attack power term: +980 attack power)",
       "kind": "hit_ratio",
@@ -22048,7 +22078,22 @@
   "dual_target_effects": [],
   "target_aura_gates": [],
   "learned_hits": [],
-  "cast_auras": [],
+  "cast_auras": [
+    {
+      "spell": 803989,
+      "auras": [
+        800797
+      ],
+      "reason": "Soul Shock 803989 Stances 0x20000000 (form 30) and SPELL_ATTR1_ALLOW_WHILE_STEALTHED: the pair final01 value cast failed SPELL_FAILED_ONLY_SHAPESHIFT (94) without the form. Underwalk 800797 (Effect[0] aura 36 MOD_SHAPESHIFT MiscValue 30, Effect[1] aura 16 MOD_STEALTH; server DBC set 4e4ed9ba) is set on the caster before the cast, the precondition the behaviour entries make with a real Underwalk cast."
+    },
+    {
+      "spell": 804054,
+      "auras": [
+        800797
+      ],
+      "reason": "Deathstalker 804054 Stances 0x20000000 (form 30) and SPELL_ATTR0_ONLY_STEALTHED: the pair final01 value cast failed SPELL_FAILED_ONLY_SHAPESHIFT (94) without the form. Underwalk 800797 (Effect[0] aura 36 MOD_SHAPESHIFT MiscValue 30, Effect[1] aura 16 MOD_STEALTH; server DBC set 4e4ed9ba) is set on the caster before the cast, the precondition the behaviour entries make with a real Underwalk cast."
+    }
+  ],
   "hit_casts": [],
   "weapon_sets": {
     "Harvest": {
@@ -22506,6 +22551,41 @@
         "561376 behaviour_metric_delta lure_period_3"
       ],
       "arithmetic": "$/1000;561826t1 = 561826 EffectAmplitude[0] 5000 ms / 1000 = 5 sec (server DBC set 4e4ed9ba); lure_period_2 reads 2 taunt applications on the dummy at 9500 ms and lure_period_3 reads 3 at 10900 ms after the lure (first tick at apply, SPELL_ATTR5_EXTRA_INITIAL_PERIOD): 4550 < P <= 5463 ms, inside the 10% bracket [4500, 5500] (ADR 1390 (b))"
+    },
+    {
+      "label": "573053 effect_value e0 #0",
+      "checked_by": [
+        "573053 behaviour_hit_ratio ap"
+      ],
+      "arithmetic": "${$m1+0+$AP*.08}: 573053 Effect[0] aura 3 PERIODIC_DAMAGE BasePoints 175, DieSides 22 (176..198, mean 187; server DBC set 4e4ed9ba) plus the attack power term spell_bonus_data 805190 ap_dot_bonus 0.08 (first-rank lookup, rev_20261130_10_reaper_power_coefficients.sql), added per tick outside CalcValue. The ap hit_ratio judges the tick ratio 1.366099 = (187 + 0.08 x 1394) / (187 + 0.08 x 394) with +1000 attack power (10031) in the treatment arm, so both terms of the token are measured."
+    },
+    {
+      "label": "573053 aura_amount e0 #0",
+      "checked_by": [
+        "573053 behaviour_hit_ratio ap"
+      ],
+      "arithmetic": "${$m1+0+$AP*.08}: the same token as 573053 effect_value e0 #0 (176..198 plus 0.08 x AP per tick, spell_bonus_data 805190 ap_dot_bonus 0.08); the ap hit_ratio judges the tick ratio 1.366099 at 394 and 1394 attack power."
+    },
+    {
+      "label": "805205 effect_value 704256e0 #0",
+      "checked_by": [
+        "805205 behaviour_hit_ratio bleed_ap"
+      ],
+      "arithmetic": "${$704256m1*$<scalingbp>+$AP*0.085}: 704256 Effect[0] aura 3 PERIODIC_DAMAGE BasePoints 55 (56, x scalingbp 0.9875 = 55.79; server DBC set 4e4ed9ba) plus spell_bonus_data 704256 ap_dot_bonus 0.085 (rev_20261130_12_reaper_doomrend_darkrend_blood_frenzy_coefficients.sql) per tick outside CalcValue. bleed_ap judges the tick ratio 1.933 = (55.79 + 0.085 x 1374) / (55.79 + 0.085 x 394) with +980 attack power (35785) in the treatment arm."
+    },
+    {
+      "label": "805205 aura_amplitude_ms #1",
+      "checked_by": [
+        "805205 behaviour_metric_delta bleed_period"
+      ],
+      "arithmetic": "$704256t1 = 704256 EffectAmplitude[0] 2000 ms (server DBC set 4e4ed9ba): bleed_period polls the 704256 ticks on the dummy after a real Doomrend with 805205 learned and judges their mean period against 2000 ms (G-19 band)."
+    },
+    {
+      "label": "804054 effect_value 807775e0 #0",
+      "checked_by": [
+        "804054 behaviour_metric_delta speed_inside"
+      ],
+      "arithmetic": "$807775s1 = 807775 EffectBasePoints[0] 39 + 1 = 40, Effect[0] aura 31 MOD_INCREASE_SPEED (server DBC set 4e4ed9ba); CalcValue reads 40 but a DoEffectCalcAmount hook sets the applied amount, so speed_inside reads the applied speed: run_speed_rate 1.4 within 20 yd of the mark (1.12 before, under Underwalk), +40%."
     }
   ],
   "value_reagents": [
@@ -22518,6 +22598,11 @@
       "spell": 803985,
       "distance": 5,
       "reason": "Ghost Claw 803985 has Speed 20.0 yd/s (server DBC set 4e4ed9ba): at the default 3 yd no missile wait is made and the aura reads ran before the claw landed (pair final01: cast_failure 0, aura 0, aura_amount 0, aura_duration_ms 0 in both runs). At 5 yd (RangeIndex 3) missile_wait_ms waits for the landing, the Witch Hunter Bola Throw precedent."
+    },
+    {
+      "spell": 803989,
+      "target_entry": 6,
+      "reason": "Soul Shock 803989 requires TargetCreatureType 99 and is refused on the Mechanical dummy 36 (behaviour type_mechanical_refused reads 12); the value cast goes to the Humanoid 6 of the passing sap_duration entry."
     }
   ]
 }
