@@ -5383,12 +5383,16 @@
         [
           823764,
           1
+        ],
+        [
+          10031,
+          10
         ]
       ],
       "wait_ms": 5500,
       "expected": 1.25,
       "weapon_set": "Soul",
-      "observe_source": "Anima Ambusher 705424 Effect[0] aura 354 EffectBasePoints 24 + 1 = 25, EffectTriggerSpell 705425; Anima Ambush 705425 Effect[0] aura 3 periodic damage, EffectAmplitude 1000, DurationIndex 28 = 5000 ms. spell_ascension_reaper_anima_ambusher on 803742 (AscensionReaperAnimaAmbusher.cpp:21-35, rev_20260928_21_reaper_anima_ambusher.sql) casts 705425 with base point = 25% of the Spectre Stride hit after it lands. Tooltip: (5000 x 1000 / 1000 ms) ... = 5 ticks x 25% = 125% of the hit: expected 1.25 (ADR 1404, M-r5-9 b). Spectre Stride hit 803742 cast without (control) and with 705424 (auras); 705425's spell_damage_total on the dummy over wait_ms 5500 against the hit. Reference search 2026-11-30: coa-history Anima Ambusher: 0 events in 186 logs. M-r8-2: 823764 (forced hit) set with the talent; the kind's control cast has no aura list (its 705425 read must be 0 anyway, it is not part of the ratio), so the forced hit for both arms is in the count entry anima_ticks (metric_delta)."
+      "observe_source": "Anima Ambusher 705424 Effect[0] aura 354 EffectBasePoints 24 + 1 = 25, EffectTriggerSpell 705425; Anima Ambush 705425 Effect[0] aura 3 periodic damage, EffectAmplitude 1000, DurationIndex 28 = 5000 ms. spell_ascension_reaper_anima_ambusher on 803742 (AscensionReaperAnimaAmbusher.cpp:21-35, rev_20260928_21_reaper_anima_ambusher.sql) casts 705425 with base point = 25% of the Spectre Stride hit after it lands. Tooltip: (5000 x 1000 / 1000 ms) ... = 5 ticks x 25% = 125% of the hit: expected 1.25 (ADR 1404, M-r5-9 b). Spectre Stride hit 803742 cast without (control) and with 705424 (auras); 705425's spell_damage_total on the dummy over wait_ms 5500 against the hit. Reference search 2026-11-30: coa-history Anima Ambusher: 0 events in 186 logs. M-r8-2: 823764 (forced hit) set with the talent; the kind's control cast has no aura list (its 705425 read must be 0 anyway, it is not part of the ratio), so the forced hit for both arms is in the count entry anima_ticks (metric_delta). AP fixture (after prove-25): QA Test +1000 Melee and Ranged AP 10031 x10 (+10000 AP) in the treatment auras, so the per-tick truncation int64(damage) x 25 / 100 (AscensionReaperAnimaAmbusher.cpp:28-29, 199 x 25 / 100 = 49 at AP 394) costs well under the band; the ratio stays 1.25."
     },
     {
       "spell": 520056,
@@ -5538,6 +5542,198 @@
         ]
       ],
       "observe_source": "M-r8-2: 705425 DurationIndex 28 = 5000 ms, Effect[0] aura 3 PERIODIC_DAMAGE, EffectAmplitude 1000 ms: $705425d*1000/$705425T1 = 5 ticks (DBC and text agree). Spectre Stride 803742 cast at the dummy (as the cast_leech_ratio entry anima_ambush casts it), forced hit 823764 on the caster in both phases; count of 705425 damage events on the dummy 6000 ms after the cast: 0 without 705424 learned, 5 with it. A count of 4 is the lost-tick lead (fix-note-anima-ambusher.md). Reference search 2026-11-30: coa-history Anima Ambusher: 0 events in 186 logs."
+    },
+    {
+      "spell": 520056,
+      "kind": "metric_delta",
+      "name": "Soul Generator (Dirge crits generate 10 Runic Power)",
+      "variant": "dirge_crit_rp",
+      "label_suffix": "dirge_crit_rp",
+      "quote": "Critical strikes with Dirge now generate 10 Runic Power.",
+      "trigger_spell": 803839,
+      "target": "dummy",
+      "weapon_set": "Soul",
+      "force_crit": "melee",
+      "measure_actor": "caster",
+      "metric": "power",
+      "fields": {
+        "power": 6
+      },
+      "phase_power": [
+        6,
+        0,
+        0
+      ],
+      "disable_regeneration": true,
+      "before_expected": 100,
+      "tolerance": 30,
+      "expected": 300,
+      "after_at_least": 270,
+      "after_at_most": 330,
+      "wait_ms": 500,
+      "expire_ms": 1500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Soul Generator 520056: HandleAscensionClassMechanics26To32Hit (AscensionClassMechanics26To32.cpp:91-98) adds REAPER_SOUL_GENERATOR_RUNIC_POWER 100 raw (10 Runic Power) per critical damaging hit of the Dirge strike 801311 when the caster has 520056; the DBC proc 520056 Effect[1] -> 359019 never fires (CheckProc returns false for 520056, AscensionReaperTalentProcs.cpp:124-125). Dirge 803839 lands two strikes 801311 (Effect[0] and Effect[1] 142, one per hand, Soul set daggers), DmgClass 2, forced to crit with the melee crit rating; class file ratings carry melee hit and expertise 10000 (no miss, dodge or parry) and the caster stands behind the passive dummy. Dirge's own Runic Power: 355461 Energize Runic Power (AscensionClassContracts26To32Data.h:47, once per cast on FirstSuccessfulHostileTarget), EffectBasePoints 69 + DieSides 61 = 70..130 raw. Runic Power set to 0 before each phase's cast (phase_power), regeneration off. Before (520056 not learned): 70..130 (100 +- 30). After: the same roll plus 2 x 100 = 270..330. Reference search 2026-11-30: coa-history Soul Generator: 0 events in 186 logs."
+    },
+    {
+      "spell": 520046,
+      "kind": "metric_delta",
+      "name": "Spectral Hand (picking a Humanoid's pocket loots its pickpocket item)",
+      "variant": "pick_pocket",
+      "label_suffix": "pick_pocket",
+      "quote": "Pick the target's pocket with an ephemeral touch, taking loot from them.",
+      "trigger_spell": 520046,
+      "target": "dummy",
+      "target_entry": 17336,
+      "dummy_distance": 3,
+      "cast_in_before": false,
+      "weapon_set": "Soul",
+      "setup_casts": [
+        800797
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "metric": "loot_count",
+      "fields": {
+        "item": 5371
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Spectral Hand 520046 Effect[0] 71 SPELL_EFFECT_PICKPOCKET, Stances 536870912 (form 30): the caster enters Underwalk 800797 with a real cast first (Soul set). Spell::EffectPickPocket calls Player::SendLoot(LOOT_PICKPOCKETING) (SpellEffects.cpp:3790-3799). Ranger Sticky Fingers 804669 shape: Wrathscale Sorceress 17336 (Humanoid, pickpocket loot Piece of Coral 5371 at Chance 100) 3 yd away; loot_count of 5371: 0 without the cast (uncast before phase), 1 after. Reference search 2026-11-30: coa-history Spectral Hand: 0 events in 186 logs."
+    },
+    {
+      "spell": 804053,
+      "kind": "metric_delta",
+      "quote": "Entering Underwalk now grants you Beyond the Veil, increasing movement speed by $560362s3% and allowing you to walk on water.",
+      "trigger_spell": 800797,
+      "target": "caster",
+      "weapon_set": "Soul",
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Beyond the Veil (+30% speed on entering Underwalk)",
+      "variant": "speed",
+      "label_suffix": "speed",
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.04,
+      "observe_source": "Beyond the Veil 804053 (talent): reaper_talent_events (AscensionReaperTalents.cpp:612-642) casts 560591 on the caster when Underwalk 800797 is applied while 804053 is known, and removes it when Underwalk or 804053 goes. 560591 Effect[1] aura 104 WATER_WALK, Effect[2] aura 31 MOD_INCREASE_SPEED BasePoints 29 + 1 = +30 (the $560362s3 of the text: 560362 EffectBasePoints[2] 29 + 1 = 30, same value). Underwalk 800797 Effect[2] aura 33 MOD_DECREASE_SPEED -20 (proven 0.8 alone, claim 256). Uncast before phase (cast_in_before false), 804053 learned, then a real Underwalk cast; the claim 256 entry (Underwalk alone, 0.8) is the control without the talent. Reference search 2026-11-30: coa-history Beyond the Veil: 560362 applied 3 times in 1 log, 807169 heals; 560591 0 events. Expected run_speed_rate: 1.0 before (no Underwalk); 1.3 x 0.8 = 1.04 after (0.8 without the talent, claim 256) (the largest MOD_INCREASE_SPEED times the slow, Unit::UpdateSpeed).",
+      "cast_in_before": false
+    },
+    {
+      "spell": 804053,
+      "kind": "metric_delta",
+      "quote": "Entering Underwalk now grants you Beyond the Veil, increasing movement speed by $560362s3% and allowing you to walk on water.",
+      "trigger_spell": 800797,
+      "target": "caster",
+      "weapon_set": "Soul",
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Beyond the Veil (walk on water on entering Underwalk)",
+      "variant": "water_walk",
+      "label_suffix": "water_walk",
+      "metric": "water_walk",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "Beyond the Veil 804053 (talent): reaper_talent_events (AscensionReaperTalents.cpp:612-642) casts 560591 on the caster when Underwalk 800797 is applied while 804053 is known, and removes it when Underwalk or 804053 goes. 560591 Effect[1] aura 104 WATER_WALK, Effect[2] aura 31 MOD_INCREASE_SPEED BasePoints 29 + 1 = +30 (the $560362s3 of the text: 560362 EffectBasePoints[2] 29 + 1 = 30, same value). Underwalk 800797 Effect[2] aura 33 MOD_DECREASE_SPEED -20 (proven 0.8 alone, claim 256). Uncast before phase (cast_in_before false), 804053 learned, then a real Underwalk cast; the claim 256 entry (Underwalk alone, 0.8) is the control without the talent. Reference search 2026-11-30: coa-history Beyond the Veil: 560362 applied 3 times in 1 log, 807169 heals; 560591 0 events. water_walk (Unit::HasWaterWalkAura, the Templar 560653 read): 0 before, 1 after.",
+      "cast_in_before": false
+    },
+    {
+      "spell": 804054,
+      "kind": "metric_delta",
+      "quote": "Mark an enemy target and increase your speed by $807775s1% while within $807776a2 yds of them for $d.",
+      "weapon_set": "Soul",
+      "setup_casts": [
+        800797,
+        804054
+      ],
+      "setup_cast_targets": [
+        "caster",
+        "dummy"
+      ],
+      "setup_wait_ms": 1600,
+      "setup_in_before": true,
+      "cast_in_before": false,
+      "setup_only_before": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "caster",
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.12,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "trigger_spell": 805718,
+      "target": "dummy",
+      "name": "Deathstalker (speed held within 20 yd of the mark)",
+      "variant": "speed_inside",
+      "label_suffix": "speed_inside",
+      "expected": 1.4,
+      "observe_source": "Deathstalker 804054 Effect[0] 64 -> 807775 on the caster (Effect[0] aura 31 MOD_INCREASE_SPEED 39 + 1 = +40, DurationIndex 8 = 15000 ms) and Effect[1] 64 -> Anxiety 807776 on the target (Effect[1] aura 226 PERIODIC_DUMMY every 500 ms, EffectRadiusIndex 9 = 20 yd: the $807776a2). No Reaper code reads the distance to the marked target (grep of 807775 / 807776 / 804054 in src/server/coa: only the damage break, AscensionReaperSecondary.cpp:128-166, and the Humanoid-only Anxiety, :349-370; no handler for 807776's aura 226), so the read decides. Setup in the before phase only (setup_only_before): real Underwalk 800797, Deathstalker at the dummy (3 yd, RangeIndex 3 = 20 yd); before read 0.8 x 1.4 = 1.12 (Underwalk's -20% slow and +40%). After phase: Jailer's Bargain 805718 (no damage, no speed effect: auras 69, 77, 77) ends Underwalk, so the after read is 1.4 with 807775, 1.0 without. Reference search 2026-11-30: coa-history Deathstalker: 0 events in 186 logs. Inside: the caster stays 3 yd from the marked dummy: 1.4."
+    },
+    {
+      "spell": 804054,
+      "kind": "metric_delta",
+      "quote": "Mark an enemy target and increase your speed by $807775s1% while within $807776a2 yds of them for $d.",
+      "weapon_set": "Soul",
+      "setup_casts": [
+        800797,
+        804054
+      ],
+      "setup_cast_targets": [
+        "caster",
+        "dummy"
+      ],
+      "setup_wait_ms": 1600,
+      "setup_in_before": true,
+      "cast_in_before": false,
+      "setup_only_before": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "caster",
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.12,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "trigger_spell": 805718,
+      "target": "dummy",
+      "name": "Deathstalker (no speed beyond 20 yd of the mark)",
+      "variant": "speed_beyond",
+      "label_suffix": "speed_beyond",
+      "expected": 1.0,
+      "relocate_before_trigger": {
+        "dx": -20
+      },
+      "observe_source": "Deathstalker 804054 Effect[0] 64 -> 807775 on the caster (Effect[0] aura 31 MOD_INCREASE_SPEED 39 + 1 = +40, DurationIndex 8 = 15000 ms) and Effect[1] 64 -> Anxiety 807776 on the target (Effect[1] aura 226 PERIODIC_DUMMY every 500 ms, EffectRadiusIndex 9 = 20 yd: the $807776a2). No Reaper code reads the distance to the marked target (grep of 807775 / 807776 / 804054 in src/server/coa: only the damage break, AscensionReaperSecondary.cpp:128-166, and the Humanoid-only Anxiety, :349-370; no handler for 807776's aura 226), so the read decides. Setup in the before phase only (setup_only_before): real Underwalk 800797, Deathstalker at the dummy (3 yd, RangeIndex 3 = 20 yd); before read 0.8 x 1.4 = 1.12 (Underwalk's -20% slow and +40%). After phase: Jailer's Bargain 805718 (no damage, no speed effect: auras 69, 77, 77) ends Underwalk, so the after read is 1.4 with 807775, 1.0 without. Reference search 2026-11-30: coa-history Deathstalker: 0 events in 186 logs. Beyond: relocate_before_trigger moves the caster 20 yd away along x before the Jailer's Bargain cast (dummy at +3 yd, so 23 yd between centres, beyond 20 yd plus both combat reaches of 1.5): the tooltip's 'while within 20 yds' gives 1.0. A 1.4 here is the 'condition never built' lead (M-r7-3 shape), for a fix note, not a test change."
     }
   ],
   "player_observations": [],
