@@ -585,17 +585,6 @@
       "observe_source": "Veilwalk 803990 Effect[1] and Effect[2] are SPELL_EFFECT_DISPEL_MECHANIC (108) with mechanics 7 (root) and 11 (snare). Frostbolt 116 (snare) and Frost Nova 122 (root) are applied to the caster by the dummy in each phase; the uncast before phase reads both auras and the rooted state 1, 300 ms after a real Veilwalk all read 0."
     },
     {
-      "spell": 803990,
-      "name": "Veilwalk (usable while stealthed)",
-      "kind": "cast_state",
-      "variant": "kept",
-      "quote": "Usable while stealthed.",
-      "state_aura": 800797,
-      "control_spell": 805718,
-      "kept": true,
-      "observe_source": "Veilwalk 803990 has SPELL_ATTR1_ALLOW_WHILE_STEALTHED, so Spell::prepare does not remove the AURA_INTERRUPT_FLAG_CAST auras; Underwalk 800797 (aura 16 stealth, form 30) is the state. Control: Jailer's Bargain 805718 (self cast, no such attribute) ends Underwalk; Veilwalk is accepted and Underwalk is kept."
-    },
-    {
       "spell": 807397,
       "name": "Soul Tap (usable while stealthed)",
       "kind": "cast_state",
@@ -1971,96 +1960,6 @@
       "parts": 2
     },
     {
-      "spell": 560419,
-      "name": "Soul Warden R1 (1 AP per 100 armor)",
-      "kind": "metric_delta",
-      "variant": "ap_armor",
-      "label_suffix": "ap_armor",
-      "quote": "Increases your melee attack power by 1 for every $s1 Armor you have.",
-      "trigger_spell": 807397,
-      "gate_spell": 560419,
-      "target": "caster",
-      "measure_actor": "caster",
-      "phase_auras": [
-        [
-          804000,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "ally_arm": {
-        "allies": 0,
-        "arms": [
-          {
-            "actors": [
-              "caster"
-            ],
-            "metric": "armor",
-            "fields": {},
-            "before_expected": 859,
-            "expected": 859,
-            "tolerance": 0,
-            "source": "Armor fixture state read in both phases: 859 (prove-05, both runs) = Dominion 804000 (+585) on the reference character's own 274; the claim is the AP per armor, judged on this read"
-          }
-        ]
-      },
-      "metric": "attack_power",
-      "fields": {},
-      "before_expected": 394,
-      "expected": 402,
-      "expected_gain": 8,
-      "tolerance": 0.1,
-      "wait_ms": 500,
-      "expire_ms": 500,
-      "observe_source": "560419 Effect[0] aura 285 SPELL_AURA_MOD_ATTACK_POWER_OF_ARMOR, BasePoints 99 + 1 = 100 ($s1): attack power + int(armor / 100). With the armor fixture at 859 (ally_arm read in both phases) the gain is int(8.59) = 8 over the reference attack power 394. Soul Tap 807397 is the harmless self cast of each phase."
-    },
-    {
-      "spell": 561337,
-      "name": "Soul Warden R2 (2 AP per 100 armor)",
-      "kind": "metric_delta",
-      "variant": "ap_armor",
-      "label_suffix": "ap_armor",
-      "quote": "Increases your melee attack power by 2 for every 100 Armor you have.",
-      "trigger_spell": 807397,
-      "gate_spell": 561337,
-      "target": "caster",
-      "measure_actor": "caster",
-      "phase_auras": [
-        [
-          804000,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "ally_arm": {
-        "allies": 0,
-        "arms": [
-          {
-            "actors": [
-              "caster"
-            ],
-            "metric": "armor",
-            "fields": {},
-            "before_expected": 859,
-            "expected": 859,
-            "tolerance": 0,
-            "source": "Armor fixture state read in both phases: 859 (prove-05, both runs) = Dominion 804000 (+585) on the reference character's own 274; the claim is the AP per armor, judged on this read"
-          }
-        ]
-      },
-      "metric": "attack_power",
-      "fields": {},
-      "before_expected": 394,
-      "expected": 411,
-      "expected_gain": 17,
-      "tolerance": 0.1,
-      "wait_ms": 500,
-      "expire_ms": 500,
-      "observe_source": "561337 Effect[0] aura 285 SPELL_AURA_MOD_ATTACK_POWER_OF_ARMOR, BasePoints 49 + 1 = 50: attack power + int(armor / 50) = 2 per 100 armor (the tooltip literal). Armor 859 (ally_arm read): int(17.18) = 17 over 394."
-    },
-    {
       "spell": 561099,
       "name": "From the Shadows (crit +10% after leaving Underwalk)",
       "kind": "metric_delta",
@@ -2676,6 +2575,559 @@
       "wait_ms": 2000,
       "expire_ms": 16000,
       "observe_source": "570097 Effect[0] SCHOOL_DAMAGE on the caster, BasePoints 419 + 1 = 420, RealPointsPerLevel 8.0 from SpellLevel 30 (+240 at 60): 660 plus $AP*0.36. Masochistic Rage 803030 is cast in both phases (2000 ms read after the 1000 ms delay); the after phase adds 10 stacks of QA Test 10031 (+10000 AP). The read is the cumulative 570097 damage on the caster, so after / before = 1 + (660 + 3741.84) / (660 + 141.84) = 6.48968; any armor factor cancels. Tolerance 0.27 = 5% of the 5.49 per-hit ratio. expire_ms 16000 lets the first 570097 aura (DurationIndex 8) end."
+    },
+    {
+      "spell": 500481,
+      "name": "Tormented Souls (a direct hit removes 1 stack)",
+      "kind": "metric_delta",
+      "variant": "stack_per_hit",
+      "label_suffix": "stack_per_hit",
+      "quote": "removing 1 stack.",
+      "trigger_spell": 500483,
+      "target": "caster",
+      "measure_actor": "caster",
+      "select_dummy": true,
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          500363,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          803393,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "dummy_casts_at_caster": {
+        "spell": 41394,
+        "casts": 1,
+        "gap_ms": 1000,
+        "lead_ms": 500
+      },
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 500481
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Tormented Souls 500481 spell_proc (rev_20260928_24) ProcFlags 139944, AttributesMask 0: without PROC_ATTR_TRIGGERED_CAN_PROC a triggered strike cannot proc it (SpellAuras.cpp:2250-2257 returns 0 for spell->IsTriggered()); the harness creature cast defaults to TRIGGERED_FULL_MASK (CoAGameplayTest.cpp:8567), which is why the prove-07/08 strikes never consumed a stack. dummy_casts_at_caster casts Light of the Naaru 41394 (1100 Holy, DmgClass 1 magic, PROC_FLAG_TAKEN_SPELL_MAGIC_DMG_CLASS_NEG) untriggered from the dummy at the caster 500 ms after a real Tormented Souls 500483 cast on 3 Reaped Souls (3 stacks); 803393 on the dummy (aura 333 +100% hit chance) removes the spell miss roll (precondition fixture, Thick Pelt 704626 shape). aura_ascension_reaper_tormented_souls::Consume (AscensionReaperTormentedSouls.cpp:86-95) removes one stack per proc: 3 -> 2. The uncast before phase reads 0."
+    },
+    {
+      "spell": 500481,
+      "name": "Tormented Souls (heal per stack removed)",
+      "kind": "metric_delta",
+      "variant": "heal_per_hit",
+      "label_suffix": "heal_per_hit",
+      "quote": "and heals you for ${$500482m1+$500482ppl1+$AP*.058+$STA*.24},",
+      "trigger_spell": 500483,
+      "target": "caster",
+      "measure_actor": "caster",
+      "select_dummy": true,
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          500363,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          803393,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "dummy_casts_at_caster": {
+        "spell": 41394,
+        "casts": 1,
+        "gap_ms": 1000,
+        "lead_ms": 500
+      },
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 500482
+      },
+      "before_expected": 0,
+      "expected": 77.05,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Tooltip ${$500482m1+$500482ppl1+$AP*.058+$STA*.24}: 500482 Effect[0] HEAL BasePoints 9 + 1 = 10, RealPointsPerLevel 0.5 over SpellLevel 10 (25 at level 60), AP 394 x 0.058 = 22.852, Stamina 80 (reference_stats stat 2) x 0.24 = 19.2: 77.05. One proc heals once; 984954 (aura 57 spell crit -1000) on the caster keeps the heal from critting (precondition fixture, Necromancer 705746 shape). Tormented Souls 500481 spell_proc (rev_20260928_24) ProcFlags 139944, AttributesMask 0: without PROC_ATTR_TRIGGERED_CAN_PROC a triggered strike cannot proc it (SpellAuras.cpp:2250-2257 returns 0 for spell->IsTriggered()); the harness creature cast defaults to TRIGGERED_FULL_MASK (CoAGameplayTest.cpp:8567), which is why the prove-07/08 strikes never consumed a stack. dummy_casts_at_caster casts Light of the Naaru 41394 (1100 Holy, DmgClass 1 magic, PROC_FLAG_TAKEN_SPELL_MAGIC_DMG_CLASS_NEG) untriggered from the dummy at the caster 500 ms after a real Tormented Souls 500483 cast on 3 Reaped Souls (3 stacks); 803393 on the dummy (aura 333 +100% hit chance) removes the spell miss roll (precondition fixture, Thick Pelt 704626 shape)."
+    },
+    {
+      "spell": 504622,
+      "name": "Murder (target chance to hit -3%)",
+      "kind": "attacker_miss_share",
+      "variant": "attacker_miss",
+      "label_suffix": "attacker_miss",
+      "quote": "and reducing their chance to hit by $560421s1% for $560421d.",
+      "cast_spell": 504622,
+      "aura": 560421,
+      "aura_effect": 0,
+      "expected": 3,
+      "attackers": 1,
+      "arm_ms": 640000,
+      "cycle_ms": 5000,
+      "settle_ms": 3000,
+      "parts": 36,
+      "observe_source": "560421 Effect[0] aura 54 SPELL_AURA_MOD_HIT_CHANCE, BasePoints -4 + 1 = -3 ($560421s1), DurationIndex 1 = 10000 ms, TARGET_UNIT_TARGET_ENEMY, launched by Murder 504622 Effect[2] TRIGGER_MISSILE at its target. One aggressive stationary attacker melees the caster; the control arm counts swings and misses with no cast, the treatment arm casts Murder at it every 5000 ms (cooldown reset and power set are named precondition fixtures) and counts once the aura is read on it. Felsworn 705131 shape (same aura, same -3). Expected from the DBC and tooltip, never from a run."
+    },
+    {
+      "spell": 804311,
+      "name": "Soul Harvester (an XP-yielding kill grants 804312, held at 8.5 s)",
+      "kind": "metric_delta",
+      "variant": "kill_grants",
+      "label_suffix": "kill_grants",
+      "quote": "Landing the killing blow on a target that yields experience or honor now grants Soul Harvester for $804312d.",
+      "gate_timing": "start",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "setup_casts": [
+        92559
+      ],
+      "setup_target": "corpse",
+      "setup_only_after": true,
+      "setup_wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "corpse": {
+        "entry": 6,
+        "health": 100,
+        "distance": 5
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 804312
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 7000,
+      "observe_source": "Soul Harvester 804311 spell_proc (rev_20260919_31) ProcFlags 2 PROC_FLAG_KILL, Chance 100, triggers 804312 (DurationIndex 1 = 10000 ms, $804312d). Corpse fixture: Kobold Vermin 6 at level 60, 100 health, 5 yd, killed in the treatment phase only by Void Zone 92559 (1000 Physical) cast by the caster (Cultist 572064 kill_removes shape); Greatness 60235 is the harmless trigger cast of both phases. Held at about 8500 ms after the kill (inside 10000 ms - 10%); kill_gone reads it gone at about 11500 ms (beyond 10000 ms + 10%); 0 before (no kill)."
+    },
+    {
+      "spell": 804311,
+      "name": "Soul Harvester (804312 gone at 11.5 s after the kill)",
+      "kind": "metric_delta",
+      "variant": "kill_gone",
+      "label_suffix": "kill_gone",
+      "quote": "Landing the killing blow on a target that yields experience or honor now grants Soul Harvester for $804312d.",
+      "gate_timing": "start",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "setup_casts": [
+        92559
+      ],
+      "setup_target": "corpse",
+      "setup_only_after": true,
+      "setup_wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "corpse": {
+        "entry": 6,
+        "health": 100,
+        "distance": 5
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 804312
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 10000,
+      "observe_source": "Duration upper bracket of kill_grants: the same kill, read 11500 ms after it (beyond 10000 ms + 10%): 804312 is gone (0). Soul Harvester 804311 spell_proc (rev_20260919_31) ProcFlags 2 PROC_FLAG_KILL, Chance 100, triggers 804312 (DurationIndex 1 = 10000 ms, $804312d). Corpse fixture: Kobold Vermin 6 at level 60, 100 health, 5 yd, killed in the treatment phase only by Void Zone 92559 (1000 Physical) cast by the caster (Cultist 572064 kill_removes shape); Greatness 60235 is the harmless trigger cast of both phases. Held at about 8500 ms after the kill (inside 10000 ms - 10%); kill_gone reads it gone at about 11500 ms (beyond 10000 ms + 10%); 0 before (no kill)."
+    },
+    {
+      "spell": 804311,
+      "name": "Soul Harvester (XP-yielding kill without the talent grants nothing)",
+      "kind": "metric_delta",
+      "variant": "kill_no_talent",
+      "label_suffix": "kill_no_talent",
+      "quote": "Landing the killing blow on a target that yields experience or honor now grants Soul Harvester for $804312d.",
+      "gate_spell": 92559,
+      "trigger_spell": 60235,
+      "target": "caster",
+      "setup_casts": [
+        92559
+      ],
+      "setup_target": "corpse",
+      "setup_only_after": true,
+      "setup_wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "corpse": {
+        "entry": 6,
+        "health": 100,
+        "distance": 5
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 804312
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "observe_source": "Talent-absence control of kill_grants: the same kill with gate_spell 92559, so 804311 is never learned; 804312 stays 0. Soul Harvester 804311 spell_proc (rev_20260919_31) ProcFlags 2 PROC_FLAG_KILL, Chance 100, triggers 804312 (DurationIndex 1 = 10000 ms, $804312d). Corpse fixture: Kobold Vermin 6 at level 60, 100 health, 5 yd, killed in the treatment phase only by Void Zone 92559 (1000 Physical) cast by the caster (Cultist 572064 kill_removes shape); Greatness 60235 is the harmless trigger cast of both phases."
+    },
+    {
+      "spell": 804312,
+      "name": "Soul Harvester (kill: 2 Runic Power per second over 10 s)",
+      "kind": "metric_delta",
+      "variant": "kill_runic_power",
+      "label_suffix": "kill_runic_power",
+      "quote": "After killing an enemy you generate $/10;359018s1 Runic Power every $t2 sec.",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "setup_casts": [
+        92559
+      ],
+      "setup_target": "corpse",
+      "setup_only_after": true,
+      "setup_wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "corpse": {
+        "entry": 6,
+        "health": 100,
+        "distance": 5
+      },
+      "disable_regeneration": true,
+      "phase_power": [
+        6,
+        0,
+        0
+      ],
+      "metric": "power",
+      "fields": {
+        "power": 6
+      },
+      "before_expected": 0,
+      "expected": 200,
+      "tolerance": 0,
+      "wait_ms": 12000,
+      "observe_source": "Quote from 804312 (included in 804311 by @s:804312:0@); 804311 learned at the start (gate_spell). 804312 Effect[1] aura 23 PERIODIC_TRIGGER_SPELL amplitude 1000 ms ($t2 = 1) of Energize Runic Power +2 359018 (Effect[0] 30 ENERGIZE MiscValue 6, BasePoints 19 + 1 = 20 raw = 2 shown, $/10;359018s1), DurationIndex 1 = 10000 ms: 10 ticks x 20 = 200 raw. Runic Power set to 0 right before the kill, regeneration off, read 13500 ms after the kill when the aura is over: 0 before (no kill), 200 after. Soul Harvester 804311 spell_proc (rev_20260919_31) ProcFlags 2 PROC_FLAG_KILL, Chance 100, triggers 804312 (DurationIndex 1 = 10000 ms, $804312d). Corpse fixture: Kobold Vermin 6 at level 60, 100 health, 5 yd, killed in the treatment phase only by Void Zone 92559 (1000 Physical) cast by the caster (Cultist 572064 kill_removes shape); Greatness 60235 is the harmless trigger cast of both phases.",
+      "gate_spell": 804311,
+      "gate_timing": "start"
+    },
+    {
+      "spell": 805186,
+      "name": "Essence Invigoration (50% heal chance per Soul Infusion ability)",
+      "kind": "flat_chance_rate",
+      "variant": "heal_rate",
+      "label_suffix": "heal_rate",
+      "quote": "Casting abilities that require Soul Infusion now has a $h% chance to restore $805187s1% of your missing health",
+      "chance_pct": 50,
+      "talents": [
+        805186
+      ],
+      "trigger_spell": 572342,
+      "trigger_target": "dummy",
+      "cast_wait_ms": 1600,
+      "attempt_auras": [
+        {
+          "spell": 803031,
+          "stacks": 1,
+          "source": "Soul Infusion 803031 is Soulrend 572342's CasterAuraSpell; set before every cast (precondition fixture), the cast consumes it"
+        }
+      ],
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 572342,
+        "target": "dummy"
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 805187
+      },
+      "cycles": 195,
+      "unlearned_cycles": 4,
+      "trials_per_cycle": 1,
+      "parts": 12,
+      "streams": 8,
+      "isolation": {
+        "reach_yd": 0,
+        "source": "Soulrend 572342 is single target (TARGET_UNIT_TARGET_ENEMY on all effects, no radius) at each stream's own dummy; 805187 is a self heal (TARGET_UNIT_CASTER)."
+      },
+      "source": "$h = 50 (Spell.dbc 805186 ProcChance 50). ApplyAscensionReaperSoulInfusionSpent (AscensionReaperTalents.cpp:677-683, called from AscensionCompat.cpp:3985-3987 when a soul consumer that requires Soul Infusion lands) runs CastTalentTrigger -> RollTalent roll_chance_i(ProcChance) and casts 805187. Trials are landed Soulrend hits (a fully avoided cast does not spend the infusion); events are 805187 casts. 12 parts x 8 streams x 195 = 18720 trials >= 18632 flip-proof minimum at 50% for 12 parts."
+    },
+    {
+      "spell": 680995,
+      "name": "Painbringer (10% Masochistic Rage chance per Reaped Soul generated)",
+      "kind": "flat_chance_rate",
+      "variant": "rage_rate",
+      "label_suffix": "rage_rate",
+      "quote": "Generating Reaped Souls now has a $h% chance to trigger Masochistic Rage for $/1000;520533s1 sec.",
+      "chance_pct": 10,
+      "talents": [
+        680995
+      ],
+      "trigger_spell": 500646,
+      "trigger_target": "dummy",
+      "cast_power": 1000,
+      "cast_wait_ms": 1600,
+      "caster_health_pct": 99,
+      "attempt_auras": [
+        {
+          "spell": 500363,
+          "stacks": 0,
+          "source": "Reaped Soul 500363 cleared before every Soul Strike so each cast raises the stacks (HandleAscensionReaperResource only rolls on a gain)"
+        },
+        {
+          "spell": 570097,
+          "stacks": 0,
+          "source": "Masochistic Rage 570097 cleared before every cast so a proc casts it again instead of extending it (ApplyPainbringer)"
+        }
+      ],
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 500646,
+        "target": "dummy"
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 570097
+      },
+      "cycles": 190,
+      "unlearned_cycles": 4,
+      "trials_per_cycle": 1,
+      "parts": 6,
+      "streams": 8,
+      "isolation": {
+        "reach_yd": 0,
+        "source": "Soul Strike 500646 is single target at each stream's own dummy; Masochistic Rage 570097 and the Soul Strike heal are self casts (TARGET_UNIT_CASTER)."
+      },
+      "source": "$h = 10 (Spell.dbc 680995 ProcChance 10). HandleAscensionReaperResource (AscensionReaperTalents.cpp:646-663) calls ApplyHarvestedSoulTalents on every Reaped Soul gain; ApplyPainbringer (:110-136) rolls RollTalent roll_chance_i(10) and casts 570097 when it is absent. Soul Strike 500646 generates 1 Reaped Soul on a landed hit (claim 48). Trials are landed Soul Strike hits, events 570097 casts. 6 parts x 8 streams x 190 = 9120 trials >= 8917 flip-proof minimum at 10% (Primalist 680444 shape)."
+    },
+    {
+      "spell": 300553,
+      "name": "Soul Protector (armor with and without, no chest item)",
+      "kind": "metric_delta",
+      "variant": "armor_no_chest",
+      "label_suffix": "armor_no_chest",
+      "quote": "Increases Armor contribution from items by $s1%",
+      "trigger_spell": 807397,
+      "gate_spell": 300553,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 274,
+      "expected": 301.5,
+      "expected_gain": 27.5,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "300553 Effect[0] aura 142 SPELL_AURA_MOD_BASE_RESISTANCE_PCT MiscValue 1 (armor) +25% ($s1), applied by Player::UpdateArmor (StatSystem.cpp:376-393) to item armor only; Effect[1] aura 22 MOD_RESISTANCE MiscValue 127 (includes SPELL_SCHOOL_MASK_NORMAL, so armor too) 1 + int(0.35 x 60) = 22 on the server. Reference armor 274 = agility 126 x 2 + 22 (assumed starting-gear item armor; M-r3-15 tests whether the 22 is item armor). M-r3-15 diagnostic read: learned contrast without a chest item; predicted gain 0.25 x 22 + 22 = 27.5 if the effect 1 resistance includes armor, 5.5 if not. Soul Tap 807397 is the harmless self cast."
+    },
+    {
+      "spell": 300553,
+      "name": "Soul Protector (armor with and without, chest 236 worn)",
+      "kind": "metric_delta",
+      "variant": "armor_chest",
+      "label_suffix": "armor_chest",
+      "quote": "Increases Armor contribution from items by $s1%",
+      "trigger_spell": 807397,
+      "gate_spell": 300553,
+      "target": "caster",
+      "measure_actor": "caster",
+      "shield_after_learn": {
+        "item": 236,
+        "slot": 4,
+        "rejected_before": false
+      },
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 342,
+      "expected": 386.5,
+      "expected_gain": 44.5,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "300553 Effect[0] aura 142 SPELL_AURA_MOD_BASE_RESISTANCE_PCT MiscValue 1 (armor) +25% ($s1), applied by Player::UpdateArmor (StatSystem.cpp:376-393) to item armor only; Effect[1] aura 22 MOD_RESISTANCE MiscValue 127 (includes SPELL_SCHOOL_MASK_NORMAL, so armor too) 1 + int(0.35 x 60) = 22 on the server. Reference armor 274 = agility 126 x 2 + 22 (assumed starting-gear item armor; M-r3-15 tests whether the 22 is item armor). Cured Leather Armor 236 (68 armor at level 60 per the Bloodmage 504296 item_armor entry: ItemAddon RebornArmorField 43 via AscensionNativeItemScaling::WornArmor) worn in both phases: gain 0.25 x (22 + 68) + 22 = 44.5; with armor_no_chest the difference 17 = 0.25 x 68 isolates claim 3."
+    },
+    {
+      "spell": 560419,
+      "name": "Soul Warden R1 (1 AP per 100 armor at 2675 armor)",
+      "kind": "metric_delta",
+      "variant": "ap_armor",
+      "label_suffix": "ap_armor",
+      "quote": "Increases your melee attack power by 1 for every $s1 Armor you have.",
+      "trigger_spell": 807397,
+      "gate_spell": 560419,
+      "target": "caster",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          804000,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          804000,
+          0,
+          2401
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "armor",
+            "fields": {},
+            "before_expected": 2675,
+            "expected": 2675,
+            "tolerance": 0,
+            "source": "Armor fixture read in both phases, predicted 2675 before the run (274 + 2401)"
+          }
+        ]
+      },
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 394,
+      "expected": 420,
+      "expected_gain": 26,
+      "tolerance": 0.1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "560419 Effect[0] aura 285 SPELL_AURA_MOD_ATTACK_POWER_OF_ARMOR, BasePoints 99 + 1 = 100 ($s1): + int(2675 / 100) = 26 over 394. Armor predicted before the run: reference 274 (agility 126 x 2 + 22 item armor) + Dominion 804000 (aura 83 MOD_BASE_RESISTANCE MiscValue 1) amount set to 2401 (phase_aura_amounts, precondition fixture) = 2675, read live in both phases by the ally_arm; 2675 sits mid-step for both ranks (26.75 and 53.5), so a +-25 armor error keeps the expected gain. Soul Tap 807397 is the harmless self cast of each phase."
+    },
+    {
+      "spell": 561337,
+      "name": "Soul Warden R2 (2 AP per 100 armor at 2675 armor)",
+      "kind": "metric_delta",
+      "variant": "ap_armor",
+      "label_suffix": "ap_armor",
+      "quote": "Increases your melee attack power by 2 for every 100 Armor you have.",
+      "trigger_spell": 807397,
+      "gate_spell": 561337,
+      "target": "caster",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          804000,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          804000,
+          0,
+          2401
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "armor",
+            "fields": {},
+            "before_expected": 2675,
+            "expected": 2675,
+            "tolerance": 0,
+            "source": "Armor fixture read in both phases, predicted 2675 before the run (274 + 2401)"
+          }
+        ]
+      },
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 394,
+      "expected": 447,
+      "expected_gain": 53,
+      "tolerance": 0.1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "561337 Effect[0] aura 285, BasePoints 49 + 1 = 50: + int(2675 / 50) = 53 over 394 (2 per 100, the tooltip literal). Armor predicted before the run: reference 274 (agility 126 x 2 + 22 item armor) + Dominion 804000 (aura 83 MOD_BASE_RESISTANCE MiscValue 1) amount set to 2401 (phase_aura_amounts, precondition fixture) = 2675, read live in both phases by the ally_arm; 2675 sits mid-step for both ranks (26.75 and 53.5), so a +-25 armor error keeps the expected gain. Soul Tap 807397 is the harmless self cast of each phase."
+    },
+    {
+      "spell": 803990,
+      "name": "Veilwalk (usable while stealthed: stealth_kept)",
+      "kind": "metric_delta",
+      "variant": "stealth_kept",
+      "label_suffix": "stealth_kept",
+      "quote": "Usable while stealthed.",
+      "trigger_spell": 803990,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "weapon_set": "Soul",
+      "setup_casts": [
+        800797
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "metric": "aura",
+      "fields": {
+        "spell": 800797
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Veilwalk 803990 has SPELL_ATTR1_ALLOW_WHILE_STEALTHED, so Spell::prepare keeps the AURA_INTERRUPT_FLAG_CAST auras: Underwalk stays (1). Underwalk 800797 is cast for real (setup cast, Soul weapon set: Underwalk's EquippedItemSubClassMask 41105 has daggers, not polearms; out of combat) in the treatment phase only, then the trigger is cast 1600 ms later; aura 800797 is read 500 ms after. The uncast before phase reads 0."
+    },
+    {
+      "spell": 803990,
+      "name": "Veilwalk (usable while stealthed: stealth_control)",
+      "kind": "metric_delta",
+      "variant": "stealth_control",
+      "label_suffix": "stealth_control",
+      "quote": "Usable while stealthed.",
+      "trigger_spell": 805718,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "weapon_set": "Soul",
+      "setup_casts": [
+        800797
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "metric": "aura",
+      "fields": {
+        "spell": 800797
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Control: Jailer's Bargain 805718 (self cast, no such attribute) ends Underwalk (0). Underwalk 800797 is cast for real (setup cast, Soul weapon set: Underwalk's EquippedItemSubClassMask 41105 has daggers, not polearms; out of combat) in the treatment phase only, then the trigger is cast 1600 ms later; aura 800797 is read 500 ms after. The uncast before phase reads 0."
     }
   ],
   "player_observations": [],
