@@ -50,7 +50,8 @@ class spell_ascension_heavy_earth : public SpellScript
         Aura* reward = owner->AddAura(HeavyEarthBuff, owner);
         if (!reward)
             return;
-        reward->GetEffect(EFFECT_0)->ChangeAmount(5 * int32(stacks));
+        uint8 maxStacks = reward->GetSpellInfo()->StackAmount;
+        reward->SetStackAmount(maxStacks ? std::min(stacks, maxStacks) : stacks);
         reward->RefreshDuration();
         owner->RemoveAurasDueToSpell(Earthshaping, owner->GetGUID());
         if (Aura* form = owner->GetAura(GolemForm, owner->GetGUID()))

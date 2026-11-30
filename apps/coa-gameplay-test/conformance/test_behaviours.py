@@ -10952,12 +10952,14 @@ class FixedCountCapArmTests(unittest.TestCase):
         primary = scenario['creatures'][0]['distance']
         self.assertTrue(all(creature['distance'] - primary < spec.radius for creature in scenario['creatures']))
 
-    def test_thirteen_creatures_are_refused_by_the_harness_schema(self):
+    def test_seventeen_creatures_are_refused_by_the_harness_schema(self):
         scenario, _ = fixed_target_count_scenario(CLASS_FILE, fixed_target_count_spec(r1a_entry(524739, 'fixed_count',
                                                                                               'cap')))
-        extra = {**scenario['creatures'][0], 'id': 'thirteenth'}
+        extras = [{**scenario['creatures'][0], 'id': f'sixteen{index}'} for index in range(4)]
+        run.validate({**scenario, 'creatures': scenario['creatures'] + extras})
         with self.assertRaises(Exception):
-            run.validate({**scenario, 'creatures': scenario['creatures'] + [extra]})
+            run.validate({**scenario, 'creatures': scenario['creatures'] + extras + [
+                {**scenario['creatures'][0], 'id': 'seventeenth'}]})
 
     def test_seeded_dummy_beyond_the_radius_or_a_cap_overrun_alerts(self):
         _, [expectation] = behaviour_scenario(CLASS_FILE, r1a_entry(524739, 'fixed_count', 'cap'))
@@ -14373,6 +14375,204 @@ class PhaseAuraStrikerTests(unittest.TestCase):
         with mock.patch('behaviours.PHASE_AURA_UNITS', frozenset({'caster', 'dummy'})):
             with self.assertRaises(ValueError):
                 behaviour_scenario(load_fixture_class_file(23), entry)
+
+
+NATURES_CALL = 800146
+NATURES_CALL_TAUNT = 680430
+PRIMALIST_BEH_FIXTURE = {
+    'class_id': 31, 'name': 'Primalist', 'race': 1, 'level': 60,
+    'weapon': {'item': 2533, 'slot': 15, 'subclass': 5, 'min_damage': 84.53, 'max_damage': 119.41,
+               'speed_ms': 3300, 'inventory_type': 17, 'normalized_speed': 3.3, 'skill_line': 160},
+    'skill_lines': [110, 112, 114, 160, 496],
+    'ratings': {'spell_hit_rating': 10000, 'melee_hit_rating': 10000, 'expertise_rating': 10000},
+    'reference_stats': {'attack_power': 126.0, 'ranged_attack_power': 47.0,
+                        'spell_power 1': 0.0, 'spell_power 2': 0.0, 'spell_power 3': 0.0,
+                        'spell_power 4': 0.0, 'spell_power 5': 0.0, 'spell_power 6': 0.0,
+                        'stat 0': 73.0, 'stat 1': 57.0, 'stat 2': 75.0, 'stat 3': 100.0, 'stat 4': 108.0,
+                        'skill 110': 300.0, 'skill 112': 300.0, 'skill 114': 300.0, 'skill 160': 300.0,
+                        'skill 496': 300.0},
+}
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class AggroRedirectExtendedTests(unittest.TestCase):
+    def natures_call_entry(self, **extra) -> dict:
+        return {
+            'spell': NATURES_CALL, 'name': "Nature's Call", 'kind': 'aggro_redirect',
+            'label_suffix': 'cap_and_dur',
+            'quote': 'leading up to 3 enemies attacking the ally target to attack the Primalist instead for $680430d.',
+            'target': 'ally', 'cast_power': 1000, 'max_redirected': 3, 'taunt_aura': NATURES_CALL_TAUNT,
+            'targets': [{'distance': 5}, {'distance': 5}, {'distance': 5}, {'distance': 5}],
+            **extra,
+        }
+
+    def seeded_cap_values(self, model: dict, before=(1, 1, 1, 1), after=(1, 1, 1, 0), after_ally=(0, 0, 0, 1),
+                          before_elapsed=2880.0, after_elapsed=3180.0, cast_after_offset=0.0,
+                          before_aura=(1, 1, 1, 0), after_aura=(0, 0, 0, 0)) -> dict:
+        values = {}
+        for label, val in zip(model['before_labels'], before):
+            values[label] = float(val)
+        for label, val in zip(model['after_labels'], after):
+            values[label] = float(val)
+        for label, val in zip(model['after_ally_labels'], after_ally):
+            values[label] = float(val)
+        taunt = model['taunt_duration']
+        values[taunt['cast_time_label']] = 10000.0
+        values[taunt['cast_after_time_label']] = 10000.0 + cast_after_offset
+        values[taunt['before_time_label']] = 10000.0 + cast_after_offset + before_elapsed
+        values[taunt['after_time_label']] = 10000.0 + after_elapsed
+        for label, val in zip(taunt['before_aura_labels'], before_aura):
+            values[label] = float(val)
+        for label, val in zip(taunt['after_aura_labels'], after_aura):
+            values[label] = float(val)
+        return values
+
+    def test_ally_target_cap_and_taunt_duration_validate_and_order_steps(self):
+        scenario, [expectation] = behaviour_scenario(PRIMALIST_BEH_FIXTURE, self.natures_call_entry())
+        run.validate(scenario)
+        steps = scenario['steps']
+        self.assertTrue(any(step['action'] == 'group' and step['target'] == 'ally' for step in steps))
+        cast_idx = next(i for i, step in enumerate(steps)
+                        if step['action'] == 'cast' and step['spell'] == NATURES_CALL)
+        self.assertEqual(steps[cast_idx]['target'], 'ally')
+        self.assertEqual(expectation.label, f'{NATURES_CALL} aggro_redirect cap_and_dur cap')
+        taunt = expectation.model['taunt_duration']
+        self.assertEqual(taunt['duration_ms'], 3000)
+        idx = lambda label: next(i for i, step in enumerate(steps) if step.get('label') == label)
+        cast_t_idx = idx(taunt['cast_time_label'])
+        cast_after_t_idx = idx(taunt['cast_after_time_label'])
+        before_t_idx = idx(taunt['before_time_label'])
+        after_t_idx = idx(taunt['after_time_label'])
+        before_aura_idxs = [idx(label) for label in taunt['before_aura_labels']]
+        after_aura_idxs = [idx(label) for label in taunt['after_aura_labels']]
+        self.assertTrue(cast_t_idx < cast_idx < cast_after_t_idx < before_t_idx
+                        < before_aura_idxs[0] < before_aura_idxs[-1]
+                        < after_aura_idxs[0] < after_aura_idxs[-1] < after_t_idx)
+
+    def test_cap_and_taunt_duration_judges_ok_mutants_and_unmeasured(self):
+        _, [expectation] = behaviour_scenario(PRIMALIST_BEH_FIXTURE, self.natures_call_entry(rooted=True))
+        model = expectation.model
+        ok = {**self.seeded_cap_values(model),
+              **{item['distance_label']: item['distance'] for item in model['placements']}}
+        self.assertEqual(judge_behaviour(base_verdict(expectation), FakeRun(ok), expectation).status, 'ok')
+        for case, kwargs in (
+            ('all_four_redirected_mutant', {'after': (1, 1, 1, 1), 'after_ally': (0, 0, 0, 0),
+                                            'before_aura': (1, 1, 1, 1)}),
+            ('none_redirected_mutant', {'after': (0, 0, 0, 0), 'after_ally': (1, 1, 1, 1),
+                                        'before_aura': (0, 0, 0, 0)}),
+            ('dropped_aggro_mutant', {'after': (1, 1, 1, 0), 'after_ally': (0, 0, 0, 0)}),
+            ('short_taunt_minus_10_pct', {'before_aura': (0, 0, 0, 0)}),
+            ('long_taunt_plus_10_pct', {'after_aura': (1, 0, 0, 0)}),
+        ):
+            with self.subTest(case=case):
+                bad = {**ok, **self.seeded_cap_values(model, **kwargs)}
+                self.assertEqual(judge_behaviour(base_verdict(expectation), FakeRun(bad), expectation).status, 'alert')
+        for case, kwargs in (
+            ('not_all_engaged_before', {'before': (1, 1, 0, 1)}),
+            ('before_probe_too_early', {'before_elapsed': 2650.0}),
+            ('after_probe_too_late', {'after_elapsed': 3350.0}),
+        ):
+            with self.subTest(case=case):
+                unm = {**ok, **self.seeded_cap_values(model, **kwargs)}
+                self.assertEqual(judge_behaviour(base_verdict(expectation), FakeRun(unm), expectation).status,
+                                 'unmeasured')
+        taunt = model['taunt_duration']
+        cast_lag_unm = {**ok, taunt['cast_after_time_label']: 10200.0, taunt['before_time_label']: 12880.0}
+        self.assertEqual(judge_behaviour(base_verdict(expectation), FakeRun(cast_lag_unm), expectation).status,
+                         'unmeasured')
+        alert_base = replace(base_verdict(expectation), status='alert')
+        for missing_label in (
+            model['before_labels'][0], model['after_labels'][0], model['after_ally_labels'][0],
+            model['placements'][0]['distance_label'], taunt['cast_time_label'], taunt['cast_after_time_label'],
+            taunt['before_time_label'], taunt['after_time_label'], taunt['before_aura_labels'][0],
+            taunt['after_aura_labels'][0],
+        ):
+            with self.subTest(missing_label=missing_label):
+                dropped = {key: value for key, value in ok.items() if key != missing_label}
+                self.assertEqual(judge_behaviour(alert_base, FakeRun(dropped), expectation).status, 'unmeasured')
+        single_entry = {
+            'spell': 805919, 'name': 'Gaze of Theradras', 'kind': 'aggro_redirect', 'rooted': True,
+            'quote': 'Taunts the target to attack you.', 'self_cast': False, 'taunt_aura': 805919,
+            'targets': [{'distance': 3.0, 'expected_redirect': True}],
+        }
+        _, [single_exp] = behaviour_scenario(PRIMALIST_BEH_FIXTURE, single_entry)
+        single_alert_base = replace(base_verdict(single_exp), status='alert')
+        self.assertEqual(judge_behaviour(single_alert_base, FakeRun({}), single_exp).status, 'unmeasured')
+        self.assertEqual(judge_behaviour(single_alert_base, FakeRun({single_exp.label: 1.0}), single_exp).status,
+                         'unmeasured')
+
+    def test_aggro_redirect_extended_refusals(self):
+        for bad in (
+            {'target': 'enemy'},
+            {'target': 'ally', 'self_cast': True},
+            {'cast_power': -1},
+            {'max_redirected': 0},
+            {'max_redirected': 4},
+            {'taunt_aura': 0},
+            {'taunt_aura': None, 'duration_ms': 3000},
+            {'duration_ms': 500},
+            {'duration_ms': 1000},
+            {'duration_ms': 1500},
+            {'duration_ms': 2000, 'targets': [{'distance': 5}] * 8},
+        ):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                behaviour_scenario(PRIMALIST_BEH_FIXTURE, self.natures_call_entry(**bad))
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class AttackSwingsPostTimingTests(unittest.TestCase):
+    def test_attack_swings_allows_post_swing_wait_expiry_wait_and_game_time(self):
+        base = next(entry for entry in CLASS_FILE['behaviours'] if entry.get('spell') == 804912
+                    and entry.get('attack_swings'))
+        entry = {**base, 'label_suffix': 'post_timing', 'post_swing_wait_ms': 300, 'expiry_wait_ms': 2000,
+                 'after_expiry_expected': 0, 'game_time': {'after': [100, 30000], 'expired': [2000, 35000]}}
+        scenario, [expectation] = behaviour_scenario(CLASS_FILE, entry)
+        run.validate(scenario)
+        steps = scenario['steps']
+        stops = [index for index, step in enumerate(steps) if step['action'] == 'stop_attack']
+        after_idx = next(index for index, step in enumerate(steps)
+                         if step.get('label') == expectation.model['after_label'])
+        expiry_idx = next(index for index, step in enumerate(steps)
+                          if step.get('label') == expectation.model['expired_label'])
+        self.assertTrue(stops[1] < after_idx < expiry_idx)
+        self.assertIn('game_time', expectation.model)
+        self.assertTrue(any(step.get('label') == 'after swings' and step.get('ms') == 300 for step in steps))
+
+    def test_with_game_time_ignores_pet_attack_steps(self):
+        from behaviours import metric_delta_spec, with_game_time
+        base = next(entry for entry in CLASS_FILE['behaviours'] if entry.get('spell') == 804912
+                    and entry.get('attack_swings'))
+        spec = metric_delta_spec({**base, 'label_suffix': 'pet_attack_guard'})
+        steps = [
+            {'action': 'attack', 'actor': CASTER, 'target': 'dummy'},
+            {'action': 'attack', 'actor': CASTER, 'target': 'dummy', 'pet': True},
+            {'action': 'assert', 'label': 'after read', 'actor': CASTER, 'metric': 'aura', 'spell': 804912},
+        ]
+        stamped = with_game_time(steps, spec, 'after read', None)
+        cast_idx = next(i for i, step in enumerate(stamped) if step.get('label') == f'{spec.spell} game_time cast')
+        self.assertEqual(stamped[cast_idx + 1], {'action': 'attack', 'actor': CASTER, 'target': 'dummy'})
+
+    def test_attack_swings_post_timing_refuses_peaceful_gate_or_negative_wait(self):
+        from profile import load_class_file
+        base = next(entry for entry in CLASS_FILE['behaviours'] if entry.get('spell') == 804912
+                    and entry.get('attack_swings'))
+        for bad in ({'post_swing_wait_ms': -1}, {'post_swing_wait_ms': True}):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                behaviour_scenario(CLASS_FILE, {**base, **bad})
+        bloodmage = load_class_file(20)
+        peaceful = {'spell': 562723, 'name': 'Moon Gaze', 'kind': 'metric_delta', 'variant': 'no_attack',
+                    'label_suffix': 'no_attack',
+                    'quote': 'While active, you are unable to move, attack, or cast spells or abilities.',
+                    'trigger_spell': 562723, 'gate_spell': 562723, 'gate_cast': True, 'target': 'dummy',
+                    'attack_swings': 1, 'metric': 'melee_attack_count', 'fields': {}, 'before_expected': 1,
+                    'expected': 0, 'tolerance': 0, 'wait_ms': 500, 'expire_ms': 500, 'void_on_cast_failure': True}
+        for bad in (
+            {'post_swing_wait_ms': 100},
+            {'expiry_wait_ms': 1000, 'after_expiry_expected': 0},
+            {'game_time': {'after': [100, 30000]}},
+        ):
+            with self.subTest(peaceful_bad=bad), self.assertRaisesRegex(ValueError, 'peaceful gate-cast attack_swings'):
+                behaviour_scenario(bloodmage, {**peaceful, **bad})
 
 
 @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')

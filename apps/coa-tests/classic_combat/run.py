@@ -31,6 +31,8 @@ FALLBACKS = {
         "[[maybe_unused]] static bool IsClassicPlusCombat(Unit const*, Unit const*)\n{\n    return false;\n}\n",
     "static float ClassicCreatureAvoidanceChance(":
         "[[maybe_unused]] static float ClassicCreatureAvoidanceChance(Unit const*, AuraType)\n{\n    return 0.0f;\n}\n",
+    "static bool PiercesPrimalistDeflection(":
+        "[[maybe_unused]] static bool PiercesPrimalistDeflection(SpellInfo const*)\n{\n    return false;\n}\n",
 }
 UNSCALED_SHOWN_LEVEL = ("static uint8 ShownCombatLevel(Unit const* unit, Unit const*)\n"
                         "{\n    return unit->GetLevel();\n}\n")

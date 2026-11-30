@@ -670,3 +670,94 @@ class TwoDurationFeedTests(unittest.TestCase):
                 {**TWO_DURATION_CASTER, 'control_expected_ms': True}):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 behaviour_scenario(load_fixture_class_file(23), bad)
+
+
+PRIMALIST_FIXTURE = {
+    'class_id': 31, 'name': 'Primalist', 'race': 1, 'level': 60,
+    'weapon': {'item': 2533, 'slot': 15, 'subclass': 5, 'min_damage': 84.53, 'max_damage': 119.41,
+               'speed_ms': 3300, 'inventory_type': 17, 'normalized_speed': 3.3, 'skill_line': 160},
+    'skill_lines': [110, 112, 114, 160, 496],
+    'ratings': {'spell_hit_rating': 10000, 'melee_hit_rating': 10000, 'expertise_rating': 10000},
+    'reference_stats': {'attack_power': 126.0, 'ranged_attack_power': 47.0,
+                        'spell_power 1': 0.0, 'spell_power 2': 0.0, 'spell_power 3': 0.0,
+                        'spell_power 4': 0.0, 'spell_power 5': 0.0, 'spell_power 6': 0.0,
+                        'stat 0': 73.0, 'stat 1': 57.0, 'stat 2': 75.0, 'stat 3': 100.0, 'stat 4': 108.0,
+                        'skill 110': 300.0, 'skill 112': 300.0, 'skill 114': 300.0, 'skill 160': 300.0,
+                        'skill 496': 300.0},
+}
+BASH_STUN_ENTRY = {
+    'spell': 680964, 'name': 'Bash (melee proc stun expiry)', 'kind': 'last_application_expiry',
+    'label_suffix': 'stun_expiry', 'quote': 'and stun enemies for $681377d.',
+    'gate_spell': 680964, 'aura': 681377, 'expected_ms': 1000,
+    'control_window_ms': 400, 'window_ms': 2500, 'poll_ms': 25,
+    'attack_swings': 1, 'cast_self_buff': True, 'cast_self_buff_power': 1000, 'forced_roll': 680964,
+}
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class AttackSwingsExpiryTests(unittest.TestCase):
+    def judged(self, lasts_ms: float, melee_hits=(1.0, 2.0), buff_active: float = 1.0,
+               released: float = 0.0, control_applied: bool = False) -> Verdict:
+        _, [expectation] = behaviour_scenario(PRIMALIST_FIXTURE, BASH_STUN_ENTRY)
+        model = expectation.model
+        values = {
+            model['forced_roll']['released_label']: released,
+            model['self_buff']['aura_label']: buff_active,
+            model['attack_swings']['hits']['control'][0]: 0.0,
+            model['attack_swings']['hits']['control'][1]: melee_hits[0],
+            model['attack_swings']['hits']['treatment'][0]: melee_hits[0],
+            model['attack_swings']['hits']['treatment'][1]: melee_hits[1],
+        }
+        for arm, rows in model['reads'].items():
+            for index, (time, applied, aura) in enumerate(rows):
+                now = index * 25.0
+                values[time] = 1000.0 + now
+                if arm == 'control':
+                    values[applied] = 1.0 if control_applied and index else 0.0
+                    values[aura] = 0.0
+                    continue
+                done = [moment for moment in (50.0,) if moment <= now]
+                values[applied] = float(len(done))
+                values[aura] = 1.0 if done and now < done[-1] + lasts_ms else 0.0
+        base = Verdict(expectation.label, 'alert', None, None, None, None, '', 'fake', expectation.spell_id,
+                       expectation.rank_id, expectation.check)
+        return judge_behaviour(base, FakeRun(values), expectation)
+
+    def test_attack_swings_and_cast_self_buff_validate_and_order_steps(self):
+        scenario, [expectation] = behaviour_scenario(PRIMALIST_FIXTURE, BASH_STUN_ENTRY)
+        run.validate(scenario)
+        steps = scenario['steps']
+        attacks = [index for index, step in enumerate(steps) if step['action'] == 'attack']
+        stops = [index for index, step in enumerate(steps) if step['action'] == 'stop_attack']
+        buff_casts = [index for index, step in enumerate(steps)
+                      if step['action'] == 'cast' and step['spell'] == 680964]
+        self.assertEqual((len(attacks), len(stops), len(buff_casts)), (2, 2, 1))
+        self.assertTrue(attacks[0] < stops[0] < buff_casts[0] < attacks[1] < stops[1])
+        self.assertIn('self_buff', expectation.model)
+        self.assertIn('attack_swings', expectation.model)
+        self.assertIn('Auto-attacks (1 swing(s))', scenario['contract'])
+
+    def test_melee_stun_expiry_passes_alerts_on_mutants_and_voids_on_missing_hits_or_buff(self):
+        self.assertEqual(self.judged(1000.0).status, 'ok')
+        self.assertEqual(self.judged(800.0).status, 'alert')
+        self.assertEqual(self.judged(1250.0).status, 'alert')
+        self.assertEqual(self.judged(1000.0, control_applied=True).status, 'alert')
+        self.assertEqual(self.judged(1000.0, released=1.0).status, 'alert')
+        self.assertEqual(self.judged(1000.0, buff_active=0.0).status, 'unmeasured')
+        self.assertEqual(self.judged(1000.0, melee_hits=(0.0, 1.0)).status, 'unmeasured')
+        self.assertEqual(self.judged(1000.0, melee_hits=(1.0, 1.0)).status, 'unmeasured')
+
+    def test_attack_swings_and_cast_self_buff_refusals(self):
+        for bad in (
+            {'attack_swings': 0},
+            {'attack_swings': True},
+            {'trigger_spell': 520566},
+            {'repeat': {'count': 2, 'every_ms': 500}},
+            {'feed': {'every_ms': 500}},
+            {'cast_self_buff': 'yes'},
+            {'cast_self_buff_power': -1},
+            {'cast_self_buff': False, 'cast_self_buff_power': 100},
+            {'gate_spell': 680395, 'cast_self_buff': True},
+        ):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                behaviour_scenario(PRIMALIST_FIXTURE, {**BASH_STUN_ENTRY, **bad})

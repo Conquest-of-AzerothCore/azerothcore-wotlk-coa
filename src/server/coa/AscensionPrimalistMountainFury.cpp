@@ -32,6 +32,8 @@ public:
         if (info->Id == MountainFuryCone &&
             info->Effects[EFFECT_0].TargetA.GetTarget() == TARGET_UNIT_CONE_ENEMY_54)
             info->Effects[EFFECT_0].RadiusEntry = sSpellRadiusStore.LookupEntry(13);
+        if (info->Id == MountainFuryHit && info->Effects[EFFECT_1].Effect == SPELL_EFFECT_SCHOOL_DAMAGE)
+            info->Effects[EFFECT_1].RealPointsPerLevel = 0.0f;
         if (info->Id == MountainFury && info->Effects[EFFECT_1].TriggerSpell == MountainFuryDefense)
         {
             info->Effects[EFFECT_1].Effect = 0;

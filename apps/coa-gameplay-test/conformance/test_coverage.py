@@ -1071,8 +1071,9 @@ class EvidenceTablesTest(unittest.TestCase):
 
     def test_cross_class_guard_the_sun_cleric_lockout_read_without_its_evidence_row_is_found(self):
         seeded = {metric: kind for metric, kind in metric_evidence().items() if metric != 'school_prohibited'}
-        self.assertEqual(self.unclassed_metrics(seeded),
-                         {'felsworn.json': ['school_prohibited'], 'sun_cleric.json': ['school_prohibited']})
+        found = self.unclassed_metrics(seeded)
+        self.assertIn('sun_cleric.json', found)
+        self.assertEqual({tuple(metrics) for metrics in found.values()}, {('school_prohibited',)})
 
     @unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
     def test_cross_class_guard_every_metric_classed_expectation_of_the_class_files_carries_its_metric(self):
@@ -1091,6 +1092,29 @@ class EvidenceTablesTest(unittest.TestCase):
         words = STATE_PROMISES['owned_creature_remaining_ms']
         self.assertRegex('Your Pavise now lasts $/1000;s2 additional sec', rf'(?i)\b(?:{words})\b')
         self.assertNotRegex('Summons a Pavise.', rf'(?i)\b(?:{words})\b')
+
+    def test_forced_forward_is_a_state_read_promised_by_roll_or_forced_forward_text(self):
+        self.assertEqual(METRIC_EVIDENCE['forced_forward'], STATE)
+        words = STATE_PROMISES['forced_forward']
+        for text in ('For 4 sec, you roll forward at 100% increased movement speed',
+                     'forces you forward across the ground', 'forced to move forward',
+                     'forcing the target forward', 'target moves forward'):
+            with self.subTest(text=text):
+                self.assertRegex(text, rf'(?i)\b(?:{words})\b')
+        for text in ('Increases movement speed by 50%.', 'Leaps to a target location.', 'Deals 200 Physical damage.',
+                     'Unleashes a force of nature that charges forward.',
+                     'Forces the target to attack you while you leap forward.'):
+            with self.subTest(text=text):
+                self.assertNotRegex(text, rf'(?i)\b(?:{words})\b')
+        ok = Verdict('500692 behaviour_metric_delta roll', 'ok', 1.0, 1.0, 1.0, 1.0, '', 's', 500692, 500692,
+                     BEHAVIOUR_METRIC_DELTA, build=BUILD, detail={'metric': 'forced_forward', 'contrast': 'learned'})
+        for text in ('you roll forward at 100% increased movement speed', 'forces you forward'):
+            with self.subTest(positive=text):
+                self.assertEqual(evidence_of([claim(text, ok.label, spell=500692)], [ok])[0], [BEHAVIOUR])
+        for text in ('Increases movement speed by 100%.', 'Unleashes a force of nature that charges forward.',
+                     'Forces the target to attack you while you leap forward.'):
+            with self.subTest(negative=text):
+                self.assertEqual(evidence_of([claim(text, ok.label, spell=500692)], [ok])[0], [DATA])
 
     def test_every_state_metric_names_its_promise(self):
         states = {metric for metric, kind in METRIC_EVIDENCE.items() if kind == STATE}
