@@ -22653,6 +22653,12 @@
       "spell": 803989,
       "target_entry": 6,
       "reason": "Soul Shock 803989 requires TargetCreatureType 99 and is refused on the Mechanical dummy 36 (behaviour type_mechanical_refused reads 12); the value cast goes to the Humanoid 6 of the passing sap_duration entry."
+    },
+    {
+      "spell": 705413,
+      "destination_unit": "dummy",
+      "settle_ms": 1000,
+      "reason": "Harvesting Grounds 705413 Effect[0] 27 persistent area aura (aura 192, $s1 -20, DurationIndex 8 = 15000 ms) has Speed 0: the pair final01 value reads ran 75 ms after the cast, before the dynamic object's first target update, and read aura_duration_ms 0 and aura_amount 0 in both runs. The ground is placed at the dummy and the aura reads wait 1000 ms for it to settle (ADR 1433)."
     }
   ]
 }
