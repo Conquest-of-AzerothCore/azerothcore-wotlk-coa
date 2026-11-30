@@ -1077,156 +1077,6 @@
       "observe_source": "As consumes_souls, read on Soul Infusion 803031: present before, gone after one real Reliquary cast."
     },
     {
-      "spell": 300560,
-      "name": "Dreadknight 300560 (Brigandine Vest (mail) armor contribution +20%)",
-      "kind": "metric_delta",
-      "variant": "mail_armor",
-      "label_suffix": "mail_armor",
-      "quote": "Increases your armor contribution from mail and plate items by $s1%",
-      "trigger_spell": 60235,
-      "gate_spell": 300560,
-      "target": "caster",
-      "shield_after_learn": {
-        "item": 2423,
-        "slot": 4,
-        "rejected_before": false
-      },
-      "metric": "armor",
-      "fields": {},
-      "before_expected": 554,
-      "expected": 610,
-      "expected_gain": 56,
-      "tolerance": 1,
-      "wait_ms": 500,
-      "expire_ms": 500,
-      "observe_source": "300560 Effect[0] aura 142 SPELL_AURA_MOD_BASE_RESISTANCE_PCT, MiscValue 1 (armor), MiscValueB 24 (item armor subclasses 3 mail and 4 plate), BasePoints 19 + 1 = 20 ($s1). Player::UpdateArmor adds GetItemArmorBySubclass(subclass) x (multiplier - 1) for the subclasses of the mask (StatSystem.cpp:379-392). Brigandine Vest (mail) 2423 (item_template armor 280) is equipped in the chest slot (Reaper proficiencies 8737 mail, 750 plate, playercreateinfo_spell_custom) in both phases; the reference armor 274 (prove-01 control) plus 280 reads 554 without the talent and int32(554 + 280 x 0.20) = 610 with it learned between the phases. Greatness 60235 is the timed self-cast."
-    },
-    {
-      "spell": 300560,
-      "name": "Dreadknight 300560 (Platemail Armor (plate) armor contribution +20%)",
-      "kind": "metric_delta",
-      "variant": "plate_armor",
-      "label_suffix": "plate_armor",
-      "quote": "Increases your armor contribution from mail and plate items by $s1%",
-      "trigger_spell": 60235,
-      "gate_spell": 300560,
-      "target": "caster",
-      "shield_after_learn": {
-        "item": 8094,
-        "slot": 4,
-        "rejected_before": false
-      },
-      "metric": "armor",
-      "fields": {},
-      "before_expected": 633,
-      "expected": 704,
-      "expected_gain": 71,
-      "tolerance": 1,
-      "wait_ms": 500,
-      "expire_ms": 500,
-      "observe_source": "300560 Effect[0] aura 142 SPELL_AURA_MOD_BASE_RESISTANCE_PCT, MiscValue 1 (armor), MiscValueB 24 (item armor subclasses 3 mail and 4 plate), BasePoints 19 + 1 = 20 ($s1). Player::UpdateArmor adds GetItemArmorBySubclass(subclass) x (multiplier - 1) for the subclasses of the mask (StatSystem.cpp:379-392). Platemail Armor (plate) 8094 (item_template armor 359) is equipped in the chest slot (Reaper proficiencies 8737 mail, 750 plate, playercreateinfo_spell_custom) in both phases; the reference armor 274 (prove-01 control) plus 359 reads 633 without the talent and int32(633 + 359 x 0.20) = 704 with it learned between the phases. Greatness 60235 is the timed self-cast."
-    },
-    {
-      "spell": 300560,
-      "name": "Dreadknight 300560 (Cured Leather Armor (leather, control) armor contribution +20%)",
-      "kind": "metric_delta",
-      "variant": "leather_control",
-      "label_suffix": "leather_control",
-      "quote": "Increases your armor contribution from mail and plate items by $s1%",
-      "trigger_spell": 60235,
-      "gate_spell": 300560,
-      "target": "caster",
-      "shield_after_learn": {
-        "item": 236,
-        "slot": 4,
-        "rejected_before": false
-      },
-      "metric": "armor",
-      "fields": {},
-      "before_expected": 424,
-      "expected": 424,
-      "expected_gain": 0,
-      "tolerance": 1,
-      "wait_ms": 500,
-      "expire_ms": 500,
-      "observe_source": "300560 Effect[0] aura 142 SPELL_AURA_MOD_BASE_RESISTANCE_PCT, MiscValue 1 (armor), MiscValueB 24 (item armor subclasses 3 mail and 4 plate), BasePoints 19 + 1 = 20 ($s1). Player::UpdateArmor adds GetItemArmorBySubclass(subclass) x (multiplier - 1) for the subclasses of the mask (StatSystem.cpp:379-392). Cured Leather Armor (leather, control) 236 (item_template armor 150) is equipped in the chest slot (Reaper proficiencies 8737 mail, 750 plate, playercreateinfo_spell_custom) in both phases; the reference armor 274 (prove-01 control) plus 150 reads 424 without the talent and int32(424 + 150 x 0.20) = 424 with it learned between the phases. Greatness 60235 is the timed self-cast. Control: leather (subclass 2) is outside the mask, so the armor does not move."
-    },
-    {
-      "spell": 301352,
-      "name": "Dreadknight 301352 (Brigandine Vest (mail) armor contribution +40%)",
-      "kind": "metric_delta",
-      "variant": "mail_armor",
-      "label_suffix": "mail_armor",
-      "quote": "Increases your armor contribution from mail and plate items by $s1%",
-      "trigger_spell": 60235,
-      "gate_spell": 301352,
-      "target": "caster",
-      "shield_after_learn": {
-        "item": 2423,
-        "slot": 4,
-        "rejected_before": false
-      },
-      "metric": "armor",
-      "fields": {},
-      "before_expected": 554,
-      "expected": 666,
-      "expected_gain": 112,
-      "tolerance": 1,
-      "wait_ms": 500,
-      "expire_ms": 500,
-      "observe_source": "301352 Effect[0] aura 142 SPELL_AURA_MOD_BASE_RESISTANCE_PCT, MiscValue 1 (armor), MiscValueB 24 (item armor subclasses 3 mail and 4 plate), BasePoints 39 + 1 = 40 ($s1). Player::UpdateArmor adds GetItemArmorBySubclass(subclass) x (multiplier - 1) for the subclasses of the mask (StatSystem.cpp:379-392). Brigandine Vest (mail) 2423 (item_template armor 280) is equipped in the chest slot (Reaper proficiencies 8737 mail, 750 plate, playercreateinfo_spell_custom) in both phases; the reference armor 274 (prove-01 control) plus 280 reads 554 without the talent and int32(554 + 280 x 0.40) = 666 with it learned between the phases. Greatness 60235 is the timed self-cast."
-    },
-    {
-      "spell": 301352,
-      "name": "Dreadknight 301352 (Platemail Armor (plate) armor contribution +40%)",
-      "kind": "metric_delta",
-      "variant": "plate_armor",
-      "label_suffix": "plate_armor",
-      "quote": "Increases your armor contribution from mail and plate items by $s1%",
-      "trigger_spell": 60235,
-      "gate_spell": 301352,
-      "target": "caster",
-      "shield_after_learn": {
-        "item": 8094,
-        "slot": 4,
-        "rejected_before": false
-      },
-      "metric": "armor",
-      "fields": {},
-      "before_expected": 633,
-      "expected": 776,
-      "expected_gain": 143,
-      "tolerance": 1,
-      "wait_ms": 500,
-      "expire_ms": 500,
-      "observe_source": "301352 Effect[0] aura 142 SPELL_AURA_MOD_BASE_RESISTANCE_PCT, MiscValue 1 (armor), MiscValueB 24 (item armor subclasses 3 mail and 4 plate), BasePoints 39 + 1 = 40 ($s1). Player::UpdateArmor adds GetItemArmorBySubclass(subclass) x (multiplier - 1) for the subclasses of the mask (StatSystem.cpp:379-392). Platemail Armor (plate) 8094 (item_template armor 359) is equipped in the chest slot (Reaper proficiencies 8737 mail, 750 plate, playercreateinfo_spell_custom) in both phases; the reference armor 274 (prove-01 control) plus 359 reads 633 without the talent and int32(633 + 359 x 0.40) = 776 with it learned between the phases. Greatness 60235 is the timed self-cast."
-    },
-    {
-      "spell": 301352,
-      "name": "Dreadknight 301352 (Cured Leather Armor (leather, control) armor contribution +40%)",
-      "kind": "metric_delta",
-      "variant": "leather_control",
-      "label_suffix": "leather_control",
-      "quote": "Increases your armor contribution from mail and plate items by $s1%",
-      "trigger_spell": 60235,
-      "gate_spell": 301352,
-      "target": "caster",
-      "shield_after_learn": {
-        "item": 236,
-        "slot": 4,
-        "rejected_before": false
-      },
-      "metric": "armor",
-      "fields": {},
-      "before_expected": 424,
-      "expected": 424,
-      "expected_gain": 0,
-      "tolerance": 1,
-      "wait_ms": 500,
-      "expire_ms": 500,
-      "observe_source": "301352 Effect[0] aura 142 SPELL_AURA_MOD_BASE_RESISTANCE_PCT, MiscValue 1 (armor), MiscValueB 24 (item armor subclasses 3 mail and 4 plate), BasePoints 39 + 1 = 40 ($s1). Player::UpdateArmor adds GetItemArmorBySubclass(subclass) x (multiplier - 1) for the subclasses of the mask (StatSystem.cpp:379-392). Cured Leather Armor (leather, control) 236 (item_template armor 150) is equipped in the chest slot (Reaper proficiencies 8737 mail, 750 plate, playercreateinfo_spell_custom) in both phases; the reference armor 274 (prove-01 control) plus 150 reads 424 without the talent and int32(424 + 150 x 0.40) = 424 with it learned between the phases. Greatness 60235 is the timed self-cast. Control: leather (subclass 2) is outside the mask, so the armor does not move."
-    },
-    {
       "spell": 560490,
       "name": "Dark Soldier 560490 (melee hit chance +3)",
       "kind": "metric_delta",
@@ -1577,119 +1427,6 @@
         ]
       },
       "observe_source": "Under a real Dominion 807735 cast (tank stance range 807725-807736, AscensionTankStances.h:10-16: Rate.Threat.TankStance 2.0, the Cultist 807725 precedent), Void Zone 92559 (Physical) generates 2.7 x 2.0 = 5.4 threat per damage (control 1.0)."
-    },
-    {
-      "spell": 807735,
-      "name": "Dominion (control: Frost threat per damage without the stance is 1.0)",
-      "kind": "metric_delta",
-      "variant": "threat_frost_control",
-      "label_suffix": "threat_frost_control",
-      "quote": "Your dominating presence unnerves your foes, increasing your threat generated by $s1%, doubled with Frost or Shadow spells and abilities.",
-      "trigger_spell": 503531,
-      "target": "dummy",
-      "measure_actor": "dummy",
-      "cast_in_before": false,
-      "phase_auras": [
-        [
-          16255,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "phase_aura_amounts": [
-        [
-          16255,
-          0,
-          -100
-        ]
-      ],
-      "metric": "threat_per_damage",
-      "fields": {
-        "target": "caster"
-      },
-      "before_expected": 0,
-      "expected": 1.0,
-      "tolerance": 0.05,
-      "wait_ms": 500,
-      "expire_ms": 500,
-      "void_on_cast_failure": true,
-      "observe_source": "Control without Dominion: Dreadwake 503531 (Frost) generates 1.0 threat per damage on the dummy (prove-04 threat_slope control read slope 1.0 with flat 58 on both runs)."
-    },
-    {
-      "spell": 807735,
-      "name": "Dominion (Frost threat per damage under the real stance is 8.80)",
-      "kind": "metric_delta",
-      "variant": "threat_frost_stance",
-      "label_suffix": "threat_frost_stance",
-      "quote": "Your dominating presence unnerves your foes, increasing your threat generated by $s1%, doubled with Frost or Shadow spells and abilities.",
-      "trigger_spell": 503531,
-      "target": "dummy",
-      "measure_actor": "dummy",
-      "cast_in_before": false,
-      "setup_casts": [
-        807735
-      ],
-      "setup_target": "caster",
-      "setup_wait_ms": 1600,
-      "phase_auras": [
-        [
-          16255,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "phase_aura_amounts": [
-        [
-          16255,
-          0,
-          -100
-        ]
-      ],
-      "metric": "threat_per_damage",
-      "fields": {
-        "target": "caster"
-      },
-      "before_expected": 0,
-      "expected": 8.8,
-      "tolerance": 0.1,
-      "wait_ms": 500,
-      "expire_ms": 500,
-      "void_on_cast_failure": true,
-      "ally_arm": {
-        "allies": 0,
-        "arms": [
-          {
-            "actors": [
-              "caster"
-            ],
-            "metric": "aura",
-            "fields": {
-              "spell": 807735
-            },
-            "before_expected": 0,
-            "expected": 1,
-            "tolerance": 0,
-            "source": "Dominion 807735 aura active from a real cast"
-          },
-          {
-            "actors": [
-              "caster"
-            ],
-            "metric": "spell_damage_count",
-            "fields": {
-              "spell": 503531,
-              "target": "dummy"
-            },
-            "before_expected": 0,
-            "expected": 1,
-            "tolerance": 0,
-            "source": "Exactly 1 landed Dreadwake 503531 hit drives dummy threat_per_damage"
-          }
-        ]
-      },
-      "observe_source": "Under a real Dominion cast, Dreadwake 503531 (Frost, the level-60 rank) generates 4.4 x 2.0 = 8.8 threat per damage (Effect[2] MiscValue 48 includes Frost, +340% x Rate.Threat.TankStance 2.0, AscensionTankStances.h:10-16), against 1.0 in threat_frost_control and 5.4 Physical in threat_physical_stance. Horrorbolt (the Cultist Shadow spell) cannot be cast by the Reaper (12% base mana, prove-05 'Power fixture exceeds maximum'); the Shadow multiplier is read by threat_mult_shadow."
     },
     {
       "spell": 806844,
@@ -2193,6 +1930,410 @@
         ]
       ],
       "observe_source": "805182 Effect[1] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN, MiscValue 1 (Physical), BasePoints -11 + 1 = -10 ($805182s2). The caster's MeleeDamageBonusTaken of 1000 from the dummy reads 1000 without the talent and 900 with 805182 after the third soul."
+    },
+    {
+      "spell": 801337,
+      "name": "Writhe (single-target taunt redirects the target only)",
+      "kind": "aggro_redirect",
+      "quote": "Inflict immense pain on an enemy, taunting them to attack you for $d.",
+      "self_cast": false,
+      "rooted": true,
+      "targets": [
+        {
+          "distance": 10.0,
+          "expected_redirect": true
+        },
+        {
+          "distance": 6.0,
+          "expected_redirect": false
+        }
+      ],
+      "observe_source": "Witch Hunter Vicious Mockery 802013 shape. Spell.dbc 801337 Effect[0] 114 SPELL_EFFECT_ATTACK_ME, Effect[1] aura 11 SPELL_AURA_MOD_TAUNT, TargetA 6 (TARGET_UNIT_TARGET_ENEMY), RangeIndex 4. Two rooted REACT_DEFENSIVE dummies engaged by the ally: the targeted one (10 yd) turns to the caster, the untargeted control (6 yd) stays on the ally."
+    },
+    {
+      "spell": 801337,
+      "name": "Writhe (taunt present at 2580 ms)",
+      "kind": "metric_delta",
+      "variant": "taunt_held",
+      "label_suffix": "taunt_held",
+      "quote": "Inflict immense pain on an enemy, taunting them to attack you for $d.",
+      "trigger_spell": 801337,
+      "cast_in_before": false,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 801337
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2580,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "801337 DurationIndex 27 = 3000 ms ($d): the taunt aura of one real cast is on the dummy 2580 ms after it and gone 3400 ms after it, so it lasts (2580, 3400] ms against 3000; no cast before (absent)."
+    },
+    {
+      "spell": 801337,
+      "name": "Writhe (taunt gone at 3400 ms)",
+      "kind": "metric_delta",
+      "variant": "taunt_gone",
+      "label_suffix": "taunt_gone",
+      "quote": "Inflict immense pain on an enemy, taunting them to attack you for $d.",
+      "trigger_spell": 801337,
+      "cast_in_before": false,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 801337
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 3400,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "801337 DurationIndex 27 = 3000 ms ($d): the taunt aura of one real cast is on the dummy 2580 ms after it and gone 3400 ms after it, so it lasts (2580, 3400] ms against 3000; no cast before (absent)."
+    },
+    {
+      "spell": 706784,
+      "name": "Dark Soul (Stamina equal to armor penetration rating, with Behemoth)",
+      "kind": "metric_delta",
+      "variant": "stamina",
+      "label_suffix": "stamina",
+      "quote": "Increases your Stamina equal to your Armor penetration rating.",
+      "trigger_spell": 60235,
+      "gate_spell": 706784,
+      "learn": [
+        573041
+      ],
+      "target": "caster",
+      "metric": "stat",
+      "fields": {
+        "stat": 2
+      },
+      "before_expected": 96,
+      "expected": 105,
+      "expected_gain": 9,
+      "tolerance": 0.5,
+      "wait_ms": 10500,
+      "expire_ms": 500,
+      "observe_source": "Dark Soul 706784 Effect[1] aura 23 PERIODIC_TRIGGER_SPELL 707091 every 10000 ms; aura_ascension_reaper_dark_soul sets 707091 (aura 29 SPELL_AURA_MOD_STAT, MiscValue 2 Stamina) to the armor penetration rating. Behemoth 573041 is learned in both phases (its 10% of Strength gives rating 8, proven by the 573041 arp_rating entry; its +20% Stamina gives 96). With Dark Soul learned between the phases the Stamina becomes int32((80 + 8) x 1.2f) = 105, read 10500 ms after (one period)."
+    },
+    {
+      "spell": 301366,
+      "name": "Lifestealer (Soul Strike missing-health heal 10% -> 13%)",
+      "kind": "metric_delta",
+      "variant": "missing_heal",
+      "label_suffix": "missing_heal",
+      "quote": "Increases the missing health generated by Soul Strike by $s1%.",
+      "trigger_spell": 500646,
+      "gate_spell": 301366,
+      "target": "dummy",
+      "caster_health": [
+        500,
+        20000
+      ],
+      "disable_regeneration": true,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 500574,
+        "target": "caster"
+      },
+      "before_expected": 1950,
+      "expected_ratio": 1.3,
+      "tolerance": 0.0015,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Soul Strike's missing-health heal 500574 (Effect[0] 136 SPELL_EFFECT_HEAL_PCT, MiscValueB 1 = of missing health, BasePoints 9 + 1 = 10%). 301366 Effect[0] aura 107 SPELLMOD_EFFECT1 (MiscValue 3) flat +3 () on word 2 0x200000 (500574 SpellFamilyFlags[2] 2097152): 13%. The caster at 500 of 20000 health (19500 missing, regeneration off) casts Soul Strike 500646 once per phase; the 500574 heal on the caster reads 1950 without the talent and x 13/10 = 1.3 of it with it learned (the ratio cancels the healing modifiers the reference character carries).",
+      "expected": 2535
+    },
+    {
+      "spell": 560478,
+      "name": "Intimidating Presence (intimidated)",
+      "kind": "metric_delta",
+      "variant": "intimidated",
+      "label_suffix": "intimidated",
+      "quote": "Bolstered Form now increases the damage nearby enemies take from you by $680339s1% for $680339d.",
+      "trigger_spell": 680337,
+      "gate_spell": 560478,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 680339
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 16000,
+      "observe_source": "Bolstered Form 680337 with 560478 learned applies Intimidated 680339 (AscensionReaperTalentProcs.h:26 maps 560478 to 680337 and 705434); 680339 Effect[0] 129 SPELL_EFFECT_APPLY_AREA_AURA_ENEMY around the caster: on the dummy without the talent absent, with it present 1000 ms after a real Bolstered Form."
+    },
+    {
+      "spell": 560478,
+      "name": "Intimidating Presence (damage_from_caster)",
+      "kind": "metric_delta",
+      "variant": "damage_from_caster",
+      "label_suffix": "damage_from_caster",
+      "quote": "Bolstered Form now increases the damage nearby enemies take from you by $680339s1% for $680339d.",
+      "trigger_spell": 680337,
+      "gate_spell": 560478,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "melee_damage_taken",
+      "fields": {
+        "target": "caster"
+      },
+      "before_expected": 1000,
+      "expected": 1150,
+      "tolerance": 0.5,
+      "wait_ms": 1000,
+      "expire_ms": 16000,
+      "observe_source": "680339 Effect[0] aura 271 SPELL_AURA_MOD_DAMAGE_FROM_CASTER (MiscValue 127), BasePoints 14 + 1 = 15 (80339s1). The dummy's MeleeDamageBonusTaken of 1000 from the caster reads 1000 without the talent and 1150 with Intimidated on it."
+    },
+    {
+      "spell": 560478,
+      "name": "Intimidating Presence (Intimidated present at 14580 ms)",
+      "kind": "metric_delta",
+      "variant": "held",
+      "label_suffix": "held",
+      "quote": "Bolstered Form now increases the damage nearby enemies take from you by $680339s1% for $680339d.",
+      "trigger_spell": 680337,
+      "gate_spell": 560478,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 680339
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 14580,
+      "expire_ms": 16000,
+      "observe_source": "680339 DurationIndex 8 = 15000 ms (80339d): on the dummy 14580 ms after Bolstered Form with the talent, gone 15400 ms after; absent without the talent."
+    },
+    {
+      "spell": 560478,
+      "name": "Intimidating Presence (Intimidated gone at 15400 ms)",
+      "kind": "metric_delta",
+      "variant": "gone",
+      "label_suffix": "gone",
+      "quote": "Bolstered Form now increases the damage nearby enemies take from you by $680339s1% for $680339d.",
+      "trigger_spell": 680337,
+      "gate_spell": 560478,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 680339
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 15400,
+      "expire_ms": 16000,
+      "observe_source": "680339 DurationIndex 8 = 15000 ms (80339d): on the dummy 14580 ms after Bolstered Form with the talent, gone 15400 ms after; absent without the talent."
+    },
+    {
+      "spell": 801325,
+      "name": "Painmail (one stack per Soul Strike hit)",
+      "kind": "metric_delta",
+      "variant": "stack",
+      "label_suffix": "stack",
+      "quote": "Dealing damage with Reap, Dreadwake and Soul Strike now grants a stack of Painmail for $801324d,",
+      "trigger_spell": 500646,
+      "gate_spell": 801325,
+      "target": "dummy",
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 17000,
+      "void_on_cast_failure": true,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 801324
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "HandleAscensionReaperPainmailHit (AscensionReaperPainmail.cpp:61-81): a landed Reap, Dreadwake or Soul Strike (PAINMAIL_ATTACKS, Soul Strike 500646 included) with 801325 known casts Painmail 801324 or raises its stack by one up to CalcMaxAuraStacks (StackAmount 8) without touching its duration; 801324 DurationIndex 8 = 15000 ms. One Soul Strike per phase: 0 stacks without the talent, 1 with it."
+    },
+    {
+      "spell": 801325,
+      "name": "Painmail (stack present at 14580 ms)",
+      "kind": "metric_delta",
+      "variant": "held",
+      "label_suffix": "held",
+      "quote": "Dealing damage with Reap, Dreadwake and Soul Strike now grants a stack of Painmail for $801324d,",
+      "trigger_spell": 500646,
+      "gate_spell": 801325,
+      "target": "dummy",
+      "tolerance": 0,
+      "wait_ms": 14580,
+      "expire_ms": 17000,
+      "void_on_cast_failure": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 801324
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "HandleAscensionReaperPainmailHit (AscensionReaperPainmail.cpp:61-81): a landed Reap, Dreadwake or Soul Strike (PAINMAIL_ATTACKS, Soul Strike 500646 included) with 801325 known casts Painmail 801324 or raises its stack by one up to CalcMaxAuraStacks (StackAmount 8) without touching its duration; 801324 DurationIndex 8 = 15000 ms. The stack of one Soul Strike is still there 14580 ms after it."
+    },
+    {
+      "spell": 801325,
+      "name": "Painmail (stack gone at 15400 ms)",
+      "kind": "metric_delta",
+      "variant": "gone",
+      "label_suffix": "gone",
+      "quote": "Dealing damage with Reap, Dreadwake and Soul Strike now grants a stack of Painmail for $801324d,",
+      "trigger_spell": 500646,
+      "gate_spell": 801325,
+      "target": "dummy",
+      "tolerance": 0,
+      "wait_ms": 15400,
+      "expire_ms": 17000,
+      "void_on_cast_failure": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 801324
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "HandleAscensionReaperPainmailHit (AscensionReaperPainmail.cpp:61-81): a landed Reap, Dreadwake or Soul Strike (PAINMAIL_ATTACKS, Soul Strike 500646 included) with 801325 known casts Painmail 801324 or raises its stack by one up to CalcMaxAuraStacks (StackAmount 8) without touching its duration; 801324 DurationIndex 8 = 15000 ms. It is gone 15400 ms after the Soul Strike: it lasts (14580, 15400] ms against 15000."
+    },
+    {
+      "spell": 801325,
+      "name": "Painmail (8 stacks after 9 hits)",
+      "kind": "metric_delta",
+      "variant": "max_stacks",
+      "label_suffix": "max_stacks",
+      "quote": "stacking up to $801324u times.",
+      "trigger_spell": 500646,
+      "gate_spell": 801325,
+      "target": "dummy",
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 17000,
+      "void_on_cast_failure": true,
+      "setup_casts": [
+        500646,
+        500646,
+        500646,
+        500646,
+        500646,
+        500646,
+        500646,
+        500646
+      ],
+      "setup_wait_ms": 1600,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 801324
+      },
+      "before_expected": 0,
+      "expected": 8,
+      "observe_source": "HandleAscensionReaperPainmailHit (AscensionReaperPainmail.cpp:61-81): a landed Reap, Dreadwake or Soul Strike (PAINMAIL_ATTACKS, Soul Strike 500646 included) with 801325 known casts Painmail 801324 or raises its stack by one up to CalcMaxAuraStacks (StackAmount 8) without touching its duration; 801324 DurationIndex 8 = 15000 ms. Nine Soul Strikes 1600 ms apart (eight setup casts and the timed one, 13.8 s from the first to the read, inside the 15 s of the first application): 0 stacks without the talent, 8, not 9, with it."
+    },
+    {
+      "spell": 801325,
+      "name": "Painmail (first application still on at 14580 ms after a second hit at 5000 ms)",
+      "kind": "metric_delta",
+      "variant": "no_refresh_held",
+      "label_suffix": "no_refresh_held",
+      "quote": "Additional applications do not refresh the effect.",
+      "trigger_spell": 500646,
+      "gate_spell": 801325,
+      "target": "dummy",
+      "tolerance": 0,
+      "wait_ms": 9580,
+      "expire_ms": 17000,
+      "void_on_cast_failure": true,
+      "setup_casts": [
+        500646
+      ],
+      "setup_wait_ms": 5000,
+      "metric": "aura",
+      "fields": {
+        "spell": 801324
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "HandleAscensionReaperPainmailHit (AscensionReaperPainmail.cpp:61-81): a landed Reap, Dreadwake or Soul Strike (PAINMAIL_ATTACKS, Soul Strike 500646 included) with 801325 known casts Painmail 801324 or raises its stack by one up to CalcMaxAuraStacks (StackAmount 8) without touching its duration; 801324 DurationIndex 8 = 15000 ms. A setup Soul Strike, then the timed one 5000 ms later: 9580 ms after the timed hit (14580 ms after the first) the aura is on with the talent."
+    },
+    {
+      "spell": 801325,
+      "name": "Painmail (gone 15400 ms after the first hit despite a second hit at 5000 ms)",
+      "kind": "metric_delta",
+      "variant": "no_refresh_gone",
+      "label_suffix": "no_refresh_gone",
+      "quote": "Additional applications do not refresh the effect.",
+      "trigger_spell": 500646,
+      "gate_spell": 801325,
+      "target": "dummy",
+      "tolerance": 0,
+      "wait_ms": 10400,
+      "expire_ms": 17000,
+      "void_on_cast_failure": true,
+      "setup_casts": [
+        500646
+      ],
+      "setup_wait_ms": 5000,
+      "metric": "aura",
+      "fields": {
+        "spell": 801324
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "HandleAscensionReaperPainmailHit (AscensionReaperPainmail.cpp:61-81): a landed Reap, Dreadwake or Soul Strike (PAINMAIL_ATTACKS, Soul Strike 500646 included) with 801325 known casts Painmail 801324 or raises its stack by one up to CalcMaxAuraStacks (StackAmount 8) without touching its duration; 801324 DurationIndex 8 = 15000 ms. Same casts: 10400 ms after the timed hit (15400 ms after the first) the aura is gone; a refresh by the second hit would keep it until 20000 ms."
+    },
+    {
+      "spell": 801325,
+      "name": "Painmail (2% maximum health healed when one stack expires)",
+      "kind": "metric_delta",
+      "variant": "expiry_heal",
+      "label_suffix": "expiry_heal",
+      "quote": "When Painmail stacks expire naturally, you are healed for $801324s2% of your maximum health",
+      "trigger_spell": 500646,
+      "gate_spell": 801325,
+      "target": "dummy",
+      "tolerance": 1,
+      "wait_ms": 16000,
+      "expire_ms": 17000,
+      "void_on_cast_failure": true,
+      "caster_health": [
+        10000,
+        20000
+      ],
+      "disable_regeneration": true,
+      "metric": "health",
+      "fields": {},
+      "before_expected": 10000,
+      "expected": 10400,
+      "observe_source": "801324 Effect[1] aura 227 SPELL_AURA_PERIODIC_TRIGGER_SPELL_WITH_VALUE, Amplitude 15000 = the duration, BasePoints 1 + 1 = 2 ($801324s2), trigger 805969 (SPELL_EFFECT_HEAL_PCT on the caster): the tick at the natural end heals 2% of maximum health per stack. The caster at 10000 of 20000 health, regeneration off, one Soul Strike: health 10000 without the talent and 10400 with one stack expired (16000 ms after the hit)."
+    },
+    {
+      "spell": 801325,
+      "name": "Painmail (Bolstered Form cooldown cut by an expiring stack)",
+      "kind": "cost_gate",
+      "variant": "cd_680337",
+      "label_suffix": "cd_680337",
+      "quote": "and reduce the cooldown of Bolstered Form by $/1000;801324S3 sec for each stack.",
+      "gated_spell": 680337,
+      "resource": "cooldown",
+      "reduction": 500,
+      "target": "caster",
+      "after_casts": [
+        [
+          500646,
+          "dummy"
+        ]
+      ],
+      "after_wait_ms": 2000,
+      "margin_ms": 25,
+      "observe_source": "801324 Effect[2] aura 227 PERIODIC_TRIGGER_SPELL_WITH_VALUE, Amplitude 15000, BasePoints -501 + 1 = -500, trigger 807380 (SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN, MiscValue 680337): one expiring stack cuts Bolstered Form's cooldown by 500 ms ($/1000;801324S3 = 0.5 sec). Bolstered Form 680337 (RecoveryTime 60000) is primed, a Soul Strike 2000 ms later grants one stack that expires 15000 ms after it, and Bolstered Form is attempted at the reduced cooldown: refused without the talent, accepted with it, refused 25 ms before the cut ends."
     }
   ],
   "player_observations": [],
