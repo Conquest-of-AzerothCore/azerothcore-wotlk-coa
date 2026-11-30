@@ -546,6 +546,257 @@
         "spell": 133
       },
       "observe_source": "300969 Effect[0] 65 SPELL_EFFECT_APPLY_AREA_AURA_RAID, aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN (MiscValue 127), BasePoints -4 + 1 = -5 (). Voidwarding 560002 Effect[0] is the same area aura 87 at -5% (Cultist), a member of spell_group 2000185 (stack rule 3 SPELL_GROUP_STACK_RULE_EXCLUSIVE_SAME_EFFECT, rev_20260909_10_raid_damage_reduction_group.sql) with Charmed Plating 300974; the test world DB lists no group for 300969. The caster's SpellDamageBonusTaken of a 1000 Fireball 133 from the dummy reads 1000 with neither, 950 with 300969 alone and must stay 950 (strongest -5%), not about 902 (summed), with 560002 learned too (fixture only)."
+    },
+    {
+      "spell": 92147,
+      "name": "Tormentor (Tormented Souls cooldown after Soulrend consumes Soul Infusion)",
+      "kind": "cost_gate",
+      "variant": "cd_500483",
+      "label_suffix": "cd_500483",
+      "quote": "Consuming Soul Infusion now reduces the cooldown of Tormented Souls by $/1000;504558s1 sec.",
+      "gated_spell": 500483,
+      "resource": "cooldown",
+      "reduction": 3000,
+      "target": "caster",
+      "after_casts": [
+        [
+          572342,
+          "dummy"
+        ]
+      ],
+      "after_wait_ms": 2000,
+      "margin_ms": 25,
+      "cast_auras": [
+        {
+          "spell": 572342,
+          "auras": [
+            803031
+          ],
+          "reason": "Soulrend 572342 has CasterAuraSpell 803031 (Soul Infusion): Soul Infusion is set on the caster before each Soulrend cast, a named precondition fixture; ConsumeReaperSouls removes it and calls ApplyAscensionReaperSoulInfusionSpent because the spell requires it (AscensionCompat.cpp:3973-3996). The claim measured is the cooldown cut."
+        }
+      ],
+      "observe_source": "92147 Tormentor: ApplyAscensionReaperSoulInfusionSpent calls Player::ModifySpellCooldown(500483, 504558 Effect[0].CalcValue) when the caster has 92147 (AscensionReaperTalents.cpp:678-687); 504558 Effect[0] 165 SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN, MiscValue 500483, BasePoints -3001 + 1 = -3000 ms ($/1000;504558s1 = 3 sec). Tormented Souls 500483 (RecoveryTime 20000, CasterAuraSpell 500363) is primed, Soulrend 572342 consumes Soul Infusion 2000 ms later, and Tormented Souls is attempted at the reduced cooldown: refused without the talent, accepted with it, refused 25 ms before the cut ends. Tormented Souls' own consumption does not count: its CasterAuraSpell is 500363, not 803031."
+    },
+    {
+      "spell": 704356,
+      "name": "Soultaker (Tormented Souls cooldown after a Dreadwake hit)",
+      "kind": "cost_gate",
+      "variant": "cd_500483",
+      "label_suffix": "cd_500483",
+      "quote": "Damage dealt with Dreadwake now reduces the cooldown of Tormented Souls by $/1000;582751s1 sec.",
+      "gated_spell": 500483,
+      "resource": "cooldown",
+      "reduction": 1000,
+      "target": "caster",
+      "after_casts": [
+        [
+          503531,
+          "dummy"
+        ]
+      ],
+      "after_wait_ms": 2000,
+      "margin_ms": 25,
+      "observe_source": "704356 Effect[0] aura 42 PROC_TRIGGER_SPELL 582751 (ProcChance 100); the Reaper talent-proc table fires it on a Dreadwake hit (AscensionReaperTalentProcs.h:34 lists 503286-503289, 503324, 503531, 803992). 582751 Effect[0] 165 SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN, MiscValue 500483, BasePoints -1001 + 1 = -1000 ms ($/1000;582751s1 = 1 sec). Tormented Souls 500483 (RecoveryTime 20000) is primed, Dreadwake 503531 (level-60 rank) hits the one dummy 2000 ms later, and Tormented Souls is attempted at the reduced cooldown: refused without the talent, accepted with it, refused 25 ms before the cut ends."
+    },
+    {
+      "spell": 706792,
+      "name": "Well of Souls (Spectral Scythe cooldown after a Soul Strike hit)",
+      "kind": "cost_gate",
+      "variant": "cd_500484",
+      "label_suffix": "cd_500484",
+      "quote": "Damage dealt by Soul Strike and Murder now reduces the cooldown of Spectral Scythe by $/1000;706794s1 sec.",
+      "gated_spell": 500484,
+      "resource": "cooldown",
+      "reduction": 1000,
+      "target": "caster",
+      "after_casts": [
+        [
+          500646,
+          "dummy"
+        ]
+      ],
+      "after_wait_ms": 2000,
+      "margin_ms": 25,
+      "observe_source": "706792 Effect[1] aura 42 PROC_TRIGGER_SPELL 706794; the Reaper talent-proc table fires it on Soul Strike 500646 and Murder damage (AscensionReaperTalentProcs.h:43). 706794 Effect[0] 165 SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN, MiscValue 500484, BasePoints -1001 + 1 = -1000 ms ($/1000;706794s1 = 1 sec). Spectral Scythe 500484 (RecoveryTime 45000, CasterAuraSpell 500363) is primed, Soul Strike hits the dummy 2000 ms later, and Spectral Scythe is attempted at the reduced cooldown: refused without the talent, accepted with it, refused 25 ms before the cut ends."
+    },
+    {
+      "spell": 706788,
+      "name": "Life Tap (Spectral Warden cooldown)",
+      "kind": "cost_gate",
+      "variant": "cd_805716",
+      "label_suffix": "cd_805716",
+      "quote": "Reduces the cooldown of Spectral Warden by $/1000;s2 sec",
+      "gated_spell": 805716,
+      "resource": "cooldown",
+      "reduction": 60000,
+      "target": "caster",
+      "observe_source": "706788 Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER SPELLMOD_COOLDOWN (MiscValue 11), BasePoints -60001 + 1 = -60000 ms ($/1000;s2 = 60 sec) on EffectSpellClassMask word 1 0x4000, which Spectral Warden 805716 carries (SpellFamilyFlags[1] 16384). Spectral Warden RecoveryTime 180000: recast attempted at the reduced cooldown, refused without the talent, accepted with it, refused before the cut ends."
+    },
+    {
+      "spell": 706795,
+      "name": "Empyrean Fortitude (parry chance +5%)",
+      "kind": "metric_delta",
+      "variant": "parry",
+      "label_suffix": "parry",
+      "quote": "Increases your parry chance by $s1%",
+      "trigger_spell": 60235,
+      "gate_spell": 706795,
+      "target": "caster",
+      "metric": "parry_chance",
+      "fields": {},
+      "before_expected": 5,
+      "expected": 10,
+      "expected_gain": 5,
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "706795 Effect[0] aura 47 SPELL_AURA_MOD_PARRY_PERCENT, BasePoints 4 + 1 = 5 ($s1). The reference Reaper's parry chance reads 5 (control arm of 680337 parry, prove-01/02); with the talent learned between the phases 10. Greatness 60235 is the harmless timed self-cast."
+    },
+    {
+      "spell": 300569,
+      "name": "Hard Bargain (attack speed +30% while Tormented Souls is on: 3800 -> 2923.1 ms)",
+      "kind": "metric_delta",
+      "variant": "attack_speed",
+      "label_suffix": "attack_speed",
+      "quote": "While Tormented Souls is active on you, your melee attack speed is increased by $572300s1%",
+      "trigger_spell": 500483,
+      "gate_spell": 300569,
+      "target": "caster",
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 3800,
+      "expected": 2923.077,
+      "tolerance": 2,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "observe_source": "Hard Bargain: with 300569 and Tormented Souls 500481 on the caster, the script casts 572300 (AscensionReaperSecondary.cpp:96-105; removed with either, :107-117). 572300 Effect[0] aura 9 SPELL_AURA_MOD_ATTACKSPEED, BasePoints 29 + 1 = 30 ($572300s1). Tormented Souls 500483 (which applies 500481) is cast in both phases; the polearm 15811 swing time reads 3800 ms without the talent and 3800 / 1.3 = 2923.1 ms with it learned between the phases."
+    },
+    {
+      "spell": 300569,
+      "name": "Hard Bargain (Dreadwake cost while Tormented Souls is on)",
+      "kind": "cost_gate",
+      "variant": "dreadwake",
+      "label_suffix": "dreadwake",
+      "quote": "and your Dreadwake costs $/10;572300s2 less Runic Power.",
+      "gated_spell": 503531,
+      "resource": "power",
+      "reduction": 50,
+      "target": "dummy",
+      "setup_casts": [
+        [
+          500483,
+          "caster"
+        ]
+      ],
+      "observe_source": "572300 Effect[1] aura 107 SPELLMOD_COST (MiscValue 14), BasePoints -51 + 1 = -50 ($/10;572300s2 = 5 Runic Power) on EffectSpellClassMask word 1 0x40000000, which Dreadwake 503531 carries (SpellFamilyFlags[1] 1073741824); 572300 is on the caster while 300569 and Tormented Souls 500481 are (AscensionReaperSecondary.cpp:96-117). Tormented Souls 500483 is cast before each arm. Dreadwake costs 300 (30 shown), 250 with Hard Bargain: 250 without the talent refused, with it through, 249 with it refused."
+    },
+    {
+      "spell": 805716,
+      "name": "Spectral Warden (guardian present at 19580 ms)",
+      "kind": "metric_delta",
+      "variant": "warden_held",
+      "label_suffix": "warden_held",
+      "quote": "Summon a spectral guardian to fight along side you for $d",
+      "trigger_spell": 805716,
+      "cast_in_before": false,
+      "target": "caster",
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 100481
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 19580,
+      "expire_ms": 500,
+      "observe_source": "805716 Effect[0] 28 SPELL_EFFECT_SUMMON entry 100481, DurationIndex 18 = 20000 ms ($d). Before phase no cast (no guardian); after phase one real cast, one owned guardian 19580 ms later (the warden_gone arm brackets the end)."
+    },
+    {
+      "spell": 805716,
+      "name": "Spectral Warden (guardian gone at 20400 ms)",
+      "kind": "metric_delta",
+      "variant": "warden_gone",
+      "label_suffix": "warden_gone",
+      "quote": "Summon a spectral guardian to fight along side you for $d",
+      "trigger_spell": 805716,
+      "cast_in_before": false,
+      "target": "caster",
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 100481
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 20400,
+      "expire_ms": 500,
+      "observe_source": "805716 DurationIndex 18 = 20000 ms: the guardian of one real cast is gone 20400 ms after it (present at 19580 ms, warden_held arm), so it lives (19580, 20400] ms against 20000."
+    },
+    {
+      "spell": 707634,
+      "name": "Spirit Army (three Spectral Wardens)",
+      "kind": "metric_delta",
+      "variant": "warden_count",
+      "label_suffix": "warden_count",
+      "quote": "Your Spectral Warden now causes you to summon $s1 additional Spectral Wardens,",
+      "trigger_spell": 805716,
+      "gate_spell": 707634,
+      "target": "caster",
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 100481
+      },
+      "before_expected": 1,
+      "expected": 3,
+      "expected_gain": 2,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 20500,
+      "observe_source": "707634 Effect[0] aura 107 SPELLMOD_EFFECT1 (MiscValue 3) +2 (BasePoints 1 + 1, $s1) on word 0 0x80, which Spectral Warden 805716 carries (SpellFamilyFlags[0] 128): its Effect[0] summon of entry 100481 (1) becomes 3. Owned guardians 1000 ms after the cast: 1 without the talent, 3 with it learned between the phases (expire_ms 20500 lets the first guardian end)."
+    },
+    {
+      "spell": 707634,
+      "name": "Spirit Army (Wardens present at 11580 ms)",
+      "kind": "metric_delta",
+      "variant": "warden_short_held",
+      "label_suffix": "warden_short_held",
+      "quote": "but their duration is reduced by $/1000;s2 sec.",
+      "trigger_spell": 805716,
+      "gate_spell": 707634,
+      "target": "caster",
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 100481
+      },
+      "before_expected": 1,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 11580,
+      "expire_ms": 20500,
+      "observe_source": "707634 Effect[1] aura 107 SPELLMOD_DURATION (MiscValue 1) -8000 (BasePoints -8001 + 1, $/1000;s2 = 8 sec) on word 0 0x80 (805716): 20000 - 8000 = 12000 ms. 11580 ms after the cast: 1 guardian without the talent (lives 20000 ms), 3 with it."
+    },
+    {
+      "spell": 707634,
+      "name": "Spirit Army (Wardens gone at 12400 ms)",
+      "kind": "metric_delta",
+      "variant": "warden_short_gone",
+      "label_suffix": "warden_short_gone",
+      "quote": "but their duration is reduced by $/1000;s2 sec.",
+      "trigger_spell": 805716,
+      "gate_spell": 707634,
+      "target": "caster",
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 100481
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 12400,
+      "expire_ms": 20500,
+      "observe_source": "With 707634 learned the 3 guardians of one cast are gone 12400 ms after it (present at 11580 ms, warden_short_held): they live (11580, 12400] ms against 12000; without the talent the one guardian is still there at 12400 ms (20000 ms)."
     }
   ],
   "player_observations": [],
