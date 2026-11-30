@@ -1238,7 +1238,8 @@
       "setup_wait_ms": 1600,
       "metric": "aura",
       "fields": {
-        "spell": 807776
+        "spell": 807776,
+        "caster": "caster"
       },
       "before_expected": 0,
       "tolerance": 0,
@@ -1246,12 +1247,12 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "spell": 804054,
-      "name": "Deathstalker (Anxiety on a Humanoid)",
-      "variant": "anxiety_humanoid",
-      "label_suffix": "anxiety_humanoid",
-      "target_entry": 6,
+      "name": "Deathstalker (Anxiety on a humanoid target, trial 1)",
+      "variant": "anxiety_humanoid_1",
+      "label_suffix": "anxiety_humanoid_1",
       "expected": 1,
-      "observe_source": "Deathstalker 804054 Effect[1] 64 triggers Anxiety 807776 on the target (Effect[0] aura 54 MOD_HIT_CHANCE -25, DurationIndex 8 = 15000 ms); Stances 536870912 (form 30): the caster enters Underwalk 800797 with a real cast first (Soul set worn, M-r1-16 b). Reference search 2026-11-30: coa-history 804054 and 807776: 0 events in 186 logs; nothing found beyond the tooltip and the DBC. Target Kobold Vermin 6 (Humanoid, target_entry as ADR 0381): Anxiety absent before (no cast), present 500 ms after Deathstalker."
+      "target_entry": 6,
+      "observe_source": "Deathstalker 804054 Effect[1] 64 triggers Anxiety 807776 on the target (Effect[0] aura 54 MOD_HIT_CHANCE -25, DurationIndex 8 = 15000 ms); Stances 536870912 (form 30): the caster enters Underwalk 800797 with a real cast first (Soul set worn, M-r1-16 b). Reference search 2026-11-30: coa-history 804054 and 807776: 0 events in 186 logs; nothing found beyond the tooltip and the DBC. M-r2-11: target Humanoid Kobold Vermin 6 (control), one of 5 independent scenarios per target (a fresh target, so no Anxiety to remove between trials); 807776 read on the target with the player as caster: absent before (no cast), present 500 ms after Deathstalker ('Stalking a Humanoid will apply Anxiety'). One attributed presence on a non-Humanoid is a defect (fix-note-deathstalker-anxiety.md)."
     },
     {
       "kind": "metric_delta",
@@ -1268,7 +1269,8 @@
       "setup_wait_ms": 1600,
       "metric": "aura",
       "fields": {
-        "spell": 807776
+        "spell": 807776,
+        "caster": "caster"
       },
       "before_expected": 0,
       "tolerance": 0,
@@ -1276,11 +1278,410 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "spell": 804054,
-      "name": "Deathstalker (no Anxiety on a Mechanical target)",
-      "variant": "anxiety_mechanical",
-      "label_suffix": "anxiety_mechanical",
+      "name": "Deathstalker (Anxiety on a humanoid target, trial 2)",
+      "variant": "anxiety_humanoid_2",
+      "label_suffix": "anxiety_humanoid_2",
+      "expected": 1,
+      "target_entry": 6,
+      "observe_source": "Deathstalker 804054 Effect[1] 64 triggers Anxiety 807776 on the target (Effect[0] aura 54 MOD_HIT_CHANCE -25, DurationIndex 8 = 15000 ms); Stances 536870912 (form 30): the caster enters Underwalk 800797 with a real cast first (Soul set worn, M-r1-16 b). Reference search 2026-11-30: coa-history 804054 and 807776: 0 events in 186 logs; nothing found beyond the tooltip and the DBC. M-r2-11: target Humanoid Kobold Vermin 6 (control), one of 5 independent scenarios per target (a fresh target, so no Anxiety to remove between trials); 807776 read on the target with the player as caster: absent before (no cast), present 500 ms after Deathstalker ('Stalking a Humanoid will apply Anxiety'). One attributed presence on a non-Humanoid is a defect (fix-note-deathstalker-anxiety.md)."
+    },
+    {
+      "kind": "metric_delta",
+      "quote": "Stalking a Humanoid will apply Anxiety to them.",
+      "trigger_spell": 804054,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "weapon_set": "Soul",
+      "setup_casts": [
+        800797
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "metric": "aura",
+      "fields": {
+        "spell": 807776,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "spell": 804054,
+      "name": "Deathstalker (Anxiety on a humanoid target, trial 3)",
+      "variant": "anxiety_humanoid_3",
+      "label_suffix": "anxiety_humanoid_3",
+      "expected": 1,
+      "target_entry": 6,
+      "observe_source": "Deathstalker 804054 Effect[1] 64 triggers Anxiety 807776 on the target (Effect[0] aura 54 MOD_HIT_CHANCE -25, DurationIndex 8 = 15000 ms); Stances 536870912 (form 30): the caster enters Underwalk 800797 with a real cast first (Soul set worn, M-r1-16 b). Reference search 2026-11-30: coa-history 804054 and 807776: 0 events in 186 logs; nothing found beyond the tooltip and the DBC. M-r2-11: target Humanoid Kobold Vermin 6 (control), one of 5 independent scenarios per target (a fresh target, so no Anxiety to remove between trials); 807776 read on the target with the player as caster: absent before (no cast), present 500 ms after Deathstalker ('Stalking a Humanoid will apply Anxiety'). One attributed presence on a non-Humanoid is a defect (fix-note-deathstalker-anxiety.md)."
+    },
+    {
+      "kind": "metric_delta",
+      "quote": "Stalking a Humanoid will apply Anxiety to them.",
+      "trigger_spell": 804054,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "weapon_set": "Soul",
+      "setup_casts": [
+        800797
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "metric": "aura",
+      "fields": {
+        "spell": 807776,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "spell": 804054,
+      "name": "Deathstalker (Anxiety on a humanoid target, trial 4)",
+      "variant": "anxiety_humanoid_4",
+      "label_suffix": "anxiety_humanoid_4",
+      "expected": 1,
+      "target_entry": 6,
+      "observe_source": "Deathstalker 804054 Effect[1] 64 triggers Anxiety 807776 on the target (Effect[0] aura 54 MOD_HIT_CHANCE -25, DurationIndex 8 = 15000 ms); Stances 536870912 (form 30): the caster enters Underwalk 800797 with a real cast first (Soul set worn, M-r1-16 b). Reference search 2026-11-30: coa-history 804054 and 807776: 0 events in 186 logs; nothing found beyond the tooltip and the DBC. M-r2-11: target Humanoid Kobold Vermin 6 (control), one of 5 independent scenarios per target (a fresh target, so no Anxiety to remove between trials); 807776 read on the target with the player as caster: absent before (no cast), present 500 ms after Deathstalker ('Stalking a Humanoid will apply Anxiety'). One attributed presence on a non-Humanoid is a defect (fix-note-deathstalker-anxiety.md)."
+    },
+    {
+      "kind": "metric_delta",
+      "quote": "Stalking a Humanoid will apply Anxiety to them.",
+      "trigger_spell": 804054,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "weapon_set": "Soul",
+      "setup_casts": [
+        800797
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "metric": "aura",
+      "fields": {
+        "spell": 807776,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "spell": 804054,
+      "name": "Deathstalker (Anxiety on a humanoid target, trial 5)",
+      "variant": "anxiety_humanoid_5",
+      "label_suffix": "anxiety_humanoid_5",
+      "expected": 1,
+      "target_entry": 6,
+      "observe_source": "Deathstalker 804054 Effect[1] 64 triggers Anxiety 807776 on the target (Effect[0] aura 54 MOD_HIT_CHANCE -25, DurationIndex 8 = 15000 ms); Stances 536870912 (form 30): the caster enters Underwalk 800797 with a real cast first (Soul set worn, M-r1-16 b). Reference search 2026-11-30: coa-history 804054 and 807776: 0 events in 186 logs; nothing found beyond the tooltip and the DBC. M-r2-11: target Humanoid Kobold Vermin 6 (control), one of 5 independent scenarios per target (a fresh target, so no Anxiety to remove between trials); 807776 read on the target with the player as caster: absent before (no cast), present 500 ms after Deathstalker ('Stalking a Humanoid will apply Anxiety'). One attributed presence on a non-Humanoid is a defect (fix-note-deathstalker-anxiety.md)."
+    },
+    {
+      "kind": "metric_delta",
+      "quote": "Stalking a Humanoid will apply Anxiety to them.",
+      "trigger_spell": 804054,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "weapon_set": "Soul",
+      "setup_casts": [
+        800797
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "metric": "aura",
+      "fields": {
+        "spell": 807776,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "spell": 804054,
+      "name": "Deathstalker (Anxiety on a mechanical target, trial 1)",
+      "variant": "anxiety_mechanical_1",
+      "label_suffix": "anxiety_mechanical_1",
       "expected": 0,
-      "observe_source": "Deathstalker 804054 Effect[1] 64 triggers Anxiety 807776 on the target (Effect[0] aura 54 MOD_HIT_CHANCE -25, DurationIndex 8 = 15000 ms); Stances 536870912 (form 30): the caster enters Underwalk 800797 with a real cast first (Soul set worn, M-r1-16 b). Reference search 2026-11-30: coa-history 804054 and 807776: 0 events in 186 logs; nothing found beyond the tooltip and the DBC. Control of the Humanoid condition: the stock dummy 36 (Harvest Golem, creature type 9 Mechanical) stays without Anxiety after Deathstalker (0 -> 0). If the server applies Anxiety to any creature type, this reads 1: a defect lead against the tooltip's Humanoid condition, not a test change."
+      "observe_source": "Deathstalker 804054 Effect[1] 64 triggers Anxiety 807776 on the target (Effect[0] aura 54 MOD_HIT_CHANCE -25, DurationIndex 8 = 15000 ms); Stances 536870912 (form 30): the caster enters Underwalk 800797 with a real cast first (Soul set worn, M-r1-16 b). Reference search 2026-11-30: coa-history 804054 and 807776: 0 events in 186 logs; nothing found beyond the tooltip and the DBC. M-r2-11: target Mechanical dummy 36, one of 5 independent scenarios per target (a fresh target, so no Anxiety to remove between trials); 807776 read on the target with the player as caster: absent before (no cast), absent 500 ms after Deathstalker ('Stalking a Humanoid will apply Anxiety'). One attributed presence on a non-Humanoid is a defect (fix-note-deathstalker-anxiety.md)."
+    },
+    {
+      "kind": "metric_delta",
+      "quote": "Stalking a Humanoid will apply Anxiety to them.",
+      "trigger_spell": 804054,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "weapon_set": "Soul",
+      "setup_casts": [
+        800797
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "metric": "aura",
+      "fields": {
+        "spell": 807776,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "spell": 804054,
+      "name": "Deathstalker (Anxiety on a mechanical target, trial 2)",
+      "variant": "anxiety_mechanical_2",
+      "label_suffix": "anxiety_mechanical_2",
+      "expected": 0,
+      "observe_source": "Deathstalker 804054 Effect[1] 64 triggers Anxiety 807776 on the target (Effect[0] aura 54 MOD_HIT_CHANCE -25, DurationIndex 8 = 15000 ms); Stances 536870912 (form 30): the caster enters Underwalk 800797 with a real cast first (Soul set worn, M-r1-16 b). Reference search 2026-11-30: coa-history 804054 and 807776: 0 events in 186 logs; nothing found beyond the tooltip and the DBC. M-r2-11: target Mechanical dummy 36, one of 5 independent scenarios per target (a fresh target, so no Anxiety to remove between trials); 807776 read on the target with the player as caster: absent before (no cast), absent 500 ms after Deathstalker ('Stalking a Humanoid will apply Anxiety'). One attributed presence on a non-Humanoid is a defect (fix-note-deathstalker-anxiety.md)."
+    },
+    {
+      "kind": "metric_delta",
+      "quote": "Stalking a Humanoid will apply Anxiety to them.",
+      "trigger_spell": 804054,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "weapon_set": "Soul",
+      "setup_casts": [
+        800797
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "metric": "aura",
+      "fields": {
+        "spell": 807776,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "spell": 804054,
+      "name": "Deathstalker (Anxiety on a mechanical target, trial 3)",
+      "variant": "anxiety_mechanical_3",
+      "label_suffix": "anxiety_mechanical_3",
+      "expected": 0,
+      "observe_source": "Deathstalker 804054 Effect[1] 64 triggers Anxiety 807776 on the target (Effect[0] aura 54 MOD_HIT_CHANCE -25, DurationIndex 8 = 15000 ms); Stances 536870912 (form 30): the caster enters Underwalk 800797 with a real cast first (Soul set worn, M-r1-16 b). Reference search 2026-11-30: coa-history 804054 and 807776: 0 events in 186 logs; nothing found beyond the tooltip and the DBC. M-r2-11: target Mechanical dummy 36, one of 5 independent scenarios per target (a fresh target, so no Anxiety to remove between trials); 807776 read on the target with the player as caster: absent before (no cast), absent 500 ms after Deathstalker ('Stalking a Humanoid will apply Anxiety'). One attributed presence on a non-Humanoid is a defect (fix-note-deathstalker-anxiety.md)."
+    },
+    {
+      "kind": "metric_delta",
+      "quote": "Stalking a Humanoid will apply Anxiety to them.",
+      "trigger_spell": 804054,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "weapon_set": "Soul",
+      "setup_casts": [
+        800797
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "metric": "aura",
+      "fields": {
+        "spell": 807776,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "spell": 804054,
+      "name": "Deathstalker (Anxiety on a mechanical target, trial 4)",
+      "variant": "anxiety_mechanical_4",
+      "label_suffix": "anxiety_mechanical_4",
+      "expected": 0,
+      "observe_source": "Deathstalker 804054 Effect[1] 64 triggers Anxiety 807776 on the target (Effect[0] aura 54 MOD_HIT_CHANCE -25, DurationIndex 8 = 15000 ms); Stances 536870912 (form 30): the caster enters Underwalk 800797 with a real cast first (Soul set worn, M-r1-16 b). Reference search 2026-11-30: coa-history 804054 and 807776: 0 events in 186 logs; nothing found beyond the tooltip and the DBC. M-r2-11: target Mechanical dummy 36, one of 5 independent scenarios per target (a fresh target, so no Anxiety to remove between trials); 807776 read on the target with the player as caster: absent before (no cast), absent 500 ms after Deathstalker ('Stalking a Humanoid will apply Anxiety'). One attributed presence on a non-Humanoid is a defect (fix-note-deathstalker-anxiety.md)."
+    },
+    {
+      "kind": "metric_delta",
+      "quote": "Stalking a Humanoid will apply Anxiety to them.",
+      "trigger_spell": 804054,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "weapon_set": "Soul",
+      "setup_casts": [
+        800797
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "metric": "aura",
+      "fields": {
+        "spell": 807776,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "spell": 804054,
+      "name": "Deathstalker (Anxiety on a mechanical target, trial 5)",
+      "variant": "anxiety_mechanical_5",
+      "label_suffix": "anxiety_mechanical_5",
+      "expected": 0,
+      "observe_source": "Deathstalker 804054 Effect[1] 64 triggers Anxiety 807776 on the target (Effect[0] aura 54 MOD_HIT_CHANCE -25, DurationIndex 8 = 15000 ms); Stances 536870912 (form 30): the caster enters Underwalk 800797 with a real cast first (Soul set worn, M-r1-16 b). Reference search 2026-11-30: coa-history 804054 and 807776: 0 events in 186 logs; nothing found beyond the tooltip and the DBC. M-r2-11: target Mechanical dummy 36, one of 5 independent scenarios per target (a fresh target, so no Anxiety to remove between trials); 807776 read on the target with the player as caster: absent before (no cast), absent 500 ms after Deathstalker ('Stalking a Humanoid will apply Anxiety'). One attributed presence on a non-Humanoid is a defect (fix-note-deathstalker-anxiety.md)."
+    },
+    {
+      "kind": "metric_delta",
+      "quote": "Stalking a Humanoid will apply Anxiety to them.",
+      "trigger_spell": 804054,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "weapon_set": "Soul",
+      "setup_casts": [
+        800797
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "metric": "aura",
+      "fields": {
+        "spell": 807776,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "spell": 804054,
+      "name": "Deathstalker (Anxiety on a beast target, trial 1)",
+      "variant": "anxiety_beast_1",
+      "label_suffix": "anxiety_beast_1",
+      "expected": 0,
+      "target_entry": 69,
+      "observe_source": "Deathstalker 804054 Effect[1] 64 triggers Anxiety 807776 on the target (Effect[0] aura 54 MOD_HIT_CHANCE -25, DurationIndex 8 = 15000 ms); Stances 536870912 (form 30): the caster enters Underwalk 800797 with a real cast first (Soul set worn, M-r1-16 b). Reference search 2026-11-30: coa-history 804054 and 807776: 0 events in 186 logs; nothing found beyond the tooltip and the DBC. M-r2-11: target Beast Timber Wolf 69 (Ranger Blackjack fixture), one of 5 independent scenarios per target (a fresh target, so no Anxiety to remove between trials); 807776 read on the target with the player as caster: absent before (no cast), absent 500 ms after Deathstalker ('Stalking a Humanoid will apply Anxiety'). One attributed presence on a non-Humanoid is a defect (fix-note-deathstalker-anxiety.md)."
+    },
+    {
+      "kind": "metric_delta",
+      "quote": "Stalking a Humanoid will apply Anxiety to them.",
+      "trigger_spell": 804054,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "weapon_set": "Soul",
+      "setup_casts": [
+        800797
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "metric": "aura",
+      "fields": {
+        "spell": 807776,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "spell": 804054,
+      "name": "Deathstalker (Anxiety on a beast target, trial 2)",
+      "variant": "anxiety_beast_2",
+      "label_suffix": "anxiety_beast_2",
+      "expected": 0,
+      "target_entry": 69,
+      "observe_source": "Deathstalker 804054 Effect[1] 64 triggers Anxiety 807776 on the target (Effect[0] aura 54 MOD_HIT_CHANCE -25, DurationIndex 8 = 15000 ms); Stances 536870912 (form 30): the caster enters Underwalk 800797 with a real cast first (Soul set worn, M-r1-16 b). Reference search 2026-11-30: coa-history 804054 and 807776: 0 events in 186 logs; nothing found beyond the tooltip and the DBC. M-r2-11: target Beast Timber Wolf 69 (Ranger Blackjack fixture), one of 5 independent scenarios per target (a fresh target, so no Anxiety to remove between trials); 807776 read on the target with the player as caster: absent before (no cast), absent 500 ms after Deathstalker ('Stalking a Humanoid will apply Anxiety'). One attributed presence on a non-Humanoid is a defect (fix-note-deathstalker-anxiety.md)."
+    },
+    {
+      "kind": "metric_delta",
+      "quote": "Stalking a Humanoid will apply Anxiety to them.",
+      "trigger_spell": 804054,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "weapon_set": "Soul",
+      "setup_casts": [
+        800797
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "metric": "aura",
+      "fields": {
+        "spell": 807776,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "spell": 804054,
+      "name": "Deathstalker (Anxiety on a beast target, trial 3)",
+      "variant": "anxiety_beast_3",
+      "label_suffix": "anxiety_beast_3",
+      "expected": 0,
+      "target_entry": 69,
+      "observe_source": "Deathstalker 804054 Effect[1] 64 triggers Anxiety 807776 on the target (Effect[0] aura 54 MOD_HIT_CHANCE -25, DurationIndex 8 = 15000 ms); Stances 536870912 (form 30): the caster enters Underwalk 800797 with a real cast first (Soul set worn, M-r1-16 b). Reference search 2026-11-30: coa-history 804054 and 807776: 0 events in 186 logs; nothing found beyond the tooltip and the DBC. M-r2-11: target Beast Timber Wolf 69 (Ranger Blackjack fixture), one of 5 independent scenarios per target (a fresh target, so no Anxiety to remove between trials); 807776 read on the target with the player as caster: absent before (no cast), absent 500 ms after Deathstalker ('Stalking a Humanoid will apply Anxiety'). One attributed presence on a non-Humanoid is a defect (fix-note-deathstalker-anxiety.md)."
+    },
+    {
+      "kind": "metric_delta",
+      "quote": "Stalking a Humanoid will apply Anxiety to them.",
+      "trigger_spell": 804054,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "weapon_set": "Soul",
+      "setup_casts": [
+        800797
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "metric": "aura",
+      "fields": {
+        "spell": 807776,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "spell": 804054,
+      "name": "Deathstalker (Anxiety on a beast target, trial 4)",
+      "variant": "anxiety_beast_4",
+      "label_suffix": "anxiety_beast_4",
+      "expected": 0,
+      "target_entry": 69,
+      "observe_source": "Deathstalker 804054 Effect[1] 64 triggers Anxiety 807776 on the target (Effect[0] aura 54 MOD_HIT_CHANCE -25, DurationIndex 8 = 15000 ms); Stances 536870912 (form 30): the caster enters Underwalk 800797 with a real cast first (Soul set worn, M-r1-16 b). Reference search 2026-11-30: coa-history 804054 and 807776: 0 events in 186 logs; nothing found beyond the tooltip and the DBC. M-r2-11: target Beast Timber Wolf 69 (Ranger Blackjack fixture), one of 5 independent scenarios per target (a fresh target, so no Anxiety to remove between trials); 807776 read on the target with the player as caster: absent before (no cast), absent 500 ms after Deathstalker ('Stalking a Humanoid will apply Anxiety'). One attributed presence on a non-Humanoid is a defect (fix-note-deathstalker-anxiety.md)."
+    },
+    {
+      "kind": "metric_delta",
+      "quote": "Stalking a Humanoid will apply Anxiety to them.",
+      "trigger_spell": 804054,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "weapon_set": "Soul",
+      "setup_casts": [
+        800797
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "metric": "aura",
+      "fields": {
+        "spell": 807776,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "spell": 804054,
+      "name": "Deathstalker (Anxiety on a beast target, trial 5)",
+      "variant": "anxiety_beast_5",
+      "label_suffix": "anxiety_beast_5",
+      "expected": 0,
+      "target_entry": 69,
+      "observe_source": "Deathstalker 804054 Effect[1] 64 triggers Anxiety 807776 on the target (Effect[0] aura 54 MOD_HIT_CHANCE -25, DurationIndex 8 = 15000 ms); Stances 536870912 (form 30): the caster enters Underwalk 800797 with a real cast first (Soul set worn, M-r1-16 b). Reference search 2026-11-30: coa-history 804054 and 807776: 0 events in 186 logs; nothing found beyond the tooltip and the DBC. M-r2-11: target Beast Timber Wolf 69 (Ranger Blackjack fixture), one of 5 independent scenarios per target (a fresh target, so no Anxiety to remove between trials); 807776 read on the target with the player as caster: absent before (no cast), absent 500 ms after Deathstalker ('Stalking a Humanoid will apply Anxiety'). One attributed presence on a non-Humanoid is a defect (fix-note-deathstalker-anxiety.md)."
     },
     {
       "spell": 520371,
@@ -1577,9 +1978,9 @@
       },
       "critical": false,
       "void_on_cast_failure": true,
-      "expected_source": "Dirge 803839 Effect[0] and Effect[1] 142 TRIGGER_SPELL_WITH_VALUE 801311, EffectBasePoints 99 + 1 = 100 ($s1%); the strike 801311 is one 31 WEAPON_PERCENT_DAMAGE effect per hand (AscensionReaperDirge.cpp:85-110 casts it with the main hand for Effect[0] and the off hand for Effect[1]) and spell_ascension_reaper_dirge_dagger sets the 1.85 factor per hand at BeforeCast (AscensionReaperDirge.cpp:142-153). Dirge is Shadowfrost, not physical, so Unit::CalculateDamage runs with addTotalPct false (SpellEffects.cpp:4733, Unit.cpp:3639-3660) and the off-hand TOTAL_PCT 0.5 (Unit.cpp:599) is not applied: each hand strikes for its own W = weapon mean + attack power / 14 x weapon speed (StatSystem.cpp:727-764). Reference attack power 394 (class file reference_stats). Rondel 2534 (dagger, 28.46-45.46, 1600 ms): W 81.989; Scimitar 2027 (one-hand sword, 17.25-28.75, 2300 ms, item_template 2026-11-30: Quality 1, no stats, no spell, RandomProperty 0, ItemAddon PvE/PvP Power 0; the Witch Hunter Inquisition set's sword): W 87.729. Rune Sword 15216 was set aside after reading its row: RandomProperty 12400 (212 random enchantments rolled by Player::AddItem) and PvE Power 48 (ItemAddon, on-equip 101648), which scales damage to creatures by 0.24% per point at level 60 (AscensionPvePower.cpp:62-75). QA Test +1000 attack power 10031 in the treatment arm only; beeg spellpen 823764 in both arms (Shadowfrost partial resists). Non-critical 801311 hits of both hands pooled. Mentor M-r1-1 and M-r1-12 (dagger in either hand, Ranger Q-r1-3). Reference search 2026-11-30: coa-history Dirge: 801311 215 player SPELL_DAMAGE (508-1827) from 64 casts in 1 log; no weapon per hit, so nothing beyond the tooltip and the DBC for the factor. $s1% Weapon Damage on two swords (no dagger: factor 1): the hit scales with W, so +1000 attack power (+164.29 per hand at 2300 ms) gives (87.729 + 164.286) / 87.729 = 2.8727; the percent and the dummy's mitigation cancel. Sized to 2 parts of 60 trials (120 per arm) after prove-06 read 31 trials per arm: the rondel mean_ratio 99% half-width 2.98 points against 1.82 (half the band), 2.98 x sqrt(31 / 120) = 1.51.",
+      "expected_source": "Dirge 803839 Effect[0] and Effect[1] 142 TRIGGER_SPELL_WITH_VALUE 801311, EffectBasePoints 99 + 1 = 100 ($s1%); the strike 801311 is one 31 WEAPON_PERCENT_DAMAGE effect per hand (AscensionReaperDirge.cpp:85-110 casts it with the main hand for Effect[0] and the off hand for Effect[1]) and spell_ascension_reaper_dirge_dagger sets the 1.85 factor per hand at BeforeCast (AscensionReaperDirge.cpp:142-153). Dirge is Shadowfrost, not physical, so Unit::CalculateDamage runs with addTotalPct false (SpellEffects.cpp:4733, Unit.cpp:3639-3660) and the off-hand TOTAL_PCT 0.5 (Unit.cpp:599) is not applied: each hand strikes for its own W = weapon mean + attack power / 14 x weapon speed (StatSystem.cpp:727-764). Reference attack power 394 (class file reference_stats). Rondel 2534 (dagger, 28.46-45.46, 1600 ms): W 81.989; Scimitar 2027 (one-hand sword, 17.25-28.75, 2300 ms, item_template 2026-11-30: Quality 1, no stats, no spell, RandomProperty 0, ItemAddon PvE/PvP Power 0; the Witch Hunter Inquisition set's sword): W 87.729. Rune Sword 15216 was set aside after reading its row: RandomProperty 12400 (212 random enchantments rolled by Player::AddItem) and PvE Power 48 (ItemAddon, on-equip 101648), which scales damage to creatures by 0.24% per point at level 60 (AscensionPvePower.cpp:62-75). QA Test +1000 attack power 10031 in the treatment arm only; beeg spellpen 823764 in both arms (Shadowfrost partial resists). Non-critical 801311 hits of both hands pooled. Mentor M-r1-1 and M-r1-12 (dagger in either hand, Ranger Q-r1-3). Reference search 2026-11-30: coa-history Dirge: 801311 215 player SPELL_DAMAGE (508-1827) from 64 casts in 1 log; no weapon per hit, so nothing beyond the tooltip and the DBC for the factor. $s1% Weapon Damage on two swords (no dagger: factor 1): the hit scales with W, so +1000 attack power (+164.29 per hand at 2300 ms) gives (87.729 + 164.286) / 87.729 = 2.8727; the percent and the dummy's mitigation cancel. Sized to 2 parts of 60 trials (120 per arm) after prove-06 read 31 trials per arm: the rondel mean_ratio 99% half-width 2.98 points against 1.82 (half the band), 2.98 x sqrt(31 / 120) = 1.51. Swords raised to 4 parts (240 trials per arm) after prove-08: the rondel mean_ratio half-width 1.88 points against 1.82 in run 2, limited by the 188 sword hits.",
       "trials": 60,
-      "parts": 2
+      "parts": 4
     },
     {
       "spell": 803839,
@@ -2248,6 +2649,115 @@
       "before_expected": 0,
       "expected": 1,
       "observe_source": "Soul Collector 706731 Effect[0] aura 42 PROC_TRIGGER_SPELL 805077 (Soul Fragment). Shape copied from lot D Reap 573303 soul_fragment (M-r1-5: generation built by lot D on Reap). Reference search 2026-11-30: coa-history Soul Collector: 0 events in 186 logs; nothing found beyond the tooltip and the DBC. 2 Soul Fragments and 2 Reaped Souls set at each phase start; Reap's Fragment makes the third Reaped Soul: Soul Infusion 803031 absent before (no cast), present after."
+    },
+    {
+      "spell": 560434,
+      "kind": "crit_rate",
+      "name": "Spirit Chaser (Reap critical strike chance +10)",
+      "variant": "reap_crit_chance",
+      "label_suffix": "reap_crit_chance",
+      "quote": "Increases the critical strike chance and critical damage of Reap, Deathchaser, and Wraithblade by $s1%.",
+      "expected": 10,
+      "observe_spell": 573303,
+      "control": {},
+      "treatment": {
+        "learn": [
+          560434
+        ]
+      },
+      "trials": 300,
+      "expected_source": "Spirit Chaser 560434 Effect[0] aura 107 SPELLMOD_CRITICAL_CHANCE (MiscValue 7) BasePoints 9 + 1 = +10, Effect[1] aura 108 SPELLMOD_CRIT_DAMAGE_BONUS (MiscValue 15) BasePoints 14 + 1 = +15 (the tooltip says $s1 = 10 for both: owner question Q-r2-1, M-r2-10), class masks word 1 = 1 = Reap 573303 SpellFamilyFlags[1]. Reap 573303 DmgClass 2 (melee), physical. M-r1-16 a: probe Reap, not the periodic Deathchaser. Reference search 2026-11-30: coa-history 560434: see progress; nothing found beyond the tooltip and the DBC. Critical share of Reap hits without the talent (control) and with 560434 learned: +10 points, the 5%-or-2-points band."
+    },
+    {
+      "spell": 560434,
+      "kind": "hit_ratio",
+      "name": "Spirit Chaser (Reap critical damage, forced crits)",
+      "variant": "reap_crit_damage",
+      "label_suffix": "reap_crit_damage",
+      "quote": "Increases the critical strike chance and critical damage of Reap, Deathchaser, and Wraithblade by $s1%.",
+      "expected": 1.075,
+      "observe_spell": 573303,
+      "fixture": {
+        "attack_power": 20000
+      },
+      "control": {},
+      "treatment": {
+        "learn": [
+          560434
+        ]
+      },
+      "critical": true,
+      "force_crit": "melee",
+      "void_on_cast_failure": true,
+      "expected_source": "Spirit Chaser 560434 Effect[0] aura 107 SPELLMOD_CRITICAL_CHANCE (MiscValue 7) BasePoints 9 + 1 = +10, Effect[1] aura 108 SPELLMOD_CRIT_DAMAGE_BONUS (MiscValue 15) BasePoints 14 + 1 = +15 (the tooltip says $s1 = 10 for both: owner question Q-r2-1, M-r2-10), class masks word 1 = 1 = Reap 573303 SpellFamilyFlags[1]. Reap 573303 DmgClass 2 (melee), physical. M-r1-16 a: probe Reap, not the periodic Deathchaser. Reference search 2026-11-30: coa-history 560434: see progress; nothing found beyond the tooltip and the DBC. Forced melee crits of Reap without and with the talent. A melee-class spell crit is D x (1 + (1 + c/100) x (1 + m/100)): bonus +100%, then the caster's crit damage auras c, then SPELLMOD_CRIT_DAMAGE_BONUS m on the bonus part only (Unit.cpp:1815-1839). With c = 0: m = 15 (DBC) gives 2.15 / 2.00 = 1.075; m = 10 (tooltip) gives 1.050, outside the 2-point band around +7.5 (5.5 to 9.5). Attack power fixture 20000 so the weapon die is small against the hit. This entry records which value the server applies (feeds Q-r2-1)."
+    },
+    {
+      "spell": 570338,
+      "name": "Spirit Render (spell penetration 40, level 60)",
+      "kind": "metric_delta",
+      "variant": "spell_pen",
+      "label_suffix": "spell_pen",
+      "quote": "Increases your spell penetration by ${-($m1+0)}, scaling with your level.",
+      "trigger_spell": 561083,
+      "gate_spell": 570338,
+      "target": "caster",
+      "measure_actor": "dummy",
+      "metric": "resistance",
+      "fields": {
+        "school": 5
+      },
+      "before_expected": 150,
+      "expected": 150,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          976,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          976,
+          0,
+          150
+        ]
+      ],
+      "evidence_metric": "spell_resist_chance",
+      "shifted_control": {
+        "aura": [
+          976,
+          0
+        ],
+        "amount": 150,
+        "shift": 40,
+        "shift_spell": [
+          570338,
+          0
+        ],
+        "school": 5,
+        "tolerance_share": 0.05,
+        "discrimination_share": 0.5,
+        "source": "the shift is -(570338 Effect[0]) at the caster level, 40 at level 60 (M-r2-9); equality within 5% of the control span separates a penetration 10% off (36 or 44), and at least half the span below the control excludes no penetration and 20 (a base-only reading)"
+      },
+      "observe_source": "Spirit Render 570338 Effect[0] aura 123 SPELL_AURA_MOD_TARGET_RESISTANCE, MiscValue 126 (all magic schools), EffectBasePoints -21, EffectRealPointsPerLevel -0.5, BaseLevel 20 (server DBC): -21 + (60 - 20) x -0.5 + 1 = -40 at level 60, penetration 40 (mentor M-r2-9: the tooltip's own $m1 'scaling with your level', not O-37). Unit::GetEffectiveResistChance adds the caster's MOD_TARGET_RESISTANCE total to the victim's resistance before the floor at 0 (Unit.cpp:2672-2683). Fixture: Shadow Protection 976 set on the dummy at 150 Shadow resistance (above 40, so the floor is not reached). Shape of Felsworn Unphased 803645 spell_pen (ADR 1281, shifted control on spell_resist_chance); the trigger is a Ghost Form 561083 self cast in each phase (no effect on the read). Reference search 2026-11-30: coa-history Spirit Render: see progress; nothing found beyond the tooltip and the DBC."
+    },
+    {
+      "spell": 520371,
+      "name": "Death's Presence group stack cap",
+      "kind": "group_stack_cap",
+      "quote": "Does not stack with similar effects.",
+      "effect": 0,
+      "partner": 300944,
+      "partner_effect": 0,
+      "metric": "spell_damage_done",
+      "fields": {
+        "target": "dummy",
+        "spell": 504622
+      },
+      "observe_source": "spell_group 2000184 (stack rule 3 SPELL_GROUP_STACK_RULE_EXCLUSIVE_SAME_EFFECT, test world DB 2026-11-30) lists Death's Presence 520371 with 300929, 300944, 300961, 300963, 503738, 560528, 560534, 560545. 520371 and Runic Power 300944 are both Effect[0] 65 APPLY_AREA_AURA_RAID, aura 79 MOD_DAMAGE_PERCENT_DONE, MiscValue 127, BasePoints 2 (+3%). Shape of Sun Cleric March of the Valkyr 560534 group stack cap (partner 300944) and lot C Soulsight 300565 (M-r1-5); Murder 504622 damage done at the dummy: baseline, x1.03 with 520371 alone, still x1.03, not x1.0609, with 300944 learned too (fixture only)."
     }
   ],
   "player_observations": [],
