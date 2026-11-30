@@ -1,4 +1,5 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
+#include "AscensionBattlegroundCombat.h"
 #include "CellImpl.h"
 #include "DBCStores.h"
 #include "GridNotifiers.h"
@@ -480,8 +481,9 @@ public:
             info->Id != SingularityCoreTrigger || index != EFFECT_0 ||
             info->Effects[EFFECT_0].Effect != SPELL_EFFECT_NORMALIZED_WEAPON_DMG)
             return;
-        float const sp = float(std::max(0, player->SpellBaseDamageBonusDone(info->GetSchoolMask())));
-        float const rap = std::max(0.0f, player->GetTotalAttackPowerValue(RANGED_ATTACK));
+        AscensionBattlegroundCombat::StatTermReader const terms(player, info, index);
+        float const sp = float(std::max(0, terms.SpellPower(info->GetSchoolMask())));
+        float const rap = std::max(0.0f, terms.AttackPower(RANGED_ATTACK));
         value += sp * 0.25f + rap * 0.12f;
         value = std::clamp(value, 0.0f, float(std::numeric_limits<int32>::max() / 2));
     }
