@@ -3,7 +3,7 @@
   "name": "Theren-Dion Sentinels duel the challenger, yield at 1% health and refuse a new challenge for 60 s (#14348)",
   "contract": [
     "The Aid of Theren-Dion 1660072 needs 5 credits of [KC] Theren-Dion Sentinel defeated 162924. While it is taken, a Theren-Dion Sentinel (162856, 162870-162873, faction 80, gossip menu 932010) offers 'I challenge you to a duel, Sentinel.' The challenge plays like a player duel (rev_20261123_74): a duel flag (21680) drops between them and a 3 s duel countdown (SMSG_DUEL_COUNTDOWN 3000) runs while she stays friendly; then she turns hostile and attacks. A blow that would kill her leaves her alive at 1% health instead: she yields, the challenger gets the credit, she turns friendly, leaves combat and the flag goes away. For 60 s after she is back at her post she offers no gossip, so no new challenge can start; then the challenge is offered again and works the same way.",
-    "Damage is dealt as two direct 60% blows through Unit::DealDamage (attack_nearby damage_pct), so the second blow exceeds her remaining 40% without depending on hit, crit or weapon rolls. The fixture's health is set to 1000 so 1% is a whole 10 health."
+    "Damage is dealt as two direct 60% blows through Unit::DealDamage (attack_nearby damage_pct), so the second blow exceeds her remaining 40% without depending on hit, crit or weapon rolls. The fixture's health is set to 1000 so 1% is a whole 10 health. The fixture does not regenerate health, so it is set back to 1000 before the second duel."
   ],
   "timeout_ms": 150000,
   "location": {
@@ -303,6 +303,12 @@
       "entry": 162856,
       "equals": 1,
       "within_ms": 35000
+    },
+    {
+      "action": "set_health",
+      "label": "SETUP: the fixture does not regenerate, so she starts the second duel at full health",
+      "actor": "sentinel",
+      "value": 1000
     },
     {
       "action": "gossip_hello",
