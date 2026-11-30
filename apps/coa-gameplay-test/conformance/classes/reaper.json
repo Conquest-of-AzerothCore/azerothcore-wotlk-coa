@@ -1046,6 +1046,344 @@
       "observe_source": "M-r3-9. Darkrend Scythe 805205 Effect[0] aura 42 triggers the bleed 704256 (StackAmount 5, DurationIndex 1 = 10000 ms) from Crow's Harvest damage. Crow's Harvest 504537 at 0, +2000 and +4000 ms at the dummy: talent known from the start (Haunter _ends shape): uncast before phase 0 stacks; after the casts 3 stacks 5400 ms after the third cast (9400 ms after the first) and 0 at 10600 ms after the first: the bleed ends 10 s after the first application. A refresh would keep it until 14000 ms. Live (coa-history raw, logs 2026-08-16 and 2026-08-30): 527 bleeds with 2+ applications end about 10 s after the first application, 0-9 s after the last (scratch/darkrend-live.txt). Stock refreshing-aura control not built (no castable stock stacking aura found in the time box). The before phase also casts (gate_timing start): its read at 9400 ms is the presence read (3); the after phase repeats the casts and reads presence and the 10600 ms expiry. Reaper ADR 0012 (M-r5-7): aura_ascension_reaper_darkrend_scythe (AscensionReaperSecondary.cpp) handles the 805205 proc: an existing 704256 of the caster gains a stack through Aura::SetStackAmount (no RefreshTimers, ADR 0006 shape), otherwise the bleed is cast; pre-fix prove-12 read 3 stacks at 10600 ms.",
       "gate_timing": "start",
       "cast_in_before": false
+    },
+    {
+      "spell": 567532,
+      "name": "Doomrend (attack power term: +980 attack power)",
+      "kind": "hit_ratio",
+      "variant": "ap_term",
+      "label_suffix": "ap_term",
+      "quote": "Rend an enemy dealing $s2% Weapon Damage plus ${$m1+0+$AP*.35},",
+      "expected": 1.84771,
+      "observe_spell": 567532,
+      "control": {
+        "auras": [
+          [
+            803031,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            803031,
+            1
+          ],
+          [
+            35785,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "void_on_cast_failure": true,
+      "expected_source": "Doomrend 567532 (Physical, DmgClass melee): Effect[0] SCHOOL_DAMAGE BasePoints 407 + DieSides 38 = 408..445 (mean 426.5) plus 0.35 x attack power (tooltip ${$m1+0+$AP*.35}); Effect[1] WEAPON_PERCENT_DAMAGE 140% ($s2) of the non-normalized main hand (no NORMALIZED_WEAPON_DMG effect): polearm 15811 77.24-108.2 (mean 92.72) + AP x 3.8 / 14. Reference AP 394: 564.4 + 1.4 x 199.663 = 843.93. Treatment adds Attack Power 980 35785 (fixture, aura 99): AP 1374, 907.4 + 1.4 x 465.663 = 1559.33. Expected non-critical ratio 1559.33 / 843.93 = 1.84771; armor and other multipliers are common to both arms. Without the 0.35 AP term the ratio is 1078.43 / 706.03 = 1.5275. Soul Infusion 803031 (CasterAuraSpell) set before every trial. Group C AP contrast of triage alert 248 (M-r1-16 c, Doomrend first). Reaper ADR 0003 addendum 3 (M-r6-1): spell_bonus_data ap_bonus 0.35 on 567532 and on the first rank 800172; pre-fix pair prove-15 read 1.5192 / 1.5244."
+    },
+    {
+      "spell": 805205,
+      "name": "Darkrend Scythe (bleed attack power term: +980 attack power)",
+      "kind": "hit_ratio",
+      "variant": "bleed_ap",
+      "label_suffix": "bleed_ap",
+      "quote": "Damage dealt by Doomrend and Crow's Harvest now applies a bleed, dealing ${$704256m1*$<scalingbp>+$AP*0.085} Physical damage every $704256t1 sec for $704256d,",
+      "expected": 1.933,
+      "observe_spell": 704256,
+      "cast_spell": 567532,
+      "cast_wait_ms": 10500,
+      "learn": [
+        805205
+      ],
+      "control": {
+        "auras": [
+          [
+            803031,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            803031,
+            1
+          ],
+          [
+            35785,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 6,
+      "void_on_cast_failure": true,
+      "expected_source": "Darkrend Scythe bleed 704256 (aura 3 PERIODIC_DAMAGE, Amplitude 2000, DurationIndex 1 = 10000 ms, mechanic 15 bleed): per tick ${$704256m1*$<scalingbp>+$AP*0.085}, the c0 model's tick at AP 394 is 89.28 (roll 56..57 x scalingbp 0.9875 = 55.79, plus 0.085 x 394 = 33.49). Treatment adds Attack Power 980 35785 (fixture): 55.79 + 0.085 x 1374 = 172.58. Expected tick ratio 172.58 / 89.28 = 1.933; a tick without the AP term reads 1.0. 805205 learned in both arms; each trial casts Doomrend 567532 (Soul Infusion 803031 set before it) at the dummy, whose hit applies one stack (spell_proc rev_20260917_70), and waits 10500 ms so the stack expires before the next trial. Group C AP contrast of triage alert 344 (M-r1-16 c). Reaper ADR 0003 addendum 3 (M-r6-1): ap_dot_bonus 0.085 on 704256; pre-fix prove-15 read 0.9982 / 0.9991."
+    },
+    {
+      "spell": 707899,
+      "name": "Blood Frenzy (tick attack power term: +980 attack power)",
+      "kind": "hit_ratio",
+      "variant": "tick_ap",
+      "label_suffix": "tick_ap",
+      "quote": "@s:803039:0@",
+      "expected": 2.135,
+      "observe_spell": 530295,
+      "cast_spell": 803039,
+      "cast_wait_ms": 8000,
+      "learn": [
+        803039
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            35785,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 6,
+      "void_on_cast_failure": true,
+      "expected_source": "Blood Frenzy 803039 (embedded via 707899) Effect[0] aura 23 PERIODIC_TRIGGER_SPELL every 999 ms (EffectAmplitude[0]) casts the tick 530295 (Effect[0] SCHOOL_DAMAGE BasePoints 164 + DieSides 1, RealPointsPerLevel 4 over BaseLevel 59: 169 at level 60) with the tooltip term $AP*.36 (M-r6-2: the tooltip $m1 reads 803039 e0 and is a text artifact; base 169 every 999 ms is the DBC value, text-align). Reference attack power 394: 169 + 0.36 x 394 = 310.84; with Attack Power 980 35785 (fixture) 169 + 0.36 x 1374 = 663.64. Expected tick ratio 663.64 / 310.84 = 2.135 (replaces 3.4699). Reaper ADR 0003 addendum 3: ap_bonus 0.36 on 530295 (direct damage of a triggered spell). Pre-fix prove-15 read 1.0 / 1.0. 803039 is cast directly at the dummy (fixture: the Harvest Time proc route is proven by claim 151); 823764 against Shadow partial resists. Group C AP contrast of triage alert 240."
+    },
+    {
+      "spell": 707899,
+      "name": "Blood Frenzy (end hit attack power term: +980 attack power)",
+      "kind": "hit_ratio",
+      "variant": "end_ap",
+      "label_suffix": "end_ap",
+      "quote": "@s:803039:0@",
+      "expected": 1.695,
+      "observe_spell": 530296,
+      "cast_spell": 803039,
+      "cast_wait_ms": 8000,
+      "learn": [
+        803039
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            35785,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 6,
+      "void_on_cast_failure": true,
+      "expected_source": "Blood Frenzy end hit 530296: tooltip ${$530296m1+$530296ppl1+$AP*.45}, Effect[0] BasePoints 456 + 1 = 457, RealPointsPerLevel 0: 457 + 0.45 x 394 = 634.3 at the reference attack power, 457 + 0.45 x 1374 = 1075.3 with Attack Power 980 35785 (fixture). Expected ratio 1.695 (M-r6-1, M-r6-2). Reaper ADR 0003 addendum 3: ap_bonus 0.45 on 530296. Pre-fix prove-15 read 1.0 / 1.0. 803039 Effect[1] PERIODIC_TRIGGER_SPELL 530296 with Amplitude 7499 inside DurationIndex 792 = 7500 ms; 803039 cast directly at the dummy (fixture, see tick_ap), 823764 against partial resists. Group C AP contrast of triage alert 241."
+    },
+    {
+      "spell": 500631,
+      "name": "Reliquary of the Lost (3 Soul Bolt hits from 3 Reaped Souls)",
+      "kind": "metric_delta",
+      "variant": "bolts_three_souls",
+      "label_suffix": "bolts_three_souls",
+      "quote": "Store Reaped Souls in your weapon and transform their energy into Soul Bolts.",
+      "trigger_spell": 500631,
+      "cast_in_before": false,
+      "target": "dummy",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 500627,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 7000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          500363,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "spell_reaper_reliquary_of_the_lost (AscensionReaperReliquary.cpp): AfterCast starts ReliquaryBolts, which casts the attack bolts 500618, 500619, 500620 2500 ms apart (BOLT_INTERVAL_MS), one per Reaped Soul stack remembered before the cast (Reaper ADR 0013, owner rule 2026-11-30: live first; live 1 soul -> 1 bolt in 13 casts, 2 -> 2 in 16, 3 -> 3 in 203). Reaped Souls set on the caster (precondition fixture, CasterAuraSpell 500363); no cast before (0 Soul Bolt hits), one real Reliquary of the Lost after."
+    },
+    {
+      "spell": 500631,
+      "name": "Reliquary of the Lost (1 Soul Bolt hit from 1 Reaped Soul)",
+      "kind": "metric_delta",
+      "variant": "bolts_one_soul",
+      "label_suffix": "bolts_one_soul",
+      "quote": "Store Reaped Souls in your weapon and transform their energy into Soul Bolts.",
+      "trigger_spell": 500631,
+      "cast_in_before": false,
+      "target": "dummy",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 500627,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 7000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          500363,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "spell_reaper_reliquary_of_the_lost (AscensionReaperReliquary.cpp): AfterCast starts ReliquaryBolts, which casts the attack bolts 500618, 500619, 500620 2500 ms apart (BOLT_INTERVAL_MS), one per Reaped Soul stack remembered before the cast (Reaper ADR 0013, owner rule 2026-11-30: live first; live 1 soul -> 1 bolt in 13 casts, 2 -> 2 in 16, 3 -> 3 in 203). Reaped Souls set on the caster (precondition fixture, CasterAuraSpell 500363); no cast before (0 Soul Bolt hits), one real Reliquary of the Lost after."
+    },
+    {
+      "spell": 500631,
+      "name": "Reliquary of the Lost (2 Soul Bolt hits from 2 Reaped Souls)",
+      "kind": "metric_delta",
+      "variant": "bolts_two_souls",
+      "label_suffix": "bolts_two_souls",
+      "quote": "Store Reaped Souls in your weapon and transform their energy into Soul Bolts.",
+      "trigger_spell": 500631,
+      "cast_in_before": false,
+      "target": "dummy",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 500627,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 7000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          500363,
+          2,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "spell_reaper_reliquary_of_the_lost (AscensionReaperReliquary.cpp): AfterCast starts ReliquaryBolts, which casts the attack bolts 500618, 500619, 500620 2500 ms apart (BOLT_INTERVAL_MS), one per Reaped Soul stack remembered before the cast (Reaper ADR 0013, owner rule 2026-11-30: live first; live 1 soul -> 1 bolt in 13 casts, 2 -> 2 in 16, 3 -> 3 in 203). Reaped Souls set on the caster (precondition fixture, CasterAuraSpell 500363); no cast before (0 Soul Bolt hits), one real Reliquary of the Lost after."
+    },
+    {
+      "spell": 803998,
+      "kind": "hit_ratio",
+      "name": "Ghostly Magic R1 (Reliquary Soul Bolts +10%)",
+      "variant": "reliquary",
+      "label_suffix": "reliquary",
+      "quote": "Increases the damage of Reap, Dirge, and Reliquary of the Lost by $s1%.",
+      "expected": 1.1,
+      "observe_spell": 500627,
+      "cast_spell": 500631,
+      "cast_wait_ms": 5500,
+      "dummy_distance": 8,
+      "weapon_set": "Soul",
+      "fixture": {
+        "attack_power": 20000
+      },
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            500363,
+            3
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          803998
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            500363,
+            3
+          ]
+        ]
+      },
+      "critical": false,
+      "void_on_cast_failure": true,
+      "expected_source": "Ghostly Magic 803998 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectMiscValue[1] 0 SPELLMOD_DAMAGE, EffectBasePoints[1] 9 + 1 = +10% on word 0 8388608 = SpellFamilyFlags[0] of Soul Bolt Damage 500627, the hit of Reliquary of the Lost 500631 (Effect[1] aura 23 periodic trigger 500629 every 50 ms, bolts launched over 5 sec). Reliquary needs Reaped Soul 500363 (CasterAuraSpell): 3 stacks set before every trial in both arms (precondition fixture). Each trial casts Reliquary with the dummy 8 yd ahead and waits 5500 ms. Non-critical 500627 hits without and with 803998: mean ratio 1.1, band 5%. Attack power fixture 20000 ($AP*.4 term) and 823764 in both arms. Reference search 2026-11-30: coa-history 500631: 2199 SPELL_ENERGIZE in 20 logs; nothing found beyond the tooltip and the DBC. Gap G-3 closed: the prove pilot caps the kept trials at the one-scenario limit (ADR 1393). Trials 20 per arm: the prove pilot of fix lane 5 prove-01 (ok both runs at 20); 60 trials do not fit one scenario.",
+      "trials": 20
+    },
+    {
+      "spell": 706785,
+      "name": "Unbound (Soul Bolt crit damage +25% below 20% health)",
+      "kind": "hit_ratio",
+      "variant": "crit_damage",
+      "label_suffix": "crit_damage",
+      "quote": "Your Reliquary of the Lost is now guaranteed to critically strike for $s2% increased damage on enemies below 20% health.",
+      "expected": 1.25,
+      "observe_spell": 500627,
+      "cast_spell": 500631,
+      "cast_wait_ms": 5600,
+      "critical": true,
+      "force_crit": "spell",
+      "control": {
+        "auras": [
+          [
+            500363,
+            1
+          ],
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_health_pct": 15
+      },
+      "treatment": {
+        "auras": [
+          [
+            500363,
+            1
+          ],
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          706785
+        ],
+        "target_health_pct": 15
+      },
+      "trials": 12,
+      "void_on_cast_failure": true,
+      "expected_source": "706785 Effect[1] aura 112 MiscValue 20001 MiscValueB 2 becomes ASCENSION_STATE_MASKED_CRIT_DAMAGE 21007 (AscensionConditionalCombatData.h:80), BasePoints 24 + 1 = 25 ($s2), Soul Bolt 500627 mask; Unit::SpellCriticalDamageBonus adds it to crit_mod and applies AddPct to the whole crit total (Unit.cpp:10764-10776): a magic crit of 1.5x becomes 1.875x, whole-hit ratio 1.25. Reliquary of the Lost 500631 (CasterAuraSpell Reaped Soul 500363, set before every cast) launches its bolts over 5000 ms (AscensionReaperReliquary.cpp:12-35); critical Soul Bolt hits at the dummy held at 15% health, spell crits forced in both arms, 823764 against partial resists."
     }
   ],
   "player_observations": [],
