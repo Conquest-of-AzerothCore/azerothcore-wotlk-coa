@@ -2,6 +2,7 @@
  * Copyright (C) 2016+ AzerothCore <www.azerothcore.org>, released under GNU AGPL v3 license: https://github.com/azerothcore/azerothcore-wotlk/blob/master/LICENSE-AGPL3
  */
 
+#include "CoADungeonTuning.h"
 #include "AllCreatureScript.h"
 #include "AllMapScript.h"
 #include "Chat.h"
@@ -15,10 +16,14 @@
 #include "Player.h"
 #include "SpellInfo.h"
 #include "StringFormat.h"
+#include "TemporarySummon.h"
 #include "UnitScript.h"
 #include "WorldScript.h"
 #include "WorldSession.h"
+#include <algorithm>
+#include <atomic>
 #include <mutex>
+#include <optional>
 #include <unordered_map>
 
 using namespace Acore::ChatCommands;
@@ -32,9 +37,49 @@ namespace
         int32 health = 0;
     };
 
+    struct HeroicFactors
+    {
+        float health = 1.0f;
+        float physical = 1.0f;
+        float magic = 1.0f;
+    };
+
+    constexpr float MinimumPercent = 5.0f;
+    constexpr float MaximumPercent = 1100.0f;
+
     bool Enabled = false;
     std::mutex Lock;
     std::unordered_map<uint32, Tuning> Tunings;
+    HeroicFactors HeroicConfigured;
+    std::optional<HeroicFactors> HeroicOverride;
+    std::atomic<float> HeroicHealth{ 1.0f };
+    std::atomic<float> HeroicPhysical{ 1.0f };
+    std::atomic<float> HeroicMagic{ 1.0f };
+
+    float FactorOf(float percent)
+    {
+        return std::clamp(percent, MinimumPercent, MaximumPercent) / 100.0f;
+    }
+
+    HeroicFactors FactorsOf(DungeonTuning::HeroicPercentages const& percentages)
+    {
+        return { FactorOf(percentages.health), FactorOf(percentages.physicalDamage),
+            FactorOf(percentages.magicDamage) };
+    }
+
+    void PublishHeroic()
+    {
+        HeroicFactors const& factors = HeroicOverride ? *HeroicOverride : HeroicConfigured;
+        HeroicHealth = factors.health;
+        HeroicPhysical = factors.physical;
+        HeroicMagic = factors.magic;
+    }
+
+    float HeroicFactor(Map const* map, std::atomic<float> const& factor)
+    {
+        return map && map->IsNonRaidDungeon() && map->GetDifficulty() == DUNGEON_DIFFICULTY_HEROIC ? factor.load()
+            : 1.0f;
+    }
 
     bool Tuned(Map const* map, Tuning& out)
     {
@@ -53,9 +98,21 @@ namespace
         return std::max(0.0f, 1.0f + value / 100.0f);
     }
 
+    bool SummonedByPlayer(Creature const* creature)
+    {
+        TempSummon const* summon = creature->ToTempSummon();
+        if (!summon)
+            return false;
+        if (summon->GetSummonerGUID().IsPlayer())
+            return true;
+        Unit const* summoner = summon->GetSummonerUnit();
+        return summoner && summoner->IsControlledByPlayer();
+    }
+
     bool IsTunable(Creature const* creature)
     {
-        return creature && !creature->IsPet() && !creature->IsTotem() && !creature->IsControlledByPlayer();
+        return creature && !creature->IsPet() && !creature->IsTotem() && !creature->IsControlledByPlayer()
+            && !SummonedByPlayer(creature);
     }
 
     void ScaleHealth(Creature* creature, float factor)
@@ -74,10 +131,14 @@ namespace
     float DamageFactor(Unit const* attacker, bool physical)
     {
         Creature const* creature = attacker ? attacker->ToCreature() : nullptr;
-        Tuning tuning;
-        if (!IsTunable(creature) || !Tuned(creature->GetMap(), tuning))
+        if (!creature)
             return 1.0f;
-        return Percent(physical ? tuning.physical : tuning.magic);
+        Map const* map = creature->GetMap();
+        float factor = HeroicFactor(map, physical ? HeroicPhysical : HeroicMagic);
+        Tuning tuning;
+        if (Tuned(map, tuning))
+            factor *= Percent(physical ? tuning.physical : tuning.magic);
+        return factor != 1.0f && IsTunable(creature) ? factor : 1.0f;
     }
 
     bool IsPhysical(SpellInfo const* spellInfo)
@@ -113,6 +174,21 @@ public:
     void OnAfterConfigLoad(bool) override
     {
         Enabled = sConfigMgr->GetOption<bool>("CoA.DungeonTuning.Enable", true);
+        DungeonTuning::HeroicPercentages percentages;
+        percentages.health = sConfigMgr->GetOption<float>("CoA.DungeonDifficulty.Heroic.Health", percentages.health);
+        percentages.physicalDamage = sConfigMgr->GetOption<float>("CoA.DungeonDifficulty.Heroic.PhysicalDamage",
+            percentages.physicalDamage);
+        percentages.magicDamage = sConfigMgr->GetOption<float>("CoA.DungeonDifficulty.Heroic.MagicDamage",
+            percentages.magicDamage);
+        HeroicFactors const factors = FactorsOf(percentages);
+        {
+            std::lock_guard<std::mutex> guard(Lock);
+            HeroicConfigured = factors;
+            PublishHeroic();
+        }
+        LOG_INFO("server.loading",
+            ">> CoA Heroic dungeon difficulty: health {}%, physical damage {}%, magic damage {}%",
+            factors.health * 100.0f, factors.physical * 100.0f, factors.magic * 100.0f);
     }
 };
 
@@ -148,9 +224,12 @@ public:
 
     void OnCreatureSelectLevel(CreatureTemplate const*, Creature* creature) override
     {
+        Map const* map = creature->FindMap();
+        float factor = HeroicFactor(map, HeroicHealth);
         Tuning tuning;
-        if (Tuned(creature->FindMap(), tuning) && tuning.health)
-            ScaleHealth(creature, Percent(tuning.health));
+        if (Tuned(map, tuning))
+            factor *= Percent(tuning.health);
+        ScaleHealth(creature, factor);
     }
 };
 
@@ -276,6 +355,20 @@ private:
         return true;
     }
 };
+
+DungeonTuning::TestOverride::TestOverride(HeroicPercentages const& heroic)
+{
+    std::lock_guard<std::mutex> guard(Lock);
+    HeroicOverride = FactorsOf(heroic);
+    PublishHeroic();
+}
+
+DungeonTuning::TestOverride::~TestOverride()
+{
+    std::lock_guard<std::mutex> guard(Lock);
+    HeroicOverride.reset();
+    PublishHeroic();
+}
 
 void AddSC_CoADungeonTuning()
 {

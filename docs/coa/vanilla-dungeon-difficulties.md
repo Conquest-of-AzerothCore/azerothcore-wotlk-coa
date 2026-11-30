@@ -120,3 +120,15 @@ another spell is in progress is retried. Ascension spell effect 174 deals a perc
 
 Instance doors on these maps open without a key or lockpicking. Scripted doors keep opening through their
 events. `CoA.BossProbe.Enable` (default off) logs boss spell damage before multipliers for tuning.
+
+## Heroic difficulty setting
+
+`CoA.DungeonDifficulty.Heroic.Health`, `.PhysicalDamage` and `.MagicDamage` in `coa.conf` scale the health,
+physical damage and magic damage of creatures in every Heroic 5-man dungeon, in percent of the values above
+(default 100, range 5-1100). Normal, Mythic, Mythic+, raids, the open world, pets, totems and creatures owned or
+summoned by players are not affected. A spell counts as physical when its school includes Physical. Damage follows
+a `.reload config` at once; health is applied when a creature spawns, so creatures already alive keep theirs until
+they respawn. The setting works whatever `CoA.DungeonTuning.Enable` says, and the per-instance `.mythic damage` and
+`.mythic health` test tuning multiplies on top of it. The defaults keep the values calibrated from Ascension live;
+raising them is a deliberate deviation for a realm that finds Heroic too easy. The `heroic-difficulty-*` gameplay
+scenarios check the default and a configured realm (`dungeon_difficulty` scenario key).

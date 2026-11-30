@@ -1117,6 +1117,26 @@ CoA.CallboardContracts.MinTokenCost = 50
 CoA.DungeonTuning.Enable = 1
 
 #
+#    CoA.DungeonDifficulty.Heroic.Health
+#    CoA.DungeonDifficulty.Heroic.PhysicalDamage
+#    CoA.DungeonDifficulty.Heroic.MagicDamage
+#        Description: Realm-wide difficulty of Heroic 5-man dungeons, in percent of the current
+#                     creature health, physical damage and magic damage there (100 = unchanged,
+#                     range 5-1100). Normal, Mythic, Mythic+, raids and the open world keep their
+#                     values, and creatures owned or summoned by players are never scaled.
+#                     Damage follows a `.reload config` at once; health applies to creatures as they
+#                     spawn, not to creatures already alive. Works whatever CoA.DungeonTuning.Enable
+#                     says. `.mythic damage N` and `.mythic health N` add N percent on top of it,
+#                     multiplied: with 100 here `.mythic damage 50` equals 150 here, with 200 here
+#                     it gives 300. The defaults keep the values calibrated on Ascension live;
+#                     another value is a deliberate deviation from them.
+#        Default:     100, 100, 100
+
+CoA.DungeonDifficulty.Heroic.Health = 100
+CoA.DungeonDifficulty.Heroic.PhysicalDamage = 100
+CoA.DungeonDifficulty.Heroic.MagicDamage = 100
+
+#
 #    CoA.DungeonNormal.Enable
 #        Description: Normal tuning of the Ascension boss kits in 5-man dungeons. The kit spells listed
 #                     in coa_dungeon_normal_spell_damage deal Ascension's Normal rank damage (casters
