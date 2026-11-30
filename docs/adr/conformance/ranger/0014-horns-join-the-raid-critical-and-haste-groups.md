@@ -1,6 +1,6 @@
 # 0014. Horn of War and Horn of Alacrity join the raid critical strike and haste groups
 
-- Status: accepted (owner Q-rg-10 `existing_groups`; fix notes N11, N12)
+- Status: superseded by [0047](0047-horns-follow-the-cross-class-support-buff-categories.md) (owner ruling 2026-11-30)
 - Date: 2026-11-27
 
 ## Context

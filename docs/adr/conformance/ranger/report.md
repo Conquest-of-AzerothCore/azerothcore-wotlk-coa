@@ -76,6 +76,8 @@ Count of record after the owner-answer round [TALLY2; REC2; M-r49 sections 3.5-3
 | Not final | | 0 | the tally leaves 13 not final; the two record tables settle all of them |
 | Total | | 419 | 419 = 397 + 21 + 0 + 1 + 0 |
 
+Claims 275 and 390 re-ruled on 2026-11-30 (ADR 0047), status unchanged.
+
 The first count of record (`80b5fcac2b`, M-r44) read 389 / 14 / 0 / 1 / 15 [TALLY]. The 15 status 5 claims moved:
 101 to status 1 as a candidate of the pair (Q-t19-1 settled its school), 128, 164, 206, 207, 262, 292 and 349 to status
 1 by M-r49 record rows, and 18, 38, 109, 152, 309, 350, 376 to status 2 by the Q-r1-2 and Q-r22-1 rulings. Claim 293
@@ -176,7 +178,7 @@ Status 2 (21 claims):
 | 171, 172, 304, 305 | Q-rg-1 `adapt_free`, the Adaptations need no form; ADR 0007 (no server change) | |
 | 177 | Q-rg-11 `ticks_only`, Headshots Only stacks only from periodic damage; ADR 0010 | weak: the Toxic Dart tick source is covered by the ruling and the `spell_proc` masks, not measured [M-r40 2a] |
 | 259 | Q-r1-4 `out_of_scope`, Weapon Craft coatings; ADR 0001 | |
-| 275, 390 | Q-rg-10 `existing_groups`, "does not stack with similar effects" for Horn of War and Horn of Alacrity; ADR 0014, shared engine hook approved M-r12-1 | |
+| 275, 390 | Owner ruling 2026-11-30 following main's #13237 (reversal of Q-rg-10 `existing_groups` for the Horns), "does not stack with similar effects" for Horn of War and Horn of Alacrity; ADR 0047, which supersedes 0014 | main's scenarios `class-buff-category-aura-and-cooldown-crit`, `class-buff-support-haste-one-at-a-time`, `class-buff-support-crit-banner-and-horn` (M-r50 runs <pending>) |
 | 316 | Mentor M-r19-3 under G-16: Skydiver stacks, damage, consumption and reset proven (ADRs 0024 to 0026); the instant part is conformant by mentor ruling; owner Q-rg-20 `keep_gate` confirms the 705034 gate (ADR 0044) | partial claim; 11 of its 15 labels read in B2, all ok [M-r49] |
 | 331 | Q-rg-8 `no_object`, claim 331 without an object (Bully 705060) | ledger row 331 carries the reason |
 | 410 | Q-rg-15 settled as option (a) by mentor M-r11 (ranged haste divides period and duration), shown to the owner as settled and open to override; ADR 0006 | |
@@ -223,10 +225,11 @@ None. The two claims held before the pair are settled:
 
 ## 3. Server fixes and their evidence
 
-37 server fixes are recorded as Ranger ADRs (0003 to 0006, 0008, 0009, 0011 to 0029, 0031, 0034 to 0043, 0046; the
+36 server fixes are recorded as Ranger ADRs (0003 to 0006, 0008, 0009, 0011 to 0013, 0015 to 0029, 0031, 0034 to 0043, 0046; the
 owner-answer round added 0041 to 0043 and 0046). Two more ADRs record regressions without a server change (0007, 0010),
-two record data (0001, 0002), ADR 0044 records the owner rulings of 2026-11-29 that keep the server and ADR 0045 the
-client texts (section 4.3) [`docs/adr/conformance/ranger/README.md`]. Numbers 0030, 0032 and 0033 are not used:
+two record data (0001, 0002), ADR 0044 records the owner rulings of 2026-11-29 that keep the server, ADR 0045 the
+client texts (section 4.3) and ADR 0047 the owner ruling of 2026-11-30 that reverses ADR 0014 (the Horns follow main's
+support buff categories) [`docs/adr/conformance/ranger/README.md`]. Numbers 0030, 0032 and 0033 are not used:
 0030 was the first Poison Quiver fix (commit `e3f45b3698`), reverted before publication by `4e3f858cc5` on mentor
 M-r25-1 [DEC 03:50]; 0032 and 0033 were reserved for lanes s6a and s6b and have no file [DEC 04:05, 05:18].
 
@@ -251,7 +254,7 @@ ran; they passed natively, without combined verification". The focused reruns re
 | 0011 | Lethal Cunning 704321, 524860 | 187+ | First Advantage stack only after 5 s (owner Q-rg-17) | Stack granted on entering Elude | `ranger-lethal-cunning-advantage-on-elude-entry` | 20261127-211959 |
 | 0012 | Rapid Strikes 560341 | 107, 108 [`flow/fix` note N23] | Never fired: 0 of 18660 against 25% | Aura script, `spell_proc` row, `rev_20261127_06` | `ranger-rapid-strikes-strike-and-cap` | PASSED 20261127-212236: 25.0% and 25.5% |
 | 0013 | Skirmisher 92115 | 0 (tick half) [`flow/fix` note N14] | Did not give its Toxic Dart aura 500022 (2992 ms against 2100) | `spell_linked_spell`, `rev_20261127_09` | `ranger-skirmisher-toxic-dart-tick-rate` | PASSED 20261127-212236: 2100 ms, x1.3043 |
-| 0014 | Horn of War 800086, Horn of Alacrity 806360 | 275, 390 | Both stacked with similar raid effects | `spell_group` rows, `rev_20261127_10`; shared `SpellMgr` hook gated on groups 2000180-2000184 (M-r12-1) | `ranger-horns-similar-effects-no-stack` | PASSED 20261127-212236 |
+| 0014 | Horn of War 800086, Horn of Alacrity 806360 | 275, 390 | Both stacked with similar raid effects | superseded by 0047 (owner 2026-11-30); fix removed: rows, `SpellMgr` hook and regression are gone, main's #13237 rule applies | - | the original run `ranger-horns-similar-effects-no-stack` PASSED 20261127-212236, scenario since deleted |
 | 0015 | Snatch 803123 | 357 | Disarm lasted 4000 ms, data and ruling Q-rg-3 say 3000 | Ranger contracts no longer set the duration | `ranger-snatch-disarm-lasts-3-sec` | - ; 3000 ms proven [DEC 2026-11-27] |
 | 0016 | Neurotoxin Arrow silence 500616 | 19, 20 | Silence read 1000 ms at every stack count | Stack bonus captured at cast, applied on duration calculation | `ranger-neurotoxin-silence-keeps-spent-advantage` | 20261127-220726: 1990, 3990, 990 ms |
 | 0017 | Elven Enchantments 705054 | 208 | 18.75% truncated to 18 | Float percent through `ApplyEffectModifiers` | `ranger-elven-enchantments-searing-quiver-25-percent` | 20261127-220726: 0.1497 and 0.1872 |
@@ -297,7 +300,7 @@ Notes:
 
 ### 3.2 SQL files
 
-All 17 files are new (`A`) in `data/sql/updates/pending_db_world/` against `c090eb19f7`; none edits an existing file.
+All 16 files are new (`A`) in `data/sql/updates/pending_db_world/` against `c090eb19f7`; none edits an existing file.
 The PR needs the maintainer's `sql-change-authorized` label (guide and `AGENTS.md`; the label does not replace the
 task's SQL authorization). Authorization recorded: owner Q-r1-1 (coefficient fixes), owner Q-sql-1 `yes_all` (20
 binding, proc and link rows) and the owner goal of 2026-11-27 "SQL allowed for mentor-approved Ranger fixes" [DEC
@@ -312,7 +315,6 @@ Ranger script on 803105), Q-rg-21 and Q-r47-1 `live_calib` (coefficient rows, Q-
 | `rev_20261127_07_ranger_flank_dagger_script.sql` | 0004 |
 | `rev_20261127_08_ranger_toxic_dart_ranged_haste.sql` | 0006 |
 | `rev_20261127_09_ranger_skirmisher_toxic_dart.sql` | 0013 |
-| `rev_20261127_10_ranger_horns_similar_effects.sql` | 0014 |
 | `rev_20261127_12_ranger_marked_for_death_health_gate.sql` | 0018 |
 | `rev_20261127_13_ranger_beatdown_polearm_gate.sql` | 0027 |
 | `rev_20261128_01_ranger_area_extra_targets.sql` | 0028 |
@@ -330,19 +332,18 @@ branch's diff. `rev_20261129_04` is the branch's only client-text SQL; the clien
 
 ### 3.3 Shared engine change and the rerun of the finished classes
 
-Two engine files are touched outside `src/server/coa/`: `src/server/game/Spells/SpellMgr.cpp`, three commits since
-`c090eb19f7` [M-r38 Inputs; `git diff` re-read 2026-11-29: 17 lines], and `src/server/game/Spells/Spell.h`, one line in
+Two engine files are touched outside `src/server/coa/`: `src/server/game/Spells/SpellMgr.cpp`, two commits since
+`c090eb19f7` after ADR 0047 removed the third (`92c13242c3`, the Horn guard) [M-r38 Inputs for the three commits], and `src/server/game/Spells/Spell.h`, one line in
 the owner-answer round (`5a206f2b0c`, ADR 0041):
 
 | Commit | ADR | Change |
 |---|---|---|
-| `92c13242c3` | Ranger 0014 (Horns) | `IsEffectInSameEffectStackGroup`: for groups 2000180 to 2000184, an `SPELL_EFFECT_APPLY_AURA` effect on `TARGET_UNIT_CASTER_AREA_RAID` or `TARGET_UNIT_CASTER_AREA_PARTY` counts as raid-wide |
 | `e2d12609ba` | Ranger 0029 (Blackjack) | `GetDiminishingReturnsLimitDuration`: family 27 id 520568 returns 8 s |
 | `377fcc877a` | Ranger 0035 (Whipvine) | same function: family 27 id 806342 returns 8 s |
 | `5a206f2b0c` | Ranger 0041 (Viper's Bite), Spell.h setter | `Spell.h:677`: `void SetSpellSchoolMask(SpellSchoolMask mask) { m_spellSchoolMask = mask; }`, public, beside the getter |
 
 Mentor M-r12-1 found the Horns change meets the owner's no-global-risk rule (86 group members, higher ranks and Reborn
-twins checked). Guide 14.5 requires the finished classes to be rerun; M-r38 reviewed what was run and replaced the rest
+twins checked); the owner reversed that change on 2026-11-30 (ADR 0047) and the file `rev_20261127_10` is gone. Guide 14.5 requires the finished classes to be rerun; M-r38 reviewed what was run and replaced the rest
 by a static reach proof.
 
 #### Spell.h setter: static proof (owner Q-r29-1 `engine_hook`; M-r45 section 4, M-r46 1.2, M-r48 section 6)
@@ -406,22 +407,15 @@ Necromancer ledger labels that alert (14) and the one with insufficient trials, 
 
 #### Static reach proof (M-r38 section 2)
 
-For all seven finished classes the SpellMgr edits change an output only for the Ranger spells 520568, 806342, 800086 and
-806360. None of them is cast, applied or read by a finished-class scenario. The proof:
+For all seven finished classes the SpellMgr edits change an output only for the Ranger spells 520568 and 806342:
 
 1. DR rows (`SpellMgr.cpp:372-378`): `SpellFamilyName == 27 && Id == 520568` or `806342`, return 8 s. A pure id gate;
    both ids appear only in `classes/ranger.json` and `ranger_clauses.json`.
-2. Stack group guard (`SpellMgr.cpp:841-851`): the result differs from the old one only when the group is 2000180 to
-   2000184 and the effect is `SPELL_EFFECT_APPLY_AURA` on target 20 or 56. The two consumers
-   (`SpellMgr.cpp:853-866`, `Unit.cpp:5343-5357`) pass one aura effect and one group.
-3. Membership: the six run databases hold 88 members (13/24/33/9/9 per the M-r38 count). ADR 0014 counted 86 because it
-   predates two Bloodmage rows, `(2000181, 582766)` and `(2000182, 685029)`
-   (`rev_20261127_01_bloodmage_core_and_bonuses.sql:15-19`). Spell.dbc was read for all 88 members and the 3
-   `spell_ranks` children of members: the only `APPLY_AURA` effects on target 20 or 56 are 800086 Effect[1] and 806360
-   Effect[0] and [1], the two Horns. No source file names 582766 or 685029.
-4. 800086 and 806360 appear in no finished class's file, in no `shared_class_file_spells` entry, and in none of the
-   9,063 scenarios of the three reruns (grep, 0 files).
-5. Other C++ the branch adds is class- or id-gated where it is global: the `CoAGameplayTest.cpp` periodic-damage
+2. The stack group guard is main's text again (ADR 0047). The branch's only SpellMgr difference from main is the two
+   id-gated DR rows (item 1); `git diff fd0fe7e57a -- src/server/game/Spells/SpellMgr.cpp` shows nothing else
+   (M-r50). The earlier proof of the Horn guard (M-r38 section 2: 88 group members, two Horns on target 20 or 56) no
+   longer applies.
+3. Other C++ the branch adds is class- or id-gated where it is global: the `CoAGameplayTest.cpp` periodic-damage
    recording is read only by a filter on `event.periodic == step.periodic` (default false), so existing reads are
    unchanged; `ranger_petalkeeper_contracts` acts only on 521220; `ranger_dust_toss_miss` only when the attacker has
    807820; the `AscensionClassMechanics.cpp` changes sit under `CLASS_RANGER` or family 27 checks. M-r38 did not audit
@@ -434,16 +428,16 @@ Per finished class, as M-r38 condition 1 requires the PR to state it:
 | Necromancer 23 | diff against the count of record not possible (verdict archive not on this machine); static reach: unreachable (M-r38); gameplay rerun at `601362f216`: 3734 / 3734 passed; ledger-label check as above |
 | Cultist 25 | same; 1679 / 1679 passed |
 | Felsworn 14 | same; 3650 / 3650 passed |
-| Sun Cleric 27 | diff not possible (no archive); static reach: unreachable (M-r38); gameplay rerun waived by M-r38 |
-| Templar 19, all and stack generations | same as Sun Cleric; the stack generation does not change the proof because the guard is a pure function unchanged for every non-Horn effect |
-| Witch Doctor 13 | same as Sun Cleric |
-| Witch Hunter 15 | same as Sun Cleric |
+| Sun Cleric 27 | diff not possible (no archive); static reach: unreachable (M-r38); gameplay rerun at `9d6186d49d`: 3693 / 3693 passed, ledger labels 1428 ok / 0 alert / 1 unmeasured (`572848 effect_value #1`, not a Ranger spell) |
+| Templar 19, all and stack generations | diff not possible (no archive); static reach: unreachable (M-r38); gameplay rerun not run, by owner decision; the M-r38 static reach waiver stands |
+| Witch Doctor 13 | same as Templar |
+| Witch Hunter 15 | same as Templar |
 
 M-r38 conditions that still bind:
 
 1. The class-end source stage (snapshot digests) runs before the PR [section 9].
 2. Any later branch commit that touches an `ENGINE_FILES` file, adds a member to groups 2000180 to 2000184, or adds a
-   finished-class reference to the four ids voids the reduction: redo the scan or rerun. Checked on 2026-11-29: since
+   finished-class reference to the ids 520568 and 806342 voids the reduction: redo the scan or rerun. Checked on 2026-11-29: since
    the rerun commit `601362f216`, `git diff --name-only 601362f216..bd589ce4f7 -- src` lists only
    `AscensionRangerAssault.cpp`, `AscensionRangerFalconstrike.cpp` and `AscensionRangerSecondary.cpp`; the two SQL files
    added since (`rev_20261128_04`, `rev_20261129_01`) touch only `spell_script_names` for 806973 and `spell_proc` for
@@ -451,8 +445,8 @@ M-r38 conditions that still bind:
    `git diff --name-only bd589ce4f7..b749006909 -- src data` is empty (the three commits change only the Ranger
    class file and ledger), so it still holds. Re-checked at `af4e06eb5b`: `git diff --name-only b749006909..af4e06eb5b
    -- src data` lists the engine file `Spell.h`, answered by its own static proof above, three Ranger C++ files and the
-   four SQL files of section 3.2; none of them adds a `spell_group` row, and the four SpellMgr ids (520568, 806342,
-   800086, 806360) still appear only in the two Ranger class files. Re-run this check if the head moves before the PR.
+   four SQL files of section 3.2; none of them adds a `spell_group` row, and the two SpellMgr ids (520568, 806342)
+   still appear only in the two Ranger class files. Re-run this check if the head moves before the PR.
 
 ## 4. Owner questions
 
@@ -484,7 +478,7 @@ moves the 14 cards to `settled` with the answer and one consequence line each; i
 
 The owner answered on 2026-11-27 (Q-sql-1 yes_all, Q-rg-1 adapt_free, Q-rg-2 keep_one, Q-rg-3 follow_3s, Q-rg-4
 positive_only, Q-rg-5 exact_20, Q-rg-6 viper_no, Q-rg-7 real_poison, Q-r3-1 per_command_240, Q-rg-8 no_object, Q-rg-9
-whole_crit, Q-rg-10 existing_groups, Q-rg-11 ticks_only, Q-rg-12 keep_points, Q-r7-1 ranger_only, Q-r7-3 melee, Q-rg-16
+whole_crit, Q-rg-10 existing_groups (Horns part reversed 2026-11-30, ADR 0047), Q-rg-11 ticks_only, Q-rg-12 keep_points, Q-r7-1 ranger_only, Q-r7-3 melee, Q-rg-16
 intended, Q-rg-17 at_entry, Q-rg-18 intended; confirmed Q-r1-1, Q-r1-3, Q-r1-4, D-rg-1 keep_set) and later answered
 Q-rg-19 `all_abilities` and Q-inv9-1 `all_schools`, both against the mentor's recommendation [DEC 2026-11-27 OWNER
 ANSWERS 1 and 2].

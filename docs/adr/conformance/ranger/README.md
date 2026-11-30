@@ -20,7 +20,7 @@ never renumbered once published. Decisions that bind every class stay in `docs/a
 | [0011](0011-lethal-cunning-advantage-on-elude-entry.md) | Lethal Cunning grants an Advantage stack on entering Elude | accepted |
 | [0012](0012-rapid-strikes-strikes-on-auto-attacks.md) | Rapid Strikes strikes again on melee and ranged auto attacks | accepted |
 | [0013](0013-skirmisher-carries-its-toxic-dart-aura.md) | Skirmisher carries its Toxic Dart damage and tick rate aura | accepted |
-| [0014](0014-horns-join-the-raid-critical-and-haste-groups.md) | Horn of War and Horn of Alacrity join the raid critical strike and haste groups | accepted |
+| [0014](0014-horns-join-the-raid-critical-and-haste-groups.md) | Horn of War and Horn of Alacrity join the raid critical strike and haste groups | superseded by 0047 |
 | [0015](0015-snatch-disarm-lasts-three-seconds.md) | Snatch's disarm lasts 3 seconds | accepted |
 | [0016](0016-neurotoxin-silence-keeps-the-spent-advantage.md) | Neurotoxin Arrow's silence keeps the Advantage the arrow spent | accepted |
 | [0017](0017-elven-enchantments-exact-searing-quiver-percent.md) | Elven Enchantments raises Searing Quiver's percent by exactly 25% | accepted |
@@ -50,6 +50,7 @@ never renumbered once published. Decisions that bind every class stay in `docs/a
 | [0044](0044-owner-rulings-of-2026-11-29-that-keep-the-server.md) | Owner rulings of 2026-11-29 that keep the server as it is | accepted; no server change |
 | [0045](0045-ranger-client-texts-say-nature.md) | Ranger client texts say Nature where the spell deals Nature damage | accepted; client text only (four rows, two of them with a calibrated RAP term) |
 | [0046](0046-barbed-quills-ranged-attack-power-from-live-logs.md) | Barbed Quills bleed ranged attack power calibrated on live logs | accepted |
+| [0047](0047-horns-follow-the-cross-class-support-buff-categories.md) | Horn of War and Horn of Alacrity follow the cross-class support buff categories | accepted |
 
 ## Count of record
 
