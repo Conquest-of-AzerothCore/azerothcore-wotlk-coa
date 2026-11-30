@@ -325,7 +325,7 @@ struct npc_coa_theren_dion_sentinel : public ScriptedAI
         _events.ScheduleEvent(EVENT_DUEL_BEGINS, Milliseconds(DuelCountdownMs));
     }
 
-    void DamageTaken(Unit* /*attacker*/, uint32& damage, DamageEffectType /*type*/, SpellSchoolMask /*mask*/) override
+    void DamageTaken(Unit*, uint32& damage, DamageEffectType, SpellSchoolMask) override
     {
         if (_state == DuelState::Yielded)
         {
