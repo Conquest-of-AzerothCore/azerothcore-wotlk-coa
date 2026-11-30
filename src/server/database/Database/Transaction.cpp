@@ -112,14 +112,20 @@ bool TransactionTask::Execute()
 
             for (Milliseconds loopDuration{}, startMSTime = GetTimeMS(); loopDuration <= DEADLOCK_MAX_RETRY_TIME_MS; loopDuration = GetMSTimeDiffToNow(startMSTime))
             {
-                if (!TryExecute())
+                errorCode = TryExecute();
+                if (!errorCode)
                     return true;
+
+                // A retry that ends with another error (such as a connection lost during COMMIT) must not run again.
+                if (errorCode != ER_LOCK_DEADLOCK)
+                    break;
 
                 LOG_WARN("sql.sql", "Deadlocked SQL Transaction, retrying. Loop timer: {} ms, Thread Id: {}", loopDuration.count(), threadId);
             }
         }
 
-        LOG_ERROR("sql.sql", "Fatal deadlocked SQL Transaction, it will not be retried anymore. Thread Id: {}", threadId);
+        if (errorCode == ER_LOCK_DEADLOCK)
+            LOG_ERROR("sql.sql", "Fatal deadlocked SQL Transaction, it will not be retried anymore. Thread Id: {}", threadId);
     }
 
     // Clean up now.
@@ -159,17 +165,23 @@ bool TransactionWithResultTask::Execute()
 
             for (Milliseconds loopDuration{}, startMSTime = GetTimeMS(); loopDuration <= DEADLOCK_MAX_RETRY_TIME_MS; loopDuration = GetMSTimeDiffToNow(startMSTime))
             {
-                if (!TryExecute())
+                errorCode = TryExecute();
+                if (!errorCode)
                 {
                     m_result.set_value(true);
                     return true;
                 }
 
+                // A retry that ends with another error (such as a connection lost during COMMIT) must not run again.
+                if (errorCode != ER_LOCK_DEADLOCK)
+                    break;
+
                 LOG_WARN("sql.sql", "Deadlocked SQL Transaction, retrying. Loop timer: {} ms, Thread Id: {}", loopDuration.count(), threadId);
             }
         }
 
-        LOG_ERROR("sql.sql", "Fatal deadlocked SQL Transaction, it will not be retried anymore. Thread Id: {}", threadId);
+        if (errorCode == ER_LOCK_DEADLOCK)
+            LOG_ERROR("sql.sql", "Fatal deadlocked SQL Transaction, it will not be retried anymore. Thread Id: {}", threadId);
     }
 
     // Clean up now.
