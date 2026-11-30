@@ -4178,14 +4178,17 @@
     "clause": "causing $s2% Weapon Damage plus $s1 Frost damage.",
     "labels": [
       "503531 effect_value e1 #1",
-      "503531 aura_amount e1 #1",
       "503531 effect_value #2",
       "503531 behaviour_hit_ratio ap"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-47"
+    "source_prove": "prove-47",
+    "dropped_labels": [
+      "503531 aura_amount e1 #1"
+    ],
+    "reason": "Mentor M-r14-3: Dreadwake 503531 Effect[1] is 31 SPELL_EFFECT_WEAPON_PERCENT_DAMAGE (BasePoints 79 + 1 = 80, $s2), not an aura; its EffectApplyAuraName[1] 133 is a leftover field the engine never applies, so no aura amount exists to read (measured 0 against 80 in both class-end pair runs). The generator emits aura_amount whenever the effect's aura name is nonzero (values.py:890). $s2 is measured by 503531 effect_value e1 #1 (80, ok both runs) and its applied share by 503531 behaviour_hit_ratio ap (guide 11.1, a label drop is judged by the claim text: the dropped label measures no value the claim states)."
   },
   {
     "spell": 803995,
