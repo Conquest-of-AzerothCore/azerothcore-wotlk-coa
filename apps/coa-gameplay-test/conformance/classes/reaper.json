@@ -1175,7 +1175,8 @@
       "wait_ms": 500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "$s1 = 2: Soul Shear 520862 Effect[0] 38 SPELL_EFFECT_DISPEL, EffectMiscValue[0] 1 (magic), EffectBasePoints[0] 1 + DieSides 1 = 2, target enemy (Spell.dbc). The dummy carries two magic buffs set by itself, Power Word: Fortitude 1243 and Arcane Intellect 1459 (both Dispel 1), read summed: 2 before (control, no cast), 0 after a real Underwalk 800797 cast (Soul Shear has Stances 536870912, form 30, which Underwalk grants; Soul set worn, Underwalk needs a dagger) and Soul Shear at the dummy. A removal of 1 reads 1. An upper bound (exactly 2 of 3) needs a third summed read the metric does not offer (noted, not claimed). Reference search 2026-11-30: coa-history 520862: 0 events in 186 logs; nothing found beyond the tooltip and the DBC."
+      "observe_source": "$s1 = 2: Soul Shear 520862 Effect[0] 38 SPELL_EFFECT_DISPEL, EffectMiscValue[0] 1 (magic), EffectBasePoints[0] 1 + DieSides 1 = 2, target enemy (Spell.dbc). The dummy carries two magic buffs set by itself, Power Word: Fortitude 1243 and Arcane Intellect 1459 (both Dispel 1), read summed: 2 before (control, no cast), 0 after a real Underwalk 800797 cast (Soul Shear has Stances 536870912, form 30, which Underwalk grants; Soul set worn, Underwalk needs a dagger) and Soul Shear at the dummy. A removal of 1 reads 1. An upper bound (exactly 2 of 3) needs a third summed read the metric does not offer (noted, not claimed). Reference search 2026-11-30: coa-history 520862: 0 events in 186 logs; nothing found beyond the tooltip and the DBC. Target Kobold Vermin 6 with target_entry (reaction forced hostile): on the stock dummy 36 the cast read 86 NOTHING_TO_DISPEL in prove-03 and prove-04 with both buffs present; Unit::GetDispellableAuraList treats a neutral, not-at-war target as friendly and skips its positive magic auras.",
+      "target_entry": 6
     },
     {
       "spell": 705397,
