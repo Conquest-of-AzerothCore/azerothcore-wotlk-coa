@@ -134,9 +134,10 @@ flags a 20% drop no more often (`no_power_gain`), 16 because their short judge p
   as cleared: a `not_confirmed` family keeps the reason it was flagged for, and case failures (`cases`) and void
   checks (`void`, `one_side`) are told apart from the statistical flags.
 - `rerun --short` (`rerun.py`) needs a count of record for every selected generation: otherwise it refuses before
-  anything runs, with one `rerun:` line on stderr naming the generations, exit 2 and no `rerun.json`. A record
-  directory holding `screen.md`, the compare output of a short rerun, or under `confirm/compare/`, the compare output
-  of its confirmation run, is refused as a record, with or without `--short`. It generates (or, with
+  anything runs, with one `rerun:` line on stderr naming the generations, exit 2 and no `rerun.json`. Every compare
+  directory of a short rerun and of its confirmation run gets a `.short-rerun` marker before its compare starts, so a
+  stop before `screen.md` is written still marks it. A record directory holding that marker or `screen.md`, or under
+  `confirm/compare/`, is refused as a record, with or without `--short`. It generates (or, with
   `--generated DIR`, takes `DIR/<generation>/manifest.json` and its scenario files), writes
   `short/<generation>/manifest.json`, runs `verify_all.py` once on all short scenarios, compares each
   generation on its short manifest and screens it against its record. Failed and missing keys of a screened family
@@ -146,7 +147,8 @@ flags a 20% drop no more often (`no_power_gain`), 16 because their short judge p
   then one `compare` per generation with flags. A confirmation run on another worldserver build stops the command
   (exit 2) and its flagged families could not be judged.
 - Output and exits. A generation's state, first match: `error`; `incomplete` (failed or missing cases outside the
-  screened families, a family flagged for `cases` whatever its confirmation, or a family that could not be judged);
+  screened families, a family flagged for `cases` whatever its confirmation, a family that could not be judged, or
+  batch failures of the short run, or of the confirmation run for a generation it confirmed);
   `review` (an unintended listed change of another label, or a confirmed family); `clean`. Exits unchanged
   (`RERUN_EXITS`): 0 clean, 1 review or incomplete, 2 failed. Each rate family falls in exactly one category (`nothing
   flagged`, `flagged and confirmed`, `flagged and not confirmed` with its case failures and void checks, `could not be
@@ -171,7 +173,8 @@ is the `SHORT:` line: `flagged and confirmed` is the screen's regression signal;
 with their `note:` lines, and `impact.md` set against the long-vs-long noise. Exit 0 does not prove the absence of a
 regression (limits below, item 1).
 
-Limits, in plain terms (design 10); the weekly long pass is the net for all of them:
+Limits, in plain terms (design 10); the planned weekly long pass would be the net for all of them, and it is not
+installed (`docs/coa/class-conformance.md`, rule 14.5):
 
 1. Small rate shifts. Chance that one short run flags a 20% relative drop of a proc chance (derived by
    `short.drop_detection`: exact binomial through `compare.rate_judgement` and `compare.banded_rate`, Wilson 99%, a
@@ -206,7 +209,8 @@ Limits, in plain terms (design 10); the weekly long pass is the net for all of t
    65.3% (where computed). At 5% and 6% the band absorbs most of the drop in the long form too (4.0% to 31.9% where
    computed); a short flag that the long form does not repeat reads `flagged and not confirmed`. The 16
    `power_not_modelled` families (3 keep 10 parts or more at 1,500, 13 would at the scaled target) keep 1,500 until
-   the between-part path is modelled. The weekly long pass is what catches the drifts one short run misses.
+   the between-part path is modelled. Only a long rerun catches the drifts one short run misses; the weekly one is not
+   installed.
 2. Rate hit ratios keep the 1,500 budget: a family stating +3.0 or +5.0 crit or hit points that breaks completely is
    caught by one short run in 66% to 99% of runs, a halved +3.0 bonus in only about 16% to 23% (review-derived,
    normal approximation); families stating +2.0 or less are not screened.

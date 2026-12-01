@@ -7,7 +7,8 @@ Gameplay runs by default in one worldserver on a simulated clock, with --gamepla
 --gameplay-db-workers character database workers at READ-COMMITTED isolation; --gameplay-jobs N runs N such
 worldservers, each with its own world-cache slot, and spreads exclusive cases over them. Accelerated failures
 remain failed; --gameplay-real-pace-rerun explicitly enables slower same-server diagnostics; --gameplay-cpu-spread
-pins each simulated worldserver to one L3 cache group of the CPU (Linux). --gameplay-clock real
+pins each simulated worldserver to one L3 cache group of the CPU (Linux, at least two readable groups among the
+runner's CPUs; otherwise nothing is pinned). --gameplay-clock real
 runs the real-clock reference instead: --gameplay-jobs parallel worldservers, one case at a time each, with one
 character database worker and isolated single-mode reruns.
 Settings come from the optional conf/verify-all.json plus auto-detection. --plan prints the resolved plan as JSON
@@ -63,6 +64,7 @@ WINDOWS = os.name == 'nt'
 PROCESS_GROUP_FLAG = getattr(subprocess, 'CREATE_NEW_PROCESS_GROUP', 0x200)
 BREAK_SIGNAL = getattr(signal, 'CTRL_BREAK_EVENT', None)
 WINDOWS_COMMAND_LIMIT = 32767
+WINDOWS_PROCESS_POOL_LIMIT = 61
 COMMAND_MARGIN = 1024
 HARNESS_TIMEOUT = 900
 STOP_GRACE = 300
@@ -921,7 +923,7 @@ def validate_scenario_files(files, clock, jobs):
     if not files:
         return {}
     resolved, values = list(files), list(files.values())
-    workers = min(jobs, len(files))
+    workers = min(jobs, len(files), WINDOWS_PROCESS_POOL_LIMIT if WINDOWS else len(files))
     if workers < 2 or len(files) < PARALLEL_VALIDATION_MINIMUM:
         outcomes = map(scenario_digest, values, resolved, itertools.repeat(clock))
         return collect_digests(resolved, outcomes)
@@ -1231,10 +1233,14 @@ def interrupted_records(context, records, current, printed):
 
 
 def worldserver_count(proc=Path('/proc')):
-    if not proc.is_dir():
+    try:
+        if not proc.is_dir():
+            return None
+        entries = list(proc.iterdir())
+    except OSError:
         return None
     count = 0
-    for entry in proc.iterdir():
+    for entry in entries:
         if not entry.name.isdigit():
             continue
         try:
@@ -1418,6 +1424,7 @@ def parser():
                              'keeps 1)')
     result.add_argument('--gameplay-cpu-spread', action='store_true',
                         help='Pin simulated-clock worldserver k to the CPUs of L3 cache group k mod <groups> '
+                             'when the runner\'s CPUs span at least two readable groups, else pin nothing '
                              '(default: off; Linux; requires --gameplay-clock simulated)')
     result.add_argument('--output', type=Path, help='New or empty result directory')
     world = result.add_mutually_exclusive_group()

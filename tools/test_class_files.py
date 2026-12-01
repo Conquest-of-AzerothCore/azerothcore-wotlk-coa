@@ -81,6 +81,7 @@ class ClassFileTests(unittest.TestCase):
         files = {'AscensionNewHelper.cpp': '', 'AscensionBoth.cpp': '', 'AscensionTemplarExtra2.cpp': '',
                  'AscensionTemplarExtra.cpp': 'CLASS_RANGER',
                  'AscensionVenomancerX.cpp': '#include "AscensionTemplarLibrams.h"',
+                 'AscensionVenomancerY.cpp': '#  include "AscensionTemplarLibrams.h"',
                  'AscensionTemplarOwn.cpp': 'CLASS_MONK', 'AscensionClassyThing.cpp': 'CLASS_MONKEY',
                  'AscensionPlain.cpp': 'CLASS_RANGER', 'AscensionRangerMonkey.cpp': 'CLASS_MONKEY',
                  'nested/AscensionTemplarA.cpp': ''}
@@ -98,6 +99,7 @@ class ClassFileTests(unittest.TestCase):
             COA + 'AscensionTemplarExtra.cpp: owned by class 19 but names another finished class',
             COA + 'AscensionTemplarExtra2.cpp: no_effect file matches a class prefix',
             COA + 'AscensionVenomancerX.cpp: owned by class 29 but names another finished class',
+            COA + 'AscensionVenomancerY.cpp: owned by class 29 but names another finished class',
             COA + 'nested/AscensionTemplarA.cpp: in no category',
         ])
 

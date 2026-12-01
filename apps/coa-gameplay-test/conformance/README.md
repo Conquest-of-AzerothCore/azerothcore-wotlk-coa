@@ -89,9 +89,12 @@ run's worldserver sha256 and diffs it against the record (no intended spells). O
 Each generation ends in one state, the first that applies: `error` (compare failed, scenario drift, or a record the
 diff refuses), `incomplete` (failed or missing cases), `no_record` (no entry in the map), `review` (unintended listed
 changes against the record), `clean`. The run ends `failed` (exit 2) on a generate or verify stop, an `error`
-generation or an interrupt; `review` (exit 1) when a generation is not `clean`; else `clean` (exit 0). A
-`verify_all.py` run without a gameplay result stops before `compare`. `rerun.json` is written even on a stop or an
-interrupt; a refusal before generation (bad selection, records or `--out`) exits 2 without it.
+generation or an interrupt; `review` (exit 1) when a generation is not `clean`; else `clean` (exit 0). Batch
+failures (`failures` in `gameplay.json`, such as a worldserver that failed to start or stop, or a failed database
+cleanup) make every otherwise clean generation `incomplete`; the usual `VERIFY ALL: INCOMPLETE` of an
+exploratory-only run does not. A `verify_all.py` run without a gameplay result stops before `compare`. `rerun.json`
+is written on a stop or an interrupt once generation starts; a refusal before that (bad selection, records or
+`--out`) exits 2 without it.
 
 ## Short rerun
 
@@ -115,9 +118,9 @@ that have one with --class`.
 
 `--generated DIR` (only with `--short`) runs the scenarios of `DIR/<class_name>-<generation>/manifest.json`, for
 example the `generated/` folder of an earlier rerun, instead of generating; a selected generation without its manifest
-there is refused before anything runs. A record directory holding `screen.md` is the compare output of a short rerun,
-and a directory under `confirm/compare/` the compare output of its confirmation run: both are refused as records, with
-or without `--short`.
+there is refused before anything runs. Every compare directory of a short rerun and of its confirmation receives a
+`.short-rerun` marker before its compare starts. A record directory holding that marker or `screen.md` (written by
+short reruns before the marker), or under `confirm/compare/`, is refused as a record, with or without `--short`.
 
 - **Rate family**: the entries with a scenario file that carry one rate label (`proc_rate`, or `behaviour_hit_ratio`
   with a model `rate`), in manifest order. One part's trials are `part_attempts` x `procs.attempt_trials` (strikers of
@@ -162,7 +165,7 @@ or without `--short`.
   (`screen.shifted`: a hit ratio always, against the hypot of the two `detail.bonus.half` half-widths; a proc only
   when its record is outside the quiet set, through `diff.significance`); otherwise `quiet`. Other labels are diffed
   as in the long rerun; a linked label referencing a screened label is compared on its own status.
-  `screen.write_screen` writes `screen.md`.
+  `screen.write_screen` writes `screen.md`, which is updated with the final confirmation results.
 - **Confirmation**: a flagged family's long form runs once from fresh data. `screen.confirmation` returns
   `not_judged` when a part failed or is missing, `confirmed` when one of the family's labels is on one side only,
   changes status or moved (`shifted` for a hit ratio, `diff.significance` otherwise), else `not_confirmed`. A
@@ -190,13 +193,13 @@ confirmed`, `flagged and not confirmed` (split into statistical flags, case fail
 judged` (the confirmation's parts failed or are missing, the confirmation stopped or found no verdict of the family,
 or a compare failed; a generation whose short compare ended in `error` counts every screened family here), or `not
 screened (long form run instead)`. A generation's state, first match: `error`; `incomplete` (failed or missing cases
-outside the screened families, a family flagged for `cases` whatever its confirmation, or a family that could not be
-judged); `review` (an unintended listed change of another label, or a confirmed family); `clean`. Its
-`failed_cases` and `missing` count keys outside the screened families. Exits are the long rerun's: 0 `CLEAN` when
-every generation is clean, statistical flags and void checks not confirmed included; 1 `REVIEW`; 2 `FAILED` on an
-`error` generation or a stop. Printed, in this order, each on one console line (wrapped here). Measured, run W
-(Necromancer, unchanged code, `--class 23 --short`, 2026-12-01), copied from its console log, the output directory
-shortened to `<out>`:
+outside the screened families, a family flagged for `cases` whatever its confirmation, a family that could not be
+judged, or batch failures of the short run, or of the confirmation run for a generation it confirmed); `review` (an
+unintended listed change of another label, or a confirmed family); `clean`. Its `failed_cases` and `missing` count
+keys outside the screened families. Exits are the long rerun's: 0 `CLEAN` when every generation is clean,
+statistical flags and void checks not confirmed included; 1 `REVIEW`; 2 `FAILED` on an `error` generation or a stop.
+Printed, in this order, each on one console line (wrapped here). Measured, run W (Necromancer, unchanged code,
+`--class 23 --short`, 2026-12-01), copied from its console log, the output directory shortened to `<out>`:
 
 ```text
 necromancer-all: review (2176 scenarios, 22 unintended, 0 missing; 26 screened, 1 flagged: 0 confirmed,
@@ -231,7 +234,8 @@ was flagged. `rerun.json` keeps schema 1 and its keys and adds `short` (`budget`
 `not_screened`, and `confirm`: `null` or the confirmation run's `cases`, `seconds`, `phases`, `verify`, `gameplay`,
 `machine`) and, per generation, `screen` (`screened`, `not_screened`, `families`, and `not_judged`: label to why).
 
-What the short rerun cannot see (the weekly long rerun is the net for all of them):
+What the short rerun cannot see (a weekly long rerun is planned as the net for all of them; it is not installed, so
+today nothing catches them):
 
 1. Small rate shifts. Chance that one short run flags a 20% relative drop of a proc chance (derived:
    `short.drop_detection`, exact binomial through `compare.rate_judgement` and `compare.banded_rate`, Wilson 99%, a
@@ -269,7 +273,8 @@ What the short rerun cannot see (the weekly long rerun is the net for all of the
    65.3% (where computed). At 5% and 6% the band absorbs most of the drop in the long form too (4.0% to 31.9% where
    computed), and a short flag the long form does not repeat reads `flagged and not confirmed`. The 16
    `power_not_modelled` families (3 keep 10 parts or more at 1,500, 13 would at the scaled target) keep 1,500 until
-   the between-part path is modelled. The weekly long pass is what catches the drifts one short run misses.
+   the between-part path is modelled. Only a long rerun catches the drifts one short run misses; the weekly one is not
+   installed.
 2. Rate hit ratios keep the 1,500 budget. A family stating +3.0 or +5.0 crit or hit points that breaks completely is
    caught by one short run in 66% to 99% of runs, a halved +3.0 bonus in only about 16% to 23% (review-derived,
    normal approximation); families stating +2.0 or less are not screened.
