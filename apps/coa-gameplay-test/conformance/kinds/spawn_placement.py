@@ -23,10 +23,11 @@ CASTER_MARGIN_YD = 3.0
 DISTANCE_EPSILON_YD = 1e-3
 MAX_COPIES = 16
 TRIGGER_TARGETS = (TARGET, CASTER)
+CENTRES = (TARGET, CASTER)
 FIELDS = frozenset({
     'spell', 'name', 'kind', 'variant', 'label_suffix', 'quote', 'trigger_spell', 'trigger_target', 'talent',
     'learn', 'entry', 'copies', 'radius_spell', 'radius_effect', 'victim', 'kill', 'no_xp_entry', 'dummy_distance',
-    'read_ms', 'cast_power', 'weapon_set', 'observe_source'})
+    'read_ms', 'cast_power', 'weapon_set', 'observe_source', 'centre'})
 
 
 @dataclass(frozen=True)
@@ -49,6 +50,7 @@ class SpawnPlacementSpec:
     read_ms: int
     cast_power: int | None
     label_suffix: str
+    centre: str = TARGET
 
 
 def copy_range(value) -> tuple[int, int]:
@@ -71,7 +73,12 @@ def spawn_placement_spec(entry: dict) -> SpawnPlacementSpec:
         copy_range(entry['copies']), entry.get('radius_spell'), int(entry.get('radius_effect', 0)),
         bool(entry.get('victim', False)), bool(entry.get('kill', False)), None if no_xp is None else int(no_xp),
         float(entry['dummy_distance']), int(entry['read_ms']), entry.get('cast_power'),
-        entry.get('label_suffix', 'placement'))
+        entry.get('label_suffix', 'placement'), entry.get('centre', TARGET))
+    if spec.centre not in CENTRES:
+        raise ValueError(f'{spec.spell} {KIND} judges the radius around the dummy or the caster, not {spec.centre!r}')
+    if spec.centre == CASTER and (spec.radius_spell is None or spec.kill or spec.victim):
+        raise ValueError(f'{spec.spell} {KIND} centre caster judges a placement radius around the caster, without '
+                         f'kill or victim arms')
     if spec.trigger_target not in TRIGGER_TARGETS:
         raise ValueError(f'{spec.spell} {KIND} casts at the dummy or the caster, not {spec.trigger_target!r}')
     if not 1 <= spec.copies[0] <= spec.copies[1] <= MAX_COPIES:
@@ -128,7 +135,7 @@ def spawn_placement_scenario(class_file: dict, spec: SpawnPlacementSpec) -> tupl
     facts = facts_of(records, spec.trigger_spell)
     radius = None if spec.radius_spell is None else records.radius(int(spec.radius_spell), spec.radius_effect)
     if radius is not None:
-        if spec.trigger_target != TARGET:
+        if spec.trigger_target != TARGET and spec.centre != CASTER:
             raise ValueError(f'{spec.spell} {KIND} judges a placement only around a dummy the trigger is cast at')
         if spec.copies[0] != spec.copies[1]:
             raise ValueError(f'{spec.spell} {KIND} places an exact count of copies, not a range')
@@ -176,7 +183,8 @@ def spawn_placement_scenario(class_file: dict, spec: SpawnPlacementSpec) -> tupl
                 for index in range(spec.copies[0]):
                     steps += [read(f'copy {index} x', CASTER, 'owned_creature_copy_x', entry=spec.entry, index=index),
                               read(f'copy {index} y', CASTER, 'owned_creature_copy_y', entry=spec.entry, index=index)]
-                steps += [read('target x', unit, 'position_x'), read('target y', unit, 'position_y'),
+                centre = CASTER if spec.centre == CASTER else unit
+                steps += [read('target x', centre, 'position_x'), read('target y', centre, 'position_y'),
                           read('caster distance', CASTER, 'distance_2d', target=unit)]
             if spec.victim:
                 steps.append(read('attacking', CASTER, 'owned_creature_count', entry=spec.entry, target=unit))
@@ -208,8 +216,10 @@ def spawn_placement_scenario(class_file: dict, spec: SpawnPlacementSpec) -> tupl
                 + (' to kill it' if spec.kill else '') + f'; {spec.copies[0]}'
                 + (f' to {spec.copies[1]}' if spec.copies[1] != spec.copies[0] else '')
                 + f' creatures {spec.entry} are summoned and live {spec.read_ms} ms after the cast'
-                + (f', each within {radius:g} yd of the dummy (SpellRadius of {spec.radius_spell} effect '
-                   f'{spec.radius_effect})' if radius is not None else '')
+                + (f', each within {radius:g} yd of the {"caster" if spec.centre == CASTER else "dummy"} (SpellRadius '
+                   f'of {spec.radius_spell} effect {spec.radius_effect})' if radius is not None else '')
+                + (f'; the dummy stands beyond {radius:g} + {CASTER_MARGIN_YD:g} yd, so a spawn at the dummy lies '
+                   f'outside the radius' if spec.centre == CASTER else '')
                 + (', each attacking the dummy' if spec.victim else '') + '.')
     scenario = {
         'schema': 1,
@@ -222,6 +232,8 @@ def spawn_placement_scenario(class_file: dict, spec: SpawnPlacementSpec) -> tupl
     model = {'kind': KIND, 'metric': COUNT_METRIC, 'quote': entry.quote, 'copies': list(spec.copies),
              'radius': radius, 'victim': spec.victim, 'kill': spec.kill, 'grey_cap': grey_cap, 'arms': arms,
              'units': units, 'reads': reads}
+    if spec.centre == CASTER:
+        model['centre'] = CASTER
     expectation = Expectation(mark(spec, '').rstrip(), BEHAVIOUR_METRIC_DELTA, spec.spell, spec.trigger_spell, None,
                               str(spec.copies[0]) if spec.copies[0] == spec.copies[1]
                               else f'{spec.copies[0]}-{spec.copies[1]}',
@@ -289,11 +301,14 @@ def spawn_placement_verdict(base: Verdict, run: Run, model: dict) -> Verdict:
         distances = [math.hypot(x - value['target x'], y - value['target y']) for x, y in copies]
         detail['distances'] = distances
         measured = max(distances)
+        centre = 'caster' if model.get('centre') == CASTER else 'dummy'
         if measured > radius + DISTANCE_EPSILON_YD:
             return replace(base, status='alert', measured=measured, expected=radius, low=0.0, high=radius,
                            detail=detail,
-                           explanation=f'a copy stands {measured:g} yd from the dummy, beyond {radius:g} yd')
-        explanation.append(f'each within {radius:g} yd of the dummy (farthest {measured:g} yd, caster '
+                           explanation=f'a copy stands {measured:g} yd from the {centre}, beyond {radius:g} yd')
+        explanation.append(f'each within {radius:g} yd of the {centre} (farthest {measured:g} yd, caster '
+                           f'{caster:g} yd from the dummy)' if centre == 'caster' else
+                           f'each within {radius:g} yd of the dummy (farthest {measured:g} yd, caster '
                            f'{caster:g} yd away)')
     if model['victim']:
         attacking = value['attacking']

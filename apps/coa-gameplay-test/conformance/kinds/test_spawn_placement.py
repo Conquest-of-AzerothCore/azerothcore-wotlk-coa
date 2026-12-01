@@ -20,6 +20,11 @@ TRAP = {'spell': 803525, 'name': 'Brood Trap (spiderlings)', 'kind': 'spawn_plac
         'variant': 'spiderlings_attack', 'label_suffix': 'spiderlings_attack',
         'quote': 'and then attacked by Spiderlings.', 'trigger_spell': 803525, 'trigger_target': 'caster',
         'entry': 999298, 'copies': [2, 6], 'victim': True, 'dummy_distance': 3, 'read_ms': 1500, 'cast_power': 100}
+RING = {'spell': 805238, 'name': 'Mycelial Ring (twelve mushrooms around the caster)', 'kind': 'spawn_placement',
+        'variant': 'ring_mushrooms', 'label_suffix': 'ring_mushrooms',
+        'quote': 'and teaches you Mycelial Ring.', 'trigger_spell': 681056,
+        'trigger_target': 'caster', 'centre': 'caster', 'entry': 506018, 'copies': 12, 'radius_spell': 680764,
+        'radius_effect': 0, 'dummy_distance': 15, 'read_ms': 1000, 'cast_power': 1500}
 
 
 @unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
@@ -101,3 +106,45 @@ class SpawnPlacementTests(unittest.TestCase):
             self.generated({**THREE, 'unknown': 1})
         with self.assertRaises(ValueError):
             self.generated({**THREE, 'copies': [2, 3]})
+
+    def ring_judged(self, distances, **overrides):
+        _, [expectation] = self.generated(RING)
+        reads = expectation.model['reads']
+        values = {label: 0.0 for label in reads.values()}
+        for index, distance in enumerate(distances):
+            values[reads[f'copy {index} x']], values[reads[f'copy {index} y']] = 100.0 + distance, 50.0
+        values.update({reads['treatment spawns after']: float(len(distances)), reads['live']: float(len(distances)),
+                       reads['target x']: 100.0, reads['target y']: 50.0, reads['caster distance']: 15.0})
+        values.update({reads[key]: value for key, value in overrides.items()})
+        return judge_behaviour(base_verdict(expectation), FakeRun(values), expectation)
+
+    def test_a_caster_centred_ring_reads_the_caster_position_and_validates(self):
+        scenario, [expectation] = self.generated(RING)
+        run.validate(scenario, run.SIMULATED_CLOCK)
+        reads = expectation.model['reads']
+        by_label = {step.get('label'): step for step in scenario['steps']}
+        self.assertEqual((by_label[reads['target x']]['actor'], by_label[reads['target y']]['actor']),
+                         ('caster', 'caster'))
+        self.assertEqual(by_label[reads['caster distance']]['target'], 'dummy')
+        self.assertEqual([step['target'] for step in scenario['steps'] if step['action'] == 'cast'], ['caster'])
+        self.assertEqual(expectation.model['centre'], 'caster')
+        self.assertIn('of the caster', scenario['contract'])
+
+    def test_twelve_mushrooms_inside_the_radius_around_the_caster_pass(self):
+        self.assertEqual(self.ring_judged([1.0, 2.5, 3.9] + [2.0] * 9).status, 'ok')
+
+    def test_a_mushroom_beyond_the_radius_or_a_wrong_count_alerts_around_the_caster(self):
+        far = self.ring_judged([1.0] * 11 + [15.0])
+        self.assertEqual(far.status, 'alert')
+        self.assertIn('from the caster', far.explanation)
+        self.assertEqual(self.ring_judged([1.0] * 11).status, 'alert')
+
+    def test_a_caster_centre_needs_a_radius_and_no_kill_or_victim_arms(self):
+        for changes in ({'centre': 'ally'}, {'radius_spell': None}, {'victim': True}, {'dummy_distance': 6}):
+            entry = {key: value for key, value in {**RING, **changes}.items() if value is not None}
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                self.generated(entry)
+
+    def test_without_a_centre_the_dummy_centred_model_is_unchanged(self):
+        _, [expectation] = self.generated(THREE)
+        self.assertNotIn('centre', expectation.model)
