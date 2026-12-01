@@ -3314,7 +3314,9 @@
     "spell": 706027,
     "clause": "Reduces the cost of all spells and abilities by $s1%.",
     "labels": [
-      "706027 effect_value e0 #0"
+      "706027 behaviour_metric_delta cost_mana",
+      "706027 behaviour_metric_delta cost_energy",
+      "706027 behaviour_metric_delta cost_rage"
     ],
     "kind": "claim"
   },

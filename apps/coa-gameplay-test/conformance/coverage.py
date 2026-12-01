@@ -24,7 +24,8 @@ from expiry import BEHAVIOUR_EXPIRY
 from hits import NEVER_CAST, NO_HIT_EFFECT, UNMODELLED
 from kinds import kind_modules, kind_rows
 from metric_delta_options import option_rows
-from metric_delta_options.use_time_contrast import METRICS as USE_TIME_METRICS, NAME as USE_TIME_CONTRAST
+from metric_delta_options.use_time_contrast import (COST_METRIC as USE_TIME_COST, METRICS as USE_TIME_METRICS,
+                                                    NAME as USE_TIME_CONTRAST, PLAIN_COST as USE_TIME_PLAIN_COST)
 from passives import PASSIVE_DELTA, POWER_NAMES, RATING_NAMES
 from procs import DELTA_CHECK, PROC_CHECK, PROC_ENERGIZE_CHECK
 from profile import DbcSetMismatch, require_server_sha
@@ -542,7 +543,7 @@ STATE_PROMISES = {
     'school_prohibited': r'interrupt\w*|lock(?:s|ed|ing)? out|lockout|for \$\d*d',
     'object_scale': r'\bsize\b|\bscale\b',
     'healing_power': r'healing power|healing done', 'swim_speed_rate': r'swim\w*',
-    'skill_bonus': r'skill', 'mana_regen_interrupted': r'mana regenerat\w*',
+    'skill_bonus': r'skill', 'mana_regen_interrupted': r'mana regenerat\w*|mana to regenerate',
     'combat_rating_bonus': RATING_WORDS,
     'rooted': r'root\w*|unable to move',
     'stunned': r'stun\w*|unable to move|cannot move',
@@ -593,6 +594,7 @@ PLAIN_CRIT_SENTENCE = re.compile(rf'Increases (?:your critical strike chance|the
                                  rf'{PLAIN_CRIT_NAME}(?:(?:, | and ){PLAIN_CRIT_NAME})*) by \$\d*s\d+%\.?')
 PLAIN_USE_TIME_SENTENCE = re.compile(rf'Reduces the cast time of {PLAIN_CRIT_NAME}(?:(?:, | and ){PLAIN_CRIT_NAME})* by '
                                      rf'\$\d*s\d+%\.?')
+PLAIN_COST_SENTENCE = re.compile(r'Reduces the cost of all spells and abilities by \$\d*s\d+%\.?')
 KIND_ROW_TABLES = {'EVIDENCE': EVIDENCE, 'METRIC_EVIDENCE': METRIC_EVIDENCE, 'STATE_PROMISES': STATE_PROMISES,
                    'CONTRAST_PROOF': CONTRAST_PROOF}
 KIND_ROW_OVERRIDES = frozenset()
@@ -832,8 +834,15 @@ def use_time_partners_hold(verdict: Verdict, text: str, partners: tuple[Verdict,
     if not moved or any(abs(other.measured - other.expected) > (other.high - other.low) / 2
                         or (other.high - other.low) / 2 >= min(moved) / 2 for other in held.values()):
         return False
-    conditional = PLAIN_USE_TIME_SENTENCE.fullmatch(text.strip()) is None
-    return not conditional or any(gain == 0 for gain in gains)
+    return plain_use_time(verdict, text) or any(gain == 0 for gain in gains)
+
+
+def plain_use_time(verdict: Verdict, text: str) -> bool:
+    if PLAIN_USE_TIME_SENTENCE.fullmatch(text.strip()) is not None:
+        return True
+    return (verdict.detail[USE_TIME_CONTRAST].get(USE_TIME_PLAIN_COST) is True
+            and verdict.detail[PASSIVE_METRIC] == USE_TIME_COST
+            and PLAIN_COST_SENTENCE.fullmatch(text.strip()) is not None)
 
 
 def judged_sentence(clause: str, sentence: str) -> str:

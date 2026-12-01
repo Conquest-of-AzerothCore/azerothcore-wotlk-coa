@@ -2284,6 +2284,66 @@ class UseTimeContrastPartnerTest(unittest.TestCase):
             self.assertEqual(self.evidence(self.NEXT, *self.pair()), [DATA])
 
 
+class PlainCostClassKeyTest(unittest.TestCase):
+    ALL = 'Reduces the cost of all spells and abilities by $s1%.'
+    MANA = '706027 behaviour_metric_delta cost_mana'
+    ENERGY = '706027 behaviour_metric_delta cost_energy'
+    RAGE = '706027 behaviour_metric_delta cost_rage'
+    ARMS = (MANA, ENERGY, RAGE)
+    GAINS = {MANA: -16, ENERGY: -2, RAGE: -8}
+
+    def arm(self, label, plain_cost=True, metric='spell_power_cost'):
+        contrast = {'arms': list(self.ARMS), 'gain': self.GAINS[label], **({'plain_cost': True} if plain_cost else {})}
+        stamped = judged(label, BEHAVIOUR_METRIC_DELTA, metric, contrast=LEARNED_CONTRAST,
+                         use_time_contrast=contrast)
+        gain = self.GAINS[label]
+        return replace(stamped, measured=gain, expected=gain, low=gain, high=gain)
+
+    def evidence(self, text, *verdicts):
+        return evidence_of([claim(text, *(verdict.label for verdict in verdicts))], list(verdicts))[0]
+
+    def test_the_all_spells_cost_sentence_counts_with_the_class_key_and_no_zero_arm(self):
+        self.assertEqual(self.evidence(self.ALL, *(self.arm(label) for label in self.ARMS)), [BEHAVIOUR])
+
+    def test_the_all_spells_cost_sentence_without_the_class_key_needs_a_zero_arm(self):
+        self.assertEqual(self.evidence(self.ALL, *(self.arm(label, False) for label in self.ARMS)), [DATA])
+
+    def test_the_class_key_does_not_exempt_another_cost_sentence(self):
+        self.assertEqual(self.evidence('Reduces the mana cost of Serpent\'s Fang by $s1%.',
+                                       *(self.arm(label) for label in self.ARMS)), [DATA])
+        self.assertEqual(self.evidence('Your next spell costs $s1% less.',
+                                       *(self.arm(label) for label in self.ARMS)), [DATA])
+
+    def test_the_class_key_on_a_cast_time_read_exempts_nothing(self):
+        self.assertEqual(self.evidence(self.ALL, *(self.arm(label, metric='spell_cast_time_ms')
+                                                   for label in self.ARMS)), [DATA])
+
+    def test_a_named_arm_absent_still_stays_data(self):
+        self.assertEqual(self.evidence(self.ALL, self.arm(self.MANA), self.arm(self.ENERGY)), [DATA])
+
+    def test_mutant_without_the_cost_sentence_keeps_the_arms_at_data(self):
+        with mock.patch('coverage.PLAIN_COST_SENTENCE', re.compile(r'(?!)')):
+            self.assertEqual(self.evidence(self.ALL, *(self.arm(label) for label in self.ARMS)), [DATA])
+
+
+class ManaRegenPromiseTest(unittest.TestCase):
+    LABEL = '560188 behaviour_metric_delta regen_interrupted'
+
+    def evidence(self, text):
+        verdict = judged(self.LABEL, BEHAVIOUR_METRIC_DELTA, 'mana_regen_interrupted', contrast=LEARNED_CONTRAST)
+        return evidence_of([claim(text, self.LABEL)], [verdict])[0]
+
+    def test_mana_to_regenerate_promises_the_interrupted_regeneration_read(self):
+        self.assertEqual(self.evidence('Allows $s1% of your mana to regenerate while in combat.'), [BEHAVIOUR])
+
+    def test_mana_regeneration_still_promises_it(self):
+        self.assertEqual(self.evidence('Allows $s1% of your mana regeneration to continue while casting.'),
+                         [BEHAVIOUR])
+
+    def test_an_unpromised_clause_stays_data(self):
+        self.assertEqual(self.evidence('Increases your Spirit by $s1%.'), [DATA])
+
+
 class SummonPendingEvidenceTest(unittest.TestCase):
     def test_summon_pending_is_registered_as_event_evidence(self):
         label = '1200012 behaviour_metric_delta summon_ritual'
