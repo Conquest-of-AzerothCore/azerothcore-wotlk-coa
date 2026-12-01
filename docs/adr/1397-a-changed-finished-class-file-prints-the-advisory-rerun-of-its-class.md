@@ -10,8 +10,8 @@ ADR 0591 prints the rerun of every finished class when a shared engine file chan
 to a CoA file, although a class's own files (`src/server/coa/Ascension<Class>*`, `docs/coa/class-conformance.md`
 14.1) and the shared CoA files can move the measurements of a finished class as much as an engine file. Every
 `.cpp` and `.h` file under `src/server/coa/` is classified (777 files at `cc8150d1b8`, all direct children), so a
-path rule can say, for each of them, which finished classes to rerun. This ADR is part 1: the classification and its
-guard. The printed selection follows in part 2.
+path rule can say, for each of them, which finished classes to rerun. This ADR covers the classification and its
+guard (part 1) and the printed rerun (part 2).
 
 ## Considered options
 
@@ -63,11 +63,14 @@ Part 2: the printed rerun.
 - Condition for required, not implemented: the class rule becomes required for class N when the command printed by
   14.5, run for class N alone on a quiet workstation, records a total `seconds` under 300 in its `rerun.json`; the
   switch is a new owner-approved ADR that supersedes the advisory clause of this one, and needs the weekly full run
-  installed first. No switch, set or flag for it exists in the tooling.
+  installed first. No switch, set or flag for it exists in the tooling. The measurement that counts is the command
+  14.5 prints at the time of the measurement: the long `rerun` today, `rerun --short` only after the owner switches
+  14.5 (ADR 1396, owner question O-1). Measured, not a decision: the short Necromancer rerun `--class 23 --short`
+  recorded 237.078 s (run W, ADR 1396, Measured runs); it does not meet the condition while 14.5 prints the long form.
 
 ## Consequences
 
-- Tests: `tools/test_class_files.py` (7 tests, among them the seeded
+- Tests: `tools/test_class_files.py` (8 tests, among them the seeded
   `test_classification_errors_find_each_defect` and the prefix-boundary table) and the selection and printing tests
   in `tools/test_source.py` (one class file, two classes, a shared file, shared plus class, engine over both, an
   unclassified file, nothing printed, the JSON result without a failing status).

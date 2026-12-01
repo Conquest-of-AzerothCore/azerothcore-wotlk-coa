@@ -95,9 +95,12 @@ interrupt; a refusal before generation (bad selection, records or `--out`) exits
 
 ## Short rerun
 
-A short rerun runs the same generated scenarios with about 1,500 trials per screened rate family instead of the
-long form's thousands (ADR 1396). It is a regression screen, never a count of record. `short.py` plans it from a
-generated manifest, `screen.py` judges it, and `rerun --short` runs it:
+A short rerun runs the same generated scenarios with about 1,500 trials per screened rate family, more for proc
+families stating less than 15%, instead of the long form's thousands (ADR 1396). `rerun --short` is a regression
+screen, never a count of record. Until the owner switches 14.5 (`docs/coa/class-conformance.md`; ADR 1396, owner
+question O-1), the printed long command is the one the rule asks for, and `--short` does not replace it.
+`--class N --short` screens one class. `short.py` plans it from a generated manifest, `screen.py` judges it, and
+`rerun --short` runs it:
 
 ```sh
 python3 -B conformance.py rerun --short --records FILE [--class N]... [--generated DIR] [--out DIR] \
@@ -107,8 +110,8 @@ python3 -B conformance.py rerun --short --records FILE [--class N]... [--generat
 `--records` must name a count of record for every selected generation; otherwise the command runs nothing, writes no
 `rerun.json` and exits 2 with one line on stderr, the generations without a record sorted: `rerun: --short needs a
 count of record for every selected generation; none for felsworn/all, primalist/all: add each to the --records map as
-a compare/<generation> directory of a long rerun (rerun without --short), or select only generations that have one
-with --class`.
+a compare/<class_name>-<generation> directory of a long rerun (rerun without --short), or select only generations
+that have one with --class`.
 
 `--generated DIR` (only with `--short`) runs the scenarios of `DIR/<class_name>-<generation>/manifest.json`, for
 example the `generated/` folder of an earlier rerun, instead of generating; a selected generation without its manifest
@@ -130,14 +133,14 @@ or without `--short`.
   5%), the count at which an unbanded 20% relative drop keeps the power it has at 15%. `short.family_target` computes
   with `short.drop_detection`, the judge's own rule (Wilson 99%, then `compare.banded_rate` for a banded model; a
   `most_procs_per_trigger` model is judged without the band), the chance that one short run flags a 20% relative
-  drop on the kept parts of the 1,500 budget (T1's rounding) and on those of the scaled target (the fewest whole
+  drop on the kept parts of the 1,500 budget (the rounding above) and on those of the scaled target (the fewest whole
   parts reaching it, ceil(target / part trials)). The family takes the scaled target when it flags the drop more
   often there (`scaled_by_chance`) and keeps 1,500 otherwise (`no_power_gain`: at 5% the band absorbs the drop at the
   scaled target, 27.5% at 1,892 trials against 5.4% at 5,676). A banded family keeping 10 parts or more at either
   budget is judged by the between-part t interval (`compare.between_part_judgement`), which the power function does
   not model: it keeps 1,500 (`power_not_modelled`) and no figure is recorded for that budget. A chosen scaled target
   reaching the family's long trial count keeps the family long (`chance_budget`). Families at 15% or more and rate
-  hit ratios keep 1,500 and T1's rounding.
+  hit ratios keep 1,500 and the rounding above.
 - **Families that stay long**, first match: `no_proc_entry` and `ambiguous_trials` (no or several class-file entries
   carry the label), `missing_parts` (fewer entries than `parts`), `shared_entries` (an entry holds a check other than
   the rate's and `proc_energize_amount`), `miss_exclusion` (proc model with `miss_exclusion`), `small_delta` (hit
@@ -191,16 +194,30 @@ outside the screened families, a family flagged for `cases` whatever its confirm
 judged); `review` (an unintended listed change of another label, or a confirmed family); `clean`. Its
 `failed_cases` and `missing` count keys outside the screened families. Exits are the long rerun's: 0 `CLEAN` when
 every generation is clean, statistical flags and void checks not confirmed included; 1 `REVIEW`; 2 `FAILED` on an
-`error` generation or a stop. Printed, in this order, each on one console line (wrapped here):
+`error` generation or a stop. Printed, in this order, each on one console line (wrapped here). Measured, run W
+(Necromancer, unchanged code, `--class 23 --short`, 2026-12-01), copied from its console log, the output directory
+shortened to `<out>`:
 
 ```text
-necromancer-all: review (2175 scenarios, 0 unintended, 0 missing; 26 screened, 2 flagged: 1 confirmed,
+necromancer-all: review (2176 scenarios, 22 unintended, 0 missing; 26 screened, 1 flagged: 0 confirmed,
   1 not confirmed, 0 could not be judged; 1 not screened)
 note: necromancer-all 300958 behaviour_hit_ratio frozen_crit_rate: void check not reproduced in the long form
-SHORT: 27 rate families: 24 nothing flagged, 1 flagged and confirmed, 1 flagged and not confirmed (0 case failures,
-  1 void checks), 0 could not be judged, 1 not screened (long form run instead); confirmation 412 cases
-RERUN: REVIEW <out>/rerun.json 301.4 s, 2175 cases, 1.2 min per 1000 cases
+SHORT: 27 rate families: 25 nothing flagged, 0 flagged and confirmed, 1 flagged and not confirmed (0 case failures,
+  1 void checks), 0 could not be judged, 1 not screened (long form run instead); confirmation 260 cases
+reason: necromancer-all review
+RERUN: REVIEW <out>/rerun.json 237.078 s, 2176 cases, 0.94 min per 1000 cases
 ```
+
+On unchanged code the command currently ends `RERUN: REVIEW`, exit 1, as in run W above: labels outside the screen
+differ from the record as they do between two long runs. Measured: run W 22 unintended listed changes; the nine-class
+run S9-1 13 to 63 per generation, plus 4 generations `incomplete` from failed cases (a lane leak of the Cultist
+ritual case `804777` that predates the short rerun); the long rerun `C3` against its own records 11 to 59 per
+generation it diffed (ADR 1396, Measured runs). Read the `SHORT:` line for the screen: `flagged and confirmed` is its
+regression signal; then the `incomplete` generations with their `note:` lines, and `impact.md` set against the
+long-vs-long noise. Exit 0 does not prove the absence of a regression (What the short rerun cannot see, item 1, below).
+
+The time printed on the `RERUN:` line is `rerun.json` `seconds`, the whole command including the confirmation run;
+`minutes_per_1000_cases` divides the main gameplay stage only by the main run's cases.
 
 A `note:` line names each family whose flag the long form did not settle: `case failure not reproduced in the long form,
 generation incomplete`, `void check not reproduced in the long form`, or `could not be judged (<why>)` with `<why>` one
@@ -231,7 +248,8 @@ What the short rerun cannot see (the weekly long rerun is the net for all of the
    About 1% of healthy families flag (1.0% at 15%, derived). 30% to 27% is flagged in about 1 run of 2 (49.0%) and
    40% to 35% in about 9 of 10 (92.4%) at 1,500 trials (derived).
 
-   The long form is judged on every part: a banded family with a `residual` key at its residual z (3.481 in `C1`),
+   The long form is judged on every part: a banded family with a `residual` key at its residual z (3.481 in `C1`, a
+   full long rerun of this tree kept outside the repository, ADR 1396),
    another banded family with 10 parts or more by the between-part t interval (not modelled), the others like the
    short run. For the 31 screened proc families of `C1` stating less than 15%, all banded, at their own trial counts
    (derived; a range covers the families whose figure the function computes):
@@ -269,6 +287,8 @@ What the short rerun cannot see (the weekly long rerun is the net for all of the
 10. It is never a count of record; its compare outputs are refused as records.
 11. A linked derivative label is compared on its own status, so its flip that only mirrors a rate label reading
     `measured` is not listed; the rate label itself is screened.
+12. Families with zero-hit parts can void by chance; each void costs its long form as confirmation (Necromancer
+    `300958 frozen_crit_rate` in runs W and M, not in S9-1; measured).
 
 ## Method rule
 

@@ -12,7 +12,10 @@ After a shared engine change, section 14.5 of `docs/coa/class-conformance.md` (A
 rerun of every finished class. Most of its time is rate families: scenarios repeated part after part to count a
 chance by repetition.
 
-Standing owner rulings (`design.md`, section 6):
+Standing owner rulings (`design.md`, section 6). `design.md`, `short-rerun-design.md` (the "design" below) and
+`low-n-screen/` live in `.agents/plans/faster-test-execution/`, which is gitignored and not in the repository; `C1`
+and `C3` are two full long reruns of the measurement worktree (`.cache/phase1/control-1` and
+`.cache/phase1/control-3-quiet`), also outside the repository.
 
 - `design.md:270`: "Phase 2 is a regression screen only; counts of record keep the long method."
 - `design.md:280`: "The scheduled full run of all finished classes is weekly, not nightly: the owner cannot afford a
@@ -32,9 +35,9 @@ The experiment (`low-n-screen/results.md`, Necromancer, one binary, nine runs, e
   5 of 7 (missed: `92122` -20%, `704724` -10%).
 - False alerts: 0 of 74 live checks at 1,500 on identical code (measured); 8 of 422 family-windows = 1.90% pooled in
   virtual screens cut from the two long runs (derived).
-- Nine-class rerun at 1,500: 36.6 to 38.2 min against 52.70 min (projection, not a measurement, additive model of
-  `low-n-screen/protocol.md` 5.8). The design's own figure, about 30.6-32 min on `C3`'s phases before the parts this
-  revision keeps long, is review-derived and not verified.
+- Nine-class rerun at 1,500: 36.6 to 38.2 min against 52.70 min (projection, superseded by the measurement: run
+  S9-1 took 30.47 min, Consequences, Measured runs; additive model of `low-n-screen/protocol.md` 5.8). The design's
+  own figure, about 30.6-32 min on `C3`'s phases before the parts this revision keeps long, is review-derived.
 
 ## Options
 
@@ -118,7 +121,7 @@ flags a 20% drop no more often (`no_power_gain`), 16 because their short judge p
   judged by the rules above only (a verdict carrying a screened label under another check is diffed like any other
   label), and a verdict carrying `linked_from` whose references name a screened label is compared on its own status on
   both sides, so a linked label turning from `closed` to `unmodelled` because the rate label reads `measured` is not
-  listed. `compare/<generation>/screen.md` lists every screened family, `impact.md` the other labels.
+  listed. `compare/<class_name>-<generation>/screen.md` lists every screened family, `impact.md` the other labels.
 - A flagged family is confirmed by one fresh long-form run of all its parts, never a vote and never the screen's data.
   `screen.confirmation`, first match: `not_judged` when a part of the family failed or has no result; `confirmed` when
   one of the family's labels (the rate label and a riding energize label), matched on (label, check), exists on one
@@ -155,9 +158,18 @@ flags a 20% drop no more often (`no_power_gain`), 16 because their short judge p
   and void checks not reproduced and families that could not be judged, with why; one `SHORT:` line states the
   categories and ends with the confirmation's case count or `no confirmation run`. `rerun.json` keeps schema 1 and its
   keys and adds `short` and per-generation `screen`.
-- Rule 14.5 is not switched here (plan T6, owner questions O-1, O-4, O-5).
+- Rule 14.5 is not switched here (plan T6, owner questions O-1, O-4, O-5). Until the owner decides O-1, `rerun
+  --short` does not replace the long rerun that 14.5 prints and asks for.
 
 ## Consequences
+
+The status on unchanged code. The command currently ends `RERUN: REVIEW`, exit 1, on unchanged code: labels outside
+the screen differ from the record as they do between two long runs. Measured: run W (Necromancer) 22 unintended
+listed changes; run S9-1 (nine classes) 13 to 63 per generation, plus 4 generations `incomplete` from failed cases;
+the long rerun `C3` against its own records 11 to 59 per generation it diffed (`rerun.json` of each run). What to read
+is the `SHORT:` line: `flagged and confirmed` is the screen's regression signal; then the `incomplete` generations
+with their `note:` lines, and `impact.md` set against the long-vs-long noise. Exit 0 does not prove the absence of a
+regression (limits below, item 1).
 
 Limits, in plain terms (design 10); the weekly long pass is the net for all of them:
 
@@ -213,12 +225,15 @@ Limits, in plain terms (design 10); the weekly long pass is the net for all of t
 10. It is never a count of record; its compare outputs are refused as records.
 11. A linked derivative label is compared on its own status; its flip that only mirrors a rate label reading
     `measured` is not listed; the rate label itself is screened.
+12. Families with zero-hit parts can void by chance; each void costs its long form as confirmation (Necromancer
+    `300958 frozen_crit_rate` voided in runs W and M and not in S9-1; in W its 260-part long form was the whole
+    confirmation, 55.674 s of gameplay; measured).
 
 Further consequences:
 
 - Expected false flags: about 1% per screened family, 1.4 to 2.6 per nine-class pass of 138 families at 1.0% to 1.9%
   (derived); a flag costs confirmation time, never a verdict. Confirmation cost about 1.5 min per pass with one or
-  two flags (review-derived).
+  two flags (review-derived; measured 60.99 s in run W with one flag, 65.404 s in S9-1 with two).
 - Rule 14.5 (design 11, plan T6, not started without the owner's go): the source stage would print
   `conformance.py rerun --short --records <count-of-record map>`, with the weekly long `rerun` as the safety net and
   counts of record on the long method. Preconditions, both owner questions: a count-of-record map naming all 10
@@ -228,13 +243,33 @@ Further consequences:
   this screen [one fresh long run, no vote]; O-3 the three +2.0 hit-ratio families stay long [long]; O-4 [none, T6
   waits]; O-5 [none, T6 waits].
 - Not verified (design 13): whether the true false-flag rate per screened family is nearer 1.0% or 1.9%; that
-  streamed families' per-part isolation checks behave the same with fewer parts; the nine-class short time; whether
+  streamed families' per-part isolation checks behave the same with fewer parts; whether
   `C3` ran on a quiet machine (start load 9.32); the review-derived hit-ratio power figures and miss-exclusion alert
   shares; the power of the between-part t interval (16 `power_not_modelled` families and 14 long forms of the table
   above);
   that `bonus.expected` equals the manifest's `expected_delta` for every rate hit ratio.
-- Measured runs (plan T4 Necromancer smoke and mutant runs, T5 one quiet nine-class pass against `C3`, R_total <=
-  0.80, flag caps 3 / 2 / 7) are recorded here when done; none is measured yet.
+- Measured runs, 2026-12-01, all on one worldserver binary (sha256 `59a393e6...cf5`), tree `c29d250694` (this
+  branch merged into the measurement worktree), simulated clock, 4 gameplay jobs, each started after a passed
+  quiet-machine gate; the records are the `C3` compare outputs. Run outputs: `.cache/short-rerun/runs/<run>/` of the
+  measurement worktree (not in the repository).
+  - Run W, Necromancer, unchanged code, `--class 23 --short` (measured): main gameplay 122.746 s against 241.353 s,
+    the mean of five same-day long Necromancer gameplay stages (ratio 0.509); main plus confirmation gameplay
+    178.420 s (0.739). Total `seconds` 237.078 for 2,176 cases, with a 260-case confirmation; no same-day long
+    Necromancer rerun gives a total to compare. 1 family flagged (`300958 frozen_crit_rate`, void), not confirmed.
+    Status `review`, exit 1, from 22 unintended labels outside the screen.
+  - Run M, Necromancer with seven injected rate regressions (measured): 6 of 7 flagged and 6 confirmed; missed
+    `704724` at -10% (reference chance of an alert 0.483). The four -50% families flagged `alert` and were confirmed.
+    Total `seconds` 245.281, confirmation 700 cases.
+  - Run S9-1, nine classes, `--short` (measured): total `seconds` 1828.288 (30.47 min) against 2914.967 (48.58 min)
+    for the long `C3`, ratio 0.627; main gameplay 1596.407 s against 2724.627 s, ratio 0.586. `C3` itself started at
+    load 9.32 (not verified as quiet), so these ratios may be optimistic. 19,393 cases against 29,113. 2 families
+    flagged, both Felsworn (`300490 proc_rate` alert, `300489 crit_energy_half` shift), neither confirmed
+    (confirmation 385 cases, all passed). 4 failed cases set 4 generations `incomplete`; their cause is the lane leak
+    of the Cultist ritual case `804777` (an unowned summon left in combat on the lane), which predates this branch and
+    also failed one case of `C3`; no kept part of a screened family is involved. Two `e0` labels outside the screen
+    moved `closed` to `unmodelled` (templar `520017`, sun_cleric `680663`); not investigated.
+  - Plan pass rules: R_total <= 0.80 passed (0.627); the flag caps passed (W 1 of at most 3, M 1 unmutated of at most
+    2, S9-1 2 of at most 7); the plan's rule of no vocabulary change failed in S9-1 (the two `e0` moves above).
 
 Built and guarded:
 

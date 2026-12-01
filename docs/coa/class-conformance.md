@@ -806,7 +806,10 @@ When the class reaches its count of record:
   that archive (`conformance.py audit --results ... --build ...`). The Templar has no such single-build set, so rule
   changes cannot be re-audited on it until its next counted pair;
 - add the class to `FINISHED_CLASSES` and `GENERATIONS` in `CONF/snapshots.py` and commit its digest file
-  (`python -B snapshots.py write --class N`) in the commit that records the count (ADR 0590).
+  (`python -B snapshots.py write --class N`) in the commit that records the count (ADR 0590);
+- record a count of record per generation in the records map of the rerun: the archived compare output above holds
+  `verdicts.json` and is accepted; which output is recorded is the owner's call (ADR 1396, owner question O-4), and
+  the PR names it ([conformance-start-a-class.md](conformance-start-a-class.md), step 13).
 
 Publication (push, PR) needs the owner's go.
 
@@ -1181,7 +1184,14 @@ in the same commit; the owner assigns the final number at merge.
   `incomplete`, `no_record` or `error`; the PR states each diff's result. Another engine file (`Player.cpp`, for
   example) prints nothing, and the same rerun applies when it can reach a finished class's measurements.
   The short rerun (ADR 1396) needs a count of record per generation; what a finishing session records is in
-  [conformance-start-a-class.md](conformance-start-a-class.md), step 13.
+  [conformance-start-a-class.md](conformance-start-a-class.md), step 13. `rerun --short` is a regression screen,
+  never a count of record. Until the owner switches 14.5 (ADR 1396, owner question O-1), the printed long command is
+  the one this rule asks for, and `--short` does not replace it; `--class N --short` screens one class. On unchanged
+  code `rerun --short` currently ends `RERUN: REVIEW`, exit 1, because labels outside the screen differ from the
+  record as between two long runs (measured: run W, Necromancer, 22 unintended; run S9-1, nine classes, 13 to 63 per
+  generation; ADR 1396, Measured runs). Read its `SHORT:` line, where `flagged and confirmed` is the regression
+  signal; exit 0 does not prove the absence of a regression (`CONF/README.md`, Short rerun, What the short rerun
+  cannot see).
 - **Finished-class and shared CoA files** (ADR 1397). Every `.cpp` and `.h` file under `src/server/coa/` is
   in exactly one of three categories. A file is *owned* by a class when its name starts with that class's prefix
   (`Ascension<Class>`, table `CLASS_FILE_PREFIXES` in `tools/check_source.py`, classes 12-32) followed by an
@@ -1197,8 +1207,10 @@ in the same commit; the owner assigns the final number at merge.
   all-class command; a class file changed with a shared engine file keeps the engine rule. This is advisory (`advisory`
   true, `enforced` false): nothing fails. It becomes required for class N only when that command, run for class N
   alone on a quiet workstation, records a total under 300 seconds in its `rerun.json`, by a new owner-approved ADR, and
-  once the weekly full run is installed. That weekly full run (`design.md:280`, not installed) is the net for what the
-  path rule cannot see.
+  once the weekly full run is installed. The measurement counts on the command 14.5 prints at the time: the long
+  `rerun` today, `--short` only after O-1 (the short Necromancer rerun measured 237.078 s in run W; not a decision).
+  That weekly full run (`.agents/plans/faster-test-execution/design.md:280`, gitignored, not in the repository; not
+  installed) is the net for what the path rule cannot see.
 - **Shared spells and fixtures** (ADR 0597). The class map flags, per spell, the other classes whose spell list holds
   it (`shared_with`), and lists the spell ids more than one class file uses (`shared_class_file_spells`). At
   019887b267: 81 Dodge, 107 Block, 6603 Auto Attack and 552011 Resilient Constitution in both Templar and Necromancer

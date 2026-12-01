@@ -605,8 +605,8 @@ class ToolJobsTest(RerunCase):
 
 NECRO = 'necromancer-all'
 REFUSAL = ('rerun: --short needs a count of record for every selected generation; none for necromancer/all, '
-           'templar/stack: add each to the --records map as a compare/<generation> directory of a long rerun (rerun '
-           'without --short), or select only generations that have one with --class')
+           'templar/stack: add each to the --records map as a compare/<class_name>-<generation> directory of a long '
+           'rerun (rerun without --short), or select only generations that have one with --class')
 LONG_KEYS = {'schema', 'status', 'reason', 'head', 'started_utc', 'seconds', 'finished_classes', 'selected', 'cases',
              'minutes_per_1000_cases', 'phases', 'gameplay', 'machine', 'verify', 'entries'}
 ENTRY_KEYS = {'class_id', 'class_name', 'generation', 'scenarios', 'failed_cases', 'missing', 'state', 'reason',
