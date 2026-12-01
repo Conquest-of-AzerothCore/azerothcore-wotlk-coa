@@ -31493,6 +31493,34 @@
       "observe_source": "Enduring Exoskeleton 503960 Effect[1] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL EffectTriggerSpell 503953; the script casts 503953 on the owner (AscensionVenomancerEvents.cpp:180). 503953 Effect[0] SPELL_EFFECT_ENERGIZE MiscValue 1 (Rage), BasePoints 19 + 1 = 20 raw, shown as $/10;503953s1 = 2 Rage. The proc is a class roll, so the effect spell is cast directly at the caster (the proc_rate entry measures the chance and the proc_energize_amount 0 verdict the mana part through the real proc); the harness holds Beetle Form 803183 (the only form with a Rage pool) and sets the Rage to 0 after it (phase_power, regeneration disabled), as Hive Instinct 804968 does for Energy: the Rage reads 0 before the cast (control) and 20 after it. Reference search 2026-12-01 (coa-history spell 503953: 24272 SPELL_ENERGIZE events in 45 logs, min 2, max 54, mean 28); ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
     },
     {
+      "spell": 503960,
+      "name": "Enduring Exoskeleton (a forced class roll procs on every strike past the 1 sec gate)",
+      "kind": "metric_delta",
+      "variant": "forced_roll",
+      "label_suffix": "forced_roll",
+      "quote": "Direct damage taken now has a $h% chance to generate $/10;503953s1 Rage and $503953s2% base mana.",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "forced_roll": 503960,
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 5,
+        "wait_ms": 1200
+      },
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 503953
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "observe_source": "Enduring Exoskeleton 503960 (ProcChance 30, spell_proc Chance 100 so the script roll is the only gate) rolls in AscensionVenomancer::Chance (AscensionVenomancer.cpp), which applies SPELLMOD_CHANCE_OF_SUCCESS before the roll (owner ruling O-12, Venomancer ADR 0026), with a 1000 ms script timer (AscensionVenomancerEvents.cpp:52), then casts 503953 on the owner. forced_roll sets the +1000% mutant on 503960 (30% x 11, clamped to 100%) and reads it removed. A striker (creature 36) casts Light of the Naaru 41394 (SCHOOL_DAMAGE) at the caster five times 1200 ms apart (past the 1000 ms timer), after a Greatness 60235 self cast as the trigger step. Control: the same strikes before 503960 is learned give no 503953 cast (0). After the learn every strike procs: 503953 spell_cast_count 5. Unforced, five procs out of five strikes is 0.3^5 = 0.24% per run (both runs of a pair 5.9e-6), so 5 shows the forcing reaches the class roll. Reference search 2026-12-01 (coa-history spell 503953, 186 logs): 24272 SPELL_ENERGIZE events in 45 logs, min 2, max 54, mean 28; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
       "spell": 805778,
       "name": "Weakening Venom (the helper 706000 lowers an enemy's attack power by 234)",
       "kind": "metric_delta",
