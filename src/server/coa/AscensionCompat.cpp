@@ -10803,8 +10803,12 @@ public:
                     spellInfo->AttributesEx4 |= SPELL_ATTR4_ONLY_FLYING_AREAS;
                     break;
                 case 256779:
+                {
+                    constexpr uint32 TenYardRadius = 13;
                     spellInfo->AttributesEx5 |= SPELL_ATTR5_AI_DOESNT_FACE_TARGET;
+                    spellInfo->Effects[EFFECT_0].RadiusEntry = sSpellRadiusStore.LookupEntry(TenYardRadius);
                     break;
+                }
                 case 979871:
                 case 979872:
                     if (spellInfo->Effects[EFFECT_2].Effect == SPELL_EFFECT_APPLY_AURA &&

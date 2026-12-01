@@ -1,6 +1,7 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
 #include "AscensionBarbarianCompletion.h"
+#include "AscensionBattlegroundCombat.h"
 #include "Creature.h"
 #include "DBCStores.h"
 #include "Item.h"
@@ -270,15 +271,16 @@ public:
         Player const* player = caster ? caster->ToPlayer() : nullptr;
         if (!player || player->getClass() != CLASS_BARBARIAN || info->SpellFamilyName != 18)
             return;
+        AscensionBattlegroundCombat::StatTermReader const terms(const_cast<Player*>(player), info, index);
         if (!index && Family(info, 1, 262144) && player->HasAura(570242))
-            value += player->GetStat(STAT_AGILITY) * 0.2f;
+            value += terms.Stat(STAT_AGILITY) * 0.2f;
         if (player->HasAura(560446) && ((!index && Family(info, 1, 1048576)) ||
             (index == 2 && Family(info, 1, 64))))
-            value += player->GetStat(STAT_STRENGTH) * 0.3f;
+            value += terms.Stat(STAT_STRENGTH) * 0.3f;
         if (!index && info->Id == 560521 && player->HasAura(705235))
             value += player->GetStat(STAT_AGILITY) * 0.1f;
         if (info->Id == 255846 && index == 1)
-            value += player->GetTotalAttackPowerValue(RANGED_ATTACK) * 0.15f;
+            value += terms.AttackPower(RANGED_ATTACK) * 0.15f;
         if (info->Id == 804143 && !index)
             value += player->GetTotalAttackPowerValue(RANGED_ATTACK) * 0.055f;
         if ((info->Id == 801753 || info->Id == 803908) && index == 1)

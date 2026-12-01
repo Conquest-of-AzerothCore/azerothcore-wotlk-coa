@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "name": "Summon Inferno books are Warlock only (#14425)",
+  "contract": [
+    "#14425: 'Summon Inferno' is stock Warlock spell 1122 (Inferno, SpellFamilyName 5). Two books teach it with",
+    "spell 55884 (learn) plus 1122: 9214 'Grimoire of Inferno' (world AllowableClass -1280, which admits every",
+    "class from 12 up, so every CoA class) and 1000437 'Demonology Tome: Inferno' (AllowableClass -1, every",
+    "class). Player::CanUseItem checks only AllowableClass and nothing ties 1122 to the learner's class, so any",
+    "CoA class could learn and cast it. Ruling by the PR author: Warlock only; both books now carry",
+    "AllowableClass 256 (class 9). A level-60 Primalist (class 31) must be unable to use either book, keeping the",
+    "book and not learning 1122; a level-60 Warlock control uses the same books and learns 1122. Both books",
+    "require level 50."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "primalist",
+      "race": 1,
+      "class": 31,
+      "level": 60
+    },
+    {
+      "id": "warlock",
+      "race": 1,
+      "class": 9,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login settle",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: primalist does not know Inferno yet",
+      "actor": "primalist",
+      "metric": "knows_spell",
+      "spell": 1122,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: warlock does not know Inferno yet",
+      "actor": "warlock",
+      "metric": "knows_spell",
+      "spell": 1122,
+      "equals": 0
+    },
+    {
+      "action": "add_item",
+      "actor": "primalist",
+      "item": 9214
+    },
+    {
+      "action": "use_item",
+      "label": "The Primalist tries Grimoire of Inferno",
+      "actor": "primalist",
+      "item": 9214,
+      "spell": 55884
+    },
+    {
+      "action": "assert",
+      "label": "The Primalist keeps Grimoire of Inferno unused",
+      "actor": "primalist",
+      "metric": "item_count",
+      "item": 9214,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Grimoire of Inferno does not teach the Primalist Inferno",
+      "actor": "primalist",
+      "metric": "knows_spell",
+      "spell": 1122,
+      "equals": 0
+    },
+    {
+      "action": "add_item",
+      "actor": "primalist",
+      "item": 1000437
+    },
+    {
+      "action": "use_item",
+      "label": "The Primalist tries Demonology Tome: Inferno",
+      "actor": "primalist",
+      "item": 1000437,
+      "spell": 55884
+    },
+    {
+      "action": "assert",
+      "label": "The Primalist keeps Demonology Tome: Inferno unused",
+      "actor": "primalist",
+      "metric": "item_count",
+      "item": 1000437,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Demonology Tome: Inferno does not teach the Primalist Inferno",
+      "actor": "primalist",
+      "metric": "knows_spell",
+      "spell": 1122,
+      "equals": 0
+    },
+    {
+      "action": "add_item",
+      "actor": "warlock",
+      "item": 9214
+    },
+    {
+      "action": "use_item",
+      "label": "CONTROL: the Warlock uses Grimoire of Inferno",
+      "actor": "warlock",
+      "item": 9214,
+      "spell": 55884
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Warlock learns Inferno",
+      "actor": "warlock",
+      "metric": "knows_spell",
+      "spell": 1122,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Warlock's grimoire is consumed",
+      "actor": "warlock",
+      "metric": "item_count",
+      "item": 9214,
+      "equals": 0
+    }
+  ]
+}

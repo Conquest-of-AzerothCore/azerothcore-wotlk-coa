@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Primalist Tectonic Power duration and periodic damage",
-  "contract": "First/highest Earthquake lasts twelve rather than nine seconds, gains one three-second tick, and the native periodic damage path gains 25%. Unlearning restores both duration and damage.",
+  "contract": "First/highest Earthquake lasts twelve rather than nine seconds, gains one three-second tick, and the native periodic damage path gains 25%. Unlearning restores both duration and damage. Each talented and removed reading is compared with an untalented reading taken right before the talent is learned, after the first Earthquake, so a spell power change during that cast does not enter the ratio.",
   "players": [
     {
       "id": "primalist",
@@ -181,6 +181,15 @@
       "equals": 4
     },
     {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_done",
+      "spell": 520412,
+      "target": "target",
+      "periodic": true,
+      "save_as": "untalented520412"
+    },
+    {
       "action": "learn",
       "actor": "primalist",
       "spell": 707810
@@ -209,7 +218,7 @@
       "spell": 520412,
       "target": "target",
       "periodic": true,
-      "ratio_to": "query520412",
+      "ratio_to": "untalented520412",
       "min": 1.249,
       "max": 1.251
     },
@@ -297,7 +306,7 @@
       "spell": 520412,
       "target": "target",
       "periodic": true,
-      "ratio_to": "query520412",
+      "ratio_to": "untalented520412",
       "min": 0.999,
       "max": 1.001
     },
@@ -495,6 +504,15 @@
       "equals": 4
     },
     {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_done",
+      "spell": 520745,
+      "target": "target",
+      "periodic": true,
+      "save_as": "untalented520745"
+    },
+    {
       "action": "learn",
       "actor": "primalist",
       "spell": 707810
@@ -523,7 +541,7 @@
       "spell": 520745,
       "target": "target",
       "periodic": true,
-      "ratio_to": "query520745",
+      "ratio_to": "untalented520745",
       "min": 1.249,
       "max": 1.251
     },
@@ -611,7 +629,7 @@
       "spell": 520745,
       "target": "target",
       "periodic": true,
-      "ratio_to": "query520745",
+      "ratio_to": "untalented520745",
       "min": 0.999,
       "max": 1.001
     },

@@ -1,0 +1,805 @@
+{
+  "schema": 1,
+  "name": "Primalist client texts apply the 2026-11-29 OD-10, OD-18, OD-19 and OD-20 owner decisions",
+  "contract": [
+    "Owner decisions 2026-11-29 (Primalist ADRs 0019, 0020): coa_client_spell_description streams 34 Primalist",
+    "client texts from rev_20261129_40_primalist_client_texts.sql. OD-10 A: Totemic Smash 800178, 803914,",
+    "802553-802557 deal the additional damage to enemies within $500945a1 yds (no $500945i cap). OD-18 A: Earth's",
+    "Rage 806068 says melee haste in its Description and ToolTip. OD-19 A: Primal Shred 500940, 502725-502733",
+    "count the extra initial tick ((d / t1) + 1), and 502728 reads $504673t1. OD-20 A: Mountain Thane 681479",
+    "stacks Earth's Rage 2 additional times, Mountain Hammer 681130, 681420-681424 gate on Hammer Time! 681435,",
+    "Seismic Spike 804433, 560171-560175, 582532 strike up to 4 nearby enemies, and Dreamway 809937 / 809938 name",
+    "The Twilight Grove and Seradane. Each row carries its new words and drops the replaced ones; Mountain Hammer",
+    "keeps its DBC ToolTip."
+  ],
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -8949.95,
+    "y": -132.493,
+    "z": 83.5312,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "primalist",
+      "race": 1,
+      "class": 31,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and the 5 s login patch stream settle",
+      "ms": 7000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: existing Void Augmentation 680575 streamed spell row still carries Eldritch Shock",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 680575,
+      "text": "Eldritch Shock",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "OD-10: Totemic Smash 800178 deals the additional damage to enemies within $500945a1 yds",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 800178,
+      "text": "Deals an additional ${$m2+$AP*0.35} damage to enemies within $500945a1 yds.",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "OD-10: Totemic Smash 800178 no longer names a $500945i target cap",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 800178,
+      "text": "$500945i",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "OD-10: Totemic Smash 803914 deals the additional damage to enemies within $500945a1 yds",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 803914,
+      "text": "Deals an additional ${$m2+$AP*0.35} damage to enemies within $500945a1 yds.",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "OD-10: Totemic Smash 803914 no longer names a $500945i target cap",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 803914,
+      "text": "$500945i",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "OD-10: Totemic Smash 802553 deals the additional damage to enemies within $500945a1 yds",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 802553,
+      "text": "Deals an additional ${$m2+$AP*0.35} damage to enemies within $500945a1 yds.",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "OD-10: Totemic Smash 802553 no longer names a $500945i target cap",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 802553,
+      "text": "$500945i",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "OD-10: Totemic Smash 802554 deals the additional damage to enemies within $500945a1 yds",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 802554,
+      "text": "Deals an additional ${$m2+$AP*0.35} damage to enemies within $500945a1 yds.",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "OD-10: Totemic Smash 802554 no longer names a $500945i target cap",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 802554,
+      "text": "$500945i",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "OD-10: Totemic Smash 802555 deals the additional damage to enemies within $500945a1 yds",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 802555,
+      "text": "Deals an additional ${$m2+$AP*0.35} damage to enemies within $500945a1 yds.",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "OD-10: Totemic Smash 802555 no longer names a $500945i target cap",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 802555,
+      "text": "$500945i",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "OD-10: Totemic Smash 802556 deals the additional damage to enemies within $500945a1 yds",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 802556,
+      "text": "Deals an additional ${$m2+$AP*0.35} damage to enemies within $500945a1 yds.",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "OD-10: Totemic Smash 802556 no longer names a $500945i target cap",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 802556,
+      "text": "$500945i",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "OD-10: Totemic Smash 802557 deals the additional damage to enemies within $500945a1 yds",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 802557,
+      "text": "Deals an additional ${$m2+$AP*0.35} damage to enemies within $500945a1 yds.",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "OD-10: Totemic Smash 802557 no longer names a $500945i target cap",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 802557,
+      "text": "$500945i",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "OD-18: Earth's Rage 806068 Description says melee haste",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 806068,
+      "text": "Increases movement speed by ${$m1}% and melee haste by ${$m2}% for $d, stacking $u times.",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "OD-18: Earth's Rage 806068 ToolTip says melee haste",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 806068,
+      "text": "Movement speed increased by ${$w1}% and melee haste increased by ${$w2}% per stack.",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "OD-18: Earth's Rage 806068 Description no longer says bare haste",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 806068,
+      "text": "and haste by",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "OD-18: Earth's Rage 806068 ToolTip no longer says bare haste",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 806068,
+      "text": "and haste increased",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "OD-19: Primal Shred 500940 counts the extra initial tick of 504669",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 500940,
+      "text": "dealing ${(($504669d*1000/$504669t1)+1)*(",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "OD-19: Primal Shred 500940 no longer counts 504669 ticks without the initial one",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 500940,
+      "text": "${($504669d*1000/",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "OD-19: Primal Shred 502725 counts the extra initial tick of 504670",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 502725,
+      "text": "dealing ${(($504670d*1000/$504670t1)+1)*(",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "OD-19: Primal Shred 502725 no longer counts 504670 ticks without the initial one",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 502725,
+      "text": "${($504670d*1000/",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "OD-19: Primal Shred 502726 counts the extra initial tick of 504671",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 502726,
+      "text": "dealing ${(($504671d*1000/$504671t1)+1)*(",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "OD-19: Primal Shred 502726 no longer counts 504671 ticks without the initial one",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 502726,
+      "text": "${($504671d*1000/",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "OD-19: Primal Shred 502727 counts the extra initial tick of 504672",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 502727,
+      "text": "dealing ${(($504672d*1000/$504672t1)+1)*(",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "OD-19: Primal Shred 502727 no longer counts 504672 ticks without the initial one",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 502727,
+      "text": "${($504672d*1000/",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "OD-19: Primal Shred 502728 counts the extra initial tick of 504673",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 502728,
+      "text": "dealing ${(($504673d*1000/$504673t1)+1)*(",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "OD-19: Primal Shred 502728 no longer counts 504673 ticks without the initial one",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 502728,
+      "text": "${($504673d*1000/",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "OD-19: Primal Shred 502729 counts the extra initial tick of 504674",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 502729,
+      "text": "dealing ${(($504674d*1000/$504674t1)+1)*(",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "OD-19: Primal Shred 502729 no longer counts 504674 ticks without the initial one",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 502729,
+      "text": "${($504674d*1000/",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "OD-19: Primal Shred 502730 counts the extra initial tick of 504675",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 502730,
+      "text": "dealing ${(($504675d*1000/$504675t1)+1)*(",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "OD-19: Primal Shred 502730 no longer counts 504675 ticks without the initial one",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 502730,
+      "text": "${($504675d*1000/",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "OD-19: Primal Shred 502731 counts the extra initial tick of 504676",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 502731,
+      "text": "dealing ${(($504676d*1000/$504676t1)+1)*(",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "OD-19: Primal Shred 502731 no longer counts 504676 ticks without the initial one",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 502731,
+      "text": "${($504676d*1000/",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "OD-19: Primal Shred 502732 counts the extra initial tick of 504684",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 502732,
+      "text": "dealing ${(($504684d*1000/$504684t1)+1)*(",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "OD-19: Primal Shred 502732 no longer counts 504684 ticks without the initial one",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 502732,
+      "text": "${($504684d*1000/",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "OD-19: Primal Shred 502733 counts the extra initial tick of 504669",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 502733,
+      "text": "dealing ${(($504669d*1000/$504669t1)+1)*(",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "OD-19: Primal Shred 502733 no longer counts 504669 ticks without the initial one",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 502733,
+      "text": "${($504669d*1000/",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "OD-19: Primal Shred 502728 no longer reads $5046731",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 502728,
+      "text": "$5046731",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "OD-20: Mountain Thane 681479 lets Earth's Rage stack 2 additional times",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 681479,
+      "text": "to stack 2 additional times.",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "OD-20: Mountain Thane 681479 no longer says 1 additional times",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 681479,
+      "text": "1 additional times",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "OD-20: Mountain Hammer 681130 gates the extra targets on Hammer Time! 681435",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 681130,
+      "text": "Throw a hammer at an enemy$?s681435[ and up to $x nearby enemies,][]",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "OD-20: Mountain Hammer 681130 no longer gates on Everythings A Nail 680405",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 681130,
+      "text": "$?s680405",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "OD-20: Mountain Hammer 681420 gates the extra targets on Hammer Time! 681435",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 681420,
+      "text": "Throw a hammer at an enemy$?s681435[ and up to $x nearby enemies,][]",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "OD-20: Mountain Hammer 681420 no longer gates on Everythings A Nail 680405",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 681420,
+      "text": "$?s680405",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "OD-20: Mountain Hammer 681421 gates the extra targets on Hammer Time! 681435",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 681421,
+      "text": "Throw a hammer at an enemy$?s681435[ and up to $x nearby enemies,][]",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "OD-20: Mountain Hammer 681421 no longer gates on Everythings A Nail 680405",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 681421,
+      "text": "$?s680405",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "OD-20: Mountain Hammer 681422 gates the extra targets on Hammer Time! 681435",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 681422,
+      "text": "Throw a hammer at an enemy$?s681435[ and up to $x nearby enemies,][]",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "OD-20: Mountain Hammer 681422 no longer gates on Everythings A Nail 680405",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 681422,
+      "text": "$?s680405",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "OD-20: Mountain Hammer 681423 gates the extra targets on Hammer Time! 681435",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 681423,
+      "text": "Throw a hammer at an enemy$?s681435[ and up to $x nearby enemies,][]",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "OD-20: Mountain Hammer 681423 no longer gates on Everythings A Nail 680405",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 681423,
+      "text": "$?s680405",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "OD-20: Mountain Hammer 681424 gates the extra targets on Hammer Time! 681435",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 681424,
+      "text": "Throw a hammer at an enemy$?s681435[ and up to $x nearby enemies,][]",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "OD-20: Mountain Hammer 681424 no longer gates on Everythings A Nail 680405",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 681424,
+      "text": "$?s680405",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "OD-20: Mountain Hammer 681424 keeps its DBC ToolTip",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 681424,
+      "text": "Stunned.",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "OD-20: Seismic Spike 804433 strikes up to 4 nearby enemies",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 804433,
+      "text": "beneath an enemy and up to 4 nearby enemies, dealing",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "OD-20: Seismic Spike 804433 no longer reads the unobtainable Terrasmash 706173",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 804433,
+      "text": "$?s706173",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "OD-20: Seismic Spike 560171 strikes up to 4 nearby enemies",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 560171,
+      "text": "beneath an enemy and up to 4 nearby enemies, dealing",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "OD-20: Seismic Spike 560171 no longer reads the unobtainable Terrasmash 706173",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 560171,
+      "text": "$?s706173",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "OD-20: Seismic Spike 560172 strikes up to 4 nearby enemies",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 560172,
+      "text": "beneath an enemy and up to 4 nearby enemies, dealing",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "OD-20: Seismic Spike 560172 no longer reads the unobtainable Terrasmash 706173",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 560172,
+      "text": "$?s706173",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "OD-20: Seismic Spike 560173 strikes up to 4 nearby enemies",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 560173,
+      "text": "beneath an enemy and up to 4 nearby enemies, dealing",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "OD-20: Seismic Spike 560173 no longer reads the unobtainable Terrasmash 706173",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 560173,
+      "text": "$?s706173",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "OD-20: Seismic Spike 560174 strikes up to 4 nearby enemies",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 560174,
+      "text": "beneath an enemy and up to 4 nearby enemies, dealing",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "OD-20: Seismic Spike 560174 no longer reads the unobtainable Terrasmash 706173",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 560174,
+      "text": "$?s706173",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "OD-20: Seismic Spike 560175 strikes up to 4 nearby enemies",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 560175,
+      "text": "beneath an enemy and up to 4 nearby enemies, dealing",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "OD-20: Seismic Spike 560175 no longer reads the unobtainable Terrasmash 706173",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 560175,
+      "text": "$?s706173",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "OD-20: Seismic Spike 582532 strikes up to 4 nearby enemies",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 582532,
+      "text": "beneath an enemy and up to 4 nearby enemies, dealing",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "OD-20: Seismic Spike 582532 no longer reads the unobtainable Terrasmash 706173",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 582532,
+      "text": "$?s706173",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "OD-20: Dreamway: Twilight Grove 809937 names The Twilight Grove",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 809937,
+      "text": "Creates a |cffffffffDreamway|r to |cFFFFFFFFThe Twilight Grove|r in Duskwood,",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "OD-20: Dreamway: Twilight Grove 809937 no longer names Bough Shadow",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 809937,
+      "text": "Bough Shadow",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "OD-20: Dreamway: Seradane 809938 names Seradane",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 809938,
+      "text": "Creates a |cffffffffDreamway|r to |cFFFFFFFFSeradane|r in The Hinterlands,",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "OD-20: Dreamway: Seradane 809938 no longer names Bough Shadow",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 809938,
+      "text": "Bough Shadow",
+      "equals": 0
+    }
+  ]
+}

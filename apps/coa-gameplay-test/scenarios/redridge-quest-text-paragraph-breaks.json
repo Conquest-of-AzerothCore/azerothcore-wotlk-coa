@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "name": "Redridge: Minervia's Past sends its paragraph breaks, not runs of spaces",
+  "contract": "rev_20261010_98 stored the paragraph breaks of eleven Redridge quest descriptions as four spaces, so the client drew Minervia's Past (254068) as one block of text. rev_20261201_10 turns each four-space run into $B$B, where the realm English text (HideXs/AscensionES) breaks its paragraphs. The quest query response is what the client draws the quest log from: it must carry 'visits.$B$BArchmage Minervia is my mother' and no four-space run.",
+  "timeout_ms": 30000,
+  "players": [
+    { "id": "p", "race": 1, "class": 1, "level": 20 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let the fixture settle", "ms": 1000 },
+    { "action": "client_packet", "label": "Query quest 254068", "actor": "p", "opcode": 92, "consumed": false, "fields": [{ "u32": 254068 }] },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the first paragraph ends with a paragraph break",
+      "actor": "p",
+      "metric": "quest_query_text_contains",
+      "quest": 254068,
+      "text": "next time she visits.$B$BArchmage Minervia is my mother",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: no four-space run is left in the text",
+      "actor": "p",
+      "metric": "quest_query_text_contains",
+      "quest": 254068,
+      "text": "    ",
+      "equals": 0
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
+#include "AscensionBattlegroundCombat.h"
 #include "AscensionPyromancer.h"
 #include "AscensionPyromancerData.h"
 #include "DBCStores.h"
@@ -231,9 +232,10 @@ class pyromancer_scaling : public UnitScript
                     player->ApplySpellMod(info->Id, SPELLMOD_BONUS_MULTIPLIER, percent);
                     sp = percent / 100;
                 }
-                value += sp * std::max(0, player->SpellBaseDamageBonusDone(SPELL_SCHOOL_MASK_FIRE)) +
-                         row.spirit * player->GetStat(STAT_SPIRIT) +
-                         row.healing * std::max(0, player->SpellBaseHealingBonusDone(SPELL_SCHOOL_MASK_FIRE));
+                AscensionBattlegroundCombat::StatTermReader const terms(player, info, index);
+                value += sp * std::max(0, terms.SpellPower(SPELL_SCHOOL_MASK_FIRE)) +
+                         row.spirit * terms.Stat(STAT_SPIRIT) +
+                         row.healing * std::max(0, terms.HealingPower(SPELL_SCHOOL_MASK_FIRE));
             }
         if ((info->Id == 680370 || info->Id == 680371) && !index)
             value *= 1 + State(player).ignis * Amount(680382) / 100.0f;

@@ -1,5 +1,6 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
+#include "AscensionBattlegroundCombat.h"
 #include "AscensionWitchHunterCompletion.h"
 #include "AscensionWitchHunterCoefficients.h"
 #include "CellImpl.h"
@@ -634,11 +635,12 @@ class witch_hunter_scaling : public UnitScript
         for (WitchCoefficient const& c : WitchCoefficients)
             if (c.id == info->Id && c.effect == index)
             {
-                float sp = c.school == 34 ? std::max(player->SpellBaseDamageBonusDone(SPELL_SCHOOL_MASK_HOLY),
-                                                     player->SpellBaseDamageBonusDone(SPELL_SCHOOL_MASK_SHADOW))
-                                          : player->SpellBaseDamageBonusDone(SpellSchoolMask(c.school));
-                value += player->GetTotalAttackPowerValue(BASE_ATTACK) * c.ap +
-                         player->GetTotalAttackPowerValue(RANGED_ATTACK) * c.rap + std::max(0.0f, sp) * c.sp;
+                AscensionBattlegroundCombat::StatTermReader const terms(player, info, index);
+                float sp = c.school == 34 ? std::max(terms.SpellPower(SPELL_SCHOOL_MASK_HOLY),
+                                                     terms.SpellPower(SPELL_SCHOOL_MASK_SHADOW))
+                                          : terms.SpellPower(SpellSchoolMask(c.school));
+                value += terms.AttackPower(BASE_ATTACK) * c.ap + terms.AttackPower(RANGED_ATTACK) * c.rap +
+                         std::max(0.0f, sp) * c.sp;
             }
         if (Noctis(info) && !index)
             value += player->GetUInt32Value(PLAYER_FIELD_COMBAT_RATING_1 + CR_PARRY);

@@ -1,6 +1,8 @@
+from types import SimpleNamespace
 import unittest
 
 from behaviours import behaviour_scenario
+import metric_delta_options.after_trigger_casts as option
 from profile import DBC_DIR, load_fixture_class_file
 import run
 
@@ -84,6 +86,117 @@ class AfterTriggerCastsTests(unittest.TestCase):
             self.assertTrue(any(index < first for index in resets))
             self.assertFalse(any(first < index < second for index in resets))
         self.assertIn('its cooldown left running', scenario['contract'])
+
+    def test_after_trigger_casts_works_after_attack_swings_with_post_swing_wait(self):
+        templar = load_fixture_class_file(19)
+        base = next(entry for entry in templar['behaviours'] if entry.get('spell') == 804912
+                    and entry.get('attack_swings'))
+        entry = {**base, 'label_suffix': 'post_swing_cast', 'learn': [527023], 'cast_power': 2000,
+                 'post_swing_wait_ms': 400,
+                 'after_trigger_casts': [{'spell': 527023, 'target': 'caster', 'delay_ms': 100}]}
+        scenario, [expectation] = behaviour_scenario(templar, entry)
+        run.validate(scenario)
+        steps = scenario['steps']
+        stops = [index for index, step in enumerate(steps) if step['action'] == 'stop_attack']
+        casts = [index for index, step in enumerate(steps) if step['action'] == 'cast' and step['spell'] == 527023]
+        after_read = next(index for index, step in enumerate(steps)
+                          if step.get('label') == expectation.model['after_label'])
+        self.assertEqual(len(stops), 2)
+        self.assertEqual(len(casts), 1)
+        self.assertLess(stops[1], casts[0])
+        self.assertLess(casts[0], after_read)
+        between = steps[stops[1] + 1:casts[0]]
+        self.assertTrue(any(step['action'] == 'set_power' and step['value'] == 2000 for step in between))
+        waits = [step for step in steps[casts[0] + 1:after_read] if step['action'] == 'wait']
+        self.assertIn({'action': 'wait', 'label': 'after swings', 'ms': 400}, waits)
+        self.assertIn('after 10 auto-attack swing interval(s) the caster casts 527023', scenario['contract'])
+
+
+JUJU = 802087
+
+
+def juju_entry(*items) -> dict:
+    return {'spell': 705844, 'name': 'Overflowing Juju (the next Bad Juju cooldown)', 'kind': 'metric_delta',
+            'label_suffix': 'next_cut_late', 'quote': 'reduced cooldown', 'trigger_spell': 500015,
+            'target': 'dummy', 'measure_actor': 'caster', 'gate_spell': 705844, 'cast_power': 1400,
+            'after_trigger_casts': list(items) or [moved_item()],
+            'metric': 'spell_cast_count', 'fields': {'spell': JUJU}, 'before_expected': 1, 'expected': 3,
+            'wait_ms': 2800}
+
+
+def moved_item(**changes) -> dict:
+    return {'spell': JUJU, 'target': 'dummy', 'delay_ms': 3200, 'in_before': True, 'relocate_dx': 3.5,
+            'set_power': {'power': 0, 'value': 1400}, **changes}
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class AfterTriggerCastMoveAndPowerTests(unittest.TestCase):
+    def built(self, *items):
+        return behaviour_scenario(load_fixture_class_file(23), juju_entry(*items))[0]
+
+    def test_both_phases_move_set_the_power_cast_and_move_back(self):
+        plain = self.built(moved_item(relocate_dx=None, set_power=None))
+        moved = self.built()
+        run.validate(moved)
+        steps = moved['steps']
+        casts = [index for index, step in enumerate(steps) if step['action'] == 'cast' and step['spell'] == JUJU]
+        self.assertEqual(len(casts), 2)
+        inserted = []
+        for cast in casts:
+            wait = max(index for index in range(cast) if steps[index].get('label') == f'before the cast of {JUJU}')
+            self.assertEqual(steps[wait + 1], {'action': 'relocate', 'actor': 'caster', 'dx': 3.5})
+            self.assertEqual(steps[wait + 2], {'action': 'set_power', 'actor': 'caster', 'power': 0, 'value': 1400})
+            self.assertEqual(steps[wait + 3], {'action': 'reset_cooldown', 'actor': 'caster', 'spell': JUJU})
+            self.assertEqual(steps[cast + 1], {'action': 'relocate', 'label': 'back to the trigger position',
+                                               'actor': 'caster', 'dx': -3.5})
+            inserted += [wait + 1, wait + 2, cast + 1]
+        self.assertEqual([step for index, step in enumerate(steps) if index not in inserted], plain['steps'])
+        self.assertIn(f'{JUJU} at the dummy 3200 ms after the previous step (first a move of the caster +3.5 yd along '
+                      f'x, the harness relocate step and its power 0 set to 1400, a precondition fixture)',
+                      moved['contract'])
+        self.assertIn('the caster is moved -3.5 yd along x, back to where it cast the trigger', moved['contract'])
+        self.assertNotIn('(first ', plain['contract'])
+        self.assertNotIn('back to where it cast the trigger', plain['contract'])
+
+    def test_two_moves_are_undone_by_one_step_after_the_last_cast(self):
+        steps = self.built(moved_item(), moved_item(relocate_dx=-1.5, set_power=None, reset_cooldown=False))['steps']
+        backs = [step for step in steps if step.get('label') == 'back to the trigger position']
+        self.assertEqual([step['dx'] for step in backs], [-2.0, -2.0])
+
+    def test_the_move_bound_is_the_scenario_validator_bound(self):
+        edge = self.built(moved_item(relocate_dx=float(option.MAX_RELOCATE_YD)))
+        run.validate(edge)
+        beyond = [dict(step) for step in edge['steps']]
+        relocate = next(step for step in beyond if step['action'] == 'relocate')
+        relocate['dx'] = option.MAX_RELOCATE_YD + 0.5
+        with self.assertRaises(ValueError):
+            run.validate({**edge, 'steps': beyond})
+        with self.assertRaises(ValueError):
+            self.built(moved_item(relocate_dx=option.MAX_RELOCATE_YD + 0.5))
+        with self.assertRaises(ValueError):
+            self.built(moved_item(relocate_dx=12.0), moved_item(relocate_dx=12.0, set_power=None))
+
+    def test_refused_moves_and_powers(self):
+        for changes in ({'relocate_dx': 0}, {'relocate_dx': 'x'}, {'relocate_dx': True},
+                        {'relocate_dx': float('nan')}, {'set_power': {'power': 0}},
+                        {'set_power': {'power': -1, 'value': 1}}, {'set_power': {'power': 0, 'value': True}},
+                        {'set_power': [0, 1]}, {'in_before': False}, {'in_before': False, 'relocate_dx': None},
+                        {'in_before': False, 'set_power': None}):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                self.built(moved_item(**changes))
+
+    def test_a_fixture_is_refused_for_a_claim_it_would_feed(self):
+        casts = option.parse([moved_item()])
+        spec = SimpleNamespace(spell=705844, target='dummy', measure_actor='caster', fields={}, attack_swings=0,
+                               cast_in_before=True, trigger_only_after=False, metric='spell_cast_count',
+                               quote='reduced cooldown')
+        option.check(spec, casts)
+        for changes in ({'quote': 'restores 20 mana'}, {'metric': 'power'}, {'quote': 'while behind your target'},
+                        {'quote': 'teleports you 10 yards'}, {'metric': 'distance_2d'}, {'metric': 'moving'}):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                option.check(SimpleNamespace(**{**vars(spec), **changes}), casts)
+        powered = option.parse([moved_item(relocate_dx=None)])
+        option.check(SimpleNamespace(**{**vars(spec), 'quote': 'while behind your target'}), powered)
 
 
 if __name__ == '__main__':

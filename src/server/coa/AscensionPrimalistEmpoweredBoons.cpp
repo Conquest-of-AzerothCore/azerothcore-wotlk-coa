@@ -1,5 +1,6 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
+#include "AscensionPrimalistEmpoweredBoons.h"
 #include "Pet.h"
 #include "Player.h"
 #include "ScriptMgr.h"
@@ -20,7 +21,8 @@ enum EmpoweredBoonSpells : uint32
     EmpoweredTurtle = 523523,
     EmpoweredHawk = 523526,
     EmpoweredWolf = 523527,
-    EmpoweredLion = 505220
+    EmpoweredLion = 505220,
+    BoonOfTheLionDispel = 853226
 };
 
 constexpr std::array<std::pair<uint32, uint32>, 5> Boons = {{
@@ -46,19 +48,7 @@ class aura_ascension_empowered_boons : public AuraScript
     void Empower(AuraEffect const*, ProcEventInfo&)
     {
         PreventDefaultAction();
-        Player* owner = GetTarget()->ToPlayer();
-        for (auto const& [boon, empowered] : Boons)
-            if (owner->HasAura(boon, owner->GetGUID()))
-            {
-                if (empowered == EmpoweredLion)
-                {
-                    if (Pet* pet = owner->GetPet(); pet && pet->IsAlive())
-                        owner->CastSpell(pet, empowered, TRIGGERED_FULL_MASK);
-                }
-                else
-                    owner->CastSpell(owner, empowered, TRIGGERED_FULL_MASK);
-                return;
-            }
+        ApplyAscensionPrimalistEmpoweredBoon(GetTarget()->ToPlayer());
     }
 
     void Register() override
@@ -76,6 +66,11 @@ public:
 
     void OnLoadSpellCustomAttr(SpellInfo* info) override
     {
+        if (info->Id == BoonOfTheLionDispel && info->SpellFamilyName == 37)
+            for (SpellEffectInfo& effect : info->Effects)
+                if (effect.Effect == SPELL_EFFECT_DISPEL_MECHANIC && effect.BasePoints == 0 && effect.DieSides == 1)
+                    effect.BasePoints = 1;
+
         if (info->Id != EmpoweredHawk || info->SpellFamilyName != 37)
             return;
         if (info->Effects[EFFECT_0].Effect == SPELL_EFFECT_ENERGIZE_PCT &&
@@ -138,6 +133,22 @@ class spell_ascension_empowered_wolf : public SpellScript
             EFFECT_ALL, SPELL_EFFECT_DISPEL_MECHANIC);
     }
 };
+}
+
+void ApplyAscensionPrimalistEmpoweredBoon(Player* player)
+{
+    for (auto const& [boon, empowered] : Boons)
+        if (player->HasAura(boon, player->GetGUID()))
+        {
+            if (empowered == EmpoweredLion)
+            {
+                if (Pet* pet = player->GetPet(); pet && pet->IsAlive())
+                    player->CastSpell(pet, empowered, TRIGGERED_FULL_MASK);
+            }
+            else
+                player->CastSpell(player, empowered, TRIGGERED_FULL_MASK);
+            return;
+        }
 }
 
 void AddSC_AscensionPrimalistEmpoweredBoons()

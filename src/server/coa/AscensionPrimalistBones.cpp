@@ -146,7 +146,10 @@ public:
             info->Effects[EFFECT_0].Effect == SPELL_EFFECT_SCHOOL_DAMAGE &&
             info->Effects[EFFECT_1].Effect == SPELL_EFFECT_REMOVE_AURA &&
             info->Effects[EFFECT_1].TriggerSpell == BonesStacks)
+        {
             info->AttributesCu |= SPELL_ATTR0_CU_IGNORE_ARMOR;
+            info->Effects[EFFECT_0].RealPointsPerLevel = 0.0f;
+        }
     }
 };
 }

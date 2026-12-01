@@ -4,6 +4,7 @@
 #include "SpellAuraEffects.h"
 #include "SpellScript.h"
 #include "SpellScriptLoader.h"
+#include "World.h"
 
 namespace
 {
@@ -20,7 +21,8 @@ public:
 
     void OnPlayerUpdate(Player* player, uint32) override
     {
-        bool resting = player->HasPlayerFlag(PLAYER_FLAGS_RESTING) && player->IsAlive();
+        bool resting = player->HasPlayerFlag(PLAYER_FLAGS_RESTING) && player->IsAlive() &&
+            player->GetLevel() < sWorld->getIntConfig(CONFIG_MAX_PLAYER_LEVEL);
         if (resting == player->HasAura(SPELL_RESTING))
             return;
 

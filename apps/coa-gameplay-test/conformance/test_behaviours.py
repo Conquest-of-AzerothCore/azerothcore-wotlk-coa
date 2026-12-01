@@ -68,8 +68,8 @@ from behaviours import (AFTER, AGGRO_REDIRECT_REACTION, BEFORE, BEHAVIOUR_ABSORB
                         target_count_scenario, target_count_spec, threat_tick_ratio_scenario,
                         threat_tick_ratio_spec)
 from bonus import bonus_band
-from behaviours import (RUN_DEFAULT_TIMEOUT_MS, hit_arm, hit_ratio_entry_label, metric_delta_strike, cast_combat_spec,
-                        waited_ms)
+from behaviours import (COST_GATE_DUMMY_ROOT, RUN_DEFAULT_TIMEOUT_MS, hit_arm, hit_ratio_entry_label,
+                        metric_delta_strike, cast_combat_spec, waited_ms)
 from compare import STACKED_SAME, Verdict, judge_behaviour
 from hits import MAX_SCENARIO_MS, TIMEOUT_MARGIN_MS, aura_modifiers, creature_fixture
 import hit_ratio_versus
@@ -5683,6 +5683,86 @@ class JudgeIcdGateTests(unittest.TestCase):
         self.assertIn('no scenario', verdict.explanation)
 
 
+FALCON_DIVING = 520783
+FALCON_DIVING_SUMMON = 807119
+
+
+class IcdGateKillTests(unittest.TestCase):
+    def spec(self, **changes):
+        spec = IcdGateSpec(FALCON_DIVING, 'Falcon Diving', 'Can only occur once every 4 sec.', 0,
+                           FALCON_DIVING_SUMMON, 4000, target=None, reopen_margin_ms=100, trigger_actor='kill',
+                           closed_gap_ms=3900)
+        return replace(spec, **changes)
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+    def test_three_killing_blows_on_three_dummies_with_a_game_time_read_after_each(self):
+        scenario, [expectation] = icd_gate_scenario(CLASS_FILE, self.spec())
+        validated = run.validate(scenario)
+        kills = [step for step in validated['steps'] if step.get('action') == 'attack_nearby']
+        self.assertEqual(len(kills), 3)
+        self.assertTrue(all(step['kill'] and step['entry'] == 36 and step['actor'] == 'caster' for step in kills))
+        self.assertEqual([creature['id'] for creature in scenario['creatures']], ['dummy', 'dummy2', 'dummy3'])
+        self.assertEqual(len({creature['distance'] for creature in scenario['creatures']}), 3)
+        model = expectation.model
+        self.assertEqual((model['short_gap_ms'], model['reopen_gap_ms'], model['band']), (3900, 200, 0.05))
+        steps = validated['steps']
+        kill_positions = [index for index, step in enumerate(steps) if step.get('action') == 'attack_nearby']
+        for position, label in zip(kill_positions, model['time_labels']):
+            following = steps[position + 1]
+            self.assertEqual((following['label'], following['metric']), (label, 'game_time_ms'))
+        self.assertFalse(any(step.get('action') == 'cast' for step in steps))
+        self.assertEqual(expectation.rank_id, FALCON_DIVING)
+        self.assertIn('killing blows', scenario['contract'])
+
+    def test_a_kill_trigger_needs_a_closed_gap_and_takes_no_cast_fields(self):
+        for changes in ({'closed_gap_ms': None}, {'trigger_spell': 75}, {'target': 'dummy'},
+                        {'forced_roll': FALCON_DIVING}, {'dummy_distance': 10.0}, {'closed_gap_ms': 4000}):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                icd_gate_scenario(CLASS_FILE, self.spec(**changes))
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+    def test_the_spec_parser_reads_a_kill_entry_without_a_trigger_spell(self):
+        entry = {'spell': FALCON_DIVING, 'name': 'Falcon Diving', 'kind': 'internal_cooldown_gate',
+                 'quote': 'Can only occur once every 4 sec.', 'trigger_actor': 'kill',
+                 'observe_spell': FALCON_DIVING_SUMMON, 'internal_cooldown_ms': 4000, 'closed_gap_ms': 3900,
+                 'reopen_margin_ms': 100}
+        self.assertEqual(icd_gate_spec(entry), self.spec())
+        behaviour_scenario(CLASS_FILE, entry)
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+    def test_a_cast_trigger_keeps_its_half_gap_and_reads_no_game_time(self):
+        spec = IcdGateSpec(DISCIPLINED_BLOWS, 'Disciplined Blows', 'Only occurs once every 0.5 sec.', BENEDICTION,
+                           DISCIPLINED_BLOWS_TICK, 500, target='self', caster_health_pct=50)
+        scenario, [expectation] = icd_gate_scenario(CLASS_FILE, spec)
+        self.assertNotIn('time_labels', expectation.model)
+        self.assertEqual(expectation.model['short_gap_ms'], 250)
+        self.assertFalse(any(step.get('metric') == 'game_time_ms' for step in scenario['steps']))
+        _, [narrowed] = icd_gate_scenario(CLASS_FILE, replace(spec, closed_gap_ms=450))
+        self.assertEqual((narrowed.model['short_gap_ms'], narrowed.model['reopen_gap_ms']), (450, 550))
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+    def test_the_timed_judge_brackets_the_gate_inside_the_band(self):
+        _, [expectation] = icd_gate_scenario(CLASS_FILE, self.spec())
+        model = expectation.model
+        counts = [model['after1_label'], model['after2_label'], model['after3_label']]
+
+        def judged(fires, times):
+            values = dict(zip(counts, fires)) | dict(zip(model['time_labels'], times))
+            return judge_behaviour(base_verdict(expectation), FakeRun(values), expectation).status
+
+        self.assertEqual(judged((1, 1, 2), (1000, 4925, 5150)), 'ok')
+        self.assertEqual(judged((1, 1, 2), (1000, 4700, 5150)), 'unmeasured')
+        self.assertEqual(judged((1, 1, 2), (1000, 4925, 5300)), 'unmeasured')
+        self.assertEqual(judged((1, 2, 3), (1000, 4700, 5150)), 'alert')
+        self.assertEqual(judged((1, 2, 3), (1000, 4925, 5150)), 'unmeasured')
+        self.assertEqual(judged((1, 1, 1), (1000, 4925, 5300)), 'alert')
+        self.assertEqual(judged((1, 1, 1), (1000, 4925, 5150)), 'unmeasured')
+        self.assertEqual(judged((0, 0, 1), (1000, 4925, 5150)), 'alert')
+        missing = dict(zip(counts, (1, 1, 2))) | dict(zip(model['time_labels'][:2], (1000, 4925)))
+        verdict = judge_behaviour(base_verdict(expectation), FakeRun(missing), expectation)
+        self.assertIn(model['time_labels'][2], verdict.explanation)
+
+
 class JudgeGroupStackCapTests(unittest.TestCase):
     def expectation(self, own_pct=5.0, partner_pct=4.0, personal_pct=0.0):
         model = {'kind': 'group_stack_cap', 'baseline_label': 'baseline', 'own_label': 'own',
@@ -9954,6 +10034,26 @@ class MountBlockScenarioTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             behaviour_scenario(CLASS_FILE, entry)
 
+    def test_a_stated_refusal_code_replaces_22_in_the_blocked_reading_and_the_contract(self):
+        entry = {**r1a_entry(self.BRAND, 'mount_block'), 'blocked_result': 146}
+        scenario, expectations = behaviour_scenario(CLASS_FILE, entry)
+        self.assertEqual([e.displayed for e in expectations], ['146', '0', '0', '1', '1', '0'])
+        self.assertIn('refused with code 146 and not mounted', scenario['contract'])
+        self.assertEqual(scenario['steps'], self.scenario['steps'])
+        blocked = expectations[0]
+        for value, status in ((146.0, 'ok'), (22.0, 'alert'), (0.0, 'alert')):
+            with self.subTest(value=value):
+                verdict = judge_behaviour(base_verdict(blocked), FakeRun({blocked.label: value}), blocked)
+                self.assertEqual(verdict.status, status)
+        self.assertEqual(behaviour_scenario(CLASS_FILE, {**entry, 'blocked_result': 22}),
+                         (self.scenario, self.expectations))
+
+    def test_a_refusal_code_that_is_not_a_positive_integer_is_refused(self):
+        for blocked in (0, -1, True, '146', 146.0, 255):
+            with self.subTest(blocked=blocked):
+                with self.assertRaisesRegex(ValueError, 'blocked_result is a positive SpellCastResult code'):
+                    behaviour_scenario(CLASS_FILE, {**r1a_entry(self.BRAND, 'mount_block'), 'blocked_result': blocked})
+
 
 @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
 class FleeBlockScenarioTests(unittest.TestCase):
@@ -10952,12 +11052,14 @@ class FixedCountCapArmTests(unittest.TestCase):
         primary = scenario['creatures'][0]['distance']
         self.assertTrue(all(creature['distance'] - primary < spec.radius for creature in scenario['creatures']))
 
-    def test_thirteen_creatures_are_refused_by_the_harness_schema(self):
+    def test_seventeen_creatures_are_refused_by_the_harness_schema(self):
         scenario, _ = fixed_target_count_scenario(CLASS_FILE, fixed_target_count_spec(r1a_entry(524739, 'fixed_count',
                                                                                               'cap')))
-        extra = {**scenario['creatures'][0], 'id': 'thirteenth'}
+        extras = [{**scenario['creatures'][0], 'id': f'sixteen{index}'} for index in range(4)]
+        run.validate({**scenario, 'creatures': scenario['creatures'] + extras})
         with self.assertRaises(Exception):
-            run.validate({**scenario, 'creatures': scenario['creatures'] + [extra]})
+            run.validate({**scenario, 'creatures': scenario['creatures'] + extras + [
+                {**scenario['creatures'][0], 'id': 'seventeenth'}]})
 
     def test_seeded_dummy_beyond_the_radius_or_a_cap_overrun_alerts(self):
         _, [expectation] = behaviour_scenario(CLASS_FILE, r1a_entry(524739, 'fixed_count', 'cap'))
@@ -13762,6 +13864,17 @@ class MetricDeltaOwnCastContrastTests(unittest.TestCase):
 from test_periodic_dispel_party import PartyPulseTests  # noqa: E402,F401
 from test_fixed_count_swing import FixedCountSwingTests  # noqa: E402,F401
 from test_cost_gate_relocate import CostGateRelocateBeforeAttemptTests  # noqa: E402,F401
+from test_cost_gate_aura_removal import CostGateCooldownOnEventTests  # noqa: E402,F401
+from test_crit_rate_refresh import CritRateRefreshTests  # noqa: E402,F401
+from test_crit_rate_target_state import CritRateTargetStateTests  # noqa: E402,F401
+from test_p5_link_labels import P5LinkLabelTests  # noqa: E402,F401
+from test_opt_in_fixture_fields import CastAppliesAuraDummyDistanceTests  # noqa: E402,F401
+from test_required_aura_kept_stacks import (HitRatioKeepsArmStacksTests,  # noqa: E402,F401
+                                            RequiredAuraKeepsEntryStacksTests, StacksSetSinceLastCastTests)
+from test_weapon_flat_order import PercentThenNormalizedFlatTests  # noqa: E402,F401
+from test_hit_ratio_pooled_pilot import (PooledPilotSizeTests, TreatmentAmountJudgeTests,  # noqa: E402,F401
+                                         TreatmentAmountReadTests)
+from test_hit_ratio_mean_ratio import MeanRatioGenerationTests, MeanRatioJudgeTests  # noqa: E402,F401
 
 
 UNBROKEN = 707407
@@ -14373,6 +14486,327 @@ class PhaseAuraStrikerTests(unittest.TestCase):
         with mock.patch('behaviours.PHASE_AURA_UNITS', frozenset({'caster', 'dummy'})):
             with self.assertRaises(ValueError):
                 behaviour_scenario(load_fixture_class_file(23), entry)
+
+
+def rooted_titanstrike_entry(**changes) -> dict:
+    entry = next(entry for entry in load_fixture_class_file(19)['behaviours']
+                 if entry['kind'] == 'cost_gate' and entry.get('label_suffix') == 'titanstrike')
+    return {**entry, **changes}
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class CostGateRootedDummyTests(unittest.TestCase):
+    def test_the_dummy_is_rooted_once_before_the_first_arm(self):
+        scenario, _ = behaviour_scenario(load_fixture_class_file(19), rooted_titanstrike_entry(rooted_dummy=True))
+        run.validate(scenario, run.SIMULATED_CLOCK)
+        steps = scenario['steps']
+        root = {'action': 'set_aura', 'actor': CASTER, 'target': TARGET, 'caster': TARGET,
+                'spell': COST_GATE_DUMMY_ROOT, 'stacks': 1}
+        self.assertEqual(steps.count(root), 1)
+        first_cast = next(index for index, step in enumerate(steps) if step['action'] == 'cast')
+        self.assertLess(steps.index(root), first_cast)
+        self.assertIn(f'Self Root Forever {COST_GATE_DUMMY_ROOT}', scenario['contract'])
+
+    def test_without_the_option_the_dummy_is_free_and_the_readings_match(self):
+        plain, plain_expectations = behaviour_scenario(load_fixture_class_file(19), rooted_titanstrike_entry())
+        rooted, rooted_expectations = behaviour_scenario(load_fixture_class_file(19),
+                                                         rooted_titanstrike_entry(rooted_dummy=True))
+        self.assertNotIn('Self Root Forever', plain['contract'])
+        self.assertEqual(plain_expectations, rooted_expectations)
+        self.assertEqual([step for step in rooted['steps'] if step.get('spell') != COST_GATE_DUMMY_ROOT],
+                         plain['steps'])
+
+    def test_rooted_dummy_is_a_boolean_on_a_dummy_target(self):
+        for changes in ({'rooted_dummy': 1}, {'rooted_dummy': 'true'}, {'rooted_dummy': True, 'target': CASTER}):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                behaviour_scenario(load_fixture_class_file(19), rooted_titanstrike_entry(**changes))
+
+
+DEFENSE_OF_THE_ANCIENTS = 705094
+BLOOD_CURSED_ARMOR = 685028
+
+
+def per_level_group_stack_cap_entry() -> dict:
+    return {'spell': DEFENSE_OF_THE_ANCIENTS, 'name': 'Defense of the Ancients', 'kind': 'group_stack_cap',
+            'quote': 'Does not stack with similar effects.', 'effect': 0, 'partner': BLOOD_CURSED_ARMOR,
+            'partner_effect': 0, 'metric': 'armor', 'relation': 'additive', 'tolerance': 1}
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+class GroupStackCapPerLevelTests(unittest.TestCase):
+    def test_a_per_level_armor_aura_resolves_at_the_class_level(self):
+        for level, armor in ((60, 1140.0), (50, 890.0)):
+            with self.subTest(level=level):
+                scenario, [expectation] = behaviour_scenario({**CLASS_FILE, 'level': level},
+                                                             per_level_group_stack_cap_entry())
+                run.validate(scenario)
+                self.assertEqual((expectation.model['own_pct'], expectation.model['partner_pct']), (armor, armor))
+                self.assertIn(f'{DEFENSE_OF_THE_ANCIENTS} effect 0, {BLOOD_CURSED_ARMOR} effect 0 is resolved at '
+                              f'the reference level {level}', scenario['contract'])
+
+    def test_the_capped_reading_is_ok_and_the_summed_reading_alerts(self):
+        _, [expectation] = behaviour_scenario(CLASS_FILE, per_level_group_stack_cap_entry())
+        model = expectation.model
+        for combined, status in ((2140.0, 'ok'), (3280.0, 'alert')):
+            with self.subTest(combined=combined):
+                reads = FakeRun({model['baseline_label']: 1000.0, model['own_label']: 2140.0,
+                                 model['combined_label']: combined})
+                self.assertEqual(judge_behaviour(base_verdict(expectation), reads, expectation).status, status)
+
+    def test_a_flat_value_without_a_level_term_keeps_its_contract(self):
+        scenario, _ = group_stack_cap_scenario(CLASS_FILE, group_stack_cap_spec(serendipity_group_stack_cap_entry()))
+        self.assertNotIn('EffectRealPointsPerLevel', scenario['contract'])
+
+
+GUISE = 520753
+ELUDE = 801345
+BATTLE_SCREECH = 706399
+HORN_OF_WAR = 800086
+
+
+def guise_kept_entry(**changes) -> dict:
+    return {'spell': GUISE, 'name': 'Guise', 'kind': 'cast_state', 'quote': 'Usable while stealthed.',
+            'state_aura': ELUDE, 'control_spell': BATTLE_SCREECH, 'kept': True, **changes}
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+class CastStateKeptTests(unittest.TestCase):
+    def test_the_kept_form_casts_the_control_then_the_spell_under_the_own_state(self):
+        scenario, expectations = behaviour_scenario(CLASS_FILE, guise_kept_entry())
+        run.validate(scenario)
+        self.assertNotIn('creatures', scenario)
+        self.assertEqual([(expectation.label, expectation.displayed) for expectation in expectations],
+                         [(f'{GUISE} cast_state control', '0'), (f'{GUISE} cast_state control_state', '0'),
+                          (f'{GUISE} cast_state allowed', '0'), (f'{GUISE} cast_state kept', '1')])
+        states = [step for step in scenario['steps'] if step.get('spell') == ELUDE and step['action'] == 'set_aura']
+        self.assertEqual(states, [{'action': 'set_aura', 'actor': 'caster', 'spell': ELUDE, 'stacks': 1}] * 2)
+        casts = [step['spell'] for step in scenario['steps'] if step['action'] == 'cast']
+        self.assertEqual(casts, [BATTLE_SCREECH, GUISE])
+
+    def test_a_control_that_keeps_stealth_or_a_mixed_form_is_refused(self):
+        for changes in ({'control_spell': HORN_OF_WAR}, {'blocked_result': 34}, {'kept': False}, {'kept': 1}):
+            with self.subTest(changes=changes):
+                with self.assertRaises(ValueError):
+                    behaviour_scenario(CLASS_FILE, guise_kept_entry(**changes))
+
+    def test_a_spell_that_applies_the_state_itself_is_refused(self):
+        elude_quote = 'Allows you to sneak around in stealth.'
+        for changes, cause in (({'state_aura': 520791}, 'effect 0 triggers 520791: 520791 is 520791 itself'),
+                               ({'spell': ELUDE, 'quote': elude_quote, 'state_aura': 804329},
+                                f'{ELUDE} effect 1 applies aura 16'),
+                               ({'spell': ELUDE, 'quote': elude_quote}, f'{ELUDE} is {ELUDE} itself')):
+            with self.subTest(changes=changes):
+                with self.assertRaisesRegex(ValueError, f'kept reads .*{cause}'):
+                    behaviour_scenario(CLASS_FILE, guise_kept_entry(**changes))
+
+    def test_a_state_the_spell_breaks_or_the_control_keeps_alerts(self):
+        _, expectations = behaviour_scenario(CLASS_FILE, guise_kept_entry())
+        right = {f'{GUISE} cast_state control': 0.0, f'{GUISE} cast_state control_state': 0.0,
+                 f'{GUISE} cast_state allowed': 0.0, f'{GUISE} cast_state kept': 1.0}
+        for label, wrong in ((f'{GUISE} cast_state kept', 0.0), (f'{GUISE} cast_state control_state', 1.0)):
+            with self.subTest(label=label):
+                for values, status in ((right, 'ok'), ({**right, label: wrong}, 'alert')):
+                    expectation = next(expectation for expectation in expectations if expectation.label == label)
+                    verdict = judge_behaviour(base_verdict(expectation), FakeRun(values), expectation)
+                    self.assertEqual(verdict.status, status)
+
+
+NATURES_CALL = 800146
+NATURES_CALL_TAUNT = 680430
+PRIMALIST_BEH_FIXTURE = {
+    'class_id': 31, 'name': 'Primalist', 'race': 1, 'level': 60,
+    'weapon': {'item': 2533, 'slot': 15, 'subclass': 5, 'min_damage': 84.53, 'max_damage': 119.41,
+               'speed_ms': 3300, 'inventory_type': 17, 'normalized_speed': 3.3, 'skill_line': 160},
+    'skill_lines': [110, 112, 114, 160, 496],
+    'ratings': {'spell_hit_rating': 10000, 'melee_hit_rating': 10000, 'expertise_rating': 10000},
+    'reference_stats': {'attack_power': 126.0, 'ranged_attack_power': 47.0,
+                        'spell_power 1': 0.0, 'spell_power 2': 0.0, 'spell_power 3': 0.0,
+                        'spell_power 4': 0.0, 'spell_power 5': 0.0, 'spell_power 6': 0.0,
+                        'stat 0': 73.0, 'stat 1': 57.0, 'stat 2': 75.0, 'stat 3': 100.0, 'stat 4': 108.0,
+                        'skill 110': 300.0, 'skill 112': 300.0, 'skill 114': 300.0, 'skill 160': 300.0,
+                        'skill 496': 300.0},
+}
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class AggroRedirectExtendedTests(unittest.TestCase):
+    def natures_call_entry(self, **extra) -> dict:
+        return {
+            'spell': NATURES_CALL, 'name': "Nature's Call", 'kind': 'aggro_redirect',
+            'label_suffix': 'cap_and_dur',
+            'quote': 'leading up to 3 enemies attacking the ally target to attack the Primalist instead for $680430d.',
+            'target': 'ally', 'cast_power': 1000, 'max_redirected': 3, 'taunt_aura': NATURES_CALL_TAUNT,
+            'targets': [{'distance': 5}, {'distance': 5}, {'distance': 5}, {'distance': 5}],
+            **extra,
+        }
+
+    def seeded_cap_values(self, model: dict, before=(1, 1, 1, 1), after=(1, 1, 1, 0), after_ally=(0, 0, 0, 1),
+                          before_elapsed=2880.0, after_elapsed=3180.0, cast_after_offset=0.0,
+                          before_aura=(1, 1, 1, 0), after_aura=(0, 0, 0, 0)) -> dict:
+        values = {}
+        for label, val in zip(model['before_labels'], before):
+            values[label] = float(val)
+        for label, val in zip(model['after_labels'], after):
+            values[label] = float(val)
+        for label, val in zip(model['after_ally_labels'], after_ally):
+            values[label] = float(val)
+        taunt = model['taunt_duration']
+        values[taunt['cast_time_label']] = 10000.0
+        values[taunt['cast_after_time_label']] = 10000.0 + cast_after_offset
+        values[taunt['before_time_label']] = 10000.0 + cast_after_offset + before_elapsed
+        values[taunt['after_time_label']] = 10000.0 + after_elapsed
+        for label, val in zip(taunt['before_aura_labels'], before_aura):
+            values[label] = float(val)
+        for label, val in zip(taunt['after_aura_labels'], after_aura):
+            values[label] = float(val)
+        return values
+
+    def test_ally_target_cap_and_taunt_duration_validate_and_order_steps(self):
+        scenario, [expectation] = behaviour_scenario(PRIMALIST_BEH_FIXTURE, self.natures_call_entry())
+        run.validate(scenario)
+        steps = scenario['steps']
+        self.assertTrue(any(step['action'] == 'group' and step['target'] == 'ally' for step in steps))
+        cast_idx = next(i for i, step in enumerate(steps)
+                        if step['action'] == 'cast' and step['spell'] == NATURES_CALL)
+        self.assertEqual(steps[cast_idx]['target'], 'ally')
+        self.assertEqual(expectation.label, f'{NATURES_CALL} aggro_redirect cap_and_dur cap')
+        taunt = expectation.model['taunt_duration']
+        self.assertEqual(taunt['duration_ms'], 3000)
+        idx = lambda label: next(i for i, step in enumerate(steps) if step.get('label') == label)
+        cast_t_idx = idx(taunt['cast_time_label'])
+        cast_after_t_idx = idx(taunt['cast_after_time_label'])
+        before_t_idx = idx(taunt['before_time_label'])
+        after_t_idx = idx(taunt['after_time_label'])
+        before_aura_idxs = [idx(label) for label in taunt['before_aura_labels']]
+        after_aura_idxs = [idx(label) for label in taunt['after_aura_labels']]
+        self.assertTrue(cast_t_idx < cast_idx < cast_after_t_idx < before_t_idx
+                        < before_aura_idxs[0] < before_aura_idxs[-1]
+                        < after_aura_idxs[0] < after_aura_idxs[-1] < after_t_idx)
+
+    def test_cap_and_taunt_duration_judges_ok_mutants_and_unmeasured(self):
+        _, [expectation] = behaviour_scenario(PRIMALIST_BEH_FIXTURE, self.natures_call_entry(rooted=True))
+        model = expectation.model
+        ok = {**self.seeded_cap_values(model),
+              **{item['distance_label']: item['distance'] for item in model['placements']}}
+        self.assertEqual(judge_behaviour(base_verdict(expectation), FakeRun(ok), expectation).status, 'ok')
+        for case, kwargs in (
+            ('all_four_redirected_mutant', {'after': (1, 1, 1, 1), 'after_ally': (0, 0, 0, 0),
+                                            'before_aura': (1, 1, 1, 1)}),
+            ('none_redirected_mutant', {'after': (0, 0, 0, 0), 'after_ally': (1, 1, 1, 1),
+                                        'before_aura': (0, 0, 0, 0)}),
+            ('dropped_aggro_mutant', {'after': (1, 1, 1, 0), 'after_ally': (0, 0, 0, 0)}),
+            ('short_taunt_minus_10_pct', {'before_aura': (0, 0, 0, 0)}),
+            ('long_taunt_plus_10_pct', {'after_aura': (1, 0, 0, 0)}),
+        ):
+            with self.subTest(case=case):
+                bad = {**ok, **self.seeded_cap_values(model, **kwargs)}
+                self.assertEqual(judge_behaviour(base_verdict(expectation), FakeRun(bad), expectation).status, 'alert')
+        for case, kwargs in (
+            ('not_all_engaged_before', {'before': (1, 1, 0, 1)}),
+            ('before_probe_too_early', {'before_elapsed': 2650.0}),
+            ('after_probe_too_late', {'after_elapsed': 3350.0}),
+        ):
+            with self.subTest(case=case):
+                unm = {**ok, **self.seeded_cap_values(model, **kwargs)}
+                self.assertEqual(judge_behaviour(base_verdict(expectation), FakeRun(unm), expectation).status,
+                                 'unmeasured')
+        taunt = model['taunt_duration']
+        cast_lag_unm = {**ok, taunt['cast_after_time_label']: 10200.0, taunt['before_time_label']: 12880.0}
+        self.assertEqual(judge_behaviour(base_verdict(expectation), FakeRun(cast_lag_unm), expectation).status,
+                         'unmeasured')
+        alert_base = replace(base_verdict(expectation), status='alert')
+        for missing_label in (
+            model['before_labels'][0], model['after_labels'][0], model['after_ally_labels'][0],
+            model['placements'][0]['distance_label'], taunt['cast_time_label'], taunt['cast_after_time_label'],
+            taunt['before_time_label'], taunt['after_time_label'], taunt['before_aura_labels'][0],
+            taunt['after_aura_labels'][0],
+        ):
+            with self.subTest(missing_label=missing_label):
+                dropped = {key: value for key, value in ok.items() if key != missing_label}
+                self.assertEqual(judge_behaviour(alert_base, FakeRun(dropped), expectation).status, 'unmeasured')
+        single_entry = {
+            'spell': 805919, 'name': 'Gaze of Theradras', 'kind': 'aggro_redirect', 'rooted': True,
+            'quote': 'Taunts the target to attack you.', 'self_cast': False, 'taunt_aura': 805919,
+            'targets': [{'distance': 3.0, 'expected_redirect': True}],
+        }
+        _, [single_exp] = behaviour_scenario(PRIMALIST_BEH_FIXTURE, single_entry)
+        single_alert_base = replace(base_verdict(single_exp), status='alert')
+        self.assertEqual(judge_behaviour(single_alert_base, FakeRun({}), single_exp).status, 'unmeasured')
+        self.assertEqual(judge_behaviour(single_alert_base, FakeRun({single_exp.label: 1.0}), single_exp).status,
+                         'unmeasured')
+
+    def test_aggro_redirect_extended_refusals(self):
+        for bad in (
+            {'target': 'enemy'},
+            {'target': 'ally', 'self_cast': True},
+            {'cast_power': -1},
+            {'max_redirected': 0},
+            {'max_redirected': 4},
+            {'taunt_aura': 0},
+            {'taunt_aura': None, 'duration_ms': 3000},
+            {'duration_ms': 500},
+            {'duration_ms': 1000},
+            {'duration_ms': 1500},
+            {'duration_ms': 2000, 'targets': [{'distance': 5}] * 8},
+        ):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                behaviour_scenario(PRIMALIST_BEH_FIXTURE, self.natures_call_entry(**bad))
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class AttackSwingsPostTimingTests(unittest.TestCase):
+    def test_attack_swings_allows_post_swing_wait_expiry_wait_and_game_time(self):
+        base = next(entry for entry in CLASS_FILE['behaviours'] if entry.get('spell') == 804912
+                    and entry.get('attack_swings'))
+        entry = {**base, 'label_suffix': 'post_timing', 'post_swing_wait_ms': 300, 'expiry_wait_ms': 2000,
+                 'after_expiry_expected': 0, 'game_time': {'after': [100, 30000], 'expired': [2000, 35000]}}
+        scenario, [expectation] = behaviour_scenario(CLASS_FILE, entry)
+        run.validate(scenario)
+        steps = scenario['steps']
+        stops = [index for index, step in enumerate(steps) if step['action'] == 'stop_attack']
+        after_idx = next(index for index, step in enumerate(steps)
+                         if step.get('label') == expectation.model['after_label'])
+        expiry_idx = next(index for index, step in enumerate(steps)
+                          if step.get('label') == expectation.model['expired_label'])
+        self.assertTrue(stops[1] < after_idx < expiry_idx)
+        self.assertIn('game_time', expectation.model)
+        self.assertTrue(any(step.get('label') == 'after swings' and step.get('ms') == 300 for step in steps))
+
+    def test_with_game_time_ignores_pet_attack_steps(self):
+        from behaviours import metric_delta_spec, with_game_time
+        base = next(entry for entry in CLASS_FILE['behaviours'] if entry.get('spell') == 804912
+                    and entry.get('attack_swings'))
+        spec = metric_delta_spec({**base, 'label_suffix': 'pet_attack_guard'})
+        steps = [
+            {'action': 'attack', 'actor': CASTER, 'target': 'dummy'},
+            {'action': 'attack', 'actor': CASTER, 'target': 'dummy', 'pet': True},
+            {'action': 'assert', 'label': 'after read', 'actor': CASTER, 'metric': 'aura', 'spell': 804912},
+        ]
+        stamped = with_game_time(steps, spec, 'after read', None)
+        cast_idx = next(i for i, step in enumerate(stamped) if step.get('label') == f'{spec.spell} game_time cast')
+        self.assertEqual(stamped[cast_idx + 1], {'action': 'attack', 'actor': CASTER, 'target': 'dummy'})
+
+    def test_attack_swings_post_timing_refuses_peaceful_gate_or_negative_wait(self):
+        from profile import load_class_file
+        base = next(entry for entry in CLASS_FILE['behaviours'] if entry.get('spell') == 804912
+                    and entry.get('attack_swings'))
+        for bad in ({'post_swing_wait_ms': -1}, {'post_swing_wait_ms': True}):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                behaviour_scenario(CLASS_FILE, {**base, **bad})
+        bloodmage = load_class_file(20)
+        peaceful = {'spell': 562723, 'name': 'Moon Gaze', 'kind': 'metric_delta', 'variant': 'no_attack',
+                    'label_suffix': 'no_attack',
+                    'quote': 'While active, you are unable to move, attack, or cast spells or abilities.',
+                    'trigger_spell': 562723, 'gate_spell': 562723, 'gate_cast': True, 'target': 'dummy',
+                    'attack_swings': 1, 'metric': 'melee_attack_count', 'fields': {}, 'before_expected': 1,
+                    'expected': 0, 'tolerance': 0, 'wait_ms': 500, 'expire_ms': 500, 'void_on_cast_failure': True}
+        for bad in (
+            {'post_swing_wait_ms': 100},
+            {'expiry_wait_ms': 1000, 'after_expiry_expected': 0},
+            {'game_time': {'after': [100, 30000]}},
+        ):
+            with self.subTest(peaceful_bad=bad), self.assertRaisesRegex(ValueError, 'peaceful gate-cast attack_swings'):
+                behaviour_scenario(bloodmage, {**peaceful, **bad})
 
 
 @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')

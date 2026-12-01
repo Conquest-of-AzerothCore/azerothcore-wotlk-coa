@@ -1,0 +1,1116 @@
+{
+  "schema": 1,
+  "name": "Battleground class tuning lift off: lifted healing done and damage effects keep the own level",
+  "contract": "The key is off (battleground_class_tuning_follow_lift false): every lifted amount keeps its own level, as before the lever. Alliance s15 and s29 (Human Sun Cleric, class 27, levels 15 and 29, no specialization) and t12 (Human Templar, class 19, level 12) and Horde r15 and r29 (Blood Elf Reaper, class 30, levels 15 and 29, specialization 56 Harvest) and n29 (Undead Necromancer, class 23, level 29, filler) enter a Warsong Gulch of the 10-29 bracket (lift level 29). Amounts from the server DBC: Sun Cleric Class 887015 effect 2 (aura 136, -1, -0.40 per level, levels 10/10/60) -2 at 15, -7 at 29; Reaper - Harvest [PVP] 887181 effect 0 (aura 322, -1, +0.55, levels 0/0/0 so the full level counts) 8 at 15, 15 at 29; Reaper - Harvest 887081 effect 0 (aura 341, -1, +0.93) 4 at 15, 17 at 29; flat Reaper Class [PVP] 887118 effect 0 -10. The Templar keeps its own handling in both states: Templar Class [Passive PVP] 887107 effect 0 -10 outside and -17 inside, Templar Class 887007 effect 2 0 outside and -7 inside (-24 or -14 would mean a doubled delta). Rule (CoA.Battleground.WideBrackets.ClassTuning.FollowLiftLevel, AscensionBattlegroundCatchUp AdjustClassTuningBaseValue): while a non-Templar player is lifted inside a non-arena battleground and the key was on at their last refresh point (entry, map change, level change), an effect of one of their own class's tuning auras (AscensionClassTuning::Entries and the PvP twins 100 ids above) follows the lift when it is an aura with a nonzero per-level term of type 322 (damage done to players), 87 with MiscValueB other than 2 (damage taken) or 136 (healing done); its amount is own + LevelScaledPointsDelta(own level, lift level, BaseLevel, SpellLevel, MaxLevel, RealPointsPerLevel), the value SpellEffectInfo::CalcValue gives a character of the lift level. Aura 341 (damage done to creatures) and flat effects keep the own-level amount. With the key off, inside s15 keeps -2 and r15 keeps 8 and 4. Healing done reads at s29 for a base of 1000 (Illumination 502422 for s15, 502424 for s29, effect 0, pipeline exactly 1000 x (1 + 887015 effect 2 / 100) x Dampening 74411 0.8 inside): outside 980 and 930; inside s15 784 (0.8 x 0.98) and s29 744, window +-1. Shadow Bolt 686 damage done of r15 and r29 at s29, inside over outside: 1.000 for both (window 0.9995-1.0005; outside reads 972 and 1035). Leaving by teleport keeps s15 -2, r15 8 and 4, t12 -10 and 0. No random term: every tuning effect has die sides 1 (a fixed +1), and the spell_damage_done, spell_damage_taken and spell_healing_done reads are native bonus calculations on a fixed base of 1000 with no hit, critical or resist roll (README). No probabilistic assertion exists. ",
+  "timeout_ms": 300000,
+  "location": {
+    "map": 0,
+    "x": -8914,
+    "y": -133,
+    "z": 80.6
+  },
+  "battleground_class_tuning_follow_lift": false,
+  "players": [
+    {
+      "id": "s15",
+      "race": 1,
+      "class": 27,
+      "level": 15,
+      "allow_regeneration": false
+    },
+    {
+      "id": "s29",
+      "race": 1,
+      "class": 27,
+      "level": 29,
+      "allow_regeneration": false
+    },
+    {
+      "id": "t12",
+      "race": 1,
+      "class": 19,
+      "level": 12,
+      "allow_regeneration": false
+    },
+    {
+      "id": "r15",
+      "race": 10,
+      "class": 30,
+      "level": 15,
+      "allow_regeneration": false
+    },
+    {
+      "id": "r29",
+      "race": 10,
+      "class": 30,
+      "level": 29,
+      "allow_regeneration": false
+    },
+    {
+      "id": "n29",
+      "race": 5,
+      "class": 23,
+      "level": 29,
+      "allow_regeneration": false
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "specialization",
+      "actor": "r15",
+      "id": 56
+    },
+    {
+      "action": "assert",
+      "label": "r15 holds Reaper - Harvest tuning aura 887081",
+      "actor": "r15",
+      "metric": "aura",
+      "spell": 887081,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "r15 holds Reaper - Harvest tuning aura 887181",
+      "actor": "r15",
+      "metric": "aura",
+      "spell": 887181,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "specialization",
+      "actor": "r29",
+      "id": 56
+    },
+    {
+      "action": "assert",
+      "label": "r29 holds Reaper - Harvest tuning aura 887081",
+      "actor": "r29",
+      "metric": "aura",
+      "spell": 887081,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "r29 holds Reaper - Harvest tuning aura 887181",
+      "actor": "r29",
+      "metric": "aura",
+      "spell": 887181,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground s15 Sun Cleric Class 887015 effect 2 (healing done) is the level-15 -2",
+      "actor": "s15",
+      "metric": "aura_amount",
+      "spell": 887015,
+      "effect": 2,
+      "equals": -2,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground s29 Sun Cleric Class 887015 effect 2 (healing done) is the level-29 -7",
+      "actor": "s29",
+      "metric": "aura_amount",
+      "spell": 887015,
+      "effect": 2,
+      "equals": -7,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground r15 Reaper - Harvest [PVP] 887181 effect 0 (damage done to players) is the level-15 8",
+      "actor": "r15",
+      "metric": "aura_amount",
+      "spell": 887181,
+      "effect": 0,
+      "equals": 8,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground r15 Reaper - Harvest 887081 effect 0 (damage done to creatures) is the level-15 4",
+      "actor": "r15",
+      "metric": "aura_amount",
+      "spell": 887081,
+      "effect": 0,
+      "equals": 4,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground r29 Reaper - Harvest [PVP] 887181 effect 0 (damage done to players) is the level-29 15",
+      "actor": "r29",
+      "metric": "aura_amount",
+      "spell": 887181,
+      "effect": 0,
+      "equals": 15,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground r29 Reaper - Harvest 887081 effect 0 (damage done to creatures) is the level-29 17",
+      "actor": "r29",
+      "metric": "aura_amount",
+      "spell": 887081,
+      "effect": 0,
+      "equals": 17,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground t12 Templar Class [Passive PVP] 887107 effect 0 is the level-12 -10",
+      "actor": "t12",
+      "metric": "aura_amount",
+      "spell": 887107,
+      "effect": 0,
+      "equals": -10,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground t12 Templar Class 887007 effect 2 (healing done) is the level-12 0",
+      "actor": "t12",
+      "metric": "aura_amount",
+      "spell": 887007,
+      "effect": 2,
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground s15 healing done for a base of 1000 is 980 (0.98)",
+      "actor": "s15",
+      "metric": "spell_healing_done",
+      "spell": 502422,
+      "target": "s29",
+      "effect": 0,
+      "min": 979,
+      "max": 981
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground s29 healing done for a base of 1000 is 930 (0.93)",
+      "actor": "s29",
+      "metric": "spell_healing_done",
+      "spell": 502424,
+      "target": "s29",
+      "effect": 0,
+      "min": 929,
+      "max": 931
+    },
+    {
+      "action": "snapshot",
+      "actor": "r15",
+      "metric": "spell_damage_done",
+      "spell": 686,
+      "target": "s29",
+      "save_as": "r15_done_out"
+    },
+    {
+      "action": "snapshot",
+      "actor": "r29",
+      "metric": "spell_damage_done",
+      "spell": 686,
+      "target": "s29",
+      "save_as": "r29_done_out"
+    },
+    {
+      "action": "client_packet",
+      "actor": "s15",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "r15",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "s29",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "r29",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "t12",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "n29",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "s15 is invited to the 10-29 bracket",
+      "actor": "s15",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "r15 is invited to the 10-29 bracket",
+      "actor": "r15",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "s29 is invited to the 10-29 bracket",
+      "actor": "s29",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "r29 is invited to the 10-29 bracket",
+      "actor": "r29",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "t12 is invited to the 10-29 bracket",
+      "actor": "t12",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "n29 is invited to the 10-29 bracket",
+      "actor": "n29",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "s15",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "s15"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "s15 enters Warsong Gulch",
+      "actor": "s15",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "r15",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "r15"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "r15 enters Warsong Gulch",
+      "actor": "r15",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "s29",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "s29"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "s29 enters Warsong Gulch",
+      "actor": "s29",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "r29",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "r29"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "r29 enters Warsong Gulch",
+      "actor": "r29",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "t12",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "t12"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "t12 enters Warsong Gulch",
+      "actor": "t12",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "n29",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "n29"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "n29 enters Warsong Gulch",
+      "actor": "n29",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "teleport",
+      "label": "s15 meets the others outdoors",
+      "actor": "s15",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "r15 meets the others outdoors",
+      "actor": "r15",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "s29 meets the others outdoors",
+      "actor": "s29",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "r29 meets the others outdoors",
+      "actor": "r29",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "t12 meets the others outdoors",
+      "actor": "t12",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "n29 meets the others outdoors",
+      "actor": "n29",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "s15 fights for the expected side",
+      "actor": "s15",
+      "metric": "battleground_team",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "r15 fights for the expected side",
+      "actor": "r15",
+      "metric": "battleground_team",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "s29 fights for the expected side",
+      "actor": "s29",
+      "metric": "battleground_team",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "r29 fights for the expected side",
+      "actor": "r29",
+      "metric": "battleground_team",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "t12 fights for the expected side",
+      "actor": "t12",
+      "metric": "battleground_team",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "n29 fights for the expected side",
+      "actor": "n29",
+      "metric": "battleground_team",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "Warsong Gulch is in progress",
+      "actor": "s15",
+      "metric": "battleground_status",
+      "equals": 3,
+      "within_ms": 180000
+    },
+    {
+      "action": "teleport",
+      "label": "s15 meets the others again once the match starts",
+      "actor": "s15",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "r15 meets the others again once the match starts",
+      "actor": "r15",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "s29 meets the others again once the match starts",
+      "actor": "s29",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "r29 meets the others again once the match starts",
+      "actor": "r29",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "t12 meets the others again once the match starts",
+      "actor": "t12",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "n29 meets the others again once the match starts",
+      "actor": "n29",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "label": "s15 loses the entry Honorless Target",
+      "actor": "s15",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "r15 loses the entry Honorless Target",
+      "actor": "r15",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "s29 loses the entry Honorless Target",
+      "actor": "s29",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "r29 loses the entry Honorless Target",
+      "actor": "r29",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "t12 loses the entry Honorless Target",
+      "actor": "t12",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "n29 loses the entry Honorless Target",
+      "actor": "n29",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "s15 is lifted inside the battleground (output ratio above 1)",
+      "actor": "s15",
+      "metric": "battleground_output_ratio",
+      "min": 1.01
+    },
+    {
+      "action": "assert",
+      "label": "r15 is lifted inside the battleground (output ratio above 1)",
+      "actor": "r15",
+      "metric": "battleground_output_ratio",
+      "min": 1.01
+    },
+    {
+      "action": "assert",
+      "label": "t12 is lifted inside the battleground (output ratio above 1)",
+      "actor": "t12",
+      "metric": "battleground_output_ratio",
+      "min": 1.01
+    },
+    {
+      "action": "assert",
+      "label": "Warsong Gulch applies Dampening 74411 to s15",
+      "actor": "s15",
+      "metric": "aura",
+      "spell": 74411,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Warsong Gulch applies Dampening 74411 to s29",
+      "actor": "s29",
+      "metric": "aura",
+      "spell": 74411,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Inside the battleground s15 Sun Cleric Class 887015 effect 2 keeps the level-15 -2",
+      "actor": "s15",
+      "metric": "aura_amount",
+      "spell": 887015,
+      "effect": 2,
+      "equals": -2,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Inside the battleground s29 Sun Cleric Class 887015 effect 2 stays the level-29 -7",
+      "actor": "s29",
+      "metric": "aura_amount",
+      "spell": 887015,
+      "effect": 2,
+      "equals": -7,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Inside the battleground r15 Reaper - Harvest [PVP] 887181 effect 0 keeps the level-15 8",
+      "actor": "r15",
+      "metric": "aura_amount",
+      "spell": 887181,
+      "effect": 0,
+      "equals": 8,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Inside the battleground r15 Reaper - Harvest 887081 effect 0 (damage done to creatures) keeps the level-15 4",
+      "actor": "r15",
+      "metric": "aura_amount",
+      "spell": 887081,
+      "effect": 0,
+      "equals": 4,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Inside the battleground r29 Reaper - Harvest [PVP] 887181 effect 0 stays the level-29 15",
+      "actor": "r29",
+      "metric": "aura_amount",
+      "spell": 887181,
+      "effect": 0,
+      "equals": 15,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Inside the battleground r29 Reaper - Harvest 887081 effect 0 stays the level-29 17",
+      "actor": "r29",
+      "metric": "aura_amount",
+      "spell": 887081,
+      "effect": 0,
+      "equals": 17,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Inside the battleground t12 Templar Class [Passive PVP] 887107 effect 0 follows the Templar lift to -17 once",
+      "actor": "t12",
+      "metric": "aura_amount",
+      "spell": 887107,
+      "effect": 0,
+      "equals": -17,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Inside the battleground t12 Templar Class 887007 effect 2 follows the Templar lift to -7 once",
+      "actor": "t12",
+      "metric": "aura_amount",
+      "spell": 887007,
+      "effect": 2,
+      "equals": -7,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Inside the battleground s15 healing done for a base of 1000 is 784 (0.8 x 0.98)",
+      "actor": "s15",
+      "metric": "spell_healing_done",
+      "spell": 502422,
+      "target": "s29",
+      "effect": 0,
+      "min": 783,
+      "max": 785
+    },
+    {
+      "action": "assert",
+      "label": "Inside the battleground s29 healing done for a base of 1000 is 744 (0.8 x 0.93)",
+      "actor": "s29",
+      "metric": "spell_healing_done",
+      "spell": 502424,
+      "target": "s29",
+      "effect": 0,
+      "min": 743,
+      "max": 745
+    },
+    {
+      "action": "assert",
+      "label": "r15 spell damage done to s29 inside over outside is 1.000",
+      "actor": "r15",
+      "metric": "spell_damage_done",
+      "spell": 686,
+      "target": "s29",
+      "ratio_to": "r15_done_out",
+      "min": 0.9995,
+      "max": 1.0005
+    },
+    {
+      "action": "assert",
+      "label": "r29 spell damage done to s29 inside over outside is 1.000",
+      "actor": "r29",
+      "metric": "spell_damage_done",
+      "spell": 686,
+      "target": "s29",
+      "ratio_to": "r29_done_out",
+      "min": 0.9995,
+      "max": 1.0005
+    },
+    {
+      "action": "teleport",
+      "label": "s15 leaves Warsong Gulch",
+      "actor": "s15",
+      "ignore_access": true,
+      "map": 0,
+      "x": -8914,
+      "y": -133,
+      "z": 80.6
+    },
+    {
+      "action": "assert",
+      "label": "s15 is back in Elwynn Forest",
+      "actor": "s15",
+      "metric": "map_id",
+      "equals": 0,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "s15 output ratio is 1 after leaving",
+      "actor": "s15",
+      "metric": "battleground_output_ratio",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "teleport",
+      "label": "r15 leaves Warsong Gulch",
+      "actor": "r15",
+      "ignore_access": true,
+      "map": 0,
+      "x": -8914,
+      "y": -133,
+      "z": 80.6
+    },
+    {
+      "action": "assert",
+      "label": "r15 is back in Elwynn Forest",
+      "actor": "r15",
+      "metric": "map_id",
+      "equals": 0,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "r15 output ratio is 1 after leaving",
+      "actor": "r15",
+      "metric": "battleground_output_ratio",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "teleport",
+      "label": "t12 leaves Warsong Gulch",
+      "actor": "t12",
+      "ignore_access": true,
+      "map": 0,
+      "x": -8914,
+      "y": -133,
+      "z": 80.6
+    },
+    {
+      "action": "assert",
+      "label": "t12 is back in Elwynn Forest",
+      "actor": "t12",
+      "metric": "map_id",
+      "equals": 0,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "t12 output ratio is 1 after leaving",
+      "actor": "t12",
+      "metric": "battleground_output_ratio",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "After leaving, s15 Sun Cleric Class 887015 effect 2 is its own level-15 -2 again",
+      "actor": "s15",
+      "metric": "aura_amount",
+      "spell": 887015,
+      "effect": 2,
+      "equals": -2,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "After leaving, r15 Reaper - Harvest [PVP] 887181 effect 0 is its own level-15 8 again",
+      "actor": "r15",
+      "metric": "aura_amount",
+      "spell": 887181,
+      "effect": 0,
+      "equals": 8,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "After leaving, r15 Reaper - Harvest 887081 effect 0 is its own level-15 4 again",
+      "actor": "r15",
+      "metric": "aura_amount",
+      "spell": 887081,
+      "effect": 0,
+      "equals": 4,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "After leaving, t12 Templar Class [Passive PVP] 887107 effect 0 is its own level-12 -10 again",
+      "actor": "t12",
+      "metric": "aura_amount",
+      "spell": 887107,
+      "effect": 0,
+      "equals": -10,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "After leaving, t12 Templar Class 887007 effect 2 is its own level-12 0 again",
+      "actor": "t12",
+      "metric": "aura_amount",
+      "spell": 887007,
+      "effect": 2,
+      "equals": 0,
+      "within_ms": 5000
+    }
+  ]
+}

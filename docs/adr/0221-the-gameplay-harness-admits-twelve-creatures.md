@@ -1,6 +1,6 @@
 # 0221. The gameplay harness admits twelve creatures
 
-- Status: accepted
+- Status: accepted; its "Twelve, no higher" limit is superseded by ADR 1337 (sixteen creatures)
 - Date: 2026-11-12
 
 ## Context

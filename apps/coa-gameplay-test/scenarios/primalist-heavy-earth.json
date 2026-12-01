@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Primalist Heavy Earth consumption, damage and resource lock",
-  "contract": "A successful Terrasurge consumes all current Earthshaping after calculating its damage. Each consumed stack grants 5% completed Stoneshard/Barrage damage as Nature for eight seconds. Refresh an existing Golem Form; do not create it. Check three/ten stacks, first/highest ranks, both resource-gain paths blocked while active, expiry and unlearning.",
+  "contract": "A successful Terrasurge consumes all current Earthshaping after calculating its damage. Each consumed stack grants 5% completed Stoneshard/Barrage damage as Nature for eight seconds. Refresh an existing Golem Form; do not create it. Check three/ten stacks, first/highest ranks, both resource-gain paths blocked while active, expiry and unlearning. The level-80 dummy's linear monster magic resistance (CoA.MonsterResistance) partially resists the Nature echo hit in tenths, so it is read with spell_damage_with_resist_total, the amount before that resist.",
   "timeout_ms": 180000,
   "players": [
     {
@@ -196,7 +196,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 561198,
       "target": "target",
       "save_as": "echo_before_3"
@@ -223,7 +223,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 561198,
       "target": "target",
       "relative_to": "echo_before_3",
@@ -468,7 +468,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 561198,
       "target": "target",
       "save_as": "echo_before_10"
@@ -495,7 +495,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 561198,
       "target": "target",
       "relative_to": "echo_before_10",

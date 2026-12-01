@@ -28604,7 +28604,7 @@
           }
         ]
       },
-      "observe_source": "Stage 2B SQL fix (rev_20261127_05_felsworn_extra_spells.sql): moved 523495 out of subgroup 1078 directly into parent group 1089 (stack_rule = 4 EXCLUSIVE_HIGHEST) and added to 2110004. With Mark of the Wild 9885 active, casting 523495 does not stack: armor stays 569 (gain 0), STR stays 94, 9885 stays 1, 523495 stays 0."
+      "observe_source": "Stage 2B SQL fix (rev_20261127_05_felsworn_extra_spells.sql): moved 523495 out of subgroup 1078 directly into parent group 1089 (stack_rule = 4 EXCLUSIVE_HIGHEST). With Mark of the Wild 9885 active, casting 523495 does not stack: armor stays 569 (gain 0), STR stays 94, 9885 stays 1, 523495 stays 0."
     },
     {
       "spell": 523495,

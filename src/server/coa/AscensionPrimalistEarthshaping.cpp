@@ -154,6 +154,31 @@ class spell_ascension_primalist_therazane_update : public AuraScript
     }
 };
 
+class aura_ascension_rupturer_earthshaping : public AuraScript
+{
+    PrepareAuraScript(aura_ascension_rupturer_earthshaping);
+
+    bool Validate(SpellInfo const* info) override
+    {
+        return info && info->Effects[EFFECT_1].TriggerSpell == SPELL_EARTHSHAPING &&
+            ValidateSpellInfo({SPELL_EARTHSHAPING});
+    }
+
+    bool Load() override { return IsEarthshapingOwner(GetUnitOwner()); }
+
+    void Gain(AuraEffect const*, ProcEventInfo&)
+    {
+        PreventDefaultAction();
+        GrantAscensionPrimalistEarthshaping(GetTarget()->ToPlayer());
+    }
+
+    void Register() override
+    {
+        OnEffectProc += AuraEffectProcFn(aura_ascension_rupturer_earthshaping::Gain,
+            EFFECT_1, SPELL_AURA_PROC_TRIGGER_SPELL);
+    }
+};
+
 class spell_ascension_primalist_earthshaping_gain : public SpellScript
 {
     PrepareSpellScript(spell_ascension_primalist_earthshaping_gain);
@@ -214,6 +239,21 @@ bool HandleAscensionPrimalistEarthshapingGain(Player* player)
     return false;
 }
 
+void GrantAscensionPrimalistEarthshaping(Player* player)
+{
+    if (HandleAscensionPrimalistEarthshapingGain(player))
+        return;
+
+    if (Aura* earthshaping = player->GetAura(SPELL_EARTHSHAPING))
+    {
+        int32 remaining = earthshaping->GetDuration();
+        earthshaping->ModStackAmount(1);
+        earthshaping->SetDuration(remaining);
+    }
+    else
+        player->CastSpell(player, SPELL_EARTHSHAPING, true);
+}
+
 void ApplyAscensionPrimalistEarthshapingContracts(SpellInfo* spellInfo)
 {
     if (!spellInfo || spellInfo->SpellFamilyName != PRIMALIST_FAMILY)
@@ -250,5 +290,6 @@ void AddSC_AscensionPrimalistEarthshaping()
 {
     RegisterSpellScript(spell_ascension_primalist_earthshaping);
     RegisterSpellScript(spell_ascension_primalist_therazane_update);
+    RegisterSpellScript(aura_ascension_rupturer_earthshaping);
     RegisterSpellScript(spell_ascension_primalist_earthshaping_gain);
 }

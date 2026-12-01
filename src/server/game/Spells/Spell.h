@@ -674,6 +674,7 @@ public:
     [[nodiscard]] TriggerCastFlags GetTriggeredCastFlags() const { return _triggeredCastFlags; }
 
     [[nodiscard]] SpellSchoolMask GetSpellSchoolMask() const { return m_spellSchoolMask; }
+    void SetSpellSchoolMask(SpellSchoolMask mask) { m_spellSchoolMask = mask; }
 
  protected:
     bool HasGlobalCooldown() const;

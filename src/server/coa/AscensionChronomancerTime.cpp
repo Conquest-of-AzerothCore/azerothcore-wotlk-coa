@@ -1,4 +1,5 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
+#include "AscensionBattlegroundCombat.h"
 #include "CellImpl.h"
 #include "DBCStores.h"
 #include "GridNotifiers.h"
@@ -22,6 +23,7 @@ enum TimeSpells : uint32
     Overcorrection = 707657,
     OvercorrectionHeal = 561231,
     Recovery = 800857,
+    IdealTimeBuff = 807210,
     RenewalAeon = 806290,
     ResilienceAeon = 806291,
     ProtectionAeon = 806292,
@@ -51,6 +53,7 @@ enum TimeSpells : uint32
     TimeOutRankTwo = 803896,
     TimeOutRankThree = 803897,
     TimeOutStasis = 802228,
+    TitansGaze = 804462,
     ExpeditingTime = 706055,
     BorrowedTime = 680373,
     BorrowedTimeHeal = 680374,
@@ -289,6 +292,10 @@ public:
             {
                 aura->SetScriptValue(Fortify, 0);
                 ApplyRapidAcceleration(player, target, aura);
+                AuraEffect const* periodic = aura->GetEffect(EFFECT_0);
+                if (!spell->IsTriggered() && periodic && periodic->GetCritChance() >= 100.0f)
+                    if (Aura* ideal = player->GetAura(IdealTimeBuff))
+                        ideal->DropCharge();
             }
             if (!spell->IsTriggered() && player->HasAura(KeepAccelerating))
                 SpreadRecovery(player, target, KeepAcceleratingSpread);
@@ -340,6 +347,30 @@ class aura_ascension_timeline_tether : public AuraScript
         DoCheckProc += AuraCheckProcFn(aura_ascension_timeline_tether::CheckProc);
         OnEffectProc += AuraEffectProcFn(aura_ascension_timeline_tether::ReduceCooldown,
             EFFECT_0, SPELL_AURA_DUMMY);
+    }
+};
+
+class aura_ascension_time_out_break : public AuraScript
+{
+    PrepareAuraScript(aura_ascension_time_out_break);
+
+    bool CheckProc(ProcEventInfo& event)
+    {
+        DamageInfo const* damage = event.GetDamageInfo();
+        return !GetTarget()->HasAura(TitansGaze) && event.GetActor() && event.GetActor() != GetTarget() &&
+            damage && damage->GetDamage() + damage->GetAbsorb() > 0;
+    }
+
+    void Break(ProcEventInfo&)
+    {
+        PreventDefaultAction();
+        Remove();
+    }
+
+    void Register() override
+    {
+        DoCheckProc += AuraCheckProcFn(aura_ascension_time_out_break::CheckProc);
+        OnProc += AuraProcFn(aura_ascension_time_out_break::Break);
     }
 };
 
@@ -480,8 +511,9 @@ public:
             info->Id != SingularityCoreTrigger || index != EFFECT_0 ||
             info->Effects[EFFECT_0].Effect != SPELL_EFFECT_NORMALIZED_WEAPON_DMG)
             return;
-        float const sp = float(std::max(0, player->SpellBaseDamageBonusDone(info->GetSchoolMask())));
-        float const rap = std::max(0.0f, player->GetTotalAttackPowerValue(RANGED_ATTACK));
+        AscensionBattlegroundCombat::StatTermReader const terms(player, info, index);
+        float const sp = float(std::max(0, terms.SpellPower(info->GetSchoolMask())));
+        float const rap = std::max(0.0f, terms.AttackPower(RANGED_ATTACK));
         value += sp * 0.25f + rap * 0.12f;
         value = std::clamp(value, 0.0f, float(std::numeric_limits<int32>::max() / 2));
     }
@@ -506,6 +538,7 @@ void AddSC_AscensionChronomancerTime()
     new chronomancer_time_scaling();
     new chronomancer_time_contracts();
     RegisterSpellScript(aura_ascension_timeline_tether);
+    RegisterSpellScript(aura_ascension_time_out_break);
     RegisterSpellScript(aura_ascension_borrowed_time);
     RegisterSpellScript(spell_ascension_time_is_a_circle);
 }

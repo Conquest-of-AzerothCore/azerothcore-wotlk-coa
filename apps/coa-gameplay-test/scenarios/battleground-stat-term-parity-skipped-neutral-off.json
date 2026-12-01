@@ -1,0 +1,943 @@
+{
+  "schema": 1,
+  "name": "Battleground stat term parity off leaves the explicitly skipped Templar spells at today's values",
+  "contract": "The key CoA.Battleground.WideBrackets.SpellParity.MatchStatTermsToTop is off (battleground_stat_term_parity false), so every value is today's. Rule (owner decision 23 of the lever plan): the seven Templar spells left out of the output ratio on purpose in #13884 (Divine Fury, Templar Rituals, Norgannon's Wrath, Eternal Blessing, Chakra of Light, Libram of Grace, Mending Ward) keep neutral factors, so key on equals key off. StatTermEntry (AscensionBattlegroundCombat.cpp) classifies why the output ratio skips the effect (CatchUpSkipReasonOf) and opens an active entry for a skipped effect only when the reason is a HEAL_PCT effect on the heal channel (StatTermAppliedRatio); the explicit skip list (BattlegroundCatchUpSkipForSpell) is the ExplicitChannel reason, which keeps the entry inactive, so StatTermReader in the class hook reads the live stats. Solar Prayer, which this scenario held before, moves with the key on and is covered by battleground-stat-term-parity-skipped-{off,on}. Lever 1 is off (battleground_rank_catch_up with both members false). Warsong Gulch of the 10-29 bracket (lift level 29), harness default configuration. Windows: every truncation, rounding or ceiling of a chain also admits the neighbouring integer when its product is within 1e-4 + 1e-7 x |product| of an integer (float32 products of four-digit amounts). A level-20 Alliance Human Templar t20 (attack power and spell power fixtures 10000, sword 601001), with a level-29 Alliance Human Necromancer filler0, faces a level-29 Orc Necromancer enemy with filler1. Divine Fury 500689: \"Unleash divine fury, dealing ${$m1+0+$sph*0.45+$AP*.25} Holy damage to all nearby enemies\"; on the explicit damage skip list (BattlegroundCatchUpSkipForSpell, one of the seven Templar spells left out of R in #13884); Templar hook row {500689, 0, ap 0.25, sp 0.45, school 2} converted in this task. Effect 0 = roll 391-398 (bp 390, die 8; level below BaseLevel 40, so no per-level points) + 0.25 x 10107 + 0.45 x 10000 = 7417-7424. Hit chain: trunc(x 0.83) (887107 effect 0, -17), trunc(x 1.10) (enemy 887111 effect 1), no R (scaled_output of 1000 is 1000, asserted), round(x 0.80) (CoA.Battleground.Templar.DamageScale), trunc(x 0.5) (552011): 2708-2711 in both states. Discrimination: with F = G / R applied (F_ap 0.98014, F_sp 1.00316) the window would be 2694-2698; with F = G (F_ap 1.48368, F_sp 1.51852) 4006-4009. No probabilistic assertion: ten casts, all ten counted (critical or not) before the per-hit minimum and maximum of the non-critical hits are asserted; the only failure is ten critical hits, at most (20 / 100)^10 = 1.0e-07 with the critical chance asserted at most 20 percent.",
+  "timeout_ms": 400000,
+  "location": {
+    "map": 0,
+    "x": -8914,
+    "y": -133,
+    "z": 80.6
+  },
+  "battleground_rank_catch_up": {
+    "raise_below_top": false,
+    "lower_above_top": false
+  },
+  "battleground_stat_term_parity": false,
+  "players": [
+    {
+      "id": "t20",
+      "race": 1,
+      "class": 19,
+      "level": 20,
+      "allow_regeneration": false,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "attack_power": 10000,
+      "spell_power": 10000
+    },
+    {
+      "id": "filler0",
+      "race": 1,
+      "class": 23,
+      "level": 29,
+      "allow_regeneration": false
+    },
+    {
+      "id": "enemy",
+      "race": 2,
+      "class": 23,
+      "level": 29,
+      "allow_regeneration": false
+    },
+    {
+      "id": "filler1",
+      "race": 2,
+      "class": 23,
+      "level": 29,
+      "allow_regeneration": false
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "set_skill",
+      "actor": "t20",
+      "skill": 43,
+      "value": 100,
+      "maximum": 100
+    },
+    {
+      "action": "add_item",
+      "actor": "t20",
+      "item": 601001
+    },
+    {
+      "action": "equip",
+      "label": "t20 equips the sword 601001 that Vindication and Divine Fury require",
+      "actor": "t20",
+      "item": 601001,
+      "slot": 15
+    },
+    {
+      "action": "wait",
+      "label": "Let the weapon swap cooldown expire",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground t20 Divine Fury 500689 effect 0 is 7417-7424",
+      "actor": "t20",
+      "metric": "spell_effect_value",
+      "spell": 500689,
+      "effect": 0,
+      "min": 7417,
+      "max": 7424
+    },
+    {
+      "action": "client_packet",
+      "actor": "t20",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "enemy",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "filler0",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "filler1",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "t20 is invited to the 10-29 bracket",
+      "actor": "t20",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "enemy is invited to the 10-29 bracket",
+      "actor": "enemy",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "filler0 is invited to the 10-29 bracket",
+      "actor": "filler0",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "filler1 is invited to the 10-29 bracket",
+      "actor": "filler1",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "t20",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "t20"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "t20 enters Warsong Gulch",
+      "actor": "t20",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "enemy",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "enemy"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "enemy enters Warsong Gulch",
+      "actor": "enemy",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "filler0",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "filler0"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "filler0 enters Warsong Gulch",
+      "actor": "filler0",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "filler1",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "filler1"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "filler1 enters Warsong Gulch",
+      "actor": "filler1",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "teleport",
+      "label": "t20 meets the others outdoors",
+      "actor": "t20",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "enemy meets the others outdoors",
+      "actor": "enemy",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "filler0 meets the others outdoors",
+      "actor": "filler0",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "filler1 meets the others outdoors",
+      "actor": "filler1",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "t20 fights for the expected side",
+      "actor": "t20",
+      "metric": "battleground_team",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "enemy fights for the expected side",
+      "actor": "enemy",
+      "metric": "battleground_team",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "filler0 fights for the expected side",
+      "actor": "filler0",
+      "metric": "battleground_team",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "filler1 fights for the expected side",
+      "actor": "filler1",
+      "metric": "battleground_team",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "Warsong Gulch is in progress",
+      "actor": "t20",
+      "metric": "battleground_status",
+      "equals": 3,
+      "within_ms": 180000
+    },
+    {
+      "action": "teleport",
+      "label": "t20 meets the others again once the match starts",
+      "actor": "t20",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "enemy meets the others again once the match starts",
+      "actor": "enemy",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "filler0 meets the others again once the match starts",
+      "actor": "filler0",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "filler1 meets the others again once the match starts",
+      "actor": "filler1",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "label": "t20 loses the entry Honorless Target",
+      "actor": "t20",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "enemy loses the entry Honorless Target",
+      "actor": "enemy",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "filler0 loses the entry Honorless Target",
+      "actor": "filler0",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "filler1 loses the entry Honorless Target",
+      "actor": "filler1",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "enemy carries Resilient Constitution 552011",
+      "actor": "enemy",
+      "metric": "aura",
+      "spell": 552011,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "enemy Necromancer PvP tuning aura 887111 effect 1 is 10 percent",
+      "actor": "enemy",
+      "metric": "aura_amount",
+      "spell": 887111,
+      "effect": 1,
+      "equals": 10
+    },
+    {
+      "action": "assert",
+      "label": "t20 has the Templar output ratio 1.5137",
+      "actor": "t20",
+      "metric": "battleground_output_ratio",
+      "min": 1.5136,
+      "max": 1.5138
+    },
+    {
+      "action": "assert",
+      "label": "t20 PvP tuning aura 887107 effect 0 is -17 percent",
+      "actor": "t20",
+      "metric": "aura_amount",
+      "spell": 887107,
+      "effect": 0,
+      "equals": -17
+    },
+    {
+      "action": "assert",
+      "label": "t20 attack power read is 10107",
+      "actor": "t20",
+      "metric": "attack_power",
+      "equals": 10107
+    },
+    {
+      "action": "assert",
+      "label": "t20 Holy spell power read is 10000",
+      "actor": "t20",
+      "metric": "spell_power",
+      "school": 1,
+      "equals": 10000
+    },
+    {
+      "action": "assert",
+      "label": "t20 scaled_output of 1000 from Divine Fury at enemy is 1000 (skipped)",
+      "actor": "t20",
+      "metric": "scaled_output",
+      "target": "enemy",
+      "amount": 1000,
+      "spell": 500689,
+      "healing": false,
+      "equals": 1000
+    },
+    {
+      "action": "assert",
+      "label": "t20 Divine Fury critical chance on enemy is at most 20 percent",
+      "actor": "t20",
+      "metric": "spell_taken_crit_chance",
+      "spell": 500689,
+      "target": "enemy",
+      "max": 20
+    },
+    {
+      "action": "assert",
+      "label": "t20 Divine Fury effect 0 read outside any cast is 7417-7424",
+      "actor": "t20",
+      "metric": "spell_effect_value",
+      "spell": 500689,
+      "effect": 0,
+      "min": 7417,
+      "max": 7424
+    },
+    {
+      "action": "learn",
+      "actor": "t20",
+      "spell": 500689
+    },
+    {
+      "action": "set_health",
+      "label": "t20 is set to 1000000 health before the t20 burst",
+      "actor": "t20",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "label": "enemy is set to 1000000 health before the t20 burst",
+      "actor": "enemy",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "label": "filler0 is set to 1000000 health before the t20 burst",
+      "actor": "filler0",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "label": "filler1 is set to 1000000 health before the t20 burst",
+      "actor": "filler1",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "enemy",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_power",
+      "actor": "t20",
+      "power": 0,
+      "value": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "t20",
+      "spell": 500689
+    },
+    {
+      "action": "cast",
+      "label": "t20 casts Divine Fury 500689 at enemy (1)",
+      "actor": "t20",
+      "spell": 500689,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_health",
+      "actor": "enemy",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_power",
+      "actor": "t20",
+      "power": 0,
+      "value": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "t20",
+      "spell": 500689
+    },
+    {
+      "action": "cast",
+      "label": "t20 casts Divine Fury 500689 at enemy (2)",
+      "actor": "t20",
+      "spell": 500689,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_health",
+      "actor": "enemy",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_power",
+      "actor": "t20",
+      "power": 0,
+      "value": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "t20",
+      "spell": 500689
+    },
+    {
+      "action": "cast",
+      "label": "t20 casts Divine Fury 500689 at enemy (3)",
+      "actor": "t20",
+      "spell": 500689,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_health",
+      "actor": "enemy",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_power",
+      "actor": "t20",
+      "power": 0,
+      "value": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "t20",
+      "spell": 500689
+    },
+    {
+      "action": "cast",
+      "label": "t20 casts Divine Fury 500689 at enemy (4)",
+      "actor": "t20",
+      "spell": 500689,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_health",
+      "actor": "enemy",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_power",
+      "actor": "t20",
+      "power": 0,
+      "value": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "t20",
+      "spell": 500689
+    },
+    {
+      "action": "cast",
+      "label": "t20 casts Divine Fury 500689 at enemy (5)",
+      "actor": "t20",
+      "spell": 500689,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_health",
+      "actor": "enemy",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_power",
+      "actor": "t20",
+      "power": 0,
+      "value": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "t20",
+      "spell": 500689
+    },
+    {
+      "action": "cast",
+      "label": "t20 casts Divine Fury 500689 at enemy (6)",
+      "actor": "t20",
+      "spell": 500689,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_health",
+      "actor": "enemy",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_power",
+      "actor": "t20",
+      "power": 0,
+      "value": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "t20",
+      "spell": 500689
+    },
+    {
+      "action": "cast",
+      "label": "t20 casts Divine Fury 500689 at enemy (7)",
+      "actor": "t20",
+      "spell": 500689,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_health",
+      "actor": "enemy",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_power",
+      "actor": "t20",
+      "power": 0,
+      "value": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "t20",
+      "spell": 500689
+    },
+    {
+      "action": "cast",
+      "label": "t20 casts Divine Fury 500689 at enemy (8)",
+      "actor": "t20",
+      "spell": 500689,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_health",
+      "actor": "enemy",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_power",
+      "actor": "t20",
+      "power": 0,
+      "value": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "t20",
+      "spell": 500689
+    },
+    {
+      "action": "cast",
+      "label": "t20 casts Divine Fury 500689 at enemy (9)",
+      "actor": "t20",
+      "spell": 500689,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_health",
+      "actor": "enemy",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_power",
+      "actor": "t20",
+      "power": 0,
+      "value": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "t20",
+      "spell": 500689
+    },
+    {
+      "action": "cast",
+      "label": "t20 casts Divine Fury 500689 at enemy (10)",
+      "actor": "t20",
+      "spell": 500689,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "All ten t20 casts of 500689 landed on enemy, critical or not",
+      "actor": "t20",
+      "metric": "spell_damage_count",
+      "spell": 500689,
+      "target": "enemy",
+      "equals": 10,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "At least one non-critical unresisted t20 Divine Fury hit landed",
+      "actor": "t20",
+      "metric": "spell_damage_count",
+      "min": 1,
+      "spell": 500689,
+      "target": "enemy",
+      "critical": false,
+      "resisted": false
+    },
+    {
+      "action": "assert",
+      "label": "Every non-critical t20 Divine Fury 500689 hit on enemy is 2708-2711 (spell_damage_min)",
+      "actor": "t20",
+      "metric": "spell_damage_min",
+      "min": 2708,
+      "max": 2711,
+      "spell": 500689,
+      "target": "enemy",
+      "critical": false,
+      "resisted": false
+    },
+    {
+      "action": "assert",
+      "label": "Every non-critical t20 Divine Fury 500689 hit on enemy is 2708-2711 (spell_damage_max)",
+      "actor": "t20",
+      "metric": "spell_damage_max",
+      "min": 2708,
+      "max": 2711,
+      "spell": 500689,
+      "target": "enemy",
+      "critical": false,
+      "resisted": false
+    }
+  ]
+}

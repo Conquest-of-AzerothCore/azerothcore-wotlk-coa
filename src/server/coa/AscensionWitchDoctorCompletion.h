@@ -19,6 +19,7 @@ enum DoctorSpells : uint32
 {
     Puppeteer = 92084,
     Brewer = 92085,
+    BackCauldron = 561287,
     Shadowhunter = 92086,
     ShadowhunterCost = 680880,
     Spirit = 561136,

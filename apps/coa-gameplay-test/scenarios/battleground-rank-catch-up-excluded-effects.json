@@ -1,0 +1,858 @@
+{
+  "schema": 1,
+  "name": "Battleground rank catch-up leaves an excluded Templar effect and an aura effect at their own-level values with both directions on",
+  "contract": "An Alliance Human Templar (t15, level 15) and an Alliance Human Necromancer (n15, level 15) enter a Warsong Gulch of the 10-29 bracket against two level 29 Undead Necromancers (enemy, filler1) with both CoA.Battleground.WideBrackets.SpellParity.RaiseSpellsBelowTop and ...LowerSpellsAboveTop on (battleground_rank_catch_up with both members true), so any rank-chain SCHOOL_DAMAGE or HEAL effect that the rebase reaches would move by a factor K other than 1. Rule (SpellEffectInfo::CalcValue via AscensionBattlegroundCombat::RankCatchUpBasePoints): K = mean(top rank at 29) / (mean(own rank) x R). Control, n15 casts nothing and only reads: Lichfrost 501970 effect 0 (chain 801722, SCHOOL_DAMAGE, bp 65, die 5, 0.99 per level) is the own value 68-72 outside and after leaving and 95-101 inside (K = 1.3981, R = 1.8597), which shows that the rebase is active for this caster. Excluded effect: Vindication 801446 effect 0 (SCHOOL_DAMAGE, bp 39, die 5, 0.78 per level, chain member; CancelsStockPointsPerLevel is true for it) is skipped by the rebase, because AscensionTemplar::ModifySpellEffectBaseValue subtracts the caster's own level points from the value and a K computed on the leveled base would leave a wrong result. Its own value is the data value without the per-level points: bp 39 plus the die roll 1-5 = 40-44 plus the Templar coefficient terms 0.285 x attack power and 0.75 x spell power (AscensionTemplarData.h). Spell power of every school is asserted 0 and attack power is asserted equal to 86: the Templar takes the Rogue branch of Player::UpdateAttackPowerAndDamage (GetLegacyClassForCustomClass), level x 2 + Strength + Agility - 20, with player_class_stats class 19 level 15 (Strength 32, Agility 44), player_race_stats race 1 (all 0) and CoA.ClassLevelSixtyStats.Enable off, so 30 + 32 + 44 - 20 = 86. The coefficient term is 0.285 x 86 = 24.51, so the effect read is 63-69 (the 40-44 own value plus 24.51, one unit of slack each side for the float truncation) outside, inside and after leaving. Had the exclusion failed, the rebased value would be at least 84 (K = 1.4760, R = 1.9196; round(43 x K) minus the 3 cancelled per-level points plus 24.51), above the window. Out-of-scope effect: Flesh to Worms 500338 effect 0 (chain 500338, an aura effect, SPELL_EFFECT_APPLY_AURA with SPELL_AURA_PERIODIC_DAMAGE, bp 14, die 1) is not SCHOOL_DAMAGE or HEAL, so it keeps its own value 15 inside; a rebase of it would give 18 (K = 1.2188). No probabilistic assertion: every read is a value computed from data, bounded per roll by the die; no cast happens.",
+  "timeout_ms": 300000,
+  "location": {
+    "map": 0,
+    "x": -8914,
+    "y": -133,
+    "z": 80.6
+  },
+  "battleground_rank_catch_up": {
+    "raise_below_top": true,
+    "lower_above_top": true
+  },
+  "players": [
+    {
+      "id": "t15",
+      "race": 1,
+      "class": 19,
+      "level": 15,
+      "allow_regeneration": false
+    },
+    {
+      "id": "n15",
+      "race": 1,
+      "class": 23,
+      "level": 15,
+      "allow_regeneration": false
+    },
+    {
+      "id": "enemy",
+      "race": 5,
+      "class": 23,
+      "level": 29,
+      "allow_regeneration": false
+    },
+    {
+      "id": "filler1",
+      "race": 5,
+      "class": 23,
+      "level": 29,
+      "allow_regeneration": false
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground t15 has output ratio 1",
+      "actor": "t15",
+      "metric": "battleground_output_ratio",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground n15 has output ratio 1",
+      "actor": "n15",
+      "metric": "battleground_output_ratio",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "t15 has no spell power of school 1 outside the battleground",
+      "actor": "t15",
+      "metric": "spell_power",
+      "school": 1,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "t15 has no spell power of school 2 outside the battleground",
+      "actor": "t15",
+      "metric": "spell_power",
+      "school": 2,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "t15 has no spell power of school 3 outside the battleground",
+      "actor": "t15",
+      "metric": "spell_power",
+      "school": 3,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "t15 has no spell power of school 4 outside the battleground",
+      "actor": "t15",
+      "metric": "spell_power",
+      "school": 4,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "t15 has no spell power of school 5 outside the battleground",
+      "actor": "t15",
+      "metric": "spell_power",
+      "school": 5,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "t15 has no spell power of school 6 outside the battleground",
+      "actor": "t15",
+      "metric": "spell_power",
+      "school": 6,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "t15 attack power is 86 outside the battleground",
+      "actor": "t15",
+      "metric": "attack_power",
+      "equals": 86
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground t15 Vindication 801446 effect 0 is the own-level 63-69",
+      "actor": "t15",
+      "metric": "spell_effect_value",
+      "spell": 801446,
+      "effect": 0,
+      "min": 63,
+      "max": 69
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground n15 Flesh to Worms 500338 effect 0 is the own-level 15",
+      "actor": "n15",
+      "metric": "spell_effect_value",
+      "spell": 500338,
+      "effect": 0,
+      "min": 15,
+      "max": 15
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground n15 Lichfrost 501970 effect 0 is the own-level 68-72",
+      "actor": "n15",
+      "metric": "spell_effect_value",
+      "spell": 501970,
+      "effect": 0,
+      "min": 68,
+      "max": 72
+    },
+    {
+      "action": "client_packet",
+      "actor": "t15",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "enemy",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "n15",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "filler1",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "t15 is invited to the 10-29 bracket",
+      "actor": "t15",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "enemy is invited to the 10-29 bracket",
+      "actor": "enemy",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "n15 is invited to the 10-29 bracket",
+      "actor": "n15",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "filler1 is invited to the 10-29 bracket",
+      "actor": "filler1",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "t15",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "t15"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "t15 enters Warsong Gulch",
+      "actor": "t15",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "enemy",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "enemy"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "enemy enters Warsong Gulch",
+      "actor": "enemy",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "n15",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "n15"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "n15 enters Warsong Gulch",
+      "actor": "n15",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "filler1",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "filler1"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "filler1 enters Warsong Gulch",
+      "actor": "filler1",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "teleport",
+      "label": "t15 meets the others outdoors",
+      "actor": "t15",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "enemy meets the others outdoors",
+      "actor": "enemy",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "n15 meets the others outdoors",
+      "actor": "n15",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "filler1 meets the others outdoors",
+      "actor": "filler1",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "t15 fights for the expected side",
+      "actor": "t15",
+      "metric": "battleground_team",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "enemy fights for the expected side",
+      "actor": "enemy",
+      "metric": "battleground_team",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "n15 fights for the expected side",
+      "actor": "n15",
+      "metric": "battleground_team",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "filler1 fights for the expected side",
+      "actor": "filler1",
+      "metric": "battleground_team",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "Warsong Gulch is in progress",
+      "actor": "t15",
+      "metric": "battleground_status",
+      "equals": 3,
+      "within_ms": 180000
+    },
+    {
+      "action": "teleport",
+      "label": "t15 meets the others again once the match starts",
+      "actor": "t15",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "enemy meets the others again once the match starts",
+      "actor": "enemy",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "n15 meets the others again once the match starts",
+      "actor": "n15",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "filler1 meets the others again once the match starts",
+      "actor": "filler1",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "label": "t15 loses the entry Honorless Target",
+      "actor": "t15",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "enemy loses the entry Honorless Target",
+      "actor": "enemy",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "n15 loses the entry Honorless Target",
+      "actor": "n15",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "filler1 loses the entry Honorless Target",
+      "actor": "filler1",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "t15 has the output ratio 1.9196",
+      "actor": "t15",
+      "metric": "battleground_output_ratio",
+      "min": 1.9195,
+      "max": 1.9197
+    },
+    {
+      "action": "assert",
+      "label": "n15 has the output ratio 1.8597",
+      "actor": "n15",
+      "metric": "battleground_output_ratio",
+      "min": 1.8596,
+      "max": 1.8598
+    },
+    {
+      "action": "assert",
+      "label": "t15 attack power is 86 inside the battleground",
+      "actor": "t15",
+      "metric": "attack_power",
+      "equals": 86
+    },
+    {
+      "action": "assert",
+      "label": "t15 has no spell power of school 1 inside the battleground",
+      "actor": "t15",
+      "metric": "spell_power",
+      "school": 1,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "t15 has no spell power of school 2 inside the battleground",
+      "actor": "t15",
+      "metric": "spell_power",
+      "school": 2,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "t15 has no spell power of school 3 inside the battleground",
+      "actor": "t15",
+      "metric": "spell_power",
+      "school": 3,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "t15 has no spell power of school 4 inside the battleground",
+      "actor": "t15",
+      "metric": "spell_power",
+      "school": 4,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "t15 has no spell power of school 5 inside the battleground",
+      "actor": "t15",
+      "metric": "spell_power",
+      "school": 5,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "t15 has no spell power of school 6 inside the battleground",
+      "actor": "t15",
+      "metric": "spell_power",
+      "school": 6,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Inside, t15 Vindication 801446 effect 0 read 1 keeps the own-level 63-69",
+      "actor": "t15",
+      "metric": "spell_effect_value",
+      "spell": 801446,
+      "effect": 0,
+      "min": 63,
+      "max": 69
+    },
+    {
+      "action": "assert",
+      "label": "Inside, n15 Flesh to Worms 500338 effect 0 read 1 keeps the own-level 15",
+      "actor": "n15",
+      "metric": "spell_effect_value",
+      "spell": 500338,
+      "effect": 0,
+      "min": 15,
+      "max": 15
+    },
+    {
+      "action": "assert",
+      "label": "Inside, t15 Vindication 801446 effect 0 read 2 keeps the own-level 63-69",
+      "actor": "t15",
+      "metric": "spell_effect_value",
+      "spell": 801446,
+      "effect": 0,
+      "min": 63,
+      "max": 69
+    },
+    {
+      "action": "assert",
+      "label": "Inside, n15 Flesh to Worms 500338 effect 0 read 2 keeps the own-level 15",
+      "actor": "n15",
+      "metric": "spell_effect_value",
+      "spell": 500338,
+      "effect": 0,
+      "min": 15,
+      "max": 15
+    },
+    {
+      "action": "assert",
+      "label": "Inside, t15 Vindication 801446 effect 0 read 3 keeps the own-level 63-69",
+      "actor": "t15",
+      "metric": "spell_effect_value",
+      "spell": 801446,
+      "effect": 0,
+      "min": 63,
+      "max": 69
+    },
+    {
+      "action": "assert",
+      "label": "Inside, n15 Flesh to Worms 500338 effect 0 read 3 keeps the own-level 15",
+      "actor": "n15",
+      "metric": "spell_effect_value",
+      "spell": 500338,
+      "effect": 0,
+      "min": 15,
+      "max": 15
+    },
+    {
+      "action": "assert",
+      "label": "Inside, t15 Vindication 801446 effect 0 read 4 keeps the own-level 63-69",
+      "actor": "t15",
+      "metric": "spell_effect_value",
+      "spell": 801446,
+      "effect": 0,
+      "min": 63,
+      "max": 69
+    },
+    {
+      "action": "assert",
+      "label": "Inside, n15 Flesh to Worms 500338 effect 0 read 4 keeps the own-level 15",
+      "actor": "n15",
+      "metric": "spell_effect_value",
+      "spell": 500338,
+      "effect": 0,
+      "min": 15,
+      "max": 15
+    },
+    {
+      "action": "assert",
+      "label": "Inside, t15 Vindication 801446 effect 0 read 5 keeps the own-level 63-69",
+      "actor": "t15",
+      "metric": "spell_effect_value",
+      "spell": 801446,
+      "effect": 0,
+      "min": 63,
+      "max": 69
+    },
+    {
+      "action": "assert",
+      "label": "Inside, n15 Flesh to Worms 500338 effect 0 read 5 keeps the own-level 15",
+      "actor": "n15",
+      "metric": "spell_effect_value",
+      "spell": 500338,
+      "effect": 0,
+      "min": 15,
+      "max": 15
+    },
+    {
+      "action": "assert",
+      "label": "Inside, n15 Lichfrost 501970 effect 0 read 1 is rebased to 95-101",
+      "actor": "n15",
+      "metric": "spell_effect_value",
+      "spell": 501970,
+      "effect": 0,
+      "min": 95,
+      "max": 101
+    },
+    {
+      "action": "assert",
+      "label": "Inside, n15 Lichfrost 501970 effect 0 read 2 is rebased to 95-101",
+      "actor": "n15",
+      "metric": "spell_effect_value",
+      "spell": 501970,
+      "effect": 0,
+      "min": 95,
+      "max": 101
+    },
+    {
+      "action": "assert",
+      "label": "Inside, n15 Lichfrost 501970 effect 0 read 3 is rebased to 95-101",
+      "actor": "n15",
+      "metric": "spell_effect_value",
+      "spell": 501970,
+      "effect": 0,
+      "min": 95,
+      "max": 101
+    },
+    {
+      "action": "assert",
+      "label": "Inside, n15 Lichfrost 501970 effect 0 read 4 is rebased to 95-101",
+      "actor": "n15",
+      "metric": "spell_effect_value",
+      "spell": 501970,
+      "effect": 0,
+      "min": 95,
+      "max": 101
+    },
+    {
+      "action": "assert",
+      "label": "Inside, n15 Lichfrost 501970 effect 0 read 5 is rebased to 95-101",
+      "actor": "n15",
+      "metric": "spell_effect_value",
+      "spell": 501970,
+      "effect": 0,
+      "min": 95,
+      "max": 101
+    },
+    {
+      "action": "teleport",
+      "label": "t15 leaves Warsong Gulch by teleport, as combat blocks the leave packet",
+      "actor": "t15",
+      "ignore_access": true,
+      "map": 0,
+      "x": -8914,
+      "y": -133,
+      "z": 80.6
+    },
+    {
+      "action": "assert",
+      "label": "t15 leaves Warsong Gulch",
+      "actor": "t15",
+      "metric": "map_id",
+      "equals": 0,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "t15 output ratio is 1 after leaving",
+      "actor": "t15",
+      "metric": "battleground_output_ratio",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "teleport",
+      "label": "n15 leaves Warsong Gulch by teleport, as combat blocks the leave packet",
+      "actor": "n15",
+      "ignore_access": true,
+      "map": 0,
+      "x": -8914,
+      "y": -133,
+      "z": 80.6
+    },
+    {
+      "action": "assert",
+      "label": "n15 leaves Warsong Gulch",
+      "actor": "n15",
+      "metric": "map_id",
+      "equals": 0,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "n15 output ratio is 1 after leaving",
+      "actor": "n15",
+      "metric": "battleground_output_ratio",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "After leaving, t15 Vindication 801446 effect 0 is the own-level 63-69",
+      "actor": "t15",
+      "metric": "spell_effect_value",
+      "spell": 801446,
+      "effect": 0,
+      "min": 63,
+      "max": 69
+    },
+    {
+      "action": "assert",
+      "label": "After leaving, n15 Flesh to Worms 500338 effect 0 is the own-level 15",
+      "actor": "n15",
+      "metric": "spell_effect_value",
+      "spell": 500338,
+      "effect": 0,
+      "min": 15,
+      "max": 15
+    },
+    {
+      "action": "assert",
+      "label": "After leaving, n15 Lichfrost 501970 effect 0 is the own-level 68-72",
+      "actor": "n15",
+      "metric": "spell_effect_value",
+      "spell": 501970,
+      "effect": 0,
+      "min": 68,
+      "max": 72
+    }
+  ]
+}
