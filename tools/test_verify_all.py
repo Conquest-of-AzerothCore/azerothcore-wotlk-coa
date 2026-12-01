@@ -1,4 +1,6 @@
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import redirect_stderr, redirect_stdout
+import hashlib
 import io
 import json
 import os
@@ -7,6 +9,7 @@ import re
 import stat
 import subprocess
 import tempfile
+import time
 from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
@@ -824,14 +827,30 @@ class GameplayTests(WorkspaceTest):
         with patch.object(verify_all, 'load_catalog', return_value=fake_catalog()):
             for arguments, expected in cases:
                 with self.subTest(arguments=arguments):
-                    self.assertEqual(verify_all.resolve_scenarios(verify_all.parser().parse_args(arguments)), expected)
+                    selected, _ = verify_all.resolve_scenarios(verify_all.parser().parse_args(arguments))
+                    self.assertEqual(selected, expected)
             for arguments, message in [(['--spell', '1'], 'No catalog scenario'), (['--scenario', 'nope'], 'nope')]:
                 with self.subTest(arguments=arguments), self.assertRaisesRegex(ValueError, message):
                     verify_all.resolve_scenarios(verify_all.parser().parse_args(arguments))
 
     def test_catalog_scenario_files_are_selected_by_id(self):
         args = verify_all.parser().parse_args(['--scenario', str(SCENARIO)])
-        self.assertEqual(verify_all.resolve_scenarios(args), ['frostbolt'])
+        self.assertEqual(verify_all.resolve_scenarios(args), (['frostbolt'], {}))
+
+    def test_scenario_files_resolve_each_catalog_path_once(self):
+        workspace = self.workspace()
+        text = SCENARIO.read_text(encoding='utf-8')
+        files = [write(workspace.base / f'probe-{index}.json', text) for index in range(30)]
+        original, calls = Path.resolve, []
+
+        def counting(path, *args, **kwargs):
+            calls.append(path)
+            return original(path, *args, **kwargs)
+        with patch.object(verify_all, 'load_catalog', return_value=fake_catalog()), \
+                patch.object(Path, 'resolve', counting):
+            selected, _ = verify_all.resolve_scenarios(verify_all.parser().parse_args(['--scenario', *map(str, files)]))
+        self.assertEqual(selected, [str(path.resolve()) for path in files])
+        self.assertLessEqual(len(calls), 2 + 2 * len(files))
 
     def test_exploratory_files_beyond_the_real_clock_cap_need_the_simulated_clock(self):
         workspace = self.workspace()
@@ -839,7 +858,7 @@ class GameplayTests(WorkspaceTest):
         probe = write(workspace.base / 'long.json', json.dumps(long))
         with patch.object(verify_all, 'load_catalog', return_value=fake_catalog()):
             simulated = verify_all.parser().parse_args(['--scenario', str(probe)])
-            self.assertEqual(verify_all.resolve_scenarios(simulated), [str(probe.resolve())])
+            self.assertEqual(verify_all.resolve_scenarios(simulated)[0], [str(probe.resolve())])
             real = verify_all.parser().parse_args(['--gameplay-clock', 'real', '--scenario', str(probe)])
             with self.assertRaisesRegex(ValueError, 'too large'):
                 verify_all.resolve_scenarios(real)
@@ -855,6 +874,111 @@ class GameplayTests(WorkspaceTest):
                 self.assertIn(f'Invalid scenario file {path}', stderr)
                 self.assertEqual(stdout, '')
         self.assertFalse((workspace.root / '.cache').exists())
+
+    def probes(self, workspace, count, broken=None):
+        text, broken = SCENARIO.read_text(encoding='utf-8'), broken or {}
+        return [write(workspace.base / 'probes' / f'probe-{index:03d}.json', broken.get(index, text))
+                for index in range(count)]
+
+    def selection_error(self, files, jobs):
+        args = verify_all.parser().parse_args(['--scenario', *map(str, files)])
+        with self.assertRaises(ValueError) as raised:
+            verify_all.resolve_scenarios(args, jobs)
+        return str(raised.exception)
+
+    def test_parallel_validation_reports_the_first_invalid_file_like_the_sequential_path(self):
+        workspace = self.workspace()
+        files = self.probes(workspace, verify_all.PARALLEL_VALIDATION_MINIMUM + 16,
+                            {10: '{"schema": 1, "name": "first"}', 70: '{"schema": 1}'})
+        runner, pools = verify_all.gameplay_module('run'), []
+        original = runner.validate
+
+        def slow_first_failure(scenario, clock):
+            if scenario.get('name') == 'first':
+                time.sleep(0.3)
+            return original(scenario, clock)
+
+        def threads(workers):
+            pools.append(workers)
+            return ThreadPoolExecutor(max_workers=workers)
+        with patch.object(verify_all, 'load_catalog', return_value=fake_catalog()):
+            sequential = self.selection_error(files, 1)
+            with patch.object(verify_all, 'validation_pool', side_effect=threads), \
+                    patch.object(runner, 'validate', side_effect=slow_first_failure):
+                parallel = self.selection_error(files, 4)
+        self.assertEqual(pools, [4])
+        self.assertEqual(parallel, sequential)
+        self.assertTrue(sequential.startswith(f'Invalid scenario file {files[10]}: '), sequential)
+
+    def test_validation_pool_respects_the_windows_worker_limit(self):
+        for windows, jobs, count, expected in [(True, 128, 80, 61), (True, 8, 80, 8), (False, 128, 80, 80)]:
+            with self.subTest(windows=windows, jobs=jobs):
+                files = {Path(str(index)): str(index) for index in range(count)}
+                with patch.object(verify_all, 'WINDOWS', windows), \
+                        patch.object(verify_all, 'validation_pool') as pool:
+                    pool.return_value.map.return_value = [('digest', None)] * count
+                    self.assertEqual(len(verify_all.validate_scenario_files(files, 'sim', jobs)), count)
+                    pool.assert_called_once_with(expected)
+
+    def test_unknown_values_after_an_invalid_file_still_report_the_file_first(self):
+        workspace = self.workspace()
+        files = self.probes(workspace, 3, {1: '{"schema": 1}'})
+        with patch.object(verify_all, 'load_catalog', return_value=fake_catalog()):
+            self.assertIn(f'Invalid scenario file {files[1]}', self.selection_error([*files, 'nope'], 1))
+            self.assertIn('neither a catalog id nor a file): nope',
+                          self.selection_error([files[0], 'nope', files[1]], 1))
+
+    def test_small_selections_validate_without_a_worker_pool(self):
+        workspace = self.workspace()
+        files = self.probes(workspace, verify_all.PARALLEL_VALIDATION_MINIMUM - 1)
+        args = verify_all.parser().parse_args(['--scenario', *map(str, files)])
+        with patch.object(verify_all, 'load_catalog', return_value=fake_catalog()), \
+                patch.object(verify_all, 'validation_pool', side_effect=AssertionError('pool started')):
+            selected, digests = verify_all.resolve_scenarios(args, 32)
+        self.assertEqual(len(selected), len(files))
+        self.assertEqual(len(digests), len(files))
+
+    def test_worker_processes_validate_large_selections_in_selection_order(self):
+        workspace = self.workspace()
+        files = self.probes(workspace, verify_all.PARALLEL_VALIDATION_MINIMUM)
+        files[5].write_text(files[5].read_text(encoding='utf-8') + ' \n', encoding='utf-8')
+        args = verify_all.parser().parse_args(['--scenario', *map(str, files)])
+        with patch.object(verify_all, 'load_catalog', return_value=fake_catalog()):
+            selected, digests = verify_all.resolve_scenarios(args, 2)
+        self.assertEqual(selected, [str(path.resolve()) for path in files])
+        self.assertEqual(digests, {str(path.resolve()): hashlib.sha256(path.read_bytes()).hexdigest()
+                                   for path in files})
+
+    def test_receipt_lists_each_selected_file_with_the_hash_of_its_validated_bytes(self):
+        workspace = self.workspace()
+        first, second = self.probes(workspace, 2)
+        second.write_text(second.read_text(encoding='utf-8') + '\n', encoding='utf-8')
+        catalog = fake_catalog()
+        rows = [*catalog.catalog(), {'id': 'frostbolt', 'path': str(SCENARIO)}]
+        catalog.catalog = lambda: rows
+        arguments = ['--scenario', 'quest', str(first), str(SCENARIO), str(second), str(first)]
+        with patch.object(verify_all, 'load_catalog', return_value=catalog):
+            selected, digests = verify_all.resolve_scenarios(verify_all.parser().parse_args(arguments))
+        self.assertEqual(selected, ['quest', str(first.resolve()), 'frostbolt', str(second.resolve())])
+        expected = {str(path.resolve()): hashlib.sha256(path.read_bytes()).hexdigest() for path in (first, second)}
+        self.assertEqual(digests, expected)
+        context = workspace.context(scenarios=selected, validated=digests)
+        calls = []
+
+        def run_logged(command, log, environment, cwd):
+            calls.append(command)
+            write(context.output / 'gameplay' / 'gameplay.json', json.dumps({'status': 'passed'}))
+            return 0
+        with patch.object(verify_all, 'run_logged', side_effect=run_logged):
+            verify_all.stage_gameplay(context, context.output / 'gameplay.log')
+        receipt = verify_all.validation_receipt_path(context)
+        self.assertEqual(json.loads(receipt.read_text(encoding='utf-8')),
+                         {'schema': 1, 'clock': verify_all.REAL_CLOCK, 'files': expected})
+        batch = verify_all.gameplay_module('batch')
+        args = batch.parser().parse_args(calls[0][3:])
+        self.assertEqual(args.validated, receipt)
+        self.assertEqual(batch.validation_receipt(args.validated, args.clock), expected)
+        self.assertNotIn('--validated', verify_all.gameplay_command(workspace.context(scenarios=['quest'])))
 
     def test_relative_data_directory_must_hold_client_data_for_the_selected_worldserver(self):
         workspace = self.workspace()
@@ -1002,6 +1126,27 @@ class GameplayTests(WorkspaceTest):
         self.assertEqual(verify_all.parser().parse_args(['--gameplay-lanes', '15']).gameplay_lanes, 15)
         self.assertEqual(verify_all.parser().parse_args(['--gameplay-db-workers', '32']).gameplay_db_workers, 32)
 
+    def test_cpu_spread_reaches_the_simulated_runner_only(self):
+        workspace = self.workspace()
+        plan = self.planned_gameplay(workspace, [])
+        self.assertFalse(plan['cpu_spread'])
+        self.assertNotIn('--cpu-spread', plan['commands'][0])
+        plan = self.planned_gameplay(workspace, ['--gameplay-cpu-spread', '--gameplay-jobs', '4'])
+        self.assertTrue(plan['cpu_spread'])
+        command = plan['commands'][0]
+        self.assertEqual(command.count('--cpu-spread'), 1)
+        batch = verify_all.gameplay_module('batch')
+        args = batch.resolve_clock(batch.parser().parse_args(command[3:]))
+        self.assertEqual((args.clock, args.jobs, args.cpu_spread), ('simulated', 4, True))
+        status, stdout, stderr = self.run_main(workspace, ['--stages', 'gameplay', '--gameplay-clock', 'real',
+                                                          '--gameplay-cpu-spread'])
+        self.assertEqual((status, stdout), (verify_all.USAGE_ERROR, ''))
+        self.assertIn('--gameplay-cpu-spread requires --gameplay-clock simulated', stderr)
+        self.assertFalse((workspace.root / '.cache').exists())
+        real = workspace.context(gameplay_clock=verify_all.REAL_CLOCK, gameplay_cpu_spread=True)
+        self.assertNotIn('--cpu-spread', verify_all.gameplay_command(real))
+        self.assertFalse(verify_all.parser().parse_args([]).gameplay_cpu_spread)
+
     def test_simulated_clock_accepts_several_jobs(self):
         workspace = self.workspace()
         for arguments, (lanes, jobs) in [(['--gameplay-jobs', '4'], (15, 4)),
@@ -1032,7 +1177,8 @@ class GameplayTests(WorkspaceTest):
         workspace = self.workspace()
         selection = [f'scenario-{index:05d}-' + 'x' * 40 for index in range(800)]
         small, large = workspace.context(scenarios=selection[:10]), workspace.context(scenarios=selection)
-        with patch.object(verify_all, 'WINDOWS', False):
+        with patch.object(verify_all, 'WINDOWS', False), \
+                patch.object(verify_all, 'posix_argument_limit', return_value=128 * 1024):
             self.assertEqual(verify_all.gameplay_command(large)[-801:], ['--scenario', *selection])
         with patch.object(verify_all, 'WINDOWS', True):
             self.assertEqual(verify_all.gameplay_command(small)[-11:], ['--scenario', *selection[:10]])
@@ -1045,6 +1191,15 @@ class GameplayTests(WorkspaceTest):
             lines = verify_all.scenario_list_path(large).read_text(encoding='utf-8').splitlines()
             self.assertEqual(lines, ['--scenario', *selection])
             self.assertNotIn(listed, verify_all.gameplay_command(small))
+
+    def test_posix_selections_beyond_the_argument_limit_pass_through_a_list_file(self):
+        workspace = self.workspace()
+        selection = [f'scenario-{index:05d}-' + 'x' * 40 for index in range(2000)]
+        small, large = workspace.context(scenarios=selection[:10]), workspace.context(scenarios=selection)
+        with patch.object(verify_all, 'WINDOWS', False), \
+                patch.object(verify_all, 'posix_argument_limit', return_value=128 * 1024):
+            self.assertEqual(verify_all.gameplay_command(large)[-1], f'@{verify_all.scenario_list_path(large)}')
+            self.assertEqual(verify_all.gameplay_command(small)[-11:], ['--scenario', *selection[:10]])
 
     def test_scenario_list_files_expand_in_both_parsers(self):
         workspace = self.workspace()
@@ -1077,10 +1232,34 @@ class ReportTests(WorkspaceTest):
                 self.assertEqual(stdout.splitlines()[-1],
                                  f"VERIFY ALL: {label} {workspace.base / 'result' / 'report.json'}")
                 self.assertEqual(len(stdout.splitlines()), len(verify_all.STAGES) + 1)
-                self.assertEqual(set(report), {'schema', 'status', 'stages', 'settings', 'output', 'seconds'})
+                self.assertEqual(
+                    set(report), {'schema', 'status', 'stages', 'settings', 'output', 'seconds', 'machine'})
                 for stage in report['stages'].values():
                     self.assertEqual(set(stage), {'status', 'seconds', 'summary', 'log'})
                 self.assertNotIn(SECRET, json.dumps(report) + stdout)
+
+    def test_report_records_machine_state_at_start_and_end(self):
+        states = [{'load_average': [1.0, 2.0, 3.0], 'worldservers': 1, 'cpus': 32},
+                  {'load_average': [4.0, 5.0, 6.0], 'worldservers': 0, 'cpus': 32}]
+        workspace = self.workspace()
+        with patch.object(verify_all, 'machine_state', side_effect=states):
+            _, _, report = self.run_with(workspace, {name: 'passed' for name in verify_all.STAGES})
+        self.assertEqual(report['machine'], {'start': states[0], 'end': states[1]})
+
+    def test_worldserver_count_reads_process_names(self):
+        proc = Path(tempfile.mkdtemp(dir=self.directory.name))
+        for pid, name in (('101', 'worldserver'), ('102', 'mysqld'), ('103', 'worldserver')):
+            write(proc / pid / 'comm', name + '\n')
+        write(proc / 'self' / 'comm', 'worldserver\n')
+        (proc / '104').mkdir()
+        (proc / '104' / 'comm').write_bytes(b'\xff\xfe\n')
+        self.assertEqual(verify_all.worldserver_count(proc), 2)
+        self.assertIsNone(verify_all.worldserver_count(proc / 'missing'))
+
+    def test_worldserver_count_tolerates_proc_access_errors(self):
+        for method in ('is_dir', 'iterdir'):
+            with self.subTest(method=method), patch.object(Path, method, side_effect=PermissionError):
+                self.assertIsNone(verify_all.machine_state()['worldservers'])
 
     def test_skipped_stages_do_not_affect_the_result(self):
         workspace = self.workspace()

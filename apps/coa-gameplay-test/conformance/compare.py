@@ -66,6 +66,7 @@ from profile import (DBC_DIR, WEAPON_REQUIREMENT_FIELDS, armed, caster_stats_fro
                      require_server_sha, server_requirement)
 from questions import (DATA_ISSUE, READINGS_QUESTION, SERVER_BEHAVIOUR, TEXT_QUESTION, TOOLTIP_VALUE, asked, cleaned,
                        questions, spell_name, write_questions)
+from short import scaled_manifest
 from stack import (ADDS, MEASURED, MELEE_SOURCE, MINIMUM_PASSES, MULTIPLIES, STACK_CHECKS, STACK_DPS, STACK_SOURCE,
                    TALENT_DELTA, TWO_SIDED_99, levers, mean_interval, ratio_interval, student_t_quantile)
 from tooltip import (PERMANENT_DURATION_MS, CasterStats, Displayed, ForcedPoints, Readout, Records, Tooltip,
@@ -6500,7 +6501,7 @@ def pooled_parts(check: str, model: dict | None) -> bool:
 
 def evaluate(manifest_path: Path, results_dir: Path, *, tooltips: TooltipSource | None = None,
              hit_model: HitModelSource | None = None, build: str | None = None) -> Comparison:
-    manifest = json.loads(Path(manifest_path).read_text(encoding='utf-8'))
+    manifest = scaled_manifest(json.loads(Path(manifest_path).read_text(encoding='utf-8')))
     if 'spell_dbc_sha256' in manifest:
         require_server_sha(manifest['spell_dbc_sha256'], str(manifest_path))
     runs, missing = load_runs(manifest, Path(results_dir))
