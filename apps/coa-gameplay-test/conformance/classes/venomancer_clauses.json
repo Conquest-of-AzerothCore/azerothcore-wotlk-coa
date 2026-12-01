@@ -108,7 +108,8 @@
     "spell": 92143,
     "clause": "Some abilities will consume them for an additional effect.",
     "labels": [],
-    "kind": "claim"
+    "kind": "no_claim",
+    "reason": "summary intro clause; the effects are claimed by the following clauses (D-25, Bloodmage pure flavour intro clause precedent)."
   },
   {
     "spell": 92144,
@@ -3302,7 +3303,8 @@
     "spell": 706023,
     "clause": "Mycosis is now enhanced based on your currently active Venom.",
     "labels": [],
-    "kind": "claim"
+    "kind": "no_claim",
+    "reason": "summary intro clause; the effects are claimed by the following clauses (D-25, Bloodmage pure flavour intro clause precedent)."
   },
   {
     "spell": 706023,
@@ -5752,9 +5754,14 @@
     "spell": 803655,
     "clause": "@ext:Does not stack with other similar effects.:ext@",
     "labels": [
+      "803655 behaviour_metric_delta no_stack",
+      "803655 behaviour_hit_ratio no_stack_damage"
+    ],
+    "kind": "claim",
+    "dropped_labels": [
       "803655 effect_value #3"
     ],
-    "kind": "claim"
+    "reason": "The clause is the @ext text 'Does not stack with other similar effects.'; its effect_value #3 label has no readable value (unmodelled). The clause is measured as melee damage of the stacked pair against Greater Beetle Pheromones's alone (803655 no_stack_damage: a stacked +24 attack power would read about 1.043) next to the armor read (no_stack, gain 0); Ranger 523493 precedent."
   },
   {
     "spell": 803657,
@@ -5815,9 +5822,14 @@
     "spell": 803657,
     "clause": "@ext:Does not stack with other similar effects.:ext@",
     "labels": [
+      "803657 behaviour_metric_delta no_stack",
+      "803657 behaviour_hit_ratio no_stack_damage"
+    ],
+    "kind": "claim",
+    "dropped_labels": [
       "803657 effect_value #3"
     ],
-    "kind": "claim"
+    "reason": "The clause is the @ext text 'Does not stack with other similar effects.'; its effect_value #3 label has no readable value (unmodelled). The clause is measured as melee damage of the stacked pair against Beetle Pheromones's alone (803657 no_stack_damage: a stacked +24 attack power would read about 1.043) next to the armor read (no_stack, gain 0); Ranger 523493 precedent."
   },
   {
     "spell": 804342,
@@ -6934,7 +6946,8 @@
         ]
       }
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "unreachable zone (O-18): the clause \"and allowing you to fly\" is proven here by teleporting to Hellfire Peninsula, but Wasp Form is usable only in Outland or Northrend and our game has only Azeroth and Kalimdor (owner O-18, D-27); no server change."
   },
   {
     "spell": 805141,
@@ -6954,7 +6967,8 @@
         ]
       }
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "unreachable zone (O-18): the allowed zone (Outland or Northrend) is unreachable in our game, which has only Azeroth and Kalimdor (owner O-18, D-27); the allowed arm is proven by a teleport to Hellfire Peninsula and the refusal in Elwynn Forest; no server change."
   },
   {
     "spell": 805238,
@@ -7561,7 +7575,9 @@
       },
       {
         "claim": "Burrow beneath the ground",
-        "labels": []
+        "labels": [
+          "806154 immunity 806154 applied"
+        ]
       },
       {
         "claim": "becoming immune to all physical attacks",
