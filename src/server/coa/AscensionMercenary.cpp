@@ -143,7 +143,7 @@ bool ShowsFreeForAllTo(Player const* player, Player const* viewer)
     if (!player || !viewer || player->HasAura(SPELL_MERCENARY) || !IsPvPRuleset(player) ||
         player->pvpInfo.IsInNoPvPArea || player->IsGameMaster() || InTeamBattle(player))
         return false;
-    return viewer == player || ActiveMercenary(viewer);
+    return ActiveMercenary(viewer);
 }
 
 void RefreshRulesetPlayersFor(Player* mercenary)
