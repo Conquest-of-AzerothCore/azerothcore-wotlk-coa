@@ -621,7 +621,7 @@
     "spell": 503923,
     "clause": "Draw power from the Serpent Lord's Ring instantly regenerating $s3% of your maximum mana",
     "labels": [
-      "503923 effect_value e2 #0"
+      "503923 behaviour_metric_delta mana_pct"
     ],
     "kind": "claim"
   },
@@ -632,7 +632,7 @@
       {
         "claim": "for $d",
         "labels": [
-          "503923 aura_duration_ms #1"
+          "503923 behaviour_metric_delta duration"
         ]
       },
       {
@@ -965,7 +965,8 @@
     "spell": 504355,
     "clause": "Damage dealt by Spore now reduces the cooldown of Decay by $/1000;504354s1 sec.",
     "labels": [
-      "504355 effect_value 504354e0 #0"
+      "504355 behaviour_metric_delta cooldown_gain",
+      "504355 behaviour_metric_delta cooldown_modified"
     ],
     "kind": "claim"
   },
@@ -1649,7 +1650,8 @@
     "spell": 570336,
     "clause": "Increases your spell damage by $s1% of your Intellect",
     "labels": [
-      "570336 effect_value e0 #0"
+      "570336 behaviour_metric_delta sp_base",
+      "570336 behaviour_metric_delta sp_elevated"
     ],
     "kind": "claim"
   },
@@ -1657,7 +1659,8 @@
     "spell": 570336,
     "clause": "and your haste rating by $s2% of your Intellect.",
     "labels": [
-      "570336 effect_value e1 #1"
+      "570336 behaviour_metric_delta haste_base",
+      "570336 behaviour_metric_delta haste_elevated"
     ],
     "kind": "claim"
   },
@@ -1700,7 +1703,8 @@
     "spell": 573307,
     "clause": "Reduces an enemy's chance to hit by $503952s1%",
     "labels": [
-      "573307 effect_value 503952e0 #0"
+      "573307 behaviour_metric_delta enemy_hit",
+      "573307 behaviour_metric_delta enemy_spell_hit"
     ],
     "kind": "claim"
   },
@@ -2033,7 +2037,9 @@
       },
       {
         "claim": "that will explode after 2 sec",
-        "labels": []
+        "labels": [
+          "680763 behaviour_metric_delta fuse"
+        ]
       }
     ],
     "kind": "claim"
@@ -2042,7 +2048,8 @@
     "spell": 680763,
     "clause": "dealing ${$504543m1*$<scalingbp>+$SP*.125} Nature damage to nearby enemies.",
     "labels": [
-      "680763 effect_value 504543e0 #0"
+      "680763 behaviour_metric_delta dmg_sp0",
+      "680763 behaviour_metric_delta dmg_sp20000"
     ],
     "kind": "claim"
   },
@@ -2207,7 +2214,7 @@
     "spell": 681054,
     "clause": "Fungal Assailant now summons $s1 additional Fungarians.",
     "labels": [
-      "681054 effect_value e0 #0"
+      "681054 behaviour_metric_delta fungarians"
     ],
     "kind": "claim"
   },
@@ -3476,7 +3483,7 @@
       {
         "claim": "reducing spell pushback suffered from damaging attacks by $804981s2%,",
         "labels": [
-          "706940 effect_value 804981e1 #0"
+          "804980 behaviour_metric_delta pushback_game_time"
         ]
       },
       {
@@ -3558,7 +3565,8 @@
     "spell": 706956,
     "clause": "Each time you spawn a Mushroom, you now reduce the cooldown of Decay by $/1000;707564s1 sec.",
     "labels": [
-      "706956 effect_value 707564e0 #0"
+      "706956 behaviour_metric_delta cooldown_gain",
+      "706956 behaviour_metric_delta cooldown_modified"
     ],
     "kind": "claim"
   },
@@ -3566,7 +3574,7 @@
     "spell": 706956,
     "clause": "In addition, increases the amount of targets affected by Decay by $s2.",
     "labels": [
-      "706956 effect_value e1 #1"
+      "706956 behaviour_metric_delta decay_targets"
     ],
     "kind": "claim"
   },
@@ -6001,7 +6009,8 @@
     "spell": 572156,
     "clause": "Fungus grows throughout the body of an enemy, dealing ${$m1+0+$spn*.65} Nature damage",
     "labels": [
-      "572156 effect_value e0 #0"
+      "572156 behaviour_metric_delta dmg_sp0",
+      "572156 behaviour_metric_delta dmg_sp20000"
     ],
     "kind": "claim"
   },
@@ -6012,8 +6021,8 @@
       {
         "claim": "and applying a shield that absorbs the next ${$m2+0+$SP*2} healing done to them",
         "labels": [
-          "572156 behaviour_metric_delta shield_sp0",
-          "572156 behaviour_metric_delta shield_sp"
+          "572156 behaviour_metric_delta absorb_sp0",
+          "572156 behaviour_metric_delta absorb_sp200"
         ]
       },
       {
@@ -6095,7 +6104,8 @@
     "spell": 804989,
     "clause": "dealing ${$m1*$<scalingbp>+$SP*.35} Plague Damage to all nearby enemies.",
     "labels": [
-      "804989 effect_value 504543e0 #0"
+      "804989 behaviour_metric_delta dmg_sp0",
+      "804989 behaviour_metric_delta dmg_sp20000"
     ],
     "kind": "claim"
   },
@@ -6451,12 +6461,14 @@
       {
         "claim": "Increases the damage of your Mushrooms by $s1%",
         "labels": [
-          "805238 effect_value e0 #0"
+          "805238 behaviour_metric_delta mushroom_pct"
         ]
       },
       {
         "claim": "and teaches you Mycelial Ring.",
-        "labels": []
+        "labels": [
+          "805238 behaviour_metric_delta teaches_ring"
+        ]
       }
     ],
     "kind": "claim"
@@ -6474,7 +6486,7 @@
       {
         "claim": "that deals ${$681291m1+$681291ppl2} Nature damage to enemies inside",
         "labels": [
-          "805238 effect_value 681291e0 #2"
+          "805238 behaviour_metric_delta ring_tick"
         ]
       },
       {
@@ -6505,7 +6517,7 @@
       {
         "claim": "At the end of the duration, allies inside are healed for ${$681301m1+$681301ppl1+$spn*0.65}.",
         "labels": [
-          "805238 effect_value 681301e0 #5"
+          "805238 behaviour_metric_delta ring_heal"
         ]
       }
     ],
@@ -6514,7 +6526,15 @@
   {
     "spell": 805238,
     "clause": "Can be used in any form.",
-    "labels": [],
+    "labels": [
+      "681056 cast_state control",
+      "681056 cast_state state",
+      "681056 cast_state allowed",
+      "681056 behaviour_metric_delta form_spider",
+      "681056 behaviour_metric_delta form_beetle",
+      "681056 behaviour_metric_delta form_weaver",
+      "681056 behaviour_metric_delta form_vizier"
+    ],
     "kind": "claim"
   },
   {

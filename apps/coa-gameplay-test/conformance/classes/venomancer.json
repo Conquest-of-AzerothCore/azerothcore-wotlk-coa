@@ -12390,6 +12390,1060 @@
       "read_ms": 1500,
       "cast_power": 100,
       "observe_source": "Brood Trap 803525 Effect[0] SPELL_EFFECT_SUMMON 52121 (Brood Egg) at TARGET_DEST_CASTER_FRONT, radius index 7 = 2 yd: the eggs lie 2 yd in front of the caster, 1 yd from the dummy 3 yd away. The egg's 200 ms pulse (AscensionVenomancerSummons.cpp:217-233) finds an enemy within 3 yd, roots and damages it (803724, 807611) and calls Summon(player, enemy, 807611): Spiderlings 999298 at the enemy with their command set to it (:54-95, count 2 for 807611). 'Spiderlings' (plural, no number in the tooltip): 807611 Effect[1] SPELL_EFFECT_SUMMON 999298, BasePoints 1, DieSides 5 = 2 to 6 creatures (Spell.dbc; the server clears that effect, Contracts.cpp:329-334, and summons them in code), so copies [2, 6]; 'attacked by' = each live Spiderling's victim is the dummy. Control: no cast (the trigger itself summons): no 999298. Treatment: one Brood Trap at the caster, out of combat: 2 to 6 999298 summoned, alive 1500 ms later and all attacking the dummy. Reference search 2026-11-30 (coa-history, 186 logs): 803525 SPELL_SUMMON 115 events in 22 logs; 807611 SPELL_DAMAGE 93 events by minions in 14 logs; ~/CoaServer/reference snapshots (advancement.tsv, bindmysoul, sidekick) carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 570336,
+      "name": "Shadra's Gift (spell power at base Intellect 93: +23)",
+      "kind": "metric_delta",
+      "variant": "sp_base",
+      "label_suffix": "sp_base",
+      "quote": "Increases your spell damage by $s1% of your Intellect",
+      "trigger_spell": 60229,
+      "gate_spell": 570336,
+      "target": "caster",
+      "metric": "spell_power",
+      "fields": {
+        "school": 4
+      },
+      "before_expected": 0,
+      "expected": 23,
+      "expected_gain": 23,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Shadra's Gift 570336 Effect[0] SPELL_AURA_MOD_SPELL_DAMAGE_OF_STAT_PERCENT (174), MiscValue 127 (all schools), MiscValueB 3 (Intellect), BasePoints 24 + 1 = 25% ($s1) and Effect[1] SPELL_AURA_MOD_RATING_FROM_STAT (220), MiscValue 524288 (rating 19, spell haste), MiscValueB 3, BasePoints 19 + 1 = 20% ($s2) (Spell.dbc). The unit's live spell power (school 4) and combat rating 19 are read after a real cast of Strength (Greatness 60229, +300 Strength, cast in both phases) before the passive is learned (control: 0) and after it is learned; the gain is 25% of the Intellect read 93: 25% x 93 = 23.25, truncated 23. The engine truncates (CalculatePct), tolerance 1 excludes 0 (does nothing) and the doubled term (46). Reference search 2026-12-01 (coa-history spell 570336: 0 events in 186 logs, passive or talent-named; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 570336,
+      "name": "Shadra's Gift (haste rating at base Intellect 93: +18)",
+      "kind": "metric_delta",
+      "variant": "haste_base",
+      "label_suffix": "haste_base",
+      "quote": "and your haste rating by $s2% of your Intellect.",
+      "trigger_spell": 60229,
+      "gate_spell": 570336,
+      "target": "caster",
+      "metric": "combat_rating",
+      "fields": {
+        "rating": 19
+      },
+      "before_expected": 0,
+      "expected": 18,
+      "expected_gain": 18,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Shadra's Gift 570336 Effect[0] SPELL_AURA_MOD_SPELL_DAMAGE_OF_STAT_PERCENT (174), MiscValue 127 (all schools), MiscValueB 3 (Intellect), BasePoints 24 + 1 = 25% ($s1) and Effect[1] SPELL_AURA_MOD_RATING_FROM_STAT (220), MiscValue 524288 (rating 19, spell haste), MiscValueB 3, BasePoints 19 + 1 = 20% ($s2) (Spell.dbc). The unit's live spell power (school 4) and combat rating 19 are read after a real cast of Strength (Greatness 60229, +300 Strength, cast in both phases) before the passive is learned (control: 0) and after it is learned; the gain is 20% of the Intellect read 93: 20% x 93 = 18.6, truncated 18. The engine truncates (CalculatePct), tolerance 1 excludes 0 (does nothing) and the doubled term (36). Reference search 2026-12-01 (coa-history spell 570336: 0 events in 186 logs, passive or talent-named; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 570336,
+      "name": "Shadra's Gift (spell power at Intellect 393: +98)",
+      "kind": "metric_delta",
+      "variant": "sp_elevated",
+      "label_suffix": "sp_elevated",
+      "quote": "Increases your spell damage by $s1% of your Intellect",
+      "trigger_spell": 60234,
+      "gate_spell": 570336,
+      "target": "caster",
+      "metric": "spell_power",
+      "fields": {
+        "school": 4
+      },
+      "before_expected": 0,
+      "expected": 98,
+      "expected_gain": 98,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Shadra's Gift 570336 Effect[0] SPELL_AURA_MOD_SPELL_DAMAGE_OF_STAT_PERCENT (174), MiscValue 127 (all schools), MiscValueB 3 (Intellect), BasePoints 24 + 1 = 25% ($s1) and Effect[1] SPELL_AURA_MOD_RATING_FROM_STAT (220), MiscValue 524288 (rating 19, spell haste), MiscValueB 3, BasePoints 19 + 1 = 20% ($s2) (Spell.dbc). The unit's live spell power (school 4) and combat rating 19 are read after a real cast of Intellect (Greatness 60234, +300 Intellect, cast in both phases) before the passive is learned (control: 0) and after it is learned; the gain is 25% of the Intellect read 393: 25% x 393 = 98.25, truncated 98. The engine truncates (CalculatePct), tolerance 1 excludes 0 (does nothing) and the doubled term (196). Reference search 2026-12-01 (coa-history spell 570336: 0 events in 186 logs, passive or talent-named; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 570336,
+      "name": "Shadra's Gift (haste rating at Intellect 393: +78)",
+      "kind": "metric_delta",
+      "variant": "haste_elevated",
+      "label_suffix": "haste_elevated",
+      "quote": "and your haste rating by $s2% of your Intellect.",
+      "trigger_spell": 60234,
+      "gate_spell": 570336,
+      "target": "caster",
+      "metric": "combat_rating",
+      "fields": {
+        "rating": 19
+      },
+      "before_expected": 0,
+      "expected": 78,
+      "expected_gain": 78,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Shadra's Gift 570336 Effect[0] SPELL_AURA_MOD_SPELL_DAMAGE_OF_STAT_PERCENT (174), MiscValue 127 (all schools), MiscValueB 3 (Intellect), BasePoints 24 + 1 = 25% ($s1) and Effect[1] SPELL_AURA_MOD_RATING_FROM_STAT (220), MiscValue 524288 (rating 19, spell haste), MiscValueB 3, BasePoints 19 + 1 = 20% ($s2) (Spell.dbc). The unit's live spell power (school 4) and combat rating 19 are read after a real cast of Intellect (Greatness 60234, +300 Intellect, cast in both phases) before the passive is learned (control: 0) and after it is learned; the gain is 20% of the Intellect read 393: 20% x 393 = 78.6, truncated 78. The engine truncates (CalculatePct), tolerance 1 excludes 0 (does nothing) and the doubled term (156). Reference search 2026-12-01 (coa-history spell 570336: 0 events in 186 logs, passive or talent-named; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 503923,
+      "name": "Serpent Lord's Ring (instantly regenerates 20% of maximum mana: 527 of 2635)",
+      "kind": "metric_delta",
+      "variant": "mana_pct",
+      "label_suffix": "mana_pct",
+      "quote": "Draw power from the Serpent Lord's Ring instantly regenerating $s3% of your maximum mana",
+      "trigger_spell": 503923,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1500,
+      "disable_regeneration": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "max_power",
+            "fields": {
+              "power": 0
+            },
+            "before_expected": 2635,
+            "expected": 2635,
+            "tolerance": 0,
+            "precondition": true,
+            "source": "level 60 Venomancer maximum mana read before the cast: floor(2635 x 20 / 100) = 527"
+          }
+        ]
+      },
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 503923
+      },
+      "before_expected": 0,
+      "expected": 527,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Serpent Lord's Ring 503923 Effect[2] SPELL_EFFECT_ENERGIZE_PCT (137) power 0, BasePoints 19 + 1 = 20% of maximum mana ($s3), self target (Spell.dbc). Spell::EffectEnergizePct gives CalculatePct(maximum mana, 20), truncated. The caster's maximum mana is read before the cast (max_power, a precondition arm: 2635) and one real cast of the Ring (mana set to 1500 first, regeneration disabled so no mana is added by anything else) is read through the caster's energize events of 503923 (spell_energize_total): before the cast 0 (control: no cast, no event), after the cast exactly floor(2635 x 0.20) = 527, which excludes 0 (does nothing) and 1054 (applies twice). Reference search 2026-12-01 (coa-history spell 503923: 0 events in 186 logs, passive or talent-named; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 503923,
+      "name": "Serpent Lord's Ring (the Ring aura lasts 15 sec: held at 13.9 s, gone at 16.1 s)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "for $d",
+      "trigger_spell": 503923,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 1500,
+      "disable_regeneration": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 503923,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 13875,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "expiry_wait_ms": 2250,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          13825,
+          14125
+        ],
+        "expired": [
+          16075,
+          16375
+        ]
+      },
+      "observe_source": "Serpent Lord's Ring 503923 DurationIndex 8 = 15000 ms ($d), instant cast (CastingTimeIndex 1). Arm: the Ring is cast for real at the caster (control: before the cast the aura is absent, 0); its aura from the caster is read 13875 ms after the cast (game time window 13825 to 14125 ms, 7.5% before the end) and again 2250 ms later (game time window 16075 to 16375 ms, 7.5% after the end), so an aura 10% shorter (13500 ms) or 10% longer (16500 ms) fails. Reference search 2026-12-01 (coa-history spell 503923: 0 events in 186 logs, passive or talent-named; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 681054,
+      "name": "Fungal Allies (Fungal Assailant summons 3 Fungarians instead of 1)",
+      "kind": "metric_delta",
+      "variant": "fungarians",
+      "label_suffix": "fungarians",
+      "quote": "Fungal Assailant now summons $s1 additional Fungarians.",
+      "trigger_spell": 504344,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "cast_power": 1500,
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 45896
+      },
+      "before_expected": 1,
+      "expected": 3,
+      "wait_ms": 1000,
+      "expire_ms": 21000,
+      "void_on_cast_failure": true,
+      "observe_source": "Fungal Allies 681054 Effect[0] BasePoints 1 + 1 = 2 ($s1 additional Fungarians), read by the class code as Amount(681054) = 2: AscensionVenomancerSummons.cpp:68-69 adds it to the one Fungarian (creature 45896) that Fungal Assailant 504344 summons. Arm: Fungal Assailant is cast for real at the dummy 10 yd away before and after the passive is learned; the owned Fungarians alive 1000 ms after the cast are counted (before: 1, the control; after the learn: 1 + $s1 = 3), the first Fungarian having expired (DurationIndex 18 = 20000 ms) before the second cast (expire_ms 21000). Exactly 3 excludes no effect (1), one additional (2) and a doubled bonus (5). Reference search 2026-12-01 (coa-history spell 681054: 0 events in 186 logs, passive or talent-named; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 680763,
+      "name": "Blightfang (the Mushroom below the target lives 2000 ms and explodes)",
+      "kind": "summon_lifetime",
+      "label_suffix": "fuse",
+      "quote": "that will explode after 2 sec",
+      "talent": 680763,
+      "trigger_spell": 800946,
+      "stop_ms": 400,
+      "entry": 506018,
+      "expected_ms": 2000,
+      "spawn_window": [
+        1,
+        300
+      ],
+      "end_window": [
+        1850,
+        2250
+      ],
+      "spawn_at_cast": true,
+      "dummy_distance": 15,
+      "cast_power": 1500,
+      "observe_source": "AscensionVenomancerSummons.cpp:162-163 schedules the Detonate event 2000 ms after the Mushroom 506018 is summoned and :200-209 casts Mushroom 504543 on every enemy near it, then despawns it: the creature's lifetime is the fuse. Serpent's Fang 800946 is cast at the dummy 15 yd away with Blightfang 680763 learned (AscensionVenomancerAbilities.cpp:186-187 summons the Mushroom inside the cast, spawn_at_cast): the owned 506018 count is read every 25 ms in (1, 300] ms (present) and in [1850, 2250] ms (gone), the lifetime bracket is judged against 2000 ms in the G-19 band (1900 to 2100), which excludes a 10% early (1800) or late (2200) detonation. The explosion damage itself is the claim 'dealing ... Nature damage' (504543 damage entries). Control: Fang cast without 680763 leaves the 506018 count 0. Reference search 2026-12-01 (coa-history spell 680763: 0 events in 186 logs, passive or talent-named; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 504355,
+      "kind": "metric_delta",
+      "quote": "Damage dealt by Spore now reduces the cooldown of Decay by $/1000;504354s1 sec.",
+      "trigger_spell": 800910,
+      "target": "dummy",
+      "cast_power": 1500,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "From Death Comes Life (Decay cooldown left is 1000 ms shorter)",
+      "variant": "cooldown_gain",
+      "label_suffix": "cooldown_gain",
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 800910
+      },
+      "before_expected": 40000,
+      "expected": 39000,
+      "expected_gain": -1000,
+      "tolerance": 60,
+      "observe_source": "From Death Comes Life: Decay 800910 (CastingTimeIndex 19 = 2500 ms, RecoveryTime 45000 ms) is cast for real at the dummy; its remaining cooldown (cooldown_ms, read 3000 ms after the cast start, 500 ms after the cast ends) is read in both phases, before the passive is learned (control, at least 40000) and after it: the difference is -1000 ms (AscensionVenomancerEvents.cpp:76 and :183: a damage event of Spore 804983 (Decay applies it) runs Reduce(Decay, abs(Amount(504354))) = 1000 ms ($/1000;504354s1 = 1 sec, Spell.dbc 504354 Effect[0] BasePoints -1001 + 1 = -1000); the periodic tick comes 3000 ms after the application (2500 + 3000 ms), after the read), tolerance 60 excludes no cut (0), a doubled cut (-2000) and a 10% wrong cut (900 or 1100). Reference search 2026-12-01 (coa-history spell 504355: 0 events in 186 logs, passive or talent-named; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 504355,
+      "kind": "metric_delta",
+      "quote": "Damage dealt by Spore now reduces the cooldown of Decay by $/1000;504354s1 sec.",
+      "trigger_spell": 800910,
+      "target": "dummy",
+      "cast_power": 1500,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "From Death Comes Life (Decay cooldown modified once)",
+      "variant": "cooldown_modified",
+      "label_suffix": "cooldown_modified",
+      "metric": "spell_cooldown_modify_count",
+      "fields": {
+        "spell": 800910
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "observe_source": "The caster's cooldown-modify packets of Decay 800910 are counted after the same real cast (before the learn 0, after it exactly 1: one cut event, not none and not two). From Death Comes Life: Decay 800910 (CastingTimeIndex 19 = 2500 ms, RecoveryTime 45000 ms) is cast for real at the dummy; its remaining cooldown (cooldown_ms, read 3000 ms after the cast start, 500 ms after the cast ends) is read in both phases, before the passive is learned (control, at least 40000) and after it: the difference is -1000 ms (AscensionVenomancerEvents.cpp:76 and :183: a damage event of Spore 804983 (Decay applies it) runs Reduce(Decay, abs(Amount(504354))) = 1000 ms ($/1000;504354s1 = 1 sec, Spell.dbc 504354 Effect[0] BasePoints -1001 + 1 = -1000); the periodic tick comes 3000 ms after the application (2500 + 3000 ms), after the read), tolerance 60 excludes no cut (0), a doubled cut (-2000) and a 10% wrong cut (900 or 1100). Reference search 2026-12-01 (coa-history spell 504355: 0 events in 186 logs, passive or talent-named; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 706956,
+      "kind": "metric_delta",
+      "quote": "Each time you spawn a Mushroom, you now reduce the cooldown of Decay by $/1000;707564s1 sec.",
+      "trigger_spell": 800910,
+      "target": "dummy",
+      "cast_power": 1500,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Prophetic Speaker (Decay cooldown left is 1000 ms shorter)",
+      "variant": "cooldown_gain",
+      "label_suffix": "cooldown_gain",
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 800910
+      },
+      "before_expected": 40000,
+      "expected": 39000,
+      "expected_gain": -1000,
+      "tolerance": 60,
+      "observe_source": "Prophetic Speaker: Decay 800910 (CastingTimeIndex 19 = 2500 ms, RecoveryTime 45000 ms) is cast for real at the dummy; its remaining cooldown (cooldown_ms, read 3000 ms after the cast start, 500 ms after the cast ends) is read in both phases, before the passive is learned (control, at least 40000) and after it: the difference is -1000 ms (AscensionVenomancerSummons.cpp:51-52: every Mushroom summoned runs Reduce(Decay, abs(Amount(707564))) = 1000 ms ($/1000;707564s1 = 1 sec, Spell.dbc 707564 Effect[0] BasePoints -1001 + 1 = -1000) and Decay drops one Mushroom (AscensionVenomancerAbilities.cpp:351)), tolerance 60 excludes no cut (0), a doubled cut (-2000) and a 10% wrong cut (900 or 1100). Reference search 2026-12-01 (coa-history spell 706956: 0 events in 186 logs, passive or talent-named; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 706956,
+      "kind": "metric_delta",
+      "quote": "Each time you spawn a Mushroom, you now reduce the cooldown of Decay by $/1000;707564s1 sec.",
+      "trigger_spell": 800910,
+      "target": "dummy",
+      "cast_power": 1500,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Prophetic Speaker (Decay cooldown modified once)",
+      "variant": "cooldown_modified",
+      "label_suffix": "cooldown_modified",
+      "metric": "spell_cooldown_modify_count",
+      "fields": {
+        "spell": 800910
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "observe_source": "The caster's cooldown-modify packets of Decay 800910 are counted after the same real cast (before the learn 0, after it exactly 1: one cut event, not none and not two). Prophetic Speaker: Decay 800910 (CastingTimeIndex 19 = 2500 ms, RecoveryTime 45000 ms) is cast for real at the dummy; its remaining cooldown (cooldown_ms, read 3000 ms after the cast start, 500 ms after the cast ends) is read in both phases, before the passive is learned (control, at least 40000) and after it: the difference is -1000 ms (AscensionVenomancerSummons.cpp:51-52: every Mushroom summoned runs Reduce(Decay, abs(Amount(707564))) = 1000 ms ($/1000;707564s1 = 1 sec, Spell.dbc 707564 Effect[0] BasePoints -1001 + 1 = -1000) and Decay drops one Mushroom (AscensionVenomancerAbilities.cpp:351)), tolerance 60 excludes no cut (0), a doubled cut (-2000) and a 10% wrong cut (900 or 1100). Reference search 2026-12-01 (coa-history spell 706956: 0 events in 186 logs, passive or talent-named; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 680763,
+      "name": "Blightfang (Mushroom damage at spell power 0: [299, 344])",
+      "kind": "metric_delta",
+      "variant": "dmg_sp0",
+      "label_suffix": "dmg_sp0",
+      "quote": "dealing ${$504543m1*$<scalingbp>+$SP*.125} Nature damage to nearby enemies.",
+      "trigger_spell": 800946,
+      "target": "dummy",
+      "cast_power": 1500,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_with_resist_total",
+      "fields": {
+        "spell": 504543,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 321,
+      "after_at_least": 299,
+      "after_at_most": 344,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "dummy_distance": 15,
+      "observe_source": "Mushroom 504543 Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE BasePoints 302, DieSides 46 (303 to 348), scaled by the CoA level curve 0.98743 at level 60: 299.19 to 343.63 (the claim's $m1*$<scalingbp>, effect_value verdict 504543e0 #0); the class contract adds the Mushroom coefficient x spell power (AscensionVenomancerContracts.cpp:402, Mushroom coefficient from AscensionVenomancerSummons.cpp:202-203). Precondition 984954 (aura 57, -1000% spell crit) prevents critical hits. The damage read is spell_damage_with_resist_total (the hit before any partial resistance): the first runs read the plain spell_damage_total 10 to 25% low in some runs and in range in others on the same build, a partial resist roll of the dummy, not a property of the spell. Blightfang calls Mushroom(player, target, .125) (AscensionVenomancerAbilities.cpp:186-187), the tooltip coefficient .125. Arm dmg_sp0: spell power 0: the dummy takes 1 detonation(s) of 504543, 299.19 to 343.63 (+ 0.125 x 0); read 3500 ms after the cast (the Mushroom is summoned inside the cast and detonates 2000 ms later) in [299, 344] against 0 before the passive is learned (control, no Mushroom). Reference search 2026-12-01 (coa-history spell 680763: 0 events in 186 logs, passive or talent-named; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 680763,
+      "name": "Blightfang (Mushroom damage at spell power 20000: [2799, 2844])",
+      "kind": "metric_delta",
+      "variant": "dmg_sp20000",
+      "label_suffix": "dmg_sp20000",
+      "quote": "dealing ${$504543m1*$<scalingbp>+$SP*.125} Nature damage to nearby enemies.",
+      "trigger_spell": 800946,
+      "target": "dummy",
+      "cast_power": 1500,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_with_resist_total",
+      "fields": {
+        "spell": 504543,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 2821,
+      "after_at_least": 2799,
+      "after_at_most": 2844,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "player_spell_power": 20000,
+      "dummy_distance": 15,
+      "observe_source": "Mushroom 504543 Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE BasePoints 302, DieSides 46 (303 to 348), scaled by the CoA level curve 0.98743 at level 60: 299.19 to 343.63 (the claim's $m1*$<scalingbp>, effect_value verdict 504543e0 #0); the class contract adds the Mushroom coefficient x spell power (AscensionVenomancerContracts.cpp:402, Mushroom coefficient from AscensionVenomancerSummons.cpp:202-203). Precondition 984954 (aura 57, -1000% spell crit) prevents critical hits. The damage read is spell_damage_with_resist_total (the hit before any partial resistance): the first runs read the plain spell_damage_total 10 to 25% low in some runs and in range in others on the same build, a partial resist roll of the dummy, not a property of the spell. Blightfang calls Mushroom(player, target, .125) (AscensionVenomancerAbilities.cpp:186-187), the tooltip coefficient .125. Arm dmg_sp20000: spell power 20000: the dummy takes 1 detonation(s) of 504543, 299.19 to 343.63 + 0.125 x 20000 = 2500 (+ 2500); read 3500 ms after the cast (the Mushroom is summoned inside the cast and detonates 2000 ms later) in [2799, 2844] against 0 before the passive is learned (control, no Mushroom). Reference search 2026-12-01 (coa-history spell 680763: 0 events in 186 logs, passive or talent-named; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 804989,
+      "name": "Sporelord (three Mushrooms at spell power 0: [897, 1032])",
+      "kind": "metric_delta",
+      "variant": "dmg_sp0",
+      "label_suffix": "dmg_sp0",
+      "quote": "Fungal Assailant now spawns 3 Mushrooms below the target.",
+      "trigger_spell": 504344,
+      "target": "dummy",
+      "cast_power": 1500,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_with_resist_total",
+      "fields": {
+        "spell": 504543,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 964,
+      "after_at_least": 897,
+      "after_at_most": 1032,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "dummy_distance": 10,
+      "observe_source": "Mushroom 504543 Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE BasePoints 302, DieSides 46 (303 to 348), scaled by the CoA level curve 0.98743 at level 60: 299.19 to 343.63 (the claim's $m1*$<scalingbp>, effect_value verdict 504543e0 #0); the class contract adds the Mushroom coefficient x spell power (AscensionVenomancerContracts.cpp:402, Mushroom coefficient from AscensionVenomancerSummons.cpp:202-203). Precondition 984954 (aura 57, -1000% spell crit) prevents critical hits. The damage read is spell_damage_with_resist_total (the hit before any partial resistance): the first runs read the plain spell_damage_total 10 to 25% low in some runs and in range in others on the same build, a partial resist roll of the dummy, not a property of the spell. Sporelord has Fungal Assailant 504344 call Mushroom(player, position) three times (AscensionVenomancerAbilities.cpp:380-381, default coefficient .25, AscensionVenomancer.h:79). Arm dmg_sp0: spell power 0: the dummy takes 3 detonation(s) of 504543, 3 x (299.19 to 343.63) (+ 0.35 x 0 (tooltip)); read 3500 ms after the cast (the Mushroom is summoned inside the cast and detonates 2000 ms later) in [897, 1032] against 0 before the passive is learned (control, no Mushroom). Reference search 2026-12-01 (coa-history spell 804989: 0 events in 186 logs, passive or talent-named; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 804989,
+      "name": "Sporelord (three Mushrooms at spell power 20000, tooltip coefficient .35: [21897, 22032])",
+      "kind": "metric_delta",
+      "variant": "dmg_sp20000",
+      "label_suffix": "dmg_sp20000",
+      "quote": "Fungal Assailant now spawns 3 Mushrooms below the target.",
+      "trigger_spell": 504344,
+      "target": "dummy",
+      "cast_power": 1500,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_with_resist_total",
+      "fields": {
+        "spell": 504543,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 21965,
+      "after_at_least": 21897,
+      "after_at_most": 22032,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "player_spell_power": 20000,
+      "dummy_distance": 10,
+      "observe_source": "Mushroom 504543 Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE BasePoints 302, DieSides 46 (303 to 348), scaled by the CoA level curve 0.98743 at level 60: 299.19 to 343.63 (the claim's $m1*$<scalingbp>, effect_value verdict 504543e0 #0); the class contract adds the Mushroom coefficient x spell power (AscensionVenomancerContracts.cpp:402, Mushroom coefficient from AscensionVenomancerSummons.cpp:202-203). Precondition 984954 (aura 57, -1000% spell crit) prevents critical hits. The damage read is spell_damage_with_resist_total (the hit before any partial resistance): the first runs read the plain spell_damage_total 10 to 25% low in some runs and in range in others on the same build, a partial resist roll of the dummy, not a property of the spell. Sporelord has Fungal Assailant 504344 call Mushroom(player, position) three times (AscensionVenomancerAbilities.cpp:380-381, default coefficient .25, AscensionVenomancer.h:79). The tooltip .35 is expected; the server coefficient .25 would give 3 x 5000. Arm dmg_sp20000: spell power 20000: the dummy takes 3 detonation(s) of 504543, 3 x (299.19 to 343.63 + 0.35 x 20000 = 7000) (+ 3 x 7000 (tooltip .35)); read 3500 ms after the cast (the Mushroom is summoned inside the cast and detonates 2000 ms later) in [21897, 22032] against 0 before the passive is learned (control, no Mushroom). Reference search 2026-12-01 (coa-history spell 804989: 0 events in 186 logs, passive or talent-named; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 805238,
+      "name": "Mycelial Ring (the passive teaches Mycelial Ring 681056)",
+      "kind": "metric_delta",
+      "variant": "teaches_ring",
+      "label_suffix": "teaches_ring",
+      "quote": "and teaches you Mycelial Ring.",
+      "trigger_spell": 60235,
+      "gate_spell": 805238,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "knows_spell",
+      "fields": {
+        "spell": 681056
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "AscensionVenomancer.cpp:405-414 pairs Mycelial Ring 805238 with its active 681056: while the talent is held the class learns 681056 (Mycelial Ring, Spell.dbc 681056 RecoveryTime 45000), otherwise unlearns it. knows_spell of 681056 is read before the learn of 805238 (0, control) and after it (1). Reference search 2026-12-01 (coa-history spell 805238: 0 events in 186 logs, passive or talent-named; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 804989,
+      "name": "Sporelord (three Mushrooms: three detonation hits on the dummy)",
+      "kind": "metric_delta",
+      "variant": "dmg_count",
+      "label_suffix": "dmg_count",
+      "quote": "Fungal Assailant now spawns 3 Mushrooms below the target.",
+      "trigger_spell": 504344,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "cast_power": 1500,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 504543,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Sporelord 804989: Fungal Assailant 504344 summons three Mushrooms 506018 within 2 yd of the target (AscensionVenomancerAbilities.cpp:380-381) and each detonates 2000 ms later, casting Mushroom 504543 on every enemy within its radius (AscensionVenomancerSummons.cpp:200-209; EffectRadiusIndex 8). The caster reads the 504543 damage events on the dummy 3500 ms after the cast: 0 before the passive is learned (control), exactly 3 after (not 0, not 1, not 6). Reference search 2026-12-01 (coa-history spell 804989: 0 events in 186 logs, passive or talent-named; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 572156,
+      "name": "Mycosis (direct Nature damage at spell power 0: [757, 885])",
+      "kind": "metric_delta",
+      "variant": "dmg_sp0",
+      "label_suffix": "dmg_sp0",
+      "quote": "Fungus grows throughout the body of an enemy, dealing ${$m1+0+$spn*.65} Nature damage",
+      "trigger_spell": 572156,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1500,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_with_resist_total",
+      "fields": {
+        "spell": 572156,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 821,
+      "after_at_least": 757,
+      "after_at_most": 885,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Mycosis 804986 (talent rank id 572156) Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE BasePoints 152, DieSides 17, RealPointsPerLevel 2.42 ($m1): at level 60 the roll is 745 to 872 (value verdict 572156 e0 #0: 757.4 to 884.4 with the CoA level curve), plus the tooltip's $spn x .65 (the class coefficient table, AscensionVenomancerData.h). Precondition 984954 (aura 57, -1000% spell crit) prevents critical hits. Arm dmg_sp0: spell power 0: one real cast at the dummy, the caster reads its 572156 damage events on the dummy 3500 ms after the cast (cast time 2500 ms) in [757, 885], 0 before the cast (control: not cast). Reference search 2026-12-01 (coa-history spell 572156: 0 events in 186 logs, passive or talent-named; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs. coa-history spell 572156 (1 log): 10 SPELL_DAMAGE player events, min 2247, max 7819, mean 5124. The damage read is spell_damage_with_resist_total (damage plus the resisted part, the hit before any partial resistance, periodic hits with the periodic filter): the first runs read the plain spell_damage_total 10 to 25% below the tooltip in some runs and inside it in others on the same build and scenario (Mycosis 628 then 827, Blightfang 261 then 300), a partial resist roll of the dummy that is no property of the spell."
+    },
+    {
+      "spell": 572156,
+      "name": "Mycosis (direct Nature damage at spell power 20000: [13757, 13885])",
+      "kind": "metric_delta",
+      "variant": "dmg_sp20000",
+      "label_suffix": "dmg_sp20000",
+      "quote": "Fungus grows throughout the body of an enemy, dealing ${$m1+0+$spn*.65} Nature damage",
+      "trigger_spell": 572156,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1500,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_with_resist_total",
+      "fields": {
+        "spell": 572156,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 13821,
+      "after_at_least": 13757,
+      "after_at_most": 13885,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Mycosis 804986 (talent rank id 572156) Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE BasePoints 152, DieSides 17, RealPointsPerLevel 2.42 ($m1): at level 60 the roll is 745 to 872 (value verdict 572156 e0 #0: 757.4 to 884.4 with the CoA level curve), plus the tooltip's $spn x .65 (the class coefficient table, AscensionVenomancerData.h). Precondition 984954 (aura 57, -1000% spell crit) prevents critical hits. Arm dmg_sp20000: spell power 20000: one real cast at the dummy, the caster reads its 572156 damage events on the dummy 3500 ms after the cast (cast time 2500 ms) in [13757, 13885], 0 before the cast (control: not cast). Reference search 2026-12-01 (coa-history spell 572156: 0 events in 186 logs, passive or talent-named; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs. coa-history spell 572156 (1 log): 10 SPELL_DAMAGE player events, min 2247, max 7819, mean 5124. The spell power term is 0.65 x 20000 = 13000. The damage read is spell_damage_with_resist_total (damage plus the resisted part, the hit before any partial resistance, periodic hits with the periodic filter): the first runs read the plain spell_damage_total 10 to 25% below the tooltip in some runs and inside it in others on the same build and scenario (Mycosis 628 then 827, Blightfang 261 then 300), a partial resist roll of the dummy that is no property of the spell.",
+      "player_spell_power": 20000
+    },
+    {
+      "spell": 572156,
+      "name": "Mycosis (the shield absorbs 660 healing on an enemy player at spell power 0)",
+      "kind": "metric_delta",
+      "variant": "absorb_sp0",
+      "label_suffix": "absorb_sp0",
+      "quote": "and applying a shield that absorbs the next ${$m2+0+$SP*2} healing done to them",
+      "trigger_spell": 572156,
+      "target": "enemy",
+      "measure_actor": "enemy",
+      "enemy_player_race": 2,
+      "cast_in_before": false,
+      "cast_power": 1500,
+      "enemy_casts": [
+        23783
+      ],
+      "enemy_cast_wait_ms": 500,
+      "metric": "spell_heal_absorb_total",
+      "fields": {
+        "spell": 23783,
+        "target": "enemy"
+      },
+      "before_expected": 0,
+      "expected": 660,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Mycosis 804986 Effect[1] SPELL_AURA_SCHOOL_HEAL_ABSORB (301) BasePoints 99 + 1, the shield 660 at the stated stats (aura_amount verdict 572156 shield_sp0). One real cast at an enemy Orc player (PvP, 2500 ms cast), which then casts Heal 23783 on itself (1500 healing, more than the shield, as the Cultist Rift 806250 arms do): the healing absorbed by the shield, read from the enemy player 3500 ms after the cast, is exactly 660 (not 0, not the unabsorbed 1500). Before the cast (control) nothing is absorbed. Reference search 2026-12-01 (coa-history spell 572156: 0 events in 186 logs, passive or talent-named; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 572156,
+      "name": "Mycosis (the shield absorbs 1060 healing on an enemy player at spell power 200)",
+      "kind": "metric_delta",
+      "variant": "absorb_sp200",
+      "label_suffix": "absorb_sp200",
+      "quote": "and applying a shield that absorbs the next ${$m2+0+$SP*2} healing done to them",
+      "trigger_spell": 572156,
+      "target": "enemy",
+      "measure_actor": "enemy",
+      "enemy_player_race": 2,
+      "cast_in_before": false,
+      "cast_power": 1500,
+      "enemy_casts": [
+        23783
+      ],
+      "enemy_cast_wait_ms": 500,
+      "metric": "spell_heal_absorb_total",
+      "fields": {
+        "spell": 23783,
+        "target": "enemy"
+      },
+      "before_expected": 0,
+      "expected": 1060,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Mycosis 804986 660 + 2 x 200 spell power = 1060 (the tooltip $SP*2). One real cast at an enemy Orc player (PvP, 2500 ms cast), which then casts Heal 23783 on itself (1500 healing, more than the shield, as the Cultist Rift 806250 arms do): the healing absorbed by the shield, read from the enemy player 3500 ms after the cast, is exactly 1060 (not 0, not the unabsorbed 1500). Before the cast (control) nothing is absorbed. Reference search 2026-12-01 (coa-history spell 572156: 0 events in 186 logs, passive or talent-named; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "player_spell_power": 200
+    },
+    {
+      "spell": 573307,
+      "name": "Lethargy (an enemy player's chance to hit falls by 3% after a Wilt tick)",
+      "kind": "metric_delta",
+      "variant": "enemy_hit",
+      "label_suffix": "enemy_hit",
+      "quote": "Damage dealt by your Wilt now applies Lethargy to affected enemies.",
+      "trigger_spell": 804982,
+      "target": "enemy",
+      "measure_actor": "enemy",
+      "enemy_player_race": 2,
+      "metric": "melee_hit_chance",
+      "fields": {},
+      "before_expected": 0,
+      "expected": -3,
+      "expected_gain": -3,
+      "tolerance": 0.01,
+      "wait_ms": 3600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Lethargy 804979 tooltip: 'Reduces an enemy's chance to hit by $503952s1%'; Spell.dbc 503952 Effect[0] BasePoints -4 + DieSides 1 = -3 ($503952s1 = 3, as Dark Mark 707375's -4 reads -3%). Lethargy 573307 applies the debuff 804979 on Wilt damage (AscensionVenomancerEvents.cpp:194). Wilt 804982 is cast at a PvP-flagged enemy Orc player before and after the passive is learned; the first tick lands 3000 ms after the cast, so the enemy's live melee_hit_chance (its m_modMeleeHitChance, as the Bloodmage Dark Mark 705731 enemy_hit_chance arm) is read 3600 ms after the cast: before the learn 0 (control, no Lethargy), after it a gain of -3 points within 0.01, which excludes 0 (does nothing), -6 (applies twice) and the -2.7/-3.3 of a 10% error. Reference search 2026-12-01 (coa-history spell 573307: 0 events in 186 logs, passive or talent-named; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 805238,
+      "name": "Mycelial Ring (a ring tick deals 25 Nature damage to the enemy inside)",
+      "kind": "metric_delta",
+      "variant": "ring_tick",
+      "label_suffix": "ring_tick",
+      "quote": "and teaches you Mycelial Ring.",
+      "trigger_spell": 681056,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1500,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_with_resist_total",
+      "fields": {
+        "spell": 681291,
+        "target": "dummy",
+        "periodic": true
+      },
+      "before_expected": 0,
+      "expected": 25,
+      "after_at_least": 24,
+      "after_at_most": 26,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Mycelial Ring 681056 creates the persistent area aura 681291 (Effect[0] aura 3 periodic damage, BasePoints 24 + 1 = 25 ($681291m1), RealPointsPerLevel 0 ($681291ppl2 adds 0), EffectAmplitude 1000 ms, EffectRadiusIndex 14, Spell.dbc; the value verdict 805238 681291e0 reads 25 but is not_measured because an aura script rewrites the amount, so the damage events are read). The Ring is cast at the caster with 805238 learned at the start (control: no cast before, 0), the dummy 3 yd away stands inside the ring and the caster reads its 681291 damage events on the dummy 1500 ms after the cast: the first tick at 1000 ms only, [24, 26], which excludes 0, double (50) and 10% off (22.5, 27.5). Precondition 984954 prevents critical ticks. Reference search 2026-12-01 (coa-history spell 805238: 0 events in 186 logs, passive or talent-named; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs. The damage read is spell_damage_with_resist_total (damage plus the resisted part, the hit before any partial resistance, periodic hits with the periodic filter): the first runs read the plain spell_damage_total 10 to 25% below the tooltip in some runs and inside it in others on the same build and scenario (Mycosis 628 then 827, Blightfang 261 then 300), a partial resist roll of the dummy that is no property of the spell."
+    },
+    {
+      "spell": 805238,
+      "name": "Mycelial Ring (the ring heals its caster inside for 300 at its end)",
+      "kind": "metric_delta",
+      "variant": "ring_heal",
+      "label_suffix": "ring_heal",
+      "quote": "and teaches you Mycelial Ring.",
+      "trigger_spell": 681056,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1500,
+      "disable_regeneration": true,
+      "caster_health": [
+        500,
+        200000
+      ],
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 681301,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 300,
+      "after_at_least": 298,
+      "after_at_most": 302,
+      "wait_ms": 10300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Mycelial Ring 681291 Effect[1] aura 23 (periodic trigger spell) EffectAmplitude 9500 ms triggers 681301 near the end of the 10000 ms ring (DurationIndex 1); 681301 Effect[0] SPELL_EFFECT_HEAL BasePoints 299 + 1 = 300 ($681301m1), RealPointsPerLevel 0, plus $spn x 0.65 = 0 at spell power 0 (value verdict 805238 681301e0 #5: 300), TargetA 21 (the allies inside the ring). The Ring is cast at the caster with 805238 learned at the start and the caster, standing inside its own ring at 500 of 200000 health (no overheal), is the ally healed: its 681301 heal events are read 10300 ms after the cast in [298, 302] (0 before the cast, the control), which excludes no heal (0), a doubled heal (600) and 10% off (270, 330). A first arm with a grouped ally read 0. Precondition 984954 prevents critical heals. Reference search 2026-12-01 (coa-history spell 805238: 0 events in 186 logs, passive or talent-named; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 681056,
+      "name": "Mycelial Ring (usable in any form: Beetle Form held)",
+      "kind": "cast_state",
+      "quote": "Can be used in any form.",
+      "state_aura": 803183,
+      "control_spell": 800841,
+      "blocked_result": 68,
+      "observe_source": "Mycelial Ring 681056 has no Stances, StancesNot or SPELL_ATTR0_NOT_SHAPESHIFTED restriction in Spell.dbc (the claim words reach 805238 through its @s:681056:0@ pull); the control spell Spider Form 800841 carries SPELL_ATTR0_NOT_SHAPESHIFTED and is refused with SPELL_FAILED_NOT_SHAPESHIFT (68) while the caster holds Beetle Form 803183 (the state aura set through the harness, applied by the dummy): the control reads 68, the state stays on (1) and 681056 goes through (0). Reference search 2026-12-01 (coa-history spell 805238: 0 events in 186 logs, passive or talent-named; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 805238,
+      "name": "Mycelial Ring (the passive raises Decay Mushroom damage by 50%)",
+      "kind": "metric_delta",
+      "variant": "mushroom_pct",
+      "label_suffix": "mushroom_pct",
+      "quote": "Increases the damage of your Mushrooms by $s1%",
+      "trigger_spell": 800910,
+      "target": "dummy",
+      "cast_power": 1500,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "player_spell_power": 20000,
+      "metric": "spell_damage_with_resist_total",
+      "fields": {
+        "spell": 504543,
+        "target": "dummy"
+      },
+      "before_expected": 4000,
+      "expected": 10000,
+      "expected_ratio": 2.5,
+      "tolerance": 0.03,
+      "wait_ms": 5000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Mycelial Ring 805238 Effect[0] aura 108 (ADD_PCT_MODIFIER), BasePoints 49 + 1 = +50% ($s1) on the Mushroom spells. Decay 800910 drops one Mushroom whose detonation casts 504543 on the dummy (AscensionVenomancerAbilities.cpp:351, AscensionVenomancerSummons.cpp:200-209); the damage is read cumulatively, 5000 ms after each of two Decay casts (cast 2500 ms plus the 2000 ms fuse), at spell power 20000 so the die roll (46 of about 5300) cannot hide a wrong percentage: the first cast without the passive gives D1 (at least 4000), the second with it learned D2, so the after/before reading is (D1 + D2) / D1 = 2.5 when D2 = 1.5 x D1, within 0.03 (excludes 2.0 and 3.0, and the 1.4 and 1.6 of a 10% error). Reference search 2026-12-01 (coa-history spell 805238: 0 events in 186 logs, passive or talent-named; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs. The damage read is spell_damage_with_resist_total (damage plus the resisted part, the hit before any partial resistance, periodic hits with the periodic filter): the first runs read the plain spell_damage_total 10 to 25% below the tooltip in some runs and inside it in others on the same build and scenario (Mycosis 628 then 827, Blightfang 261 then 300), a partial resist roll of the dummy that is no property of the spell."
+    },
+    {
+      "spell": 706956,
+      "name": "Prophetic Speaker (Decay applies Wilt to 10 enemies instead of 5)",
+      "kind": "metric_delta",
+      "variant": "decay_targets",
+      "label_suffix": "decay_targets",
+      "quote": "In addition, increases the amount of targets affected by Decay by $s2.",
+      "trigger_spell": 800910,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 1500,
+      "area_dummies": [
+        3.5,
+        4,
+        4.5,
+        5,
+        5.5,
+        6,
+        6.5,
+        7,
+        7.5,
+        8,
+        8.5
+      ],
+      "area_sum": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 804982,
+        "caster": "caster"
+      },
+      "before_expected": 5,
+      "expected": 10,
+      "wait_ms": 3000,
+      "expire_ms": 19000,
+      "void_on_cast_failure": true,
+      "observe_source": "Decay 800910 MaxAffectedTargets 5 (Spell.dbc, $i) and Prophetic Speaker 706956 Effect[1] aura 107 MiscValue 34, BasePoints 4 + 1 = 5 ($s2), read by the class code as Amount(706956, 1) (AscensionVenomancerAbilities.cpp:336-352: the Wilt and Spore of Decay go to at most MaxAffectedTargets + 5 enemies within the 10 yd radius (SpellRadius 13) of the target location, one cast each). Twelve creatures stand within 8.5 yd of the caster on the line of the primary dummy (area_dummies, area_sum): Decay is cast for real at the primary before and after the passive is learned and the creatures holding Wilt 804982 from the caster are summed 3000 ms after the cast (the first Wilt expiring, 18000 ms, before the second cast: expire_ms 19000): before the learn 5, after it exactly 10 (not 5: no effect; not 12: unlimited), within 12 creatures. Reference search 2026-12-01 (coa-history spell 706956: 0 events in 186 logs, passive or talent-named; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 804980,
+      "name": "Weaver Form (spell pushback reduced by 70%, game time)",
+      "kind": "pushback_reduction",
+      "label_suffix": "pushback_game_time",
+      "quote": "reducing spell pushback suffered from damaging attacks by $804981s2%,",
+      "cast_spell": 804986,
+      "cast_power": 1500,
+      "reducer_spell": 804980,
+      "reducer_wait_ms": 1600,
+      "strike_spell": 41394,
+      "strike_at_ms": 1000,
+      "windows": [
+        [
+          2440,
+          2480
+        ],
+        [
+          2930,
+          2970
+        ],
+        [
+          2590,
+          2630
+        ]
+      ],
+      "expected_pct": 70,
+      "repeats": 4,
+      "observe_source": "Weaver Form 804980 applies the helper 804981 while the form is held (AscensionVenomancer.cpp:382 SetHelper); 804981 Effect[1] aura 149 SPELL_AURA_REDUCE_PUSHBACK, BasePoints 69 + 1 = 70 ($804981s2; Spell.dbc). The Witch Doctor Serene Idol 504759 design (ADR 0543): Mycosis 804986 (CastingTimeIndex 19 = 2500 ms, cast_power 1500) is cast at the dummy unhit, hit once by the passive striker's Light of the Naaru 41394 1000 ms into the cast (+500 ms of stock pushback), and the same after a real cast of Weaver Form 804980 (reducer_wait_ms 1600): the reduction 1 - (reduced end - unhit end) / (hit end - unhit end) is judged against 70 in the G-19 band (66.5 to 73.5); the unhit and hit casts without the form are the control. Reference search 2026-12-01 (coa-history spell 706940: 0 events in 186 logs, passive or talent-named; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 681056,
+      "name": "Mycelial Ring (cast in Spider Form: a ring tick deals 25 to the dummy)",
+      "kind": "metric_delta",
+      "variant": "form_spider",
+      "label_suffix": "form_spider",
+      "quote": "Can be used in any form.",
+      "trigger_spell": 681056,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_spell": 805238,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 1500,
+      "setup_casts": [
+        800841
+      ],
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_with_resist_total",
+      "fields": {
+        "spell": 681291,
+        "target": "dummy",
+        "periodic": true
+      },
+      "before_expected": 0,
+      "expected": 25,
+      "after_at_least": 24,
+      "after_at_most": 26,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Mycelial Ring 681056 has no Stances, StancesNot or SPELL_ATTR0_NOT_SHAPESHIFTED restriction in Spell.dbc. Spider Form 800841 is cast for real (setup cast, 1600 ms wait) and the Ring is then cast at the caster: a ring tick of 681291 (25 Nature damage, BasePoints 24 + 1) reaches the dummy 3 yd away within 1500 ms, [24, 26], where a refused cast would leave 0 (the claim \"Can be used in any form\"; control: no cast before, 0). Precondition 984954 prevents critical ticks. Reference search 2026-12-01 (coa-history spell 805238: 0 events in 186 logs, passive or talent-named; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs. The damage read is spell_damage_with_resist_total (damage plus the resisted part, the hit before any partial resistance, periodic hits with the periodic filter): the first runs read the plain spell_damage_total 10 to 25% below the tooltip in some runs and inside it in others on the same build and scenario (Mycosis 628 then 827, Blightfang 261 then 300), a partial resist roll of the dummy that is no property of the spell."
+    },
+    {
+      "spell": 681056,
+      "name": "Mycelial Ring (cast in Beetle Form: a ring tick deals 25 to the dummy)",
+      "kind": "metric_delta",
+      "variant": "form_beetle",
+      "label_suffix": "form_beetle",
+      "quote": "Can be used in any form.",
+      "trigger_spell": 681056,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_spell": 805238,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 1500,
+      "setup_casts": [
+        803183
+      ],
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_with_resist_total",
+      "fields": {
+        "spell": 681291,
+        "target": "dummy",
+        "periodic": true
+      },
+      "before_expected": 0,
+      "expected": 25,
+      "after_at_least": 24,
+      "after_at_most": 26,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Mycelial Ring 681056 has no Stances, StancesNot or SPELL_ATTR0_NOT_SHAPESHIFTED restriction in Spell.dbc. Beetle Form 803183 is cast for real (setup cast, 1600 ms wait) and the Ring is then cast at the caster: a ring tick of 681291 (25 Nature damage, BasePoints 24 + 1) reaches the dummy 3 yd away within 1500 ms, [24, 26], where a refused cast would leave 0 (the claim \"Can be used in any form\"; control: no cast before, 0). Precondition 984954 prevents critical ticks. Reference search 2026-12-01 (coa-history spell 805238: 0 events in 186 logs, passive or talent-named; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs. The damage read is spell_damage_with_resist_total (damage plus the resisted part, the hit before any partial resistance, periodic hits with the periodic filter): the first runs read the plain spell_damage_total 10 to 25% below the tooltip in some runs and inside it in others on the same build and scenario (Mycosis 628 then 827, Blightfang 261 then 300), a partial resist roll of the dummy that is no property of the spell."
+    },
+    {
+      "spell": 681056,
+      "name": "Mycelial Ring (cast in Weaver Form: a ring tick deals 25 to the dummy)",
+      "kind": "metric_delta",
+      "variant": "form_weaver",
+      "label_suffix": "form_weaver",
+      "quote": "Can be used in any form.",
+      "trigger_spell": 681056,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_spell": 805238,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 1500,
+      "setup_casts": [
+        804980
+      ],
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_with_resist_total",
+      "fields": {
+        "spell": 681291,
+        "target": "dummy",
+        "periodic": true
+      },
+      "before_expected": 0,
+      "expected": 25,
+      "after_at_least": 24,
+      "after_at_most": 26,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Mycelial Ring 681056 has no Stances, StancesNot or SPELL_ATTR0_NOT_SHAPESHIFTED restriction in Spell.dbc. Weaver Form 804980 is cast for real (setup cast, 1600 ms wait) and the Ring is then cast at the caster: a ring tick of 681291 (25 Nature damage, BasePoints 24 + 1) reaches the dummy 3 yd away within 1500 ms, [24, 26], where a refused cast would leave 0 (the claim \"Can be used in any form\"; control: no cast before, 0). Precondition 984954 prevents critical ticks. Reference search 2026-12-01 (coa-history spell 805238: 0 events in 186 logs, passive or talent-named; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs. The damage read is spell_damage_with_resist_total (damage plus the resisted part, the hit before any partial resistance, periodic hits with the periodic filter): the first runs read the plain spell_damage_total 10 to 25% below the tooltip in some runs and inside it in others on the same build and scenario (Mycosis 628 then 827, Blightfang 261 then 300), a partial resist roll of the dummy that is no property of the spell."
+    },
+    {
+      "spell": 681056,
+      "name": "Mycelial Ring (cast in Vizier Form: a ring tick deals 25 to the dummy)",
+      "kind": "metric_delta",
+      "variant": "form_vizier",
+      "label_suffix": "form_vizier",
+      "quote": "Can be used in any form.",
+      "trigger_spell": 681056,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_spell": 805238,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 1500,
+      "setup_casts": [
+        800912
+      ],
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_with_resist_total",
+      "fields": {
+        "spell": 681291,
+        "target": "dummy",
+        "periodic": true
+      },
+      "before_expected": 0,
+      "expected": 25,
+      "after_at_least": 24,
+      "after_at_most": 26,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Mycelial Ring 681056 has no Stances, StancesNot or SPELL_ATTR0_NOT_SHAPESHIFTED restriction in Spell.dbc. Vizier Form 800912 is cast for real (setup cast, 1600 ms wait) and the Ring is then cast at the caster: a ring tick of 681291 (25 Nature damage, BasePoints 24 + 1) reaches the dummy 3 yd away within 1500 ms, [24, 26], where a refused cast would leave 0 (the claim \"Can be used in any form\"; control: no cast before, 0). Precondition 984954 prevents critical ticks. Reference search 2026-12-01 (coa-history spell 805238: 0 events in 186 logs, passive or talent-named; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs. The damage read is spell_damage_with_resist_total (damage plus the resisted part, the hit before any partial resistance, periodic hits with the periodic filter): the first runs read the plain spell_damage_total 10 to 25% below the tooltip in some runs and inside it in others on the same build and scenario (Mycosis 628 then 827, Blightfang 261 then 300), a partial resist roll of the dummy that is no property of the spell."
+    },
+    {
+      "spell": 573307,
+      "name": "Lethargy (Wilt on an enemy player applies the Lethargy debuff 804979)",
+      "kind": "metric_delta",
+      "variant": "enemy_applies",
+      "label_suffix": "enemy_applies",
+      "quote": "Damage dealt by your Wilt now applies Lethargy to affected enemies.",
+      "trigger_spell": 804982,
+      "target": "enemy",
+      "measure_actor": "enemy",
+      "enemy_player_race": 2,
+      "metric": "aura",
+      "fields": {
+        "spell": 804979,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 3600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Same arm as the dummy entry 'applies' (Lethargy 573307 Effect[0] aura 42 trigger 804979 on a Wilt 804982 damage event of the owner, AscensionVenomancerEvents.cpp:194) but on a PvP-flagged enemy Orc player: the debuff 804979 from the caster is absent before the passive is learned (0, control) and present on the enemy player 3600 ms after the Wilt cast (1), the premise of the enemy_hit entry (the enemy's hit chance). Reference search 2026-12-01 (coa-history spell 573307: 0 events in 186 logs, passive or talent-named; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 573307,
+      "name": "Lethargy (an enemy player's spell chance to hit falls by 3% after a Wilt tick)",
+      "kind": "metric_delta",
+      "variant": "enemy_spell_hit",
+      "label_suffix": "enemy_spell_hit",
+      "quote": "Damage dealt by your Wilt now applies Lethargy to affected enemies.",
+      "trigger_spell": 804982,
+      "target": "enemy",
+      "measure_actor": "enemy",
+      "enemy_player_race": 2,
+      "metric": "spell_hit_chance",
+      "fields": {},
+      "before_expected": 0,
+      "expected": -3,
+      "expected_gain": -3,
+      "tolerance": 0.01,
+      "wait_ms": 3600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Same arm as enemy_hit, reading the enemy player's spell_hit_chance (m_modSpellHitChance) in place of its melee_hit_chance: Lethargy 804979 reduces an enemy's chance to hit by $503952s1% = 3 (503952 Effect[0] BasePoints -4 + 1), so the read must fall by 3 points within 0.01 after the passive is learned (0, control, before). Reference search 2026-12-01 (coa-history spell 573307: 0 events in 186 logs, passive or talent-named; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs."
     }
   ],
   "player_observations": [],
