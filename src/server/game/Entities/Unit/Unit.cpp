@@ -1856,7 +1856,8 @@ void Unit::CalculateSpellDamageTaken(SpellNonMeleeDamage* damageInfo, int32 dama
                 }
 
                 int32 resilienceReduction = damage;
-                if (CanApplyResilience() && victim != this && !spellInfo->AscensionInheritsResolvedAmount)
+                if (CanApplyResilience() && (victim != this || damageInfo->reflected) &&
+                    !spellInfo->AscensionInheritsResolvedAmount)
                 {
                     if (attackType != RANGED_ATTACK)
                     {
@@ -1885,7 +1886,8 @@ void Unit::CalculateSpellDamageTaken(SpellNonMeleeDamage* damageInfo, int32 dama
                 }
 
                 int32 resilienceReduction = damage;
-                if (CanApplyResilience() && victim != this && !spellInfo->AscensionInheritsResolvedAmount)
+                if (CanApplyResilience() && (victim != this || damageInfo->reflected) &&
+                    !spellInfo->AscensionInheritsResolvedAmount)
                 {
                     Unit::ApplyResilience(victim, nullptr, &resilienceReduction, crit, CR_CRIT_TAKEN_SPELL);
                 }

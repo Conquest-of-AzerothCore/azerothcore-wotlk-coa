@@ -225,6 +225,8 @@ public:
     void ResetProcCooldown();
     bool IsUsingCharges() const { return m_isUsingCharges; }
     void SetUsingCharges(bool val) { m_isUsingCharges = val; }
+    bool IsReflected() const { return m_isReflected; }
+    void SetReflected(bool val) { m_isReflected = val; }
     void PrepareProcToTrigger(AuraApplication* aurApp, ProcEventInfo& eventInfo, TimePoint now);
     uint8 GetProcEffectMask(AuraApplication* aurApp, ProcEventInfo& eventInfo, TimePoint now) const;
     float CalcProcChance(SpellProcEntry const& procEntry, ProcEventInfo& eventInfo) const;
@@ -304,6 +306,7 @@ protected:
     bool m_isRemoved: 1;
     bool m_isSingleTarget: 1;                       // true if it's a single target spell and registered at caster - can change at spell steal for example
     bool m_isUsingCharges: 1;
+    bool m_isReflected: 1;
 
     TimePoint m_procCooldown;
 

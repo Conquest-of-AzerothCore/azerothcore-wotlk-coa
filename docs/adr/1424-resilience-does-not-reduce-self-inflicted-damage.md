@@ -1,6 +1,7 @@
 # 1424. Resilience does not reduce self-inflicted damage
 
-- Status: accepted (owner answer Q-r7-1 `shared_fix`, 2026-11-30); provisional number, renumbered at merge
+- Status: accepted (owner answer Q-r7-1 `shared_fix`, 2026-11-30; reflected spells keep the reduction, owner ruling
+  on review finding I-1, 2026-12-01); provisional number, renumbered at merge
 - Date: 2026-11-30
 - Decided by: the owner, on the Reaper conformance fix lane (claim 280, Reaper ADR 0014)
 
@@ -25,12 +26,18 @@ every log, above the 0.5 the halving allows: the live self hit was not halved.
 
 ## Decision
 
-The resilience damage step is skipped when the attacker is the victim:
+The resilience damage step is skipped when the attacker is the victim, unless the hit is a reflected spell:
 
-- `Unit::CalculateSpellDamageTaken` (melee/ranged and magic damage classes) and `Unit::CalculateMeleeDamage` require
-  `victim != this`;
+- `Unit::CalculateSpellDamageTaken` (melee/ranged and magic damage classes) requires `victim != this` or a reflected
+  hit (`SpellNonMeleeDamage::reflected`, set by `Spell::DoAllEffectOnTarget` when the spell came back from a
+  reflect); `Unit::CalculateMeleeDamage` requires `victim != this` (melee is never reflected);
 - `AuraEffect::HandlePeriodicDamageAurasTick` and `HandlePeriodicHealthLeechAuraTick` require the target to differ
-  from the aura's caster (by GUID, so a tick whose caster has left is judged the same way).
+  from the aura's caster (by GUID, so a tick whose caster has left is judged the same way) or an aura applied by a
+  reflected spell (`Aura::IsReflected`, set by `Spell::DoSpellHitOnUnit` while the reflection is resolved).
+
+A reflected spell lands on its caster, so it has attacker equal to victim, but it comes from another player's (or
+creature's) reflect. The owner ruled on 2026-12-01 that it keeps the resilience reduction, as the same spell does on
+its intended target.
 
 `Unit::ApplyResilience` itself (its comment now names the "another unit" precondition), the critical-chance
 reduction calls (`Unit::GetUnitCriticalChance`, `Unit::SpellTakenCritChance`) and the Twin Val'kyr script are
@@ -55,7 +62,18 @@ unchanged.
   resilience through `AscensionInheritsResolvedAmount`; stock self periodic damage such as Hellfire `1949` and the
   Shadow Word: Death backlash `32409` now skips the stock resilience-rating reduction (and Resilient Constitution
   when a CoA class reaches them).
-- Resilient Constitution still halves damage between two distinct players.
+- Resilient Constitution still halves damage between two distinct players, and a reflected spell on its caster (its
+  direct hit and, for a reflected periodic aura, its damage and leech ticks). Before the reflection state was carried
+  (review finding I-1, `.agents/plans/reaper-conformance/review/fable-review.md`), the attacker == victim test also
+  removed the reduction from reflected spells (code read, not measured before the fix): the reflect auras of the
+  CoA spells Rebuke `525026`, Reflect Magic `801440`, Reflective Shield `300927`, Reverse Magic `570231`, Ley
+  Reflection `500500` and Hellskin `704192` return such hits.
+- `resilient-constitution-reflected-damage`: two level 60 Reapers cast Damage 100 (TEST) `2653` and Blaze `16898` at
+  an enemy Reaper under Rebuke `525026`; every cast is reflected. With `552011` the caster takes 45 per hit and 4 per
+  tick, with it unlearned 90 and 9 (Reaper PvP tuning `887118`, x 0.90; 10 x 0.90 x 0.50 = 4.5 truncated). Five
+  focused runs with the three scenarios above (`20261201-113622`, `-113739`, `-113854`, `-114010`, `-121150`, VERIFY
+  ALL: PASSED, 4/4 each) read exactly these values; `reaper-masochistic-rage-power-arms` still landed 686 / 2229 (self
+  damage unreduced) and `battleground-templar-tuning` 36 and 45 per hit.
 - Runs (build `20261130-161552`, gameplay `20261130-161934` and `-162237`, VERIFY ALL: PASSED both, 3/3):
   `reaper-masochistic-rage-power-arms` landed 686 / 2229 per cast at attack power 394 / 5394 (expected 686.3 /
   2226.9 = (660 + 0.36 x AP) x m x 5500 / (5500 + 274), m = 0.89855), landed slope 0.30860 against 0.30813, absorbed
