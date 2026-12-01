@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "name": "Scholomance: the Brazier of Beckoning summons Kormok",
+  "contract": [
+    "Report #14110: Brazier of Beckoning: Kormok (22052) casts Summon Kormok DND (27201), whose installed Spell.dbc row (server and client alike) keeps only a caster DUMMY in effect 0. Since #14287, spell_kormok_brazier_of_beckoning places gameobject 181045 on that dummy hit, the object the stock spell and its intact sibling 27190 summon.",
+    "Gameobject 181045 runs SmartAI on spawn and, in Scholomance, sets data 1 1 on the Kormok Trigger (16047, guid 48937), whose SmartAI summons Kormok (16118).",
+    "The hero stands 4 yd from the spell focus (181049, guid 99904). Expected: the cast is not refused, the brazier appears and Kormok is summoned."
+  ],
+  "timeout_ms": 90000,
+  "location": { "map": 0, "x": -8914.0, "y": -133.0, "z": 80.6, "o": 0.0 },
+  "players": [
+    { "id": "hero", "race": 1, "class": 1, "level": 60 }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 1000 },
+    { "action": "set_phase", "actor": "hero", "value": 1 },
+    { "action": "teleport", "actor": "hero", "map": 289, "x": -7.8, "y": 141.8, "z": 83.9, "o": 0.0 },
+    { "action": "assert", "label": "CONTROL: the hero is in Scholomance", "actor": "hero", "metric": "map_id",
+      "equals": 289, "within_ms": 15000 },
+    { "action": "wait", "ms": 2000 },
+    { "action": "set_health", "actor": "hero", "value": 2000000, "maximum": 2000000 },
+    { "action": "assert", "label": "CONTROL: Kormok is not out yet", "actor": "hero",
+      "metric": "nearby_creature_count", "entry": 16118, "equals": 0 },
+    { "action": "assert", "label": "CONTROL: no Brazier of Beckoning stands here yet", "actor": "hero",
+      "metric": "nearby_gameobject_count", "entry": 181045, "equals": 0 },
+    { "action": "learn", "actor": "hero", "spell": 27201 },
+    { "action": "cast", "label": "Summon Kormok DND, the spell the brazier item casts", "actor": "hero",
+      "spell": 27201 },
+    { "action": "wait", "ms": 1500 },
+    { "action": "assert", "label": "The cast is not refused", "actor": "hero", "metric": "cast_failure",
+      "spell": 27201, "equals": 0 },
+    { "action": "assert", "label": "DISCRIMINATING: the Brazier of Beckoning appears", "actor": "hero",
+      "metric": "nearby_gameobject_count", "entry": 181045, "equals": 1, "within_ms": 3000 },
+    { "action": "assert", "label": "DISCRIMINATING: Kormok is summoned", "actor": "hero",
+      "metric": "nearby_creature_count", "entry": 16118, "equals": 1, "within_ms": 8000 }
+  ]
+}

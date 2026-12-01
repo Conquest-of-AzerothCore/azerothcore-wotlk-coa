@@ -1,0 +1,1585 @@
+{
+  "schema": 1,
+  "name": "Battleground stat term parity off keeps a lifted player's ranged auto-attacks and Shoot strikes at the own level",
+  "contract": "The key CoA.Battleground.WideBrackets.SpellParity.MatchStatTermsToTop is off (battleground_stat_term_parity false), so every value is today's. Rule: auto-attacks are out of the lever. A spell with SPELL_ATTR2_AUTO_REPEAT (SpellInfo::IsAutoRepeatRangedSpell, the ranged auto-attacks the engine repeats on the ranged attack timer: Auto Shot 75, Wand 5019) never opens an active stat-term frame (AscensionBattlegroundCombat StatTermEntry) and its weapon effects are never rebased (RankCatchUpEffectOf), so Spell::EffectWeaponDmg passes no factors and the hit is the same in both states. A weapon strike cast by the player each time, Shoot 3018 (SPELL_EFFECT_WEAPON_DAMAGE, Physical, not normalized, no SPELL_ATTR2_AUTO_REPEAT), is in scope: with the key on its ranged weapon damage range is multiplied by F_w and the ranged attack power by F_rap (Player::CalculateMinMaxDamageWithStatTerms through the live branch of Unit::CalculateDamage, which a non-normalized physical strike takes only when it carries factors), with F = G / R from the shared tables (weapon damage per second 9.79/14/23.12/28.86/41.9/47.6, attack power 75/122.5/168.5/250/383.5/700.5 at levels 10/15/20/29/45/59). Lever 1 is off. Warsong Gulch of the 10-29 bracket (lift level 29). Three Alliance Human casters of level 20, each with fixture ranged_attack_power 5000 and 10000 spell, melee and ranged hit rating and expertise rating: x20, a Witch Hunter (class 15), wears Light Crossbow 15807 (item_template 8.8125-14.6875, 2500 ms; Crossbows 5011 learned, skill 226 at 5 x level) and starts Auto Shot 75 (Effect 0 SPELL_EFFECT_WEAPON_DAMAGE, bp -1 die 1 so no flat points, SPELL_ATTR2_AUTO_REPEAT; granted to class 15 at level 1 by AscensionCustomClassData); w20, a Witch Doctor (class 13), wears item 561058 (item_template wand, 1-1, delay 1000, damage type 0; Wands 5009 learned, skill 228 at 5 x level) and starts Wand 5019 (\"Attack with an equipped wand.\", Effect 0 SPELL_EFFECT_WEAPON_DAMAGE_NOSCHOOL, SPELL_ATTR2_AUTO_REPEAT, SchoolMask 1; class 13 is not in CLASSMASK_WAND_USERS, so the hit stays Physical; granted to 13 CoA classes); s20, a Witch Doctor, wears Light Crossbow 15807 and casts Shoot 3018 ten times (Effect 0 SPELL_EFFECT_WEAPON_DAMAGE, bp 0 die 0, EquippedItemSubClassMask holding crossbows; granted to class 13 at level 1). The target is enemy, a level-29 Undead Witch Hunter with armor 143 (asserted) and Resilient Constitution 552011; filler1 and filler2 complete the teams. The casters step 10 yards back from enemy, outside the minimum range of a ranged attack. Chain: hit = trunc(ceil(round(trunc(roll x 0.9) x R) x A) x 0.5), roll = urand between the truncated minimum and maximum of (weapon range x F_w + RAP x F_rap / 14 x weapon speed) of the ranged hand (not normalized, F = 1 when no factor applies), 0.9 the class tuning aura effect 0 (887103 for the Witch Hunter, 887101 for the Witch Doctor, both asserted -10 percent), R the output ratio of the class (asserted), A = 1 - 143 / (143 + 85 x 29 + 400) the armor reduction, 0.5 Resilient Constitution; every truncation, rounding or ceiling also admits the neighbouring integer when its product is within 1e-4 of an integer. x20 (Witch Hunter, 75): reads ranged attack power 5080 (asserted); R = 1.5724, F_w = 0.7939, F_rap = 0.9436; each plain hit is 616-620, each hit with the factors 580-584; this auto-attack asserts the plain window in both states. w20 (Witch Doctor, 5019): reads ranged attack power 5021 (asserted); R = 1.5424, F_w = 0.8093, F_rap = 0.9619; each plain hit is 237-237, each hit with the factors 227-228; this auto-attack asserts the plain window in both states. s20 (Witch Doctor, 3018): reads ranged attack power 5021 (asserted); R = 1.5424, F_w = 0.8093, F_rap = 0.9619; each plain hit is 598-601, each hit with the factors 574-577; missing F_rap 596-600, inverted F_rap 620-623, doubled F_rap 552-555; this state asserts 598-601. Stored state: the ranged attack power and the stored minimum and maximum ranged weapon damage of every caster equal the unscaled character-sheet values (weapon damage plus ranged attack power / 14 x weapon speed) in the battleground and are unchanged after the shots, in both states. No probabilistic assertion: the auto-repeat counts are awaited until at least 10 hits of each caster landed (up to 60000 ms) and the ten Shoot hits until exactly 10 landed (up to 5000 ms) before any extremum is read; the bounds are per hit (spell_damage_min and spell_damage_max of the non-critical hits, critical false), so every landed hit, including auto-repeat hits after the count, lies in the window whatever the weapon roll; the window covers every roll; crits are removed by the filter and at least one non-critical hit is asserted, the sole failure being only crits among them, at most (20 / 100)^10 = 1.0e-07 with the critical chance asserted at most 20 percent.",
+  "timeout_ms": 300000,
+  "location": {
+    "map": 0,
+    "x": -8914,
+    "y": -133,
+    "z": 80.6
+  },
+  "battleground_rank_catch_up": {
+    "raise_below_top": false,
+    "lower_above_top": false
+  },
+  "battleground_stat_term_parity": false,
+  "players": [
+    {
+      "id": "x20",
+      "race": 1,
+      "class": 15,
+      "level": 20,
+      "allow_regeneration": false,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "ranged_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "ranged_attack_power": 5000
+    },
+    {
+      "id": "w20",
+      "race": 1,
+      "class": 13,
+      "level": 20,
+      "allow_regeneration": false,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "ranged_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "ranged_attack_power": 5000
+    },
+    {
+      "id": "s20",
+      "race": 1,
+      "class": 13,
+      "level": 20,
+      "allow_regeneration": false,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "ranged_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "ranged_attack_power": 5000
+    },
+    {
+      "id": "enemy",
+      "race": 5,
+      "class": 15,
+      "level": 29,
+      "allow_regeneration": false
+    },
+    {
+      "id": "filler1",
+      "race": 5,
+      "class": 15,
+      "level": 29,
+      "allow_regeneration": false
+    },
+    {
+      "id": "filler2",
+      "race": 5,
+      "class": 15,
+      "level": 29,
+      "allow_regeneration": false
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "learn",
+      "label": "x20 learns Crossbows 5011",
+      "actor": "x20",
+      "spell": 5011
+    },
+    {
+      "action": "set_skill",
+      "actor": "x20",
+      "skill": 226,
+      "value": 100,
+      "maximum": 100
+    },
+    {
+      "action": "add_item",
+      "actor": "x20",
+      "item": 15807
+    },
+    {
+      "action": "equip",
+      "label": "x20 equips the Light Crossbow 15807 in the ranged slot",
+      "actor": "x20",
+      "item": 15807,
+      "slot": 17
+    },
+    {
+      "action": "learn",
+      "actor": "x20",
+      "spell": 75
+    },
+    {
+      "action": "learn",
+      "label": "w20 learns Wands 5009",
+      "actor": "w20",
+      "spell": 5009
+    },
+    {
+      "action": "set_skill",
+      "actor": "w20",
+      "skill": 228,
+      "value": 100,
+      "maximum": 100
+    },
+    {
+      "action": "add_item",
+      "actor": "w20",
+      "item": 561058
+    },
+    {
+      "action": "equip",
+      "label": "w20 equips the wand 561058 in the ranged slot",
+      "actor": "w20",
+      "item": 561058,
+      "slot": 17
+    },
+    {
+      "action": "learn",
+      "actor": "w20",
+      "spell": 5019
+    },
+    {
+      "action": "learn",
+      "label": "s20 learns Crossbows 5011",
+      "actor": "s20",
+      "spell": 5011
+    },
+    {
+      "action": "set_skill",
+      "actor": "s20",
+      "skill": 226,
+      "value": 100,
+      "maximum": 100
+    },
+    {
+      "action": "add_item",
+      "actor": "s20",
+      "item": 15807
+    },
+    {
+      "action": "equip",
+      "label": "s20 equips the Light Crossbow 15807 in the ranged slot",
+      "actor": "s20",
+      "item": 15807,
+      "slot": 17
+    },
+    {
+      "action": "learn",
+      "actor": "s20",
+      "spell": 3018
+    },
+    {
+      "action": "wait",
+      "label": "Let the weapon swap cooldown expire",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground x20 has output ratio 1",
+      "actor": "x20",
+      "metric": "battleground_output_ratio",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground x20 ranged_attack_power is 5080",
+      "actor": "x20",
+      "metric": "ranged_attack_power",
+      "min": 5080,
+      "max": 5080
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground x20 weapon_damage_min is 915.95-915.97",
+      "actor": "x20",
+      "metric": "weapon_damage_min",
+      "min": 915.95,
+      "max": 915.97,
+      "hand": 2
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground x20 weapon_damage_max is 921.82-921.84",
+      "actor": "x20",
+      "metric": "weapon_damage_max",
+      "min": 921.82,
+      "max": 921.84,
+      "hand": 2
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground w20 has output ratio 1",
+      "actor": "w20",
+      "metric": "battleground_output_ratio",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground w20 ranged_attack_power is 5021",
+      "actor": "w20",
+      "metric": "ranged_attack_power",
+      "min": 5021,
+      "max": 5021
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground w20 weapon_damage_min is 359.63-359.65",
+      "actor": "w20",
+      "metric": "weapon_damage_min",
+      "min": 359.63,
+      "max": 359.65,
+      "hand": 2
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground w20 weapon_damage_max is 359.63-359.65",
+      "actor": "w20",
+      "metric": "weapon_damage_max",
+      "min": 359.63,
+      "max": 359.65,
+      "hand": 2
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground s20 has output ratio 1",
+      "actor": "s20",
+      "metric": "battleground_output_ratio",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground s20 ranged_attack_power is 5021",
+      "actor": "s20",
+      "metric": "ranged_attack_power",
+      "min": 5021,
+      "max": 5021
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground s20 weapon_damage_min is 905.41-905.43",
+      "actor": "s20",
+      "metric": "weapon_damage_min",
+      "min": 905.41,
+      "max": 905.43,
+      "hand": 2
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground s20 weapon_damage_max is 911.28-911.3",
+      "actor": "s20",
+      "metric": "weapon_damage_max",
+      "min": 911.28,
+      "max": 911.3,
+      "hand": 2
+    },
+    {
+      "action": "client_packet",
+      "actor": "x20",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "enemy",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "w20",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "filler1",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "s20",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "filler2",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "x20 is invited to the 10-29 bracket",
+      "actor": "x20",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "enemy is invited to the 10-29 bracket",
+      "actor": "enemy",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "w20 is invited to the 10-29 bracket",
+      "actor": "w20",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "filler1 is invited to the 10-29 bracket",
+      "actor": "filler1",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "s20 is invited to the 10-29 bracket",
+      "actor": "s20",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "filler2 is invited to the 10-29 bracket",
+      "actor": "filler2",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "x20",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "x20"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "x20 enters Warsong Gulch",
+      "actor": "x20",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "enemy",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "enemy"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "enemy enters Warsong Gulch",
+      "actor": "enemy",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "w20",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "w20"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "w20 enters Warsong Gulch",
+      "actor": "w20",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "filler1",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "filler1"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "filler1 enters Warsong Gulch",
+      "actor": "filler1",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "s20",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "s20"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "s20 enters Warsong Gulch",
+      "actor": "s20",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "filler2",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "filler2"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "filler2 enters Warsong Gulch",
+      "actor": "filler2",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "teleport",
+      "label": "x20 meets the others outdoors",
+      "actor": "x20",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "enemy meets the others outdoors",
+      "actor": "enemy",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "w20 meets the others outdoors",
+      "actor": "w20",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "filler1 meets the others outdoors",
+      "actor": "filler1",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "s20 meets the others outdoors",
+      "actor": "s20",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "filler2 meets the others outdoors",
+      "actor": "filler2",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "x20 fights for the expected side",
+      "actor": "x20",
+      "metric": "battleground_team",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "enemy fights for the expected side",
+      "actor": "enemy",
+      "metric": "battleground_team",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "w20 fights for the expected side",
+      "actor": "w20",
+      "metric": "battleground_team",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "filler1 fights for the expected side",
+      "actor": "filler1",
+      "metric": "battleground_team",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "s20 fights for the expected side",
+      "actor": "s20",
+      "metric": "battleground_team",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "filler2 fights for the expected side",
+      "actor": "filler2",
+      "metric": "battleground_team",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "Warsong Gulch is in progress",
+      "actor": "x20",
+      "metric": "battleground_status",
+      "equals": 3,
+      "within_ms": 180000
+    },
+    {
+      "action": "teleport",
+      "label": "x20 meets the others again once the match starts",
+      "actor": "x20",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "enemy meets the others again once the match starts",
+      "actor": "enemy",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "w20 meets the others again once the match starts",
+      "actor": "w20",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "filler1 meets the others again once the match starts",
+      "actor": "filler1",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "s20 meets the others again once the match starts",
+      "actor": "s20",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "filler2 meets the others again once the match starts",
+      "actor": "filler2",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "label": "x20 loses the entry Honorless Target",
+      "actor": "x20",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "enemy loses the entry Honorless Target",
+      "actor": "enemy",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "w20 loses the entry Honorless Target",
+      "actor": "w20",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "filler1 loses the entry Honorless Target",
+      "actor": "filler1",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "s20 loses the entry Honorless Target",
+      "actor": "s20",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "filler2 loses the entry Honorless Target",
+      "actor": "filler2",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "enemy carries Resilient Constitution 552011",
+      "actor": "enemy",
+      "metric": "aura",
+      "spell": 552011,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "enemy Witch Hunter class tuning aura 887103 effect 1 (damage taken from players) is 0 percent",
+      "actor": "enemy",
+      "metric": "aura_amount",
+      "spell": 887103,
+      "effect": 1,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "enemy armor is 143",
+      "actor": "enemy",
+      "metric": "armor",
+      "min": 143,
+      "max": 143
+    },
+    {
+      "action": "assert",
+      "label": "x20 class tuning aura 887103 effect 0 (damage done to players) is -10 percent",
+      "actor": "x20",
+      "metric": "aura_amount",
+      "spell": 887103,
+      "effect": 0,
+      "equals": -10
+    },
+    {
+      "action": "assert",
+      "label": "x20 has the Witch Hunter output ratio 1.5724",
+      "actor": "x20",
+      "metric": "battleground_output_ratio",
+      "min": 1.5723,
+      "max": 1.5725
+    },
+    {
+      "action": "assert",
+      "label": "x20 critical chance of 75 on enemy is at most 20 percent",
+      "actor": "x20",
+      "metric": "spell_taken_crit_chance",
+      "spell": 75,
+      "target": "enemy",
+      "max": 20
+    },
+    {
+      "action": "snapshot",
+      "label": "x20 ranged_attack_power before the shots",
+      "actor": "x20",
+      "metric": "ranged_attack_power",
+      "save_as": "x20_ranged_attack_power"
+    },
+    {
+      "action": "assert",
+      "label": "In the battleground x20 ranged_attack_power is the unscaled 5080",
+      "actor": "x20",
+      "metric": "ranged_attack_power",
+      "min": 5080,
+      "max": 5080
+    },
+    {
+      "action": "snapshot",
+      "label": "x20 weapon_damage_min before the shots",
+      "actor": "x20",
+      "metric": "weapon_damage_min",
+      "save_as": "x20_weapon_damage_min",
+      "hand": 2
+    },
+    {
+      "action": "assert",
+      "label": "In the battleground x20 weapon_damage_min is the unscaled 915.95-915.97",
+      "actor": "x20",
+      "metric": "weapon_damage_min",
+      "min": 915.95,
+      "max": 915.97,
+      "hand": 2
+    },
+    {
+      "action": "snapshot",
+      "label": "x20 weapon_damage_max before the shots",
+      "actor": "x20",
+      "metric": "weapon_damage_max",
+      "save_as": "x20_weapon_damage_max",
+      "hand": 2
+    },
+    {
+      "action": "assert",
+      "label": "In the battleground x20 weapon_damage_max is the unscaled 921.82-921.84",
+      "actor": "x20",
+      "metric": "weapon_damage_max",
+      "min": 921.82,
+      "max": 921.84,
+      "hand": 2
+    },
+    {
+      "action": "assert",
+      "label": "w20 class tuning aura 887101 effect 0 (damage done to players) is -10 percent",
+      "actor": "w20",
+      "metric": "aura_amount",
+      "spell": 887101,
+      "effect": 0,
+      "equals": -10
+    },
+    {
+      "action": "assert",
+      "label": "w20 has the Witch Doctor output ratio 1.5424",
+      "actor": "w20",
+      "metric": "battleground_output_ratio",
+      "min": 1.5423,
+      "max": 1.5425
+    },
+    {
+      "action": "assert",
+      "label": "w20 critical chance of 5019 on enemy is at most 20 percent",
+      "actor": "w20",
+      "metric": "spell_taken_crit_chance",
+      "spell": 5019,
+      "target": "enemy",
+      "max": 20
+    },
+    {
+      "action": "snapshot",
+      "label": "w20 ranged_attack_power before the shots",
+      "actor": "w20",
+      "metric": "ranged_attack_power",
+      "save_as": "w20_ranged_attack_power"
+    },
+    {
+      "action": "assert",
+      "label": "In the battleground w20 ranged_attack_power is the unscaled 5021",
+      "actor": "w20",
+      "metric": "ranged_attack_power",
+      "min": 5021,
+      "max": 5021
+    },
+    {
+      "action": "snapshot",
+      "label": "w20 weapon_damage_min before the shots",
+      "actor": "w20",
+      "metric": "weapon_damage_min",
+      "save_as": "w20_weapon_damage_min",
+      "hand": 2
+    },
+    {
+      "action": "assert",
+      "label": "In the battleground w20 weapon_damage_min is the unscaled 359.63-359.65",
+      "actor": "w20",
+      "metric": "weapon_damage_min",
+      "min": 359.63,
+      "max": 359.65,
+      "hand": 2
+    },
+    {
+      "action": "snapshot",
+      "label": "w20 weapon_damage_max before the shots",
+      "actor": "w20",
+      "metric": "weapon_damage_max",
+      "save_as": "w20_weapon_damage_max",
+      "hand": 2
+    },
+    {
+      "action": "assert",
+      "label": "In the battleground w20 weapon_damage_max is the unscaled 359.63-359.65",
+      "actor": "w20",
+      "metric": "weapon_damage_max",
+      "min": 359.63,
+      "max": 359.65,
+      "hand": 2
+    },
+    {
+      "action": "assert",
+      "label": "s20 class tuning aura 887101 effect 0 (damage done to players) is -10 percent",
+      "actor": "s20",
+      "metric": "aura_amount",
+      "spell": 887101,
+      "effect": 0,
+      "equals": -10
+    },
+    {
+      "action": "assert",
+      "label": "s20 has the Witch Doctor output ratio 1.5424",
+      "actor": "s20",
+      "metric": "battleground_output_ratio",
+      "min": 1.5423,
+      "max": 1.5425
+    },
+    {
+      "action": "assert",
+      "label": "s20 critical chance of 3018 on enemy is at most 20 percent",
+      "actor": "s20",
+      "metric": "spell_taken_crit_chance",
+      "spell": 3018,
+      "target": "enemy",
+      "max": 20
+    },
+    {
+      "action": "snapshot",
+      "label": "s20 ranged_attack_power before the shots",
+      "actor": "s20",
+      "metric": "ranged_attack_power",
+      "save_as": "s20_ranged_attack_power"
+    },
+    {
+      "action": "assert",
+      "label": "In the battleground s20 ranged_attack_power is the unscaled 5021",
+      "actor": "s20",
+      "metric": "ranged_attack_power",
+      "min": 5021,
+      "max": 5021
+    },
+    {
+      "action": "snapshot",
+      "label": "s20 weapon_damage_min before the shots",
+      "actor": "s20",
+      "metric": "weapon_damage_min",
+      "save_as": "s20_weapon_damage_min",
+      "hand": 2
+    },
+    {
+      "action": "assert",
+      "label": "In the battleground s20 weapon_damage_min is the unscaled 905.41-905.43",
+      "actor": "s20",
+      "metric": "weapon_damage_min",
+      "min": 905.41,
+      "max": 905.43,
+      "hand": 2
+    },
+    {
+      "action": "snapshot",
+      "label": "s20 weapon_damage_max before the shots",
+      "actor": "s20",
+      "metric": "weapon_damage_max",
+      "save_as": "s20_weapon_damage_max",
+      "hand": 2
+    },
+    {
+      "action": "assert",
+      "label": "In the battleground s20 weapon_damage_max is the unscaled 911.28-911.3",
+      "actor": "s20",
+      "metric": "weapon_damage_max",
+      "min": 911.28,
+      "max": 911.3,
+      "hand": 2
+    },
+    {
+      "action": "set_health",
+      "label": "enemy survives every shot of the scenario",
+      "actor": "enemy",
+      "value": 200000,
+      "maximum": 200000
+    },
+    {
+      "action": "teleport",
+      "label": "x20 steps 10 yards back from enemy, facing it, outside the minimum range of a ranged attack",
+      "actor": "x20",
+      "map": 489,
+      "x": 1294.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "w20 steps 10 yards back from enemy, facing it, outside the minimum range of a ranged attack",
+      "actor": "w20",
+      "map": 489,
+      "x": 1294.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "s20 steps 10 yards back from enemy, facing it, outside the minimum range of a ranged attack",
+      "actor": "s20",
+      "map": 489,
+      "x": 1294.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "cast",
+      "label": "x20 starts the auto-repeat ranged attack 75 at enemy",
+      "actor": "x20",
+      "spell": 75,
+      "target": "enemy"
+    },
+    {
+      "action": "cast",
+      "label": "w20 starts the auto-repeat ranged attack 5019 at enemy",
+      "actor": "w20",
+      "spell": 5019,
+      "target": "enemy"
+    },
+    {
+      "action": "cast",
+      "label": "s20 casts Shoot 3018 at enemy (1)",
+      "actor": "s20",
+      "spell": 3018,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "label": "Let the cast and the ranged attack timer of the weapon expire",
+      "ms": 4500
+    },
+    {
+      "action": "cast",
+      "label": "s20 casts Shoot 3018 at enemy (2)",
+      "actor": "s20",
+      "spell": 3018,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "label": "Let the cast and the ranged attack timer of the weapon expire",
+      "ms": 4500
+    },
+    {
+      "action": "cast",
+      "label": "s20 casts Shoot 3018 at enemy (3)",
+      "actor": "s20",
+      "spell": 3018,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "label": "Let the cast and the ranged attack timer of the weapon expire",
+      "ms": 4500
+    },
+    {
+      "action": "cast",
+      "label": "s20 casts Shoot 3018 at enemy (4)",
+      "actor": "s20",
+      "spell": 3018,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "label": "Let the cast and the ranged attack timer of the weapon expire",
+      "ms": 4500
+    },
+    {
+      "action": "cast",
+      "label": "s20 casts Shoot 3018 at enemy (5)",
+      "actor": "s20",
+      "spell": 3018,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "label": "Let the cast and the ranged attack timer of the weapon expire",
+      "ms": 4500
+    },
+    {
+      "action": "cast",
+      "label": "s20 casts Shoot 3018 at enemy (6)",
+      "actor": "s20",
+      "spell": 3018,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "label": "Let the cast and the ranged attack timer of the weapon expire",
+      "ms": 4500
+    },
+    {
+      "action": "cast",
+      "label": "s20 casts Shoot 3018 at enemy (7)",
+      "actor": "s20",
+      "spell": 3018,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "label": "Let the cast and the ranged attack timer of the weapon expire",
+      "ms": 4500
+    },
+    {
+      "action": "cast",
+      "label": "s20 casts Shoot 3018 at enemy (8)",
+      "actor": "s20",
+      "spell": 3018,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "label": "Let the cast and the ranged attack timer of the weapon expire",
+      "ms": 4500
+    },
+    {
+      "action": "cast",
+      "label": "s20 casts Shoot 3018 at enemy (9)",
+      "actor": "s20",
+      "spell": 3018,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "label": "Let the cast and the ranged attack timer of the weapon expire",
+      "ms": 4500
+    },
+    {
+      "action": "cast",
+      "label": "s20 casts Shoot 3018 at enemy (10)",
+      "actor": "s20",
+      "spell": 3018,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "label": "Let the cast and the ranged attack timer of the weapon expire",
+      "ms": 4500
+    },
+    {
+      "action": "assert",
+      "actor": "x20",
+      "metric": "spell_damage_count",
+      "spell": 75,
+      "target": "enemy",
+      "label": "At least 10 x20 auto-repeat hits of 75 landed on enemy, critical or not",
+      "min": 10,
+      "within_ms": 60000
+    },
+    {
+      "action": "assert",
+      "actor": "w20",
+      "metric": "spell_damage_count",
+      "spell": 5019,
+      "target": "enemy",
+      "label": "At least 10 w20 auto-repeat hits of 5019 landed on enemy, critical or not",
+      "min": 10,
+      "within_ms": 60000
+    },
+    {
+      "action": "assert",
+      "actor": "s20",
+      "metric": "spell_damage_count",
+      "spell": 3018,
+      "target": "enemy",
+      "label": "All 10 s20 shots of 3018 landed on enemy, critical or not",
+      "equals": 10,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "At least one non-critical x20 hit of 75 landed on enemy",
+      "actor": "x20",
+      "metric": "spell_damage_count",
+      "min": 1,
+      "spell": 75,
+      "target": "enemy",
+      "critical": false
+    },
+    {
+      "action": "assert",
+      "label": "x20 75: the smallest of every non-critical hit so far is at least 616",
+      "actor": "x20",
+      "metric": "spell_damage_min",
+      "min": 616,
+      "spell": 75,
+      "target": "enemy",
+      "critical": false
+    },
+    {
+      "action": "assert",
+      "label": "x20 75: the largest of every non-critical hit so far is at most 620",
+      "actor": "x20",
+      "metric": "spell_damage_max",
+      "max": 620,
+      "spell": 75,
+      "target": "enemy",
+      "critical": false
+    },
+    {
+      "action": "assert",
+      "label": "At least one non-critical w20 hit of 5019 landed on enemy",
+      "actor": "w20",
+      "metric": "spell_damage_count",
+      "min": 1,
+      "spell": 5019,
+      "target": "enemy",
+      "critical": false
+    },
+    {
+      "action": "assert",
+      "label": "w20 5019: the smallest of every non-critical hit so far is at least 237",
+      "actor": "w20",
+      "metric": "spell_damage_min",
+      "min": 237,
+      "spell": 5019,
+      "target": "enemy",
+      "critical": false
+    },
+    {
+      "action": "assert",
+      "label": "w20 5019: the largest of every non-critical hit so far is at most 237",
+      "actor": "w20",
+      "metric": "spell_damage_max",
+      "max": 237,
+      "spell": 5019,
+      "target": "enemy",
+      "critical": false
+    },
+    {
+      "action": "assert",
+      "label": "At least one non-critical s20 hit of 3018 landed on enemy",
+      "actor": "s20",
+      "metric": "spell_damage_count",
+      "min": 1,
+      "spell": 3018,
+      "target": "enemy",
+      "critical": false
+    },
+    {
+      "action": "assert",
+      "label": "s20 3018: the smallest of each non-critical hit is at least 598",
+      "actor": "s20",
+      "metric": "spell_damage_min",
+      "min": 598,
+      "spell": 3018,
+      "target": "enemy",
+      "critical": false
+    },
+    {
+      "action": "assert",
+      "label": "s20 3018: the largest of each non-critical hit is at most 601",
+      "actor": "s20",
+      "metric": "spell_damage_max",
+      "max": 601,
+      "spell": 3018,
+      "target": "enemy",
+      "critical": false
+    },
+    {
+      "action": "assert",
+      "label": "x20 ranged_attack_power after the shots equals the read before them",
+      "actor": "x20",
+      "metric": "ranged_attack_power",
+      "relative_to": "x20_ranged_attack_power",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "x20 weapon_damage_min after the shots equals the read before them",
+      "actor": "x20",
+      "metric": "weapon_damage_min",
+      "relative_to": "x20_weapon_damage_min",
+      "equals": 0,
+      "hand": 2
+    },
+    {
+      "action": "assert",
+      "label": "x20 weapon_damage_max after the shots equals the read before them",
+      "actor": "x20",
+      "metric": "weapon_damage_max",
+      "relative_to": "x20_weapon_damage_max",
+      "equals": 0,
+      "hand": 2
+    },
+    {
+      "action": "assert",
+      "label": "w20 ranged_attack_power after the shots equals the read before them",
+      "actor": "w20",
+      "metric": "ranged_attack_power",
+      "relative_to": "w20_ranged_attack_power",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "w20 weapon_damage_min after the shots equals the read before them",
+      "actor": "w20",
+      "metric": "weapon_damage_min",
+      "relative_to": "w20_weapon_damage_min",
+      "equals": 0,
+      "hand": 2
+    },
+    {
+      "action": "assert",
+      "label": "w20 weapon_damage_max after the shots equals the read before them",
+      "actor": "w20",
+      "metric": "weapon_damage_max",
+      "relative_to": "w20_weapon_damage_max",
+      "equals": 0,
+      "hand": 2
+    },
+    {
+      "action": "assert",
+      "label": "s20 ranged_attack_power after the shots equals the read before them",
+      "actor": "s20",
+      "metric": "ranged_attack_power",
+      "relative_to": "s20_ranged_attack_power",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "s20 weapon_damage_min after the shots equals the read before them",
+      "actor": "s20",
+      "metric": "weapon_damage_min",
+      "relative_to": "s20_weapon_damage_min",
+      "equals": 0,
+      "hand": 2
+    },
+    {
+      "action": "assert",
+      "label": "s20 weapon_damage_max after the shots equals the read before them",
+      "actor": "s20",
+      "metric": "weapon_damage_max",
+      "relative_to": "s20_weapon_damage_max",
+      "equals": 0,
+      "hand": 2
+    },
+    {
+      "action": "teleport",
+      "label": "x20 leaves Warsong Gulch by teleport, as combat blocks the leave packet",
+      "actor": "x20",
+      "ignore_access": true,
+      "map": 0,
+      "x": -8914,
+      "y": -133,
+      "z": 80.6
+    },
+    {
+      "action": "assert",
+      "label": "x20 leaves Warsong Gulch",
+      "actor": "x20",
+      "metric": "map_id",
+      "equals": 0,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "x20 output ratio is 1 after leaving",
+      "actor": "x20",
+      "metric": "battleground_output_ratio",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "teleport",
+      "label": "w20 leaves Warsong Gulch by teleport, as combat blocks the leave packet",
+      "actor": "w20",
+      "ignore_access": true,
+      "map": 0,
+      "x": -8914,
+      "y": -133,
+      "z": 80.6
+    },
+    {
+      "action": "assert",
+      "label": "w20 leaves Warsong Gulch",
+      "actor": "w20",
+      "metric": "map_id",
+      "equals": 0,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "w20 output ratio is 1 after leaving",
+      "actor": "w20",
+      "metric": "battleground_output_ratio",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "teleport",
+      "label": "s20 leaves Warsong Gulch by teleport, as combat blocks the leave packet",
+      "actor": "s20",
+      "ignore_access": true,
+      "map": 0,
+      "x": -8914,
+      "y": -133,
+      "z": 80.6
+    },
+    {
+      "action": "assert",
+      "label": "s20 leaves Warsong Gulch",
+      "actor": "s20",
+      "metric": "map_id",
+      "equals": 0,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "s20 output ratio is 1 after leaving",
+      "actor": "s20",
+      "metric": "battleground_output_ratio",
+      "equals": 1,
+      "within_ms": 5000
+    }
+  ]
+}

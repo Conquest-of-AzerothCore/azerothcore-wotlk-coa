@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "name": "Withering Touch generates one Energize Runic Power roll per landed cast",
+  "contract": "Withering Touch 573071 says it 'generates Runic Power' and its only effect is aura 101, no energize. It gains a 200..300 raw roll of Runic Power (20..30), sent as one Energize Runic Power +20 359504 energize with the rolled amount by AscensionReaperRunicPowerGains.cpp, once on the first successful hostile target (owner decision 2026-12-01 from player recollection, Reaper ADR 0032, superseding the 355461 amount of ADR 0030). Before ADR 0030 it granted nothing (focused pair 20261130-220920 / -221033: 0 and 0). A cast refused without Soul Infusion 803031 energizes nothing (control); a landed cast with Soul Infusion, 3 Reaped Souls and the resist fixture 823764 energizes exactly once and raises Runic Power from 0 into 200..300.",
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 30,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 573071
+    },
+    {
+      "action": "select",
+      "actor": "caster",
+      "target": "dummy"
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 6,
+      "value": 0
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 573071,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: a cast refused without Soul Infusion energizes nothing",
+      "actor": "caster",
+      "metric": "spell_energize_count",
+      "spell": 359504,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Runic Power stays 0 without a landed cast",
+      "actor": "caster",
+      "metric": "power",
+      "power": 6,
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 500363,
+      "stacks": 3
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 803031,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 573071,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "Withering Touch lands",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 573071,
+      "caster": "caster",
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "One roll of Runic Power (200..300 raw)",
+      "actor": "caster",
+      "metric": "power",
+      "power": 6,
+      "min": 200,
+      "max": 300,
+      "within_ms": 500
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "Withering Touch energizes once through Energize Runic Power +20 359504",
+      "actor": "caster",
+      "metric": "spell_energize_count",
+      "spell": 359504,
+      "equals": 1
+    }
+  ]
+}

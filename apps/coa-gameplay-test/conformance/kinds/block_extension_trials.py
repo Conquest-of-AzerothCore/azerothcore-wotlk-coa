@@ -9,7 +9,7 @@ from hits import timed
 from procs import Z_99, wilson_interval
 from profile import CASTER, DBC_DIR, base_steps, measurement, player_fixture
 from tooltip import Records
-from values import Expectation, dataset, facts_of
+from values import Expectation, dataset, facts_of, fixture_health_step, FIXTURE_MAX_HEALTH
 
 KIND = 'block_extension_trials'
 ORDER = 51
@@ -208,19 +208,28 @@ def classify(bracket: tuple[float, float | None], limits: dict) -> str:
 
 
 def trial_outcome(run: Run, trial: dict, previous: dict | None, limits: dict, block: int) -> tuple[str, str]:
+    if 'landed' in trial:
+        landed = run.values[trial['landed']] - (run.values[previous['landed']] if previous else 0.0)
+        if landed != 1 or run.values[trial['cast_aura']] != 1:
+            return 'void', f'{landed:g} landed trigger hits, aura after the cast {run.values[trial["cast_aura"]]:g}'
+        return expiry_outcome(run, trial, limits)
     blocked, unblocked = (run.values[trial[key]] - (run.values[previous[key]] if previous else 0.0)
                           for key in ('blocked', 'unblocked'))
     wanted = (1, 0) if block else (0, 1)
     if (blocked, unblocked) != wanted or run.values[trial['cast_aura']] != 1:
         return 'void', f'{blocked:g} blocked and {unblocked:g} unblocked hits, aura after the cast ' \
                        f'{run.values[trial["cast_aura"]]:g}'
+    return expiry_outcome(run, trial, limits if block else {'base': limits['base']})
+
+
+def expiry_outcome(run: Run, trial: dict, limits: dict) -> tuple[str, str]:
     start = run.values[trial['cast_time']]
     reads = [(run.values[read['time']] - start, run.values[read['aura']]) for read in trial['reads']]
     bracket = expiry_bracket(reads)
     if bracket is None:
         return 'alert', f'the aura came back after it was gone: {reads}'
     high = 'still on' if bracket[1] is None else f'{bracket[1]:g}'
-    return classify(bracket, limits if block else {'base': limits['base']}), f'expiry in ({bracket[0]:g}, {high}] ms'
+    return classify(bracket, limits), f'expiry in ({bracket[0]:g}, {high}] ms'
 
 
 def block_extension_verdict(base: Verdict, run: Run, model: dict) -> Verdict:
@@ -261,7 +270,141 @@ def block_extension_verdict(base: Verdict, run: Run, model: dict) -> Verdict:
 def scenario(class_file: dict, entry: dict) -> tuple[dict, list[Expectation]]:
     if entry.get('mode', EXTENSION_MODE) == GRANT_MODE:
         return block_grant_scenario(class_file, block_grant_spec(entry))
+    if CAST_TRIGGER in entry:
+        return cast_trigger_scenario(class_file, cast_trigger_spec(entry))
     return block_extension_scenario(class_file, block_extension_spec(entry))
+
+
+CAST_TRIGGER = 'cast_trigger'
+CAST_TRIGGER_KEYS = frozenset({'spell', 'power', 'auras', 'source'})
+CASTER_HEALTH_PCT = 'caster_health_pct'
+CAST_TRIGGER_ENTRY_KEYS = (EXTENSION_KEYS - {'shield', 'strike_spell', 'block', 'mode'}) | {CAST_TRIGGER,
+                                                                                         CASTER_HEALTH_PCT}
+
+
+@dataclass(frozen=True)
+class CastTrigger:
+    spell: int
+    power: int | None
+    auras: tuple[tuple[int, int], ...]
+    source: str
+    caster_health_pct: int | None = None
+
+
+def cast_trigger_of(spell: int, raw) -> CastTrigger:
+    where = f'{spell} {KIND} {CAST_TRIGGER}'
+    if not isinstance(raw, dict) or not {'spell', 'source'} <= set(raw) <= CAST_TRIGGER_KEYS:
+        raise ValueError(f'{where} is {{"spell", "source", "power"?, "auras"?}}, not {raw!r}')
+    trigger, power, auras, source = raw['spell'], raw.get('power'), raw.get('auras', []), raw['source']
+    if type(trigger) is not int or trigger < 1 or (power is not None and (type(power) is not int or power < 0)):
+        raise ValueError(f'{where} needs a positive spell and a power of at least 0')
+    if not isinstance(auras, list) or any(not isinstance(aura, list) or len(aura) != 2 or type(aura[0]) is not int
+                                          or aura[0] < 1 or type(aura[1]) is not int or aura[1] < 0
+                                          for aura in auras):
+        raise ValueError(f'{where} auras are [spell, stacks] pairs set on the caster, not {auras!r}')
+    if not isinstance(source, str) or not source.strip():
+        raise ValueError(f'{where} source states why one landed trigger hit rolls the extension once')
+    return CastTrigger(trigger, power, tuple((aura, stacks) for aura, stacks in auras), source)
+
+
+def cast_trigger_spec(entry: dict) -> tuple[BlockExtensionSpec, CastTrigger]:
+    unknown = set(entry) - CAST_TRIGGER_ENTRY_KEYS
+    if unknown:
+        raise ValueError(f'{entry["spell"]} {KIND} with {CAST_TRIGGER} does not take {sorted(unknown)}')
+    spec = block_extension_spec({**{key: value for key, value in entry.items()
+                                    if key not in (CAST_TRIGGER, CASTER_HEALTH_PCT)},
+                                 'shield': 0, 'strike_spell': 0})
+    health = entry.get(CASTER_HEALTH_PCT)
+    if health is not None and (type(health) is not int or not 0 < health <= 100):
+        raise ValueError(f'{spec.spell} {KIND} {CASTER_HEALTH_PCT} is a whole percentage in (0, 100], not {health!r}')
+    return spec, replace(cast_trigger_of(spec.spell, entry[CAST_TRIGGER]), caster_health_pct=health)
+
+
+def cast_trigger_contract(spec: BlockExtensionSpec, trigger: CastTrigger, base: int, extension: int,
+                          offsets: list[int], limits: dict) -> str:
+    refused = (' A refused cast voids the run: the verdict is unmeasured, never ok or alert.'
+               if spec.void_on_cast_failure else '')
+    auras = (f' sets {[list(aura) for aura in trigger.auras]} (spell, stacks) on the caster,' if trigger.auras else '')
+    health = ('' if trigger.caster_health_pct is None else
+              f' sets the caster to {trigger.caster_health_pct}% of a {FIXTURE_MAX_HEALTH} health fixture,')
+    return (f'{spec.spell} learned. Each of {spec.trials} trials{health} removes {spec.aura}, casts it on the caster '
+            f'({base} ms, DurationIndex),{auras} and {STRIKE_SETTLE_MS} ms later casts {trigger.spell} at the dummy once: '
+            f'{trigger.source} One trigger per application: the number of extensions on an application hit several '
+            f'times is unknown and its expiry could not be judged. The aura is read with game-time stamps at '
+            f'{offsets} ms after the cast, which bracket its expiry. A trial whose trigger did not land exactly one '
+            f'hit of {trigger.spell} on the dummy, or whose cast left no aura, is void. Every other trial must expire '
+            f'inside {limits["base"][0]:g}..{limits["base"][1]:g} ms (not extended) or '
+            f'{limits["extended"][0]:g}..{limits["extended"][1]:g} ms (extended by {extension} ms, '
+            f'{spec.extension_spell} Effect[{spec.extension_effect}], +-10%); any other expiry alerts, a bracket '
+            f'straddling a band edge is unmeasured, and no extended trial is unmeasured. The share of extended trials '
+            f'is reported with its 99% interval and not judged.' + refused)
+
+
+def cast_trigger_scenario(class_file: dict, specs: tuple[BlockExtensionSpec, CastTrigger]
+                          ) -> tuple[dict, list[Expectation]]:
+    from hits import MAX_ACCELERATED_SCENARIO_MS, creature_fixture
+    from values import TARGET
+    spec, trigger = specs
+    records = Records(dataset(Path(class_file.get('dbc_dir', DBC_DIR))))
+    entry = behaviour_entry(records, spec.spell, spec.name, KIND, spec.quote, 1.0)
+    base, extension = durations(records, spec)
+    offsets = read_offsets(base, extension)
+    facts, trigger_facts = facts_of(records, spec.aura), facts_of(records, trigger.spell)
+
+    def trial(index: int) -> list[dict]:
+        steps = ([] if trigger.caster_health_pct is None
+                 else [fixture_health_step(CASTER, trigger.caster_health_pct)])
+        steps += [{'action': 'cancel_aura', 'actor': CASTER, 'spell': spec.aura},
+                  {'action': 'set_power', 'actor': CASTER, 'power': facts.power_type, 'value': spec.cast_power},
+                  {'action': 'reset_cooldown', 'actor': CASTER, 'spell': spec.aura}]
+        steps += [{**step, 'actor': CASTER} for step in required_aura_steps(facts)]
+        steps += [{'action': 'cast', 'actor': CASTER, 'spell': spec.aura, 'target': CASTER},
+                  measurement(mark(spec, f'{index} cast time'), CASTER, TIME_METRIC),
+                  measurement(mark(spec, f'{index} cast aura'), CASTER, 'aura', spell=spec.aura),
+                  {'action': 'wait', 'label': f'trial {index} before the trigger', 'ms': STRIKE_SETTLE_MS}]
+        steps += [{'action': 'set_aura', 'actor': CASTER, 'spell': aura, 'stacks': stacks}
+                  for aura, stacks in trigger.auras]
+        if trigger.power is not None:
+            steps.append({'action': 'set_power', 'actor': CASTER, 'power': trigger_facts.power_type,
+                          'value': trigger.power})
+        steps.append({'action': 'reset_cooldown', 'actor': CASTER, 'spell': trigger.spell})
+        steps += [{**step, 'actor': CASTER} for step in required_aura_steps(trigger_facts)]
+        steps += [{'action': 'cast', 'actor': CASTER, 'spell': trigger.spell, 'target': TARGET},
+                  {'action': 'wait', 'label': f'trial {index} trigger', 'ms': STRIKE_SETTLE_MS},
+                  measurement(mark(spec, f'{index} landed'), CASTER, 'spell_damage_count', spell=trigger.spell,
+                              target=TARGET)]
+        elapsed = 2 * STRIKE_SETTLE_MS
+        for read, offset in enumerate(offsets):
+            steps += [{'action': 'wait', 'label': f'trial {index} read {read}', 'ms': offset - elapsed},
+                      measurement(mark(spec, f'{index} read {read} time'), CASTER, TIME_METRIC),
+                      measurement(mark(spec, f'{index} read {read} aura'), CASTER, 'aura', spell=spec.aura)]
+            elapsed = offset
+        return steps
+
+    steps = (base_steps(class_file)
+             + [{'action': 'learn', 'actor': CASTER, 'spell': spell}
+                for spell in dict.fromkeys((spec.aura, spec.spell, trigger.spell))]
+             + [step for index in range(spec.trials) for step in trial(index)])
+    limits = bands(base, extension)
+    scenario = {
+        'schema': 1,
+        'name': f'Conformance {class_file["name"]} {spec.name} {spec.spell} behaviour cast trigger extension trials',
+        'contract': cast_trigger_contract(spec, trigger, base, extension, offsets, limits),
+        'players': [player_fixture(class_file)],
+        'creatures': [creature_fixture(class_file)],
+        'steps': steps}
+    trials = [{'cast_time': mark(spec, f'{index} cast time'), 'cast_aura': mark(spec, f'{index} cast aura'),
+               'landed': mark(spec, f'{index} landed'),
+               'reads': [{'time': mark(spec, f'{index} read {read} time'),
+                          'aura': mark(spec, f'{index} read {read} aura')} for read in range(len(offsets))]}
+              for index in range(spec.trials)]
+    model = {'kind': KIND, 'metric': 'aura', 'quote': entry.quote, 'base_ms': base, 'extension_ms': extension,
+             'bands': {name: list(limit) for name, limit in limits.items()}, 'trials': trials,
+             'void_on_cast_failure': spec.void_on_cast_failure,
+             CAST_TRIGGER: {'spell': trigger.spell, 'source': trigger.source}}
+    expectation = Expectation(mark(spec, '').rstrip(), BEHAVIOUR_METRIC_DELTA, spec.spell, spec.aura, None,
+                              str(extension), prose_rule(entry.quote, spec.spell), model)
+    return timed(scenario, waited_ms(steps), MAX_ACCELERATED_SCENARIO_MS), [expectation]
 
 
 def label(entry: dict) -> list[str]:

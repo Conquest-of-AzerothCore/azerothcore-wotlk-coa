@@ -1,0 +1,328 @@
+{
+  "schema": 1,
+  "name": "Kazzak goes berserk at three minutes and heals when a player dies under a dispellable Twisted Reflection",
+  "contract": [
+    "boss_kazzak_coa gains Berserk (26662) three minutes into combat; Twisted Reflection (2119208) is a Magic",
+    "debuff a dispel removes, and Kazzak heals up to 50,000 when the player dies while still under it."
+  ],
+  "timeout_ms": 280000,
+  "location": {
+    "map": 0,
+    "x": -11662.0,
+    "y": -2368.0,
+    "z": 1.0
+  },
+  "players": [
+    {
+      "id": "tank",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "victim",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "healer",
+      "race": 1,
+      "class": 5,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "group",
+      "actor": "tank",
+      "target": "victim",
+      "loot_method": 0
+    },
+    {
+      "action": "group",
+      "actor": "tank",
+      "target": "healer"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "summon_gameobject",
+      "actor": "tank",
+      "entry": 280137,
+      "distance": 2
+    },
+    {
+      "action": "use_gameobject",
+      "actor": "tank",
+      "entry": 280137
+    },
+    {
+      "action": "gossip_select",
+      "actor": "tank",
+      "option": 0,
+      "label": "Challenge Lord Kazzak"
+    },
+    {
+      "action": "summon_gameobject",
+      "actor": "victim",
+      "entry": 280137,
+      "distance": 2
+    },
+    {
+      "action": "use_gameobject",
+      "actor": "victim",
+      "entry": 280137
+    },
+    {
+      "action": "gossip_select",
+      "actor": "victim",
+      "option": 0,
+      "label": "victim joins the raid in his map"
+    },
+    {
+      "action": "summon_gameobject",
+      "actor": "healer",
+      "entry": 280137,
+      "distance": 2
+    },
+    {
+      "action": "use_gameobject",
+      "actor": "healer",
+      "entry": 280137
+    },
+    {
+      "action": "gossip_select",
+      "actor": "healer",
+      "option": 0,
+      "label": "healer joins the raid in his map"
+    },
+    {
+      "action": "assert",
+      "label": "tank is in his map",
+      "actor": "tank",
+      "metric": "map_id",
+      "equals": 882,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "victim is in his map",
+      "actor": "victim",
+      "metric": "map_id",
+      "equals": 882,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "healer is in his map",
+      "actor": "healer",
+      "metric": "map_id",
+      "equals": 882,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: they share his instance",
+      "actor": "healer",
+      "metric": "instance_id",
+      "min": 1
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 500000000,
+      "maximum": 500000000
+    },
+    {
+      "action": "set_health",
+      "actor": "victim",
+      "value": 500000,
+      "maximum": 500000
+    },
+    {
+      "action": "set_health",
+      "actor": "healer",
+      "value": 500000,
+      "maximum": 500000
+    },
+    {
+      "action": "learn",
+      "actor": "healer",
+      "spell": 527
+    },
+    {
+      "action": "set_power",
+      "actor": "healer",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "summon",
+      "actor": "tank",
+      "entry": 64604,
+      "as": "boss",
+      "distance": 4
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_aura",
+      "actor": "victim",
+      "spell": 2119208,
+      "stacks": 1,
+      "caster": "boss"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the player carries Twisted Reflection",
+      "actor": "victim",
+      "metric": "aura",
+      "spell": 2119208,
+      "equals": 1
+    },
+    {
+      "action": "cast",
+      "label": "A priest removes it with Dispel Magic",
+      "actor": "healer",
+      "spell": 527,
+      "target": "victim"
+    },
+    {
+      "action": "assert",
+      "label": "Twisted Reflection is dispellable",
+      "actor": "victim",
+      "metric": "aura",
+      "spell": 2119208,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "tank",
+      "entry": 64604
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_health",
+      "actor": "boss",
+      "value": 1000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "victim",
+      "spell": 2119208,
+      "stacks": 1,
+      "caster": "boss"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "die",
+      "actor": "victim"
+    },
+    {
+      "action": "assert",
+      "label": "He heals when a player dies under Twisted Reflection",
+      "actor": "boss",
+      "metric": "health",
+      "min": 1040000,
+      "max": 1055000,
+      "within_ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "actor": "healer",
+      "spell": 2119208,
+      "stacks": 1,
+      "caster": "boss"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "cast",
+      "label": "CONTROL: the healer dispels her own Twisted Reflection",
+      "actor": "healer",
+      "spell": 527,
+      "target": "healer"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the healer is clean",
+      "actor": "healer",
+      "metric": "aura",
+      "spell": 2119208,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_health",
+      "actor": "boss",
+      "value": 1000000
+    },
+    {
+      "action": "die",
+      "actor": "healer"
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: no heal when the dispelled player dies",
+      "actor": "boss",
+      "metric": "health",
+      "max": 1020000
+    },
+    {
+      "action": "wait",
+      "ms": 153000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: not berserk 165 seconds in",
+      "actor": "boss",
+      "metric": "aura",
+      "spell": 26662,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "He goes berserk at three minutes",
+      "actor": "boss",
+      "metric": "aura",
+      "spell": 26662,
+      "min": 1,
+      "within_ms": 25000
+    }
+  ]
+}

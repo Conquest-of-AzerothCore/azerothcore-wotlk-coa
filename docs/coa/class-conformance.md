@@ -222,6 +222,15 @@ yet, the step says so.
 **Trust order** (G-11): server data and owner rulings, then live captures, then official pages, then fan-written notes.
 `sources.md` gives a different, source-by-source order; for conformance work, use the order above.
 
+**Expected values when the DBC and the tooltip disagree** (G-44, proposed in the Reaper PR for the owner's review).
+The owner's rule of 2026-11-30: the expected server value comes from the live combat logs when they hold the spell,
+then from the server DBC set, then from the tooltip text. When the text diverges from the DBC, judge the claim
+against the DBC value, record it at status 2 with a "text-align" note, and leave the client text to a separate
+client-text change (lab render first). Coefficients and CoA server-side rules have no DBC field and take the tooltip
+unless the live logs contradict it; DBC silence is not a contrary value. The rule applies to every class started
+after 2026-11-30 (retroactively inside the Reaper); finished classes keep their recorded decisions, and it supersedes
+O-37 for later cases ([Reaper ADR 0029](../adr/conformance/reaper/0029-trust-order-live-logs-then-dbc-then-tooltip.md)).
+
 Further rules:
 - **Older references** (G-9). Our Spell.dbc is later than the community calculators and the videos. A disagreeing older
   reference does not override a measurement that matches our tooltip; cite it as an older state.

@@ -1,0 +1,218 @@
+{
+  "schema": 1,
+  "name": "Thelsamar ferry: a passenger can leave the rowboat while it rows, and the boat returns to its pier for the next traveller (#14348)",
+  "contract": [
+    "Brinna Steelrow (483936, spawn 12142400) on the Thelsamar pier offers 'I'd like passage across the loch.' while a moored Thelsamar Ferry 255397 is within 30 yd. The option makes the player cast Ride Ferry 355631 (SPELL_AURA_CONTROL_VEHICLE on the nearby ferry), which seats the player on the rowboat (vehicle 548, seat 0, which a passenger may leave at will). One second later the ferry rows path 25539700 across the loch at 8 yd/s. The rider is level 80 to keep the loch's crocolisks and threshadons (levels 14-22) from engaging on the way.",
+    "The seat lets a passenger leave at will (CMSG_REQUEST_VEHICLE_EXIT). A ferry whose rider has left stops, despawns 2 s later and respawns at its mooring 10 s after that, so Brinna offers passage again and the next ride works. The case joins world phase 1 because the ferryman's gossip script belongs to her world spawn."
+  ],
+  "timeout_ms": 180000,
+  "location": {
+    "map": 0,
+    "x": -5164.0,
+    "y": -3164.0,
+    "z": 303.3,
+    "o": 4.712
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 3,
+      "class": 1,
+      "level": 80
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "label": "Join world phase 1, where the pier, Brinna and the ferry are spawned",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "label": "Let the pier grid activate",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Thelsamar ferry is moored at the pier",
+      "actor": "p",
+      "metric": "nearest_creature_distance",
+      "entry": 255397,
+      "min": 0,
+      "max": 30,
+      "within_ms": 20000
+    },
+    {
+      "action": "gossip_hello",
+      "label": "Talk to Brinna Steelrow",
+      "actor": "p",
+      "entry": 483936
+    },
+    {
+      "action": "assert",
+      "label": "she offers passage while the ferry is moored",
+      "actor": "p",
+      "metric": "gossip_options",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "the option reads as on the realm",
+      "actor": "p",
+      "metric": "gossip_option_text",
+      "index": 0,
+      "text": "I'd like passage across the loch.",
+      "equals": 1
+    },
+    {
+      "action": "gossip_select",
+      "label": "Ask for passage",
+      "actor": "p",
+      "option": 0
+    },
+    {
+      "action": "assert",
+      "label": "p is seated on the Thelsamar ferry",
+      "actor": "p",
+      "metric": "vehicle_base_entry",
+      "equals": 255397,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "the ferry casts off and carries p away from the pier",
+      "actor": "p",
+      "metric": "point_distance_2d",
+      "min": 25,
+      "x": -5160.0,
+      "y": -3176.0,
+      "within_ms": 20000
+    },
+    {
+      "action": "assert",
+      "label": "p is still aboard once under way",
+      "actor": "p",
+      "metric": "vehicle_base_entry",
+      "equals": 255397
+    },
+    {
+      "action": "client_packet",
+      "label": "Leave the boat with the vehicle exit button",
+      "actor": "p",
+      "opcode": 1142,
+      "consumed": false
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: p is off the boat",
+      "actor": "p",
+      "metric": "vehicle_base_entry",
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "the empty ferry despawns instead of rowing on",
+      "actor": "p",
+      "metric": "nearest_creature_distance",
+      "entry": 255397,
+      "radius": 100,
+      "equals": -1,
+      "within_ms": 6000
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -5164.0,
+      "y": -3164.0,
+      "z": 303.3,
+      "o": 4.712,
+      "label": "Walk back to the Thelsamar pier"
+    },
+    {
+      "action": "wait",
+      "label": "Let the pier grid settle",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Thelsamar ferry is moored at the pier again",
+      "actor": "p",
+      "metric": "nearest_creature_distance",
+      "entry": 255397,
+      "min": 0,
+      "max": 30,
+      "within_ms": 20000
+    },
+    {
+      "action": "gossip_hello",
+      "label": "Talk to Brinna Steelrow again",
+      "actor": "p",
+      "entry": 483936
+    },
+    {
+      "action": "assert",
+      "label": "she offers passage while the ferry is moored again",
+      "actor": "p",
+      "metric": "gossip_options",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "the option reads as on the realm again",
+      "actor": "p",
+      "metric": "gossip_option_text",
+      "index": 0,
+      "text": "I'd like passage across the loch.",
+      "equals": 1
+    },
+    {
+      "action": "gossip_select",
+      "label": "Ask for passage again",
+      "actor": "p",
+      "option": 0
+    },
+    {
+      "action": "assert",
+      "label": "p is seated on the Thelsamar ferry again",
+      "actor": "p",
+      "metric": "vehicle_base_entry",
+      "equals": 255397,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "the ferry casts off and carries p away from the pier again",
+      "actor": "p",
+      "metric": "point_distance_2d",
+      "min": 25,
+      "x": -5160.0,
+      "y": -3176.0,
+      "within_ms": 20000
+    },
+    {
+      "action": "assert",
+      "label": "p is still aboard once under way again",
+      "actor": "p",
+      "metric": "vehicle_base_entry",
+      "equals": 255397
+    },
+    {
+      "action": "client_packet",
+      "label": "Leave the boat again",
+      "actor": "p",
+      "opcode": 1142,
+      "consumed": false
+    },
+    {
+      "action": "assert",
+      "label": "p is off the second boat too",
+      "actor": "p",
+      "metric": "vehicle_base_entry",
+      "equals": 0,
+      "within_ms": 2000
+    }
+  ]
+}

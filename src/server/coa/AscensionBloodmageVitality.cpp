@@ -162,18 +162,19 @@ public:
             effect != SPELL_EFFECT_SCHOOL_DAMAGE)
             return;
 
+        AscensionBattlegroundCombat::StatTermReader const terms(const_cast<Player*>(caster->ToPlayer()), info, index);
         double bonus = 0.0;
         bool matched = false;
         if (effect == SPELL_EFFECT_HEAL || effect == SPELL_EFFECT_HEALTH_LEECH)
         {
             if (info->Id == VitalityHeal)
             {
-                bonus += caster->GetStat(STAT_SPIRIT) * 0.5;
+                bonus += terms.Stat(STAT_SPIRIT) * 0.5;
                 matched = true;
             }
             else if (info->Id == Hemopulse)
             {
-                bonus += caster->GetStat(STAT_SPIRIT) * 0.45 + caster->GetStat(STAT_STAMINA) * 0.35;
+                bonus += terms.Stat(STAT_SPIRIT) * 0.45 + terms.Stat(STAT_STAMINA) * 0.35;
                 matched = true;
             }
             else if (GetEmpowerment(info->Id) == Heartbreak)
@@ -185,7 +186,7 @@ public:
             }
             else if (GetEmpowerment(info->Id) == Mend || sSpellMgr->GetFirstSpellInChain(info->Id) == DarkLiturgy)
             {
-                bonus += caster->GetStat(STAT_SPIRIT) * 0.25;
+                bonus += terms.Stat(STAT_SPIRIT) * 0.25;
                 matched = true;
             }
             else if (info->Id == DarkfallenLamentLeech &&
@@ -206,12 +207,12 @@ public:
             }
             else if (info->Id == BloodRitualsHeal)
             {
-                bonus += caster->GetStat(STAT_STAMINA) * 0.085;
+                bonus += terms.Stat(STAT_STAMINA) * 0.085;
                 matched = true;
             }
             else if (info->Id == HeartbreakAllyHeal)
             {
-                bonus += caster->GetStat(STAT_SPIRIT);
+                bonus += terms.Stat(STAT_SPIRIT);
                 matched = true;
             }
             else if (info->Id == EnragingWound)
@@ -223,7 +224,7 @@ public:
 
         if (effect == SPELL_EFFECT_SCHOOL_DAMAGE && info->Id == ShadowStrengthDamage)
         {
-            bonus += caster->GetStat(STAT_STAMINA) * 0.25 + caster->GetStat(STAT_AGILITY) * 0.25;
+            bonus += terms.Stat(STAT_STAMINA) * 0.25 + terms.Stat(STAT_AGILITY) * 0.25;
             matched = true;
         }
 

@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "name": "Primalist Totemic Echoes marks only the Totemic Smash target",
+  "contract": [
+    "Tooltip 500937: Totemic Smash applies Totemic Crash to an enemy; its expiry repeats Totemic Smash once. A second enemy",
+    "stands in the Smash area. CONTROL: it takes the area damage and the target is marked."
+  ],
+  "timeout_ms": 180000,
+  "players": [
+    {
+      "id": "prim",
+      "race": 1,
+      "class": 31,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "t",
+      "owner": "prim",
+      "entry": 28168,
+      "level": 60,
+      "health": 500000,
+      "distance": 3
+    },
+    {
+      "id": "m1",
+      "owner": "prim",
+      "entry": 28168,
+      "level": 60,
+      "health": 500000,
+      "distance": 3.3
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "learn",
+      "actor": "prim",
+      "spell": 196
+    },
+    {
+      "action": "add_item",
+      "actor": "prim",
+      "item": 37
+    },
+    {
+      "action": "equip",
+      "actor": "prim",
+      "item": 37,
+      "slot": 15
+    },
+    {
+      "action": "learn",
+      "actor": "prim",
+      "spell": 800178
+    },
+    {
+      "action": "learn",
+      "actor": "prim",
+      "spell": 500937
+    },
+    {
+      "action": "set_power",
+      "actor": "prim",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "prim",
+      "spell": 800178,
+      "target": "t"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Smash hit the target",
+      "actor": "prim",
+      "metric": "spell_damage_count",
+      "spell": 800178,
+      "target": "t",
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the area hit the second enemy",
+      "actor": "prim",
+      "metric": "spell_damage_count",
+      "spell": 800178,
+      "target": "m1",
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "The target is marked",
+      "actor": "t",
+      "metric": "aura",
+      "spell": 547213,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The area victim is not marked",
+      "actor": "m1",
+      "metric": "aura",
+      "spell": 547213,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "One repeat",
+      "actor": "prim",
+      "metric": "spell_cast_count",
+      "spell": 800178,
+      "equals": 2
+    }
+  ]
+}

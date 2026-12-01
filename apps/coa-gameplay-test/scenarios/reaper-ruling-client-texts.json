@@ -1,0 +1,350 @@
+{
+  "schema": 1,
+  "name": "Reaper client texts state the server values (owner ruling 2026-12-01)",
+  "contract": [
+    "Owner ruling of 2026-12-01 under the Reaper trust order (ADR 0029: live logs, then DBC, then tooltip text):",
+    "rev_20261201_30_reaper_client_texts.sql writes thirteen coa_client_spell_description rows (Reaper ADR 0035)",
+    "whose Description is the Spell.dbc string with only the wrong value or token changed, so the text renders",
+    "the value the server applies. AscensionCompat streams each row to the client as SMSG_PATCH_SPELL (opcode",
+    "2346) at login. Each row must arrive with its aligned words and without the replaced ones; Blood Frenzy",
+    "803039 also carries its aligned ToolTip. Runeshroud 500639 is the stream control."
+  ],
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -8949.95,
+    "y": -132.493,
+    "z": 83.5312,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "reaper",
+      "race": 1,
+      "class": 30,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and the 5 s login patch stream settle",
+      "ms": 7000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the shared description table still streams Runeshroud 500639 with its own text",
+      "actor": "reaper",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 500639,
+      "text": "Requires Runeshroud",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Soul Protector 300553 streams the aligned text: magic resistances by ${$m2+$ppl2}.",
+      "actor": "reaper",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 300553,
+      "text": "magic resistances by ${$m2+$ppl2}.",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Soul Protector 300553 no longer streams: by ${$ppl2}.",
+      "actor": "reaper",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 300553,
+      "text": "by ${$ppl2}.",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Spectral Scythe 500484 streams the aligned text: to attack that enemy, its sweep striking up to 2 enemies.",
+      "actor": "reaper",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 500484,
+      "text": "to attack that enemy, its sweep striking up to 2 enemies.",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Spectral Scythe 500484 no longer streams: 5 nearby enemies",
+      "actor": "reaper",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 500484,
+      "text": "5 nearby enemies",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Crow's Harvest 504537 streams the aligned text: up to a maximum of 2.",
+      "actor": "reaper",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 504537,
+      "text": "up to a maximum of 2.",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Crow's Harvest 504537 no longer streams: up to a maximum of 3.",
+      "actor": "reaper",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 504537,
+      "text": "up to a maximum of 3.",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Soul Harvest 573050 streams the aligned text: Blasts your target for ${$m1+$ppl1+$AP*0.05+$sps*0.1} Shadow Damage",
+      "actor": "reaper",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 573050,
+      "text": "Blasts your target for ${$m1+$ppl1+$AP*0.05+$sps*0.1} Shadow Damage",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Soul Harvest 573050 no longer streams: $m1+0+",
+      "actor": "reaper",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 573050,
+      "text": "$m1+0+",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Spirit Chaser 560434 streams the aligned text: |cFFFFFFFFWraithblade|r by $s1% and $s2%.",
+      "actor": "reaper",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 560434,
+      "text": "|cFFFFFFFFWraithblade|r by $s1% and $s2%.",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Spirit Chaser 560434 no longer streams: Wraithblade|r by $s1%.",
+      "actor": "reaper",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 560434,
+      "text": "Wraithblade|r by $s1%.",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Essence Binder 560919 streams the aligned text: steals some of the target's Strength for $800436d",
+      "actor": "reaper",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 560919,
+      "text": "steals some of the target's Strength for $800436d",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Essence Binder 560919 no longer streams: health and Strength",
+      "actor": "reaper",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 560919,
+      "text": "health and Strength",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Spirit Render 570338 streams the aligned text: spell penetration by ${-($m1+$ppl1)}",
+      "actor": "reaper",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 570338,
+      "text": "spell penetration by ${-($m1+$ppl1)}",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Spirit Render 570338 no longer streams: ${-($m1+0)}",
+      "actor": "reaper",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 570338,
+      "text": "${-($m1+0)}",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Blood Frenzy 803039 streams the aligned text: Deals ${$530295m1+$530295ppl1+$AP*.36} Shadow Damage to your target every 1 sec for $d.",
+      "actor": "reaper",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 803039,
+      "text": "Deals ${$530295m1+$530295ppl1+$AP*.36} Shadow Damage to your target every 1 sec for $d.",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Blood Frenzy 803039 streams the aligned text: Dealing ${$530295m1+$530295ppl1+$AP*.36} Shadow Damage every 1 sec.",
+      "actor": "reaper",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 803039,
+      "text": "Dealing ${$530295m1+$530295ppl1+$AP*.36} Shadow Damage every 1 sec.",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Blood Frenzy 803039 no longer streams: every 0.75 sec",
+      "actor": "reaper",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 803039,
+      "text": "every 0.75 sec",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Blood Frenzy 803039 no longer streams: $m1+0+$AP*.36",
+      "actor": "reaper",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 803039,
+      "text": "$m1+0+$AP*.36",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Blood Frenzy 803039 no longer streams: {$m1+$ppl1+$AP*.36}",
+      "actor": "reaper",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 803039,
+      "text": "{$m1+$ppl1+$AP*.36}",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Essence Harvest 707908 streams the aligned text: Ghostly Weapon|r by $s1 percentage points.",
+      "actor": "reaper",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 707908,
+      "text": "Ghostly Weapon|r by $s1 percentage points.",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Essence Harvest 707908 no longer streams: by $s1%.",
+      "actor": "reaper",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 707908,
+      "text": "by $s1%.",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Dreadwake 503531 streams the aligned text: causing $s2% of (Weapon Damage plus $s1) Frost damage.",
+      "actor": "reaper",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 503531,
+      "text": "causing $s2% of (Weapon Damage plus $s1) Frost damage.",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Dreadwake 503531 no longer streams: causing $s2% Weapon Damage",
+      "actor": "reaper",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 503531,
+      "text": "causing $s2% Weapon Damage",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Deathstalker 804054 streams the aligned text: Stalking an enemy will apply |cFFFFFFFFAnxiety|r to them.",
+      "actor": "reaper",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 804054,
+      "text": "Stalking an enemy will apply |cFFFFFFFFAnxiety|r to them.",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Deathstalker 804054 no longer streams: Humanoid",
+      "actor": "reaper",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 804054,
+      "text": "Humanoid",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Soul Splinters 805719 streams the aligned text: ${($805720d*1000/$805720T1+1)*(",
+      "actor": "reaper",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 805719,
+      "text": "${($805720d*1000/$805720T1+1)*(",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Soul Splinters 805719 no longer streams: $805720T1)*(",
+      "actor": "reaper",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 805719,
+      "text": "$805720T1)*(",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Crimson Thirst 807415 streams the aligned text: grants |cffffffffCrimson Thirst|r for $807416d, stacking $807416u times.",
+      "actor": "reaper",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 807415,
+      "text": "grants |cffffffffCrimson Thirst|r for $807416d, stacking $807416u times.",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Crimson Thirst 807415 no longer streams: $805709d",
+      "actor": "reaper",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 807415,
+      "text": "$805709d",
+      "equals": 0
+    }
+  ]
+}

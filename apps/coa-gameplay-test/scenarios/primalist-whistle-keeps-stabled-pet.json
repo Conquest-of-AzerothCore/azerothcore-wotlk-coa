@@ -1,0 +1,193 @@
+{
+  "schema": 1,
+  "name": "A Primalist's wardrobe pet never takes a stabled pet's place",
+  "contract": [
+    "Discord report: a Primalist stables a pet at a Stable Master, then summons a pet from the wardrobe with a",
+    "whistle, and the stabled pet is gone for good. CONFIRM_APPLY_COSMETIC_PET warns that the current pet is lost",
+    "(#7160), and only a classless Hero keeps one pet of each kind, so a stabled pet stays. With no pet out the",
+    "wardrobe pet becomes the current pet. CONTROL: with the wardrobe pet out, a second whistle replaces it."
+  ],
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 31,
+      "level": 60
+    }
+  ],
+  "creatures": [
+    {
+      "id": "beast",
+      "owner": "p",
+      "entry": 1188,
+      "level": 60,
+      "health": 100000,
+      "distance": 5
+    },
+    {
+      "id": "stable_master",
+      "owner": "p",
+      "entry": 6749,
+      "faction": 12,
+      "distance": 5
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "specialization",
+      "actor": "p",
+      "id": 59
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Primalist can call a pet",
+      "actor": "p",
+      "metric": "knows_spell",
+      "spell": 574302,
+      "equals": 1
+    },
+    {
+      "action": "cast",
+      "label": "Harness the beast's spirit",
+      "actor": "p",
+      "spell": 574301,
+      "target": "beast"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the beast is tamed",
+      "actor": "p",
+      "metric": "pet_entry",
+      "equals": 1188,
+      "within_ms": 24000
+    },
+    {
+      "action": "set_money",
+      "actor": "p",
+      "value": 100000
+    },
+    {
+      "action": "client_packet",
+      "label": "Buy a stable slot",
+      "actor": "p",
+      "opcode": 626,
+      "fields": [
+        {
+          "actor_guid": "stable_master"
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the slot is bought",
+      "actor": "p",
+      "metric": "stable_result",
+      "equals": 10
+    },
+    {
+      "action": "client_packet",
+      "label": "Stable the beast",
+      "actor": "p",
+      "opcode": 624,
+      "fields": [
+        {
+          "actor_guid": "stable_master"
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the beast is stabled",
+      "actor": "p",
+      "metric": "stabled_pet_count",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: no pet is out",
+      "actor": "p",
+      "metric": "pet_entry",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "apply_appearances",
+      "label": "Use the Forest Spider whistle with no pet out",
+      "actor": "p",
+      "selection": {
+        "33": 48864
+      }
+    },
+    {
+      "action": "assert",
+      "label": "The whistle is accepted",
+      "actor": "p",
+      "metric": "server_packet_contains",
+      "opcode": 1688,
+      "text": "APPLY_APPEARANCES_OK",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "The Forest Spider is the pet",
+      "actor": "p",
+      "metric": "pet_entry",
+      "equals": 30,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "The stabled beast is still in the stable",
+      "actor": "p",
+      "metric": "stabled_pet_count",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Both pets are saved",
+      "actor": "p",
+      "metric": "pet_rows",
+      "equals": 2,
+      "within_ms": 5000
+    },
+    {
+      "action": "apply_appearances",
+      "label": "Use the Black Ravager whistle with the spider out",
+      "actor": "p",
+      "selection": {
+        "33": 48122
+      }
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Black Ravager replaces the spider",
+      "actor": "p",
+      "metric": "pet_entry",
+      "equals": 628,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the stabled beast stays",
+      "actor": "p",
+      "metric": "stabled_pet_count",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: still two pets saved",
+      "actor": "p",
+      "metric": "pet_rows",
+      "equals": 2,
+      "within_ms": 5000
+    }
+  ]
+}

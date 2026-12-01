@@ -1,0 +1,1776 @@
+{
+  "schema": 1,
+  "name": "Battleground stat term parity leaves the stored stats of a lifted caster unchanged (key on)",
+  "contract": "The key CoA.Battleground.WideBrackets.SpellParity.MatchStatTermsToTop is on (battleground_stat_term_parity true). Rule (AscensionBattlegroundCombat::StatTermScope, opened by Spell::HandleEffects around each handled effect, Spell.cpp:5805): while the scope is active the stat reads of the class coefficient hook are multiplied by F = G / R, but the stats a unit stores are never changed, so a stat aura that a lifted, factor-scaled cast drives stores live values. Warsong Gulch of the 10-29 bracket (lift level 29), harness default configuration, lever 1 off (battleground_rank_catch_up with both members false). An Alliance Human Pyromancer (class 24) p15 (level 15, fixture spell_power 100) learns the Draconic talent Aspect of Magic 681334 (CharacterAdvancement 7934, class type 26 for class 24, 1 talent essence; aura PROC_TRIGGER_SPELL of 681362) and, as a test convenience, Dragon's Wrath 802173, which play casts only through triggers. Tooltip of 681334: \"Damage dealt by Dragon's Wrath now increases your Intellect by 3% for 20 sec, stacking 10 times.\" Buff 681362: aura MOD_TOTAL_STAT_PERCENTAGE (137) on Intellect (misc 3), base points 2 + die 1 = 3 percent, 10 stacks, applied by pyromancer_spells::OnSpellHitResult (AscensionPyromancerAbilities.cpp) at Spell.cpp:3070, after the effect frames close, so this pair proves persistence of a buff driven by a lifted, factor-scaled cast, not an aura change inside an open frame (no natural CoA spell does that; the frame mechanism itself is covered by the StatTermContextStack checks of the battleground_brackets harness). Dragon's Wrath tooltip: \"Unleash your wrath, dealing ${$m1+0+$spfi*0.3} Fire Damage to your target, piercing all resistances and absorption effects.\" (E0 SCHOOL_DAMAGE, bp 8, die 1, 2.0 per level from level 10: effect 0 is 9 + 10 + 0.3 x 100 = 49 at level 15 outside a cast). A level-29 Alliance Pyromancer a29 and two level-29 Undead Necromancers (enemy, filler) complete the teams. p15 is lifted with R = 1.7831. p15 casts Dragon's Wrath ten times at enemy; each hit adds one stack. Reads of p15 (five primary stats, exact Intellect, maximum health, maximum mana, attack power, ranged attack power, Fire spell power) taken before the casts, at one and at two stacks and after the buff expires are asserted with the same values in the off and on scenarios: Intellect 47, 48 (48.41 = 47 x 1.03), 49 (49.82 = 47 x 1.06), 47; maximum mana 696, 711, 726, 696; every other read unchanged (16, 20, 24, 47 Spirit, 706 health, 6, 10, 100). The exact Intellect ratio to the read before is 1.03, 1.06 and 1.30 at one, two and ten stacks, and after expiry every read equals the read before the casts. Damage: the only state-dependent values are the non-critical Dragon's Wrath hits, 42 with the key off and 47 with it on (values read in the probe runs of this pair; the hit chain applies class tuning, the output ratio and Resilient Constitution as in the other stat-term-parity scenarios), which shows the scope was active on the cast that drove the buff. Dragon's Wrath critical chance on enemy is asserted at most 20 percent, so no non-critical hit among ten has probability at most 0.2^10 = 1.0e-07.",
+  "timeout_ms": 300000,
+  "location": {
+    "map": 0,
+    "x": -8914,
+    "y": -133,
+    "z": 80.6
+  },
+  "battleground_rank_catch_up": {
+    "raise_below_top": false,
+    "lower_above_top": false
+  },
+  "battleground_stat_term_parity": true,
+  "players": [
+    {
+      "id": "p15",
+      "race": 1,
+      "class": 24,
+      "level": 15,
+      "allow_regeneration": false,
+      "spell_hit_rating": 10000,
+      "spell_power": 100
+    },
+    {
+      "id": "a29",
+      "race": 1,
+      "class": 24,
+      "level": 29,
+      "allow_regeneration": false
+    },
+    {
+      "id": "enemy",
+      "race": 5,
+      "class": 23,
+      "level": 29,
+      "allow_regeneration": false
+    },
+    {
+      "id": "filler",
+      "race": 5,
+      "class": 23,
+      "level": 29,
+      "allow_regeneration": false
+    }
+  ],
+  "steps": [
+    {
+      "action": "learn",
+      "actor": "p15",
+      "spell": 681334
+    },
+    {
+      "action": "learn",
+      "actor": "p15",
+      "spell": 802173
+    },
+    {
+      "action": "assert",
+      "label": "p15 knows the Aspect of Magic talent",
+      "actor": "p15",
+      "metric": "aura",
+      "spell": 681334,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "client_packet",
+      "actor": "p15",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "enemy",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "a29",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "filler",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "p15 is invited to the 10-29 bracket",
+      "actor": "p15",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "enemy is invited to the 10-29 bracket",
+      "actor": "enemy",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "a29 is invited to the 10-29 bracket",
+      "actor": "a29",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "filler is invited to the 10-29 bracket",
+      "actor": "filler",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "p15",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "p15"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "p15 enters Warsong Gulch",
+      "actor": "p15",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "enemy",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "enemy"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "enemy enters Warsong Gulch",
+      "actor": "enemy",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "a29",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "a29"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "a29 enters Warsong Gulch",
+      "actor": "a29",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "filler",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "filler"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "filler enters Warsong Gulch",
+      "actor": "filler",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "teleport",
+      "label": "p15 meets the others outdoors",
+      "actor": "p15",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "enemy meets the others outdoors",
+      "actor": "enemy",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "a29 meets the others outdoors",
+      "actor": "a29",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "filler meets the others outdoors",
+      "actor": "filler",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "p15 fights for the expected side",
+      "actor": "p15",
+      "metric": "battleground_team",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "enemy fights for the expected side",
+      "actor": "enemy",
+      "metric": "battleground_team",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "a29 fights for the expected side",
+      "actor": "a29",
+      "metric": "battleground_team",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "filler fights for the expected side",
+      "actor": "filler",
+      "metric": "battleground_team",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "Warsong Gulch is in progress",
+      "actor": "p15",
+      "metric": "battleground_status",
+      "equals": 3,
+      "within_ms": 180000
+    },
+    {
+      "action": "teleport",
+      "label": "p15 meets the others again once the match starts",
+      "actor": "p15",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "enemy meets the others again once the match starts",
+      "actor": "enemy",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "a29 meets the others again once the match starts",
+      "actor": "a29",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "filler meets the others again once the match starts",
+      "actor": "filler",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "label": "p15 loses the entry Honorless Target",
+      "actor": "p15",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "enemy loses the entry Honorless Target",
+      "actor": "enemy",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "a29 loses the entry Honorless Target",
+      "actor": "a29",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "filler loses the entry Honorless Target",
+      "actor": "filler",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "p15 is lifted with the output ratio 1.7831",
+      "actor": "p15",
+      "metric": "battleground_output_ratio",
+      "min": 1.783,
+      "max": 1.7832
+    },
+    {
+      "action": "set_health",
+      "actor": "enemy",
+      "value": 100000,
+      "maximum": 100000
+    },
+    {
+      "action": "snapshot",
+      "label": "p15 stat_0 before",
+      "actor": "p15",
+      "metric": "stat",
+      "save_as": "before_stat_0",
+      "stat": 0
+    },
+    {
+      "action": "assert",
+      "label": "p15 stat_0 before is 16 in both states",
+      "actor": "p15",
+      "metric": "stat",
+      "equals": 16,
+      "stat": 0
+    },
+    {
+      "action": "snapshot",
+      "label": "p15 stat_1 before",
+      "actor": "p15",
+      "metric": "stat",
+      "save_as": "before_stat_1",
+      "stat": 1
+    },
+    {
+      "action": "assert",
+      "label": "p15 stat_1 before is 20 in both states",
+      "actor": "p15",
+      "metric": "stat",
+      "equals": 20,
+      "stat": 1
+    },
+    {
+      "action": "snapshot",
+      "label": "p15 stat_2 before",
+      "actor": "p15",
+      "metric": "stat",
+      "save_as": "before_stat_2",
+      "stat": 2
+    },
+    {
+      "action": "assert",
+      "label": "p15 stat_2 before is 24 in both states",
+      "actor": "p15",
+      "metric": "stat",
+      "equals": 24,
+      "stat": 2
+    },
+    {
+      "action": "snapshot",
+      "label": "p15 stat_3 before",
+      "actor": "p15",
+      "metric": "stat",
+      "save_as": "before_stat_3",
+      "stat": 3
+    },
+    {
+      "action": "assert",
+      "label": "p15 stat_3 before is 47 in both states",
+      "actor": "p15",
+      "metric": "stat",
+      "equals": 47,
+      "stat": 3
+    },
+    {
+      "action": "snapshot",
+      "label": "p15 stat_4 before",
+      "actor": "p15",
+      "metric": "stat",
+      "save_as": "before_stat_4",
+      "stat": 4
+    },
+    {
+      "action": "assert",
+      "label": "p15 stat_4 before is 47 in both states",
+      "actor": "p15",
+      "metric": "stat",
+      "equals": 47,
+      "stat": 4
+    },
+    {
+      "action": "snapshot",
+      "label": "p15 stat_exact_3 before",
+      "actor": "p15",
+      "metric": "stat_exact",
+      "save_as": "before_stat_exact_3",
+      "stat": 3
+    },
+    {
+      "action": "assert",
+      "label": "p15 stat_exact_3 before is 47.0 in both states",
+      "actor": "p15",
+      "metric": "stat_exact",
+      "min": 46.999,
+      "max": 47.001,
+      "stat": 3
+    },
+    {
+      "action": "snapshot",
+      "label": "p15 max_health before",
+      "actor": "p15",
+      "metric": "max_health",
+      "save_as": "before_max_health"
+    },
+    {
+      "action": "assert",
+      "label": "p15 max_health before is 706 in both states",
+      "actor": "p15",
+      "metric": "max_health",
+      "equals": 706
+    },
+    {
+      "action": "snapshot",
+      "label": "p15 max_mana before",
+      "actor": "p15",
+      "metric": "max_power",
+      "save_as": "before_max_mana",
+      "power": 0
+    },
+    {
+      "action": "assert",
+      "label": "p15 max_mana before is 696 in both states",
+      "actor": "p15",
+      "metric": "max_power",
+      "equals": 696,
+      "power": 0
+    },
+    {
+      "action": "snapshot",
+      "label": "p15 attack_power before",
+      "actor": "p15",
+      "metric": "attack_power",
+      "save_as": "before_attack_power"
+    },
+    {
+      "action": "assert",
+      "label": "p15 attack_power before is 6 in both states",
+      "actor": "p15",
+      "metric": "attack_power",
+      "equals": 6
+    },
+    {
+      "action": "snapshot",
+      "label": "p15 ranged_attack_power before",
+      "actor": "p15",
+      "metric": "ranged_attack_power",
+      "save_as": "before_ranged_attack_power"
+    },
+    {
+      "action": "assert",
+      "label": "p15 ranged_attack_power before is 10 in both states",
+      "actor": "p15",
+      "metric": "ranged_attack_power",
+      "equals": 10
+    },
+    {
+      "action": "snapshot",
+      "label": "p15 spell_power_fire before",
+      "actor": "p15",
+      "metric": "spell_power",
+      "save_as": "before_spell_power_fire",
+      "school": 2
+    },
+    {
+      "action": "assert",
+      "label": "p15 spell_power_fire before is 100 in both states",
+      "actor": "p15",
+      "metric": "spell_power",
+      "equals": 100,
+      "school": 2
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "p15",
+      "spell": 802173
+    },
+    {
+      "action": "cast",
+      "label": "p15 casts Dragon's Wrath at the enemy (1)",
+      "actor": "p15",
+      "spell": 802173,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "Dragon's Wrath cast 1 started",
+      "actor": "p15",
+      "metric": "cast_failure",
+      "spell": 802173,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Dragon's Wrath hit the enemy 1 times",
+      "actor": "p15",
+      "metric": "spell_damage_count",
+      "spell": 802173,
+      "target": "enemy",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "p15 carries 1 Aspect of Magic stacks",
+      "actor": "p15",
+      "metric": "aura_stacks",
+      "spell": 681362,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "snapshot",
+      "label": "p15 stat_0 one_stack",
+      "actor": "p15",
+      "metric": "stat",
+      "save_as": "one_stack_stat_0",
+      "stat": 0
+    },
+    {
+      "action": "assert",
+      "label": "p15 stat_0 one_stack is 16 in both states",
+      "actor": "p15",
+      "metric": "stat",
+      "equals": 16,
+      "stat": 0
+    },
+    {
+      "action": "snapshot",
+      "label": "p15 stat_1 one_stack",
+      "actor": "p15",
+      "metric": "stat",
+      "save_as": "one_stack_stat_1",
+      "stat": 1
+    },
+    {
+      "action": "assert",
+      "label": "p15 stat_1 one_stack is 20 in both states",
+      "actor": "p15",
+      "metric": "stat",
+      "equals": 20,
+      "stat": 1
+    },
+    {
+      "action": "snapshot",
+      "label": "p15 stat_2 one_stack",
+      "actor": "p15",
+      "metric": "stat",
+      "save_as": "one_stack_stat_2",
+      "stat": 2
+    },
+    {
+      "action": "assert",
+      "label": "p15 stat_2 one_stack is 24 in both states",
+      "actor": "p15",
+      "metric": "stat",
+      "equals": 24,
+      "stat": 2
+    },
+    {
+      "action": "snapshot",
+      "label": "p15 stat_3 one_stack",
+      "actor": "p15",
+      "metric": "stat",
+      "save_as": "one_stack_stat_3",
+      "stat": 3
+    },
+    {
+      "action": "assert",
+      "label": "p15 stat_3 one_stack is 48 in both states",
+      "actor": "p15",
+      "metric": "stat",
+      "equals": 48,
+      "stat": 3
+    },
+    {
+      "action": "snapshot",
+      "label": "p15 stat_4 one_stack",
+      "actor": "p15",
+      "metric": "stat",
+      "save_as": "one_stack_stat_4",
+      "stat": 4
+    },
+    {
+      "action": "assert",
+      "label": "p15 stat_4 one_stack is 47 in both states",
+      "actor": "p15",
+      "metric": "stat",
+      "equals": 47,
+      "stat": 4
+    },
+    {
+      "action": "snapshot",
+      "label": "p15 stat_exact_3 one_stack",
+      "actor": "p15",
+      "metric": "stat_exact",
+      "save_as": "one_stack_stat_exact_3",
+      "stat": 3
+    },
+    {
+      "action": "assert",
+      "label": "p15 stat_exact_3 one_stack is 48.41 in both states",
+      "actor": "p15",
+      "metric": "stat_exact",
+      "min": 48.409,
+      "max": 48.410999999999994,
+      "stat": 3
+    },
+    {
+      "action": "snapshot",
+      "label": "p15 max_health one_stack",
+      "actor": "p15",
+      "metric": "max_health",
+      "save_as": "one_stack_max_health"
+    },
+    {
+      "action": "assert",
+      "label": "p15 max_health one_stack is 706 in both states",
+      "actor": "p15",
+      "metric": "max_health",
+      "equals": 706
+    },
+    {
+      "action": "snapshot",
+      "label": "p15 max_mana one_stack",
+      "actor": "p15",
+      "metric": "max_power",
+      "save_as": "one_stack_max_mana",
+      "power": 0
+    },
+    {
+      "action": "assert",
+      "label": "p15 max_mana one_stack is 711 in both states",
+      "actor": "p15",
+      "metric": "max_power",
+      "equals": 711,
+      "power": 0
+    },
+    {
+      "action": "snapshot",
+      "label": "p15 attack_power one_stack",
+      "actor": "p15",
+      "metric": "attack_power",
+      "save_as": "one_stack_attack_power"
+    },
+    {
+      "action": "assert",
+      "label": "p15 attack_power one_stack is 6 in both states",
+      "actor": "p15",
+      "metric": "attack_power",
+      "equals": 6
+    },
+    {
+      "action": "snapshot",
+      "label": "p15 ranged_attack_power one_stack",
+      "actor": "p15",
+      "metric": "ranged_attack_power",
+      "save_as": "one_stack_ranged_attack_power"
+    },
+    {
+      "action": "assert",
+      "label": "p15 ranged_attack_power one_stack is 10 in both states",
+      "actor": "p15",
+      "metric": "ranged_attack_power",
+      "equals": 10
+    },
+    {
+      "action": "snapshot",
+      "label": "p15 spell_power_fire one_stack",
+      "actor": "p15",
+      "metric": "spell_power",
+      "save_as": "one_stack_spell_power_fire",
+      "school": 2
+    },
+    {
+      "action": "assert",
+      "label": "p15 spell_power_fire one_stack is 100 in both states",
+      "actor": "p15",
+      "metric": "spell_power",
+      "equals": 100,
+      "school": 2
+    },
+    {
+      "action": "assert",
+      "label": "One stack raises Intellect by the DBC 3 percent",
+      "actor": "p15",
+      "metric": "stat_exact",
+      "stat": 3,
+      "ratio_to": "before_stat_exact_3",
+      "min": 1.0299,
+      "max": 1.0301
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "p15",
+      "spell": 802173
+    },
+    {
+      "action": "cast",
+      "label": "p15 casts Dragon's Wrath at the enemy (2)",
+      "actor": "p15",
+      "spell": 802173,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "Dragon's Wrath cast 2 started",
+      "actor": "p15",
+      "metric": "cast_failure",
+      "spell": 802173,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Dragon's Wrath hit the enemy 2 times",
+      "actor": "p15",
+      "metric": "spell_damage_count",
+      "spell": 802173,
+      "target": "enemy",
+      "equals": 2,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "p15 carries 2 Aspect of Magic stacks",
+      "actor": "p15",
+      "metric": "aura_stacks",
+      "spell": 681362,
+      "equals": 2,
+      "within_ms": 3000
+    },
+    {
+      "action": "snapshot",
+      "label": "p15 stat_0 two_stacks",
+      "actor": "p15",
+      "metric": "stat",
+      "save_as": "two_stacks_stat_0",
+      "stat": 0
+    },
+    {
+      "action": "assert",
+      "label": "p15 stat_0 two_stacks is 16 in both states",
+      "actor": "p15",
+      "metric": "stat",
+      "equals": 16,
+      "stat": 0
+    },
+    {
+      "action": "snapshot",
+      "label": "p15 stat_1 two_stacks",
+      "actor": "p15",
+      "metric": "stat",
+      "save_as": "two_stacks_stat_1",
+      "stat": 1
+    },
+    {
+      "action": "assert",
+      "label": "p15 stat_1 two_stacks is 20 in both states",
+      "actor": "p15",
+      "metric": "stat",
+      "equals": 20,
+      "stat": 1
+    },
+    {
+      "action": "snapshot",
+      "label": "p15 stat_2 two_stacks",
+      "actor": "p15",
+      "metric": "stat",
+      "save_as": "two_stacks_stat_2",
+      "stat": 2
+    },
+    {
+      "action": "assert",
+      "label": "p15 stat_2 two_stacks is 24 in both states",
+      "actor": "p15",
+      "metric": "stat",
+      "equals": 24,
+      "stat": 2
+    },
+    {
+      "action": "snapshot",
+      "label": "p15 stat_3 two_stacks",
+      "actor": "p15",
+      "metric": "stat",
+      "save_as": "two_stacks_stat_3",
+      "stat": 3
+    },
+    {
+      "action": "assert",
+      "label": "p15 stat_3 two_stacks is 49 in both states",
+      "actor": "p15",
+      "metric": "stat",
+      "equals": 49,
+      "stat": 3
+    },
+    {
+      "action": "snapshot",
+      "label": "p15 stat_4 two_stacks",
+      "actor": "p15",
+      "metric": "stat",
+      "save_as": "two_stacks_stat_4",
+      "stat": 4
+    },
+    {
+      "action": "assert",
+      "label": "p15 stat_4 two_stacks is 47 in both states",
+      "actor": "p15",
+      "metric": "stat",
+      "equals": 47,
+      "stat": 4
+    },
+    {
+      "action": "snapshot",
+      "label": "p15 stat_exact_3 two_stacks",
+      "actor": "p15",
+      "metric": "stat_exact",
+      "save_as": "two_stacks_stat_exact_3",
+      "stat": 3
+    },
+    {
+      "action": "assert",
+      "label": "p15 stat_exact_3 two_stacks is 49.82 in both states",
+      "actor": "p15",
+      "metric": "stat_exact",
+      "min": 49.819,
+      "max": 49.821,
+      "stat": 3
+    },
+    {
+      "action": "snapshot",
+      "label": "p15 max_health two_stacks",
+      "actor": "p15",
+      "metric": "max_health",
+      "save_as": "two_stacks_max_health"
+    },
+    {
+      "action": "assert",
+      "label": "p15 max_health two_stacks is 706 in both states",
+      "actor": "p15",
+      "metric": "max_health",
+      "equals": 706
+    },
+    {
+      "action": "snapshot",
+      "label": "p15 max_mana two_stacks",
+      "actor": "p15",
+      "metric": "max_power",
+      "save_as": "two_stacks_max_mana",
+      "power": 0
+    },
+    {
+      "action": "assert",
+      "label": "p15 max_mana two_stacks is 726 in both states",
+      "actor": "p15",
+      "metric": "max_power",
+      "equals": 726,
+      "power": 0
+    },
+    {
+      "action": "snapshot",
+      "label": "p15 attack_power two_stacks",
+      "actor": "p15",
+      "metric": "attack_power",
+      "save_as": "two_stacks_attack_power"
+    },
+    {
+      "action": "assert",
+      "label": "p15 attack_power two_stacks is 6 in both states",
+      "actor": "p15",
+      "metric": "attack_power",
+      "equals": 6
+    },
+    {
+      "action": "snapshot",
+      "label": "p15 ranged_attack_power two_stacks",
+      "actor": "p15",
+      "metric": "ranged_attack_power",
+      "save_as": "two_stacks_ranged_attack_power"
+    },
+    {
+      "action": "assert",
+      "label": "p15 ranged_attack_power two_stacks is 10 in both states",
+      "actor": "p15",
+      "metric": "ranged_attack_power",
+      "equals": 10
+    },
+    {
+      "action": "snapshot",
+      "label": "p15 spell_power_fire two_stacks",
+      "actor": "p15",
+      "metric": "spell_power",
+      "save_as": "two_stacks_spell_power_fire",
+      "school": 2
+    },
+    {
+      "action": "assert",
+      "label": "p15 spell_power_fire two_stacks is 100 in both states",
+      "actor": "p15",
+      "metric": "spell_power",
+      "equals": 100,
+      "school": 2
+    },
+    {
+      "action": "assert",
+      "label": "Two stacks raise Intellect by 2 x 3 percent",
+      "actor": "p15",
+      "metric": "stat_exact",
+      "stat": 3,
+      "ratio_to": "before_stat_exact_3",
+      "min": 1.0599,
+      "max": 1.0601
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "p15",
+      "spell": 802173
+    },
+    {
+      "action": "cast",
+      "label": "p15 casts Dragon's Wrath at the enemy (3)",
+      "actor": "p15",
+      "spell": 802173,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "Dragon's Wrath cast 3 started",
+      "actor": "p15",
+      "metric": "cast_failure",
+      "spell": 802173,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Dragon's Wrath hit the enemy 3 times",
+      "actor": "p15",
+      "metric": "spell_damage_count",
+      "spell": 802173,
+      "target": "enemy",
+      "equals": 3,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "p15 carries 3 Aspect of Magic stacks",
+      "actor": "p15",
+      "metric": "aura_stacks",
+      "spell": 681362,
+      "equals": 3,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "p15",
+      "spell": 802173
+    },
+    {
+      "action": "cast",
+      "label": "p15 casts Dragon's Wrath at the enemy (4)",
+      "actor": "p15",
+      "spell": 802173,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "Dragon's Wrath cast 4 started",
+      "actor": "p15",
+      "metric": "cast_failure",
+      "spell": 802173,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Dragon's Wrath hit the enemy 4 times",
+      "actor": "p15",
+      "metric": "spell_damage_count",
+      "spell": 802173,
+      "target": "enemy",
+      "equals": 4,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "p15 carries 4 Aspect of Magic stacks",
+      "actor": "p15",
+      "metric": "aura_stacks",
+      "spell": 681362,
+      "equals": 4,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "p15",
+      "spell": 802173
+    },
+    {
+      "action": "cast",
+      "label": "p15 casts Dragon's Wrath at the enemy (5)",
+      "actor": "p15",
+      "spell": 802173,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "Dragon's Wrath cast 5 started",
+      "actor": "p15",
+      "metric": "cast_failure",
+      "spell": 802173,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Dragon's Wrath hit the enemy 5 times",
+      "actor": "p15",
+      "metric": "spell_damage_count",
+      "spell": 802173,
+      "target": "enemy",
+      "equals": 5,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "p15 carries 5 Aspect of Magic stacks",
+      "actor": "p15",
+      "metric": "aura_stacks",
+      "spell": 681362,
+      "equals": 5,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "p15",
+      "spell": 802173
+    },
+    {
+      "action": "cast",
+      "label": "p15 casts Dragon's Wrath at the enemy (6)",
+      "actor": "p15",
+      "spell": 802173,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "Dragon's Wrath cast 6 started",
+      "actor": "p15",
+      "metric": "cast_failure",
+      "spell": 802173,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Dragon's Wrath hit the enemy 6 times",
+      "actor": "p15",
+      "metric": "spell_damage_count",
+      "spell": 802173,
+      "target": "enemy",
+      "equals": 6,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "p15 carries 6 Aspect of Magic stacks",
+      "actor": "p15",
+      "metric": "aura_stacks",
+      "spell": 681362,
+      "equals": 6,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "p15",
+      "spell": 802173
+    },
+    {
+      "action": "cast",
+      "label": "p15 casts Dragon's Wrath at the enemy (7)",
+      "actor": "p15",
+      "spell": 802173,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "Dragon's Wrath cast 7 started",
+      "actor": "p15",
+      "metric": "cast_failure",
+      "spell": 802173,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Dragon's Wrath hit the enemy 7 times",
+      "actor": "p15",
+      "metric": "spell_damage_count",
+      "spell": 802173,
+      "target": "enemy",
+      "equals": 7,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "p15 carries 7 Aspect of Magic stacks",
+      "actor": "p15",
+      "metric": "aura_stacks",
+      "spell": 681362,
+      "equals": 7,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "p15",
+      "spell": 802173
+    },
+    {
+      "action": "cast",
+      "label": "p15 casts Dragon's Wrath at the enemy (8)",
+      "actor": "p15",
+      "spell": 802173,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "Dragon's Wrath cast 8 started",
+      "actor": "p15",
+      "metric": "cast_failure",
+      "spell": 802173,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Dragon's Wrath hit the enemy 8 times",
+      "actor": "p15",
+      "metric": "spell_damage_count",
+      "spell": 802173,
+      "target": "enemy",
+      "equals": 8,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "p15 carries 8 Aspect of Magic stacks",
+      "actor": "p15",
+      "metric": "aura_stacks",
+      "spell": 681362,
+      "equals": 8,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "p15",
+      "spell": 802173
+    },
+    {
+      "action": "cast",
+      "label": "p15 casts Dragon's Wrath at the enemy (9)",
+      "actor": "p15",
+      "spell": 802173,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "Dragon's Wrath cast 9 started",
+      "actor": "p15",
+      "metric": "cast_failure",
+      "spell": 802173,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Dragon's Wrath hit the enemy 9 times",
+      "actor": "p15",
+      "metric": "spell_damage_count",
+      "spell": 802173,
+      "target": "enemy",
+      "equals": 9,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "p15 carries 9 Aspect of Magic stacks",
+      "actor": "p15",
+      "metric": "aura_stacks",
+      "spell": 681362,
+      "equals": 9,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "p15",
+      "spell": 802173
+    },
+    {
+      "action": "cast",
+      "label": "p15 casts Dragon's Wrath at the enemy (10)",
+      "actor": "p15",
+      "spell": 802173,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "Dragon's Wrath cast 10 started",
+      "actor": "p15",
+      "metric": "cast_failure",
+      "spell": 802173,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Dragon's Wrath hit the enemy 10 times",
+      "actor": "p15",
+      "metric": "spell_damage_count",
+      "spell": 802173,
+      "target": "enemy",
+      "equals": 10,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "p15 carries 10 Aspect of Magic stacks",
+      "actor": "p15",
+      "metric": "aura_stacks",
+      "spell": 681362,
+      "equals": 10,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Ten stacks raise Intellect by 10 x 3 percent",
+      "actor": "p15",
+      "metric": "stat_exact",
+      "stat": 3,
+      "ratio_to": "before_stat_exact_3",
+      "min": 1.2999,
+      "max": 1.3001
+    },
+    {
+      "action": "assert",
+      "label": "Dragon's Wrath critical chance on the enemy is at most 20 percent",
+      "actor": "p15",
+      "metric": "spell_taken_crit_chance",
+      "spell": 802173,
+      "target": "enemy",
+      "max": 20
+    },
+    {
+      "action": "assert",
+      "label": "Dragon's Wrath effect 0 outside a cast is the own-level value 49",
+      "actor": "p15",
+      "metric": "spell_effect_value",
+      "spell": 802173,
+      "effect": 0,
+      "equals": 49
+    },
+    {
+      "action": "wait",
+      "label": "Let Aspect of Magic run out (20 s)",
+      "ms": 22000
+    },
+    {
+      "action": "assert",
+      "label": "Aspect of Magic has expired",
+      "actor": "p15",
+      "metric": "aura",
+      "spell": 681362,
+      "equals": 0
+    },
+    {
+      "action": "snapshot",
+      "label": "p15 stat_0 after",
+      "actor": "p15",
+      "metric": "stat",
+      "save_as": "after_stat_0",
+      "stat": 0
+    },
+    {
+      "action": "assert",
+      "label": "p15 stat_0 after is 16 in both states",
+      "actor": "p15",
+      "metric": "stat",
+      "equals": 16,
+      "stat": 0
+    },
+    {
+      "action": "snapshot",
+      "label": "p15 stat_1 after",
+      "actor": "p15",
+      "metric": "stat",
+      "save_as": "after_stat_1",
+      "stat": 1
+    },
+    {
+      "action": "assert",
+      "label": "p15 stat_1 after is 20 in both states",
+      "actor": "p15",
+      "metric": "stat",
+      "equals": 20,
+      "stat": 1
+    },
+    {
+      "action": "snapshot",
+      "label": "p15 stat_2 after",
+      "actor": "p15",
+      "metric": "stat",
+      "save_as": "after_stat_2",
+      "stat": 2
+    },
+    {
+      "action": "assert",
+      "label": "p15 stat_2 after is 24 in both states",
+      "actor": "p15",
+      "metric": "stat",
+      "equals": 24,
+      "stat": 2
+    },
+    {
+      "action": "snapshot",
+      "label": "p15 stat_3 after",
+      "actor": "p15",
+      "metric": "stat",
+      "save_as": "after_stat_3",
+      "stat": 3
+    },
+    {
+      "action": "assert",
+      "label": "p15 stat_3 after is 47 in both states",
+      "actor": "p15",
+      "metric": "stat",
+      "equals": 47,
+      "stat": 3
+    },
+    {
+      "action": "snapshot",
+      "label": "p15 stat_4 after",
+      "actor": "p15",
+      "metric": "stat",
+      "save_as": "after_stat_4",
+      "stat": 4
+    },
+    {
+      "action": "assert",
+      "label": "p15 stat_4 after is 47 in both states",
+      "actor": "p15",
+      "metric": "stat",
+      "equals": 47,
+      "stat": 4
+    },
+    {
+      "action": "snapshot",
+      "label": "p15 stat_exact_3 after",
+      "actor": "p15",
+      "metric": "stat_exact",
+      "save_as": "after_stat_exact_3",
+      "stat": 3
+    },
+    {
+      "action": "assert",
+      "label": "p15 stat_exact_3 after is 47.0 in both states",
+      "actor": "p15",
+      "metric": "stat_exact",
+      "min": 46.999,
+      "max": 47.001,
+      "stat": 3
+    },
+    {
+      "action": "snapshot",
+      "label": "p15 max_health after",
+      "actor": "p15",
+      "metric": "max_health",
+      "save_as": "after_max_health"
+    },
+    {
+      "action": "assert",
+      "label": "p15 max_health after is 706 in both states",
+      "actor": "p15",
+      "metric": "max_health",
+      "equals": 706
+    },
+    {
+      "action": "snapshot",
+      "label": "p15 max_mana after",
+      "actor": "p15",
+      "metric": "max_power",
+      "save_as": "after_max_mana",
+      "power": 0
+    },
+    {
+      "action": "assert",
+      "label": "p15 max_mana after is 696 in both states",
+      "actor": "p15",
+      "metric": "max_power",
+      "equals": 696,
+      "power": 0
+    },
+    {
+      "action": "snapshot",
+      "label": "p15 attack_power after",
+      "actor": "p15",
+      "metric": "attack_power",
+      "save_as": "after_attack_power"
+    },
+    {
+      "action": "assert",
+      "label": "p15 attack_power after is 6 in both states",
+      "actor": "p15",
+      "metric": "attack_power",
+      "equals": 6
+    },
+    {
+      "action": "snapshot",
+      "label": "p15 ranged_attack_power after",
+      "actor": "p15",
+      "metric": "ranged_attack_power",
+      "save_as": "after_ranged_attack_power"
+    },
+    {
+      "action": "assert",
+      "label": "p15 ranged_attack_power after is 10 in both states",
+      "actor": "p15",
+      "metric": "ranged_attack_power",
+      "equals": 10
+    },
+    {
+      "action": "snapshot",
+      "label": "p15 spell_power_fire after",
+      "actor": "p15",
+      "metric": "spell_power",
+      "save_as": "after_spell_power_fire",
+      "school": 2
+    },
+    {
+      "action": "assert",
+      "label": "p15 spell_power_fire after is 100 in both states",
+      "actor": "p15",
+      "metric": "spell_power",
+      "equals": 100,
+      "school": 2
+    },
+    {
+      "action": "assert",
+      "label": "p15 stat_0 after the buff equals the read before the casts",
+      "actor": "p15",
+      "metric": "stat",
+      "relative_to": "before_stat_0",
+      "min": -0.001,
+      "max": 0.001,
+      "stat": 0
+    },
+    {
+      "action": "assert",
+      "label": "p15 stat_1 after the buff equals the read before the casts",
+      "actor": "p15",
+      "metric": "stat",
+      "relative_to": "before_stat_1",
+      "min": -0.001,
+      "max": 0.001,
+      "stat": 1
+    },
+    {
+      "action": "assert",
+      "label": "p15 stat_2 after the buff equals the read before the casts",
+      "actor": "p15",
+      "metric": "stat",
+      "relative_to": "before_stat_2",
+      "min": -0.001,
+      "max": 0.001,
+      "stat": 2
+    },
+    {
+      "action": "assert",
+      "label": "p15 stat_3 after the buff equals the read before the casts",
+      "actor": "p15",
+      "metric": "stat",
+      "relative_to": "before_stat_3",
+      "min": -0.001,
+      "max": 0.001,
+      "stat": 3
+    },
+    {
+      "action": "assert",
+      "label": "p15 stat_4 after the buff equals the read before the casts",
+      "actor": "p15",
+      "metric": "stat",
+      "relative_to": "before_stat_4",
+      "min": -0.001,
+      "max": 0.001,
+      "stat": 4
+    },
+    {
+      "action": "assert",
+      "label": "p15 stat_exact_3 after the buff equals the read before the casts",
+      "actor": "p15",
+      "metric": "stat_exact",
+      "relative_to": "before_stat_exact_3",
+      "min": -0.001,
+      "max": 0.001,
+      "stat": 3
+    },
+    {
+      "action": "assert",
+      "label": "p15 max_health after the buff equals the read before the casts",
+      "actor": "p15",
+      "metric": "max_health",
+      "relative_to": "before_max_health",
+      "min": -0.001,
+      "max": 0.001
+    },
+    {
+      "action": "assert",
+      "label": "p15 max_mana after the buff equals the read before the casts",
+      "actor": "p15",
+      "metric": "max_power",
+      "relative_to": "before_max_mana",
+      "min": -0.001,
+      "max": 0.001,
+      "power": 0
+    },
+    {
+      "action": "assert",
+      "label": "p15 attack_power after the buff equals the read before the casts",
+      "actor": "p15",
+      "metric": "attack_power",
+      "relative_to": "before_attack_power",
+      "min": -0.001,
+      "max": 0.001
+    },
+    {
+      "action": "assert",
+      "label": "p15 ranged_attack_power after the buff equals the read before the casts",
+      "actor": "p15",
+      "metric": "ranged_attack_power",
+      "relative_to": "before_ranged_attack_power",
+      "min": -0.001,
+      "max": 0.001
+    },
+    {
+      "action": "assert",
+      "label": "p15 spell_power_fire after the buff equals the read before the casts",
+      "actor": "p15",
+      "metric": "spell_power",
+      "relative_to": "before_spell_power_fire",
+      "min": -0.001,
+      "max": 0.001,
+      "school": 2
+    },
+    {
+      "action": "assert",
+      "label": "Every non-critical Dragon's Wrath hit is 47-47",
+      "actor": "p15",
+      "metric": "spell_damage_min",
+      "spell": 802173,
+      "target": "enemy",
+      "critical": false,
+      "min": 47,
+      "max": 47
+    },
+    {
+      "action": "assert",
+      "label": "Every non-critical Dragon's Wrath hit is 47-47 (max)",
+      "actor": "p15",
+      "metric": "spell_damage_max",
+      "spell": 802173,
+      "target": "enemy",
+      "critical": false,
+      "min": 47,
+      "max": 47
+    }
+  ]
+}

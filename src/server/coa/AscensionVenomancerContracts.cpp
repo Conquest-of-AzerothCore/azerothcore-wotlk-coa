@@ -1,4 +1,5 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
+#include "AscensionBattlegroundCombat.h"
 #include "AscensionVenomancer.h"
 #include "AscensionVenomancerData.h"
 #include "AscensionVenomancerVenomPayloads.h"
@@ -368,8 +369,10 @@ public:
             Unit* ally = const_cast<Unit*>(caster);
             for (auto const& row : VenomancerCoefficients)
                 if (row.spell == EnvenomedJet && row.effect == index)
-                    value += row.sp * std::max(0,ally->SpellBaseDamageBonusDone(SpellSchoolMask(row.school))) +
-                        row.ap * ally->GetTotalAttackPowerValue(BASE_ATTACK);
+                    value += row.sp * std::max(0,AscensionBattlegroundCombat::StatTermSpellPower(ally, info, index,
+                            ally->SpellBaseDamageBonusDone(SpellSchoolMask(row.school)))) +
+                        row.ap * AscensionBattlegroundCombat::StatTermAttackPower(ally, info, index, BASE_ATTACK,
+                            ally->GetTotalAttackPowerValue(BASE_ATTACK));
             value = std::clamp(value,float(INT32_MIN / 2),float(INT32_MAX / 2));
             return;
         }
@@ -396,9 +399,10 @@ public:
                 if (info->Id == 560202 || Named(info,800899) || Named(info,800901))
                     if (AuraEffect const* talent = player->GetAuraEffectOfRankedSpell(300685,EFFECT_0))
                         healing *= 1 + talent->GetAmount() / 100.0f;
-                value += sp * std::max(0,player->SpellBaseDamageBonusDone(school)) +
-                    row.ap * player->GetTotalAttackPowerValue(BASE_ATTACK) +
-                    healing * std::max(0,player->SpellBaseHealingBonusDone(info->GetSchoolMask()));
+                AscensionBattlegroundCombat::StatTermReader const terms(player, info, index);
+                value += sp * std::max(0,terms.SpellPower(school)) +
+                    row.ap * terms.AttackPower(BASE_ATTACK) +
+                    healing * std::max(0,terms.HealingPower(info->GetSchoolMask()));
             }
         if (caster != player && State(player).summons.count(caster->GetGUID()) &&
             player->HasAura(704264) && player->HasAura(Beetle) && player->HasAura(560247))

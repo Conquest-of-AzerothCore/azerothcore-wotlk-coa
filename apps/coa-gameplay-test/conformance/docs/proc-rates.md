@@ -8,7 +8,9 @@ A `procs` entry of the class file describes one proc aura:
 | `tooltip` | its `Description[enUS]`, copied verbatim from the client DBC |
 | `chance_token` | the `$h` or `$<id>h` token of the tooltip that shows the chance |
 | `trigger` | `{"action": "attack", "spell": 0}` for auto attacks, `{"action": "cast", "spell": <rank>}` for a cast at |
-| | `dummy`, with `"target": "ally"` for a cast at a second player, or `{"action": "taken_hit", "spell": <id>, |
+| | `dummy`, with `"target": "ally"` for a cast at a second player, with `"target": "self"` for a self cast (no explicit |
+| | target; the spell must name no enemy or ally target, and the trials are its completed casts `trial_casts` or the |
+| | landed hits of `trigger_lands_no_hit`, ADR 1425), or `{"action": "taken_hit", "spell": <id>, |
 | | "striker_entry": <entry>}`: a stationary striker casts `spell` at the caster (full health before every strike) and |
 | | each damage event of it on the caster is a trial; `baseline` runs the strikes before the learn (ADR 0710) |
 | | or `{"action": "avoided", "striker_entry", "swing_ms", "dodge", "parry", "strikers", "striker_auras"}`: dodged and |
@@ -20,6 +22,8 @@ A `procs` entry of the class file describes one proc aura:
 | | refreshes a charge of the trigger rank (`proc_spell`) instead of casting a spell |
 | `extra_event_terms` | further `{"metric", "spell"}` counts added to the events |
 | `events_exclude_trigger_casts` | the events count the trigger's own casts, so the completed player casts are removed |
+| | (the part's attempts less the trigger's refused casts); this holds when `proc_spell` is another spell that every |
+| | completed trigger cast casts once, and refused casts of `proc_spell` change nothing (ADR 1420) |
 | `events_per_proc` | the events in one proc |
 | `trial_readings` | readings of the trials, `{"name", "meaning", "adds", "minus_events", "trials_metric"}`, if the |
 | | text allows several; `"trials_metric": "spell_cast_count"` counts the completed trigger casts as the trials |
@@ -48,6 +52,12 @@ A `procs` entry of the class file describes one proc aura:
 | | set wields a two-handed one: part 1 first swings that main hand with the aura learned, then re-equips the own |
 | | weapon; any event in the control hits alerts, fewer landed hits than the baseline attempts are not judged (ADR 0751) |
 | `dummy_distance` | yd, 0 < d <= 100: the dummy's placement, for a ranged trigger that the melee default refuses as too close (ADR 0700); absent, the default |
+| `target_state_before_trials` | `{"wait_ms": 1000-5000}` for a `cast` trigger at the dummy in one stream |
+| | whose rank has a health `TargetAuraState` (2 below 20%, 13 below 35%): each part sets the dummy once to |
+| | `values.TARGET_HEALTH_FIXTURES` (15% or 30%) before its first trigger cast, baseline included, waits |
+| | `wait_ms` for `Unit::Update` to set the state (Unit.cpp:843-844), and reads `has_aura_state` on the dummy |
+| | then and after the last attempt; absent or unread at either read, the rate is `unmeasured`. The chance is |
+| | not forced. Refused for another trigger, a stream count above 1 or another state (ADR 1415, provisional) |
 | `status`, `reason` | `ambiguous_tooltip` or `unmodelled` for an entry without a scenario, and why |
 | `attempt_auras` | `{"spell", "stacks", "source"}` set before every cast of a `cast` trigger, for a fixture that keeps another |
 | | roll out of the trials (Blade Sermon 572548: Oath Chain at its cap, so Vindication grants no Oath: Vindication) |

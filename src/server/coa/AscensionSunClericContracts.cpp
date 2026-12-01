@@ -1,4 +1,5 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
+#include "AscensionBattlegroundCombat.h"
 #include "AscensionSunCleric.h"
 #include "AscensionSunClericData.h"
 #include "AscensionClientSpellPatches.h"
@@ -282,7 +283,7 @@ void ApplyContracts(SpellInfo* info)
             if (effect.Effect)
                 effect.Effect = SPELL_EFFECT_DUMMY;
     if (id == 680639)
-        info->Effects[2].SpellClassMask = flag96(67108864, 0, 8388608);
+        info->Effects[2].SpellClassMask = flag96(67108864, 0, 0);
     if (id == Bless)
     {
         info->AttributesEx5 &= ~SPELL_ATTR5_LIMIT_N;
@@ -344,24 +345,24 @@ public:
         Player* player = Owner(caster);
         if (!player || !info || info->SpellFamilyName != 33 || Derived(info))
             return;
+        AscensionBattlegroundCombat::StatTermReader const terms(player, info, index);
         SpellSchoolMask powerSchool = info->Id == 804752 ? SPELL_SCHOOL_MASK_HOLY : info->GetSchoolMask();
         for (auto const& row : SunClericCoefficients)
             if (row.spell == info->Id && row.effect == index)
-                value += row.sp * std::max(0, player->SpellBaseDamageBonusDone(powerSchool)) +
-                         row.ap * player->GetTotalAttackPowerValue(BASE_ATTACK) +
-                         row.healing * std::max(0, player->SpellBaseHealingBonusDone(info->GetSchoolMask())) +
-                         row.stamina * player->GetStat(STAT_STAMINA) + row.intellect * player->GetStat(STAT_INTELLECT) +
-                         row.strength * player->GetStat(STAT_STRENGTH);
+                value += row.sp * std::max(0, terms.SpellPower(powerSchool)) +
+                         row.ap * terms.AttackPower(BASE_ATTACK) +
+                         row.healing * std::max(0, terms.HealingPower(info->GetSchoolMask())) +
+                         row.stamina * terms.Stat(STAT_STAMINA) + row.intellect * terms.Stat(STAT_INTELLECT) +
+                         row.strength * terms.Stat(STAT_STRENGTH);
         if (Named(info, 500154) && !index && player->HasAura(680656))
-            value += .25f * player->GetTotalAttackPowerValue(BASE_ATTACK);
+            value += .25f * terms.AttackPower(BASE_ATTACK);
         if (Named(info, 800654) && !index)
             value += player->GetShieldBlockValue();
         if (info->Id == 807064 && !index)
             value *= 1 + State(player).sunchargeStacks * .25f;
         if (idIsJustice(info) && index == 1)
         {
-            value += .2f * (player->SpellBaseDamageBonusDone(SPELL_SCHOOL_MASK_FIRE) -
-                            player->SpellBaseDamageBonusDone(info->GetSchoolMask()));
+            value += .2f * (terms.SpellPower(SPELL_SCHOOL_MASK_FIRE) - terms.SpellPower(info->GetSchoolMask()));
         }
         value = std::clamp(value, float(INT32_MIN / 2), float(INT32_MAX / 2));
     }

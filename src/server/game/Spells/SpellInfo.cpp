@@ -16,6 +16,7 @@
  */
 
 #include "SpellInfo.h"
+#include "AscensionBattlegroundCombat.h"
 #include "Chat.h"
 #include "ConditionMgr.h"
 #include "Corpse.h"
@@ -514,6 +515,9 @@ int32 SpellEffectInfo::CalcValue(Unit const* caster, int32 const* bp, Unit const
             basePoints += randvalue;
             break;
     }
+
+    if (caster && (!bp || *bp == BasePoints))
+        basePoints = AscensionBattlegroundCombat::RankCatchUpBasePoints(caster, _spellInfo, EffectIndex, basePoints);
 
     float value = float(basePoints);
 

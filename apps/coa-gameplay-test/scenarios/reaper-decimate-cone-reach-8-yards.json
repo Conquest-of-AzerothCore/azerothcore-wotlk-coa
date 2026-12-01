@@ -1,0 +1,321 @@
+{
+  "schema": 1,
+  "name": "Decimate strikes its whole 8 yd, 54-degree frontal cone",
+  "contract": "Decimate 500523: 'Smash the ground infront of you, dealing $s2% Weapon Damage plus ${$m1+0} Physical damage in an $a1 yd frontal cone to $i enemies.' Effect[0] 121 NORMALIZED_WEAPON_DMG EffectRadiusIndex 14 (8 yd, $a1), Effect[1] 31 WEAPON_PERCENT_DAMAGE EffectRadiusIndex 0, both TargetA 54 TARGET_UNIT_CONE_ENEMY_54, MaxAffectedTargets 10. Spell::EffectWeaponDmg deals the damage at the last weapon effect only, so before owner ruling Q-r9-1 the damage reached only Effect[1]'s radius-0 cone (leeway 2.66 + combat reach 1.275 = 3.935 yd). The Reaper contract gives Effect[1] the radius of Effect[0], so the reach is 8 + 2.66 + 1.275 = 11.935 yd from the caster with a 27-degree half angle. The caster faces +x; the dummies are placed by planar offsets and their distance is checked first. Expected: the primary at 3 yd, the dummy at 6.5 yd and the two at 6 yd +-21 degrees struck once; the two at 6 yd +-33 degrees and the one at 13 yd not struck. The Decimation counter 573289 is set at 6 stacks (Decimate's enabling state). Reaper ADR 0021.",
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 30,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "reach_6_5",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "dx": 6.5,
+      "dy": 0.0,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "edge_in_left",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "dx": 5.601,
+      "dy": 2.15,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "edge_in_right",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "dx": 5.601,
+      "dy": -2.15,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "edge_out_left",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "dx": 5.032,
+      "dy": 3.268,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "edge_out_right",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "dx": 5.032,
+      "dy": -3.268,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "beyond",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "dx": 13.0,
+      "dy": 0.0,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "settle",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "caster",
+      "item": 15811
+    },
+    {
+      "action": "equip",
+      "actor": "caster",
+      "item": 15811,
+      "slot": 15
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster",
+      "skill": 229,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 500523
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 573289,
+      "stacks": 6
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: reach_6_5 stands 6.5 yd from the caster",
+      "actor": "caster",
+      "metric": "distance",
+      "target": "reach_6_5",
+      "min": 6.25,
+      "max": 6.75
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: edge_in_left stands 6 yd from the caster",
+      "actor": "caster",
+      "metric": "distance",
+      "target": "edge_in_left",
+      "min": 5.75,
+      "max": 6.25
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: edge_in_right stands 6 yd from the caster",
+      "actor": "caster",
+      "metric": "distance",
+      "target": "edge_in_right",
+      "min": 5.75,
+      "max": 6.25
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: edge_out_left stands 6 yd from the caster",
+      "actor": "caster",
+      "metric": "distance",
+      "target": "edge_out_left",
+      "min": 5.75,
+      "max": 6.25
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: edge_out_right stands 6 yd from the caster",
+      "actor": "caster",
+      "metric": "distance",
+      "target": "edge_out_right",
+      "min": 5.75,
+      "max": 6.25
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: beyond stands 13 yd from the caster",
+      "actor": "caster",
+      "metric": "distance",
+      "target": "beyond",
+      "min": 12.75,
+      "max": 13.25
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: dummy not struck before the cast",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 500523,
+      "target": "dummy",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: reach_6_5 not struck before the cast",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 500523,
+      "target": "reach_6_5",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: edge_in_left not struck before the cast",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 500523,
+      "target": "edge_in_left",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: edge_in_right not struck before the cast",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 500523,
+      "target": "edge_in_right",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: edge_out_left not struck before the cast",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 500523,
+      "target": "edge_out_left",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: edge_out_right not struck before the cast",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 500523,
+      "target": "edge_out_right",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: beyond not struck before the cast",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 500523,
+      "target": "beyond",
+      "equals": 0
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 500523,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "the primary dummy at 3 yd is struck once",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 500523,
+      "target": "dummy",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "a dummy 6.5 yd ahead, past the old 3.9 yd reach, is struck",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 500523,
+      "target": "reach_6_5",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "a dummy 6 yd away at +21 degrees (inside the 27-degree half angle) is struck",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 500523,
+      "target": "edge_in_left",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "a dummy 6 yd away at -21 degrees is struck",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 500523,
+      "target": "edge_in_right",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "a dummy 6 yd away at +33 degrees (outside the cone) is spared",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 500523,
+      "target": "edge_out_left",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "a dummy 6 yd away at -33 degrees is spared",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 500523,
+      "target": "edge_out_right",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "a dummy 13 yd ahead, past 8 yd + leeway 2.66 + combat reach 1.275, is spared",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 500523,
+      "target": "beyond",
+      "equals": 0
+    }
+  ]
+}

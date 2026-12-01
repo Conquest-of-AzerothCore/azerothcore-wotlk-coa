@@ -1,0 +1,2080 @@
+{
+  "schema": 1,
+  "name": "Battleground stat term parity counts a lifted player's flat spell power bonus of a weapon strike at the bracket top level",
+  "contract": "The key CoA.Battleground.WideBrackets.SpellParity.MatchStatTermsToTop is on (battleground_stat_term_parity true). Rule: while a lifted player (battleground lift level above the own level, output ratio R above 1) resolves a weapon effect on a player of the same non-arena battleground whose output ratio R applies to that effect (AscensionBattlegroundCombat::StatTermScope, opened by Spell::HandleEffects), Spell::EffectWeaponDmg passes the frame's factors (ActiveStatTerms) to Unit::CalculateDamage, which then computes the weapon damage through Player::CalculateMinMaxDamageWithStatTerms: the weapon damage range times F_w, the attack power (melee) or ranged attack power (ranged) times F_ap or F_rap; the flat spell power read of Unit::MeleeDamageBonusDone carries F_sp. F = G / R, G the growth of the stat term table (AscensionBattlegroundBracketsPolicy::StatTermBudget: weapon damage per second 9.79/14/23.12/28.86/41.9/47.6, attack power 75/122.5/168.5/250/383.5/700.5, spell power 19/45.5/67.5/102.5/255/388 at levels 10/15/20/29/45/59) from the own level to the lift level 29. With the key on, the flat points of a ranked weapon effect (WEAPON_DAMAGE, WEAPON_DAMAGE_NOSCHOOL, NORMALIZED_WEAPON_DMG) of a lifted player are rebased in both directions by K = mean(top rank at the lift level) / (mean(own rank) x R) (RankCatchUpBasePoints, rounded), whatever the lever-1 keys say. Auto attacks, the stored weapon damage, attack power and every stored stat are never scaled. Lever 1 is off (battleground_rank_catch_up with both members false). Warsong Gulch of the 10-29 bracket (lift level 29), harness default configuration; 10000 spell, melee and ranged hit rating and expertise rating remove misses, dodges and parries; the critical chance of every observed spell on enemy is asserted at most 20 percent. Two Alliance Human Witch Hunters (class 15), p20 (level 20) and p29 (level 29, the bracket top), each with fixture spell_power 20000, learn Dual Wield 674 and Cinder and Ashes 707317, wear Scimitar 2027 (17.25-28.75, 2.3 s, the conformance Inquisition weapon) in both hands (sword skill 43 fixtured at 5 x level) and cast Purifier's Edge ten times each at enemy, a level-29 Undead Witch Hunter (filler1 completes the teams): p20 rank 802019 (spell level 17, max 22), p29 rank 802429 (spell level 24, max 30). Effect 0 TRIGGER_SPELL_WITH_VALUE casts the main-hand hit 803357 with its own value as base points (802019: bp 19, die 1, so 20; 802429: 50); 803357 effect 0 NORMALIZED_WEAPON_DMG adds its die 1, so 21 and 51; its Spell.dbc SchoolMask 5 (Physical and Fire, tooltip \"as Fire damage\") loses its Physical bit at load (stock SpellMgr::LoadSpellInfoCustomAttributes removes SPELL_SCHOOL_MASK_NORMAL from a mask mixed with a magic school and sets SPELL_ATTR0_CU_SCHOOLMASK_NORMAL_WITH_MAGIC), so the hit is Fire: spell_uses_armor reads 0 for it while the armor mitigation of 1000 damage on enemy would leave 952-953 (both asserted), and the spell power read is the Fire one (school 2); SpellFamilyFlags[2] 128. Cinder and Ashes effect 0 (bp 24, die 1, 25, EffectSpellClassMask[2] 131200, which holds 128) is turned into the ASCENSION_SPELL_POWER_COEFFICIENT_FLAT class script by ApplyAscensionWitchHunterScalingContracts, so Unit::MeleeDamageBonusDone adds int32(spell power x 0.25 x level penalty) to 803357, and the level penalty is 1 (803357 MaxLevel 0). The accessor of that read is StatTermSpellPowerForSpell, so the hits observed are 803357 against enemy. Purifier's Edge 802019 / 802429 tooltip: \"Strike an enemy with searing blades, dealing Weapon Damage plus ${$m1+0} with both weapons as Fire damage.\" Cinder and Ashes 707317 tooltip: \"Increases the spell power scaling of Purifier's Edge and Fiery Judgement by $s1%.\" Chain: hit = trunc(round(trunc((trunc(17.25..28.75 x F_w + AP x F_ap / 14 x 2.4) + 21 + trunc(SP x 0.25)) x 0.9) x R) x 0.5), SP the int32 spell power read of MeleeDamageBonusDone, rounded after F_sp when on; the weapon roll covers the whole main-hand range (normalized speed 2.4 of a one-hand sword); the flat bonus is 21 (51 at the top) and is not rebased (it is the value of the parent's trigger effect, passed as custom base points, which SpellEffectInfo::CalcValue never rebases); 0.9 the class tuning aura 887103 effect 0 (asserted), R the output ratio, no armor reduction (the runtime school is Fire, asserted), 0.5 Resilient Constitution 552011; every truncation, rounding or ceiling also admits the neighbouring integer when its product is within 1e-4 of an integer, and the weapon roll covers every integer between the truncated minimum and maximum. p20: reads attack power 99, ranged attack power 80, spell power 20000 (asserted); R = 1.5724 (bare health 717 at level 29 over 456 at level 20); F_w = (28.86 / 23.12) / R = 0.7939, F_ap = F_rap = (250 / 168.5) / R = 0.9436, F_sp = (102.5 / 67.5) / R = 0.9658; each non-critical hit is 3575-3584 off and 3451-3457 on; for the spell power factor F_sp of the flat spell power read of MeleeDamageBonusDone alone: missing 3572-3579, inverted 3697-3704, doubled 3333-3340; with every factor missing 3575-3584, inverted 3705-3715, doubled 3331-3337; this state asserts 3451-3457. p29 is at the bracket top: R = 1, no factor, the effect value is 50-50 and each non-critical hit is 2289-2295 in both states. Stored state: for every caster the attack power, ranged attack power, Fire spell power, maximum health, the five primary stats and the stored minimum and maximum weapon damage of the three hands read after the ten casts equal the reads before them, the weapon damage fields read in the battleground equal the unscaled character-sheet value (weapon damage plus attack power / 14 x weapon speed) in both states, and the effect value read after leaving the battleground is the own-rank value. No probabilistic assertion: each burst asserts that all ten hits landed (the count without the critical filter reaches exactly 10, waited for up to 5000 ms before the burst is averaged); the windows hold every value the weapon and effect rolls can give, so any average of landed hits lies in them; crits are removed by the critical false filter and the average is asserted only when at least one non-critical hit landed, the sole failure being ten crits in a row, at most (20 / 100)^10 = 1.0e-07; target health is reset before every burst, regeneration is off, the power is refilled and the cooldown reset before every cast.",
+  "timeout_ms": 300000,
+  "location": {
+    "map": 0,
+    "x": -8914,
+    "y": -133,
+    "z": 80.6
+  },
+  "battleground_rank_catch_up": {
+    "raise_below_top": false,
+    "lower_above_top": false
+  },
+  "battleground_stat_term_parity": true,
+  "players": [
+    {
+      "id": "p20",
+      "race": 1,
+      "class": 15,
+      "level": 20,
+      "allow_regeneration": false,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "ranged_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "spell_power": 20000
+    },
+    {
+      "id": "p29",
+      "race": 1,
+      "class": 15,
+      "level": 29,
+      "allow_regeneration": false,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "ranged_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "spell_power": 20000
+    },
+    {
+      "id": "enemy",
+      "race": 5,
+      "class": 15,
+      "level": 29,
+      "allow_regeneration": false
+    },
+    {
+      "id": "filler1",
+      "race": 5,
+      "class": 15,
+      "level": 29,
+      "allow_regeneration": false
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "learn",
+      "label": "p20 learns Dual Wield 674 for the off-hand weapon requirement",
+      "actor": "p20",
+      "spell": 674
+    },
+    {
+      "action": "set_skill",
+      "actor": "p20",
+      "skill": 43,
+      "value": 100,
+      "maximum": 100
+    },
+    {
+      "action": "add_item",
+      "actor": "p20",
+      "item": 2027,
+      "count": 2
+    },
+    {
+      "action": "equip",
+      "label": "p20 equips Scimitar 2027 in the main hand",
+      "actor": "p20",
+      "item": 2027,
+      "slot": 15
+    },
+    {
+      "action": "equip",
+      "label": "p20 equips Scimitar 2027 in the off hand",
+      "actor": "p20",
+      "item": 2027,
+      "slot": 16
+    },
+    {
+      "action": "learn",
+      "label": "p20 learns Cinder and Ashes 707317",
+      "actor": "p20",
+      "spell": 707317
+    },
+    {
+      "action": "learn",
+      "label": "p29 learns Dual Wield 674 for the off-hand weapon requirement",
+      "actor": "p29",
+      "spell": 674
+    },
+    {
+      "action": "set_skill",
+      "actor": "p29",
+      "skill": 43,
+      "value": 145,
+      "maximum": 145
+    },
+    {
+      "action": "add_item",
+      "actor": "p29",
+      "item": 2027,
+      "count": 2
+    },
+    {
+      "action": "equip",
+      "label": "p29 equips Scimitar 2027 in the main hand",
+      "actor": "p29",
+      "item": 2027,
+      "slot": 15
+    },
+    {
+      "action": "equip",
+      "label": "p29 equips Scimitar 2027 in the off hand",
+      "actor": "p29",
+      "item": 2027,
+      "slot": 16
+    },
+    {
+      "action": "learn",
+      "label": "p29 learns Cinder and Ashes 707317",
+      "actor": "p29",
+      "spell": 707317
+    },
+    {
+      "action": "wait",
+      "label": "Let the weapon swap cooldown expire",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground p20 has output ratio 1",
+      "actor": "p20",
+      "metric": "battleground_output_ratio",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground p20 attack power is 99",
+      "actor": "p20",
+      "metric": "attack_power",
+      "min": 99,
+      "max": 99
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground p20 ranged attack power is 80",
+      "actor": "p20",
+      "metric": "ranged_attack_power",
+      "min": 80,
+      "max": 80
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground p20 Fire spell power is 20000",
+      "actor": "p20",
+      "metric": "spell_power",
+      "min": 20000,
+      "max": 20000,
+      "school": 2
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground p20 maximum health is 456",
+      "actor": "p20",
+      "metric": "max_health",
+      "min": 456,
+      "max": 456
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground p20 minimum main hand weapon damage is 33.5-33.52",
+      "actor": "p20",
+      "metric": "weapon_damage_min",
+      "min": 33.5,
+      "max": 33.52,
+      "hand": 0
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground p20 maximum main hand weapon damage is 45.0-45.02",
+      "actor": "p20",
+      "metric": "weapon_damage_max",
+      "min": 45.0,
+      "max": 45.02,
+      "hand": 0
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground p20 minimum off hand weapon damage is 16.75-16.77",
+      "actor": "p20",
+      "metric": "weapon_damage_min",
+      "min": 16.75,
+      "max": 16.77,
+      "hand": 1
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground p20 maximum off hand weapon damage is 22.5-22.52",
+      "actor": "p20",
+      "metric": "weapon_damage_max",
+      "min": 22.5,
+      "max": 22.52,
+      "hand": 1
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground p20 spell 802019 effect 0 is the own-rank 20-20",
+      "actor": "p20",
+      "metric": "spell_effect_value",
+      "spell": 802019,
+      "effect": 0,
+      "min": 20,
+      "max": 20
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground p29 has output ratio 1",
+      "actor": "p29",
+      "metric": "battleground_output_ratio",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground p29 attack power is 135",
+      "actor": "p29",
+      "metric": "attack_power",
+      "min": 135,
+      "max": 135
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground p29 ranged attack power is 112",
+      "actor": "p29",
+      "metric": "ranged_attack_power",
+      "min": 112,
+      "max": 112
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground p29 Fire spell power is 20000",
+      "actor": "p29",
+      "metric": "spell_power",
+      "min": 20000,
+      "max": 20000,
+      "school": 2
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground p29 maximum health is 717",
+      "actor": "p29",
+      "metric": "max_health",
+      "min": 717,
+      "max": 717
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground p29 minimum main hand weapon damage is 39.42-39.44",
+      "actor": "p29",
+      "metric": "weapon_damage_min",
+      "min": 39.42,
+      "max": 39.44,
+      "hand": 0
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground p29 maximum main hand weapon damage is 50.92-50.94",
+      "actor": "p29",
+      "metric": "weapon_damage_max",
+      "min": 50.92,
+      "max": 50.94,
+      "hand": 0
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground p29 minimum off hand weapon damage is 19.7-19.72",
+      "actor": "p29",
+      "metric": "weapon_damage_min",
+      "min": 19.7,
+      "max": 19.72,
+      "hand": 1
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground p29 maximum off hand weapon damage is 25.45-25.47",
+      "actor": "p29",
+      "metric": "weapon_damage_max",
+      "min": 25.45,
+      "max": 25.47,
+      "hand": 1
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground p29 spell 802429 effect 0 is the own-rank 50-50",
+      "actor": "p29",
+      "metric": "spell_effect_value",
+      "spell": 802429,
+      "effect": 0,
+      "min": 50,
+      "max": 50
+    },
+    {
+      "action": "client_packet",
+      "actor": "p20",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "enemy",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "p29",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "filler1",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "p20 is invited to the 10-29 bracket",
+      "actor": "p20",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "enemy is invited to the 10-29 bracket",
+      "actor": "enemy",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "p29 is invited to the 10-29 bracket",
+      "actor": "p29",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "filler1 is invited to the 10-29 bracket",
+      "actor": "filler1",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "p20",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "p20"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "p20 enters Warsong Gulch",
+      "actor": "p20",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "enemy",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "enemy"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "enemy enters Warsong Gulch",
+      "actor": "enemy",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "p29",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "p29"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "p29 enters Warsong Gulch",
+      "actor": "p29",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "filler1",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "filler1"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "filler1 enters Warsong Gulch",
+      "actor": "filler1",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "teleport",
+      "label": "p20 meets the others outdoors",
+      "actor": "p20",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "enemy meets the others outdoors",
+      "actor": "enemy",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "p29 meets the others outdoors",
+      "actor": "p29",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "filler1 meets the others outdoors",
+      "actor": "filler1",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "p20 fights for the expected side",
+      "actor": "p20",
+      "metric": "battleground_team",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "enemy fights for the expected side",
+      "actor": "enemy",
+      "metric": "battleground_team",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "p29 fights for the expected side",
+      "actor": "p29",
+      "metric": "battleground_team",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "filler1 fights for the expected side",
+      "actor": "filler1",
+      "metric": "battleground_team",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "Warsong Gulch is in progress",
+      "actor": "p20",
+      "metric": "battleground_status",
+      "equals": 3,
+      "within_ms": 180000
+    },
+    {
+      "action": "teleport",
+      "label": "p20 meets the others again once the match starts",
+      "actor": "p20",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "enemy meets the others again once the match starts",
+      "actor": "enemy",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "p29 meets the others again once the match starts",
+      "actor": "p29",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "filler1 meets the others again once the match starts",
+      "actor": "filler1",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "label": "p20 loses the entry Honorless Target",
+      "actor": "p20",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "enemy loses the entry Honorless Target",
+      "actor": "enemy",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "p29 loses the entry Honorless Target",
+      "actor": "p29",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "filler1 loses the entry Honorless Target",
+      "actor": "filler1",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "enemy carries Resilient Constitution 552011",
+      "actor": "enemy",
+      "metric": "aura",
+      "spell": 552011,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "enemy Witch Hunter class tuning aura 887103 effect 1 (damage taken from players) is 0 percent",
+      "actor": "enemy",
+      "metric": "aura_amount",
+      "spell": 887103,
+      "effect": 1,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "enemy armor is 143",
+      "actor": "enemy",
+      "metric": "armor",
+      "min": 143,
+      "max": 143
+    },
+    {
+      "action": "assert",
+      "label": "p20 class tuning aura 887103 effect 0 (damage done to players) is -10 percent",
+      "actor": "p20",
+      "metric": "aura_amount",
+      "spell": 887103,
+      "effect": 0,
+      "equals": -10
+    },
+    {
+      "action": "assert",
+      "label": "p20 has the Witch Hunter output ratio 1.5724",
+      "actor": "p20",
+      "metric": "battleground_output_ratio",
+      "min": 1.5723,
+      "max": 1.5725
+    },
+    {
+      "action": "assert",
+      "label": "In the battleground p20 spell 802019 effect 0 is 20-20",
+      "actor": "p20",
+      "metric": "spell_effect_value",
+      "spell": 802019,
+      "effect": 0,
+      "min": 20,
+      "max": 20
+    },
+    {
+      "action": "assert",
+      "label": "p20 critical chance of 803357 on enemy is at most 20 percent",
+      "actor": "p20",
+      "metric": "spell_taken_crit_chance",
+      "spell": 803357,
+      "target": "enemy",
+      "max": 20
+    },
+    {
+      "action": "assert",
+      "label": "803357 effect 0 (Spell.dbc SchoolMask 5, Fire at runtime) native armor eligibility reads 0",
+      "actor": "p20",
+      "metric": "spell_uses_armor",
+      "spell": 803357,
+      "effect": 0,
+      "min": 0,
+      "max": 0
+    },
+    {
+      "action": "assert",
+      "label": "p20 native armor mitigation of 1000 damage of 803357 on enemy, were armor applied, is 952-953",
+      "actor": "p20",
+      "metric": "armor_reduced_damage",
+      "spell": 803357,
+      "target": "enemy",
+      "min": 952,
+      "max": 953
+    },
+    {
+      "action": "assert",
+      "label": "p29 class tuning aura 887103 effect 0 (damage done to players) is -10 percent",
+      "actor": "p29",
+      "metric": "aura_amount",
+      "spell": 887103,
+      "effect": 0,
+      "equals": -10
+    },
+    {
+      "action": "assert",
+      "label": "p29 at the bracket top has output ratio 1",
+      "actor": "p29",
+      "metric": "battleground_output_ratio",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "In the battleground p29 spell 802429 effect 0 is 50-50",
+      "actor": "p29",
+      "metric": "spell_effect_value",
+      "spell": 802429,
+      "effect": 0,
+      "min": 50,
+      "max": 50
+    },
+    {
+      "action": "assert",
+      "label": "p29 critical chance of 803357 on enemy is at most 20 percent",
+      "actor": "p29",
+      "metric": "spell_taken_crit_chance",
+      "spell": 803357,
+      "target": "enemy",
+      "max": 20
+    },
+    {
+      "action": "assert",
+      "label": "803357 effect 0 (Spell.dbc SchoolMask 5, Fire at runtime) native armor eligibility reads 0",
+      "actor": "p29",
+      "metric": "spell_uses_armor",
+      "spell": 803357,
+      "effect": 0,
+      "min": 0,
+      "max": 0
+    },
+    {
+      "action": "assert",
+      "label": "p29 native armor mitigation of 1000 damage of 803357 on enemy, were armor applied, is 952-953",
+      "actor": "p29",
+      "metric": "armor_reduced_damage",
+      "spell": 803357,
+      "target": "enemy",
+      "min": 952,
+      "max": 953
+    },
+    {
+      "action": "snapshot",
+      "label": "p20 attack_power before the casts",
+      "actor": "p20",
+      "metric": "attack_power",
+      "save_as": "p20_attack_power"
+    },
+    {
+      "action": "assert",
+      "label": "In the battleground p20 attack power is the unscaled 99 in both states",
+      "actor": "p20",
+      "metric": "attack_power",
+      "min": 99,
+      "max": 99
+    },
+    {
+      "action": "snapshot",
+      "label": "p20 ranged_attack_power before the casts",
+      "actor": "p20",
+      "metric": "ranged_attack_power",
+      "save_as": "p20_ranged_attack_power"
+    },
+    {
+      "action": "assert",
+      "label": "In the battleground p20 ranged attack power is the unscaled 80 in both states",
+      "actor": "p20",
+      "metric": "ranged_attack_power",
+      "min": 80,
+      "max": 80
+    },
+    {
+      "action": "snapshot",
+      "label": "p20 spell_power before the casts",
+      "actor": "p20",
+      "metric": "spell_power",
+      "save_as": "p20_spell_power_2",
+      "school": 2
+    },
+    {
+      "action": "assert",
+      "label": "In the battleground p20 Fire spell power is the unscaled 20000 in both states",
+      "actor": "p20",
+      "metric": "spell_power",
+      "min": 20000,
+      "max": 20000,
+      "school": 2
+    },
+    {
+      "action": "snapshot",
+      "label": "p20 max_health before the casts",
+      "actor": "p20",
+      "metric": "max_health",
+      "save_as": "p20_max_health"
+    },
+    {
+      "action": "snapshot",
+      "label": "p20 stat before the casts",
+      "actor": "p20",
+      "metric": "stat",
+      "save_as": "p20_stat_0",
+      "stat": 0
+    },
+    {
+      "action": "snapshot",
+      "label": "p20 stat before the casts",
+      "actor": "p20",
+      "metric": "stat",
+      "save_as": "p20_stat_1",
+      "stat": 1
+    },
+    {
+      "action": "snapshot",
+      "label": "p20 stat before the casts",
+      "actor": "p20",
+      "metric": "stat",
+      "save_as": "p20_stat_2",
+      "stat": 2
+    },
+    {
+      "action": "snapshot",
+      "label": "p20 stat before the casts",
+      "actor": "p20",
+      "metric": "stat",
+      "save_as": "p20_stat_3",
+      "stat": 3
+    },
+    {
+      "action": "snapshot",
+      "label": "p20 stat before the casts",
+      "actor": "p20",
+      "metric": "stat",
+      "save_as": "p20_stat_4",
+      "stat": 4
+    },
+    {
+      "action": "snapshot",
+      "label": "p20 weapon_damage_min before the casts",
+      "actor": "p20",
+      "metric": "weapon_damage_min",
+      "save_as": "p20_weapon_damage_min_0",
+      "hand": 0
+    },
+    {
+      "action": "assert",
+      "label": "In the battleground p20 minimum main hand weapon damage is the unscaled 33.5-33.52 in both states",
+      "actor": "p20",
+      "metric": "weapon_damage_min",
+      "min": 33.5,
+      "max": 33.52,
+      "hand": 0
+    },
+    {
+      "action": "snapshot",
+      "label": "p20 weapon_damage_max before the casts",
+      "actor": "p20",
+      "metric": "weapon_damage_max",
+      "save_as": "p20_weapon_damage_max_0",
+      "hand": 0
+    },
+    {
+      "action": "assert",
+      "label": "In the battleground p20 maximum main hand weapon damage is the unscaled 45.0-45.02 in both states",
+      "actor": "p20",
+      "metric": "weapon_damage_max",
+      "min": 45.0,
+      "max": 45.02,
+      "hand": 0
+    },
+    {
+      "action": "snapshot",
+      "label": "p20 weapon_damage_min before the casts",
+      "actor": "p20",
+      "metric": "weapon_damage_min",
+      "save_as": "p20_weapon_damage_min_1",
+      "hand": 1
+    },
+    {
+      "action": "assert",
+      "label": "In the battleground p20 minimum off hand weapon damage is the unscaled 16.75-16.77 in both states",
+      "actor": "p20",
+      "metric": "weapon_damage_min",
+      "min": 16.75,
+      "max": 16.77,
+      "hand": 1
+    },
+    {
+      "action": "snapshot",
+      "label": "p20 weapon_damage_max before the casts",
+      "actor": "p20",
+      "metric": "weapon_damage_max",
+      "save_as": "p20_weapon_damage_max_1",
+      "hand": 1
+    },
+    {
+      "action": "assert",
+      "label": "In the battleground p20 maximum off hand weapon damage is the unscaled 22.5-22.52 in both states",
+      "actor": "p20",
+      "metric": "weapon_damage_max",
+      "min": 22.5,
+      "max": 22.52,
+      "hand": 1
+    },
+    {
+      "action": "snapshot",
+      "label": "p20 weapon_damage_min before the casts",
+      "actor": "p20",
+      "metric": "weapon_damage_min",
+      "save_as": "p20_weapon_damage_min_2",
+      "hand": 2
+    },
+    {
+      "action": "snapshot",
+      "label": "p20 weapon_damage_max before the casts",
+      "actor": "p20",
+      "metric": "weapon_damage_max",
+      "save_as": "p20_weapon_damage_max_2",
+      "hand": 2
+    },
+    {
+      "action": "snapshot",
+      "label": "p29 attack_power before the casts",
+      "actor": "p29",
+      "metric": "attack_power",
+      "save_as": "p29_attack_power"
+    },
+    {
+      "action": "assert",
+      "label": "In the battleground p29 attack power is the unscaled 135 in both states",
+      "actor": "p29",
+      "metric": "attack_power",
+      "min": 135,
+      "max": 135
+    },
+    {
+      "action": "snapshot",
+      "label": "p29 ranged_attack_power before the casts",
+      "actor": "p29",
+      "metric": "ranged_attack_power",
+      "save_as": "p29_ranged_attack_power"
+    },
+    {
+      "action": "assert",
+      "label": "In the battleground p29 ranged attack power is the unscaled 112 in both states",
+      "actor": "p29",
+      "metric": "ranged_attack_power",
+      "min": 112,
+      "max": 112
+    },
+    {
+      "action": "snapshot",
+      "label": "p29 spell_power before the casts",
+      "actor": "p29",
+      "metric": "spell_power",
+      "save_as": "p29_spell_power_2",
+      "school": 2
+    },
+    {
+      "action": "assert",
+      "label": "In the battleground p29 Fire spell power is the unscaled 20000 in both states",
+      "actor": "p29",
+      "metric": "spell_power",
+      "min": 20000,
+      "max": 20000,
+      "school": 2
+    },
+    {
+      "action": "snapshot",
+      "label": "p29 max_health before the casts",
+      "actor": "p29",
+      "metric": "max_health",
+      "save_as": "p29_max_health"
+    },
+    {
+      "action": "snapshot",
+      "label": "p29 stat before the casts",
+      "actor": "p29",
+      "metric": "stat",
+      "save_as": "p29_stat_0",
+      "stat": 0
+    },
+    {
+      "action": "snapshot",
+      "label": "p29 stat before the casts",
+      "actor": "p29",
+      "metric": "stat",
+      "save_as": "p29_stat_1",
+      "stat": 1
+    },
+    {
+      "action": "snapshot",
+      "label": "p29 stat before the casts",
+      "actor": "p29",
+      "metric": "stat",
+      "save_as": "p29_stat_2",
+      "stat": 2
+    },
+    {
+      "action": "snapshot",
+      "label": "p29 stat before the casts",
+      "actor": "p29",
+      "metric": "stat",
+      "save_as": "p29_stat_3",
+      "stat": 3
+    },
+    {
+      "action": "snapshot",
+      "label": "p29 stat before the casts",
+      "actor": "p29",
+      "metric": "stat",
+      "save_as": "p29_stat_4",
+      "stat": 4
+    },
+    {
+      "action": "snapshot",
+      "label": "p29 weapon_damage_min before the casts",
+      "actor": "p29",
+      "metric": "weapon_damage_min",
+      "save_as": "p29_weapon_damage_min_0",
+      "hand": 0
+    },
+    {
+      "action": "assert",
+      "label": "In the battleground p29 minimum main hand weapon damage is the unscaled 39.42-39.44 in both states",
+      "actor": "p29",
+      "metric": "weapon_damage_min",
+      "min": 39.42,
+      "max": 39.44,
+      "hand": 0
+    },
+    {
+      "action": "snapshot",
+      "label": "p29 weapon_damage_max before the casts",
+      "actor": "p29",
+      "metric": "weapon_damage_max",
+      "save_as": "p29_weapon_damage_max_0",
+      "hand": 0
+    },
+    {
+      "action": "assert",
+      "label": "In the battleground p29 maximum main hand weapon damage is the unscaled 50.92-50.94 in both states",
+      "actor": "p29",
+      "metric": "weapon_damage_max",
+      "min": 50.92,
+      "max": 50.94,
+      "hand": 0
+    },
+    {
+      "action": "snapshot",
+      "label": "p29 weapon_damage_min before the casts",
+      "actor": "p29",
+      "metric": "weapon_damage_min",
+      "save_as": "p29_weapon_damage_min_1",
+      "hand": 1
+    },
+    {
+      "action": "assert",
+      "label": "In the battleground p29 minimum off hand weapon damage is the unscaled 19.7-19.72 in both states",
+      "actor": "p29",
+      "metric": "weapon_damage_min",
+      "min": 19.7,
+      "max": 19.72,
+      "hand": 1
+    },
+    {
+      "action": "snapshot",
+      "label": "p29 weapon_damage_max before the casts",
+      "actor": "p29",
+      "metric": "weapon_damage_max",
+      "save_as": "p29_weapon_damage_max_1",
+      "hand": 1
+    },
+    {
+      "action": "assert",
+      "label": "In the battleground p29 maximum off hand weapon damage is the unscaled 25.45-25.47 in both states",
+      "actor": "p29",
+      "metric": "weapon_damage_max",
+      "min": 25.45,
+      "max": 25.47,
+      "hand": 1
+    },
+    {
+      "action": "snapshot",
+      "label": "p29 weapon_damage_min before the casts",
+      "actor": "p29",
+      "metric": "weapon_damage_min",
+      "save_as": "p29_weapon_damage_min_2",
+      "hand": 2
+    },
+    {
+      "action": "snapshot",
+      "label": "p29 weapon_damage_max before the casts",
+      "actor": "p29",
+      "metric": "weapon_damage_max",
+      "save_as": "p29_weapon_damage_max_2",
+      "hand": 2
+    },
+    {
+      "action": "learn",
+      "actor": "p20",
+      "spell": 802019
+    },
+    {
+      "action": "learn",
+      "actor": "p29",
+      "spell": 802429
+    },
+    {
+      "action": "set_health",
+      "label": "enemy survives ten p20 Purifier's Edge casts",
+      "actor": "enemy",
+      "value": 100000,
+      "maximum": 100000
+    },
+    {
+      "action": "set_power",
+      "actor": "p20",
+      "power": 0,
+      "value": 451
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "p20",
+      "spell": 802019
+    },
+    {
+      "action": "cast",
+      "label": "p20 casts Purifier's Edge 802019 at enemy (1)",
+      "actor": "p20",
+      "spell": 802019,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "p20",
+      "power": 0,
+      "value": 451
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "p20",
+      "spell": 802019
+    },
+    {
+      "action": "cast",
+      "label": "p20 casts Purifier's Edge 802019 at enemy (2)",
+      "actor": "p20",
+      "spell": 802019,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "p20",
+      "power": 0,
+      "value": 451
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "p20",
+      "spell": 802019
+    },
+    {
+      "action": "cast",
+      "label": "p20 casts Purifier's Edge 802019 at enemy (3)",
+      "actor": "p20",
+      "spell": 802019,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "p20",
+      "power": 0,
+      "value": 451
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "p20",
+      "spell": 802019
+    },
+    {
+      "action": "cast",
+      "label": "p20 casts Purifier's Edge 802019 at enemy (4)",
+      "actor": "p20",
+      "spell": 802019,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "p20",
+      "power": 0,
+      "value": 451
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "p20",
+      "spell": 802019
+    },
+    {
+      "action": "cast",
+      "label": "p20 casts Purifier's Edge 802019 at enemy (5)",
+      "actor": "p20",
+      "spell": 802019,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "p20",
+      "power": 0,
+      "value": 451
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "p20",
+      "spell": 802019
+    },
+    {
+      "action": "cast",
+      "label": "p20 casts Purifier's Edge 802019 at enemy (6)",
+      "actor": "p20",
+      "spell": 802019,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "p20",
+      "power": 0,
+      "value": 451
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "p20",
+      "spell": 802019
+    },
+    {
+      "action": "cast",
+      "label": "p20 casts Purifier's Edge 802019 at enemy (7)",
+      "actor": "p20",
+      "spell": 802019,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "p20",
+      "power": 0,
+      "value": 451
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "p20",
+      "spell": 802019
+    },
+    {
+      "action": "cast",
+      "label": "p20 casts Purifier's Edge 802019 at enemy (8)",
+      "actor": "p20",
+      "spell": 802019,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "p20",
+      "power": 0,
+      "value": 451
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "p20",
+      "spell": 802019
+    },
+    {
+      "action": "cast",
+      "label": "p20 casts Purifier's Edge 802019 at enemy (9)",
+      "actor": "p20",
+      "spell": 802019,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "p20",
+      "power": 0,
+      "value": 451
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "p20",
+      "spell": 802019
+    },
+    {
+      "action": "cast",
+      "label": "p20 casts Purifier's Edge 802019 at enemy (10)",
+      "actor": "p20",
+      "spell": 802019,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "All ten p20 hits of 803357 landed on enemy, critical or not",
+      "actor": "p20",
+      "metric": "spell_damage_count",
+      "spell": 803357,
+      "target": "enemy",
+      "equals": 10,
+      "within_ms": 5000
+    },
+    {
+      "action": "snapshot",
+      "actor": "p20",
+      "metric": "spell_damage_count",
+      "save_as": "p20_803357_hits",
+      "spell": 803357,
+      "target": "enemy",
+      "critical": false
+    },
+    {
+      "action": "assert",
+      "label": "At least one non-critical p20 803357 hit landed on enemy",
+      "actor": "p20",
+      "metric": "spell_damage_count",
+      "min": 1,
+      "spell": 803357,
+      "target": "enemy",
+      "critical": false
+    },
+    {
+      "action": "assert",
+      "label": "Each non-critical p20 Purifier's Edge 803357 hit averages 3451-3457",
+      "actor": "p20",
+      "metric": "spell_damage_total",
+      "ratio_to": "p20_803357_hits",
+      "min": 3451,
+      "max": 3457,
+      "spell": 803357,
+      "target": "enemy",
+      "critical": false
+    },
+    {
+      "action": "set_health",
+      "label": "enemy survives ten p29 Purifier's Edge casts",
+      "actor": "enemy",
+      "value": 100000,
+      "maximum": 100000
+    },
+    {
+      "action": "set_power",
+      "actor": "p29",
+      "power": 0,
+      "value": 745
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "p29",
+      "spell": 802429
+    },
+    {
+      "action": "cast",
+      "label": "p29 casts Purifier's Edge 802429 at enemy (1)",
+      "actor": "p29",
+      "spell": 802429,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "p29",
+      "power": 0,
+      "value": 745
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "p29",
+      "spell": 802429
+    },
+    {
+      "action": "cast",
+      "label": "p29 casts Purifier's Edge 802429 at enemy (2)",
+      "actor": "p29",
+      "spell": 802429,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "p29",
+      "power": 0,
+      "value": 745
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "p29",
+      "spell": 802429
+    },
+    {
+      "action": "cast",
+      "label": "p29 casts Purifier's Edge 802429 at enemy (3)",
+      "actor": "p29",
+      "spell": 802429,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "p29",
+      "power": 0,
+      "value": 745
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "p29",
+      "spell": 802429
+    },
+    {
+      "action": "cast",
+      "label": "p29 casts Purifier's Edge 802429 at enemy (4)",
+      "actor": "p29",
+      "spell": 802429,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "p29",
+      "power": 0,
+      "value": 745
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "p29",
+      "spell": 802429
+    },
+    {
+      "action": "cast",
+      "label": "p29 casts Purifier's Edge 802429 at enemy (5)",
+      "actor": "p29",
+      "spell": 802429,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "p29",
+      "power": 0,
+      "value": 745
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "p29",
+      "spell": 802429
+    },
+    {
+      "action": "cast",
+      "label": "p29 casts Purifier's Edge 802429 at enemy (6)",
+      "actor": "p29",
+      "spell": 802429,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "p29",
+      "power": 0,
+      "value": 745
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "p29",
+      "spell": 802429
+    },
+    {
+      "action": "cast",
+      "label": "p29 casts Purifier's Edge 802429 at enemy (7)",
+      "actor": "p29",
+      "spell": 802429,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "p29",
+      "power": 0,
+      "value": 745
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "p29",
+      "spell": 802429
+    },
+    {
+      "action": "cast",
+      "label": "p29 casts Purifier's Edge 802429 at enemy (8)",
+      "actor": "p29",
+      "spell": 802429,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "p29",
+      "power": 0,
+      "value": 745
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "p29",
+      "spell": 802429
+    },
+    {
+      "action": "cast",
+      "label": "p29 casts Purifier's Edge 802429 at enemy (9)",
+      "actor": "p29",
+      "spell": 802429,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "p29",
+      "power": 0,
+      "value": 745
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "p29",
+      "spell": 802429
+    },
+    {
+      "action": "cast",
+      "label": "p29 casts Purifier's Edge 802429 at enemy (10)",
+      "actor": "p29",
+      "spell": 802429,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "All ten p29 hits of 803357 landed on enemy, critical or not",
+      "actor": "p29",
+      "metric": "spell_damage_count",
+      "spell": 803357,
+      "target": "enemy",
+      "equals": 10,
+      "within_ms": 5000
+    },
+    {
+      "action": "snapshot",
+      "actor": "p29",
+      "metric": "spell_damage_count",
+      "save_as": "p29_803357_hits",
+      "spell": 803357,
+      "target": "enemy",
+      "critical": false
+    },
+    {
+      "action": "assert",
+      "label": "At least one non-critical p29 803357 hit landed on enemy",
+      "actor": "p29",
+      "metric": "spell_damage_count",
+      "min": 1,
+      "spell": 803357,
+      "target": "enemy",
+      "critical": false
+    },
+    {
+      "action": "assert",
+      "label": "Each non-critical p29 Purifier's Edge 803357 hit averages 2289-2295",
+      "actor": "p29",
+      "metric": "spell_damage_total",
+      "ratio_to": "p29_803357_hits",
+      "min": 2289,
+      "max": 2295,
+      "spell": 803357,
+      "target": "enemy",
+      "critical": false
+    },
+    {
+      "action": "assert",
+      "label": "p20 attack power after the casts equals the read before them",
+      "actor": "p20",
+      "metric": "attack_power",
+      "relative_to": "p20_attack_power",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "p20 ranged attack power after the casts equals the read before them",
+      "actor": "p20",
+      "metric": "ranged_attack_power",
+      "relative_to": "p20_ranged_attack_power",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "p20 Fire spell power after the casts equals the read before them",
+      "actor": "p20",
+      "metric": "spell_power",
+      "relative_to": "p20_spell_power_2",
+      "equals": 0,
+      "school": 2
+    },
+    {
+      "action": "assert",
+      "label": "p20 maximum health after the casts equals the read before them",
+      "actor": "p20",
+      "metric": "max_health",
+      "relative_to": "p20_max_health",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "p20 Strength after the casts equals the read before them",
+      "actor": "p20",
+      "metric": "stat",
+      "relative_to": "p20_stat_0",
+      "equals": 0,
+      "stat": 0
+    },
+    {
+      "action": "assert",
+      "label": "p20 Agility after the casts equals the read before them",
+      "actor": "p20",
+      "metric": "stat",
+      "relative_to": "p20_stat_1",
+      "equals": 0,
+      "stat": 1
+    },
+    {
+      "action": "assert",
+      "label": "p20 Stamina after the casts equals the read before them",
+      "actor": "p20",
+      "metric": "stat",
+      "relative_to": "p20_stat_2",
+      "equals": 0,
+      "stat": 2
+    },
+    {
+      "action": "assert",
+      "label": "p20 Intellect after the casts equals the read before them",
+      "actor": "p20",
+      "metric": "stat",
+      "relative_to": "p20_stat_3",
+      "equals": 0,
+      "stat": 3
+    },
+    {
+      "action": "assert",
+      "label": "p20 Spirit after the casts equals the read before them",
+      "actor": "p20",
+      "metric": "stat",
+      "relative_to": "p20_stat_4",
+      "equals": 0,
+      "stat": 4
+    },
+    {
+      "action": "assert",
+      "label": "p20 minimum main hand weapon damage after the casts equals the read before them",
+      "actor": "p20",
+      "metric": "weapon_damage_min",
+      "relative_to": "p20_weapon_damage_min_0",
+      "equals": 0,
+      "hand": 0
+    },
+    {
+      "action": "assert",
+      "label": "p20 maximum main hand weapon damage after the casts equals the read before them",
+      "actor": "p20",
+      "metric": "weapon_damage_max",
+      "relative_to": "p20_weapon_damage_max_0",
+      "equals": 0,
+      "hand": 0
+    },
+    {
+      "action": "assert",
+      "label": "p20 minimum off hand weapon damage after the casts equals the read before them",
+      "actor": "p20",
+      "metric": "weapon_damage_min",
+      "relative_to": "p20_weapon_damage_min_1",
+      "equals": 0,
+      "hand": 1
+    },
+    {
+      "action": "assert",
+      "label": "p20 maximum off hand weapon damage after the casts equals the read before them",
+      "actor": "p20",
+      "metric": "weapon_damage_max",
+      "relative_to": "p20_weapon_damage_max_1",
+      "equals": 0,
+      "hand": 1
+    },
+    {
+      "action": "assert",
+      "label": "p20 minimum ranged weapon damage after the casts equals the read before them",
+      "actor": "p20",
+      "metric": "weapon_damage_min",
+      "relative_to": "p20_weapon_damage_min_2",
+      "equals": 0,
+      "hand": 2
+    },
+    {
+      "action": "assert",
+      "label": "p20 maximum ranged weapon damage after the casts equals the read before them",
+      "actor": "p20",
+      "metric": "weapon_damage_max",
+      "relative_to": "p20_weapon_damage_max_2",
+      "equals": 0,
+      "hand": 2
+    },
+    {
+      "action": "assert",
+      "label": "p29 attack power after the casts equals the read before them",
+      "actor": "p29",
+      "metric": "attack_power",
+      "relative_to": "p29_attack_power",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "p29 ranged attack power after the casts equals the read before them",
+      "actor": "p29",
+      "metric": "ranged_attack_power",
+      "relative_to": "p29_ranged_attack_power",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "p29 Fire spell power after the casts equals the read before them",
+      "actor": "p29",
+      "metric": "spell_power",
+      "relative_to": "p29_spell_power_2",
+      "equals": 0,
+      "school": 2
+    },
+    {
+      "action": "assert",
+      "label": "p29 maximum health after the casts equals the read before them",
+      "actor": "p29",
+      "metric": "max_health",
+      "relative_to": "p29_max_health",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "p29 Strength after the casts equals the read before them",
+      "actor": "p29",
+      "metric": "stat",
+      "relative_to": "p29_stat_0",
+      "equals": 0,
+      "stat": 0
+    },
+    {
+      "action": "assert",
+      "label": "p29 Agility after the casts equals the read before them",
+      "actor": "p29",
+      "metric": "stat",
+      "relative_to": "p29_stat_1",
+      "equals": 0,
+      "stat": 1
+    },
+    {
+      "action": "assert",
+      "label": "p29 Stamina after the casts equals the read before them",
+      "actor": "p29",
+      "metric": "stat",
+      "relative_to": "p29_stat_2",
+      "equals": 0,
+      "stat": 2
+    },
+    {
+      "action": "assert",
+      "label": "p29 Intellect after the casts equals the read before them",
+      "actor": "p29",
+      "metric": "stat",
+      "relative_to": "p29_stat_3",
+      "equals": 0,
+      "stat": 3
+    },
+    {
+      "action": "assert",
+      "label": "p29 Spirit after the casts equals the read before them",
+      "actor": "p29",
+      "metric": "stat",
+      "relative_to": "p29_stat_4",
+      "equals": 0,
+      "stat": 4
+    },
+    {
+      "action": "assert",
+      "label": "p29 minimum main hand weapon damage after the casts equals the read before them",
+      "actor": "p29",
+      "metric": "weapon_damage_min",
+      "relative_to": "p29_weapon_damage_min_0",
+      "equals": 0,
+      "hand": 0
+    },
+    {
+      "action": "assert",
+      "label": "p29 maximum main hand weapon damage after the casts equals the read before them",
+      "actor": "p29",
+      "metric": "weapon_damage_max",
+      "relative_to": "p29_weapon_damage_max_0",
+      "equals": 0,
+      "hand": 0
+    },
+    {
+      "action": "assert",
+      "label": "p29 minimum off hand weapon damage after the casts equals the read before them",
+      "actor": "p29",
+      "metric": "weapon_damage_min",
+      "relative_to": "p29_weapon_damage_min_1",
+      "equals": 0,
+      "hand": 1
+    },
+    {
+      "action": "assert",
+      "label": "p29 maximum off hand weapon damage after the casts equals the read before them",
+      "actor": "p29",
+      "metric": "weapon_damage_max",
+      "relative_to": "p29_weapon_damage_max_1",
+      "equals": 0,
+      "hand": 1
+    },
+    {
+      "action": "assert",
+      "label": "p29 minimum ranged weapon damage after the casts equals the read before them",
+      "actor": "p29",
+      "metric": "weapon_damage_min",
+      "relative_to": "p29_weapon_damage_min_2",
+      "equals": 0,
+      "hand": 2
+    },
+    {
+      "action": "assert",
+      "label": "p29 maximum ranged weapon damage after the casts equals the read before them",
+      "actor": "p29",
+      "metric": "weapon_damage_max",
+      "relative_to": "p29_weapon_damage_max_2",
+      "equals": 0,
+      "hand": 2
+    },
+    {
+      "action": "teleport",
+      "label": "p20 leaves Warsong Gulch by teleport, as combat blocks the leave packet",
+      "actor": "p20",
+      "ignore_access": true,
+      "map": 0,
+      "x": -8914,
+      "y": -133,
+      "z": 80.6
+    },
+    {
+      "action": "assert",
+      "label": "p20 leaves Warsong Gulch",
+      "actor": "p20",
+      "metric": "map_id",
+      "equals": 0,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "p20 output ratio is 1 after leaving",
+      "actor": "p20",
+      "metric": "battleground_output_ratio",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "After leaving, p20 spell 802019 effect 0 is the own-rank 20-20",
+      "actor": "p20",
+      "metric": "spell_effect_value",
+      "spell": 802019,
+      "effect": 0,
+      "min": 20,
+      "max": 20
+    }
+  ]
+}

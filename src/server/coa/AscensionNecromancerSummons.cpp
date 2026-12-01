@@ -466,7 +466,7 @@ void Order(Player* player, Unit* target, uint32 spell)
     for (Creature* minion : Minions(player))
     {
         if (!Responds(minion->GetEntry(), spell) || !minion->IsWithinDistInMap(target, 60.0f) ||
-            !minion->IsWithinLOSInMap(target))
+            !minion->IsWithinLOSInMap(target, VMAP::ModelIgnoreFlags::M2))
             continue;
         minion->AI()->SetGUID(target->GetGUID(), 1);
         minion->AI()->SetData(1, spell);
