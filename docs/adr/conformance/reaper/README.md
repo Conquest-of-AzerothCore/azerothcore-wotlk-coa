@@ -7,18 +7,18 @@ never renumbered once published. Decisions that bind every class stay in `docs/a
 
 | ADR | Title | Note |
 |---|---|---|
-| [0001](0001-reaper-base-spells-in-extra-spells.md) | Reaper base spells in extra_spells | proposed |
-| [0002](0002-reaper-weapon-sets.md) | Reaper weapon sets | proposed |
+| [0001](0001-reaper-base-spells-in-extra-spells.md) | Reaper base spells in extra_spells | accepted |
+| [0002](0002-reaper-weapon-sets.md) | Reaper weapon sets | accepted |
 | [0003](0003-reaper-power-coefficients.md) | Reaper attack power coefficients from the tooltips | accepted |
-| [0004](0004-ethereal-guard-joins-the-raid-damage-reduction-group.md) | Ethereal Guard joins the raid damage reduction group | proposed |
-| [0005](0005-doomrend-on-a-ruin-target-grants-ruinous-frenzy.md) | Doomrend on a Ruin target grants Ruinous Frenzy | proposed |
-| [0006](0006-painmail-keeps-only-the-hit-handler.md) | Painmail keeps only the hit handler | proposed |
-| [0007](0007-between-shadows-grants-through-its-proc-only.md) | Between Shadows grants its Reaped Soul through its proc only | proposed |
-| [0008](0008-tormented-soul-heal-follows-its-tooltip.md) | Tormented Soul heal follows its tooltip | proposed |
-| [0009](0009-dirge-dagger-factor-with-a-dagger-in-either-hand.md) | Dirge dagger factor with a dagger in either hand | proposed |
+| [0004](0004-ethereal-guard-joins-the-raid-damage-reduction-group.md) | Ethereal Guard joins the raid damage reduction group | accepted |
+| [0005](0005-doomrend-on-a-ruin-target-grants-ruinous-frenzy.md) | Doomrend on a Ruin target grants Ruinous Frenzy | accepted |
+| [0006](0006-painmail-keeps-only-the-hit-handler.md) | Painmail keeps only the hit handler | accepted |
+| [0007](0007-between-shadows-grants-through-its-proc-only.md) | Between Shadows grants its Reaped Soul through its proc only | accepted |
+| [0008](0008-tormented-soul-heal-follows-its-tooltip.md) | Tormented Soul heal follows its tooltip | accepted |
+| [0009](0009-dirge-dagger-factor-with-a-dagger-in-either-hand.md) | Dirge dagger factor with a dagger in either hand | accepted |
 | [0010](0010-deathstalker-applies-anxiety-only-to-humanoids.md) | Deathstalker applies Anxiety only to Humanoids | superseded by 0020 |
-| [0011](0011-soulslam-generates-its-runic-power.md) | Soulslam generates its Runic Power | proposed |
-| [0012](0012-darkrend-scythe-stacks-without-refreshing.md) | Darkrend Scythe stacks without refreshing | proposed |
+| [0011](0011-soulslam-generates-its-runic-power.md) | Soulslam generates its Runic Power | accepted |
+| [0012](0012-darkrend-scythe-stacks-without-refreshing.md) | Darkrend Scythe stacks without refreshing | accepted |
 | [0013](0013-reliquary-launches-one-soul-bolt-per-stored-soul.md) | Reliquary of the Lost launches one Soul Bolt per stored soul | accepted |
 | [0014](0014-masochistic-rage-self-damage-scales-with-attack-power.md) | Masochistic Rage self damage scales with attack power | accepted |
 | [0015](0015-deathstalker-breaks-when-the-reaper-deals-damage.md) | Deathstalker breaks when the Reaper deals damage | accepted |
@@ -38,8 +38,9 @@ never renumbered once published. Decisions that bind every class stay in `docs/a
 | [0029](0029-trust-order-live-logs-then-dbc-then-tooltip.md) | Trust order: live logs, then DBC values, then tooltip text | accepted for the Reaper; G-44 proposed |
 | [0030](0030-soul-infusion-spenders-energize-through-355461.md) | Soulrend, Doomrend, Requiem and Withering Touch energize through Energize Runic Power 355461 | accepted (owner, Q-ex-1); amount superseded by 0032 |
 | [0031](0031-tormented-souls-energizes-per-reaped-soul.md) | Tormented Souls energizes Runic Power once per consumed Reaped Soul | accepted (owner, F-ex-1) |
-| [0032](0032-reap-and-soul-infusion-spenders-runic-power-amounts.md) | Reap grants 20 Runic Power and the Soul Infusion spenders roll 20 to 30 | accepted (owner, player recollection); Backswing note amended by 0033 |
+| [0032](0032-reap-and-soul-infusion-spenders-runic-power-amounts.md) | Reap grants 20 Runic Power and the Soul Infusion spenders roll 20 to 30 | accepted (owner, player recollection); Backswing note amended by 0033; Reap part superseded by 0034 |
 | [0033](0033-backswing-reaches-only-reap-and-dirge.md) | Backswing raises the Runic Power of Reap and Dirge only | accepted (owner ruling) |
+| [0034](0034-reap-energizes-through-355461.md) | Reap energizes through Energize Runic Power 355461 | accepted (owner ruling) |
 
 ## Count of record
 

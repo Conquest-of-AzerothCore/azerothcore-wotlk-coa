@@ -94,7 +94,7 @@ public:
         if (!reap && !dirge && !IsInRanges(SoulInfusionSpenderRanks, spellId))
             return;
 
-        uint32 const energizeId = dirge ? SPELL_ENERGIZE_RUNIC_POWER : SPELL_ENERGIZE_RUNIC_POWER_20;
+        uint32 const energizeId = reap || dirge ? SPELL_ENERGIZE_RUNIC_POWER : SPELL_ENERGIZE_RUNIC_POWER_20;
         SpellInfo const* energize = sSpellMgr->GetSpellInfo(energizeId);
         if (!IsRunicPowerEnergize(energize) || !spell->TryMarkScriptEventHandled(REAPER_RUNIC_POWER_GAIN_EVENT))
             return;
