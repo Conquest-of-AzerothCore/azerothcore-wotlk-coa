@@ -1,4 +1,4 @@
-# 1393. A kept hit_ratio sizing is capped at what one scenario holds
+# 1435. A kept hit_ratio sizing is capped at what one scenario holds
 
 - Status: proposed (provisional number, renumbered at merge)
 - Date: 2026-11-30

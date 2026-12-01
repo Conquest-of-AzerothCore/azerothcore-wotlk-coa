@@ -3,7 +3,7 @@
 - Status: proposed (provisional number, renumbered at merge)
 - Date: 2026-11-30
 - Decided by: Reaper tool lane 1, batch 7 (lot B claim 308 observation); shared tool change under O-12
-- Extends: ADR 1392 (a wording added to a `STATE_PROMISES` row)
+- Extends: ADR 1434 (a wording added to a `STATE_PROMISES` row)
 
 ## Context
 

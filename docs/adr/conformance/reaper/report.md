@@ -26,7 +26,7 @@ Source key (paths are relative to P unless they start with `docs/`, `src/` or `d
 | TA | `text-align.md` (client texts to align) |
 | FINAL | `flow/final/summary.md` (part D author) |
 | COST | `pair/cost.json` |
-| ADR n | `docs/adr/conformance/reaper/n-*.md` (Reaper) or `docs/adr/n-*.md` (shared, provisional numbers 1392 and up) |
+| ADR n | `docs/adr/conformance/reaper/n-*.md` (Reaper) or `docs/adr/n-*.md` (shared, provisional numbers 1395 and up) |
 
 ## 1. Scope
 
@@ -46,7 +46,7 @@ Source key (paths are relative to P unless they start with `docs/`, `src/` or `d
   `AscensionReaper*` files, `AscensionCustomResourceData.h`, `CoAGameplayTest.cpp`) and the engine files `Unit.cpp`
   and `SpellAuraEffects.cpp`; 79 files under `apps/coa-gameplay-test/conformance`, 41 under
   `apps/coa-gameplay-test/scenarios`, 2 under `apps/coa-tests/mountain_and_reflexes`, the Reaper ADR folder and the
-  shared ADRs 1392 to 1433 (none exists on `origin/main`, whose highest is 1391).
+  shared ADRs 1395 to 1436 (`origin/main` highest is 1394).
 
 ## 2. Coverage by final status
 
@@ -319,9 +319,9 @@ a server fix (ADR 0027), not a text item; 40 is engine rounding.
 
 | ADR | Title |
 |---|---|
-| [1392](../../1392-a-taken-spell-hit-read-promises-a-reduced-chance-for-spells-to-hit.md) | A taken spell hit read promises a reduced chance for spells to hit |
-| [1393](../../1393-a-kept-hit-ratio-sizing-is-capped-at-what-one-scenario-holds.md) | A kept hit_ratio sizing is capped at what one scenario holds |
-| [1394](../../1394-a-cast-leech-ratio-can-read-another-damage-spell-and-wait-over-ticks.md) | A cast leech ratio can read another damage spell and wait over ticks |
+| [1434](../../1434-a-taken-spell-hit-read-promises-a-reduced-chance-for-spells-to-hit.md) | A taken spell hit read promises a reduced chance for spells to hit |
+| [1435](../../1435-a-kept-hit-ratio-sizing-is-capped-at-what-one-scenario-holds.md) | A kept hit_ratio sizing is capped at what one scenario holds |
+| [1436](../../1436-a-cast-leech-ratio-can-read-another-damage-spell-and-wait-over-ticks.md) | A cast leech ratio can read another damage spell and wait over ticks |
 | [1395](../../1395-a-cost-gate-can-set-auras-on-the-dummy-before-each-gated-cast.md) | A cost gate can set auras on the dummy before each gated cast |
 | [1396](../../1396-an-energize-range-can-judge-one-bound.md) | An energize range can judge one bound |
 | [1397](../../1397-a-hit-ratio-can-read-heals-on-the-caster-for-casts-at-the-dummy.md) | A hit ratio can read heals on the caster for casts at the dummy |
@@ -427,5 +427,5 @@ finishing work are not in it.
   re-audit steps.
 - `FINISHED_CLASSES` / `GENERATIONS` registration of class 30 and `snapshots/reaper.json`: `98c1b7e0e2`; all ten
   finished classes match their digests.
-- Before publication (M-r13-4, M-r14-7): final `source --base` and codestyle, ADR (0001-0031, 1392-1433) and SQL
+- Before publication (M-r13-4, M-r14-7): final `source --base` and codestyle, ADR (0001-0031, 1395-1436) and SQL
   names rechecked against `main`, the owner's go on the question page; the high-effort review the owner asked for.
