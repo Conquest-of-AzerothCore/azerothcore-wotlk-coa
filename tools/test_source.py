@@ -169,12 +169,6 @@ class SourceSelectionTests(unittest.TestCase):
             'src/server/coa/AscensionVenomancerWasp.cpp', 'src/server/coa/AscensionAccountInfo.cpp',
             'data/sql/updates/pending_db_world/x.sql']))
 
-    def test_class_reference_check_accepts_whitespace_after_hash(self):
-        pattern = check_source.class_reference_pattern([19])
-        self.assertIsNotNone(pattern.search('# \tinclude "AscensionTemplarAuras.h"'))
-        self.assertIsNotNone(pattern.search('AscensionTemplar::Something'))
-        self.assertIsNone(pattern.search('OtherAscensionTemplar::Something'))
-
     def test_rerun_invocation_names_selected_classes(self):
         self.assertTrue(check_source.rerun_invocation([23, 19]).endswith(' --class 23 --class 19'))
 

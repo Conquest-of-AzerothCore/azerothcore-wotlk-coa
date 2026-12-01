@@ -227,7 +227,7 @@ def class_reference_pattern(class_ids):
         return None
     prefixes = '|'.join(CLASS_FILE_PREFIXES[class_id][0] for class_id in class_ids)
     constants = '|'.join(CLASS_FILE_PREFIXES[class_id][1] for class_id in class_ids)
-    return re.compile(rf'#[^\S\r\n]*include\s*"(?:{prefixes})(?:[A-Z]\w*)?\.h"|\b(?:{prefixes})::|\b(?:{constants})\b')
+    return re.compile(rf'#include\s*"(?:{prefixes})(?:[A-Z]\w*)?\.h"|\b(?:{prefixes})::|\b(?:{constants})\b')
 
 
 def reads_class(path, pattern, root):

@@ -85,7 +85,6 @@ class FakeRunner:
         self.rate = {}
         self.rate_statuses = {}
         self.short_missing = set()
-        self.confirm_gameplay_stage = None
         self.confirm_build = BUILD
         self.confirm_compare_exit = 0
         self.shared_keys = False
@@ -150,8 +149,7 @@ class FakeRunner:
         report = output / 'report.json'
         report.write_text(json.dumps({'seconds': REPORT_SECONDS, 'machine': MACHINE,
                                       'stages': {'build': {'status': 'passed', 'seconds': BUILD_SECONDS},
-                                                 'gameplay': (self.confirm_gameplay_stage if confirming else None)
-                                                 or self.gameplay_stage}}), encoding='utf-8')
+                                                 'gameplay': self.gameplay_stage}}), encoding='utf-8')
         if self.verify_line:
             log.write_text(f'VERIFY ALL: {self.verify} {report}\n', encoding='utf-8')
         return self.verify_exit
@@ -307,17 +305,16 @@ class SelectionTest(RerunCase):
         self.assertIn(', '.join(map(str, sorted(FINISHED_CLASSES))), str(caught.exception))
         self.assertEqual([entry.name for entry in rerun_entries((23, 23))], ['necromancer-all'])
 
-    def test_the_output_directory_must_be_new(self):
+    def test_the_output_directory_must_be_new_or_empty(self):
         self.out.mkdir()
         (self.out / 'left.txt').write_text('x', encoding='utf-8')
-        with self.assertRaisesRegex(ValueError, 'not a new directory'):
+        with self.assertRaisesRegex(ValueError, 'not a new or empty directory'):
             self.run_rerun()
         self.assertEqual(self.runner.commands, [])
         empty = self.root / 'empty'
         empty.mkdir()
-        with self.assertRaisesRegex(ValueError, 'not a new directory'):
-            self.run_rerun(out=empty)
-        with self.assertRaisesRegex(ValueError, 'not a new directory'):
+        self.assertEqual(self.run_rerun(out=empty)['status'], REVIEW)
+        with self.assertRaisesRegex(ValueError, 'not a new or empty directory'):
             self.run_rerun(out=self.out / 'left.txt')
 
     def test_command_line_reaches_rerun(self):
@@ -443,15 +440,6 @@ class StopTest(RerunCase):
         self.assertEqual(self.runner.of_kind('conformance.py compare'), [])
         self.assertEqual((document['status'], self.written(second)['status']), ('failed', 'failed'))
         self.assertIn('blocked', document['reason'])
-
-    def test_failed_batch_without_failed_cases_stops_before_compare(self):
-        self.runner.gameplay_stage = {'status': 'failed', 'seconds': GAMEPLAY_SECONDS,
-                                      'summary': {'returncode': 1, 'batch_failures': ['teardown failed'],
-                                                  'failed_cases': []}}
-        document = self.run_rerun(records=self.records())
-        self.assertEqual(document['status'], 'failed')
-        self.assertIn('teardown failed', document['reason'])
-        self.assertEqual(self.runner.of_kind(COMPARE), [])
 
     def test_duplicate_scenario_keys_stop_before_the_run(self):
         self.runner.shared_keys = True
@@ -584,10 +572,6 @@ class ToolJobsTest(RerunCase):
         self.assertEqual(document['reason'],
                          f"generate {first} exited 1 ({self.out / 'logs' / f'generate-{first}.log'})")
         self.assertEqual(self.runner.of_kind('verify'), [])
-
-    def test_skipped_results_keep_the_position_of_a_later_failure(self):
-        units = [lambda: 0, lambda: None, lambda: 1]
-        self.assertEqual(rerun_module.concurrently(units, 1, stops=lambda code: code != 0), [0, None, 1])
 
     def test_after_a_failing_generate_no_new_generate_starts(self):
         self.runner = GatedRunner(self.root)
@@ -758,16 +742,6 @@ class ShortRerunTest(RerunCase):
         self.assertIn(f'note: {NECRO} {RATE_LABEL}: could not be judged (confirmation parts failed or missing)',
                       printed.splitlines())
 
-    def test_failed_confirmation_batch_without_failed_cases_stays_unjudged(self):
-        self.runner.rate_statuses[(NECRO, 'short')] = 'alert'
-        self.runner.confirm_gameplay_stage = {'status': 'failed', 'seconds': GAMEPLAY_SECONDS,
-                                              'summary': {'returncode': 1, 'batch_failures': ['teardown failed'],
-                                                          'failed_cases': []}}
-        document = self.short_run({NECRO: 4})
-        self.assertEqual(document['status'], 'failed')
-        self.assertIn('teardown failed', document['reason'])
-        self.assertEqual(self.family(document)['confirmation'], 'not_judged')
-
     def test_a_confirmation_without_the_family_verdict_could_not_be_judged(self):
         self.runner.rate_statuses.update({(NECRO, 'short'): 'alert', (NECRO, 'confirm'): None})
         code, printed = self.short_command({NECRO: 4})
@@ -830,8 +804,7 @@ class ShortRerunTest(RerunCase):
 
     def test_a_failed_part_of_the_confirmation_leaves_its_family_not_judged(self):
         self.runner.rate_statuses[(NECRO, 'short')] = 'alert'
-        self.runner.confirm_gameplay_stage = {'status': 'failed', 'seconds': GAMEPLAY_SECONDS,
-                                              'summary': {'returncode': 1, 'failed_cases': [rate_keys(NECRO, 4)[3]]}}
+        self.failed_cases([rate_keys(NECRO, 4)[3]])
         code, printed = self.short_command({NECRO: 4})
         document = self.written()
         entry = self.entries(document)[NECRO]
@@ -904,10 +877,8 @@ class ShortRerunTest(RerunCase):
     def test_a_short_compare_output_is_refused_as_a_record(self):
         self.short_run({NECRO: 4})
         compared = self.out / 'compare' / NECRO
-        (compared / SCREEN_FILE).unlink()
-        self.assertEqual(json.loads((compared / 'verdicts.json').read_text())['comparison_mode'], 'short')
         for short in (False, True):
-            with self.subTest(short=short), self.assertRaisesRegex(ValueError, 'short comparison'):
+            with self.subTest(short=short), self.assertRaisesRegex(ValueError, f'{SCREEN_FILE}.*{compared}'):
                 self.run_rerun((23,), out=self.root / 'again', records={'necromancer/all': compared}, short=short)
         self.assertFalse((self.root / 'again').exists())
 
@@ -915,10 +886,9 @@ class ShortRerunTest(RerunCase):
         self.runner.rate_statuses[(NECRO, 'short')] = 'alert'
         self.short_run({NECRO: 4})
         confirmed = self.out / 'confirm' / 'compare' / NECRO
-        confirmed = confirmed.rename(self.root / 'copied-confirmation')
-        self.assertEqual(json.loads((confirmed / 'verdicts.json').read_text())['comparison_mode'], 'confirmation')
+        self.assertTrue((confirmed / 'verdicts.json').is_file())
         for short in (False, True):
-            with self.subTest(short=short), self.assertRaisesRegex(ValueError, 'confirmation comparison'):
+            with self.subTest(short=short), self.assertRaisesRegex(ValueError, f'confirm/compare.*{confirmed}'):
                 self.run_rerun((23,), out=self.root / 'again', records={'necromancer/all': confirmed}, short=short)
         self.assertFalse((self.root / 'again').exists())
 

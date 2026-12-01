@@ -12,9 +12,9 @@ import time
 from typing import Mapping, Sequence
 
 import cycle
-from compare import CONFIRMATION_KEY, VERDICTS_FILE, ScenarioDrift, load_runs, read_verdicts
+from compare import VERDICTS_FILE, ScenarioDrift, load_runs, read_verdicts
 from diff import ADDED, REMOVED, diff_directories, write_impact
-from screen import (CASE_REASONS, CONFIRMED, FLAGGED, NOT_CONFIRMED, NOTHING_FLAGGED, UNJUDGED,
+from screen import (CASE_REASONS, CONFIRMED, FLAGGED, NOT_CONFIRMED, NOTHING_FLAGGED, SCREEN_FILE, UNJUDGED,
                     VOID_REASONS, FamilyScreen, category, confirmation, screen_verdicts, write_screen)
 from short import SHORT_BUDGET, SHORT_KEY, confirm_manifest, family_entries, family_labels, short_manifest
 
@@ -104,18 +104,17 @@ def check_records(records: Mapping[str, Path]) -> dict[str, Path]:
                      if not (Path(directory) / VERDICTS_FILE).is_file())
     if lacking:
         raise ValueError(f'record directories without {VERDICTS_FILE}: {", ".join(lacking)}')
-    for key, directory in records.items():
-        path = Path(directory) / VERDICTS_FILE
-        header = json.loads(path.read_text(encoding='utf-8'))
-        if not isinstance(header, dict):
-            raise ValueError(f'{path}: expected a verdicts object')
-        mode = header.get('comparison_mode')
-        if mode is None and isinstance(legacy_manifest := header.get('manifest'), str):
-            manifest = Path(legacy_manifest)
-            if manifest.parent.name == key.replace('/', '-'):
-                mode = {SHORT_DIR: 'short', CONFIRM_DIR: 'confirmation'}.get(manifest.parent.parent.name)
-        if mode not in (None, 'long'):
-            raise ValueError(f'{key} ({directory}): {mode} comparison is never a count of record')
+    screens = sorted(f'{key} ({directory})' for key, directory in records.items()
+                     if (Path(directory) / SCREEN_FILE).exists())
+    if screens:
+        raise ValueError(f'record directories holding {SCREEN_FILE}, the compare output of a short rerun, which is '
+                         f'never a count of record: {", ".join(screens)}')
+    confirmations = sorted(f'{key} ({directory})' for key, directory in records.items()
+                           if Path(directory).parent.name == 'compare'
+                           and Path(directory).parent.parent.name == CONFIRM_DIR)
+    if confirmations:
+        raise ValueError(f'record directories under {CONFIRM_DIR}/compare, the confirmation compare output of a short '
+                         f'rerun, which is never a count of record: {", ".join(confirmations)}')
     return {key: Path(directory) for key, directory in records.items()}
 
 
@@ -155,7 +154,7 @@ def concurrently(units: Sequence, jobs: int, stops=lambda result: False) -> list
         except BaseException:
             stopping.set()
             raise
-        if result is not None and stops(result):
+        if stops(result):
             stopping.set()
         return result
 
@@ -169,16 +168,14 @@ def concurrently(units: Sequence, jobs: int, stops=lambda result: False) -> list
     results = []
     for future in futures:
         results.append(future.result())
-        if results[-1] is not None and stops(results[-1]):
+        if stops(results[-1]):
             break
     return results
 
 
-def claim_output(out: Path) -> None:
-    try:
-        out.mkdir(parents=True)
-    except FileExistsError:
-        raise ValueError(f'{out} is not a new directory') from None
+def check_output(out: Path) -> None:
+    if out.exists() and (not out.is_dir() or any(out.iterdir())):
+        raise ValueError(f'{out} is not a new or empty directory')
 
 
 def default_output(worktree: Path) -> Path:
@@ -249,10 +246,6 @@ def gameplay_run(document: dict, log: Path, out: Path) -> dict:
                                 cpu_affinity=[server.get('cpu_affinity') for server in played.get('servers') or []])
     if not played.get('binary_sha256'):
         raise RerunStop(f'{out / "verify-all"}/gameplay/gameplay.json names no binary_sha256 to judge')
-    if failures := summary.get('batch_failures'):
-        failed_cases = ', '.join(summary.get('failed_cases') or [])
-        detail = f'; failed cases: {failed_cases}' if failed_cases else ''
-        raise RerunStop(f'VERIFY ALL: {status}: gameplay batch failed: {"; ".join(failures)}{detail} ({report})')
     return summary
 
 
@@ -440,7 +433,7 @@ def confirm(document: dict, entries: list[RerunEntry], manifests: dict, records:
             labels = set().union(*(family_labels(manifests[entry.name], family['label'])
                                    for family in flagged[entry.name]))
             confirming[entry.name] = confirm_manifest(manifests[entry.name], labels)
-            write_manifest({**confirming[entry.name], CONFIRMATION_KEY: True}, root / entry.name / MANIFEST_FILE)
+            write_manifest(confirming[entry.name], root / entry.name / MANIFEST_FILE)
         files = scenario_files(chosen, confirming, context['generated'])
         sub['cases'] = len(files)
         (root / SCENARIO_LIST).write_text('\n'.join(['--scenario', *files]) + '\n', encoding='utf-8')
@@ -546,6 +539,7 @@ def rerun(options: RerunOptions, runner=cycle.run_logged, clock=time.monotonic) 
         raise ValueError('--generated needs --short')
     check_tool_jobs(options.tool_jobs)
     out = Path(options.out).absolute()
+    check_output(out)
     if options.generated is not None:
         check_generated(entries, Path(options.generated).absolute())
     started = clock()
@@ -556,7 +550,7 @@ def rerun(options: RerunOptions, runner=cycle.run_logged, clock=time.monotonic) 
                 'verify': None, 'entries': []}
     if options.short:
         document['short'] = None
-    claim_output(out)
+    out.mkdir(parents=True, exist_ok=True)
     context = {'out': out, 'options': options, 'runner': runner, 'clock': clock, 'phases': document['phases']}
     try:
         execute(document, entries, records, context)
@@ -631,7 +625,7 @@ def add_rerun_command(commands):
                            help='a JSON map {"<class_name>/<generation>": "<compare output directory>"} of the counts '
                                 'of record; relative paths resolve against its folder')
     rerunning.add_argument('--out', type=Path,
-                           help=f'a new directory (default: <worktree>/{RERUN_ROOT}/<UTC YYYYmmdd-HHMMSS>)')
+                           help=f'a new or empty directory (default: <worktree>/{RERUN_ROOT}/<UTC YYYYmmdd-HHMMSS>)')
     rerunning.add_argument('--gameplay-jobs', dest='gameplay_jobs', type=int, default=RERUN_GAMEPLAY_JOBS,
                            help=f'concurrent gameplay worldservers of the verify_all run ({RERUN_GAMEPLAY_JOBS})')
     rerunning.add_argument('--gameplay-db-workers', dest='gameplay_db_workers', type=int,

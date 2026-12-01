@@ -221,9 +221,7 @@ disable the others, so pair it with `--stages`; a filter for a stage that is not
   only) and `--gameplay-db-workers N` (1-32, default `gameplay_db_workers`, simulated only): see
   [Gameplay queue mode](#gameplay-queue-mode) and [Character database](#character-database).
 - `--gameplay-cpu-spread` (default off, simulated only, Linux): starts simulated worldserver `k` pinned to the CPUs
-  of L3 cache group `k` mod the number of groups when at least two readable L3 cache groups are available among
-  the allowed CPUs. A Linux host with only one such group starts the server without a new affinity mask; see
-  [Several simulated servers](#several-simulated-servers).
+  of L3 cache group `k` mod the number of groups; see [Several simulated servers](#several-simulated-servers).
 
 Companion scenarios required by a registered numerical check are added to any gameplay selection. All selected
 definitions are validated before a server starts: `verify_all.py` refuses an invalid scenario file before any stage
@@ -632,10 +630,9 @@ report both outcomes and repair the discrepancy. A slower pass does not qualify 
   runner allows `timeout_ms / 1000 + 60` seconds before it treats the case as hung.
 - Invalid scenario data fails only that case. Proc counters, regeneration suppression, snapshots, actors and
   every other per-scenario record start empty for each case.
-- After every case, pass or fail, the server despawns the fixture creatures and their descendants, leaves
-  the case's groups, logs out its players and drops pending harness queries. For a case in a non-normal
-  phase, it also cleans up unowned summons whose GUIDs were recorded when they spawned in or entered a
-  phase assigned to the case. When a character name can be reused (one lane, or an
+- After every case, pass or fail, the server despawns the fixture creatures, their summons and every summon
+  without a summoner left in the lane's phase on the fixtures' maps, leaves the case's groups, logs out its
+  players and drops pending harness queries. When a character name can be reused (one lane, or an
   explicit fixture `name`), it then deletes the case accounts with their characters and checks every 50 ms whether
   the accounts and character names are gone, deleting again whatever is still visible. The first check that
   finds none releases the lane; teardown does not wait for character writes still queued at that moment, so a
