@@ -3,37 +3,55 @@
 - Status: accepted (provisional number, renumbered at merge)
 - Date: 2026-12-01
 - Decided by: the owner (budget of 1,500 trials per rate family and the go to build the screen as tooling only,
-  2026-12-01) and the mentor of this work (design and plan rulings)
+  2026-12-01) and the mentor of this work (design and plan rulings, and this record); the 14.5 switch, owner question
+  O-1, stays with the owner
 
 ## Context
 
-ADR 1392 reruns every finished class in one command; its first measured run took 82.0 min for 29,113 cases. Rate
-families, `proc_rate` labels and `behaviour_hit_ratio` labels with a `rate`, are each sized for their long-form
-interval over many parts: 167 families and 11,473 of the 29,113 cases at this tree (derived from the generated
-manifests).
+After a shared engine change, section 14.5 of `docs/coa/class-conformance.md` (ADR 0591, ADR 1392) asks for the long
+rerun of every finished class. Most of its time is rate families: scenarios repeated part after part to count a
+chance by repetition.
 
-Owner rulings, quoted from `.agents/plans/faster-test-execution/design.md`:
+Standing owner rulings (`design.md`, section 6):
 
-- "After the measured experiment (`low-n-screen/results.md`: Necromancer gameplay 239.9 s long, 110.0 s at 500 trials
-  per rate family, 122.3 s at 1,500; injected regressions flagged 5 of 7 and 7 of 7), the owner chose the budget of
-  1,500 trials per rate family and gave the go to build the screen as tooling only (generator and judge; no change to
-  code the game server runs)."
-- Phase 2 is a regression screen only; counts of record keep the long method.
-- The scheduled full run of all finished classes is weekly, not nightly.
+- `design.md:270`: "Phase 2 is a regression screen only; counts of record keep the long method."
+- `design.md:280`: "The scheduled full run of all finished classes is weekly, not nightly: the owner cannot afford a
+  nightly run."
+- `design.md:318-321`, owner decisions after the counter-reviews (2026-12-01, afternoon): "After the measured
+  experiment (`low-n-screen/results.md`: Necromancer gameplay 239.9 s long, 110.0 s at 500 trials per rate family,
+  122.3 s at 1,500; injected regressions flagged 5 of 7 and 7 of 7), the owner chose the budget of 1,500 trials per
+  rate family and gave the go to build the screen as tooling only (generator and judge; no change to code the game
+  server runs)."
+
+The experiment (`low-n-screen/results.md`, Necromancer, one binary, nine runs, every quiet-machine gate passed):
+
+- Gameplay stage, measured: long 239.864 s and 239.925 s; 1,500 budget 121.691 s and 122.910 s (2,175 of 3,734
+  cases); 500 budget 110.737 s and 109.344 s. Ratio to the long mean 0.510 at 1,500 and 0.459 at 500 (derived from
+  the measured times).
+- Injected regressions (single draws, measured): at 1,500, 7 of 7 flagged (four -50%, two -20%, one -10%); at 500,
+  5 of 7 (missed: `92122` -20%, `704724` -10%).
+- False alerts: 0 of 74 live checks at 1,500 on identical code (measured); 8 of 422 family-windows = 1.90% pooled in
+  virtual screens cut from the two long runs (derived).
+- Nine-class rerun at 1,500: 36.6 to 38.2 min against 52.70 min (projection, not a measurement, additive model of
+  `low-n-screen/protocol.md` 5.8). The design's own figure, about 30.6-32 min on `C3`'s phases before the parts this
+  revision keeps long, is review-derived and not verified.
 
 ## Options
 
-- Long rerun only (ADR 1392): every engine change pays the full rerun.
-- The roll observer (parked by the owner on 2026-12-01): hooks in the game code that read or force each roll; its
-  commit stays unbuilt and unpushed.
-- A short rerun: the same generated scenarios, of which each screened rate family keeps only its first whole parts,
-  about 1,500 trials, judged against the count of record; a flagged family is rerun in its long form. No game code and
-  no generator output change.
+- **Long rerun only** (today, ADR 1392): every family runs every part; no screen error; costs the full time after
+  each engine change.
+- **The roll observer** (Phase 2 as first designed, D1-D7): parked by the owner, `design.md:314-315`: "The roll
+  observer (Phase 2 as designed above, D1-D7) is parked: its commit `7c8e80fc98` on `feat/roll-observer-screen` stays
+  unbuilt and unpushed. A statistical screen with no game code is tried first." It needs game-code seams.
+- **The short rerun** (this ADR): the same scenario files with fewer whole parts per rate family, judged against the
+  count of record, flagged families rerun in their long form in the same command; Python tooling only.
 
 ## Decision
 
-The short rerun. The plan, the judge, the flag rules and the confirmation verdict are built; the
-`conformance.py rerun --short` option that runs them comes in a later change and will be recorded here.
+The short rerun, `conformance.py rerun --short [--generated DIR]` (design sections 2-8, revised after
+`counter-review-neon-short-rerun.md`). At this tree (derived, read-only scan of the generated manifests of a full
+rerun of this tree, `C1` in the plan): 167 rate families, 138 screened, 29 not (24 `within_budget`, 3 `small_delta`,
+2 `miss_exclusion`); a short pass runs 19,381 of 29,113 cases.
 
 - `procs.attempt_trials(entry)` gives the trials of one attempt of a class-file proc entry: the strikers of an avoided
   proc, else `trials_per_attempt` (1 by default). `proc_plan` calls it; the generated scenarios do not change.
@@ -76,40 +94,97 @@ The short rerun. The plan, the judge, the flag rules and the confirmation verdic
     when its record is outside the quiet set (a chronic alert), through `diff.significance`; a conformant proc record
     relies on `alert`. No interval on a side and different values cannot be told, and flag;
   - otherwise `quiet`.
-- Every other label is diffed as the long rerun diffs it, with two exceptions: the screened labels are judged by the
-  rules above only, and a verdict carrying `linked_from` whose references name a screened label is compared on its own
-  status on both sides, so a linked label turning from `closed` to `unmodelled` because the rate label reads
-  `measured` is not listed. `compare/<generation>/screen.md` lists every screened family.
+- Every other label is diffed as the long rerun diffs it, with two exceptions: the screened (label, check) pairs are
+  judged by the rules above only (a verdict carrying a screened label under another check is diffed like any other
+  label), and a verdict carrying `linked_from` whose references name a screened label is compared on its own status on
+  both sides, so a linked label turning from `closed` to `unmodelled` because the rate label reads `measured` is not
+  listed. `compare/<generation>/screen.md` lists every screened family, `impact.md` the other labels.
 - A flagged family is confirmed by one fresh long-form run of all its parts, never a vote and never the screen's data.
   `screen.confirmation`, first match: `not_judged` when a part of the family failed or has no result; `confirmed` when
   one of the family's labels (the rate label and a riding energize label), matched on (label, check), exists on one
   side only, changes status, or moved: `shifted` is not `False` for a rate hit ratio (statistical, not the 1.0
   deterministic tolerance that lists `felsworn-all 707902 melee_crit` 50.46 to 49.31 between two runs of one tree),
-  `diff.significance` says moved or not judged for the other checks; otherwise `not_confirmed`.
+  `diff.significance` says moved or not judged for the other checks; otherwise `not_confirmed`. A confirmation
+  that holds no verdict of the family's labels is `not_judged`, never `not_confirmed`.
 - Each screened family falls in exactly one category: `nothing_flagged` (quiet), or its confirmation (`confirmed`,
   `not_confirmed`, `not_judged`; a flagged family without a confirmation counts as `not_judged`). Nothing is reported
   as cleared: a `not_confirmed` family keeps the reason it was flagged for, and case failures (`cases`) and void
   checks (`void`, `one_side`) are told apart from the statistical flags.
+- `rerun --short` (`rerun.py`) needs a count of record for every selected generation: otherwise it refuses before
+  anything runs, with one `rerun:` line on stderr naming the generations, exit 2 and no `rerun.json`. A record
+  directory holding `screen.md`, the compare output of a short rerun, is refused as a record, with or without
+  `--short`. It generates (or, with `--generated DIR`, takes `DIR/<generation>/manifest.json` and its scenario files),
+  writes `short/<generation>/manifest.json`, runs `verify_all.py` once on all short scenarios, compares each
+  generation on its short manifest and screens it against its record. Failed and missing keys of a screened family
+  count as that family's problems, not as the generation's.
+- The confirmation runs in the same command: every part of every flagged family of every generation, from the same
+  generated files (`confirm/<generation>/manifest.json`), in one more `verify_all.py` run (`confirm/verify-all/`),
+  then one `compare` per generation with flags. A confirmation run on another worldserver build stops the command
+  (exit 2) and its flagged families could not be judged.
+- Output and exits. A generation's state, first match: `error`; `incomplete` (failed or missing cases outside the
+  screened families, a family flagged for `cases` whatever its confirmation, or a family that could not be judged);
+  `review` (an unintended listed change of another label, or a confirmed family); `clean`. Exits unchanged
+  (`RERUN_EXITS`): 0 clean, 1 review or incomplete, 2 failed. Each rate family falls in exactly one category
+  (`nothing flagged`, `flagged and confirmed`, `flagged and not confirmed` with its case failures and void checks,
+  `could not be judged`, `not screened (long form run instead)`); a generation whose short compare ended in `error`
+  counts every screened family as could not be judged. Each generation line gains its screened, flagged, confirmed,
+  not confirmed, could-not-be-judged and not-screened counts; `note:` lines name case failures and void checks not
+  reproduced and families that could not be judged, with why; one `SHORT:` line states the categories and ends with
+  the confirmation's case count or `no confirmation run`. `rerun.json` keeps schema 1 and its keys and adds `short`
+  and per-generation `screen`.
+- Rule 14.5 is not switched here (plan T6, owner questions O-1, O-4, O-5).
 
 ## Consequences
 
-- Without a `short_rerun` block nothing changes: `scaled_manifest` returns its argument
-  (`test_a_manifest_without_the_short_block_is_judged_unchanged`), and generation stays byte-identical, guarded by
-  `snapshots.py check` of every finished class in the source stage.
-- At this tree, the generated manifests of the nine finished classes (10 generations) hold 167 rate families: 138 are
-  screened and 29 stay long; the short manifests keep 1,741 rate parts and 19,381 of 29,113 cases. For Necromancer the
-  plan equals the measured experiment's (27 families, 2,175 cases). Derived with a read-only script on the manifests
-  of a full rerun of this tree.
-- At 99% per test, about 1% of screened families flag on a healthy server: 1.4 to 2.6 flags per nine-class pass of
-  138 families, from the nominal 1.0% to the experiment's pooled 1.9% per family. A flag costs a long-form run, never
-  a verdict.
-- Limits: a short run sees small rate shifts less often than the long form (15% to 12% in about 3 runs of 4), a total
-  breakage of a +3.0 to +5.0 crit family in 66% to 99% of runs (review-derived), nothing after the kept parts, nor a
-  conformant proc record moving inside its band. Crit shifts were never injected in a measurement: that power is
-  computed. A borderline real shift can read `not_confirmed`; void checks and case failures that do not repeat read
-  `not_confirmed`. A linked label is compared on its own status. It never makes a count of record; the weekly long
-  pass stays the net.
-- Tests: `test_short.py` and `test_screen.py` (new),
+Limits, in plain terms (design 10); the weekly long pass is the net for all of them:
+
+1. Small rate shifts: one short run catches "15% to 12%" in about 3 runs of 4, "30% to 27%" in about 1 of 2, "40% to
+   35%" in about 9 of 10 (review-derived 77.6%, 49.0%, 92.4%). A shift inside the tolerated band is missed by both
+   forms.
+2. A family stating +3.0 or +5.0 crit or hit points that breaks completely is caught by one short run in 66% to 99%
+   of runs (review-derived); families stating +2.0 or less are not screened.
+3. Anything after the kept parts: late power exhaustion, stack or charge wraparound, rare failures in later parts.
+4. A proc record at the edge of its band: a conformant record is compared with the tooltip, not with itself, so a
+   move from one edge of the band to the other is not flagged.
+5. Crit shifts were never injected in a measurement (no crit-chance op in `SPELL_MOD_OPS`); the crit rule's power is
+   computed, not measured.
+6. A borderline real shift that flags by chance and stays under the long form's own detection reads `flagged and not
+   confirmed`, as a single long rerun would miss it.
+7. Void checks and case failures that do not repeat read `not confirmed` and are named; a case failure still leaves
+   its generation `incomplete` (exit 1).
+8. No generation without a record can be screened: refused, exit 2.
+9. Families not screened (`flat_chance_rate`, `cooldown_reset_rate` and the 29 above) cost their full time.
+10. It is never a count of record; its compare outputs are refused as records.
+11. A linked derivative label is compared on its own status; its flip that only mirrors a rate label reading
+    `measured` is not listed; the rate label itself is screened.
+
+Further consequences:
+
+- Expected false flags: about 1% per screened family, 1.4 to 2.6 per nine-class pass of 138 families at 1.0% to 1.9%
+  (derived); a flag costs confirmation time, never a verdict. Confirmation cost about 1.5 min per pass with one or
+  two flags (review-derived).
+- Rule 14.5 (design 11, plan T6, not started without the owner's go): the source stage would print
+  `conformance.py rerun --short --records <count-of-record map>`, with the weekly long `rerun` as the safety net and
+  counts of record on the long method. Preconditions, both owner questions: a count-of-record map naming all 10
+  generations at a fixed path (O-4; `FT/.cache/phase1/records/records.json` names 5 of 10 today, read), and who runs
+  the weekly long pass and where it is recorded (O-5).
+- Owner questions with the default the plan builds: O-1 the 14.5 switch [not done]; O-2 D6's five reruns do not bind
+  this screen [one fresh long run, no vote]; O-3 the three +2.0 hit-ratio families stay long [long]; O-4 [none, T6
+  waits]; O-5 [none, T6 waits].
+- Not verified (design 13): whether the true false-flag rate per screened family is nearer 1.0% or 1.9%; that
+  streamed families' per-part isolation checks behave the same with fewer parts; the nine-class short time; whether
+  `C3` ran on a quiet machine (start load 9.32); the review-derived power figures and miss-exclusion alert shares;
+  that `bonus.expected` equals the manifest's `expected_delta` for every rate hit ratio.
+- Measured runs (plan T4 Necromancer smoke and mutant runs, T5 one quiet nine-class pass against `C3`, R_total <=
+  0.80, flag caps 3 / 2 / 7) are recorded here when done; none is measured yet.
+
+Built and guarded:
+
+- Without `--short` and without a `short_rerun` block nothing changes: `scaled_manifest` returns its argument
+  (`test_a_manifest_without_the_short_block_is_judged_unchanged`), a long rerun writes the same `rerun.json` keys
+  (`test_a_long_rerun_json_keeps_its_keys`), and generation stays byte-identical, guarded by `snapshots.py check` of
+  every finished class in the source stage.
+- Tests: `test_short.py`, `test_screen.py` and `ShortRerunTest` in `test_rerun.py` (new),
   `test_attempt_trials_count_strikers_of_an_avoided_proc_and_trials_per_attempt_otherwise` and
   `test_a_short_manifest_judges_its_kept_parts_against_the_scaled_minimum` in `test_procs.py`,
   `test_a_short_pooled_family_is_judged_on_its_kept_parts` and

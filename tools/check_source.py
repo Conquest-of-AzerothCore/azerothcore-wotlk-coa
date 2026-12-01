@@ -117,7 +117,8 @@ SUITES = {
                      [CONFORMANCE + 'test_cost.py'],
                      [CONFORMANCE + 'test_minions.py'], [CONFORMANCE + 'test_snapshots.py'],
                      [CONFORMANCE + 'test_tally.py'], [CONFORMANCE + 'test_cycle.py'],
-                     [CONFORMANCE + 'test_hit_ratio_avoided.py'], [CONFORMANCE + 'test_rerun.py']],
+                     [CONFORMANCE + 'test_hit_ratio_avoided.py'], [CONFORMANCE + 'test_rerun.py'],
+                     [CONFORMANCE + 'test_short.py'], [CONFORMANCE + 'test_screen.py']],
     },
     'world-content': {
         'paths': [CONTENT + '*.py'],

@@ -75,6 +75,8 @@ class SourceSelectionTests(unittest.TestCase):
                           commands)
         self.assertIn(['apps/coa-gameplay-test/conformance/test_snapshots.py'], commands)
         self.assertIn(['apps/coa-gameplay-test/conformance/test_rerun.py'], commands)
+        self.assertIn(['apps/coa-gameplay-test/conformance/test_short.py'], commands)
+        self.assertIn(['apps/coa-gameplay-test/conformance/test_screen.py'], commands)
         documentation = check_source.commands_for(check_source.select(['README.md']), 'HEAD')
         self.assertFalse(any('snapshots.py' in part for command in documentation for part in command))
 

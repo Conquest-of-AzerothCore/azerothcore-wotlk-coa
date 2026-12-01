@@ -101,12 +101,12 @@ def screen_verdicts(manifest: dict, before: list[Verdict], after: list[Verdict],
                              problems.get(label, 0))
                for label, family in families.items()]
     labels = set(families)
-    changes = diff(own_linked(before, labels), own_linked(after, labels), set())
-    return screens, [change for change in changes if change.label not in labels]
+    rest = [[verdict for verdict in side if (verdict.label, verdict.check) not in pairs] for side in (before, after)]
+    return screens, diff(*(own_linked(side, labels) for side in rest), set())
 
 
 def confirmation(before: list[Verdict], after: list[Verdict], labels: Collection[str], problems: int) -> str:
-    if problems > 0:
+    if problems > 0 or not any(verdict.label in labels for verdict in after):
         return UNJUDGED
     pairs = {(verdict.label, verdict.check) for verdict in (*before, *after) if verdict.label in labels}
     old, new = paired(before, pairs, 'before'), paired(after, pairs, 'after')

@@ -162,6 +162,15 @@ class ScreenVerdictsTests(unittest.TestCase):
         self.assertEqual({change.label for change in changes}, {OTHER_LABEL, ENERGIZE_LABEL})
         self.assertEqual([family.reason for family in families], [ALERT, None])
 
+    def test_a_family_label_under_another_check_is_diffed(self):
+        before = [proc_verdict('ok'), verdict(PROC_LABEL, 'effect_value', 'ok', 50.0, 49.5, 50.5)]
+        after = [proc_verdict('ok'), verdict(PROC_LABEL, 'effect_value', 'alert', 40.0, 39.5, 40.5)]
+        families, changes = screen_verdicts(short_document({PROC_LABEL: PROC_FAMILY}), before, after, {})
+        self.assertEqual([family.state for family in families], [QUIET])
+        self.assertEqual(changes, diff(before[1:], after[1:], set()))
+        self.assertEqual([(change.label, change.status_before, change.status_after) for change in changes],
+                         [(PROC_LABEL, 'ok', 'alert')])
+
     def test_two_verdicts_for_one_family_label_are_refused(self):
         twice = [proc_verdict('ok', scenario='a'), proc_verdict('ok', scenario='b')]
         with self.assertRaisesRegex(ValueError, PROC_LABEL):
@@ -202,6 +211,12 @@ class ConfirmationTests(unittest.TestCase):
     def test_a_confirmation_with_failed_cases_could_not_be_judged(self):
         self.assertEqual(confirmation([proc_verdict('ok')], [proc_verdict('alert')], {PROC_LABEL}, 1), UNJUDGED)
         self.assertEqual(confirmation([proc_verdict('ok')], [proc_verdict('ok')], {PROC_LABEL}, 1), UNJUDGED)
+
+    def test_a_confirmation_without_a_verdict_of_the_family_could_not_be_judged(self):
+        outside = [verdict(OTHER_LABEL, 'effect_value', 'ok', 50.0, 49.5, 50.5)]
+        self.assertEqual(confirmation(outside, outside, {PROC_LABEL}, 0), UNJUDGED)
+        self.assertEqual(confirmation([proc_verdict('ok'), *outside], outside, {PROC_LABEL}, 0), UNJUDGED)
+        self.assertEqual(confirmation([proc_verdict('ok')], [proc_verdict('ok')], {PROC_LABEL}, 0), NOT_CONFIRMED)
 
 
 def family_screen(state, reason=None, confirmed=None, label=PROC_LABEL):
