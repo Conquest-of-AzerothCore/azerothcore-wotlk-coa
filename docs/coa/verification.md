@@ -133,6 +133,12 @@ worktree's worldserver reads module configs from its own `<CONF_DIR>/modules`, s
 `server_modules_dir` to it. Run `--plan` in the worktree to see what is still missing, or verify from the
 primary checkout when that is possible.
 
+An existing build directory does not pick up source files that a merge of `main` added. After such a merge, rerun
+the CMake configure step (`cmake -S . -B <build directory>`) and delete the stale precompiled headers
+(`find <build directory> -name 'cmake_pch.hxx.gch' -delete`) before building. Seen on 2026-12-01: first
+`'AscensionBattlegroundBracketsPolicy' has not been declared` from a stale `cmake_pch.hxx.gch`, then undefined
+`AddSC_*` and `Add*Scripts` symbols at link from a `build.ninja` older than the merge.
+
 The first build of a worktree can reuse another worktree's objects through ccache when both use the same cache
 and `CCACHE_BASEDIR` covers both checkouts. Outside the paths `CCACHE_BASEDIR` rewrites, only `Config.cpp` and
 `GitRevision.cpp` embed the checkout path, so precompiled headers and the unit tests also hit with GCC. Clang
@@ -555,6 +561,10 @@ on one chiplet with 4 unpinned servers. On a 934-case subset measured live, inst
 servers, 0.745 at 4 unpinned and 1.24 at 4 pinned two per chiplet with `taskset`; the subset's per-tick slowdown at 4
 unpinned servers was 1.80x (1.708x over the full reruns). With two L3 groups, a fifth server puts three world threads
 on one L3 again. On a CPU with one L3 the option pins nothing.
+
+A measured run compares a before and an after run made in one session on the same machine state, with nothing else
+running meanwhile (no build, no other gameplay run, no other agent's work), and with `--gameplay-cpu-spread` when it
+starts several simulated servers. `conformance.py rerun` records the machine load in `rerun.json`.
 
 Every server costs memory and MySQL resources. Measured on one workstation on 2026-10-25 with the vanilla dungeon
 set and the default 16 character database workers (measurements, not guarantees): about 7,700 prepared statements
