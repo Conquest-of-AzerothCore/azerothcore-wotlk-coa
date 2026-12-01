@@ -789,6 +789,65 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "Spell.dbc 707638 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 19 (SPELLMOD_ACTIVATION_TIME, the period) on class mask 8192, BasePoints -26 + 1 = -25%: the Lunar Phase driver 524781 (Effect[0] periodic trigger every 4000 ms, gaining 1 stack of 802985 per tick, AscensionStarcallerAuras.cpp:153) ticks every 3000 ms. The driver is removed and set again at the start of each phase, after the passive is learned in the second one; the stacks of 802985 are read 3400 ms after the harmless Moonwell Splash cast: 0 without the passive (the first tick is at 4000 ms), 1 with it (tick at 3000 ms)."
+    },
+    {
+      "spell": 804735,
+      "name": "Rippling Moonwater (Moonwater heals when the holder deals damage)",
+      "kind": "metric_delta",
+      "variant": "consumed",
+      "label_suffix": "consumed",
+      "quote": "Dealing damage will consume a stack to heal you.",
+      "gate_spell": 804733,
+      "caster_health_pct": 50,
+      "cast_power": 2000,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 804736,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "measure_actor": "caster",
+      "trigger_spell": 680589,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "weapon_set": "Sentinel",
+      "setup_casts": [
+        801990
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 2600,
+      "wait_ms": 5000,
+      "observe_source": "AscensionStarcallerEvents.cpp:233-246: with Rippling Moonwater 804733 held, a heal applies Moonwater 804735 on its target (StackAmount 5); the aura procs when its holder deals damage and Moonwater 804736 (Effect[0] heal) heals the holder, consuming a stack. The caster is held at 50% health, healed by Hand of Elune 801990 (self), then hits the dummy with Huntress Shot 680589 (Sentinel set, 20 yd): the heals of 804736 on the caster count 0 without the passive (before) and 1 with it. The hit of Huntress Shot is the damage dealt."
+    },
+    {
+      "spell": 804735,
+      "name": "Rippling Moonwater (Moonwater control: no damage dealt, no heal)",
+      "kind": "metric_delta",
+      "variant": "no_damage",
+      "label_suffix": "no_damage",
+      "quote": "Dealing damage will consume a stack to heal you.",
+      "gate_spell": 804733,
+      "caster_health_pct": 50,
+      "cast_power": 2000,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 804736,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "measure_actor": "caster",
+      "trigger_spell": 801990,
+      "target": "caster",
+      "wait_ms": 3200,
+      "observe_source": "AscensionStarcallerEvents.cpp:233-246: with Rippling Moonwater 804733 held, a heal applies Moonwater 804735 on its target (StackAmount 5); the aura procs when its holder deals damage and Moonwater 804736 (Effect[0] heal) heals the holder, consuming a stack. The caster is held at 50% health, healed by Hand of Elune 801990 (self), then reads the heals of 804736 on the caster with no damage dealt: 0 with the passive, so the heal needs the damage (control of consumed). The hit of Huntress Shot is the damage dealt."
     }
   ],
   "player_observations": [],
