@@ -1180,7 +1180,7 @@ in the same commit; the owner assigns the final number at merge.
   against its count of record. `rerun.json` in its output directory states each generation `clean`, `review`,
   `incomplete`, `no_record` or `error`; the PR states each diff's result. Another engine file (`Player.cpp`, for
   example) prints nothing, and the same rerun applies when it can reach a finished class's measurements.
-- **Finished-class and shared CoA files** (ADR 1397). Every `.cpp` and `.h` file directly under `src/server/coa/` is
+- **Finished-class and shared CoA files** (ADR 1397). Every `.cpp` and `.h` file under `src/server/coa/` is
   in exactly one of three categories. A file is *owned* by a class when its name starts with that class's prefix
   (`Ascension<Class>`, table `CLASS_FILE_PREFIXES` in `tools/check_source.py`, classes 12-32) followed by an
   upper-case letter or `.`; *shared* files and *no-effect* files are listed in `tools/coa_file_classes.json` and win
@@ -1238,4 +1238,5 @@ controller included (ADR 0657). That file is the single source; do not copy it i
 - **`cooldown_gate` has no trigger-kind registry.** It still has branches in `conformance.py`'s trigger table,
   `triggers.checked_entry` and `trigger_plan`, the compare part-judge table and the coverage evidence table; a new
   trigger kind edits those shared files until a follow-up gives it a registry like the behaviour kinds.
-- **The engine and class-file reruns are printed, not enforced** (ADR 0591, ADR 1397), and the snapshot check runs only locally (ADR 0590).
+- **The engine and class-file reruns are printed, not enforced** (ADR 0591, ADR 1397), and the snapshot check
+  runs only locally (ADR 0590).

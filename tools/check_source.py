@@ -279,9 +279,10 @@ def conformance_reruns(paths, root=ROOT):
     classes_data = coa_file_classes(root)
     finished = finished_classes(root)
     finished_ids = {entry['class_id'] for entry in finished}
+    class_names = {entry['class_id']: entry['class_name'] for entry in finished}
     shared, owned = [], []
     for path in sorted(set(paths)):
-        if not (path.startswith(COA) and '/' not in path[len(COA):] and path.endswith(('.cpp', '.h'))):
+        if not (path.startswith(COA) and path.endswith(('.cpp', '.h'))):
             continue
         if path in classes_data['no_effect']:
             continue
@@ -289,7 +290,7 @@ def conformance_reruns(paths, root=ROOT):
         if owner is None:
             shared.append(path)
         elif owner in finished_ids:
-            owned.append({'path': path, 'class_id': owner})
+            owned.append({'path': path, 'class_id': owner, 'class_name': class_names[owner]})
     if not (engine or shared or owned):
         return None
     everything = bool(engine or shared)
@@ -303,7 +304,6 @@ def conformance_reruns(paths, root=ROOT):
 
 
 def rerun_text(reruns):
-    names = {entry['class_id']: entry['class_name'] for entry in reruns['classes']}
     listing = ', '.join(f"{entry['class_name']} ({entry['class_id']}) {entry['generation']}"
                         for entry in reruns['classes'])
     lines = []
@@ -313,7 +313,7 @@ def rerun_text(reruns):
         lines.append('Shared class files changed: ' + ', '.join(reruns['shared_class_files']))
     if reruns['class_files']:
         lines.append('Finished-class files changed: ' + ', '.join(
-            f"{entry['path']} ({names[entry['class_id']]} {entry['class_id']})" for entry in reruns['class_files']))
+            f"{entry['path']} ({entry['class_name']} {entry['class_id']})" for entry in reruns['class_files']))
     lines += [reruns['rule'] + ':', '  ' + reruns['command'], '  classes: ' + listing]
     return '\n'.join(lines) + '\n'
 

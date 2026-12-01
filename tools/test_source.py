@@ -100,7 +100,7 @@ class SourceSelectionTests(unittest.TestCase):
         path = 'src/server/coa/AscensionTemplarAuras.cpp'
         reruns = check_source.conformance_reruns([path])
         self.assertEqual(reruns['engine_files'], [])
-        self.assertEqual(reruns['class_files'], [{'path': path, 'class_id': 19}])
+        self.assertEqual(reruns['class_files'], [{'path': path, 'class_id': 19, 'class_name': 'templar'}])
         self.assertTrue(reruns['advisory'])
         self.assertFalse(reruns['enforced'])
         self.assertEqual(reruns['command'], check_source.rerun_invocation([19]))
@@ -150,6 +150,17 @@ class SourceSelectionTests(unittest.TestCase):
         reruns = check_source.conformance_reruns([path])
         self.assertEqual(reruns['shared_class_files'], [path])
         self.assertEqual(reruns['command'], check_source.rerun_invocation())
+
+    def test_a_nested_coa_source_is_classified_like_any_other(self):
+        nested = 'src/server/coa/x/AscensionBrandNew.cpp'
+        reruns = check_source.conformance_reruns([nested])
+        self.assertEqual(reruns['shared_class_files'], [nested])
+        self.assertEqual(reruns['class_files'], [])
+        self.assertEqual(reruns['command'], check_source.rerun_invocation())
+        no_effect = 'src/server/coa/x/AscensionNoEffect.cpp'
+        classes = {'shared': [], 'no_effect': {no_effect: 'reason'}}
+        with patch.object(check_source, 'coa_file_classes', return_value=classes):
+            self.assertIsNone(check_source.conformance_reruns([no_effect]))
 
     def test_unfinished_class_and_no_effect_files_print_nothing(self):
         self.assertIsNone(check_source.conformance_reruns([

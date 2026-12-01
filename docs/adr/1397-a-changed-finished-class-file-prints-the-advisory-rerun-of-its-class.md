@@ -9,7 +9,7 @@
 ADR 0591 prints the rerun of every finished class when a shared engine file changes, and prints nothing for a change
 to a CoA file, although a class's own files (`src/server/coa/Ascension<Class>*`, `docs/coa/class-conformance.md`
 14.1) and the shared CoA files can move the measurements of a finished class as much as an engine file. Every
-`.cpp` and `.h` file under `src/server/coa/` is a direct child of that directory (777 files at `cc8150d1b8`), so a
+`.cpp` and `.h` file under `src/server/coa/` is classified (777 files at `cc8150d1b8`, all direct children), so a
 path rule can say, for each of them, which finished classes to rerun. This ADR is part 1: the classification and its
 guard. The printed selection follows in part 2.
 
@@ -48,7 +48,7 @@ Part 1: classification.
 Part 2: the printed rerun.
 
 - Categories and precedence: an `ENGINE_FILES` file prints today's rule for every finished class and generation; a
-  shared entry, or an unclassified direct child `.cpp`/`.h` of `src/server/coa/`, prints the all-class command as
+  shared entry, or an unclassified `.cpp`/`.h` under `src/server/coa/`, prints the all-class command as
   advisory; a file owned by a finished class prints the command for that class only (`--class N`, ids ascending when
   several classes changed); files owned by an unfinished class, `no_effect` entries and every other path print
   nothing. Precedence is engine over shared over class: with an engine file the result is not advisory and the

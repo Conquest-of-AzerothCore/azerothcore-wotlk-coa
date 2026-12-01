@@ -54,9 +54,11 @@ class ClassFileTests(unittest.TestCase):
         self.assertLessEqual({entry['class_id'] for entry in check_source.finished_classes()},
                              set(check_source.CLASS_FILE_PREFIXES))
         names = [path.name for path in (check_source.ROOT / COA).iterdir()]
+        classes = check_source.coa_file_classes()
         for class_id, (prefix, _) in check_source.CLASS_FILE_PREFIXES.items():
             with self.subTest(class_id=class_id):
-                self.assertTrue(any(name.startswith(prefix) for name in names))
+                self.assertTrue(any(check_source.class_file_owner(COA + name, classes) == class_id
+                                    for name in names))
 
     def test_the_data_file_is_sorted_with_one_line_reasons(self):
         classes = check_source.coa_file_classes()
@@ -80,7 +82,8 @@ class ClassFileTests(unittest.TestCase):
                  'AscensionTemplarExtra.cpp': 'CLASS_RANGER',
                  'AscensionVenomancerX.cpp': '#include "AscensionTemplarLibrams.h"',
                  'AscensionTemplarOwn.cpp': 'CLASS_MONK', 'AscensionClassyThing.cpp': 'CLASS_MONKEY',
-                 'AscensionPlain.cpp': 'CLASS_RANGER'}
+                 'AscensionPlain.cpp': 'CLASS_RANGER', 'AscensionRangerMonkey.cpp': 'CLASS_MONKEY',
+                 'nested/AscensionTemplarA.cpp': ''}
         shared = [COA + 'AscensionBoth.cpp', COA + 'AscensionClassyThing.cpp', COA + 'AscensionGhost.cpp',
                   COA + 'AscensionPlain.cpp']
         no_effect = {COA + 'AscensionBoth.cpp': 'listed twice', COA + 'AscensionTemplarExtra2.cpp': 'matches'}
@@ -95,7 +98,16 @@ class ClassFileTests(unittest.TestCase):
             COA + 'AscensionTemplarExtra.cpp: owned by class 19 but names another finished class',
             COA + 'AscensionTemplarExtra2.cpp: no_effect file matches a class prefix',
             COA + 'AscensionVenomancerX.cpp: owned by class 29 but names another finished class',
+            COA + 'nested/AscensionTemplarA.cpp: in no category',
         ])
+
+    def test_a_finished_class_without_generations_still_prints(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            seed(root, {'AscensionTemplarA.cpp': ''}, [], {})
+            reruns = check_source.conformance_reruns([COA + 'AscensionTemplarA.cpp'], root)
+        self.assertEqual(reruns['classes'], [])
+        self.assertIn('AscensionTemplarA.cpp (templar 19)', check_source.rerun_text(reruns))
 
 
 if __name__ == '__main__':
