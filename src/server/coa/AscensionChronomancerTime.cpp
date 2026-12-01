@@ -52,6 +52,7 @@ enum TimeSpells : uint32
     TimeOutRankTwo = 803896,
     TimeOutRankThree = 803897,
     TimeOutStasis = 802228,
+    TitansGaze = 804462,
     ExpeditingTime = 706055,
     BorrowedTime = 680373,
     BorrowedTimeHeal = 680374,
@@ -348,6 +349,30 @@ class aura_ascension_timeline_tether : public AuraScript
     }
 };
 
+class aura_ascension_time_out_break : public AuraScript
+{
+    PrepareAuraScript(aura_ascension_time_out_break);
+
+    bool CheckProc(ProcEventInfo& event)
+    {
+        DamageInfo const* damage = event.GetDamageInfo();
+        return !GetTarget()->HasAura(TitansGaze) && event.GetActor() && event.GetActor() != GetTarget() &&
+            damage && damage->GetDamage() + damage->GetAbsorb() > 0;
+    }
+
+    void Break(ProcEventInfo&)
+    {
+        PreventDefaultAction();
+        Remove();
+    }
+
+    void Register() override
+    {
+        DoCheckProc += AuraCheckProcFn(aura_ascension_time_out_break::CheckProc);
+        OnProc += AuraProcFn(aura_ascension_time_out_break::Break);
+    }
+};
+
 class aura_ascension_borrowed_time : public AuraScript
 {
     PrepareAuraScript(aura_ascension_borrowed_time);
@@ -511,6 +536,7 @@ void AddSC_AscensionChronomancerTime()
     new chronomancer_time_scaling();
     new chronomancer_time_contracts();
     RegisterSpellScript(aura_ascension_timeline_tether);
+    RegisterSpellScript(aura_ascension_time_out_break);
     RegisterSpellScript(aura_ascension_borrowed_time);
     RegisterSpellScript(spell_ascension_time_is_a_circle);
 }
