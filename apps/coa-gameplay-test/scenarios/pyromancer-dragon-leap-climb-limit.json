@@ -1,10 +1,12 @@
 {
   "schema": 1,
-  "name": "Dragon Leap refuses climbs above 3 yd in battlegrounds only",
+  "name": "Dragon Leap refuses climbs above 3 yd in battlegrounds only and rank 1 uses the later ranks' arc",
   "contract": [
     "Owner ruling 2026-12-01: Dragon Leap 806611 and its ranks are refused, in battlegrounds only, when the",
     "chosen point is more than 3 yd above the caster, because players climbed unreachable hills in Warsong Gulch.",
-    "Elsewhere the leap is unchanged. The climb cast here is the reported one. SPELL_FAILED_NOPATH is 56."
+    "Elsewhere the leap is unchanged. The climb cast here is the reported one. SPELL_FAILED_NOPATH is 56.",
+    "Owner ruling 2026-12-01: every rank jumps with the arc of ranks 2-6 (807615 effect 1 MiscValue 55: 5.5 yd minimum",
+    "height), on every map, instead of rank 1's own 100 (10 yd)."
   ],
   "timeout_ms": 300000,
   "location": {
@@ -36,6 +38,59 @@
     },
     {
       "action": "learn",
+      "actor": "pyro",
+      "spell": 806611
+    },
+    {
+      "action": "snapshot",
+      "actor": "pyro",
+      "metric": "position_z",
+      "save_as": "ground"
+    },
+    {
+      "action": "cast",
+      "label": "Rank 1: level leap of 20 yd",
+      "actor": "pyro",
+      "spell": 806611,
+      "destination": {
+        "x": -8897.41,
+        "y": -115.853,
+        "z": 82.3711
+      }
+    },
+    {
+      "action": "wait",
+      "ms": 450
+    },
+    {
+      "action": "assert",
+      "label": "Rank 1 arc is the 5.5 yd arc of the later ranks, not 10 yd",
+      "actor": "pyro",
+      "metric": "position_z",
+      "relative_to": "ground",
+      "min": 3.5,
+      "max": 7
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "teleport",
+      "label": "Back to the start",
+      "actor": "pyro",
+      "map": 0,
+      "x": -8917.41,
+      "y": -115.853,
+      "z": 82.3711,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "reset_cooldown",
       "actor": "pyro",
       "spell": 806611
     },
