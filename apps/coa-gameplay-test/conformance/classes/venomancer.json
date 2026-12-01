@@ -15802,6 +15802,1258 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "Same arm as enemy_hit, reading the enemy player's spell_hit_chance (m_modSpellHitChance) in place of its melee_hit_chance: Lethargy 804979 reduces an enemy's chance to hit by $503952s1% = 3 (503952 Effect[0] BasePoints -4 + 1), so the read must fall by 3 points within 0.01 after the passive is learned (0, control, before). Reference search 2026-12-01 (coa-history spell 573307: 0 events in 186 logs, passive or talent-named; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 92143,
+      "name": "Brood Marks (the sixth Venom Fang leaves 5 marks)",
+      "kind": "metric_delta",
+      "variant": "stacks_cap",
+      "label_suffix": "stacks_cap",
+      "quote": "stacking $804972u times.",
+      "trigger_spell": 502903,
+      "target": "dummy",
+      "cast_power": 100,
+      "setup_casts": [
+        502903,
+        502903,
+        502903,
+        502903,
+        502903
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 1700,
+      "refill_power_after_setup_casts": {
+        "power": 3
+      },
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804972
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Brood Mark 804972 StackAmount 5 ($804972u = 5, Spell.dbc). Six real Venom Fang 502903 casts at the dummy (five setup casts spaced 1700 ms with Energy refilled after each, then the trigger cast): each cast of the passive-enabled Venom Fang adds one mark (entry applies_mark), so the sixth cast must leave 5 stacks, not 6; the before phase makes the same six casts without Brood Marks 92143 learned (control: 0). Reference search 2026-12-01: coa-history spell 92143 and 804972 (186 logs): 0 events (no cast in the logs) for 92143; 804972: 4 SPELL_AURA_APPLIED_DOSE in 1 log; ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust) agrees with the tooltip where quoted below; the installed /srv/coa/server-data/dbc Spell.dbc governs. Brood Marks 29-77-10-0 'stacking 5 times'."
+    },
+    {
+      "spell": 630900,
+      "name": "Venomous Bite (Brood Marks stack 7 times: eight Venom Fangs leave 7 marks)",
+      "kind": "metric_delta",
+      "variant": "stacks_seven",
+      "label_suffix": "stacks_seven",
+      "quote": "Increases the amount of times Brood Marks can stack by $s1.",
+      "trigger_spell": 502903,
+      "target": "dummy",
+      "cast_power": 100,
+      "learn": [
+        92143
+      ],
+      "setup_casts": [
+        502903,
+        502903,
+        502903,
+        502903,
+        502903,
+        502903,
+        502903
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 1700,
+      "refill_power_after_setup_casts": {
+        "power": 3
+      },
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804972
+      },
+      "before_expected": 5,
+      "expected": 7,
+      "tolerance": 0,
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Venomous Bite 630900 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, MiscValue 31, BasePoints 1 + 1 = 2 ($s1), class mask on Brood Mark 804972 (StackAmount 5). Brood Marks 92143 is learned throughout (it is what makes Venom Fang apply a mark); eight real Venom Fang 502903 casts at the dummy (seven setup casts spaced 1700 ms, Energy refilled after each, then the trigger cast): 5 stacks before Venomous Bite is learned (the base cap) and 7 after it, so +0 (5), +1 (6) and +3 (8) all fail. Reference search 2026-12-01: coa-history spell 630900 (186 logs): 0 events (no cast in the logs); ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust) agrees with the tooltip where quoted below; the installed /srv/coa/server-data/dbc Spell.dbc governs. Venomous Bite 29-77-2-8 'by 2' (older state, the same value)."
+    },
+    {
+      "spell": 300678,
+      "name": "Shadra's Seance (Facemelter ticks every 2400 ms instead of 3000 ms)",
+      "kind": "metric_delta",
+      "variant": "tick_faster",
+      "label_suffix": "tick_faster",
+      "quote": "Facemelter now ticks $s2% faster",
+      "trigger_spell": 800871,
+      "target": "dummy",
+      "cast_power": 100,
+      "metric": "event_interval_median_ms",
+      "fields": {
+        "stream": "spell_damage",
+        "spell": 800871,
+        "caster": "caster",
+        "target": "dummy",
+        "since_spell": 800871
+      },
+      "before_expected": 3000,
+      "expected": 2400,
+      "tolerance": 100,
+      "wait_ms": 22000,
+      "expire_ms": 1000,
+      "void_on_cast_failure": true,
+      "observe_source": "Shadra's Seance 300678 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 19 (SPELLMOD_ACTIVATION_TIME), BasePoints -21 + 1 = -20 ($s2 = 20), class mask on Facemelter 800871 (Effect[0] aura 3 PERIODIC_DAMAGE, EffectAmplitude 3000, DurationIndex 8 = 15000 ms). One real Facemelter cast at the dummy (Brood Mark 804972 as the spell's CasterAuraSpell, set by the harness), the median interval between its stamped damage events read 22000 ms later: 3000 ms before the talent is learned (five ticks of the unmodified spell, 15000 ms) and 2400 ms after it (3000 x 0.8; eight ticks over the lengthened 21000 ms), band +-100 ms, so a 10% faster period (2160 ms with 2700) or no change fails. Reference search 2026-12-01: coa-history spell 300678 and 800871 (186 logs): 0 events (no cast in the logs); ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust) agrees with the tooltip where quoted below; the installed /srv/coa/server-data/dbc Spell.dbc governs. Shadra's Seance 29-77-0-6 'ticks -20% faster' (older state, the same value)."
+    },
+    {
+      "spell": 300678,
+      "name": "Shadra's Seance (Facemelter lasts 21000 ms: expiry pair)",
+      "kind": "metric_delta",
+      "variant": "duration_extended",
+      "label_suffix": "duration_extended",
+      "quote": "and the duration is increased by $/1000;s1 sec.",
+      "trigger_spell": 800871,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 100,
+      "metric": "aura",
+      "fields": {
+        "spell": 800871,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 20400,
+      "expiry_wait_ms": 1100,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          20300,
+          20800
+        ],
+        "expired": [
+          21400,
+          21900
+        ]
+      },
+      "observe_source": "Shadra's Seance 300678 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, MiscValue 1 (SPELLMOD_DURATION), BasePoints 5999 + 1 = +6000 ms ($/1000;s1 = 6 sec), class mask on Facemelter 800871 (DurationIndex 8 = 15000 ms): 21000 ms. With the talent learned at the start the Facemelter aura from the caster on the dummy is present when read 20300 to 20800 ms after the real cast (game time; 20300 is 3% under 21000, and the unmodified 15000 ms would have ended long before) and gone when read 21400 to 21900 ms after it (21400 is above 21000, and 10% over is 23100, +12 s is 27000); the before phase withholds the cast (control: 0). Reference search 2026-12-01: coa-history spell 300678 and 800871 (186 logs): 0 events (no cast in the logs); ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust) agrees with the tooltip where quoted below; the installed /srv/coa/server-data/dbc Spell.dbc governs. Shadra's Seance 29-77-0-6 'the duration is increased by 6 sec' (older state).",
+      "gate_spell": 300678
+    },
+    {
+      "spell": 503851,
+      "name": "Contagion (the burst window lasts 15000 ms: expiry pair)",
+      "kind": "metric_delta",
+      "variant": "duration_expiry",
+      "label_suffix": "duration_expiry",
+      "quote": "For $d,",
+      "trigger_spell": 503851,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 100,
+      "metric": "aura",
+      "fields": {
+        "spell": 503851
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 14400,
+      "expiry_wait_ms": 1100,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          14300,
+          14800
+        ],
+        "expired": [
+          15400,
+          15900
+        ]
+      },
+      "observe_source": "Contagion 503851 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL on the caster, DurationIndex 8 = 15000 ms ($d), RecoveryTime 60000. One real cast at the caster: the aura 503851 is present when read 14300 to 14800 ms after it (game time; 14300 is 4.7% under, 13500 is 10% under) and gone when read 15400 to 15900 ms after it (16500 is 10% over); the before phase withholds the cast (control: 0). Reference search 2026-12-01: coa-history spell 503851 and 503857 (186 logs): 0 events (no cast in the logs); ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust) agrees with the tooltip where quoted below; the installed /srv/coa/server-data/dbc Spell.dbc governs. Contagion 29-77-2-7 'For 15 seconds' (older state, the same value)."
+    },
+    {
+      "spell": 504706,
+      "gate_spell": 630932,
+      "name": "Tunneler (the root on an enemy behind lasts 4 s: held at 3.7 s and gone by 4.3 s)",
+      "kind": "metric_delta",
+      "variant": "root_duration",
+      "label_suffix": "root_duration",
+      "quote": "rooting them for $d",
+      "trigger_spell": 504706,
+      "target": "dummy",
+      "dummy_distance": 5,
+      "relocate_before_trigger": {
+        "dx": 10
+      },
+      "measure_actor": "dummy",
+      "cast_power": 100,
+      "metric": "aura",
+      "fields": {
+        "spell": 504706,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 3700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Spindlebind 504706 (the 2-charge Spindlebind of Tunneler 630932) Effect[1] aura 26 SPELL_AURA_MOD_ROOT, TARGET_UNIT_CONE_ENEMY_54, DurationIndex 35 = 4000 ms ($d). The dummy stands 5 yd behind the caster (moved 10 yd forward) and is rooted by a real cast (Spider Form 800841 as the spell's CasterAuraSpell, set by the harness): the root is held 3700 ms after the cast (game time window 3600-3950) and gone 4300 ms after it (window 4050-4400), so a root 10% shorter (3600) or longer (4400) fails; absent before the cast. Reference search 2026-12-01: coa-history spell 630932 and 504706 (186 logs): 0 events (no cast in the logs); ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust) agrees with the tooltip where quoted below; the installed /srv/coa/server-data/dbc Spell.dbc governs. Tunneler 29-77-6-7 'rooting them for 4 seconds' (older state, the same value).",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "after_expiry_expected": 0,
+      "expiry_wait_ms": 600,
+      "game_time": {
+        "after": [
+          3600,
+          3950
+        ],
+        "expired": [
+          4050,
+          4400
+        ]
+      }
+    },
+    {
+      "spell": 504706,
+      "gate_spell": 630932,
+      "name": "Tunneler (one hit at the reference stats)",
+      "kind": "metric_delta",
+      "variant": "damage_base",
+      "label_suffix": "damage_base",
+      "quote": "inflicting ${$m1+0+$spn*0.65} Nature damage",
+      "trigger_spell": 504706,
+      "target": "dummy",
+      "dummy_distance": 5,
+      "relocate_before_trigger": {
+        "dx": 10
+      },
+      "cast_in_before": false,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 504706,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 534.5,
+      "after_at_least": 522,
+      "after_at_most": 547,
+      "tolerance": 0,
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Spindlebind 504706 Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE (Nature), BasePoints 158 + roll 1..26 + RealPointsPerLevel 11 x (60 - SpellLevel 27) = 522 to 547 at the reference level 60 (no MaxLevel; the same roll and level term as the value verdict of 630932, 159..184 + 363), plus spell power 0 x 0.65 = 0 at the reference stats (0 Nature spell power, 0 attack power term in the formula). The class coefficient table AscensionVenomancerData.h holds sp 0.65, school 8 for 504706 (Venomancer ADR 0004); the stock EffectBonusMultiplier (0.6457) is zeroed by AscensionStockCoefficientData.h. One real cast of the 2-charge Spindlebind at the dummy 5 yd behind the caster (Spider Form 800841 set by the harness), spell crit removed (984954) and partial resists removed (823764): the hit must lie in [522, 547]. Reference search 2026-12-01: coa-history spell 630932 and 504706 (186 logs): 0 events (no cast in the logs); ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust) agrees with the tooltip where quoted below; the installed /srv/coa/server-data/dbc Spell.dbc governs. Tunneler 29-77-6-7 'inflicting 159 + 65% nature SP' (older state: the 159 is the roll's low end without the level term; 65% is the same coefficient)."
+    },
+    {
+      "spell": 504706,
+      "gate_spell": 630932,
+      "name": "Tunneler (one hit at 5000 spell power)",
+      "kind": "metric_delta",
+      "variant": "damage_sp",
+      "label_suffix": "damage_sp",
+      "quote": "inflicting ${$m1+0+$spn*0.65} Nature damage",
+      "trigger_spell": 504706,
+      "target": "dummy",
+      "dummy_distance": 5,
+      "relocate_before_trigger": {
+        "dx": 10
+      },
+      "cast_in_before": false,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "player_spell_power": {
+        "amount": 5000,
+        "hit_arm": true
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 504706,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 3784.5,
+      "after_at_least": 3772,
+      "after_at_most": 3797,
+      "tolerance": 0,
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Spindlebind 504706 Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE (Nature), BasePoints 158 + roll 1..26 + RealPointsPerLevel 11 x (60 - SpellLevel 27) = 522 to 547 at the reference level 60 (no MaxLevel; the same roll and level term as the value verdict of 630932, 159..184 + 363), plus 5000 x 0.65 = 3250 at 5000 spell power (recorded 5000 by hit_arm): 522 + 3250 to 547 + 3250. A coefficient of 0.4 (the plain Spindlebind) gives 2522 to 2547 and fails. The class coefficient table AscensionVenomancerData.h holds sp 0.65, school 8 for 504706 (Venomancer ADR 0004); the stock EffectBonusMultiplier (0.6457) is zeroed by AscensionStockCoefficientData.h. One real cast of the 2-charge Spindlebind at the dummy 5 yd behind the caster (Spider Form 800841 set by the harness), spell crit removed (984954) and partial resists removed (823764): the hit must lie in [3772, 3797]. Reference search 2026-12-01: coa-history spell 630932 and 504706 (186 logs): 0 events (no cast in the logs); ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust) agrees with the tooltip where quoted below; the installed /srv/coa/server-data/dbc Spell.dbc governs. Tunneler 29-77-6-7 'inflicting 159 + 65% nature SP' (older state: the 159 is the roll's low end without the level term; 65% is the same coefficient)."
+    },
+    {
+      "spell": 630934,
+      "name": "Corrosive Bile (Corrosive Bite lasts 15000 ms after Facemelter: expiry pair)",
+      "kind": "metric_delta",
+      "variant": "window_duration",
+      "label_suffix": "window_duration",
+      "quote": "within $631226d",
+      "trigger_spell": 800871,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 100,
+      "metric": "aura",
+      "fields": {
+        "spell": 631226
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 14400,
+      "expiry_wait_ms": 1100,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          14300,
+          14800
+        ],
+        "expired": [
+          15400,
+          15900
+        ]
+      },
+      "observe_source": "Corrosive Bite 631226 (DurationIndex 8 = 15000 ms, $631226d) is cast on the caster by Corrosive Bile 630934 after a Facemelter cast (AscensionVenomancerAbilities.cpp:205-206). With Corrosive Bile learned at the start the aura 631226 is present on the caster when read 14300 to 14800 ms after a real Facemelter cast at the dummy (game time; 13500 is 10% under) and gone when read 15400 to 15900 ms after it (16500 is 10% over); no Widowmaker is cast, so nothing consumes it; the before phase withholds the cast (control: 0). Reference search 2026-12-01: coa-history spell 630934 and 631226 (186 logs): 0 events (no cast in the logs); ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust) agrees with the tooltip where quoted below; the installed /srv/coa/server-data/dbc Spell.dbc governs. Corrosive Bile 29-77-0-7 'within 15 seconds'.",
+      "gate_spell": 630934
+    },
+    {
+      "spell": 706271,
+      "name": "Death Spray (the free Venom Fang window lasts 8000 ms: expiry pair)",
+      "kind": "metric_delta",
+      "variant": "window_duration",
+      "label_suffix": "window_duration",
+      "quote": "within $706272d",
+      "trigger_spell": 706272,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 100,
+      "metric": "aura",
+      "fields": {
+        "spell": 706272
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 7600,
+      "expiry_wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          7500,
+          7900
+        ],
+        "expired": [
+          8300,
+          8700
+        ]
+      },
+      "observe_source": "Death Spray 706272 (the aura the 5% proc of 706271 applies; DurationIndex 31 = 8000 ms, $706272d) is cast directly on the caster, as Contagion's burst is cast directly: the chance of the proc is the rate entry's claim, not this one (a class-script roll that cannot be forced, owner card Q-v-6). With Death Spray 706271 learned at the start the aura is present when read 7500 to 7900 ms after the cast (game time; 7200 is 10% under) and gone when read 8300 to 8700 ms after it (8800 is 10% over); the before phase withholds the cast (control: 0). Reference search 2026-12-01: coa-history spell 706271 and 706272 (186 logs): 0 events (no cast in the logs); ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust) agrees with the tooltip where quoted below; the installed /srv/coa/server-data/dbc Spell.dbc governs. Death Spray 29-77-2-5 'within 8 seconds'.",
+      "gate_spell": 706271
+    },
+    {
+      "spell": 707090,
+      "name": "Withering Venom (ticks every 3 sec)",
+      "kind": "aura_tick_period",
+      "variant": "tick_period",
+      "label_suffix": "tick_period",
+      "quote": "every $t1 sec",
+      "amplitude": [
+        707090,
+        0
+      ],
+      "stream": "spell_damage",
+      "event_spell": 707090,
+      "on": "dummy",
+      "trigger_spell": 707090,
+      "trigger_target": "dummy",
+      "window_ms": 10500,
+      "poll_ms": 10,
+      "observe_source": "Withering Venom 707090 Effect[0] aura 3 PERIODIC_DAMAGE, EffectAmplitude 3000 ($t1 = 3 sec), DurationIndex 86 (21000 ms). One real cast at the dummy (Spider Form 800841, its CasterAuraSpell, set by the harness as a precondition fixture); the damage events of 707090 are stamped in game time and polled every 10 ms over 10500 ms, so the first ticks are bracketed and the mean gap must lie inside 3000 ms +- the G-19 band (a 10% faster or slower period fails). Reference search 2026-12-01: coa-history spell 707090 and 706962 (186 logs): 0 events (no cast in the logs); ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust) agrees with the tooltip where quoted below; the installed /srv/coa/server-data/dbc Spell.dbc governs. Withering Venom 29-77-2-2 'every 3 sec for 21 seconds'.",
+      "fixtures": [
+        [
+          800841,
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 707090,
+      "name": "Withering Venom (the poison lasts 21000 ms: expiry pair)",
+      "kind": "metric_delta",
+      "variant": "duration_expiry",
+      "label_suffix": "duration_expiry",
+      "quote": "for $d.",
+      "trigger_spell": 707090,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 100,
+      "metric": "aura",
+      "fields": {
+        "spell": 707090,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 20200,
+      "expiry_wait_ms": 1100,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          20100,
+          20600
+        ],
+        "expired": [
+          21200,
+          21700
+        ]
+      },
+      "observe_source": "Withering Venom 707090 Effect[0] aura 3 PERIODIC_DAMAGE, DurationIndex 86 = 21000 ms ($d). One real cast at the dummy: the aura from the caster is present when read 20300 to 20800 ms after it (game time; 18900 is 10% under) and gone when read 21400 to 21900 ms after it (23100 is 10% over); the before phase withholds the cast (control: 0). Reference search 2026-12-01: coa-history spell 707090 and 706962 (186 logs): 0 events (no cast in the logs); ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust) agrees with the tooltip where quoted below; the installed /srv/coa/server-data/dbc Spell.dbc governs. Withering Venom 29-77-2-2 'for 21 seconds'."
+    },
+    {
+      "spell": 502911,
+      "name": "Nerubian Sting (the direct hit at the reference stats)",
+      "kind": "metric_delta",
+      "variant": "direct_base",
+      "label_suffix": "direct_base",
+      "quote": "Sting an enemy, dealing ${$m2+0+$sps*0.25} Shadow damage",
+      "trigger_spell": 502911,
+      "cast_in_before": false,
+      "target": "dummy",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 502911,
+        "target": "dummy",
+        "periodic": false
+      },
+      "before_expected": 0,
+      "expected": 431.5,
+      "after_at_least": 418,
+      "after_at_most": 445,
+      "tolerance": 0,
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Nerubian Sting 502911 Effect[1] SPELL_EFFECT_SCHOOL_DAMAGE (Shadow), BasePoints 417 + roll 1..28 + RealPointsPerLevel 2.268 x (60 - SpellLevel 60 = 0) = 418 to 445 at the reference level 60 (MaxLevel 68), plus spell power 0 x 0.25 = 0 at the reference stats. The class coefficient table AscensionVenomancerData.h holds sp 0.25 for effect 1 (and 0.10 for the DoT's effect 0), school 32. One real cast at the dummy (Spider Form 800841 as CasterAuraSpell, set by the harness), spell crit removed (984954) and partial resists removed (823764), only the direct (non-periodic) damage of 502911 counted: the hit must lie in [418, 445]. Reference search 2026-12-01: coa-history spell 502911 and 502905 (186 logs): 0 events (no cast in the logs); ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust) agrees with the tooltip where quoted below; the installed /srv/coa/server-data/dbc Spell.dbc governs. Nerubian Sting 29-77-6-2 '26 + 25% shadow SP Shadow damage' (older state: the 25% is the same coefficient)."
+    },
+    {
+      "spell": 502911,
+      "name": "Nerubian Sting (the direct hit at 5000 spell power)",
+      "kind": "metric_delta",
+      "variant": "direct_sp",
+      "label_suffix": "direct_sp",
+      "quote": "Sting an enemy, dealing ${$m2+0+$sps*0.25} Shadow damage",
+      "trigger_spell": 502911,
+      "cast_in_before": false,
+      "target": "dummy",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "player_spell_power": {
+        "amount": 5000,
+        "hit_arm": true
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 502911,
+        "target": "dummy",
+        "periodic": false
+      },
+      "before_expected": 0,
+      "expected": 1681.5,
+      "after_at_least": 1668,
+      "after_at_most": 1695,
+      "tolerance": 0,
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Nerubian Sting 502911 Effect[1] SPELL_EFFECT_SCHOOL_DAMAGE (Shadow), BasePoints 417 + roll 1..28 + RealPointsPerLevel 2.268 x (60 - SpellLevel 60 = 0) = 418 to 445 at the reference level 60 (MaxLevel 68), plus 5000 x 0.25 = 1250 at 5000 spell power (recorded 5000 by hit_arm): 418 + 1250 to 445 + 1250. The class coefficient table AscensionVenomancerData.h holds sp 0.25 for effect 1 (and 0.10 for the DoT's effect 0), school 32. One real cast at the dummy (Spider Form 800841 as CasterAuraSpell, set by the harness), spell crit removed (984954) and partial resists removed (823764), only the direct (non-periodic) damage of 502911 counted: the hit must lie in [1668, 1695]. Reference search 2026-12-01: coa-history spell 502911 and 502905 (186 logs): 0 events (no cast in the logs); ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust) agrees with the tooltip where quoted below; the installed /srv/coa/server-data/dbc Spell.dbc governs. Nerubian Sting 29-77-6-2 '26 + 25% shadow SP Shadow damage' (older state: the 25% is the same coefficient)."
+    },
+    {
+      "spell": 502911,
+      "name": "Nerubian Sting (the DoT lasts 15000 ms: expiry pair)",
+      "kind": "metric_delta",
+      "variant": "dot_duration",
+      "label_suffix": "dot_duration",
+      "quote": "over $d,",
+      "trigger_spell": 502911,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 100,
+      "metric": "aura",
+      "fields": {
+        "spell": 502911,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 14400,
+      "expiry_wait_ms": 1100,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          14300,
+          14800
+        ],
+        "expired": [
+          15400,
+          15900
+        ]
+      },
+      "observe_source": "Nerubian Sting 502911 Effect[0] aura 3 PERIODIC_DAMAGE, EffectAmplitude 3000, DurationIndex 8 = 15000 ms ($d). One real cast at the dummy: the aura from the caster is present when read 14300 to 14800 ms after it (game time; 13500 is 10% under) and gone when read 15400 to 15900 ms after it (16500 is 10% over); the before phase withholds the cast (control: 0). Reference search 2026-12-01: coa-history spell 502911 and 502905 (186 logs): 0 events (no cast in the logs); ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust) agrees with the tooltip where quoted below; the installed /srv/coa/server-data/dbc Spell.dbc governs. Nerubian Sting 29-77-6-2 'over 15 seconds'."
+    },
+    {
+      "spell": 502911,
+      "name": "Nerubian Sting (the DoT stacks 3 times: the fourth cast leaves 3 stacks)",
+      "kind": "metric_delta",
+      "variant": "stacks_cap",
+      "label_suffix": "stacks_cap",
+      "quote": "stacking up to $u times.",
+      "trigger_spell": 502911,
+      "cast_in_before": false,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 100,
+      "setup_casts": [
+        502911,
+        502911,
+        502911
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 1700,
+      "refill_power_after_setup_casts": {
+        "power": 3
+      },
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 502911,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Nerubian Sting 502911 StackAmount 3 ($u = 3, Spell.dbc). Four real casts at the dummy (three setup casts spaced 1700 ms, Energy refilled after each, then the trigger cast; Spider Form 800841 as CasterAuraSpell, set by the harness): the DoT from the caster must stand at 3 stacks, not 4 (Cunning of the Nerub'ar 805140 raises the cap to 4, its entry sting_stacks); the before phase makes no cast (control: 0). Reference search 2026-12-01: coa-history spell 502911 and 502905 (186 logs): 0 events (no cast in the logs); ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust) agrees with the tooltip where quoted below; the installed /srv/coa/server-data/dbc Spell.dbc governs. Nerubian Sting 29-77-6-2 'stacking up to 3 times'."
+    },
+    {
+      "spell": 804964,
+      "name": "Noxious Empowerment (the Enrage lasts 12000 ms: expiry pair)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Enrage for $d,",
+      "trigger_spell": 804964,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 100,
+      "metric": "aura",
+      "fields": {
+        "spell": 804964
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 11500,
+      "expiry_wait_ms": 900,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          11400,
+          11900
+        ],
+        "expired": [
+          12300,
+          12800
+        ]
+      },
+      "observe_source": "Noxious Empowerment 804964 Effect[0..2] auras on the caster, DurationIndex 29 = 12000 ms ($d, both mentions), RecoveryTime 180000, Mechanic 31 (enrage). One real cast at the caster (Spider Form 800841 as CasterAuraSpell, set by the harness): the aura 804964 is present when read 11400 to 11900 ms after it (game time; 10800 is 10% under) and gone when read 12300 to 12800 ms after it (13200 is 10% over); the before phase withholds the cast (control: 0). Reference search 2026-12-01: coa-history spell 804964 (186 logs): 0 events (no cast in the logs); ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust) agrees with the tooltip where quoted below; the installed /srv/coa/server-data/dbc Spell.dbc governs. Noxious Empowerment 29-77-4-5 'Enrage for 12 seconds ... for 12 seconds'."
+    },
+    {
+      "spell": 804964,
+      "name": "Noxious Empowerment (Energy regeneration +100%)",
+      "kind": "metric_delta",
+      "variant": "energy_regen",
+      "label_suffix": "energy_regen",
+      "quote": "your Energy regeneration by $s3%,",
+      "trigger_spell": 630872,
+      "target": "caster",
+      "gate_spell": 804964,
+      "setup_casts": [
+        804964
+      ],
+      "setup_only_after": true,
+      "setup_target": "caster",
+      "setup_wait_ms": 100,
+      "phase_power": [
+        3,
+        0,
+        0
+      ],
+      "metric": "power",
+      "fields": {
+        "power": 3
+      },
+      "before_expected": 30,
+      "expected": 60.0,
+      "expected_ratio": 2.0,
+      "tolerance": 0.1,
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Noxious Empowerment 804964 Effect[2] aura 110 SPELL_AURA_MOD_POWER_REGEN_PERCENT, MiscValue 3 (Energy), BasePoints 99 + 1 = 100 ($s3). The stock Energy base is 10 per second (Player::Regenerate, Player.cpp:2028), so from 0 Energy 4000 ms read about 40 without the aura and about 80 with it. Both phases cast Remove Venoms 630872 (no cost, no global cooldown) with Energy set to 0 first and read 4000 ms later; the treatment phase casts Noxious Empowerment first (setup cast, 100 ms wait, Spider Form 800841 set by the harness). Ratio band 1.9 to 2.1, so +0% (1.0), +50% and +200% fail. Reference search 2026-12-01: coa-history spell 804964 (186 logs): 0 events (no cast in the logs); ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust) agrees with the tooltip where quoted below; the installed /srv/coa/server-data/dbc Spell.dbc governs. Noxious Empowerment 29-77-4-5 'Energy regeneration by 100%'."
+    },
+    {
+      "spell": 806602,
+      "name": "Acidfang (the stack lasts 15000 ms after a critical strike: expiry pair)",
+      "kind": "metric_delta",
+      "variant": "window_duration",
+      "label_suffix": "window_duration",
+      "quote": "within $d",
+      "trigger_spell": 502903,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 100,
+      "metric": "aura",
+      "fields": {
+        "spell": 806602
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 14400,
+      "expiry_wait_ms": 1100,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          14300,
+          14800
+        ],
+        "expired": [
+          15400,
+          15900
+        ]
+      },
+      "observe_source": "Acidfang 806602 (DurationIndex 8 = 15000 ms) is granted by Acidfang 806603 on a critical hit (806604's ProcChance 100, AscensionVenomancerEvents.cpp:115-118). With 806603 learned at the start, one real Venom Fang 502903 at the dummy with spell crit forced (Spider Form 800841 and 823764 set by the harness): the aura 806602 on the caster is present when read 14300 to 14800 ms after the cast (game time; 13500 is 10% under) and gone when read 15400 to 15900 ms after it (16500 is 10% over); the before phase withholds the cast (control: 0). Reference search 2026-12-01: coa-history spell 806603 and 806602 (186 logs): 0 events (no cast in the logs); 806602: 6 SPELL_AURA_APPLIED_DOSE in 2 logs; ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust) agrees with the tooltip where quoted below; the installed /srv/coa/server-data/dbc Spell.dbc governs. Acidfang 29-77-10-4 'within 15 seconds'.",
+      "gate_spell": 806603,
+      "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "force_crit": "spell"
+    },
+    {
+      "spell": 806602,
+      "name": "Acidfang (the eleventh critical strike leaves 10 stacks)",
+      "kind": "metric_delta",
+      "variant": "stacks_cap",
+      "label_suffix": "stacks_cap",
+      "quote": "stacking $u times.",
+      "trigger_spell": 502903,
+      "target": "dummy",
+      "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 100,
+      "force_crit": "spell",
+      "setup_casts": [
+        502903,
+        502903,
+        502903,
+        502903,
+        502903,
+        502903,
+        502903,
+        502903,
+        502903,
+        502903
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 1700,
+      "refill_power_after_setup_casts": {
+        "power": 3
+      },
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 806602
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "tolerance": 0,
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Acidfang 806602 StackAmount 10 ($u = 10, Spell.dbc), DurationIndex 8 = 15000 ms refreshed by each stack. Eleven real Venom Fang 502903 casts at the dummy with spell crit forced (ten setup casts spaced 1700 ms with Energy refilled after each, then the trigger cast): every critical hit grants one stack (806604 ProcChance 100, entry crit_stacks), so the eleventh must leave 10 stacks, not 11; the before phase makes the same casts without Acidfang 806603 learned (control: 0). Reference search 2026-12-01: coa-history spell 806603 and 806602 (186 logs): 0 events (no cast in the logs); 806602: 6 SPELL_AURA_APPLIED_DOSE in 2 logs; ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust) agrees with the tooltip where quoted below; the installed /srv/coa/server-data/dbc Spell.dbc governs. Acidfang 29-77-10-4 'stacking 10 times'.",
+      "gate_spell": 806603
+    },
+    {
+      "spell": 804964,
+      "name": "Noxious Empowerment (damage dealt +20%)",
+      "kind": "hit_ratio",
+      "variant": "enrage_damage",
+      "label_suffix": "enrage_damage",
+      "quote": "and increasing your damage dealt by $s2%",
+      "metric": "spell_damage_total",
+      "expected": 1.2,
+      "observe_spell": 502903,
+      "cast_power": 100,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            800841,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            800841,
+            1
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 804964,
+            "target": "caster",
+            "power": 100
+          }
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "parts": 4,
+      "void_on_cast_failure": true,
+      "expected_source": "Noxious Empowerment 804964 Effect[1] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, MiscValue 127 (all schools), BasePoints 19 + 1 = +20% ($s2); the expected mean ratio of Venom Fang hits with the Enrage over without is 1.20 (band: the larger of 5% of 20 and 2 points).",
+      "observe_source": "Non-critical Venom Fang 502903 hits at the dummy, Spider Form 800841 and the no-resist aura 823764 set in both arms; the treatment arm casts Noxious Empowerment 804964 for real before every hit (cooldown reset, Spider Form is its CasterAuraSpell), the control arm does not. Reference search 2026-12-01: coa-history spell 804964 (186 logs): 0 events (no cast in the logs); ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust) agrees with the tooltip where quoted below; the installed /srv/coa/server-data/dbc Spell.dbc governs. Noxious Empowerment 29-77-4-5 'increasing your damage dealt by 20%'."
+    },
+    {
+      "spell": 503851,
+      "kind": "flat_chance_rate",
+      "variant": "burst_rate",
+      "label_suffix": "burst_rate",
+      "name": "Contagion (a periodic tick bursts 30% of the time)",
+      "quote": "all periodic damage dealt now has a $h% chance to burst",
+      "chance_pct": 30,
+      "trigger_spell": 705985,
+      "trigger_target": "dummy",
+      "attempt_auras": [
+        {
+          "spell": 823764,
+          "stacks": 1,
+          "source": "caster aura 823764 (target resistance -9999 on the magic schools): no Wicked Poison tick is fully resisted, so every logged tick is a damage event the proc check sees (a precondition fixture, not the claim)"
+        }
+      ],
+      "stop_trigger_aura": true,
+      "cast_wait_ms": 1700,
+      "setup_wait_ms": 1700,
+      "setup": {
+        "spell": 503851,
+        "target": "caster",
+        "every": 6
+      },
+      "unlearned": {
+        "setup": {
+          "spell": 630872,
+          "target": "caster",
+          "every": 6
+        }
+      },
+      "learn": [
+        630872
+      ],
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 705985,
+        "target": "dummy",
+        "periodic": true
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 503857
+      },
+      "cycles": 330,
+      "unlearned_cycles": 6,
+      "trials_per_cycle": 1,
+      "parts": 10,
+      "streams": 8,
+      "isolation": {
+        "reach_yd": 8,
+        "source": "Wicked Poison 705985 has one target (EffectImplicitTargetA 6, no radius, no chain); the Contagion burst 503857 is cast at the target and at the enemies within Radius(503857) = 8 yd of it (AscensionVenomancerEvents.cpp:160-173), so the streams stand more than 8 yd plus two combat reaches apart (100 / 7 = 14.3 yd); each stream caster casts at its own dummy by id and the 823764 fixture is an aura on the caster only; nobody is grouped.",
+        "wards": []
+      },
+      "observe_source": "Contagion 503851 (an active spell, DurationIndex 8 = 15000 ms) Effect[0] aura 42 triggers 503857, ProcChance 30 = $h; AscensionVenomancerEvents.cpp:71 accepts a periodic damage event of the caster through Chance(player, 503851) (roll_chance_i(30), no cooldown, AscensionVenomancer.cpp:220-229); Chance rolls ignore spell mods (no forced roll), so the rate is counted. Treatment: a real cast of Contagion every 6th cycle (about 12 s of cycles inside its 15 s window; the cooldown is reset by the harness before each cast); the control arm casts Remove Venoms 630872 (no effect on the roll) at the same places, so the aura is absent: any burst alerts. Each cycle casts Wicked Poison 705985 at the dummy (tick every 1500 ms), waits 1700 ms for its first tick and removes the aura (stop_trigger_aura). Trial: periodic damage events of 705985 at the dummy; event: casts of Contagion's burst 503857 by the caster (the burst's own direct damage is not periodic and is never a trial). 8 streams, 10 parts, 330 cycles = 26400 trials (flip-proof need 25497 at 30%). Reference search 2026-12-01: coa-history spell 503851 and 503857 (186 logs): 0 events; 705985: 54022 periodic damage events in 74 logs; ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Contagion 29-77-2-7 'has a 30% chance to burst'; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 805104,
+      "name": "Serpent Lord (Facemelter at a dummy 26 yd away is in range)",
+      "kind": "metric_delta",
+      "variant": "range_extended",
+      "label_suffix": "range_extended",
+      "quote": "and $800293s1 yds of increased range.",
+      "trigger_spell": 800871,
+      "gate_spell": 805104,
+      "target": "dummy",
+      "dummy_distance": 26,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 800871
+      },
+      "before_expected": 97,
+      "expected": 0,
+      "wait_ms": 500,
+      "expire_ms": 1600,
+      "observe_source": "Serpent Lord Hidden 800293 (set on a Spider Form caster that has 805104, AscensionVenomancer.cpp:384) Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, MiscValue 5 (SPELLMOD_RANGE), BasePoints 9 + 1 = +10 yd ($800293s1), class mask word 2 = 65536 = SpellFamilyFlags[2] of Facemelter 800871 (RangeIndex 3 = 0 to 20 yd, SpellRange.dbc). Facemelter is cast at a dummy 26 yd away (Spider Form 800841 set by the harness, Brood Mark 804972 as its CasterAuraSpell): refused out of range (97) before Serpent Lord is learned; accepted (0) after it, since 20 + 10 yd plus the combat reaches is above 26 yd and a +0 range stays refused. Reference search 2026-12-01: coa-history spell 805104 (186 logs): 0 events (no cast in the logs); ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust) Serpent Lord 29-77-2-9 \"... 10 yds of increased range\" (older state, the same value); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 805104,
+      "name": "Serpent Lord (Facemelter at a dummy 36 yd away is still out of range)",
+      "kind": "metric_delta",
+      "variant": "range_capped",
+      "label_suffix": "range_capped",
+      "quote": "and $800293s1 yds of increased range.",
+      "trigger_spell": 800871,
+      "gate_spell": 805104,
+      "target": "dummy",
+      "dummy_distance": 36,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 800871
+      },
+      "before_expected": 97,
+      "expected": 97,
+      "wait_ms": 500,
+      "expire_ms": 1600,
+      "observe_source": "Serpent Lord Hidden 800293 (set on a Spider Form caster that has 805104, AscensionVenomancer.cpp:384) Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, MiscValue 5 (SPELLMOD_RANGE), BasePoints 9 + 1 = +10 yd ($800293s1), class mask word 2 = 65536 = SpellFamilyFlags[2] of Facemelter 800871 (RangeIndex 3 = 0 to 20 yd, SpellRange.dbc). Facemelter is cast at a dummy 36 yd away (Spider Form 800841 set by the harness, Brood Mark 804972 as its CasterAuraSpell): refused out of range (97) before Serpent Lord is learned; still refused after it (97), since 30 yd plus the combat reaches is below 36 yd: a range of +20 yd would accept it. Reference search 2026-12-01: coa-history spell 805104 (186 logs): 0 events (no cast in the logs); ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust) Serpent Lord 29-77-2-9 \"... 10 yds of increased range\" (older state, the same value); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 805104,
+      "name": "Serpent Lord (Facemelter ticks at a dummy 15 yd away: +30%)",
+      "kind": "hit_ratio",
+      "variant": "far_damage",
+      "label_suffix": "far_damage",
+      "quote": "Damage is increased when attacking an enemy past $b yds by $s1%",
+      "metric": "spell_damage_total",
+      "expected": 1.3,
+      "observe_spell": 800871,
+      "cast_power": 100,
+      "cast_wait_ms": 3300,
+      "dummy_distance": 15,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            800841,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            800841,
+            1
+          ]
+        ],
+        "learn": [
+          805104
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "parts": 4,
+      "void_on_cast_failure": true,
+      "expected_source": "Serpent Lord 805104 Effect[0] BasePoints 29 + 1 = +30% ($s1), applied by DamageFactor (AscensionVenomancerContracts.cpp:413-414) to a family-35 damage of a Spider Form caster with 805104 when the target is more than 10 yd away ($b = 10); the expected mean ratio of Facemelter's first tick with Serpent Lord over without is 1.3 at 15 yd (band: the larger of 5% of it and 2 points).",
+      "observe_source": "Non-critical first ticks (wait 3300 ms after the cast) of Facemelter 800871 at the dummy 15 yd from the caster, Spider Form 800841 and the no-resist aura 823764 set in both arms, Serpent Lord learned in the treatment arm only; Facemelter reaches 20 yd, so the cast is accepted in both arms. Reference search 2026-12-01: coa-history spell 805104 (186 logs): 0 events (no cast in the logs); ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust) Serpent Lord 29-77-2-9 \"Damage is increased when attacking an enemy past 10 yds by 30%\" (older state, the same value); the installed /srv/coa/server-data/dbc Spell.dbc governs. The distance test is Unit::GetDistance, which is the distance between the two bodies (combat reaches subtracted), so a dummy 12 yd away by centre (about 9.2 yd body to body) is not past 10 yd; 15 yd by centre is about 12.2 yd, 8 yd about 5.2 yd. Spell power is held at 20000 in both arms so that a tick is about 3000 and the engine's integer truncation of a tick (about 1 point) is below 0.1%.",
+      "fixture": {
+        "spell_power": 20000
+      }
+    },
+    {
+      "spell": 805104,
+      "name": "Serpent Lord (Facemelter ticks at a dummy 8 yd away: no bonus)",
+      "kind": "hit_ratio",
+      "variant": "near_damage",
+      "label_suffix": "near_damage",
+      "quote": "Damage is increased when attacking an enemy past $b yds by $s1%",
+      "metric": "spell_damage_total",
+      "expected": 1.0,
+      "observe_spell": 800871,
+      "cast_power": 100,
+      "cast_wait_ms": 3300,
+      "dummy_distance": 8,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            800841,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            800841,
+            1
+          ]
+        ],
+        "learn": [
+          805104
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "parts": 4,
+      "void_on_cast_failure": true,
+      "expected_source": "Serpent Lord 805104 Effect[0] BasePoints 29 + 1 = +30% ($s1), applied by DamageFactor (AscensionVenomancerContracts.cpp:413-414) to a family-35 damage of a Spider Form caster with 805104 when the target is more than 10 yd away ($b = 10); the expected mean ratio of Facemelter's first tick with Serpent Lord over without is 1.0 at 8 yd (band: the larger of 5% of it and 2 points).",
+      "observe_source": "Non-critical first ticks (wait 3300 ms after the cast) of Facemelter 800871 at the dummy 8 yd from the caster, Spider Form 800841 and the no-resist aura 823764 set in both arms, Serpent Lord learned in the treatment arm only; Facemelter reaches 20 yd, so the cast is accepted in both arms. Reference search 2026-12-01: coa-history spell 805104 (186 logs): 0 events (no cast in the logs); ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust) Serpent Lord 29-77-2-9 \"Damage is increased when attacking an enemy past 10 yds by 30%\" (older state, the same value); the installed /srv/coa/server-data/dbc Spell.dbc governs. 8 yd by centre is about 5.2 yd body to body (Unit::GetDistance subtracts the combat reaches). Spell power is held at 20000 in both arms so that a tick is about 3000 and the engine's integer truncation of a tick (about 1 point) is below 0.1%.",
+      "fixture": {
+        "spell_power": 20000
+      }
+    },
+    {
+      "spell": 805104,
+      "name": "Serpent Lord (Withering Venom creates a Miasma that damages the target)",
+      "kind": "metric_delta",
+      "variant": "miasma_created",
+      "label_suffix": "miasma_created",
+      "quote": "and causes it to create a Miasma.",
+      "trigger_spell": 707090,
+      "target": "dummy",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 570208,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 4600,
+      "expire_ms": 500,
+      "observe_source": "Miasma 570208 (PERSISTENT_AREA_AURA, Effect[0] aura 3 PERIODIC_DAMAGE, EffectAmplitude 2000, DurationIndex 29 = 12000 ms, radius index 14 = 8 yd, MaxAffectedTargets 8) is cast by AscensionVenomancerAuras.cpp:54-55 at the target's position when Withering Venom is applied to a Spider Form caster that has Serpent Lord 805104. One real Withering Venom 707090 at the dummy (Spider Form is its CasterAuraSpell, set by the harness; spell crit removed 984954, no resist 823764), the Miasma's damage events at the dummy counted 4600 ms later: ticks at 2000 and 4000 ms make 2, before Serpent Lord is learned 0 (the before phase makes no cast, the control), so a missing cloud or a second one (4) fails. Reference search 2026-12-01: coa-history spell 570208 (186 logs): 0 events (no cast in the logs); ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust) Serpent Lord 29-77-2-9 \"and causes it to create a Miasma\" (older state); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "cast_in_before": false
+    },
+    {
+      "spell": 570208,
+      "name": "Miasma (the cloud ticks every 2 sec)",
+      "kind": "aura_tick_period",
+      "variant": "tick_period",
+      "label_suffix": "tick_period",
+      "quote": "every $t1 sec",
+      "amplitude": [
+        570208,
+        0
+      ],
+      "stream": "spell_damage",
+      "event_spell": 570208,
+      "on": "dummy",
+      "trigger_spell": 570208,
+      "trigger_target": "dummy",
+      "learn": [],
+      "window_ms": 7500,
+      "poll_ms": 10,
+      "observe_source": "Miasma 570208 is cast directly at the dummy (it is a spell with a unit target, TARGET_DEST_TARGET_ENEMY), so the cloud's own properties are read independently of how Serpent Lord creates it (the creation is the miasma_created entry of 805104). Miasma 570208 Effect[0] PERSISTENT_AREA_AURA aura 3 PERIODIC_DAMAGE, EffectAmplitude 2000 ($t1 = 2 sec), DurationIndex 29 = 12000 ms: the damage events of 570208 at the dummy are stamped in game time and polled every 10 ms over 7500 ms; the mean gap of the first three ticks must lie inside 2000 ms +- the G-19 band (a 10% faster or slower period fails). Reference search 2026-12-01: coa-history spell 570208 (186 logs): 0 events; ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state): Miasma is not in its Venomancer tree text; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 570208,
+      "name": "Miasma (the cloud lasts 12000 ms: expiry pair)",
+      "kind": "metric_delta",
+      "variant": "cloud_duration",
+      "label_suffix": "cloud_duration",
+      "quote": "for $d,",
+      "trigger_spell": 570208,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 1500,
+      "metric": "aura",
+      "fields": {
+        "spell": 570208,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 11500,
+      "expiry_wait_ms": 900,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          11400,
+          11900
+        ],
+        "expired": [
+          12300,
+          12800
+        ]
+      },
+      "observe_source": "Miasma 570208 is cast directly at the dummy (it is a spell with a unit target, TARGET_DEST_TARGET_ENEMY), so the cloud's own properties are read independently of how Serpent Lord creates it (the creation is the miasma_created entry of 805104). Miasma 570208 (PERSISTENT_AREA_AURA, Effect[0] aura 3 PERIODIC_DAMAGE, EffectAmplitude 2000, DurationIndex 29 = 12000 ms, radius index 14 = 8 yd, MaxAffectedTargets 8) is cast by AscensionVenomancerAuras.cpp:54-55 at the target's position when Withering Venom is applied to a Spider Form caster that has Serpent Lord 805104. The Miasma aura from the caster on the dummy standing in the cloud: present when read 11400 to 11900 ms after the real Miasma cast at the dummy (game time; 10800 is 10% under 12000) and gone when read 12300 to 12800 ms after it (13200 is 10% over); the before phase withholds the cast (control: 0). Reference search 2026-12-01: coa-history spell 570208 (186 logs): 0 events (no cast in the logs); ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust) Serpent Lord 29-77-2-9 (no duration in the older text); the installed /srv/coa/server-data/dbc Spell.dbc governs. Miasma costs 10% of the base mana (ManaCostPercentage 10), so the harness mana is set to 1500 before the cast. Probes of the same cast (wait 13000/1500, 13700/500, 14400/500, 15500/3000, one run each, run 20261201 probe sets): present at 13007 and 13709 ms, gone at 14218, 14516 and 14918 ms after the cast: the aura lasts about 14000 ms, not 12000 (alert, cause not found)."
+    },
+    {
+      "spell": 570208,
+      "name": "Miasma (the cloud strikes an enemy inside its 8 yd radius, not one outside)",
+      "kind": "radius_edge",
+      "variant": "cloud_radius",
+      "label_suffix": "cloud_radius",
+      "quote": "Create an $a yd cloud of poison at a location",
+      "gate_spell": 570208,
+      "cast_spell": 570208,
+      "hit_spell": 570208,
+      "power": 1500,
+      "radius": 8,
+      "dummy_reach": 1.275,
+      "reach_source": "the dummy entry 36 read 1.275 yd (combat_reach, every Templar 1161 aggro_redirect edge dummy, run 20261112-053731; the Necromancer entries 705745 and 533239 use the same value); the judge reads it again and refuses a layout that does not bracket the edge",
+      "repeats": 3,
+      "settle_ms": 2600,
+      "observe_source": "Miasma 570208 is cast directly at the dummy (it is a spell with a unit target, TARGET_DEST_TARGET_ENEMY), so the cloud's own properties are read independently of how Serpent Lord creates it (the creation is the miasma_created entry of 805104). Three dummies stand on one line from the caster: the primary 3 yd out, one 0.5 yd inside and one 0.5 yd beyond the 8 yd radius ($a, EffectRadiusIndex 14, SpellRadius.dbc) plus the dummy's combat reach; Miasma is cast at the primary three times, before it is learned (control: refused, no hit) and after, and the damage events per dummy are read 2600 ms after the casts: the inside dummy is struck and the outside one never. Reference search 2026-12-01: coa-history spell 570208 (186 logs): 0 events; the installed /srv/coa/server-data/dbc Spell.dbc governs. Miasma costs 10% of the base mana (ManaCostPercentage 10), so the harness mana is set to 1500 before each cast."
+    },
+    {
+      "spell": 570208,
+      "name": "Serpent Lord (the Miasma strikes the target and 7 more enemies within it)",
+      "kind": "fixed_count",
+      "variant": "cloud_targets",
+      "label_suffix": "cloud_targets",
+      "quote": "to $i enemies within it",
+      "expected": 7,
+      "radius": 8.0,
+      "cast_spell": 570208,
+      "target_rank": 570208,
+      "settle_ms": 2600,
+      "radius_reason": "Miasma 570208 (cast directly at the first dummy, as Contagion's burst 503857 is: the Withering Venom route is the miasma_created entry) Effect[0] PERSISTENT_AREA_AURA, TargetA TARGET_DEST_TARGET_ENEMY, EffectRadiusIndex 14 (8 yd) and MaxAffectedTargets 8 ($i): the cloud strikes the dummy and 7 more inside 8 yd of it (8 enemies in all, the count includes the primary as for Contagion 503851) and never the extra dummies beyond that count (9 are offered inside the radius, one more stands beyond it). Reference search 2026-12-01: coa-history spell 570208 (186 logs): 0 events (no cast in the logs); ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust) Serpent Lord 29-77-2-9 (no target count in the older text); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 805104,
+      "name": "Serpent Lord (Withering Venom first tick +50%)",
+      "kind": "metric_delta",
+      "variant": "wv_damage",
+      "label_suffix": "wv_damage",
+      "quote": "Increases the damage of Withering Venom by $s3%",
+      "trigger_spell": 707090,
+      "target": "dummy",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 707090,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 555,
+      "tolerance": 28,
+      "wait_ms": 3600,
+      "expire_ms": 500,
+      "observe_source": "Serpent Lord 805104 Effect[2] BasePoints 49 + 1 = +50% ($s3), applied by DamageFactor (AscensionVenomancerContracts.cpp:415-416) to Withering Venom (706962 and its ranks) of a Spider Form caster that has 805104 (Spider Form is the spell's CasterAuraSpell, set by the harness). Withering Venom 707090 Effect[0] aura 3 PERIODIC_DAMAGE, BasePoints 369 (CalcValue 370, DieSides 1), EffectAmplitude 3000: its first tick is 370 at the reference stats (0 Nature spell power; spell crit removed 984954, no resist 823764). One real cast at the dummy, read 3600 ms later (one tick; the second is due at 6000 ms): 555 (370 x 1.5) after Serpent Lord is learned, within 5% (28), so +0 (370), +30% (481) and +100% (740) fail; the before phase makes no cast (control: 0), and the unmodified first tick of 370 is the first_tick entry of 707090. Reference search 2026-12-01: coa-history spell 707090 and 706962 (186 logs): 0 events; ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust) Serpent Lord 29-77-2-9 'Increases the damage of Withering Venom by 50%'; the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "cast_in_before": false
+    },
+    {
+      "spell": 805104,
+      "name": "Serpent Lord (spell pushback reduced by 50%, game time)",
+      "kind": "pushback_reduction",
+      "label_suffix": "pushback_game_time",
+      "quote": "and spell pushback from enemy attacks is reduced by $800293s2%.",
+      "cast_spell": 501978,
+      "cast_power": 1373,
+      "reducer_spell": 805104,
+      "reducer_learn": true,
+      "reducer_wait_ms": 500,
+      "strike_spell": 41394,
+      "strike_at_ms": 1000,
+      "windows": [
+        [
+          2440,
+          2480
+        ],
+        [
+          2930,
+          2970
+        ],
+        [
+          2440,
+          2480
+        ],
+        [
+          2680,
+          2720
+        ]
+      ],
+      "expected_pct": 50,
+      "caster_auras": [
+        [
+          800841,
+          1
+        ]
+      ],
+      "repeats": 10,
+      "observe_source": "Serpent Lord Hidden 800293 (set on a Spider Form caster that has 805104, AscensionVenomancer.cpp:384) Effect[1] aura 149 SPELL_AURA_REDUCE_PUSHBACK, BasePoints 49 + 1 = 50 ($800293s2); stock pushback (Spell::Delayed) delays a cast per damaging hit, less the REDUCE_PUSHBACK percent. The Necromancer game-time design (ADR 0543, Lich Essence 802988 with the reducer learned): four Lichfrost 501978 casts (2500 ms, mana 1373 set before each) at the dummy in one scenario with Spider Form 800841 held on the caster: unhit and hit once by the passive striker's Light of the Naaru 41394 1000 ms into the cast before Serpent Lord is learned, then Serpent Lord learned (a real learn) and again unhit and hit; each cast start, strike and casting poll is stamped with game_time_ms, so reduction = 1 - (reduced hit end - reduced unhit end) / (hit end - unhit end), bracketed by the polls and judged in the G-19 band 47.5..52.5 around 50; every cast repeated 10 times (ADR 0546). Serpent Lord changes no cast time here (the windows of the reduced casts equal the unreduced ones). Reference search 2026-12-01: coa-history spell 805104 and 800293 (186 logs): 0 events; ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust) Serpent Lord 29-77-2-9 'spell pushback from enemy attacks is reduced by 50%'; the installed /srv/coa/server-data/dbc Spell.dbc governs."
     }
   ],
   "player_observations": [],
