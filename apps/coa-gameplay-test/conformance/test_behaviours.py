@@ -13664,6 +13664,32 @@ class OwnedCreatureStrikeTests(unittest.TestCase):
                 metric_delta_strike({**base, **changes})
 
     @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+    def test_a_strike_melee_hit_bonus_sets_the_striker_melee_hit_only(self):
+        entry = cycle_one_entry(500335, 'cloud_per_strike')
+        default, _ = behaviour_scenario(load_fixture_class_file(23), entry)
+        bonus, _ = behaviour_scenario(load_fixture_class_file(23),
+                                      {**entry, 'strike': {**entry['strike'], 'melee_hit_bonus': True}})
+
+        def striker(scenario: dict) -> dict:
+            return next(creature for creature in scenario['creatures'] if creature['id'] == 'striker')
+        self.assertNotIn('melee_hit_bonus', striker(default))
+        self.assertEqual(striker(bonus)['melee_hit_bonus'], 100)
+        self.assertEqual({key: value for key, value in striker(bonus).items() if key != 'melee_hit_bonus'},
+                         striker(default))
+        self.assertEqual(default['steps'], bonus['steps'])
+        self.assertIn('melee_hit_bonus is 100', bonus['contract'])
+        self.assertNotIn('melee_hit_bonus', default['contract'])
+        run.validate(bonus)
+
+    def test_a_strike_melee_hit_bonus_is_a_boolean(self):
+        base = {'spell': 11976, 'health': 10000, 'max_health': 10000}
+        self.assertTrue(metric_delta_strike({**base, 'melee_hit_bonus': True}).melee_hit_bonus)
+        self.assertFalse(metric_delta_strike(base).melee_hit_bonus)
+        for value in (1, 100, 'yes', None):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                metric_delta_strike({**base, 'melee_hit_bonus': value})
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
     def test_unbroken_gains_follow_the_striker_type_and_a_swapped_rate_alerts(self):
         gains = {'demon_rate': (418, 325), 'undead_rate': (3, 150), 'other_rate': (36, 75)}
         for suffix, (striker_entry, gain) in gains.items():
