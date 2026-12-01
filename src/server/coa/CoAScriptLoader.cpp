@@ -74,6 +74,7 @@ void AddSC_CoAStatisticQuery();
 void AddSC_CoABossProbe();
 void AddSC_CoADungeonSpellDamage();
 void AddSC_CoAGameObjectScale();
+void AddSC_CoAFishingEvents();
 void AddSC_CoABossLeash();
 void AddSC_CoACreatureScaling();
 void AddSC_CoADungeonBossKit();
@@ -941,6 +942,7 @@ void AddCoAScripts()
     AddSC_CoABossProbe();
     AddSC_CoADungeonSpellDamage();
     AddSC_CoAGameObjectScale();
+    AddSC_CoAFishingEvents();
     AddSC_CoABossLeash();
     AddSC_CoACreatureScaling();
     AddSC_CoADungeonBossKit();
