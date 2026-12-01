@@ -1,6 +1,6 @@
 # 0002. Reaper weapon sets
 
-- Status: proposed
+- Status: accepted
 - Date: 2026-11-30
 
 ## Context

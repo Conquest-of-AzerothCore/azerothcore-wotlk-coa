@@ -1,6 +1,6 @@
 # 0011. Soulslam generates its Runic Power
 
-- Status: proposed (mentor batches M-r3-1 and M-r5-1, 2026-11-30)
+- Status: accepted (mentor batches M-r3-1 and M-r5-1, 2026-11-30)
 - Date: 2026-11-30
 
 ## Context

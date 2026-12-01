@@ -1,6 +1,6 @@
 # 0007. Between Shadows grants its Reaped Soul through its proc only
 
-- Status: proposed (mentor batch M-r3-5, 2026-11-30)
+- Status: accepted (mentor batch M-r3-5, 2026-11-30)
 - Date: 2026-11-30
 
 ## Context

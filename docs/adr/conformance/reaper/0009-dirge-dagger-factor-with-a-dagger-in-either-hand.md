@@ -1,6 +1,6 @@
 # 0009. Dirge dagger factor with a dagger in either hand
 
-- Status: proposed (mentor batch M-r4-1, 2026-11-30; dagger in either hand: M-r1-12, Ranger owner ruling Q-r1-3)
+- Status: accepted (mentor batch M-r4-1, 2026-11-30; dagger in either hand: M-r1-12, Ranger owner ruling Q-r1-3)
 - Date: 2026-11-30
 
 ## Context

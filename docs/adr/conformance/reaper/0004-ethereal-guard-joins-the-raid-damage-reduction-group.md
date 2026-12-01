@@ -1,6 +1,6 @@
 # 0004. Ethereal Guard joins the raid damage reduction group
 
-- Status: proposed (mentor batch M-r3-3, 2026-11-30)
+- Status: accepted (mentor batch M-r3-3, 2026-11-30)
 - Date: 2026-11-30
 
 ## Context
