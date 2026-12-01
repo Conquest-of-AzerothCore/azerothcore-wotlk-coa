@@ -113,7 +113,7 @@
     "spell": 92144,
     "clause": "Hostile attacks against you now have a $805098h% chance to grant a stack of Exposed Flesh.",
     "labels": [
-      "92144 effect_value #0"
+      "92144 proc_rate"
     ],
     "kind": "claim"
   },
@@ -121,7 +121,7 @@
     "spell": 92144,
     "clause": "Generates $/10;805100s1 Rage",
     "labels": [
-      "92144 effect_value 805100e0 #1"
+      "92144 behaviour_metric_delta rage_per_gain"
     ],
     "kind": "claim"
   },
@@ -138,7 +138,7 @@
       {
         "claim": "for $d",
         "labels": [
-          "92144 spell_duration 805095 #3"
+          "92144 behaviour_metric_delta aura_duration"
         ]
       }
     ],
@@ -148,7 +148,7 @@
     "spell": 92144,
     "clause": "stacking $u times.",
     "labels": [
-      "92144 max_stacks 805095 #4"
+      "92144 behaviour_metric_delta stack_cap"
     ],
     "kind": "claim"
   },
@@ -1039,7 +1039,11 @@
   {
     "spell": 504402,
     "clause": "Your Barbed Stinger and Chitin Rush now applies Wicked Poison.",
-    "labels": [],
+    "labels": [
+      "504402 behaviour_metric_delta applies_chitin",
+      "504402 behaviour_metric_delta applies_stinger",
+      "504402 behaviour_metric_delta applies_rip"
+    ],
     "kind": "claim"
   },
   {
@@ -1049,7 +1053,8 @@
       {
         "claim": "Deals ${$m1*$<scalingbp>+$sps*0.0566667+$AP*0.032} Shadow Damage",
         "labels": [
-          "504402 effect_value 705985e0 #0"
+          "504402 behaviour_metric_delta tick_sp0",
+          "504402 behaviour_metric_delta tick_sp20000"
         ]
       },
       {
@@ -1062,7 +1067,7 @@
       {
         "claim": "for $d",
         "labels": [
-          "504402 spell_duration 705985 #2"
+          "504402 behaviour_metric_delta dot_duration"
         ]
       }
     ],
@@ -1091,7 +1096,8 @@
     "spell": 504407,
     "clause": "Increases the damage of Venomtip Poison by $s1%.",
     "labels": [
-      "504407 effect_value e0 #0"
+      "504407 behaviour_metric_delta venomtip_damage",
+      "504407 behaviour_metric_delta hit_count"
     ],
     "kind": "claim"
   },
@@ -1489,7 +1495,8 @@
       {
         "claim": "Leeches ${$704271m1+$704271ppl1+$SP*.1+$AP*0.03} health from nearby enemies",
         "labels": [
-          "560247 effect_value 704271e0 #0"
+          "560247 behaviour_metric_delta leech_sp0",
+          "560247 behaviour_metric_delta leech_sp20000"
         ]
       },
       {
@@ -1515,13 +1522,14 @@
       {
         "claim": "impaling all enemies in a $a1 yd line",
         "labels": [
-          "560248 effect_radius e0 #0"
+          "560248 behaviour_metric_delta line_edge"
         ]
       },
       {
         "claim": "Fire spikes through the floor impaling all enemies for ${$m1+0+$sps*0.510714} Shadow damage",
         "labels": [
-          "560248 effect_value e0 #1"
+          "560248 behaviour_metric_delta dmg_sp0",
+          "560248 behaviour_metric_delta dmg_sp20000"
         ]
       }
     ],
@@ -1534,7 +1542,7 @@
       {
         "claim": "for $520663d",
         "labels": [
-          "560248 spell_duration 520663 #2"
+          "560248 behaviour_metric_delta stun_duration"
         ]
       },
       {
@@ -1585,7 +1593,7 @@
     "spell": 560266,
     "clause": "Increases the damage dealt by Expulsion by $s1%.",
     "labels": [
-      "560266 effect_value e0 #0"
+      "560266 behaviour_metric_delta expulsion_damage"
     ],
     "kind": "claim"
   },
@@ -2499,7 +2507,7 @@
     "spell": 705959,
     "clause": "Hivebreak now consumes $/1000;803202s2 sec of Venomtip Poison's duration to gush toxic slime,",
     "labels": [
-      "705959 effect_value 803202e1 #0"
+      "705959 behaviour_metric_delta consumes_expiry"
     ],
     "kind": "claim"
   },
@@ -2510,7 +2518,7 @@
       {
         "claim": "dealing ${$803202m1} Nature damage",
         "labels": [
-          "705959 effect_value 803202e0 #1"
+          "705959 behaviour_metric_delta slime_damage"
         ]
       },
       {
@@ -2522,7 +2530,7 @@
       {
         "claim": "within $803202a1 yds.",
         "labels": [
-          "705959 effect_radius 803202e0 #3"
+          "705959 behaviour_metric_delta slime_edge"
         ]
       }
     ],
@@ -2668,13 +2676,13 @@
       {
         "claim": "Damage dealt by Chitin Rush now increases your dodge chance by $561230s1%",
         "labels": [
-          "705980 effect_value 561230e0 #0"
+          "705980 behaviour_metric_delta dodge_gain"
         ]
       },
       {
         "claim": "for $561230d,",
         "labels": [
-          "705980 spell_duration 561230 #1"
+          "705980 behaviour_metric_delta buff_duration"
         ]
       }
     ],
@@ -2684,7 +2692,7 @@
     "spell": 705980,
     "clause": "stacking $561230u times.",
     "labels": [
-      "705980 max_stacks 561230 #2"
+      "705980 behaviour_metric_delta stack_cap"
     ],
     "kind": "claim"
   },
@@ -2724,7 +2732,7 @@
     "spell": 705991,
     "clause": "Allows Exposed Flesh to stack $s1 additional times",
     "labels": [
-      "705991 effect_value e0 #0"
+      "705991 behaviour_metric_delta stack_cap_plus5"
     ],
     "kind": "claim"
   },
@@ -2732,7 +2740,7 @@
     "spell": 705991,
     "clause": "and increase your Physical damage taken by $s2% less.",
     "labels": [
-      "705991 effect_value e1 #1"
+      "705991 behaviour_hit_ratio stack_damage"
     ],
     "kind": "claim"
   },
@@ -2789,7 +2797,7 @@
     "spell": 705998,
     "clause": "Direct damage taken now has a $h% chance to create a pool of Beetle Slime under the enemy.",
     "labels": [
-      "705998 effect_value #0"
+      "705998 proc_rate"
     ],
     "kind": "claim"
   },
@@ -2800,19 +2808,19 @@
       {
         "claim": "Deals ${$m1+0} Nature Damage",
         "labels": [
-          "705998 effect_value 704347e0 #1"
+          "705998 behaviour_metric_delta slime_damage"
         ]
       },
       {
         "claim": "to up to $i enemies",
         "labels": [
-          "705998 effect_value #2"
+          "705998 slime_targets behaviour_fixed_count"
         ]
       },
       {
         "claim": "within $a1 yds",
         "labels": [
-          "705998 effect_radius 704347e0 #3"
+          "705998 behaviour_metric_delta slime_edge"
         ]
       },
       {
@@ -2825,7 +2833,7 @@
       {
         "claim": "for $d.",
         "labels": [
-          "705998 spell_duration 704347 #5"
+          "705998 behaviour_metric_delta slime_duration"
         ]
       }
     ],
@@ -3809,7 +3817,8 @@
       {
         "claim": "stacking $504404u times.",
         "labels": [
-          "707620 max_stacks 504404 #0"
+          "707620 behaviour_metric_delta stacks_nine",
+          "707620 behaviour_metric_delta applications_ten"
         ]
       },
       {
@@ -3834,7 +3843,7 @@
       {
         "claim": "over $d.",
         "labels": [
-          "707620 spell_duration 504404 #2"
+          "707620 behaviour_metric_delta aura_duration"
         ]
       }
     ],
@@ -3844,7 +3853,8 @@
     "spell": 707620,
     "clause": "At $504404u stacks,",
     "labels": [
-      "707620 max_stacks 504404 #3"
+      "707620 behaviour_metric_delta stacks_consumed",
+      "707620 behaviour_metric_delta applications_ten"
     ],
     "kind": "claim"
   },
@@ -5025,7 +5035,8 @@
     "spell": 503160,
     "clause": "Spray poison on an enemy and all enemies near them, dealing ${$m1+0+$spn*0.11+$AP*0.1} Nature damage",
     "labels": [
-      "503160 effect_value e0 #0"
+      "503160 behaviour_metric_delta dmg_sp0",
+      "503160 behaviour_metric_delta dmg_sp20000"
     ],
     "kind": "claim"
   },
@@ -5036,13 +5047,13 @@
       {
         "claim": "and reducing their attack speed by $572058s1%",
         "labels": [
-          "503160 effect_value 572058e0 #1"
+          "503160 behaviour_metric_delta attack_speed"
         ]
       },
       {
         "claim": "for $572058d.",
         "labels": [
-          "503160 spell_duration 572058 #2"
+          "503160 behaviour_metric_delta debuff_duration"
         ]
       }
     ],
@@ -5055,16 +5066,20 @@
       {
         "claim": "for $803206d,",
         "labels": [
-          "803196 spell_duration 803206 #0"
+          "803196 behaviour_metric_delta stinger_duration"
         ]
       },
       {
         "claim": "Clears Exposed Flesh stacks",
-        "labels": []
+        "labels": [
+          "803196 behaviour_metric_delta clears_stacks"
+        ]
       },
       {
         "claim": "and flings a Barbed Stinger into an enemy",
-        "labels": []
+        "labels": [
+          "803196 behaviour_metric_delta stinger_applied"
+        ]
       }
     ],
     "kind": "claim"
@@ -5073,7 +5088,7 @@
     "spell": 803196,
     "clause": "plus an additional $/1000;805095s2 sec per cleared stack.",
     "labels": [
-      "803196 effect_value 805095e1 #1"
+      "803196 behaviour_metric_delta stack_expiry"
     ],
     "kind": "claim"
   },
