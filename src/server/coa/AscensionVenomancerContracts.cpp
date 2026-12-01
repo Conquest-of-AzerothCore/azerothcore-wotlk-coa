@@ -210,6 +210,7 @@ void ApplyContracts(SpellInfo* info)
     {
         dummy(1);
         info->Effects[1].ApplyAuraName = SPELL_AURA_PERIODIC_DUMMY;
+        info->Effects[1].TargetB = SpellImplicitTargetInfo(TARGET_DEST_DYNOBJ_ALLY);
     }
     if (id == 804978)
     {
@@ -344,6 +345,18 @@ void ApplyContracts(SpellInfo* info)
         info->StackAmount = 0;
     if (id == 706037)
         aura(2, SPELL_AURA_MOD_SPELL_CRIT_CHANCE_SCHOOL, 1, SPELL_SCHOOL_MASK_SHADOW | SPELL_SCHOOL_MASK_NATURE);
+    constexpr uint32 Lethargy = 804979;
+    constexpr uint32 LethargyHitChance = 503952;
+    if (id == Lethargy)
+        if (SpellInfo const* hit = sSpellMgr->GetSpellInfo(LethargyHitChance))
+        {
+            auto& effect = info->Effects[0];
+            effect.ApplyAuraName = hit->Effects[0].ApplyAuraName;
+            effect.BasePoints = hit->Effects[0].BasePoints;
+            effect.DieSides = hit->Effects[0].DieSides;
+        }
+    if (Named(info,804977))
+        info->AttributesEx4 |= SPELL_ATTR4_NO_CAST_LOG;
     info->_InitializeExplicitTargetMask();
 }
 }

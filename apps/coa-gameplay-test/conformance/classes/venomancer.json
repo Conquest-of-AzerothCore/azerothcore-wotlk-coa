@@ -15394,7 +15394,7 @@
       "wait_ms": 3600,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Lethargy 804979 tooltip: 'Reduces an enemy's chance to hit by $503952s1%'; Spell.dbc 503952 Effect[0] BasePoints -4 + DieSides 1 = -3 ($503952s1 = 3, as Dark Mark 707375's -4 reads -3%). Lethargy 573307 applies the debuff 804979 on Wilt damage (AscensionVenomancerEvents.cpp:194). Wilt 804982 is cast at a PvP-flagged enemy Orc player before and after the passive is learned; the first tick lands 3000 ms after the cast, so the enemy's live melee_hit_chance (its m_modMeleeHitChance, as the Bloodmage Dark Mark 705731 enemy_hit_chance arm) is read 3600 ms after the cast: before the learn 0 (control, no Lethargy), after it a gain of -3 points within 0.01, which excludes 0 (does nothing), -6 (applies twice) and the -2.7/-3.3 of a 10% error. Reference search 2026-12-01 (coa-history spell 573307: 0 events in 186 logs, passive or talent-named; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+      "observe_source": "Lethargy 804979 tooltip: 'Reduces an enemy's chance to hit by $503952s1%'; Spell.dbc 503952 Effect[0] BasePoints -4 + DieSides 1 = -3 ($503952s1 = 3, as Dark Mark 707375's -4 reads -3%). Lethargy 573307 applies the debuff 804979 on Wilt damage (AscensionVenomancerEvents.cpp:194). Wilt 804982 is cast at a PvP-flagged enemy Orc player before and after the passive is learned; the first tick lands 3000 ms after the cast, so the enemy's live melee_hit_chance (its m_modMeleeHitChance, as the Bloodmage Dark Mark 705731 enemy_hit_chance arm) is read 3600 ms after the cast: before the learn 0 (control, no Lethargy), after it a gain of -3 points within 0.01, which excludes 0 (does nothing), -6 (applies twice) and the -2.7/-3.3 of a 10% error. 804979 Effect[0] carries 503952 Effect[0] (aura 333 SPELL_AURA_ASCENSION_MOD_HIT_CHANCE_ALL_PCT, -4 + 1) through the class contract (AscensionVenomancerContracts.cpp, Venomancer ADR 0012); before that fix the read stayed 0. Reference search 2026-12-01 (coa-history spell 573307: 0 events in 186 logs, passive or talent-named; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs."
     },
     {
       "spell": 805238,
@@ -15470,7 +15470,7 @@
       "wait_ms": 10300,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Mycelial Ring 681291 Effect[1] aura 23 (periodic trigger spell) EffectAmplitude 9500 ms triggers 681301 near the end of the 10000 ms ring (DurationIndex 1); 681301 Effect[0] SPELL_EFFECT_HEAL BasePoints 299 + 1 = 300 ($681301m1), RealPointsPerLevel 0, plus $spn x 0.65 = 0 at spell power 0 (value verdict 805238 681301e0 #5: 300), TargetA 21 (the allies inside the ring). The Ring is cast at the caster with 805238 learned at the start and the caster, standing inside its own ring at 500 of 200000 health (no overheal), is the ally healed: its 681301 heal events are read 10300 ms after the cast in [298, 302] (0 before the cast, the control), which excludes no heal (0), a doubled heal (600) and 10% off (270, 330). A first arm with a grouped ally read 0. Precondition 984954 prevents critical heals. Reference search 2026-12-01 (coa-history spell 805238: 0 events in 186 logs, passive or talent-named; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+      "observe_source": "Mycelial Ring 681291 Effect[1] aura 23 (periodic trigger spell) EffectAmplitude 9500 ms triggers 681301 near the end of the 10000 ms ring (DurationIndex 1); 681301 Effect[0] SPELL_EFFECT_HEAL BasePoints 299 + 1 = 300 ($681301m1), RealPointsPerLevel 0, plus $spn x 0.65 = 0 at spell power 0 (value verdict 805238 681301e0 #5: 300), TargetA 21 (the allies inside the ring). The Ring is cast at the caster with 805238 learned at the start and the caster, standing inside its own ring at 500 of 200000 health (no overheal), is the ally healed: its 681301 heal events are read 10300 ms after the cast in [298, 302] (0 before the cast, the control), which excludes no heal (0), a doubled heal (600) and 10% off (270, 330). The ring end is the expiry of the ground aura (Aura::IsExpired at its removal, Venomancer ADR 0013) and the ally side of the ring (681291 Effect[1], TargetB TARGET_DEST_DYNOBJ_ALLY) holds the caster and grouped allies, so the heal no longer needs an enemy inside; before that fix both this arm and a grouped-ally arm read 0. The grouped ally is the ring_heal_ally entry. Precondition 984954 prevents critical heals. Reference search 2026-12-01 (coa-history spell 805238: 0 events in 186 logs, passive or talent-named; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs."
     },
     {
       "spell": 681056,
@@ -15801,7 +15801,843 @@
       "wait_ms": 3600,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Same arm as enemy_hit, reading the enemy player's spell_hit_chance (m_modSpellHitChance) in place of its melee_hit_chance: Lethargy 804979 reduces an enemy's chance to hit by $503952s1% = 3 (503952 Effect[0] BasePoints -4 + 1), so the read must fall by 3 points within 0.01 after the passive is learned (0, control, before). Reference search 2026-12-01 (coa-history spell 573307: 0 events in 186 logs, passive or talent-named; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+      "observe_source": "Same arm as enemy_hit, reading the enemy player's spell_hit_chance (m_modSpellHitChance) in place of its melee_hit_chance: Lethargy 804979 reduces an enemy's chance to hit by $503952s1% = 3 (503952 Effect[0] BasePoints -4 + 1), so the read must fall by 3 points within 0.01 after the passive is learned (0, control, before). 804979 Effect[0] carries 503952 Effect[0] (aura 333 SPELL_AURA_ASCENSION_MOD_HIT_CHANCE_ALL_PCT, -4 + 1) through the class contract (AscensionVenomancerContracts.cpp, Venomancer ADR 0012); before that fix the read stayed 0. Reference search 2026-12-01 (coa-history spell 573307: 0 events in 186 logs, passive or talent-named; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 805238,
+      "name": "Mycelial Ring (the ring heals a grouped ally inside for 300 at its end)",
+      "kind": "metric_delta",
+      "variant": "ring_heal_ally",
+      "label_suffix": "ring_heal_ally",
+      "quote": "and teaches you Mycelial Ring.",
+      "trigger_spell": 681056,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1500,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 681301,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 300,
+      "after_at_least": 298,
+      "after_at_most": 302,
+      "wait_ms": 10300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Same ring as ring_heal, read on a grouped ally player standing at the shared spawn with the caster, inside the 681291 ring (EffectRadiusIndex 14), at 500 of 200000 health (no overheal): its 681301 heal events read 10300 ms after the cast in [298, 302] ($681301m1 = 299 + 1 = 300, $spn x 0.65 = 0 at spell power 0), 0 before the cast (control), which excludes no heal, a doubled heal and 10% off. 681291 Effect[1] reaches allies through its TargetB TARGET_DEST_DYNOBJ_ALLY (class contract, Venomancer ADR 0013), and the heal runs once at the ground aura's expiry (Aura::IsExpired), up to 681301 MaxAffectedTargets 15 allies inside the ring (AscensionVenomancerAuras.cpp Remove). Precondition 984954 prevents critical heals. Reference search 2026-12-01 (coa-history spell 805238: 0 events in 186 logs, passive or talent-named; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          500,
+          200000
+        ]
+      }
+    },
+    {
+      "spell": 805104,
+      "name": "Serpent Lord (Facemelter at a dummy 26 yd away is in range)",
+      "kind": "metric_delta",
+      "variant": "range_extended",
+      "label_suffix": "range_extended",
+      "quote": "and $800293s1 yds of increased range.",
+      "trigger_spell": 800871,
+      "gate_spell": 805104,
+      "target": "dummy",
+      "dummy_distance": 26,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 800871
+      },
+      "before_expected": 97,
+      "expected": 0,
+      "wait_ms": 500,
+      "expire_ms": 1600,
+      "observe_source": "Serpent Lord Hidden 800293 (set on a Spider Form caster that has 805104, AscensionVenomancer.cpp:384) Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, MiscValue 5 (SPELLMOD_RANGE), BasePoints 9 + 1 = +10 yd ($800293s1), class mask word 2 = 65536 = SpellFamilyFlags[2] of Facemelter 800871 (RangeIndex 3 = 0 to 20 yd, SpellRange.dbc). Facemelter is cast at a dummy 26 yd away (Spider Form 800841 set by the harness, Brood Mark 804972 as its CasterAuraSpell): refused out of range (97) before Serpent Lord is learned; accepted (0) after it, since 20 + 10 yd plus the combat reaches is above 26 yd and a +0 range stays refused. Reference search 2026-12-01: coa-history spell 805104 (186 logs): 0 events (no cast in the logs); ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust) Serpent Lord 29-77-2-9 \"... 10 yds of increased range\" (older state, the same value); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 805104,
+      "name": "Serpent Lord (Facemelter at a dummy 36 yd away is still out of range)",
+      "kind": "metric_delta",
+      "variant": "range_capped",
+      "label_suffix": "range_capped",
+      "quote": "and $800293s1 yds of increased range.",
+      "trigger_spell": 800871,
+      "gate_spell": 805104,
+      "target": "dummy",
+      "dummy_distance": 36,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 800871
+      },
+      "before_expected": 97,
+      "expected": 97,
+      "wait_ms": 500,
+      "expire_ms": 1600,
+      "observe_source": "Serpent Lord Hidden 800293 (set on a Spider Form caster that has 805104, AscensionVenomancer.cpp:384) Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, MiscValue 5 (SPELLMOD_RANGE), BasePoints 9 + 1 = +10 yd ($800293s1), class mask word 2 = 65536 = SpellFamilyFlags[2] of Facemelter 800871 (RangeIndex 3 = 0 to 20 yd, SpellRange.dbc). Facemelter is cast at a dummy 36 yd away (Spider Form 800841 set by the harness, Brood Mark 804972 as its CasterAuraSpell): refused out of range (97) before Serpent Lord is learned; still refused after it (97), since 30 yd plus the combat reaches is below 36 yd: a range of +20 yd would accept it. Reference search 2026-12-01: coa-history spell 805104 (186 logs): 0 events (no cast in the logs); ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust) Serpent Lord 29-77-2-9 \"... 10 yds of increased range\" (older state, the same value); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 805104,
+      "name": "Serpent Lord (Facemelter ticks at a dummy 15 yd away: +30%)",
+      "kind": "hit_ratio",
+      "variant": "far_damage",
+      "label_suffix": "far_damage",
+      "quote": "Damage is increased when attacking an enemy past $b yds by $s1%",
+      "metric": "spell_damage_total",
+      "expected": 1.3,
+      "observe_spell": 800871,
+      "cast_power": 100,
+      "cast_wait_ms": 3300,
+      "dummy_distance": 15,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            800841,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            800841,
+            1
+          ]
+        ],
+        "learn": [
+          805104
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "parts": 4,
+      "void_on_cast_failure": true,
+      "expected_source": "Serpent Lord 805104 Effect[0] BasePoints 29 + 1 = +30% ($s1), applied by DamageFactor (AscensionVenomancerContracts.cpp:413-414) to a family-35 damage of a Spider Form caster with 805104 when the target is more than 10 yd away ($b = 10); the expected mean ratio of Facemelter's first tick with Serpent Lord over without is 1.3 at 15 yd (band: the larger of 5% of it and 2 points).",
+      "observe_source": "Non-critical first ticks (wait 3300 ms after the cast) of Facemelter 800871 at the dummy 15 yd from the caster, Spider Form 800841 and the no-resist aura 823764 set in both arms, Serpent Lord learned in the treatment arm only; Facemelter reaches 20 yd, so the cast is accepted in both arms. Reference search 2026-12-01: coa-history spell 805104 (186 logs): 0 events (no cast in the logs); ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust) Serpent Lord 29-77-2-9 \"Damage is increased when attacking an enemy past 10 yds by 30%\" (older state, the same value); the installed /srv/coa/server-data/dbc Spell.dbc governs. The distance test is Unit::GetDistance, which is the distance between the two bodies (combat reaches subtracted), so a dummy 12 yd away by centre (about 9.2 yd body to body) is not past 10 yd; 15 yd by centre is about 12.2 yd, 8 yd about 5.2 yd. Spell power is held at 20000 in both arms so that a tick is about 3000 and the engine's integer truncation of a tick (about 1 point) is below 0.1%.",
+      "fixture": {
+        "spell_power": 20000
+      }
+    },
+    {
+      "spell": 805104,
+      "name": "Serpent Lord (Facemelter ticks at a dummy 8 yd away: no bonus)",
+      "kind": "hit_ratio",
+      "variant": "near_damage",
+      "label_suffix": "near_damage",
+      "quote": "Damage is increased when attacking an enemy past $b yds by $s1%",
+      "metric": "spell_damage_total",
+      "expected": 1.0,
+      "observe_spell": 800871,
+      "cast_power": 100,
+      "cast_wait_ms": 3300,
+      "dummy_distance": 8,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            800841,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            800841,
+            1
+          ]
+        ],
+        "learn": [
+          805104
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "parts": 4,
+      "void_on_cast_failure": true,
+      "expected_source": "Serpent Lord 805104 Effect[0] BasePoints 29 + 1 = +30% ($s1), applied by DamageFactor (AscensionVenomancerContracts.cpp:413-414) to a family-35 damage of a Spider Form caster with 805104 when the target is more than 10 yd away ($b = 10); the expected mean ratio of Facemelter's first tick with Serpent Lord over without is 1.0 at 8 yd (band: the larger of 5% of it and 2 points).",
+      "observe_source": "Non-critical first ticks (wait 3300 ms after the cast) of Facemelter 800871 at the dummy 8 yd from the caster, Spider Form 800841 and the no-resist aura 823764 set in both arms, Serpent Lord learned in the treatment arm only; Facemelter reaches 20 yd, so the cast is accepted in both arms. Reference search 2026-12-01: coa-history spell 805104 (186 logs): 0 events (no cast in the logs); ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust) Serpent Lord 29-77-2-9 \"Damage is increased when attacking an enemy past 10 yds by 30%\" (older state, the same value); the installed /srv/coa/server-data/dbc Spell.dbc governs. 8 yd by centre is about 5.2 yd body to body (Unit::GetDistance subtracts the combat reaches). Spell power is held at 20000 in both arms so that a tick is about 3000 and the engine's integer truncation of a tick (about 1 point) is below 0.1%.",
+      "fixture": {
+        "spell_power": 20000
+      }
+    },
+    {
+      "spell": 805104,
+      "name": "Serpent Lord (Withering Venom creates a Miasma that damages the target)",
+      "kind": "metric_delta",
+      "variant": "miasma_created",
+      "label_suffix": "miasma_created",
+      "quote": "and causes it to create a Miasma.",
+      "trigger_spell": 707090,
+      "target": "dummy",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 570208,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 4600,
+      "expire_ms": 500,
+      "observe_source": "Miasma 570208 (PERSISTENT_AREA_AURA, Effect[0] aura 3 PERIODIC_DAMAGE, EffectAmplitude 2000, DurationIndex 29 = 12000 ms, radius index 14 = 8 yd, MaxAffectedTargets 8) is cast by AscensionVenomancerAuras.cpp at the target unit (TargetA 53 TARGET_DEST_TARGET_ENEMY places the cloud on it) when Withering Venom is applied to a Spider Form caster that has Serpent Lord 805104. One real Withering Venom 707090 at the dummy (Spider Form is its CasterAuraSpell, set by the harness; spell crit removed 984954, no resist 823764), the Miasma's damage events at the dummy counted 4600 ms later: ticks at 2000 and 4000 ms make 2, before Serpent Lord is learned 0 (the before phase makes no cast, the control), so a missing cloud or a second one (4) fails. Reference search 2026-12-01: coa-history spell 570208 (186 logs): 0 events (no cast in the logs); ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust) Serpent Lord 29-77-2-9 \"and causes it to create a Miasma\" (older state); the installed /srv/coa/server-data/dbc Spell.dbc governs. After Venomancer ADR 0014 (Withering Venom casts 570208 at the target unit, AscensionVenomancerAuras.cpp Apply), the cast lands; before it, result.json showed 570208 refused with reason 27 and 0 events.",
+      "cast_in_before": false
+    },
+    {
+      "spell": 570208,
+      "name": "Miasma (the cloud ticks every 2 sec)",
+      "kind": "aura_tick_period",
+      "variant": "tick_period",
+      "label_suffix": "tick_period",
+      "quote": "every $t1 sec",
+      "amplitude": [
+        570208,
+        0
+      ],
+      "stream": "spell_damage",
+      "event_spell": 570208,
+      "on": "dummy",
+      "trigger_spell": 570208,
+      "trigger_target": "dummy",
+      "learn": [],
+      "window_ms": 7500,
+      "poll_ms": 10,
+      "observe_source": "Miasma 570208 is cast directly at the dummy (it is a spell with a unit target, TARGET_DEST_TARGET_ENEMY), so the cloud's own properties are read independently of how Serpent Lord creates it (the creation is the miasma_created entry of 805104). Miasma 570208 Effect[0] PERSISTENT_AREA_AURA aura 3 PERIODIC_DAMAGE, EffectAmplitude 2000 ($t1 = 2 sec), DurationIndex 29 = 12000 ms: the damage events of 570208 at the dummy are stamped in game time and polled every 10 ms over 7500 ms; the mean gap of the first three ticks must lie inside 2000 ms +- the G-19 band (a 10% faster or slower period fails). Reference search 2026-12-01: coa-history spell 570208 (186 logs): 0 events; ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state): Miasma is not in its Venomancer tree text; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 570208,
+      "name": "Miasma (the cloud lasts 12000 ms: expiry pair)",
+      "kind": "metric_delta",
+      "variant": "cloud_duration",
+      "label_suffix": "cloud_duration",
+      "quote": "for $d,",
+      "trigger_spell": 570208,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 1500,
+      "metric": "aura",
+      "fields": {
+        "spell": 570208,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 11500,
+      "expiry_wait_ms": 900,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          11400,
+          11900
+        ],
+        "expired": [
+          12300,
+          12800
+        ]
+      },
+      "observe_source": "Miasma 570208 is cast directly at the dummy (it is a spell with a unit target, TARGET_DEST_TARGET_ENEMY), so the cloud's own properties are read independently of how Serpent Lord creates it (the creation is the miasma_created entry of 805104). Miasma 570208 (PERSISTENT_AREA_AURA, Effect[0] aura 3 PERIODIC_DAMAGE, EffectAmplitude 2000, DurationIndex 29 = 12000 ms, radius index 14 = 8 yd, MaxAffectedTargets 8) is cast by AscensionVenomancerAuras.cpp:54-55 at the target's position when Withering Venom is applied to a Spider Form caster that has Serpent Lord 805104. The Miasma aura from the caster on the dummy standing in the cloud: present when read 11400 to 11900 ms after the real Miasma cast at the dummy (game time; 10800 is 10% under 12000) and gone when read 12300 to 12800 ms after it (13200 is 10% over); the before phase withholds the cast (control: 0). Reference search 2026-12-01: coa-history spell 570208 (186 logs): 0 events (no cast in the logs); ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust) Serpent Lord 29-77-2-9 (no duration in the older text); the installed /srv/coa/server-data/dbc Spell.dbc governs. Miasma costs 10% of the base mana (ManaCostPercentage 10), so the harness mana is set to 1500 before the cast. Probes of the same cast (wait 13000/1500, 13700/500, 14400/500, 15500/3000, one run each, run 20261201 probe sets): present at 13007 and 13709 ms, gone at 14218, 14516 and 14918 ms after the cast: the aura lasts about 14000 ms, not 12000 (alert, cause not found)."
+    },
+    {
+      "spell": 570208,
+      "name": "Miasma (the cloud strikes an enemy inside its 8 yd radius, not one outside)",
+      "kind": "radius_edge",
+      "variant": "cloud_radius",
+      "label_suffix": "cloud_radius",
+      "quote": "Create an $a yd cloud of poison at a location",
+      "gate_spell": 570208,
+      "cast_spell": 570208,
+      "hit_spell": 570208,
+      "power": 1500,
+      "radius": 8,
+      "dummy_reach": 1.275,
+      "reach_source": "the dummy entry 36 read 1.275 yd (combat_reach, every Templar 1161 aggro_redirect edge dummy, run 20261112-053731; the Necromancer entries 705745 and 533239 use the same value); the judge reads it again and refuses a layout that does not bracket the edge",
+      "repeats": 3,
+      "settle_ms": 2600,
+      "observe_source": "Miasma 570208 is cast directly at the dummy (it is a spell with a unit target, TARGET_DEST_TARGET_ENEMY), so the cloud's own properties are read independently of how Serpent Lord creates it (the creation is the miasma_created entry of 805104). Three dummies stand on one line from the caster: the primary 3 yd out, one 0.5 yd inside and one 0.5 yd beyond the 8 yd radius ($a, EffectRadiusIndex 14, SpellRadius.dbc) plus the dummy's combat reach; Miasma is cast at the primary three times, before it is learned (control: refused, no hit) and after, and the damage events per dummy are read 2600 ms after the casts: the inside dummy is struck and the outside one never. Reference search 2026-12-01: coa-history spell 570208 (186 logs): 0 events; the installed /srv/coa/server-data/dbc Spell.dbc governs. Miasma costs 10% of the base mana (ManaCostPercentage 10), so the harness mana is set to 1500 before each cast."
+    },
+    {
+      "spell": 570208,
+      "name": "Serpent Lord (the Miasma strikes the target and 7 more enemies within it)",
+      "kind": "fixed_count",
+      "variant": "cloud_targets",
+      "label_suffix": "cloud_targets",
+      "quote": "to $i enemies within it",
+      "expected": 7,
+      "radius": 8.0,
+      "cast_spell": 570208,
+      "target_rank": 570208,
+      "settle_ms": 2600,
+      "radius_reason": "Miasma 570208 (cast directly at the first dummy, as Contagion's burst 503857 is: the Withering Venom route is the miasma_created entry) Effect[0] PERSISTENT_AREA_AURA, TargetA TARGET_DEST_TARGET_ENEMY, EffectRadiusIndex 14 (8 yd) and MaxAffectedTargets 8 ($i): the cloud strikes the dummy and 7 more inside 8 yd of it (8 enemies in all, the count includes the primary as for Contagion 503851) and never the extra dummies beyond that count (9 are offered inside the radius, one more stands beyond it). The ground aura applies no MaxAffectedTargets by itself (DynObjAura::FillTargetMap); the class AuraScript aura_ascension_venomancer_miasma (DoCheckAreaTarget, bound to 570208 by spell_script_names, Venomancer ADR 0015) admits a new target only while fewer than 8 hold the cloud. Before it, the B4 pair read 8 extra dummies on every cast (9 struck). Reference search 2026-12-01: coa-history spell 570208 (186 logs): 0 events (no cast in the logs); ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust) Serpent Lord 29-77-2-9 (no target count in the older text); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 805104,
+      "name": "Serpent Lord (Withering Venom first tick +50%)",
+      "kind": "metric_delta",
+      "variant": "wv_damage",
+      "label_suffix": "wv_damage",
+      "quote": "Increases the damage of Withering Venom by $s3%",
+      "trigger_spell": 707090,
+      "target": "dummy",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 707090,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 555,
+      "tolerance": 28,
+      "wait_ms": 3600,
+      "expire_ms": 500,
+      "observe_source": "Serpent Lord 805104 Effect[2] BasePoints 49 + 1 = +50% ($s3), applied by DamageFactor (AscensionVenomancerContracts.cpp:415-416) to Withering Venom (706962 and its ranks) of a Spider Form caster that has 805104 (Spider Form is the spell's CasterAuraSpell, set by the harness). Withering Venom 707090 Effect[0] aura 3 PERIODIC_DAMAGE, BasePoints 369 (CalcValue 370, DieSides 1), EffectAmplitude 3000: its first tick is 370 at the reference stats (0 Nature spell power; spell crit removed 984954, no resist 823764). One real cast at the dummy, read 3600 ms later (one tick; the second is due at 6000 ms): 555 (370 x 1.5) after Serpent Lord is learned, within 5% (28), so +0 (370), +30% (481) and +100% (740) fail; the before phase makes no cast (control: 0), and the unmodified first tick of 370 is the first_tick entry of 707090. Reference search 2026-12-01: coa-history spell 707090 and 706962 (186 logs): 0 events; ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust) Serpent Lord 29-77-2-9 'Increases the damage of Withering Venom by 50%'; the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "cast_in_before": false
+    },
+    {
+      "spell": 805104,
+      "name": "Serpent Lord (spell pushback reduced by 50%, game time)",
+      "kind": "pushback_reduction",
+      "label_suffix": "pushback_game_time",
+      "quote": "and spell pushback from enemy attacks is reduced by $800293s2%.",
+      "cast_spell": 501978,
+      "cast_power": 1373,
+      "reducer_spell": 805104,
+      "reducer_learn": true,
+      "reducer_wait_ms": 500,
+      "strike_spell": 41394,
+      "strike_at_ms": 1000,
+      "windows": [
+        [
+          2440,
+          2480
+        ],
+        [
+          2930,
+          2970
+        ],
+        [
+          2440,
+          2480
+        ],
+        [
+          2680,
+          2720
+        ]
+      ],
+      "expected_pct": 50,
+      "caster_auras": [
+        [
+          800841,
+          1
+        ]
+      ],
+      "repeats": 10,
+      "observe_source": "Serpent Lord Hidden 800293 (set on a Spider Form caster that has 805104, AscensionVenomancer.cpp:384) Effect[1] aura 149 SPELL_AURA_REDUCE_PUSHBACK, BasePoints 49 + 1 = 50 ($800293s2); stock pushback (Spell::Delayed) delays a cast per damaging hit, less the REDUCE_PUSHBACK percent. The Necromancer game-time design (ADR 0543, Lich Essence 802988 with the reducer learned): four Lichfrost 501978 casts (2500 ms, mana 1373 set before each) at the dummy in one scenario with Spider Form 800841 held on the caster: unhit and hit once by the passive striker's Light of the Naaru 41394 1000 ms into the cast before Serpent Lord is learned, then Serpent Lord learned (a real learn) and again unhit and hit; each cast start, strike and casting poll is stamped with game_time_ms, so reduction = 1 - (reduced hit end - reduced unhit end) / (hit end - unhit end), bracketed by the polls and judged in the G-19 band 47.5..52.5 around 50; every cast repeated 10 times (ADR 0546). Serpent Lord changes no cast time here (the windows of the reduced casts equal the unreduced ones). Reference search 2026-12-01: coa-history spell 805104 and 800293 (186 logs): 0 events; ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust) Serpent Lord 29-77-2-9 'spell pushback from enemy attacks is reduced by 50%'; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 807605,
+      "name": "Rotfang (a cast consumes the Brood Marks)",
+      "kind": "metric_delta",
+      "variant": "consumes",
+      "label_suffix": "consumes",
+      "quote": "Consumes Brood Marks",
+      "trigger_spell": 807605,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804972,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804972
+      },
+      "before_expected": 3,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionVenomancerAbilities.cpp:109-115 (OnSpellBeforeEffects: a Brood Mark spender, AscensionVenomancer.cpp:152 lists 804961, 800871 and 804977 whose rank 807605 is level 60, takes min(stacks, 5) and calls Resource(player, Brood, -marks)). Rotfang 807605 has CasterAuraSpell 804972 (Brood Mark, Spell.dbc). The caster holds 3 stacks of Brood Mark 804972 as a precondition fixture (set_aura, the aura is not the subject) with Spider Form 800841: the read before the cast (control, no cast) is 3 and the read after a real cast of 807605 at the dummy is 0. Reference search 2026-12-01: coa-history spell 807605, 807608: 0 events in 186 logs (no rank cast in the logs); bindmysoul talents.normalized.json (fetched 2026-07-22, older state, lowest trust) Rotfang 29-77-6-4 \"1 Mark: 240 + 220% SP Plague damage\" (the older state differs from the installed tooltip, which states 8 ticks of 79 x 1.25 = 790 at 0 spell power); the installed /srv/coa/server-data/dbc Spell.dbc and tooltip govern."
+    },
+    {
+      "spell": 807605,
+      "name": "Rotfang (the poison lasts 24 s: held at 21.6 s and gone by 26.4 s)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "dealing Plague damage over $d.",
+      "trigger_spell": 807605,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "cast_power": 100,
+      "measure_actor": "dummy",
+      "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804972,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 807605,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 22000,
+      "expiry_wait_ms": 3000,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          21600,
+          23900
+        ],
+        "expired": [
+          24100,
+          26390
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Rotfang 807605 DurationIndex 106 = 24000 ms ($d, SpellDuration.dbc), Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectAmplitude 3000. One real cast at the dummy with one Brood Mark (precondition fixture) and Spider Form: the aura is on the dummy when read 21600 to 23900 ms after the cast (game time; 21600 ms is 10% under) and gone when read 24100 to 26390 ms after it (26400 ms is 10% over, so a 10% longer aura is still present); the before phase withholds the cast (control: absent). Reference search 2026-12-01: coa-history spell 807605, 807608: 0 events in 186 logs (no rank cast in the logs); bindmysoul talents.normalized.json (fetched 2026-07-22, older state, lowest trust) Rotfang 29-77-6-4 \"1 Mark: 240 + 220% SP Plague damage\" (the older state differs from the installed tooltip, which states 8 ticks of 79 x 1.25 = 790 at 0 spell power); the installed /srv/coa/server-data/dbc Spell.dbc and tooltip govern."
+    },
+    {
+      "spell": 807605,
+      "name": "Rotfang (1 Brood Mark: 8 ticks of 79 x 1.25)",
+      "kind": "metric_delta",
+      "variant": "marks_1",
+      "label_suffix": "marks_1",
+      "quote": "1 Mark: ${(($d*1000/$T1)*(79+0+$SP*.22))*1.25} Plague damage.",
+      "trigger_spell": 807605,
+      "cast_in_before": false,
+      "target": "dummy",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804972,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 807605,
+        "target": "dummy",
+        "periodic": true
+      },
+      "before_expected": 0,
+      "expected": 810.0,
+      "after_at_least": 796.0,
+      "after_at_most": 824.1,
+      "tolerance": 0,
+      "wait_ms": 24600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "The tooltip states (($d*1000/$T1) x (79 + 0 + SP x .22)) x 1.25 with $d = 24 s and $T1 = 3 s (Spell.dbc DurationIndex 106 and EffectAmplitude 3000): 8 ticks of 79 at the reference 0 spell power = 790. AscensionVenomancer.cpp:244-248 (BroodMultiplier: 1 + (multiplier - 1) x (1 + effectiveness / 100), multipliers 1, 1.25, 1.60, 2.05, 2.60, 3.50 for 0 to 5 marks, no 804969 effectiveness) is applied to the periodic effect at AscensionVenomancerAbilities.cpp:390-392. The Effect[0] base is 79 + a die of 3 (Spell.dbc BasePoints 79, DieSides 3: 80 to 82 per tick before the multiplier, +1.3% to +3.8% over the tooltip literal 79). Spell.dbc coefficient 0.22 per spell power (AscensionVenomancerData.h:249). 1 Brood Mark (precondition fixture), Spider Form, no crit (984954) and no resist (823764); one real cast, the periodic damage of 807605 read 24600 ms later. Judged band: 8 ticks of the rolled 80 to 82 times 1.25, 800 to 820, widened by 0.5% for the per-tick truncation: [796, 824.1]; it excludes the tooltip total minus 2% and a multiplier off by 2%, the neighbouring mark counts (+28% to +34% apart), no marks scaling and a doubled hit. The tooltip literal 79 is the stored BasePoints without the die roll: the rolled base is 1.3% to 3.8% above it (a tooltip-versus-DBC difference of the same size on every rank, noted, not a defect of the multiplier). Reference search 2026-12-01: coa-history spell 807605, 807608: 0 events in 186 logs (no rank cast in the logs); bindmysoul talents.normalized.json (fetched 2026-07-22, older state, lowest trust) Rotfang 29-77-6-4 \"1 Mark: 240 + 220% SP Plague damage\" (the older state differs from the installed tooltip, which states 8 ticks of 79 x 1.25 = 790 at 0 spell power); the installed /srv/coa/server-data/dbc Spell.dbc and tooltip govern."
+    },
+    {
+      "spell": 807605,
+      "name": "Rotfang (2 Brood Marks: 8 ticks of 79 x 1.6)",
+      "kind": "metric_delta",
+      "variant": "marks_2",
+      "label_suffix": "marks_2",
+      "quote": "2 Marks: ${(($d*1000/$T1)*(79+0+$SP*.22))*1.60} Plague damage.",
+      "trigger_spell": 807605,
+      "cast_in_before": false,
+      "target": "dummy",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804972,
+          2,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 807605,
+        "target": "dummy",
+        "periodic": true
+      },
+      "before_expected": 0,
+      "expected": 1036.8,
+      "after_at_least": 1018.88,
+      "after_at_most": 1054.85,
+      "tolerance": 0,
+      "wait_ms": 24600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "The tooltip states (($d*1000/$T1) x (79 + 0 + SP x .22)) x 1.60 with $d = 24 s and $T1 = 3 s (Spell.dbc DurationIndex 106 and EffectAmplitude 3000): 8 ticks of 79 at the reference 0 spell power = 1011.2. AscensionVenomancer.cpp:244-248 (BroodMultiplier: 1 + (multiplier - 1) x (1 + effectiveness / 100), multipliers 1, 1.25, 1.60, 2.05, 2.60, 3.50 for 0 to 5 marks, no 804969 effectiveness) is applied to the periodic effect at AscensionVenomancerAbilities.cpp:390-392. The Effect[0] base is 79 + a die of 3 (Spell.dbc BasePoints 79, DieSides 3: 80 to 82 per tick before the multiplier, +1.3% to +3.8% over the tooltip literal 79). Spell.dbc coefficient 0.22 per spell power (AscensionVenomancerData.h:249). 2 Brood Marks (precondition fixture), Spider Form, no crit (984954) and no resist (823764); one real cast, the periodic damage of 807605 read 24600 ms later. Judged band: 8 ticks of the rolled 80 to 82 times 1.6, 1024 to 1049.6, widened by 0.5% for the per-tick truncation: [1018.88, 1054.85]; it excludes the tooltip total minus 2% and a multiplier off by 2%, the neighbouring mark counts (+28% to +34% apart), no marks scaling and a doubled hit. The tooltip literal 79 is the stored BasePoints without the die roll: the rolled base is 1.3% to 3.8% above it (a tooltip-versus-DBC difference of the same size on every rank, noted, not a defect of the multiplier). Reference search 2026-12-01: coa-history spell 807605, 807608: 0 events in 186 logs (no rank cast in the logs); bindmysoul talents.normalized.json (fetched 2026-07-22, older state, lowest trust) Rotfang 29-77-6-4 \"1 Mark: 240 + 220% SP Plague damage\" (the older state differs from the installed tooltip, which states 8 ticks of 79 x 1.25 = 790 at 0 spell power); the installed /srv/coa/server-data/dbc Spell.dbc and tooltip govern."
+    },
+    {
+      "spell": 807605,
+      "name": "Rotfang (3 Brood Marks: 8 ticks of 79 x 2.05)",
+      "kind": "metric_delta",
+      "variant": "marks_3",
+      "label_suffix": "marks_3",
+      "quote": "3 Marks: ${(($d*1000/$T1)*(79+0+$SP*.22))*2.05} Plague damage.",
+      "trigger_spell": 807605,
+      "cast_in_before": false,
+      "target": "dummy",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804972,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 807605,
+        "target": "dummy",
+        "periodic": true
+      },
+      "before_expected": 0,
+      "expected": 1328.4,
+      "after_at_least": 1305.44,
+      "after_at_most": 1351.52,
+      "tolerance": 0,
+      "wait_ms": 24600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "The tooltip states (($d*1000/$T1) x (79 + 0 + SP x .22)) x 2.05 with $d = 24 s and $T1 = 3 s (Spell.dbc DurationIndex 106 and EffectAmplitude 3000): 8 ticks of 79 at the reference 0 spell power = 1295.6. AscensionVenomancer.cpp:244-248 (BroodMultiplier: 1 + (multiplier - 1) x (1 + effectiveness / 100), multipliers 1, 1.25, 1.60, 2.05, 2.60, 3.50 for 0 to 5 marks, no 804969 effectiveness) is applied to the periodic effect at AscensionVenomancerAbilities.cpp:390-392. The Effect[0] base is 79 + a die of 3 (Spell.dbc BasePoints 79, DieSides 3: 80 to 82 per tick before the multiplier, +1.3% to +3.8% over the tooltip literal 79). Spell.dbc coefficient 0.22 per spell power (AscensionVenomancerData.h:249). 3 Brood Marks (precondition fixture), Spider Form, no crit (984954) and no resist (823764); one real cast, the periodic damage of 807605 read 24600 ms later. Judged band: 8 ticks of the rolled 80 to 82 times 2.05, 1312 to 1344.8, widened by 0.5% for the per-tick truncation: [1305.44, 1351.52]; it excludes the tooltip total minus 2% and a multiplier off by 2%, the neighbouring mark counts (+28% to +34% apart), no marks scaling and a doubled hit. The tooltip literal 79 is the stored BasePoints without the die roll: the rolled base is 1.3% to 3.8% above it (a tooltip-versus-DBC difference of the same size on every rank, noted, not a defect of the multiplier). Reference search 2026-12-01: coa-history spell 807605, 807608: 0 events in 186 logs (no rank cast in the logs); bindmysoul talents.normalized.json (fetched 2026-07-22, older state, lowest trust) Rotfang 29-77-6-4 \"1 Mark: 240 + 220% SP Plague damage\" (the older state differs from the installed tooltip, which states 8 ticks of 79 x 1.25 = 790 at 0 spell power); the installed /srv/coa/server-data/dbc Spell.dbc and tooltip govern."
+    },
+    {
+      "spell": 807605,
+      "name": "Rotfang (4 Brood Marks: 8 ticks of 79 x 2.6)",
+      "kind": "metric_delta",
+      "variant": "marks_4",
+      "label_suffix": "marks_4",
+      "quote": "4 Marks: ${(($d*1000/$T1)*(79+0+$SP*.22))*2.60} Plague damage.",
+      "trigger_spell": 807605,
+      "cast_in_before": false,
+      "target": "dummy",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804972,
+          4,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 807605,
+        "target": "dummy",
+        "periodic": true
+      },
+      "before_expected": 0,
+      "expected": 1684.8,
+      "after_at_least": 1655.68,
+      "after_at_most": 1714.13,
+      "tolerance": 0,
+      "wait_ms": 24600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "The tooltip states (($d*1000/$T1) x (79 + 0 + SP x .22)) x 2.60 with $d = 24 s and $T1 = 3 s (Spell.dbc DurationIndex 106 and EffectAmplitude 3000): 8 ticks of 79 at the reference 0 spell power = 1643.2. AscensionVenomancer.cpp:244-248 (BroodMultiplier: 1 + (multiplier - 1) x (1 + effectiveness / 100), multipliers 1, 1.25, 1.60, 2.05, 2.60, 3.50 for 0 to 5 marks, no 804969 effectiveness) is applied to the periodic effect at AscensionVenomancerAbilities.cpp:390-392. The Effect[0] base is 79 + a die of 3 (Spell.dbc BasePoints 79, DieSides 3: 80 to 82 per tick before the multiplier, +1.3% to +3.8% over the tooltip literal 79). Spell.dbc coefficient 0.22 per spell power (AscensionVenomancerData.h:249). 4 Brood Marks (precondition fixture), Spider Form, no crit (984954) and no resist (823764); one real cast, the periodic damage of 807605 read 24600 ms later. Judged band: 8 ticks of the rolled 80 to 82 times 2.6, 1664 to 1705.6, widened by 0.5% for the per-tick truncation: [1655.68, 1714.13]; it excludes the tooltip total minus 2% and a multiplier off by 2%, the neighbouring mark counts (+28% to +34% apart), no marks scaling and a doubled hit. The tooltip literal 79 is the stored BasePoints without the die roll: the rolled base is 1.3% to 3.8% above it (a tooltip-versus-DBC difference of the same size on every rank, noted, not a defect of the multiplier). Reference search 2026-12-01: coa-history spell 807605, 807608: 0 events in 186 logs (no rank cast in the logs); bindmysoul talents.normalized.json (fetched 2026-07-22, older state, lowest trust) Rotfang 29-77-6-4 \"1 Mark: 240 + 220% SP Plague damage\" (the older state differs from the installed tooltip, which states 8 ticks of 79 x 1.25 = 790 at 0 spell power); the installed /srv/coa/server-data/dbc Spell.dbc and tooltip govern."
+    },
+    {
+      "spell": 807605,
+      "name": "Rotfang (5 Brood Marks: 8 ticks of 79 x 3.5)",
+      "kind": "metric_delta",
+      "variant": "marks_5",
+      "label_suffix": "marks_5",
+      "quote": "5 Marks: ${(($d*1000/$T1)*(79+0+$SP*.22))*3.50} Plague damage.",
+      "trigger_spell": 807605,
+      "cast_in_before": false,
+      "target": "dummy",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804972,
+          5,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 807605,
+        "target": "dummy",
+        "periodic": true
+      },
+      "before_expected": 0,
+      "expected": 2268.0,
+      "after_at_least": 2228.8,
+      "after_at_most": 2307.48,
+      "tolerance": 0,
+      "wait_ms": 24600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "The tooltip states (($d*1000/$T1) x (79 + 0 + SP x .22)) x 3.50 with $d = 24 s and $T1 = 3 s (Spell.dbc DurationIndex 106 and EffectAmplitude 3000): 8 ticks of 79 at the reference 0 spell power = 2212. AscensionVenomancer.cpp:244-248 (BroodMultiplier: 1 + (multiplier - 1) x (1 + effectiveness / 100), multipliers 1, 1.25, 1.60, 2.05, 2.60, 3.50 for 0 to 5 marks, no 804969 effectiveness) is applied to the periodic effect at AscensionVenomancerAbilities.cpp:390-392. The Effect[0] base is 79 + a die of 3 (Spell.dbc BasePoints 79, DieSides 3: 80 to 82 per tick before the multiplier, +1.3% to +3.8% over the tooltip literal 79). Spell.dbc coefficient 0.22 per spell power (AscensionVenomancerData.h:249). 5 Brood Marks (precondition fixture), Spider Form, no crit (984954) and no resist (823764); one real cast, the periodic damage of 807605 read 24600 ms later. Judged band: 8 ticks of the rolled 80 to 82 times 3.5, 2240 to 2296, widened by 0.5% for the per-tick truncation: [2228.8, 2307.48]; it excludes the tooltip total minus 2% and a multiplier off by 2%, the neighbouring mark counts (+28% to +34% apart), no marks scaling and a doubled hit. The tooltip literal 79 is the stored BasePoints without the die roll: the rolled base is 1.3% to 3.8% above it (a tooltip-versus-DBC difference of the same size on every rank, noted, not a defect of the multiplier). Reference search 2026-12-01: coa-history spell 807605, 807608: 0 events in 186 logs (no rank cast in the logs); bindmysoul talents.normalized.json (fetched 2026-07-22, older state, lowest trust) Rotfang 29-77-6-4 \"1 Mark: 240 + 220% SP Plague damage\" (the older state differs from the installed tooltip, which states 8 ticks of 79 x 1.25 = 790 at 0 spell power); the installed /srv/coa/server-data/dbc Spell.dbc and tooltip govern."
+    },
+    {
+      "spell": 807605,
+      "name": "Rotfang (ticks against the dummy's own resistance read as ticks against none)",
+      "kind": "hit_ratio",
+      "variant": "pierce",
+      "label_suffix": "pierce",
+      "quote": "Damage dealt pierces resistances.",
+      "expected": 1.0,
+      "observe_spell": 807605,
+      "metric": "spell_damage_total",
+      "critical": false,
+      "trials": 20,
+      "cast_power": 100,
+      "cast_wait_ms": 3600,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "control": {
+        "auras": [
+          [
+            804972,
+            1
+          ],
+          [
+            800841,
+            1
+          ],
+          [
+            984954,
+            1
+          ],
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            804972,
+            1
+          ],
+          [
+            800841,
+            1
+          ],
+          [
+            984954,
+            1
+          ]
+        ]
+      },
+      "void_on_cast_failure": true,
+      "expected_source": "The tooltip says the damage pierces resistances: the mean per tick of Rotfang 807605 (Plague: Nature and Shadow, SchoolMask 40) against the dummy with its own level-based magic resistance (treatment arm, no 823764) equals the mean against the dummy whose resistance the no-resist aura 823764 removes (control arm): ratio 1.00 (band: 2 points around 0).",
+      "observe_source": "Rotfang 807605 is cast at the dummy 20 times per arm with one Brood Mark and Spider Form set (precondition fixtures), spell crit removed (984954) and 100000 spell power so the per tick amount dominates its die; the control arm adds 823764 (SPELL_AURA_MOD_TARGET_RESISTANCE -9999 on the magic schools), the treatment arm leaves the dummy's partial resist roll in place unless the spell is marked unresistable (Unit::CalcAbsorbResist skips it for SPELL_ATTR4_NO_CAST_LOG). The class contract sets that attribute on every rank of the Rotfang chain (Named 804977, Venomancer ADR 0016). Before the fix the c5-B6 attempt read ratio 0.8923 (99% interval -13.79% to -7.75%) and 0.8962 in its two runs. Reference search 2026-12-01: coa-history spell 807605: 0 events in 186 logs (passive or helper spell); bindmysoul talents.normalized.json (fetched 2026-07-22, older state, lowest trust): Rotfang 29-77-6-4 \"pierces absorption effects and resistances\" (older text); the installed /srv/coa/server-data/dbc Spell.dbc governs."
     }
   ],
   "player_observations": [],
