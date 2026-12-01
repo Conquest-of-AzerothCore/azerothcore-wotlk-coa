@@ -1,20 +1,25 @@
 # Reaper (class 30) conformance report
 
-Written 2026-11-30 from the working record in `.agents/plans/reaper-conformance` (P, gitignored, not in the
-repository), on the class branch `feat/reaper-conformance`. The class-end pair ran at `453df60305` on the frozen base
-`45feb99def` (`origin/main` after the Ranger merge, PR #14395); four later parts (B to E) settled the claims the pair
-left open, the last one at `a25694d14f`. Sections follow guide 9.9 (the Templar list) and the Ranger report's layout,
-plus the shared-engine checks that mentor decisions M-r11-8 and M-r11-9 require. Publication (push, PR) needs the
-owner's go.
+Written 2026-11-30 and completed 2026-12-01 from the working record in `.agents/plans/reaper-conformance` (P,
+gitignored, not in the repository), on the class branch `feat/reaper-conformance`. The class-end pair ran at
+`453df60305` on the frozen base `45feb99def` (`origin/main` after the Ranger merge, PR #14395); four later parts (B to
+E) settled the claims the pair left open, the last one at `a25694d14f`, and part F (extra-spell coverage and the Runic
+Power fixes, merged at `a6050b2740`) added labels without changing any status. Sections follow guide 9.9 (the
+Templar list) and the Ranger report's layout, plus the shared-engine checks that mentor decisions M-r11-8 and M-r11-9
+require. Publication (push, PR) needs the owner's go.
 
 Source key (paths are relative to P unless they start with `docs/`, `src/` or `data/`):
 
 | Tag | File |
 |---|---|
 | DEC | `decisions.md` (the run log, cited by its entry) |
-| REC | `pair/record.md` (the pair, its not-final causes and the named count-of-record table A-E) |
+| REC | `pair/record.md` (the pair, its not-final causes and the named count-of-record table A-F) |
 | PAIRDEC | `pair/decisions.json` (candidates and rulings handed to the tally) |
-| ROWE | `flow/rowE/out/final01rowE-status.{json,md}` and `checkpoint.md` (the final re-tally) |
+| ROWE | `flow/rowE/out/final01rowE-status.{json,md}` and `checkpoint.md` (the row E re-tally) |
+| ROWF | `flow/finish/out/final01rowF-status.{json,md}` and `checkpoint.md` (the final re-tally, layers A-F) |
+| EXTRA | `flow/extra/progress.md`, `generators.md`, `fix-notes.md`, `questions.md` (extra-spell coverage) |
+| FIXEX | `flow/fixex/progress.md` (the Runic Power fix lane) |
+| RESIL | `flow/resil/report.md` (finished-class resilience reruns) |
 | LAYERS | `flow/rowE/archive-layers/README.md` (the archived layers) |
 | M-rN | `c1/mentor-review-rN.md` (mentor batches; M-r1 is `c1/mentor-review.md`) |
 | OA | `questions/owner-answers-2026-11-30.txt` (owner answers on the question page) |
@@ -29,28 +34,28 @@ Source key (paths are relative to P unless they start with `docs/`, `src/` or `d
   `apps/coa-gameplay-test/conformance/classes/reaper_clauses.json` (397 rows: 383 of kind `claim`, 14 `no_claim`,
   counted from the file), judged as 394 parts (claims split by the tally, for example 45.1, 148.1, 349.1 to 349.3)
   [REC].
-- Base spells and weapon sets: 29 `extra_spells` and 2 `excluded_extra_spells` [ADR 0001]; three weapon sets, Harvest
-  (default) and Domination with the 15811 two-handed polearm, Soul with the 2534 dagger in both hands [ADR 0002].
-- Extra spells: pending extra-spell coverage check. A check running on another worktree moves Dominion `807735` from
-  `excluded_extra_spells` to `extra_spells` (possibly more entries); this section, the count of record and the class
-  digests are completed after its merge.
+- Base spells and weapon sets: 30 `extra_spells` and 1 `excluded_extra_spells` [ADR 0001, amended for Dominion
+  `807735`]; three weapon sets, Harvest (default) and Domination with the 15811 two-handed polearm, Soul with the 2534
+  dagger in both hands [ADR 0002].
+- Extra spells: checked by the extra-spell coverage pass (section 2.5); `audit-extra --class 30 --strict` reads
+  `unaccounted=0 missing_dbc=0`.
 - Ranks learned above level 60 are out of scope (G-32, G-33; M-r1).
 - DBC set for every verdict: the owner's `4e4ed9ba` set at `/srv/coa/server-data/dbc`.
-- Changes against the base `45feb99def` at `a25694d14f` (`git diff --name-only`): 15 pending SQL files under
-  `data/sql/updates/pending_db_world/`; 16 C++ files under `src/`: 14 under `src/server/coa/` (12 `AscensionReaper*`
-  files, `AscensionCustomResourceData.h`, `CoAGameplayTest.cpp`) and the engine files `Unit.cpp` and
-  `SpellAuraEffects.cpp`; 76 files under `apps/coa-gameplay-test/conformance`, 36 under
+- Changes against the base `45feb99def` at the class registration `98c1b7e0e2` (`git diff --name-only`): 15 pending
+  SQL files under `data/sql/updates/pending_db_world/`; 16 C++ files under `src/`: 14 under `src/server/coa/` (12
+  `AscensionReaper*` files, `AscensionCustomResourceData.h`, `CoAGameplayTest.cpp`) and the engine files `Unit.cpp`
+  and `SpellAuraEffects.cpp`; 79 files under `apps/coa-gameplay-test/conformance`, 41 under
   `apps/coa-gameplay-test/scenarios`, 2 under `apps/coa-tests/mountain_and_reflexes`, the Reaper ADR folder and the
   shared ADRs 1392 to 1433 (none exists on `origin/main`, whose highest is 1391).
 
 ## 2. Coverage by final status
 
-### 2.1 Count of record (five parts, three builds)
+### 2.1 Count of record (six parts A-F, six worldserver builds)
 
 First pair of the class, so the record handed to the cycle was empty (Ranger precedent, M-r40): no flips against a
 record, nothing lost. No single pair holds the record. The claims the class-end pair left open were settled by focused
 runs, each judged with `compare --build` on its own build; their verdicts are layered on the pair's per run (A run k,
-then B/C, then D, then E; a later verdict of the same label replaces the earlier one, `audit.merged_layers` and
+then B/C, then D, then E, then F; a later verdict of the same label replaces the earlier one, `audit.merged_layers` and
 `relinked`), and the audit stamps the pair build on every layered verdict (`audit --build 7c0d42b3...`) [REC; LAYERS].
 
 | Part | Build (worldserver sha256, server commit) | Runs | Generation commit | Claims settled |
@@ -58,12 +63,14 @@ then B/C, then D, then E; a later verdict of the same label replaces the earlier
 | A: class-end pair final01 | `7c0d42b363384c2b268cf3e99cfacf0bb61590bfbb5d3352286c08f4074494c4`, 453df60305 | 20261130-194357, 20261130-200137 (1681 scenarios each, 1681 passed) | 453df60305 | 352 parts alone (340 status 1, 12 status 2); 32 more jointly with B or C |
 | B: focused pair after the pair (close1) | f19129f3...ecbf3, c34aa7cc3a (same source tree as 453df60305) | 20261130-203037 (103 scenarios), -203333 (the same 103 + sap_lasts), -203512 (sap_lasts, its second run) | 76998db284; 45dea42a49 | alone: 276, 326, 349.2; with A: 31 parts |
 | C: value-803985 x5 | f19129f3...ecbf3, c34aa7cc3a | 20261130-203654, -203731, -203807, -203843, -203919 (all ok; -203654 layered on run 1, -203731 on run 2) | fa586c6e75 | with A: 282 |
-| D: final close batch (close2) | bf314466...575a, binary revision 4f6066c02556+ (built from the uncommitted tree at 4f6066c025; source tree = da34e7e002, the final server source) | 20261130-212541, 20261130-212640 (43 scenarios each: 38 generated + 5 catalog) | df5af90bb5 | 96, 142, 195, 196, 197 (every label of these claims rerun; D replaces A per label) |
+| D: final close batch (close2) | bf314466...575a, binary revision 4f6066c02556+ (built from the uncommitted tree at 4f6066c025; source tree = da34e7e002, the final server source before F) | 20261130-212541, 20261130-212640 (43 scenarios each: 38 generated + 5 catalog) | df5af90bb5 | 96, 142, 195, 196, 197 (every label of these claims rerun; D replaces A per label) |
 | E: row E focused pair | 93b81dcf...a79b, b358f083d3 (clean; same C++ and SQL as D) | 20261130-214441, 20261130-214614 (16 scenarios each) | 915bf63819 (scenarios); ledger 248e0fffcf, a25694d14f | 30 (with A), 96 (`soul_strike_damage`), 140 (`spell_pen` rerun, ruling unchanged); 297 ledger-only drop on the A/B layers |
+| F: extra-spell pairs and the Runic Power fix pair (close3) | extra: b5bfbae0...81c6, 227138f746; RP fix: b20a7ffc...ae2f, 6389b75bb223 (final server source) | 20261130-220920, -221033 (14 scenarios each); Thresh 20261130-221228, -221335 (2 each); RP fix 20261201-084757, -084914 (20 class-file scenarios + 5 catalog each) | c0a7f2bdb1; 26cfdf4bd1; 6389b75bb2 (ledger 584a557ff1) | labels added, status unchanged: 27, 91, 94, 272, 382 (extra pairs); 37, 157, 161, 249, 359 (RP-fix pair, replacing the extra pair's verdicts of the same labels) |
 | Ruled without a label | none | none | none | 45.1, 61 (status 2, PAIRDEC) |
 
 - **0 refused as another build**, for every claim: every compare reports it (pair: 1681 scenarios per run; -203037:
-  103; -203333: 104; -203512 and the five C runs: 1 each; D: 38 generated scenarios with a result per run; E: 16) [REC; FINAL].
+  103; -203333: 104; -203512 and the five C runs: 1 each; D: 38 generated scenarios with a result per run; E: 16;
+  F: 14, 2 and 20) [REC; FINAL; ROWF].
 - **Flips:** 0 in the pair, 0 in each focused pair, 0 against the record [REC; ROWE].
 - **Claims with labels from two builds** (7c0d42b3 and f19129f3), 32 parts. A + B (31): 23, 32, 35, 44, 53, 67, 68,
   72, 80, 81, 91, 94, 111, 160, 177, 183, 202, 216, 272, 281, 284, 297 (status 2), 298, 308, 312, 327, 344, 345, 351,
@@ -71,9 +78,14 @@ then B/C, then D, then E; a later verdict of the same label replaces the earlier
   807775e0 #0` (308), `805205 effect_value 704256e0 #0` (344), all inside those parts. From f19129f3 only: 276, 326,
   349.2 [REC].
 - **Reach of the final server source** (row D notes, M-r14-6). The server changes after A's head
-  (`git diff 453df60305..HEAD -- src data`) are the `Leave` handler of `aura_ascension_reaper_harvesting_grounds`
+  (`git diff 453df60305..a25694d14f -- src data`) are the `Leave` handler of `aura_ascension_reaper_harvesting_grounds`
   (bound only to 705413, ADR 0028) and `rev_20261130_122_reaper_gravesite_power.sql` (`spell_bonus_data` of 300979
-  only, ADR 0027). Both are settled in D, so the A verdicts of every other claim stand on the final source.
+  only, ADR 0027). Both are settled in D, so the A verdicts of every other claim stand on the final source. The
+  Runic Power fixes of part F (ADR 0030, ADR 0031: `AscensionCustomResourceData.h` gain rules of Soulrend, Doomrend,
+  Requiem and Withering Touch, `AscensionReaperTormentedSouls.cpp`) reach only Runic Power gains of those five
+  spells, which F's RP-fix pair settles, and Backswing (section 2.5). The other layers' labels on these spells read
+  damage, durations, values, power cost, cast gates and soul consumption; the Backswing bounds (A) cast Reap
+  `573303`, whose rule did not change [REC "Row F"].
 - **Per-label origin** of the claims D and E settle (latest layer wins):
   - 96 (524939): `effect_value #0` (closed), `str_amount`, `soul_strike_value`: A then D, D wins;
     `soul_strike_damage`: D, replaced by E (expected corrected to (B + 25) / B with B = 295.75, +8.453%; read
@@ -87,9 +99,19 @@ then B/C, then D, then E; a later verdict of the same label replaces the earlier
     `same_target_refused` (E, 111 / 111), `spell_duration 500377 #2` (A).
   - 140 (570338): `spell_pen` (E: control 42, shifted control 34 at resistance 110, treatment 34, both runs).
   - 297 (503531): `aura_amount e1 #1` dropped from the ledger row (248e0fffcf, guide 11.1; tool observation in 5.2).
+  - F, extra pair only: `573303 rp_low` (27), `524735 bloodshatter_rp_low/high` (94), `803839 rp_low/high` (272),
+    `807735 effect_value e0 #0` and `aura_amount e0 #0` (382, Dominion: 170 / 170). Thresh pair replaces the extra
+    pair's `unmeasured` (an incorrect test, fixed in 26cfdf4bd1): `524735 thresh_rp_low/high` (91). RP-fix pair
+    replaces the extra pair's verdicts: `500483 rp_three_souls` (alert F-ex-1, then ok), `rp_one_soul`,
+    `rp_amount_one_soul`; `573071 runic_power` (alert F-ex-2, then ok); `572342` and `567532 runic_power`; RP-fix pair
+    only: `rp_count`, `rp_low`, `rp_high` of 573071, 572342, 567532 and 806844, `806844 runic_power`, `500483
+    rp_amount_three_souls`. The audit lists these replaced labels as disagreeing across `--results` (four per run, plus
+    the C-settled 803985 pair in run 2); none is a flip.
 
-Final re-tally (`flow/rowE/retally.sh`, layers A, B/C, D, E): **394 / 394 final, status 1 = 379, status 2 = 15**,
-held none, lost none; coverage per run 383 claims, 378 behaviour, 0 data, 5 unproven [ROWE; DEC "ROW E"].
+Final re-tally (`flow/finish/retally.sh`, layers A, B/C, D, E, F; audit manifest generated at `a6050b2740`, 1748
+scenarios): **394 / 394 final, status 1 = 379, status 2 = 15**, held none, lost none, flips 0; coverage per run 383
+claims, 378 behaviour, 0 data, 5 unproven. Against row E no part changed status; ten claims gained labels [ROWF; REC
+"Row F"].
 
 ### 2.2 Counts by status
 
@@ -136,6 +158,49 @@ means the owner's trust-order rule of 2026-11-30 ([ADR 0029](0029-trust-order-li
 | Claim 201 ledger-only drop | 389 / 394 | REC "Count of record (M-r13-1)" |
 | Final close batch (D) | 393 / 394 (claim 30 without a contrast, M-r14-1) | M-r14 |
 | Row E | 394 / 394 (379 / 15) | ROWE |
+| Row F (extra spells, Runic Power fixes) | 394 / 394 (379 / 15), ten claims with added labels | ROWF |
+
+### 2.5 Extra-spell coverage and resource generators [EXTRA; FIXEX; DEC "extra-spell coverage"]
+
+Requested by the owner on 2026-11-30 (guide `conformance-start-a-class.md` steps 6 and 11 now name both checks).
+
+- Audit at `a6050b2740`: `class 30 (Reaper, L60): advancement=165 extra=30 excluded=1 stock=7 unchained=0
+  unaccounted=0 missing_dbc=0` (`conformance.py audit-extra --class 30 --strict`; before the pass: `extra=29
+  excluded=2`).
+- Dominion `807735` added to `extra_spells` (ADR 0001 amendment, mentor ruling M-r1-13, which had already put it in
+  scope; lot C proved its threat clause): citations `AscensionCustomClassData.h:768` `{30, 14, 807735}`
+  (`ClassSpells` L14) and `trainer_spell` L14, skill line 108 Domination in `SkillLineAbility.dbc`, the db.exil.es
+  export row 24786. `Spell.dbc` marks it `SPELL_ATTR0_DO_NOT_LOG`, so a combat log cannot show it. The generated set
+  gains one value scenario (`effect_value e0`, `aura_amount e0` 170 / 170, `power_cost` 0); every other generated
+  scenario is unchanged.
+- `552011` Resilient Constitution stays excluded (mentor ruling M-r1-14): a level-1 grant to all 21 custom classes,
+  no Reaper skill line, class-neutral text.
+- No missing ranks; 802427 and 802428 (learned at levels 70 and 80) are out of scope (G-32, G-33). All 30 extra
+  spells have final behaviour clauses.
+- Resource generators (`flow/extra/generators.md`, 48 rows: Runic Power, Reaped Souls and Soul Fragments): every
+  stated amount reads exact, except Crow's Harvest (61, status 2 by owner ruling Q-r5-2) and the Tormented Souls
+  defect below. Reap, Dirge, Thresh and Bloodshatter state no Runic Power amount; they energize through Energize
+  Runic Power `355461` (BasePoints 69 + DieSides 61, 70..130 raw = 7-13 RP), now read by `energize_range` bounds (20
+  casts, at least 10 events each). Soulrend, Doomrend and Requiem gave 150 raw (the "15 Runic Power placeholder" of
+  `NativePowerGainRules`) and Withering Touch 0.
+- Defects found and fixed: **F-ex-2** Withering Touch `573071` generated no Runic Power (no gain rule). With owner
+  answer Q-ex-1 on the placeholder amounts of Soulrend `572342`, Doomrend `567532` and Requiem `806844`, the four
+  energize through 355461 like Reap and Dirge ([ADR 0030](0030-soul-infusion-spenders-energize-through-355461.md),
+  `fcb35affb0`). **F-ex-1** Tormented Souls `500483` gave one gain for three Reaped Souls: one 355461 energize per
+  consumed soul ([ADR 0031](0031-tormented-souls-energizes-per-reaped-soul.md), `f6cdee02da`). RP-fix pair (row F):
+  each spell 1 gain per cast in 70..130, control 0; Tormented Souls 3 / 3 gains (totals 351 / 302 in 210..390), one
+  soul 1 / 1.
+- Owner decisions of 2026-12-01: Q-ex-1 (the four spells energize through 355461, 70..130 raw) and Q-ex-2 (the Red Wake
+  and Hungering Scythe actives, on a skill line with no grant, are out of scope).
+- Side effect (ADR 0030): Backswing `706790` (+50 raw on 355461) now also applies to Soulrend, Doomrend, Requiem and
+  Withering Touch, as it already did to Thresh, Bloodshatter and Tormented Souls. Its tooltip names Reap (and Dirge);
+  not measured on the four.
+- Not verified: no live Runic Power energize event exists (coa-history, 186 logs: 0 `SPELL_ENERGIZE` events of any
+  Reaper Runic Power spell, although the logs hold casts of Soulrend, Doomrend, Requiem and Withering Touch), so the
+  70..130 roll rests on the DBC donor and the owner's decision, not on live logs. Dominion's threat labels use the
+  tank-stance rate x2.0 (`src/server/game/Combat/AscensionTankStances.h`, `Rate.Threat.TankStance` = 2, the
+  Cultist 807725 precedent); no live threat reading confirms it. Same-tick amounts of the three Tormented Souls
+  gains are not readable one by one (tool gap: the count and the total are).
 
 ## 3. Server fixes and their evidence
 
@@ -170,9 +235,12 @@ ruling), and its regression. The ADR holds the evidence; one line each here.
 | [0026](0026-wraithblade-ignores-resistances-and-absorption.md) | 348 | Wraithblade chain carries `AscensionIgnoreAbsorbAndResistance` (`reaper_spell_contracts`) |
 | [0027](0027-gravesite-scales-with-attack-power.md) | 142 | Gravesite strike 300979 AP row (`rev_20261130_122`); live 0 events, slope 0.3601 against 0.3597 |
 | [0028](0028-harvesting-grounds-pulls-back-at-the-radius-it-leaves.md) | 197 | Harvesting Grounds `Leave` uses the target map's own distance test (`AscensionReaperSpellContracts.cpp`) |
+| [0030](0030-soul-infusion-spenders-energize-through-355461.md) | 157, 161, 249, 359 | Soulrend, Doomrend, Requiem and Withering Touch energize through 355461 (`AscensionCustomResourceData.h`), owner Q-ex-1 |
+| [0031](0031-tormented-souls-energizes-per-reaped-soul.md) | 37 | Tormented Souls energizes once per consumed Reaped Soul (`AscensionReaperTormentedSouls.cpp`), F-ex-1 |
 
-[ADR 0001](0001-reaper-base-spells-in-extra-spells.md) and [ADR 0002](0002-reaper-weapon-sets.md) are class-file
-decisions (no server change); [ADR 0029](0029-trust-order-live-logs-then-dbc-then-tooltip.md) records the trust order.
+[ADR 0001](0001-reaper-base-spells-in-extra-spells.md) (amended for Dominion) and
+[ADR 0002](0002-reaper-weapon-sets.md) are class-file decisions (no server change);
+[ADR 0029](0029-trust-order-live-logs-then-dbc-then-tooltip.md) records the trust order.
 
 ### 3.1 SQL files
 
@@ -192,8 +260,11 @@ generation per finished class, the scenarios naming 552011, plus 573020 (Templar
 (Necromancer), `cursed-damage-ignores-resilient-constitution`, `battleground-templar-tuning` and
 `reaper-masochistic-rage-power-arms`, compared with 0 alerts expected.
 
-- Finished-class rerun result: see P/flow/resil/report.md (not yet available when this report was written; the
-  rerun runs on the final build in the class worktree).
+- Finished-class rerun result [RESIL]: **0 alerts**, no regression from ADR 1424. Fresh generations of the nine
+  finished classes (Templar also `--stack`) match their committed digests; 15 generated scenarios name 552011, 573020
+  or 807339 (Templar 2, Necromancer 9, Primalist 4; no other class has one) plus the three catalog scenarios: run
+  `20261130-215708`, VERIFY ALL: PASSED, 18 passed, 0 failed. Compare: Templar 6 ok, Necromancer 9 ok, Primalist 4
+  ok; the non-ok verdicts are static tooltip readings (`unmodelled`, `unreadable`) that ADR 1424 does not touch.
 
 **Dodge restoration ([ADR 0024](0024-spiritual-reflexes-dodge-through-its-aura.md), M-r11-8: static proof, no
 finished-class rerun).** Commit `4efb4638b0` removes from `Unit::GetUnitDodgeChance` the block that added 707454's
@@ -216,6 +287,14 @@ the same case.
 | Q-r7-1 Masochistic Rage halved by resilience | `shared_fix` | ADR 1424 (section 3.2) |
 | Q-r7-2 Deathstalker Humanoid gate | `revert_gate`: the trust-order rule applies retroactively to Reaper decisions | ADR 0020 supersedes ADR 0010; 311 status 2 |
 | Q-r9-1 Decimate radius | `radius_8` | ADR 0021 |
+
+Answers of 2026-12-01 (chat) [DEC]:
+
+| Question | Answer | Effect |
+|---|---|---|
+| Q-ex-1 Runic Power of Soulrend, Doomrend, Requiem, Withering Touch | energize through 355461 (70..130 raw) | ADR 0030 |
+| F-ex-1 Tormented Souls one gain for three souls | fix: one gain per consumed soul | ADR 0031 |
+| Q-ex-2 Red Wake / Hungering Scythe actives | out of scope | none |
 
 No owner question is open.
 
@@ -283,8 +362,9 @@ a server fix (ADR 0027), not a text item; 40 is engine rounding.
 | [1432](../../1432-cast-leech-ratio-entries-have-a-p5-link-label.md) | cast_leech_ratio entries have a P5 link label |
 | [1433](../../1433-a-value-scenario-can-wait-for-a-ground-aura-to-settle.md) | A value scenario can wait for a ground aura to settle |
 
-The finished-class digests matched at the pair preconditions (DEC "PAIR PRECONDITIONS MET") and again on
-`a25694d14f` (`snapshots.py check` for the nine finished classes, 2026-11-30).
+The finished-class digests matched at the pair preconditions (DEC "PAIR PRECONDITIONS MET"), again on
+`a25694d14f` (`snapshots.py check` for the nine finished classes, 2026-11-30), and at the class 30 registration
+`98c1b7e0e2` (ten classes, `snapshots/reaper.json` 1749 files, 2026-12-01).
 
 ### 5.2 Gaps and observations left to the tool lane
 
@@ -296,6 +376,9 @@ The finished-class digests matched at the pair preconditions (DEC "PAIR PRECONDI
   rows; the full-ledger coverage reads behaviour, and the pair counts it (DEC "close2 done").
 - Prove pilot sizes are not written back to the class file: the pair's 22 `insufficient_trials` claims came from the
   class file's trials, settled by `min_trials` in `classes/reaper.json` (7f228a8b27) [REC, section A].
+- Same-tick energizes: the three Tormented Souls gains land in one server tick; `spell_energize_total` and
+  `spell_energize_count` are cumulative and the event stream carries no amounts, so no kind reads each amount
+  separately (covered by count 3, total 210..390 and the single-roll entries) [FIXEX].
 
 ## 6. Cost
 
@@ -328,16 +411,21 @@ finishing work are not in it.
   guard protects its generation. Owner observation (M-r11-13), not changed here.
 - **Conformance README list.** The finished-class sentence of `apps/coa-gameplay-test/conformance/README.md` does not
   name the Primalist, which `FINISHED_CLASSES` holds. Observation, not changed here.
+- **Backswing on the four Soul Infusion spenders** (ADR 0030 side effect, section 2.5): not measured; its tooltip
+  names Reap and Dirge only.
 - Text notes with no measurement change: 296 Dreadwake cone reach (accepted engine behaviour G-29), 331 Lord of Death
   reading (a), 308 Deathstalker wording (TA, "Notes").
 
 ## 8. Verdict archive and finishing steps
 
-- Archive: `reaper-final01-record-layers.tar.zst` (1914369 bytes, sha256
-  `8a053983003fc8d422b09fd15f5b2959baa4a79d3dd20cdc2e850be836a44bf3`) with its `.sha256`, in
-  `~/coa-resources/conformance-archives/reaper/`, off the repository (Ranger Q-r43-1). It holds every layer A to E,
-  the pair's archive and the cycle output; the [README](README.md) gives the contents and the re-audit steps.
-- `FINISHED_CLASSES` / `GENERATIONS` registration of class 30 and `snapshots/reaper.json`: pending the extra-spell
-  coverage check merge (section 1); the controller commits them with the count of record.
-- Before publication (M-r13-4, M-r14-7): finished-class resilience reruns (3.2), final `source --base` and codestyle,
-  ADR (0001-0029, 1392-1433) and SQL names rechecked against `main`, the owner's go on the question page.
+- Archives, in `~/coa-resources/conformance-archives/reaper/`, off the repository (Ranger Q-r43-1), each with its
+  `.sha256`: `reaper-final01-record-layers.tar.zst` (1914369 bytes, sha256
+  `8a053983003fc8d422b09fd15f5b2959baa4a79d3dd20cdc2e850be836a44bf3`; every layer A to E, the pair's archive and
+  the cycle output) and `reaper-final01-record-layer-F.tar.zst` (567754 bytes, sha256
+  `65a866b8d2816f3c492373cf5b3c22a1dd165137af49a014964e6dc9c3a5e388`; layer F, its manifests, the row F re-tally
+  scripts and tally, the class file and ledger at `a6050b2740`). The [README](README.md) gives the contents and the
+  re-audit steps.
+- `FINISHED_CLASSES` / `GENERATIONS` registration of class 30 and `snapshots/reaper.json`: `98c1b7e0e2`; all ten
+  finished classes match their digests.
+- Before publication (M-r13-4, M-r14-7): final `source --base` and codestyle, ADR (0001-0031, 1392-1433) and SQL
+  names rechecked against `main`, the owner's go on the question page; the high-effort review the owner asked for.
