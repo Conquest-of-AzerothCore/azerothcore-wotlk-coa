@@ -52,7 +52,7 @@ python3 -B conformance.py rerun [--class N]... [--records FILE] [--out DIR] [--g
 ```
 
 `--class` narrows the selection (an unfinished class is refused); `--short` and `--generated` are described under
-[Short rerun](#short-rerun). `--out` must be new or empty; it defaults to
+[Short rerun](#short-rerun). `--out` must be a new directory; it defaults to
 `<worktree>/.cache/conformance/rerun/<UTC YYYYmmdd-HHMMSS>`. `--gameplay-jobs` defaults to 2; `--gameplay-db-workers`
 and `--settings` are passed to `verify_all.py`. The command always passes `--gameplay-cpu-spread`, which starts each
 simulated worldserver pinned to one L3 cache group and pins nothing on a CPU with a single L3 (see
@@ -90,8 +90,9 @@ Each generation ends in one state, the first that applies: `error` (compare fail
 diff refuses), `incomplete` (failed or missing cases), `no_record` (no entry in the map), `review` (unintended listed
 changes against the record), `clean`. The run ends `failed` (exit 2) on a generate or verify stop, an `error`
 generation or an interrupt; `review` (exit 1) when a generation is not `clean`; else `clean` (exit 0). A
-`verify_all.py` run without a gameplay result stops before `compare`. `rerun.json` is written even on a stop or an
-interrupt; a refusal before generation (bad selection, records or `--out`) exits 2 without it.
+`verify_all.py` run without a gameplay result or with batch failures stops before `compare`. `rerun.json` is
+written for stops and interrupts during protected execution. Setup, including reading HEAD and creating the
+output directory, happens first; a refusal for bad selection, records or `--out` exits 2 without it.
 
 ## Short rerun
 
@@ -115,9 +116,8 @@ that have one with --class`.
 
 `--generated DIR` (only with `--short`) runs the scenarios of `DIR/<class_name>-<generation>/manifest.json`, for
 example the `generated/` folder of an earlier rerun, instead of generating; a selected generation without its manifest
-there is refused before anything runs. A record directory holding `screen.md` is the compare output of a short rerun,
-and a directory under `confirm/compare/` the compare output of its confirmation run: both are refused as records, with
-or without `--short`.
+there is refused before anything runs. A comparison marked `short` or `confirmation` in `verdicts.json` is
+refused as a record, with or without `--short`.
 
 - **Rate family**: the entries with a scenario file that carry one rate label (`proc_rate`, or `behaviour_hit_ratio`
   with a model `rate`), in manifest order. One part's trials are `part_attempts` x `procs.attempt_trials` (strikers of
@@ -231,7 +231,7 @@ was flagged. `rerun.json` keeps schema 1 and its keys and adds `short` (`budget`
 `not_screened`, and `confirm`: `null` or the confirmation run's `cases`, `seconds`, `phases`, `verify`, `gameplay`,
 `machine`) and, per generation, `screen` (`screened`, `not_screened`, `families`, and `not_judged`: label to why).
 
-What the short rerun cannot see (the weekly long rerun is the net for all of them):
+What the short rerun can miss (the proposed weekly long rerun is not installed):
 
 1. Small rate shifts. Chance that one short run flags a 20% relative drop of a proc chance (derived:
    `short.drop_detection`, exact binomial through `compare.rate_judgement` and `compare.banded_rate`, Wilson 99%, a
@@ -269,7 +269,7 @@ What the short rerun cannot see (the weekly long rerun is the net for all of the
    65.3% (where computed). At 5% and 6% the band absorbs most of the drop in the long form too (4.0% to 31.9% where
    computed), and a short flag the long form does not repeat reads `flagged and not confirmed`. The 16
    `power_not_modelled` families (3 keep 10 parts or more at 1,500, 13 would at the scaled target) keep 1,500 until
-   the between-part path is modelled. The weekly long pass is what catches the drifts one short run misses.
+   the between-part path is modelled. Do not rely on the proposed weekly long rerun to catch these shifts; it is not installed.
 2. Rate hit ratios keep the 1,500 budget. A family stating +3.0 or +5.0 crit or hit points that breaks completely is
    caught by one short run in 66% to 99% of runs, a halved +3.0 bonus in only about 16% to 23% (review-derived,
    normal approximation); families stating +2.0 or less are not screened.

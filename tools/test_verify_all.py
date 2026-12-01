@@ -918,6 +918,17 @@ class GameplayTests(WorkspaceTest):
             self.assertIn('neither a catalog id nor a file): nope',
                           self.selection_error([files[0], 'nope', files[1]], 1))
 
+    def test_windows_validation_pool_respects_process_limit(self):
+        files = dict.fromkeys(range(80), 'scenario.json')
+        for windows, jobs, count, expected in ((True, 100, 80, 61), (True, 32, 80, 32),
+                                                (True, 100, 48, 48), (False, 100, 80, 80)):
+            with self.subTest(windows=windows, jobs=jobs, count=count), \
+                    patch.object(verify_all, 'WINDOWS', windows), \
+                    patch.object(verify_all, 'PARALLEL_VALIDATION_MINIMUM', 2), \
+                    patch.object(verify_all, 'validation_pool') as pool:
+                verify_all.validate_scenario_files(dict(list(files.items())[:count]), 'simulated', jobs)
+                pool.assert_called_once_with(expected)
+
     def test_small_selections_validate_without_a_worker_pool(self):
         workspace = self.workspace()
         files = self.probes(workspace, verify_all.PARALLEL_VALIDATION_MINIMUM - 1)
@@ -1190,6 +1201,17 @@ class GameplayTests(WorkspaceTest):
             self.assertEqual(verify_all.gameplay_command(large)[-1], f'@{verify_all.scenario_list_path(large)}')
             self.assertEqual(verify_all.gameplay_command(small)[-11:], ['--scenario', *selection[:10]])
 
+    def test_paths_with_line_breaks_stay_inline_or_are_rejected(self):
+        workspace = self.workspace()
+        for path in ('first\nsecond.json', 'trailing.json\r', 'first\u2028second.json'):
+            with self.subTest(path=path):
+                context = workspace.context(scenarios=[path])
+                with patch.object(verify_all, 'fits_command_line', return_value=True):
+                    self.assertEqual(verify_all.gameplay_command(context)[-2:], ['--scenario', path])
+                with patch.object(verify_all, 'fits_command_line', return_value=False):
+                    with self.assertRaisesRegex(ValueError, 'cannot be passed in a response file'):
+                        verify_all.gameplay_command(context)
+
     def test_scenario_list_files_expand_in_both_parsers(self):
         workspace = self.workspace()
         listed = write(workspace.base / 'list.txt', ''.join(f'{line}\n' for line in ('--scenario', 'first', 'second')))
@@ -1236,7 +1258,7 @@ class ReportTests(WorkspaceTest):
         self.assertEqual(report['machine'], {'start': states[0], 'end': states[1]})
 
     def test_worldserver_count_reads_process_names(self):
-        proc = Path(tempfile.mkdtemp())
+        proc = Path(tempfile.mkdtemp(dir=self.directory.name))
         for pid, name in (('101', 'worldserver'), ('102', 'mysqld'), ('103', 'worldserver')):
             write(proc / pid / 'comm', name + '\n')
         write(proc / 'self' / 'comm', 'worldserver\n')
@@ -1244,6 +1266,8 @@ class ReportTests(WorkspaceTest):
         (proc / '104' / 'comm').write_bytes(b'\xff\xfe\n')
         self.assertEqual(verify_all.worldserver_count(proc), 2)
         self.assertIsNone(verify_all.worldserver_count(proc / 'missing'))
+        with patch.object(Path, 'iterdir', side_effect=PermissionError):
+            self.assertIsNone(verify_all.worldserver_count(proc))
 
     def test_skipped_stages_do_not_affect_the_result(self):
         workspace = self.workspace()

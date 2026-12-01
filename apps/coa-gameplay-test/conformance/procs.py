@@ -699,7 +699,7 @@ def sized_attempts(entry: dict, default: int) -> int:
 def attempt_trials(entry: dict) -> int:
     from proc_avoided import is_avoided, strikers
     per_attempt = strikers(entry) if is_avoided(entry) else entry.get('trials_per_attempt', 1)
-    if not isinstance(per_attempt, int) or per_attempt < 1:
+    if type(per_attempt) is not int or per_attempt < 1:
         raise ValueError(f'Proc {entry["aura"]} needs a positive integer trials_per_attempt')
     return per_attempt
 

@@ -7,7 +7,8 @@ Gameplay runs by default in one worldserver on a simulated clock, with --gamepla
 --gameplay-db-workers character database workers at READ-COMMITTED isolation; --gameplay-jobs N runs N such
 worldservers, each with its own world-cache slot, and spreads exclusive cases over them. Accelerated failures
 remain failed; --gameplay-real-pace-rerun explicitly enables slower same-server diagnostics; --gameplay-cpu-spread
-pins each simulated worldserver to one L3 cache group of the CPU (Linux). --gameplay-clock real
+pins each simulated worldserver to one L3 cache group only on Linux with at least two readable groups
+among the allowed CPUs; otherwise pinning is skipped. --gameplay-clock real
 runs the real-clock reference instead: --gameplay-jobs parallel worldservers, one case at a time each, with one
 character database worker and isolated single-mode reruns.
 Settings come from the optional conf/verify-all.json plus auto-detection. --plan prints the resolved plan as JSON
@@ -921,7 +922,7 @@ def validate_scenario_files(files, clock, jobs):
     if not files:
         return {}
     resolved, values = list(files), list(files.values())
-    workers = min(jobs, len(files))
+    workers = min(jobs, len(files), 61) if WINDOWS else min(jobs, len(files))
     if workers < 2 or len(files) < PARALLEL_VALIDATION_MINIMUM:
         outcomes = map(scenario_digest, values, resolved, itertools.repeat(clock))
         return collect_digests(resolved, outcomes)
@@ -1069,7 +1070,13 @@ def gameplay_command(context):
     if context.scenarios:
         inline = [*command, '--scenario', *context.scenarios]
         listed = [*command, f'@{scenario_list_path(context)}']
-        command = inline if fits_command_line(inline, child_environment(context.environment)) else listed
+        if fits_command_line(inline, child_environment(context.environment)):
+            command = inline
+        elif any((str(path) + '\n').splitlines() != [str(path)] for path in context.scenarios):
+            raise ValueError('The gameplay selection exceeds the command-line limit and contains a path with a '
+                             'line break that cannot be passed in a response file; narrow the selection')
+        else:
+            command = listed
     else:
         skipped = inactive_module_scenarios(context)
         if skipped:
@@ -1101,9 +1108,10 @@ def write_scenario_list(context, command):
 
 
 def check_command_length(context):
-    if not (WINDOWS and 'gameplay' in context.stages and context.scenarios):
+    if not ('gameplay' in context.stages and context.scenarios):
         return
-    if not fits_command_line(gameplay_command(context), child_environment(context.environment)):
+    command = gameplay_command(context)
+    if WINDOWS and not fits_command_line(command, child_environment(context.environment)):
         raise ValueError(f'The gameplay selection of {len(context.scenarios)} scenarios exceeds the Windows '
                          'command-line limit; narrow --scenario/--spell/--quest/--query or select the whole catalog')
 
@@ -1231,10 +1239,12 @@ def interrupted_records(context, records, current, printed):
 
 
 def worldserver_count(proc=Path('/proc')):
-    if not proc.is_dir():
+    try:
+        entries = list(proc.iterdir())
+    except OSError:
         return None
     count = 0
-    for entry in proc.iterdir():
+    for entry in entries:
         if not entry.name.isdigit():
             continue
         try:
@@ -1418,7 +1428,8 @@ def parser():
                              'keeps 1)')
     result.add_argument('--gameplay-cpu-spread', action='store_true',
                         help='Pin simulated-clock worldserver k to the CPUs of L3 cache group k mod <groups> '
-                             '(default: off; Linux; requires --gameplay-clock simulated)')
+                             'on Linux with at least two readable L3 groups among the allowed CPUs; otherwise '
+                             'skip pinning (default: off; requires --gameplay-clock simulated)')
     result.add_argument('--output', type=Path, help='New or empty result directory')
     world = result.add_mutually_exclusive_group()
     world.add_argument('--fresh-databases', dest='world_databases', action='store_const', const='fresh',

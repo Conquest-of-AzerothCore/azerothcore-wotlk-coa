@@ -1039,27 +1039,29 @@ public:
             itr->second.additionalPhases.insert(newPhase);
     }
 
-    static void Record(Creature const* creature)
+    static void Record(Creature const* creature, uint32 phase)
     {
-        if (!creature || !creature->IsSummon() || !creature->GetSummonerGUID().IsEmpty())
+        if (!creature || !creature->IsSummon() || !creature->GetSummonerGUID().IsEmpty()
+            || phase <= PHASEMASK_NORMAL)
             return;
         std::lock_guard lock(_mutex);
-        uint32 const phase = creature->GetPhaseMask();
-        if (auto itr = _byPhase.find(phase); itr != _byPhase.end())
-        {
-            itr->second.summons.insert(ProcCounter::OwnerOf(creature));
-            return;
-        }
         TrackedCase* owner = nullptr;
-        for (auto& [casePhase, tracked] : _byPhase)
-            if (tracked.additionalPhases.contains(phase))
-            {
-                if (owner)
-                    return;
-                owner = &tracked;
-            }
-        if (owner)
-            owner->summons.insert(ProcCounter::OwnerOf(creature));
+        if (auto itr = _byPhase.find(phase); itr != _byPhase.end())
+            owner = &itr->second;
+        else
+            for (auto& [casePhase, tracked] : _byPhase)
+                if (tracked.additionalPhases.contains(phase))
+                {
+                    if (owner)
+                        return;
+                    owner = &tracked;
+                }
+        if (!owner)
+            return;
+        ProcCounter::Owner const summon = ProcCounter::OwnerOf(creature);
+        if (std::ranges::none_of(_byPhase, [&summon](auto const& entry)
+            { return entry.second.summons.contains(summon); }))
+            owner->summons.insert(summon);
     }
 
     static std::set<ProcCounter::Owner> Take(uint32 phase)
@@ -3106,14 +3108,6 @@ private:
             TypeContainerVisitor<FixtureSummonCollector, MapStoredObjectTypesContainer> visitor(collector);
             visitor.Visit(map->GetObjectsStore());
             std::vector<Creature*> descendants = std::move(unowned[map]);
-            if (_phase > PHASEMASK_NORMAL)
-                for (Creature* creature : collector.summons)
-                    if (creature->GetPhaseMask() == _phase && creature->GetSummonerGUID().IsEmpty()
-                        && parents.insert(creature->GetGUID()).second)
-                    {
-                        descendants.push_back(creature);
-                        units.insert(ProcCounter::OwnerOf(creature));
-                    }
             bool added;
             do
             {
@@ -11250,10 +11244,25 @@ public:
     void OnCreatureAddWorld(Creature* creature) override
     {
         SummonCounter::Record(creature);
-        UnownedFixtureSummons::Record(creature);
+        if (creature)
+            UnownedFixtureSummons::Record(creature, creature->GetPhaseMask());
         if (creature)
             TimelineRecorder::Record(creature, { 0, CoAGameplay::TimelineEventKind::Spawn, creature->GetGUID(),
                 ObjectGuid::Empty, creature->GetEntry(), 0, 0 });
+    }
+};
+
+class CoAGameplayTestSummonPhases final : public GlobalScript
+{
+public:
+    CoAGameplayTestSummonPhases() : GlobalScript("CoAGameplayTestSummonPhases",
+        { GLOBALHOOK_ON_BEFORE_WORLDOBJECT_SET_PHASE_MASK }) { }
+
+    void OnBeforeWorldObjectSetPhaseMask(WorldObject const* object, uint32& oldPhase, uint32& newPhase,
+        bool&, bool&) override
+    {
+        if (object->IsInWorld() && newPhase != oldPhase)
+            UnownedFixtureSummons::Record(object->ToCreature(), newPhase);
     }
 };
 
@@ -11279,5 +11288,6 @@ void AddCoAGameplayTestScripts()
     new CoAGameplayTestProcCounter();
     new CoAGameplayTestTimelineUnits();
     new CoAGameplayTestTimelineSpawns();
+    new CoAGameplayTestSummonPhases();
     new CoAGameplayTestTimelineBossStates();
 }

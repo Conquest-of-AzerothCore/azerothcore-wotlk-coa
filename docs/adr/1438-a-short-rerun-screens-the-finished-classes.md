@@ -61,7 +61,9 @@ flags a 20% drop no more often (`no_power_gain`), 16 because their short judge p
 (`power_not_modelled`). The 4 unbanded proc families below 15% run every part at either budget (`within_budget`).
 
 - `procs.attempt_trials(entry)` gives the trials of one attempt of a class-file proc entry: the strikers of an avoided
-  proc, else `trials_per_attempt` (1 by default). `proc_plan` calls it; the generated scenarios do not change.
+  proc, else `trials_per_attempt` (1 by default). With multiple strikers, each attempt supplies more trials, so
+  `proc_plan` schedules fewer attempts for the same target. A reduced short-run trial budget can also keep
+  fewer parts.
 - `short.py` (new) plans the screen from a generated manifest:
   - A rate family is the set of entries with a scenario file that carry one rate label, in manifest order. The trials
     of one part are `part_attempts` x `attempt_trials` of the one non-delta, non-status class-file entry whose
@@ -134,9 +136,9 @@ flags a 20% drop no more often (`no_power_gain`), 16 because their short judge p
   as cleared: a `not_confirmed` family keeps the reason it was flagged for, and case failures (`cases`) and void
   checks (`void`, `one_side`) are told apart from the statistical flags.
 - `rerun --short` (`rerun.py`) needs a count of record for every selected generation: otherwise it refuses before
-  anything runs, with one `rerun:` line on stderr naming the generations, exit 2 and no `rerun.json`. A record
-  directory holding `screen.md`, the compare output of a short rerun, or under `confirm/compare/`, the compare output
-  of its confirmation run, is refused as a record, with or without `--short`. It generates (or, with
+  anything runs, with one `rerun:` line on stderr naming the generations, exit 2 and no `rerun.json`. Comparisons
+  marked `short` or `confirmation` in `verdicts.json` are refused as records, with or without `--short`.
+  The rerun generates (or, with
   `--generated DIR`, takes `DIR/<generation>/manifest.json` and its scenario files), writes
   `short/<generation>/manifest.json`, runs `verify_all.py` once on all short scenarios, compares each
   generation on its short manifest and screens it against its record. Failed and missing keys of a screened family
@@ -171,7 +173,7 @@ is the `SHORT:` line: `flagged and confirmed` is the screen's regression signal;
 with their `note:` lines, and `impact.md` set against the long-vs-long noise. Exit 0 does not prove the absence of a
 regression (limits below, item 1).
 
-Limits, in plain terms (design 10); the weekly long pass is the net for all of them:
+Limits, in plain terms (design 10). A weekly long pass is proposed as a safeguard and is not installed:
 
 1. Small rate shifts. Chance that one short run flags a 20% relative drop of a proc chance (derived by
    `short.drop_detection`: exact binomial through `compare.rate_judgement` and `compare.banded_rate`, Wilson 99%, a
@@ -206,7 +208,7 @@ Limits, in plain terms (design 10); the weekly long pass is the net for all of t
    65.3% (where computed). At 5% and 6% the band absorbs most of the drop in the long form too (4.0% to 31.9% where
    computed); a short flag that the long form does not repeat reads `flagged and not confirmed`. The 16
    `power_not_modelled` families (3 keep 10 parts or more at 1,500, 13 would at the scaled target) keep 1,500 until
-   the between-part path is modelled. The weekly long pass is what catches the drifts one short run misses.
+   the between-part path is modelled. A weekly long pass could catch some of the shifts one short run misses.
 2. Rate hit ratios keep the 1,500 budget: a family stating +3.0 or +5.0 crit or hit points that breaks completely is
    caught by one short run in 66% to 99% of runs, a halved +3.0 bonus in only about 16% to 23% (review-derived,
    normal approximation); families stating +2.0 or less are not screened.

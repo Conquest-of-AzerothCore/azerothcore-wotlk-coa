@@ -66,7 +66,7 @@ from profile import (DBC_DIR, WEAPON_REQUIREMENT_FIELDS, armed, caster_stats_fro
                      require_server_sha, server_requirement)
 from questions import (DATA_ISSUE, READINGS_QUESTION, SERVER_BEHAVIOUR, TEXT_QUESTION, TOOLTIP_VALUE, asked, cleaned,
                        questions, spell_name, write_questions)
-from short import scaled_manifest
+from short import SHORT_KEY, scaled_manifest
 from stack import (ADDS, MEASURED, MELEE_SOURCE, MINIMUM_PASSES, MULTIPLIES, STACK_CHECKS, STACK_DPS, STACK_SOURCE,
                    TALENT_DELTA, TWO_SIDED_99, levers, mean_interval, ratio_interval, student_t_quantile)
 from tooltip import (PERMANENT_DURATION_MS, CasterStats, Displayed, ForcedPoints, Readout, Records, Tooltip,
@@ -146,6 +146,7 @@ REPORT_FILE = 'report.md'
 LEVERS_FILE = 'levers.md'
 VERDICTS_FILE = 'verdicts.json'
 VERDICTS_SCHEMA = 1
+CONFIRMATION_KEY = 'rerun_confirmation'
 SPELL_DURATION_SCOPE = ('base duration after the player\'s SPELLMOD_DURATION modifiers, before script hooks: a '
                         'ScriptMgr::OnCalcMaxDuration change is not covered')
 EFFECT_VALUE_SCOPE = 'CalcValue before aura scripts (CalcAmount hooks not covered)'
@@ -6820,7 +6821,9 @@ def write_outputs(manifest_path: Path, results_dir: Path, verdicts: list[Verdict
 def write_verdicts(manifest: dict, manifest_path: Path, results_dir: Path, verdicts: list[Verdict],
                    out_dir: Path) -> Path:
     build = verdicts_build(verdicts) or Build(None, None)
-    document = {'schema': VERDICTS_SCHEMA, 'class_id': manifest['class_id'], 'class_name': manifest['class_name'],
+    mode = 'confirmation' if manifest.get(CONFIRMATION_KEY) else 'short' if SHORT_KEY in manifest else 'long'
+    document = {'schema': VERDICTS_SCHEMA, 'comparison_mode': mode,
+                'class_id': manifest['class_id'], 'class_name': manifest['class_name'],
                 'level': manifest['level'], 'manifest': str(manifest_path), 'results': str(results_dir),
                 'spell_dbc_sha256': manifest.get('spell_dbc_sha256'), 'build': build.binary_sha256,
                 'server_commit': build.server_commit, 'verdicts': [asdict(verdict) for verdict in verdicts]}
