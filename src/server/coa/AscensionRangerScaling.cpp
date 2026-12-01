@@ -1,5 +1,6 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
+#include "AscensionBattlegroundCombat.h"
 #include "Player.h"
 #include "ScriptMgr.h"
 #include "Spell.h"
@@ -257,7 +258,8 @@ public:
         Player const* player = caster ? caster->ToPlayer() : nullptr;
         if (info->Id != QuickWittedStab || index != EFFECT_1 || !player || player->getClass() != CLASS_RANGER)
             return;
-        value += std::max(0.0f, player->GetTotalAttackPowerValue(BASE_ATTACK));
+        value += std::max(0.0f, AscensionBattlegroundCombat::StatTermReader(const_cast<Player*>(player), info, index)
+            .AttackPower(BASE_ATTACK));
         value = std::min(value, float(std::numeric_limits<int32>::max() / 2));
     }
 };

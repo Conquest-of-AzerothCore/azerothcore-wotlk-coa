@@ -199,6 +199,8 @@ void ApplyContracts(SpellInfo* info)
         info->Effects[0].BasePoints = -1;
         info->Effects[0].RealPointsPerLevel = 0;
     }
+    if (id == 804220)
+        info->AttributesEx4 &= ~SPELL_ATTR4_NO_PARTIAL_IMMUNITY;
     if (id == 804336)
         info->AttributesEx3 |= SPELL_ATTR3_REQUIRES_OFF_HAND_WEAPON;
     if (id == 800598)
@@ -480,10 +482,9 @@ void AscensionFelsworn::AddVictimAttackPower(Spell* spell, Unit* target, TargetI
 namespace
 {
 using namespace AscensionFelsworn;
-float Shadowflame(Player* player)
+float Shadowflame(AscensionBattlegroundCombat::StatTermReader const& terms)
 {
-    return float(std::max(player->SpellBaseDamageBonusDone(SPELL_SCHOOL_MASK_FIRE),
-                          player->SpellBaseDamageBonusDone(SPELL_SCHOOL_MASK_SHADOW)));
+    return float(std::max(terms.SpellPower(SPELL_SCHOOL_MASK_FIRE), terms.SpellPower(SPELL_SCHOOL_MASK_SHADOW)));
 }
 constexpr uint32 BANE_OF_CHAOS_RANK_7 = 706420;
 void GrantBaneOfChaosPeriodicCrit(Unit* target, Aura* aura)
@@ -520,20 +521,21 @@ class felsworn_scaling : public UnitScript
         Player* player = Owner(caster);
         if (!player || !info)
             return;
+        AscensionBattlegroundCombat::StatTermReader const terms(player, info, index);
         for (auto const& row : FelswornCoefficients)
             if (row.spell == info->Id && row.effect == index)
             {
-                float sp = row.school == 36 ? Shadowflame(player)
-                                            : float(player->SpellBaseDamageBonusDone(SpellSchoolMask(row.school)));
-                value += row.ap * player->GetTotalAttackPowerValue(BASE_ATTACK) + row.sp * std::max(0.0f, sp) +
-                         row.stamina * player->GetStat(STAT_STAMINA) + row.agility * player->GetStat(STAT_AGILITY);
+                float sp = row.school == 36 ? Shadowflame(terms)
+                                            : float(terms.SpellPower(SpellSchoolMask(row.school)));
+                value += row.ap * terms.AttackPower(BASE_ATTACK) + row.sp * std::max(0.0f, sp) +
+                         row.stamina * terms.Stat(STAT_STAMINA) + row.agility * terms.Stat(STAT_AGILITY);
             }
         if (info->Id == 520832 && index == 0 && info->Effects[EFFECT_0].Amplitude > 0)
             value /= float(std::max(1, info->GetMaxDuration() / int32(info->Effects[EFFECT_0].Amplitude)));
         if (Named(info, 801895) && index == 0)
         {
-            float fire = float(std::max(0, player->SpellBaseDamageBonusDone(SPELL_SCHOOL_MASK_FIRE)));
-            float shadow = float(std::max(0, player->SpellBaseDamageBonusDone(SPELL_SCHOOL_MASK_SHADOW)));
+            float fire = float(std::max(0, terms.SpellPower(SPELL_SCHOOL_MASK_FIRE)));
+            float shadow = float(std::max(0, terms.SpellPower(SPELL_SCHOOL_MASK_SHADOW)));
             value += fire > shadow ? fire : shadow * 1.32f;
         }
         if (info->Id == 805248 && index == 0)
@@ -543,9 +545,9 @@ class felsworn_scaling : public UnitScript
         if (info->Id == 500531)
             value = player->GetTotalAttackPowerValue(BASE_ATTACK) * (index == 0 ? .5f : .05f);
         if (player->HasAura(574146) && index == 0 && (Named(info, 801312) || Named(info, 802060) || Twin(info)))
-            value += player->GetStat(STAT_AGILITY) * .20f;
+            value += terms.Stat(STAT_AGILITY) * .20f;
         if (player->HasAura(574145) && index == 0 && (Named(info, 802060) || Twin(info)))
-            value += player->GetStat(STAT_AGILITY) * .15f;
+            value += terms.Stat(STAT_AGILITY) * .15f;
         if (Named(info, 705129) && index == 0 && player->HasAura(803478))
             value += player->GetMaxHealth() * .10f *
                      AscensionBattlegroundCombat::UnscaledFactor(player, player, info, true, true);

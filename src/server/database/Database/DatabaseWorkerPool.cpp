@@ -322,9 +322,11 @@ void DatabaseWorkerPool<T>::DirectCommitTransaction(SQLTransaction<T>& transacti
         //todo: handle multiple sync threads deadlocking in a similar way as async threads
         uint8 loopBreaker = 5;
 
+        // Retry only while the transaction deadlocks: another error (such as a connection lost during COMMIT) must not
+        // run it again.
         for (uint8 i = 0; i < loopBreaker; ++i)
         {
-            if (!connection->ExecuteTransaction(transaction))
+            if (connection->ExecuteTransaction(transaction) != ER_LOCK_DEADLOCK)
                 break;
         }
     }

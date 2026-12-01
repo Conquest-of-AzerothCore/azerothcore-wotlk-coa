@@ -1,0 +1,392 @@
+{
+  "schema": 1,
+  "name": "Darkrend Scythe: additional bleed applications add a stack without refreshing the duration",
+  "contract": "Darkrend Scythe 805205: 'Damage dealt by Doomrend and Crow's Harvest now applies a bleed ... stacking $704256u times. Additional applications do not refresh the duration.' Bleed 704256: StackAmount 5, DurationIndex 1 = 10000 ms, Effect[0] periodic damage every 2000 ms. aura_ascension_reaper_darkrend_scythe handles the 805205 proc: an existing bleed of the caster gains a stack through Aura::SetStackAmount, which keeps its duration and timers; otherwise the bleed is cast. Single application control: 1 stack, 9500 ms left at +0.5 s, gone at +10.6 s. Crow's Harvest 504537 at 0, +2 and +4 s: 3 stacks with 5500 ms left at +4.5 s (a refresh leaves 9500), 3 stacks at +9.4 s, none at +10.6 s; the 3-stack aura amount is three times the 1-stack one within the 55..56 per-stack amounts. Doomrend 567532 (Soul Infusion 803031 set) on a bleed applied 2 s earlier: 2 stacks, 7500 ms left. beeg spellpen 823764 is set on the caster. Reaper ADR 0012.",
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 30,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "settle",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "caster",
+      "item": 15811
+    },
+    {
+      "action": "equip",
+      "actor": "caster",
+      "item": 15811,
+      "slot": 15
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster",
+      "skill": 106,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster",
+      "skill": 107,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster",
+      "skill": 108,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster",
+      "skill": 229,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 504537
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 567532
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 805205
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 504537
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504537,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "504537 accepted",
+      "actor": "caster",
+      "metric": "cast_failure",
+      "spell": 504537,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "Single application: one bleed stack",
+      "actor": "dummy",
+      "metric": "aura_stacks",
+      "spell": 704256,
+      "caster": "caster",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "save_as": "one_stack",
+      "actor": "dummy",
+      "metric": "aura_amount",
+      "spell": 704256,
+      "caster": "caster",
+      "effect": 0
+    },
+    {
+      "action": "assert",
+      "label": "Single application: 9500 ms left at +0.5 s",
+      "actor": "dummy",
+      "metric": "aura_duration_ms",
+      "spell": 704256,
+      "caster": "caster",
+      "min": 9000,
+      "max": 9700
+    },
+    {
+      "action": "wait",
+      "ms": 10100
+    },
+    {
+      "action": "assert",
+      "label": "Single application: the bleed ends by +10.6 s",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 704256,
+      "caster": "caster",
+      "equals": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 504537
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504537,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "504537 accepted",
+      "actor": "caster",
+      "metric": "cast_failure",
+      "spell": 504537,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 504537
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504537,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "504537 accepted",
+      "actor": "caster",
+      "metric": "cast_failure",
+      "spell": 504537,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 504537
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504537,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "504537 accepted",
+      "actor": "caster",
+      "metric": "cast_failure",
+      "spell": 504537,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "Applications at 0, +2 and +4 s: 3 stacks",
+      "actor": "dummy",
+      "metric": "aura_stacks",
+      "spell": 704256,
+      "caster": "caster",
+      "equals": 3
+    },
+    {
+      "action": "assert",
+      "label": "No refresh: 5500 ms left at +4.5 s (a refresh leaves 9500)",
+      "actor": "dummy",
+      "metric": "aura_duration_ms",
+      "spell": 704256,
+      "caster": "caster",
+      "min": 5000,
+      "max": 5800
+    },
+    {
+      "action": "assert",
+      "label": "Three stacks tick for three times one stack",
+      "actor": "dummy",
+      "metric": "aura_amount",
+      "spell": 704256,
+      "caster": "caster",
+      "min": 2.946,
+      "max": 3.055,
+      "effect": 0,
+      "ratio_to": "one_stack"
+    },
+    {
+      "action": "wait",
+      "ms": 4900
+    },
+    {
+      "action": "assert",
+      "label": "Still 3 stacks at +9.4 s",
+      "actor": "dummy",
+      "metric": "aura_stacks",
+      "spell": 704256,
+      "caster": "caster",
+      "equals": 3
+    },
+    {
+      "action": "wait",
+      "ms": 1200
+    },
+    {
+      "action": "assert",
+      "label": "The bleed ends 10 s after the first application: gone at +10.6 s",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 704256,
+      "caster": "caster",
+      "equals": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 504537
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504537,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "504537 accepted",
+      "actor": "caster",
+      "metric": "cast_failure",
+      "spell": 504537,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 803031,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 567532
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 567532,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "567532 accepted",
+      "actor": "caster",
+      "metric": "cast_failure",
+      "spell": 567532,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "Doomrend adds a second stack",
+      "actor": "dummy",
+      "metric": "aura_stacks",
+      "spell": 704256,
+      "caster": "caster",
+      "equals": 2
+    },
+    {
+      "action": "assert",
+      "label": "Doomrend does not refresh: 7500 ms left at +2.5 s",
+      "actor": "dummy",
+      "metric": "aura_duration_ms",
+      "spell": 704256,
+      "caster": "caster",
+      "min": 7000,
+      "max": 7800
+    }
+  ]
+}

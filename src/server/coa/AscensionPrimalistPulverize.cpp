@@ -6,6 +6,7 @@
 #include "Spell.h"
 #include "SpellInfo.h"
 #include "SpellMgr.h"
+#include "SpellScript.h"
 
 namespace
 {
@@ -66,10 +67,45 @@ public:
         caster->CastSpell(targets, sSpellMgr->GetSpellInfo(SmashArea), &values, TRIGGERED_FULL_MASK);
     }
 };
+
+class spell_ascension_totemic_smash : public SpellScript
+{
+    PrepareSpellScript(spell_ascension_totemic_smash);
+
+    bool Validate(SpellInfo const*) override
+    {
+        return ValidateSpellInfo({SmashArea});
+    }
+
+    void LimitVictims(std::list<WorldObject*>& targets)
+    {
+        std::size_t const limit = sSpellMgr->AssertSpellInfo(SmashArea)->MaxAffectedTargets;
+        if (!limit)
+            return;
+        Unit* primary = GetExplTargetUnit();
+        std::size_t const before = targets.size();
+        if (primary)
+            targets.remove(primary);
+        bool const primaryVictim = targets.size() != before;
+        WorldObject const* centre = primary ? static_cast<WorldObject const*>(primary) : GetCaster();
+        targets.sort(Acore::ObjectDistanceOrderPred(centre));
+        if (targets.size() > limit - primaryVictim)
+            targets.resize(limit - primaryVictim);
+        if (primaryVictim)
+            targets.push_front(primary);
+    }
+
+    void Register() override
+    {
+        OnObjectAreaTargetSelect += SpellObjectAreaTargetSelectFn(spell_ascension_totemic_smash::LimitVictims,
+            EFFECT_1, TARGET_UNIT_DEST_AREA_ENEMY);
+    }
+};
 }
 
 void AddSC_AscensionPrimalistPulverize()
 {
     new primalist_pulverize_metadata();
     new primalist_pulverize();
+    RegisterSpellScript(spell_ascension_totemic_smash);
 }

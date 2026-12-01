@@ -863,6 +863,46 @@ class RunnerTests(unittest.TestCase):
             with self.subTest(value=value), self.assertRaisesRegex(ValueError, error):
                 run.validate(scenario)
 
+    def test_battleground_rank_catch_up_accepts_boolean_directions(self):
+        for value in ({}, {'raise_below_top': True}, {'lower_above_top': True},
+                      {'raise_below_top': True, 'lower_above_top': False}):
+            scenario = copy.deepcopy(self.scenario)
+            scenario['battleground_rank_catch_up'] = value
+            self.assertIs(run.validate(scenario), scenario)
+        for value, error in ((True, 'battleground_rank_catch_up: expected an object'),
+                             ({'raise_below_top': 1}, 'battleground_rank_catch_up.raise_below_top must be boolean'),
+                             ({'lower_above_top': 'true'},
+                              'battleground_rank_catch_up.lower_above_top must be boolean'),
+                             ({'enable': True}, 'battleground_rank_catch_up: unknown fields')):
+            scenario = copy.deepcopy(self.scenario)
+            scenario['battleground_rank_catch_up'] = value
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, error):
+                run.validate(scenario)
+
+    def test_battleground_class_tuning_follow_lift_accepts_booleans(self):
+        for value in (True, False):
+            scenario = copy.deepcopy(self.scenario)
+            scenario['battleground_class_tuning_follow_lift'] = value
+            self.assertIs(run.validate(scenario), scenario)
+        for value in (1, 'true', {}):
+            scenario = copy.deepcopy(self.scenario)
+            scenario['battleground_class_tuning_follow_lift'] = value
+            with self.subTest(value=value), self.assertRaisesRegex(
+                    ValueError, 'battleground_class_tuning_follow_lift must be boolean'):
+                run.validate(scenario)
+
+    def test_battleground_stat_term_parity_accepts_booleans(self):
+        for value in (True, False):
+            scenario = copy.deepcopy(self.scenario)
+            scenario['battleground_stat_term_parity'] = value
+            self.assertIs(run.validate(scenario), scenario)
+        for value in (1, 'true', {}):
+            scenario = copy.deepcopy(self.scenario)
+            scenario['battleground_stat_term_parity'] = value
+            with self.subTest(value=value), self.assertRaisesRegex(
+                    ValueError, 'battleground_stat_term_parity must be boolean'):
+                run.validate(scenario)
+
     def test_guild_fixture_and_raid_group_take_players(self):
         scenario = copy.deepcopy(self.scenario)
         scenario['players'].append({'id': 'mate', 'race': 1, 'class': 1, 'level': 20})
@@ -1886,6 +1926,34 @@ class RunnerTests(unittest.TestCase):
                                      key: False, 'min': 0})
             with self.subTest(key=key), self.assertRaises(ValueError):
                 run.validate(invalid)
+
+    def test_spell_combat_extrema_require_spell_and_support_event_filters(self):
+        for kind in ('damage', 'heal'):
+            for bound in ('min', 'max'):
+                with self.subTest(kind=kind, bound=bound):
+                    scenario = copy.deepcopy(self.scenario)
+                    assertion = {'action': 'assert', 'actor': 'caster', 'target': 'target',
+                                 'metric': f'spell_{kind}_{bound}', 'spell': 116, 'critical': False, bound: 1}
+                    scenario['steps'].append(assertion)
+                    self.assertIs(run.validate(scenario), scenario)
+                    assertion['resisted'] = False
+                    if kind == 'damage':
+                        self.assertIs(run.validate(scenario), scenario)
+                    else:
+                        with self.assertRaisesRegex(ValueError, 'resisted only filters spell damage events'):
+                            run.validate(scenario)
+                    assertion.pop('resisted')
+                    for key in ('relative_to', 'ratio_to'):
+                        snapshot = {'action': 'snapshot', 'actor': 'caster', 'target': 'target',
+                                    'metric': f'spell_{kind}_{bound}', 'spell': 116, 'save_as': 'before'}
+                        compared = copy.deepcopy(scenario)
+                        compared['steps'].insert(len(compared['steps']) - 1, snapshot)
+                        compared['steps'][-1][key] = 'before'
+                        with self.assertRaisesRegex(ValueError, 'a spell extremum is not compared to a snapshot'):
+                            run.validate(compared)
+                    assertion.pop('spell')
+                    with self.assertRaisesRegex(ValueError, 'metric needs spell'):
+                        run.validate(scenario)
 
     def test_caster_entry_filters_spell_damage_and_healing(self):
         for metric in ('spell_damage_count', 'spell_damage_total', 'spell_heal_count', 'spell_heal_total'):

@@ -1,0 +1,2594 @@
+{
+  "schema": 1,
+  "name": "Battleground rank catch-up leaves lifted ranked values at today's values with both directions off for the Sun Cleric direct heal Illumination",
+  "contract": "3 Alliance Human Sun Clerics (s15 level 15, s24 level 24, s29 level 29) and a level 29 Human Necromancer (rcpt) enter a Warsong Gulch of the 10-29 bracket against 4 level 29 Undead Necromancers and each Sun Cleric heals rcpt with Illumination at 1 health ten times. Both CoA.Battleground.WideBrackets.SpellParity.RaiseSpellsBelowTop and ...LowerSpellsAboveTop are off (battleground_rank_catch_up with both members false), so a lifted caster keeps today's base points. Rule (SpellEffectInfo::CalcValue via AscensionBattlegroundCombat::RankCatchUpBasePoints): for a lifted player the base points of a registered rank-chain SPELL_EFFECT_HEAL effect, after the per-level points and the die roll, are multiplied by K = mean(top rank at 29) / (mean(own rank) x R) and rounded; R is the output ratio, the mean of a rank is its base points plus int(effective level x points per level) plus (die sides + 1) / 2, and the own rank is the higher of the player's best rank at its level and the cast rank. s15 (level 15) casts Illumination 502422 (DBC: bp 182, die 26, 12.75 per level, levels 12/12/17): R = 1.7343 (bare health at level 29 over level 15, BaseHP plus PlayerStaminaHealth from player_class_stats), own effect 221-246, K = 1.2804 (above 1); in this state K is not applied, so effect 0 is 221-246 and each non-critical heal is round(trunc(value x 0.7840) x R) with 0.7840 = 0.8 (Dampening 74411) x 0.98 (Sun Cleric class aura 887015 effect 2, -2 percent at the caster's own level, not lifted), 300-333; scaled_output of 1000 is 1734 in every state. Outside the battleground, and after leaving it, effect 0 is the own value 221-246. s24 (level 24) casts Illumination 502424 (DBC: bp 436, die 50, 11.57 per level, levels 24/24/29): R = 1.2206 (bare health at level 29 over level 24, BaseHP plus PlayerStaminaHealth from player_class_stats), own effect 437-486, K = 0.9205 (below 1); in this state K is not applied, so effect 0 is 437-486 and each non-critical heal is round(trunc(value x 0.7600) x R) with 0.7600 = 0.8 (Dampening 74411) x 0.95 (Sun Cleric class aura 887015 effect 2, -5 percent at the caster's own level, not lifted), 405-450; scaled_output of 1000 is 1221 in every state. Outside the battleground, and after leaving it, effect 0 is the own value 437-486. s29 (level 29, the bracket top, not lifted, ratio 1) casts Illumination 502424 (DBC: bp 436, die 50, 11.57 per level, levels 24/24/29): effect 0 is 494-543 in every state and each non-critical heal is trunc(value x 0.7440) with 0.7440 = 0.8 (Dampening 74411) x 0.93 (Sun Cleric class aura 887015 effect 2 at level 29), 367-403. Healing factors: the Sun Cleric class tuning aura 887015 (CoA Aura - Sun Cleric Class, effect 2 aura 136 MOD_HEALING_DONE_PERCENT, base points -1 with die 1 and -0.4 per level from level 10) is read on every caster with aura_amount, and the healing done pipeline for a base of 1000 (spell_healing_done, SpellHealingBonusDone) is asserted to equal 1000 x 0.8 x (1 + that amount / 100), so the lifted caster keeps its own-level 887015 amount while the top caster has the level 29 amount (-7 percent): with the base part raised to the top rank the lifted heal is the top heal times (1 + own amount / 100) / 0.93, which is not 1 and is not a defect of the catch-up. Healing power and spell power of the school are asserted 0 (no gear, no talents), so the Sun Cleric coefficient term 1.05 x healing power is 0 and the effect value read is the whole base amount; the healing taken pipeline of rcpt for a base of 1000 is asserted 1000 (no healing taken modifier). Each burst also asserts that all ten casts landed (the count of the spell without the critical filter reaches exactly 10, waited for up to 5000 ms before measuring the burst, as the last cast can still be in flight), so a rejected, missed or lost cast fails the scenario. The s24 windows of the lowered (402-447) and unlowered (437-486) states overlap in 437-447, so for s24 that distinction is probabilistic: s24 reads effect 0 twenty times, and a server in the wrong state passes all twenty only if every die roll lands in the overlap, at most (12 / 50)^20, below 1e-12. The die roll is covered by the per-roll minimum and maximum (every single read lies within them); the minimum and maximum use the same critical false filter as the nonempty sample check, the sole failure being all ten casts critting, which has probability at most (crit chance / 100)^10 with the Holy crit chance asserted at most 20 percent, so at most 1.0e-07; a heal cannot miss or be resisted; spell power and healing power are asserted 0 before the match; rcpt is set to 1 health before every cast and the heal amounts include overhealing; regeneration is off; mana is refilled and the cooldown reset before every cast.",
+  "timeout_ms": 300000,
+  "location": {
+    "map": 0,
+    "x": -8914,
+    "y": -133,
+    "z": 80.6
+  },
+  "battleground_rank_catch_up": {
+    "raise_below_top": false,
+    "lower_above_top": false
+  },
+  "battleground_class_tuning_follow_lift": false,
+  "players": [
+    {
+      "id": "s15",
+      "race": 1,
+      "class": 27,
+      "level": 15,
+      "allow_regeneration": false
+    },
+    {
+      "id": "s24",
+      "race": 1,
+      "class": 27,
+      "level": 24,
+      "allow_regeneration": false
+    },
+    {
+      "id": "s29",
+      "race": 1,
+      "class": 27,
+      "level": 29,
+      "allow_regeneration": false
+    },
+    {
+      "id": "rcpt",
+      "race": 1,
+      "class": 23,
+      "level": 29,
+      "allow_regeneration": false
+    },
+    {
+      "id": "h1",
+      "race": 5,
+      "class": 23,
+      "level": 29,
+      "allow_regeneration": false
+    },
+    {
+      "id": "h2",
+      "race": 5,
+      "class": 23,
+      "level": 29,
+      "allow_regeneration": false
+    },
+    {
+      "id": "h3",
+      "race": 5,
+      "class": 23,
+      "level": 29,
+      "allow_regeneration": false
+    },
+    {
+      "id": "h4",
+      "race": 5,
+      "class": 23,
+      "level": 29,
+      "allow_regeneration": false
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground s15 has output ratio 1",
+      "actor": "s15",
+      "metric": "battleground_output_ratio",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground s15 (level 15) has no Holy spell power",
+      "actor": "s15",
+      "metric": "spell_power",
+      "school": 2,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground s15 (level 15) has no Holy healing power",
+      "actor": "s15",
+      "metric": "healing_power",
+      "school": 2,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground s15 Illumination 502422 effect 0 is the own-level 221-246",
+      "actor": "s15",
+      "metric": "spell_effect_value",
+      "spell": 502422,
+      "effect": 0,
+      "min": 221,
+      "max": 246
+    },
+    {
+      "action": "assert",
+      "label": "s15 Holy crit chance is at most 20 percent",
+      "actor": "s15",
+      "metric": "spell_crit_chance",
+      "school": 2,
+      "max": 20
+    },
+    {
+      "action": "assert",
+      "label": "s15 Sun Cleric class tuning aura 887015 effect 2 (healing done) is -2 percent",
+      "actor": "s15",
+      "metric": "aura_amount",
+      "spell": 887015,
+      "effect": 2,
+      "equals": -2
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground s24 has output ratio 1",
+      "actor": "s24",
+      "metric": "battleground_output_ratio",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground s24 (level 24) has no Holy spell power",
+      "actor": "s24",
+      "metric": "spell_power",
+      "school": 2,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground s24 (level 24) has no Holy healing power",
+      "actor": "s24",
+      "metric": "healing_power",
+      "school": 2,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground s24 Illumination 502424 effect 0 is the own-level 437-486",
+      "actor": "s24",
+      "metric": "spell_effect_value",
+      "spell": 502424,
+      "effect": 0,
+      "min": 437,
+      "max": 486
+    },
+    {
+      "action": "assert",
+      "label": "s24 Holy crit chance is at most 20 percent",
+      "actor": "s24",
+      "metric": "spell_crit_chance",
+      "school": 2,
+      "max": 20
+    },
+    {
+      "action": "assert",
+      "label": "s24 Sun Cleric class tuning aura 887015 effect 2 (healing done) is -5 percent",
+      "actor": "s24",
+      "metric": "aura_amount",
+      "spell": 887015,
+      "effect": 2,
+      "equals": -5
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground s29 has output ratio 1",
+      "actor": "s29",
+      "metric": "battleground_output_ratio",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground s29 (level 29) has no Holy spell power",
+      "actor": "s29",
+      "metric": "spell_power",
+      "school": 2,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground s29 (level 29) has no Holy healing power",
+      "actor": "s29",
+      "metric": "healing_power",
+      "school": 2,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground s29 Illumination 502424 effect 0 is the own-level 494-543",
+      "actor": "s29",
+      "metric": "spell_effect_value",
+      "spell": 502424,
+      "effect": 0,
+      "min": 494,
+      "max": 543
+    },
+    {
+      "action": "assert",
+      "label": "s29 Holy crit chance is at most 20 percent",
+      "actor": "s29",
+      "metric": "spell_crit_chance",
+      "school": 2,
+      "max": 20
+    },
+    {
+      "action": "assert",
+      "label": "s29 Sun Cleric class tuning aura 887015 effect 2 (healing done) is -7 percent",
+      "actor": "s29",
+      "metric": "aura_amount",
+      "spell": 887015,
+      "effect": 2,
+      "equals": -7
+    },
+    {
+      "action": "client_packet",
+      "actor": "s15",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "h1",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "s24",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "h2",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "s29",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "h3",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "rcpt",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "h4",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "s15 is invited to the 10-29 bracket",
+      "actor": "s15",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "h1 is invited to the 10-29 bracket",
+      "actor": "h1",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "s24 is invited to the 10-29 bracket",
+      "actor": "s24",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "h2 is invited to the 10-29 bracket",
+      "actor": "h2",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "s29 is invited to the 10-29 bracket",
+      "actor": "s29",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "h3 is invited to the 10-29 bracket",
+      "actor": "h3",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "rcpt is invited to the 10-29 bracket",
+      "actor": "rcpt",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "h4 is invited to the 10-29 bracket",
+      "actor": "h4",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "s15",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "s15"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "s15 enters Warsong Gulch",
+      "actor": "s15",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "h1",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "h1"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "h1 enters Warsong Gulch",
+      "actor": "h1",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "s24",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "s24"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "s24 enters Warsong Gulch",
+      "actor": "s24",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "h2",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "h2"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "h2 enters Warsong Gulch",
+      "actor": "h2",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "s29",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "s29"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "s29 enters Warsong Gulch",
+      "actor": "s29",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "h3",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "h3"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "h3 enters Warsong Gulch",
+      "actor": "h3",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "rcpt",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "rcpt"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "rcpt enters Warsong Gulch",
+      "actor": "rcpt",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "h4",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "h4"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "h4 enters Warsong Gulch",
+      "actor": "h4",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "teleport",
+      "label": "s15 meets the others outdoors",
+      "actor": "s15",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "h1 meets the others outdoors",
+      "actor": "h1",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "s24 meets the others outdoors",
+      "actor": "s24",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "h2 meets the others outdoors",
+      "actor": "h2",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "s29 meets the others outdoors",
+      "actor": "s29",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "h3 meets the others outdoors",
+      "actor": "h3",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "rcpt meets the others outdoors",
+      "actor": "rcpt",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "h4 meets the others outdoors",
+      "actor": "h4",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "s15 fights for the expected side",
+      "actor": "s15",
+      "metric": "battleground_team",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "h1 fights for the expected side",
+      "actor": "h1",
+      "metric": "battleground_team",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "s24 fights for the expected side",
+      "actor": "s24",
+      "metric": "battleground_team",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "h2 fights for the expected side",
+      "actor": "h2",
+      "metric": "battleground_team",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "s29 fights for the expected side",
+      "actor": "s29",
+      "metric": "battleground_team",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "h3 fights for the expected side",
+      "actor": "h3",
+      "metric": "battleground_team",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "rcpt fights for the expected side",
+      "actor": "rcpt",
+      "metric": "battleground_team",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "h4 fights for the expected side",
+      "actor": "h4",
+      "metric": "battleground_team",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "Warsong Gulch is in progress",
+      "actor": "s15",
+      "metric": "battleground_status",
+      "equals": 3,
+      "within_ms": 180000
+    },
+    {
+      "action": "teleport",
+      "label": "s15 meets the others again once the match starts",
+      "actor": "s15",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "h1 meets the others again once the match starts",
+      "actor": "h1",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "s24 meets the others again once the match starts",
+      "actor": "s24",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "h2 meets the others again once the match starts",
+      "actor": "h2",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "s29 meets the others again once the match starts",
+      "actor": "s29",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "h3 meets the others again once the match starts",
+      "actor": "h3",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "rcpt meets the others again once the match starts",
+      "actor": "rcpt",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "h4 meets the others again once the match starts",
+      "actor": "h4",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "label": "s15 loses the entry Honorless Target",
+      "actor": "s15",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "h1 loses the entry Honorless Target",
+      "actor": "h1",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "s24 loses the entry Honorless Target",
+      "actor": "s24",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "h2 loses the entry Honorless Target",
+      "actor": "h2",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "s29 loses the entry Honorless Target",
+      "actor": "s29",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "h3 loses the entry Honorless Target",
+      "actor": "h3",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "rcpt loses the entry Honorless Target",
+      "actor": "rcpt",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "h4 loses the entry Honorless Target",
+      "actor": "h4",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "s15 has the Sun Cleric output ratio 1.7343",
+      "actor": "s15",
+      "metric": "battleground_output_ratio",
+      "min": 1.7342,
+      "max": 1.7344
+    },
+    {
+      "action": "assert",
+      "label": "s15 Sun Cleric class tuning aura 887015 effect 2 stays -2 percent in the battleground",
+      "actor": "s15",
+      "metric": "aura_amount",
+      "spell": 887015,
+      "effect": 2,
+      "equals": -2
+    },
+    {
+      "action": "assert",
+      "label": "s15 Dampening 74411 effect 0 is -20 percent",
+      "actor": "s15",
+      "metric": "aura_amount",
+      "spell": 74411,
+      "effect": 0,
+      "equals": -20
+    },
+    {
+      "action": "assert",
+      "label": "s15 has no Holy healing power in the battleground",
+      "actor": "s15",
+      "metric": "healing_power",
+      "school": 2,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "s15 healing done pipeline for a base of 1000 is 784 (0.8 x 0.98)",
+      "actor": "s15",
+      "metric": "spell_healing_done",
+      "spell": 502422,
+      "target": "rcpt",
+      "effect": 0,
+      "min": 783,
+      "max": 785
+    },
+    {
+      "action": "assert",
+      "label": "rcpt healing taken pipeline from s15 for a base of 1000 is 1000",
+      "actor": "rcpt",
+      "metric": "spell_healing_taken",
+      "spell": 502422,
+      "target": "s15",
+      "equals": 1000
+    },
+    {
+      "action": "assert",
+      "label": "s15 Illumination 502422 effect 0 read 1 is within 221-246",
+      "actor": "s15",
+      "metric": "spell_effect_value",
+      "spell": 502422,
+      "effect": 0,
+      "min": 221,
+      "max": 246
+    },
+    {
+      "action": "assert",
+      "label": "s15 Illumination 502422 effect 0 read 2 is within 221-246",
+      "actor": "s15",
+      "metric": "spell_effect_value",
+      "spell": 502422,
+      "effect": 0,
+      "min": 221,
+      "max": 246
+    },
+    {
+      "action": "assert",
+      "label": "s15 Illumination 502422 effect 0 read 3 is within 221-246",
+      "actor": "s15",
+      "metric": "spell_effect_value",
+      "spell": 502422,
+      "effect": 0,
+      "min": 221,
+      "max": 246
+    },
+    {
+      "action": "assert",
+      "label": "s15 Illumination 502422 effect 0 read 4 is within 221-246",
+      "actor": "s15",
+      "metric": "spell_effect_value",
+      "spell": 502422,
+      "effect": 0,
+      "min": 221,
+      "max": 246
+    },
+    {
+      "action": "assert",
+      "label": "s15 Illumination 502422 effect 0 read 5 is within 221-246",
+      "actor": "s15",
+      "metric": "spell_effect_value",
+      "spell": 502422,
+      "effect": 0,
+      "min": 221,
+      "max": 246
+    },
+    {
+      "action": "assert",
+      "label": "s15 scaled_output of 1000 as healing from Illumination 502422 at rcpt is 1734",
+      "actor": "s15",
+      "metric": "scaled_output",
+      "target": "rcpt",
+      "amount": 1000,
+      "spell": 502422,
+      "healing": true,
+      "equals": 1734
+    },
+    {
+      "action": "assert",
+      "label": "s24 has the Sun Cleric output ratio 1.2206",
+      "actor": "s24",
+      "metric": "battleground_output_ratio",
+      "min": 1.2205,
+      "max": 1.2207
+    },
+    {
+      "action": "assert",
+      "label": "s24 Sun Cleric class tuning aura 887015 effect 2 stays -5 percent in the battleground",
+      "actor": "s24",
+      "metric": "aura_amount",
+      "spell": 887015,
+      "effect": 2,
+      "equals": -5
+    },
+    {
+      "action": "assert",
+      "label": "s24 Dampening 74411 effect 0 is -20 percent",
+      "actor": "s24",
+      "metric": "aura_amount",
+      "spell": 74411,
+      "effect": 0,
+      "equals": -20
+    },
+    {
+      "action": "assert",
+      "label": "s24 has no Holy healing power in the battleground",
+      "actor": "s24",
+      "metric": "healing_power",
+      "school": 2,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "s24 healing done pipeline for a base of 1000 is 760 (0.8 x 0.95)",
+      "actor": "s24",
+      "metric": "spell_healing_done",
+      "spell": 502424,
+      "target": "rcpt",
+      "effect": 0,
+      "min": 759,
+      "max": 761
+    },
+    {
+      "action": "assert",
+      "label": "rcpt healing taken pipeline from s24 for a base of 1000 is 1000",
+      "actor": "rcpt",
+      "metric": "spell_healing_taken",
+      "spell": 502424,
+      "target": "s24",
+      "equals": 1000
+    },
+    {
+      "action": "assert",
+      "label": "s24 Illumination 502424 effect 0 read 1 is within 437-486",
+      "actor": "s24",
+      "metric": "spell_effect_value",
+      "spell": 502424,
+      "effect": 0,
+      "min": 437,
+      "max": 486
+    },
+    {
+      "action": "assert",
+      "label": "s24 Illumination 502424 effect 0 read 2 is within 437-486",
+      "actor": "s24",
+      "metric": "spell_effect_value",
+      "spell": 502424,
+      "effect": 0,
+      "min": 437,
+      "max": 486
+    },
+    {
+      "action": "assert",
+      "label": "s24 Illumination 502424 effect 0 read 3 is within 437-486",
+      "actor": "s24",
+      "metric": "spell_effect_value",
+      "spell": 502424,
+      "effect": 0,
+      "min": 437,
+      "max": 486
+    },
+    {
+      "action": "assert",
+      "label": "s24 Illumination 502424 effect 0 read 4 is within 437-486",
+      "actor": "s24",
+      "metric": "spell_effect_value",
+      "spell": 502424,
+      "effect": 0,
+      "min": 437,
+      "max": 486
+    },
+    {
+      "action": "assert",
+      "label": "s24 Illumination 502424 effect 0 read 5 is within 437-486",
+      "actor": "s24",
+      "metric": "spell_effect_value",
+      "spell": 502424,
+      "effect": 0,
+      "min": 437,
+      "max": 486
+    },
+    {
+      "action": "assert",
+      "label": "s24 Illumination 502424 effect 0 read 6 is within 437-486",
+      "actor": "s24",
+      "metric": "spell_effect_value",
+      "spell": 502424,
+      "effect": 0,
+      "min": 437,
+      "max": 486
+    },
+    {
+      "action": "assert",
+      "label": "s24 Illumination 502424 effect 0 read 7 is within 437-486",
+      "actor": "s24",
+      "metric": "spell_effect_value",
+      "spell": 502424,
+      "effect": 0,
+      "min": 437,
+      "max": 486
+    },
+    {
+      "action": "assert",
+      "label": "s24 Illumination 502424 effect 0 read 8 is within 437-486",
+      "actor": "s24",
+      "metric": "spell_effect_value",
+      "spell": 502424,
+      "effect": 0,
+      "min": 437,
+      "max": 486
+    },
+    {
+      "action": "assert",
+      "label": "s24 Illumination 502424 effect 0 read 9 is within 437-486",
+      "actor": "s24",
+      "metric": "spell_effect_value",
+      "spell": 502424,
+      "effect": 0,
+      "min": 437,
+      "max": 486
+    },
+    {
+      "action": "assert",
+      "label": "s24 Illumination 502424 effect 0 read 10 is within 437-486",
+      "actor": "s24",
+      "metric": "spell_effect_value",
+      "spell": 502424,
+      "effect": 0,
+      "min": 437,
+      "max": 486
+    },
+    {
+      "action": "assert",
+      "label": "s24 Illumination 502424 effect 0 read 11 is within 437-486",
+      "actor": "s24",
+      "metric": "spell_effect_value",
+      "spell": 502424,
+      "effect": 0,
+      "min": 437,
+      "max": 486
+    },
+    {
+      "action": "assert",
+      "label": "s24 Illumination 502424 effect 0 read 12 is within 437-486",
+      "actor": "s24",
+      "metric": "spell_effect_value",
+      "spell": 502424,
+      "effect": 0,
+      "min": 437,
+      "max": 486
+    },
+    {
+      "action": "assert",
+      "label": "s24 Illumination 502424 effect 0 read 13 is within 437-486",
+      "actor": "s24",
+      "metric": "spell_effect_value",
+      "spell": 502424,
+      "effect": 0,
+      "min": 437,
+      "max": 486
+    },
+    {
+      "action": "assert",
+      "label": "s24 Illumination 502424 effect 0 read 14 is within 437-486",
+      "actor": "s24",
+      "metric": "spell_effect_value",
+      "spell": 502424,
+      "effect": 0,
+      "min": 437,
+      "max": 486
+    },
+    {
+      "action": "assert",
+      "label": "s24 Illumination 502424 effect 0 read 15 is within 437-486",
+      "actor": "s24",
+      "metric": "spell_effect_value",
+      "spell": 502424,
+      "effect": 0,
+      "min": 437,
+      "max": 486
+    },
+    {
+      "action": "assert",
+      "label": "s24 Illumination 502424 effect 0 read 16 is within 437-486",
+      "actor": "s24",
+      "metric": "spell_effect_value",
+      "spell": 502424,
+      "effect": 0,
+      "min": 437,
+      "max": 486
+    },
+    {
+      "action": "assert",
+      "label": "s24 Illumination 502424 effect 0 read 17 is within 437-486",
+      "actor": "s24",
+      "metric": "spell_effect_value",
+      "spell": 502424,
+      "effect": 0,
+      "min": 437,
+      "max": 486
+    },
+    {
+      "action": "assert",
+      "label": "s24 Illumination 502424 effect 0 read 18 is within 437-486",
+      "actor": "s24",
+      "metric": "spell_effect_value",
+      "spell": 502424,
+      "effect": 0,
+      "min": 437,
+      "max": 486
+    },
+    {
+      "action": "assert",
+      "label": "s24 Illumination 502424 effect 0 read 19 is within 437-486",
+      "actor": "s24",
+      "metric": "spell_effect_value",
+      "spell": 502424,
+      "effect": 0,
+      "min": 437,
+      "max": 486
+    },
+    {
+      "action": "assert",
+      "label": "s24 Illumination 502424 effect 0 read 20 is within 437-486",
+      "actor": "s24",
+      "metric": "spell_effect_value",
+      "spell": 502424,
+      "effect": 0,
+      "min": 437,
+      "max": 486
+    },
+    {
+      "action": "assert",
+      "label": "s24 scaled_output of 1000 as healing from Illumination 502424 at rcpt is 1221",
+      "actor": "s24",
+      "metric": "scaled_output",
+      "target": "rcpt",
+      "amount": 1000,
+      "spell": 502424,
+      "healing": true,
+      "equals": 1221
+    },
+    {
+      "action": "assert",
+      "label": "s29 at the bracket top has output ratio 1",
+      "actor": "s29",
+      "metric": "battleground_output_ratio",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "s29 Sun Cleric class tuning aura 887015 effect 2 stays -7 percent in the battleground",
+      "actor": "s29",
+      "metric": "aura_amount",
+      "spell": 887015,
+      "effect": 2,
+      "equals": -7
+    },
+    {
+      "action": "assert",
+      "label": "s29 Dampening 74411 effect 0 is -20 percent",
+      "actor": "s29",
+      "metric": "aura_amount",
+      "spell": 74411,
+      "effect": 0,
+      "equals": -20
+    },
+    {
+      "action": "assert",
+      "label": "s29 has no Holy healing power in the battleground",
+      "actor": "s29",
+      "metric": "healing_power",
+      "school": 2,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "s29 healing done pipeline for a base of 1000 is 744 (0.8 x 0.93)",
+      "actor": "s29",
+      "metric": "spell_healing_done",
+      "spell": 502424,
+      "target": "rcpt",
+      "effect": 0,
+      "min": 743,
+      "max": 745
+    },
+    {
+      "action": "assert",
+      "label": "rcpt healing taken pipeline from s29 for a base of 1000 is 1000",
+      "actor": "rcpt",
+      "metric": "spell_healing_taken",
+      "spell": 502424,
+      "target": "s29",
+      "equals": 1000
+    },
+    {
+      "action": "assert",
+      "label": "s29 Illumination 502424 effect 0 read 1 is within 494-543",
+      "actor": "s29",
+      "metric": "spell_effect_value",
+      "spell": 502424,
+      "effect": 0,
+      "min": 494,
+      "max": 543
+    },
+    {
+      "action": "assert",
+      "label": "s29 Illumination 502424 effect 0 read 2 is within 494-543",
+      "actor": "s29",
+      "metric": "spell_effect_value",
+      "spell": 502424,
+      "effect": 0,
+      "min": 494,
+      "max": 543
+    },
+    {
+      "action": "assert",
+      "label": "s29 Illumination 502424 effect 0 read 3 is within 494-543",
+      "actor": "s29",
+      "metric": "spell_effect_value",
+      "spell": 502424,
+      "effect": 0,
+      "min": 494,
+      "max": 543
+    },
+    {
+      "action": "assert",
+      "label": "s29 Illumination 502424 effect 0 read 4 is within 494-543",
+      "actor": "s29",
+      "metric": "spell_effect_value",
+      "spell": 502424,
+      "effect": 0,
+      "min": 494,
+      "max": 543
+    },
+    {
+      "action": "assert",
+      "label": "s29 Illumination 502424 effect 0 read 5 is within 494-543",
+      "actor": "s29",
+      "metric": "spell_effect_value",
+      "spell": 502424,
+      "effect": 0,
+      "min": 494,
+      "max": 543
+    },
+    {
+      "action": "assert",
+      "label": "s29 scaled_output of 1000 as healing from Illumination 502424 at rcpt is 1000",
+      "actor": "s29",
+      "metric": "scaled_output",
+      "target": "rcpt",
+      "amount": 1000,
+      "spell": 502424,
+      "healing": true,
+      "equals": 1000
+    },
+    {
+      "action": "learn",
+      "actor": "s15",
+      "spell": 502422
+    },
+    {
+      "action": "learn",
+      "actor": "s24",
+      "spell": 502424
+    },
+    {
+      "action": "learn",
+      "actor": "s29",
+      "spell": 502424
+    },
+    {
+      "action": "set_health",
+      "label": "rcpt is at 1 health before s15 cast 1",
+      "actor": "rcpt",
+      "value": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "s15",
+      "power": 0,
+      "value": 269
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s15",
+      "spell": 502422
+    },
+    {
+      "action": "cast",
+      "label": "s15 casts Illumination 502422 at rcpt (1)",
+      "actor": "s15",
+      "spell": 502422,
+      "target": "rcpt",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3200
+    },
+    {
+      "action": "set_health",
+      "label": "rcpt is at 1 health before s15 cast 2",
+      "actor": "rcpt",
+      "value": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "s15",
+      "power": 0,
+      "value": 269
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s15",
+      "spell": 502422
+    },
+    {
+      "action": "cast",
+      "label": "s15 casts Illumination 502422 at rcpt (2)",
+      "actor": "s15",
+      "spell": 502422,
+      "target": "rcpt",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3200
+    },
+    {
+      "action": "set_health",
+      "label": "rcpt is at 1 health before s15 cast 3",
+      "actor": "rcpt",
+      "value": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "s15",
+      "power": 0,
+      "value": 269
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s15",
+      "spell": 502422
+    },
+    {
+      "action": "cast",
+      "label": "s15 casts Illumination 502422 at rcpt (3)",
+      "actor": "s15",
+      "spell": 502422,
+      "target": "rcpt",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3200
+    },
+    {
+      "action": "set_health",
+      "label": "rcpt is at 1 health before s15 cast 4",
+      "actor": "rcpt",
+      "value": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "s15",
+      "power": 0,
+      "value": 269
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s15",
+      "spell": 502422
+    },
+    {
+      "action": "cast",
+      "label": "s15 casts Illumination 502422 at rcpt (4)",
+      "actor": "s15",
+      "spell": 502422,
+      "target": "rcpt",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3200
+    },
+    {
+      "action": "set_health",
+      "label": "rcpt is at 1 health before s15 cast 5",
+      "actor": "rcpt",
+      "value": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "s15",
+      "power": 0,
+      "value": 269
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s15",
+      "spell": 502422
+    },
+    {
+      "action": "cast",
+      "label": "s15 casts Illumination 502422 at rcpt (5)",
+      "actor": "s15",
+      "spell": 502422,
+      "target": "rcpt",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3200
+    },
+    {
+      "action": "set_health",
+      "label": "rcpt is at 1 health before s15 cast 6",
+      "actor": "rcpt",
+      "value": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "s15",
+      "power": 0,
+      "value": 269
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s15",
+      "spell": 502422
+    },
+    {
+      "action": "cast",
+      "label": "s15 casts Illumination 502422 at rcpt (6)",
+      "actor": "s15",
+      "spell": 502422,
+      "target": "rcpt",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3200
+    },
+    {
+      "action": "set_health",
+      "label": "rcpt is at 1 health before s15 cast 7",
+      "actor": "rcpt",
+      "value": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "s15",
+      "power": 0,
+      "value": 269
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s15",
+      "spell": 502422
+    },
+    {
+      "action": "cast",
+      "label": "s15 casts Illumination 502422 at rcpt (7)",
+      "actor": "s15",
+      "spell": 502422,
+      "target": "rcpt",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3200
+    },
+    {
+      "action": "set_health",
+      "label": "rcpt is at 1 health before s15 cast 8",
+      "actor": "rcpt",
+      "value": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "s15",
+      "power": 0,
+      "value": 269
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s15",
+      "spell": 502422
+    },
+    {
+      "action": "cast",
+      "label": "s15 casts Illumination 502422 at rcpt (8)",
+      "actor": "s15",
+      "spell": 502422,
+      "target": "rcpt",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3200
+    },
+    {
+      "action": "set_health",
+      "label": "rcpt is at 1 health before s15 cast 9",
+      "actor": "rcpt",
+      "value": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "s15",
+      "power": 0,
+      "value": 269
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s15",
+      "spell": 502422
+    },
+    {
+      "action": "cast",
+      "label": "s15 casts Illumination 502422 at rcpt (9)",
+      "actor": "s15",
+      "spell": 502422,
+      "target": "rcpt",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3200
+    },
+    {
+      "action": "set_health",
+      "label": "rcpt is at 1 health before s15 cast 10",
+      "actor": "rcpt",
+      "value": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "s15",
+      "power": 0,
+      "value": 269
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s15",
+      "spell": 502422
+    },
+    {
+      "action": "cast",
+      "label": "s15 casts Illumination 502422 at rcpt (10)",
+      "actor": "s15",
+      "spell": 502422,
+      "target": "rcpt",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3200
+    },
+    {
+      "action": "assert",
+      "label": "All ten s15 casts of 502422 landed as heals, critical or not",
+      "actor": "s15",
+      "metric": "spell_heal_count",
+      "spell": 502422,
+      "target": "rcpt",
+      "equals": 10,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "At least one non-critical s15 Illumination heal landed on rcpt",
+      "actor": "s15",
+      "metric": "spell_heal_count",
+      "min": 1,
+      "spell": 502422,
+      "target": "rcpt",
+      "critical": false
+    },
+    {
+      "action": "assert",
+      "label": "Smallest non-critical s15 Illumination 502422 heal is at least 300",
+      "actor": "s15",
+      "metric": "spell_heal_min",
+      "min": 300,
+      "spell": 502422,
+      "target": "rcpt",
+      "critical": false
+    },
+    {
+      "action": "assert",
+      "label": "Largest non-critical s15 Illumination 502422 heal is at most 333",
+      "actor": "s15",
+      "metric": "spell_heal_max",
+      "max": 333,
+      "spell": 502422,
+      "target": "rcpt",
+      "critical": false
+    },
+    {
+      "action": "set_health",
+      "label": "rcpt is at 1 health before s24 cast 1",
+      "actor": "rcpt",
+      "value": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "s24",
+      "power": 0,
+      "value": 467
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s24",
+      "spell": 502424
+    },
+    {
+      "action": "cast",
+      "label": "s24 casts Illumination 502424 at rcpt (1)",
+      "actor": "s24",
+      "spell": 502424,
+      "target": "rcpt",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3200
+    },
+    {
+      "action": "set_health",
+      "label": "rcpt is at 1 health before s24 cast 2",
+      "actor": "rcpt",
+      "value": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "s24",
+      "power": 0,
+      "value": 467
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s24",
+      "spell": 502424
+    },
+    {
+      "action": "cast",
+      "label": "s24 casts Illumination 502424 at rcpt (2)",
+      "actor": "s24",
+      "spell": 502424,
+      "target": "rcpt",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3200
+    },
+    {
+      "action": "set_health",
+      "label": "rcpt is at 1 health before s24 cast 3",
+      "actor": "rcpt",
+      "value": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "s24",
+      "power": 0,
+      "value": 467
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s24",
+      "spell": 502424
+    },
+    {
+      "action": "cast",
+      "label": "s24 casts Illumination 502424 at rcpt (3)",
+      "actor": "s24",
+      "spell": 502424,
+      "target": "rcpt",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3200
+    },
+    {
+      "action": "set_health",
+      "label": "rcpt is at 1 health before s24 cast 4",
+      "actor": "rcpt",
+      "value": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "s24",
+      "power": 0,
+      "value": 467
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s24",
+      "spell": 502424
+    },
+    {
+      "action": "cast",
+      "label": "s24 casts Illumination 502424 at rcpt (4)",
+      "actor": "s24",
+      "spell": 502424,
+      "target": "rcpt",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3200
+    },
+    {
+      "action": "set_health",
+      "label": "rcpt is at 1 health before s24 cast 5",
+      "actor": "rcpt",
+      "value": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "s24",
+      "power": 0,
+      "value": 467
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s24",
+      "spell": 502424
+    },
+    {
+      "action": "cast",
+      "label": "s24 casts Illumination 502424 at rcpt (5)",
+      "actor": "s24",
+      "spell": 502424,
+      "target": "rcpt",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3200
+    },
+    {
+      "action": "set_health",
+      "label": "rcpt is at 1 health before s24 cast 6",
+      "actor": "rcpt",
+      "value": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "s24",
+      "power": 0,
+      "value": 467
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s24",
+      "spell": 502424
+    },
+    {
+      "action": "cast",
+      "label": "s24 casts Illumination 502424 at rcpt (6)",
+      "actor": "s24",
+      "spell": 502424,
+      "target": "rcpt",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3200
+    },
+    {
+      "action": "set_health",
+      "label": "rcpt is at 1 health before s24 cast 7",
+      "actor": "rcpt",
+      "value": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "s24",
+      "power": 0,
+      "value": 467
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s24",
+      "spell": 502424
+    },
+    {
+      "action": "cast",
+      "label": "s24 casts Illumination 502424 at rcpt (7)",
+      "actor": "s24",
+      "spell": 502424,
+      "target": "rcpt",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3200
+    },
+    {
+      "action": "set_health",
+      "label": "rcpt is at 1 health before s24 cast 8",
+      "actor": "rcpt",
+      "value": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "s24",
+      "power": 0,
+      "value": 467
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s24",
+      "spell": 502424
+    },
+    {
+      "action": "cast",
+      "label": "s24 casts Illumination 502424 at rcpt (8)",
+      "actor": "s24",
+      "spell": 502424,
+      "target": "rcpt",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3200
+    },
+    {
+      "action": "set_health",
+      "label": "rcpt is at 1 health before s24 cast 9",
+      "actor": "rcpt",
+      "value": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "s24",
+      "power": 0,
+      "value": 467
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s24",
+      "spell": 502424
+    },
+    {
+      "action": "cast",
+      "label": "s24 casts Illumination 502424 at rcpt (9)",
+      "actor": "s24",
+      "spell": 502424,
+      "target": "rcpt",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3200
+    },
+    {
+      "action": "set_health",
+      "label": "rcpt is at 1 health before s24 cast 10",
+      "actor": "rcpt",
+      "value": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "s24",
+      "power": 0,
+      "value": 467
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s24",
+      "spell": 502424
+    },
+    {
+      "action": "cast",
+      "label": "s24 casts Illumination 502424 at rcpt (10)",
+      "actor": "s24",
+      "spell": 502424,
+      "target": "rcpt",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3200
+    },
+    {
+      "action": "assert",
+      "label": "All ten s24 casts of 502424 landed as heals, critical or not",
+      "actor": "s24",
+      "metric": "spell_heal_count",
+      "spell": 502424,
+      "target": "rcpt",
+      "equals": 10,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "At least one non-critical s24 Illumination heal landed on rcpt",
+      "actor": "s24",
+      "metric": "spell_heal_count",
+      "min": 1,
+      "spell": 502424,
+      "target": "rcpt",
+      "critical": false
+    },
+    {
+      "action": "assert",
+      "label": "Smallest non-critical s24 Illumination 502424 heal is at least 405",
+      "actor": "s24",
+      "metric": "spell_heal_min",
+      "min": 405,
+      "spell": 502424,
+      "target": "rcpt",
+      "critical": false
+    },
+    {
+      "action": "assert",
+      "label": "Largest non-critical s24 Illumination 502424 heal is at most 450",
+      "actor": "s24",
+      "metric": "spell_heal_max",
+      "max": 450,
+      "spell": 502424,
+      "target": "rcpt",
+      "critical": false
+    },
+    {
+      "action": "set_health",
+      "label": "rcpt is at 1 health before s29 cast 1",
+      "actor": "rcpt",
+      "value": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "s29",
+      "power": 0,
+      "value": 592
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s29",
+      "spell": 502424
+    },
+    {
+      "action": "cast",
+      "label": "s29 casts Illumination 502424 at rcpt (1)",
+      "actor": "s29",
+      "spell": 502424,
+      "target": "rcpt",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3200
+    },
+    {
+      "action": "set_health",
+      "label": "rcpt is at 1 health before s29 cast 2",
+      "actor": "rcpt",
+      "value": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "s29",
+      "power": 0,
+      "value": 592
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s29",
+      "spell": 502424
+    },
+    {
+      "action": "cast",
+      "label": "s29 casts Illumination 502424 at rcpt (2)",
+      "actor": "s29",
+      "spell": 502424,
+      "target": "rcpt",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3200
+    },
+    {
+      "action": "set_health",
+      "label": "rcpt is at 1 health before s29 cast 3",
+      "actor": "rcpt",
+      "value": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "s29",
+      "power": 0,
+      "value": 592
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s29",
+      "spell": 502424
+    },
+    {
+      "action": "cast",
+      "label": "s29 casts Illumination 502424 at rcpt (3)",
+      "actor": "s29",
+      "spell": 502424,
+      "target": "rcpt",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3200
+    },
+    {
+      "action": "set_health",
+      "label": "rcpt is at 1 health before s29 cast 4",
+      "actor": "rcpt",
+      "value": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "s29",
+      "power": 0,
+      "value": 592
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s29",
+      "spell": 502424
+    },
+    {
+      "action": "cast",
+      "label": "s29 casts Illumination 502424 at rcpt (4)",
+      "actor": "s29",
+      "spell": 502424,
+      "target": "rcpt",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3200
+    },
+    {
+      "action": "set_health",
+      "label": "rcpt is at 1 health before s29 cast 5",
+      "actor": "rcpt",
+      "value": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "s29",
+      "power": 0,
+      "value": 592
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s29",
+      "spell": 502424
+    },
+    {
+      "action": "cast",
+      "label": "s29 casts Illumination 502424 at rcpt (5)",
+      "actor": "s29",
+      "spell": 502424,
+      "target": "rcpt",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3200
+    },
+    {
+      "action": "set_health",
+      "label": "rcpt is at 1 health before s29 cast 6",
+      "actor": "rcpt",
+      "value": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "s29",
+      "power": 0,
+      "value": 592
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s29",
+      "spell": 502424
+    },
+    {
+      "action": "cast",
+      "label": "s29 casts Illumination 502424 at rcpt (6)",
+      "actor": "s29",
+      "spell": 502424,
+      "target": "rcpt",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3200
+    },
+    {
+      "action": "set_health",
+      "label": "rcpt is at 1 health before s29 cast 7",
+      "actor": "rcpt",
+      "value": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "s29",
+      "power": 0,
+      "value": 592
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s29",
+      "spell": 502424
+    },
+    {
+      "action": "cast",
+      "label": "s29 casts Illumination 502424 at rcpt (7)",
+      "actor": "s29",
+      "spell": 502424,
+      "target": "rcpt",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3200
+    },
+    {
+      "action": "set_health",
+      "label": "rcpt is at 1 health before s29 cast 8",
+      "actor": "rcpt",
+      "value": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "s29",
+      "power": 0,
+      "value": 592
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s29",
+      "spell": 502424
+    },
+    {
+      "action": "cast",
+      "label": "s29 casts Illumination 502424 at rcpt (8)",
+      "actor": "s29",
+      "spell": 502424,
+      "target": "rcpt",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3200
+    },
+    {
+      "action": "set_health",
+      "label": "rcpt is at 1 health before s29 cast 9",
+      "actor": "rcpt",
+      "value": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "s29",
+      "power": 0,
+      "value": 592
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s29",
+      "spell": 502424
+    },
+    {
+      "action": "cast",
+      "label": "s29 casts Illumination 502424 at rcpt (9)",
+      "actor": "s29",
+      "spell": 502424,
+      "target": "rcpt",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3200
+    },
+    {
+      "action": "set_health",
+      "label": "rcpt is at 1 health before s29 cast 10",
+      "actor": "rcpt",
+      "value": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "s29",
+      "power": 0,
+      "value": 592
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s29",
+      "spell": 502424
+    },
+    {
+      "action": "cast",
+      "label": "s29 casts Illumination 502424 at rcpt (10)",
+      "actor": "s29",
+      "spell": 502424,
+      "target": "rcpt",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3200
+    },
+    {
+      "action": "assert",
+      "label": "All ten s29 casts of 502424 landed as heals, critical or not",
+      "actor": "s29",
+      "metric": "spell_heal_count",
+      "spell": 502424,
+      "target": "rcpt",
+      "equals": 10,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "At least one non-critical s29 Illumination heal landed on rcpt",
+      "actor": "s29",
+      "metric": "spell_heal_count",
+      "min": 1,
+      "spell": 502424,
+      "target": "rcpt",
+      "critical": false
+    },
+    {
+      "action": "assert",
+      "label": "Smallest non-critical s29 Illumination 502424 heal is at least 367",
+      "actor": "s29",
+      "metric": "spell_heal_min",
+      "min": 367,
+      "spell": 502424,
+      "target": "rcpt",
+      "critical": false
+    },
+    {
+      "action": "assert",
+      "label": "Largest non-critical s29 Illumination 502424 heal is at most 403",
+      "actor": "s29",
+      "metric": "spell_heal_max",
+      "max": 403,
+      "spell": 502424,
+      "target": "rcpt",
+      "critical": false
+    },
+    {
+      "action": "teleport",
+      "label": "s15 leaves Warsong Gulch by teleport, as combat blocks the leave packet",
+      "actor": "s15",
+      "ignore_access": true,
+      "map": 0,
+      "x": -8914,
+      "y": -133,
+      "z": 80.6
+    },
+    {
+      "action": "assert",
+      "label": "s15 leaves Warsong Gulch",
+      "actor": "s15",
+      "metric": "map_id",
+      "equals": 0,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "s15 output ratio is 1 after leaving",
+      "actor": "s15",
+      "metric": "battleground_output_ratio",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "After leaving, s15 Illumination 502422 effect 0 is the own-level 221-246",
+      "actor": "s15",
+      "metric": "spell_effect_value",
+      "spell": 502422,
+      "effect": 0,
+      "min": 221,
+      "max": 246
+    },
+    {
+      "action": "teleport",
+      "label": "s24 leaves Warsong Gulch by teleport, as combat blocks the leave packet",
+      "actor": "s24",
+      "ignore_access": true,
+      "map": 0,
+      "x": -8914,
+      "y": -133,
+      "z": 80.6
+    },
+    {
+      "action": "assert",
+      "label": "s24 leaves Warsong Gulch",
+      "actor": "s24",
+      "metric": "map_id",
+      "equals": 0,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "s24 output ratio is 1 after leaving",
+      "actor": "s24",
+      "metric": "battleground_output_ratio",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "After leaving, s24 Illumination 502424 effect 0 is the own-level 437-486",
+      "actor": "s24",
+      "metric": "spell_effect_value",
+      "spell": 502424,
+      "effect": 0,
+      "min": 437,
+      "max": 486
+    }
+  ]
+}

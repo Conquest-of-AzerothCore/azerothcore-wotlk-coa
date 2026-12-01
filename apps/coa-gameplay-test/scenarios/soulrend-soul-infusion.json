@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Issue 131: Soulrend consumes Reaped Souls and Soul Infusion and generates Runic Power",
-  "contract": "Every Soulrend rank requires Soul Infusion (casterAuraSpell 803031). A landed Soulrend must remove the caster's Reaped Souls and Soul Infusion, as live logs did in 278 of 285 casts, and grant the placeholder 15 Runic Power (150 internal) on the successful hostile hit. Without Soul Infusion the cast must be rejected.",
+  "contract": "Every Soulrend rank requires Soul Infusion (casterAuraSpell 803031). A landed Soulrend must remove the caster's Reaped Souls and Soul Infusion, as live logs did in 278 of 285 casts, and gain one 200..300 raw roll of Runic Power (20..30) on the successful hostile hit, sent as one Energize Runic Power +20 359504 energize with the rolled amount by AscensionReaperRunicPowerGains.cpp (owner decision 2026-12-01 from player recollection, Reaper ADR 0032, superseding the 355461 amount of ADR 0030); the former 355461 roll (70..130) and the older fixed 150 placeholder fail the range. Without Soul Infusion the cast must be rejected.",
   "players": [
     {
       "id": "reaper",
@@ -44,6 +44,7 @@
     { "action": "assert", "actor": "enemy", "metric": "health", "relative_to": "before_hit", "max": -1, "within_ms": 1000, "label": "Soulrend lands" },
     { "action": "assert", "actor": "reaper", "metric": "aura", "spell": 803031, "equals": 0, "within_ms": 500, "label": "Soul Infusion consumed" },
     { "action": "assert", "actor": "reaper", "metric": "aura", "spell": 500363, "equals": 0, "within_ms": 500, "label": "Reaped Souls consumed" },
-    { "action": "assert", "actor": "reaper", "metric": "power", "power": 6, "min": 145, "max": 155, "within_ms": 500, "label": "Placeholder 15 Runic Power (150 internal) on the successful hit" }
+    { "action": "assert", "actor": "reaper", "metric": "power", "power": 6, "min": 200, "max": 300, "within_ms": 500, "label": "One roll of Runic Power (200..300 raw) on the successful hit" },
+    { "action": "assert", "actor": "reaper", "metric": "spell_energize_count", "spell": 359504, "equals": 1, "label": "Soulrend energizes once through Energize Runic Power +20 359504" }
   ]
 }

@@ -8,6 +8,7 @@ class Player;
 
 void ApplyAscensionPrimalistEarthshapingContracts(SpellInfo* spellInfo);
 bool HandleAscensionPrimalistEarthshapingGain(Player* player);
+void GrantAscensionPrimalistEarthshaping(Player* player);
 void AddSC_AscensionPrimalistEarthshaping();
 
 #endif

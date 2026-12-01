@@ -39,6 +39,8 @@ itself) instead of being unreadable for lack of a variable on the described rank
 of the token, the described spell or another one, and `None` for a token without one (`$h`, `$d`, `$u`, `$i`). The
 client reads `$D $H $U $I $AN $SN` as their lowercase forms (`$S` as `$s`: `QuestTextParser.cpp:829-834`), and so does
 the reader.
+In an expression the reader takes `$ap` as `$AP`, as it already takes `$sp`, `$bh`, `$pl` and the lowercase school
+powers (Wraithblade 806823 `${$m2+0+$sp*0.625+$ap*0.18}`, ADR 1416, provisional).
 The period of effect N is `EffectAmplitude[N-1]`, or 5000 ms when `ProcFlags & 1` (`QuestTextParser.cpp:977-1001`
 for the text, `MathState.cpp:594-615` for expressions; the field is `m_effectAuraPeriod`, `SpellRec.h:78`). It is
 unreadable in the text form when `AttributesEx5 & 0x2000` and not `AttributesEx3 & 0x20000000`: the client hastes
@@ -95,7 +97,7 @@ Sacred Oath 712346 is then a tooltip without value.
 
 Everything else goes to `unreadable` verbatim and is never guessed: a `$?` conditional with an unhandled operator
 or a chained conditional (above), other `@...@` markup, other `|` escapes, other tokens (`$x`, `$l`, `$g`...),
-expression functions and variables such as `$BH` or lowercase `$ap`, durations that scale with level
+expression functions and variables such as `$BH`, durations that scale with level
 (`DurationPerLevel` not zero), points that scale with level when the skill rank cannot be read (see below), spread
 values (`EffectDieSides` not 1 for `$sN`), missing records, non-positive durations, a `$<name>` whose spell (the
 one it is scoped to, above) has no `SpellDescriptionVariables` formula of that name, and a stat or school missing

@@ -31,6 +31,8 @@ constexpr uint32 NPC_HARVESTING_GROUNDS = 300662;
 constexpr uint32 SPELL_LIMBO = 800845;
 constexpr uint32 SPELL_SOULBENDER = 804004;
 constexpr uint32 SPELL_SOULBENDER_ENERGIZE = 355463;
+constexpr uint32 SPELL_DECIMATE = 500523;
+constexpr uint32 SPELL_WRAITHBLADE = 805258;
 
 class reaper_spell_contracts : public GlobalScript
 {
@@ -42,6 +44,9 @@ public:
     {
         if (!info || info->SpellFamilyName != 36)
             return;
+
+        if (sSpellMgr->GetFirstSpellInChain(info->Id) == SPELL_WRAITHBLADE)
+            info->AscensionIgnoreAbsorbAndResistance = true;
 
         if (info->Id == SPELL_SOULBENDER &&
             info->Effects[EFFECT_0].ApplyAuraName == SPELL_AURA_PROC_TRIGGER_SPELL &&
@@ -71,6 +76,14 @@ public:
             info->Effects[EFFECT_1].MiscValue == SPELLMOD_EFFECT1 &&
             info->Effects[EFFECT_1].SpellClassMask == flag96(0, 67108864, 0))
             info->Effects[EFFECT_1].MiscValue = SPELLMOD_EFFECT2;
+
+        if (info->Id == SPELL_DECIMATE &&
+            info->Effects[EFFECT_0].Effect == SPELL_EFFECT_NORMALIZED_WEAPON_DMG &&
+            info->Effects[EFFECT_1].Effect == SPELL_EFFECT_WEAPON_PERCENT_DAMAGE &&
+            info->Effects[EFFECT_0].TargetA.GetTarget() == TARGET_UNIT_CONE_ENEMY_54 &&
+            info->Effects[EFFECT_1].TargetA.GetTarget() == TARGET_UNIT_CONE_ENEMY_54 &&
+            info->Effects[EFFECT_0].RadiusEntry && !info->Effects[EFFECT_1].RadiusEntry)
+            info->Effects[EFFECT_1].RadiusEntry = info->Effects[EFFECT_0].RadiusEntry;
 
         if (info->Id == SPELL_LIMBO && info->Effects[EFFECT_0].Effect == SPELL_EFFECT_DUMMY)
             info->Effects[EFFECT_0].Effect = SPELL_EFFECT_HEAL_PCT;
@@ -108,7 +121,7 @@ class aura_ascension_reaper_harvesting_grounds : public AuraScript
             return;
         DynamicObject* ground = aura->GetDynobjOwner();
         if (!ground->IsInWorld() || !ground->IsInMap(target) || !ground->InSamePhase(target) ||
-            ground->IsWithinDistInMap(target, ground->GetRadius()))
+            ground->IsWithinDistInMap(target, ground->GetRadius(), true, false))
             return;
         target->GetMotionMaster()->MoveJump(ground->GetPositionX(), ground->GetPositionY(),
             ground->GetPositionZ(), 20.0f, 5.0f);

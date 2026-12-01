@@ -1,0 +1,226 @@
+{
+  "schema": 1,
+  "name": "Primalist Rupturer's Earthshaping counts for Dream",
+  "contract": [
+    "Tooltip 680452: generating Earthshaping while at or above 10 stacks grants Dream 578255. Tooltip 706208: a Seismic Spike critical hit generates",
+    "a stack of Earthshaping. CONTROL: without Rupturer, and below ten stacks, no Dream. Cataclysm and Lithic Lance share the gain handler."
+  ],
+  "timeout_ms": 180000,
+  "players": [
+    {
+      "id": "prim",
+      "race": 1,
+      "class": 31,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "spell_crit_rating": 10000,
+      "melee_crit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "d",
+      "owner": "prim",
+      "entry": 28168,
+      "level": 60,
+      "health": 500000,
+      "distance": 3
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "learn",
+      "actor": "prim",
+      "spell": 804433
+    },
+    {
+      "action": "learn",
+      "actor": "prim",
+      "spell": 680452
+    },
+    {
+      "action": "unlearn",
+      "actor": "prim",
+      "spell": 706208,
+      "all_specs": true
+    },
+    {
+      "action": "unlearn",
+      "actor": "prim",
+      "spell": 92149,
+      "all_specs": true
+    },
+    {
+      "action": "set_aura",
+      "actor": "prim",
+      "spell": 680441,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "prim",
+      "power": 0,
+      "value": 1200
+    },
+    {
+      "action": "set_power",
+      "actor": "prim",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "prim",
+      "spell": 804433
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "actor": "prim",
+      "spell": 804433,
+      "target": "d"
+    },
+    {
+      "action": "wait",
+      "ms": 700
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: control critical hit",
+      "actor": "prim",
+      "metric": "spell_damage_count",
+      "spell": 804433,
+      "target": "d",
+      "critical": true,
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: without Rupturer no Dream",
+      "actor": "prim",
+      "metric": "aura",
+      "spell": 578255,
+      "equals": 0
+    },
+    {
+      "action": "learn",
+      "actor": "prim",
+      "spell": 706208
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_aura",
+      "actor": "prim",
+      "spell": 680441,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "prim",
+      "spell": 680441,
+      "stacks": 8
+    },
+    {
+      "action": "set_power",
+      "actor": "prim",
+      "power": 0,
+      "value": 1200
+    },
+    {
+      "action": "set_power",
+      "actor": "prim",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "prim",
+      "spell": 804433
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "actor": "prim",
+      "spell": 804433,
+      "target": "d"
+    },
+    {
+      "action": "wait",
+      "ms": 700
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: below ten stacks no Dream",
+      "actor": "prim",
+      "metric": "aura",
+      "spell": 578255,
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "prim",
+      "spell": 680441,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "prim",
+      "spell": 680441,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "prim",
+      "power": 0,
+      "value": 1200
+    },
+    {
+      "action": "set_power",
+      "actor": "prim",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "prim",
+      "spell": 804433
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "actor": "prim",
+      "spell": 804433,
+      "target": "d"
+    },
+    {
+      "action": "wait",
+      "ms": 700
+    },
+    {
+      "action": "assert",
+      "label": "The Rupturer stack counts as generating Earthshaping at ten stacks",
+      "actor": "prim",
+      "metric": "aura",
+      "spell": 578255,
+      "equals": 1
+    }
+  ]
+}

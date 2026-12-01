@@ -275,13 +275,16 @@ not in the table fails the whole run (`EvidenceError`, no default):
 - by metric: `passive_delta`, `behaviour_metric_delta`, `behaviour_ratio`, `behaviour_oath_consumption`,
   `behaviour_group_stack_cap`, `behaviour_crit_magnitude`, `behaviour_party_stat_ratio` take the class of their
   observed metric, which `compare`
-  stamps into the verdict's `detail.metric` from the expectation model. `coverage.METRIC_EVIDENCE` is closed too:
+  stamps into the verdict's `detail.metric` from the expectation model. `coverage.METRIC_EVIDENCE` is closed too, and
+  `conformance.py generate` refuses a behaviour entry whose by-metric expectation names a metric without a class
+  (`coverage.require_generated_metric_evidence`, ADR 1411) rather than failing at the ledger step after the runs:
   `event` (hits, heals, energizes, casts, procs, auras on a unit including `water_walk`, which reads
   `HasAuraType(SPELL_AURA_WATER_WALK)`, owned creatures, timeline events, the event times of ADR 0119, the server
   packet reads `server_packets`, `server_packet_u32` and `server_packet_float`, ADR 1384) is behaviour;
-  `readback` (spell definitions, live aura values, cooldowns and the in-process damage, healing and crit probes such
-  as `spell_damage_done`, `aoe_damage_taken`, `spell_damage_taken` or `melee_damage_taken`) is data. An internal
-  damage read is behaviour only when its value comes from a damage event applied in the run (the amount a unit lost,
+  `readback` (spell definitions, live aura values, cooldowns and the charge count `spell_charges`, ADR 1411, and the
+  in-process damage, healing and crit probes such as `spell_damage_done`, `aoe_damage_taken`, `spell_damage_taken`
+  or `melee_damage_taken`) is data. An internal damage read is behaviour only when its value comes from a damage
+  event applied in the run (the amount a unit lost,
   or the log the server emitted for that hit, such as the `taken_hit` reads); it is a readback when the harness calls
   a calculation function or reads a stored modifier with no hit applied (trial question 4, 2026-11-11): the two
   `*_damage_taken` metrics return `SpellDamageBonusTaken` and `MeleeDamageBonusTaken` of a fixed 1000
@@ -306,7 +309,10 @@ not in the table fails the whole run (`EvidenceError`, no default):
   `spell_done_crit_chance` does with the crit words (ADR 0691), `spell_taken_crit_chance`, the target-side
   chance with the attacker's conditional rules, the same way (ADR 0800), and `spell_hit_bonus_taken`, the target's
   `SPELL_AURA_MOD_ATTACKER_SPELL_HIT_CHANCE` modifier queried by `Unit::MagicSpellHitResult`, with the hit-chance words
-  and a real learned contrast (ADR 1290). `spell_done_crit_chance_scripted`, the done
+  ("hit chance", "chance to hit", "chance for allies to hit", "chance for spells to hit", ADR 1434) and a real learned
+  contrast (ADR 1290). `run_speed_rate` takes "movement speed", "run speed", "slow..." and a bare speed raised or
+  lowered on a unit, "increase(s) / reduce(s) your / their / its speed" (ADR 1429); "attack speed", "casting speed" and
+  "the speed of" keep their own rows or none. `spell_done_crit_chance_scripted`, the done
   chance passed through the CoA crit hook (`ScriptMgr::OnSpellCritChance`), takes the same row and crit words plus a
   partner gate (`coverage.PARTNERED_CONTRASTS`, ADR 1188): its learned verdict is behaviour only when the ledger row's
   conformant learned verdicts of the metric hold a non-zero expected gain and, unless every row of the spell joined is
@@ -320,7 +326,8 @@ not in the table fails the whole run (`EvidenceError`, no default):
   value after the spell alone and after the similar spell too, and only equal readings (`compare.STACKED_SAME`,
   ADR 0446) prove the clause. A `setup_only_after` condition contrast (a state read without and with the condition
   set up, the talent known in both phases) is behaviour for a claim that states that condition: its words start with
-  "While", "Whenever" or "As long as" (`coverage.CONDITION_WORDS`, ADR 0548); the effect claim of the same sentence
+  "While", "Whenever", "As long as" (`coverage.CONDITION_WORDS`, ADR 0548) or "After killing" (a kill as the
+  condition, set up by a real killing cast on a corpse fixture, ADR 1413); the effect claim of the same sentence
   still needs its own promised read. `distance_2d` (the distance between two actors) is a state read too: behaviour
   under a learned or own-cast contrast for a clause that promises the move ("location", "hook", "pull", ADR 0584).
   `point_distance_2d` (the distance from a unit to a fixed point) is one as well, for a clause that promises a leap

@@ -1,0 +1,214 @@
+{
+  "schema": 1,
+  "name": "Shattered Blood: the next Reliquary of the Lost consumes it",
+  "contract": "Reaper ADR 0017 regression. Bloodshatter 505326: 'Your next Reliquary of the Lost within $525304d now triggers a $525304s1% reduced cooldown.' Shattered Blood 525304 (DurationIndex 1 = 10000 ms, aura 108 SPELLMOD_COOLDOWN -25% on Reliquary of the Lost 500631, ProcCharges 0, AuraInterruptFlags 0) has no charge, so nothing removed it on use; live Ascension logs remove it at the same millisecond as the Reliquary cast (4 of 4 casts, fight 1625) and the owner rule of 2026-11-30 puts live first. Two Reapers hold Shattered Blood (fixture), one Reaped Soul 500363 (Reliquary's CasterAuraSpell) and Soul Infusion 803031. cast casts Reliquary: 50 ms later Shattered Blood is gone and the Reliquary cooldown reads 14800-15000 ms (RecoveryTime 20000 cut by 25%). control casts nothing: Shattered Blood is up 9 s after it was applied and gone after its 10 s duration. Before the fix Shattered Blood stayed after the Reliquary cast.",
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "cast",
+      "race": 2,
+      "class": 30,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000
+    },
+    {
+      "id": "control",
+      "race": 2,
+      "class": 30,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "enemy",
+      "owner": "cast",
+      "entry": 36,
+      "level": 60,
+      "distance": 6,
+      "health": 1000000
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "cast",
+      "spell": 500631
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "cast",
+      "spell": 500631
+    },
+    {
+      "action": "set_aura",
+      "actor": "cast",
+      "spell": 500363,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "cast",
+      "spell": 803031,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "cast",
+      "spell": 525304,
+      "stacks": 1
+    },
+    {
+      "action": "learn",
+      "actor": "control",
+      "spell": 500631
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 500631
+    },
+    {
+      "action": "set_aura",
+      "actor": "control",
+      "spell": 500363,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "control",
+      "spell": 803031,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "control",
+      "spell": 525304,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "cast: Shattered Blood up before the Reliquary",
+      "actor": "cast",
+      "metric": "aura",
+      "spell": 525304,
+      "caster": "cast",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "cast: Shattered Blood lasts 10 s",
+      "actor": "cast",
+      "metric": "aura_duration_ms",
+      "spell": 525304,
+      "caster": "cast",
+      "min": 9500,
+      "max": 10000
+    },
+    {
+      "action": "assert",
+      "label": "control: Shattered Blood up before the Reliquary",
+      "actor": "control",
+      "metric": "aura",
+      "spell": 525304,
+      "caster": "control",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "control: Shattered Blood lasts 10 s",
+      "actor": "control",
+      "metric": "aura_duration_ms",
+      "spell": 525304,
+      "caster": "control",
+      "min": 9500,
+      "max": 10000
+    },
+    {
+      "action": "cast",
+      "actor": "cast",
+      "spell": 500631,
+      "target": "enemy"
+    },
+    {
+      "action": "assert",
+      "label": "cast: Reliquary accepted",
+      "actor": "cast",
+      "metric": "cast_failure",
+      "spell": 500631,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "ms": 50
+    },
+    {
+      "action": "assert",
+      "label": "cast: the Reliquary cast consumes Shattered Blood",
+      "actor": "cast",
+      "metric": "aura",
+      "spell": 525304,
+      "caster": "cast",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "cast: Reliquary cooldown cut by 25% (20000 -> 15000 ms)",
+      "actor": "cast",
+      "metric": "cooldown_ms",
+      "spell": 500631,
+      "min": 14800,
+      "max": 15000
+    },
+    {
+      "action": "assert",
+      "label": "control: no Reliquary cast keeps Shattered Blood",
+      "actor": "control",
+      "metric": "aura",
+      "spell": 525304,
+      "caster": "control",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "control: no Reliquary cooldown",
+      "actor": "control",
+      "metric": "cooldown_ms",
+      "spell": 500631,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "ms": 8800
+    },
+    {
+      "action": "assert",
+      "label": "control: Shattered Blood still up 9 s after it was applied",
+      "actor": "control",
+      "metric": "aura",
+      "spell": 525304,
+      "caster": "control",
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "control: Shattered Blood ends with its 10 s duration",
+      "actor": "control",
+      "metric": "aura",
+      "spell": 525304,
+      "caster": "control",
+      "equals": 0
+    }
+  ]
+}

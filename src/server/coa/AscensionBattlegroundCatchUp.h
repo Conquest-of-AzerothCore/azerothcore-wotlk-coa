@@ -10,6 +10,7 @@ class Unit;
 
 namespace AscensionBattlegroundCatchUp
 {
+    bool SetClassTuningFollowsLiftLevel(bool enabled);
     float OutputRatio(Unit const* unit);
     uint32 ScaledOutput(Unit const* source, Unit const* target, uint32 amount, SpellInfo const* spell, bool healing,
         bool absorb = false);

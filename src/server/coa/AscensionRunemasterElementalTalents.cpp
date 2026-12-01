@@ -293,6 +293,8 @@ public:
                 info->SpellFamilyFlags |= blast->SpellFamilyFlags;
             if (info->Id == RunicObliteration.Blast)
                 info->CasterAuraSpell = RunicObliteration.Aura;
+            else
+                info->AttributesEx3 |= SPELL_ATTR3_NOT_A_PROC;
         }
     }
 };

@@ -122,8 +122,9 @@ def check_short_records(entries: list[RerunEntry], records: Mapping[str, Path]) 
     lacking = sorted(entry.record_key for entry in entries if entry.record_key not in records)
     if lacking:
         raise ValueError(f'--short needs a count of record for every selected generation; none for '
-                         f'{", ".join(lacking)}: add each to the --records map as a compare/<generation> directory of '
-                         f'a long rerun (rerun without --short), or select only generations that have one with --class')
+                         f'{", ".join(lacking)}: add each to the --records map as a compare/<class_name>-<generation> '
+                         f'directory of a long rerun (rerun without --short), or select only generations that have one '
+                         f'with --class')
 
 
 def check_generated(entries: list[RerunEntry], generated: Path) -> None:
@@ -634,9 +635,9 @@ def add_rerun_command(commands):
                            help='concurrent generate and compare commands (default: the number of generations, at '
                                 'most half the CPU count; 1 runs them one after the other)')
     rerunning.add_argument('--short', action='store_true',
-                           help=f'keep about {SHORT_BUDGET} trials per screened rate family, judge them against the '
-                                'count of record and rerun each flagged family in its long form; needs a record for '
-                                'every selected generation')
+                           help=f'keep about {SHORT_BUDGET} trials per screened rate family, more for proc families '
+                                'stating less than 15%%, judge them against the count of record and rerun each flagged '
+                                'family in its long form; needs a record for every selected generation')
     rerunning.add_argument('--generated', type=Path,
                            help='with --short, a directory of <class_name>-<generation>/manifest.json to run instead '
                                 'of generating')

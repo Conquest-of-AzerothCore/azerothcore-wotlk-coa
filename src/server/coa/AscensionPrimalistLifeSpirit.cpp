@@ -1,5 +1,6 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
+#include "AscensionBattlegroundCombat.h"
 #include "CellImpl.h"
 #include "GridNotifiers.h"
 #include "GridNotifiersImpl.h"
@@ -106,8 +107,9 @@ public:
         if (!owner || !owner->IsPlayer() || owner->getClass() != CLASS_WILDWALKER)
             return;
 
-        value += 0.2f * (std::max(0, const_cast<Unit*>(owner)->SpellBaseDamageBonusDone(SPELL_SCHOOL_MASK_NATURE)) +
-            std::max(0.0f, owner->GetTotalAttackPowerValue(BASE_ATTACK)));
+        AscensionBattlegroundCombat::StatTermReader const terms(const_cast<Unit*>(owner)->ToPlayer(), info, index);
+        value += 0.2f * (std::max(0, terms.SpellPower(SPELL_SCHOOL_MASK_NATURE)) +
+            std::max(0.0f, terms.AttackPower(BASE_ATTACK)));
     }
 };
 

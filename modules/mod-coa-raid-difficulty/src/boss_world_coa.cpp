@@ -31,15 +31,16 @@
  *                                         for 60s; with none left they explode
  *   Void Bolt               every 10.6s   the tank
  *   Shadow Bolt Volley      every 5.1s
- *   Twisted Reflection      every 15.1s   a random player; his hits on them heal
- *                                         him, up to 50,000 a hit
+ *   Twisted Reflection      every 15.1s   a random player, a Magic debuff; if they
+ *                                         die still under it he heals up to 50,000
  *   DOOM!                   every 46s     a random player explodes after 4s,
  *                                         2500 in 15 yards, throwing allies away
  *   Fierce Blow             every 8.7s    tank
  *   Capture Soul            on death      a dying player heals him for up to 75,000
+ *   Berserk                 at 3 minutes
  *
  * Not in the logs, therefore not here: Azuregos' Warp (it sits in his spell
- * block but never fired), Kazzak's berserk.
+ * block but never fired).
  *
  * Health: both kills ended at the same pool - 38.76 and 38.78 million with 24
  * and 23 players. Flex would have put them 4% apart; they are 0.04% apart. So
@@ -125,6 +126,7 @@ namespace
         me->SetStatFlatModifier(UNIT_MOD_HEALTH, BASE_VALUE, float(health));
         me->UpdateMaxHealth();
         me->SetHealth(std::max<uint32>(1, uint32(me->GetMaxHealth() * pct / 100.0f)));
+        me->ResetPlayerDamageReq();
     }
 
     class coa_world_boss_loader : public WorldScript
@@ -386,11 +388,12 @@ namespace
         SPELL_VOID_BOLT             = 21066,
         SPELL_SHADOW_BOLT_VOLLEY    = 21341,
         SPELL_FIERCE_BLOW           = 975011,
+        SPELL_KAZZAK_BERSERK        = 26662,
     };
 
     enum KazzakEvents
     {
-        EK_THUNDERCLAP = 1, EK_CLEAVE, EK_MARK, EK_VOID_BOLT, EK_VOLLEY, EK_REFLECTION, EK_DOOM, EK_FIERCE,
+        EK_THUNDERCLAP = 1, EK_CLEAVE, EK_MARK, EK_VOID_BOLT, EK_VOLLEY, EK_REFLECTION, EK_DOOM, EK_FIERCE, EK_BERSERK,
         TK_SECOND, TK_DOOM,
     };
 
@@ -402,6 +405,13 @@ namespace
     {
         explicit boss_kazzak_coa(Creature* creature) : world_boss_coa(creature) { }
 
+        void Reset() override
+        {
+            world_boss_coa::Reset();
+            _marked.clear();
+            _reflected.clear();
+        }
+
         void Schedule() override
         {
             events.ScheduleEvent(EK_THUNDERCLAP, 6s);
@@ -412,6 +422,7 @@ namespace
             events.ScheduleEvent(EK_VOLLEY, 11500ms);
             events.ScheduleEvent(EK_REFLECTION, 12s);
             events.ScheduleEvent(EK_FIERCE, 13s);
+            events.ScheduleEvent(EK_BERSERK, 3min);
             _clock.ScheduleEvent(TK_SECOND, 1s);
         }
 
@@ -424,6 +435,7 @@ namespace
                 case EK_VOID_BOLT:   DoCastVictim(SPELL_VOID_BOLT);           events.Repeat(10600ms); break;
                 case EK_VOLLEY:      DoCastAOE(SPELL_SHADOW_BOLT_VOLLEY);     events.Repeat(5100ms);  break;
                 case EK_FIERCE:      DoCastVictim(SPELL_FIERCE_BLOW);         events.Repeat(8700ms);  break;
+                case EK_BERSERK:     DoCastSelf(SPELL_KAZZAK_BERSERK, true);                          break;
                 case EK_MARK:
                     if (Unit* t = RandomNonTank())
                     {
@@ -481,18 +493,28 @@ namespace
                 me->CastSpell(p, SPELL_DOOM_EXPLOSION, true);
                 it = _marked.erase(it);
             }
-            _clock.ScheduleEvent(TK_SECOND, 1s);
-        }
 
-        // Twisted Reflection: his hits on the marked player heal him.
-        void DamageDealt(Unit* victim, uint32& damage, DamageEffectType type, SpellSchoolMask school) override
-        {
-            world_boss_coa::DamageDealt(victim, damage, type, school);
-            if (damage && victim && victim->HasAura(SPELL_TWISTED_REFLECTION))
+            me->GetMap()->DoForAllPlayers([&](Player* p)
             {
-                int32 heal = std::min<int32>(int32(damage), TWISTED_HEAL_CAP);
-                me->CastCustomSpell(me, SPELL_TWISTED_HEAL, &heal, nullptr, nullptr, true);
+                if (p->IsAlive() && p->HasAura(SPELL_TWISTED_REFLECTION, me->GetGUID()))
+                    _reflected.insert(p->GetGUID());
+            });
+            for (auto it = _reflected.begin(); it != _reflected.end();)
+            {
+                Player* p = ObjectAccessor::GetPlayer(*me, *it);
+                if (p && p->IsAlive() && p->HasAura(SPELL_TWISTED_REFLECTION))
+                {
+                    ++it;
+                    continue;
+                }
+                if (p && !p->IsAlive())
+                {
+                    int32 heal = std::min<int32>(int32(p->GetMaxHealth()), TWISTED_HEAL_CAP);
+                    me->CastCustomSpell(me, SPELL_TWISTED_HEAL, &heal, nullptr, nullptr, true);
+                }
+                it = _reflected.erase(it);
             }
+            _clock.ScheduleEvent(TK_SECOND, 1s);
         }
 
         // Capture Soul: every player he kills heals him.
@@ -500,12 +522,14 @@ namespace
         {
             if (!victim->IsPlayer())
                 return;
+            _reflected.erase(victim->GetGUID());
             int32 heal = std::min<int32>(int32(victim->GetMaxHealth()), CAPTURE_SOUL_CAP);
             me->CastCustomSpell(me, SPELL_CAPTURE_SOUL, &heal, nullptr, nullptr, true);
         }
 
     private:
         std::set<ObjectGuid> _marked;
+        std::set<ObjectGuid> _reflected;
         ObjectGuid _doom;
     };
 
@@ -537,4 +561,6 @@ void AddCoaWorldBossScripts()
     new coa_world_boss_loader();
     new boss_azuregos_coa_script();
     new boss_kazzak_coa_script();
+    void AddCoaKazzakInstanceScripts();
+    AddCoaKazzakInstanceScripts();
 }

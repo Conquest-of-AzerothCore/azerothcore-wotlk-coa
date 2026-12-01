@@ -105,15 +105,70 @@ class ParserTest(unittest.TestCase):
         self.assertIn('rev_2.sql', table.unreadable)
         self.assertEqual(table.rows, {})
 
-    def test_an_update_statement_or_an_unkeyed_delete_makes_the_table_unreadable(self):
-        world = self.world()
-        world.update('data/sql/updates/pending_db_world', 'rev_3.sql',
-                     'UPDATE `spell_bonus_data` SET `ap_bonus` = 0 WHERE `entry` = 100;\n')
-        self.assertIn('outside DELETE and INSERT', world.table().unreadable)
+    def test_an_unkeyed_delete_makes_the_table_unreadable(self):
         world = self.world()
         world.update('data/sql/updates/pending_db_world', 'rev_4.sql',
                      'DELETE FROM `spell_bonus_data` WHERE `comments` LIKE "x%";\n')
         self.assertIn('not keyed by entry', world.table().unreadable)
+
+    def test_a_keyed_update_changes_the_coefficients_of_its_entries(self):
+        world = self.world()
+        world.update('data/sql/updates/pending_db_world', 'rev_3.sql',
+                     "UPDATE `spell_bonus_data` SET `direct_bonus` = 0, `comments` = 'no SP, AP only' "
+                     "WHERE `entry` = 100;\n"
+                     'UPDATE spell_bonus_data SET ap_bonus = 0.3, dot_bonus = 0.1 WHERE entry IN (100, 200);\n')
+        table = world.table()
+        self.assertEqual(table.unreadable, '')
+        source = 'data/sql/updates/pending_db_world/rev_3.sql'
+        self.assertEqual(table.rows[100], BonusRow(100, 0.0, 0.1, 0.3, 0.0, source))
+        self.assertEqual(table.rows[200], BonusRow(200, 0.0, 0.1, 0.3, 0.0, source))
+
+    def test_an_update_after_an_insert_changes_the_inserted_coefficient(self):
+        world = self.world()
+        world.update('data/sql/updates/db_world', '2026_01_01_00.sql',
+                     'INSERT INTO `spell_bonus_data` (`entry`, `direct_bonus`, `ap_bonus`) VALUES (300, 0.75, 0.37);\n')
+        world.update('data/sql/updates/pending_db_world', 'rev_5.sql',
+                     'UPDATE `spell_bonus_data` SET `direct_bonus` = 0 WHERE `entry` = 300;\n')
+        row = world.table().rows[300]
+        self.assertEqual((row.direct, row.ap), (0.0, 0.37))
+        self.assertEqual(row.source, 'data/sql/updates/pending_db_world/rev_5.sql')
+
+    def test_an_update_of_an_absent_entry_changes_nothing(self):
+        world = self.world()
+        world.update('data/sql/updates/pending_db_world', 'rev_6.sql',
+                     'UPDATE `spell_bonus_data` SET `direct_bonus` = 1 WHERE `entry` IN (999, 998);\n')
+        table = world.table()
+        self.assertEqual(table.unreadable, '')
+        self.assertEqual(set(table.rows), {100, 200})
+        self.assertEqual(table.rows[100].source, str(BASE_DIRECTORY / 'spell_bonus_data.sql'))
+
+    def test_an_update_outside_a_keyed_literal_assignment_makes_the_table_unreadable(self):
+        refused = {
+            'UPDATE `spell_bonus_data` SET `ap_bonus` = `ap_bonus` * 2 WHERE `entry` = 100': 'not a number',
+            'UPDATE `spell_bonus_data` SET `ap_bonus` = ap_bonus WHERE `entry` = 100': 'not a number',
+            'UPDATE `spell_bonus_data` SET `ap_bonus` = 0.5 + 1 WHERE `entry` = 100': 'keyed by entry',
+            'UPDATE `spell_bonus_data` SET `ap_bonus` = NULL WHERE `entry` = 100': 'NULL coefficient',
+            'UPDATE `spell_bonus_data` SET `power_bonus` = 1 WHERE `entry` = 100': 'is not a column',
+            'UPDATE `spell_bonus_data` SET `entry` = 101 WHERE `entry` = 100': 'is not a column',
+            'UPDATE `spell_bonus_data` SET `comments` = 0 WHERE `entry` = 100': 'not a quoted string',
+            'UPDATE `spell_bonus_data` SET `ap_bonus` = 0.5': 'keyed by entry',
+            'UPDATE `spell_bonus_data` SET `ap_bonus` = 0.5 WHERE `entry` > 100': 'keyed by entry',
+            'UPDATE `spell_bonus_data` SET `ap_bonus` = 0.5 WHERE `entry` = 100 LIMIT 1': 'keyed by entry',
+            'UPDATE `spell_bonus_data` SET `ap_bonus` = 0.5 WHERE `entry` = 100 ORDER BY `entry`':
+                'keyed by entry',
+            'UPDATE `spell_bonus_data`, `spell_proc` SET `ap_bonus` = 0.5 WHERE `entry` = 100':
+                'outside DELETE, INSERT and keyed UPDATE',
+            'UPDATE `spell_bonus_data` AS `bonus` SET `ap_bonus` = 0.5 WHERE `entry` = 100':
+                'outside DELETE, INSERT and keyed UPDATE',
+        }
+        for statement, reason in refused.items():
+            with self.subTest(statement=statement):
+                world = self.world()
+                world.update('data/sql/updates/pending_db_world', 'rev_7.sql', statement + ';\n')
+                table = world.table()
+                self.assertIn('rev_7.sql', table.unreadable)
+                self.assertIn(reason, table.unreadable)
+                self.assertEqual(table.rows, {})
 
     def test_a_module_world_update_naming_the_table_makes_it_unreadable(self):
         world = self.world()

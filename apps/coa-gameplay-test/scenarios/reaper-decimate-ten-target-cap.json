@@ -1,0 +1,311 @@
+{
+  "schema": 1,
+  "name": "Decimate strikes at most 10 enemies across its 8 yd cone",
+  "contract": "Decimate 500523: '... in an $a1 yd frontal cone to $i enemies.' MaxAffectedTargets 10, Effect[0] EffectRadiusIndex 14 (8 yd); the Reaper contract gives Effect[1], the effect that deals the damage, the same radius (owner ruling Q-r9-1), so both effects share one target list (Spell::SelectEffectImplicitTargets merges effects of equal targets and radius) and Spell::SelectImplicitConeTargets resizes it to 10. The primary dummy at 3 yd and 11 dummies on the caster's facing line from 4 to 9 yd, all inside the 11.935 yd reach (8 + leeway 2.66 + combat reach 1.275) and the cone; their distance is checked first. Expected: 10 Decimate damage events in total. Reaper ADR 0021.",
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 30,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "line_1",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "dx": 4.0,
+      "dy": 0,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "line_2",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "dx": 4.5,
+      "dy": 0,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "line_3",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "dx": 5.0,
+      "dy": 0,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "line_4",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "dx": 5.5,
+      "dy": 0,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "line_5",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "dx": 6.0,
+      "dy": 0,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "line_6",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "dx": 6.5,
+      "dy": 0,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "line_7",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "dx": 7.0,
+      "dy": 0,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "line_8",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "dx": 7.5,
+      "dy": 0,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "line_9",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "dx": 8.0,
+      "dy": 0,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "line_10",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "dx": 8.5,
+      "dy": 0,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "line_11",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "dx": 9.0,
+      "dy": 0,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "settle",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "caster",
+      "item": 15811
+    },
+    {
+      "action": "equip",
+      "actor": "caster",
+      "item": 15811,
+      "slot": 15
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster",
+      "skill": 229,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 500523
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 573289,
+      "stacks": 6
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: line_1 stands 4 yd from the caster",
+      "actor": "caster",
+      "metric": "distance",
+      "target": "line_1",
+      "min": 3.75,
+      "max": 4.25
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: line_2 stands 4.5 yd from the caster",
+      "actor": "caster",
+      "metric": "distance",
+      "target": "line_2",
+      "min": 4.25,
+      "max": 4.75
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: line_3 stands 5 yd from the caster",
+      "actor": "caster",
+      "metric": "distance",
+      "target": "line_3",
+      "min": 4.75,
+      "max": 5.25
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: line_4 stands 5.5 yd from the caster",
+      "actor": "caster",
+      "metric": "distance",
+      "target": "line_4",
+      "min": 5.25,
+      "max": 5.75
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: line_5 stands 6 yd from the caster",
+      "actor": "caster",
+      "metric": "distance",
+      "target": "line_5",
+      "min": 5.75,
+      "max": 6.25
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: line_6 stands 6.5 yd from the caster",
+      "actor": "caster",
+      "metric": "distance",
+      "target": "line_6",
+      "min": 6.25,
+      "max": 6.75
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: line_7 stands 7 yd from the caster",
+      "actor": "caster",
+      "metric": "distance",
+      "target": "line_7",
+      "min": 6.75,
+      "max": 7.25
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: line_8 stands 7.5 yd from the caster",
+      "actor": "caster",
+      "metric": "distance",
+      "target": "line_8",
+      "min": 7.25,
+      "max": 7.75
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: line_9 stands 8 yd from the caster",
+      "actor": "caster",
+      "metric": "distance",
+      "target": "line_9",
+      "min": 7.75,
+      "max": 8.25
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: line_10 stands 8.5 yd from the caster",
+      "actor": "caster",
+      "metric": "distance",
+      "target": "line_10",
+      "min": 8.25,
+      "max": 8.75
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: line_11 stands 9 yd from the caster",
+      "actor": "caster",
+      "metric": "distance",
+      "target": "line_11",
+      "min": 8.75,
+      "max": 9.25
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: no Decimate hit before the cast",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 500523,
+      "equals": 0
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 500523,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "one Decimate strikes 10 of the 12 dummies in its cone",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 500523,
+      "equals": 10
+    }
+  ]
+}

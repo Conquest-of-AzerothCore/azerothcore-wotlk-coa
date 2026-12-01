@@ -2454,6 +2454,7 @@ void Player::KilledPlayerCreditForQuest(uint16 count, Quest const* quest)
 void Player::KillCreditGO(uint32 entry, ObjectGuid guid)
 {
     uint16 addCastCount = 1;
+    bool objectiveCompleted = false;
     for (uint8 i = 0; i < MAX_QUEST_LOG_SIZE; ++i)
     {
         uint32 questid = GetQuestSlotQuestId(i);
@@ -2497,7 +2498,12 @@ void Player::KillCreditGO(uint32 entry, ObjectGuid guid)
                     if (CanCompleteQuest(questid))
                         CompleteQuest(questid);
                     else
+                    {
+                        if (curCastCount < reqCastCount && q_status.CreatureOrGOCount[j] >= reqCastCount)
+                            objectiveCompleted = true;
+
                         AdditionalSavingAddMask(ADDITIONAL_SAVING_QUEST_STATUS);
+                    }
 
                     // same objective target can be in many active quests, but not in 2 objectives for single quest (code optimization).
                     break;
@@ -2505,6 +2511,9 @@ void Player::KillCreditGO(uint32 entry, ObjectGuid guid)
             }
         }
     }
+
+    if (objectiveCompleted)
+        UpdateForQuestWorldObjects();
 }
 
 void Player::TalkedToCreature(uint32 entry, ObjectGuid guid)

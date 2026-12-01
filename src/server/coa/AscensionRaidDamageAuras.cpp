@@ -3,6 +3,7 @@
 #include "Player.h"
 #include "ScriptMgr.h"
 #include "SpellAuraEffects.h"
+#include "SpellInfo.h"
 #include "SpellMgr.h"
 #include "SpellScript.h"
 #include "Unit.h"
@@ -15,6 +16,11 @@ namespace
 enum RaidDamageAuraSpells : uint32
 {
     Exhaustion = 573255
+};
+
+constexpr uint32 RaidBonusDamageSpells[] =
+{
+    537249, 537252, 560529, 573254, 573273, 573309
 };
 
 enum class RaidAuraScaling
@@ -119,10 +125,25 @@ class aura_ascension_raid_damage_aura : public AuraScript
             SPELL_AURA_PROC_TRIGGER_SPELL_WITH_VALUE);
     }
 };
+
+class aura_ascension_shadowhide_infusion : public AuraScript
+{
+    PrepareAuraScript(aura_ascension_shadowhide_infusion);
+
+    bool Check(ProcEventInfo& event)
+    {
+        SpellInfo const* spell = event.GetSpellInfo();
+        return !spell || std::find(std::begin(RaidBonusDamageSpells), std::end(RaidBonusDamageSpells), spell->Id) ==
+            std::end(RaidBonusDamageSpells);
+    }
+
+    void Register() override { DoCheckProc += AuraCheckProcFn(aura_ascension_shadowhide_infusion::Check); }
+};
 }
 
 void AddSC_AscensionRaidDamageAuras()
 {
     RegisterSpellScript(spell_ascension_raid_damage_aura);
     RegisterSpellScript(aura_ascension_raid_damage_aura);
+    RegisterSpellScript(aura_ascension_shadowhide_infusion);
 }

@@ -164,6 +164,19 @@ class necromancer_casts : public AllSpellScript
         if (Command(info) && (player->HasAura(500983) ||
             (!Named(info, 504868) && Minions(player).empty())))
             result = SPELL_FAILED_CANT_DO_THAT_RIGHT_NOW;
+        if ((id == 504316 || id == 504865) && result == SPELL_CAST_OK && target && player->IsValidAttackTarget(target))
+        {
+            bool abomination = false;
+            bool reach = false;
+            for (Creature* minion : Minions(player))
+                if (Responds(minion->GetEntry(), id))
+                {
+                    abomination = true;
+                    reach |= minion->IsWithinDistInMap(target, 60.0f) && minion->IsWithinLOSInMap(target, VMAP::ModelIgnoreFlags::M2);
+                }
+            if (!reach)
+                result = abomination ? SPELL_FAILED_LINE_OF_SIGHT : SPELL_FAILED_NO_PET;
+        }
         if ((id == 500443 || id == 801938) && !player->HasAura(803782) && !Diseases(player, target))
             result = SPELL_FAILED_TARGET_AURASTATE;
         if (id == 803781 && (!player->HasAura(803782) || State(player).diseases.empty()))
