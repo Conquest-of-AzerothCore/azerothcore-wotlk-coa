@@ -1641,7 +1641,7 @@
     "spell": 560264,
     "clause": "and deal $560265s1% increased damage.",
     "labels": [
-      "560264 effect_value 560265e0 #2"
+      "560264 behaviour_hit_ratio hivebreak_damage"
     ],
     "kind": "claim"
   },

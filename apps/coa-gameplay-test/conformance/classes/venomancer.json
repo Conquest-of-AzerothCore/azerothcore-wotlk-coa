@@ -34296,6 +34296,55 @@
         "cost_rage"
       ],
       "observe_source": "Venomancy Expert 706027 Effect[0] aura 72 SPELL_AURA_MOD_POWER_COST_SCHOOL_PCT, MiscValue 127, BasePoints -6 + 1 = -5 ($s1): -0.05f on UNIT_FIELD_POWER_COST_MULTIPLIER of every school (AuraEffect::HandleModPowerCostPCT), applied by SpellInfo::CalcPowerCost to every power type with int32 truncation. Rage arm: Chitin Rush 803570 (PowerType 1, ManaCost 150 = 15 Rage) costs 150 before the learn (the 707874 cost_control entry reads the same 150) and int32(150 x 0.95f) = int32(142.5) = 142 after: gain -8, tolerance 0. It excludes no effect (150) and the reduction applied twice (int32(150 x 0.9f) = 135). Reference search 2026-12-01: coa-history spell 706027: 0 events (passive); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 560264,
+      "name": "Deadly Sting (Hivebreak deals 50% more damage inside the window)",
+      "kind": "hit_ratio",
+      "variant": "hivebreak_damage",
+      "label_suffix": "hivebreak_damage",
+      "quote": "and deal $560265s1% increased damage.",
+      "metric": "spell_damage_total",
+      "expected": 1.5,
+      "observe_spell": 572038,
+      "cast_power": 1000,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803183,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803183,
+            1
+          ],
+          [
+            560265,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "parts": 4,
+      "void_on_cast_failure": true,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "expected_source": "Deadly Sting 560265 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 0 (SPELLMOD_DAMAGE), BasePoints 49 + DieSides 1 = +50% ($560265s1), class mask word 0 = 2 = SpellFamilyFlags[0] of Hivebreak 572038; the expected mean ratio of a Hivebreak hit with the window aura over one without is 1.5 (band: the larger of 5% of the bonus and 2 points).",
+      "observe_source": "Non-critical Hivebreak 572038 hits at the dummy (Beetle Form 803183, its CasterAuraSpell, and the no-resist aura 823764 set in both arms; 1000 raw Rage set before each cast), the window aura 560265 set on the caster in the treatment arm only: the aura is a precondition fixture (the passive rolls it on a 10% class roll the harness cannot force, entry sting_rate), the subject is the damage it adds. Spell power is held at 20000 in both arms so that the roll of Hivebreak (BasePoints 398, DieSides 24) is below 0.2% of a hit. Reference search 2026-12-01: coa-history spell 560264 (186 logs): 0 events (a passive leaves no event); ~/CoaServer/reference bindmysoul snapshot grep by name: nothing beyond the tooltip for the value; the installed /srv/coa/server-data/dbc Spell.dbc governs."
     }
   ],
   "player_observations": [],
