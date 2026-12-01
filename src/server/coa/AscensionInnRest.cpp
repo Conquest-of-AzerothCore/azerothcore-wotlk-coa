@@ -4,6 +4,7 @@
 #include "SpellAuraEffects.h"
 #include "SpellScript.h"
 #include "SpellScriptLoader.h"
+#include "World.h"
 
 namespace
 {
@@ -13,8 +14,6 @@ enum InnRest : uint32
     SPELL_WELL_RESTED = 997616
 };
 
-constexpr uint8 RestingMaxLevel = 60;
-
 class player_ascension_inn_rest : public PlayerScript
 {
 public:
@@ -23,7 +22,7 @@ public:
     void OnPlayerUpdate(Player* player, uint32) override
     {
         bool resting = player->HasPlayerFlag(PLAYER_FLAGS_RESTING) && player->IsAlive() &&
-            player->GetLevel() < RestingMaxLevel;
+            player->GetLevel() < sWorld->getIntConfig(CONFIG_MAX_PLAYER_LEVEL);
         if (resting == player->HasAura(SPELL_RESTING))
             return;
 
