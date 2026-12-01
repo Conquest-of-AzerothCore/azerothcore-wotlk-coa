@@ -44,7 +44,7 @@ passes); the gameplay line of the run gives the passed/failed counts. Keep the o
 ## Rerun of the finished classes
 
 One command reruns every finished class of `snapshots.py` (`FINISHED_CLASSES`, every generation of `GENERATIONS`)
-in one `verify_all.py` invocation and judges each generation against its count of record (ADR 1392):
+in one `verify_all.py` invocation and judges each generation against its count of record (ADR 1437):
 
 ```sh
 python3 -B conformance.py rerun [--class N]... [--records FILE] [--out DIR] [--gameplay-jobs N] \
@@ -96,8 +96,8 @@ interrupt; a refusal before generation (bad selection, records or `--out`) exits
 ## Short rerun
 
 A short rerun runs the same generated scenarios with about 1,500 trials per screened rate family, more for proc
-families stating less than 15%, instead of the long form's thousands (ADR 1396). `rerun --short` is a regression
-screen, never a count of record. Until the owner switches 14.5 (`docs/coa/class-conformance.md`; ADR 1396, owner
+families stating less than 15%, instead of the long form's thousands (ADR 1438). `rerun --short` is a regression
+screen, never a count of record. Until the owner switches 14.5 (`docs/coa/class-conformance.md`; ADR 1438, owner
 question O-1), the printed long command is the one the rule asks for, and `--short` does not replace it.
 `--class N --short` screens one class. `short.py` plans it from a generated manifest, `screen.py` judges it, and
 `rerun --short` runs it:
@@ -212,7 +212,7 @@ On unchanged code the command currently ends `RERUN: REVIEW`, exit 1, as in run 
 differ from the record as they do between two long runs. Measured: run W 22 unintended listed changes; the nine-class
 run S9-1 13 to 63 per generation, plus 4 generations `incomplete` from failed cases (a lane leak of the Cultist
 ritual case `804777` that predates the short rerun); the long rerun `C3` against its own records 11 to 59 per
-generation it diffed (ADR 1396, Measured runs). Read the `SHORT:` line for the screen: `flagged and confirmed` is its
+generation it diffed (ADR 1438, Measured runs). Read the `SHORT:` line for the screen: `flagged and confirmed` is its
 regression signal; then the `incomplete` generations with their `note:` lines, and `impact.md` set against the
 long-vs-long noise. Exit 0 does not prove the absence of a regression (What the short rerun cannot see, item 1, below).
 
@@ -249,7 +249,7 @@ What the short rerun cannot see (the weekly long rerun is the net for all of the
    40% to 35% in about 9 of 10 (92.4%) at 1,500 trials (derived).
 
    The long form is judged on every part: a banded family with a `residual` key at its residual z (3.481 in `C1`, a
-   full long rerun of this tree kept outside the repository, ADR 1396),
+   full long rerun of this tree kept outside the repository, ADR 1438),
    another banded family with 10 parts or more by the between-part t interval (not modelled), the others like the
    short run. For the 31 screened proc families of `C1` stating less than 15%, all banded, at their own trial counts
    (derived; a range covers the families whose figure the function computes):
@@ -362,5 +362,5 @@ Primalist, Reaper) keep the SHA-256 of every generated file in `snapshots/<class
 the files that differ. It needs the DBC set, so GitHub CI skips it and the local source stage is the guard; run it
 before every PR. When a difference is intended, `python -B snapshots.py write --class N` and commit the digest file
 with the change. A change to a shared engine file (`Unit.cpp`, `Spell.cpp`, ...) does not change the digests; the
-source stage then prints the one `conformance.py rerun` command for every finished class (ADR 0591, ADR 1392). A
-changed file of a finished class, or a shared CoA file, prints an advisory rerun the same way (ADR 1397).
+source stage then prints the one `conformance.py rerun` command for every finished class (ADR 0591, ADR 1437). A
+changed file of a finished class, or a shared CoA file, prints an advisory rerun the same way (ADR 1439).

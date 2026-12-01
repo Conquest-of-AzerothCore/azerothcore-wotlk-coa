@@ -1,4 +1,4 @@
-# 1397. A changed finished-class file prints the advisory rerun of its class
+# 1439. A changed finished-class file prints the advisory rerun of its class
 
 - Status: accepted (provisional number, renumbered at merge); extends ADR 0591
 - Date: 2026-12-01
@@ -65,8 +65,8 @@ Part 2: the printed rerun.
   switch is a new owner-approved ADR that supersedes the advisory clause of this one, and needs the weekly full run
   installed first. No switch, set or flag for it exists in the tooling. The measurement that counts is the command
   14.5 prints at the time of the measurement: the long `rerun` today, `rerun --short` only after the owner switches
-  14.5 (ADR 1396, owner question O-1). Measured, not a decision: the short Necromancer rerun `--class 23 --short`
-  recorded 237.078 s (run W, ADR 1396, Measured runs); it does not meet the condition while 14.5 prints the long form.
+  14.5 (ADR 1438, owner question O-1). Measured, not a decision: the short Necromancer rerun `--class 23 --short`
+  recorded 237.078 s (run W, ADR 1438, Measured runs); it does not meet the condition while 14.5 prints the long form.
 
 ## Consequences
 

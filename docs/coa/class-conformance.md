@@ -817,7 +817,7 @@ When the class reaches its count of record:
 - add the class to `FINISHED_CLASSES` and `GENERATIONS` in `CONF/snapshots.py` and commit its digest file
   (`python -B snapshots.py write --class N`) in the commit that records the count (ADR 0590);
 - record a count of record per generation in the records map of the rerun: the archived compare output above holds
-  `verdicts.json` and is accepted; which output is recorded is the owner's call (ADR 1396, owner question O-4), and
+  `verdicts.json` and is accepted; which output is recorded is the owner's call (ADR 1438, owner question O-4), and
   the PR names it ([conformance-start-a-class.md](conformance-start-a-class.md), step 13).
 
 Publication (push, PR) needs the owner's go.
@@ -1187,21 +1187,21 @@ in the same commit; the owner assigns the final number at merge.
   `SpellMgr.cpp`, `SpellMgr.h`, `SpellScript.cpp`, `SpellAuraEffects.cpp`, `SpellAuras.cpp`), the source stage prints
   the one command that reruns every finished class and keeps it in `report.json` (source summary,
   `conformance_reruns`, key `command`). It does not fail the stage: the rule is yours to apply. The command is
-  `python -B apps/coa-gameplay-test/conformance/conformance.py rerun --records <count-of-record map>` (ADR 1392): one
+  `python -B apps/coa-gameplay-test/conformance/conformance.py rerun --records <count-of-record map>` (ADR 1437): one
   build and one gameplay run over every finished class and generation, then `compare` and `diff` per generation
   against its count of record. `rerun.json` in its output directory states each generation `clean`, `review`,
   `incomplete`, `no_record` or `error`; the PR states each diff's result. Another engine file (`Player.cpp`, for
   example) prints nothing, and the same rerun applies when it can reach a finished class's measurements.
-  The short rerun (ADR 1396) needs a count of record per generation; what a finishing session records is in
+  The short rerun (ADR 1438) needs a count of record per generation; what a finishing session records is in
   [conformance-start-a-class.md](conformance-start-a-class.md), step 13. `rerun --short` is a regression screen,
-  never a count of record. Until the owner switches 14.5 (ADR 1396, owner question O-1), the printed long command is
+  never a count of record. Until the owner switches 14.5 (ADR 1438, owner question O-1), the printed long command is
   the one this rule asks for, and `--short` does not replace it; `--class N --short` screens one class. On unchanged
   code `rerun --short` currently ends `RERUN: REVIEW`, exit 1, because labels outside the screen differ from the
   record as between two long runs (measured: run W, Necromancer, 22 unintended; run S9-1, nine classes, 13 to 63 per
-  generation; ADR 1396, Measured runs). Read its `SHORT:` line, where `flagged and confirmed` is the regression
+  generation; ADR 1438, Measured runs). Read its `SHORT:` line, where `flagged and confirmed` is the regression
   signal; exit 0 does not prove the absence of a regression (`CONF/README.md`, Short rerun, What the short rerun
   cannot see).
-- **Finished-class and shared CoA files** (ADR 1397). Every `.cpp` and `.h` file under `src/server/coa/` is
+- **Finished-class and shared CoA files** (ADR 1439). Every `.cpp` and `.h` file under `src/server/coa/` is
   in exactly one of three categories. A file is *owned* by a class when its name starts with that class's prefix
   (`Ascension<Class>`, table `CLASS_FILE_PREFIXES` in `tools/check_source.py`, classes 12-32) followed by an
   upper-case letter or `.`; *shared* files and *no-effect* files are listed in `tools/coa_file_classes.json` and win
@@ -1262,5 +1262,5 @@ controller included (ADR 0657). That file is the single source; do not copy it i
 - **`cooldown_gate` has no trigger-kind registry.** It still has branches in `conformance.py`'s trigger table,
   `triggers.checked_entry` and `trigger_plan`, the compare part-judge table and the coverage evidence table; a new
   trigger kind edits those shared files until a follow-up gives it a registry like the behaviour kinds.
-- **The engine and class-file reruns are printed, not enforced** (ADR 0591, ADR 1397), and the snapshot check
+- **The engine and class-file reruns are printed, not enforced** (ADR 0591, ADR 1439), and the snapshot check
   runs only locally (ADR 0590).

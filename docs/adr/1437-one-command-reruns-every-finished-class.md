@@ -1,4 +1,4 @@
-# 1392. One command reruns every finished conformance class
+# 1437. One command reruns every finished conformance class
 
 - Status: accepted (provisional number, renumbered at merge); supersedes the four per-class commands printed by ADR
   0591 (its decision to print, never to fail, stays)

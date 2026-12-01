@@ -1,4 +1,4 @@
-# 1396. A short rerun screens the finished classes
+# 1438. A short rerun screens the finished classes
 
 - Status: accepted (provisional number, renumbered at merge)
 - Date: 2026-12-01
@@ -8,7 +8,7 @@
 
 ## Context
 
-After a shared engine change, section 14.5 of `docs/coa/class-conformance.md` (ADR 0591, ADR 1392) asks for the long
+After a shared engine change, section 14.5 of `docs/coa/class-conformance.md` (ADR 0591, ADR 1437) asks for the long
 rerun of every finished class. Most of its time is rate families: scenarios repeated part after part to count a
 chance by repetition.
 
@@ -41,7 +41,7 @@ The experiment (`low-n-screen/results.md`, Necromancer, one binary, nine runs, e
 
 ## Options
 
-- **Long rerun only** (today, ADR 1392): every family runs every part; no screen error; costs the full time after
+- **Long rerun only** (today, ADR 1437): every family runs every part; no screen error; costs the full time after
   each engine change.
 - **The roll observer** (Phase 2 as first designed, D1-D7): parked by the owner, `design.md:314-315`: "The roll
   observer (Phase 2 as designed above, D1-D7) is parked: its commit `7c8e80fc98` on `feat/roll-observer-screen` stays

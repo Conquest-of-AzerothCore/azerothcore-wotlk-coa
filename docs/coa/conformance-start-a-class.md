@@ -45,7 +45,7 @@ that layout; without such transcripts the checkpoint reads "not recorded".
 8. Generate, run, compare: `conformance.py generate --class N --out DIR`, then the runs through `tools/verify_all.py`
    or `coa-verify` selections only (guide 9.5).
 9. Work in batches and cycles (guide 9.6): write each cycle's plan (claims taken, target count) first; fresh agents
-   only; no clock. When a batch adds a C++ file under `src/server/coa/`, classify it (guide 14.5, ADR 1397): a file
+   only; no clock. When a batch adds a C++ file under `src/server/coa/`, classify it (guide 14.5, ADR 1439): a file
    named with its class's prefix (the prefix of `CLASS_FILE_PREFIXES` in `tools/check_source.py`, followed by an
    upper-case letter or `.`; it can differ from the class constant, for example `AscensionXoroth` for
    `CLASS_FLESHWARDEN`) is classified automatically;
@@ -73,7 +73,7 @@ that layout; without such transcripts the checkpoint reads "not recorded".
       Infusion spenders to a 20..30 roll, Reaper ADRs 0032 and 0034).
 12. Before a PR: `python -B tools/verify_all.py --stages source --base origin/main`, the codestyle linters on changed
     C++ and SQL, class ADRs under `docs/adr/conformance/<class>/` (guide 14.4).
-13. Finishing the class (guide 9.9, 14.5, ADR 1396, ADR 1397): the commit that records the count adds the class to
+13. Finishing the class (guide 9.9, 14.5, ADR 1438, ADR 1439): the commit that records the count adds the class to
     `FINISHED_CLASSES` and `GENERATIONS` in `CONF/snapshots.py`. The short rerun
     (`conformance.py rerun --short --records FILE`, `CONF/README.md`, Short rerun) judges each generation against its
     count of record and refuses to start when one is missing: nothing runs, no `rerun.json` is written, exit 2, and
@@ -83,11 +83,11 @@ that layout; without such transcripts the checkpoint reads "not recorded".
     session records, for every generation of the class in `GENERATIONS`, a compare output of the long method holding
     `verdicts.json`. The command accepts any such directory of the class, for example the compare output of the
     final merged pair archived under guide 9.9, or the `compare/<class_name>-<generation>/` directory of a long
-    `rerun` (without `--short`); which one is the record is the owner's call (owner question O-4, ADR 1396): ask,
+    `rerun` (without `--short`); which one is the record is the owner's call (owner question O-4, ADR 1438): ask,
     and state in the PR which one you recorded, so that no extra long `rerun` is run without need. Add one entry per
     generation to the records map, a JSON object `{"<class_name>/<generation>": "<that directory>"}` (relative paths
     resolve against the map's folder). A short rerun's `compare/` output (it holds `screen.md`) is refused as a
-    record. Where the records map lives in the repository is not yet decided (ADR 1396, owner question O-4): ask the
+    record. Where the records map lives in the repository is not yet decided (ADR 1438, owner question O-4): ask the
     owner, and state in the PR which map you updated. Once the class is in `FINISHED_CLASSES`, the source stage
     prints the advisory rerun of that class by itself (`rerun --records <count-of-record map> --class N`) whenever a
     diff touches a file the class owns; nothing else is needed.
