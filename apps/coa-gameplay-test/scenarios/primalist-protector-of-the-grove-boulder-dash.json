@@ -1,0 +1,321 @@
+{
+  "schema": 1,
+  "name": "Primalist Protector of the Grove: Boulder Dash's own pulses do not reduce its cooldown",
+  "contract": [
+    "#14313: Protector of the Grove 504198 reduces Bearskin, Primal Convergence and Boulder Dash cooldowns by 1 sec when dealing direct damage.",
+    "Boulder Dash 500692's own damage pulses 500693 do not count: live combat logs show no Boulder Dash recast gap under 133 s, even after a 229-hit dash.",
+    "With nine enemies inside the 4 yd pulse, the dash hits every pulse, casts no 504199, keeps its 180 s cooldown and refuses a recast right after the dash.",
+    "Another direct damage source (Geode Barrage 803138) still casts 504199 once and cuts Boulder Dash's cooldown by 1 sec."
+  ],
+  "players": [
+    {
+      "id": "primalist",
+      "race": 1,
+      "class": 31,
+      "level": 80,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "d0",
+      "owner": "primalist",
+      "entry": 28168,
+      "health": 5000000,
+      "level": 80,
+      "dx": 2.0,
+      "dy": 0.0
+    },
+    {
+      "id": "d1",
+      "owner": "primalist",
+      "entry": 28168,
+      "health": 5000000,
+      "level": 80,
+      "dx": 1.53,
+      "dy": 1.29
+    },
+    {
+      "id": "d2",
+      "owner": "primalist",
+      "entry": 28168,
+      "health": 5000000,
+      "level": 80,
+      "dx": 0.35,
+      "dy": 1.97
+    },
+    {
+      "id": "d3",
+      "owner": "primalist",
+      "entry": 28168,
+      "health": 5000000,
+      "level": 80,
+      "dx": -1.0,
+      "dy": 1.73
+    },
+    {
+      "id": "d4",
+      "owner": "primalist",
+      "entry": 28168,
+      "health": 5000000,
+      "level": 80,
+      "dx": -1.88,
+      "dy": 0.68
+    },
+    {
+      "id": "d5",
+      "owner": "primalist",
+      "entry": 28168,
+      "health": 5000000,
+      "level": 80,
+      "dx": -1.88,
+      "dy": -0.68
+    },
+    {
+      "id": "d6",
+      "owner": "primalist",
+      "entry": 28168,
+      "health": 5000000,
+      "level": 80,
+      "dx": -1.0,
+      "dy": -1.73
+    },
+    {
+      "id": "d7",
+      "owner": "primalist",
+      "entry": 28168,
+      "health": 5000000,
+      "level": 80,
+      "dx": 0.35,
+      "dy": -1.97
+    },
+    {
+      "id": "d8",
+      "owner": "primalist",
+      "entry": 28168,
+      "health": 5000000,
+      "level": 80,
+      "dx": 1.53,
+      "dy": -1.29
+    }
+  ],
+  "timeout_ms": 90000,
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login settle",
+      "ms": 2000
+    },
+    {
+      "action": "specialization",
+      "actor": "primalist",
+      "id": 59
+    },
+    {
+      "action": "learn",
+      "actor": "primalist",
+      "spell": 500692,
+      "label": "Boulder Dash"
+    },
+    {
+      "action": "learn",
+      "actor": "primalist",
+      "spell": 803138,
+      "label": "Geode Barrage"
+    },
+    {
+      "action": "learn",
+      "actor": "primalist",
+      "spell": 504198,
+      "label": "Protector of the Grove"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Protector of the Grove 504198 is active",
+      "actor": "primalist",
+      "metric": "aura",
+      "spell": 504198,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Boulder Dash starts ready",
+      "actor": "primalist",
+      "metric": "cooldown_ms",
+      "spell": 500692,
+      "equals": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 500693,
+      "save_as": "base_pulse_hits"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_cast_count",
+      "spell": 504199,
+      "save_as": "base_grove_casts"
+    },
+    {
+      "action": "set_power",
+      "actor": "primalist",
+      "value": 2000
+    },
+    {
+      "action": "cast",
+      "actor": "primalist",
+      "spell": 500692,
+      "label": "Boulder Dash"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Boulder Dash 500692 aura active after the cast",
+      "actor": "primalist",
+      "metric": "aura",
+      "spell": 500692,
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "Let the 10 s dash run out",
+      "ms": 10700
+    },
+    {
+      "action": "assert",
+      "label": "Boulder Dash has ended",
+      "actor": "primalist",
+      "metric": "aura",
+      "spell": 500692,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Boulder Dash pulses 500693 hit the nine enemies (21 ticks x 9 = 189 expected)",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 500693,
+      "relative_to": "base_pulse_hits",
+      "min": 150
+    },
+    {
+      "action": "assert",
+      "label": "No Protector of the Grove 504199 cast from Boulder Dash's own pulses",
+      "actor": "primalist",
+      "metric": "spell_cast_count",
+      "spell": 504199,
+      "relative_to": "base_grove_casts",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Boulder Dash cooldown after the dash is 180000 ms minus the ~11 s elapsed, no pulse cut",
+      "actor": "primalist",
+      "metric": "cooldown_ms",
+      "spell": 500692,
+      "min": 167500,
+      "max": 169500
+    },
+    {
+      "action": "set_power",
+      "actor": "primalist",
+      "value": 2000
+    },
+    {
+      "action": "cast",
+      "actor": "primalist",
+      "spell": 500692,
+      "label": "Boulder Dash recast right after the dash"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "The recast is refused with SPELL_FAILED_NOT_READY (67)",
+      "actor": "primalist",
+      "metric": "cast_failure",
+      "spell": 500692,
+      "equals": 67
+    },
+    {
+      "action": "assert",
+      "label": "No second Boulder Dash aura",
+      "actor": "primalist",
+      "metric": "aura",
+      "spell": 500692,
+      "equals": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "cooldown_ms",
+      "spell": 500692,
+      "save_as": "before_geode_cd"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_cast_count",
+      "spell": 504199,
+      "save_as": "before_geode_grove_casts"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 803138,
+      "target": "d0",
+      "save_as": "before_geode_hits"
+    },
+    {
+      "action": "cast",
+      "actor": "primalist",
+      "spell": 803138,
+      "target": "d0",
+      "label": "Geode Barrage direct hit on d0"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "Geode Barrage hit d0 once",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 803138,
+      "target": "d0",
+      "relative_to": "before_geode_hits",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Geode Barrage's direct damage casts Protector of the Grove 504199 once",
+      "actor": "primalist",
+      "metric": "spell_cast_count",
+      "spell": 504199,
+      "relative_to": "before_geode_grove_casts",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Boulder Dash cooldown drops by 1000 ms plus the 500 ms waited",
+      "actor": "primalist",
+      "metric": "cooldown_ms",
+      "spell": 500692,
+      "relative_to": "before_geode_cd",
+      "min": -1700,
+      "max": -1400
+    }
+  ]
+}

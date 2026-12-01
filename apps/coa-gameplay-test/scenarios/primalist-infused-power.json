@@ -6,8 +6,11 @@
     "The effective spell_proc entry also has Chance 20. Preserve one hundred ordinary Hand of Life heals and",
     "one hundred actual Hammer of Life heals, with full-overheal, removal, raid stacking and ten-second expiry",
     "controls. Observe each actual triggered-spell counter alongside the resulting aura: one effective heal",
-    "can trigger at most one proc. Check the native eligible-heal decisions for 502808 and 806073 separately",
-    "with 40000 rolls each, within 1.5 percentage points of 20%. This existing observer checks database filters,",
+    "can trigger at most one proc. Since the Hammer of Life triggered melee data, one Wildclaw cast heals twice",
+    "(main hand and triggered offhand 504240), so each cast asserts exactly two 806073 heals and at most two",
+    "procs, which is one proc per effective heal; the procs stay a 20% roll and are never required. Check the native",
+    "eligible-heal decisions for 502808 and 806073 separately with 40000 rolls each, within 1.5 percentage",
+    "points of 20%. This existing observer checks database filters,",
     "conditions, CheckProc and the native chance roll without executing procs; its triggered counter stays",
     "unchanged. The small ordinary-cast cohorts prove actual procs and aura effects, and the large decision",
     "samples check the rate without accepting a rare 100-roll cohort as evidence of broken gameplay."
@@ -9417,6 +9420,14 @@
     {
       "action": "snapshot",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "save_as": "hammer_events_before_0"
@@ -9475,12 +9486,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_0",
+      "equals": 2,
+      "label": "hammer cast 0: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_0",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 0: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 0: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -9516,6 +9537,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_1"
     },
     {
       "action": "snapshot",
@@ -9578,12 +9607,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_1",
+      "equals": 2,
+      "label": "hammer cast 1: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_1",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 1: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 1: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -9619,6 +9658,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_2"
     },
     {
       "action": "snapshot",
@@ -9681,12 +9728,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_2",
+      "equals": 2,
+      "label": "hammer cast 2: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_2",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 2: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 2: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -9722,6 +9779,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_3"
     },
     {
       "action": "snapshot",
@@ -9784,12 +9849,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_3",
+      "equals": 2,
+      "label": "hammer cast 3: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_3",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 3: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 3: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -9825,6 +9900,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_4"
     },
     {
       "action": "snapshot",
@@ -9887,12 +9970,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_4",
+      "equals": 2,
+      "label": "hammer cast 4: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_4",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 4: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 4: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -9928,6 +10021,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_5"
     },
     {
       "action": "snapshot",
@@ -9990,12 +10091,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_5",
+      "equals": 2,
+      "label": "hammer cast 5: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_5",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 5: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 5: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -10031,6 +10142,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_6"
     },
     {
       "action": "snapshot",
@@ -10093,12 +10212,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_6",
+      "equals": 2,
+      "label": "hammer cast 6: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_6",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 6: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 6: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -10134,6 +10263,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_7"
     },
     {
       "action": "snapshot",
@@ -10196,12 +10333,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_7",
+      "equals": 2,
+      "label": "hammer cast 7: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_7",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 7: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 7: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -10237,6 +10384,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_8"
     },
     {
       "action": "snapshot",
@@ -10299,12 +10454,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_8",
+      "equals": 2,
+      "label": "hammer cast 8: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_8",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 8: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 8: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -10340,6 +10505,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_9"
     },
     {
       "action": "snapshot",
@@ -10402,12 +10575,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_9",
+      "equals": 2,
+      "label": "hammer cast 9: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_9",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 9: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 9: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -10443,6 +10626,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_10"
     },
     {
       "action": "snapshot",
@@ -10505,12 +10696,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_10",
+      "equals": 2,
+      "label": "hammer cast 10: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_10",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 10: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 10: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -10546,6 +10747,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_11"
     },
     {
       "action": "snapshot",
@@ -10608,12 +10817,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_11",
+      "equals": 2,
+      "label": "hammer cast 11: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_11",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 11: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 11: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -10649,6 +10868,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_12"
     },
     {
       "action": "snapshot",
@@ -10711,12 +10938,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_12",
+      "equals": 2,
+      "label": "hammer cast 12: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_12",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 12: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 12: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -10752,6 +10989,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_13"
     },
     {
       "action": "snapshot",
@@ -10814,12 +11059,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_13",
+      "equals": 2,
+      "label": "hammer cast 13: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_13",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 13: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 13: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -10855,6 +11110,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_14"
     },
     {
       "action": "snapshot",
@@ -10917,12 +11180,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_14",
+      "equals": 2,
+      "label": "hammer cast 14: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_14",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 14: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 14: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -10958,6 +11231,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_15"
     },
     {
       "action": "snapshot",
@@ -11020,12 +11301,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_15",
+      "equals": 2,
+      "label": "hammer cast 15: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_15",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 15: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 15: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -11061,6 +11352,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_16"
     },
     {
       "action": "snapshot",
@@ -11123,12 +11422,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_16",
+      "equals": 2,
+      "label": "hammer cast 16: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_16",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 16: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 16: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -11164,6 +11473,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_17"
     },
     {
       "action": "snapshot",
@@ -11226,12 +11543,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_17",
+      "equals": 2,
+      "label": "hammer cast 17: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_17",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 17: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 17: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -11267,6 +11594,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_18"
     },
     {
       "action": "snapshot",
@@ -11329,12 +11664,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_18",
+      "equals": 2,
+      "label": "hammer cast 18: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_18",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 18: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 18: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -11370,6 +11715,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_19"
     },
     {
       "action": "snapshot",
@@ -11432,12 +11785,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_19",
+      "equals": 2,
+      "label": "hammer cast 19: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_19",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 19: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 19: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -11473,6 +11836,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_20"
     },
     {
       "action": "snapshot",
@@ -11535,12 +11906,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_20",
+      "equals": 2,
+      "label": "hammer cast 20: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_20",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 20: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 20: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -11576,6 +11957,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_21"
     },
     {
       "action": "snapshot",
@@ -11638,12 +12027,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_21",
+      "equals": 2,
+      "label": "hammer cast 21: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_21",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 21: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 21: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -11679,6 +12078,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_22"
     },
     {
       "action": "snapshot",
@@ -11741,12 +12148,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_22",
+      "equals": 2,
+      "label": "hammer cast 22: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_22",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 22: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 22: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -11782,6 +12199,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_23"
     },
     {
       "action": "snapshot",
@@ -11844,12 +12269,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_23",
+      "equals": 2,
+      "label": "hammer cast 23: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_23",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 23: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 23: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -11885,6 +12320,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_24"
     },
     {
       "action": "snapshot",
@@ -11947,12 +12390,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_24",
+      "equals": 2,
+      "label": "hammer cast 24: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_24",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 24: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 24: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -11988,6 +12441,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_25"
     },
     {
       "action": "snapshot",
@@ -12050,12 +12511,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_25",
+      "equals": 2,
+      "label": "hammer cast 25: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_25",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 25: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 25: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -12091,6 +12562,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_26"
     },
     {
       "action": "snapshot",
@@ -12153,12 +12632,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_26",
+      "equals": 2,
+      "label": "hammer cast 26: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_26",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 26: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 26: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -12194,6 +12683,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_27"
     },
     {
       "action": "snapshot",
@@ -12256,12 +12753,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_27",
+      "equals": 2,
+      "label": "hammer cast 27: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_27",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 27: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 27: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -12297,6 +12804,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_28"
     },
     {
       "action": "snapshot",
@@ -12359,12 +12874,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_28",
+      "equals": 2,
+      "label": "hammer cast 28: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_28",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 28: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 28: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -12400,6 +12925,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_29"
     },
     {
       "action": "snapshot",
@@ -12462,12 +12995,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_29",
+      "equals": 2,
+      "label": "hammer cast 29: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_29",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 29: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 29: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -12503,6 +13046,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_30"
     },
     {
       "action": "snapshot",
@@ -12565,12 +13116,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_30",
+      "equals": 2,
+      "label": "hammer cast 30: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_30",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 30: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 30: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -12606,6 +13167,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_31"
     },
     {
       "action": "snapshot",
@@ -12668,12 +13237,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_31",
+      "equals": 2,
+      "label": "hammer cast 31: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_31",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 31: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 31: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -12709,6 +13288,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_32"
     },
     {
       "action": "snapshot",
@@ -12771,12 +13358,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_32",
+      "equals": 2,
+      "label": "hammer cast 32: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_32",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 32: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 32: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -12812,6 +13409,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_33"
     },
     {
       "action": "snapshot",
@@ -12874,12 +13479,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_33",
+      "equals": 2,
+      "label": "hammer cast 33: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_33",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 33: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 33: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -12915,6 +13530,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_34"
     },
     {
       "action": "snapshot",
@@ -12977,12 +13600,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_34",
+      "equals": 2,
+      "label": "hammer cast 34: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_34",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 34: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 34: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -13018,6 +13651,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_35"
     },
     {
       "action": "snapshot",
@@ -13080,12 +13721,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_35",
+      "equals": 2,
+      "label": "hammer cast 35: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_35",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 35: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 35: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -13121,6 +13772,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_36"
     },
     {
       "action": "snapshot",
@@ -13183,12 +13842,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_36",
+      "equals": 2,
+      "label": "hammer cast 36: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_36",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 36: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 36: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -13224,6 +13893,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_37"
     },
     {
       "action": "snapshot",
@@ -13286,12 +13963,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_37",
+      "equals": 2,
+      "label": "hammer cast 37: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_37",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 37: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 37: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -13327,6 +14014,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_38"
     },
     {
       "action": "snapshot",
@@ -13389,12 +14084,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_38",
+      "equals": 2,
+      "label": "hammer cast 38: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_38",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 38: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 38: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -13430,6 +14135,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_39"
     },
     {
       "action": "snapshot",
@@ -13492,12 +14205,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_39",
+      "equals": 2,
+      "label": "hammer cast 39: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_39",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 39: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 39: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -13533,6 +14256,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_40"
     },
     {
       "action": "snapshot",
@@ -13595,12 +14326,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_40",
+      "equals": 2,
+      "label": "hammer cast 40: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_40",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 40: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 40: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -13636,6 +14377,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_41"
     },
     {
       "action": "snapshot",
@@ -13698,12 +14447,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_41",
+      "equals": 2,
+      "label": "hammer cast 41: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_41",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 41: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 41: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -13739,6 +14498,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_42"
     },
     {
       "action": "snapshot",
@@ -13801,12 +14568,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_42",
+      "equals": 2,
+      "label": "hammer cast 42: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_42",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 42: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 42: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -13842,6 +14619,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_43"
     },
     {
       "action": "snapshot",
@@ -13904,12 +14689,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_43",
+      "equals": 2,
+      "label": "hammer cast 43: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_43",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 43: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 43: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -13945,6 +14740,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_44"
     },
     {
       "action": "snapshot",
@@ -14007,12 +14810,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_44",
+      "equals": 2,
+      "label": "hammer cast 44: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_44",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 44: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 44: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -14048,6 +14861,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_45"
     },
     {
       "action": "snapshot",
@@ -14110,12 +14931,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_45",
+      "equals": 2,
+      "label": "hammer cast 45: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_45",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 45: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 45: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -14151,6 +14982,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_46"
     },
     {
       "action": "snapshot",
@@ -14213,12 +15052,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_46",
+      "equals": 2,
+      "label": "hammer cast 46: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_46",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 46: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 46: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -14254,6 +15103,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_47"
     },
     {
       "action": "snapshot",
@@ -14316,12 +15173,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_47",
+      "equals": 2,
+      "label": "hammer cast 47: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_47",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 47: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 47: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -14357,6 +15224,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_48"
     },
     {
       "action": "snapshot",
@@ -14419,12 +15294,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_48",
+      "equals": 2,
+      "label": "hammer cast 48: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_48",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 48: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 48: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -14460,6 +15345,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_49"
     },
     {
       "action": "snapshot",
@@ -14522,12 +15415,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_49",
+      "equals": 2,
+      "label": "hammer cast 49: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_49",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 49: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 49: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -14563,6 +15466,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_50"
     },
     {
       "action": "snapshot",
@@ -14625,12 +15536,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_50",
+      "equals": 2,
+      "label": "hammer cast 50: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_50",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 50: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 50: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -14666,6 +15587,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_51"
     },
     {
       "action": "snapshot",
@@ -14728,12 +15657,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_51",
+      "equals": 2,
+      "label": "hammer cast 51: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_51",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 51: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 51: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -14769,6 +15708,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_52"
     },
     {
       "action": "snapshot",
@@ -14831,12 +15778,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_52",
+      "equals": 2,
+      "label": "hammer cast 52: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_52",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 52: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 52: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -14872,6 +15829,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_53"
     },
     {
       "action": "snapshot",
@@ -14934,12 +15899,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_53",
+      "equals": 2,
+      "label": "hammer cast 53: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_53",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 53: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 53: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -14975,6 +15950,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_54"
     },
     {
       "action": "snapshot",
@@ -15037,12 +16020,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_54",
+      "equals": 2,
+      "label": "hammer cast 54: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_54",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 54: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 54: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -15078,6 +16071,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_55"
     },
     {
       "action": "snapshot",
@@ -15140,12 +16141,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_55",
+      "equals": 2,
+      "label": "hammer cast 55: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_55",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 55: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 55: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -15181,6 +16192,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_56"
     },
     {
       "action": "snapshot",
@@ -15243,12 +16262,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_56",
+      "equals": 2,
+      "label": "hammer cast 56: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_56",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 56: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 56: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -15284,6 +16313,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_57"
     },
     {
       "action": "snapshot",
@@ -15346,12 +16383,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_57",
+      "equals": 2,
+      "label": "hammer cast 57: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_57",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 57: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 57: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -15387,6 +16434,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_58"
     },
     {
       "action": "snapshot",
@@ -15449,12 +16504,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_58",
+      "equals": 2,
+      "label": "hammer cast 58: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_58",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 58: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 58: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -15490,6 +16555,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_59"
     },
     {
       "action": "snapshot",
@@ -15552,12 +16625,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_59",
+      "equals": 2,
+      "label": "hammer cast 59: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_59",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 59: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 59: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -15593,6 +16676,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_60"
     },
     {
       "action": "snapshot",
@@ -15655,12 +16746,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_60",
+      "equals": 2,
+      "label": "hammer cast 60: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_60",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 60: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 60: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -15696,6 +16797,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_61"
     },
     {
       "action": "snapshot",
@@ -15758,12 +16867,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_61",
+      "equals": 2,
+      "label": "hammer cast 61: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_61",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 61: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 61: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -15799,6 +16918,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_62"
     },
     {
       "action": "snapshot",
@@ -15861,12 +16988,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_62",
+      "equals": 2,
+      "label": "hammer cast 62: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_62",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 62: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 62: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -15902,6 +17039,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_63"
     },
     {
       "action": "snapshot",
@@ -15964,12 +17109,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_63",
+      "equals": 2,
+      "label": "hammer cast 63: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_63",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 63: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 63: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -16005,6 +17160,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_64"
     },
     {
       "action": "snapshot",
@@ -16067,12 +17230,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_64",
+      "equals": 2,
+      "label": "hammer cast 64: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_64",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 64: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 64: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -16108,6 +17281,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_65"
     },
     {
       "action": "snapshot",
@@ -16170,12 +17351,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_65",
+      "equals": 2,
+      "label": "hammer cast 65: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_65",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 65: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 65: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -16211,6 +17402,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_66"
     },
     {
       "action": "snapshot",
@@ -16273,12 +17472,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_66",
+      "equals": 2,
+      "label": "hammer cast 66: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_66",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 66: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 66: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -16314,6 +17523,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_67"
     },
     {
       "action": "snapshot",
@@ -16376,12 +17593,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_67",
+      "equals": 2,
+      "label": "hammer cast 67: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_67",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 67: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 67: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -16417,6 +17644,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_68"
     },
     {
       "action": "snapshot",
@@ -16479,12 +17714,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_68",
+      "equals": 2,
+      "label": "hammer cast 68: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_68",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 68: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 68: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -16520,6 +17765,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_69"
     },
     {
       "action": "snapshot",
@@ -16582,12 +17835,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_69",
+      "equals": 2,
+      "label": "hammer cast 69: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_69",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 69: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 69: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -16623,6 +17886,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_70"
     },
     {
       "action": "snapshot",
@@ -16685,12 +17956,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_70",
+      "equals": 2,
+      "label": "hammer cast 70: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_70",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 70: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 70: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -16726,6 +18007,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_71"
     },
     {
       "action": "snapshot",
@@ -16788,12 +18077,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_71",
+      "equals": 2,
+      "label": "hammer cast 71: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_71",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 71: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 71: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -16829,6 +18128,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_72"
     },
     {
       "action": "snapshot",
@@ -16891,12 +18198,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_72",
+      "equals": 2,
+      "label": "hammer cast 72: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_72",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 72: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 72: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -16932,6 +18249,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_73"
     },
     {
       "action": "snapshot",
@@ -16994,12 +18319,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_73",
+      "equals": 2,
+      "label": "hammer cast 73: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_73",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 73: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 73: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -17035,6 +18370,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_74"
     },
     {
       "action": "snapshot",
@@ -17097,12 +18440,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_74",
+      "equals": 2,
+      "label": "hammer cast 74: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_74",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 74: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 74: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -17138,6 +18491,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_75"
     },
     {
       "action": "snapshot",
@@ -17200,12 +18561,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_75",
+      "equals": 2,
+      "label": "hammer cast 75: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_75",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 75: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 75: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -17241,6 +18612,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_76"
     },
     {
       "action": "snapshot",
@@ -17303,12 +18682,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_76",
+      "equals": 2,
+      "label": "hammer cast 76: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_76",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 76: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 76: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -17344,6 +18733,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_77"
     },
     {
       "action": "snapshot",
@@ -17406,12 +18803,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_77",
+      "equals": 2,
+      "label": "hammer cast 77: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_77",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 77: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 77: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -17447,6 +18854,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_78"
     },
     {
       "action": "snapshot",
@@ -17509,12 +18924,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_78",
+      "equals": 2,
+      "label": "hammer cast 78: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_78",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 78: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 78: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -17550,6 +18975,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_79"
     },
     {
       "action": "snapshot",
@@ -17612,12 +19045,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_79",
+      "equals": 2,
+      "label": "hammer cast 79: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_79",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 79: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 79: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -17653,6 +19096,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_80"
     },
     {
       "action": "snapshot",
@@ -17715,12 +19166,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_80",
+      "equals": 2,
+      "label": "hammer cast 80: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_80",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 80: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 80: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -17756,6 +19217,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_81"
     },
     {
       "action": "snapshot",
@@ -17818,12 +19287,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_81",
+      "equals": 2,
+      "label": "hammer cast 81: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_81",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 81: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 81: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -17859,6 +19338,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_82"
     },
     {
       "action": "snapshot",
@@ -17921,12 +19408,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_82",
+      "equals": 2,
+      "label": "hammer cast 82: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_82",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 82: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 82: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -17962,6 +19459,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_83"
     },
     {
       "action": "snapshot",
@@ -18024,12 +19529,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_83",
+      "equals": 2,
+      "label": "hammer cast 83: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_83",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 83: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 83: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -18065,6 +19580,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_84"
     },
     {
       "action": "snapshot",
@@ -18127,12 +19650,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_84",
+      "equals": 2,
+      "label": "hammer cast 84: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_84",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 84: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 84: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -18168,6 +19701,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_85"
     },
     {
       "action": "snapshot",
@@ -18230,12 +19771,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_85",
+      "equals": 2,
+      "label": "hammer cast 85: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_85",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 85: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 85: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -18271,6 +19822,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_86"
     },
     {
       "action": "snapshot",
@@ -18333,12 +19892,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_86",
+      "equals": 2,
+      "label": "hammer cast 86: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_86",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 86: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 86: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -18374,6 +19943,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_87"
     },
     {
       "action": "snapshot",
@@ -18436,12 +20013,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_87",
+      "equals": 2,
+      "label": "hammer cast 87: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_87",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 87: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 87: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -18477,6 +20064,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_88"
     },
     {
       "action": "snapshot",
@@ -18539,12 +20134,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_88",
+      "equals": 2,
+      "label": "hammer cast 88: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_88",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 88: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 88: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -18580,6 +20185,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_89"
     },
     {
       "action": "snapshot",
@@ -18642,12 +20255,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_89",
+      "equals": 2,
+      "label": "hammer cast 89: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_89",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 89: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 89: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -18683,6 +20306,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_90"
     },
     {
       "action": "snapshot",
@@ -18745,12 +20376,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_90",
+      "equals": 2,
+      "label": "hammer cast 90: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_90",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 90: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 90: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -18786,6 +20427,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_91"
     },
     {
       "action": "snapshot",
@@ -18848,12 +20497,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_91",
+      "equals": 2,
+      "label": "hammer cast 91: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_91",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 91: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 91: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -18889,6 +20548,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_92"
     },
     {
       "action": "snapshot",
@@ -18951,12 +20618,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_92",
+      "equals": 2,
+      "label": "hammer cast 92: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_92",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 92: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 92: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -18992,6 +20669,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_93"
     },
     {
       "action": "snapshot",
@@ -19054,12 +20739,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_93",
+      "equals": 2,
+      "label": "hammer cast 93: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_93",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 93: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 93: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -19095,6 +20790,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_94"
     },
     {
       "action": "snapshot",
@@ -19157,12 +20860,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_94",
+      "equals": 2,
+      "label": "hammer cast 94: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_94",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 94: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 94: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -19198,6 +20911,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_95"
     },
     {
       "action": "snapshot",
@@ -19260,12 +20981,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_95",
+      "equals": 2,
+      "label": "hammer cast 95: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_95",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 95: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 95: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -19301,6 +21032,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_96"
     },
     {
       "action": "snapshot",
@@ -19363,12 +21102,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_96",
+      "equals": 2,
+      "label": "hammer cast 96: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_96",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 96: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 96: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -19404,6 +21153,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_97"
     },
     {
       "action": "snapshot",
@@ -19466,12 +21223,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_97",
+      "equals": 2,
+      "label": "hammer cast 97: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_97",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 97: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 97: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -19507,6 +21274,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_98"
     },
     {
       "action": "snapshot",
@@ -19569,12 +21344,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_98",
+      "equals": 2,
+      "label": "hammer cast 98: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_98",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 98: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 98: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",
@@ -19610,6 +21395,14 @@
       "action": "reset_cooldown",
       "actor": "primalist",
       "spell": 520566
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "save_as": "hammer_heals_before_99"
     },
     {
       "action": "snapshot",
@@ -19672,12 +21465,22 @@
     {
       "action": "assert",
       "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 806073,
+      "target": "ally",
+      "relative_to": "hammer_heals_before_99",
+      "equals": 2,
+      "label": "hammer cast 99: main hand and triggered offhand each heal once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
       "metric": "spell_proc_count",
       "spell": 503718,
       "relative_to": "hammer_events_before_99",
       "min": 0,
-      "max": 1,
-      "label": "hammer heal 99: at most one native triggered proc"
+      "max": 2,
+      "label": "hammer cast 99: at most one native triggered proc per effective heal"
     },
     {
       "action": "wait",

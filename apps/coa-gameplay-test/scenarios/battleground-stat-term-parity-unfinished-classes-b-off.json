@@ -1,0 +1,2777 @@
+{
+  "schema": 1,
+  "name": "Battleground stat term parity off keeps the Starcaller, Knight of Xoroth and Venomancer hook stat terms at the own level",
+  "contract": "The key CoA.Battleground.WideBrackets.SpellParity.MatchStatTermsToTop is off (battleground_stat_term_parity false), so every value is today's. Rule (AscensionBattlegroundCombat::StatTermScope opened by Spell::HandleEffects, and StatTermReader in the class hook): while a lifted player resolves a SCHOOL_DAMAGE or HEAL effect against a player of the same non-arena battleground whose output ratio R applies to that effect, the attack power, ranged attack power, spell power, healing power and primary stat reads of the class hook for that spell and effect are multiplied by F = G / R; G is the growth of the stat term table (AscensionBattlegroundBracketsPolicy::StatTermBudget; spell and healing power 67.5 at level 20 and 102.5 at 29, attack and ranged attack power 168.5 and 250) or, for a primary stat, the player_class_stats value at level 29 over level 20; an int32 spell or healing power read is rounded. Stored stats and reads outside the effect are never scaled. Lever 1 is off (battleground_rank_catch_up with both members false). Warsong Gulch of the 10-29 bracket (lift level 29), harness default configuration. Windows: every truncation, rounding or ceiling of a chain also admits the neighbouring integer when its product is within 1e-4 + 1e-7 x |product| of an integer (float32 products of four-digit amounts). Every caster is level 20 and lifted to 29; Alliance Human casters cast at enemy (a level-29 Orc Necromancer, armor 50), Horde Undead casters at patient (a level-29 Human Necromancer, armor 56), heals land on the caster itself (health set to 100 of 1000000 before each cast). Stat and school fixtures: spell power, attack power and ranged attack power fixtures as listed; primary stats raised with the item stat auras 7465 / 7472 / 7478 / 486 and Fire spell power with 7683, each with its amount replaced (set_aura amount), so the converted term dominates the effect; every read is asserted outside, inside and after the casts. a20 (Starcaller 26): Starcall 800497: \"deals ${$m1+0+$spa*0.33} Arcane damage\"; StarcallerCoefficients {800497, 0, sp 0.33}. Reads (asserted): spell_power 6 10000. Base points 136-156 (DBC roll at level 20). R = 1.4870 (bare health at level 29 over level 20, player_class_stats), F_sp = 1.02119. Effect value 3435-3456 off and 3505-3525 inside a lifted cast with the key on. Each non-critical hit: off 2807-2826, on 2865-2882; excluded windows inverted 2752-2769; doubled 2923-2941; this state asserts 2807-2826. x20 (Knight of Xoroth 17): Chainwhip 800081: \"dealing ${$m1+0+$AP*0.45+$SP*0.25} Physical damage\"; XorothCoefficients {800081, 0, sp 0.25, ap 0.45, school 1} (spell power of the Physical mask, the 10000 fixture). Reads (asserted): attack_power 10150. Base points 12-13 (DBC roll at level 20). R = 1.5036 (bare health at level 29 over level 20, player_class_stats), F_sp = 1.00992, F_ap = 0.98674. Effect value 7079-7080 off and 7043-7044 inside a lifted cast with the key on. Each non-critical hit: off 4947-4948, on 4922-4923; excluded windows inverted 4972-4974; doubled 4897-4898; sp factor missing 4904-4905; ap factor missing 4964-4966; this state asserts 4947-4948. v20 (Venomancer 29): Venom Bolt 502872: \"Spew poison on an enemy, dealing ${$m1+0+$spn*.814} Nature damage\"; VenomancerCoefficients {502872, 0, sp 0.814, school 8}. Reads (asserted): spell_power 3 10000. Base points 90-102 (DBC roll at level 20). R = 1.5215 (bare health at level 29 over level 20, player_class_stats), F_sp = 0.99807. Effect value 8229-8242 off and 8214-8226 inside a lifted cast with the key on. Each non-critical hit: off 6196-6206, on 6185-6194; excluded windows inverted 6208-6218; doubled 6173-6182; this state asserts 6196-6206. Damage chain: trunc(value x (100 + PvP tuning effect 0) / 100) (aura 887088 + class, asserted), trunc(x 1.10) (the target's Necromancer PvP tuning 887111 effect 1, asserted), round(x R) (ModifySpellDamageTaken), for the Templar round(x 0.80) (CoA.Battleground.Templar.DamageScale), for Physical spells ceil(x (1 - armor / (armor + 85 x 29 + 400))) with the asserted target armor, then trunc(x 0.5) (Resilient Constitution 552011). Heal chain: trunc(value x healing done / 1000) (spell_healing_done of a 1000 point heal, asserted), then round(x R) (scaled_output of 1000, asserted). The DBC bonus multipliers of these effects are 0 or zeroed and their spell_bonus_data rows are 0, so the hook term is the only stat term. No probabilistic assertion: each burst waits until all ten casts landed (count without the critical filter reaches exactly 10, up to 5000 ms) before the per-hit minimum and maximum of the non-critical (and, for damage, unresisted) results are asserted; rolls are covered by the per-roll window; the only failure is ten critical or resisted results among ten, at most ((20 + 5) / 100)^10 = 9.5e-07 for damage with the critical and resist chances asserted; for heals ten critical heals in a row, with the base spell critical chance of a level-20 caster with no critical rating; misses, dodges and parries are excluded by 10000 spell, melee and ranged hit and expertise rating; power is refilled and the cooldown reset before every cast.",
+  "timeout_ms": 600000,
+  "location": {
+    "map": 0,
+    "x": -8914,
+    "y": -133,
+    "z": 80.6
+  },
+  "battleground_rank_catch_up": {
+    "raise_below_top": false,
+    "lower_above_top": false
+  },
+  "battleground_stat_term_parity": false,
+  "players": [
+    {
+      "id": "a20",
+      "race": 1,
+      "class": 26,
+      "level": 20,
+      "allow_regeneration": false,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "ranged_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "spell_power": 10000,
+      "attack_power": 10000
+    },
+    {
+      "id": "x20",
+      "race": 1,
+      "class": 17,
+      "level": 20,
+      "allow_regeneration": false,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "ranged_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "spell_power": 10000,
+      "attack_power": 10000
+    },
+    {
+      "id": "v20",
+      "race": 5,
+      "class": 29,
+      "level": 20,
+      "allow_regeneration": false,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "ranged_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "spell_power": 10000
+    },
+    {
+      "id": "patient",
+      "race": 1,
+      "class": 23,
+      "level": 29,
+      "allow_regeneration": false
+    },
+    {
+      "id": "enemy",
+      "race": 2,
+      "class": 23,
+      "level": 29,
+      "allow_regeneration": false
+    },
+    {
+      "id": "enemy2",
+      "race": 2,
+      "class": 23,
+      "level": 29,
+      "allow_regeneration": false
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground a20 has output ratio 1",
+      "actor": "a20",
+      "metric": "battleground_output_ratio",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground a20 Arcane spell power read is 10000",
+      "actor": "a20",
+      "metric": "spell_power",
+      "equals": 10000,
+      "school": 6
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground a20 Starcall 800497 effect 0 is the own-level 3435-3456",
+      "actor": "a20",
+      "metric": "spell_effect_value",
+      "spell": 800497,
+      "effect": 0,
+      "min": 3435,
+      "max": 3456
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground x20 has output ratio 1",
+      "actor": "x20",
+      "metric": "battleground_output_ratio",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground x20 attack power read is 10150",
+      "actor": "x20",
+      "metric": "attack_power",
+      "equals": 10150
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground x20 Chainwhip 800081 effect 0 is the own-level 7079-7080",
+      "actor": "x20",
+      "metric": "spell_effect_value",
+      "spell": 800081,
+      "effect": 0,
+      "min": 7079,
+      "max": 7080
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground v20 has output ratio 1",
+      "actor": "v20",
+      "metric": "battleground_output_ratio",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground v20 Nature spell power read is 10000",
+      "actor": "v20",
+      "metric": "spell_power",
+      "equals": 10000,
+      "school": 3
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground v20 Venom Bolt 502872 effect 0 is the own-level 8229-8242",
+      "actor": "v20",
+      "metric": "spell_effect_value",
+      "spell": 502872,
+      "effect": 0,
+      "min": 8229,
+      "max": 8242
+    },
+    {
+      "action": "client_packet",
+      "actor": "a20",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "v20",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "x20",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "enemy",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "patient",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "enemy2",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "a20 is invited to the 10-29 bracket",
+      "actor": "a20",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "v20 is invited to the 10-29 bracket",
+      "actor": "v20",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "x20 is invited to the 10-29 bracket",
+      "actor": "x20",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "enemy is invited to the 10-29 bracket",
+      "actor": "enemy",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "patient is invited to the 10-29 bracket",
+      "actor": "patient",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "enemy2 is invited to the 10-29 bracket",
+      "actor": "enemy2",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "a20",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "a20"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "a20 enters Warsong Gulch",
+      "actor": "a20",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "v20",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "v20"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "v20 enters Warsong Gulch",
+      "actor": "v20",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "x20",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "x20"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "x20 enters Warsong Gulch",
+      "actor": "x20",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "enemy",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "enemy"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "enemy enters Warsong Gulch",
+      "actor": "enemy",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "patient",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "patient"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "patient enters Warsong Gulch",
+      "actor": "patient",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "enemy2",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "enemy2"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "enemy2 enters Warsong Gulch",
+      "actor": "enemy2",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "teleport",
+      "label": "a20 meets the others outdoors",
+      "actor": "a20",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "v20 meets the others outdoors",
+      "actor": "v20",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "x20 meets the others outdoors",
+      "actor": "x20",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "enemy meets the others outdoors",
+      "actor": "enemy",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "patient meets the others outdoors",
+      "actor": "patient",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "enemy2 meets the others outdoors",
+      "actor": "enemy2",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "a20 fights for the expected side",
+      "actor": "a20",
+      "metric": "battleground_team",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "v20 fights for the expected side",
+      "actor": "v20",
+      "metric": "battleground_team",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "x20 fights for the expected side",
+      "actor": "x20",
+      "metric": "battleground_team",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "enemy fights for the expected side",
+      "actor": "enemy",
+      "metric": "battleground_team",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "patient fights for the expected side",
+      "actor": "patient",
+      "metric": "battleground_team",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "enemy2 fights for the expected side",
+      "actor": "enemy2",
+      "metric": "battleground_team",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "Warsong Gulch is in progress",
+      "actor": "a20",
+      "metric": "battleground_status",
+      "equals": 3,
+      "within_ms": 180000
+    },
+    {
+      "action": "teleport",
+      "label": "a20 meets the others again once the match starts",
+      "actor": "a20",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "v20 meets the others again once the match starts",
+      "actor": "v20",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "x20 meets the others again once the match starts",
+      "actor": "x20",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "enemy meets the others again once the match starts",
+      "actor": "enemy",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "patient meets the others again once the match starts",
+      "actor": "patient",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "enemy2 meets the others again once the match starts",
+      "actor": "enemy2",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "label": "a20 loses the entry Honorless Target",
+      "actor": "a20",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "v20 loses the entry Honorless Target",
+      "actor": "v20",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "x20 loses the entry Honorless Target",
+      "actor": "x20",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "enemy loses the entry Honorless Target",
+      "actor": "enemy",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "patient loses the entry Honorless Target",
+      "actor": "patient",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "enemy2 loses the entry Honorless Target",
+      "actor": "enemy2",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "enemy carries Resilient Constitution 552011",
+      "actor": "enemy",
+      "metric": "aura",
+      "spell": 552011,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "enemy Necromancer PvP tuning aura 887111 effect 1 (damage taken from players) is 10 percent",
+      "actor": "enemy",
+      "metric": "aura_amount",
+      "spell": 887111,
+      "effect": 1,
+      "equals": 10
+    },
+    {
+      "action": "assert",
+      "label": "enemy armor is 50",
+      "actor": "enemy",
+      "metric": "armor",
+      "equals": 50
+    },
+    {
+      "action": "assert",
+      "label": "patient carries Resilient Constitution 552011",
+      "actor": "patient",
+      "metric": "aura",
+      "spell": 552011,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "patient Necromancer PvP tuning aura 887111 effect 1 (damage taken from players) is 10 percent",
+      "actor": "patient",
+      "metric": "aura_amount",
+      "spell": 887111,
+      "effect": 1,
+      "equals": 10
+    },
+    {
+      "action": "assert",
+      "label": "patient armor is 56",
+      "actor": "patient",
+      "metric": "armor",
+      "equals": 56
+    },
+    {
+      "action": "assert",
+      "label": "a20 has the Starcaller output ratio 1.4870",
+      "actor": "a20",
+      "metric": "battleground_output_ratio",
+      "min": 1.4869,
+      "max": 1.4871
+    },
+    {
+      "action": "assert",
+      "label": "a20 PvP tuning aura 887114 effect 0 (damage done to players) is 0 percent",
+      "actor": "a20",
+      "metric": "aura_amount",
+      "spell": 887114,
+      "effect": 0,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "a20 Starcall critical chance on enemy is at most 20 percent",
+      "actor": "a20",
+      "metric": "spell_taken_crit_chance",
+      "spell": 800497,
+      "target": "enemy",
+      "max": 20
+    },
+    {
+      "action": "assert",
+      "label": "a20 resist chance on enemy is at most 5 percent",
+      "actor": "a20",
+      "metric": "spell_resist_chance",
+      "school": 6,
+      "target": "enemy",
+      "max": 5
+    },
+    {
+      "action": "assert",
+      "label": "Inside the battleground a20 Arcane spell power read is 10000",
+      "actor": "a20",
+      "metric": "spell_power",
+      "equals": 10000,
+      "school": 6
+    },
+    {
+      "action": "assert",
+      "label": "a20 Starcall 800497 effect 0 read outside any cast is the own-level 3435-3456 in both states",
+      "actor": "a20",
+      "metric": "spell_effect_value",
+      "spell": 800497,
+      "effect": 0,
+      "min": 3435,
+      "max": 3456
+    },
+    {
+      "action": "assert",
+      "label": "a20 scaled_output of 1000 from Starcall at enemy is 1487",
+      "actor": "a20",
+      "metric": "scaled_output",
+      "target": "enemy",
+      "amount": 1000,
+      "spell": 800497,
+      "healing": false,
+      "equals": 1487
+    },
+    {
+      "action": "assert",
+      "label": "x20 has the Knight of Xoroth output ratio 1.5036",
+      "actor": "x20",
+      "metric": "battleground_output_ratio",
+      "min": 1.5035,
+      "max": 1.5037
+    },
+    {
+      "action": "assert",
+      "label": "x20 PvP tuning aura 887105 effect 0 (damage done to players) is -14 percent",
+      "actor": "x20",
+      "metric": "aura_amount",
+      "spell": 887105,
+      "effect": 0,
+      "equals": -14
+    },
+    {
+      "action": "assert",
+      "label": "x20 Chainwhip critical chance on enemy is at most 20 percent",
+      "actor": "x20",
+      "metric": "spell_taken_crit_chance",
+      "spell": 800081,
+      "target": "enemy",
+      "max": 20
+    },
+    {
+      "action": "assert",
+      "label": "Inside the battleground x20 attack power read is 10150",
+      "actor": "x20",
+      "metric": "attack_power",
+      "equals": 10150
+    },
+    {
+      "action": "assert",
+      "label": "x20 Chainwhip 800081 effect 0 read outside any cast is the own-level 7079-7080 in both states",
+      "actor": "x20",
+      "metric": "spell_effect_value",
+      "spell": 800081,
+      "effect": 0,
+      "min": 7079,
+      "max": 7080
+    },
+    {
+      "action": "assert",
+      "label": "x20 scaled_output of 1000 from Chainwhip at enemy is 1504",
+      "actor": "x20",
+      "metric": "scaled_output",
+      "target": "enemy",
+      "amount": 1000,
+      "spell": 800081,
+      "healing": false,
+      "equals": 1504
+    },
+    {
+      "action": "assert",
+      "label": "v20 has the Venomancer output ratio 1.5215",
+      "actor": "v20",
+      "metric": "battleground_output_ratio",
+      "min": 1.5214,
+      "max": 1.5216
+    },
+    {
+      "action": "assert",
+      "label": "v20 PvP tuning aura 887117 effect 0 (damage done to players) is -10 percent",
+      "actor": "v20",
+      "metric": "aura_amount",
+      "spell": 887117,
+      "effect": 0,
+      "equals": -10
+    },
+    {
+      "action": "assert",
+      "label": "v20 Venom Bolt critical chance on patient is at most 20 percent",
+      "actor": "v20",
+      "metric": "spell_taken_crit_chance",
+      "spell": 502872,
+      "target": "patient",
+      "max": 20
+    },
+    {
+      "action": "assert",
+      "label": "v20 resist chance on patient is at most 5 percent",
+      "actor": "v20",
+      "metric": "spell_resist_chance",
+      "school": 3,
+      "target": "patient",
+      "max": 5
+    },
+    {
+      "action": "assert",
+      "label": "Inside the battleground v20 Nature spell power read is 10000",
+      "actor": "v20",
+      "metric": "spell_power",
+      "equals": 10000,
+      "school": 3
+    },
+    {
+      "action": "assert",
+      "label": "v20 Venom Bolt 502872 effect 0 read outside any cast is the own-level 8229-8242 in both states",
+      "actor": "v20",
+      "metric": "spell_effect_value",
+      "spell": 502872,
+      "effect": 0,
+      "min": 8229,
+      "max": 8242
+    },
+    {
+      "action": "assert",
+      "label": "v20 scaled_output of 1000 from Venom Bolt at patient is 1521",
+      "actor": "v20",
+      "metric": "scaled_output",
+      "target": "patient",
+      "amount": 1000,
+      "spell": 502872,
+      "healing": false,
+      "equals": 1521
+    },
+    {
+      "action": "snapshot",
+      "label": "a20 attack_power before the casts",
+      "actor": "a20",
+      "metric": "attack_power",
+      "save_as": "a20_attack_power"
+    },
+    {
+      "action": "snapshot",
+      "label": "a20 ranged_attack_power before the casts",
+      "actor": "a20",
+      "metric": "ranged_attack_power",
+      "save_as": "a20_ranged_attack_power"
+    },
+    {
+      "action": "snapshot",
+      "label": "a20 spell_power before the casts",
+      "actor": "a20",
+      "metric": "spell_power",
+      "save_as": "a20_spell_power_2",
+      "school": 2
+    },
+    {
+      "action": "snapshot",
+      "label": "a20 spell_power before the casts",
+      "actor": "a20",
+      "metric": "spell_power",
+      "save_as": "a20_spell_power_5",
+      "school": 5
+    },
+    {
+      "action": "snapshot",
+      "label": "a20 healing_power before the casts",
+      "actor": "a20",
+      "metric": "healing_power",
+      "save_as": "a20_healing_power_1",
+      "school": 1
+    },
+    {
+      "action": "snapshot",
+      "label": "a20 stat before the casts",
+      "actor": "a20",
+      "metric": "stat",
+      "save_as": "a20_stat_0",
+      "stat": 0
+    },
+    {
+      "action": "snapshot",
+      "label": "a20 stat before the casts",
+      "actor": "a20",
+      "metric": "stat",
+      "save_as": "a20_stat_1",
+      "stat": 1
+    },
+    {
+      "action": "snapshot",
+      "label": "a20 stat before the casts",
+      "actor": "a20",
+      "metric": "stat",
+      "save_as": "a20_stat_2",
+      "stat": 2
+    },
+    {
+      "action": "snapshot",
+      "label": "a20 stat before the casts",
+      "actor": "a20",
+      "metric": "stat",
+      "save_as": "a20_stat_3",
+      "stat": 3
+    },
+    {
+      "action": "snapshot",
+      "label": "a20 stat before the casts",
+      "actor": "a20",
+      "metric": "stat",
+      "save_as": "a20_stat_4",
+      "stat": 4
+    },
+    {
+      "action": "snapshot",
+      "label": "x20 attack_power before the casts",
+      "actor": "x20",
+      "metric": "attack_power",
+      "save_as": "x20_attack_power"
+    },
+    {
+      "action": "snapshot",
+      "label": "x20 ranged_attack_power before the casts",
+      "actor": "x20",
+      "metric": "ranged_attack_power",
+      "save_as": "x20_ranged_attack_power"
+    },
+    {
+      "action": "snapshot",
+      "label": "x20 spell_power before the casts",
+      "actor": "x20",
+      "metric": "spell_power",
+      "save_as": "x20_spell_power_2",
+      "school": 2
+    },
+    {
+      "action": "snapshot",
+      "label": "x20 spell_power before the casts",
+      "actor": "x20",
+      "metric": "spell_power",
+      "save_as": "x20_spell_power_5",
+      "school": 5
+    },
+    {
+      "action": "snapshot",
+      "label": "x20 healing_power before the casts",
+      "actor": "x20",
+      "metric": "healing_power",
+      "save_as": "x20_healing_power_1",
+      "school": 1
+    },
+    {
+      "action": "snapshot",
+      "label": "x20 stat before the casts",
+      "actor": "x20",
+      "metric": "stat",
+      "save_as": "x20_stat_0",
+      "stat": 0
+    },
+    {
+      "action": "snapshot",
+      "label": "x20 stat before the casts",
+      "actor": "x20",
+      "metric": "stat",
+      "save_as": "x20_stat_1",
+      "stat": 1
+    },
+    {
+      "action": "snapshot",
+      "label": "x20 stat before the casts",
+      "actor": "x20",
+      "metric": "stat",
+      "save_as": "x20_stat_2",
+      "stat": 2
+    },
+    {
+      "action": "snapshot",
+      "label": "x20 stat before the casts",
+      "actor": "x20",
+      "metric": "stat",
+      "save_as": "x20_stat_3",
+      "stat": 3
+    },
+    {
+      "action": "snapshot",
+      "label": "x20 stat before the casts",
+      "actor": "x20",
+      "metric": "stat",
+      "save_as": "x20_stat_4",
+      "stat": 4
+    },
+    {
+      "action": "snapshot",
+      "label": "v20 attack_power before the casts",
+      "actor": "v20",
+      "metric": "attack_power",
+      "save_as": "v20_attack_power"
+    },
+    {
+      "action": "snapshot",
+      "label": "v20 ranged_attack_power before the casts",
+      "actor": "v20",
+      "metric": "ranged_attack_power",
+      "save_as": "v20_ranged_attack_power"
+    },
+    {
+      "action": "snapshot",
+      "label": "v20 spell_power before the casts",
+      "actor": "v20",
+      "metric": "spell_power",
+      "save_as": "v20_spell_power_2",
+      "school": 2
+    },
+    {
+      "action": "snapshot",
+      "label": "v20 spell_power before the casts",
+      "actor": "v20",
+      "metric": "spell_power",
+      "save_as": "v20_spell_power_5",
+      "school": 5
+    },
+    {
+      "action": "snapshot",
+      "label": "v20 healing_power before the casts",
+      "actor": "v20",
+      "metric": "healing_power",
+      "save_as": "v20_healing_power_1",
+      "school": 1
+    },
+    {
+      "action": "snapshot",
+      "label": "v20 stat before the casts",
+      "actor": "v20",
+      "metric": "stat",
+      "save_as": "v20_stat_0",
+      "stat": 0
+    },
+    {
+      "action": "snapshot",
+      "label": "v20 stat before the casts",
+      "actor": "v20",
+      "metric": "stat",
+      "save_as": "v20_stat_1",
+      "stat": 1
+    },
+    {
+      "action": "snapshot",
+      "label": "v20 stat before the casts",
+      "actor": "v20",
+      "metric": "stat",
+      "save_as": "v20_stat_2",
+      "stat": 2
+    },
+    {
+      "action": "snapshot",
+      "label": "v20 stat before the casts",
+      "actor": "v20",
+      "metric": "stat",
+      "save_as": "v20_stat_3",
+      "stat": 3
+    },
+    {
+      "action": "snapshot",
+      "label": "v20 stat before the casts",
+      "actor": "v20",
+      "metric": "stat",
+      "save_as": "v20_stat_4",
+      "stat": 4
+    },
+    {
+      "action": "learn",
+      "actor": "a20",
+      "spell": 800497
+    },
+    {
+      "action": "learn",
+      "actor": "x20",
+      "spell": 800081
+    },
+    {
+      "action": "learn",
+      "actor": "v20",
+      "spell": 502872
+    },
+    {
+      "action": "set_health",
+      "label": "a20 is set to 1000000 health before the a20 burst",
+      "actor": "a20",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "label": "v20 is set to 1000000 health before the a20 burst",
+      "actor": "v20",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "label": "x20 is set to 1000000 health before the a20 burst",
+      "actor": "x20",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "label": "enemy is set to 1000000 health before the a20 burst",
+      "actor": "enemy",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "label": "patient is set to 1000000 health before the a20 burst",
+      "actor": "patient",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "label": "enemy2 is set to 1000000 health before the a20 burst",
+      "actor": "enemy2",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "enemy",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_power",
+      "actor": "a20",
+      "power": 0,
+      "value": 379
+    },
+    {
+      "action": "set_power",
+      "actor": "a20",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a20",
+      "spell": 800497
+    },
+    {
+      "action": "cast",
+      "label": "a20 casts Starcall 800497 at enemy (1)",
+      "actor": "a20",
+      "spell": 800497,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2100
+    },
+    {
+      "action": "set_health",
+      "actor": "enemy",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_power",
+      "actor": "a20",
+      "power": 0,
+      "value": 379
+    },
+    {
+      "action": "set_power",
+      "actor": "a20",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a20",
+      "spell": 800497
+    },
+    {
+      "action": "cast",
+      "label": "a20 casts Starcall 800497 at enemy (2)",
+      "actor": "a20",
+      "spell": 800497,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2100
+    },
+    {
+      "action": "set_health",
+      "actor": "enemy",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_power",
+      "actor": "a20",
+      "power": 0,
+      "value": 379
+    },
+    {
+      "action": "set_power",
+      "actor": "a20",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a20",
+      "spell": 800497
+    },
+    {
+      "action": "cast",
+      "label": "a20 casts Starcall 800497 at enemy (3)",
+      "actor": "a20",
+      "spell": 800497,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2100
+    },
+    {
+      "action": "set_health",
+      "actor": "enemy",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_power",
+      "actor": "a20",
+      "power": 0,
+      "value": 379
+    },
+    {
+      "action": "set_power",
+      "actor": "a20",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a20",
+      "spell": 800497
+    },
+    {
+      "action": "cast",
+      "label": "a20 casts Starcall 800497 at enemy (4)",
+      "actor": "a20",
+      "spell": 800497,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2100
+    },
+    {
+      "action": "set_health",
+      "actor": "enemy",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_power",
+      "actor": "a20",
+      "power": 0,
+      "value": 379
+    },
+    {
+      "action": "set_power",
+      "actor": "a20",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a20",
+      "spell": 800497
+    },
+    {
+      "action": "cast",
+      "label": "a20 casts Starcall 800497 at enemy (5)",
+      "actor": "a20",
+      "spell": 800497,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2100
+    },
+    {
+      "action": "set_health",
+      "actor": "enemy",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_power",
+      "actor": "a20",
+      "power": 0,
+      "value": 379
+    },
+    {
+      "action": "set_power",
+      "actor": "a20",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a20",
+      "spell": 800497
+    },
+    {
+      "action": "cast",
+      "label": "a20 casts Starcall 800497 at enemy (6)",
+      "actor": "a20",
+      "spell": 800497,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2100
+    },
+    {
+      "action": "set_health",
+      "actor": "enemy",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_power",
+      "actor": "a20",
+      "power": 0,
+      "value": 379
+    },
+    {
+      "action": "set_power",
+      "actor": "a20",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a20",
+      "spell": 800497
+    },
+    {
+      "action": "cast",
+      "label": "a20 casts Starcall 800497 at enemy (7)",
+      "actor": "a20",
+      "spell": 800497,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2100
+    },
+    {
+      "action": "set_health",
+      "actor": "enemy",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_power",
+      "actor": "a20",
+      "power": 0,
+      "value": 379
+    },
+    {
+      "action": "set_power",
+      "actor": "a20",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a20",
+      "spell": 800497
+    },
+    {
+      "action": "cast",
+      "label": "a20 casts Starcall 800497 at enemy (8)",
+      "actor": "a20",
+      "spell": 800497,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2100
+    },
+    {
+      "action": "set_health",
+      "actor": "enemy",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_power",
+      "actor": "a20",
+      "power": 0,
+      "value": 379
+    },
+    {
+      "action": "set_power",
+      "actor": "a20",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a20",
+      "spell": 800497
+    },
+    {
+      "action": "cast",
+      "label": "a20 casts Starcall 800497 at enemy (9)",
+      "actor": "a20",
+      "spell": 800497,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2100
+    },
+    {
+      "action": "set_health",
+      "actor": "enemy",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_power",
+      "actor": "a20",
+      "power": 0,
+      "value": 379
+    },
+    {
+      "action": "set_power",
+      "actor": "a20",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a20",
+      "spell": 800497
+    },
+    {
+      "action": "cast",
+      "label": "a20 casts Starcall 800497 at enemy (10)",
+      "actor": "a20",
+      "spell": 800497,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2100
+    },
+    {
+      "action": "assert",
+      "label": "All ten a20 Starcall 800497 damages on enemy landed, critical or not",
+      "actor": "a20",
+      "metric": "spell_damage_count",
+      "spell": 800497,
+      "target": "enemy",
+      "equals": 10,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "At least one non-critical a20 Starcall damage landed",
+      "actor": "a20",
+      "metric": "spell_damage_count",
+      "min": 1,
+      "spell": 800497,
+      "target": "enemy",
+      "critical": false,
+      "resisted": false
+    },
+    {
+      "action": "assert",
+      "label": "Every non-critical a20 Starcall 800497 damage on enemy is 2807-2826 (spell_damage_min)",
+      "actor": "a20",
+      "metric": "spell_damage_min",
+      "min": 2807,
+      "max": 2826,
+      "spell": 800497,
+      "target": "enemy",
+      "critical": false,
+      "resisted": false
+    },
+    {
+      "action": "assert",
+      "label": "Every non-critical a20 Starcall 800497 damage on enemy is 2807-2826 (spell_damage_max)",
+      "actor": "a20",
+      "metric": "spell_damage_max",
+      "min": 2807,
+      "max": 2826,
+      "spell": 800497,
+      "target": "enemy",
+      "critical": false,
+      "resisted": false
+    },
+    {
+      "action": "set_health",
+      "label": "a20 is set to 1000000 health before the x20 burst",
+      "actor": "a20",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "label": "v20 is set to 1000000 health before the x20 burst",
+      "actor": "v20",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "label": "x20 is set to 1000000 health before the x20 burst",
+      "actor": "x20",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "label": "enemy is set to 1000000 health before the x20 burst",
+      "actor": "enemy",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "label": "patient is set to 1000000 health before the x20 burst",
+      "actor": "patient",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "label": "enemy2 is set to 1000000 health before the x20 burst",
+      "actor": "enemy2",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "enemy",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_power",
+      "actor": "x20",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "x20",
+      "spell": 800081
+    },
+    {
+      "action": "cast",
+      "label": "x20 casts Chainwhip 800081 at enemy (1)",
+      "actor": "x20",
+      "spell": 800081,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_health",
+      "actor": "enemy",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_power",
+      "actor": "x20",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "x20",
+      "spell": 800081
+    },
+    {
+      "action": "cast",
+      "label": "x20 casts Chainwhip 800081 at enemy (2)",
+      "actor": "x20",
+      "spell": 800081,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_health",
+      "actor": "enemy",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_power",
+      "actor": "x20",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "x20",
+      "spell": 800081
+    },
+    {
+      "action": "cast",
+      "label": "x20 casts Chainwhip 800081 at enemy (3)",
+      "actor": "x20",
+      "spell": 800081,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_health",
+      "actor": "enemy",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_power",
+      "actor": "x20",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "x20",
+      "spell": 800081
+    },
+    {
+      "action": "cast",
+      "label": "x20 casts Chainwhip 800081 at enemy (4)",
+      "actor": "x20",
+      "spell": 800081,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_health",
+      "actor": "enemy",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_power",
+      "actor": "x20",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "x20",
+      "spell": 800081
+    },
+    {
+      "action": "cast",
+      "label": "x20 casts Chainwhip 800081 at enemy (5)",
+      "actor": "x20",
+      "spell": 800081,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_health",
+      "actor": "enemy",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_power",
+      "actor": "x20",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "x20",
+      "spell": 800081
+    },
+    {
+      "action": "cast",
+      "label": "x20 casts Chainwhip 800081 at enemy (6)",
+      "actor": "x20",
+      "spell": 800081,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_health",
+      "actor": "enemy",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_power",
+      "actor": "x20",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "x20",
+      "spell": 800081
+    },
+    {
+      "action": "cast",
+      "label": "x20 casts Chainwhip 800081 at enemy (7)",
+      "actor": "x20",
+      "spell": 800081,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_health",
+      "actor": "enemy",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_power",
+      "actor": "x20",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "x20",
+      "spell": 800081
+    },
+    {
+      "action": "cast",
+      "label": "x20 casts Chainwhip 800081 at enemy (8)",
+      "actor": "x20",
+      "spell": 800081,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_health",
+      "actor": "enemy",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_power",
+      "actor": "x20",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "x20",
+      "spell": 800081
+    },
+    {
+      "action": "cast",
+      "label": "x20 casts Chainwhip 800081 at enemy (9)",
+      "actor": "x20",
+      "spell": 800081,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_health",
+      "actor": "enemy",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_power",
+      "actor": "x20",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "x20",
+      "spell": 800081
+    },
+    {
+      "action": "cast",
+      "label": "x20 casts Chainwhip 800081 at enemy (10)",
+      "actor": "x20",
+      "spell": 800081,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "All ten x20 Chainwhip 800081 damages on enemy landed, critical or not",
+      "actor": "x20",
+      "metric": "spell_damage_count",
+      "spell": 800081,
+      "target": "enemy",
+      "equals": 10,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "At least one non-critical x20 Chainwhip damage landed",
+      "actor": "x20",
+      "metric": "spell_damage_count",
+      "min": 1,
+      "spell": 800081,
+      "target": "enemy",
+      "critical": false,
+      "resisted": false
+    },
+    {
+      "action": "assert",
+      "label": "Every non-critical x20 Chainwhip 800081 damage on enemy is 4947-4948 (spell_damage_min)",
+      "actor": "x20",
+      "metric": "spell_damage_min",
+      "min": 4947,
+      "max": 4948,
+      "spell": 800081,
+      "target": "enemy",
+      "critical": false,
+      "resisted": false
+    },
+    {
+      "action": "assert",
+      "label": "Every non-critical x20 Chainwhip 800081 damage on enemy is 4947-4948 (spell_damage_max)",
+      "actor": "x20",
+      "metric": "spell_damage_max",
+      "min": 4947,
+      "max": 4948,
+      "spell": 800081,
+      "target": "enemy",
+      "critical": false,
+      "resisted": false
+    },
+    {
+      "action": "set_health",
+      "label": "a20 is set to 1000000 health before the v20 burst",
+      "actor": "a20",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "label": "v20 is set to 1000000 health before the v20 burst",
+      "actor": "v20",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "label": "x20 is set to 1000000 health before the v20 burst",
+      "actor": "x20",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "label": "enemy is set to 1000000 health before the v20 burst",
+      "actor": "enemy",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "label": "patient is set to 1000000 health before the v20 burst",
+      "actor": "patient",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "label": "enemy2 is set to 1000000 health before the v20 burst",
+      "actor": "enemy2",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "patient",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_power",
+      "actor": "v20",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "set_power",
+      "actor": "v20",
+      "power": 0,
+      "value": 370
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "v20",
+      "spell": 502872
+    },
+    {
+      "action": "cast",
+      "label": "v20 casts Venom Bolt 502872 at patient (1)",
+      "actor": "v20",
+      "spell": 502872,
+      "target": "patient",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "set_health",
+      "actor": "patient",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_power",
+      "actor": "v20",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "set_power",
+      "actor": "v20",
+      "power": 0,
+      "value": 370
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "v20",
+      "spell": 502872
+    },
+    {
+      "action": "cast",
+      "label": "v20 casts Venom Bolt 502872 at patient (2)",
+      "actor": "v20",
+      "spell": 502872,
+      "target": "patient",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "set_health",
+      "actor": "patient",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_power",
+      "actor": "v20",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "set_power",
+      "actor": "v20",
+      "power": 0,
+      "value": 370
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "v20",
+      "spell": 502872
+    },
+    {
+      "action": "cast",
+      "label": "v20 casts Venom Bolt 502872 at patient (3)",
+      "actor": "v20",
+      "spell": 502872,
+      "target": "patient",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "set_health",
+      "actor": "patient",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_power",
+      "actor": "v20",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "set_power",
+      "actor": "v20",
+      "power": 0,
+      "value": 370
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "v20",
+      "spell": 502872
+    },
+    {
+      "action": "cast",
+      "label": "v20 casts Venom Bolt 502872 at patient (4)",
+      "actor": "v20",
+      "spell": 502872,
+      "target": "patient",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "set_health",
+      "actor": "patient",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_power",
+      "actor": "v20",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "set_power",
+      "actor": "v20",
+      "power": 0,
+      "value": 370
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "v20",
+      "spell": 502872
+    },
+    {
+      "action": "cast",
+      "label": "v20 casts Venom Bolt 502872 at patient (5)",
+      "actor": "v20",
+      "spell": 502872,
+      "target": "patient",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "set_health",
+      "actor": "patient",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_power",
+      "actor": "v20",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "set_power",
+      "actor": "v20",
+      "power": 0,
+      "value": 370
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "v20",
+      "spell": 502872
+    },
+    {
+      "action": "cast",
+      "label": "v20 casts Venom Bolt 502872 at patient (6)",
+      "actor": "v20",
+      "spell": 502872,
+      "target": "patient",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "set_health",
+      "actor": "patient",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_power",
+      "actor": "v20",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "set_power",
+      "actor": "v20",
+      "power": 0,
+      "value": 370
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "v20",
+      "spell": 502872
+    },
+    {
+      "action": "cast",
+      "label": "v20 casts Venom Bolt 502872 at patient (7)",
+      "actor": "v20",
+      "spell": 502872,
+      "target": "patient",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "set_health",
+      "actor": "patient",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_power",
+      "actor": "v20",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "set_power",
+      "actor": "v20",
+      "power": 0,
+      "value": 370
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "v20",
+      "spell": 502872
+    },
+    {
+      "action": "cast",
+      "label": "v20 casts Venom Bolt 502872 at patient (8)",
+      "actor": "v20",
+      "spell": 502872,
+      "target": "patient",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "set_health",
+      "actor": "patient",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_power",
+      "actor": "v20",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "set_power",
+      "actor": "v20",
+      "power": 0,
+      "value": 370
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "v20",
+      "spell": 502872
+    },
+    {
+      "action": "cast",
+      "label": "v20 casts Venom Bolt 502872 at patient (9)",
+      "actor": "v20",
+      "spell": 502872,
+      "target": "patient",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "set_health",
+      "actor": "patient",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_power",
+      "actor": "v20",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "set_power",
+      "actor": "v20",
+      "power": 0,
+      "value": 370
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "v20",
+      "spell": 502872
+    },
+    {
+      "action": "cast",
+      "label": "v20 casts Venom Bolt 502872 at patient (10)",
+      "actor": "v20",
+      "spell": 502872,
+      "target": "patient",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "assert",
+      "label": "All ten v20 Venom Bolt 502872 damages on patient landed, critical or not",
+      "actor": "v20",
+      "metric": "spell_damage_count",
+      "spell": 502872,
+      "target": "patient",
+      "equals": 10,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "At least one non-critical v20 Venom Bolt damage landed",
+      "actor": "v20",
+      "metric": "spell_damage_count",
+      "min": 1,
+      "spell": 502872,
+      "target": "patient",
+      "critical": false,
+      "resisted": false
+    },
+    {
+      "action": "assert",
+      "label": "Every non-critical v20 Venom Bolt 502872 damage on patient is 6196-6206 (spell_damage_min)",
+      "actor": "v20",
+      "metric": "spell_damage_min",
+      "min": 6196,
+      "max": 6206,
+      "spell": 502872,
+      "target": "patient",
+      "critical": false,
+      "resisted": false
+    },
+    {
+      "action": "assert",
+      "label": "Every non-critical v20 Venom Bolt 502872 damage on patient is 6196-6206 (spell_damage_max)",
+      "actor": "v20",
+      "metric": "spell_damage_max",
+      "min": 6196,
+      "max": 6206,
+      "spell": 502872,
+      "target": "patient",
+      "critical": false,
+      "resisted": false
+    },
+    {
+      "action": "assert",
+      "label": "a20 attack_power {} after the casts equals the read before",
+      "actor": "a20",
+      "metric": "attack_power",
+      "relative_to": "a20_attack_power",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "a20 ranged_attack_power {} after the casts equals the read before",
+      "actor": "a20",
+      "metric": "ranged_attack_power",
+      "relative_to": "a20_ranged_attack_power",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "a20 spell_power {'school': 2} after the casts equals the read before",
+      "actor": "a20",
+      "metric": "spell_power",
+      "relative_to": "a20_spell_power_2",
+      "equals": 0,
+      "school": 2
+    },
+    {
+      "action": "assert",
+      "label": "a20 spell_power {'school': 5} after the casts equals the read before",
+      "actor": "a20",
+      "metric": "spell_power",
+      "relative_to": "a20_spell_power_5",
+      "equals": 0,
+      "school": 5
+    },
+    {
+      "action": "assert",
+      "label": "a20 healing_power {'school': 1} after the casts equals the read before",
+      "actor": "a20",
+      "metric": "healing_power",
+      "relative_to": "a20_healing_power_1",
+      "equals": 0,
+      "school": 1
+    },
+    {
+      "action": "assert",
+      "label": "a20 stat {'stat': 0} after the casts equals the read before",
+      "actor": "a20",
+      "metric": "stat",
+      "relative_to": "a20_stat_0",
+      "equals": 0,
+      "stat": 0
+    },
+    {
+      "action": "assert",
+      "label": "a20 stat {'stat': 1} after the casts equals the read before",
+      "actor": "a20",
+      "metric": "stat",
+      "relative_to": "a20_stat_1",
+      "equals": 0,
+      "stat": 1
+    },
+    {
+      "action": "assert",
+      "label": "a20 stat {'stat': 2} after the casts equals the read before",
+      "actor": "a20",
+      "metric": "stat",
+      "relative_to": "a20_stat_2",
+      "equals": 0,
+      "stat": 2
+    },
+    {
+      "action": "assert",
+      "label": "a20 stat {'stat': 3} after the casts equals the read before",
+      "actor": "a20",
+      "metric": "stat",
+      "relative_to": "a20_stat_3",
+      "equals": 0,
+      "stat": 3
+    },
+    {
+      "action": "assert",
+      "label": "a20 stat {'stat': 4} after the casts equals the read before",
+      "actor": "a20",
+      "metric": "stat",
+      "relative_to": "a20_stat_4",
+      "equals": 0,
+      "stat": 4
+    },
+    {
+      "action": "assert",
+      "label": "After the casts a20 Arcane spell power read is 10000",
+      "actor": "a20",
+      "metric": "spell_power",
+      "equals": 10000,
+      "school": 6
+    },
+    {
+      "action": "assert",
+      "label": "x20 attack_power {} after the casts equals the read before",
+      "actor": "x20",
+      "metric": "attack_power",
+      "relative_to": "x20_attack_power",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "x20 ranged_attack_power {} after the casts equals the read before",
+      "actor": "x20",
+      "metric": "ranged_attack_power",
+      "relative_to": "x20_ranged_attack_power",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "x20 spell_power {'school': 2} after the casts equals the read before",
+      "actor": "x20",
+      "metric": "spell_power",
+      "relative_to": "x20_spell_power_2",
+      "equals": 0,
+      "school": 2
+    },
+    {
+      "action": "assert",
+      "label": "x20 spell_power {'school': 5} after the casts equals the read before",
+      "actor": "x20",
+      "metric": "spell_power",
+      "relative_to": "x20_spell_power_5",
+      "equals": 0,
+      "school": 5
+    },
+    {
+      "action": "assert",
+      "label": "x20 healing_power {'school': 1} after the casts equals the read before",
+      "actor": "x20",
+      "metric": "healing_power",
+      "relative_to": "x20_healing_power_1",
+      "equals": 0,
+      "school": 1
+    },
+    {
+      "action": "assert",
+      "label": "x20 stat {'stat': 0} after the casts equals the read before",
+      "actor": "x20",
+      "metric": "stat",
+      "relative_to": "x20_stat_0",
+      "equals": 0,
+      "stat": 0
+    },
+    {
+      "action": "assert",
+      "label": "x20 stat {'stat': 1} after the casts equals the read before",
+      "actor": "x20",
+      "metric": "stat",
+      "relative_to": "x20_stat_1",
+      "equals": 0,
+      "stat": 1
+    },
+    {
+      "action": "assert",
+      "label": "x20 stat {'stat': 2} after the casts equals the read before",
+      "actor": "x20",
+      "metric": "stat",
+      "relative_to": "x20_stat_2",
+      "equals": 0,
+      "stat": 2
+    },
+    {
+      "action": "assert",
+      "label": "x20 stat {'stat': 3} after the casts equals the read before",
+      "actor": "x20",
+      "metric": "stat",
+      "relative_to": "x20_stat_3",
+      "equals": 0,
+      "stat": 3
+    },
+    {
+      "action": "assert",
+      "label": "x20 stat {'stat': 4} after the casts equals the read before",
+      "actor": "x20",
+      "metric": "stat",
+      "relative_to": "x20_stat_4",
+      "equals": 0,
+      "stat": 4
+    },
+    {
+      "action": "assert",
+      "label": "After the casts x20 attack power read is 10150",
+      "actor": "x20",
+      "metric": "attack_power",
+      "equals": 10150
+    },
+    {
+      "action": "assert",
+      "label": "v20 attack_power {} after the casts equals the read before",
+      "actor": "v20",
+      "metric": "attack_power",
+      "relative_to": "v20_attack_power",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "v20 ranged_attack_power {} after the casts equals the read before",
+      "actor": "v20",
+      "metric": "ranged_attack_power",
+      "relative_to": "v20_ranged_attack_power",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "v20 spell_power {'school': 2} after the casts equals the read before",
+      "actor": "v20",
+      "metric": "spell_power",
+      "relative_to": "v20_spell_power_2",
+      "equals": 0,
+      "school": 2
+    },
+    {
+      "action": "assert",
+      "label": "v20 spell_power {'school': 5} after the casts equals the read before",
+      "actor": "v20",
+      "metric": "spell_power",
+      "relative_to": "v20_spell_power_5",
+      "equals": 0,
+      "school": 5
+    },
+    {
+      "action": "assert",
+      "label": "v20 healing_power {'school': 1} after the casts equals the read before",
+      "actor": "v20",
+      "metric": "healing_power",
+      "relative_to": "v20_healing_power_1",
+      "equals": 0,
+      "school": 1
+    },
+    {
+      "action": "assert",
+      "label": "v20 stat {'stat': 0} after the casts equals the read before",
+      "actor": "v20",
+      "metric": "stat",
+      "relative_to": "v20_stat_0",
+      "equals": 0,
+      "stat": 0
+    },
+    {
+      "action": "assert",
+      "label": "v20 stat {'stat': 1} after the casts equals the read before",
+      "actor": "v20",
+      "metric": "stat",
+      "relative_to": "v20_stat_1",
+      "equals": 0,
+      "stat": 1
+    },
+    {
+      "action": "assert",
+      "label": "v20 stat {'stat': 2} after the casts equals the read before",
+      "actor": "v20",
+      "metric": "stat",
+      "relative_to": "v20_stat_2",
+      "equals": 0,
+      "stat": 2
+    },
+    {
+      "action": "assert",
+      "label": "v20 stat {'stat': 3} after the casts equals the read before",
+      "actor": "v20",
+      "metric": "stat",
+      "relative_to": "v20_stat_3",
+      "equals": 0,
+      "stat": 3
+    },
+    {
+      "action": "assert",
+      "label": "v20 stat {'stat': 4} after the casts equals the read before",
+      "actor": "v20",
+      "metric": "stat",
+      "relative_to": "v20_stat_4",
+      "equals": 0,
+      "stat": 4
+    },
+    {
+      "action": "assert",
+      "label": "After the casts v20 Nature spell power read is 10000",
+      "actor": "v20",
+      "metric": "spell_power",
+      "equals": 10000,
+      "school": 3
+    }
+  ]
+}

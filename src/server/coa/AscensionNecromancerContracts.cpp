@@ -1,5 +1,6 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
+#include "AscensionBattlegroundCombat.h"
 #include "AscensionNecromancer.h"
 #include "AscensionNecromancerData.h"
 #include "DBCStores.h"
@@ -525,12 +526,13 @@ class necromancer_scaling : public UnitScript
         for (auto const& row : NecromancerCoefficients)
             if (info->Id == row.id && index == row.effect)
             {
-                float sp = float(row.healing ? player->SpellBaseHealingBonusDone(SpellSchoolMask(row.school))
-                                             : player->SpellBaseDamageBonusDone(SpellSchoolMask(row.school)));
+                AscensionBattlegroundCombat::StatTermReader const terms(player, info, index);
+                float sp = float(row.healing ? terms.HealingPower(SpellSchoolMask(row.school))
+                                             : terms.SpellPower(SpellSchoolMask(row.school)));
                 float coefficient = row.sp * 100.0f;
                 player->ApplySpellMod(info->Id, SPELLMOD_BONUS_MULTIPLIER, coefficient);
-                value += std::max(0.0f, sp) * coefficient / 100.0f + player->GetStat(STAT_INTELLECT) * row.intellect +
-                         player->GetTotalAttackPowerValue(BASE_ATTACK) * row.ap;
+                value += std::max(0.0f, sp) * coefficient / 100.0f + terms.Stat(STAT_INTELLECT) * row.intellect +
+                         terms.AttackPower(BASE_ATTACK) * row.ap;
             }
     }
     void ModifySpellDamageTaken(Unit* target, Unit* attacker, int32& damage, SpellInfo const* info) override

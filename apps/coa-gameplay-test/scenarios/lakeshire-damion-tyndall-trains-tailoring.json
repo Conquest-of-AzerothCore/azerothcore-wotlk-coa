@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "name": "Lakeshire: Damion Tyndall, Tailoring Trainer, teaches Tailoring",
+  "contract": "Damion Tyndall (255201) is a Tailoring Trainer in the realm creature cache, but rev_20261010_98 gave him no npcflag and no trainer, so he offered no training. rev_20261201_10 gives him the stock tailoring list (trainer 74) and npcflag 80 (trainer, profession trainer), so the client opens his trainer window on right-click. The scenario buys the Apprentice Tailoring row (trainer spell 3911, level 5, 10 copper) through the native CMSG_TRAINER_BUY_SPELL handler, which refuses a creature without the trainer flag or a trainer list; learning Tailoring (3908) proves he trains it.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -9466.5,
+    "y": -2185.5,
+    "z": 74.98,
+    "o": 3.1
+  },
+  "players": [
+    { "id": "tailor", "race": 1, "class": 1, "level": 20 }
+  ],
+  "creatures": [
+    { "id": "damion", "owner": "tailor", "entry": 255201, "distance": 2, "faction": 35 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let the fixture settle", "ms": 2000 },
+    { "action": "money", "actor": "tailor", "copper": 1000 },
+    {
+      "action": "assert",
+      "label": "SETUP: no Tailoring yet",
+      "actor": "tailor",
+      "metric": "knows_spell",
+      "spell": 3908,
+      "equals": 0
+    },
+    { "action": "trainer_buy", "label": "Buy Apprentice Tailoring from Damion", "actor": "tailor", "target": "damion", "spell": 3911 },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Damion teaches Tailoring",
+      "actor": "tailor",
+      "metric": "knows_spell",
+      "spell": 3908,
+      "equals": 1,
+      "within_ms": 2000
+    }
+  ]
+}

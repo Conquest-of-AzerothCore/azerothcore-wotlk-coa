@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "name": "Converge the Infinite is spent by the next Correct the Mistake only (#14435)",
+  "contract": [
+    "#14435: Converge the Infinite's buff 520840 reads 'Your next Correct the Mistake heals for 30% more and is",
+    "guaranteed to critically strike, but has a 1 sec increased cast time'. Spell.dbc gives it DurationIndex 1",
+    "(10 s) and three spell modifiers on class mask word 1 0x800, which is Correct the Mistake 572352: +30% damage",
+    "and healing (PCT SPELLMOD_DAMAGE), +100 critical chance (flat SPELLMOD_CRITICAL_CHANCE, op 7) and +1000 ms",
+    "cast time. The buff carries ProcCharges 0, so before the fix no cast consumed it and every Correct the Mistake",
+    "inside the 10 s got all three modifiers. 'Next' means one cast: while the buff is up Correct the Mistake's",
+    "critical chance modifier is +100, and after one completed cast the buff is gone and the modifier is back to 0.",
+    "The Chronomancer's health is lowered so the party heal has real healing to do."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "chronomancer",
+      "race": 1,
+      "class": 22,
+      "level": 80
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login settle",
+      "ms": 3000
+    },
+    {
+      "action": "learn",
+      "actor": "chronomancer",
+      "spell": 572352
+    },
+    {
+      "action": "assert",
+      "label": "Without the buff Correct the Mistake has no critical chance modifier",
+      "actor": "chronomancer",
+      "metric": "spell_modifier",
+      "spell": 572352,
+      "op": 7,
+      "base": 0,
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Converge the Infinite as Fortify Timeline would grant it",
+      "actor": "chronomancer",
+      "spell": 520840,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "The buff guarantees the next Correct the Mistake's critical strike",
+      "actor": "chronomancer",
+      "metric": "spell_modifier",
+      "spell": 572352,
+      "op": 7,
+      "base": 0,
+      "equals": 100
+    },
+    {
+      "action": "set_health",
+      "actor": "chronomancer",
+      "value": 2000
+    },
+    {
+      "action": "cast",
+      "actor": "chronomancer",
+      "spell": 572352,
+      "target": "chronomancer"
+    },
+    {
+      "action": "assert",
+      "label": "Correct the Mistake completes and heals",
+      "actor": "chronomancer",
+      "metric": "spell_heal_count",
+      "spell": 572352,
+      "min": 1,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "One Correct the Mistake spends the buff",
+      "actor": "chronomancer",
+      "metric": "aura",
+      "spell": 520840,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "The following Correct the Mistake has no guaranteed critical strike",
+      "actor": "chronomancer",
+      "metric": "spell_modifier",
+      "spell": 572352,
+      "op": 7,
+      "base": 0,
+      "equals": 0
+    }
+  ]
+}

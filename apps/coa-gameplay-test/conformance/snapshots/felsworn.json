@@ -5,7 +5,7 @@
     "all": {
       "arguments": [],
       "files": {
-        "manifest.json": "73a721490cc0cbd9a5fca877f134464a7f7ba44e1aafcf6b904b0bca08fff74c",
+        "manifest.json": "bb6824c77d02e9765a7005a408bed371dd523fadc8754d44ddd3845b58260b83",
         "scenarios/conformance-felsworn-behaviour-300465-duration-ratio-root.json": "f47122b7fc5b78d3f903bd4ccede38e6b135386aa11bee65a55f3d044a2da1fe",
         "scenarios/conformance-felsworn-behaviour-300465-duration-ratio-snare.json": "f702be5ab522551c483178a21f6bf77b84b3b7ce9c7773561e949b5b7d41b13e",
         "scenarios/conformance-felsworn-behaviour-300466-hit-ratio-damage-part-1.json": "4c96d094042cc2986848cd053d2286c274d5be3e2303fec6e2a0d5b27168e75d",
@@ -2484,7 +2484,7 @@
         "scenarios/conformance-felsworn-behaviour-804216-caster-aura-gate.json": "7fbf6697f747f91022d7fd5a7834320e8c29f4c84a877d7f1559bcca30c52696",
         "scenarios/conformance-felsworn-behaviour-804216-hit-ratio-damage-done-part-1.json": "b25e82272eecb32cb135779035c7376d1f47e89e9579456b0191c234cfe34bbb",
         "scenarios/conformance-felsworn-behaviour-804216-hit-ratio-damage-done-part-2.json": "66a88826cb886d3cbaafeab3edbfd6b09c26d184d3d6bb5c86e3707cbe02cf80",
-        "scenarios/conformance-felsworn-behaviour-804216-metric-delta-consumes-felfury.json": "b2b4c4a159b7d32fda790dd8c86504e7ea78b4c0e34de419ccbc28cff8b19a47",
+        "scenarios/conformance-felsworn-behaviour-804216-metric-delta-consumes-felfury.json": "a587ef100c493db289b673c36f6edc2c3464acfb5d7c26044a64d1b37ae61158",
         "scenarios/conformance-felsworn-behaviour-804216-metric-delta-duration-one-fury.json": "936cb29ec454a1669f470263d3857f556b5af88271cd7edd5fd6f33f69d28e30",
         "scenarios/conformance-felsworn-behaviour-804216-metric-delta-duration-six-fury.json": "8c4e8e9b2e38d02c4a16f7d752ef55f0d76ddbe0eb15dc01675670189bb9f9c4",
         "scenarios/conformance-felsworn-behaviour-804216-metric-delta-duration-three-fury.json": "53769c30d593864f4d6f3cd3740180b1a6ae5dfbf04c54af2b669a2ba5676873",

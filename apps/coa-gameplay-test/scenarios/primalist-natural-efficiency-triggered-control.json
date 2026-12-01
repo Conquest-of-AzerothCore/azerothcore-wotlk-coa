@@ -1,0 +1,190 @@
+{
+  "schema": 1,
+  "name": "Primalist Natural Efficiency heals on a triggered stun or root",
+  "contract": [
+    "Tooltip 706167: whenever you are struck by a root, stun, or incapacitate effect you are instantly healed.",
+    "A creature stuns the Primalist with War Stomp and roots it with Frost Nova cast as triggered spells, as procs and",
+    "scripts apply them. CONTROL: an ordinary War Stomp heals.",
+    "War Stomp 20549 is DmgClass 2 (melee): the creature carries melee_hit_bonus 100 and the Primalist's dodge and",
+    "parry are forced to 0 before every cast, so each control effect lands."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "prim",
+      "race": 1,
+      "class": 31,
+      "level": 60
+    }
+  ],
+  "creatures": [
+    {
+      "id": "foe",
+      "owner": "prim",
+      "entry": 7449,
+      "level": 63,
+      "health": 500000,
+      "distance": 3,
+      "spell_hit_bonus": 100,
+      "melee_hit_bonus": 100
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "learn",
+      "actor": "prim",
+      "spell": 706167
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Natural Efficiency is active",
+      "actor": "prim",
+      "metric": "aura",
+      "spell": 706167,
+      "equals": 1
+    },
+    {
+      "action": "set_health",
+      "actor": "prim",
+      "value": 100
+    },
+    {
+      "action": "set_combat_avoidance",
+      "actor": "prim",
+      "dodge": 0,
+      "parry": 0
+    },
+    {
+      "action": "cast",
+      "label": "CONTROL: an ordinary War Stomp",
+      "actor": "foe",
+      "spell": 20549,
+      "target": "prim",
+      "triggered": false
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the control effect lands",
+      "actor": "prim",
+      "metric": "aura",
+      "spell": 20549,
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "Natural Efficiency heals",
+      "actor": "prim",
+      "metric": "spell_heal_count",
+      "spell": 707806,
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "set_aura",
+      "actor": "prim",
+      "spell": 20549,
+      "stacks": 0
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_health",
+      "actor": "prim",
+      "value": 100
+    },
+    {
+      "action": "set_combat_avoidance",
+      "actor": "prim",
+      "dodge": 0,
+      "parry": 0
+    },
+    {
+      "action": "cast",
+      "label": "A triggered War Stomp",
+      "actor": "foe",
+      "spell": 20549,
+      "target": "prim"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the control effect lands",
+      "actor": "prim",
+      "metric": "aura",
+      "spell": 20549,
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "Natural Efficiency heals",
+      "actor": "prim",
+      "metric": "spell_heal_count",
+      "spell": 707806,
+      "equals": 2,
+      "within_ms": 1500
+    },
+    {
+      "action": "set_aura",
+      "actor": "prim",
+      "spell": 20549,
+      "stacks": 0
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_health",
+      "actor": "prim",
+      "value": 100
+    },
+    {
+      "action": "set_combat_avoidance",
+      "actor": "prim",
+      "dodge": 0,
+      "parry": 0
+    },
+    {
+      "action": "cast",
+      "label": "A triggered Frost Nova",
+      "actor": "foe",
+      "spell": 122,
+      "target": "prim"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the control effect lands",
+      "actor": "prim",
+      "metric": "aura",
+      "spell": 122,
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "Natural Efficiency heals",
+      "actor": "prim",
+      "metric": "spell_heal_count",
+      "spell": 707806,
+      "equals": 3,
+      "within_ms": 1500
+    },
+    {
+      "action": "set_aura",
+      "actor": "prim",
+      "spell": 122,
+      "stacks": 0
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    }
+  ]
+}

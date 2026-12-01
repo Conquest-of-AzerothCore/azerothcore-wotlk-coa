@@ -31,6 +31,14 @@ def checked_options(spec):
             module.check(spec, present.get(module.NAME))
 
 
+def option_class_file(class_file: dict, spec, records) -> dict:
+    present = dict(spec.options)
+    for module in option_modules():
+        if module.NAME in present and hasattr(module, 'class_file'):
+            class_file = module.class_file(class_file, spec, present[module.NAME], records)
+    return class_file
+
+
 def option_fixtures(class_file: dict, spec, scenario: dict):
     present = dict(spec.options)
     for module in option_modules():

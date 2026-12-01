@@ -1,0 +1,2516 @@
+{
+  "schema": 1,
+  "name": "Battleground stat term parity off keeps a lifted player's native healing power and attack power heal terms at the own level",
+  "contract": "The key CoA.Battleground.WideBrackets.SpellParity.MatchStatTermsToTop is off (battleground_stat_term_parity false), so every value is today's. Rule: while a lifted player (battleground lift level above the own level, output ratio R above 1) resolves a SCHOOL_DAMAGE, HEAL or weapon effect on a player of the same non-arena battleground whose output ratio R applies to that effect (AscensionBattlegroundCombat::StatTermScope, opened by Spell::HandleEffects), the native stat reads of the server bonus calculation are multiplied by F = G / R; this scenario covers the healing power read (StatTermHealingPower) and the melee attack power read (StatTermAttackPower, BASE_ATTACK) of Unit::SpellHealingBonusDone. G is the growth of the stat term table (AscensionBattlegroundBracketsPolicy::StatTermBudget, anchors 10/15/20/29/45/59, linear between them: spell and healing power 19/45.5/67.5/102.5/255/388, attack and ranged attack power 75/122.5/168.5/250/383.5/700.5) from the own level to the lift level 29, so the term times R equals the table term at the lift level; an int32 spell or healing power read is rounded. The stored stats and every read outside the effect are never scaled. Lever 1 is off (battleground_rank_catch_up with both members false), so every caster uses rank 1. Warsong Gulch of the 10-29 bracket (lift level 29), harness default configuration. Three Alliance Human Bloodmages (class 20) bh15 (level 15, fixture spell_power 5000, which is also healing power), ba15 (level 15, fixture attack_power 2000) and b29 (level 29, the bracket top, both fixtures) cast Sanguine Mend 802310 ten times each at patient, a level-29 Alliance Bloodmage of the same battleground team; enemy and three fillers complete the Horde team. Effect 0 is HEAL (DBC bp 23, die 3, 1.2 per level, levels 1/1/14, so the roll is 39-41 at levels 15 and 29); spell_bonus_data 802310 gives direct_bonus 0.58 and ap_bonus 0.2, read natively in Unit::SpellHealingBonusDone. Healing is the channel the output ratio scales between players of one team, so this also proves the heal channel gate. Sanguine Mend tooltip: \"Mend an ally's wounds, healing them for ${$m1+0+$SPI*0.25+$AP*.2+$SP*.58}.\" Chain: heal = round(trunc((value + trunc(HP x 0.58 x P) + trunc(0.2 x AP)) x 0.80) x R), where value = trunc(roll + 0.25 x Spirit) is the effect value with the Bloodmage class hook's Spirit term (AscensionBloodmageVitality.cpp ModifySpellEffectBaseValue, Mend empowerment; converted, so with the key on a lifted caster's Spirit is multiplied by F_spi = G_spi / R, G_spi the player_class_stats Spirit at level 29 over the own level), P is Unit::CalculateLevelPenalty of rank 1 (spell level 1, max level 14: (7 / level) x (1 - 0.7125), 0.1342 at level 15 and 0.0694 at level 29), 0.80 the healing done multiplier (read: spell_healing_done of a 1000 point heal on patient is 1120 for bh15 = trunc((1000 + 389 + 12) x 0.80), 1129 for ba15 = trunc((1000 + 412) x 0.80) and 1297 for b29 = trunc((1000 + 201 + 421) x 0.80), asserted), healing taken 1000 of 1000 on patient (asserted) and R the output ratio (OnBeforeHealAbsorb, rounded, 1 at the top); every truncation, rounding or ceiling also admits the neighbouring integer when its product is within 1e-4 of an integer. bh15: reads attack power 64, healing power 5000, spirit 39; R = 1.8041 (bare health at level 29 over level 15, player_class_stats); G_sp = 102.5 / 45.5, F_sp = 1.2487; F_spi = 0.8315; G_ap = 250 / 122.5, F_ap = 1.1312; each non-critical heal is 648-649 off and 787-790 on (with the factor missing 648-649, inverted 536-539, applied twice 962-965); this state asserts 648-649. ba15: reads attack power 2064, healing power 0, spirit 39; R = 1.8041 (bare health at level 29 over level 15, player_class_stats); G_sp = 102.5 / 45.5, F_sp = 1.2487; F_spi = 0.8315; G_ap = 250 / 122.5, F_ap = 1.1312; each non-critical heal is 662-666 off and 740-743 on (with the factor missing 662-666, inverted 597-599, applied twice 826-830); this state asserts 662-666. b29 is at the bracket top: ratio 1, no factor, each non-critical heal 539-541 in both states. Stored state: for every caster the attack power, ranged attack power, spell power, healing power, maximum health and the five primary stats read after the ten casts equal the reads before them, and the effect value read outside a cast stays the own-level value in both states. No probabilistic assertion: each burst asserts that all ten casts landed (the count without the critical filter reaches exactly 10, waited for up to 5000 ms before the burst is averaged); rolls are covered by the per-roll minimum and maximum; crits are removed by the critical false filter and the average is asserted only when at least one non-critical event landed, the sole failure being all ten crits, at most (20 / 100)^10 = 1.0e-07 with the critical chance on the target asserted at most 20 percent; misses are excluded by 10000 hit rating; target health is reset before every burst, regeneration is off, the power is refilled and the cooldown reset before every cast.",
+  "timeout_ms": 300000,
+  "location": {
+    "map": 0,
+    "x": -8914,
+    "y": -133,
+    "z": 80.6
+  },
+  "battleground_rank_catch_up": {
+    "raise_below_top": false,
+    "lower_above_top": false
+  },
+  "battleground_stat_term_parity": false,
+  "players": [
+    {
+      "id": "bh15",
+      "race": 1,
+      "class": 20,
+      "level": 15,
+      "allow_regeneration": false,
+      "spell_hit_rating": 10000,
+      "ranged_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "spell_power": 5000
+    },
+    {
+      "id": "ba15",
+      "race": 1,
+      "class": 20,
+      "level": 15,
+      "allow_regeneration": false,
+      "spell_hit_rating": 10000,
+      "ranged_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "attack_power": 2000
+    },
+    {
+      "id": "b29",
+      "race": 1,
+      "class": 20,
+      "level": 29,
+      "allow_regeneration": false,
+      "spell_hit_rating": 10000,
+      "ranged_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "spell_power": 5000,
+      "attack_power": 2000
+    },
+    {
+      "id": "patient",
+      "race": 1,
+      "class": 20,
+      "level": 29,
+      "allow_regeneration": false
+    },
+    {
+      "id": "enemy",
+      "race": 5,
+      "class": 20,
+      "level": 29,
+      "allow_regeneration": false
+    },
+    {
+      "id": "filler1",
+      "race": 5,
+      "class": 20,
+      "level": 29,
+      "allow_regeneration": false
+    },
+    {
+      "id": "filler2",
+      "race": 5,
+      "class": 20,
+      "level": 29,
+      "allow_regeneration": false
+    },
+    {
+      "id": "filler3",
+      "race": 5,
+      "class": 20,
+      "level": 29,
+      "allow_regeneration": false
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground bh15 has output ratio 1",
+      "actor": "bh15",
+      "metric": "battleground_output_ratio",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground bh15 attack power is 64",
+      "actor": "bh15",
+      "metric": "attack_power",
+      "equals": 64
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground bh15 healing power is 5000",
+      "actor": "bh15",
+      "metric": "healing_power",
+      "equals": 5000,
+      "school": 5
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground bh15 spirit is 39",
+      "actor": "bh15",
+      "metric": "stat",
+      "equals": 39,
+      "stat": 4
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground bh15 Sanguine Mend 802310 effect 0 is the own-level 48-50",
+      "actor": "bh15",
+      "metric": "spell_effect_value",
+      "spell": 802310,
+      "effect": 0,
+      "min": 48,
+      "max": 50
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground ba15 has output ratio 1",
+      "actor": "ba15",
+      "metric": "battleground_output_ratio",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground ba15 attack power is 2064",
+      "actor": "ba15",
+      "metric": "attack_power",
+      "equals": 2064
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground ba15 healing power is 0",
+      "actor": "ba15",
+      "metric": "healing_power",
+      "equals": 0,
+      "school": 5
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground ba15 spirit is 39",
+      "actor": "ba15",
+      "metric": "stat",
+      "equals": 39,
+      "stat": 4
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground ba15 Sanguine Mend 802310 effect 0 is the own-level 48-50",
+      "actor": "ba15",
+      "metric": "spell_effect_value",
+      "spell": 802310,
+      "effect": 0,
+      "min": 48,
+      "max": 50
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground b29 has output ratio 1",
+      "actor": "b29",
+      "metric": "battleground_output_ratio",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground b29 attack power is 2109",
+      "actor": "b29",
+      "metric": "attack_power",
+      "equals": 2109
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground b29 healing power is 5000",
+      "actor": "b29",
+      "metric": "healing_power",
+      "equals": 5000,
+      "school": 5
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground b29 spirit is 58",
+      "actor": "b29",
+      "metric": "stat",
+      "equals": 58,
+      "stat": 4
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground b29 Sanguine Mend 802310 effect 0 is the own-level 53-55",
+      "actor": "b29",
+      "metric": "spell_effect_value",
+      "spell": 802310,
+      "effect": 0,
+      "min": 53,
+      "max": 55
+    },
+    {
+      "action": "client_packet",
+      "actor": "bh15",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "enemy",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "ba15",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "filler1",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "b29",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "filler2",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "patient",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "filler3",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "bh15 is invited to the 10-29 bracket",
+      "actor": "bh15",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "enemy is invited to the 10-29 bracket",
+      "actor": "enemy",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "ba15 is invited to the 10-29 bracket",
+      "actor": "ba15",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "filler1 is invited to the 10-29 bracket",
+      "actor": "filler1",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "b29 is invited to the 10-29 bracket",
+      "actor": "b29",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "filler2 is invited to the 10-29 bracket",
+      "actor": "filler2",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "patient is invited to the 10-29 bracket",
+      "actor": "patient",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "filler3 is invited to the 10-29 bracket",
+      "actor": "filler3",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "bh15",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "bh15"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "bh15 enters Warsong Gulch",
+      "actor": "bh15",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "enemy",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "enemy"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "enemy enters Warsong Gulch",
+      "actor": "enemy",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "ba15",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "ba15"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "ba15 enters Warsong Gulch",
+      "actor": "ba15",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "filler1",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "filler1"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "filler1 enters Warsong Gulch",
+      "actor": "filler1",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "b29",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "b29"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "b29 enters Warsong Gulch",
+      "actor": "b29",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "filler2",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "filler2"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "filler2 enters Warsong Gulch",
+      "actor": "filler2",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "patient",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "patient"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "patient enters Warsong Gulch",
+      "actor": "patient",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "filler3",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "filler3"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "filler3 enters Warsong Gulch",
+      "actor": "filler3",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "teleport",
+      "label": "bh15 meets the others outdoors",
+      "actor": "bh15",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "enemy meets the others outdoors",
+      "actor": "enemy",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "ba15 meets the others outdoors",
+      "actor": "ba15",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "filler1 meets the others outdoors",
+      "actor": "filler1",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "b29 meets the others outdoors",
+      "actor": "b29",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "filler2 meets the others outdoors",
+      "actor": "filler2",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "patient meets the others outdoors",
+      "actor": "patient",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "filler3 meets the others outdoors",
+      "actor": "filler3",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "bh15 fights for the expected side",
+      "actor": "bh15",
+      "metric": "battleground_team",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "enemy fights for the expected side",
+      "actor": "enemy",
+      "metric": "battleground_team",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "ba15 fights for the expected side",
+      "actor": "ba15",
+      "metric": "battleground_team",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "filler1 fights for the expected side",
+      "actor": "filler1",
+      "metric": "battleground_team",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "b29 fights for the expected side",
+      "actor": "b29",
+      "metric": "battleground_team",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "filler2 fights for the expected side",
+      "actor": "filler2",
+      "metric": "battleground_team",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "patient fights for the expected side",
+      "actor": "patient",
+      "metric": "battleground_team",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "filler3 fights for the expected side",
+      "actor": "filler3",
+      "metric": "battleground_team",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "Warsong Gulch is in progress",
+      "actor": "bh15",
+      "metric": "battleground_status",
+      "equals": 3,
+      "within_ms": 180000
+    },
+    {
+      "action": "teleport",
+      "label": "bh15 meets the others again once the match starts",
+      "actor": "bh15",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "enemy meets the others again once the match starts",
+      "actor": "enemy",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "ba15 meets the others again once the match starts",
+      "actor": "ba15",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "filler1 meets the others again once the match starts",
+      "actor": "filler1",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "b29 meets the others again once the match starts",
+      "actor": "b29",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "filler2 meets the others again once the match starts",
+      "actor": "filler2",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "patient meets the others again once the match starts",
+      "actor": "patient",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "filler3 meets the others again once the match starts",
+      "actor": "filler3",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "label": "bh15 loses the entry Honorless Target",
+      "actor": "bh15",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "enemy loses the entry Honorless Target",
+      "actor": "enemy",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "ba15 loses the entry Honorless Target",
+      "actor": "ba15",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "filler1 loses the entry Honorless Target",
+      "actor": "filler1",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "b29 loses the entry Honorless Target",
+      "actor": "b29",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "filler2 loses the entry Honorless Target",
+      "actor": "filler2",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "patient loses the entry Honorless Target",
+      "actor": "patient",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "filler3 loses the entry Honorless Target",
+      "actor": "filler3",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "enemy carries Resilient Constitution 552011",
+      "actor": "enemy",
+      "metric": "aura",
+      "spell": 552011,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "bh15 class tuning aura 887108 effect 0 (damage done to players) is -10 percent",
+      "actor": "bh15",
+      "metric": "aura_amount",
+      "spell": 887108,
+      "effect": 0,
+      "equals": -10
+    },
+    {
+      "action": "assert",
+      "label": "bh15 healing done of a 1000 point Sanguine Mend on patient is 1120 outside any cast",
+      "actor": "bh15",
+      "metric": "spell_healing_done",
+      "spell": 802310,
+      "target": "patient",
+      "equals": 1120
+    },
+    {
+      "action": "assert",
+      "label": "patient healing taken of 1000 from bh15 is 1000",
+      "actor": "patient",
+      "metric": "spell_healing_taken",
+      "spell": 802310,
+      "target": "bh15",
+      "equals": 1000
+    },
+    {
+      "action": "assert",
+      "label": "ba15 class tuning aura 887108 effect 0 (damage done to players) is -10 percent",
+      "actor": "ba15",
+      "metric": "aura_amount",
+      "spell": 887108,
+      "effect": 0,
+      "equals": -10
+    },
+    {
+      "action": "assert",
+      "label": "ba15 healing done of a 1000 point Sanguine Mend on patient is 1129 outside any cast",
+      "actor": "ba15",
+      "metric": "spell_healing_done",
+      "spell": 802310,
+      "target": "patient",
+      "equals": 1129
+    },
+    {
+      "action": "assert",
+      "label": "patient healing taken of 1000 from ba15 is 1000",
+      "actor": "patient",
+      "metric": "spell_healing_taken",
+      "spell": 802310,
+      "target": "ba15",
+      "equals": 1000
+    },
+    {
+      "action": "assert",
+      "label": "b29 class tuning aura 887108 effect 0 (damage done to players) is -10 percent",
+      "actor": "b29",
+      "metric": "aura_amount",
+      "spell": 887108,
+      "effect": 0,
+      "equals": -10
+    },
+    {
+      "action": "assert",
+      "label": "b29 healing done of a 1000 point Sanguine Mend on patient is 1297 outside any cast",
+      "actor": "b29",
+      "metric": "spell_healing_done",
+      "spell": 802310,
+      "target": "patient",
+      "equals": 1297
+    },
+    {
+      "action": "assert",
+      "label": "patient healing taken of 1000 from b29 is 1000",
+      "actor": "patient",
+      "metric": "spell_healing_taken",
+      "spell": 802310,
+      "target": "b29",
+      "equals": 1000
+    },
+    {
+      "action": "assert",
+      "label": "bh15 has the Bloodmage output ratio 1.8041",
+      "actor": "bh15",
+      "metric": "battleground_output_ratio",
+      "min": 1.804,
+      "max": 1.8042
+    },
+    {
+      "action": "assert",
+      "label": "bh15 Sanguine Mend critical chance on patient is at most 20 percent",
+      "actor": "bh15",
+      "metric": "spell_taken_crit_chance",
+      "spell": 802310,
+      "target": "patient",
+      "max": 20
+    },
+    {
+      "action": "assert",
+      "label": "ba15 has the Bloodmage output ratio 1.8041",
+      "actor": "ba15",
+      "metric": "battleground_output_ratio",
+      "min": 1.804,
+      "max": 1.8042
+    },
+    {
+      "action": "assert",
+      "label": "ba15 Sanguine Mend critical chance on patient is at most 20 percent",
+      "actor": "ba15",
+      "metric": "spell_taken_crit_chance",
+      "spell": 802310,
+      "target": "patient",
+      "max": 20
+    },
+    {
+      "action": "assert",
+      "label": "b29 at the bracket top has output ratio 1",
+      "actor": "b29",
+      "metric": "battleground_output_ratio",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "b29 Sanguine Mend critical chance on patient is at most 20 percent",
+      "actor": "b29",
+      "metric": "spell_taken_crit_chance",
+      "spell": 802310,
+      "target": "patient",
+      "max": 20
+    },
+    {
+      "action": "snapshot",
+      "label": "bh15 attack_power before the casts",
+      "actor": "bh15",
+      "metric": "attack_power",
+      "save_as": "bh15_attack_power"
+    },
+    {
+      "action": "snapshot",
+      "label": "bh15 ranged_attack_power before the casts",
+      "actor": "bh15",
+      "metric": "ranged_attack_power",
+      "save_as": "bh15_ranged_attack_power"
+    },
+    {
+      "action": "snapshot",
+      "label": "bh15 spell_power before the casts",
+      "actor": "bh15",
+      "metric": "spell_power",
+      "save_as": "bh15_spell_power_5",
+      "school": 5
+    },
+    {
+      "action": "snapshot",
+      "label": "bh15 healing_power before the casts",
+      "actor": "bh15",
+      "metric": "healing_power",
+      "save_as": "bh15_healing_power_5",
+      "school": 5
+    },
+    {
+      "action": "snapshot",
+      "label": "bh15 max_health before the casts",
+      "actor": "bh15",
+      "metric": "max_health",
+      "save_as": "bh15_max_health"
+    },
+    {
+      "action": "snapshot",
+      "label": "bh15 stat before the casts",
+      "actor": "bh15",
+      "metric": "stat",
+      "save_as": "bh15_stat_0",
+      "stat": 0
+    },
+    {
+      "action": "snapshot",
+      "label": "bh15 stat before the casts",
+      "actor": "bh15",
+      "metric": "stat",
+      "save_as": "bh15_stat_1",
+      "stat": 1
+    },
+    {
+      "action": "snapshot",
+      "label": "bh15 stat before the casts",
+      "actor": "bh15",
+      "metric": "stat",
+      "save_as": "bh15_stat_2",
+      "stat": 2
+    },
+    {
+      "action": "snapshot",
+      "label": "bh15 stat before the casts",
+      "actor": "bh15",
+      "metric": "stat",
+      "save_as": "bh15_stat_3",
+      "stat": 3
+    },
+    {
+      "action": "snapshot",
+      "label": "bh15 stat before the casts",
+      "actor": "bh15",
+      "metric": "stat",
+      "save_as": "bh15_stat_4",
+      "stat": 4
+    },
+    {
+      "action": "snapshot",
+      "label": "ba15 attack_power before the casts",
+      "actor": "ba15",
+      "metric": "attack_power",
+      "save_as": "ba15_attack_power"
+    },
+    {
+      "action": "snapshot",
+      "label": "ba15 ranged_attack_power before the casts",
+      "actor": "ba15",
+      "metric": "ranged_attack_power",
+      "save_as": "ba15_ranged_attack_power"
+    },
+    {
+      "action": "snapshot",
+      "label": "ba15 spell_power before the casts",
+      "actor": "ba15",
+      "metric": "spell_power",
+      "save_as": "ba15_spell_power_5",
+      "school": 5
+    },
+    {
+      "action": "snapshot",
+      "label": "ba15 healing_power before the casts",
+      "actor": "ba15",
+      "metric": "healing_power",
+      "save_as": "ba15_healing_power_5",
+      "school": 5
+    },
+    {
+      "action": "snapshot",
+      "label": "ba15 max_health before the casts",
+      "actor": "ba15",
+      "metric": "max_health",
+      "save_as": "ba15_max_health"
+    },
+    {
+      "action": "snapshot",
+      "label": "ba15 stat before the casts",
+      "actor": "ba15",
+      "metric": "stat",
+      "save_as": "ba15_stat_0",
+      "stat": 0
+    },
+    {
+      "action": "snapshot",
+      "label": "ba15 stat before the casts",
+      "actor": "ba15",
+      "metric": "stat",
+      "save_as": "ba15_stat_1",
+      "stat": 1
+    },
+    {
+      "action": "snapshot",
+      "label": "ba15 stat before the casts",
+      "actor": "ba15",
+      "metric": "stat",
+      "save_as": "ba15_stat_2",
+      "stat": 2
+    },
+    {
+      "action": "snapshot",
+      "label": "ba15 stat before the casts",
+      "actor": "ba15",
+      "metric": "stat",
+      "save_as": "ba15_stat_3",
+      "stat": 3
+    },
+    {
+      "action": "snapshot",
+      "label": "ba15 stat before the casts",
+      "actor": "ba15",
+      "metric": "stat",
+      "save_as": "ba15_stat_4",
+      "stat": 4
+    },
+    {
+      "action": "snapshot",
+      "label": "b29 attack_power before the casts",
+      "actor": "b29",
+      "metric": "attack_power",
+      "save_as": "b29_attack_power"
+    },
+    {
+      "action": "snapshot",
+      "label": "b29 ranged_attack_power before the casts",
+      "actor": "b29",
+      "metric": "ranged_attack_power",
+      "save_as": "b29_ranged_attack_power"
+    },
+    {
+      "action": "snapshot",
+      "label": "b29 spell_power before the casts",
+      "actor": "b29",
+      "metric": "spell_power",
+      "save_as": "b29_spell_power_5",
+      "school": 5
+    },
+    {
+      "action": "snapshot",
+      "label": "b29 healing_power before the casts",
+      "actor": "b29",
+      "metric": "healing_power",
+      "save_as": "b29_healing_power_5",
+      "school": 5
+    },
+    {
+      "action": "snapshot",
+      "label": "b29 max_health before the casts",
+      "actor": "b29",
+      "metric": "max_health",
+      "save_as": "b29_max_health"
+    },
+    {
+      "action": "snapshot",
+      "label": "b29 stat before the casts",
+      "actor": "b29",
+      "metric": "stat",
+      "save_as": "b29_stat_0",
+      "stat": 0
+    },
+    {
+      "action": "snapshot",
+      "label": "b29 stat before the casts",
+      "actor": "b29",
+      "metric": "stat",
+      "save_as": "b29_stat_1",
+      "stat": 1
+    },
+    {
+      "action": "snapshot",
+      "label": "b29 stat before the casts",
+      "actor": "b29",
+      "metric": "stat",
+      "save_as": "b29_stat_2",
+      "stat": 2
+    },
+    {
+      "action": "snapshot",
+      "label": "b29 stat before the casts",
+      "actor": "b29",
+      "metric": "stat",
+      "save_as": "b29_stat_3",
+      "stat": 3
+    },
+    {
+      "action": "snapshot",
+      "label": "b29 stat before the casts",
+      "actor": "b29",
+      "metric": "stat",
+      "save_as": "b29_stat_4",
+      "stat": 4
+    },
+    {
+      "action": "learn",
+      "actor": "bh15",
+      "spell": 802310
+    },
+    {
+      "action": "learn",
+      "actor": "ba15",
+      "spell": 802310
+    },
+    {
+      "action": "learn",
+      "actor": "b29",
+      "spell": 802310
+    },
+    {
+      "action": "set_health",
+      "label": "patient is wounded before the ten bh15 heals",
+      "actor": "patient",
+      "value": 1,
+      "maximum": 100000
+    },
+    {
+      "action": "set_power",
+      "actor": "bh15",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "bh15",
+      "spell": 802310
+    },
+    {
+      "action": "cast",
+      "label": "bh15 casts Sanguine Mend 802310 at patient (1)",
+      "actor": "bh15",
+      "spell": 802310,
+      "target": "patient",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "set_power",
+      "actor": "bh15",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "bh15",
+      "spell": 802310
+    },
+    {
+      "action": "cast",
+      "label": "bh15 casts Sanguine Mend 802310 at patient (2)",
+      "actor": "bh15",
+      "spell": 802310,
+      "target": "patient",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "set_power",
+      "actor": "bh15",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "bh15",
+      "spell": 802310
+    },
+    {
+      "action": "cast",
+      "label": "bh15 casts Sanguine Mend 802310 at patient (3)",
+      "actor": "bh15",
+      "spell": 802310,
+      "target": "patient",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "set_power",
+      "actor": "bh15",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "bh15",
+      "spell": 802310
+    },
+    {
+      "action": "cast",
+      "label": "bh15 casts Sanguine Mend 802310 at patient (4)",
+      "actor": "bh15",
+      "spell": 802310,
+      "target": "patient",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "set_power",
+      "actor": "bh15",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "bh15",
+      "spell": 802310
+    },
+    {
+      "action": "cast",
+      "label": "bh15 casts Sanguine Mend 802310 at patient (5)",
+      "actor": "bh15",
+      "spell": 802310,
+      "target": "patient",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "set_power",
+      "actor": "bh15",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "bh15",
+      "spell": 802310
+    },
+    {
+      "action": "cast",
+      "label": "bh15 casts Sanguine Mend 802310 at patient (6)",
+      "actor": "bh15",
+      "spell": 802310,
+      "target": "patient",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "set_power",
+      "actor": "bh15",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "bh15",
+      "spell": 802310
+    },
+    {
+      "action": "cast",
+      "label": "bh15 casts Sanguine Mend 802310 at patient (7)",
+      "actor": "bh15",
+      "spell": 802310,
+      "target": "patient",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "set_power",
+      "actor": "bh15",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "bh15",
+      "spell": 802310
+    },
+    {
+      "action": "cast",
+      "label": "bh15 casts Sanguine Mend 802310 at patient (8)",
+      "actor": "bh15",
+      "spell": 802310,
+      "target": "patient",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "set_power",
+      "actor": "bh15",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "bh15",
+      "spell": 802310
+    },
+    {
+      "action": "cast",
+      "label": "bh15 casts Sanguine Mend 802310 at patient (9)",
+      "actor": "bh15",
+      "spell": 802310,
+      "target": "patient",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "set_power",
+      "actor": "bh15",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "bh15",
+      "spell": 802310
+    },
+    {
+      "action": "cast",
+      "label": "bh15 casts Sanguine Mend 802310 at patient (10)",
+      "actor": "bh15",
+      "spell": 802310,
+      "target": "patient",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "All ten bh15 casts of 802310 landed, critical or not",
+      "actor": "bh15",
+      "metric": "spell_heal_count",
+      "spell": 802310,
+      "target": "patient",
+      "equals": 10,
+      "within_ms": 5000
+    },
+    {
+      "action": "snapshot",
+      "actor": "bh15",
+      "metric": "spell_heal_count",
+      "save_as": "bh15_802310_hits",
+      "spell": 802310,
+      "target": "patient",
+      "critical": false
+    },
+    {
+      "action": "assert",
+      "label": "At least one non-critical bh15 Sanguine Mend landed on patient",
+      "actor": "bh15",
+      "metric": "spell_heal_count",
+      "min": 1,
+      "spell": 802310,
+      "target": "patient",
+      "critical": false
+    },
+    {
+      "action": "assert",
+      "label": "Each non-critical bh15 Sanguine Mend 802310 heal averages 648-649",
+      "actor": "bh15",
+      "metric": "spell_heal_total",
+      "ratio_to": "bh15_802310_hits",
+      "min": 648,
+      "max": 649,
+      "spell": 802310,
+      "target": "patient",
+      "critical": false
+    },
+    {
+      "action": "set_health",
+      "label": "patient is wounded before the ten ba15 heals",
+      "actor": "patient",
+      "value": 1,
+      "maximum": 100000
+    },
+    {
+      "action": "set_power",
+      "actor": "ba15",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ba15",
+      "spell": 802310
+    },
+    {
+      "action": "cast",
+      "label": "ba15 casts Sanguine Mend 802310 at patient (1)",
+      "actor": "ba15",
+      "spell": 802310,
+      "target": "patient",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "set_power",
+      "actor": "ba15",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ba15",
+      "spell": 802310
+    },
+    {
+      "action": "cast",
+      "label": "ba15 casts Sanguine Mend 802310 at patient (2)",
+      "actor": "ba15",
+      "spell": 802310,
+      "target": "patient",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "set_power",
+      "actor": "ba15",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ba15",
+      "spell": 802310
+    },
+    {
+      "action": "cast",
+      "label": "ba15 casts Sanguine Mend 802310 at patient (3)",
+      "actor": "ba15",
+      "spell": 802310,
+      "target": "patient",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "set_power",
+      "actor": "ba15",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ba15",
+      "spell": 802310
+    },
+    {
+      "action": "cast",
+      "label": "ba15 casts Sanguine Mend 802310 at patient (4)",
+      "actor": "ba15",
+      "spell": 802310,
+      "target": "patient",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "set_power",
+      "actor": "ba15",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ba15",
+      "spell": 802310
+    },
+    {
+      "action": "cast",
+      "label": "ba15 casts Sanguine Mend 802310 at patient (5)",
+      "actor": "ba15",
+      "spell": 802310,
+      "target": "patient",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "set_power",
+      "actor": "ba15",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ba15",
+      "spell": 802310
+    },
+    {
+      "action": "cast",
+      "label": "ba15 casts Sanguine Mend 802310 at patient (6)",
+      "actor": "ba15",
+      "spell": 802310,
+      "target": "patient",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "set_power",
+      "actor": "ba15",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ba15",
+      "spell": 802310
+    },
+    {
+      "action": "cast",
+      "label": "ba15 casts Sanguine Mend 802310 at patient (7)",
+      "actor": "ba15",
+      "spell": 802310,
+      "target": "patient",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "set_power",
+      "actor": "ba15",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ba15",
+      "spell": 802310
+    },
+    {
+      "action": "cast",
+      "label": "ba15 casts Sanguine Mend 802310 at patient (8)",
+      "actor": "ba15",
+      "spell": 802310,
+      "target": "patient",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "set_power",
+      "actor": "ba15",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ba15",
+      "spell": 802310
+    },
+    {
+      "action": "cast",
+      "label": "ba15 casts Sanguine Mend 802310 at patient (9)",
+      "actor": "ba15",
+      "spell": 802310,
+      "target": "patient",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "set_power",
+      "actor": "ba15",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ba15",
+      "spell": 802310
+    },
+    {
+      "action": "cast",
+      "label": "ba15 casts Sanguine Mend 802310 at patient (10)",
+      "actor": "ba15",
+      "spell": 802310,
+      "target": "patient",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "All ten ba15 casts of 802310 landed, critical or not",
+      "actor": "ba15",
+      "metric": "spell_heal_count",
+      "spell": 802310,
+      "target": "patient",
+      "equals": 10,
+      "within_ms": 5000
+    },
+    {
+      "action": "snapshot",
+      "actor": "ba15",
+      "metric": "spell_heal_count",
+      "save_as": "ba15_802310_hits",
+      "spell": 802310,
+      "target": "patient",
+      "critical": false
+    },
+    {
+      "action": "assert",
+      "label": "At least one non-critical ba15 Sanguine Mend landed on patient",
+      "actor": "ba15",
+      "metric": "spell_heal_count",
+      "min": 1,
+      "spell": 802310,
+      "target": "patient",
+      "critical": false
+    },
+    {
+      "action": "assert",
+      "label": "Each non-critical ba15 Sanguine Mend 802310 heal averages 662-666",
+      "actor": "ba15",
+      "metric": "spell_heal_total",
+      "ratio_to": "ba15_802310_hits",
+      "min": 662,
+      "max": 666,
+      "spell": 802310,
+      "target": "patient",
+      "critical": false
+    },
+    {
+      "action": "set_health",
+      "label": "patient is wounded before the ten b29 heals",
+      "actor": "patient",
+      "value": 1,
+      "maximum": 100000
+    },
+    {
+      "action": "set_power",
+      "actor": "b29",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "b29",
+      "spell": 802310
+    },
+    {
+      "action": "cast",
+      "label": "b29 casts Sanguine Mend 802310 at patient (1)",
+      "actor": "b29",
+      "spell": 802310,
+      "target": "patient",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "set_power",
+      "actor": "b29",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "b29",
+      "spell": 802310
+    },
+    {
+      "action": "cast",
+      "label": "b29 casts Sanguine Mend 802310 at patient (2)",
+      "actor": "b29",
+      "spell": 802310,
+      "target": "patient",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "set_power",
+      "actor": "b29",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "b29",
+      "spell": 802310
+    },
+    {
+      "action": "cast",
+      "label": "b29 casts Sanguine Mend 802310 at patient (3)",
+      "actor": "b29",
+      "spell": 802310,
+      "target": "patient",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "set_power",
+      "actor": "b29",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "b29",
+      "spell": 802310
+    },
+    {
+      "action": "cast",
+      "label": "b29 casts Sanguine Mend 802310 at patient (4)",
+      "actor": "b29",
+      "spell": 802310,
+      "target": "patient",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "set_power",
+      "actor": "b29",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "b29",
+      "spell": 802310
+    },
+    {
+      "action": "cast",
+      "label": "b29 casts Sanguine Mend 802310 at patient (5)",
+      "actor": "b29",
+      "spell": 802310,
+      "target": "patient",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "set_power",
+      "actor": "b29",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "b29",
+      "spell": 802310
+    },
+    {
+      "action": "cast",
+      "label": "b29 casts Sanguine Mend 802310 at patient (6)",
+      "actor": "b29",
+      "spell": 802310,
+      "target": "patient",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "set_power",
+      "actor": "b29",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "b29",
+      "spell": 802310
+    },
+    {
+      "action": "cast",
+      "label": "b29 casts Sanguine Mend 802310 at patient (7)",
+      "actor": "b29",
+      "spell": 802310,
+      "target": "patient",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "set_power",
+      "actor": "b29",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "b29",
+      "spell": 802310
+    },
+    {
+      "action": "cast",
+      "label": "b29 casts Sanguine Mend 802310 at patient (8)",
+      "actor": "b29",
+      "spell": 802310,
+      "target": "patient",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "set_power",
+      "actor": "b29",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "b29",
+      "spell": 802310
+    },
+    {
+      "action": "cast",
+      "label": "b29 casts Sanguine Mend 802310 at patient (9)",
+      "actor": "b29",
+      "spell": 802310,
+      "target": "patient",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "set_power",
+      "actor": "b29",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "b29",
+      "spell": 802310
+    },
+    {
+      "action": "cast",
+      "label": "b29 casts Sanguine Mend 802310 at patient (10)",
+      "actor": "b29",
+      "spell": 802310,
+      "target": "patient",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "All ten b29 casts of 802310 landed, critical or not",
+      "actor": "b29",
+      "metric": "spell_heal_count",
+      "spell": 802310,
+      "target": "patient",
+      "equals": 10,
+      "within_ms": 5000
+    },
+    {
+      "action": "snapshot",
+      "actor": "b29",
+      "metric": "spell_heal_count",
+      "save_as": "b29_802310_hits",
+      "spell": 802310,
+      "target": "patient",
+      "critical": false
+    },
+    {
+      "action": "assert",
+      "label": "At least one non-critical b29 Sanguine Mend landed on patient",
+      "actor": "b29",
+      "metric": "spell_heal_count",
+      "min": 1,
+      "spell": 802310,
+      "target": "patient",
+      "critical": false
+    },
+    {
+      "action": "assert",
+      "label": "Each non-critical b29 Sanguine Mend 802310 heal averages 539-541",
+      "actor": "b29",
+      "metric": "spell_heal_total",
+      "ratio_to": "b29_802310_hits",
+      "min": 539,
+      "max": 541,
+      "spell": 802310,
+      "target": "patient",
+      "critical": false
+    },
+    {
+      "action": "assert",
+      "label": "bh15 attack_power after the casts equals the read before them",
+      "actor": "bh15",
+      "metric": "attack_power",
+      "relative_to": "bh15_attack_power",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "bh15 ranged_attack_power after the casts equals the read before them",
+      "actor": "bh15",
+      "metric": "ranged_attack_power",
+      "relative_to": "bh15_ranged_attack_power",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "bh15 spell_power after the casts equals the read before them",
+      "actor": "bh15",
+      "metric": "spell_power",
+      "relative_to": "bh15_spell_power_5",
+      "equals": 0,
+      "school": 5
+    },
+    {
+      "action": "assert",
+      "label": "bh15 healing_power after the casts equals the read before them",
+      "actor": "bh15",
+      "metric": "healing_power",
+      "relative_to": "bh15_healing_power_5",
+      "equals": 0,
+      "school": 5
+    },
+    {
+      "action": "assert",
+      "label": "bh15 max_health after the casts equals the read before them",
+      "actor": "bh15",
+      "metric": "max_health",
+      "relative_to": "bh15_max_health",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "bh15 stat after the casts equals the read before them",
+      "actor": "bh15",
+      "metric": "stat",
+      "relative_to": "bh15_stat_0",
+      "equals": 0,
+      "stat": 0
+    },
+    {
+      "action": "assert",
+      "label": "bh15 stat after the casts equals the read before them",
+      "actor": "bh15",
+      "metric": "stat",
+      "relative_to": "bh15_stat_1",
+      "equals": 0,
+      "stat": 1
+    },
+    {
+      "action": "assert",
+      "label": "bh15 stat after the casts equals the read before them",
+      "actor": "bh15",
+      "metric": "stat",
+      "relative_to": "bh15_stat_2",
+      "equals": 0,
+      "stat": 2
+    },
+    {
+      "action": "assert",
+      "label": "bh15 stat after the casts equals the read before them",
+      "actor": "bh15",
+      "metric": "stat",
+      "relative_to": "bh15_stat_3",
+      "equals": 0,
+      "stat": 3
+    },
+    {
+      "action": "assert",
+      "label": "bh15 stat after the casts equals the read before them",
+      "actor": "bh15",
+      "metric": "stat",
+      "relative_to": "bh15_stat_4",
+      "equals": 0,
+      "stat": 4
+    },
+    {
+      "action": "assert",
+      "label": "ba15 attack_power after the casts equals the read before them",
+      "actor": "ba15",
+      "metric": "attack_power",
+      "relative_to": "ba15_attack_power",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "ba15 ranged_attack_power after the casts equals the read before them",
+      "actor": "ba15",
+      "metric": "ranged_attack_power",
+      "relative_to": "ba15_ranged_attack_power",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "ba15 spell_power after the casts equals the read before them",
+      "actor": "ba15",
+      "metric": "spell_power",
+      "relative_to": "ba15_spell_power_5",
+      "equals": 0,
+      "school": 5
+    },
+    {
+      "action": "assert",
+      "label": "ba15 healing_power after the casts equals the read before them",
+      "actor": "ba15",
+      "metric": "healing_power",
+      "relative_to": "ba15_healing_power_5",
+      "equals": 0,
+      "school": 5
+    },
+    {
+      "action": "assert",
+      "label": "ba15 max_health after the casts equals the read before them",
+      "actor": "ba15",
+      "metric": "max_health",
+      "relative_to": "ba15_max_health",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "ba15 stat after the casts equals the read before them",
+      "actor": "ba15",
+      "metric": "stat",
+      "relative_to": "ba15_stat_0",
+      "equals": 0,
+      "stat": 0
+    },
+    {
+      "action": "assert",
+      "label": "ba15 stat after the casts equals the read before them",
+      "actor": "ba15",
+      "metric": "stat",
+      "relative_to": "ba15_stat_1",
+      "equals": 0,
+      "stat": 1
+    },
+    {
+      "action": "assert",
+      "label": "ba15 stat after the casts equals the read before them",
+      "actor": "ba15",
+      "metric": "stat",
+      "relative_to": "ba15_stat_2",
+      "equals": 0,
+      "stat": 2
+    },
+    {
+      "action": "assert",
+      "label": "ba15 stat after the casts equals the read before them",
+      "actor": "ba15",
+      "metric": "stat",
+      "relative_to": "ba15_stat_3",
+      "equals": 0,
+      "stat": 3
+    },
+    {
+      "action": "assert",
+      "label": "ba15 stat after the casts equals the read before them",
+      "actor": "ba15",
+      "metric": "stat",
+      "relative_to": "ba15_stat_4",
+      "equals": 0,
+      "stat": 4
+    },
+    {
+      "action": "assert",
+      "label": "b29 attack_power after the casts equals the read before them",
+      "actor": "b29",
+      "metric": "attack_power",
+      "relative_to": "b29_attack_power",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "b29 ranged_attack_power after the casts equals the read before them",
+      "actor": "b29",
+      "metric": "ranged_attack_power",
+      "relative_to": "b29_ranged_attack_power",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "b29 spell_power after the casts equals the read before them",
+      "actor": "b29",
+      "metric": "spell_power",
+      "relative_to": "b29_spell_power_5",
+      "equals": 0,
+      "school": 5
+    },
+    {
+      "action": "assert",
+      "label": "b29 healing_power after the casts equals the read before them",
+      "actor": "b29",
+      "metric": "healing_power",
+      "relative_to": "b29_healing_power_5",
+      "equals": 0,
+      "school": 5
+    },
+    {
+      "action": "assert",
+      "label": "b29 max_health after the casts equals the read before them",
+      "actor": "b29",
+      "metric": "max_health",
+      "relative_to": "b29_max_health",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "b29 stat after the casts equals the read before them",
+      "actor": "b29",
+      "metric": "stat",
+      "relative_to": "b29_stat_0",
+      "equals": 0,
+      "stat": 0
+    },
+    {
+      "action": "assert",
+      "label": "b29 stat after the casts equals the read before them",
+      "actor": "b29",
+      "metric": "stat",
+      "relative_to": "b29_stat_1",
+      "equals": 0,
+      "stat": 1
+    },
+    {
+      "action": "assert",
+      "label": "b29 stat after the casts equals the read before them",
+      "actor": "b29",
+      "metric": "stat",
+      "relative_to": "b29_stat_2",
+      "equals": 0,
+      "stat": 2
+    },
+    {
+      "action": "assert",
+      "label": "b29 stat after the casts equals the read before them",
+      "actor": "b29",
+      "metric": "stat",
+      "relative_to": "b29_stat_3",
+      "equals": 0,
+      "stat": 3
+    },
+    {
+      "action": "assert",
+      "label": "b29 stat after the casts equals the read before them",
+      "actor": "b29",
+      "metric": "stat",
+      "relative_to": "b29_stat_4",
+      "equals": 0,
+      "stat": 4
+    },
+    {
+      "action": "assert",
+      "label": "bh15 Sanguine Mend 802310 effect 0 read outside any cast is the own-level 48-50 in both states",
+      "actor": "bh15",
+      "metric": "spell_effect_value",
+      "spell": 802310,
+      "effect": 0,
+      "min": 48,
+      "max": 50
+    },
+    {
+      "action": "assert",
+      "label": "ba15 Sanguine Mend 802310 effect 0 read outside any cast is the own-level 48-50 in both states",
+      "actor": "ba15",
+      "metric": "spell_effect_value",
+      "spell": 802310,
+      "effect": 0,
+      "min": 48,
+      "max": 50
+    },
+    {
+      "action": "assert",
+      "label": "b29 Sanguine Mend 802310 effect 0 read outside any cast is the own-level 53-55 in both states",
+      "actor": "b29",
+      "metric": "spell_effect_value",
+      "spell": 802310,
+      "effect": 0,
+      "min": 53,
+      "max": 55
+    }
+  ]
+}

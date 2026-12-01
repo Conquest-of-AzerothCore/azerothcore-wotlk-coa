@@ -1,0 +1,8082 @@
+{
+  "schema": 1,
+  "name": "Ranger Hunting Quiver critical strike chance against Beasts and Dragonkin (800262)",
+  "contract": "Ranger ADR 0005 regression (Hunting Quiver 800262, level 60): 'Increases your damage against Beasts and Dragonkin by $s1% and your critical strike chance against them by $s2%.' Effect[1] is aura 169 SPELL_AURA_MOD_CRIT_PERCENT_VERSUS, MiscValue 3 (Beast 1 | Dragonkin 2), BasePoints 9 ($s2 = 10), which the engine reads only as critical damage; ranger_archery_contracts moves it to aura 112 with selector ASCENSION_CREATURE_GLOBAL_CRIT and MiscValueB 3, as Felsworn ADR 0005 does for Cruelty. Two arms, each a Ranger with the Daggers set and bow 3027: quiver (Hunting Quiver cast for real on itself) and control (never casts it). Read on the spell path (Unit::SpellTakenCritChance, metric spell_taken_crit_chance) of Quick Shot 572732: +10 against Beast 17525 and Dragonkin 149, +0 against Humanoid 6 and on the control arm. spell_critical_damage stays 2000 (a ranged critical doubles the fixed 1000) on both arms: before the fix it read 2200 with the quiver. The weapon path (Unit.cpp GetUnitCriticalChance) receives the same term and is not read. Then 200 Quick Shots per arm at its own Beast: the control's critical hits are 0 (chance 0), the quiver's lie in [3, 50]; with a 10% chance P(at most 2 of 200) is about 1.9e-7 and P(more than 50) below 1e-9. Before the fix the chance read 0 -> 0 against Beast and Dragonkin (run 20261127-184158 on build c221fe62).",
+  "timeout_ms": 600000,
+  "players": [
+    {
+      "id": "quiver",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "ranged_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "control",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "ranged_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "quiver_beast",
+      "owner": "quiver",
+      "entry": 17525,
+      "level": 60,
+      "health": 50000000,
+      "dx": 15.0,
+      "dy": 4.0,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "quiver_dragonkin",
+      "owner": "quiver",
+      "entry": 149,
+      "level": 60,
+      "health": 50000000,
+      "dx": 0.0,
+      "dy": 15.0,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "quiver_humanoid",
+      "owner": "quiver",
+      "entry": 6,
+      "level": 60,
+      "health": 50000000,
+      "dx": 0.0,
+      "dy": -15.0,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "control_beast",
+      "owner": "control",
+      "entry": 17525,
+      "level": 60,
+      "health": 50000000,
+      "dx": 15.0,
+      "dy": -4.0,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "settle",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "quiver",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "quiver",
+      "item": 2534,
+      "slot": 15
+    },
+    {
+      "action": "add_item",
+      "actor": "quiver",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "quiver",
+      "item": 2534,
+      "slot": 16
+    },
+    {
+      "action": "add_item",
+      "actor": "quiver",
+      "item": 3027
+    },
+    {
+      "action": "equip",
+      "actor": "quiver",
+      "item": 3027,
+      "slot": 17
+    },
+    {
+      "action": "set_skill",
+      "actor": "quiver",
+      "skill": 76,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "quiver",
+      "skill": 77,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "quiver",
+      "skill": 78,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "quiver",
+      "skill": 173,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "quiver",
+      "skill": 45,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "quiver",
+      "skill": 229,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "quiver",
+      "skill": 43,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "quiver aura 887009",
+      "actor": "quiver",
+      "metric": "aura",
+      "spell": 887009,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "quiver knows_spell 572732",
+      "actor": "quiver",
+      "metric": "knows_spell",
+      "spell": 572732,
+      "equals": 1
+    },
+    {
+      "action": "add_item",
+      "actor": "control",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "control",
+      "item": 2534,
+      "slot": 15
+    },
+    {
+      "action": "add_item",
+      "actor": "control",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "control",
+      "item": 2534,
+      "slot": 16
+    },
+    {
+      "action": "add_item",
+      "actor": "control",
+      "item": 3027
+    },
+    {
+      "action": "equip",
+      "actor": "control",
+      "item": 3027,
+      "slot": 17
+    },
+    {
+      "action": "set_skill",
+      "actor": "control",
+      "skill": 76,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "control",
+      "skill": 77,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "control",
+      "skill": 78,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "control",
+      "skill": 173,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "control",
+      "skill": 45,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "control",
+      "skill": 229,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "control",
+      "skill": 43,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "control aura 887009",
+      "actor": "control",
+      "metric": "aura",
+      "spell": 887009,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "control knows_spell 572732",
+      "actor": "control",
+      "metric": "knows_spell",
+      "spell": 572732,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "control crit chance against the Beast",
+      "actor": "control",
+      "metric": "spell_taken_crit_chance",
+      "spell": 572732,
+      "target": "control_beast",
+      "min": -0.01,
+      "max": 0.01
+    },
+    {
+      "action": "assert",
+      "label": "control critical damage against the Beast",
+      "actor": "control",
+      "metric": "spell_critical_damage",
+      "spell": 572732,
+      "target": "control_beast",
+      "min": 1999.5,
+      "max": 2000.5
+    },
+    {
+      "action": "assert",
+      "label": "quiver crit chance against the Beast before Hunting Quiver",
+      "actor": "quiver",
+      "metric": "spell_taken_crit_chance",
+      "spell": 572732,
+      "target": "quiver_beast",
+      "min": -0.01,
+      "max": 0.01
+    },
+    {
+      "action": "assert",
+      "label": "quiver critical damage against the Beast before Hunting Quiver",
+      "actor": "quiver",
+      "metric": "spell_critical_damage",
+      "spell": 572732,
+      "target": "quiver_beast",
+      "min": 1999.5,
+      "max": 2000.5
+    },
+    {
+      "action": "learn",
+      "actor": "quiver",
+      "spell": 800262
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 800262
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 800262,
+      "target": "quiver"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "quiver aura 800262",
+      "actor": "quiver",
+      "metric": "aura",
+      "spell": 800262,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "control aura 800262",
+      "actor": "control",
+      "metric": "aura",
+      "spell": 800262,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "quiver crit chance against the Beast",
+      "actor": "quiver",
+      "metric": "spell_taken_crit_chance",
+      "spell": 572732,
+      "target": "quiver_beast",
+      "min": 9.99,
+      "max": 10.01
+    },
+    {
+      "action": "assert",
+      "label": "quiver crit chance against the Dragonkin",
+      "actor": "quiver",
+      "metric": "spell_taken_crit_chance",
+      "spell": 572732,
+      "target": "quiver_dragonkin",
+      "min": 9.99,
+      "max": 10.01
+    },
+    {
+      "action": "assert",
+      "label": "quiver crit chance against the Humanoid",
+      "actor": "quiver",
+      "metric": "spell_taken_crit_chance",
+      "spell": 572732,
+      "target": "quiver_humanoid",
+      "min": -0.01,
+      "max": 0.01
+    },
+    {
+      "action": "assert",
+      "label": "control crit chance against the Beast with Hunting Quiver on the other arm",
+      "actor": "control",
+      "metric": "spell_taken_crit_chance",
+      "spell": 572732,
+      "target": "control_beast",
+      "min": -0.01,
+      "max": 0.01
+    },
+    {
+      "action": "assert",
+      "label": "quiver critical damage against the Beast with Hunting Quiver",
+      "actor": "quiver",
+      "metric": "spell_critical_damage",
+      "spell": 572732,
+      "target": "quiver_beast",
+      "min": 1999.5,
+      "max": 2000.5
+    },
+    {
+      "action": "assert",
+      "label": "control critical damage against the Beast with Hunting Quiver on the other arm",
+      "actor": "control",
+      "metric": "spell_critical_damage",
+      "spell": 572732,
+      "target": "control_beast",
+      "min": 1999.5,
+      "max": 2000.5
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "quiver_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "quiver 572732 hits",
+      "actor": "quiver",
+      "metric": "spell_log_count",
+      "spell": 572732,
+      "target": "quiver_beast",
+      "equals": 200
+    },
+    {
+      "action": "assert",
+      "label": "control 572732 hits",
+      "actor": "control",
+      "metric": "spell_log_count",
+      "spell": 572732,
+      "target": "control_beast",
+      "equals": 200
+    },
+    {
+      "action": "assert",
+      "label": "quiver 572732 critical hits",
+      "actor": "quiver",
+      "metric": "spell_log_count",
+      "spell": 572732,
+      "target": "quiver_beast",
+      "critical": true,
+      "min": 3,
+      "max": 50
+    },
+    {
+      "action": "assert",
+      "label": "control 572732 critical hits",
+      "actor": "control",
+      "metric": "spell_log_count",
+      "spell": 572732,
+      "target": "control_beast",
+      "critical": true,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "quiver aura 800262 after the casts",
+      "actor": "quiver",
+      "metric": "aura",
+      "spell": 800262,
+      "equals": 1
+    }
+  ]
+}

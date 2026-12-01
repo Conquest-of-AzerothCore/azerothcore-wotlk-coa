@@ -1,0 +1,169 @@
+{
+  "schema": 1,
+  "name": "Primalist Rupturer grants no Earthshaping during Heavy Earth",
+  "contract": [
+    "Tooltip 560142: while active you cannot generate Earthshaping. CONTROL: the same critical hit grants a stack without it."
+  ],
+  "timeout_ms": 180000,
+  "players": [
+    {
+      "id": "prim",
+      "race": 1,
+      "class": 31,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "spell_crit_rating": 10000,
+      "melee_crit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "d",
+      "owner": "prim",
+      "entry": 28168,
+      "level": 60,
+      "health": 500000,
+      "distance": 3
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "learn",
+      "actor": "prim",
+      "spell": 804433
+    },
+    {
+      "action": "unlearn",
+      "actor": "prim",
+      "spell": 92149,
+      "all_specs": true
+    },
+    {
+      "action": "learn",
+      "actor": "prim",
+      "spell": 706208
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_power",
+      "actor": "prim",
+      "power": 0,
+      "value": 1200
+    },
+    {
+      "action": "set_power",
+      "actor": "prim",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "prim",
+      "spell": 804433
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "actor": "prim",
+      "spell": 804433,
+      "target": "d"
+    },
+    {
+      "action": "wait",
+      "ms": 700
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: a stack without Heavy Earth",
+      "actor": "prim",
+      "metric": "aura_stacks",
+      "spell": 680441,
+      "equals": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "prim",
+      "spell": 680441,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "prim",
+      "spell": 560142,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Heavy Earth",
+      "actor": "prim",
+      "metric": "aura",
+      "spell": 560142,
+      "equals": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "prim",
+      "power": 0,
+      "value": 1200
+    },
+    {
+      "action": "set_power",
+      "actor": "prim",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "prim",
+      "spell": 804433
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "actor": "prim",
+      "spell": 804433,
+      "target": "d"
+    },
+    {
+      "action": "wait",
+      "ms": 700
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: critical hits landed",
+      "actor": "prim",
+      "metric": "spell_damage_count",
+      "spell": 804433,
+      "target": "d",
+      "critical": true,
+      "min": 2
+    },
+    {
+      "action": "assert",
+      "label": "No Earthshaping during Heavy Earth",
+      "actor": "prim",
+      "metric": "aura_stacks",
+      "spell": 680441,
+      "equals": 0
+    }
+  ]
+}

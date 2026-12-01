@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "name": "Guardian Heavy Blow Rank 1 does not scale with spell power, like Ranks 2-9 (#14142)",
+  "contract": [
+    "Every Heavy Blow rank's tooltip is ${$m1+0+$AP*0.37}: no Spell Power term.",
+    "Rank 1 (803129) alone carries an EffectBonusMultiplier of 0.75 in Spell.dbc; spell_bonus_data must not copy it.",
+    "spell_damage_done uses a fixed base, so the gain after +2000 spell damage to every school (44505) measures the",
+    "spell power coefficient of Rank 1 and of Rank 9 (503126), and both must be zero.",
+    "Control: a second Guardian with +2000 attack power and no extra spell power gains 0.37 per attack power on both ranks."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "guardian",
+      "race": 1,
+      "class": 18,
+      "level": 60
+    },
+    {
+      "id": "strong",
+      "race": 1,
+      "class": 18,
+      "level": 60,
+      "attack_power": 2000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "guardian",
+      "entry": 36,
+      "level": 60,
+      "health": 1000000,
+      "distance": 3
+    }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let spawn AI and level scaling settle", "ms": 6000 },
+    { "action": "learn", "actor": "guardian", "spell": 803129 },
+    { "action": "learn", "actor": "guardian", "spell": 503126 },
+    { "action": "learn", "actor": "strong", "spell": 803129 },
+    { "action": "learn", "actor": "strong", "spell": 503126 },
+    { "action": "snapshot", "actor": "guardian", "metric": "attack_power", "save_as": "ap_base" },
+    { "action": "snapshot", "actor": "strong", "metric": "attack_power", "relative_to": "ap_base", "save_as": "ap_gain" },
+    { "action": "assert", "label": "SETUP: the second Guardian has 2000 more attack power", "actor": "strong", "metric": "attack_power", "relative_to": "ap_base", "equals": 2000 },
+    { "action": "snapshot", "actor": "guardian", "metric": "spell_power", "school": 1, "save_as": "sp_before" },
+    { "action": "snapshot", "actor": "guardian", "metric": "spell_damage_done", "spell": 803129, "effect": 0, "target": "dummy", "save_as": "rank1_before_sp" },
+    { "action": "snapshot", "actor": "guardian", "metric": "spell_damage_done", "spell": 503126, "effect": 0, "target": "dummy", "save_as": "rank9_before_sp" },
+    { "action": "assert", "label": "CONTROL: Heavy Blow Rank 1 gains 0.37 per attack power", "actor": "strong", "metric": "spell_damage_done", "spell": 803129, "effect": 0, "target": "dummy", "relative_to": "rank1_before_sp", "ratio_to": "ap_gain", "min": 0.36, "max": 0.38 },
+    { "action": "assert", "label": "CONTROL: Heavy Blow Rank 9 gains 0.37 per attack power", "actor": "strong", "metric": "spell_damage_done", "spell": 503126, "effect": 0, "target": "dummy", "relative_to": "rank9_before_sp", "ratio_to": "ap_gain", "min": 0.36, "max": 0.38 },
+    { "action": "set_aura", "label": "+2000 spell damage to every school", "actor": "guardian", "spell": 44505, "stacks": 1 },
+    { "action": "snapshot", "actor": "guardian", "metric": "spell_power", "school": 1, "save_as": "sp_gain", "relative_to": "sp_before" },
+    { "action": "assert", "label": "The fixture adds 2000 Holy spell power", "actor": "guardian", "metric": "spell_power", "school": 1, "relative_to": "sp_before", "equals": 2000 },
+    { "action": "assert", "label": "Heavy Blow Rank 1 gains 0 per spell power", "actor": "guardian", "metric": "spell_damage_done", "spell": 803129, "effect": 0, "target": "dummy", "relative_to": "rank1_before_sp", "ratio_to": "sp_gain", "min": -0.005, "max": 0.005 },
+    { "action": "assert", "label": "Heavy Blow Rank 9 gains 0 per spell power", "actor": "guardian", "metric": "spell_damage_done", "spell": 503126, "effect": 0, "target": "dummy", "relative_to": "rank9_before_sp", "ratio_to": "sp_gain", "min": -0.005, "max": 0.005 }
+  ]
+}

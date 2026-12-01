@@ -2249,5 +2249,75 @@ class TakenHitStackCompareTest(unittest.TestCase):
         self.assertNotIn(self.verdict(400, peak='6').status, ('ok', 'alert'))
 
 
+PRIMALIST_FIXTURE = {
+    'class_id': 31, 'name': 'Primalist', 'race': 1, 'level': 60,
+    'weapon': {'item': 2533, 'slot': 15, 'subclass': 5, 'min_damage': 84.53, 'max_damage': 119.41,
+               'speed_ms': 3300, 'inventory_type': 17, 'normalized_speed': 3.3, 'skill_line': 160},
+    'skill_lines': [110, 112, 114, 160, 496],
+    'ratings': {'spell_hit_rating': 10000, 'melee_hit_rating': 10000, 'expertise_rating': 10000},
+    'reference_stats': {'attack_power': 126.0, 'ranged_attack_power': 47.0,
+                        'spell_power 1': 0.0, 'spell_power 2': 0.0, 'spell_power 3': 0.0,
+                        'spell_power 4': 0.0, 'spell_power 5': 0.0, 'spell_power 6': 0.0,
+                        'stat 0': 73.0, 'stat 1': 57.0, 'stat 2': 75.0, 'stat 3': 100.0, 'stat 4': 108.0,
+                        'skill 110': 300.0, 'skill 112': 300.0, 'skill 114': 300.0, 'skill 160': 300.0,
+                        'skill 496': 300.0},
+}
+BASH = 680964
+BASH_PROC = 680949
+TILLING_R1 = 680409
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+class ActiveSelfBuffAttackProcTests(unittest.TestCase):
+    def entry(self, **extra) -> dict:
+        return {'aura': BASH, 'name': 'Bash', 'proc_spell': BASH_PROC, 'chance_token': '$h',
+                'trigger': {'action': 'attack'}, 'cast_self_buff': True, 'cast_self_buff_power': 1000,
+                'event_metric': 'spell_cast_count', 'event_actor': 'caster', **extra}
+
+    def test_cast_self_buff_casts_active_aura_before_attack_trials_and_supports_chance_modifiers(self):
+        entry = self.entry(chance_modifiers=[[TILLING_R1, '$s1']])
+        plan = proc_plan(PRIMALIST_FIXTURE, entry)
+        self.assertAlmostEqual(plan.chance_pct, 33.0, places=4)
+        scenario, [expectation] = proc_scenario(PRIMALIST_FIXTURE, entry)
+        run.validate(scenario, run.SIMULATED_CLOCK)
+        steps = scenario['steps']
+        learns = [step['spell'] for step in steps if step['action'] == 'learn']
+        self.assertIn(BASH, learns)
+        self.assertIn(TILLING_R1, learns)
+        buff_cast = next(i for i, step in enumerate(steps) if step['action'] == 'cast' and step['spell'] == BASH)
+        aura_check = next(i for i, step in enumerate(steps)
+                          if step.get('metric') == 'aura' and step.get('spell') == BASH)
+        attack = next(i for i, step in enumerate(steps) if step['action'] == 'attack')
+        self.assertTrue(buff_cast < attack < aura_check)
+        self.assertEqual(expectation.model['chance_modifiers'], [[TILLING_R1, '$s1']])
+
+    def test_cast_self_buff_supports_baseline_and_attempt_auras_on_attack(self):
+        entry = self.entry(baseline=20, attempt_auras=[{'spell': 800180, 'stacks': 1,
+                                                        'source': 'precondition stance'}])
+        scenario, [expectation] = proc_scenario(PRIMALIST_FIXTURE, entry)
+        run.validate(scenario, run.SIMULATED_CLOCK)
+        steps = scenario['steps']
+        attacks = [i for i, step in enumerate(steps) if step['action'] == 'attack']
+        buff_cast = next(i for i, step in enumerate(steps) if step['action'] == 'cast' and step['spell'] == BASH)
+        self.assertEqual(len(attacks), 2)
+        self.assertTrue(attacks[0] < buff_cast < attacks[1])
+        self.assertEqual(steps[attacks[1] - 1], {'action': 'set_aura', 'actor': 'caster', 'spell': 800180, 'stacks': 1})
+        self.assertIn('baseline', expectation.model)
+
+    def test_cast_self_buff_refusals(self):
+        for bad in (
+            {'cast_self_buff': 'yes'},
+            {'cast_self_buff_power': -1},
+            {'cast_self_buff': False, 'cast_self_buff_power': 100},
+            {'aura': 680395, 'proc_spell': 301086, 'cast_self_buff': True},
+            {'cast_self_buff': False, 'attempt_auras': [{'spell': 800180, 'stacks': 1,
+                                                         'source': 'precondition stance'}]},
+            {'baseline': 20, 'extra_event_terms': [{'metric': 'spell_cast_count', 'actor': 'caster',
+                                                    'spell': BASH_PROC}]},
+        ):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                proc_scenario(PRIMALIST_FIXTURE, {**self.entry(), **bad})
+
+
 if __name__ == '__main__':
     unittest.main()

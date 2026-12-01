@@ -3,7 +3,7 @@ from math import atan2, degrees, dist, hypot, isfinite, radians, sin, tan
 
 NAME = 'area_dummies'
 ORDER = 6
-MAX_AREA_DUMMIES = 11
+MAX_AREA_DUMMIES = 15
 CONE_KEYS = {'angle', 'source', 'radius'}
 CONE_OPTIONAL = {'offset', 'margin_pct', 'behind'}
 CONE_BEARING_TOLERANCE_DEG = 1.0

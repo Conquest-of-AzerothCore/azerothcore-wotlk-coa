@@ -3,10 +3,12 @@
   "name": "Primalist Volcanic Blast: resolved critical damage, rank percentages and nearby targets",
   "contract": [
     "Rank one repeats 20% of completed Physical or Nature critical damage as a single noncritical Fire hit",
-    "on the target and nearby enemies. Rank two copies 40% with its original DBC 90% proc chance, sampled",
-    "over 160 funded ordinary critical casts. Baseline, Fire critical hits, normal hits, removal and distant",
+    "on the target and nearby enemies. Rank two copies 40% on every one of 160 funded ordinary critical casts",
+    "(100% like rank one, owner ruling OD-15). Baseline, Fire critical hits, normal hits, removal and distant",
     "targets do not trigger it. Each normal-hit control explicitly disables the native physical-spell crit",
-    "hook."
+    "hook. The dummies' linear monster magic resistance (CoA.MonsterResistance) partially",
+    "resists the Fire copies in tenths, so they are read with spell_damage_with_resist_total, the amount",
+    "before that resist; the source hits stay the landed damage the proc reads."
   ],
   "timeout_ms": 550000,
   "players": [
@@ -151,7 +153,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "save_as": "baseline_target_d",
       "label": "baseline_target_d",
       "spell": 681353,
@@ -160,7 +162,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "save_as": "baseline_near_d",
       "label": "baseline_near_d",
       "spell": 681353,
@@ -169,7 +171,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "save_as": "baseline_far_d",
       "label": "baseline_far_d",
       "spell": 681353,
@@ -218,7 +220,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "save_as": "baseline_target",
       "label": "baseline_target",
       "spell": 681353,
@@ -237,7 +239,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "save_as": "baseline_near",
       "label": "baseline_near",
       "spell": 681353,
@@ -256,7 +258,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "save_as": "baseline_far",
       "label": "baseline_far",
       "spell": 681353,
@@ -346,7 +348,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "save_as": "rank1_target_d",
       "label": "rank1_target_d",
       "spell": 681353,
@@ -355,7 +357,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "save_as": "rank1_near_d",
       "label": "rank1_near_d",
       "spell": 681353,
@@ -364,7 +366,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "save_as": "rank1_far_d",
       "label": "rank1_far_d",
       "spell": 681353,
@@ -413,7 +415,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "save_as": "rank1_target",
       "label": "rank1_target",
       "spell": 681353,
@@ -432,7 +434,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "save_as": "rank1_near",
       "label": "rank1_near",
       "spell": 681353,
@@ -451,7 +453,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "save_as": "rank1_far",
       "label": "rank1_far",
       "spell": 681353,
@@ -535,7 +537,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_0_before_target"
@@ -551,7 +553,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_0_before_near"
@@ -613,7 +615,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_0_before_target",
@@ -631,7 +633,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_0_before_near",
@@ -697,7 +699,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_1_before_target"
@@ -713,7 +715,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_1_before_near"
@@ -775,7 +777,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_1_before_target",
@@ -793,7 +795,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_1_before_near",
@@ -859,7 +861,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_2_before_target"
@@ -875,7 +877,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_2_before_near"
@@ -937,7 +939,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_2_before_target",
@@ -955,7 +957,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_2_before_near",
@@ -1021,7 +1023,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_3_before_target"
@@ -1037,7 +1039,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_3_before_near"
@@ -1099,7 +1101,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_3_before_target",
@@ -1117,7 +1119,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_3_before_near",
@@ -1183,7 +1185,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_4_before_target"
@@ -1199,7 +1201,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_4_before_near"
@@ -1261,7 +1263,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_4_before_target",
@@ -1279,7 +1281,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_4_before_near",
@@ -1345,7 +1347,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_5_before_target"
@@ -1361,7 +1363,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_5_before_near"
@@ -1423,7 +1425,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_5_before_target",
@@ -1441,7 +1443,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_5_before_near",
@@ -1507,7 +1509,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_6_before_target"
@@ -1523,7 +1525,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_6_before_near"
@@ -1585,7 +1587,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_6_before_target",
@@ -1603,7 +1605,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_6_before_near",
@@ -1669,7 +1671,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_7_before_target"
@@ -1685,7 +1687,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_7_before_near"
@@ -1747,7 +1749,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_7_before_target",
@@ -1765,7 +1767,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_7_before_near",
@@ -1831,7 +1833,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_8_before_target"
@@ -1847,7 +1849,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_8_before_near"
@@ -1909,7 +1911,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_8_before_target",
@@ -1927,7 +1929,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_8_before_near",
@@ -1993,7 +1995,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_9_before_target"
@@ -2009,7 +2011,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_9_before_near"
@@ -2071,7 +2073,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_9_before_target",
@@ -2089,7 +2091,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_9_before_near",
@@ -2155,7 +2157,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_10_before_target"
@@ -2171,7 +2173,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_10_before_near"
@@ -2233,7 +2235,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_10_before_target",
@@ -2251,7 +2253,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_10_before_near",
@@ -2317,7 +2319,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_11_before_target"
@@ -2333,7 +2335,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_11_before_near"
@@ -2395,7 +2397,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_11_before_target",
@@ -2413,7 +2415,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_11_before_near",
@@ -2479,7 +2481,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_12_before_target"
@@ -2495,7 +2497,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_12_before_near"
@@ -2557,7 +2559,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_12_before_target",
@@ -2575,7 +2577,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_12_before_near",
@@ -2641,7 +2643,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_13_before_target"
@@ -2657,7 +2659,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_13_before_near"
@@ -2719,7 +2721,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_13_before_target",
@@ -2737,7 +2739,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_13_before_near",
@@ -2803,7 +2805,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_14_before_target"
@@ -2819,7 +2821,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_14_before_near"
@@ -2881,7 +2883,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_14_before_target",
@@ -2899,7 +2901,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_14_before_near",
@@ -2965,7 +2967,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_15_before_target"
@@ -2981,7 +2983,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_15_before_near"
@@ -3043,7 +3045,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_15_before_target",
@@ -3061,7 +3063,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_15_before_near",
@@ -3127,7 +3129,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_16_before_target"
@@ -3143,7 +3145,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_16_before_near"
@@ -3205,7 +3207,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_16_before_target",
@@ -3223,7 +3225,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_16_before_near",
@@ -3289,7 +3291,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_17_before_target"
@@ -3305,7 +3307,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_17_before_near"
@@ -3367,7 +3369,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_17_before_target",
@@ -3385,7 +3387,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_17_before_near",
@@ -3451,7 +3453,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_18_before_target"
@@ -3467,7 +3469,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_18_before_near"
@@ -3529,7 +3531,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_18_before_target",
@@ -3547,7 +3549,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_18_before_near",
@@ -3613,7 +3615,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_19_before_target"
@@ -3629,7 +3631,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_19_before_near"
@@ -3691,7 +3693,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_19_before_target",
@@ -3709,7 +3711,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_19_before_near",
@@ -3775,7 +3777,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_20_before_target"
@@ -3791,7 +3793,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_20_before_near"
@@ -3853,7 +3855,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_20_before_target",
@@ -3871,7 +3873,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_20_before_near",
@@ -3937,7 +3939,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_21_before_target"
@@ -3953,7 +3955,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_21_before_near"
@@ -4015,7 +4017,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_21_before_target",
@@ -4033,7 +4035,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_21_before_near",
@@ -4099,7 +4101,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_22_before_target"
@@ -4115,7 +4117,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_22_before_near"
@@ -4177,7 +4179,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_22_before_target",
@@ -4195,7 +4197,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_22_before_near",
@@ -4261,7 +4263,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_23_before_target"
@@ -4277,7 +4279,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_23_before_near"
@@ -4339,7 +4341,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_23_before_target",
@@ -4357,7 +4359,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_23_before_near",
@@ -4423,7 +4425,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_24_before_target"
@@ -4439,7 +4441,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_24_before_near"
@@ -4501,7 +4503,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_24_before_target",
@@ -4519,7 +4521,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_24_before_near",
@@ -4585,7 +4587,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_25_before_target"
@@ -4601,7 +4603,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_25_before_near"
@@ -4663,7 +4665,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_25_before_target",
@@ -4681,7 +4683,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_25_before_near",
@@ -4747,7 +4749,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_26_before_target"
@@ -4763,7 +4765,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_26_before_near"
@@ -4825,7 +4827,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_26_before_target",
@@ -4843,7 +4845,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_26_before_near",
@@ -4909,7 +4911,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_27_before_target"
@@ -4925,7 +4927,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_27_before_near"
@@ -4987,7 +4989,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_27_before_target",
@@ -5005,7 +5007,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_27_before_near",
@@ -5071,7 +5073,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_28_before_target"
@@ -5087,7 +5089,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_28_before_near"
@@ -5149,7 +5151,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_28_before_target",
@@ -5167,7 +5169,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_28_before_near",
@@ -5233,7 +5235,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_29_before_target"
@@ -5249,7 +5251,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_29_before_near"
@@ -5311,7 +5313,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_29_before_target",
@@ -5329,7 +5331,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_29_before_near",
@@ -5395,7 +5397,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_30_before_target"
@@ -5411,7 +5413,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_30_before_near"
@@ -5473,7 +5475,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_30_before_target",
@@ -5491,7 +5493,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_30_before_near",
@@ -5557,7 +5559,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_31_before_target"
@@ -5573,7 +5575,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_31_before_near"
@@ -5635,7 +5637,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_31_before_target",
@@ -5653,7 +5655,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_31_before_near",
@@ -5719,7 +5721,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_32_before_target"
@@ -5735,7 +5737,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_32_before_near"
@@ -5797,7 +5799,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_32_before_target",
@@ -5815,7 +5817,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_32_before_near",
@@ -5881,7 +5883,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_33_before_target"
@@ -5897,7 +5899,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_33_before_near"
@@ -5959,7 +5961,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_33_before_target",
@@ -5977,7 +5979,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_33_before_near",
@@ -6043,7 +6045,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_34_before_target"
@@ -6059,7 +6061,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_34_before_near"
@@ -6121,7 +6123,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_34_before_target",
@@ -6139,7 +6141,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_34_before_near",
@@ -6205,7 +6207,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_35_before_target"
@@ -6221,7 +6223,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_35_before_near"
@@ -6283,7 +6285,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_35_before_target",
@@ -6301,7 +6303,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_35_before_near",
@@ -6367,7 +6369,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_36_before_target"
@@ -6383,7 +6385,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_36_before_near"
@@ -6445,7 +6447,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_36_before_target",
@@ -6463,7 +6465,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_36_before_near",
@@ -6529,7 +6531,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_37_before_target"
@@ -6545,7 +6547,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_37_before_near"
@@ -6607,7 +6609,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_37_before_target",
@@ -6625,7 +6627,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_37_before_near",
@@ -6691,7 +6693,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_38_before_target"
@@ -6707,7 +6709,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_38_before_near"
@@ -6769,7 +6771,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_38_before_target",
@@ -6787,7 +6789,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_38_before_near",
@@ -6853,7 +6855,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_39_before_target"
@@ -6869,7 +6871,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_39_before_near"
@@ -6931,7 +6933,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_39_before_target",
@@ -6949,7 +6951,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_39_before_near",
@@ -7015,7 +7017,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_40_before_target"
@@ -7031,7 +7033,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_40_before_near"
@@ -7093,7 +7095,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_40_before_target",
@@ -7111,7 +7113,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_40_before_near",
@@ -7177,7 +7179,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_41_before_target"
@@ -7193,7 +7195,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_41_before_near"
@@ -7255,7 +7257,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_41_before_target",
@@ -7273,7 +7275,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_41_before_near",
@@ -7339,7 +7341,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_42_before_target"
@@ -7355,7 +7357,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_42_before_near"
@@ -7417,7 +7419,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_42_before_target",
@@ -7435,7 +7437,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_42_before_near",
@@ -7501,7 +7503,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_43_before_target"
@@ -7517,7 +7519,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_43_before_near"
@@ -7579,7 +7581,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_43_before_target",
@@ -7597,7 +7599,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_43_before_near",
@@ -7663,7 +7665,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_44_before_target"
@@ -7679,7 +7681,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_44_before_near"
@@ -7741,7 +7743,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_44_before_target",
@@ -7759,7 +7761,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_44_before_near",
@@ -7825,7 +7827,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_45_before_target"
@@ -7841,7 +7843,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_45_before_near"
@@ -7903,7 +7905,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_45_before_target",
@@ -7921,7 +7923,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_45_before_near",
@@ -7987,7 +7989,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_46_before_target"
@@ -8003,7 +8005,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_46_before_near"
@@ -8065,7 +8067,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_46_before_target",
@@ -8083,7 +8085,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_46_before_near",
@@ -8149,7 +8151,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_47_before_target"
@@ -8165,7 +8167,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_47_before_near"
@@ -8227,7 +8229,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_47_before_target",
@@ -8245,7 +8247,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_47_before_near",
@@ -8311,7 +8313,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_48_before_target"
@@ -8327,7 +8329,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_48_before_near"
@@ -8389,7 +8391,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_48_before_target",
@@ -8407,7 +8409,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_48_before_near",
@@ -8473,7 +8475,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_49_before_target"
@@ -8489,7 +8491,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_49_before_near"
@@ -8551,7 +8553,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_49_before_target",
@@ -8569,7 +8571,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_49_before_near",
@@ -8635,7 +8637,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_50_before_target"
@@ -8651,7 +8653,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_50_before_near"
@@ -8713,7 +8715,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_50_before_target",
@@ -8731,7 +8733,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_50_before_near",
@@ -8797,7 +8799,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_51_before_target"
@@ -8813,7 +8815,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_51_before_near"
@@ -8875,7 +8877,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_51_before_target",
@@ -8893,7 +8895,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_51_before_near",
@@ -8959,7 +8961,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_52_before_target"
@@ -8975,7 +8977,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_52_before_near"
@@ -9037,7 +9039,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_52_before_target",
@@ -9055,7 +9057,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_52_before_near",
@@ -9121,7 +9123,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_53_before_target"
@@ -9137,7 +9139,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_53_before_near"
@@ -9199,7 +9201,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_53_before_target",
@@ -9217,7 +9219,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_53_before_near",
@@ -9283,7 +9285,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_54_before_target"
@@ -9299,7 +9301,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_54_before_near"
@@ -9361,7 +9363,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_54_before_target",
@@ -9379,7 +9381,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_54_before_near",
@@ -9445,7 +9447,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_55_before_target"
@@ -9461,7 +9463,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_55_before_near"
@@ -9523,7 +9525,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_55_before_target",
@@ -9541,7 +9543,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_55_before_near",
@@ -9607,7 +9609,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_56_before_target"
@@ -9623,7 +9625,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_56_before_near"
@@ -9685,7 +9687,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_56_before_target",
@@ -9703,7 +9705,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_56_before_near",
@@ -9769,7 +9771,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_57_before_target"
@@ -9785,7 +9787,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_57_before_near"
@@ -9847,7 +9849,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_57_before_target",
@@ -9865,7 +9867,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_57_before_near",
@@ -9931,7 +9933,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_58_before_target"
@@ -9947,7 +9949,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_58_before_near"
@@ -10009,7 +10011,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_58_before_target",
@@ -10027,7 +10029,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_58_before_near",
@@ -10093,7 +10095,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_59_before_target"
@@ -10109,7 +10111,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_59_before_near"
@@ -10171,7 +10173,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_59_before_target",
@@ -10189,7 +10191,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_59_before_near",
@@ -10255,7 +10257,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_60_before_target"
@@ -10271,7 +10273,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_60_before_near"
@@ -10333,7 +10335,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_60_before_target",
@@ -10351,7 +10353,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_60_before_near",
@@ -10417,7 +10419,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_61_before_target"
@@ -10433,7 +10435,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_61_before_near"
@@ -10495,7 +10497,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_61_before_target",
@@ -10513,7 +10515,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_61_before_near",
@@ -10579,7 +10581,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_62_before_target"
@@ -10595,7 +10597,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_62_before_near"
@@ -10657,7 +10659,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_62_before_target",
@@ -10675,7 +10677,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_62_before_near",
@@ -10741,7 +10743,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_63_before_target"
@@ -10757,7 +10759,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_63_before_near"
@@ -10819,7 +10821,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_63_before_target",
@@ -10837,7 +10839,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_63_before_near",
@@ -10903,7 +10905,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_64_before_target"
@@ -10919,7 +10921,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_64_before_near"
@@ -10981,7 +10983,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_64_before_target",
@@ -10999,7 +11001,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_64_before_near",
@@ -11065,7 +11067,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_65_before_target"
@@ -11081,7 +11083,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_65_before_near"
@@ -11143,7 +11145,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_65_before_target",
@@ -11161,7 +11163,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_65_before_near",
@@ -11227,7 +11229,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_66_before_target"
@@ -11243,7 +11245,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_66_before_near"
@@ -11305,7 +11307,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_66_before_target",
@@ -11323,7 +11325,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_66_before_near",
@@ -11389,7 +11391,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_67_before_target"
@@ -11405,7 +11407,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_67_before_near"
@@ -11467,7 +11469,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_67_before_target",
@@ -11485,7 +11487,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_67_before_near",
@@ -11551,7 +11553,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_68_before_target"
@@ -11567,7 +11569,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_68_before_near"
@@ -11629,7 +11631,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_68_before_target",
@@ -11647,7 +11649,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_68_before_near",
@@ -11713,7 +11715,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_69_before_target"
@@ -11729,7 +11731,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_69_before_near"
@@ -11791,7 +11793,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_69_before_target",
@@ -11809,7 +11811,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_69_before_near",
@@ -11875,7 +11877,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_70_before_target"
@@ -11891,7 +11893,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_70_before_near"
@@ -11953,7 +11955,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_70_before_target",
@@ -11971,7 +11973,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_70_before_near",
@@ -12037,7 +12039,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_71_before_target"
@@ -12053,7 +12055,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_71_before_near"
@@ -12115,7 +12117,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_71_before_target",
@@ -12133,7 +12135,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_71_before_near",
@@ -12199,7 +12201,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_72_before_target"
@@ -12215,7 +12217,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_72_before_near"
@@ -12277,7 +12279,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_72_before_target",
@@ -12295,7 +12297,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_72_before_near",
@@ -12361,7 +12363,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_73_before_target"
@@ -12377,7 +12379,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_73_before_near"
@@ -12439,7 +12441,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_73_before_target",
@@ -12457,7 +12459,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_73_before_near",
@@ -12523,7 +12525,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_74_before_target"
@@ -12539,7 +12541,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_74_before_near"
@@ -12601,7 +12603,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_74_before_target",
@@ -12619,7 +12621,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_74_before_near",
@@ -12685,7 +12687,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_75_before_target"
@@ -12701,7 +12703,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_75_before_near"
@@ -12763,7 +12765,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_75_before_target",
@@ -12781,7 +12783,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_75_before_near",
@@ -12847,7 +12849,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_76_before_target"
@@ -12863,7 +12865,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_76_before_near"
@@ -12925,7 +12927,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_76_before_target",
@@ -12943,7 +12945,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_76_before_near",
@@ -13009,7 +13011,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_77_before_target"
@@ -13025,7 +13027,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_77_before_near"
@@ -13087,7 +13089,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_77_before_target",
@@ -13105,7 +13107,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_77_before_near",
@@ -13171,7 +13173,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_78_before_target"
@@ -13187,7 +13189,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_78_before_near"
@@ -13249,7 +13251,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_78_before_target",
@@ -13267,7 +13269,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_78_before_near",
@@ -13333,7 +13335,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_79_before_target"
@@ -13349,7 +13351,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_79_before_near"
@@ -13411,7 +13413,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_79_before_target",
@@ -13429,7 +13431,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_79_before_near",
@@ -13495,7 +13497,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_80_before_target"
@@ -13511,7 +13513,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_80_before_near"
@@ -13573,7 +13575,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_80_before_target",
@@ -13591,7 +13593,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_80_before_near",
@@ -13657,7 +13659,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_81_before_target"
@@ -13673,7 +13675,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_81_before_near"
@@ -13735,7 +13737,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_81_before_target",
@@ -13753,7 +13755,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_81_before_near",
@@ -13819,7 +13821,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_82_before_target"
@@ -13835,7 +13837,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_82_before_near"
@@ -13897,7 +13899,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_82_before_target",
@@ -13915,7 +13917,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_82_before_near",
@@ -13981,7 +13983,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_83_before_target"
@@ -13997,7 +13999,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_83_before_near"
@@ -14059,7 +14061,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_83_before_target",
@@ -14077,7 +14079,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_83_before_near",
@@ -14143,7 +14145,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_84_before_target"
@@ -14159,7 +14161,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_84_before_near"
@@ -14221,7 +14223,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_84_before_target",
@@ -14239,7 +14241,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_84_before_near",
@@ -14305,7 +14307,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_85_before_target"
@@ -14321,7 +14323,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_85_before_near"
@@ -14383,7 +14385,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_85_before_target",
@@ -14401,7 +14403,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_85_before_near",
@@ -14467,7 +14469,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_86_before_target"
@@ -14483,7 +14485,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_86_before_near"
@@ -14545,7 +14547,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_86_before_target",
@@ -14563,7 +14565,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_86_before_near",
@@ -14629,7 +14631,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_87_before_target"
@@ -14645,7 +14647,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_87_before_near"
@@ -14707,7 +14709,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_87_before_target",
@@ -14725,7 +14727,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_87_before_near",
@@ -14791,7 +14793,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_88_before_target"
@@ -14807,7 +14809,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_88_before_near"
@@ -14869,7 +14871,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_88_before_target",
@@ -14887,7 +14889,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_88_before_near",
@@ -14953,7 +14955,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_89_before_target"
@@ -14969,7 +14971,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_89_before_near"
@@ -15031,7 +15033,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_89_before_target",
@@ -15049,7 +15051,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_89_before_near",
@@ -15115,7 +15117,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_90_before_target"
@@ -15131,7 +15133,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_90_before_near"
@@ -15193,7 +15195,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_90_before_target",
@@ -15211,7 +15213,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_90_before_near",
@@ -15277,7 +15279,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_91_before_target"
@@ -15293,7 +15295,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_91_before_near"
@@ -15355,7 +15357,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_91_before_target",
@@ -15373,7 +15375,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_91_before_near",
@@ -15439,7 +15441,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_92_before_target"
@@ -15455,7 +15457,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_92_before_near"
@@ -15517,7 +15519,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_92_before_target",
@@ -15535,7 +15537,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_92_before_near",
@@ -15601,7 +15603,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_93_before_target"
@@ -15617,7 +15619,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_93_before_near"
@@ -15679,7 +15681,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_93_before_target",
@@ -15697,7 +15699,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_93_before_near",
@@ -15763,7 +15765,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_94_before_target"
@@ -15779,7 +15781,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_94_before_near"
@@ -15841,7 +15843,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_94_before_target",
@@ -15859,7 +15861,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_94_before_near",
@@ -15925,7 +15927,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_95_before_target"
@@ -15941,7 +15943,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_95_before_near"
@@ -16003,7 +16005,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_95_before_target",
@@ -16021,7 +16023,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_95_before_near",
@@ -16087,7 +16089,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_96_before_target"
@@ -16103,7 +16105,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_96_before_near"
@@ -16165,7 +16167,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_96_before_target",
@@ -16183,7 +16185,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_96_before_near",
@@ -16249,7 +16251,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_97_before_target"
@@ -16265,7 +16267,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_97_before_near"
@@ -16327,7 +16329,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_97_before_target",
@@ -16345,7 +16347,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_97_before_near",
@@ -16411,7 +16413,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_98_before_target"
@@ -16427,7 +16429,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_98_before_near"
@@ -16489,7 +16491,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_98_before_target",
@@ -16507,7 +16509,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_98_before_near",
@@ -16573,7 +16575,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_99_before_target"
@@ -16589,7 +16591,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_99_before_near"
@@ -16651,7 +16653,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_99_before_target",
@@ -16669,7 +16671,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_99_before_near",
@@ -16735,7 +16737,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_100_before_target"
@@ -16751,7 +16753,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_100_before_near"
@@ -16813,7 +16815,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_100_before_target",
@@ -16831,7 +16833,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_100_before_near",
@@ -16897,7 +16899,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_101_before_target"
@@ -16913,7 +16915,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_101_before_near"
@@ -16975,7 +16977,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_101_before_target",
@@ -16993,7 +16995,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_101_before_near",
@@ -17059,7 +17061,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_102_before_target"
@@ -17075,7 +17077,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_102_before_near"
@@ -17137,7 +17139,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_102_before_target",
@@ -17155,7 +17157,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_102_before_near",
@@ -17221,7 +17223,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_103_before_target"
@@ -17237,7 +17239,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_103_before_near"
@@ -17299,7 +17301,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_103_before_target",
@@ -17317,7 +17319,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_103_before_near",
@@ -17383,7 +17385,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_104_before_target"
@@ -17399,7 +17401,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_104_before_near"
@@ -17461,7 +17463,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_104_before_target",
@@ -17479,7 +17481,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_104_before_near",
@@ -17545,7 +17547,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_105_before_target"
@@ -17561,7 +17563,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_105_before_near"
@@ -17623,7 +17625,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_105_before_target",
@@ -17641,7 +17643,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_105_before_near",
@@ -17707,7 +17709,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_106_before_target"
@@ -17723,7 +17725,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_106_before_near"
@@ -17785,7 +17787,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_106_before_target",
@@ -17803,7 +17805,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_106_before_near",
@@ -17869,7 +17871,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_107_before_target"
@@ -17885,7 +17887,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_107_before_near"
@@ -17947,7 +17949,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_107_before_target",
@@ -17965,7 +17967,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_107_before_near",
@@ -18031,7 +18033,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_108_before_target"
@@ -18047,7 +18049,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_108_before_near"
@@ -18109,7 +18111,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_108_before_target",
@@ -18127,7 +18129,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_108_before_near",
@@ -18193,7 +18195,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_109_before_target"
@@ -18209,7 +18211,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_109_before_near"
@@ -18271,7 +18273,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_109_before_target",
@@ -18289,7 +18291,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_109_before_near",
@@ -18355,7 +18357,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_110_before_target"
@@ -18371,7 +18373,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_110_before_near"
@@ -18433,7 +18435,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_110_before_target",
@@ -18451,7 +18453,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_110_before_near",
@@ -18517,7 +18519,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_111_before_target"
@@ -18533,7 +18535,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_111_before_near"
@@ -18595,7 +18597,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_111_before_target",
@@ -18613,7 +18615,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_111_before_near",
@@ -18679,7 +18681,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_112_before_target"
@@ -18695,7 +18697,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_112_before_near"
@@ -18757,7 +18759,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_112_before_target",
@@ -18775,7 +18777,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_112_before_near",
@@ -18841,7 +18843,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_113_before_target"
@@ -18857,7 +18859,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_113_before_near"
@@ -18919,7 +18921,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_113_before_target",
@@ -18937,7 +18939,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_113_before_near",
@@ -19003,7 +19005,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_114_before_target"
@@ -19019,7 +19021,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_114_before_near"
@@ -19081,7 +19083,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_114_before_target",
@@ -19099,7 +19101,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_114_before_near",
@@ -19165,7 +19167,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_115_before_target"
@@ -19181,7 +19183,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_115_before_near"
@@ -19243,7 +19245,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_115_before_target",
@@ -19261,7 +19263,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_115_before_near",
@@ -19327,7 +19329,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_116_before_target"
@@ -19343,7 +19345,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_116_before_near"
@@ -19405,7 +19407,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_116_before_target",
@@ -19423,7 +19425,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_116_before_near",
@@ -19489,7 +19491,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_117_before_target"
@@ -19505,7 +19507,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_117_before_near"
@@ -19567,7 +19569,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_117_before_target",
@@ -19585,7 +19587,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_117_before_near",
@@ -19651,7 +19653,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_118_before_target"
@@ -19667,7 +19669,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_118_before_near"
@@ -19729,7 +19731,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_118_before_target",
@@ -19747,7 +19749,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_118_before_near",
@@ -19813,7 +19815,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_119_before_target"
@@ -19829,7 +19831,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_119_before_near"
@@ -19891,7 +19893,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_119_before_target",
@@ -19909,7 +19911,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_119_before_near",
@@ -19975,7 +19977,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_120_before_target"
@@ -19991,7 +19993,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_120_before_near"
@@ -20053,7 +20055,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_120_before_target",
@@ -20071,7 +20073,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_120_before_near",
@@ -20137,7 +20139,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_121_before_target"
@@ -20153,7 +20155,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_121_before_near"
@@ -20215,7 +20217,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_121_before_target",
@@ -20233,7 +20235,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_121_before_near",
@@ -20299,7 +20301,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_122_before_target"
@@ -20315,7 +20317,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_122_before_near"
@@ -20377,7 +20379,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_122_before_target",
@@ -20395,7 +20397,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_122_before_near",
@@ -20461,7 +20463,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_123_before_target"
@@ -20477,7 +20479,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_123_before_near"
@@ -20539,7 +20541,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_123_before_target",
@@ -20557,7 +20559,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_123_before_near",
@@ -20623,7 +20625,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_124_before_target"
@@ -20639,7 +20641,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_124_before_near"
@@ -20701,7 +20703,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_124_before_target",
@@ -20719,7 +20721,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_124_before_near",
@@ -20785,7 +20787,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_125_before_target"
@@ -20801,7 +20803,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_125_before_near"
@@ -20863,7 +20865,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_125_before_target",
@@ -20881,7 +20883,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_125_before_near",
@@ -20947,7 +20949,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_126_before_target"
@@ -20963,7 +20965,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_126_before_near"
@@ -21025,7 +21027,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_126_before_target",
@@ -21043,7 +21045,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_126_before_near",
@@ -21109,7 +21111,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_127_before_target"
@@ -21125,7 +21127,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_127_before_near"
@@ -21187,7 +21189,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_127_before_target",
@@ -21205,7 +21207,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_127_before_near",
@@ -21271,7 +21273,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_128_before_target"
@@ -21287,7 +21289,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_128_before_near"
@@ -21349,7 +21351,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_128_before_target",
@@ -21367,7 +21369,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_128_before_near",
@@ -21433,7 +21435,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_129_before_target"
@@ -21449,7 +21451,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_129_before_near"
@@ -21511,7 +21513,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_129_before_target",
@@ -21529,7 +21531,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_129_before_near",
@@ -21595,7 +21597,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_130_before_target"
@@ -21611,7 +21613,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_130_before_near"
@@ -21673,7 +21675,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_130_before_target",
@@ -21691,7 +21693,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_130_before_near",
@@ -21757,7 +21759,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_131_before_target"
@@ -21773,7 +21775,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_131_before_near"
@@ -21835,7 +21837,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_131_before_target",
@@ -21853,7 +21855,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_131_before_near",
@@ -21919,7 +21921,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_132_before_target"
@@ -21935,7 +21937,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_132_before_near"
@@ -21997,7 +21999,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_132_before_target",
@@ -22015,7 +22017,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_132_before_near",
@@ -22081,7 +22083,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_133_before_target"
@@ -22097,7 +22099,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_133_before_near"
@@ -22159,7 +22161,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_133_before_target",
@@ -22177,7 +22179,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_133_before_near",
@@ -22243,7 +22245,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_134_before_target"
@@ -22259,7 +22261,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_134_before_near"
@@ -22321,7 +22323,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_134_before_target",
@@ -22339,7 +22341,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_134_before_near",
@@ -22405,7 +22407,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_135_before_target"
@@ -22421,7 +22423,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_135_before_near"
@@ -22483,7 +22485,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_135_before_target",
@@ -22501,7 +22503,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_135_before_near",
@@ -22567,7 +22569,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_136_before_target"
@@ -22583,7 +22585,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_136_before_near"
@@ -22645,7 +22647,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_136_before_target",
@@ -22663,7 +22665,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_136_before_near",
@@ -22729,7 +22731,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_137_before_target"
@@ -22745,7 +22747,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_137_before_near"
@@ -22807,7 +22809,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_137_before_target",
@@ -22825,7 +22827,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_137_before_near",
@@ -22891,7 +22893,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_138_before_target"
@@ -22907,7 +22909,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_138_before_near"
@@ -22969,7 +22971,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_138_before_target",
@@ -22987,7 +22989,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_138_before_near",
@@ -23053,7 +23055,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_139_before_target"
@@ -23069,7 +23071,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_139_before_near"
@@ -23131,7 +23133,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_139_before_target",
@@ -23149,7 +23151,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_139_before_near",
@@ -23215,7 +23217,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_140_before_target"
@@ -23231,7 +23233,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_140_before_near"
@@ -23293,7 +23295,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_140_before_target",
@@ -23311,7 +23313,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_140_before_near",
@@ -23377,7 +23379,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_141_before_target"
@@ -23393,7 +23395,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_141_before_near"
@@ -23455,7 +23457,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_141_before_target",
@@ -23473,7 +23475,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_141_before_near",
@@ -23539,7 +23541,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_142_before_target"
@@ -23555,7 +23557,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_142_before_near"
@@ -23617,7 +23619,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_142_before_target",
@@ -23635,7 +23637,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_142_before_near",
@@ -23701,7 +23703,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_143_before_target"
@@ -23717,7 +23719,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_143_before_near"
@@ -23779,7 +23781,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_143_before_target",
@@ -23797,7 +23799,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_143_before_near",
@@ -23863,7 +23865,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_144_before_target"
@@ -23879,7 +23881,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_144_before_near"
@@ -23941,7 +23943,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_144_before_target",
@@ -23959,7 +23961,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_144_before_near",
@@ -24025,7 +24027,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_145_before_target"
@@ -24041,7 +24043,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_145_before_near"
@@ -24103,7 +24105,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_145_before_target",
@@ -24121,7 +24123,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_145_before_near",
@@ -24187,7 +24189,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_146_before_target"
@@ -24203,7 +24205,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_146_before_near"
@@ -24265,7 +24267,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_146_before_target",
@@ -24283,7 +24285,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_146_before_near",
@@ -24349,7 +24351,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_147_before_target"
@@ -24365,7 +24367,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_147_before_near"
@@ -24427,7 +24429,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_147_before_target",
@@ -24445,7 +24447,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_147_before_near",
@@ -24511,7 +24513,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_148_before_target"
@@ -24527,7 +24529,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_148_before_near"
@@ -24589,7 +24591,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_148_before_target",
@@ -24607,7 +24609,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_148_before_near",
@@ -24673,7 +24675,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_149_before_target"
@@ -24689,7 +24691,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_149_before_near"
@@ -24751,7 +24753,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_149_before_target",
@@ -24769,7 +24771,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_149_before_near",
@@ -24835,7 +24837,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_150_before_target"
@@ -24851,7 +24853,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_150_before_near"
@@ -24913,7 +24915,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_150_before_target",
@@ -24931,7 +24933,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_150_before_near",
@@ -24997,7 +24999,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_151_before_target"
@@ -25013,7 +25015,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_151_before_near"
@@ -25075,7 +25077,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_151_before_target",
@@ -25093,7 +25095,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_151_before_near",
@@ -25159,7 +25161,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_152_before_target"
@@ -25175,7 +25177,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_152_before_near"
@@ -25237,7 +25239,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_152_before_target",
@@ -25255,7 +25257,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_152_before_near",
@@ -25321,7 +25323,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_153_before_target"
@@ -25337,7 +25339,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_153_before_near"
@@ -25399,7 +25401,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_153_before_target",
@@ -25417,7 +25419,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_153_before_near",
@@ -25483,7 +25485,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_154_before_target"
@@ -25499,7 +25501,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_154_before_near"
@@ -25561,7 +25563,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_154_before_target",
@@ -25579,7 +25581,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_154_before_near",
@@ -25645,7 +25647,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_155_before_target"
@@ -25661,7 +25663,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_155_before_near"
@@ -25723,7 +25725,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_155_before_target",
@@ -25741,7 +25743,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_155_before_near",
@@ -25807,7 +25809,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_156_before_target"
@@ -25823,7 +25825,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_156_before_near"
@@ -25885,7 +25887,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_156_before_target",
@@ -25903,7 +25905,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_156_before_near",
@@ -25969,7 +25971,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_157_before_target"
@@ -25985,7 +25987,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_157_before_near"
@@ -26047,7 +26049,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_157_before_target",
@@ -26065,7 +26067,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_157_before_near",
@@ -26131,7 +26133,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_158_before_target"
@@ -26147,7 +26149,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_158_before_near"
@@ -26209,7 +26211,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_158_before_target",
@@ -26227,7 +26229,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_158_before_near",
@@ -26293,7 +26295,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "save_as": "rank2_159_before_target"
@@ -26309,7 +26311,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "save_as": "rank2_159_before_near"
@@ -26371,7 +26373,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "target",
       "relative_to": "rank2_159_before_target",
@@ -26389,7 +26391,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 681353,
       "target": "near",
       "relative_to": "rank2_159_before_near",
@@ -26497,7 +26499,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "save_as": "fire_target_d",
       "label": "fire_target_d",
       "spell": 681353,
@@ -26506,7 +26508,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "save_as": "fire_near_d",
       "label": "fire_near_d",
       "spell": 681353,
@@ -26515,7 +26517,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "save_as": "fire_far_d",
       "label": "fire_far_d",
       "spell": 681353,
@@ -26564,7 +26566,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "save_as": "fire_target",
       "label": "fire_target",
       "spell": 681353,
@@ -26583,7 +26585,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "save_as": "fire_near",
       "label": "fire_near",
       "spell": 681353,
@@ -26602,7 +26604,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "save_as": "fire_far",
       "label": "fire_far",
       "spell": 681353,
@@ -26707,7 +26709,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "save_as": "normal_target_d",
       "label": "normal_target_d",
       "spell": 681353,
@@ -26716,7 +26718,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "save_as": "normal_near_d",
       "label": "normal_near_d",
       "spell": 681353,
@@ -26725,7 +26727,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "save_as": "normal_far_d",
       "label": "normal_far_d",
       "spell": 681353,
@@ -26774,7 +26776,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "save_as": "normal_target",
       "label": "normal_target",
       "spell": 681353,
@@ -26793,7 +26795,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "save_as": "normal_near",
       "label": "normal_near",
       "spell": 681353,
@@ -26812,7 +26814,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "save_as": "normal_far",
       "label": "normal_far",
       "spell": 681353,
@@ -26903,7 +26905,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "save_as": "removed_target_d",
       "label": "removed_target_d",
       "spell": 681353,
@@ -26912,7 +26914,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "save_as": "removed_near_d",
       "label": "removed_near_d",
       "spell": 681353,
@@ -26921,7 +26923,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "save_as": "removed_far_d",
       "label": "removed_far_d",
       "spell": 681353,
@@ -26970,7 +26972,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "save_as": "removed_target",
       "label": "removed_target",
       "spell": 681353,
@@ -26989,7 +26991,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "save_as": "removed_near",
       "label": "removed_near",
       "spell": 681353,
@@ -27008,7 +27010,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "save_as": "removed_far",
       "label": "removed_far",
       "spell": 681353,

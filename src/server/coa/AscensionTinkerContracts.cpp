@@ -1,4 +1,5 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
+#include "AscensionBattlegroundCombat.h"
 #include "AscensionTinker.h"
 #include "AscensionTinkerData.h"
 #include "DBCStores.h"
@@ -341,10 +342,11 @@ public:
                     value *= float(.0267291844060354 + .0048541098014737 * level + .0001859597762293 * level * level);
                 }
                 auto school = row.school ? SpellSchoolMask(row.school) : info->GetSchoolMask();
-                value += row.sp * std::max(0,player->SpellBaseDamageBonusDone(school)) +
-                    row.ap * player->GetTotalAttackPowerValue(BASE_ATTACK) +
-                    row.rap * player->GetTotalAttackPowerValue(RANGED_ATTACK) +
-                    row.healing * std::max(0,player->SpellBaseHealingBonusDone(info->GetSchoolMask()));
+                AscensionBattlegroundCombat::StatTermReader const terms(player, info, index);
+                value += row.sp * std::max(0,terms.SpellPower(school)) +
+                    row.ap * terms.AttackPower(BASE_ATTACK) +
+                    row.rap * terms.AttackPower(RANGED_ATTACK) +
+                    row.healing * std::max(0,terms.HealingPower(info->GetSchoolMask()));
             }
         value = std::clamp(value,float(INT32_MIN / 2),float(INT32_MAX / 2));
     }

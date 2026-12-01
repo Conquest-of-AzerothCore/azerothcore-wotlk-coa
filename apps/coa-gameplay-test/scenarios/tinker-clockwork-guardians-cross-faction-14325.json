@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "name": "Clockwork Guardians are friendly to an opposite-faction group member (#14325)",
+  "contract": [
+    "#14325: Clockwork Guardians 806758 builds 2 Clockwork Guardians (806760, creature 500711) when the Tinker",
+    "casts Upgrade! 800349 (AscensionTinkerAbilities). Unit::GetReactionTo only applies",
+    "AllowTwoSide.Interaction.Group friendliness between player-controlled units, and Unit::PatchValuesUpdate",
+    "only sends an opposite-faction group member the viewer's own faction for player-controlled units.",
+    "npc_ascension_tinker_device gave the UNIT_FLAG_PLAYER_CONTROLLED flag to turrets, explosives and beacons but",
+    "not to 500711, so a Horde Tinker's guardians were hostile to, and could be killed by, an Alliance member of",
+    "the same group. With cross-faction grouping on, the Alliance member must not be able to attack the guardians",
+    "and must receive them with its own faction (1); the Tinker keeps seeing their real faction (2), which shows",
+    "the faction patch is per viewer."
+  ],
+  "two_side": {
+    "group": true
+  },
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -9617.06,
+    "y": -288.949,
+    "z": 57.3053,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "tinker",
+      "race": 2,
+      "class": 28,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "ally",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "teleport",
+      "actor": "tinker",
+      "map": 0,
+      "x": -9617.06,
+      "y": -288.949,
+      "z": 57.3053,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "ally",
+      "map": 0,
+      "x": -9615.06,
+      "y": -288.949,
+      "z": 57.3053,
+      "o": 0
+    },
+    {
+      "action": "group",
+      "actor": "tinker",
+      "target": "ally"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Tinker is Horde",
+      "actor": "tinker",
+      "metric": "faction",
+      "equals": 2
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the group member is Alliance",
+      "actor": "ally",
+      "metric": "faction",
+      "equals": 1
+    },
+    {
+      "action": "learn",
+      "actor": "tinker",
+      "spell": 806758
+    },
+    {
+      "action": "learn",
+      "actor": "tinker",
+      "spell": 800349
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "tinker",
+      "spell": 800349
+    },
+    {
+      "action": "cast",
+      "label": "Upgrade! builds two Clockwork Guardians",
+      "actor": "tinker",
+      "spell": 800349
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: two Clockwork Guardians are built",
+      "actor": "tinker",
+      "metric": "owned_creature_count",
+      "entry": 500711,
+      "equals": 2,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "The Alliance group member cannot attack the guardians",
+      "actor": "tinker",
+      "metric": "owned_creature_attackable",
+      "entry": 500711,
+      "target": "ally",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "The Alliance group member receives the guardians with its own faction",
+      "actor": "tinker",
+      "metric": "owned_creature_sent_faction",
+      "entry": 500711,
+      "target": "ally",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Tinker receives the guardians' real faction",
+      "actor": "tinker",
+      "metric": "owned_creature_sent_faction",
+      "entry": 500711,
+      "target": "tinker",
+      "equals": 2,
+      "within_ms": 3000
+    }
+  ]
+}

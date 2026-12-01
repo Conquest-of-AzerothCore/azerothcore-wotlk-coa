@@ -369,6 +369,14 @@ int32 GetDiminishingReturnsLimitDuration(DiminishingGroup group, SpellInfo const
         spellproto->Effects[EFFECT_0].IsAura(SPELL_AURA_MOD_FEAR))
         return 8 * IN_MILLISECONDS;
 
+    // Blackjack's tooltip specifies eight seconds against players, before diminishing returns.
+    if (spellproto->SpellFamilyName == 27 && spellproto->Id == 520568)
+        return 8 * IN_MILLISECONDS;
+
+    // Whipvine Arrow's tooltip specifies eight seconds against players, before diminishing returns.
+    if (spellproto->SpellFamilyName == 27 && spellproto->Id == 806342)
+        return 8 * IN_MILLISECONDS;
+
     if (spellproto->SpellFamilyName == 25 && spellproto->Id == 560963)
         return 6 * IN_MILLISECONDS;
 

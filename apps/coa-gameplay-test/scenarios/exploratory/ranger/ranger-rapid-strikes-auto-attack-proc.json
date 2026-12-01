@@ -1,0 +1,1936 @@
+{
+  "schema": 1,
+  "name": "Ranger Rapid Strikes extra strike on auto attacks, Dirty Blades control (560341)",
+  "contract": "Exploratory reproduction for the fix lane (claims 107, 108). Rapid Strikes 560341 \"Melee and ranged auto attacks now have a $h% chance to strike an additional time for $s1% of the damage dealt. Can only occur once per sec.\" (ProcChance 25, ProcFlags 0, Effect[0] aura 354 BasePoints 49 trigger Rapid Strike 560342). Three level-60 Rangers with the Daggers set and bow 3027, each with its own dummy: melee (Rapid Strikes learned, melee auto attack at 3 yd), ranged (Rapid Strikes learned, Auto Shot 75 at 15 yd) and blades, the positive control for the counting path: Dirty Blades 680276 (aura 354 with a Ranger AuraScript and a spell_proc row) set as a fixture and renewed every 3 s (its own duration is 3.4 s), melee at 3 yd, whose hit 520571 must follow its melee hits. Reads the auras, the proc rate the proc system grants each aura (aura_proc_rate, 40000 trials), the melee hits, the Auto Shot hits and the Rapid Strike and Dirty Blades hits before, at 21 s and after 60 s of auto attacks. No judgement.",
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "melee",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "ranged_hit_rating": 10000
+    },
+    {
+      "id": "ranged",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "ranged_hit_rating": 10000
+    },
+    {
+      "id": "blades",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "ranged_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "melee_dummy",
+      "owner": "melee",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "stationary": true,
+      "min_level_armor": true,
+      "distance": 3
+    },
+    {
+      "id": "ranged_dummy",
+      "owner": "ranged",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "stationary": true,
+      "min_level_armor": true,
+      "distance": 15
+    },
+    {
+      "id": "blades_dummy",
+      "owner": "blades",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "stationary": true,
+      "min_level_armor": true,
+      "distance": 3
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 5000,
+      "label": "settle"
+    },
+    {
+      "action": "add_item",
+      "actor": "melee",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "melee",
+      "item": 2534,
+      "slot": 15
+    },
+    {
+      "action": "add_item",
+      "actor": "melee",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "melee",
+      "item": 2534,
+      "slot": 16
+    },
+    {
+      "action": "add_item",
+      "actor": "melee",
+      "item": 3027
+    },
+    {
+      "action": "equip",
+      "actor": "melee",
+      "item": 3027,
+      "slot": 17
+    },
+    {
+      "action": "set_skill",
+      "actor": "melee",
+      "skill": 76,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "melee",
+      "skill": 77,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "melee",
+      "skill": 78,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "melee",
+      "skill": 173,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "melee",
+      "skill": 45,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "melee",
+      "skill": 229,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "melee",
+      "skill": 43,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "add_item",
+      "actor": "ranged",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "ranged",
+      "item": 2534,
+      "slot": 15
+    },
+    {
+      "action": "add_item",
+      "actor": "ranged",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "ranged",
+      "item": 2534,
+      "slot": 16
+    },
+    {
+      "action": "add_item",
+      "actor": "ranged",
+      "item": 3027
+    },
+    {
+      "action": "equip",
+      "actor": "ranged",
+      "item": 3027,
+      "slot": 17
+    },
+    {
+      "action": "set_skill",
+      "actor": "ranged",
+      "skill": 76,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "ranged",
+      "skill": 77,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "ranged",
+      "skill": 78,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "ranged",
+      "skill": 173,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "ranged",
+      "skill": 45,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "ranged",
+      "skill": 229,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "ranged",
+      "skill": 43,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "add_item",
+      "actor": "blades",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "blades",
+      "item": 2534,
+      "slot": 15
+    },
+    {
+      "action": "add_item",
+      "actor": "blades",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "blades",
+      "item": 2534,
+      "slot": 16
+    },
+    {
+      "action": "add_item",
+      "actor": "blades",
+      "item": 3027
+    },
+    {
+      "action": "equip",
+      "actor": "blades",
+      "item": 3027,
+      "slot": 17
+    },
+    {
+      "action": "set_skill",
+      "actor": "blades",
+      "skill": 76,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "blades",
+      "skill": 77,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "blades",
+      "skill": 78,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "blades",
+      "skill": 173,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "blades",
+      "skill": 45,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "blades",
+      "skill": 229,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "blades",
+      "skill": 43,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "add_item",
+      "actor": "ranged",
+      "item": 2512,
+      "count": 200
+    },
+    {
+      "action": "learn",
+      "actor": "ranged",
+      "spell": 75
+    },
+    {
+      "action": "learn",
+      "actor": "melee",
+      "spell": 560341
+    },
+    {
+      "action": "learn",
+      "actor": "ranged",
+      "spell": 560341
+    },
+    {
+      "action": "set_aura",
+      "actor": "blades",
+      "spell": 680276,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "melee before aura 560341",
+      "actor": "melee",
+      "metric": "aura",
+      "spell": 560341,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "melee before knows_spell 560341",
+      "actor": "melee",
+      "metric": "knows_spell",
+      "spell": 560341,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "melee before aura 680276",
+      "actor": "melee",
+      "metric": "aura",
+      "spell": 680276,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "melee before aura_duration_ms 680276",
+      "actor": "melee",
+      "metric": "aura_duration_ms",
+      "spell": 680276,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "melee before melee_attack_count",
+      "actor": "melee",
+      "metric": "melee_attack_count",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "melee before melee_damage_count",
+      "actor": "melee",
+      "metric": "melee_damage_count",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "melee before melee_damage_total",
+      "actor": "melee",
+      "metric": "melee_damage_total",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "melee before auto shot count",
+      "actor": "melee",
+      "metric": "spell_damage_count",
+      "spell": 75,
+      "target": "melee_dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "melee before auto shot total",
+      "actor": "melee",
+      "metric": "spell_damage_total",
+      "spell": 75,
+      "target": "melee_dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "melee before rapid strike count",
+      "actor": "melee",
+      "metric": "spell_damage_count",
+      "spell": 560342,
+      "target": "melee_dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "melee before rapid strike total",
+      "actor": "melee",
+      "metric": "spell_damage_total",
+      "spell": 560342,
+      "target": "melee_dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "melee before dirty blades hit count",
+      "actor": "melee",
+      "metric": "spell_damage_count",
+      "spell": 520571,
+      "target": "melee_dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "melee before dirty blades hit total",
+      "actor": "melee",
+      "metric": "spell_damage_total",
+      "spell": 520571,
+      "target": "melee_dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "melee before cast_failure 75",
+      "actor": "melee",
+      "metric": "cast_failure",
+      "spell": 75,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ranged before aura 560341",
+      "actor": "ranged",
+      "metric": "aura",
+      "spell": 560341,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ranged before knows_spell 560341",
+      "actor": "ranged",
+      "metric": "knows_spell",
+      "spell": 560341,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ranged before aura 680276",
+      "actor": "ranged",
+      "metric": "aura",
+      "spell": 680276,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ranged before aura_duration_ms 680276",
+      "actor": "ranged",
+      "metric": "aura_duration_ms",
+      "spell": 680276,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ranged before melee_attack_count",
+      "actor": "ranged",
+      "metric": "melee_attack_count",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ranged before melee_damage_count",
+      "actor": "ranged",
+      "metric": "melee_damage_count",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ranged before melee_damage_total",
+      "actor": "ranged",
+      "metric": "melee_damage_total",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ranged before auto shot count",
+      "actor": "ranged",
+      "metric": "spell_damage_count",
+      "spell": 75,
+      "target": "ranged_dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ranged before auto shot total",
+      "actor": "ranged",
+      "metric": "spell_damage_total",
+      "spell": 75,
+      "target": "ranged_dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ranged before rapid strike count",
+      "actor": "ranged",
+      "metric": "spell_damage_count",
+      "spell": 560342,
+      "target": "ranged_dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ranged before rapid strike total",
+      "actor": "ranged",
+      "metric": "spell_damage_total",
+      "spell": 560342,
+      "target": "ranged_dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ranged before dirty blades hit count",
+      "actor": "ranged",
+      "metric": "spell_damage_count",
+      "spell": 520571,
+      "target": "ranged_dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ranged before dirty blades hit total",
+      "actor": "ranged",
+      "metric": "spell_damage_total",
+      "spell": 520571,
+      "target": "ranged_dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ranged before cast_failure 75",
+      "actor": "ranged",
+      "metric": "cast_failure",
+      "spell": 75,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "blades before aura 560341",
+      "actor": "blades",
+      "metric": "aura",
+      "spell": 560341,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "blades before knows_spell 560341",
+      "actor": "blades",
+      "metric": "knows_spell",
+      "spell": 560341,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "blades before aura 680276",
+      "actor": "blades",
+      "metric": "aura",
+      "spell": 680276,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "blades before aura_duration_ms 680276",
+      "actor": "blades",
+      "metric": "aura_duration_ms",
+      "spell": 680276,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "blades before melee_attack_count",
+      "actor": "blades",
+      "metric": "melee_attack_count",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "blades before melee_damage_count",
+      "actor": "blades",
+      "metric": "melee_damage_count",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "blades before melee_damage_total",
+      "actor": "blades",
+      "metric": "melee_damage_total",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "blades before auto shot count",
+      "actor": "blades",
+      "metric": "spell_damage_count",
+      "spell": 75,
+      "target": "blades_dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "blades before auto shot total",
+      "actor": "blades",
+      "metric": "spell_damage_total",
+      "spell": 75,
+      "target": "blades_dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "blades before rapid strike count",
+      "actor": "blades",
+      "metric": "spell_damage_count",
+      "spell": 560342,
+      "target": "blades_dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "blades before rapid strike total",
+      "actor": "blades",
+      "metric": "spell_damage_total",
+      "spell": 560342,
+      "target": "blades_dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "blades before dirty blades hit count",
+      "actor": "blades",
+      "metric": "spell_damage_count",
+      "spell": 520571,
+      "target": "blades_dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "blades before dirty blades hit total",
+      "actor": "blades",
+      "metric": "spell_damage_total",
+      "spell": 520571,
+      "target": "blades_dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "blades before cast_failure 75",
+      "actor": "blades",
+      "metric": "cast_failure",
+      "spell": 75,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "attack",
+      "actor": "melee",
+      "target": "melee_dummy"
+    },
+    {
+      "action": "attack",
+      "actor": "blades",
+      "target": "blades_dummy"
+    },
+    {
+      "action": "cast",
+      "actor": "ranged",
+      "spell": 75,
+      "target": "ranged_dummy"
+    },
+    {
+      "action": "set_aura",
+      "actor": "blades",
+      "spell": 680276,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "blades",
+      "spell": 680276,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000,
+      "label": "swings 1"
+    },
+    {
+      "action": "set_aura",
+      "actor": "blades",
+      "spell": 680276,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "blades",
+      "spell": 680276,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000,
+      "label": "swings 2"
+    },
+    {
+      "action": "set_aura",
+      "actor": "blades",
+      "spell": 680276,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "blades",
+      "spell": 680276,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000,
+      "label": "swings 3"
+    },
+    {
+      "action": "set_aura",
+      "actor": "blades",
+      "spell": 680276,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "blades",
+      "spell": 680276,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000,
+      "label": "swings 4"
+    },
+    {
+      "action": "set_aura",
+      "actor": "blades",
+      "spell": 680276,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "blades",
+      "spell": 680276,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000,
+      "label": "swings 5"
+    },
+    {
+      "action": "set_aura",
+      "actor": "blades",
+      "spell": 680276,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "blades",
+      "spell": 680276,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000,
+      "label": "swings 6"
+    },
+    {
+      "action": "set_aura",
+      "actor": "blades",
+      "spell": 680276,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "blades",
+      "spell": 680276,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000,
+      "label": "swings 7"
+    },
+    {
+      "action": "assert",
+      "label": "melee at 21 s aura 560341",
+      "actor": "melee",
+      "metric": "aura",
+      "spell": 560341,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "melee at 21 s knows_spell 560341",
+      "actor": "melee",
+      "metric": "knows_spell",
+      "spell": 560341,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "melee at 21 s aura 680276",
+      "actor": "melee",
+      "metric": "aura",
+      "spell": 680276,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "melee at 21 s aura_duration_ms 680276",
+      "actor": "melee",
+      "metric": "aura_duration_ms",
+      "spell": 680276,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "melee at 21 s melee_attack_count",
+      "actor": "melee",
+      "metric": "melee_attack_count",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "melee at 21 s melee_damage_count",
+      "actor": "melee",
+      "metric": "melee_damage_count",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "melee at 21 s melee_damage_total",
+      "actor": "melee",
+      "metric": "melee_damage_total",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "melee at 21 s auto shot count",
+      "actor": "melee",
+      "metric": "spell_damage_count",
+      "spell": 75,
+      "target": "melee_dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "melee at 21 s auto shot total",
+      "actor": "melee",
+      "metric": "spell_damage_total",
+      "spell": 75,
+      "target": "melee_dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "melee at 21 s rapid strike count",
+      "actor": "melee",
+      "metric": "spell_damage_count",
+      "spell": 560342,
+      "target": "melee_dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "melee at 21 s rapid strike total",
+      "actor": "melee",
+      "metric": "spell_damage_total",
+      "spell": 560342,
+      "target": "melee_dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "melee at 21 s dirty blades hit count",
+      "actor": "melee",
+      "metric": "spell_damage_count",
+      "spell": 520571,
+      "target": "melee_dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "melee at 21 s dirty blades hit total",
+      "actor": "melee",
+      "metric": "spell_damage_total",
+      "spell": 520571,
+      "target": "melee_dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "melee at 21 s cast_failure 75",
+      "actor": "melee",
+      "metric": "cast_failure",
+      "spell": 75,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ranged at 21 s aura 560341",
+      "actor": "ranged",
+      "metric": "aura",
+      "spell": 560341,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ranged at 21 s knows_spell 560341",
+      "actor": "ranged",
+      "metric": "knows_spell",
+      "spell": 560341,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ranged at 21 s aura 680276",
+      "actor": "ranged",
+      "metric": "aura",
+      "spell": 680276,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ranged at 21 s aura_duration_ms 680276",
+      "actor": "ranged",
+      "metric": "aura_duration_ms",
+      "spell": 680276,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ranged at 21 s melee_attack_count",
+      "actor": "ranged",
+      "metric": "melee_attack_count",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ranged at 21 s melee_damage_count",
+      "actor": "ranged",
+      "metric": "melee_damage_count",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ranged at 21 s melee_damage_total",
+      "actor": "ranged",
+      "metric": "melee_damage_total",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ranged at 21 s auto shot count",
+      "actor": "ranged",
+      "metric": "spell_damage_count",
+      "spell": 75,
+      "target": "ranged_dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ranged at 21 s auto shot total",
+      "actor": "ranged",
+      "metric": "spell_damage_total",
+      "spell": 75,
+      "target": "ranged_dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ranged at 21 s rapid strike count",
+      "actor": "ranged",
+      "metric": "spell_damage_count",
+      "spell": 560342,
+      "target": "ranged_dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ranged at 21 s rapid strike total",
+      "actor": "ranged",
+      "metric": "spell_damage_total",
+      "spell": 560342,
+      "target": "ranged_dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ranged at 21 s dirty blades hit count",
+      "actor": "ranged",
+      "metric": "spell_damage_count",
+      "spell": 520571,
+      "target": "ranged_dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ranged at 21 s dirty blades hit total",
+      "actor": "ranged",
+      "metric": "spell_damage_total",
+      "spell": 520571,
+      "target": "ranged_dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ranged at 21 s cast_failure 75",
+      "actor": "ranged",
+      "metric": "cast_failure",
+      "spell": 75,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "blades at 21 s aura 560341",
+      "actor": "blades",
+      "metric": "aura",
+      "spell": 560341,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "blades at 21 s knows_spell 560341",
+      "actor": "blades",
+      "metric": "knows_spell",
+      "spell": 560341,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "blades at 21 s aura 680276",
+      "actor": "blades",
+      "metric": "aura",
+      "spell": 680276,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "blades at 21 s aura_duration_ms 680276",
+      "actor": "blades",
+      "metric": "aura_duration_ms",
+      "spell": 680276,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "blades at 21 s melee_attack_count",
+      "actor": "blades",
+      "metric": "melee_attack_count",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "blades at 21 s melee_damage_count",
+      "actor": "blades",
+      "metric": "melee_damage_count",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "blades at 21 s melee_damage_total",
+      "actor": "blades",
+      "metric": "melee_damage_total",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "blades at 21 s auto shot count",
+      "actor": "blades",
+      "metric": "spell_damage_count",
+      "spell": 75,
+      "target": "blades_dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "blades at 21 s auto shot total",
+      "actor": "blades",
+      "metric": "spell_damage_total",
+      "spell": 75,
+      "target": "blades_dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "blades at 21 s rapid strike count",
+      "actor": "blades",
+      "metric": "spell_damage_count",
+      "spell": 560342,
+      "target": "blades_dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "blades at 21 s rapid strike total",
+      "actor": "blades",
+      "metric": "spell_damage_total",
+      "spell": 560342,
+      "target": "blades_dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "blades at 21 s dirty blades hit count",
+      "actor": "blades",
+      "metric": "spell_damage_count",
+      "spell": 520571,
+      "target": "blades_dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "blades at 21 s dirty blades hit total",
+      "actor": "blades",
+      "metric": "spell_damage_total",
+      "spell": 520571,
+      "target": "blades_dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "blades at 21 s cast_failure 75",
+      "actor": "blades",
+      "metric": "cast_failure",
+      "spell": 75,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "blades",
+      "spell": 680276,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "blades",
+      "spell": 680276,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000,
+      "label": "swings 8"
+    },
+    {
+      "action": "set_aura",
+      "actor": "blades",
+      "spell": 680276,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "blades",
+      "spell": 680276,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000,
+      "label": "swings 9"
+    },
+    {
+      "action": "set_aura",
+      "actor": "blades",
+      "spell": 680276,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "blades",
+      "spell": 680276,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000,
+      "label": "swings 10"
+    },
+    {
+      "action": "set_aura",
+      "actor": "blades",
+      "spell": 680276,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "blades",
+      "spell": 680276,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000,
+      "label": "swings 11"
+    },
+    {
+      "action": "set_aura",
+      "actor": "blades",
+      "spell": 680276,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "blades",
+      "spell": 680276,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000,
+      "label": "swings 12"
+    },
+    {
+      "action": "set_aura",
+      "actor": "blades",
+      "spell": 680276,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "blades",
+      "spell": 680276,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000,
+      "label": "swings 13"
+    },
+    {
+      "action": "set_aura",
+      "actor": "blades",
+      "spell": 680276,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "blades",
+      "spell": 680276,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000,
+      "label": "swings 14"
+    },
+    {
+      "action": "set_aura",
+      "actor": "blades",
+      "spell": 680276,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "blades",
+      "spell": 680276,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000,
+      "label": "swings 15"
+    },
+    {
+      "action": "set_aura",
+      "actor": "blades",
+      "spell": 680276,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "blades",
+      "spell": 680276,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000,
+      "label": "swings 16"
+    },
+    {
+      "action": "set_aura",
+      "actor": "blades",
+      "spell": 680276,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "blades",
+      "spell": 680276,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000,
+      "label": "swings 17"
+    },
+    {
+      "action": "set_aura",
+      "actor": "blades",
+      "spell": 680276,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "blades",
+      "spell": 680276,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000,
+      "label": "swings 18"
+    },
+    {
+      "action": "set_aura",
+      "actor": "blades",
+      "spell": 680276,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "blades",
+      "spell": 680276,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000,
+      "label": "swings 19"
+    },
+    {
+      "action": "set_aura",
+      "actor": "blades",
+      "spell": 680276,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "blades",
+      "spell": 680276,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000,
+      "label": "swings 20"
+    },
+    {
+      "action": "stop_attack",
+      "actor": "melee"
+    },
+    {
+      "action": "stop_attack",
+      "actor": "blades"
+    },
+    {
+      "action": "stop_attack",
+      "actor": "ranged"
+    },
+    {
+      "action": "wait",
+      "ms": 3000,
+      "label": "drain"
+    },
+    {
+      "action": "assert",
+      "label": "melee at 63 s aura 560341",
+      "actor": "melee",
+      "metric": "aura",
+      "spell": 560341,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "melee at 63 s knows_spell 560341",
+      "actor": "melee",
+      "metric": "knows_spell",
+      "spell": 560341,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "melee at 63 s aura 680276",
+      "actor": "melee",
+      "metric": "aura",
+      "spell": 680276,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "melee at 63 s aura_duration_ms 680276",
+      "actor": "melee",
+      "metric": "aura_duration_ms",
+      "spell": 680276,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "melee at 63 s melee_attack_count",
+      "actor": "melee",
+      "metric": "melee_attack_count",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "melee at 63 s melee_damage_count",
+      "actor": "melee",
+      "metric": "melee_damage_count",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "melee at 63 s melee_damage_total",
+      "actor": "melee",
+      "metric": "melee_damage_total",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "melee at 63 s auto shot count",
+      "actor": "melee",
+      "metric": "spell_damage_count",
+      "spell": 75,
+      "target": "melee_dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "melee at 63 s auto shot total",
+      "actor": "melee",
+      "metric": "spell_damage_total",
+      "spell": 75,
+      "target": "melee_dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "melee at 63 s rapid strike count",
+      "actor": "melee",
+      "metric": "spell_damage_count",
+      "spell": 560342,
+      "target": "melee_dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "melee at 63 s rapid strike total",
+      "actor": "melee",
+      "metric": "spell_damage_total",
+      "spell": 560342,
+      "target": "melee_dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "melee at 63 s dirty blades hit count",
+      "actor": "melee",
+      "metric": "spell_damage_count",
+      "spell": 520571,
+      "target": "melee_dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "melee at 63 s dirty blades hit total",
+      "actor": "melee",
+      "metric": "spell_damage_total",
+      "spell": 520571,
+      "target": "melee_dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "melee at 63 s cast_failure 75",
+      "actor": "melee",
+      "metric": "cast_failure",
+      "spell": 75,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ranged at 63 s aura 560341",
+      "actor": "ranged",
+      "metric": "aura",
+      "spell": 560341,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ranged at 63 s knows_spell 560341",
+      "actor": "ranged",
+      "metric": "knows_spell",
+      "spell": 560341,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ranged at 63 s aura 680276",
+      "actor": "ranged",
+      "metric": "aura",
+      "spell": 680276,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ranged at 63 s aura_duration_ms 680276",
+      "actor": "ranged",
+      "metric": "aura_duration_ms",
+      "spell": 680276,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ranged at 63 s melee_attack_count",
+      "actor": "ranged",
+      "metric": "melee_attack_count",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ranged at 63 s melee_damage_count",
+      "actor": "ranged",
+      "metric": "melee_damage_count",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ranged at 63 s melee_damage_total",
+      "actor": "ranged",
+      "metric": "melee_damage_total",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ranged at 63 s auto shot count",
+      "actor": "ranged",
+      "metric": "spell_damage_count",
+      "spell": 75,
+      "target": "ranged_dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ranged at 63 s auto shot total",
+      "actor": "ranged",
+      "metric": "spell_damage_total",
+      "spell": 75,
+      "target": "ranged_dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ranged at 63 s rapid strike count",
+      "actor": "ranged",
+      "metric": "spell_damage_count",
+      "spell": 560342,
+      "target": "ranged_dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ranged at 63 s rapid strike total",
+      "actor": "ranged",
+      "metric": "spell_damage_total",
+      "spell": 560342,
+      "target": "ranged_dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ranged at 63 s dirty blades hit count",
+      "actor": "ranged",
+      "metric": "spell_damage_count",
+      "spell": 520571,
+      "target": "ranged_dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ranged at 63 s dirty blades hit total",
+      "actor": "ranged",
+      "metric": "spell_damage_total",
+      "spell": 520571,
+      "target": "ranged_dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ranged at 63 s cast_failure 75",
+      "actor": "ranged",
+      "metric": "cast_failure",
+      "spell": 75,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "blades at 63 s aura 560341",
+      "actor": "blades",
+      "metric": "aura",
+      "spell": 560341,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "blades at 63 s knows_spell 560341",
+      "actor": "blades",
+      "metric": "knows_spell",
+      "spell": 560341,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "blades at 63 s aura 680276",
+      "actor": "blades",
+      "metric": "aura",
+      "spell": 680276,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "blades at 63 s aura_duration_ms 680276",
+      "actor": "blades",
+      "metric": "aura_duration_ms",
+      "spell": 680276,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "blades at 63 s melee_attack_count",
+      "actor": "blades",
+      "metric": "melee_attack_count",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "blades at 63 s melee_damage_count",
+      "actor": "blades",
+      "metric": "melee_damage_count",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "blades at 63 s melee_damage_total",
+      "actor": "blades",
+      "metric": "melee_damage_total",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "blades at 63 s auto shot count",
+      "actor": "blades",
+      "metric": "spell_damage_count",
+      "spell": 75,
+      "target": "blades_dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "blades at 63 s auto shot total",
+      "actor": "blades",
+      "metric": "spell_damage_total",
+      "spell": 75,
+      "target": "blades_dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "blades at 63 s rapid strike count",
+      "actor": "blades",
+      "metric": "spell_damage_count",
+      "spell": 560342,
+      "target": "blades_dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "blades at 63 s rapid strike total",
+      "actor": "blades",
+      "metric": "spell_damage_total",
+      "spell": 560342,
+      "target": "blades_dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "blades at 63 s dirty blades hit count",
+      "actor": "blades",
+      "metric": "spell_damage_count",
+      "spell": 520571,
+      "target": "blades_dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "blades at 63 s dirty blades hit total",
+      "actor": "blades",
+      "metric": "spell_damage_total",
+      "spell": 520571,
+      "target": "blades_dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "blades at 63 s cast_failure 75",
+      "actor": "blades",
+      "metric": "cast_failure",
+      "spell": 75,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "blades",
+      "spell": 680276,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "blades",
+      "spell": 680276,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "melee proc rate 560341 melee auto",
+      "actor": "melee",
+      "metric": "aura_proc_rate",
+      "spell": 560341,
+      "target": "melee_dummy",
+      "type_mask": 4,
+      "trials": 40000,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ranged proc rate 560341 ranged auto",
+      "actor": "ranged",
+      "metric": "aura_proc_rate",
+      "spell": 560341,
+      "target": "ranged_dummy",
+      "type_mask": 64,
+      "trials": 40000,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "blades proc rate 680276 melee auto",
+      "actor": "blades",
+      "metric": "aura_proc_rate",
+      "spell": 680276,
+      "target": "blades_dummy",
+      "type_mask": 4,
+      "trials": 40000,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    }
+  ]
+}

@@ -1,0 +1,228 @@
+{
+  "schema": 1,
+  "name": "Sun Cleric: Twilight blinds ordinary enemies and no boss",
+  "contract": "Twilight (704579) says 'Applying Vow of the Eclipse now blinds enemies struck ... Does not work on bosses.' With Vow of the Eclipse (807435) a direct damage hit marks the target (505340) and, with Twilight, casts Blinded (505342). Dungeon bosses, raid encounter creatures and rank 3 creatures were excluded, but a creature with the boss type flag was still blinded. A boss is a dungeon encounter creature (Rhahk'Zor 644, Deadmines), a raid encounter creature, a creature of rank 3 (the client's boss rank: Silver Golem 64, no encounter) or one with the boss type flag (Nerub'ar Behemoth 25330, rank 1). Every target is marked, which shows the vow ran; only the Harvest Golem (36) is blinded. No unscripted, attackable creature is a raid encounter credit without also being rank 3, so that case has no fixture.",
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "c",
+      "race": 1,
+      "class": 27,
+      "level": 80,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "ordinary",
+      "owner": "c",
+      "entry": 36,
+      "distance": 6
+    },
+    {
+      "id": "dungeon_boss",
+      "owner": "c",
+      "entry": 644,
+      "distance": 9
+    },
+    {
+      "id": "boss_rank",
+      "owner": "c",
+      "entry": 64,
+      "distance": 12
+    },
+    {
+      "id": "boss_flag",
+      "owner": "c",
+      "entry": 25330,
+      "distance": 15
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "c",
+      "spell": 807435
+    },
+    {
+      "action": "learn",
+      "actor": "c",
+      "spell": 704579
+    },
+    {
+      "action": "learn",
+      "actor": "c",
+      "spell": 554406
+    },
+    {
+      "action": "cast",
+      "label": "Vow of the Eclipse",
+      "actor": "c",
+      "spell": 807435,
+      "target": "c"
+    },
+    {
+      "action": "assert",
+      "actor": "c",
+      "metric": "aura",
+      "label": "The cleric holds Vow of the Eclipse",
+      "spell": 807435,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "wait",
+      "label": "Let the global cooldown of the vow pass",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "label": "Dawnsear the ordinary",
+      "actor": "c",
+      "spell": 554406,
+      "target": "ordinary"
+    },
+    {
+      "action": "assert",
+      "actor": "c",
+      "metric": "spell_damage_count",
+      "label": "Dawnsear hit the ordinary",
+      "spell": 554406,
+      "target": "ordinary",
+      "min": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "actor": "ordinary",
+      "metric": "aura",
+      "label": "Vow of the Eclipse marked the ordinary",
+      "spell": 505340,
+      "caster": "c",
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "actor": "ordinary",
+      "metric": "aura",
+      "label": "Twilight blinds an ordinary enemy",
+      "spell": 505342,
+      "caster": "c",
+      "equals": 1
+    },
+    {
+      "action": "cast",
+      "label": "Dawnsear the dungeon boss",
+      "actor": "c",
+      "spell": 554406,
+      "target": "dungeon_boss"
+    },
+    {
+      "action": "assert",
+      "actor": "c",
+      "metric": "spell_damage_count",
+      "label": "Dawnsear hit the dungeon boss",
+      "spell": 554406,
+      "target": "dungeon_boss",
+      "min": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "actor": "dungeon_boss",
+      "metric": "aura",
+      "label": "Vow of the Eclipse marked the dungeon boss",
+      "spell": 505340,
+      "caster": "c",
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "actor": "dungeon_boss",
+      "metric": "aura",
+      "label": "Twilight does not blind a dungeon boss",
+      "spell": 505342,
+      "caster": "c",
+      "equals": 0
+    },
+    {
+      "action": "cast",
+      "label": "Dawnsear the boss rank",
+      "actor": "c",
+      "spell": 554406,
+      "target": "boss_rank"
+    },
+    {
+      "action": "assert",
+      "actor": "c",
+      "metric": "spell_damage_count",
+      "label": "Dawnsear hit the boss rank",
+      "spell": 554406,
+      "target": "boss_rank",
+      "min": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "actor": "boss_rank",
+      "metric": "aura",
+      "label": "Vow of the Eclipse marked the boss rank",
+      "spell": 505340,
+      "caster": "c",
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "actor": "boss_rank",
+      "metric": "aura",
+      "label": "Twilight does not blind a boss-rank creature that is no dungeon boss",
+      "spell": 505342,
+      "caster": "c",
+      "equals": 0
+    },
+    {
+      "action": "cast",
+      "label": "Dawnsear the boss flag",
+      "actor": "c",
+      "spell": 554406,
+      "target": "boss_flag"
+    },
+    {
+      "action": "assert",
+      "actor": "c",
+      "metric": "spell_damage_count",
+      "label": "Dawnsear hit the boss flag",
+      "spell": 554406,
+      "target": "boss_flag",
+      "min": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "actor": "boss_flag",
+      "metric": "aura",
+      "label": "Vow of the Eclipse marked the boss flag",
+      "spell": 505340,
+      "caster": "c",
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "actor": "boss_flag",
+      "metric": "aura",
+      "label": "Twilight does not blind a creature with the boss type flag",
+      "spell": 505342,
+      "caster": "c",
+      "equals": 0
+    }
+  ]
+}

@@ -55,5 +55,6 @@ void Zealotry(Player* player, Unit* target, bool repeat = false);
 void SpreadCondemn(Player* player, Unit* target);
 bool DivineSteed(Unit const* unit);
 void ApplyContracts(SpellInfo* info);
+bool CancelsStockPointsPerLevel(uint32 spellId, uint8 effIndex);
 }
 #endif

@@ -1,0 +1,606 @@
+{
+  "schema": 1,
+  "name": "Ranger Sharpshooter adds a quarter of each Advantage bonus (582855, 801429, 801700, 804329)",
+  "contract": "Ranger ADR 0042 regression (owner Q-r22-2 pct_relative and Q-r22-3 quills_one, mentor decision M-r46). Sharpshooter 582855 reads \"Adds $s1% to the bonuses that your stacks of Advantage provide.\" Its Effect[0] (aura 107 flat modifier, MiscValue 8, BasePoints 24) used to add 25 points to every effect of Advantage 804329 and its companions 801429 and 801700; the load contract removes it and a UnitScript scales the base values. Two level-60 Rangers hold 5 stacks of Advantage 804329, one without Sharpshooter (plain) and one that learned 582855 before Advantage was applied (sharp). The plain Ranger reads the unchanged per-stack amounts times 5: 801429 200 / 5 / 100, 801700 10000 / 100 / 25000, 804329 250 / 20000 / 150. The Sharpshooter Ranger reads each percentage effect raised by a quarter (40 to 50, 20 to 25, 50 to 62 truncated, 30 to 37 truncated, chance 20 to 25), each duration raised by 25 ms per stack and the Quills target effect left at +1 per stack: 801429 250 / 5 / 125, 801700 10125 / 125 / 25125, 804329 310 / 20125 / 185. Before the fix the Sharpshooter Ranger read 325 / 130 / 225 and 10125 / 225 / 25125. A third Ranger (late) holds 5 stacks of Advantage first, reads the plain amounts, then learns 582855 and must read the Sharpshooter amounts without a stack change (the learn recalculates the held Advantage and its companions). The late Ranger then unlearns 582855 while still holding the five stacks and must read the plain amounts again (the forget recalculates the held Advantage and its companions).",
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "plain",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "ranged_hit_rating": 10000,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "sharp",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "ranged_hit_rating": 10000,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "late",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "ranged_hit_rating": 10000,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "sharp",
+      "spell": 582855
+    },
+    {
+      "action": "wait",
+      "label": "Let the passive apply before Advantage",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Sharpshooter passive is active on the Ranger that learned it",
+      "actor": "sharp",
+      "metric": "aura",
+      "spell": 582855,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the control Ranger does not hold Sharpshooter",
+      "actor": "plain",
+      "metric": "aura",
+      "spell": 582855,
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "plain",
+      "spell": 804329,
+      "stacks": 5
+    },
+    {
+      "action": "set_aura",
+      "actor": "sharp",
+      "spell": 804329,
+      "stacks": 5
+    },
+    {
+      "action": "wait",
+      "label": "Let the companions follow the stacks",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: plain 801429 holds 5 stacks",
+      "actor": "plain",
+      "metric": "aura_stacks",
+      "spell": 801429,
+      "equals": 5,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: plain 801700 holds 5 stacks",
+      "actor": "plain",
+      "metric": "aura_stacks",
+      "spell": 801700,
+      "equals": 5,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: plain 804329 holds 5 stacks",
+      "actor": "plain",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "equals": 5,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: sharp 801429 holds 5 stacks",
+      "actor": "sharp",
+      "metric": "aura_stacks",
+      "spell": 801429,
+      "equals": 5,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: sharp 801700 holds 5 stacks",
+      "actor": "sharp",
+      "metric": "aura_stacks",
+      "spell": 801700,
+      "equals": 5,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: sharp 804329 holds 5 stacks",
+      "actor": "sharp",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "equals": 5,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: plain 801429 effect 0 amount at 5 stacks",
+      "actor": "plain",
+      "metric": "aura_amount",
+      "spell": 801429,
+      "effect": 0,
+      "equals": 200
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: plain 801429 effect 1 amount at 5 stacks",
+      "actor": "plain",
+      "metric": "aura_amount",
+      "spell": 801429,
+      "effect": 1,
+      "equals": 5
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: plain 801429 effect 2 amount at 5 stacks",
+      "actor": "plain",
+      "metric": "aura_amount",
+      "spell": 801429,
+      "effect": 2,
+      "equals": 100
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: plain 801700 effect 0 amount at 5 stacks",
+      "actor": "plain",
+      "metric": "aura_amount",
+      "spell": 801700,
+      "effect": 0,
+      "equals": 10000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: plain 801700 effect 1 amount at 5 stacks",
+      "actor": "plain",
+      "metric": "aura_amount",
+      "spell": 801700,
+      "effect": 1,
+      "equals": 100
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: plain 801700 effect 2 amount at 5 stacks",
+      "actor": "plain",
+      "metric": "aura_amount",
+      "spell": 801700,
+      "effect": 2,
+      "equals": 25000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: plain 804329 effect 0 amount at 5 stacks",
+      "actor": "plain",
+      "metric": "aura_amount",
+      "spell": 804329,
+      "effect": 0,
+      "equals": 250
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: plain 804329 effect 1 amount at 5 stacks",
+      "actor": "plain",
+      "metric": "aura_amount",
+      "spell": 804329,
+      "effect": 1,
+      "equals": 20000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: plain 804329 effect 2 amount at 5 stacks",
+      "actor": "plain",
+      "metric": "aura_amount",
+      "spell": 804329,
+      "effect": 2,
+      "equals": 150
+    },
+    {
+      "action": "assert",
+      "label": "sharp 801429 effect 0 amount at 5 stacks",
+      "actor": "sharp",
+      "metric": "aura_amount",
+      "spell": 801429,
+      "effect": 0,
+      "equals": 250
+    },
+    {
+      "action": "assert",
+      "label": "sharp 801429 effect 1 amount at 5 stacks",
+      "actor": "sharp",
+      "metric": "aura_amount",
+      "spell": 801429,
+      "effect": 1,
+      "equals": 5
+    },
+    {
+      "action": "assert",
+      "label": "sharp 801429 effect 2 amount at 5 stacks",
+      "actor": "sharp",
+      "metric": "aura_amount",
+      "spell": 801429,
+      "effect": 2,
+      "equals": 125
+    },
+    {
+      "action": "assert",
+      "label": "sharp 801700 effect 0 amount at 5 stacks",
+      "actor": "sharp",
+      "metric": "aura_amount",
+      "spell": 801700,
+      "effect": 0,
+      "equals": 10125
+    },
+    {
+      "action": "assert",
+      "label": "sharp 801700 effect 1 amount at 5 stacks",
+      "actor": "sharp",
+      "metric": "aura_amount",
+      "spell": 801700,
+      "effect": 1,
+      "equals": 125
+    },
+    {
+      "action": "assert",
+      "label": "sharp 801700 effect 2 amount at 5 stacks",
+      "actor": "sharp",
+      "metric": "aura_amount",
+      "spell": 801700,
+      "effect": 2,
+      "equals": 25125
+    },
+    {
+      "action": "assert",
+      "label": "sharp 804329 effect 0 amount at 5 stacks",
+      "actor": "sharp",
+      "metric": "aura_amount",
+      "spell": 804329,
+      "effect": 0,
+      "equals": 310
+    },
+    {
+      "action": "assert",
+      "label": "sharp 804329 effect 1 amount at 5 stacks",
+      "actor": "sharp",
+      "metric": "aura_amount",
+      "spell": 804329,
+      "effect": 1,
+      "equals": 20125
+    },
+    {
+      "action": "assert",
+      "label": "sharp 804329 effect 2 amount at 5 stacks",
+      "actor": "sharp",
+      "metric": "aura_amount",
+      "spell": 804329,
+      "effect": 2,
+      "equals": 185
+    },
+    {
+      "action": "set_aura",
+      "actor": "late",
+      "spell": 804329,
+      "stacks": 5
+    },
+    {
+      "action": "wait",
+      "label": "Let the companions follow the stacks",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: late 801429 holds 5 stacks",
+      "actor": "late",
+      "metric": "aura_stacks",
+      "spell": 801429,
+      "equals": 5,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: late 801700 holds 5 stacks",
+      "actor": "late",
+      "metric": "aura_stacks",
+      "spell": 801700,
+      "equals": 5,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: late 804329 holds 5 stacks",
+      "actor": "late",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "equals": 5,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: late 801429 effect 0 amount at 5 stacks before the learn",
+      "actor": "late",
+      "metric": "aura_amount",
+      "spell": 801429,
+      "effect": 0,
+      "equals": 200
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: late 801429 effect 1 amount at 5 stacks before the learn",
+      "actor": "late",
+      "metric": "aura_amount",
+      "spell": 801429,
+      "effect": 1,
+      "equals": 5
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: late 801429 effect 2 amount at 5 stacks before the learn",
+      "actor": "late",
+      "metric": "aura_amount",
+      "spell": 801429,
+      "effect": 2,
+      "equals": 100
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: late 801700 effect 0 amount at 5 stacks before the learn",
+      "actor": "late",
+      "metric": "aura_amount",
+      "spell": 801700,
+      "effect": 0,
+      "equals": 10000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: late 801700 effect 1 amount at 5 stacks before the learn",
+      "actor": "late",
+      "metric": "aura_amount",
+      "spell": 801700,
+      "effect": 1,
+      "equals": 100
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: late 801700 effect 2 amount at 5 stacks before the learn",
+      "actor": "late",
+      "metric": "aura_amount",
+      "spell": 801700,
+      "effect": 2,
+      "equals": 25000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: late 804329 effect 0 amount at 5 stacks before the learn",
+      "actor": "late",
+      "metric": "aura_amount",
+      "spell": 804329,
+      "effect": 0,
+      "equals": 250
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: late 804329 effect 1 amount at 5 stacks before the learn",
+      "actor": "late",
+      "metric": "aura_amount",
+      "spell": 804329,
+      "effect": 1,
+      "equals": 20000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: late 804329 effect 2 amount at 5 stacks before the learn",
+      "actor": "late",
+      "metric": "aura_amount",
+      "spell": 804329,
+      "effect": 2,
+      "equals": 150
+    },
+    {
+      "action": "learn",
+      "actor": "late",
+      "spell": 582855
+    },
+    {
+      "action": "wait",
+      "label": "Let the learned passive recalculate the held Advantage",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "late 801429 effect 0 amount at 5 stacks after the learn",
+      "actor": "late",
+      "metric": "aura_amount",
+      "spell": 801429,
+      "effect": 0,
+      "equals": 250
+    },
+    {
+      "action": "assert",
+      "label": "late 801429 effect 1 amount at 5 stacks after the learn",
+      "actor": "late",
+      "metric": "aura_amount",
+      "spell": 801429,
+      "effect": 1,
+      "equals": 5
+    },
+    {
+      "action": "assert",
+      "label": "late 801429 effect 2 amount at 5 stacks after the learn",
+      "actor": "late",
+      "metric": "aura_amount",
+      "spell": 801429,
+      "effect": 2,
+      "equals": 125
+    },
+    {
+      "action": "assert",
+      "label": "late 801700 effect 0 amount at 5 stacks after the learn",
+      "actor": "late",
+      "metric": "aura_amount",
+      "spell": 801700,
+      "effect": 0,
+      "equals": 10125
+    },
+    {
+      "action": "assert",
+      "label": "late 801700 effect 1 amount at 5 stacks after the learn",
+      "actor": "late",
+      "metric": "aura_amount",
+      "spell": 801700,
+      "effect": 1,
+      "equals": 125
+    },
+    {
+      "action": "assert",
+      "label": "late 801700 effect 2 amount at 5 stacks after the learn",
+      "actor": "late",
+      "metric": "aura_amount",
+      "spell": 801700,
+      "effect": 2,
+      "equals": 25125
+    },
+    {
+      "action": "assert",
+      "label": "late 804329 effect 0 amount at 5 stacks after the learn",
+      "actor": "late",
+      "metric": "aura_amount",
+      "spell": 804329,
+      "effect": 0,
+      "equals": 310
+    },
+    {
+      "action": "assert",
+      "label": "late 804329 effect 1 amount at 5 stacks after the learn",
+      "actor": "late",
+      "metric": "aura_amount",
+      "spell": 804329,
+      "effect": 1,
+      "equals": 20125
+    },
+    {
+      "action": "assert",
+      "label": "late 804329 effect 2 amount at 5 stacks after the learn",
+      "actor": "late",
+      "metric": "aura_amount",
+      "spell": 804329,
+      "effect": 2,
+      "equals": 185
+    },
+    {
+      "action": "unlearn",
+      "actor": "late",
+      "spell": 582855
+    },
+    {
+      "action": "wait",
+      "label": "Let the forgotten passive recalculate the held Advantage",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "late 801429 effect 0 amount at 5 stacks after the unlearn",
+      "actor": "late",
+      "metric": "aura_amount",
+      "spell": 801429,
+      "effect": 0,
+      "equals": 200
+    },
+    {
+      "action": "assert",
+      "label": "late 801429 effect 1 amount at 5 stacks after the unlearn",
+      "actor": "late",
+      "metric": "aura_amount",
+      "spell": 801429,
+      "effect": 1,
+      "equals": 5
+    },
+    {
+      "action": "assert",
+      "label": "late 801429 effect 2 amount at 5 stacks after the unlearn",
+      "actor": "late",
+      "metric": "aura_amount",
+      "spell": 801429,
+      "effect": 2,
+      "equals": 100
+    },
+    {
+      "action": "assert",
+      "label": "late 801700 effect 0 amount at 5 stacks after the unlearn",
+      "actor": "late",
+      "metric": "aura_amount",
+      "spell": 801700,
+      "effect": 0,
+      "equals": 10000
+    },
+    {
+      "action": "assert",
+      "label": "late 801700 effect 1 amount at 5 stacks after the unlearn",
+      "actor": "late",
+      "metric": "aura_amount",
+      "spell": 801700,
+      "effect": 1,
+      "equals": 100
+    },
+    {
+      "action": "assert",
+      "label": "late 801700 effect 2 amount at 5 stacks after the unlearn",
+      "actor": "late",
+      "metric": "aura_amount",
+      "spell": 801700,
+      "effect": 2,
+      "equals": 25000
+    },
+    {
+      "action": "assert",
+      "label": "late 804329 effect 0 amount at 5 stacks after the unlearn",
+      "actor": "late",
+      "metric": "aura_amount",
+      "spell": 804329,
+      "effect": 0,
+      "equals": 250
+    },
+    {
+      "action": "assert",
+      "label": "late 804329 effect 1 amount at 5 stacks after the unlearn",
+      "actor": "late",
+      "metric": "aura_amount",
+      "spell": 804329,
+      "effect": 1,
+      "equals": 20000
+    },
+    {
+      "action": "assert",
+      "label": "late 804329 effect 2 amount at 5 stacks after the unlearn",
+      "actor": "late",
+      "metric": "aura_amount",
+      "spell": 804329,
+      "effect": 2,
+      "equals": 150
+    }
+  ]
+}

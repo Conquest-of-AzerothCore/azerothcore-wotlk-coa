@@ -27,7 +27,6 @@ constexpr std::uint32_t SPELL_REAPER_SCYTHE_RUSH = 500359;
 constexpr std::uint32_t SPELL_REAPER_SCYTHE_RUSH_ROOT = 805689;
 constexpr std::uint32_t SPELL_REAPER_SCYTHE_RUSH_ENERGIZE = 805339;
 constexpr std::uint32_t SPELL_PRIMALIST_CAVE_IN = 500615;
-constexpr std::uint32_t SPELL_PRIMALIST_EARTHSHAPING = 680441;
 
 bool IsSuccessfulOffensiveHit(Player const* player, Unit const* target,
     std::uint8_t missInfo)
@@ -118,17 +117,5 @@ void HandleAscensionClassMechanics26To32SuccessfulInterrupt(Spell* spell,
         spell->GetSpellInfo()->Id != SPELL_PRIMALIST_CAVE_IN)
         return;
 
-    if (HandleAscensionPrimalistEarthshapingGain(player))
-        return;
-
-    if (Aura* earthshaping = player->GetAura(SPELL_PRIMALIST_EARTHSHAPING))
-    {
-        std::int32_t remaining = earthshaping->GetDuration();
-        earthshaping->ModStackAmount(1);
-        earthshaping->SetDuration(remaining);
-    }
-    else
-    {
-        player->CastSpell(player, SPELL_PRIMALIST_EARTHSHAPING, true);
-    }
+    GrantAscensionPrimalistEarthshaping(player);
 }

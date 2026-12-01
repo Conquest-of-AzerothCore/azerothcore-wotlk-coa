@@ -1,0 +1,2092 @@
+{
+  "schema": 1,
+  "name": "Battleground rank catch-up raises below-top ranked damage spells to the bracket top rank for Sun Cleric",
+  "contract": "2 Alliance Human Sun Clerics (s15 level 15, s29 level 29) enter a Warsong Gulch of the 10-29 bracket against 2 level 29 Undead Necromancers (enemy, filler1) and cast their ranked direct damage spells at enemy. Only CoA.Battleground.WideBrackets.SpellParity.RaiseSpellsBelowTop is on (battleground_rank_catch_up raise_below_top true): a factor K above 1 is applied and a factor below 1 is not. Rule (SpellEffectInfo::CalcValue via AscensionBattlegroundCombat::RankCatchUpBasePoints): for a lifted player the base points of a registered rank-chain SCHOOL_DAMAGE effect, after the per-level points and the die roll, are multiplied by K = mean(top rank at 29) / (mean(own rank) x R) and rounded; R is the output ratio, the mean of a rank is its base points plus int(effective level x points per level) plus (die sides + 1) / 2, and the own rank is the higher of the player's best rank at its level and the cast rank. s15 (level 15) casts Horusath Blast 500154 (DBC: bp 72, die 12, 1.06 per level, levels 10/10/15): R = 1.7343 (bare health 581 at level 29 over 335 at level 15, BaseHP plus PlayerStaminaHealth from player_class_stats), own effect 78-89, K = 1.9507 (above 1); in this state K is applied, so effect 0 is 152-174 and each non-critical hit is trunc(round(trunc(trunc(value x 0.9) x 1.10) x R) x 0.5), 129-148; scaled_output of 1000 is 1734 in every state. Outside the battleground, and after leaving it, effect 0 is the own value 78-89. s15 (level 15) casts Dawnsear 500146 (DBC: bp 87, die 12, 1.32 per level, levels 11/11/16): R = 1.7343 (bare health 581 at level 29 over 335 at level 15, BaseHP plus PlayerStaminaHealth from player_class_stats), own effect 93-104, K = 1.1268 (above 1); in this state K is applied, so effect 0 is 105-117 and each non-critical hit is trunc(round(trunc(trunc(value x 0.9) x 1.10) x R) x 0.5), 89-99; scaled_output of 1000 is 1734 in every state. Outside the battleground, and after leaving it, effect 0 is the own value 93-104. s29 (level 29, the bracket top, not lifted, ratio 1) casts Horusath Blast 502382 (DBC: bp 255, die 48, 3.788 per level, levels 28/28/33): effect 0 is 259-306 in every state and each non-critical hit is trunc(trunc(trunc(value x 0.9) x 1.10) x 0.5), so each such hit lies in 128-151; as the bounds hold no other factor, the control also shows that the victim adds none. s29 (level 29, the bracket top, not lifted, ratio 1) casts Dawnsear 502367 (DBC: bp 157, die 26, 4.44 per level, levels 24/24/30): effect 0 is 180-205 in every state and each non-critical hit is trunc(trunc(trunc(value x 0.9) x 1.10) x 0.5), so each such hit lies in 88-101; as the bounds hold no other factor, the control also shows that the victim adds none. Damage done factor: the class tuning aura 887115 (CoA Aura - Sun Cleric Class, effect 0 base points -11 with die 1, a damage done modifier of -10 percent) is read on every caster with aura_amount equal to -10, so the damage a caster deals is trunc(value x 0.9) (SpellDamageBonusDone); the Necromancer victim carries the same family's class tuning aura 887111 whose effect 1 (aura 87, damage taken from players, base points 9 with die 1) is read on enemy with aura_amount equal to 10, so SpellDamageBonusTaken truncates that damage times 1.10; the output ratio then scales the damage that was dealt (ModifySpellDamageTaken, rounded), and Resilient Constitution 552011, read on enemy with aura equal to 1, keeps trunc(damage x (10000 - 50 x 100) / 10000), that is half (compiled default ResilientConstitution::DefaultDamageReductionPct 50; CoA.ResilientConstitution.DamageReductionPct is absent from the harness coa.conf, so the default holds, and the unlifted top control would leave its window if it did not). The per-hit bounds are the minimum and maximum of that chain over every possible value, with each truncation lowered by 1 when its product is an integer, which a float multiplier may land just below. Each burst also asserts that all ten casts landed (the count of the spell without the critical filter reaches exactly 10, waited for up to 5000 ms before measuring the burst, as the last cast can still be in flight), so a rejected, missed or lost cast fails the scenario. The per-hit bounds check the minimum and maximum of the same non-critical, unresisted hits counted by the nonempty sample check. No probabilistic assertion: the die roll is covered by the per-roll minimum and maximum (every single read and every hit lies within them, never a mean); crits are removed by the critical false filter, and amounts are checked only when at least one non-critical unresisted hit landed, the sole failure being all ten casts critting, which has probability at most (crit chance / 100)^10 with the crit chance asserted at most 20 percent, so at most 1.0e-07; misses are excluded by 10000 spell hit rating on the casters; the Necromancer victim and the caster are both level 29 for each other under ClassicPlus.CombatRules and spell_resist_chance of the spell's school at enemy is asserted equal to 0, so the partial resist chance is 0 (the resisted false filter keeps the counts and amount checks on the same hits); spell power is asserted 0 before the match; health of enemy is set to 100000 before every burst and regeneration is off; mana is refilled and the cooldown reset before every cast.",
+  "timeout_ms": 300000,
+  "location": {
+    "map": 0,
+    "x": -8914,
+    "y": -133,
+    "z": 80.6
+  },
+  "battleground_rank_catch_up": {
+    "raise_below_top": true,
+    "lower_above_top": false
+  },
+  "players": [
+    {
+      "id": "s15",
+      "race": 1,
+      "class": 27,
+      "level": 15,
+      "allow_regeneration": false,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "s29",
+      "race": 1,
+      "class": 27,
+      "level": 29,
+      "allow_regeneration": false,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "enemy",
+      "race": 5,
+      "class": 23,
+      "level": 29,
+      "allow_regeneration": false
+    },
+    {
+      "id": "filler1",
+      "race": 5,
+      "class": 23,
+      "level": 29,
+      "allow_regeneration": false
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground s15 has output ratio 1",
+      "actor": "s15",
+      "metric": "battleground_output_ratio",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground s15 (level 15) has no Holy spell power",
+      "actor": "s15",
+      "metric": "spell_power",
+      "school": 1,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground s15 Horusath Blast 500154 effect 0 is the own-level 78-89",
+      "actor": "s15",
+      "metric": "spell_effect_value",
+      "spell": 500154,
+      "effect": 0,
+      "min": 78,
+      "max": 89
+    },
+    {
+      "action": "assert",
+      "label": "s15 Horusath Blast Holy crit chance is at most 20 percent",
+      "actor": "s15",
+      "metric": "spell_crit_chance",
+      "school": 1,
+      "max": 20
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground s15 (level 15) has no Fire spell power",
+      "actor": "s15",
+      "metric": "spell_power",
+      "school": 2,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground s15 Dawnsear 500146 effect 0 is the own-level 93-104",
+      "actor": "s15",
+      "metric": "spell_effect_value",
+      "spell": 500146,
+      "effect": 0,
+      "min": 93,
+      "max": 104
+    },
+    {
+      "action": "assert",
+      "label": "s15 Dawnsear Fire crit chance is at most 20 percent",
+      "actor": "s15",
+      "metric": "spell_crit_chance",
+      "school": 2,
+      "max": 20
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground s29 has output ratio 1",
+      "actor": "s29",
+      "metric": "battleground_output_ratio",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground s29 (level 29) has no Holy spell power",
+      "actor": "s29",
+      "metric": "spell_power",
+      "school": 1,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground s29 Horusath Blast 502382 effect 0 is the own-level 259-306",
+      "actor": "s29",
+      "metric": "spell_effect_value",
+      "spell": 502382,
+      "effect": 0,
+      "min": 259,
+      "max": 306
+    },
+    {
+      "action": "assert",
+      "label": "s29 Horusath Blast Holy crit chance is at most 20 percent",
+      "actor": "s29",
+      "metric": "spell_crit_chance",
+      "school": 1,
+      "max": 20
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground s29 (level 29) has no Fire spell power",
+      "actor": "s29",
+      "metric": "spell_power",
+      "school": 2,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground s29 Dawnsear 502367 effect 0 is the own-level 180-205",
+      "actor": "s29",
+      "metric": "spell_effect_value",
+      "spell": 502367,
+      "effect": 0,
+      "min": 180,
+      "max": 205
+    },
+    {
+      "action": "assert",
+      "label": "s29 Dawnsear Fire crit chance is at most 20 percent",
+      "actor": "s29",
+      "metric": "spell_crit_chance",
+      "school": 2,
+      "max": 20
+    },
+    {
+      "action": "client_packet",
+      "actor": "s15",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "enemy",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "s29",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "filler1",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "s15 is invited to the 10-29 bracket",
+      "actor": "s15",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "enemy is invited to the 10-29 bracket",
+      "actor": "enemy",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "s29 is invited to the 10-29 bracket",
+      "actor": "s29",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "filler1 is invited to the 10-29 bracket",
+      "actor": "filler1",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "s15",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "s15"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "s15 enters Warsong Gulch",
+      "actor": "s15",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "enemy",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "enemy"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "enemy enters Warsong Gulch",
+      "actor": "enemy",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "s29",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "s29"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "s29 enters Warsong Gulch",
+      "actor": "s29",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "filler1",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "filler1"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "filler1 enters Warsong Gulch",
+      "actor": "filler1",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "teleport",
+      "label": "s15 meets the others outdoors",
+      "actor": "s15",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "enemy meets the others outdoors",
+      "actor": "enemy",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "s29 meets the others outdoors",
+      "actor": "s29",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "filler1 meets the others outdoors",
+      "actor": "filler1",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "s15 fights for the expected side",
+      "actor": "s15",
+      "metric": "battleground_team",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "enemy fights for the expected side",
+      "actor": "enemy",
+      "metric": "battleground_team",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "s29 fights for the expected side",
+      "actor": "s29",
+      "metric": "battleground_team",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "filler1 fights for the expected side",
+      "actor": "filler1",
+      "metric": "battleground_team",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "Warsong Gulch is in progress",
+      "actor": "s15",
+      "metric": "battleground_status",
+      "equals": 3,
+      "within_ms": 180000
+    },
+    {
+      "action": "teleport",
+      "label": "s15 meets the others again once the match starts",
+      "actor": "s15",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "enemy meets the others again once the match starts",
+      "actor": "enemy",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "s29 meets the others again once the match starts",
+      "actor": "s29",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "filler1 meets the others again once the match starts",
+      "actor": "filler1",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "label": "s15 loses the entry Honorless Target",
+      "actor": "s15",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "enemy loses the entry Honorless Target",
+      "actor": "enemy",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "s29 loses the entry Honorless Target",
+      "actor": "s29",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "filler1 loses the entry Honorless Target",
+      "actor": "filler1",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "enemy carries Resilient Constitution 552011",
+      "actor": "enemy",
+      "metric": "aura",
+      "spell": 552011,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "enemy Necromancer class tuning aura 887111 effect 1 (damage taken from players) is 10 percent",
+      "actor": "enemy",
+      "metric": "aura_amount",
+      "spell": 887111,
+      "effect": 1,
+      "equals": 10
+    },
+    {
+      "action": "assert",
+      "label": "s15 class tuning aura 887115 effect 0 (damage done) is -10 percent",
+      "actor": "s15",
+      "metric": "aura_amount",
+      "spell": 887115,
+      "effect": 0,
+      "equals": -10
+    },
+    {
+      "action": "assert",
+      "label": "s29 class tuning aura 887115 effect 0 (damage done) is -10 percent",
+      "actor": "s29",
+      "metric": "aura_amount",
+      "spell": 887115,
+      "effect": 0,
+      "equals": -10
+    },
+    {
+      "action": "assert",
+      "label": "s15 has the Sun Cleric output ratio 1.7343",
+      "actor": "s15",
+      "metric": "battleground_output_ratio",
+      "min": 1.7342,
+      "max": 1.7344
+    },
+    {
+      "action": "assert",
+      "label": "s15 Horusath Blast 500154 effect 0 read 1 is within 152-174",
+      "actor": "s15",
+      "metric": "spell_effect_value",
+      "spell": 500154,
+      "effect": 0,
+      "min": 152,
+      "max": 174
+    },
+    {
+      "action": "assert",
+      "label": "s15 Horusath Blast 500154 effect 0 read 2 is within 152-174",
+      "actor": "s15",
+      "metric": "spell_effect_value",
+      "spell": 500154,
+      "effect": 0,
+      "min": 152,
+      "max": 174
+    },
+    {
+      "action": "assert",
+      "label": "s15 Horusath Blast 500154 effect 0 read 3 is within 152-174",
+      "actor": "s15",
+      "metric": "spell_effect_value",
+      "spell": 500154,
+      "effect": 0,
+      "min": 152,
+      "max": 174
+    },
+    {
+      "action": "assert",
+      "label": "s15 Horusath Blast 500154 effect 0 read 4 is within 152-174",
+      "actor": "s15",
+      "metric": "spell_effect_value",
+      "spell": 500154,
+      "effect": 0,
+      "min": 152,
+      "max": 174
+    },
+    {
+      "action": "assert",
+      "label": "s15 Horusath Blast 500154 effect 0 read 5 is within 152-174",
+      "actor": "s15",
+      "metric": "spell_effect_value",
+      "spell": 500154,
+      "effect": 0,
+      "min": 152,
+      "max": 174
+    },
+    {
+      "action": "assert",
+      "label": "s15 Horusath Blast Holy resist chance on the enemy is 0",
+      "actor": "s15",
+      "metric": "spell_resist_chance",
+      "school": 1,
+      "target": "enemy",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "s15 scaled_output of 1000 from Horusath Blast 500154 at the enemy is 1734",
+      "actor": "s15",
+      "metric": "scaled_output",
+      "target": "enemy",
+      "amount": 1000,
+      "spell": 500154,
+      "healing": false,
+      "equals": 1734
+    },
+    {
+      "action": "assert",
+      "label": "s15 Dawnsear 500146 effect 0 read 1 is within 105-117",
+      "actor": "s15",
+      "metric": "spell_effect_value",
+      "spell": 500146,
+      "effect": 0,
+      "min": 105,
+      "max": 117
+    },
+    {
+      "action": "assert",
+      "label": "s15 Dawnsear 500146 effect 0 read 2 is within 105-117",
+      "actor": "s15",
+      "metric": "spell_effect_value",
+      "spell": 500146,
+      "effect": 0,
+      "min": 105,
+      "max": 117
+    },
+    {
+      "action": "assert",
+      "label": "s15 Dawnsear 500146 effect 0 read 3 is within 105-117",
+      "actor": "s15",
+      "metric": "spell_effect_value",
+      "spell": 500146,
+      "effect": 0,
+      "min": 105,
+      "max": 117
+    },
+    {
+      "action": "assert",
+      "label": "s15 Dawnsear 500146 effect 0 read 4 is within 105-117",
+      "actor": "s15",
+      "metric": "spell_effect_value",
+      "spell": 500146,
+      "effect": 0,
+      "min": 105,
+      "max": 117
+    },
+    {
+      "action": "assert",
+      "label": "s15 Dawnsear 500146 effect 0 read 5 is within 105-117",
+      "actor": "s15",
+      "metric": "spell_effect_value",
+      "spell": 500146,
+      "effect": 0,
+      "min": 105,
+      "max": 117
+    },
+    {
+      "action": "assert",
+      "label": "s15 Dawnsear Fire resist chance on the enemy is 0",
+      "actor": "s15",
+      "metric": "spell_resist_chance",
+      "school": 2,
+      "target": "enemy",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "s15 scaled_output of 1000 from Dawnsear 500146 at the enemy is 1734",
+      "actor": "s15",
+      "metric": "scaled_output",
+      "target": "enemy",
+      "amount": 1000,
+      "spell": 500146,
+      "healing": false,
+      "equals": 1734
+    },
+    {
+      "action": "assert",
+      "label": "s29 at the bracket top has output ratio 1",
+      "actor": "s29",
+      "metric": "battleground_output_ratio",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "s29 Horusath Blast 502382 effect 0 read 1 is within 259-306",
+      "actor": "s29",
+      "metric": "spell_effect_value",
+      "spell": 502382,
+      "effect": 0,
+      "min": 259,
+      "max": 306
+    },
+    {
+      "action": "assert",
+      "label": "s29 Horusath Blast 502382 effect 0 read 2 is within 259-306",
+      "actor": "s29",
+      "metric": "spell_effect_value",
+      "spell": 502382,
+      "effect": 0,
+      "min": 259,
+      "max": 306
+    },
+    {
+      "action": "assert",
+      "label": "s29 Horusath Blast 502382 effect 0 read 3 is within 259-306",
+      "actor": "s29",
+      "metric": "spell_effect_value",
+      "spell": 502382,
+      "effect": 0,
+      "min": 259,
+      "max": 306
+    },
+    {
+      "action": "assert",
+      "label": "s29 Horusath Blast 502382 effect 0 read 4 is within 259-306",
+      "actor": "s29",
+      "metric": "spell_effect_value",
+      "spell": 502382,
+      "effect": 0,
+      "min": 259,
+      "max": 306
+    },
+    {
+      "action": "assert",
+      "label": "s29 Horusath Blast 502382 effect 0 read 5 is within 259-306",
+      "actor": "s29",
+      "metric": "spell_effect_value",
+      "spell": 502382,
+      "effect": 0,
+      "min": 259,
+      "max": 306
+    },
+    {
+      "action": "assert",
+      "label": "s29 Horusath Blast Holy resist chance on the enemy is 0",
+      "actor": "s29",
+      "metric": "spell_resist_chance",
+      "school": 1,
+      "target": "enemy",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "s29 scaled_output of 1000 from Horusath Blast 502382 at the enemy is 1000",
+      "actor": "s29",
+      "metric": "scaled_output",
+      "target": "enemy",
+      "amount": 1000,
+      "spell": 502382,
+      "healing": false,
+      "equals": 1000
+    },
+    {
+      "action": "assert",
+      "label": "s29 Dawnsear 502367 effect 0 read 1 is within 180-205",
+      "actor": "s29",
+      "metric": "spell_effect_value",
+      "spell": 502367,
+      "effect": 0,
+      "min": 180,
+      "max": 205
+    },
+    {
+      "action": "assert",
+      "label": "s29 Dawnsear 502367 effect 0 read 2 is within 180-205",
+      "actor": "s29",
+      "metric": "spell_effect_value",
+      "spell": 502367,
+      "effect": 0,
+      "min": 180,
+      "max": 205
+    },
+    {
+      "action": "assert",
+      "label": "s29 Dawnsear 502367 effect 0 read 3 is within 180-205",
+      "actor": "s29",
+      "metric": "spell_effect_value",
+      "spell": 502367,
+      "effect": 0,
+      "min": 180,
+      "max": 205
+    },
+    {
+      "action": "assert",
+      "label": "s29 Dawnsear 502367 effect 0 read 4 is within 180-205",
+      "actor": "s29",
+      "metric": "spell_effect_value",
+      "spell": 502367,
+      "effect": 0,
+      "min": 180,
+      "max": 205
+    },
+    {
+      "action": "assert",
+      "label": "s29 Dawnsear 502367 effect 0 read 5 is within 180-205",
+      "actor": "s29",
+      "metric": "spell_effect_value",
+      "spell": 502367,
+      "effect": 0,
+      "min": 180,
+      "max": 205
+    },
+    {
+      "action": "assert",
+      "label": "s29 Dawnsear Fire resist chance on the enemy is 0",
+      "actor": "s29",
+      "metric": "spell_resist_chance",
+      "school": 2,
+      "target": "enemy",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "s29 scaled_output of 1000 from Dawnsear 502367 at the enemy is 1000",
+      "actor": "s29",
+      "metric": "scaled_output",
+      "target": "enemy",
+      "amount": 1000,
+      "spell": 502367,
+      "healing": false,
+      "equals": 1000
+    },
+    {
+      "action": "learn",
+      "actor": "s15",
+      "spell": 500154
+    },
+    {
+      "action": "learn",
+      "actor": "s15",
+      "spell": 500146
+    },
+    {
+      "action": "learn",
+      "actor": "s29",
+      "spell": 502382
+    },
+    {
+      "action": "learn",
+      "actor": "s29",
+      "spell": 502367
+    },
+    {
+      "action": "set_health",
+      "label": "enemy survives ten s15 Horusath Blast casts",
+      "actor": "enemy",
+      "value": 100000,
+      "maximum": 100000
+    },
+    {
+      "action": "set_power",
+      "actor": "s15",
+      "power": 0,
+      "value": 269
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s15",
+      "spell": 500154
+    },
+    {
+      "action": "cast",
+      "label": "s15 casts Horusath Blast 500154 at the enemy (1)",
+      "actor": "s15",
+      "spell": 500154,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "set_power",
+      "actor": "s15",
+      "power": 0,
+      "value": 269
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s15",
+      "spell": 500154
+    },
+    {
+      "action": "cast",
+      "label": "s15 casts Horusath Blast 500154 at the enemy (2)",
+      "actor": "s15",
+      "spell": 500154,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "set_power",
+      "actor": "s15",
+      "power": 0,
+      "value": 269
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s15",
+      "spell": 500154
+    },
+    {
+      "action": "cast",
+      "label": "s15 casts Horusath Blast 500154 at the enemy (3)",
+      "actor": "s15",
+      "spell": 500154,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "set_power",
+      "actor": "s15",
+      "power": 0,
+      "value": 269
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s15",
+      "spell": 500154
+    },
+    {
+      "action": "cast",
+      "label": "s15 casts Horusath Blast 500154 at the enemy (4)",
+      "actor": "s15",
+      "spell": 500154,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "set_power",
+      "actor": "s15",
+      "power": 0,
+      "value": 269
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s15",
+      "spell": 500154
+    },
+    {
+      "action": "cast",
+      "label": "s15 casts Horusath Blast 500154 at the enemy (5)",
+      "actor": "s15",
+      "spell": 500154,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "set_power",
+      "actor": "s15",
+      "power": 0,
+      "value": 269
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s15",
+      "spell": 500154
+    },
+    {
+      "action": "cast",
+      "label": "s15 casts Horusath Blast 500154 at the enemy (6)",
+      "actor": "s15",
+      "spell": 500154,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "set_power",
+      "actor": "s15",
+      "power": 0,
+      "value": 269
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s15",
+      "spell": 500154
+    },
+    {
+      "action": "cast",
+      "label": "s15 casts Horusath Blast 500154 at the enemy (7)",
+      "actor": "s15",
+      "spell": 500154,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "set_power",
+      "actor": "s15",
+      "power": 0,
+      "value": 269
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s15",
+      "spell": 500154
+    },
+    {
+      "action": "cast",
+      "label": "s15 casts Horusath Blast 500154 at the enemy (8)",
+      "actor": "s15",
+      "spell": 500154,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "set_power",
+      "actor": "s15",
+      "power": 0,
+      "value": 269
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s15",
+      "spell": 500154
+    },
+    {
+      "action": "cast",
+      "label": "s15 casts Horusath Blast 500154 at the enemy (9)",
+      "actor": "s15",
+      "spell": 500154,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "set_power",
+      "actor": "s15",
+      "power": 0,
+      "value": 269
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s15",
+      "spell": 500154
+    },
+    {
+      "action": "cast",
+      "label": "s15 casts Horusath Blast 500154 at the enemy (10)",
+      "actor": "s15",
+      "spell": 500154,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "assert",
+      "label": "All ten s15 casts of 500154 landed as hits, critical or not",
+      "actor": "s15",
+      "metric": "spell_damage_count",
+      "spell": 500154,
+      "target": "enemy",
+      "equals": 10,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "At least one non-critical unresisted s15 Horusath Blast hit landed on the enemy",
+      "actor": "s15",
+      "metric": "spell_damage_count",
+      "min": 1,
+      "spell": 500154,
+      "target": "enemy",
+      "critical": false,
+      "resisted": false
+    },
+    {
+      "action": "assert",
+      "label": "Smallest non-critical unresisted s15 Horusath Blast 500154 hit is at least 129",
+      "actor": "s15",
+      "metric": "spell_damage_min",
+      "min": 129,
+      "spell": 500154,
+      "target": "enemy",
+      "critical": false,
+      "resisted": false
+    },
+    {
+      "action": "assert",
+      "label": "Largest non-critical unresisted s15 Horusath Blast 500154 hit is at most 148",
+      "actor": "s15",
+      "metric": "spell_damage_max",
+      "max": 148,
+      "spell": 500154,
+      "target": "enemy",
+      "critical": false,
+      "resisted": false
+    },
+    {
+      "action": "set_health",
+      "label": "enemy survives ten s15 Dawnsear casts",
+      "actor": "enemy",
+      "value": 100000,
+      "maximum": 100000
+    },
+    {
+      "action": "set_power",
+      "actor": "s15",
+      "power": 0,
+      "value": 269
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s15",
+      "spell": 500146
+    },
+    {
+      "action": "cast",
+      "label": "s15 casts Dawnsear 500146 at the enemy (1)",
+      "actor": "s15",
+      "spell": 500146,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3700
+    },
+    {
+      "action": "set_power",
+      "actor": "s15",
+      "power": 0,
+      "value": 269
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s15",
+      "spell": 500146
+    },
+    {
+      "action": "cast",
+      "label": "s15 casts Dawnsear 500146 at the enemy (2)",
+      "actor": "s15",
+      "spell": 500146,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3700
+    },
+    {
+      "action": "set_power",
+      "actor": "s15",
+      "power": 0,
+      "value": 269
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s15",
+      "spell": 500146
+    },
+    {
+      "action": "cast",
+      "label": "s15 casts Dawnsear 500146 at the enemy (3)",
+      "actor": "s15",
+      "spell": 500146,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3700
+    },
+    {
+      "action": "set_power",
+      "actor": "s15",
+      "power": 0,
+      "value": 269
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s15",
+      "spell": 500146
+    },
+    {
+      "action": "cast",
+      "label": "s15 casts Dawnsear 500146 at the enemy (4)",
+      "actor": "s15",
+      "spell": 500146,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3700
+    },
+    {
+      "action": "set_power",
+      "actor": "s15",
+      "power": 0,
+      "value": 269
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s15",
+      "spell": 500146
+    },
+    {
+      "action": "cast",
+      "label": "s15 casts Dawnsear 500146 at the enemy (5)",
+      "actor": "s15",
+      "spell": 500146,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3700
+    },
+    {
+      "action": "set_power",
+      "actor": "s15",
+      "power": 0,
+      "value": 269
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s15",
+      "spell": 500146
+    },
+    {
+      "action": "cast",
+      "label": "s15 casts Dawnsear 500146 at the enemy (6)",
+      "actor": "s15",
+      "spell": 500146,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3700
+    },
+    {
+      "action": "set_power",
+      "actor": "s15",
+      "power": 0,
+      "value": 269
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s15",
+      "spell": 500146
+    },
+    {
+      "action": "cast",
+      "label": "s15 casts Dawnsear 500146 at the enemy (7)",
+      "actor": "s15",
+      "spell": 500146,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3700
+    },
+    {
+      "action": "set_power",
+      "actor": "s15",
+      "power": 0,
+      "value": 269
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s15",
+      "spell": 500146
+    },
+    {
+      "action": "cast",
+      "label": "s15 casts Dawnsear 500146 at the enemy (8)",
+      "actor": "s15",
+      "spell": 500146,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3700
+    },
+    {
+      "action": "set_power",
+      "actor": "s15",
+      "power": 0,
+      "value": 269
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s15",
+      "spell": 500146
+    },
+    {
+      "action": "cast",
+      "label": "s15 casts Dawnsear 500146 at the enemy (9)",
+      "actor": "s15",
+      "spell": 500146,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3700
+    },
+    {
+      "action": "set_power",
+      "actor": "s15",
+      "power": 0,
+      "value": 269
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s15",
+      "spell": 500146
+    },
+    {
+      "action": "cast",
+      "label": "s15 casts Dawnsear 500146 at the enemy (10)",
+      "actor": "s15",
+      "spell": 500146,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3700
+    },
+    {
+      "action": "assert",
+      "label": "All ten s15 casts of 500146 landed as hits, critical or not",
+      "actor": "s15",
+      "metric": "spell_damage_count",
+      "spell": 500146,
+      "target": "enemy",
+      "equals": 10,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "At least one non-critical unresisted s15 Dawnsear hit landed on the enemy",
+      "actor": "s15",
+      "metric": "spell_damage_count",
+      "min": 1,
+      "spell": 500146,
+      "target": "enemy",
+      "critical": false,
+      "resisted": false
+    },
+    {
+      "action": "assert",
+      "label": "Smallest non-critical unresisted s15 Dawnsear 500146 hit is at least 89",
+      "actor": "s15",
+      "metric": "spell_damage_min",
+      "min": 89,
+      "spell": 500146,
+      "target": "enemy",
+      "critical": false,
+      "resisted": false
+    },
+    {
+      "action": "assert",
+      "label": "Largest non-critical unresisted s15 Dawnsear 500146 hit is at most 99",
+      "actor": "s15",
+      "metric": "spell_damage_max",
+      "max": 99,
+      "spell": 500146,
+      "target": "enemy",
+      "critical": false,
+      "resisted": false
+    },
+    {
+      "action": "set_health",
+      "label": "enemy survives ten s29 Horusath Blast casts",
+      "actor": "enemy",
+      "value": 100000,
+      "maximum": 100000
+    },
+    {
+      "action": "set_power",
+      "actor": "s29",
+      "power": 0,
+      "value": 592
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s29",
+      "spell": 502382
+    },
+    {
+      "action": "cast",
+      "label": "s29 casts Horusath Blast 502382 at the enemy (1)",
+      "actor": "s29",
+      "spell": 502382,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "set_power",
+      "actor": "s29",
+      "power": 0,
+      "value": 592
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s29",
+      "spell": 502382
+    },
+    {
+      "action": "cast",
+      "label": "s29 casts Horusath Blast 502382 at the enemy (2)",
+      "actor": "s29",
+      "spell": 502382,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "set_power",
+      "actor": "s29",
+      "power": 0,
+      "value": 592
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s29",
+      "spell": 502382
+    },
+    {
+      "action": "cast",
+      "label": "s29 casts Horusath Blast 502382 at the enemy (3)",
+      "actor": "s29",
+      "spell": 502382,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "set_power",
+      "actor": "s29",
+      "power": 0,
+      "value": 592
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s29",
+      "spell": 502382
+    },
+    {
+      "action": "cast",
+      "label": "s29 casts Horusath Blast 502382 at the enemy (4)",
+      "actor": "s29",
+      "spell": 502382,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "set_power",
+      "actor": "s29",
+      "power": 0,
+      "value": 592
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s29",
+      "spell": 502382
+    },
+    {
+      "action": "cast",
+      "label": "s29 casts Horusath Blast 502382 at the enemy (5)",
+      "actor": "s29",
+      "spell": 502382,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "set_power",
+      "actor": "s29",
+      "power": 0,
+      "value": 592
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s29",
+      "spell": 502382
+    },
+    {
+      "action": "cast",
+      "label": "s29 casts Horusath Blast 502382 at the enemy (6)",
+      "actor": "s29",
+      "spell": 502382,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "set_power",
+      "actor": "s29",
+      "power": 0,
+      "value": 592
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s29",
+      "spell": 502382
+    },
+    {
+      "action": "cast",
+      "label": "s29 casts Horusath Blast 502382 at the enemy (7)",
+      "actor": "s29",
+      "spell": 502382,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "set_power",
+      "actor": "s29",
+      "power": 0,
+      "value": 592
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s29",
+      "spell": 502382
+    },
+    {
+      "action": "cast",
+      "label": "s29 casts Horusath Blast 502382 at the enemy (8)",
+      "actor": "s29",
+      "spell": 502382,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "set_power",
+      "actor": "s29",
+      "power": 0,
+      "value": 592
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s29",
+      "spell": 502382
+    },
+    {
+      "action": "cast",
+      "label": "s29 casts Horusath Blast 502382 at the enemy (9)",
+      "actor": "s29",
+      "spell": 502382,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "set_power",
+      "actor": "s29",
+      "power": 0,
+      "value": 592
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s29",
+      "spell": 502382
+    },
+    {
+      "action": "cast",
+      "label": "s29 casts Horusath Blast 502382 at the enemy (10)",
+      "actor": "s29",
+      "spell": 502382,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "assert",
+      "label": "All ten s29 casts of 502382 landed as hits, critical or not",
+      "actor": "s29",
+      "metric": "spell_damage_count",
+      "spell": 502382,
+      "target": "enemy",
+      "equals": 10,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "At least one non-critical unresisted s29 Horusath Blast hit landed on the enemy",
+      "actor": "s29",
+      "metric": "spell_damage_count",
+      "min": 1,
+      "spell": 502382,
+      "target": "enemy",
+      "critical": false,
+      "resisted": false
+    },
+    {
+      "action": "assert",
+      "label": "Smallest non-critical unresisted s29 Horusath Blast 502382 hit is at least 128",
+      "actor": "s29",
+      "metric": "spell_damage_min",
+      "min": 128,
+      "spell": 502382,
+      "target": "enemy",
+      "critical": false,
+      "resisted": false
+    },
+    {
+      "action": "assert",
+      "label": "Largest non-critical unresisted s29 Horusath Blast 502382 hit is at most 151",
+      "actor": "s29",
+      "metric": "spell_damage_max",
+      "max": 151,
+      "spell": 502382,
+      "target": "enemy",
+      "critical": false,
+      "resisted": false
+    },
+    {
+      "action": "set_health",
+      "label": "enemy survives ten s29 Dawnsear casts",
+      "actor": "enemy",
+      "value": 100000,
+      "maximum": 100000
+    },
+    {
+      "action": "set_power",
+      "actor": "s29",
+      "power": 0,
+      "value": 592
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s29",
+      "spell": 502367
+    },
+    {
+      "action": "cast",
+      "label": "s29 casts Dawnsear 502367 at the enemy (1)",
+      "actor": "s29",
+      "spell": 502367,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3700
+    },
+    {
+      "action": "set_power",
+      "actor": "s29",
+      "power": 0,
+      "value": 592
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s29",
+      "spell": 502367
+    },
+    {
+      "action": "cast",
+      "label": "s29 casts Dawnsear 502367 at the enemy (2)",
+      "actor": "s29",
+      "spell": 502367,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3700
+    },
+    {
+      "action": "set_power",
+      "actor": "s29",
+      "power": 0,
+      "value": 592
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s29",
+      "spell": 502367
+    },
+    {
+      "action": "cast",
+      "label": "s29 casts Dawnsear 502367 at the enemy (3)",
+      "actor": "s29",
+      "spell": 502367,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3700
+    },
+    {
+      "action": "set_power",
+      "actor": "s29",
+      "power": 0,
+      "value": 592
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s29",
+      "spell": 502367
+    },
+    {
+      "action": "cast",
+      "label": "s29 casts Dawnsear 502367 at the enemy (4)",
+      "actor": "s29",
+      "spell": 502367,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3700
+    },
+    {
+      "action": "set_power",
+      "actor": "s29",
+      "power": 0,
+      "value": 592
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s29",
+      "spell": 502367
+    },
+    {
+      "action": "cast",
+      "label": "s29 casts Dawnsear 502367 at the enemy (5)",
+      "actor": "s29",
+      "spell": 502367,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3700
+    },
+    {
+      "action": "set_power",
+      "actor": "s29",
+      "power": 0,
+      "value": 592
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s29",
+      "spell": 502367
+    },
+    {
+      "action": "cast",
+      "label": "s29 casts Dawnsear 502367 at the enemy (6)",
+      "actor": "s29",
+      "spell": 502367,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3700
+    },
+    {
+      "action": "set_power",
+      "actor": "s29",
+      "power": 0,
+      "value": 592
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s29",
+      "spell": 502367
+    },
+    {
+      "action": "cast",
+      "label": "s29 casts Dawnsear 502367 at the enemy (7)",
+      "actor": "s29",
+      "spell": 502367,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3700
+    },
+    {
+      "action": "set_power",
+      "actor": "s29",
+      "power": 0,
+      "value": 592
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s29",
+      "spell": 502367
+    },
+    {
+      "action": "cast",
+      "label": "s29 casts Dawnsear 502367 at the enemy (8)",
+      "actor": "s29",
+      "spell": 502367,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3700
+    },
+    {
+      "action": "set_power",
+      "actor": "s29",
+      "power": 0,
+      "value": 592
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s29",
+      "spell": 502367
+    },
+    {
+      "action": "cast",
+      "label": "s29 casts Dawnsear 502367 at the enemy (9)",
+      "actor": "s29",
+      "spell": 502367,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3700
+    },
+    {
+      "action": "set_power",
+      "actor": "s29",
+      "power": 0,
+      "value": 592
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s29",
+      "spell": 502367
+    },
+    {
+      "action": "cast",
+      "label": "s29 casts Dawnsear 502367 at the enemy (10)",
+      "actor": "s29",
+      "spell": 502367,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3700
+    },
+    {
+      "action": "assert",
+      "label": "All ten s29 casts of 502367 landed as hits, critical or not",
+      "actor": "s29",
+      "metric": "spell_damage_count",
+      "spell": 502367,
+      "target": "enemy",
+      "equals": 10,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "At least one non-critical unresisted s29 Dawnsear hit landed on the enemy",
+      "actor": "s29",
+      "metric": "spell_damage_count",
+      "min": 1,
+      "spell": 502367,
+      "target": "enemy",
+      "critical": false,
+      "resisted": false
+    },
+    {
+      "action": "assert",
+      "label": "Smallest non-critical unresisted s29 Dawnsear 502367 hit is at least 88",
+      "actor": "s29",
+      "metric": "spell_damage_min",
+      "min": 88,
+      "spell": 502367,
+      "target": "enemy",
+      "critical": false,
+      "resisted": false
+    },
+    {
+      "action": "assert",
+      "label": "Largest non-critical unresisted s29 Dawnsear 502367 hit is at most 101",
+      "actor": "s29",
+      "metric": "spell_damage_max",
+      "max": 101,
+      "spell": 502367,
+      "target": "enemy",
+      "critical": false,
+      "resisted": false
+    },
+    {
+      "action": "teleport",
+      "label": "s15 leaves Warsong Gulch by teleport, as combat blocks the leave packet",
+      "actor": "s15",
+      "ignore_access": true,
+      "map": 0,
+      "x": -8914,
+      "y": -133,
+      "z": 80.6
+    },
+    {
+      "action": "assert",
+      "label": "s15 leaves Warsong Gulch",
+      "actor": "s15",
+      "metric": "map_id",
+      "equals": 0,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "s15 output ratio is 1 after leaving",
+      "actor": "s15",
+      "metric": "battleground_output_ratio",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "After leaving, s15 Horusath Blast 500154 effect 0 is the own-level 78-89",
+      "actor": "s15",
+      "metric": "spell_effect_value",
+      "spell": 500154,
+      "effect": 0,
+      "min": 78,
+      "max": 89
+    },
+    {
+      "action": "assert",
+      "label": "After leaving, s15 Dawnsear 500146 effect 0 is the own-level 93-104",
+      "actor": "s15",
+      "metric": "spell_effect_value",
+      "spell": 500146,
+      "effect": 0,
+      "min": 93,
+      "max": 104
+    }
+  ]
+}

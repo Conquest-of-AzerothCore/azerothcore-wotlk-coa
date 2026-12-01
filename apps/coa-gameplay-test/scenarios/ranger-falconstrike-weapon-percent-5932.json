@@ -9,7 +9,8 @@
     "levels 18 and 60, and normal casts must deal damage within the 121% weapon bounds and consume readiness.",
     "Bow 3036 has 16.875-28.125 damage and a 2500ms swing; normalized ranged swings use 2800ms. Matching-level enemies",
     "have zero Nature resistance. The observed native minimum weapon damage supplies a lower bound; the damage",
-    "ceilings allow bow spread, normalization, additive 15/78 damage and a doubled critical hit, excluding 929/3197%."
+    "ceilings allow bow spread, normalization, additive 15/78 damage and a doubled critical hit, excluding 929/3197%.",
+    "Since #7617 the rank is learned only while the ready aura 573338 is up, so the knows_spell checks follow the Horn cast."
   ],
   "timeout_ms": 90000,
   "location": {
@@ -181,14 +182,6 @@
       "equals": 121
     },
     {
-      "action": "assert",
-      "actor": "low",
-      "metric": "knows_spell",
-      "spell": 806437,
-      "equals": 1,
-      "within_ms": 2000
-    },
-    {
       "action": "cast",
       "actor": "low",
       "spell": 806360
@@ -207,6 +200,14 @@
       "spell": 573338,
       "equals": 1,
       "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "actor": "low",
+      "metric": "knows_spell",
+      "spell": 806437,
+      "equals": 1,
+      "within_ms": 2000
     },
     {
       "action": "wait",
@@ -259,14 +260,6 @@
       "equals": 0
     },
     {
-      "action": "assert",
-      "actor": "high",
-      "metric": "knows_spell",
-      "spell": 806443,
-      "equals": 1,
-      "within_ms": 2000
-    },
-    {
       "action": "cast",
       "actor": "high",
       "spell": 806360
@@ -285,6 +278,14 @@
       "spell": 573338,
       "equals": 1,
       "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "actor": "high",
+      "metric": "knows_spell",
+      "spell": 806443,
+      "equals": 1,
+      "within_ms": 2000
     },
     {
       "action": "wait",

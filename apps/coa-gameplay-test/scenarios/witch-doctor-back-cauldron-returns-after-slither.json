@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "name": "Witch Doctor: the Brewing back cauldron leaves during Slither and comes back after it",
+  "contract": "Cauldron Brewer 92085 puts the visual Cauldron 561287 (SpellVisual 1957, a cauldron on the back) on the Witch Doctor. Slither 500947 transforms the player into a serpent (SPELL_AURA_TRANSFORM, creature 2914) for 5 s. Players reported that the cauldron is gone after Slither: the client drops the attached visual when the model changes and does not draw it again when the transform ends, while the server aura stayed. Expected (contributor): no cauldron while transformed, and the cauldron back as soon as the normal model returns. SyncBackCauldron in the Witch Doctor update (every 500 ms) removes 561287 while a transform or a model-changing shapeshift is active and applies it again afterwards, so the client gets a fresh aura application. aura_apply_count counts those applications: one more after Slither proves the client was sent the cauldron again.",
+  "timeout_ms": 60000,
+  "players": [
+    { "id": "wd", "race": 8, "class": 13, "level": 60 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let the fixture settle", "ms": 2000 },
+    { "action": "learn", "actor": "wd", "spell": 92085 },
+    {
+      "action": "assert",
+      "label": "Cauldron Brewer puts the cauldron on the back",
+      "actor": "wd",
+      "metric": "aura",
+      "spell": 561287,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    { "action": "snapshot", "actor": "wd", "metric": "aura_apply_count", "spell": 561287, "save_as": "applied_before" },
+    { "action": "learn", "actor": "wd", "spell": 500947 },
+    { "action": "cast", "actor": "wd", "spell": 500947, "target": "wd" },
+    {
+      "action": "assert",
+      "label": "Slither transforms the Witch Doctor",
+      "actor": "wd",
+      "metric": "aura",
+      "spell": 500947,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: no cauldron while a serpent",
+      "actor": "wd",
+      "metric": "aura",
+      "spell": 561287,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "Slither runs out",
+      "actor": "wd",
+      "metric": "aura",
+      "spell": 500947,
+      "equals": 0,
+      "within_ms": 7000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the cauldron is back on the normal model",
+      "actor": "wd",
+      "metric": "aura",
+      "spell": 561287,
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the cauldron was applied again, so the client draws it",
+      "actor": "wd",
+      "metric": "aura_apply_count",
+      "spell": 561287,
+      "relative_to": "applied_before",
+      "min": 1
+    }
+  ]
+}

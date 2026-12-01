@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "name": "Hillsbrad: Juliette Livingston stands on the hilltop (#12738)",
-  "contract": "#12738/#12741 reported Juliette Livingston (entry 991521, guid 9951029) on the cliff face below the quest 1355 POI hilltop (-232, -1188, z 86.44; terrain slope about 58 degrees), out of reach. She now stands on level hilltop ground at (-233, -1218, 123.08), 30 yd south of the POI and 37 yd above the old spot.",
+  "name": "Hillsbrad: Juliette Livingston stands in her river shack (#14104)",
+  "contract": "#14104 reported Juliette Livingston (entry 991521, guid 9951029) missing from her shack by the river, across the road from Romeno's. Her estimated hilltop spot from #12738 (-233, -1218, 123.08) is replaced by a spot beside the shack's alchemy table at (-448.176, -940.342, 37.434).",
   "timeout_ms": 60000,
   "location": {
     "map": 0,
-    "x": -233.0,
-    "y": -1218.0,
-    "z": 124.08,
+    "x": -448.176,
+    "y": -940.342,
+    "z": 38.434,
     "o": 0
   },
   "players": [
@@ -33,11 +33,11 @@
       "actor": "p",
       "guid": 9951029,
       "spawn_type": "creature",
-      "label": "DISCRIMINATING: Juliette Livingston stands at the new point (was 30 yd away on the cliff)",
+      "label": "DISCRIMINATING: Juliette Livingston stands in the river shack (was on the hilltop 300 yd away)",
       "metric": "spawn_distance",
-      "x": -233.0,
-      "y": -1218.0,
-      "z": 123.08,
+      "x": -448.176,
+      "y": -940.342,
+      "z": 37.434,
       "max": 0.3
     },
     {

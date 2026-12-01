@@ -1,0 +1,2939 @@
+{
+  "schema": 1,
+  "name": "Battleground stat term parity counts a lifted player's weapon damage, attack power and flat weapon points of a weapon strike at the bracket top level",
+  "contract": "The key CoA.Battleground.WideBrackets.SpellParity.MatchStatTermsToTop is on (battleground_stat_term_parity true). Rule: while a lifted player (battleground lift level above the own level, output ratio R above 1) resolves a weapon effect on a player of the same non-arena battleground whose output ratio R applies to that effect (AscensionBattlegroundCombat::StatTermScope, opened by Spell::HandleEffects), Spell::EffectWeaponDmg passes the frame's factors (ActiveStatTerms) to Unit::CalculateDamage, which then computes the weapon damage through Player::CalculateMinMaxDamageWithStatTerms: the weapon damage range times F_w, the attack power (melee) or ranged attack power (ranged) times F_ap or F_rap; the flat spell power read of Unit::MeleeDamageBonusDone carries F_sp. F = G / R, G the growth of the stat term table (AscensionBattlegroundBracketsPolicy::StatTermBudget: weapon damage per second 9.79/14/23.12/28.86/41.9/47.6, attack power 75/122.5/168.5/250/383.5/700.5, spell power 19/45.5/67.5/102.5/255/388 at levels 10/15/20/29/45/59) from the own level to the lift level 29. With the key on, the flat points of a ranked weapon effect (WEAPON_DAMAGE, WEAPON_DAMAGE_NOSCHOOL, NORMALIZED_WEAPON_DMG) of a lifted player are rebased in both directions by K = mean(top rank at the lift level) / (mean(own rank) x R) (RankCatchUpBasePoints, rounded), whatever the lever-1 keys say. Auto attacks, the stored weapon damage, attack power and every stored stat are never scaled. Lever 1 is off (battleground_rank_catch_up with both members false). Warsong Gulch of the 10-29 bracket (lift level 29), harness default configuration; 10000 spell, melee and ranged hit rating and expertise rating remove misses, dodges and parries; the critical chance of every observed spell on enemy is asserted at most 20 percent. Three Alliance Human Witch Hunters (class 15): k20 (level 20, no fixture attack power) and a20 (level 20, fixture attack_power 5000) cast Smite Evil rank 802004 (spell level 17, max 20; effect 0 NORMALIZED_WEAPON_DMG, DBC bp 24, die 1, so 25; Holy, SPELL_ATTR3_REQUIRES_MAIN_HAND_WEAPON), and k29 (level 29, the bracket top, fixture attack_power 5000) casts rank 803359 (spell level 22, max 28; bp 48, die 1, so 49), ten times each at enemy, a level-29 Undead Witch Hunter; filler1 and filler2 complete the teams. Each wears item 601001 in the main hand, chosen for its fixed damage: item_template dmg_min1 = dmg_max1 = 100, delay 3000, subclass 7 (one-hand sword, in the spell's EquippedItemSubClassMask 41105), InventoryType 17 (two-hand), so the normalized speed of Unit::GetAPMultiplier is 3.3 and the auto attack speed 3.0; the sword skill 43 is fixtured at 5 x level. Smite Evil is a rank chain (AscensionSpellProgressionData: 802004 at 17, 803359 at 22, 803360 at 30), and no Witch Hunter coefficient row covers it. a20 also auto attacks enemy for ten main-hand swings before any cast. Smite Evil 802004 / 803359 tooltip: \"Strike an enemy with your blade, dealing Weapon Damage plus ${$m1+0} as Holy damage to them and ${$x1-1} nearby enemies.\" Chain: hit = trunc(round(trunc((trunc(100 x F_w + AP x F_ap / 14 x 3.3) + flat) x 0.9) x R) x 0.5): the weapon roll is Player::CalculateMinMaxDamage of the main hand (normalized, total percent not applied for a non-physical school, base and total percent 1 and 0), rolled by urand between the truncated minimum and maximum; flat is the effect value (25 off, 31 on for the level-20 casters, 49 at the top); 0.9 is the damage done to players of the class tuning aura 887103 effect 0 (asserted -10 percent), applied in Unit::MeleeDamageBonusDone; R is the output ratio (ModifySpellDamageTaken, rounded, 1 at the top); Holy damage takes no armor; 0.5 is Resilient Constitution 552011 on enemy. Auto attack (a20): trunc(ceil(round(trunc(trunc(100 + AP / 14 x 3.0) x 0.9) x R) x A) x 0.5), the stored main-hand damage of Unit::CalculateDamage (non-normalized, no factor in any state), R in ModifyMeleeDamage before the armor reduction A = 1 - 143 / (143 + 85 x 29 + 400) (asserted enemy armor 143); every truncation, rounding or ceiling also admits the neighbouring integer when its product is within 1e-4 of an integer, and the weapon roll covers every integer between the truncated minimum and maximum. k20: reads attack power 99, ranged attack power 80, spell power 0 (asserted); R = 1.5724 (bare health 717 at level 29 over 456 at level 20); F_w = (28.86 / 23.12) / R = 0.7939, F_ap = F_rap = (250 / 168.5) / R = 0.9436, F_sp = (102.5 / 67.5) / R = 0.9658; K = mean(top rank at 29) / (mean(own rank) x R) = 49 / (25 x R) = 1.2465 (RankCatchUpFactor, both directions; the effect value in the battleground is 25-25 off and 31-31 on, and the own value outside); each non-critical hit is 104-104 off and 92-93 on; for the weapon damage factor F_w (GetWeaponDamageRange x weapon) alone: missing 107-107, inverted 125-126, doubled 81-82; for the flat weapon points rebase K alone: missing 88-89, inverted 84-85, doubled 98-99; with every factor missing 104-104, inverted 119-120, doubled 85-85; this state asserts 92-93. a20: reads attack power 5099, ranged attack power 80, spell power 0 (asserted); R = 1.5724 (bare health 717 at level 29 over 456 at level 20); F_w = (28.86 / 23.12) / R = 0.7939, F_ap = F_rap = (250 / 168.5) / R = 0.9436, F_sp = (102.5 / 67.5) / R = 0.9658; K = mean(top rank at 29) / (mean(own rank) x R) = 49 / (25 x R) = 1.2465 (RankCatchUpFactor, both directions; the effect value in the battleground is 25-25 off and 31-31 on, and the own value outside); each non-critical hit is 937-938 off and 879-879 on; for the attack power factor F_ap of the weapon damage (GetTotalAttackPowerValue x attack power) alone: missing 927-927, inverted 978-979, doubled 833-835; with every factor missing 937-938, inverted 1003-1004, doubled 828-828; this state asserts 879-879. a20 auto attacks: each plain hit is 802-803 in both states; the same hit with F_w and F_ap applied would be 747-748. k29 is at the bracket top: R = 1, no factor, the effect value is 49-49 and each non-critical hit is 611-611 in both states. Stored state: for every caster the attack power, ranged attack power, Holy spell power, maximum health, the five primary stats and the stored minimum and maximum weapon damage of the three hands read after the ten casts equal the reads before them, the weapon damage fields read in the battleground equal the unscaled character-sheet value (weapon damage plus attack power / 14 x weapon speed) in both states, and the effect value read after leaving the battleground is the own-rank value. No probabilistic assertion: each burst asserts that all ten hits landed (the count without the critical filter reaches exactly 10, waited for up to 5000 ms before the burst is averaged); the windows hold every value the weapon and effect rolls can give, so any average of landed hits lies in them; crits are removed by the critical false filter and the average is asserted only when at least one non-critical hit landed, the sole failure being ten crits in a row, at most (20 / 100)^10 = 1.0e-07; target health is reset before every burst, regeneration is off, the power is refilled and the cooldown reset before every cast.",
+  "timeout_ms": 300000,
+  "location": {
+    "map": 0,
+    "x": -8914,
+    "y": -133,
+    "z": 80.6
+  },
+  "battleground_rank_catch_up": {
+    "raise_below_top": false,
+    "lower_above_top": false
+  },
+  "battleground_stat_term_parity": true,
+  "players": [
+    {
+      "id": "k20",
+      "race": 1,
+      "class": 15,
+      "level": 20,
+      "allow_regeneration": false,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "ranged_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "a20",
+      "race": 1,
+      "class": 15,
+      "level": 20,
+      "allow_regeneration": false,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "ranged_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "attack_power": 5000
+    },
+    {
+      "id": "k29",
+      "race": 1,
+      "class": 15,
+      "level": 29,
+      "allow_regeneration": false,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "ranged_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "attack_power": 5000
+    },
+    {
+      "id": "enemy",
+      "race": 5,
+      "class": 15,
+      "level": 29,
+      "allow_regeneration": false
+    },
+    {
+      "id": "filler1",
+      "race": 5,
+      "class": 15,
+      "level": 29,
+      "allow_regeneration": false
+    },
+    {
+      "id": "filler2",
+      "race": 5,
+      "class": 15,
+      "level": 29,
+      "allow_regeneration": false
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "set_skill",
+      "actor": "k20",
+      "skill": 43,
+      "value": 100,
+      "maximum": 100
+    },
+    {
+      "action": "add_item",
+      "actor": "k20",
+      "item": 601001
+    },
+    {
+      "action": "equip",
+      "label": "k20 equips the fixed-damage sword 601001 (100-100, 3.0 s, two-hand slot type)",
+      "actor": "k20",
+      "item": 601001,
+      "slot": 15
+    },
+    {
+      "action": "set_skill",
+      "actor": "a20",
+      "skill": 43,
+      "value": 100,
+      "maximum": 100
+    },
+    {
+      "action": "add_item",
+      "actor": "a20",
+      "item": 601001
+    },
+    {
+      "action": "equip",
+      "label": "a20 equips the fixed-damage sword 601001 (100-100, 3.0 s, two-hand slot type)",
+      "actor": "a20",
+      "item": 601001,
+      "slot": 15
+    },
+    {
+      "action": "set_skill",
+      "actor": "k29",
+      "skill": 43,
+      "value": 145,
+      "maximum": 145
+    },
+    {
+      "action": "add_item",
+      "actor": "k29",
+      "item": 601001
+    },
+    {
+      "action": "equip",
+      "label": "k29 equips the fixed-damage sword 601001 (100-100, 3.0 s, two-hand slot type)",
+      "actor": "k29",
+      "item": 601001,
+      "slot": 15
+    },
+    {
+      "action": "wait",
+      "label": "Let the weapon swap cooldown expire",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground k20 has output ratio 1",
+      "actor": "k20",
+      "metric": "battleground_output_ratio",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground k20 attack power is 99",
+      "actor": "k20",
+      "metric": "attack_power",
+      "min": 99,
+      "max": 99
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground k20 ranged attack power is 80",
+      "actor": "k20",
+      "metric": "ranged_attack_power",
+      "min": 80,
+      "max": 80
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground k20 Holy spell power is 0",
+      "actor": "k20",
+      "metric": "spell_power",
+      "min": 0,
+      "max": 0,
+      "school": 1
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground k20 maximum health is 456",
+      "actor": "k20",
+      "metric": "max_health",
+      "min": 456,
+      "max": 456
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground k20 minimum main hand weapon damage is 121.2-121.22",
+      "actor": "k20",
+      "metric": "weapon_damage_min",
+      "min": 121.2,
+      "max": 121.22,
+      "hand": 0
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground k20 maximum main hand weapon damage is 121.2-121.22",
+      "actor": "k20",
+      "metric": "weapon_damage_max",
+      "min": 121.2,
+      "max": 121.22,
+      "hand": 0
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground k20 spell 802004 effect 0 is the own-rank 25-25",
+      "actor": "k20",
+      "metric": "spell_effect_value",
+      "spell": 802004,
+      "effect": 0,
+      "min": 25,
+      "max": 25
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground a20 has output ratio 1",
+      "actor": "a20",
+      "metric": "battleground_output_ratio",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground a20 attack power is 5099",
+      "actor": "a20",
+      "metric": "attack_power",
+      "min": 5099,
+      "max": 5099
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground a20 ranged attack power is 80",
+      "actor": "a20",
+      "metric": "ranged_attack_power",
+      "min": 80,
+      "max": 80
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground a20 Holy spell power is 0",
+      "actor": "a20",
+      "metric": "spell_power",
+      "min": 0,
+      "max": 0,
+      "school": 1
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground a20 maximum health is 456",
+      "actor": "a20",
+      "metric": "max_health",
+      "min": 456,
+      "max": 456
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground a20 minimum main hand weapon damage is 1192.63-1192.65",
+      "actor": "a20",
+      "metric": "weapon_damage_min",
+      "min": 1192.63,
+      "max": 1192.65,
+      "hand": 0
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground a20 maximum main hand weapon damage is 1192.63-1192.65",
+      "actor": "a20",
+      "metric": "weapon_damage_max",
+      "min": 1192.63,
+      "max": 1192.65,
+      "hand": 0
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground a20 spell 802004 effect 0 is the own-rank 25-25",
+      "actor": "a20",
+      "metric": "spell_effect_value",
+      "spell": 802004,
+      "effect": 0,
+      "min": 25,
+      "max": 25
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground k29 has output ratio 1",
+      "actor": "k29",
+      "metric": "battleground_output_ratio",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground k29 attack power is 5135",
+      "actor": "k29",
+      "metric": "attack_power",
+      "min": 5135,
+      "max": 5135
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground k29 ranged attack power is 112",
+      "actor": "k29",
+      "metric": "ranged_attack_power",
+      "min": 112,
+      "max": 112
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground k29 Holy spell power is 0",
+      "actor": "k29",
+      "metric": "spell_power",
+      "min": 0,
+      "max": 0,
+      "school": 1
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground k29 maximum health is 717",
+      "actor": "k29",
+      "metric": "max_health",
+      "min": 717,
+      "max": 717
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground k29 minimum main hand weapon damage is 1200.35-1200.37",
+      "actor": "k29",
+      "metric": "weapon_damage_min",
+      "min": 1200.35,
+      "max": 1200.37,
+      "hand": 0
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground k29 maximum main hand weapon damage is 1200.35-1200.37",
+      "actor": "k29",
+      "metric": "weapon_damage_max",
+      "min": 1200.35,
+      "max": 1200.37,
+      "hand": 0
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground k29 spell 803359 effect 0 is the own-rank 49-49",
+      "actor": "k29",
+      "metric": "spell_effect_value",
+      "spell": 803359,
+      "effect": 0,
+      "min": 49,
+      "max": 49
+    },
+    {
+      "action": "client_packet",
+      "actor": "k20",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "enemy",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "a20",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "filler1",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "k29",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "filler2",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "k20 is invited to the 10-29 bracket",
+      "actor": "k20",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "enemy is invited to the 10-29 bracket",
+      "actor": "enemy",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "a20 is invited to the 10-29 bracket",
+      "actor": "a20",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "filler1 is invited to the 10-29 bracket",
+      "actor": "filler1",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "k29 is invited to the 10-29 bracket",
+      "actor": "k29",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "filler2 is invited to the 10-29 bracket",
+      "actor": "filler2",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "k20",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "k20"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "k20 enters Warsong Gulch",
+      "actor": "k20",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "enemy",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "enemy"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "enemy enters Warsong Gulch",
+      "actor": "enemy",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "a20",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "a20"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "a20 enters Warsong Gulch",
+      "actor": "a20",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "filler1",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "filler1"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "filler1 enters Warsong Gulch",
+      "actor": "filler1",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "k29",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "k29"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "k29 enters Warsong Gulch",
+      "actor": "k29",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "filler2",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "filler2"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "filler2 enters Warsong Gulch",
+      "actor": "filler2",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "teleport",
+      "label": "k20 meets the others outdoors",
+      "actor": "k20",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "enemy meets the others outdoors",
+      "actor": "enemy",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "a20 meets the others outdoors",
+      "actor": "a20",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "filler1 meets the others outdoors",
+      "actor": "filler1",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "k29 meets the others outdoors",
+      "actor": "k29",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "filler2 meets the others outdoors",
+      "actor": "filler2",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "k20 fights for the expected side",
+      "actor": "k20",
+      "metric": "battleground_team",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "enemy fights for the expected side",
+      "actor": "enemy",
+      "metric": "battleground_team",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "a20 fights for the expected side",
+      "actor": "a20",
+      "metric": "battleground_team",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "filler1 fights for the expected side",
+      "actor": "filler1",
+      "metric": "battleground_team",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "k29 fights for the expected side",
+      "actor": "k29",
+      "metric": "battleground_team",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "filler2 fights for the expected side",
+      "actor": "filler2",
+      "metric": "battleground_team",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "Warsong Gulch is in progress",
+      "actor": "k20",
+      "metric": "battleground_status",
+      "equals": 3,
+      "within_ms": 180000
+    },
+    {
+      "action": "teleport",
+      "label": "k20 meets the others again once the match starts",
+      "actor": "k20",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "enemy meets the others again once the match starts",
+      "actor": "enemy",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "a20 meets the others again once the match starts",
+      "actor": "a20",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "filler1 meets the others again once the match starts",
+      "actor": "filler1",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "k29 meets the others again once the match starts",
+      "actor": "k29",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "filler2 meets the others again once the match starts",
+      "actor": "filler2",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "label": "k20 loses the entry Honorless Target",
+      "actor": "k20",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "enemy loses the entry Honorless Target",
+      "actor": "enemy",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "a20 loses the entry Honorless Target",
+      "actor": "a20",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "filler1 loses the entry Honorless Target",
+      "actor": "filler1",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "k29 loses the entry Honorless Target",
+      "actor": "k29",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "filler2 loses the entry Honorless Target",
+      "actor": "filler2",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "enemy carries Resilient Constitution 552011",
+      "actor": "enemy",
+      "metric": "aura",
+      "spell": 552011,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "enemy Witch Hunter class tuning aura 887103 effect 1 (damage taken from players) is 0 percent",
+      "actor": "enemy",
+      "metric": "aura_amount",
+      "spell": 887103,
+      "effect": 1,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "enemy armor is 143",
+      "actor": "enemy",
+      "metric": "armor",
+      "min": 143,
+      "max": 143
+    },
+    {
+      "action": "assert",
+      "label": "k20 class tuning aura 887103 effect 0 (damage done to players) is -10 percent",
+      "actor": "k20",
+      "metric": "aura_amount",
+      "spell": 887103,
+      "effect": 0,
+      "equals": -10
+    },
+    {
+      "action": "assert",
+      "label": "k20 has the Witch Hunter output ratio 1.5724",
+      "actor": "k20",
+      "metric": "battleground_output_ratio",
+      "min": 1.5723,
+      "max": 1.5725
+    },
+    {
+      "action": "assert",
+      "label": "In the battleground k20 spell 802004 effect 0 is 31-31",
+      "actor": "k20",
+      "metric": "spell_effect_value",
+      "spell": 802004,
+      "effect": 0,
+      "min": 31,
+      "max": 31
+    },
+    {
+      "action": "assert",
+      "label": "k20 critical chance of 802004 on enemy is at most 20 percent",
+      "actor": "k20",
+      "metric": "spell_taken_crit_chance",
+      "spell": 802004,
+      "target": "enemy",
+      "max": 20
+    },
+    {
+      "action": "assert",
+      "label": "a20 class tuning aura 887103 effect 0 (damage done to players) is -10 percent",
+      "actor": "a20",
+      "metric": "aura_amount",
+      "spell": 887103,
+      "effect": 0,
+      "equals": -10
+    },
+    {
+      "action": "assert",
+      "label": "a20 has the Witch Hunter output ratio 1.5724",
+      "actor": "a20",
+      "metric": "battleground_output_ratio",
+      "min": 1.5723,
+      "max": 1.5725
+    },
+    {
+      "action": "assert",
+      "label": "In the battleground a20 spell 802004 effect 0 is 31-31",
+      "actor": "a20",
+      "metric": "spell_effect_value",
+      "spell": 802004,
+      "effect": 0,
+      "min": 31,
+      "max": 31
+    },
+    {
+      "action": "assert",
+      "label": "a20 critical chance of 802004 on enemy is at most 20 percent",
+      "actor": "a20",
+      "metric": "spell_taken_crit_chance",
+      "spell": 802004,
+      "target": "enemy",
+      "max": 20
+    },
+    {
+      "action": "assert",
+      "label": "a20 melee critical chance is at most 20 percent",
+      "actor": "a20",
+      "metric": "melee_crit_chance",
+      "max": 20
+    },
+    {
+      "action": "assert",
+      "label": "k29 class tuning aura 887103 effect 0 (damage done to players) is -10 percent",
+      "actor": "k29",
+      "metric": "aura_amount",
+      "spell": 887103,
+      "effect": 0,
+      "equals": -10
+    },
+    {
+      "action": "assert",
+      "label": "k29 at the bracket top has output ratio 1",
+      "actor": "k29",
+      "metric": "battleground_output_ratio",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "In the battleground k29 spell 803359 effect 0 is 49-49",
+      "actor": "k29",
+      "metric": "spell_effect_value",
+      "spell": 803359,
+      "effect": 0,
+      "min": 49,
+      "max": 49
+    },
+    {
+      "action": "assert",
+      "label": "k29 critical chance of 803359 on enemy is at most 20 percent",
+      "actor": "k29",
+      "metric": "spell_taken_crit_chance",
+      "spell": 803359,
+      "target": "enemy",
+      "max": 20
+    },
+    {
+      "action": "snapshot",
+      "label": "k20 attack_power before the casts",
+      "actor": "k20",
+      "metric": "attack_power",
+      "save_as": "k20_attack_power"
+    },
+    {
+      "action": "assert",
+      "label": "In the battleground k20 attack power is the unscaled 99 in both states",
+      "actor": "k20",
+      "metric": "attack_power",
+      "min": 99,
+      "max": 99
+    },
+    {
+      "action": "snapshot",
+      "label": "k20 ranged_attack_power before the casts",
+      "actor": "k20",
+      "metric": "ranged_attack_power",
+      "save_as": "k20_ranged_attack_power"
+    },
+    {
+      "action": "assert",
+      "label": "In the battleground k20 ranged attack power is the unscaled 80 in both states",
+      "actor": "k20",
+      "metric": "ranged_attack_power",
+      "min": 80,
+      "max": 80
+    },
+    {
+      "action": "snapshot",
+      "label": "k20 spell_power before the casts",
+      "actor": "k20",
+      "metric": "spell_power",
+      "save_as": "k20_spell_power_1",
+      "school": 1
+    },
+    {
+      "action": "assert",
+      "label": "In the battleground k20 Holy spell power is the unscaled 0 in both states",
+      "actor": "k20",
+      "metric": "spell_power",
+      "min": 0,
+      "max": 0,
+      "school": 1
+    },
+    {
+      "action": "snapshot",
+      "label": "k20 max_health before the casts",
+      "actor": "k20",
+      "metric": "max_health",
+      "save_as": "k20_max_health"
+    },
+    {
+      "action": "snapshot",
+      "label": "k20 stat before the casts",
+      "actor": "k20",
+      "metric": "stat",
+      "save_as": "k20_stat_0",
+      "stat": 0
+    },
+    {
+      "action": "snapshot",
+      "label": "k20 stat before the casts",
+      "actor": "k20",
+      "metric": "stat",
+      "save_as": "k20_stat_1",
+      "stat": 1
+    },
+    {
+      "action": "snapshot",
+      "label": "k20 stat before the casts",
+      "actor": "k20",
+      "metric": "stat",
+      "save_as": "k20_stat_2",
+      "stat": 2
+    },
+    {
+      "action": "snapshot",
+      "label": "k20 stat before the casts",
+      "actor": "k20",
+      "metric": "stat",
+      "save_as": "k20_stat_3",
+      "stat": 3
+    },
+    {
+      "action": "snapshot",
+      "label": "k20 stat before the casts",
+      "actor": "k20",
+      "metric": "stat",
+      "save_as": "k20_stat_4",
+      "stat": 4
+    },
+    {
+      "action": "snapshot",
+      "label": "k20 weapon_damage_min before the casts",
+      "actor": "k20",
+      "metric": "weapon_damage_min",
+      "save_as": "k20_weapon_damage_min_0",
+      "hand": 0
+    },
+    {
+      "action": "assert",
+      "label": "In the battleground k20 minimum main hand weapon damage is the unscaled 121.2-121.22 in both states",
+      "actor": "k20",
+      "metric": "weapon_damage_min",
+      "min": 121.2,
+      "max": 121.22,
+      "hand": 0
+    },
+    {
+      "action": "snapshot",
+      "label": "k20 weapon_damage_max before the casts",
+      "actor": "k20",
+      "metric": "weapon_damage_max",
+      "save_as": "k20_weapon_damage_max_0",
+      "hand": 0
+    },
+    {
+      "action": "assert",
+      "label": "In the battleground k20 maximum main hand weapon damage is the unscaled 121.2-121.22 in both states",
+      "actor": "k20",
+      "metric": "weapon_damage_max",
+      "min": 121.2,
+      "max": 121.22,
+      "hand": 0
+    },
+    {
+      "action": "snapshot",
+      "label": "k20 weapon_damage_min before the casts",
+      "actor": "k20",
+      "metric": "weapon_damage_min",
+      "save_as": "k20_weapon_damage_min_1",
+      "hand": 1
+    },
+    {
+      "action": "snapshot",
+      "label": "k20 weapon_damage_max before the casts",
+      "actor": "k20",
+      "metric": "weapon_damage_max",
+      "save_as": "k20_weapon_damage_max_1",
+      "hand": 1
+    },
+    {
+      "action": "snapshot",
+      "label": "k20 weapon_damage_min before the casts",
+      "actor": "k20",
+      "metric": "weapon_damage_min",
+      "save_as": "k20_weapon_damage_min_2",
+      "hand": 2
+    },
+    {
+      "action": "snapshot",
+      "label": "k20 weapon_damage_max before the casts",
+      "actor": "k20",
+      "metric": "weapon_damage_max",
+      "save_as": "k20_weapon_damage_max_2",
+      "hand": 2
+    },
+    {
+      "action": "snapshot",
+      "label": "a20 attack_power before the casts",
+      "actor": "a20",
+      "metric": "attack_power",
+      "save_as": "a20_attack_power"
+    },
+    {
+      "action": "assert",
+      "label": "In the battleground a20 attack power is the unscaled 5099 in both states",
+      "actor": "a20",
+      "metric": "attack_power",
+      "min": 5099,
+      "max": 5099
+    },
+    {
+      "action": "snapshot",
+      "label": "a20 ranged_attack_power before the casts",
+      "actor": "a20",
+      "metric": "ranged_attack_power",
+      "save_as": "a20_ranged_attack_power"
+    },
+    {
+      "action": "assert",
+      "label": "In the battleground a20 ranged attack power is the unscaled 80 in both states",
+      "actor": "a20",
+      "metric": "ranged_attack_power",
+      "min": 80,
+      "max": 80
+    },
+    {
+      "action": "snapshot",
+      "label": "a20 spell_power before the casts",
+      "actor": "a20",
+      "metric": "spell_power",
+      "save_as": "a20_spell_power_1",
+      "school": 1
+    },
+    {
+      "action": "assert",
+      "label": "In the battleground a20 Holy spell power is the unscaled 0 in both states",
+      "actor": "a20",
+      "metric": "spell_power",
+      "min": 0,
+      "max": 0,
+      "school": 1
+    },
+    {
+      "action": "snapshot",
+      "label": "a20 max_health before the casts",
+      "actor": "a20",
+      "metric": "max_health",
+      "save_as": "a20_max_health"
+    },
+    {
+      "action": "snapshot",
+      "label": "a20 stat before the casts",
+      "actor": "a20",
+      "metric": "stat",
+      "save_as": "a20_stat_0",
+      "stat": 0
+    },
+    {
+      "action": "snapshot",
+      "label": "a20 stat before the casts",
+      "actor": "a20",
+      "metric": "stat",
+      "save_as": "a20_stat_1",
+      "stat": 1
+    },
+    {
+      "action": "snapshot",
+      "label": "a20 stat before the casts",
+      "actor": "a20",
+      "metric": "stat",
+      "save_as": "a20_stat_2",
+      "stat": 2
+    },
+    {
+      "action": "snapshot",
+      "label": "a20 stat before the casts",
+      "actor": "a20",
+      "metric": "stat",
+      "save_as": "a20_stat_3",
+      "stat": 3
+    },
+    {
+      "action": "snapshot",
+      "label": "a20 stat before the casts",
+      "actor": "a20",
+      "metric": "stat",
+      "save_as": "a20_stat_4",
+      "stat": 4
+    },
+    {
+      "action": "snapshot",
+      "label": "a20 weapon_damage_min before the casts",
+      "actor": "a20",
+      "metric": "weapon_damage_min",
+      "save_as": "a20_weapon_damage_min_0",
+      "hand": 0
+    },
+    {
+      "action": "assert",
+      "label": "In the battleground a20 minimum main hand weapon damage is the unscaled 1192.63-1192.65 in both states",
+      "actor": "a20",
+      "metric": "weapon_damage_min",
+      "min": 1192.63,
+      "max": 1192.65,
+      "hand": 0
+    },
+    {
+      "action": "snapshot",
+      "label": "a20 weapon_damage_max before the casts",
+      "actor": "a20",
+      "metric": "weapon_damage_max",
+      "save_as": "a20_weapon_damage_max_0",
+      "hand": 0
+    },
+    {
+      "action": "assert",
+      "label": "In the battleground a20 maximum main hand weapon damage is the unscaled 1192.63-1192.65 in both states",
+      "actor": "a20",
+      "metric": "weapon_damage_max",
+      "min": 1192.63,
+      "max": 1192.65,
+      "hand": 0
+    },
+    {
+      "action": "snapshot",
+      "label": "a20 weapon_damage_min before the casts",
+      "actor": "a20",
+      "metric": "weapon_damage_min",
+      "save_as": "a20_weapon_damage_min_1",
+      "hand": 1
+    },
+    {
+      "action": "snapshot",
+      "label": "a20 weapon_damage_max before the casts",
+      "actor": "a20",
+      "metric": "weapon_damage_max",
+      "save_as": "a20_weapon_damage_max_1",
+      "hand": 1
+    },
+    {
+      "action": "snapshot",
+      "label": "a20 weapon_damage_min before the casts",
+      "actor": "a20",
+      "metric": "weapon_damage_min",
+      "save_as": "a20_weapon_damage_min_2",
+      "hand": 2
+    },
+    {
+      "action": "snapshot",
+      "label": "a20 weapon_damage_max before the casts",
+      "actor": "a20",
+      "metric": "weapon_damage_max",
+      "save_as": "a20_weapon_damage_max_2",
+      "hand": 2
+    },
+    {
+      "action": "snapshot",
+      "label": "k29 attack_power before the casts",
+      "actor": "k29",
+      "metric": "attack_power",
+      "save_as": "k29_attack_power"
+    },
+    {
+      "action": "assert",
+      "label": "In the battleground k29 attack power is the unscaled 5135 in both states",
+      "actor": "k29",
+      "metric": "attack_power",
+      "min": 5135,
+      "max": 5135
+    },
+    {
+      "action": "snapshot",
+      "label": "k29 ranged_attack_power before the casts",
+      "actor": "k29",
+      "metric": "ranged_attack_power",
+      "save_as": "k29_ranged_attack_power"
+    },
+    {
+      "action": "assert",
+      "label": "In the battleground k29 ranged attack power is the unscaled 112 in both states",
+      "actor": "k29",
+      "metric": "ranged_attack_power",
+      "min": 112,
+      "max": 112
+    },
+    {
+      "action": "snapshot",
+      "label": "k29 spell_power before the casts",
+      "actor": "k29",
+      "metric": "spell_power",
+      "save_as": "k29_spell_power_1",
+      "school": 1
+    },
+    {
+      "action": "assert",
+      "label": "In the battleground k29 Holy spell power is the unscaled 0 in both states",
+      "actor": "k29",
+      "metric": "spell_power",
+      "min": 0,
+      "max": 0,
+      "school": 1
+    },
+    {
+      "action": "snapshot",
+      "label": "k29 max_health before the casts",
+      "actor": "k29",
+      "metric": "max_health",
+      "save_as": "k29_max_health"
+    },
+    {
+      "action": "snapshot",
+      "label": "k29 stat before the casts",
+      "actor": "k29",
+      "metric": "stat",
+      "save_as": "k29_stat_0",
+      "stat": 0
+    },
+    {
+      "action": "snapshot",
+      "label": "k29 stat before the casts",
+      "actor": "k29",
+      "metric": "stat",
+      "save_as": "k29_stat_1",
+      "stat": 1
+    },
+    {
+      "action": "snapshot",
+      "label": "k29 stat before the casts",
+      "actor": "k29",
+      "metric": "stat",
+      "save_as": "k29_stat_2",
+      "stat": 2
+    },
+    {
+      "action": "snapshot",
+      "label": "k29 stat before the casts",
+      "actor": "k29",
+      "metric": "stat",
+      "save_as": "k29_stat_3",
+      "stat": 3
+    },
+    {
+      "action": "snapshot",
+      "label": "k29 stat before the casts",
+      "actor": "k29",
+      "metric": "stat",
+      "save_as": "k29_stat_4",
+      "stat": 4
+    },
+    {
+      "action": "snapshot",
+      "label": "k29 weapon_damage_min before the casts",
+      "actor": "k29",
+      "metric": "weapon_damage_min",
+      "save_as": "k29_weapon_damage_min_0",
+      "hand": 0
+    },
+    {
+      "action": "assert",
+      "label": "In the battleground k29 minimum main hand weapon damage is the unscaled 1200.35-1200.37 in both states",
+      "actor": "k29",
+      "metric": "weapon_damage_min",
+      "min": 1200.35,
+      "max": 1200.37,
+      "hand": 0
+    },
+    {
+      "action": "snapshot",
+      "label": "k29 weapon_damage_max before the casts",
+      "actor": "k29",
+      "metric": "weapon_damage_max",
+      "save_as": "k29_weapon_damage_max_0",
+      "hand": 0
+    },
+    {
+      "action": "assert",
+      "label": "In the battleground k29 maximum main hand weapon damage is the unscaled 1200.35-1200.37 in both states",
+      "actor": "k29",
+      "metric": "weapon_damage_max",
+      "min": 1200.35,
+      "max": 1200.37,
+      "hand": 0
+    },
+    {
+      "action": "snapshot",
+      "label": "k29 weapon_damage_min before the casts",
+      "actor": "k29",
+      "metric": "weapon_damage_min",
+      "save_as": "k29_weapon_damage_min_1",
+      "hand": 1
+    },
+    {
+      "action": "snapshot",
+      "label": "k29 weapon_damage_max before the casts",
+      "actor": "k29",
+      "metric": "weapon_damage_max",
+      "save_as": "k29_weapon_damage_max_1",
+      "hand": 1
+    },
+    {
+      "action": "snapshot",
+      "label": "k29 weapon_damage_min before the casts",
+      "actor": "k29",
+      "metric": "weapon_damage_min",
+      "save_as": "k29_weapon_damage_min_2",
+      "hand": 2
+    },
+    {
+      "action": "snapshot",
+      "label": "k29 weapon_damage_max before the casts",
+      "actor": "k29",
+      "metric": "weapon_damage_max",
+      "save_as": "k29_weapon_damage_max_2",
+      "hand": 2
+    },
+    {
+      "action": "set_health",
+      "label": "enemy survives ten a20 auto attacks",
+      "actor": "enemy",
+      "value": 100000,
+      "maximum": 100000
+    },
+    {
+      "action": "attack_until_swings",
+      "label": "a20 auto attacks enemy for ten main-hand swings",
+      "actor": "a20",
+      "target": "enemy",
+      "swings": 10,
+      "timeout_ms": 60000
+    },
+    {
+      "action": "assert",
+      "label": "a20 swung ten times at enemy",
+      "actor": "a20",
+      "metric": "melee_attack_count",
+      "hand": 0,
+      "equals": 10,
+      "within_ms": 5000
+    },
+    {
+      "action": "snapshot",
+      "actor": "a20",
+      "metric": "melee_damage_count",
+      "save_as": "a20_white_hits",
+      "hand": 0,
+      "critical": false,
+      "glancing": false,
+      "blocked": false
+    },
+    {
+      "action": "assert",
+      "label": "At least one plain a20 auto attack landed",
+      "actor": "a20",
+      "metric": "melee_damage_count",
+      "min": 1,
+      "hand": 0,
+      "critical": false,
+      "glancing": false,
+      "blocked": false
+    },
+    {
+      "action": "assert",
+      "label": "Each plain a20 auto attack averages 802-803, the same in both states",
+      "actor": "a20",
+      "metric": "melee_damage_total",
+      "ratio_to": "a20_white_hits",
+      "min": 802,
+      "max": 803,
+      "hand": 0,
+      "critical": false,
+      "glancing": false,
+      "blocked": false
+    },
+    {
+      "action": "learn",
+      "actor": "k20",
+      "spell": 802004
+    },
+    {
+      "action": "learn",
+      "actor": "a20",
+      "spell": 802004
+    },
+    {
+      "action": "learn",
+      "actor": "k29",
+      "spell": 803359
+    },
+    {
+      "action": "set_health",
+      "label": "enemy survives ten k20 Smite Evil casts",
+      "actor": "enemy",
+      "value": 100000,
+      "maximum": 100000
+    },
+    {
+      "action": "set_power",
+      "actor": "k20",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "k20",
+      "spell": 802004
+    },
+    {
+      "action": "cast",
+      "label": "k20 casts Smite Evil 802004 at enemy (1)",
+      "actor": "k20",
+      "spell": 802004,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "k20",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "k20",
+      "spell": 802004
+    },
+    {
+      "action": "cast",
+      "label": "k20 casts Smite Evil 802004 at enemy (2)",
+      "actor": "k20",
+      "spell": 802004,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "k20",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "k20",
+      "spell": 802004
+    },
+    {
+      "action": "cast",
+      "label": "k20 casts Smite Evil 802004 at enemy (3)",
+      "actor": "k20",
+      "spell": 802004,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "k20",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "k20",
+      "spell": 802004
+    },
+    {
+      "action": "cast",
+      "label": "k20 casts Smite Evil 802004 at enemy (4)",
+      "actor": "k20",
+      "spell": 802004,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "k20",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "k20",
+      "spell": 802004
+    },
+    {
+      "action": "cast",
+      "label": "k20 casts Smite Evil 802004 at enemy (5)",
+      "actor": "k20",
+      "spell": 802004,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "k20",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "k20",
+      "spell": 802004
+    },
+    {
+      "action": "cast",
+      "label": "k20 casts Smite Evil 802004 at enemy (6)",
+      "actor": "k20",
+      "spell": 802004,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "k20",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "k20",
+      "spell": 802004
+    },
+    {
+      "action": "cast",
+      "label": "k20 casts Smite Evil 802004 at enemy (7)",
+      "actor": "k20",
+      "spell": 802004,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "k20",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "k20",
+      "spell": 802004
+    },
+    {
+      "action": "cast",
+      "label": "k20 casts Smite Evil 802004 at enemy (8)",
+      "actor": "k20",
+      "spell": 802004,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "k20",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "k20",
+      "spell": 802004
+    },
+    {
+      "action": "cast",
+      "label": "k20 casts Smite Evil 802004 at enemy (9)",
+      "actor": "k20",
+      "spell": 802004,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "k20",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "k20",
+      "spell": 802004
+    },
+    {
+      "action": "cast",
+      "label": "k20 casts Smite Evil 802004 at enemy (10)",
+      "actor": "k20",
+      "spell": 802004,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "All ten k20 hits of 802004 landed on enemy, critical or not",
+      "actor": "k20",
+      "metric": "spell_damage_count",
+      "spell": 802004,
+      "target": "enemy",
+      "equals": 10,
+      "within_ms": 5000
+    },
+    {
+      "action": "snapshot",
+      "actor": "k20",
+      "metric": "spell_damage_count",
+      "save_as": "k20_802004_hits",
+      "spell": 802004,
+      "target": "enemy",
+      "critical": false
+    },
+    {
+      "action": "assert",
+      "label": "At least one non-critical k20 802004 hit landed on enemy",
+      "actor": "k20",
+      "metric": "spell_damage_count",
+      "min": 1,
+      "spell": 802004,
+      "target": "enemy",
+      "critical": false
+    },
+    {
+      "action": "assert",
+      "label": "Each non-critical k20 Smite Evil 802004 hit averages 92-93",
+      "actor": "k20",
+      "metric": "spell_damage_total",
+      "ratio_to": "k20_802004_hits",
+      "min": 92,
+      "max": 93,
+      "spell": 802004,
+      "target": "enemy",
+      "critical": false
+    },
+    {
+      "action": "set_health",
+      "label": "enemy survives ten a20 Smite Evil casts",
+      "actor": "enemy",
+      "value": 100000,
+      "maximum": 100000
+    },
+    {
+      "action": "set_power",
+      "actor": "a20",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a20",
+      "spell": 802004
+    },
+    {
+      "action": "cast",
+      "label": "a20 casts Smite Evil 802004 at enemy (1)",
+      "actor": "a20",
+      "spell": 802004,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "a20",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a20",
+      "spell": 802004
+    },
+    {
+      "action": "cast",
+      "label": "a20 casts Smite Evil 802004 at enemy (2)",
+      "actor": "a20",
+      "spell": 802004,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "a20",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a20",
+      "spell": 802004
+    },
+    {
+      "action": "cast",
+      "label": "a20 casts Smite Evil 802004 at enemy (3)",
+      "actor": "a20",
+      "spell": 802004,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "a20",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a20",
+      "spell": 802004
+    },
+    {
+      "action": "cast",
+      "label": "a20 casts Smite Evil 802004 at enemy (4)",
+      "actor": "a20",
+      "spell": 802004,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "a20",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a20",
+      "spell": 802004
+    },
+    {
+      "action": "cast",
+      "label": "a20 casts Smite Evil 802004 at enemy (5)",
+      "actor": "a20",
+      "spell": 802004,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "a20",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a20",
+      "spell": 802004
+    },
+    {
+      "action": "cast",
+      "label": "a20 casts Smite Evil 802004 at enemy (6)",
+      "actor": "a20",
+      "spell": 802004,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "a20",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a20",
+      "spell": 802004
+    },
+    {
+      "action": "cast",
+      "label": "a20 casts Smite Evil 802004 at enemy (7)",
+      "actor": "a20",
+      "spell": 802004,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "a20",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a20",
+      "spell": 802004
+    },
+    {
+      "action": "cast",
+      "label": "a20 casts Smite Evil 802004 at enemy (8)",
+      "actor": "a20",
+      "spell": 802004,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "a20",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a20",
+      "spell": 802004
+    },
+    {
+      "action": "cast",
+      "label": "a20 casts Smite Evil 802004 at enemy (9)",
+      "actor": "a20",
+      "spell": 802004,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "a20",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "a20",
+      "spell": 802004
+    },
+    {
+      "action": "cast",
+      "label": "a20 casts Smite Evil 802004 at enemy (10)",
+      "actor": "a20",
+      "spell": 802004,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "All ten a20 hits of 802004 landed on enemy, critical or not",
+      "actor": "a20",
+      "metric": "spell_damage_count",
+      "spell": 802004,
+      "target": "enemy",
+      "equals": 10,
+      "within_ms": 5000
+    },
+    {
+      "action": "snapshot",
+      "actor": "a20",
+      "metric": "spell_damage_count",
+      "save_as": "a20_802004_hits",
+      "spell": 802004,
+      "target": "enemy",
+      "critical": false
+    },
+    {
+      "action": "assert",
+      "label": "At least one non-critical a20 802004 hit landed on enemy",
+      "actor": "a20",
+      "metric": "spell_damage_count",
+      "min": 1,
+      "spell": 802004,
+      "target": "enemy",
+      "critical": false
+    },
+    {
+      "action": "assert",
+      "label": "Each non-critical a20 Smite Evil 802004 hit averages 879-879",
+      "actor": "a20",
+      "metric": "spell_damage_total",
+      "ratio_to": "a20_802004_hits",
+      "min": 879,
+      "max": 879,
+      "spell": 802004,
+      "target": "enemy",
+      "critical": false
+    },
+    {
+      "action": "set_health",
+      "label": "enemy survives ten k29 Smite Evil casts",
+      "actor": "enemy",
+      "value": 100000,
+      "maximum": 100000
+    },
+    {
+      "action": "set_power",
+      "actor": "k29",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "k29",
+      "spell": 803359
+    },
+    {
+      "action": "cast",
+      "label": "k29 casts Smite Evil 803359 at enemy (1)",
+      "actor": "k29",
+      "spell": 803359,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "k29",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "k29",
+      "spell": 803359
+    },
+    {
+      "action": "cast",
+      "label": "k29 casts Smite Evil 803359 at enemy (2)",
+      "actor": "k29",
+      "spell": 803359,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "k29",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "k29",
+      "spell": 803359
+    },
+    {
+      "action": "cast",
+      "label": "k29 casts Smite Evil 803359 at enemy (3)",
+      "actor": "k29",
+      "spell": 803359,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "k29",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "k29",
+      "spell": 803359
+    },
+    {
+      "action": "cast",
+      "label": "k29 casts Smite Evil 803359 at enemy (4)",
+      "actor": "k29",
+      "spell": 803359,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "k29",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "k29",
+      "spell": 803359
+    },
+    {
+      "action": "cast",
+      "label": "k29 casts Smite Evil 803359 at enemy (5)",
+      "actor": "k29",
+      "spell": 803359,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "k29",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "k29",
+      "spell": 803359
+    },
+    {
+      "action": "cast",
+      "label": "k29 casts Smite Evil 803359 at enemy (6)",
+      "actor": "k29",
+      "spell": 803359,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "k29",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "k29",
+      "spell": 803359
+    },
+    {
+      "action": "cast",
+      "label": "k29 casts Smite Evil 803359 at enemy (7)",
+      "actor": "k29",
+      "spell": 803359,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "k29",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "k29",
+      "spell": 803359
+    },
+    {
+      "action": "cast",
+      "label": "k29 casts Smite Evil 803359 at enemy (8)",
+      "actor": "k29",
+      "spell": 803359,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "k29",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "k29",
+      "spell": 803359
+    },
+    {
+      "action": "cast",
+      "label": "k29 casts Smite Evil 803359 at enemy (9)",
+      "actor": "k29",
+      "spell": 803359,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "k29",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "k29",
+      "spell": 803359
+    },
+    {
+      "action": "cast",
+      "label": "k29 casts Smite Evil 803359 at enemy (10)",
+      "actor": "k29",
+      "spell": 803359,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "All ten k29 hits of 803359 landed on enemy, critical or not",
+      "actor": "k29",
+      "metric": "spell_damage_count",
+      "spell": 803359,
+      "target": "enemy",
+      "equals": 10,
+      "within_ms": 5000
+    },
+    {
+      "action": "snapshot",
+      "actor": "k29",
+      "metric": "spell_damage_count",
+      "save_as": "k29_803359_hits",
+      "spell": 803359,
+      "target": "enemy",
+      "critical": false
+    },
+    {
+      "action": "assert",
+      "label": "At least one non-critical k29 803359 hit landed on enemy",
+      "actor": "k29",
+      "metric": "spell_damage_count",
+      "min": 1,
+      "spell": 803359,
+      "target": "enemy",
+      "critical": false
+    },
+    {
+      "action": "assert",
+      "label": "Each non-critical k29 Smite Evil 803359 hit averages 611-611",
+      "actor": "k29",
+      "metric": "spell_damage_total",
+      "ratio_to": "k29_803359_hits",
+      "min": 611,
+      "max": 611,
+      "spell": 803359,
+      "target": "enemy",
+      "critical": false
+    },
+    {
+      "action": "assert",
+      "label": "k20 attack power after the casts equals the read before them",
+      "actor": "k20",
+      "metric": "attack_power",
+      "relative_to": "k20_attack_power",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "k20 ranged attack power after the casts equals the read before them",
+      "actor": "k20",
+      "metric": "ranged_attack_power",
+      "relative_to": "k20_ranged_attack_power",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "k20 Holy spell power after the casts equals the read before them",
+      "actor": "k20",
+      "metric": "spell_power",
+      "relative_to": "k20_spell_power_1",
+      "equals": 0,
+      "school": 1
+    },
+    {
+      "action": "assert",
+      "label": "k20 maximum health after the casts equals the read before them",
+      "actor": "k20",
+      "metric": "max_health",
+      "relative_to": "k20_max_health",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "k20 Strength after the casts equals the read before them",
+      "actor": "k20",
+      "metric": "stat",
+      "relative_to": "k20_stat_0",
+      "equals": 0,
+      "stat": 0
+    },
+    {
+      "action": "assert",
+      "label": "k20 Agility after the casts equals the read before them",
+      "actor": "k20",
+      "metric": "stat",
+      "relative_to": "k20_stat_1",
+      "equals": 0,
+      "stat": 1
+    },
+    {
+      "action": "assert",
+      "label": "k20 Stamina after the casts equals the read before them",
+      "actor": "k20",
+      "metric": "stat",
+      "relative_to": "k20_stat_2",
+      "equals": 0,
+      "stat": 2
+    },
+    {
+      "action": "assert",
+      "label": "k20 Intellect after the casts equals the read before them",
+      "actor": "k20",
+      "metric": "stat",
+      "relative_to": "k20_stat_3",
+      "equals": 0,
+      "stat": 3
+    },
+    {
+      "action": "assert",
+      "label": "k20 Spirit after the casts equals the read before them",
+      "actor": "k20",
+      "metric": "stat",
+      "relative_to": "k20_stat_4",
+      "equals": 0,
+      "stat": 4
+    },
+    {
+      "action": "assert",
+      "label": "k20 minimum main hand weapon damage after the casts equals the read before them",
+      "actor": "k20",
+      "metric": "weapon_damage_min",
+      "relative_to": "k20_weapon_damage_min_0",
+      "equals": 0,
+      "hand": 0
+    },
+    {
+      "action": "assert",
+      "label": "k20 maximum main hand weapon damage after the casts equals the read before them",
+      "actor": "k20",
+      "metric": "weapon_damage_max",
+      "relative_to": "k20_weapon_damage_max_0",
+      "equals": 0,
+      "hand": 0
+    },
+    {
+      "action": "assert",
+      "label": "k20 minimum off hand weapon damage after the casts equals the read before them",
+      "actor": "k20",
+      "metric": "weapon_damage_min",
+      "relative_to": "k20_weapon_damage_min_1",
+      "equals": 0,
+      "hand": 1
+    },
+    {
+      "action": "assert",
+      "label": "k20 maximum off hand weapon damage after the casts equals the read before them",
+      "actor": "k20",
+      "metric": "weapon_damage_max",
+      "relative_to": "k20_weapon_damage_max_1",
+      "equals": 0,
+      "hand": 1
+    },
+    {
+      "action": "assert",
+      "label": "k20 minimum ranged weapon damage after the casts equals the read before them",
+      "actor": "k20",
+      "metric": "weapon_damage_min",
+      "relative_to": "k20_weapon_damage_min_2",
+      "equals": 0,
+      "hand": 2
+    },
+    {
+      "action": "assert",
+      "label": "k20 maximum ranged weapon damage after the casts equals the read before them",
+      "actor": "k20",
+      "metric": "weapon_damage_max",
+      "relative_to": "k20_weapon_damage_max_2",
+      "equals": 0,
+      "hand": 2
+    },
+    {
+      "action": "assert",
+      "label": "a20 attack power after the casts equals the read before them",
+      "actor": "a20",
+      "metric": "attack_power",
+      "relative_to": "a20_attack_power",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "a20 ranged attack power after the casts equals the read before them",
+      "actor": "a20",
+      "metric": "ranged_attack_power",
+      "relative_to": "a20_ranged_attack_power",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "a20 Holy spell power after the casts equals the read before them",
+      "actor": "a20",
+      "metric": "spell_power",
+      "relative_to": "a20_spell_power_1",
+      "equals": 0,
+      "school": 1
+    },
+    {
+      "action": "assert",
+      "label": "a20 maximum health after the casts equals the read before them",
+      "actor": "a20",
+      "metric": "max_health",
+      "relative_to": "a20_max_health",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "a20 Strength after the casts equals the read before them",
+      "actor": "a20",
+      "metric": "stat",
+      "relative_to": "a20_stat_0",
+      "equals": 0,
+      "stat": 0
+    },
+    {
+      "action": "assert",
+      "label": "a20 Agility after the casts equals the read before them",
+      "actor": "a20",
+      "metric": "stat",
+      "relative_to": "a20_stat_1",
+      "equals": 0,
+      "stat": 1
+    },
+    {
+      "action": "assert",
+      "label": "a20 Stamina after the casts equals the read before them",
+      "actor": "a20",
+      "metric": "stat",
+      "relative_to": "a20_stat_2",
+      "equals": 0,
+      "stat": 2
+    },
+    {
+      "action": "assert",
+      "label": "a20 Intellect after the casts equals the read before them",
+      "actor": "a20",
+      "metric": "stat",
+      "relative_to": "a20_stat_3",
+      "equals": 0,
+      "stat": 3
+    },
+    {
+      "action": "assert",
+      "label": "a20 Spirit after the casts equals the read before them",
+      "actor": "a20",
+      "metric": "stat",
+      "relative_to": "a20_stat_4",
+      "equals": 0,
+      "stat": 4
+    },
+    {
+      "action": "assert",
+      "label": "a20 minimum main hand weapon damage after the casts equals the read before them",
+      "actor": "a20",
+      "metric": "weapon_damage_min",
+      "relative_to": "a20_weapon_damage_min_0",
+      "equals": 0,
+      "hand": 0
+    },
+    {
+      "action": "assert",
+      "label": "a20 maximum main hand weapon damage after the casts equals the read before them",
+      "actor": "a20",
+      "metric": "weapon_damage_max",
+      "relative_to": "a20_weapon_damage_max_0",
+      "equals": 0,
+      "hand": 0
+    },
+    {
+      "action": "assert",
+      "label": "a20 minimum off hand weapon damage after the casts equals the read before them",
+      "actor": "a20",
+      "metric": "weapon_damage_min",
+      "relative_to": "a20_weapon_damage_min_1",
+      "equals": 0,
+      "hand": 1
+    },
+    {
+      "action": "assert",
+      "label": "a20 maximum off hand weapon damage after the casts equals the read before them",
+      "actor": "a20",
+      "metric": "weapon_damage_max",
+      "relative_to": "a20_weapon_damage_max_1",
+      "equals": 0,
+      "hand": 1
+    },
+    {
+      "action": "assert",
+      "label": "a20 minimum ranged weapon damage after the casts equals the read before them",
+      "actor": "a20",
+      "metric": "weapon_damage_min",
+      "relative_to": "a20_weapon_damage_min_2",
+      "equals": 0,
+      "hand": 2
+    },
+    {
+      "action": "assert",
+      "label": "a20 maximum ranged weapon damage after the casts equals the read before them",
+      "actor": "a20",
+      "metric": "weapon_damage_max",
+      "relative_to": "a20_weapon_damage_max_2",
+      "equals": 0,
+      "hand": 2
+    },
+    {
+      "action": "assert",
+      "label": "k29 attack power after the casts equals the read before them",
+      "actor": "k29",
+      "metric": "attack_power",
+      "relative_to": "k29_attack_power",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "k29 ranged attack power after the casts equals the read before them",
+      "actor": "k29",
+      "metric": "ranged_attack_power",
+      "relative_to": "k29_ranged_attack_power",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "k29 Holy spell power after the casts equals the read before them",
+      "actor": "k29",
+      "metric": "spell_power",
+      "relative_to": "k29_spell_power_1",
+      "equals": 0,
+      "school": 1
+    },
+    {
+      "action": "assert",
+      "label": "k29 maximum health after the casts equals the read before them",
+      "actor": "k29",
+      "metric": "max_health",
+      "relative_to": "k29_max_health",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "k29 Strength after the casts equals the read before them",
+      "actor": "k29",
+      "metric": "stat",
+      "relative_to": "k29_stat_0",
+      "equals": 0,
+      "stat": 0
+    },
+    {
+      "action": "assert",
+      "label": "k29 Agility after the casts equals the read before them",
+      "actor": "k29",
+      "metric": "stat",
+      "relative_to": "k29_stat_1",
+      "equals": 0,
+      "stat": 1
+    },
+    {
+      "action": "assert",
+      "label": "k29 Stamina after the casts equals the read before them",
+      "actor": "k29",
+      "metric": "stat",
+      "relative_to": "k29_stat_2",
+      "equals": 0,
+      "stat": 2
+    },
+    {
+      "action": "assert",
+      "label": "k29 Intellect after the casts equals the read before them",
+      "actor": "k29",
+      "metric": "stat",
+      "relative_to": "k29_stat_3",
+      "equals": 0,
+      "stat": 3
+    },
+    {
+      "action": "assert",
+      "label": "k29 Spirit after the casts equals the read before them",
+      "actor": "k29",
+      "metric": "stat",
+      "relative_to": "k29_stat_4",
+      "equals": 0,
+      "stat": 4
+    },
+    {
+      "action": "assert",
+      "label": "k29 minimum main hand weapon damage after the casts equals the read before them",
+      "actor": "k29",
+      "metric": "weapon_damage_min",
+      "relative_to": "k29_weapon_damage_min_0",
+      "equals": 0,
+      "hand": 0
+    },
+    {
+      "action": "assert",
+      "label": "k29 maximum main hand weapon damage after the casts equals the read before them",
+      "actor": "k29",
+      "metric": "weapon_damage_max",
+      "relative_to": "k29_weapon_damage_max_0",
+      "equals": 0,
+      "hand": 0
+    },
+    {
+      "action": "assert",
+      "label": "k29 minimum off hand weapon damage after the casts equals the read before them",
+      "actor": "k29",
+      "metric": "weapon_damage_min",
+      "relative_to": "k29_weapon_damage_min_1",
+      "equals": 0,
+      "hand": 1
+    },
+    {
+      "action": "assert",
+      "label": "k29 maximum off hand weapon damage after the casts equals the read before them",
+      "actor": "k29",
+      "metric": "weapon_damage_max",
+      "relative_to": "k29_weapon_damage_max_1",
+      "equals": 0,
+      "hand": 1
+    },
+    {
+      "action": "assert",
+      "label": "k29 minimum ranged weapon damage after the casts equals the read before them",
+      "actor": "k29",
+      "metric": "weapon_damage_min",
+      "relative_to": "k29_weapon_damage_min_2",
+      "equals": 0,
+      "hand": 2
+    },
+    {
+      "action": "assert",
+      "label": "k29 maximum ranged weapon damage after the casts equals the read before them",
+      "actor": "k29",
+      "metric": "weapon_damage_max",
+      "relative_to": "k29_weapon_damage_max_2",
+      "equals": 0,
+      "hand": 2
+    },
+    {
+      "action": "teleport",
+      "label": "k20 leaves Warsong Gulch by teleport, as combat blocks the leave packet",
+      "actor": "k20",
+      "ignore_access": true,
+      "map": 0,
+      "x": -8914,
+      "y": -133,
+      "z": 80.6
+    },
+    {
+      "action": "assert",
+      "label": "k20 leaves Warsong Gulch",
+      "actor": "k20",
+      "metric": "map_id",
+      "equals": 0,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "k20 output ratio is 1 after leaving",
+      "actor": "k20",
+      "metric": "battleground_output_ratio",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "After leaving, k20 spell 802004 effect 0 is the own-rank 25-25",
+      "actor": "k20",
+      "metric": "spell_effect_value",
+      "spell": 802004,
+      "effect": 0,
+      "min": 25,
+      "max": 25
+    },
+    {
+      "action": "teleport",
+      "label": "a20 leaves Warsong Gulch by teleport, as combat blocks the leave packet",
+      "actor": "a20",
+      "ignore_access": true,
+      "map": 0,
+      "x": -8914,
+      "y": -133,
+      "z": 80.6
+    },
+    {
+      "action": "assert",
+      "label": "a20 leaves Warsong Gulch",
+      "actor": "a20",
+      "metric": "map_id",
+      "equals": 0,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "a20 output ratio is 1 after leaving",
+      "actor": "a20",
+      "metric": "battleground_output_ratio",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "After leaving, a20 spell 802004 effect 0 is the own-rank 25-25",
+      "actor": "a20",
+      "metric": "spell_effect_value",
+      "spell": 802004,
+      "effect": 0,
+      "min": 25,
+      "max": 25
+    }
+  ]
+}
