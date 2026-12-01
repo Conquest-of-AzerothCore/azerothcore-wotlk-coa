@@ -951,6 +951,597 @@
       "wait_ms": 500,
       "expire_ms": 500,
       "observe_source": "800474 Effect[0] aura 212 SPELL_AURA_MOD_RANGED_ATTACK_POWER_OF_STAT_PERCENT, EffectMiscValue 3 (Intellect), BasePoints 29 + 1 = 30% ($s1). Reference character Intellect 105 (reference_stats stat 3). 30% = 31.5: gain 31.5, tolerance 1 for the integer rounding of the attack power."
+    },
+    {
+      "spell": 707639,
+      "kind": "flat_chance_rate",
+      "variant": "starfire_power_rate",
+      "label_suffix": "starfire_power_rate",
+      "name": "Starfire Power (Starfire Shot grants Drawstring of Elune 20% of the time)",
+      "quote": "Casting Starfire Shot now has a $h% chance to grant you Drawstring of Elune",
+      "chance_pct": 20,
+      "trigger_spell": 804469,
+      "trigger_target": "dummy",
+      "dummy_distance": 20,
+      "learn": [
+        302569
+      ],
+      "cast_wait_ms": 4500,
+      "trial": {
+        "metric": "spell_cast_count",
+        "spell": 804469
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 807673
+      },
+      "cycles": 222,
+      "unlearned_cycles": 2,
+      "trials_per_cycle": 1,
+      "parts": 12,
+      "streams": 7,
+      "isolation": {
+        "reach_yd": 10.0,
+        "source": "Starcall 302569 is a 10 yd area spell (SpellRadius 13) around its target and the Unleashed Wisp 504002 a 5 yd area (SpellRadius 8); Starfire Shot 804469 and the Scattered Star 804995 are single target; every cast is at the stream's own dummy by id and the streams are ungrouped."
+      },
+      "observe_source": "Starfire Shot 804469 needs a Scattered Star on its target (TargetAuraSpell 804378), so each cycle starts with a real Starcall 302569 (2000 ms, 10 percent-cost fixture power 2000, cooldown reset by the harness) that applies one star through Stars() on its hit (AscensionStarcallerAbilities.cpp:280-281, Named 800497 chain). 707639 ProcChance 20 ($h); the roll is OnSpellCast of a direct Starfire Shot while 801975 is absent (AscensionStarcallerAbilities.cpp:379-381, Chance(player, 707639)) and a success casts 807673 on the caster. A success grants Drawstring of Elune for 5 s ($807673s1), during which the roll is skipped (HasAura 801975); consecutive Starfire Shot completions are at least 2300 + 4500 ms apart, beyond that window, so every cast is one roll. The trial is the Starfire Shot cast count, the event the cast count of 807673. Control: the talent unlearned for two cycles per stream and part.",
+      "setup": {
+        "spell": 302569,
+        "target": "dummy",
+        "power": 2000,
+        "every": 1
+      },
+      "setup_wait_ms": 2300
+    },
+    {
+      "spell": 706230,
+      "kind": "flat_chance_rate",
+      "variant": "unleashed_wisps_rate",
+      "label_suffix": "unleashed_wisps_rate",
+      "name": "Unleashed Wisps (Scattered Star damage launches a Wisp 30% of the time)",
+      "quote": "Dealing damage with Scattered Stars has a $h% chance to launch a Wisp at your target,",
+      "chance_pct": 30,
+      "trigger_spell": 804469,
+      "trigger_target": "dummy",
+      "dummy_distance": 20,
+      "learn": [
+        302569
+      ],
+      "cast_wait_ms": 4500,
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 804995,
+        "target": "dummy"
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 504002
+      },
+      "cycles": 292,
+      "unlearned_cycles": 2,
+      "trials_per_cycle": 1,
+      "parts": 12,
+      "streams": 7,
+      "isolation": {
+        "reach_yd": 10.0,
+        "source": "Starcall 302569 is a 10 yd area spell (SpellRadius 13) around its target and the Unleashed Wisp 504002 a 5 yd area (SpellRadius 8); Starfire Shot 804469 and the Scattered Star 804995 are single target; every cast is at the stream's own dummy by id and the streams are ungrouped."
+      },
+      "observe_source": "Starfire Shot 804469 needs a Scattered Star on its target (TargetAuraSpell 804378), so each cycle starts with a real Starcall 302569 (2000 ms, 10 percent-cost fixture power 2000, cooldown reset by the harness) that applies one star through Stars() on its hit (AscensionStarcallerAbilities.cpp:280-281, Named 800497 chain). 706230 ProcChance 30 ($h); every damage event of Scattered Star 804995 rolls Chance(player, 706230) (AscensionStarcallerEvents.cpp:92, 706230 case) and a success casts the Unleashed Wisp 504002 at the target (Events.cpp:244-246). The one star Starcall applies is consumed by the Starfire Shot's Consume Scattered Stars 804716 (a tick every 500 ms), so one cycle is one star damage event. The trial is the damage count of 804995 on the dummy, the event the cast count of 504002. Control: the talent unlearned for two cycles per stream and part.",
+      "setup": {
+        "spell": 302569,
+        "target": "dummy",
+        "power": 2000,
+        "every": 1
+      },
+      "setup_wait_ms": 2300
+    },
+    {
+      "spell": 561022,
+      "kind": "flat_chance_rate",
+      "variant": "hunters_sight_rate",
+      "label_suffix": "hunters_sight_rate",
+      "name": "Hunter's Sight (Arcane damage makes the next Huntress Shot free 5% of the time)",
+      "quote": "In addition, Arcane damage dealt now has a $h% chance to cause your next Huntress Shot to consume no mana",
+      "chance_pct": 5,
+      "trigger_spell": 302569,
+      "trigger_target": "dummy",
+      "dummy_distance": 20,
+      "learn": [],
+      "cast_wait_ms": 2300,
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 302569,
+        "target": "dummy"
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 561046
+      },
+      "cycles": 66,
+      "unlearned_cycles": 2,
+      "trials_per_cycle": 1,
+      "parts": 12,
+      "streams": 7,
+      "isolation": {
+        "reach_yd": 10.0,
+        "source": "Starcall 302569 is a 10 yd area spell (SpellRadius 13) around its target and is the only cast: every cast is at the stream's own dummy by id and the streams are ungrouped."
+      },
+      "observe_source": "561022 ProcChance 5 ($h); every outgoing Arcane damage event rolls Chance(player, 561022) (AscensionStarcallerEvents.cpp:101-102) and a success casts the self aura Hunter's Sight 561046 (Events.cpp:195-196). Starcall 302569 (SchoolMask 64, Arcane) is the only damage source of a cycle (no Starfire Shot, so no star is consumed and no Scattered Star damage rolls): the trial is its damage count on the dummy, the event the cast count of 561046. Starcall costs 11 percent of the mana pool, the power is refilled to 2000 before every cast and the cooldown reset by the harness. Control: the talent unlearned for two cycles per stream and part.",
+      "cast_power": 2000
+    },
+    {
+      "spell": 704740,
+      "kind": "flat_chance_rate",
+      "variant": "sentinels_focus_rate",
+      "label_suffix": "sentinels_focus_rate",
+      "name": "Sentinel's Focus (Starfire Shot fires a free Huntress Shot 50% of the time)",
+      "quote": "Starfire Shot now has a $h% chance to fire a free Huntress Shot at the target.",
+      "chance_pct": 50,
+      "trigger_spell": 804469,
+      "trigger_target": "dummy",
+      "dummy_distance": 20,
+      "learn": [
+        302569
+      ],
+      "cast_wait_ms": 4500,
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 804469,
+        "target": "dummy"
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 680220
+      },
+      "cycles": 222,
+      "unlearned_cycles": 2,
+      "trials_per_cycle": 1,
+      "parts": 12,
+      "streams": 7,
+      "isolation": {
+        "reach_yd": 10.0,
+        "source": "Starcall 302569 is a 10 yd area spell (SpellRadius 13) around its target; Starfire Shot 804469 and the free Huntress Shot are single target; every cast is at the stream's own dummy by id and the streams are ungrouped."
+      },
+      "observe_source": "Starfire Shot 804469 needs a Scattered Star on its target (TargetAuraSpell 804378), so each cycle starts with a real Starcall 302569 (2000 ms, 10 percent-cost fixture power 2000, cooldown reset by the harness) that applies one star through Stars() on its hit (AscensionStarcallerAbilities.cpp:280-281, Named 800497 chain). 704740 ProcChance 50 ($h); a landed Starfire Shot hit rolls Chance(player, 704740) once (AscensionStarcallerAbilities.cpp:309-313) and a success casts Highest(player, 680220) at the target, a Huntress Shot. The trial is the Starfire Shot damage count on the dummy, the event the cast count of the Huntress Shot root 680220 (the only Huntress Shot the caster knows, so Highest returns the root; the setup is Starcall, never a Huntress Shot). Control: the talent unlearned for two cycles per stream and part.",
+      "setup": {
+        "spell": 302569,
+        "target": "dummy",
+        "power": 2000,
+        "every": 1
+      },
+      "setup_wait_ms": 2300
+    },
+    {
+      "spell": 805356,
+      "kind": "flat_chance_rate",
+      "variant": "aspect_huntress_rate",
+      "label_suffix": "aspect_huntress_rate",
+      "name": "Aspect of the Huntress (auto attacks proc 35% of the time)",
+      "quote": "Melee and ranged auto attacks now have a $h% chance to drain the target's mana equal to $s1% of the damage dealt",
+      "chance_pct": 35,
+      "trigger_spell": 75,
+      "trigger_target": "dummy",
+      "dummy_distance": 20,
+      "learn": [
+        302569
+      ],
+      "cast_wait_ms": 2600,
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 75,
+        "target": "dummy"
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 805357
+      },
+      "cycles": 316,
+      "unlearned_cycles": 2,
+      "trials_per_cycle": 1,
+      "parts": 12,
+      "streams": 7,
+      "isolation": {
+        "reach_yd": 10.0,
+        "source": "Auto Shot 75 is a single-target ranged attack at the stream's own dummy by id; the control arm casts Starcall 302569 once per stream and part (a 10 yd area) instead of the Aspect; the streams are ungrouped."
+      },
+      "observe_source": "805356 ProcChance 35 ($h); every damage event of a ranged or melee auto attack rolls Chance(player, 805356) while the Aspect aura is on the caster (AscensionStarcallerEvents.cpp:73-77, Aspect() at AscensionStarcaller.cpp:262-285) and a success casts Copy 805357 at the target. The Aspect (DurationIndex 21, infinite) is cast once per arm (every 100000 cycles) with the power refilled; the control arm casts Starcall instead because the Aspect is not learned. The trial is the Auto Shot damage count on the dummy, the event the cast count of 805357. Control: the Aspect unlearned for two cycles per stream and part.",
+      "setup": {
+        "spell": 805356,
+        "target": "dummy",
+        "power": 2000,
+        "every": 100000
+      },
+      "setup_wait_ms": 2300,
+      "cast_power": 0,
+      "unlearned": {
+        "setup": {
+          "spell": 302569,
+          "target": "dummy",
+          "power": 2000,
+          "every": 100000
+        }
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0.5,
+      "spell": 804469,
+      "name": "Starfire Shot (Scattered Star damage)",
+      "variant": "star_damage",
+      "label_suffix": "star_damage",
+      "quote": "@s:804716:0@",
+      "trigger_spell": 804469,
+      "cast_power": 2000,
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 804995,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 73.5,
+      "wait_ms": 5000,
+      "cast_in_before": false,
+      "observe_source": "Starfire Shot 804469 starts Consume Scattered Stars 804716. Scattered Star 804995 Effect[0] SCHOOL_DAMAGE EffectBasePoints 6, EffectDieSides 2, EffectRealPointsPerLevel 1.13283, BaseLevel 1, SpellLevel 1, MaxLevel 0 (SpellEffectInfo::CalcValue, SpellInfo.cpp:478-518): 6 + int(59 x 1.13283) = 72 at level 60, plus the roll of 1 or 2, so 73 or 74 (mean 73.5); the tooltip's $804995m1 reads 7.5 without the per-level points. Mentor ruling M-2 (G-44): judged against the DBC value, status 2 text-align; the client text is aligned in a separate change. Coefficient 0.182183 (spell_bonus_data and AscensionStarcallerData.h:122 agree with the tooltip, G-44 exception): CalculateLevelPenalty is 1.0 (SpellLevel 1 >= MaxLevel 0, Unit.cpp:3710-3711), reference spell power 0, so no spell power term. One star on the dummy is consumed by the cast (Consume Scattered Stars 804716 ticks every 500 ms, AscensionStarcallerAuras.cpp:155-157): one 804995 hit. 823764 removes resists; Thundering Strikes 16255 held at -100 percent crit so the hit is never critical (Ranger 524600 shape). Live check (coa-history spell 804995, 2026-12-01): 4031 player SPELL_DAMAGE events, min 20, max 521, no level or spell power per event, so no slope fit is possible and none contradicts the DBC value."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 1.0,
+      "spell": 804469,
+      "name": "Starfire Shot (Scattered Star damage with +1000 spell power)",
+      "variant": "star_damage_sp",
+      "label_suffix": "star_damage_sp",
+      "quote": "@s:804716:0@",
+      "trigger_spell": 804469,
+      "cast_power": 2000,
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          10030,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 804995,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 255.68,
+      "wait_ms": 5000,
+      "cast_in_before": false,
+      "observe_source": "Starfire Shot 804469 starts Consume Scattered Stars 804716. Scattered Star 804995 Effect[0] SCHOOL_DAMAGE EffectBasePoints 6, EffectDieSides 2, EffectRealPointsPerLevel 1.13283, BaseLevel 1, SpellLevel 1, MaxLevel 0 (SpellEffectInfo::CalcValue, SpellInfo.cpp:478-518): 6 + int(59 x 1.13283) = 72 at level 60, plus the roll of 1 or 2, so 73 or 74 (mean 73.5); the tooltip's $804995m1 reads 7.5 without the per-level points. Mentor ruling M-2 (G-44): judged against the DBC value, status 2 text-align; the client text is aligned in a separate change. Coefficient 0.182183 (spell_bonus_data and AscensionStarcallerData.h:122 agree with the tooltip, G-44 exception): CalculateLevelPenalty is 1.0 (SpellLevel 1 >= MaxLevel 0, Unit.cpp:3710-3711), reference spell power 0, so +1000 spell power (QA Test 10030, aura 345, misc 127 covers Arcane) adds 182.18: 255.18 or 256.18. One star on the dummy is consumed by the cast (Consume Scattered Stars 804716 ticks every 500 ms, AscensionStarcallerAuras.cpp:155-157): one 804995 hit. 823764 removes resists; Thundering Strikes 16255 held at -100 percent crit so the hit is never critical (Ranger 524600 shape). Live check (coa-history spell 804995, 2026-12-01): 4031 player SPELL_DAMAGE events, min 20, max 521, no level or spell power per event, so no slope fit is possible and none contradicts the DBC value."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0.5,
+      "spell": 502339,
+      "name": "Lunar Lance (Scattered Star damage)",
+      "variant": "star_damage",
+      "label_suffix": "star_damage",
+      "quote": "@s:804716:0@",
+      "trigger_spell": 502339,
+      "cast_power": 2000,
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 804995,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 73.5,
+      "wait_ms": 5000,
+      "cast_in_before": false,
+      "observe_source": "Lunar Lance 502339 carries the Deals clause of the tooltip. Scattered Star 804995 Effect[0] SCHOOL_DAMAGE EffectBasePoints 6, EffectDieSides 2, EffectRealPointsPerLevel 1.13283, BaseLevel 1, SpellLevel 1, MaxLevel 0 (SpellEffectInfo::CalcValue, SpellInfo.cpp:478-518): 6 + int(59 x 1.13283) = 72 at level 60, plus the roll of 1 or 2, so 73 or 74 (mean 73.5); the tooltip's $804995m1 reads 7.5 without the per-level points. Mentor ruling M-2 (G-44): judged against the DBC value, status 2 text-align; the client text is aligned in a separate change. Coefficient 0.182183 (spell_bonus_data and AscensionStarcallerData.h:122 agree with the tooltip, G-44 exception): CalculateLevelPenalty is 1.0 (SpellLevel 1 >= MaxLevel 0, Unit.cpp:3710-3711), reference spell power 0, so no spell power term. One star on the dummy is consumed by the cast (Consume Scattered Stars 804716 ticks every 500 ms, AscensionStarcallerAuras.cpp:155-157): one 804995 hit. 823764 removes resists; Thundering Strikes 16255 held at -100 percent crit so the hit is never critical (Ranger 524600 shape). Live check (coa-history spell 804995, 2026-12-01): 4031 player SPELL_DAMAGE events, min 20, max 521, no level or spell power per event, so no slope fit is possible and none contradicts the DBC value."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 1.0,
+      "spell": 502339,
+      "name": "Lunar Lance (Scattered Star damage with +1000 spell power)",
+      "variant": "star_damage_sp",
+      "label_suffix": "star_damage_sp",
+      "quote": "@s:804716:0@",
+      "trigger_spell": 502339,
+      "cast_power": 2000,
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          10030,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 804995,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 255.68,
+      "wait_ms": 5000,
+      "cast_in_before": false,
+      "observe_source": "Lunar Lance 502339 carries the Deals clause of the tooltip. Scattered Star 804995 Effect[0] SCHOOL_DAMAGE EffectBasePoints 6, EffectDieSides 2, EffectRealPointsPerLevel 1.13283, BaseLevel 1, SpellLevel 1, MaxLevel 0 (SpellEffectInfo::CalcValue, SpellInfo.cpp:478-518): 6 + int(59 x 1.13283) = 72 at level 60, plus the roll of 1 or 2, so 73 or 74 (mean 73.5); the tooltip's $804995m1 reads 7.5 without the per-level points. Mentor ruling M-2 (G-44): judged against the DBC value, status 2 text-align; the client text is aligned in a separate change. Coefficient 0.182183 (spell_bonus_data and AscensionStarcallerData.h:122 agree with the tooltip, G-44 exception): CalculateLevelPenalty is 1.0 (SpellLevel 1 >= MaxLevel 0, Unit.cpp:3710-3711), reference spell power 0, so +1000 spell power (QA Test 10030, aura 345, misc 127 covers Arcane) adds 182.18: 255.18 or 256.18. One star on the dummy is consumed by the cast (Consume Scattered Stars 804716 ticks every 500 ms, AscensionStarcallerAuras.cpp:155-157): one 804995 hit. 823764 removes resists; Thundering Strikes 16255 held at -100 percent crit so the hit is never critical (Ranger 524600 shape). Live check (coa-history spell 804995, 2026-12-01): 4031 player SPELL_DAMAGE events, min 20, max 521, no level or spell power per event, so no slope fit is possible and none contradicts the DBC value."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0.5,
+      "spell": 520739,
+      "name": "Trueshot (Scattered Star damage)",
+      "variant": "star_damage",
+      "label_suffix": "star_damage",
+      "quote": "@s:804716:0@",
+      "trigger_spell": 520739,
+      "cast_power": 2000,
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 804995,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 73.5,
+      "wait_ms": 5000,
+      "cast_in_before": false,
+      "observe_source": "Trueshot 520739 carries the Deals clause of the tooltip. Scattered Star 804995 Effect[0] SCHOOL_DAMAGE EffectBasePoints 6, EffectDieSides 2, EffectRealPointsPerLevel 1.13283, BaseLevel 1, SpellLevel 1, MaxLevel 0 (SpellEffectInfo::CalcValue, SpellInfo.cpp:478-518): 6 + int(59 x 1.13283) = 72 at level 60, plus the roll of 1 or 2, so 73 or 74 (mean 73.5); the tooltip's $804995m1 reads 7.5 without the per-level points. Mentor ruling M-2 (G-44): judged against the DBC value, status 2 text-align; the client text is aligned in a separate change. Coefficient 0.182183 (spell_bonus_data and AscensionStarcallerData.h:122 agree with the tooltip, G-44 exception): CalculateLevelPenalty is 1.0 (SpellLevel 1 >= MaxLevel 0, Unit.cpp:3710-3711), reference spell power 0, so no spell power term. One star on the dummy is consumed by the cast (Consume Scattered Stars 804716 ticks every 500 ms, AscensionStarcallerAuras.cpp:155-157): one 804995 hit. 823764 removes resists; Thundering Strikes 16255 held at -100 percent crit so the hit is never critical (Ranger 524600 shape). Live check (coa-history spell 804995, 2026-12-01): 4031 player SPELL_DAMAGE events, min 20, max 521, no level or spell power per event, so no slope fit is possible and none contradicts the DBC value."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 1.0,
+      "spell": 520739,
+      "name": "Trueshot (Scattered Star damage with +1000 spell power)",
+      "variant": "star_damage_sp",
+      "label_suffix": "star_damage_sp",
+      "quote": "@s:804716:0@",
+      "trigger_spell": 520739,
+      "cast_power": 2000,
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          10030,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 804995,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 255.68,
+      "wait_ms": 5000,
+      "cast_in_before": false,
+      "observe_source": "Trueshot 520739 carries the Deals clause of the tooltip. Scattered Star 804995 Effect[0] SCHOOL_DAMAGE EffectBasePoints 6, EffectDieSides 2, EffectRealPointsPerLevel 1.13283, BaseLevel 1, SpellLevel 1, MaxLevel 0 (SpellEffectInfo::CalcValue, SpellInfo.cpp:478-518): 6 + int(59 x 1.13283) = 72 at level 60, plus the roll of 1 or 2, so 73 or 74 (mean 73.5); the tooltip's $804995m1 reads 7.5 without the per-level points. Mentor ruling M-2 (G-44): judged against the DBC value, status 2 text-align; the client text is aligned in a separate change. Coefficient 0.182183 (spell_bonus_data and AscensionStarcallerData.h:122 agree with the tooltip, G-44 exception): CalculateLevelPenalty is 1.0 (SpellLevel 1 >= MaxLevel 0, Unit.cpp:3710-3711), reference spell power 0, so +1000 spell power (QA Test 10030, aura 345, misc 127 covers Arcane) adds 182.18: 255.18 or 256.18. One star on the dummy is consumed by the cast (Consume Scattered Stars 804716 ticks every 500 ms, AscensionStarcallerAuras.cpp:155-157): one 804995 hit. 823764 removes resists; Thundering Strikes 16255 held at -100 percent crit so the hit is never critical (Ranger 524600 shape). Live check (coa-history spell 804995, 2026-12-01): 4031 player SPELL_DAMAGE events, min 20, max 521, no level or spell power per event, so no slope fit is possible and none contradicts the DBC value."
+    },
+    {
+      "spell": 561022,
+      "kind": "hit_ratio",
+      "name": "Hunter's Sight (Huntress Shot deals 25% increased damage)",
+      "variant": "damage_bonus",
+      "label_suffix": "damage_bonus",
+      "quote": "and deal 25% increased damage.",
+      "observe_spell": 680589,
+      "cast_power": 2000,
+      "weapon_set": "Sentinel",
+      "dummy_distance": 20,
+      "cast_wait_ms": 3500,
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            561046,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 33,
+      "parts": 8,
+      "expected": 1.25,
+      "expected_source": "Hunter's Sight 561022 casts Hunter's Sight 561046 (AscensionStarcallerEvents.cpp:195-196), the aura of the tooltip's next Huntress Shot: 561046 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectBasePoints 24 + 1 = 25% (the tooltip's 25% increased damage), EffectSpellClassMask[5] = 512, the family of Huntress Shot 680589, Effect[0] aura 107 the cost modifier of the first clause. The hits of Huntress Shot 680589 at the dummy 20 yd away, non-critical, without the aura (control) and with 561046 set by the harness in the treatment arm only: mean ratio 1.25. 823764 removes resists in both arms. Reference search 2026-12-02: coa-history spell 561046 and \"Hunter's Sight\": 0 events in 186 logs, so the DBC value is the expectation."
     }
   ],
   "player_observations": [],
