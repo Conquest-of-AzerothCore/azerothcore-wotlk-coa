@@ -69,11 +69,21 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-17"
+    "source_prove": "prove-17",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261201_30_reaper_client_texts.sql",
+      "commit": "ce1c40676b",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling of 2026-12-01 (Reaper ADR 0035): the client text is aligned to the server value under the trust order of ADR 0029 (live logs, then DBC values, then tooltip text).",
+      "spell": 300553,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 300553,
-    "clause": "and increases your magic resistances by ${$ppl2}.",
+    "clause": "and increases your magic resistances by ${$m2+$ppl2}.",
     "labels": [
       "300553 behaviour_metric_delta resistance_shadow",
       "300553 behaviour_metric_delta resistance_fire",
@@ -82,7 +92,18 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-17"
+    "source_prove": "prove-17",
+    "dbc_clause": "and increases your magic resistances by ${$ppl2}.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261201_30_reaper_client_texts.sql",
+      "commit": "ce1c40676b",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling of 2026-12-01 (Reaper ADR 0035): the client text is aligned to the server value under the trust order of ADR 0029 (live logs, then DBC values, then tooltip text).",
+      "spell": 300553,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 300560,
@@ -582,7 +603,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-52"
+    "source_prove": "prove-52",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261201_30_reaper_client_texts.sql",
+      "commit": "ce1c40676b",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling of 2026-12-01 (Reaper ADR 0035): the client text is aligned to the server value under the trust order of ADR 0029 (live logs, then DBC values, then tooltip text).",
+      "spell": 500484,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 500484,
@@ -596,11 +627,21 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "close2/prove-02"
+    "source_prove": "close2/prove-02",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261201_30_reaper_client_texts.sql",
+      "commit": "ce1c40676b",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling of 2026-12-01 (Reaper ADR 0035): the client text is aligned to the server value under the trust order of ADR 0029 (live logs, then DBC values, then tooltip text).",
+      "spell": 500484,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 500484,
-    "clause": "Striking enemies with Soul Strike causes the Spectral Scythe to attack that enemy and 5 nearby enemies.",
+    "clause": "Striking enemies with Soul Strike causes the Spectral Scythe to attack that enemy and 1 nearby enemy.",
     "kind": "claim",
     "claims": [
       {
@@ -616,7 +657,18 @@
     ],
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-52"
+    "source_prove": "prove-52",
+    "dbc_clause": "Striking enemies with Soul Strike causes the Spectral Scythe to attack that enemy and 5 nearby enemies.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261201_30_reaper_client_texts.sql",
+      "commit": "ce1c40676b",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling of 2026-12-01 (Reaper ADR 0035): the client text is aligned to the server value under the trust order of ADR 0029 (live logs, then DBC values, then tooltip text).",
+      "spell": 500484,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 500484,
@@ -628,7 +680,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-52"
+    "source_prove": "prove-52",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261201_30_reaper_client_texts.sql",
+      "commit": "ce1c40676b",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling of 2026-12-01 (Reaper ADR 0035): the client text is aligned to the server value under the trust order of ADR 0029 (live logs, then DBC values, then tooltip text).",
+      "spell": 500484,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 500484,
@@ -644,7 +706,17 @@
     "dropped_labels": [
       "500484 effect_value #1"
     ],
-    "reason": "The label reads an '@ext:' client extension note ('generic: client extension note, never a number'); the claim 'Threat generated by the Spectral Scythe is redirected to the Reaper.' states no value, so the label measures nothing the claim states (guide 11.1, a label drop is judged by the claim text; Ranger precedent 500103). The claim is proven by the threat_redirect and reaper_threat behaviour labels."
+    "reason": "The label reads an '@ext:' client extension note ('generic: client extension note, never a number'); the claim 'Threat generated by the Spectral Scythe is redirected to the Reaper.' states no value, so the label measures nothing the claim states (guide 11.1, a label drop is judged by the claim text; Ranger precedent 500103). The claim is proven by the threat_redirect and reaper_threat behaviour labels.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261201_30_reaper_client_texts.sql",
+      "commit": "ce1c40676b",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling of 2026-12-01 (Reaper ADR 0035): the client text is aligned to the server value under the trust order of ADR 0029 (live logs, then DBC values, then tooltip text).",
+      "spell": 500484,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 500646,
@@ -819,13 +891,34 @@
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "lot-a hits-23 compare-1/-2 (controller fold)",
-    "note": "Controller fold (M-r6-10, M-r11-10): 504537 hit_mean ok in both runs of lot A hits-23 (compare-1/-2, verify_all 20261130-145854 and -145928, build a025455ff0): 240.00 / 239.76 against 240.22 (238.28-242.16). Compare, not prove: counts from the class-end pair (G-16)."
+    "note": "Controller fold (M-r6-10, M-r11-10): 504537 hit_mean ok in both runs of lot A hits-23 (compare-1/-2, verify_all 20261130-145854 and -145928, build a025455ff0): 240.00 / 239.76 against 240.22 (238.28-242.16). Compare, not prove: counts from the class-end pair (G-16).",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261201_30_reaper_client_texts.sql",
+      "commit": "ce1c40676b",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling of 2026-12-01 (Reaper ADR 0035): the client text is aligned to the server value under the trust order of ADR 0029 (live logs, then DBC values, then tooltip text).",
+      "spell": 504537,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 504537,
-    "clause": "Damage dealt harvests a Soul Fragment, up to a maximum of 3.",
+    "clause": "Damage dealt harvests a Soul Fragment, up to a maximum of 2.",
     "labels": [],
-    "kind": "claim"
+    "kind": "claim",
+    "dbc_clause": "Damage dealt harvests a Soul Fragment, up to a maximum of 3.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261201_30_reaper_client_texts.sql",
+      "commit": "ce1c40676b",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling of 2026-12-01 (Reaper ADR 0035): the client text is aligned to the server value under the trust order of ADR 0029 (live logs, then DBC values, then tooltip text).",
+      "spell": 504537,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 504012,
@@ -840,7 +933,7 @@
   },
   {
     "spell": 504012,
-    "clause": "Blasts your target for ${$m1+0+$AP*0.05+$sps*0.1} Shadow Damage,",
+    "clause": "Blasts your target for ${$m1+$ppl1+$AP*0.05+$sps*0.1} Shadow Damage,",
     "labels": [
       "573050 behaviour_hit_ratio blast_ap",
       "573050 behaviour_hit_ratio blast_sp"
@@ -852,7 +945,7 @@
     "dropped_labels": [
       "504012 effect_value 573050e0 #0"
     ],
-    "reason": "Owner ruling Q-c1-3 v2 (server_wins, revised from tooltip_wins; 2026-11-30, trust order live logs > DBC > tooltip): Soul Harvest 573050 keeps the DBC per-level points (EffectRealPointsPerLevel 0.85, BaseLevel 2: +49 at level 60, SpellInfo.cpp:478-497), so the server value 1 + 49 + 0.05 x AP (69.7 at AP 394) is the expectation, not the tooltip's $m1+0 reading (20.7) this label judges. The behaviour label 573050 behaviour_hit_ratio blast_ap judges the server value (AP contrast ratio 1.71736). Client text: text-align."
+    "reason": "Owner ruling Q-c1-3 v2 (server_wins, revised from tooltip_wins; 2026-11-30, trust order live logs > DBC > tooltip): Soul Harvest 573050 keeps the DBC per-level points (EffectRealPointsPerLevel 0.85, BaseLevel 2: +49 at level 60, SpellInfo.cpp:478-497), so the server value 1 + 49 + 0.05 x AP (69.7 at AP 394) is the expectation, not the tooltip's $m1+0 reading (20.7) this label judges. The behaviour label 573050 behaviour_hit_ratio blast_ap judges the server value (AP contrast ratio 1.71736). Client text: text-align. Reaper ADR 0035 (2026-12-01) aligns the 573050 text to ${$m1+$ppl1+$AP*0.05+$sps*0.1}."
   },
   {
     "spell": 504012,
@@ -1363,16 +1456,28 @@
   },
   {
     "spell": 560434,
-    "clause": "Increases the critical strike chance and critical damage of Reap, Deathchaser, and Wraithblade by $s1%.",
+    "clause": "Increases the critical strike chance and critical damage of Reap, Deathchaser, and Wraithblade by $s1% and $s2%.",
     "labels": [
       "560434 effect_value e0 #0",
+      "560434 effect_value e1 #1",
       "560434 behaviour_hit_ratio reap_crit_rate_pooled",
       "560434 behaviour_hit_ratio reap_crit_damage"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-21"
+    "source_prove": "prove-21",
+    "dbc_clause": "Increases the critical strike chance and critical damage of Reap, Deathchaser, and Wraithblade by $s1%.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261201_30_reaper_client_texts.sql",
+      "commit": "ce1c40676b",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling of 2026-12-01 (Reaper ADR 0035): the client text is aligned to the server value under the trust order of ADR 0029 (live logs, then DBC values, then tooltip text).",
+      "spell": 560434,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 560478,
@@ -1497,7 +1602,7 @@
   },
   {
     "spell": 560919,
-    "clause": "Soul Strike now steals some of the target's health and Strength for $800436d, granting it to you at increased value.",
+    "clause": "Soul Strike now steals some of the target's Strength for $800436d, granting it to you at increased value.",
     "labels": [
       "560919 spell_duration 800436 #0",
       "560919 behaviour_metric_delta strength",
@@ -1506,7 +1611,18 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-16"
+    "source_prove": "prove-16",
+    "dbc_clause": "Soul Strike now steals some of the target's health and Strength for $800436d, granting it to you at increased value.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261201_30_reaper_client_texts.sql",
+      "commit": "ce1c40676b",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling of 2026-12-01 (Reaper ADR 0035): the client text is aligned to the server value under the trust order of ADR 0029 (live logs, then DBC values, then tooltip text).",
+      "spell": 560919,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 560924,
@@ -1891,11 +2007,21 @@
     "clause": "Level 20 Passive",
     "labels": [],
     "kind": "no_claim",
-    "reason": "A level-availability label line, not a gameplay claim."
+    "reason": "A level-availability label line, not a gameplay claim.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261201_30_reaper_client_texts.sql",
+      "commit": "ce1c40676b",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling of 2026-12-01 (Reaper ADR 0035): the client text is aligned to the server value under the trust order of ADR 0029 (live logs, then DBC values, then tooltip text).",
+      "spell": 570338,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 570338,
-    "clause": "Increases your spell penetration by ${-($m1+0)}, scaling with your level.",
+    "clause": "Increases your spell penetration by ${-($m1+$ppl1)}, scaling with your level.",
     "labels": [
       "570338 effect_value e0 #0",
       "570338 behaviour_metric_delta spell_pen"
@@ -1903,7 +2029,18 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-09"
+    "source_prove": "prove-09",
+    "dbc_clause": "Increases your spell penetration by ${-($m1+0)}, scaling with your level.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261201_30_reaper_client_texts.sql",
+      "commit": "ce1c40676b",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling of 2026-12-01 (Reaper ADR 0035): the client text is aligned to the server value under the trust order of ADR 0029 (live logs, then DBC values, then tooltip text).",
+      "spell": 570338,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 572213,
@@ -2996,7 +3133,7 @@
   },
   {
     "spell": 705436,
-    "clause": "Blasts your target for ${$m1+0+$AP*0.05+$sps*0.1} Shadow Damage,",
+    "clause": "Blasts your target for ${$m1+$ppl1+$AP*0.05+$sps*0.1} Shadow Damage,",
     "labels": [
       "573050 behaviour_hit_ratio blast_ap",
       "573050 behaviour_hit_ratio blast_sp"
@@ -3008,7 +3145,7 @@
     "dropped_labels": [
       "705436 effect_value 573050e0 #1"
     ],
-    "reason": "Owner ruling Q-c1-3 v2 (server_wins, revised from tooltip_wins; 2026-11-30, trust order live logs > DBC > tooltip): Soul Harvest 573050 keeps the DBC per-level points (EffectRealPointsPerLevel 0.85, BaseLevel 2: +49 at level 60, SpellInfo.cpp:478-497), so the server value 1 + 49 + 0.05 x AP (69.7 at AP 394) is the expectation, not the tooltip's $m1+0 reading (20.7) this label judges. The behaviour label 573050 behaviour_hit_ratio blast_ap judges the server value (AP contrast ratio 1.71736). Client text: text-align."
+    "reason": "Owner ruling Q-c1-3 v2 (server_wins, revised from tooltip_wins; 2026-11-30, trust order live logs > DBC > tooltip): Soul Harvest 573050 keeps the DBC per-level points (EffectRealPointsPerLevel 0.85, BaseLevel 2: +49 at level 60, SpellInfo.cpp:478-497), so the server value 1 + 49 + 0.05 x AP (69.7 at AP 394) is the expectation, not the tooltip's $m1+0 reading (20.7) this label judges. The behaviour label 573050 behaviour_hit_ratio blast_ap judges the server value (AP contrast ratio 1.71736). Client text: text-align. Reaper ADR 0035 (2026-12-01) aligns the 573050 text to ${$m1+$ppl1+$AP*0.05+$sps*0.1}."
   },
   {
     "spell": 705436,
@@ -3424,8 +3561,9 @@
   },
   {
     "spell": 707899,
-    "clause": "Deals ${$m1+0+$AP*.36} Shadow Damage to your target every 0.75 sec for $d.",
+    "clause": "Deals ${$530295m1+$530295ppl1+$AP*.36} Shadow Damage to your target every 1 sec for $d.",
     "labels": [
+      "707899 effect_value 530295e0 #0",
       "707899 behaviour_hit_ratio tick_ap",
       "707899 spell_duration 803039 #1"
     ],
@@ -3433,7 +3571,7 @@
     "dropped_labels": [
       "707899 effect_value 803039e0 #0"
     ],
-    "reason": "Status 2 by the owner trust-order rule (2026-11-30: live logs, then DBC, then tooltip; M-r11-3 \"240 period\"): Blood Frenzy 803039 ticks the DBC 169 every 999 ms (Amplitude 999, M-r6-2), not the tooltip 1 + 0.36 AP every 0.75 sec; the client text is aligned later (text-align). The dropped 707899 effect_value 803039e0 #0 judges the tooltip reading (1 against 142.84 in c0); 707899 behaviour_hit_ratio tick_ap judges the server tick with its AP term (2.1387 / 2.1387 against 2.135, lot A prove-18) and 707899 spell_duration 803039 #1 the duration (7500 ok in both c0 runs).",
+    "reason": "Status 2 by the owner trust-order rule (2026-11-30: live logs, then DBC, then tooltip; M-r11-3 \"240 period\"): Blood Frenzy 803039 ticks the DBC 169 every 999 ms (Amplitude 999, M-r6-2), not the tooltip 1 + 0.36 AP every 0.75 sec; the client text is aligned later (text-align). The dropped 707899 effect_value 803039e0 #0 judges the tooltip reading (1 against 142.84 in c0); 707899 behaviour_hit_ratio tick_ap judges the server tick with its AP term (2.1387 / 2.1387 against 2.135, lot A prove-18) and 707899 spell_duration 803039 #1 the duration (7500 ok in both c0 runs). Reaper ADR 0035 (2026-12-01) aligns the text to ${$530295m1+$530295ppl1+$AP*.36} every 1 sec; its value label 707899 effect_value 530295e0 #0 reads 169, ok in both runs of the textalign pair 20261201-132336 / -132452, build 5dc108ca.",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "lot-a prove-18 (tick_ap) + c0 compare-A/-B (spell_duration, controller fold)",
@@ -3453,7 +3591,7 @@
   },
   {
     "spell": 707908,
-    "clause": "Increases the additional Frost damage dealt by Ghostly Weapon by $s1%.",
+    "clause": "Increases the additional Frost damage dealt by Ghostly Weapon by $s1 percentage points.",
     "labels": [
       "707908 effect_value e0 #0",
       "803997 behaviour_metric_delta essence_frost_share"
@@ -3461,7 +3599,18 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-29"
+    "source_prove": "prove-29",
+    "dbc_clause": "Increases the additional Frost damage dealt by Ghostly Weapon by $s1%.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261201_30_reaper_client_texts.sql",
+      "commit": "ce1c40676b",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling of 2026-12-01 (Reaper ADR 0035): the client text is aligned to the server value under the trust order of ADR 0029 (live logs, then DBC values, then tooltip text).",
+      "spell": 707908,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 707909,
@@ -4193,7 +4342,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-47"
+    "source_prove": "prove-47",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261201_30_reaper_client_texts.sql",
+      "commit": "ce1c40676b",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling of 2026-12-01 (Reaper ADR 0035): the client text is aligned to the server value under the trust order of ADR 0029 (live logs, then DBC values, then tooltip text).",
+      "spell": 503531,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 503531,
@@ -4205,11 +4364,21 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-47"
+    "source_prove": "prove-47",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261201_30_reaper_client_texts.sql",
+      "commit": "ce1c40676b",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling of 2026-12-01 (Reaper ADR 0035): the client text is aligned to the server value under the trust order of ADR 0029 (live logs, then DBC values, then tooltip text).",
+      "spell": 503531,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 503531,
-    "clause": "causing $s2% Weapon Damage plus $s1 Frost damage.",
+    "clause": "causing $s2% of (Weapon Damage plus $s1) Frost damage.",
     "labels": [
       "503531 effect_value e1 #1",
       "503531 effect_value #2",
@@ -4222,7 +4391,18 @@
     "dropped_labels": [
       "503531 aura_amount e1 #1"
     ],
-    "reason": "Mentor M-r14-3: Dreadwake 503531 Effect[1] is 31 SPELL_EFFECT_WEAPON_PERCENT_DAMAGE (BasePoints 79 + 1 = 80, $s2), not an aura; its EffectApplyAuraName[1] 133 is a leftover field the engine never applies, so no aura amount exists to read (measured 0 against 80 in both class-end pair runs). The generator emits aura_amount whenever the effect's aura name is nonzero (values.py:890). $s2 is measured by 503531 effect_value e1 #1 (80, ok both runs) and its applied share by 503531 behaviour_hit_ratio ap (guide 11.1, a label drop is judged by the claim text: the dropped label measures no value the claim states)."
+    "reason": "Mentor M-r14-3: Dreadwake 503531 Effect[1] is 31 SPELL_EFFECT_WEAPON_PERCENT_DAMAGE (BasePoints 79 + 1 = 80, $s2), not an aura; its EffectApplyAuraName[1] 133 is a leftover field the engine never applies, so no aura amount exists to read (measured 0 against 80 in both class-end pair runs). The generator emits aura_amount whenever the effect's aura name is nonzero (values.py:890). $s2 is measured by 503531 effect_value e1 #1 (80, ok both runs) and its applied share by 503531 behaviour_hit_ratio ap (guide 11.1, a label drop is judged by the claim text: the dropped label measures no value the claim states).",
+    "dbc_clause": "causing $s2% Weapon Damage plus $s1 Frost damage.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261201_30_reaper_client_texts.sql",
+      "commit": "ce1c40676b",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling of 2026-12-01 (Reaper ADR 0035): the client text is aligned to the server value under the trust order of ADR 0029 (live logs, then DBC values, then tooltip text).",
+      "spell": 503531,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 803995,
@@ -4372,7 +4552,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-34"
+    "source_prove": "prove-34",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261201_30_reaper_client_texts.sql",
+      "commit": "ce1c40676b",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling of 2026-12-01 (Reaper ADR 0035): the client text is aligned to the server value under the trust order of ADR 0029 (live logs, then DBC values, then tooltip text).",
+      "spell": 804054,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 804054,
@@ -4387,7 +4577,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-34"
+    "source_prove": "prove-34",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261201_30_reaper_client_texts.sql",
+      "commit": "ce1c40676b",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling of 2026-12-01 (Reaper ADR 0035): the client text is aligned to the server value under the trust order of ADR 0029 (live logs, then DBC values, then tooltip text).",
+      "spell": 804054,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 804054,
@@ -4398,11 +4598,21 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-34"
+    "source_prove": "prove-34",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261201_30_reaper_client_texts.sql",
+      "commit": "ce1c40676b",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling of 2026-12-01 (Reaper ADR 0035): the client text is aligned to the server value under the trust order of ADR 0029 (live logs, then DBC values, then tooltip text).",
+      "spell": 804054,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 804054,
-    "clause": "Stalking a Humanoid will apply Anxiety to them.",
+    "clause": "Stalking an enemy will apply Anxiety to them.",
     "labels": [
       "804054 behaviour_metric_delta anxiety_humanoid_1",
       "804054 behaviour_metric_delta anxiety_humanoid_2",
@@ -4423,7 +4633,18 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-34"
+    "source_prove": "prove-34",
+    "dbc_clause": "Stalking a Humanoid will apply Anxiety to them.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261201_30_reaper_client_texts.sql",
+      "commit": "ce1c40676b",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling of 2026-12-01 (Reaper ADR 0035): the client text is aligned to the server value under the trust order of ADR 0029 (live logs, then DBC values, then tooltip text).",
+      "spell": 804054,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 804054,
@@ -4435,7 +4656,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-34"
+    "source_prove": "prove-34",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261201_30_reaper_client_texts.sql",
+      "commit": "ce1c40676b",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling of 2026-12-01 (Reaper ADR 0035): the client text is aligned to the server value under the trust order of ADR 0029 (live logs, then DBC values, then tooltip text).",
+      "spell": 804054,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 804311,
@@ -5193,7 +5424,7 @@
   },
   {
     "spell": 805719,
-    "clause": "Erupt with ghastly force whenever you harvest a Reaped Soul, dealing ${($805720d*1000/$805720T1)*($805720m1+$805720ppl1+$STA*0.035+$AP*0.05)} Spellshadow Damage to nearby enemies over $805720d.",
+    "clause": "Erupt with ghastly force whenever you harvest a Reaped Soul, dealing ${($805720d*1000/$805720T1+1)*($805720m1+$805720ppl1+$STA*0.035+$AP*0.05)} Spellshadow Damage to nearby enemies over $805720d.",
     "labels": [
       "805719 effect_value 805720e0 #0",
       "805719 spell_duration 805720 #1",
@@ -5202,7 +5433,18 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-40"
+    "source_prove": "prove-40",
+    "dbc_clause": "Erupt with ghastly force whenever you harvest a Reaped Soul, dealing ${($805720d*1000/$805720T1)*($805720m1+$805720ppl1+$STA*0.035+$AP*0.05)} Spellshadow Damage to nearby enemies over $805720d.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261201_30_reaper_client_texts.sql",
+      "commit": "ce1c40676b",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling of 2026-12-01 (Reaper ADR 0035): the client text is aligned to the server value under the trust order of ADR 0029 (live logs, then DBC values, then tooltip text).",
+      "spell": 805719,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 807740,
@@ -5294,16 +5536,27 @@
   },
   {
     "spell": 807415,
-    "clause": "Your Physical damage dealt to enemies now grants Crimson Thirst for $805709d,",
+    "clause": "Your Physical damage dealt to enemies now grants Crimson Thirst for $807416d,",
     "labels": [
-      "807415 spell_duration 805709 #0",
+      "807415 spell_duration 807416 #0",
       "807415 behaviour_metric_delta grant",
       "807415 behaviour_metric_delta duration"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-18"
+    "source_prove": "prove-18",
+    "dbc_clause": "Your Physical damage dealt to enemies now grants Crimson Thirst for $805709d,",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261201_30_reaper_client_texts.sql",
+      "commit": "ce1c40676b",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling of 2026-12-01 (Reaper ADR 0035): the client text is aligned to the server value under the trust order of ADR 0029 (live logs, then DBC values, then tooltip text).",
+      "spell": 807415,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 807415,
@@ -5315,7 +5568,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-18"
+    "source_prove": "prove-18",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261201_30_reaper_client_texts.sql",
+      "commit": "ce1c40676b",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling of 2026-12-01 (Reaper ADR 0035): the client text is aligned to the server value under the trust order of ADR 0029 (live logs, then DBC values, then tooltip text).",
+      "spell": 807415,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 807415,
@@ -5328,7 +5591,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-18"
+    "source_prove": "prove-18",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261201_30_reaper_client_texts.sql",
+      "commit": "ce1c40676b",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling of 2026-12-01 (Reaper ADR 0035): the client text is aligned to the server value under the trust order of ADR 0029 (live logs, then DBC values, then tooltip text).",
+      "spell": 807415,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 807415,
@@ -5341,7 +5614,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-18"
+    "source_prove": "prove-18",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261201_30_reaper_client_texts.sql",
+      "commit": "ce1c40676b",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling of 2026-12-01 (Reaper ADR 0035): the client text is aligned to the server value under the trust order of ADR 0029 (live logs, then DBC values, then tooltip text).",
+      "spell": 807415,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 807415,
@@ -5353,7 +5636,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-18"
+    "source_prove": "prove-18",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261201_30_reaper_client_texts.sql",
+      "commit": "ce1c40676b",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling of 2026-12-01 (Reaper ADR 0035): the client text is aligned to the server value under the trust order of ADR 0029 (live logs, then DBC values, then tooltip text).",
+      "spell": 807415,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 807415,
@@ -5365,7 +5658,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-18"
+    "source_prove": "prove-18",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261201_30_reaper_client_texts.sql",
+      "commit": "ce1c40676b",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling of 2026-12-01 (Reaper ADR 0035): the client text is aligned to the server value under the trust order of ADR 0029 (live logs, then DBC values, then tooltip text).",
+      "spell": 807415,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 807419,

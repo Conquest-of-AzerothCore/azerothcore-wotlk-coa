@@ -58,6 +58,14 @@ the streamed words too.
   `AscensionCompat::BuildSpellPatchRows` streams the rows at login.
 - `scenarios/reaper-ruling-client-texts.json` reads each streamed row from SMSG_PATCH_SPELL (opcode 2346): the aligned
   words are present and the replaced ones absent, with Runeshroud `500639` as the stream control.
+- The class generation follows the new tokens: four generated scenarios change (`passive-560434` and `value-560434`
+  gain Effect[1], `value-707899` reads `530295e0` in place of `803039e0`, `value-807415` reads the `807416` duration),
+  and `snapshots/reaper.json` is rewritten. The quotes of `classes/reaper.json` that cite the changed words follow
+  them. A focused pair of those four scenarios on the build of `ae135d929b` (worldserver `5dc108ca`, runs
+  20261201-132336 and -132452) reads `560434 effect_value e1 #1` 15, `707899 effect_value 530295e0 #0` 169 and
+  `807415 spell_duration 807416 #0` 15000, ok in both runs; the ledger names these labels. Its one alert,
+  `560434 e0 spell_done_crit_chance 573053`, is the alert of c0 (`compare-A`), unchanged by the text.
+- The status of the record's parts (report section 2.3) is not recounted here.
 - The client render of the new expressions (`${$m2+$ppl2}`, `${-($m1+$ppl1)}`, the `530295` tokens, the rounding of
   49.3 per-level points) was not checked in a lab client: the owner waived D-217 for this PR. Whether the installed
   `patch-ZG` MPQ must be rebuilt for the text to show is a release step outside this change and was not verified.
