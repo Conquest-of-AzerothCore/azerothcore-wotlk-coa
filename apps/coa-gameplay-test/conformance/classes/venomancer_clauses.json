@@ -223,7 +223,7 @@
     "spell": 300682,
     "clause": "Increases the damage of Blight Venom by $s1%.",
     "labels": [
-      "300682 effect_value e0 #0"
+      "300682 behaviour_hit_ratio blight_damage"
     ],
     "kind": "claim"
   },
@@ -324,7 +324,7 @@
     "spell": 301364,
     "clause": "Increases the damage of Blight Venom by $s1%.",
     "labels": [
-      "301364 effect_value e0 #0"
+      "301364 behaviour_hit_ratio blight_damage"
     ],
     "kind": "claim"
   },
@@ -504,7 +504,7 @@
     "spell": 503854,
     "clause": "Increases the damage dealt by Venom Fang by $s1%",
     "labels": [
-      "503854 effect_value e0 #0"
+      "503854 behaviour_hit_ratio fang_damage"
     ],
     "kind": "claim"
   },
@@ -515,13 +515,14 @@
       {
         "claim": "and causes it to increase the target's chance to be critically struck by spells by $572055s1%",
         "labels": [
-          "503854 effect_value 572055e0 #1"
+          "503854 behaviour_metric_delta crit_taken",
+          "503854 behaviour_hit_ratio crit_rate"
         ]
       },
       {
         "claim": "for $572055d",
         "labels": [
-          "503854 spell_duration 572055 #2"
+          "503854 behaviour_metric_delta crit_duration"
         ]
       }
     ],
@@ -1015,7 +1016,8 @@
     "spell": 504375,
     "clause": "Critical strikes with Venom Fang and Nerubian Sting now deals an additional $s1% of their direct damage instantly as Nature damage.",
     "labels": [
-      "504375 effect_value e0 #0"
+      "504375 behaviour_metric_delta crit_extra_fang",
+      "504375 behaviour_metric_delta crit_extra_sting"
     ],
     "kind": "claim"
   },
@@ -1117,7 +1119,10 @@
     "spell": 504704,
     "clause": "Increases critical damage dealt by Widow's Kiss, Widowmaker and Venom Fang by $s1% against Poisoned targets.",
     "labels": [
-      "504704 effect_value e0 #0"
+      "504704 behaviour_hit_ratio fang_poisoned",
+      "504704 behaviour_hit_ratio fang_unpoisoned",
+      "504704 behaviour_hit_ratio widowmaker_poisoned",
+      "504704 behaviour_hit_ratio kiss_poisoned"
     ],
     "kind": "claim"
   },
@@ -2165,7 +2170,8 @@
     "spell": 680871,
     "clause": "Each stack of Nerubian Sting now increases the damage dealt to the target by your Widowmaker and Venom Fang by $s1%.",
     "labels": [
-      "680871 effect_value e0 #0"
+      "680871 behaviour_hit_ratio fang_three_stacks",
+      "680871 behaviour_hit_ratio widowmaker_three_stacks"
     ],
     "kind": "claim"
   },
@@ -3212,12 +3218,14 @@
       {
         "claim": "While in Skulk, you deal $707358s1% increased damage.",
         "labels": [
-          "706026 effect_value 707358e0 #0"
+          "706026 behaviour_hit_ratio skulk_damage"
         ]
       },
       {
         "claim": "and for 4 seconds after leaving it",
-        "labels": []
+        "labels": [
+          "706026 behaviour_metric_delta after_leaving"
+        ]
       }
     ],
     "kind": "claim"
@@ -3310,7 +3318,8 @@
     "spell": 706038,
     "clause": "Increases the spell power scaling of Withering Venom by $s1%.",
     "labels": [
-      "706038 effect_value e0 #0"
+      "706038 behaviour_hit_ratio sp_zero",
+      "706038 behaviour_hit_ratio sp_large"
     ],
     "kind": "claim"
   },
@@ -4282,7 +4291,9 @@
   {
     "spell": 572901,
     "clause": "Consumes Brood Marks",
-    "labels": [],
+    "labels": [
+      "572901 behaviour_metric_delta consumes_marks"
+    ],
     "kind": "claim"
   },
   {
@@ -4292,12 +4303,15 @@
       {
         "claim": "over $d.",
         "labels": [
-          "572901 aura_duration_ms #0"
+          "572901 behaviour_metric_delta duration_expiry"
         ]
       },
       {
         "claim": "Spray poison upon an enemy and nearby enemies, dealing Nature damage",
-        "labels": []
+        "labels": [
+          "572901 behaviour_metric_delta nearby_struck",
+          "572901 behaviour_metric_delta nearby_outside"
+        ]
       }
     ],
     "kind": "claim"
@@ -4306,7 +4320,7 @@
     "spell": 572901,
     "clause": "1 Mark: ${(($d*1000/$T1)*(139+0+$spn*.15))*1.25} Nature damage.",
     "labels": [
-      "572901 effect_value #1"
+      "572901 behaviour_metric_delta marks_1"
     ],
     "kind": "claim"
   },
@@ -4314,7 +4328,7 @@
     "spell": 572901,
     "clause": "2 Marks: ${(($d*1000/$T1)*(139+0+$spn*.15))*1.60} Nature damage.",
     "labels": [
-      "572901 effect_value #2"
+      "572901 behaviour_metric_delta marks_2"
     ],
     "kind": "claim"
   },
@@ -4322,7 +4336,7 @@
     "spell": 572901,
     "clause": "3 Marks: ${(($d*1000/$T1)*(139+0+$spn*.15))*2.05} Nature damage.",
     "labels": [
-      "572901 effect_value #3"
+      "572901 behaviour_metric_delta marks_3"
     ],
     "kind": "claim"
   },
@@ -4330,7 +4344,7 @@
     "spell": 572901,
     "clause": "4 Marks: ${(($d*1000/$T1)*(139+0+$spn*.15))*2.60} Nature damage.",
     "labels": [
-      "572901 effect_value #4"
+      "572901 behaviour_metric_delta marks_4"
     ],
     "kind": "claim"
   },
@@ -4338,7 +4352,7 @@
     "spell": 572901,
     "clause": "5 Marks: ${(($d*1000/$T1)*(139+0+$spn*.15))*3.50} Nature damage.",
     "labels": [
-      "572901 effect_value #5"
+      "572901 behaviour_metric_delta marks_5"
     ],
     "kind": "claim"
   },
@@ -5556,7 +5570,9 @@
   {
     "spell": 573342,
     "clause": "Consumes Brood Marks",
-    "labels": [],
+    "labels": [
+      "573342 behaviour_metric_delta consumes_marks"
+    ],
     "kind": "claim"
   },
   {
@@ -5566,16 +5582,21 @@
       {
         "claim": "for $800884d.",
         "labels": [
-          "573342 spell_duration 800884 #0"
+          "573342 behaviour_metric_delta reduction_duration"
         ]
       },
       {
         "claim": "Inject shadow venom into an enemy, dealing Shadow damage",
-        "labels": []
+        "labels": [
+          "573342 behaviour_metric_delta shadow_hit"
+        ]
       },
       {
         "claim": "and reducing their healing received by 50%",
-        "labels": []
+        "labels": [
+          "573342 behaviour_metric_delta reduction_amount",
+          "573342 behaviour_metric_delta reduction_heal"
+        ]
       }
     ],
     "kind": "claim"
@@ -5584,7 +5605,7 @@
     "spell": 573342,
     "clause": "1 Mark: ${(35+$sps*0.45)*1.25} Shadow damage.",
     "labels": [
-      "573342 effect_value #1"
+      "573342 behaviour_metric_delta marks_1"
     ],
     "kind": "claim"
   },
@@ -5592,7 +5613,7 @@
     "spell": 573342,
     "clause": "2 Marks: ${(35+$sps*0.45)*1.60} Shadow damage.",
     "labels": [
-      "573342 effect_value #2"
+      "573342 behaviour_metric_delta marks_2"
     ],
     "kind": "claim"
   },
@@ -5600,7 +5621,7 @@
     "spell": 573342,
     "clause": "3 Marks: ${(35+$sps*0.45)*2.05} Shadow damage.",
     "labels": [
-      "573342 effect_value #3"
+      "573342 behaviour_metric_delta marks_3"
     ],
     "kind": "claim"
   },
@@ -5608,7 +5629,7 @@
     "spell": 573342,
     "clause": "4 Marks: ${(35+$sps*0.45)*2.60} Shadow damage.",
     "labels": [
-      "573342 effect_value #4"
+      "573342 behaviour_metric_delta marks_4"
     ],
     "kind": "claim"
   },
@@ -5616,7 +5637,7 @@
     "spell": 573342,
     "clause": "5 Marks: ${(35+$sps*0.45)*3.50} Shadow damage.",
     "labels": [
-      "573342 effect_value #5"
+      "573342 behaviour_metric_delta marks_5"
     ],
     "kind": "claim"
   },
@@ -5793,7 +5814,7 @@
     "spell": 804969,
     "clause": "Increases the effectiveness of Brood Marks by $s1%",
     "labels": [
-      "804969 effect_value e0 #0"
+      "804969 behaviour_hit_ratio marks_effectiveness"
     ],
     "kind": "claim"
   },
@@ -5801,7 +5822,8 @@
     "spell": 804969,
     "clause": "and your hit chance by $s2%.",
     "labels": [
-      "804969 effect_value e1 #1"
+      "804969 behaviour_metric_delta spell_hit",
+      "804969 behaviour_metric_delta melee_hit"
     ],
     "kind": "claim"
   },
@@ -7314,7 +7336,8 @@
       {
         "claim": "Increases the tick rate of Rotfang by $s1%",
         "labels": [
-          "807601 effect_value e0 #0"
+          "807601 behaviour_metric_delta tick_period",
+          "807601 behaviour_metric_delta tick_period_control"
         ]
       },
       {

@@ -6054,6 +6054,9 @@
       "trigger_only_after": true,
       "target": "caster",
       "measure_actor": "caster",
+      "learn": [
+        803183
+      ],
       "after_trigger_casts": [
         {
           "spell": 803183,
@@ -6067,70 +6070,22 @@
       "before_expected": 0,
       "expected": 1,
       "tolerance": 0,
-      "wait_ms": 3100,
-      "expiry_wait_ms": 1300,
+      "wait_ms": 3500,
+      "expiry_wait_ms": 1000,
       "after_expiry_expected": 0,
       "expire_ms": 500,
+      "game_time": {
+        "after": [
+          4900,
+          5700
+        ],
+        "expired": [
+          5950,
+          6700
+        ]
+      },
       "void_on_cast_failure": true,
-      "observe_source": "AscensionVenomancer.cpp:403-407 (Refresh, every 500 ms: with Skulk 800843 and 706026 the helper 707358 is applied and set to 4000 ms; once Skulk is gone it is no longer refreshed). 707358 Effect[0] aura 79 MOD_DAMAGE_PERCENT_DONE 30. Skulk is cast for real, then Beetle Form 803183 is cast for real 1500 ms later: the Spider Form is replaced and AscensionVenomancerAuras.cpp:221-226 removes Skulk with it, whose removal applies the helper for 4000 ms (:215-219); about 3.2 s after that cast the helper is still on the caster and about 4.5 s after it, it is gone (the before phase makes no cast: control 0). Reference search 2026-11-30: coa-history spell 706026 and 707358 (0 events (passive and helper)); bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Bugging 29-77-8-7a \"Harmful spells cast out of Skulk increase the damage you deal to the enemy by 30% for 4 seconds\" (older wording); installed /srv/coa/server-data/dbc Spell.dbc governs."
-    },
-    {
-      "spell": 706026,
-      "name": "DIAG diag_beetle_fail",
-      "kind": "metric_delta",
-      "variant": "diag_beetle_fail",
-      "label_suffix": "diag_beetle_fail",
-      "quote": "and for 4 seconds after leaving it",
-      "trigger_spell": 800843,
-      "gate_timing": "start",
-      "trigger_only_after": true,
-      "target": "caster",
-      "measure_actor": "caster",
-      "after_trigger_casts": [
-        {
-          "spell": 803183,
-          "delay_ms": 1500
-        }
-      ],
-      "metric": "cast_failure",
-      "fields": {
-        "spell": 803183
-      },
-      "before_expected": 0,
-      "expected": 0,
-      "tolerance": 0,
-      "wait_ms": 1200,
-      "expire_ms": 500,
-      "observe_source": "diag"
-    },
-    {
-      "spell": 706026,
-      "name": "DIAG diag_skulk_fail",
-      "kind": "metric_delta",
-      "variant": "diag_skulk_fail",
-      "label_suffix": "diag_skulk_fail",
-      "quote": "and for 4 seconds after leaving it",
-      "trigger_spell": 800843,
-      "gate_timing": "start",
-      "trigger_only_after": true,
-      "target": "caster",
-      "measure_actor": "caster",
-      "after_trigger_casts": [
-        {
-          "spell": 803183,
-          "delay_ms": 1500
-        }
-      ],
-      "metric": "cast_failure",
-      "fields": {
-        "spell": 800843
-      },
-      "before_expected": 0,
-      "expected": 0,
-      "tolerance": 0,
-      "wait_ms": 1200,
-      "expire_ms": 500,
-      "observe_source": "diag"
+      "observe_source": "AscensionVenomancerAuras.cpp:215-219: when Skulk 800843 ends on a caster with 706026, 707358 (Effect[0] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE +30) is cast and set to 4000 ms; AscensionVenomancer.cpp:403-407 keeps it refreshed only while Skulk is present. Skulk is cast for real (Spider Form 800841, its CasterAuraSpell, set by the harness) and Beetle Form 803183 (learned, a self shapeshift with no SPELL_ATTR1_ALLOW_WHILE_STEALTHED) is cast for real 1500 ms later: the Spider Form is replaced and AscensionVenomancerAuras.cpp:221-226 removes Skulk with it (Skulk also carries AURA_INTERRUPT_FLAG_CAST, Spell::prepare, Spell.cpp:3758-3773). The same casts run in the control phase before the talent is learned (the helper is never applied: 0); with 706026 learned the helper is on the caster 3500 ms after the Beetle Form cast (about 3.6 s after Skulk ended) and gone 1000 ms later (about 4.6 s), each inside its game-time window, so a window 10% short (3.6 s) would be gone at the first read and 10% long (4.4 s) is still there at the second. An earlier design cast Venom Fang, a striker hit and Beetle Form without learning them: none was cast, so Skulk was never left. Reference search 2026-12-01 (coa-history spell 706026 and 707358, 186 logs): 0 events (passive and helper); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Bugging 706026 \"Harmful spells cast out of Skulk increase the damage you deal to the enemy by 30% for 4 seconds.\" (older wording); the installed /srv/coa/server-data/dbc Spell.dbc governs."
     },
     {
       "spell": 92143,
@@ -17054,6 +17009,1738 @@
       ],
       "repeats": 10,
       "observe_source": "Serpent Lord Hidden 800293 (set on a Spider Form caster that has 805104, AscensionVenomancer.cpp:384) Effect[1] aura 149 SPELL_AURA_REDUCE_PUSHBACK, BasePoints 49 + 1 = 50 ($800293s2); stock pushback (Spell::Delayed) delays a cast per damaging hit, less the REDUCE_PUSHBACK percent. The Necromancer game-time design (ADR 0543, Lich Essence 802988 with the reducer learned): four Lichfrost 501978 casts (2500 ms, mana 1373 set before each) at the dummy in one scenario with Spider Form 800841 held on the caster: unhit and hit once by the passive striker's Light of the Naaru 41394 1000 ms into the cast before Serpent Lord is learned, then Serpent Lord learned (a real learn) and again unhit and hit; each cast start, strike and casting poll is stamped with game_time_ms, so reduction = 1 - (reduced hit end - reduced unhit end) / (hit end - unhit end), bracketed by the polls and judged in the G-19 band 47.5..52.5 around 50; every cast repeated 10 times (ADR 0546). Serpent Lord changes no cast time here (the windows of the reduced casts equal the unreduced ones). Reference search 2026-12-01: coa-history spell 805104 and 800293 (186 logs): 0 events; ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust) Serpent Lord 29-77-2-9 'spell pushback from enemy attacks is reduced by 50%'; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 807601,
+      "name": "Rotting Sores (Rotfang ticks every 2400 ms)",
+      "kind": "hit_period",
+      "variant": "tick_period",
+      "label_suffix": "tick_period",
+      "quote": "Increases the tick rate of Rotfang by $s1%",
+      "trigger_spell": 804977,
+      "hit_spell": 804977,
+      "expected_ms": 2400,
+      "window": [
+        0,
+        8200
+      ],
+      "fixtures": [
+        [
+          804972,
+          "caster"
+        ],
+        [
+          823764,
+          "caster"
+        ]
+      ],
+      "poll_ms": 10,
+      "observe_source": "Rotfang 804977 Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectAmplitude 3000 ms (Spell.dbc); the caster aura Brood Mark 804972 (CasterAuraSpell of Rotfang) and the no-resist aura 823764 are set on the caster as precondition fixtures. The Rotfang hits on the dummy are polled with game-time stamps and (last - first) / (hits - 1) is the tick period. 807601 Effect[0] aura 108 SPELLMOD_ACTIVATION_TIME BasePoints -21 + 1 = -20% ($s1 = 20) on the Rotfang mask: AuraEffect::CalculatePeriodic applies SPELLMOD_ACTIVATION_TIME to the amplitude (SpellAuraEffects.cpp:723-725), so the period with the talent is 3000 x 0.8 = 2400 ms and 3000 ms without it (the control). The data reading governs, as for Ranger Razorquills 705072 (the tooltip rate reading would be 3000 / 1.2 = 2500 ms, 4% from 2400 and inside the same 5% band: the pair does not separate the two readings, and a talent that does nothing (3000) or applies twice (1800) is outside the band). Reference search 2026-12-01 (coa-history spell 807601, 186 logs): 0 events (passive); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): \"Increases the tick rate of Rotfang by -20% and allows its periodic damage dealt to critically strike.\" (the same -20% reading as the DBC); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "learn": [
+        807601
+      ]
+    },
+    {
+      "spell": 807601,
+      "name": "Rotting Sores (Rotfang ticks every 3000 ms without the talent)",
+      "kind": "hit_period",
+      "variant": "tick_period_control",
+      "label_suffix": "tick_period_control",
+      "quote": "Increases the tick rate of Rotfang by $s1%",
+      "trigger_spell": 804977,
+      "hit_spell": 804977,
+      "expected_ms": 3000,
+      "window": [
+        0,
+        9600
+      ],
+      "fixtures": [
+        [
+          804972,
+          "caster"
+        ],
+        [
+          823764,
+          "caster"
+        ]
+      ],
+      "poll_ms": 10,
+      "observe_source": "Rotfang 804977 Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectAmplitude 3000 ms (Spell.dbc); the caster aura Brood Mark 804972 (CasterAuraSpell of Rotfang) and the no-resist aura 823764 are set on the caster as precondition fixtures. The Rotfang hits on the dummy are polled with game-time stamps and (last - first) / (hits - 1) is the tick period. 807601 Effect[0] aura 108 SPELLMOD_ACTIVATION_TIME BasePoints -21 + 1 = -20% ($s1 = 20) on the Rotfang mask: AuraEffect::CalculatePeriodic applies SPELLMOD_ACTIVATION_TIME to the amplitude (SpellAuraEffects.cpp:723-725), so the period with the talent is 3000 x 0.8 = 2400 ms and 3000 ms without it (the control). The data reading governs, as for Ranger Razorquills 705072 (the tooltip rate reading would be 3000 / 1.2 = 2500 ms, 4% from 2400 and inside the same 5% band: the pair does not separate the two readings, and a talent that does nothing (3000) or applies twice (1800) is outside the band). Reference search 2026-12-01 (coa-history spell 807601, 186 logs): 0 events (passive); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): \"Increases the tick rate of Rotfang by -20% and allows its periodic damage dealt to critically strike.\" (the same -20% reading as the DBC); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 300682,
+      "name": "Venomagus rank 1 (Blight Venom damage +20%)",
+      "kind": "hit_ratio",
+      "variant": "blight_damage",
+      "label_suffix": "blight_damage",
+      "quote": "Increases the damage of Blight Venom by $s1%.",
+      "metric": "spell_damage_total",
+      "expected": 1.2,
+      "observe_spell": 805896,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          300682
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "cast_wait_ms": 3500,
+      "clear_observed": true,
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 20 (300682 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 22 SPELLMOD_DOT, BasePoints 19 + 1; class mask word 2 = 256 = SpellFamilyFlags[2] of Blight Venom 805896, Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, 1000 ms ticks, DurationIndex 32 = 6000 ms; Spell.dbc). Blight Venom 805896 is cast at the dummy (the poison the Venom 805776 applies on its own proc) with no-resist aura 823764 so no tick is partly resisted; the aura is cleared after every trial, so each trial reads the first three ticks of a fresh aura. Control: 300682 not learned; treatment: learned. Expected mean ratio 1.2 (flat modifier of the tick, the integer truncation of a 140-point tick moves the ratio by under 0.01 points; the band is the larger of 5% of the stated bonus and 2 points, so a talent that does nothing (1.0) or applies twice (1.4) is outside it). Reference search 2026-12-01 (coa-history spell 300682 and 805896, 186 logs): 300682: 0 events (passive); 805896: 193196 periodic damage events in 88 logs, aggregates only (mean 350), so no with/without contrast is available; bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Venomagus 300682 \"Increases the damage of Blight Venom by 20%.\" (rank 1); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 301364,
+      "name": "Venomagus rank 2 (Blight Venom damage +40%)",
+      "kind": "hit_ratio",
+      "variant": "blight_damage",
+      "label_suffix": "blight_damage",
+      "quote": "Increases the damage of Blight Venom by $s1%.",
+      "metric": "spell_damage_total",
+      "expected": 1.4,
+      "observe_spell": 805896,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          301364
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "cast_wait_ms": 3500,
+      "clear_observed": true,
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 40 (301364 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 22 SPELLMOD_DOT, BasePoints 39 + 1; class mask word 2 = 256 = SpellFamilyFlags[2] of Blight Venom 805896, Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, 1000 ms ticks, DurationIndex 32 = 6000 ms; Spell.dbc). Blight Venom 805896 is cast at the dummy (the poison the Venom 805776 applies on its own proc) with no-resist aura 823764 so no tick is partly resisted; the aura is cleared after every trial, so each trial reads the first three ticks of a fresh aura. Control: 301364 not learned; treatment: learned. Expected mean ratio 1.4 (flat modifier of the tick, the integer truncation of a 140-point tick moves the ratio by under 0.01 points; the band is the larger of 5% of the stated bonus and 2 points, so a talent that does nothing (1.0) or applies twice (1.8) is outside it). Reference search 2026-12-01 (coa-history spell 301364 and 805896, 186 logs): 301364: 0 events (passive); 805896: 193196 periodic damage events in 88 logs, aggregates only (mean 350), so no with/without contrast is available; bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Venomagus 300682 \"Increases the damage of Blight Venom by 20%.\" (rank 1); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 503854,
+      "name": "Potency (Venom Fang damage +15%)",
+      "kind": "hit_ratio",
+      "variant": "fang_damage",
+      "label_suffix": "fang_damage",
+      "quote": "Increases the damage dealt by Venom Fang by $s1%",
+      "metric": "spell_damage_total",
+      "expected": 1.15,
+      "observe_spell": 502903,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          503854
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "parts": 2,
+      "observe_source": "$s1 = 15 (503854 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 0 SPELLMOD_DAMAGE, BasePoints 14 + 1; class mask SpellFamilyFlags[1] 16384 = Venom Fang 502903; Spell.dbc). Non-critical Venom Fang hits at the dummy (the critical filter drops the hits the Potency aura 572055 makes critical in the treatment arm), no-resist aura 823764; 503854 learned in the treatment arm only (control). Expected mean ratio 1.15; a talent that does nothing (1.0) or applies twice (1.30) is outside the band (the larger of 5% of 15 and 2 points). Reference search 2026-12-01 (coa-history spell 503854 and 572055, 186 logs): 503854: 0 events (passive); 572055: SPELL_AURA_APPLIED 1 and SPELL_AURA_REFRESH 1 in 1 log (the aura exists in play, no duration read); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Potency 503854 \"Increases the damage dealt by Venom Fang by 15% and causes it to increase the target's chance to be critically struck by spells by 3% for 15 seconds.\" (the same figures); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 503854,
+      "name": "Potency (the target is critically struck by spells 3% more often)",
+      "kind": "metric_delta",
+      "variant": "crit_taken",
+      "label_suffix": "crit_taken",
+      "quote": "and causes it to increase the target's chance to be critically struck by spells by $572055s1%",
+      "trigger_spell": 502903,
+      "target": "dummy",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_taken_crit_chance",
+      "fields": {
+        "spell": 502903,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "expected_gain": 3,
+      "tolerance": 0.01,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$572055s1 = 3 (572055 Effect[0] aura 197 SPELL_AURA_MOD_ATTACKER_SPELL_AND_WEAPON_CRIT_CHANCE, MiscValue 127, BasePoints 2 + 1, applied to the enemy; AscensionVenomancerEvents.cpp:72 and :177 cast it on a Venom Fang or Widow's Kiss hit of the Potency holder, ProcChance 100). The critical chance of Venom Fang 502903 against the dummy (Player::SpellDoneCritChance then Unit::SpellTakenCritChance of the dummy, metric spell_taken_crit_chance) is read after a real Venom Fang in the control phase (talent unknown: no aura) and again after a real Venom Fang with 503854 learned: the gain is 3 points (tolerance 0.01 excludes 0 and 6). Reference search 2026-12-01 (coa-history spell 503854 and 572055, 186 logs): 503854: 0 events (passive); 572055: SPELL_AURA_APPLIED 1 and SPELL_AURA_REFRESH 1 in 1 log (the aura exists in play, no duration read); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Potency 503854 \"Increases the damage dealt by Venom Fang by 15% and causes it to increase the target's chance to be critically struck by spells by 3% for 15 seconds.\" (the same figures); the installed /srv/coa/server-data/dbc Spell.dbc governs. The no-resist aura 823764 is set on the caster in each phase, so the hit cannot be fully resisted (a precondition fixture, not the subject)."
+    },
+    {
+      "spell": 503854,
+      "name": "Potency (the crit aura lasts 15 s: held at 14.4 s, gone at 15.8 s)",
+      "kind": "metric_delta",
+      "variant": "crit_duration",
+      "label_suffix": "crit_duration",
+      "quote": "for $572055d",
+      "trigger_spell": 502903,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 100,
+      "metric": "aura",
+      "fields": {
+        "spell": 572055
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 14300,
+      "expiry_wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          14250,
+          14750
+        ],
+        "expired": [
+          15750,
+          16300
+        ]
+      },
+      "observe_source": "$572055d = 15 s (572055 DurationIndex 8 = 15000 ms, Spell.dbc; the data check reads 15000). A real Venom Fang at the dummy with 503854 learned at the start puts 572055 on the dummy (the control read before the cast is 0); the aura is read 14.3 s after the cast (about 14.1 s old, present) and 1.5 s later (about 15.7 s, gone), each inside its game-time window, so a duration 10% short (13.5 s) is gone at the first read and 10% long (16.5 s) is still there at the second. Reference search 2026-12-01 (coa-history spell 503854 and 572055, 186 logs): 503854: 0 events (passive); 572055: SPELL_AURA_APPLIED 1 and SPELL_AURA_REFRESH 1 in 1 log (the aura exists in play, no duration read); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Potency 503854 \"Increases the damage dealt by Venom Fang by 15% and causes it to increase the target's chance to be critically struck by spells by 3% for 15 seconds.\" (the same figures); the installed /srv/coa/server-data/dbc Spell.dbc governs. The no-resist aura 823764 is set on the caster in each phase, so the hit cannot be fully resisted (a precondition fixture, not the subject)."
+    },
+    {
+      "spell": 504375,
+      "name": "Deadly Neurotoxins (a critical Venom Fang deals 25% of its damage again as Nature damage)",
+      "kind": "metric_delta",
+      "variant": "crit_extra_fang",
+      "label_suffix": "crit_extra_fang",
+      "quote": "Critical strikes with Venom Fang and Nerubian Sting now deals an additional $s1% of their direct damage instantly as Nature damage.",
+      "trigger_spell": 502903,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 100,
+      "force_crit": "spell",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 504794,
+        "target": "dummy"
+      },
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 502903,
+          "target": "dummy"
+        },
+        "increments": true
+      },
+      "before_expected": 0,
+      "expected": 0.25,
+      "tolerance": 0.005,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 25 (504375 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL, BasePoints 24 + 1; Spell.dbc). AscensionVenomancerEvents.cpp:78 accepts a direct (not periodic) critical damage hit of Venom Fang, Widow's Kiss or Nerubian Sting and :185-186 calls Copy(player, target, 504794, CalculatePct(damage, Amount(504375))): 504794 (Effect[0] SCHOOL_DAMAGE Nature, ATTR2_CANT_CRIT, ignores caster and target modifiers) deals exactly 25% of the hit. Venom Fang 502903 is cast at the dummy with a forced spell crit rating (every hit critical) and no-resist aura 823764. Read: the 504794 damage on the dummy over the Venom Fang damage on the dummy, both as phase increments (ratio_to_metric increments): 0 before the talent is learned (control: the same critical Fang, no extra hit) and 0.25 within 0.005 after (a talent that does nothing reads 0, one that applies twice 0.50). Reference search 2026-12-01 (coa-history spell 504375 and 504794, 186 logs): 0 events (passive and copy spell); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Deadly Neurotoxins 504375 \"Critical strikes with Venom Fang and Nerubian Sting now deals an additional 25% of their direct damage instantly as Nature damage. Damage dealt in this way has a 40% chance to extend the duration of Rotfang by 1 sec.\" (the same figures); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 504375,
+      "name": "Deadly Neurotoxins (a critical Nerubian Sting deals 25% of its direct damage again)",
+      "kind": "metric_delta",
+      "variant": "crit_extra_sting",
+      "label_suffix": "crit_extra_sting",
+      "quote": "Critical strikes with Venom Fang and Nerubian Sting now deals an additional $s1% of their direct damage instantly as Nature damage.",
+      "trigger_spell": 502911,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 100,
+      "force_crit": "spell",
+      "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 504794,
+        "target": "dummy"
+      },
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 502911,
+          "target": "dummy",
+          "critical": true
+        },
+        "increments": true
+      },
+      "before_expected": 0,
+      "expected": 0.25,
+      "tolerance": 0.005,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Same path as crit_extra_fang for Nerubian Sting 502911 (AscensionVenomancerEvents.cpp:78 names 800882, the Sting chain; Effect[1] SCHOOL_DAMAGE is its direct hit, Effect[0] aura 3 its ticks, which never crit). Spider Form 800841 is the CasterAuraSpell of the Sting (a precondition fixture). Read: the 504794 damage over the critical Sting damage (the critical filter keeps the direct hit), as phase increments: 0 before, 0.25 within 0.005 after. Reference search 2026-12-01 (coa-history spell 504375 and 504794, 186 logs): 0 events (passive and copy spell); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Deadly Neurotoxins 504375 \"Critical strikes with Venom Fang and Nerubian Sting now deals an additional 25% of their direct damage instantly as Nature damage. Damage dealt in this way has a 40% chance to extend the duration of Rotfang by 1 sec.\" (the same figures); the installed /srv/coa/server-data/dbc Spell.dbc governs. The no-resist aura 823764 is set on the caster in each phase, so the hit cannot be fully resisted (a precondition fixture, not the subject)."
+    },
+    {
+      "spell": 504704,
+      "name": "Deadly Kiss (Venom Fang critical damage +50% on a Poisoned target)",
+      "kind": "hit_ratio",
+      "variant": "fang_poisoned",
+      "label_suffix": "fang_poisoned",
+      "quote": "Increases critical damage dealt by Widow's Kiss, Widowmaker and Venom Fang by $s1% against Poisoned targets.",
+      "metric": "spell_damage_total",
+      "expected": 1.5,
+      "observe_spell": 502903,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          504704
+        ]
+      },
+      "critical": true,
+      "force_crit": "spell",
+      "trials": 20,
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "parts": 2,
+      "observe_source": "$s1 = 50 (504704 Effect[0] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS, BasePoints 49 + 1, made a dummy by AscensionVenomancerContracts.cpp:156). AscensionVenomancerAbilities.cpp:154-155 (OnSpellCalculatedTarget): a critical hit of Widow's Kiss, Widowmaker or Venom Fang on a target holding a poison-dispel aura is multiplied by 1 + 50/100: the damage of critical hits rises by 50% (the tooltip words \"critical damage dealt\" read as the damage the critical hits deal; the other reading, +50% of the crit bonus only, would be x1.25 and is not what the tooltip says). Crippling Poison 3409 (Dispel 4 poison) is set on the dummy before every trial in both arms where the target is poisoned (a precondition fixture: the claim's subject is the critical damage, the poison its condition); a forced spell crit rating makes every cast critical; the critical filter keeps the crits; 504704 is learned in the treatment arm only (control). Observed spell 502903 (Venom Fang). Expected mean ratio 1.5: a talent that does nothing (1.0) or applies twice (2.25) is outside the band. Reference search 2026-12-01 (coa-history spell 504704, 186 logs): 0 events (passive); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Deadly Kiss 504704 \"Increases critical damage dealt by Widow's Kiss, Widowmaker and Venom Fang by 50% against Poisoned targets.\" (the same figure); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "target_auras": [
+        [
+          3409,
+          1
+        ]
+      ]
+    },
+    {
+      "spell": 504704,
+      "name": "Deadly Kiss (Venom Fang critical damage unchanged on a target without poison)",
+      "kind": "hit_ratio",
+      "variant": "fang_unpoisoned",
+      "label_suffix": "fang_unpoisoned",
+      "quote": "Increases critical damage dealt by Widow's Kiss, Widowmaker and Venom Fang by $s1% against Poisoned targets.",
+      "metric": "spell_damage_total",
+      "expected": 1.0,
+      "observe_spell": 502903,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          504704
+        ]
+      },
+      "critical": true,
+      "force_crit": "spell",
+      "trials": 20,
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "parts": 2,
+      "observe_source": "$s1 = 50 (504704 Effect[0] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS, BasePoints 49 + 1, made a dummy by AscensionVenomancerContracts.cpp:156). AscensionVenomancerAbilities.cpp:154-155 (OnSpellCalculatedTarget): a critical hit of Widow's Kiss, Widowmaker or Venom Fang on a target holding a poison-dispel aura is multiplied by 1 + 50/100: the damage of critical hits rises by 50% (the tooltip words \"critical damage dealt\" read as the damage the critical hits deal; the other reading, +50% of the crit bonus only, would be x1.25 and is not what the tooltip says). Crippling Poison 3409 (Dispel 4 poison) is set on the dummy before every trial in both arms where the target is poisoned (a precondition fixture: the claim's subject is the critical damage, the poison its condition); a forced spell crit rating makes every cast critical; the critical filter keeps the crits; 504704 is learned in the treatment arm only (control). Observed spell 502903 (Venom Fang). Expected mean ratio 1: the control for the condition: with no poison on the target the talent changes nothing, so a talent that ignored the condition (1.5) is outside the band. Reference search 2026-12-01 (coa-history spell 504704, 186 logs): 0 events (passive); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Deadly Kiss 504704 \"Increases critical damage dealt by Widow's Kiss, Widowmaker and Venom Fang by 50% against Poisoned targets.\" (the same figure); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 504704,
+      "name": "Deadly Kiss (Widowmaker critical damage +50% on a Poisoned target)",
+      "kind": "hit_ratio",
+      "variant": "widowmaker_poisoned",
+      "label_suffix": "widowmaker_poisoned",
+      "quote": "Increases critical damage dealt by Widow's Kiss, Widowmaker and Venom Fang by $s1% against Poisoned targets.",
+      "metric": "spell_damage_total",
+      "expected": 1.5,
+      "observe_spell": 804961,
+      "control": {
+        "auras": [
+          [
+            804972,
+            1
+          ],
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            804972,
+            1
+          ],
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          504704
+        ]
+      },
+      "critical": true,
+      "force_crit": "spell",
+      "trials": 20,
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "parts": 1,
+      "observe_source": "$s1 = 50 (504704 Effect[0] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS, BasePoints 49 + 1, made a dummy by AscensionVenomancerContracts.cpp:156). AscensionVenomancerAbilities.cpp:154-155 (OnSpellCalculatedTarget): a critical hit of Widow's Kiss, Widowmaker or Venom Fang on a target holding a poison-dispel aura is multiplied by 1 + 50/100: the damage of critical hits rises by 50% (the tooltip words \"critical damage dealt\" read as the damage the critical hits deal; the other reading, +50% of the crit bonus only, would be x1.25 and is not what the tooltip says). Crippling Poison 3409 (Dispel 4 poison) is set on the dummy before every trial in both arms where the target is poisoned (a precondition fixture: the claim's subject is the critical damage, the poison its condition); a forced spell crit rating makes every cast critical; the critical filter keeps the crits; 504704 is learned in the treatment arm only (control). Observed spell 804961 (Widowmaker). Expected mean ratio 1.5: a talent that does nothing (1.0) or applies twice (2.25) is outside the band. Reference search 2026-12-01 (coa-history spell 504704, 186 logs): 0 events (passive); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Deadly Kiss 504704 \"Increases critical damage dealt by Widow's Kiss, Widowmaker and Venom Fang by 50% against Poisoned targets.\" (the same figure); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "target_auras": [
+        [
+          3409,
+          1
+        ]
+      ]
+    },
+    {
+      "spell": 504704,
+      "name": "Deadly Kiss (Widow's Kiss critical damage +50% on a Poisoned target)",
+      "kind": "hit_ratio",
+      "variant": "kiss_poisoned",
+      "label_suffix": "kiss_poisoned",
+      "quote": "Increases critical damage dealt by Widow's Kiss, Widowmaker and Venom Fang by $s1% against Poisoned targets.",
+      "metric": "spell_damage_total",
+      "expected": 1.5,
+      "observe_spell": 504705,
+      "control": {
+        "auras": [
+          [
+            807600,
+            1
+          ],
+          [
+            807244,
+            2
+          ],
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            807600,
+            1
+          ],
+          [
+            807244,
+            2
+          ],
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          504704
+        ]
+      },
+      "critical": true,
+      "force_crit": "spell",
+      "trials": 20,
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "parts": 1,
+      "observe_source": "$s1 = 50 (504704 Effect[0] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS, BasePoints 49 + 1, made a dummy by AscensionVenomancerContracts.cpp:156). AscensionVenomancerAbilities.cpp:154-155 (OnSpellCalculatedTarget): a critical hit of Widow's Kiss, Widowmaker or Venom Fang on a target holding a poison-dispel aura is multiplied by 1 + 50/100: the damage of critical hits rises by 50% (the tooltip words \"critical damage dealt\" read as the damage the critical hits deal; the other reading, +50% of the crit bonus only, would be x1.25 and is not what the tooltip says). Crippling Poison 3409 (Dispel 4 poison) is set on the dummy before every trial in both arms where the target is poisoned (a precondition fixture: the claim's subject is the critical damage, the poison its condition); a forced spell crit rating makes every cast critical; the critical filter keeps the crits; 504704 is learned in the treatment arm only (control). Observed spell 504705 (Widow's Kiss). Expected mean ratio 1.5: a talent that does nothing (1.0) or applies twice (2.25) is outside the band. Reference search 2026-12-01 (coa-history spell 504704, 186 logs): 0 events (passive); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Deadly Kiss 504704 \"Increases critical damage dealt by Widow's Kiss, Widowmaker and Venom Fang by 50% against Poisoned targets.\" (the same figure); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "target_auras": [
+        [
+          3409,
+          1
+        ]
+      ]
+    },
+    {
+      "spell": 680871,
+      "name": "Nature Against Nature (Venom Fang damage +8% per Nerubian Sting stack, 3 stacks)",
+      "kind": "hit_ratio",
+      "variant": "fang_three_stacks",
+      "label_suffix": "fang_three_stacks",
+      "quote": "Each stack of Nerubian Sting now increases the damage dealt to the target by your Widowmaker and Venom Fang by $s1%.",
+      "metric": "spell_damage_total",
+      "expected": 1.24,
+      "observe_spell": 502903,
+      "control": {
+        "auras": [
+          [
+            800841,
+            1
+          ],
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 502911,
+            "target": "dummy",
+            "power": 100
+          },
+          {
+            "spell": 502911,
+            "target": "dummy",
+            "power": 100
+          },
+          {
+            "spell": 502911,
+            "target": "dummy",
+            "power": 100
+          }
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            800841,
+            1
+          ],
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 502911,
+            "target": "dummy",
+            "power": 100
+          },
+          {
+            "spell": 502911,
+            "target": "dummy",
+            "power": 100
+          },
+          {
+            "spell": 502911,
+            "target": "dummy",
+            "power": 100
+          }
+        ],
+        "learn": [
+          680871
+        ]
+      },
+      "critical": false,
+      "trials": 30,
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "parts": 6,
+      "observe_source": "$s1 = 8 (680871 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, MiscValue 23 SPELLMOD_EFFECT3, BasePoints 7 + 1 on the Nerubian Sting class mask, raising the base of Nerubian Sting 502911 Effect[2] aura 271 SPELL_AURA_MOD_DAMAGE_FROM_CASTER from 0 to 8; that effect has class mask word 1 = 81921 (Venom Fang 16384, Widowmaker 65536) and the aura stacks 3 times, the amount counting once per stack; Spell.dbc). Spider Form 800841 (CasterAuraSpell of Nerubian Sting) and no-resist aura 823764 are set in both arms; three real Nerubian Stings are cast at the dummy before every trial (3 stacks), the passive is learned in the treatment arm only (control). Expected mean ratio 1 + 3 x 0.08 = 1.24: a talent that does nothing (1.0), one that adds a flat 8% regardless of stacks (1.08) or applies twice (1.48) is outside the band (the larger of 5% of 24 and 2 points). Observed spell 502903 (Venom Fang). Reference search 2026-12-01 (coa-history spell 680871, 186 logs): 0 events (passive); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Nature Against Nature 680871 \"Each stack of Nerubian Sting now increases the damage dealt to the target by your Widowmaker and Venom Fang by 8%.\" (the same figure); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 680871,
+      "name": "Nature Against Nature (Widowmaker damage +8% per Nerubian Sting stack, 3 stacks)",
+      "kind": "hit_ratio",
+      "variant": "widowmaker_three_stacks",
+      "label_suffix": "widowmaker_three_stacks",
+      "quote": "Each stack of Nerubian Sting now increases the damage dealt to the target by your Widowmaker and Venom Fang by $s1%.",
+      "metric": "spell_damage_total",
+      "expected": 1.24,
+      "observe_spell": 804961,
+      "control": {
+        "auras": [
+          [
+            800841,
+            1
+          ],
+          [
+            804972,
+            1
+          ],
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 502911,
+            "target": "dummy",
+            "power": 100
+          },
+          {
+            "spell": 502911,
+            "target": "dummy",
+            "power": 100
+          },
+          {
+            "spell": 502911,
+            "target": "dummy",
+            "power": 100
+          }
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            800841,
+            1
+          ],
+          [
+            804972,
+            1
+          ],
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 502911,
+            "target": "dummy",
+            "power": 100
+          },
+          {
+            "spell": 502911,
+            "target": "dummy",
+            "power": 100
+          },
+          {
+            "spell": 502911,
+            "target": "dummy",
+            "power": 100
+          }
+        ],
+        "learn": [
+          680871
+        ]
+      },
+      "critical": false,
+      "trials": 30,
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "parts": 5,
+      "observe_source": "$s1 = 8 (680871 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, MiscValue 23 SPELLMOD_EFFECT3, BasePoints 7 + 1 on the Nerubian Sting class mask, raising the base of Nerubian Sting 502911 Effect[2] aura 271 SPELL_AURA_MOD_DAMAGE_FROM_CASTER from 0 to 8; that effect has class mask word 1 = 81921 (Venom Fang 16384, Widowmaker 65536) and the aura stacks 3 times, the amount counting once per stack; Spell.dbc). Spider Form 800841 (CasterAuraSpell of Nerubian Sting) and no-resist aura 823764 are set in both arms; three real Nerubian Stings are cast at the dummy before every trial (3 stacks), the passive is learned in the treatment arm only (control). Expected mean ratio 1 + 3 x 0.08 = 1.24: a talent that does nothing (1.0), one that adds a flat 8% regardless of stacks (1.08) or applies twice (1.48) is outside the band (the larger of 5% of 24 and 2 points). Observed spell 804961 (Widowmaker). Reference search 2026-12-01 (coa-history spell 680871, 186 logs): 0 events (passive); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Nature Against Nature 680871 \"Each stack of Nerubian Sting now increases the damage dealt to the target by your Widowmaker and Venom Fang by 8%.\" (the same figure); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 706026,
+      "name": "Bugging (damage +30% while in Skulk)",
+      "kind": "hit_ratio",
+      "variant": "skulk_damage",
+      "label_suffix": "skulk_damage",
+      "quote": "While in Skulk, and for 4 seconds after leaving it, you deal $707358s1% increased damage.",
+      "metric": "spell_damage_total",
+      "expected": 1.3,
+      "observe_spell": 502903,
+      "control": {
+        "auras": [
+          [
+            800841,
+            1
+          ],
+          [
+            800843,
+            1
+          ],
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            800841,
+            1
+          ],
+          [
+            800843,
+            1
+          ],
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          706026
+        ]
+      },
+      "warmup": [
+        502903
+      ],
+      "critical": false,
+      "trials": 30,
+      "cast_power": 100,
+      "warmup_power": 100,
+      "void_on_cast_failure": true,
+      "parts": 2,
+      "observe_source": "$707358s1 = 30 (707358 Effect[0] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, +30; AscensionVenomancer.cpp:403-407 (Refresh, every 500 ms) applies it for 4000 ms to a caster that holds Skulk 800843 and 706026). Skulk and its CasterAuraSpell Spider Form 800841 are set on the caster before every trial in both arms as a precondition fixture (the claim states the effect in Skulk, not Skulk itself; Skulk's own damage bonus is in both arms and cancels in the ratio); a warm-up Venom Fang (GCD, not counted) gives the 500 ms Refresh time to apply the helper before the first trial. Non-critical Venom Fang hits at the dummy with no-resist 823764; 706026 learned in the treatment arm only (control). Expected mean ratio 1.30; a talent that does nothing (1.0) or applies twice (1.60) is outside the band (the larger of 5% of 30 and 2 points). Reference search 2026-12-01 (coa-history spell 706026 and 707358, 186 logs): 0 events (passive and helper); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Bugging 706026 \"Harmful spells cast out of Skulk increase the damage you deal to the enemy by 30% for 4 seconds.\" (older wording); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 706038,
+      "name": "Withered (no spell power: the damage does not change)",
+      "kind": "hit_ratio",
+      "variant": "sp_zero",
+      "label_suffix": "sp_zero",
+      "quote": "Increases the spell power scaling of Withering Venom by $s1%.",
+      "metric": "spell_damage_total",
+      "expected": 1.0,
+      "observe_spell": 707090,
+      "control": {
+        "auras": [
+          [
+            800841,
+            1
+          ],
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            800841,
+            1
+          ],
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          706038
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "cast_power": 100,
+      "cast_wait_ms": 3600,
+      "clear_observed": true,
+      "fixture": {
+        "spell_power": 0
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 15 (706038 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, MiscValue 24 SPELLMOD_BONUS_MULTIPLIER, BasePoints 14 + 1, class mask word 1 = 8388608 = SpellFamilyFlags[1] of Withering Venom 707090; made a dummy by AscensionVenomancerContracts.cpp:156 and read by :393-394: the spell power coefficient of the Withering Venom chain (0.2, AscensionVenomancerData.h) is multiplied by 1 + 15/100). Withering Venom 707090 ({$m1+0+$spn*0.2} every 3 s, first tick 370 at 0 spell power, batch-0 entry first_tick) is cast at the dummy with Spider Form 800841 (its CasterAuraSpell) and no-resist 823764, the aura cleared after each trial, the first tick read 3.6 s after the cast; 706038 is learned in the treatment arm only (control). At 0 spell power the scaled term is 0, so the first tick is the same with and without the talent: expected mean ratio 1.0, which a flat damage bonus (1.15) would fail (the control of sp_large). Reference search 2026-12-01 (coa-history spell 706038 and 707090, 186 logs): 706038: 0 events (passive); 707090: not logged; bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Withered 706038 \"Increases the spell power scaling of Withering Venom by 15%.\" (the same figure); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 706038,
+      "name": "Withered (100000 spell power: the scaling term grows 15%)",
+      "kind": "hit_ratio",
+      "variant": "sp_large",
+      "label_suffix": "sp_large",
+      "quote": "Increases the spell power scaling of Withering Venom by $s1%.",
+      "metric": "spell_damage_total",
+      "expected": 1.1473,
+      "observe_spell": 707090,
+      "control": {
+        "auras": [
+          [
+            800841,
+            1
+          ],
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            800841,
+            1
+          ],
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          706038
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "cast_power": 100,
+      "cast_wait_ms": 3600,
+      "clear_observed": true,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 15 (706038 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, MiscValue 24 SPELLMOD_BONUS_MULTIPLIER, BasePoints 14 + 1, class mask word 1 = 8388608 = SpellFamilyFlags[1] of Withering Venom 707090; made a dummy by AscensionVenomancerContracts.cpp:156 and read by :393-394: the spell power coefficient of the Withering Venom chain (0.2, AscensionVenomancerData.h) is multiplied by 1 + 15/100). Withering Venom 707090 ({$m1+0+$spn*0.2} every 3 s, first tick 370 at 0 spell power, batch-0 entry first_tick) is cast at the dummy with Spider Form 800841 (its CasterAuraSpell) and no-resist 823764, the aura cleared after each trial, the first tick read 3.6 s after the cast; 706038 is learned in the treatment arm only (control). At 100000 spell power the tick is 370 + 0.2 x 100000 = 20370 without the talent and 370 + 0.23 x 100000 = 23370 with it: expected mean ratio 23370 / 20370 = 1.1473 (the tick roll adds under 0.1 points); a talent that does nothing (1.0) or applies twice (1.29) is outside the band. Reference search 2026-12-01 (coa-history spell 706038 and 707090, 186 logs): 706038: 0 events (passive); 707090: not logged; bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Withered 706038 \"Increases the spell power scaling of Withering Venom by 15%.\" (the same figure); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 572901,
+      "name": "Facemelter (consumes all Brood Marks)",
+      "kind": "metric_delta",
+      "variant": "consumes_marks",
+      "label_suffix": "consumes_marks",
+      "quote": "Consumes Brood Marks",
+      "trigger_spell": 572901,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          804972,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804972
+      },
+      "before_expected": 3,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Facemelter 572901 (rank 7, SpellLevel 60, MaxLevel 66, the reference level 60 adds no per-level points): Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectAmplitude 3000 ms, BasePoints 139 + die 3, DurationIndex 8 = 15000 ms, target TARGET_DEST_TARGET_ENEMY with TARGET_UNIT_DEST_AREA_ENEMY radius index 8 = 5 yd; CasterAuraSpell Brood Mark 804972 (set in the phase as a precondition fixture); class coefficient 0.15 (AscensionVenomancerData.h:148, 0 at the reference spell power). The Brood Mark multiplier of the spenders is AscensionVenomancer.cpp:244-248 BroodMultiplier (1, 1.25, 1.60, 2.05, 2.60, 3.50), applied to the periodic amount at the hit (AscensionVenomancerAbilities.cpp:385-393). The class tuning auras 887017 and 887078 (SPELL_AURA_ASCENSION_MOD_PVE_DAMAGE_DONE_PCT, AscensionClassTuning.h) leave no factor in the readings (880 = 5 x 141 x 1.25 at 1 Mark). Three Brood Marks are set on the caster as a precondition fixture (the aura is the cost, not the subject); the read before the cast (no cast: the control) is 3 and the read after a real Facemelter is 0, so all three are consumed, not one. Reference search 2026-12-01 (coa-history spell 572901, 186 logs): 0 events (the rank and the aura are not in the logs); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Facemelter 800871 (rank 1) \"Spray poison upon an enemy and nearby enemies, dealing Nature damage over 15 seconds. 1 Mark: 88 + 93.75% nature SP Nature damage.\" (rank 1 figures, older state); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 572901,
+      "name": "Facemelter (the poison lasts 15 s: held at 14.4 s, gone at 15.8 s)",
+      "kind": "metric_delta",
+      "variant": "duration_expiry",
+      "label_suffix": "duration_expiry",
+      "quote": "over $d.",
+      "trigger_spell": 572901,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          804972,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 572901,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 14400,
+      "expiry_wait_ms": 1400,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          14300,
+          14800
+        ],
+        "expired": [
+          15700,
+          16300
+        ]
+      },
+      "observe_source": "Facemelter 572901 (rank 7, SpellLevel 60, MaxLevel 66, the reference level 60 adds no per-level points): Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectAmplitude 3000 ms, BasePoints 139 + die 3, DurationIndex 8 = 15000 ms, target TARGET_DEST_TARGET_ENEMY with TARGET_UNIT_DEST_AREA_ENEMY radius index 8 = 5 yd; CasterAuraSpell Brood Mark 804972 (set in the phase as a precondition fixture); class coefficient 0.15 (AscensionVenomancerData.h:148, 0 at the reference spell power). The Brood Mark multiplier of the spenders is AscensionVenomancer.cpp:244-248 BroodMultiplier (1, 1.25, 1.60, 2.05, 2.60, 3.50), applied to the periodic amount at the hit (AscensionVenomancerAbilities.cpp:385-393). The class tuning auras 887017 and 887078 (SPELL_AURA_ASCENSION_MOD_PVE_DAMAGE_DONE_PCT, AscensionClassTuning.h) leave no factor in the readings (880 = 5 x 141 x 1.25 at 1 Mark). $d = 15 s. A real Facemelter at the dummy with one Brood Mark: the aura is read on the dummy 14.4 s after the cast (present) and 1.4 s later (gone), each inside its game-time window, so a duration 10% short (13.5 s) is gone at the first read and 10% long (16.5 s) is still there at the second; the read before the cast (control) is 0. Reference search 2026-12-01 (coa-history spell 572901, 186 logs): 0 events (the rank and the aura are not in the logs); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Facemelter 800871 (rank 1) \"Spray poison upon an enemy and nearby enemies, dealing Nature damage over 15 seconds. 1 Mark: 88 + 93.75% nature SP Nature damage.\" (rank 1 figures, older state); the installed /srv/coa/server-data/dbc Spell.dbc governs. The no-resist aura 823764 is set on the caster in each phase, so the hit cannot be fully resisted (a precondition fixture, not the subject)."
+    },
+    {
+      "spell": 572901,
+      "name": "Facemelter (1 Mark: total damage over 15 s)",
+      "kind": "metric_delta",
+      "variant": "marks_1",
+      "label_suffix": "marks_1",
+      "quote": "1 Mark: ${(($d*1000/$T1)*(139+0+$spn*.15))*1.25} Nature damage.",
+      "trigger_spell": 572901,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          804972,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 572901,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 868.75,
+      "after_at_least": 825.31,
+      "after_at_most": 912.19,
+      "tolerance": 0,
+      "wait_ms": 16000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Facemelter 572901 (rank 7, SpellLevel 60, MaxLevel 66, the reference level 60 adds no per-level points): Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectAmplitude 3000 ms, BasePoints 139 + die 3, DurationIndex 8 = 15000 ms, target TARGET_DEST_TARGET_ENEMY with TARGET_UNIT_DEST_AREA_ENEMY radius index 8 = 5 yd; CasterAuraSpell Brood Mark 804972 (set in the phase as a precondition fixture); class coefficient 0.15 (AscensionVenomancerData.h:148, 0 at the reference spell power). The Brood Mark multiplier of the spenders is AscensionVenomancer.cpp:244-248 BroodMultiplier (1, 1.25, 1.60, 2.05, 2.60, 3.50), applied to the periodic amount at the hit (AscensionVenomancerAbilities.cpp:385-393). The class tuning auras 887017 and 887078 (SPELL_AURA_ASCENSION_MOD_PVE_DAMAGE_DONE_PCT, AscensionClassTuning.h) leave no factor in the readings (880 = 5 x 141 x 1.25 at 1 Mark). Tooltip total at the reference stats (spell power 0): (15 x 1000 / 3000) x 139 x 1.25 = 5 x 139 x 1.25 = 868.75; the server tick is 139 + a die roll of 1 to 3 (140 to 142, 0.7 to 2.2% above the tooltip literal 139) times 1.25, five ticks (3, 6, 9, 12 and 15 s): the window is the tooltip total within the larger of 5% and 2 points (825.31 to 912.19), which excludes 1 Marks read as 1 or 1.6. The cumulative damage of 572901 on the dummy is read 16000 ms after one real cast with 1 Brood Mark (precondition fixture) and the no-resist aura 823764; the read before the cast is 0 (control). Reference search 2026-12-01 (coa-history spell 572901, 186 logs): 0 events (the rank and the aura are not in the logs); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Facemelter 800871 (rank 1) \"Spray poison upon an enemy and nearby enemies, dealing Nature damage over 15 seconds. 1 Mark: 88 + 93.75% nature SP Nature damage.\" (rank 1 figures, older state); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 572901,
+      "name": "Facemelter (2 Marks: total damage over 15 s)",
+      "kind": "metric_delta",
+      "variant": "marks_2",
+      "label_suffix": "marks_2",
+      "quote": "2 Marks: ${(($d*1000/$T1)*(139+0+$spn*.15))*1.60} Nature damage.",
+      "trigger_spell": 572901,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          804972,
+          2,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 572901,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1112.0,
+      "after_at_least": 1056.4,
+      "after_at_most": 1167.6,
+      "tolerance": 0,
+      "wait_ms": 16000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Facemelter 572901 (rank 7, SpellLevel 60, MaxLevel 66, the reference level 60 adds no per-level points): Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectAmplitude 3000 ms, BasePoints 139 + die 3, DurationIndex 8 = 15000 ms, target TARGET_DEST_TARGET_ENEMY with TARGET_UNIT_DEST_AREA_ENEMY radius index 8 = 5 yd; CasterAuraSpell Brood Mark 804972 (set in the phase as a precondition fixture); class coefficient 0.15 (AscensionVenomancerData.h:148, 0 at the reference spell power). The Brood Mark multiplier of the spenders is AscensionVenomancer.cpp:244-248 BroodMultiplier (1, 1.25, 1.60, 2.05, 2.60, 3.50), applied to the periodic amount at the hit (AscensionVenomancerAbilities.cpp:385-393). The class tuning auras 887017 and 887078 (SPELL_AURA_ASCENSION_MOD_PVE_DAMAGE_DONE_PCT, AscensionClassTuning.h) leave no factor in the readings (880 = 5 x 141 x 1.25 at 1 Mark). Tooltip total at the reference stats (spell power 0): (15 x 1000 / 3000) x 139 x 1.60 = 5 x 139 x 1.60 = 1112; the server tick is 139 + a die roll of 1 to 3 (140 to 142, 0.7 to 2.2% above the tooltip literal 139) times 1.60, five ticks (3, 6, 9, 12 and 15 s): the window is the tooltip total within the larger of 5% and 2 points (1056.4 to 1167.6), which excludes 2 Marks read as 1.25 or 2.05. The cumulative damage of 572901 on the dummy is read 16000 ms after one real cast with 2 Brood Marks (precondition fixture) and the no-resist aura 823764; the read before the cast is 0 (control). Reference search 2026-12-01 (coa-history spell 572901, 186 logs): 0 events (the rank and the aura are not in the logs); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Facemelter 800871 (rank 1) \"Spray poison upon an enemy and nearby enemies, dealing Nature damage over 15 seconds. 1 Mark: 88 + 93.75% nature SP Nature damage.\" (rank 1 figures, older state); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 572901,
+      "name": "Facemelter (3 Marks: total damage over 15 s)",
+      "kind": "metric_delta",
+      "variant": "marks_3",
+      "label_suffix": "marks_3",
+      "quote": "3 Marks: ${(($d*1000/$T1)*(139+0+$spn*.15))*2.05} Nature damage.",
+      "trigger_spell": 572901,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          804972,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 572901,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1424.75,
+      "after_at_least": 1353.51,
+      "after_at_most": 1495.99,
+      "tolerance": 0,
+      "wait_ms": 16000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Facemelter 572901 (rank 7, SpellLevel 60, MaxLevel 66, the reference level 60 adds no per-level points): Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectAmplitude 3000 ms, BasePoints 139 + die 3, DurationIndex 8 = 15000 ms, target TARGET_DEST_TARGET_ENEMY with TARGET_UNIT_DEST_AREA_ENEMY radius index 8 = 5 yd; CasterAuraSpell Brood Mark 804972 (set in the phase as a precondition fixture); class coefficient 0.15 (AscensionVenomancerData.h:148, 0 at the reference spell power). The Brood Mark multiplier of the spenders is AscensionVenomancer.cpp:244-248 BroodMultiplier (1, 1.25, 1.60, 2.05, 2.60, 3.50), applied to the periodic amount at the hit (AscensionVenomancerAbilities.cpp:385-393). The class tuning auras 887017 and 887078 (SPELL_AURA_ASCENSION_MOD_PVE_DAMAGE_DONE_PCT, AscensionClassTuning.h) leave no factor in the readings (880 = 5 x 141 x 1.25 at 1 Mark). Tooltip total at the reference stats (spell power 0): (15 x 1000 / 3000) x 139 x 2.05 = 5 x 139 x 2.05 = 1424.75; the server tick is 139 + a die roll of 1 to 3 (140 to 142, 0.7 to 2.2% above the tooltip literal 139) times 2.05, five ticks (3, 6, 9, 12 and 15 s): the window is the tooltip total within the larger of 5% and 2 points (1353.51 to 1495.99), which excludes 3 Marks read as 1.6 or 2.6. The cumulative damage of 572901 on the dummy is read 16000 ms after one real cast with 3 Brood Marks (precondition fixture) and the no-resist aura 823764; the read before the cast is 0 (control). Reference search 2026-12-01 (coa-history spell 572901, 186 logs): 0 events (the rank and the aura are not in the logs); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Facemelter 800871 (rank 1) \"Spray poison upon an enemy and nearby enemies, dealing Nature damage over 15 seconds. 1 Mark: 88 + 93.75% nature SP Nature damage.\" (rank 1 figures, older state); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 572901,
+      "name": "Facemelter (4 Marks: total damage over 15 s)",
+      "kind": "metric_delta",
+      "variant": "marks_4",
+      "label_suffix": "marks_4",
+      "quote": "4 Marks: ${(($d*1000/$T1)*(139+0+$spn*.15))*2.60} Nature damage.",
+      "trigger_spell": 572901,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          804972,
+          4,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 572901,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1807.0,
+      "after_at_least": 1716.65,
+      "after_at_most": 1897.35,
+      "tolerance": 0,
+      "wait_ms": 16000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Facemelter 572901 (rank 7, SpellLevel 60, MaxLevel 66, the reference level 60 adds no per-level points): Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectAmplitude 3000 ms, BasePoints 139 + die 3, DurationIndex 8 = 15000 ms, target TARGET_DEST_TARGET_ENEMY with TARGET_UNIT_DEST_AREA_ENEMY radius index 8 = 5 yd; CasterAuraSpell Brood Mark 804972 (set in the phase as a precondition fixture); class coefficient 0.15 (AscensionVenomancerData.h:148, 0 at the reference spell power). The Brood Mark multiplier of the spenders is AscensionVenomancer.cpp:244-248 BroodMultiplier (1, 1.25, 1.60, 2.05, 2.60, 3.50), applied to the periodic amount at the hit (AscensionVenomancerAbilities.cpp:385-393). The class tuning auras 887017 and 887078 (SPELL_AURA_ASCENSION_MOD_PVE_DAMAGE_DONE_PCT, AscensionClassTuning.h) leave no factor in the readings (880 = 5 x 141 x 1.25 at 1 Mark). Tooltip total at the reference stats (spell power 0): (15 x 1000 / 3000) x 139 x 2.60 = 5 x 139 x 2.60 = 1807; the server tick is 139 + a die roll of 1 to 3 (140 to 142, 0.7 to 2.2% above the tooltip literal 139) times 2.60, five ticks (3, 6, 9, 12 and 15 s): the window is the tooltip total within the larger of 5% and 2 points (1716.65 to 1897.35), which excludes 4 Marks read as 2.05 or 3.5. The cumulative damage of 572901 on the dummy is read 16000 ms after one real cast with 4 Brood Marks (precondition fixture) and the no-resist aura 823764; the read before the cast is 0 (control). Reference search 2026-12-01 (coa-history spell 572901, 186 logs): 0 events (the rank and the aura are not in the logs); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Facemelter 800871 (rank 1) \"Spray poison upon an enemy and nearby enemies, dealing Nature damage over 15 seconds. 1 Mark: 88 + 93.75% nature SP Nature damage.\" (rank 1 figures, older state); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 572901,
+      "name": "Facemelter (5 Marks: total damage over 15 s)",
+      "kind": "metric_delta",
+      "variant": "marks_5",
+      "label_suffix": "marks_5",
+      "quote": "5 Marks: ${(($d*1000/$T1)*(139+0+$spn*.15))*3.50} Nature damage.",
+      "trigger_spell": 572901,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          804972,
+          5,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 572901,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 2432.5,
+      "after_at_least": 2310.88,
+      "after_at_most": 2554.12,
+      "tolerance": 0,
+      "wait_ms": 16000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Facemelter 572901 (rank 7, SpellLevel 60, MaxLevel 66, the reference level 60 adds no per-level points): Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectAmplitude 3000 ms, BasePoints 139 + die 3, DurationIndex 8 = 15000 ms, target TARGET_DEST_TARGET_ENEMY with TARGET_UNIT_DEST_AREA_ENEMY radius index 8 = 5 yd; CasterAuraSpell Brood Mark 804972 (set in the phase as a precondition fixture); class coefficient 0.15 (AscensionVenomancerData.h:148, 0 at the reference spell power). The Brood Mark multiplier of the spenders is AscensionVenomancer.cpp:244-248 BroodMultiplier (1, 1.25, 1.60, 2.05, 2.60, 3.50), applied to the periodic amount at the hit (AscensionVenomancerAbilities.cpp:385-393). The class tuning auras 887017 and 887078 (SPELL_AURA_ASCENSION_MOD_PVE_DAMAGE_DONE_PCT, AscensionClassTuning.h) leave no factor in the readings (880 = 5 x 141 x 1.25 at 1 Mark). Tooltip total at the reference stats (spell power 0): (15 x 1000 / 3000) x 139 x 3.50 = 5 x 139 x 3.50 = 2432.5; the server tick is 139 + a die roll of 1 to 3 (140 to 142, 0.7 to 2.2% above the tooltip literal 139) times 3.50, five ticks (3, 6, 9, 12 and 15 s): the window is the tooltip total within the larger of 5% and 2 points (2310.88 to 2554.12), which excludes 5 Marks read as 2.6 or 4. The cumulative damage of 572901 on the dummy is read 16000 ms after one real cast with 5 Brood Marks (precondition fixture) and the no-resist aura 823764; the read before the cast is 0 (control). Reference search 2026-12-01 (coa-history spell 572901, 186 logs): 0 events (the rank and the aura are not in the logs); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Facemelter 800871 (rank 1) \"Spray poison upon an enemy and nearby enemies, dealing Nature damage over 15 seconds. 1 Mark: 88 + 93.75% nature SP Nature damage.\" (rank 1 figures, older state); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 572901,
+      "name": "Facemelter (strikes the target and a nearby enemy within 5 yd)",
+      "kind": "metric_delta",
+      "variant": "nearby_struck",
+      "label_suffix": "nearby_struck",
+      "quote": "Spray poison upon an enemy and nearby enemies, dealing Nature damage",
+      "trigger_spell": 572901,
+      "target": "dummy",
+      "dummy_distance": 8.0,
+      "area_dummies": [
+        11.0
+      ],
+      "area_sum": true,
+      "cast_in_before": false,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          804972,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 572901,
+        "target": "dummy",
+        "periodic": true
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "tolerance": 0,
+      "wait_ms": 16000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Facemelter 572901 (rank 7, SpellLevel 60, MaxLevel 66, the reference level 60 adds no per-level points): Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectAmplitude 3000 ms, BasePoints 139 + die 3, DurationIndex 8 = 15000 ms, target TARGET_DEST_TARGET_ENEMY with TARGET_UNIT_DEST_AREA_ENEMY radius index 8 = 5 yd; CasterAuraSpell Brood Mark 804972 (set in the phase as a precondition fixture); class coefficient 0.15 (AscensionVenomancerData.h:148, 0 at the reference spell power). The Brood Mark multiplier of the spenders is AscensionVenomancer.cpp:244-248 BroodMultiplier (1, 1.25, 1.60, 2.05, 2.60, 3.50), applied to the periodic amount at the hit (AscensionVenomancerAbilities.cpp:385-393). The class tuning auras 887017 and 887078 (SPELL_AURA_ASCENSION_MOD_PVE_DAMAGE_DONE_PCT, AscensionClassTuning.h) leave no factor in the readings (880 = 5 x 141 x 1.25 at 1 Mark). The dummy stands 8 yd from the caster and area1 11 yd, 3 yd from the dummy and inside the 5 yd radius. After one real Facemelter the periodic hits of 572901 are summed over the dummy and area1 (area_sum) 16000 ms later: 5 ticks each, 10 in all (before the cast, the control: 0). Nature is the school of the spell (SchoolMask 8, Spell.dbc). Reference search 2026-12-01 (coa-history spell 572901, 186 logs): 0 events (the rank and the aura are not in the logs); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Facemelter 800871 (rank 1) \"Spray poison upon an enemy and nearby enemies, dealing Nature damage over 15 seconds. 1 Mark: 88 + 93.75% nature SP Nature damage.\" (rank 1 figures, older state); the installed /srv/coa/server-data/dbc Spell.dbc governs. The no-resist aura 823764 is set on the caster in each phase, so the hit cannot be fully resisted (a precondition fixture, not the subject)."
+    },
+    {
+      "spell": 572901,
+      "name": "Facemelter (an enemy 9 yd from the target is not struck)",
+      "kind": "metric_delta",
+      "variant": "nearby_outside",
+      "label_suffix": "nearby_outside",
+      "quote": "Spray poison upon an enemy and nearby enemies, dealing Nature damage",
+      "trigger_spell": 572901,
+      "target": "dummy",
+      "dummy_distance": 8.0,
+      "area_dummies": [
+        17.0
+      ],
+      "cast_in_before": false,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          804972,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 572901,
+        "target": "area1",
+        "periodic": true
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 16000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Facemelter 572901 (rank 7, SpellLevel 60, MaxLevel 66, the reference level 60 adds no per-level points): Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectAmplitude 3000 ms, BasePoints 139 + die 3, DurationIndex 8 = 15000 ms, target TARGET_DEST_TARGET_ENEMY with TARGET_UNIT_DEST_AREA_ENEMY radius index 8 = 5 yd; CasterAuraSpell Brood Mark 804972 (set in the phase as a precondition fixture); class coefficient 0.15 (AscensionVenomancerData.h:148, 0 at the reference spell power). The Brood Mark multiplier of the spenders is AscensionVenomancer.cpp:244-248 BroodMultiplier (1, 1.25, 1.60, 2.05, 2.60, 3.50), applied to the periodic amount at the hit (AscensionVenomancerAbilities.cpp:385-393). The class tuning auras 887017 and 887078 (SPELL_AURA_ASCENSION_MOD_PVE_DAMAGE_DONE_PCT, AscensionClassTuning.h) leave no factor in the readings (880 = 5 x 141 x 1.25 at 1 Mark). Control of nearby_struck: the same layout read on area1 at 17 yd, 9 yd from the dummy and outside the 5 yd radius: no hit of 572901 before or after the cast (0 and 0), so the spray reaches the nearby enemies only. Reference search 2026-12-01 (coa-history spell 572901, 186 logs): 0 events (the rank and the aura are not in the logs); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Facemelter 800871 (rank 1) \"Spray poison upon an enemy and nearby enemies, dealing Nature damage over 15 seconds. 1 Mark: 88 + 93.75% nature SP Nature damage.\" (rank 1 figures, older state); the installed /srv/coa/server-data/dbc Spell.dbc governs. The no-resist aura 823764 is set on the caster in each phase, so the hit cannot be fully resisted (a precondition fixture, not the subject)."
+    },
+    {
+      "spell": 573342,
+      "name": "Widowmaker (consumes all Brood Marks)",
+      "kind": "metric_delta",
+      "variant": "consumes_marks",
+      "label_suffix": "consumes_marks",
+      "quote": "Consumes Brood Marks",
+      "trigger_spell": 573342,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          804972,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804972
+      },
+      "before_expected": 3,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Widowmaker 573342 (rank 9 of the chain 804961 -> 573342, learned at level 58; SpellLevel 58, MaxLevel 64): Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE Shadow, BasePoints 605 + die 43 + 6.98 per level over BaseLevel 58, Speed 45; CasterAuraSpell Brood Mark 804972 (set in the phase as a precondition fixture); class coefficient 0.45 (AscensionVenomancerData.h:158, 0 at the reference spell power); the Brood Mark multiplier (1, 1.25, 1.60, 2.05, 2.60, 3.50) is AscensionVenomancer.cpp:244-248. Three Brood Marks are set on the caster as a precondition fixture (the aura is the cost, not the subject); the read before the cast (no cast: the control) is 3 and the read after a real Widowmaker is 0, so all three are consumed, not one. Reference search 2026-12-01 (coa-history spell 573342 and 800884, 186 logs): 573342: 0 events; 800884: SPELL_AURA_APPLIED 1 in 1 log (the healing reduction exists in play); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Widowmaker 804961 (rank 1) \"Inject shadow venom into an enemy, dealing Shadow damage and reducing their healing received by 50% for 8 seconds. 1 Mark: 55 + 56.25% shadow SP\" (rank 1 figures, older state); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 573342,
+      "name": "Widowmaker (the healing reduction lasts 8 s: held at 7.5 s, gone at 8.6 s)",
+      "kind": "metric_delta",
+      "variant": "reduction_duration",
+      "label_suffix": "reduction_duration",
+      "quote": "for $800884d.",
+      "trigger_spell": 573342,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          804972,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 800884,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 7500,
+      "expiry_wait_ms": 1100,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          7450,
+          7900
+        ],
+        "expired": [
+          8550,
+          9100
+        ]
+      },
+      "observe_source": "Widowmaker 573342 (rank 9 of the chain 804961 -> 573342, learned at level 58; SpellLevel 58, MaxLevel 64): Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE Shadow, BasePoints 605 + die 43 + 6.98 per level over BaseLevel 58, Speed 45; CasterAuraSpell Brood Mark 804972 (set in the phase as a precondition fixture); class coefficient 0.45 (AscensionVenomancerData.h:158, 0 at the reference spell power); the Brood Mark multiplier (1, 1.25, 1.60, 2.05, 2.60, 3.50) is AscensionVenomancer.cpp:244-248. $800884d = 8 s (800884 DurationIndex 31 = 8000 ms, Spell.dbc; the data check reads 8000). The healing reduction 800884 is read on the dummy 7.5 s after a real Widowmaker (present) and 1.1 s later (gone), each inside its game-time window, so a duration 10% short (7.2 s) is gone at the first read and 10% long (8.8 s) is still there at the second; the read before the cast (control) is 0. Reference search 2026-12-01 (coa-history spell 573342 and 800884, 186 logs): 573342: 0 events; 800884: SPELL_AURA_APPLIED 1 in 1 log (the healing reduction exists in play); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Widowmaker 804961 (rank 1) \"Inject shadow venom into an enemy, dealing Shadow damage and reducing their healing received by 50% for 8 seconds. 1 Mark: 55 + 56.25% shadow SP\" (rank 1 figures, older state); the installed /srv/coa/server-data/dbc Spell.dbc governs. The no-resist aura 823764 is set on the caster in each phase, so the hit cannot be fully resisted (a precondition fixture, not the subject)."
+    },
+    {
+      "spell": 573342,
+      "name": "Widowmaker (reduces the healing the target receives by 50%)",
+      "kind": "metric_delta",
+      "variant": "reduction_amount",
+      "label_suffix": "reduction_amount",
+      "quote": "and reducing their healing received by 50%",
+      "trigger_spell": 573342,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          804972,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 800884,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": -50,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Widowmaker 573342 (rank 9 of the chain 804961 -> 573342, learned at level 58; SpellLevel 58, MaxLevel 64): Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE Shadow, BasePoints 605 + die 43 + 6.98 per level over BaseLevel 58, Speed 45; CasterAuraSpell Brood Mark 804972 (set in the phase as a precondition fixture); class coefficient 0.45 (AscensionVenomancerData.h:158, 0 at the reference spell power); the Brood Mark multiplier (1, 1.25, 1.60, 2.05, 2.60, 3.50) is AscensionVenomancer.cpp:244-248. 800884 Effect[0] aura 118 SPELL_AURA_MOD_HEALING_PCT, MiscValue 127, BasePoints -51 + 1 = -50. The amount of the aura effect on the dummy is read after one real Widowmaker (the read before it, the control, is 0): -50, the healing the dummy receives is reduced by half. Reference search 2026-12-01 (coa-history spell 573342 and 800884, 186 logs): 573342: 0 events; 800884: SPELL_AURA_APPLIED 1 in 1 log (the healing reduction exists in play); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Widowmaker 804961 (rank 1) \"Inject shadow venom into an enemy, dealing Shadow damage and reducing their healing received by 50% for 8 seconds. 1 Mark: 55 + 56.25% shadow SP\" (rank 1 figures, older state); the installed /srv/coa/server-data/dbc Spell.dbc governs. The no-resist aura 823764 is set on the caster in each phase, so the hit cannot be fully resisted (a precondition fixture, not the subject)."
+    },
+    {
+      "spell": 573342,
+      "name": "Widowmaker (a Shadow hit lands on the target)",
+      "kind": "metric_delta",
+      "variant": "shadow_hit",
+      "label_suffix": "shadow_hit",
+      "quote": "Inject shadow venom into an enemy, dealing Shadow damage",
+      "trigger_spell": 573342,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          804972,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 573342,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Widowmaker 573342 (rank 9 of the chain 804961 -> 573342, learned at level 58; SpellLevel 58, MaxLevel 64): Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE Shadow, BasePoints 605 + die 43 + 6.98 per level over BaseLevel 58, Speed 45; CasterAuraSpell Brood Mark 804972 (set in the phase as a precondition fixture); class coefficient 0.45 (AscensionVenomancerData.h:158, 0 at the reference spell power); the Brood Mark multiplier (1, 1.25, 1.60, 2.05, 2.60, 3.50) is AscensionVenomancer.cpp:244-248. One real Widowmaker at the dummy lands one damage hit of 573342 (SchoolMask 32 Shadow, Spell.dbc); none before the cast (control). The amounts are the subject of the marks_N entries. Reference search 2026-12-01 (coa-history spell 573342 and 800884, 186 logs): 573342: 0 events; 800884: SPELL_AURA_APPLIED 1 in 1 log (the healing reduction exists in play); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Widowmaker 804961 (rank 1) \"Inject shadow venom into an enemy, dealing Shadow damage and reducing their healing received by 50% for 8 seconds. 1 Mark: 55 + 56.25% shadow SP\" (rank 1 figures, older state); the installed /srv/coa/server-data/dbc Spell.dbc governs. The no-resist aura 823764 is set on the caster in each phase, so the hit cannot be fully resisted (a precondition fixture, not the subject)."
+    },
+    {
+      "spell": 573342,
+      "name": "Widowmaker (1 Mark: damage at the reference stats)",
+      "kind": "metric_delta",
+      "variant": "marks_1",
+      "label_suffix": "marks_1",
+      "quote": "1 Mark: ${(35+$sps*0.45)*1.25} Shadow damage.",
+      "trigger_spell": 573342,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          804972,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 573342,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 43.75,
+      "after_at_least": 41.56,
+      "after_at_most": 45.94,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Widowmaker 573342 (rank 9 of the chain 804961 -> 573342, learned at level 58; SpellLevel 58, MaxLevel 64): Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE Shadow, BasePoints 605 + die 43 + 6.98 per level over BaseLevel 58, Speed 45; CasterAuraSpell Brood Mark 804972 (set in the phase as a precondition fixture); class coefficient 0.45 (AscensionVenomancerData.h:158, 0 at the reference spell power); the Brood Mark multiplier (1, 1.25, 1.60, 2.05, 2.60, 3.50) is AscensionVenomancer.cpp:244-248. Tooltip value at the reference stats (spell power 0): (35 + 0) x 1.25 = 43.75; the window is the tooltip value within the larger of 5% and 2 points (41.56 to 45.94). MEASURED: the server hit is 605 + 6.98 x 2 (levels 58 to 60) + a die roll of 1 to 43 = 620 to 662 per hit before the Marks, times 1.25: 775 to 828; over seven runs the reads were 786 to 822 at 1 Mark, 995 to 1044 at 2, 1291 to 1342 at 3, 1612 to 1687 at 4 and 2187 to 2303 at 5, against the tooltip 43.75. The tooltip literal 35 matches no field of this rank (rank 1 shows 44 = its BasePoints 44; rank 8 573341 shows the same 35 over BasePoints 379): ALERT, tooltip against DBC, owner ruling needed (the Q-v-1 pattern). The damage of 573342 on the dummy is read 1500 ms after one real cast with 1 Brood Mark (precondition fixture) and the no-resist aura 823764; the read before the cast is 0 (control). Reference search 2026-12-01 (coa-history spell 573342 and 800884, 186 logs): 573342: 0 events; 800884: SPELL_AURA_APPLIED 1 in 1 log (the healing reduction exists in play); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Widowmaker 804961 (rank 1) \"Inject shadow venom into an enemy, dealing Shadow damage and reducing their healing received by 50% for 8 seconds. 1 Mark: 55 + 56.25% shadow SP\" (rank 1 figures, older state); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 573342,
+      "name": "Widowmaker (2 Marks: damage at the reference stats)",
+      "kind": "metric_delta",
+      "variant": "marks_2",
+      "label_suffix": "marks_2",
+      "quote": "2 Marks: ${(35+$sps*0.45)*1.60} Shadow damage.",
+      "trigger_spell": 573342,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          804972,
+          2,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 573342,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 56.0,
+      "after_at_least": 53.2,
+      "after_at_most": 58.8,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Widowmaker 573342 (rank 9 of the chain 804961 -> 573342, learned at level 58; SpellLevel 58, MaxLevel 64): Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE Shadow, BasePoints 605 + die 43 + 6.98 per level over BaseLevel 58, Speed 45; CasterAuraSpell Brood Mark 804972 (set in the phase as a precondition fixture); class coefficient 0.45 (AscensionVenomancerData.h:158, 0 at the reference spell power); the Brood Mark multiplier (1, 1.25, 1.60, 2.05, 2.60, 3.50) is AscensionVenomancer.cpp:244-248. Tooltip value at the reference stats (spell power 0): (35 + 0) x 1.60 = 56; the window is the tooltip value within the larger of 5% and 2 points (53.2 to 58.8). MEASURED: the server hit is 605 + 6.98 x 2 (levels 58 to 60) + a die roll of 1 to 43 = 620 to 662 per hit before the Marks, times 1.60: 992 to 1059; over seven runs the reads were 786 to 822 at 1 Mark, 995 to 1044 at 2, 1291 to 1342 at 3, 1612 to 1687 at 4 and 2187 to 2303 at 5, against the tooltip 56. The tooltip literal 35 matches no field of this rank (rank 1 shows 44 = its BasePoints 44; rank 8 573341 shows the same 35 over BasePoints 379): ALERT, tooltip against DBC, owner ruling needed (the Q-v-1 pattern). The damage of 573342 on the dummy is read 1500 ms after one real cast with 2 Brood Marks (precondition fixture) and the no-resist aura 823764; the read before the cast is 0 (control). Reference search 2026-12-01 (coa-history spell 573342 and 800884, 186 logs): 573342: 0 events; 800884: SPELL_AURA_APPLIED 1 in 1 log (the healing reduction exists in play); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Widowmaker 804961 (rank 1) \"Inject shadow venom into an enemy, dealing Shadow damage and reducing their healing received by 50% for 8 seconds. 1 Mark: 55 + 56.25% shadow SP\" (rank 1 figures, older state); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 573342,
+      "name": "Widowmaker (3 Marks: damage at the reference stats)",
+      "kind": "metric_delta",
+      "variant": "marks_3",
+      "label_suffix": "marks_3",
+      "quote": "3 Marks: ${(35+$sps*0.45)*2.05} Shadow damage.",
+      "trigger_spell": 573342,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          804972,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 573342,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 71.75,
+      "after_at_least": 68.16,
+      "after_at_most": 75.34,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Widowmaker 573342 (rank 9 of the chain 804961 -> 573342, learned at level 58; SpellLevel 58, MaxLevel 64): Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE Shadow, BasePoints 605 + die 43 + 6.98 per level over BaseLevel 58, Speed 45; CasterAuraSpell Brood Mark 804972 (set in the phase as a precondition fixture); class coefficient 0.45 (AscensionVenomancerData.h:158, 0 at the reference spell power); the Brood Mark multiplier (1, 1.25, 1.60, 2.05, 2.60, 3.50) is AscensionVenomancer.cpp:244-248. Tooltip value at the reference stats (spell power 0): (35 + 0) x 2.05 = 71.75; the window is the tooltip value within the larger of 5% and 2 points (68.16 to 75.34). MEASURED: the server hit is 605 + 6.98 x 2 (levels 58 to 60) + a die roll of 1 to 43 = 620 to 662 per hit before the Marks, times 2.05: 1271 to 1357; over seven runs the reads were 786 to 822 at 1 Mark, 995 to 1044 at 2, 1291 to 1342 at 3, 1612 to 1687 at 4 and 2187 to 2303 at 5, against the tooltip 71.75. The tooltip literal 35 matches no field of this rank (rank 1 shows 44 = its BasePoints 44; rank 8 573341 shows the same 35 over BasePoints 379): ALERT, tooltip against DBC, owner ruling needed (the Q-v-1 pattern). The damage of 573342 on the dummy is read 1500 ms after one real cast with 3 Brood Marks (precondition fixture) and the no-resist aura 823764; the read before the cast is 0 (control). Reference search 2026-12-01 (coa-history spell 573342 and 800884, 186 logs): 573342: 0 events; 800884: SPELL_AURA_APPLIED 1 in 1 log (the healing reduction exists in play); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Widowmaker 804961 (rank 1) \"Inject shadow venom into an enemy, dealing Shadow damage and reducing their healing received by 50% for 8 seconds. 1 Mark: 55 + 56.25% shadow SP\" (rank 1 figures, older state); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 573342,
+      "name": "Widowmaker (4 Marks: damage at the reference stats)",
+      "kind": "metric_delta",
+      "variant": "marks_4",
+      "label_suffix": "marks_4",
+      "quote": "4 Marks: ${(35+$sps*0.45)*2.60} Shadow damage.",
+      "trigger_spell": 573342,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          804972,
+          4,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 573342,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 91.0,
+      "after_at_least": 86.45,
+      "after_at_most": 95.55,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Widowmaker 573342 (rank 9 of the chain 804961 -> 573342, learned at level 58; SpellLevel 58, MaxLevel 64): Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE Shadow, BasePoints 605 + die 43 + 6.98 per level over BaseLevel 58, Speed 45; CasterAuraSpell Brood Mark 804972 (set in the phase as a precondition fixture); class coefficient 0.45 (AscensionVenomancerData.h:158, 0 at the reference spell power); the Brood Mark multiplier (1, 1.25, 1.60, 2.05, 2.60, 3.50) is AscensionVenomancer.cpp:244-248. Tooltip value at the reference stats (spell power 0): (35 + 0) x 2.60 = 91; the window is the tooltip value within the larger of 5% and 2 points (86.45 to 95.55). MEASURED: the server hit is 605 + 6.98 x 2 (levels 58 to 60) + a die roll of 1 to 43 = 620 to 662 per hit before the Marks, times 2.60: 1612 to 1721; over seven runs the reads were 786 to 822 at 1 Mark, 995 to 1044 at 2, 1291 to 1342 at 3, 1612 to 1687 at 4 and 2187 to 2303 at 5, against the tooltip 91. The tooltip literal 35 matches no field of this rank (rank 1 shows 44 = its BasePoints 44; rank 8 573341 shows the same 35 over BasePoints 379): ALERT, tooltip against DBC, owner ruling needed (the Q-v-1 pattern). The damage of 573342 on the dummy is read 1500 ms after one real cast with 4 Brood Marks (precondition fixture) and the no-resist aura 823764; the read before the cast is 0 (control). Reference search 2026-12-01 (coa-history spell 573342 and 800884, 186 logs): 573342: 0 events; 800884: SPELL_AURA_APPLIED 1 in 1 log (the healing reduction exists in play); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Widowmaker 804961 (rank 1) \"Inject shadow venom into an enemy, dealing Shadow damage and reducing their healing received by 50% for 8 seconds. 1 Mark: 55 + 56.25% shadow SP\" (rank 1 figures, older state); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 573342,
+      "name": "Widowmaker (5 Marks: damage at the reference stats)",
+      "kind": "metric_delta",
+      "variant": "marks_5",
+      "label_suffix": "marks_5",
+      "quote": "5 Marks: ${(35+$sps*0.45)*3.50} Shadow damage.",
+      "trigger_spell": 573342,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          804972,
+          5,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 573342,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 122.5,
+      "after_at_least": 116.38,
+      "after_at_most": 128.62,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Widowmaker 573342 (rank 9 of the chain 804961 -> 573342, learned at level 58; SpellLevel 58, MaxLevel 64): Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE Shadow, BasePoints 605 + die 43 + 6.98 per level over BaseLevel 58, Speed 45; CasterAuraSpell Brood Mark 804972 (set in the phase as a precondition fixture); class coefficient 0.45 (AscensionVenomancerData.h:158, 0 at the reference spell power); the Brood Mark multiplier (1, 1.25, 1.60, 2.05, 2.60, 3.50) is AscensionVenomancer.cpp:244-248. Tooltip value at the reference stats (spell power 0): (35 + 0) x 3.50 = 122.5; the window is the tooltip value within the larger of 5% and 2 points (116.38 to 128.62). MEASURED: the server hit is 605 + 6.98 x 2 (levels 58 to 60) + a die roll of 1 to 43 = 620 to 662 per hit before the Marks, times 3.50: 2170 to 2317; over seven runs the reads were 786 to 822 at 1 Mark, 995 to 1044 at 2, 1291 to 1342 at 3, 1612 to 1687 at 4 and 2187 to 2303 at 5, against the tooltip 122.5. The tooltip literal 35 matches no field of this rank (rank 1 shows 44 = its BasePoints 44; rank 8 573341 shows the same 35 over BasePoints 379): ALERT, tooltip against DBC, owner ruling needed (the Q-v-1 pattern). The damage of 573342 on the dummy is read 1500 ms after one real cast with 5 Brood Marks (precondition fixture) and the no-resist aura 823764; the read before the cast is 0 (control). Reference search 2026-12-01 (coa-history spell 573342 and 800884, 186 logs): 573342: 0 events; 800884: SPELL_AURA_APPLIED 1 in 1 log (the healing reduction exists in play); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Widowmaker 804961 (rank 1) \"Inject shadow venom into an enemy, dealing Shadow damage and reducing their healing received by 50% for 8 seconds. 1 Mark: 55 + 56.25% shadow SP\" (rank 1 figures, older state); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 804969,
+      "name": "Virulent Resonance (Brood Marks effectiveness +10%: 5 Marks give x3.75 instead of x3.50)",
+      "kind": "hit_ratio",
+      "variant": "marks_effectiveness",
+      "label_suffix": "marks_effectiveness",
+      "quote": "Increases the effectiveness of Brood Marks by $s1%",
+      "metric": "spell_damage_total",
+      "expected": 1.0714,
+      "observe_spell": 804961,
+      "control": {
+        "auras": [
+          [
+            804972,
+            5
+          ],
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            804972,
+            5
+          ],
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          804969
+        ]
+      },
+      "critical": false,
+      "trials": 60,
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "parts": 2,
+      "observe_source": "$s1 = 10 (804969 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER BasePoints 9 + 1 on the Brood Mark 804972 class mask, read as the effectiveness by AscensionVenomancerAbilities.cpp:114 and AscensionVenomancer.cpp:244-248: BroodMultiplier(marks, 10) = 1 + (3.50 - 1) x 1.10 = 3.75 at 5 Marks). The tooltip table gives the Marks bonus (3.50 at 5 Marks) and the effectiveness raises that bonus by 10% (x3.75; the other reading, 10% of the whole multiplier, would be x3.85). Widowmaker 804961 (Effect[0] SCHOOL_DAMAGE, the Marks multiplier applied to the hit) is cast at the dummy with 5 Brood Marks and the no-resist aura 823764 set before every trial (precondition fixtures); 804969 is learned in the treatment arm only (control). Expected mean ratio 3.75 / 3.50 = 1.0714 (+7.14%, band 2 points: a talent that does nothing (1.0) or applies twice (+14.3%) is outside it). Reference search 2026-12-01 (coa-history spell 804969, 186 logs): 0 events (passive); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Virulent Resonance 804969 \"Increases the effectiveness of Brood Marks by 10% and your hit chance by 5%.\" (the same figures); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 804969,
+      "name": "Virulent Resonance (spell hit chance +5)",
+      "kind": "metric_delta",
+      "variant": "spell_hit",
+      "label_suffix": "spell_hit",
+      "quote": "and your hit chance by $s2%.",
+      "trigger_spell": 60235,
+      "gate_spell": 804969,
+      "target": "caster",
+      "metric": "spell_hit_chance",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 5,
+      "expected_gain": 5,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "$s2 = 5 (804969 Effect[1] aura 333 SPELL_AURA_ASCENSION_MOD_HIT_CHANCE_ALL_PCT, BasePoints 4 + 1; StatSystem.cpp adds aura 333 into the unit's spell hit chance). The caster's live spell_hit_chance is read before and after a real learn of 804969 (the reading before is the control): gain 5 points. Reference search 2026-12-01 (coa-history spell 804969, 186 logs): 0 events (passive); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Virulent Resonance 804969 \"Increases the effectiveness of Brood Marks by 10% and your hit chance by 5%.\" (the same figures); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 804969,
+      "name": "Virulent Resonance (melee hit chance +5)",
+      "kind": "metric_delta",
+      "variant": "melee_hit",
+      "label_suffix": "melee_hit",
+      "quote": "and your hit chance by $s2%.",
+      "trigger_spell": 60235,
+      "gate_spell": 804969,
+      "target": "caster",
+      "metric": "melee_hit_chance",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 5,
+      "expected_gain": 5,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "$s2 = 5 (804969 Effect[1] aura 333 SPELL_AURA_ASCENSION_MOD_HIT_CHANCE_ALL_PCT, BasePoints 4 + 1; StatSystem.cpp adds aura 333 into the unit's melee hit chance). The caster's live melee_hit_chance is read before and after a real learn of 804969 (the reading before is the control): gain 5 points. Reference search 2026-12-01 (coa-history spell 804969, 186 logs): 0 events (passive); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Virulent Resonance 804969 \"Increases the effectiveness of Brood Marks by 10% and your hit chance by 5%.\" (the same figures); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 503854,
+      "name": "Potency (the target is critically struck 3 points more often by Venom Fang, pooled)",
+      "kind": "hit_ratio",
+      "variant": "crit_rate",
+      "label_suffix": "crit_rate",
+      "quote": "and causes it to increase the target's chance to be critically struck by spells by $572055s1%",
+      "metric": "spell_damage_total",
+      "expected": 1.0,
+      "observe_spell": 502903,
+      "rate": "critical",
+      "expected_points": 3,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          503854
+        ]
+      },
+      "trials": 160,
+      "parts": 100,
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "observe_source": "$572055s1 = 3 (572055 Effect[0] aura 197 SPELL_AURA_MOD_ATTACKER_SPELL_AND_WEAPON_CRIT_CHANCE, BasePoints 2 + 1). Venom Fang 502903 is cast at the dummy 160 times per arm and part with no-resist aura 823764 and the reference spell critical chance (the crit_taken read is 0 without the aura); in the treatment arm 503854 is learned, so the first Fang puts Potency 572055 on the dummy and every later Fang meets it. The share of critical hits is judged as the difference of the arms' rates in percent points against +3, inside the larger of 5% of it and 2 points (Templar Teachings of the Cathedral 520032 crit_rate is the same shape): a talent that does nothing (0) or applies twice (6) is outside. 100 parts of 160 casts per arm (16000 casts; 24 parts read a half-width of 1.05 points and 44 parts 1.01 against the 1 point limit) size the 99% half-width under it for a rate of 3% (the between-part spread of the per-part rates is wider than the binomial one). Reference search 2026-12-01 (coa-history spell 503854 and 572055, 186 logs): 503854: 0 events (passive); 572055: SPELL_AURA_APPLIED 1 and SPELL_AURA_REFRESH 1 in 1 log (the aura exists in play, no duration read); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Potency 503854 \"Increases the damage dealt by Venom Fang by 15% and causes it to increase the target's chance to be critically struck by spells by 3% for 15 seconds.\" (the same figures); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 573342,
+      "name": "Widowmaker (the healing the target receives is halved)",
+      "kind": "metric_delta",
+      "variant": "reduction_heal",
+      "label_suffix": "reduction_heal",
+      "quote": "and reducing their healing received by 50%",
+      "trigger_spell": 573342,
+      "gate_spell": 573342,
+      "target": "enemy",
+      "measure_actor": "enemy",
+      "enemy_player_race": 2,
+      "cast_in_before": false,
+      "enemy_casts_in_before": true,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          804972,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "enemy_casts": [
+        23783
+      ],
+      "enemy_cast_wait_ms": 500,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 23783,
+        "target": "enemy"
+      },
+      "before_expected": 1500,
+      "expected": 2250,
+      "expected_gain": 750,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Widowmaker 573342 (rank 9 of the chain 804961 -> 573342, learned at level 58; SpellLevel 58, MaxLevel 64): Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE Shadow, BasePoints 605 + die 43 + 6.98 per level over BaseLevel 58, Speed 45; CasterAuraSpell Brood Mark 804972 (set in the phase as a precondition fixture); class coefficient 0.45 (AscensionVenomancerData.h:158, 0 at the reference spell power); the Brood Mark multiplier (1, 1.25, 1.60, 2.05, 2.60, 3.50) is AscensionVenomancer.cpp:244-248. 800884 Effect[0] aura 118 SPELL_AURA_MOD_HEALING_PCT, MiscValue 127, BasePoints -51 + 1 = -50. An enemy player (race 2) casts Gift of Life 23783 (an exact 1500 heal, no crit) on itself in the control phase, before any Widowmaker: 1500. In the treatment phase a real Widowmaker (Brood Mark 804972 as its CasterAuraSpell, set by the harness) hits the enemy player, then the enemy casts 23783 again 500 ms later: the engine's AddPct(1.0, -50) is exactly 0.5, so that heal is 750 (cumulative 2250, gain 750 within 0; a talent that does nothing gains 1500, one that applies twice gains 0). The heal is real and the reduction comes from the real Widowmaker aura. Reference search 2026-12-01 (coa-history spell 573342 and 800884, 186 logs): 573342: 0 events; 800884: SPELL_AURA_APPLIED 1 in 1 log (the healing reduction exists in play); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Widowmaker 804961 (rank 1) \"Inject shadow venom into an enemy, dealing Shadow damage and reducing their healing received by 50% for 8 seconds. 1 Mark: 55 + 56.25% shadow SP\" (rank 1 figures, older state); the installed /srv/coa/server-data/dbc Spell.dbc governs. The no-resist aura 823764 is set on the caster in each phase, so the hit cannot be fully resisted (a precondition fixture, not the subject)."
     }
   ],
   "player_observations": [],
