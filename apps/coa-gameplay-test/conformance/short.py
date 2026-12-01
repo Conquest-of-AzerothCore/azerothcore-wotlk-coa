@@ -5,8 +5,9 @@ import math
 from typing import Collection
 
 from bonus import POINT_BAND
-from procs import (DELTA_CHECK, PROC_CHECK, PROC_ENERGIZE_CHECK, attempt_trials, entry_proc_label, proc_entries,
-                   rate_band)
+from hits import Z_99
+from procs import (DELTA_CHECK, PER_TRIGGER, PROC_CHECK, PROC_ENERGIZE_CHECK, attempt_trials, entry_proc_label,
+                   proc_entries)
 
 SHORT_BUDGET = 1500
 SHORT_KEY = 'short_rerun'
@@ -21,9 +22,20 @@ SMALL_DELTA = 'small_delta'
 WITHIN_BUDGET = 'within_budget'
 CHANCE_BUDGET = 'chance_budget'
 SCALED_BY_CHANCE = 'scaled_by_chance'
-DROP_INSIDE_BAND = 'drop_inside_band'
+NO_POWER_GAIN = 'no_power_gain'
+POWER_NOT_MODELLED = 'power_not_modelled'
 REFERENCE_CHANCE = Fraction(15, 100)
 SCREENED_DROP = Fraction(1, 5)
+POWER_DIGITS = 4
+
+
+@dataclass(frozen=True)
+class Sizing:
+    target: int
+    reason: str | None = None
+    scaled: int | None = None
+    power_at_budget: float | None = None
+    power_at_scaled: float | None = None
 
 
 @dataclass(frozen=True)
@@ -35,12 +47,31 @@ class RateFamily:
     keys: tuple[str, ...]
     kept: int
     reason: str | None = None
-    target: int | None = None
-    target_reason: str | None = None
+    sizing: Sizing | None = None
 
     @property
     def reduced(self) -> bool:
         return self.reason is None
+
+    @property
+    def target(self) -> int | None:
+        return self.sizing.target if self.sizing else None
+
+    @property
+    def target_reason(self) -> str | None:
+        return self.sizing.reason if self.sizing else None
+
+    @property
+    def scaled_target(self) -> int | None:
+        return self.sizing.scaled if self.sizing else None
+
+    @property
+    def power_at_budget(self) -> float | None:
+        return self.sizing.power_at_budget if self.sizing else None
+
+    @property
+    def power_at_scaled(self) -> float | None:
+        return self.sizing.power_at_scaled if self.sizing else None
 
     @property
     def kept_trials(self) -> int:
@@ -72,18 +103,51 @@ def chance_target(chance_pct: float, budget: int = SHORT_BUDGET) -> int:
     return math.ceil(budget * (1 - chance) / chance / ((1 - REFERENCE_CHANCE) / REFERENCE_CHANCE))
 
 
-def drop_inside_band(model: dict) -> bool:
-    chance = exact(model['chance_pct']) / 100
-    return bool(model.get('band')) and SCREENED_DROP * chance <= exact(rate_band(float(chance)))
+def binomial_probability(events: int, trials: int, rate: float) -> float:
+    if not 0 < rate < 1:
+        raise ValueError(f'A rate of {rate} has no binomial spread')
+    return math.exp(math.lgamma(trials + 1) - math.lgamma(events + 1) - math.lgamma(trials - events + 1)
+                    + events * math.log(rate) + (trials - events) * math.log1p(-rate))
 
 
-def family_target(check: str, model: dict, budget: int) -> tuple[int, str | None]:
-    target = chance_target(model['chance_pct'], budget) if check == PROC_CHECK else budget
-    if target == budget:
-        return budget, None
-    if drop_inside_band(model):
-        return budget, DROP_INSIDE_BAND
-    return target, SCALED_BY_CHANCE
+def drop_detection(chance: float, trials: int, drop: float = float(SCREENED_DROP), banded: bool = False,
+                   z: float = Z_99) -> float:
+    from compare import banded_rate, rate_judgement
+    rate = chance * (1 - drop)
+    detected = 0.0
+    for events in range(trials + 1):
+        status, low, high, why = rate_judgement(events, trials, 0, chance, z)
+        if banded and low is not None:
+            status, *_ = banded_rate(status, low, high, chance, why)
+        if status == 'alert':
+            detected += binomial_probability(events, trials, rate)
+    return detected
+
+
+def short_power(model: dict, parts: int, part_trials: int, target: int, round_up: bool) -> float | None:
+    from compare import MINIMUM_BETWEEN_PARTS
+    kept = kept_parts(parts, part_trials, target, False, round_up)
+    banded = bool(model.get('band')) and not model.get(PER_TRIGGER)
+    if banded and kept >= MINIMUM_BETWEEN_PARTS:
+        return None
+    return round(drop_detection(model['chance_pct'] / 100, kept * part_trials, banded=banded), POWER_DIGITS)
+
+
+def family_target(check: str, model: dict, parts: int, part_trials: int, budget: int) -> Sizing:
+    if check != PROC_CHECK:
+        return Sizing(budget)
+    scaled = chance_target(model['chance_pct'], budget)
+    if scaled == budget:
+        return Sizing(budget)
+    at_budget = short_power(model, parts, part_trials, budget, False)
+    at_scaled = short_power(model, parts, part_trials, scaled, True)
+    if at_budget is None or at_scaled is None:
+        target, reason = budget, POWER_NOT_MODELLED
+    elif at_scaled > at_budget:
+        target, reason = scaled, SCALED_BY_CHANCE
+    else:
+        target, reason = budget, NO_POWER_GAIN
+    return Sizing(target, reason, scaled, at_budget, at_scaled)
 
 
 def family_entries(manifest: dict) -> dict[str, list[dict]]:
@@ -107,8 +171,8 @@ def rate_family(manifest: dict, label: str, entries: list[dict], budget: int) ->
     parts = model.get('parts', 1)
     keys = tuple(entry['key'] for entry in entries)
 
-    def long(reason: str, part_trials: int = 0, target: int | None = None) -> RateFamily:
-        return RateFamily(label, check, parts, part_trials, keys, parts, reason, target)
+    def long(reason: str, part_trials: int = 0, sizing: Sizing | None = None) -> RateFamily:
+        return RateFamily(label, check, parts, part_trials, keys, parts, reason, sizing)
 
     if check == PROC_CHECK:
         matches = class_file_entries(manifest['class_file'], label)
@@ -128,13 +192,14 @@ def rate_family(manifest: dict, label: str, entries: list[dict], budget: int) ->
         return long(MISS_EXCLUSION, part_trials)
     if check == HIT_RATIO_CHECK and 0 < abs(model.get('expected_delta') or 0) <= POINT_BAND:
         return long(SMALL_DELTA, part_trials)
-    target, why = family_target(check, model, budget)
-    if why == SCALED_BY_CHANCE and target >= parts * part_trials:
-        return long(CHANCE_BUDGET, part_trials, target)
-    kept = kept_parts(parts, part_trials, target, check == HIT_RATIO_CHECK, why == SCALED_BY_CHANCE)
+    sizing = family_target(check, model, parts, part_trials, budget)
+    scaled = sizing.reason == SCALED_BY_CHANCE
+    if scaled and sizing.target >= parts * part_trials:
+        return long(CHANCE_BUDGET, part_trials, sizing)
+    kept = kept_parts(parts, part_trials, sizing.target, check == HIT_RATIO_CHECK, scaled)
     if kept == parts:
-        return long(WITHIN_BUDGET, part_trials, target)
-    return RateFamily(label, check, parts, part_trials, keys, kept, None, target, why)
+        return long(WITHIN_BUDGET, part_trials, sizing)
+    return RateFamily(label, check, parts, part_trials, keys, kept, None, sizing)
 
 
 def rate_families(manifest: dict, budget: int = SHORT_BUDGET) -> list[RateFamily]:
@@ -149,8 +214,11 @@ def short_manifest(manifest: dict, budget: int = SHORT_BUDGET) -> dict:
     block = {'budget': budget,
              'families': {family.label: {'check': family.check, 'parts': family.parts, 'kept': family.kept,
                                          'part_trials': family.part_trials, 'target': family.target,
-                                         'target_reason': family.target_reason, 'kept_trials': family.kept_trials,
-                                         'keys': list(family.keys[:family.kept])}
+                                         'target_reason': family.target_reason,
+                                         'scaled_target': family.scaled_target,
+                                         'power_at_budget': family.power_at_budget,
+                                         'power_at_scaled': family.power_at_scaled,
+                                         'kept_trials': family.kept_trials, 'keys': list(family.keys[:family.kept])}
                           for family in families if family.reduced},
              'unchanged': {family.label: family.reason for family in families if not family.reduced}}
     return {**manifest, 'scenarios': [entry for entry in manifest['scenarios'] if entry['key'] not in dropped],

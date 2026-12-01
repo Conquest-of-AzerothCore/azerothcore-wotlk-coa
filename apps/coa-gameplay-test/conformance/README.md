@@ -112,8 +112,9 @@ with --class`.
 
 `--generated DIR` (only with `--short`) runs the scenarios of `DIR/<class_name>-<generation>/manifest.json`, for
 example the `generated/` folder of an earlier rerun, instead of generating; a selected generation without its manifest
-there is refused before anything runs. A record directory holding `screen.md` is the compare output of a short rerun
-and is refused as a record, with or without `--short`.
+there is refused before anything runs. A record directory holding `screen.md` is the compare output of a short rerun,
+and a directory under `confirm/compare/` the compare output of its confirmation run: both are refused as records, with
+or without `--short`.
 
 - **Rate family**: the entries with a scenario file that carry one rate label (`proc_rate`, or `behaviour_hit_ratio`
   with a model `rate`), in manifest order. One part's trials are `part_attempts` x `procs.attempt_trials` (strikers of
@@ -123,23 +124,31 @@ and is refused as a record, with or without `--short`.
 - **Budget** `SHORT_BUDGET` = 1500: kept parts = round-half-up(1500 / part trials), at least 1, at least 2 for a pooled
   hit ratio with two parts or more, at most the parts. Whole parts, the first ones: part 1 holds the baseline and
   control arms.
-- **Budget by chance** (owner decision, 2026-12-01): a proc family stating a chance p below 15% (`chance_pct` / 100,
-  the rate the judge compares against, modifiers included) targets `short.chance_target` = ceil(1500 x ((1 - p) / p)
-  / (0.85 / 0.15)) trials (2,383 at 10%, 3,045 at 8%, 5,030 at 5%), so a 20% relative drop keeps the power it has at
-  15%. Kept parts are then the fewest whole parts reaching the target: ceil(target / part trials). Two exceptions:
-  a banded model whose 20% drop lies inside its band (0.2 x p <= `procs.rate_band(p)`, every banded chance up to 10%)
-  keeps 1,500 (`drop_inside_band`), since the conformance rule itself tolerates that drop; a target reaching the
-  family's long trial count keeps the family long (`chance_budget`). Families at 15% or more and rate hit ratios keep
-  1,500 and T1's rounding.
+- **Budget by chance** (owner decision, 2026-12-01, sized by detection power): a proc family stating a chance p
+  below 15% (`chance_pct` / 100, the rate the judge compares against, modifiers included) has a scaled target
+  `short.chance_target` = ceil(1500 x ((1 - p) / p) / (0.85 / 0.15)) trials (2,383 at 10%, 3,045 at 8%, 5,030 at
+  5%), the count at which an unbanded 20% relative drop keeps the power it has at 15%. `short.family_target` computes
+  with `short.drop_detection`, the judge's own rule (Wilson 99%, then `compare.banded_rate` for a banded model; a
+  `most_procs_per_trigger` model is judged without the band), the chance that one short run flags a 20% relative
+  drop on the kept parts of the 1,500 budget (T1's rounding) and on those of the scaled target (the fewest whole
+  parts reaching it, ceil(target / part trials)). The family takes the scaled target when it flags the drop more
+  often there (`scaled_by_chance`) and keeps 1,500 otherwise (`no_power_gain`: at 5% the band absorbs the drop at the
+  scaled target, 27.5% at 1,892 trials against 5.4% at 5,676). A banded family keeping 10 parts or more at either
+  budget is judged by the between-part t interval (`compare.between_part_judgement`), which the power function does
+  not model: it keeps 1,500 (`power_not_modelled`) and no figure is recorded for that budget. A chosen scaled target
+  reaching the family's long trial count keeps the family long (`chance_budget`). Families at 15% or more and rate
+  hit ratios keep 1,500 and T1's rounding.
 - **Families that stay long**, first match: `no_proc_entry` and `ambiguous_trials` (no or several class-file entries
   carry the label), `missing_parts` (fewer entries than `parts`), `shared_entries` (an entry holds a check other than
   the rate's and `proc_energize_amount`), `miss_exclusion` (proc model with `miss_exclusion`), `small_delta` (hit
-  ratio with 0 < |`expected_delta`| <= 2.0), `chance_budget` (the chance target reaches the long trial count),
+  ratio with 0 < |`expected_delta`| <= 2.0), `chance_budget` (the chosen chance target reaches the long trial count),
   `within_budget` (the kept parts are all the parts).
 - **Block**: `short.short_manifest` drops the later parts of the screened families and adds `short_rerun` =
-  {`budget`, `families` (label: `check`, `parts`, `kept`, `part_trials`, `target`, `target_reason` (`null`,
-  `scaled_by_chance` or `drop_inside_band`), `kept_trials`, `keys` of the kept parts), `unchanged` (label: reason)};
-  the kept entries are unchanged. `short.confirm_manifest` keeps every part of named families.
+  {`budget`, `families` (label: `check`, `parts`, `kept`, `part_trials`, `target` (the chosen trials),
+  `target_reason` (`null`, `scaled_by_chance`, `no_power_gain` or `power_not_modelled`), `scaled_target`,
+  `power_at_budget`, `power_at_scaled` (4 decimals; `null` at 15% or more, for a hit ratio, or where the power is not
+  modelled), `kept_trials`, `keys` of the kept parts), `unchanged` (label: reason)}; the kept entries are unchanged.
+  `short.confirm_manifest` keeps every part of named families.
 - **Judge**: `compare` passes the manifest through `short.scaled_manifest`. Without the block it is judged as before;
   with it, a screened family's models read `parts` = kept and its proc `minimum_trials` = max(1, minimum x kept //
   parts), without the `residual` key (banded 99% intervals, not the long form's residual z).
@@ -193,36 +202,56 @@ SHORT: 27 rate families: 24 nothing flagged, 1 flagged and confirmed, 1 flagged 
 RERUN: REVIEW <out>/rerun.json 301.4 s, 2175 cases, 1.2 min per 1000 cases
 ```
 
-A `note:` line names each family whose flag the long form did not settle: `case failure not reproduced in the long
-form, generation incomplete`, `void check not reproduced in the long form`, or `could not be judged (<why>)` with
-`<why>` one of `confirmation parts failed or missing`, `confirmation stopped`, `compare error`, `no verdict of the
-family in the confirmation run`. The `SHORT:` line ends with `confirmation <n> cases`, or `no confirmation run` when
-nothing was flagged. `rerun.json` keeps schema 1 and its keys and adds `short` (`budget`, `families`,
-`nothing_flagged`, `confirmed`, `not_confirmed`, `case_failures_not_reproduced`, `void_checks_not_reproduced`,
-`not_judged`, `not_screened`, and `confirm`: `null` or the confirmation run's `cases`, `seconds`, `phases`, `verify`,
-`gameplay`, `machine`) and, per generation, `screen` (`screened`, `not_screened`, `families`, and `not_judged`: label
-to why).
+A `note:` line names each family whose flag the long form did not settle: `case failure not reproduced in the long form,
+generation incomplete`, `void check not reproduced in the long form`, or `could not be judged (<why>)` with `<why>` one
+of `confirmation parts failed or missing`, `confirmation stopped`, `compare error` (a compare exited non-zero or its
+confirmation verdicts could not be paired), `short judgement error` (the short compare exited 0 but its verdicts could
+not be judged: another class in the record, two verdicts for one pair, scenario drift), `no verdict of the family in the
+confirmation run`. An `error` generation's line ends `; N screened families could not be judged (<why>); L not screened`
+instead of the flag counts. The `SHORT:` line ends with `confirmation <n> cases`, or `no confirmation run` when nothing
+was flagged. `rerun.json` keeps schema 1 and its keys and adds `short` (`budget`, `families`, `nothing_flagged`,
+`confirmed`, `not_confirmed`, `case_failures_not_reproduced`, `void_checks_not_reproduced`, `not_judged`,
+`not_screened`, and `confirm`: `null` or the confirmation run's `cases`, `seconds`, `phases`, `verify`, `gameplay`,
+`machine`) and, per generation, `screen` (`screened`, `not_screened`, `families`, and `not_judged`: label to why).
 
 What the short rerun cannot see (the weekly long rerun is the net for all of them):
 
 1. Small rate shifts. Chance that one short run flags a 20% relative drop of a proc chance (derived:
-   `screen.drop_detection`, exact binomial through `compare.rate_judgement` and `compare.banded_rate`, Wilson 99%, a
-   record reading `ok`; a family keeping 10 parts or more is judged by the between-part t interval instead):
+   `short.drop_detection`, exact binomial through `compare.rate_judgement` and `compare.banded_rate`, Wilson 99%, a
+   record reading `ok`; it does not model the between-part t interval of a banded family keeping 10 parts or more):
 
-   | stated chance | 1,500 trials (before) | after the budget by chance, no band | after, banded model |
+   | stated chance | 1,500 trials | scaled target, no band | scaled target, banded |
    |---|---|---|---|
    | 15% | 77.6% | 77.6% (1,500) | 77.6% (1,500) |
-   | 10% | 52.4% | 77.3% (2,383) | 52.4% (1,500, drop inside the band) |
-   | 8% | 36.1% | 78.5% (3,045) | 36.1% (1,500, drop inside the band) |
-   | 5% | 19.7% | 77.2% (5,030) | 19.7% (1,500, drop inside the band) |
-   | 5% halved to 2.5%, banded | 99.4% | | 99.4% (1,500) |
+   | 10% | 52.4% | 77.3% (2,383) | 77.3% (2,383) |
+   | 8% | 36.1% | 78.5% (3,045) | 78.5% (3,045) |
+   | 5% | 19.7% | 77.2% (5,030) | 8.8% (5,030): the family keeps 1,500 |
+   | 5% halved to 2.5%, banded | 99.4% | | |
 
-   An earlier review's 50.2% at 10% and 34.7% at 8% were not reproduced; these figures come from the judge itself.
    About 1% of healthy families flag (1.0% at 15%, derived). 30% to 27% is flagged in about 1 run of 2 (49.0%) and
-   40% to 35% in about 9 of 10 (92.4%) at 1,500 trials (derived). A drift that stays inside the tolerance band is
-   not a regression for the short rerun or for the long form: a banded model reads `ok` when its 99% interval lies
-   inside the band, so a 20% drop of a banded chance up to 10% is tolerated by both. The weekly long pass is what
-   catches small drifts outside the band that one short run misses.
+   40% to 35% in about 9 of 10 (92.4%) at 1,500 trials (derived).
+
+   The long form is judged on every part: a banded family with a `residual` key at its residual z (3.481 in `C1`),
+   another banded family with 10 parts or more by the between-part t interval (not modelled), the others like the
+   short run. For the 31 screened proc families of `C1` stating less than 15%, all banded, at their own trial counts
+   (derived; a range covers the families whose figure the function computes):
+
+   | chance | families (`target_reason`) | long form flags the drop | one short run, 1,500 (before) | after this rule |
+   |---|---|---|---|---|
+   | 10% | 7 (`scaled_by_chance`) | 99.5% to 100.0% (5 of 7) | 41.5% to 66.8% | 77.9% to 88.0% |
+   | 10% | 8 (`power_not_modelled`) | 99.9% to 100.0% (3 of 8) | 52.8% to 53.7% (7 of 8) | unchanged |
+   | 10% | 3, one part of 8,960 trials (`no_power_gain`) | 100.0% | 99.4% | unchanged |
+   | 8% | 3 (`power_not_modelled`) | 93.3% and 96.8% (2 of 3) | 34.7% and 35.2% (2 of 3) | unchanged |
+   | 6% | 1 (`power_not_modelled`) | 27.3% | 26.4% | unchanged |
+   | 5% | 5 (`no_power_gain`) | 4.2% (1 of 5) | 27.2% to 27.5% | unchanged (5.2% to 5.4% at the scaled target) |
+   | 5% | 4 (`power_not_modelled`) | 4.0% and 31.9% (2 of 4) | 19.1% to 20.5% (3 of 4) | unchanged |
+
+   So at 8% and 10% the long form flags a 20% drop that one short run can miss: after this rule a scaled 10% family
+   misses it in 12.0% to 22.1% of short runs, a 10% family left at 1,500 in 46.3% to 47.2%, an 8% family in 64.8% to
+   65.3% (where computed). At 5% and 6% the band absorbs most of the drop in the long form too (4.0% to 31.9% where
+   computed), and a short flag the long form does not repeat reads `flagged and not confirmed`. The 16
+   `power_not_modelled` families (3 keep 10 parts or more at 1,500, 13 would at the scaled target) keep 1,500 until
+   the between-part path is modelled. The weekly long pass is what catches the drifts one short run misses.
 2. Rate hit ratios keep the 1,500 budget. A family stating +3.0 or +5.0 crit or hit points that breaks completely is
    caught by one short run in 66% to 99% of runs, a halved +3.0 bonus in only about 16% to 23% (review-derived,
    normal approximation); families stating +2.0 or less are not screened.

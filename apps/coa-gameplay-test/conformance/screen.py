@@ -3,10 +3,10 @@ import math
 from pathlib import Path
 from typing import Collection, Mapping
 
-from compare import FLOAT_EPSILON, LINKED_FROM, Verdict, banded_rate, linked_references, own_status, rate_judgement
+from compare import FLOAT_EPSILON, LINKED_FROM, Verdict, linked_references, own_status
 from diff import Change, diff, significance
 from procs import PROC_CHECK
-from short import HIT_RATIO_CHECK, SCREENED_DROP, SHORT_KEY
+from short import HIT_RATIO_CHECK, SHORT_KEY
 
 SCREEN_FILE = 'screen.md'
 QUIET, FLAGGED = 'quiet', 'flagged'
@@ -35,25 +35,6 @@ class FamilyScreen:
     confirmation: str | None = None
     kept_trials: int | None = None
     target: int | None = None
-
-
-def binomial_probability(events: int, trials: int, rate: float) -> float:
-    if not 0 < rate < 1:
-        raise ValueError(f'A rate of {rate} has no binomial spread')
-    return math.exp(math.lgamma(trials + 1) - math.lgamma(events + 1) - math.lgamma(trials - events + 1)
-                    + events * math.log(rate) + (trials - events) * math.log1p(-rate))
-
-
-def drop_detection(chance: float, trials: int, drop: float = float(SCREENED_DROP), banded: bool = False) -> float:
-    rate = chance * (1 - drop)
-    detected = 0.0
-    for events in range(trials + 1):
-        status, low, high, why = rate_judgement(events, trials, 0, chance)
-        if banded and low is not None:
-            status, *_ = banded_rate(status, low, high, chance, why)
-        if status == ALERT_STATUS:
-            detected += binomial_probability(events, trials, rate)
-    return detected
 
 
 def shifted(before: Verdict, after: Verdict) -> bool | None:

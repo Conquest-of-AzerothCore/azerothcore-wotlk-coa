@@ -1,14 +1,15 @@
 import unittest
 
 from proc_avoided import AVOIDED
-from procs import DELTA_CHECK, PROC_CHECK, PROC_ENERGIZE_CHECK, entry_proc_label
-from short import (AMBIGUOUS_TRIALS, CHANCE_BUDGET, DROP_INSIDE_BAND, HIT_RATIO_CHECK, MISS_EXCLUSION, MISSING_PARTS,
-                   NO_PROC_ENTRY, SCALED_BY_CHANCE, SHARED_ENTRIES, SHORT_BUDGET, SHORT_KEY, SMALL_DELTA, WITHIN_BUDGET,
-                   chance_target, confirm_manifest, family_labels, kept_parts, rate_families, scaled_manifest,
-                   short_manifest)
+from procs import DELTA_CHECK, PER_TRIGGER, PROC_CHECK, PROC_ENERGIZE_CHECK, entry_proc_label, residual_z
+from short import (AMBIGUOUS_TRIALS, CHANCE_BUDGET, HIT_RATIO_CHECK, MISS_EXCLUSION, MISSING_PARTS, NO_POWER_GAIN,
+                   NO_PROC_ENTRY, POWER_NOT_MODELLED, SCALED_BY_CHANCE, SHARED_ENTRIES, SHORT_BUDGET, SHORT_KEY,
+                   SMALL_DELTA, WITHIN_BUDGET, chance_target, confirm_manifest, drop_detection, family_labels,
+                   kept_parts, rate_families, scaled_manifest, short_manifest)
 
 AURA = 704681
 OTHER_AURA = 705534
+THIRD_AURA = 705750
 HIT_SPELL = 300958
 CAST_SPELL = 801832
 TRIGGER_COUNT = 'trigger_count'
@@ -54,6 +55,14 @@ def only(document):
     families = rate_families(document)
     assert len(families) == 1, families
     return families[0]
+
+
+def percent(value):
+    return round(value * 100, 1)
+
+
+def power(chance_pct, trials, banded=True):
+    return round(drop_detection(chance_pct / 100, trials, banded=banded), 4)
 
 
 def models_of(document, label):
@@ -151,6 +160,8 @@ class ChanceBudgetTests(unittest.TestCase):
                     family = only(manifest(proc(parts=10, attempts=231, chance_pct=chance, band=band)))
                     self.assertEqual((family.kept, family.target, family.target_reason, family.reason),
                                      (kept_parts(10, 231, SHORT_BUDGET, False), SHORT_BUDGET, None, None))
+                    self.assertEqual((family.scaled_target, family.power_at_budget, family.power_at_scaled),
+                                     (None, None, None))
                     self.assertEqual(family.kept, 6)
 
     def test_kept_parts_are_the_fewest_whole_parts_that_reach_the_target(self):
@@ -173,27 +184,85 @@ class ChanceBudgetTests(unittest.TestCase):
                 self.assertEqual(short[SHORT_KEY]['unchanged'], {f'{AURA} proc_rate': CHANCE_BUDGET})
                 self.assertEqual(short['scenarios'], long['scenarios'])
 
-    def test_a_banded_drop_inside_the_band_keeps_the_budget(self):
-        for chance in (10.0, 8.0, 5.0):
+    def test_a_family_takes_the_scaled_target_when_it_flags_the_drop_more_often(self):
+        for chance, attempts, budget_trials, kept in ((10.0, 996, 1992, 3), (12.0, 231, 1386, 9)):
             with self.subTest(chance=chance):
-                family = only(manifest(proc(parts=10, attempts=231, chance_pct=chance, band=0.02)))
-                self.assertEqual((family.target, family.target_reason, family.kept),
-                                 (SHORT_BUDGET, DROP_INSIDE_BAND, 6))
+                family = only(manifest(proc(parts=20, attempts=attempts, chance_pct=chance, band=0.02)))
+                scaled = chance_target(chance)
+                self.assertEqual((family.target, family.target_reason, family.scaled_target, family.kept),
+                                 (scaled, SCALED_BY_CHANCE, scaled, kept))
+                self.assertEqual((family.power_at_budget, family.power_at_scaled),
+                                 (power(chance, budget_trials), power(chance, kept * attempts)))
+                self.assertGreater(family.power_at_scaled, family.power_at_budget)
                 self.assertTrue(family.reduced)
 
-    def test_a_banded_drop_outside_the_band_gets_the_scaled_target(self):
-        family = only(manifest(proc(parts=10, attempts=231, chance_pct=12.0, band=0.02)))
-        self.assertEqual((family.target, family.target_reason, family.kept, family.kept_trials),
-                         (1942, SCALED_BY_CHANCE, 9, 2079))
+    def test_a_family_flagging_the_drop_no_more_often_at_the_scaled_target_keeps_the_budget(self):
+        for chance, parts, attempts, kept in ((5.0, 10, 946, 2), (10.0, 10, 8960, 1)):
+            with self.subTest(chance=chance, attempts=attempts):
+                family = only(manifest(proc(parts=parts, attempts=attempts, chance_pct=chance, band=0.02)))
+                self.assertEqual((family.target, family.target_reason, family.scaled_target, family.kept),
+                                 (SHORT_BUDGET, NO_POWER_GAIN, chance_target(chance), kept))
+                self.assertGreaterEqual(family.power_at_budget, family.power_at_scaled)
+                self.assertTrue(family.reduced)
+        family = only(manifest(proc(parts=10, attempts=946, chance_pct=5.0, band=0.02)))
+        self.assertEqual((family.power_at_budget, family.power_at_scaled), (power(5.0, 1892), power(5.0, 5676)))
 
-    def test_the_block_carries_the_target_and_the_kept_trials(self):
+    def test_a_banded_family_judged_between_parts_keeps_the_budget_without_a_figure(self):
+        for chance, parts, attempts, kept, at_budget in ((10.0, 41, 219, 7, power(10.0, 1533)),
+                                                         (8.0, 184, 40, 38, None)):
+            with self.subTest(chance=chance):
+                family = only(manifest(proc(parts=parts, attempts=attempts, chance_pct=chance, band=0.02)))
+                self.assertEqual((family.target, family.target_reason, family.scaled_target, family.kept),
+                                 (SHORT_BUDGET, POWER_NOT_MODELLED, chance_target(chance), kept))
+                self.assertEqual((family.power_at_budget, family.power_at_scaled), (at_budget, None))
+                self.assertTrue(family.reduced)
+
+    def test_a_judge_without_the_band_is_modelled_at_any_number_of_kept_parts(self):
+        for fields in ({}, {'band': 0.02, PER_TRIGGER: 1}):
+            with self.subTest(fields=fields):
+                family = only(manifest(proc(parts=41, attempts=219, chance_pct=10.0, **fields)))
+                self.assertEqual((family.target, family.target_reason, family.kept), (2383, SCALED_BY_CHANCE, 11))
+                self.assertEqual((family.power_at_budget, family.power_at_scaled),
+                                 (power(10.0, 1533, False), power(10.0, 2409, False)))
+
+    def test_the_block_carries_the_choice_and_both_powers(self):
         long = manifest(proc(parts=20, attempts=231, chance_pct=10.0),
-                        proc(aura=OTHER_AURA, parts=10, attempts=231, chance_pct=10.0, band=0.02))
+                        proc(aura=OTHER_AURA, parts=10, attempts=231, chance_pct=10.0, band=0.02),
+                        proc(aura=THIRD_AURA, parts=10, attempts=231))
         families = short_manifest(long)[SHORT_KEY]['families']
-        self.assertEqual({label: (family['kept'], family['target'], family['target_reason'], family['kept_trials'])
-                          for label, family in families.items()},
-                         {f'{AURA} proc_rate': (11, 2383, SCALED_BY_CHANCE, 2541),
-                          f'{OTHER_AURA} proc_rate': (6, SHORT_BUDGET, DROP_INSIDE_BAND, 1386)})
+        fields = ('kept', 'target', 'target_reason', 'scaled_target', 'power_at_budget', 'power_at_scaled',
+                  'kept_trials')
+        self.assertEqual({label: tuple(family[field] for field in fields) for label, family in families.items()},
+                         {f'{AURA} proc_rate': (11, 2383, SCALED_BY_CHANCE, 2383, power(10.0, 1386, False),
+                                                power(10.0, 2541, False), 2541),
+                          f'{OTHER_AURA} proc_rate': (6, SHORT_BUDGET, POWER_NOT_MODELLED, 2383,
+                                                      power(10.0, 1386), None, 1386),
+                          f'{THIRD_AURA} proc_rate': (6, SHORT_BUDGET, None, None, None, None, 1386)})
+
+
+class DetectionPowerTests(unittest.TestCase):
+    def test_a_twenty_percent_drop_at_1500_trials_is_seen_less_often_at_lower_chances(self):
+        for banded in (False, True):
+            with self.subTest(banded=banded):
+                self.assertEqual([percent(drop_detection(chance, 1500, banded=banded))
+                                  for chance in (0.15, 0.10, 0.08, 0.05)], [77.6, 52.4, 36.1, 19.7])
+
+    def test_the_chance_targets_restore_the_power_of_fifteen_percent(self):
+        self.assertEqual([percent(drop_detection(chance, trials))
+                          for chance, trials in ((0.10, 2383), (0.08, 3045), (0.05, 5030))], [77.3, 78.5, 77.2])
+
+    def test_a_band_holding_the_drop_reads_it_as_conformant(self):
+        self.assertEqual(percent(drop_detection(0.05, 5030, banded=True)), 8.8)
+        self.assertEqual(percent(drop_detection(0.05, 1500, drop=0.5, banded=True)), 99.4)
+
+    def test_a_residual_interval_flags_the_drop_less_often(self):
+        self.assertEqual(percent(drop_detection(0.10, 1500, z=residual_z(0.001))), 15.9)
+        self.assertEqual(percent(drop_detection(0.10, 1500, z=residual_z(0.001), banded=True)), 15.9)
+
+    def test_a_healthy_rate_flags_about_one_family_in_a_hundred(self):
+        self.assertEqual(percent(drop_detection(0.15, 1500, drop=0.0)), 1.0)
+        with self.assertRaises(ValueError):
+            drop_detection(0.05, 1500, drop=1.0)
 
 
 class ShortManifestTests(unittest.TestCase):
@@ -221,7 +290,8 @@ class ShortManifestTests(unittest.TestCase):
         self.assertEqual(block['budget'], SHORT_BUDGET)
         self.assertEqual(block['families'][f'{AURA} proc_rate'],
                          {'check': PROC_CHECK, 'parts': 10, 'kept': 6, 'part_trials': 231, 'target': SHORT_BUDGET,
-                          'target_reason': None, 'kept_trials': 1386,
+                          'target_reason': None, 'scaled_target': None, 'power_at_budget': None,
+                          'power_at_scaled': None, 'kept_trials': 1386,
                           'keys': [entry['key'] for entry in long['scenarios'][:6]]})
         self.assertEqual(block['unchanged'], {'300960 critical rate': WITHIN_BUDGET})
         self.assertNotIn(SHORT_KEY, long)

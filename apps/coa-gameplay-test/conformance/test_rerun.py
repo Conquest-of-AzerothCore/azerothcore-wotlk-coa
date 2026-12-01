@@ -86,6 +86,7 @@ class FakeRunner:
         self.rate_statuses = {}
         self.short_missing = set()
         self.confirm_build = BUILD
+        self.confirm_compare_exit = 0
         self.shared_keys = False
         self.interrupt = None
         self.commands = []
@@ -109,7 +110,7 @@ class FakeRunner:
         elif kind == 'verify':
             return self.verify_run(command, log)
         elif kind == 'conformance.py compare':
-            self.compare(command)
+            return self.compare(command)
         return 0
 
     def generate(self, class_id: int, out: Path):
@@ -155,6 +156,9 @@ class FakeRunner:
 
     def compare(self, command):
         manifest_path = Path(argument(command, '--manifest'))
+        confirming = 'confirm' in manifest_path.parts
+        if confirming and self.confirm_compare_exit:
+            return self.confirm_compare_exit
         manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
         out = Path(argument(command, '--out'))
         out.mkdir(parents=True)
@@ -162,10 +166,11 @@ class FakeRunner:
         verdicts = [verdict(manifest['scenarios'][0]['key'], self.statuses.get(name, 'ok'))]
         keys = [scenario['key'] for scenario in manifest['scenarios']
                 if any(expectation['label'] == RATE_LABEL for expectation in scenario['expectations'])]
-        status = self.rate_statuses.get((name, 'confirm' if 'confirm' in manifest_path.parts else 'short'), 'ok')
+        status = self.rate_statuses.get((name, 'confirm' if confirming else 'short'), 'ok')
         if keys and status is not None:
-            verdicts.append(rate_verdict(keys, status))
+            verdicts += [rate_verdict(keys, each) for each in (status if isinstance(status, tuple) else (status,))]
         write_verdicts(manifest, manifest_path, Path(argument(command, '--results')), verdicts, out)
+        return 0
 
     def of_kind(self, kind):
         return [command for command in self.commands if self.kind(command) == kind]
@@ -643,7 +648,8 @@ class ShortRerunTest(RerunCase):
         short = json.loads((self.out / 'short' / NECRO / 'manifest.json').read_text(encoding='utf-8'))
         self.assertEqual(short[SHORT_KEY]['families'][RATE_LABEL],
                          {'check': RATE_CHECK, 'parts': 4, 'kept': 2, 'part_trials': 1000, 'target': 1500,
-                          'target_reason': None, 'kept_trials': 2000, 'keys': rate_keys(NECRO, 2)})
+                          'target_reason': None, 'scaled_target': None, 'power_at_budget': None,
+                          'power_at_scaled': None, 'kept_trials': 2000, 'keys': rate_keys(NECRO, 2)})
         self.assertEqual([argument(command, '--manifest') for command in self.runner.of_kind(COMPARE)],
                          [str(self.out / 'short' / NECRO / 'manifest.json')])
         entry = self.entries(document)[NECRO]
@@ -763,7 +769,70 @@ class ShortRerunTest(RerunCase):
         self.assertEqual((code, self.entries(document)[NECRO]['state']), (2, ERROR))
         self.assertEqual((document['short']['not_judged'], document['short']['families']), (1, 1))
         self.assertIsNone(document['short']['confirm'])
-        self.assertIn(f'note: {NECRO} {RATE_LABEL}: could not be judged (compare error)', printed.splitlines())
+        self.assertEqual(printed.splitlines()[:2],
+                         [f'{NECRO}: error (4 scenarios, 0 unintended, 0 missing; 1 screened families could not be '
+                          f'judged (compare error); 0 not screened)',
+                          f'note: {NECRO} {RATE_LABEL}: could not be judged (compare error)'])
+
+    def test_a_short_judgement_error_names_its_families_as_not_judged(self):
+        self.runner.rate[NECRO] = 4
+        records = {RECORD_KEYS[NECRO]: self.record(NECRO, class_id=19, rate='ok')}
+        document = self.run_rerun((23,), records=records, short=True)
+        entry = self.entries(document)[NECRO]
+        self.assertEqual((entry['state'], entry['compare_exit'], document['status']), (ERROR, 0, 'failed'))
+        self.assertIn('class 19 before, class 23 after', entry['reason'])
+        self.assertEqual(entry['screen']['not_judged'], {RATE_LABEL: 'short judgement error'})
+        self.assertEqual(rerun_module.note_lines(document['entries']),
+                         [f'note: {NECRO} {RATE_LABEL}: could not be judged (short judgement error)'])
+
+    def failed_cases(self, keys):
+        self.runner.gameplay_stage = {'status': 'failed', 'seconds': GAMEPLAY_SECONDS,
+                                      'summary': {'returncode': 1, 'failed_cases': list(keys)}}
+        self.runner.verify, self.runner.verify_exit = 'FAILED', 1
+
+    def test_a_failed_kept_part_flags_its_family_and_never_reads_clean(self):
+        self.failed_cases([rate_keys(NECRO, 1)[0]])
+        code, printed = self.short_command({NECRO: 4})
+        document = self.written()
+        entry = self.entries(document)[NECRO]
+        self.assertEqual((code, document['status'], entry['state'], entry['failed_cases']), (1, REVIEW, INCOMPLETE, 0))
+        self.assertEqual((self.family(document)['state'], self.family(document)['reason']), ('flagged', 'cases'))
+        self.assertTrue(printed.splitlines()[0].startswith(f'{NECRO}: incomplete ('))
+        self.assertIn(f'note: {NECRO} {RATE_LABEL}: could not be judged (confirmation parts failed or missing)',
+                      printed.splitlines())
+        self.assertNotIn('RERUN: CLEAN', printed)
+
+    def test_a_failed_part_of_the_confirmation_leaves_its_family_not_judged(self):
+        self.runner.rate_statuses[(NECRO, 'short')] = 'alert'
+        self.failed_cases([rate_keys(NECRO, 4)[3]])
+        code, printed = self.short_command({NECRO: 4})
+        document = self.written()
+        entry = self.entries(document)[NECRO]
+        self.assertEqual((code, document['status'], entry['state'], entry['failed_cases']), (1, REVIEW, INCOMPLETE, 0))
+        self.assertEqual((self.family(document)['reason'], self.family(document)['confirmation']),
+                         ('alert', 'not_judged'))
+        self.assertEqual((document['short']['not_judged'], document['short']['not_confirmed']), (1, 0))
+        self.assertIn(f'note: {NECRO} {RATE_LABEL}: could not be judged (confirmation parts failed or missing)',
+                      printed.splitlines())
+        self.assertNotIn('RERUN: CLEAN', printed)
+
+    def test_a_confirmation_compare_error_leaves_its_family_not_judged(self):
+        for failure in ('exit', 'duplicate'):
+            with self.subTest(failure=failure):
+                self.out, self.runner = self.root / failure, FakeRunner(self.root)
+                self.runner.rate_statuses[(NECRO, 'short')] = 'alert'
+                if failure == 'exit':
+                    self.runner.confirm_compare_exit = 1
+                else:
+                    self.runner.rate_statuses[(NECRO, 'confirm')] = ('alert', 'alert')
+                code, printed = self.short_command({NECRO: 4})
+                document = self.written()
+                self.assertEqual((code, self.entries(document)[NECRO]['state']), (1, INCOMPLETE))
+                self.assertEqual((self.family(document)['confirmation'], document['short']['not_judged']),
+                                 ('not_judged', 1))
+                self.assertEqual(len(self.runner.of_kind(COMPARE)), 2)
+                self.assertIn(f'note: {NECRO} {RATE_LABEL}: could not be judged (compare error)',
+                              printed.splitlines())
 
     def test_each_rate_family_is_counted_in_exactly_one_category(self):
         rates = dict.fromkeys(['witch_doctor-all', 'witch_hunter-all', NECRO, 'cultist-all', 'sun_cleric-all',
@@ -811,6 +880,16 @@ class ShortRerunTest(RerunCase):
         for short in (False, True):
             with self.subTest(short=short), self.assertRaisesRegex(ValueError, f'{SCREEN_FILE}.*{compared}'):
                 self.run_rerun((23,), out=self.root / 'again', records={'necromancer/all': compared}, short=short)
+        self.assertFalse((self.root / 'again').exists())
+
+    def test_a_confirmation_compare_output_is_refused_as_a_record(self):
+        self.runner.rate_statuses[(NECRO, 'short')] = 'alert'
+        self.short_run({NECRO: 4})
+        confirmed = self.out / 'confirm' / 'compare' / NECRO
+        self.assertTrue((confirmed / 'verdicts.json').is_file())
+        for short in (False, True):
+            with self.subTest(short=short), self.assertRaisesRegex(ValueError, f'confirm/compare.*{confirmed}'):
+                self.run_rerun((23,), out=self.root / 'again', records={'necromancer/all': confirmed}, short=short)
         self.assertFalse((self.root / 'again').exists())
 
     def test_generated_manifests_replace_generation(self):

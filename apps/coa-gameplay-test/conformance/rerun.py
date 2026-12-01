@@ -34,6 +34,7 @@ CONFIRM_DIR = 'confirm'
 MANIFEST_FILE = 'manifest.json'
 CONFIRM_PHASES = ('verify', 'build', 'gameplay', 'verify_overhead', 'compare')
 COMPARE_ERROR = 'compare error'
+JUDGEMENT_ERROR = 'short judgement error'
 CONFIRM_PARTS = 'confirmation parts failed or missing'
 CONFIRM_STOPPED = 'confirmation stopped'
 NO_FAMILY_VERDICT = 'no verdict of the family in the confirmation run'
@@ -108,6 +109,12 @@ def check_records(records: Mapping[str, Path]) -> dict[str, Path]:
     if screens:
         raise ValueError(f'record directories holding {SCREEN_FILE}, the compare output of a short rerun, which is '
                          f'never a count of record: {", ".join(screens)}')
+    confirmations = sorted(f'{key} ({directory})' for key, directory in records.items()
+                           if Path(directory).parent.name == 'compare'
+                           and Path(directory).parent.parent.name == CONFIRM_DIR)
+    if confirmations:
+        raise ValueError(f'record directories under {CONFIRM_DIR}/compare, the confirmation compare output of a short '
+                         f'rerun, which is never a count of record: {", ".join(confirmations)}')
     return {key: Path(directory) for key, directory in records.items()}
 
 
@@ -349,11 +356,11 @@ def judge(entry: RerunEntry, manifest: dict, record: Path | None, failed: set, c
                     changes, result['screen'] = screen_record(manifest, record, compare_out, failed | set(missing))
                 write_impact(changes, set(), record, compare_out, compare_out)
             result['diff'] = diff_counts(changes)
-    except ScenarioDrift as drift:
-        result.update(state=ERROR, reason=f'scenario drift, no verdict: {drift}')
-        return result
-    except ValueError as error:
-        result.update(state=ERROR, reason=str(error))
+    except (ScenarioDrift, ValueError) as error:
+        reason = f'scenario drift, no verdict: {error}' if isinstance(error, ScenarioDrift) else str(error)
+        result.update(state=ERROR, reason=reason)
+        if block is not None:
+            result['screen'] = unjudged_screen(block, JUDGEMENT_ERROR)
         return result
     result['state'] = entry_state(result)
     return result
@@ -560,7 +567,13 @@ def rerun(options: RerunOptions, runner=cycle.run_logged, clock=time.monotonic) 
     return document
 
 
-def screen_suffix(screen: dict) -> str:
+def screen_suffix(entry: dict) -> str:
+    screen = entry['screen']
+    if entry['state'] == ERROR:
+        whys = ', '.join(sorted(set(screen['not_judged'].values())))
+        because = f' ({whys})' if whys else ''
+        return (f"; {screen['screened']} screened families could not be judged{because}; "
+                f"{screen['not_screened']} not screened")
     kinds = [family_category(family) for family in screen['families']]
     return (f"; {screen['screened']} screened, {len(kinds) - kinds.count(NOTHING_FLAGGED)} flagged: "
             f"{kinds.count(CONFIRMED)} confirmed, {kinds.count(NOT_CONFIRMED)} not confirmed, "
@@ -569,7 +582,7 @@ def screen_suffix(screen: dict) -> str:
 
 def entry_line(entry: dict) -> str:
     unintended = entry['diff']['unintended'] if entry['diff'] else 0
-    suffix = screen_suffix(entry['screen']) if entry.get('screen') else ''
+    suffix = screen_suffix(entry) if entry.get('screen') else ''
     return (f"{entry['class_name']}-{entry['generation']}: {entry['state']} ({entry['scenarios']} scenarios, "
             f"{unintended} unintended, {entry['missing']} missing{suffix})")
 

@@ -6,8 +6,8 @@ from compare import LINKED_FROM, Verdict
 from diff import diff, significance
 from procs import PROC_CHECK, PROC_ENERGIZE_CHECK
 from screen import (ALERT, CASES, CONFIRMED, FLAGGED, NOT_CONFIRMED, NOTHING_FLAGGED, ONE_SIDE, QUIET, SCREEN_FILE,
-                    SHIFT, SHIFT_NOT_JUDGED, UNJUDGED, VOID, FamilyScreen, category, confirmation, drop_detection,
-                    screen_family, screen_verdicts, shifted, write_screen)
+                    SHIFT, SHIFT_NOT_JUDGED, UNJUDGED, VOID, FamilyScreen, category, confirmation, screen_family,
+                    screen_verdicts, shifted, write_screen)
 from short import HIT_RATIO_CHECK, SHORT_KEY
 
 PROC_LABEL = '704681 proc_rate'
@@ -251,31 +251,6 @@ class OutputTests(unittest.TestCase):
         self.assertIn(f'| {CRIT_LABEL} | {HIT_RATIO_CHECK} | 20 of 260 | 1480 of 1500 | ok | insufficient_trials | '
                       f'flagged | shift | not_confirmed |', lines)
         self.assertIn(f'| {ENERGIZE_LABEL} | {PROC_CHECK} | 3 of 9 | - | - | ok | flagged | one_side | - |', lines)
-
-
-def percent(value):
-    return round(value * 100, 1)
-
-
-class DetectionPowerTests(unittest.TestCase):
-    def test_a_twenty_percent_drop_at_1500_trials_is_seen_less_often_at_lower_chances(self):
-        for banded in (False, True):
-            with self.subTest(banded=banded):
-                self.assertEqual([percent(drop_detection(chance, 1500, banded=banded))
-                                  for chance in (0.15, 0.10, 0.08, 0.05)], [77.6, 52.4, 36.1, 19.7])
-
-    def test_the_chance_targets_restore_the_power_of_fifteen_percent(self):
-        self.assertEqual([percent(drop_detection(chance, trials))
-                          for chance, trials in ((0.10, 2383), (0.08, 3045), (0.05, 5030))], [77.3, 78.5, 77.2])
-
-    def test_a_band_holding_the_drop_reads_it_as_conformant(self):
-        self.assertEqual(percent(drop_detection(0.05, 5030, banded=True)), 8.8)
-        self.assertEqual(percent(drop_detection(0.05, 1500, drop=0.5, banded=True)), 99.4)
-
-    def test_a_healthy_rate_flags_about_one_family_in_a_hundred(self):
-        self.assertEqual(percent(drop_detection(0.15, 1500, drop=0.0)), 1.0)
-        with self.assertRaises(ValueError):
-            drop_detection(0.05, 1500, drop=1.0)
 
 
 if __name__ == '__main__':
