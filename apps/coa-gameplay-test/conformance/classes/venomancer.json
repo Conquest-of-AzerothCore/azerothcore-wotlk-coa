@@ -31078,6 +31078,326 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "Serpent's Fang 552783 casts the heal 560202 at the target's position (AscensionVenomancerSerpentFang.cpp OnSpellHitResult, TRIGGERED_FULL_MASK; Effect[0] SPELL_EFFECT_HEAL, TargetA changed to TARGET_DEST_DEST, EffectRadiusIndex 18, MaxAffectedTargets 5). The tooltip ${$560202m1+$560202ppl1+$bh*0.42} adds $560202m1 = 44 + [1..3] (45..47) and $560202ppl1, the per-level points of 560202 (BaseLevel 4, MaxLevel 10, EffectRealPointsPerLevel[0] 1.89). The stock SpellEffectInfo::CalcValue caps the level at the rank MaxLevel 10 (SpellInfo.cpp:489-490), and the class reads $ppl with that cap (token_reads per_level_max_level, ADR 1408; mentor decision D-11): int(1.89 x (10 - 4)) = 11, so the engine rolls 44 + 11 + [1..3] = [56, 58] at healing power 0. The band [56, 58] excludes the uncapped reading [150.84, 152.84] (the batch1 value verdict, generated before ADR 1408), a missing heal (0) and a doubled one (112 to 116). A grouped ally (health 500 to 200000, so it can be healed) stands near the target; the caster reads the 560202 heals on it 3500 ms after the cast; control: 0 before the cast. Precondition 984954 prevents critical hits. Reference search 2026-12-01 (coa-history spell 552783: 98 SPELL_DAMAGE events in 7 logs, min 11, max 4137, mean 1443 (aggregates, no spell power contrast)); ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 706032,
+      "name": "Rot Lich 706032 (the next Serpent's Fang costs 0 after a real Rot Lich cast)",
+      "kind": "metric_delta",
+      "variant": "free_fang",
+      "label_suffix": "free_fang",
+      "quote": "is free of cost.",
+      "trigger_spell": 706032,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "void_on_cast_failure": true,
+      "metric": "spell_power_cost",
+      "fields": {
+        "spell": 800946
+      },
+      "before_expected": 304,
+      "expected": 0,
+      "expected_gain": -304,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "use_time_contrast": [
+        "free_fang",
+        "free_fang_control"
+      ],
+      "observe_source": "Rot Lich 706032 (Spell.dbc: Effect[1] SPELL_EFFECT 195, rewritten by AscensionVenomancerContracts.cpp:149-152 to aura 108 SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_COST -100% on the Serpent's Fang mask, SpellFamilyFlags[1] 16777216; DurationIndex 8 = 15000 ms). 92142 grants it on a class-code roll that its proc_rate entry proves, so 706032 is cast for real here (instant, as rot_lich_duration does); the before phase withholds the cast. Serpent's Fang 800946 costs ManaCostPercentage 20 of the base mana 1520 = 304; its use-time cost (spell_power_cost) reads 304 before the cast and 0 500 ms after it (a cut that does nothing or only halves it fails at tolerance 1). The zero arm is free_fang_control. Reference search 2026-12-01 (coa-history, 186 logs): 706032: 108 SPELL_AURA_APPLIED in 7 logs; 92142: 0 events (passive); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 706032,
+      "name": "Rot Lich 706032 (control: Shadra's Prayer keeps its cost after the cast)",
+      "kind": "metric_delta",
+      "variant": "free_fang_control",
+      "label_suffix": "free_fang_control",
+      "quote": "is free of cost.",
+      "trigger_spell": 706032,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "void_on_cast_failure": true,
+      "metric": "spell_power_cost",
+      "fields": {
+        "spell": 502947
+      },
+      "before_expected": 380,
+      "expected": 380,
+      "expected_gain": 0,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "use_time_contrast": [
+        "free_fang",
+        "free_fang_control"
+      ],
+      "observe_source": "Rot Lich 706032 (Spell.dbc: Effect[1] SPELL_EFFECT 195, rewritten by AscensionVenomancerContracts.cpp:149-152 to aura 108 SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_COST -100% on the Serpent's Fang mask, SpellFamilyFlags[1] 16777216; DurationIndex 8 = 15000 ms). 92142 grants it on a class-code roll that its proc_rate entry proves, so 706032 is cast for real here (instant, as rot_lich_duration does); the before phase withholds the cast. Zero arm of free_fang: after the same real cast the use-time cost of Shadra's Prayer 502947 (ManaCostPercentage 25 of the base mana 1520 = 380, SpellFamilyFlags[1] 134217728, outside the mask) still reads 380: the aura frees Serpent's Fang only. Reference search 2026-12-01 (coa-history, 186 logs): 706032: 108 SPELL_AURA_APPLIED in 7 logs; 92142: 0 events (passive); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 503923,
+      "name": "Serpent Lord's Ring (Mycosis costs 0 after a real Ring cast)",
+      "kind": "metric_delta",
+      "variant": "mycosis_free",
+      "label_suffix": "mycosis_free",
+      "quote": "and be free of cost",
+      "trigger_spell": 503923,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1500,
+      "disable_regeneration": true,
+      "void_on_cast_failure": true,
+      "metric": "spell_power_cost",
+      "fields": {
+        "spell": 804986
+      },
+      "before_expected": 212,
+      "expected": 0,
+      "expected_gain": -212,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "use_time_contrast": [
+        "mycosis_free",
+        "mycosis_free_control"
+      ],
+      "observe_source": "Serpent Lord's Ring 503923 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 14 (SPELLMOD_COST), BasePoints -101 + 1 = -100% on the Mycosis mask (EffectSpellClassMask word 1 = 32 = Mycosis 804986 SpellFamilyFlags[1]), DurationIndex 8 = 15000 ms. The Ring is cast for real (mana 1500, regeneration off); the before phase withholds the cast. Mycosis 804986 costs ManaCostPercentage 14 of the base mana 1520 = int32(212.8) = 212; its use-time cost (spell_power_cost) reads 212 before the cast and 0 500 ms after it. The zero arm is mycosis_free_control. Reference search 2026-12-01 (coa-history, 186 logs): 503923: 0 events (no log line for the Ring); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 503923,
+      "name": "Serpent Lord's Ring (control: Shadra's Prayer keeps its cost)",
+      "kind": "metric_delta",
+      "variant": "mycosis_free_control",
+      "label_suffix": "mycosis_free_control",
+      "quote": "and be free of cost",
+      "trigger_spell": 503923,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1500,
+      "disable_regeneration": true,
+      "void_on_cast_failure": true,
+      "metric": "spell_power_cost",
+      "fields": {
+        "spell": 502947
+      },
+      "before_expected": 380,
+      "expected": 380,
+      "expected_gain": 0,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "use_time_contrast": [
+        "mycosis_free",
+        "mycosis_free_control"
+      ],
+      "observe_source": "Serpent Lord's Ring 503923 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 14 (SPELLMOD_COST), BasePoints -101 + 1 = -100% on the Mycosis mask (EffectSpellClassMask word 1 = 32 = Mycosis 804986 SpellFamilyFlags[1]), DurationIndex 8 = 15000 ms. The Ring is cast for real (mana 1500, regeneration off); the before phase withholds the cast. Zero arm of mycosis_free: after the same real cast the use-time cost of Shadra's Prayer 502947 (ManaCostPercentage 25 of the base mana 1520 = 380, SpellFamilyFlags[1] 134217728, outside the mask) still reads 380: the Ring frees Mycosis only. Reference search 2026-12-01 (coa-history, 186 logs): 503923: 0 events (no log line for the Ring); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 681057,
+      "name": "Limb Decayer (Decay costs 50% more: 480 to 720)",
+      "kind": "metric_delta",
+      "variant": "decay_cost",
+      "label_suffix": "decay_cost",
+      "quote": "increases the mana cost of Decay by $s2%.",
+      "trigger_spell": 60235,
+      "gate_spell": 681057,
+      "target": "caster",
+      "metric": "spell_power_cost",
+      "fields": {
+        "spell": 800910
+      },
+      "before_expected": 480,
+      "expected": 720,
+      "expected_gain": 240,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "use_time_contrast": [
+        "decay_cost",
+        "decay_cost_control"
+      ],
+      "observe_source": "Limb Decayer 681057 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 14 (SPELLMOD_COST), BasePoints 49 + 1 = +50% ($s2) on the Decay mask (word 2 = 8 = Decay 800910 SpellFamilyFlags[2]). Decay costs ManaCost 100 + ManaCostPercentage 25 of the base mana 1520 = 480 (SpellInfo::CalcPowerCost, then ApplySpellMod SPELLMOD_COST): 720 with the talent. The use-time cost (spell_power_cost) is read before the learn (control) and after it. A cut or no change (480), or a doubled raise (960) fails at tolerance 1. The zero arm is decay_cost_control. Reference search 2026-12-01 (coa-history, 186 logs): 681057: 0 events (passive); 800910: 51 SPELL_CAST_START in 5 logs; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 681057,
+      "name": "Limb Decayer (control: Shadra's Prayer keeps its cost)",
+      "kind": "metric_delta",
+      "variant": "decay_cost_control",
+      "label_suffix": "decay_cost_control",
+      "quote": "increases the mana cost of Decay by $s2%.",
+      "trigger_spell": 60235,
+      "gate_spell": 681057,
+      "target": "caster",
+      "metric": "spell_power_cost",
+      "fields": {
+        "spell": 502947
+      },
+      "before_expected": 380,
+      "expected": 380,
+      "expected_gain": 0,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "use_time_contrast": [
+        "decay_cost",
+        "decay_cost_control"
+      ],
+      "observe_source": "Limb Decayer 681057 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 14 (SPELLMOD_COST), BasePoints 49 + 1 = +50% ($s2) on the Decay mask (word 2 = 8 = Decay 800910 SpellFamilyFlags[2]). Decay costs ManaCost 100 + ManaCostPercentage 25 of the base mana 1520 = 480 (SpellInfo::CalcPowerCost, then ApplySpellMod SPELLMOD_COST): 720 with the talent. The use-time cost (spell_power_cost) is read before the learn (control) and after it. Zero arm of decay_cost: the use-time cost of Shadra's Prayer 502947 (ManaCostPercentage 25 of the base mana 1520 = 380, SpellFamilyFlags[1] 134217728, outside the mask) reads 380 before and after the learn: the raise applies to Decay only. Reference search 2026-12-01 (coa-history, 186 logs): 681057: 0 events (passive); 800910: 51 SPELL_CAST_START in 5 logs; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 705949,
+      "name": "Skin Shedder (Spider Form costs 50% less: 532 to 266)",
+      "kind": "metric_delta",
+      "variant": "form_cost",
+      "label_suffix": "form_cost",
+      "quote": "Reduces the cost of shapeshift spells by $s3%.",
+      "trigger_spell": 60235,
+      "gate_spell": 705949,
+      "target": "caster",
+      "metric": "spell_power_cost",
+      "fields": {
+        "spell": 800841
+      },
+      "before_expected": 532,
+      "expected": 266,
+      "expected_gain": -266,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "use_time_contrast": [
+        "form_cost",
+        "form_cost_control"
+      ],
+      "observe_source": "Skin Shedder 705949 Effect[2] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 14 (SPELLMOD_COST), BasePoints -51 + 1 = -50% ($s3) on the shapeshift mask (word 2 = 32: Spider Form 800841, Beetle Form 803183 and Weaver Form 804980 SpellFamilyFlags[2] 32). Spider Form costs ManaCostPercentage 35 of the base mana 1520 = 532: 266 with the talent. The use-time cost (spell_power_cost) is read before the learn (control) and after it. No change (532) or a doubled cut (0) fails at tolerance 1. The zero arm is form_cost_control. Reference search 2026-12-01 (coa-history, 186 logs): 705949: 0 events (passive); 800841: 259 SPELL_CAST_SUCCESS in 71 logs; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 705949,
+      "name": "Skin Shedder (control: Shadra's Prayer, not a shapeshift, keeps its cost)",
+      "kind": "metric_delta",
+      "variant": "form_cost_control",
+      "label_suffix": "form_cost_control",
+      "quote": "Reduces the cost of shapeshift spells by $s3%.",
+      "trigger_spell": 60235,
+      "gate_spell": 705949,
+      "target": "caster",
+      "metric": "spell_power_cost",
+      "fields": {
+        "spell": 502947
+      },
+      "before_expected": 380,
+      "expected": 380,
+      "expected_gain": 0,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "use_time_contrast": [
+        "form_cost",
+        "form_cost_control"
+      ],
+      "observe_source": "Skin Shedder 705949 Effect[2] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 14 (SPELLMOD_COST), BasePoints -51 + 1 = -50% ($s3) on the shapeshift mask (word 2 = 32: Spider Form 800841, Beetle Form 803183 and Weaver Form 804980 SpellFamilyFlags[2] 32). Spider Form costs ManaCostPercentage 35 of the base mana 1520 = 532: 266 with the talent. The use-time cost (spell_power_cost) is read before the learn (control) and after it. Zero arm of form_cost: the use-time cost of Shadra's Prayer 502947 (ManaCostPercentage 25 of the base mana 1520 = 380, SpellFamilyFlags[1] 134217728, outside the mask), not a shapeshift spell, reads 380 before and after the learn. Reference search 2026-12-01 (coa-history, 186 logs): 705949: 0 events (passive); 800841: 259 SPELL_CAST_SUCCESS in 71 logs; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 578310,
+      "name": "Alkahest (2 charges, 12 sec recharge from the end of the first cast)",
+      "kind": "charge_recharge",
+      "quote": "2 Charges, 12 sec recharge",
+      "max_charges": 2,
+      "recharge_ms": 12000,
+      "target": "caster",
+      "charge_at_cast_end": true,
+      "observe_source": "SpellCharges.dbc row Spell=578310 -> SpellChargesCategory.dbc row 67 (MaxCharges 2, RecoveryTime 12000 ms; ApplyClientSpellCharges, AscensionClassMechanics.cpp). Alkahest 578310 (rank 8, CastingTimeIndex: 2000 ms, SpellCastTimes.dbc) spends a charge when its cast ends, so the recharge clock starts 2000 ms after the first cast step (charge_at_cast_end, ADR 1411 provisional; wave c5-B10 read 0 charges at 12600 ms from the cast start, the recharge being due about 14000 ms). Spends both charges on the caster (2500 ms apart), confirms the third cast is refused at 0 charges, then reads 0 charges at 11400 ms and 1 charge at 12600 ms after the first charge was spent (+-5%), so a recharge 10% off (10800 or 13200 ms) fails. Reference search 2026-12-01 (coa-history spell 578310, 186 logs): 5 SPELL_CAST_START, 4 SPELL_HEAL, 3 SPELL_CAST_FAILED in 1 log (no charge line); ~/CoaServer/reference: skill_line_ability.csv only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 800878,
+      "name": "Ambush Predator (each 1 sec tick under Skulk cuts the Burrow cooldown by 1000 ms)",
+      "kind": "cooldown_cut_series",
+      "label_suffix": "cooldown_tick_ms",
+      "quote": "you reduce the cooldown of Burrow by $/1000;802825S1 sec.",
+      "gated_spell": 806154,
+      "casts": [
+        {
+          "spell": 800841,
+          "target": "caster",
+          "wait_ms": 200
+        },
+        {
+          "spell": 806154,
+          "target": "caster",
+          "wait_ms": 200
+        }
+      ],
+      "series": {
+        "reads": 60,
+        "step_ms": 100
+      },
+      "expected_cut_ms": 1000,
+      "cut_source": [
+        802825,
+        0
+      ],
+      "expected_period_ms": 1000,
+      "period_source": [
+        800878,
+        1
+      ],
+      "cast_power": 1500,
+      "clear_auras": [
+        800843,
+        806154,
+        800841
+      ],
+      "observe_source": "Ambush Predator 800878 Effect[1] aura 23 made SPELL_AURA_PERIODIC_DUMMY (AscensionVenomancerContracts.cpp:199-202), EffectAmplitude 1000 ms ($T2): each tick with Skulk 800843 on the player calls Reduce(player, Burrow 806154, |Amount(802825)|) (AscensionVenomancerAuras.cpp:241-245), Player::ModifySpellCooldown; 802825 Effect[0] BasePoints -1001 + 1 = -1000 ms ($/1000;802825S1 = 1 sec). Each arm casts Spider Form 800841 and Burrow 806154 (RecoveryTime 300000 ms) for real; with the talent the Burrow cast applies Skulk (AscensionVenomancerAuras.cpp:76-83, entry skulk_applied). The remaining Burrow cooldown and the game time are read 60 times every 100 ms; the excess fall per read pair is the tick cut, bracketed by the 20 ms read jitter, judged flat (expected_cut_ms, ADR 1412 provisional) against 1000 +- 50 ms, so no cut, a cut 10% off (900 / 1100 ms) or a doubled cut (2000 ms) fails; the control arm (no talent, no Skulk) falls by the elapsed time alone. Skulk, Burrow and Spider Form are cancelled after each arm. Reference search 2026-12-01 (coa-history spells 800878, 802825, 806154, 186 logs): 0 events (passive and helper); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 707620,
+      "name": "Protogenesis (the stack-cap consumption cuts the Expulsion cooldown by 3000 ms)",
+      "kind": "cost_gate",
+      "variant": "expulsion_cut",
+      "label_suffix": "expulsion_cut",
+      "quote": "and the cooldown of Expulsion is reduced by $/1000;504403s1 sec.",
+      "gated_spell": 807598,
+      "resource": "cooldown",
+      "reduction": 3000,
+      "target": "caster",
+      "after_casts": [
+        [
+          502903,
+          "dummy"
+        ]
+      ],
+      "after_wait_ms": 1600,
+      "force_crit": "spell",
+      "cast_auras": [
+        {
+          "spell": 807598,
+          "auras": [
+            803183
+          ],
+          "reason": "Expulsion 807598 needs Beetle Form 803183 (CasterAuraSpell); precondition fixture before every cast, the subject is the cooldown cut"
+        },
+        {
+          "spell": 502903,
+          "auras": [
+            800841,
+            823764
+          ],
+          "reason": "Venom Fang 502903 needs Spider Form 800841 (CasterAuraSpell); 823764 (target resistance -9999) keeps the hit from a full resist; precondition fixtures before the after cast"
+        },
+        {
+          "spell": 502903,
+          "auras": [
+            504404
+          ],
+          "stacks": 9,
+          "reason": "Protogenesis 504404 at 9 of its 10 stacks (stacks_nine and applications_ten prove the stacking by real crits); one real critical Venom Fang adds the tenth, which is consumed: the subject is the cooldown cut of that consumption"
+        }
+      ],
+      "observe_source": "Protogenesis 707620: AscensionVenomancerEvents.cpp:109 accepts a critical, non-periodic damage event of the owner and :276-281 casts 504404, and at its StackAmount 10 removes it and calls Reduce(player, 805094, |Amount(504403)|) on every known spell named like 805094 (Expulsion, ranks 805094 .. 807598); 504403 Effect[0] BasePoints -3001 + 1 = -3000 ms ($/1000;504403s1 = 3 sec). Expulsion 807598 (rank 9, CategoryRecoveryTime 10000 ms, CasterAuraSpell Beetle Form 803183) is learned and primed; 1600 ms later one Venom Fang 502903 is cast at the dummy with the caster holding the forced spell crit rating (force_crit, ADR 1413 provisional) and 9 stacks of 504404 set (fixture). Expulsion is attempted 7500 ms after the priming cast: refused without the talent (control: 10000 ms cooldown, the stack fixture alone cuts nothing), cast with it, and refused 6500 ms after (beyond), so a cut of 2000 or 4000 ms fails. Reference search 2026-12-01 (coa-history, 186 logs): 707620: 0 events (passive); 504404: 4635 SPELL_AURA_REMOVED in 75 logs; 807598: 15994 SPELL_AURA_REMOVED in 72 logs; the installed /srv/coa/server-data/dbc Spell.dbc governs."
     }
   ],
   "player_observations": [],

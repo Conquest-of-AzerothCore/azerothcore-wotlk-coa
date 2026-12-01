@@ -45,7 +45,10 @@
       },
       {
         "claim": "Your next Serpent's Fang is free of cost.",
-        "labels": []
+        "labels": [
+          "706032 behaviour_metric_delta free_fang",
+          "706032 behaviour_metric_delta free_fang_control"
+        ]
       }
     ],
     "kind": "claim"
@@ -665,7 +668,10 @@
       },
       {
         "claim": "and be free of cost",
-        "labels": []
+        "labels": [
+          "503923 behaviour_metric_delta mycosis_free",
+          "503923 behaviour_metric_delta mycosis_free_control"
+        ]
       }
     ],
     "kind": "claim"
@@ -806,13 +812,17 @@
   {
     "spell": 578310,
     "clause": "2 Charges,",
-    "labels": [],
+    "labels": [
+      "578310 behaviour_charge_recharge"
+    ],
     "kind": "claim"
   },
   {
     "spell": 578310,
     "clause": "12 sec recharge",
-    "labels": [],
+    "labels": [
+      "578310 behaviour_charge_recharge"
+    ],
     "kind": "claim"
   },
   {
@@ -2293,7 +2303,8 @@
       {
         "claim": "increases the mana cost of Decay by $s2%.",
         "labels": [
-          "681057 effect_value e1 #0"
+          "681057 behaviour_metric_delta decay_cost",
+          "681057 behaviour_metric_delta decay_cost_control"
         ]
       },
       {
@@ -2536,7 +2547,8 @@
     "spell": 705949,
     "clause": "Reduces the cost of shapeshift spells by $s3%.",
     "labels": [
-      "705949 effect_value e2 #0"
+      "705949 behaviour_metric_delta form_cost",
+      "705949 behaviour_metric_delta form_cost_control"
     ],
     "kind": "claim"
   },
@@ -3970,7 +3982,9 @@
       {
         "claim": "and the cooldown of Expulsion is reduced by $/1000;504403s1 sec.",
         "labels": [
-          "707620 effect_value 504403e0 #4"
+          "707620 cost_gate 807598 expulsion_cut without",
+          "707620 cost_gate 807598 expulsion_cut with",
+          "707620 cost_gate 807598 expulsion_cut beyond"
         ]
       },
       {
@@ -4451,7 +4465,7 @@
       {
         "claim": "While Skulk is active you reduce the cooldown of Burrow by $/1000;802825S1 sec.",
         "labels": [
-          "800878 behaviour_metric_delta cooldown_cut"
+          "800878 behaviour_metric_delta cooldown_tick_ms"
         ]
       }
     ],

@@ -162,6 +162,7 @@ MARTIAL_TRAINING = 806525
 LIBRAM_OF_TENACITY = 801461
 TENACIOUS_DEFENDER = 707385
 TEMPLE_GUARDIAN = 803792
+ALKAHEST = 578310
 
 
 HOLY_CLEAVE = 573049
@@ -2167,6 +2168,33 @@ class MetricDeltaScenarioTests(unittest.TestCase):
         for changes in ({'dummy_distance': 15, 'target': 'caster'}, {'dummy_distance': 25}, {'dummy_distance': 0}):
             with self.subTest(changes=changes), self.assertRaises(ValueError):
                 behaviour_scenario(CLASS_FILE, self.hunt_charge_entry(**changes))
+
+    def alkahest_charge_entry(self, **changes) -> dict:
+        return {'spell': ALKAHEST, 'name': 'Alkahest (charges and recharge)', 'kind': 'charge_recharge',
+                'quote': '2 Charges, 12 sec recharge', 'max_charges': 2, 'recharge_ms': 12000, 'target': 'caster',
+                **changes}
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+    def test_a_charge_spent_at_cast_end_times_the_recharge_window_from_the_end_of_the_first_cast(self):
+        plain, [plain_expectation] = behaviour_scenario(CLASS_FILE, self.alkahest_charge_entry())
+        shifted, [expectation] = behaviour_scenario(CLASS_FILE, self.alkahest_charge_entry(charge_at_cast_end=True))
+        run.validate(shifted)
+        labels = ('up to the recharge window', 'through the recharge window')
+        interval = cast_interval(CLASS_FILE, ALKAHEST)
+        waits = [step['ms'] for step in shifted['steps'] if step.get('label') in labels]
+        self.assertEqual(waits, [round(12000 * 0.95) - (3 * interval - 2000),
+                                 round(12000 * 1.05) - round(12000 * 0.95)])
+        self.assertEqual(sum(waits) - sum(step['ms'] for step in plain['steps'] if step.get('label') in labels), 2000)
+        self.assertEqual(expectation.model['consumed_after_ms'], 2000)
+        self.assertNotIn('consumed_after_ms', plain_expectation.model)
+        self.assertIn('spent when the cast ends', shifted['contract'])
+        self.assertNotIn('spent when the cast ends', plain['contract'])
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+    def test_charge_at_cast_end_is_a_boolean_on_a_cast_time_spell(self):
+        for entry in (self.alkahest_charge_entry(charge_at_cast_end=1), self.hunt_charge_entry(charge_at_cast_end=True)):
+            with self.subTest(entry=entry), self.assertRaises(ValueError):
+                behaviour_scenario(CLASS_FILE, entry)
 
     @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
     def test_patience_casts_interdict_at_the_dummy_fixture_for_both_clauses(self):
@@ -14520,6 +14548,38 @@ class CostGateRootedDummyTests(unittest.TestCase):
         for changes in ({'rooted_dummy': 1}, {'rooted_dummy': 'true'}, {'rooted_dummy': True, 'target': CASTER}):
             with self.subTest(changes=changes), self.assertRaises(ValueError):
                 behaviour_scenario(load_fixture_class_file(19), rooted_titanstrike_entry(**changes))
+
+
+VENOMANCER_CLASS = {'class_id': 29, 'name': 'Venomancer', 'race': 1, 'level': 60, 'skill_lines': [],
+                    'reference_stats': {}}
+
+
+def protogenesis_cut_entry(**changes) -> dict:
+    return {'spell': 707620, 'name': 'Protogenesis (Expulsion cooldown cut)', 'kind': 'cost_gate',
+            'label_suffix': 'expulsion_cut', 'quote': 'and the cooldown of Expulsion is reduced by $/1000;504403s1 sec.',
+            'gated_spell': 807598, 'resource': 'cooldown', 'reduction': 3000, 'target': CASTER,
+            'after_casts': [[502903, TARGET]], 'after_wait_ms': 1600,
+            'cast_auras': [{'spell': 502903, 'auras': [504404], 'stacks': 9, 'reason': 'stack fixture'}], **changes}
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class CostGateForceCritTests(unittest.TestCase):
+    def test_the_caster_holds_the_forced_crit_rating_and_nothing_else_moves(self):
+        plain, plain_expectations = behaviour_scenario(VENOMANCER_CLASS, protogenesis_cut_entry())
+        forced, expectations = behaviour_scenario(VENOMANCER_CLASS, protogenesis_cut_entry(force_crit='spell'))
+        run.validate(forced, run.SIMULATED_CLOCK)
+        self.assertEqual(forced['players'][0]['spell_crit_rating'], FORCED_CRIT_RATING)
+        self.assertNotIn('spell_crit_rating', plain['players'][0])
+        self.assertEqual(forced['steps'], plain['steps'])
+        self.assertEqual(expectations, plain_expectations)
+        self.assertIn('strikes critically', forced['contract'])
+        self.assertNotIn('strikes critically', plain['contract'])
+
+    def test_force_crit_needs_a_known_rating_on_a_cooldown_gate_with_after_casts(self):
+        for changes in ({'force_crit': 'holy'}, {'force_crit': 'spell', 'after_casts': []},
+                        {'force_crit': 'spell', 'resets': True}):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                behaviour_scenario(VENOMANCER_CLASS, protogenesis_cut_entry(**changes))
 
 
 DEFENSE_OF_THE_ANCIENTS = 705094

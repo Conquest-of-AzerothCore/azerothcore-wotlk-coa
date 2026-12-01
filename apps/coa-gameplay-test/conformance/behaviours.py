@@ -4435,6 +4435,7 @@ class CostGateSpec:
     priming_arm_states: tuple[tuple[int, str, int], ...] = ()
     relocate_before_attempt: float | None = None
     rooted_dummy: bool = False
+    force_crit: str | None = None
 
 
 COST_GATE_DUMMY_ROOT = 42716
@@ -4813,6 +4814,8 @@ def cost_gate_scenario(class_file: dict, spec: CostGateSpec) -> tuple[dict, list
                                         rule, {**model, 'arm': 'released', 'reading': 'spell_mod_mutants'}))
     unit = 'power' if spec.resource == 'power' else 'ms after a cast'
     players = [{**player_fixture(class_file), 'allow_regeneration': False}]
+    if spec.force_crit is not None:
+        players[0][FORCE_CRIT_RATINGS[spec.force_crit]] = FORCED_CRIT_RATING
     if ALLY in (spec.target, *(target for _, target in (*spec.setup_casts, *spec.after_casts))):
         players.append({**player_fixture(class_file), 'id': ALLY})
     scenario = {
@@ -4861,6 +4864,9 @@ def cost_gate_scenario(class_file: dict, spec: CostGateSpec) -> tuple[dict, list
                     + (f' {[spell for spell, _ in spec.after_casts]} are cast {spec.after_wait_ms} ms after the '
                        f'priming cast, in every arm except {spec.spell} itself, which only the arms with it cast and '
                        f'learn.' if spec.after_casts else '')
+                    + (f' The caster holds {FORCED_CRIT_RATING} {FORCE_CRIT_RATINGS[spec.force_crit]} in every arm, '
+                       f'so every after cast strikes critically (a forced-crit fixture).'
+                       if spec.force_crit is not None else '')
                     + (f' This scenario runs the {spec.only_arm} arm alone, so no other arm leaves an aura or a cooldown '
                        f'behind.' if spec.only_arm else '')
                     + (f' Before the priming cast of {spec.gated_spell}, the auras {[aura for aura, _ in spec.priming_reads]} '
@@ -4930,7 +4936,19 @@ def cost_gate_spec(entry: dict) -> CostGateSpec:
                         entry.get('caster_health_pct'), bool(entry.get('refused_with', False)),
                         cost_gate_extra_reads(entry), entry.get('only_arm'), cost_gate_priming_reads(entry),
                         cost_gate_area_dummies(entry), cost_gate_priming_arm_states(entry),
-                        cost_gate_relocate_before_attempt(entry), cost_gate_rooted_dummy(entry))
+                        cost_gate_relocate_before_attempt(entry), cost_gate_rooted_dummy(entry),
+                        cost_gate_force_crit(entry))
+
+
+def cost_gate_force_crit(entry: dict) -> str | None:
+    raw = entry.get('force_crit')
+    if raw is None:
+        return None
+    if raw not in FORCE_CRIT_RATINGS or entry.get('resource') != 'cooldown' or not entry.get('after_casts') \
+            or entry.get('resets'):
+        raise ValueError(f'{entry["spell"]} cost_gate force_crit is one of {sorted(FORCE_CRIT_RATINGS)} on a cooldown '
+                         f'gate cut by after_casts, with no reset, not {raw!r}')
+    return raw
 
 
 def cost_gate_rooted_dummy(entry: dict) -> bool:
@@ -7049,6 +7067,7 @@ class ChargeRechargeSpec:
     target: str = CASTER
     tolerance: float = DEFAULT_CHARGE_RECHARGE_TOLERANCE
     dummy_distance: float | None = None
+    charge_at_cast_end: bool = False
 
 
 def charge_recharge_label(spec: ChargeRechargeSpec, moment: str) -> str:
@@ -7093,7 +7112,11 @@ def charge_recharge_scenario(class_file: dict, spec: ChargeRechargeSpec) -> tupl
     before_recharge_label = charge_recharge_label(spec, 'before_recharge')
     after_recharge_label = charge_recharge_label(spec, 'after_recharge')
 
-    elapsed_since_first_charge_consumed_ms = (spec.max_charges + 1) * interval_ms
+    if spec.charge_at_cast_end and facts.cast_time_ms <= 0:
+        raise ValueError(f'{spec.spell} charge_recharge charge_at_cast_end shifts the recharge clock by the cast time, '
+                         f'but the spell is instant')
+    consumed_after_ms = facts.cast_time_ms if spec.charge_at_cast_end else 0
+    elapsed_since_first_charge_consumed_ms = (spec.max_charges + 1) * interval_ms - consumed_after_ms
     target_before_ms = spec.recharge_ms * (1.0 - spec.tolerance)
     target_after_ms = spec.recharge_ms * (1.0 + spec.tolerance)
     if elapsed_since_first_charge_consumed_ms >= target_before_ms:
@@ -7137,6 +7160,10 @@ def charge_recharge_scenario(class_file: dict, spec: ChargeRechargeSpec) -> tupl
         if returns:
             scenario['contract'] += (f' {spec.spell} closes the distance, so the caster steps {placement:g} yd back '
                                      f'from the dummy before every cast after the first.')
+    if consumed_after_ms:
+        scenario['contract'] += (f' A charge is spent when the cast ends, so the recharge window is timed from '
+                                 f'{consumed_after_ms} ms (the {spec.spell} cast time, SpellCastTimes.dbc) after the '
+                                 f'first cast starts.')
     if waited_ms(scenario['steps']) >= RUN_DEFAULT_TIMEOUT_MS:
         timed(scenario, waited_ms(scenario['steps']))
 
@@ -7146,6 +7173,8 @@ def charge_recharge_scenario(class_file: dict, spec: ChargeRechargeSpec) -> tupl
              'before_recharge_label': before_recharge_label, 'after_recharge_label': after_recharge_label,
              'max_charges': spec.max_charges, 'recharge_ms': spec.recharge_ms, 'tolerance': spec.tolerance,
              'quote': entry.quote}
+    if consumed_after_ms:
+        model['consumed_after_ms'] = consumed_after_ms
     expectation = Expectation(label, BEHAVIOUR_CHARGE_RECHARGE, spec.spell, spec.spell, None,
                               f'{spec.max_charges} charges, {spec.recharge_ms} ms recharge',
                               prose_rule(entry.quote, spec.spell), model)
@@ -7156,7 +7185,15 @@ def charge_recharge_spec(entry: dict) -> ChargeRechargeSpec:
     return ChargeRechargeSpec(entry['spell'], entry['name'], entry['quote'], entry['max_charges'],
                               entry['recharge_ms'], entry.get('target', CASTER),
                               entry.get('tolerance', DEFAULT_CHARGE_RECHARGE_TOLERANCE),
-                              None if entry.get('dummy_distance') is None else float(entry['dummy_distance']))
+                              None if entry.get('dummy_distance') is None else float(entry['dummy_distance']),
+                              charge_at_cast_end(entry))
+
+
+def charge_at_cast_end(entry: dict) -> bool:
+    raw = entry.get('charge_at_cast_end', False)
+    if not isinstance(raw, bool):
+        raise ValueError(f'{entry["spell"]} charge_recharge charge_at_cast_end is true or false, not {raw!r}')
+    return raw
 
 
 HIT_RATIO_TRIALS = 60
