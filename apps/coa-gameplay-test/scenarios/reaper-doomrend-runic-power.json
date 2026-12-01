@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Issue 422: Doomrend generates Runic Power",
-  "contract": "Every Doomrend rank (800172, 502668-502671, 567531-567532) says it 'generates Runic Power', and none of its records carries an energize effect or a rune cost, so the gain must come from the server's native power rules. A landed Doomrend must raise Runic Power above zero. The amount is not stated by the tooltip or any retained source; it matches the 15 Runic Power (150 internal) placeholder of Soulrend, the sibling Soul Infusion spender with the same wording, until a live value is confirmed.",
+  "contract": "Every Doomrend rank (800172, 502668-502671, 567531-567532) says it 'generates Runic Power', and none of its records carries an energize effect or a rune cost, so the gain comes from the server's resource rules. Doomrend gains a 200..300 raw roll of Runic Power (20..30), sent as one Energize Runic Power +20 359504 energize with the rolled amount by AscensionReaperRunicPowerGains.cpp, once on the first successful hostile target (owner decision 2026-12-01 from player recollection, Reaper ADR 0032, superseding the 355461 amount of ADR 0030). A landed Doomrend must energize exactly once through 359504 and raise Runic Power from 0 into 200..300; the former 355461 roll (70..130) and the older fixed 150 placeholder fail the range.",
   "players": [
     {
       "id": "reaper",
@@ -100,9 +100,18 @@
       "actor": "reaper",
       "metric": "power",
       "power": 6,
-      "min": 1,
+      "min": 200,
+      "max": 300,
       "within_ms": 500,
-      "label": "A landed Doomrend generates Runic Power"
+      "label": "A landed Doomrend generates one roll of Runic Power (200..300 raw)"
+    },
+    {
+      "action": "assert",
+      "actor": "reaper",
+      "metric": "spell_energize_count",
+      "spell": 359504,
+      "equals": 1,
+      "label": "Doomrend energizes once through Energize Runic Power +20 359504"
     }
   ]
 }

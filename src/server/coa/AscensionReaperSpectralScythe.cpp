@@ -1,5 +1,7 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
+#include "AscensionReaperSpectralScythe.h"
 #include "ObjectMgr.h"
+#include "Player.h"
 #include "ScriptMgr.h"
 #include "ScriptedCreature.h"
 #include "SpellAuras.h"
@@ -10,6 +12,9 @@ namespace
 {
 constexpr uint32 SpellReapedSoul = 500363;
 constexpr uint32 SpellScytheSweep = 500489;
+constexpr uint32 SpellSpectralScythe = 500484;
+constexpr uint32 SpellSpectralScytheSpiritCulling = 500576;
+constexpr uint32 NpcSpectralScythe = 250305;
 
 class spell_ascension_reaper_spectral_scythe : public SpellScript
 {
@@ -88,6 +93,24 @@ private:
         return me->GetVictim();
     }
 };
+}
+
+void SendAscensionReaperScythesToSoulStrikeTarget(Player* owner, Unit* target)
+{
+    if (!owner || !target || !target->IsAlive())
+        return;
+
+    for (Unit* controlled : owner->m_Controlled)
+    {
+        Creature* scythe = controlled ? controlled->ToCreature() : nullptr;
+        if (!scythe || scythe->GetEntry() != NpcSpectralScythe || !scythe->IsAlive() || !scythe->IsAIEnabled ||
+            scythe->GetVictim() == target || !scythe->IsValidAttackTarget(target))
+            continue;
+
+        uint32 const createdBy = scythe->GetUInt32Value(UNIT_CREATED_BY_SPELL);
+        if (createdBy == SpellSpectralScythe || createdBy == SpellSpectralScytheSpiritCulling)
+            scythe->AI()->AttackStart(target);
+    }
 }
 
 void AddSC_AscensionReaperSpectralScythe()

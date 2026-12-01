@@ -22,6 +22,31 @@ makes a run with a refused cast unmeasured.
 Sun Cleric: Sunflare Aegis 707629 on Hammer of Kings 804751 (12000 ms; 712469 Effect[0] 4000 ms), 24 trials, Speed
 Slash 2118233 strikes, shield 231296.
 
+## `cast_trigger` (cast trigger, opt-in, ADR 1430, provisional)
+
+`cast_trigger` `{"spell", "source", "power"?, "auras"?}` replaces the blocked strike by one cast of `spell` at a dummy
+(3 yd, the stock fixture), for an extension rolled on the caster's own cast. It takes no `shield`, `strike_spell`,
+`block` or `mode`: no shield, Block or striker. Per trial `aura` is removed and cast as above, then after
+`STRIKE_SETTLE_MS` each `auras` pair is set on the caster (`set_aura`, stacks 0 removes), `power` sets the trigger's
+power type, its cooldown is reset and it is cast at the dummy once; its landed hits on the dummy (`spell_damage_count`)
+are read. A trial whose trigger did not land exactly one hit, or whose cast left no aura, is void; the expiry bands,
+the alerts and "no extended trial is unmeasured" are those above. `source` (non-empty) says why one landed hit rolls the
+extension once; it is written into the contract. The scenario runs under the accelerated cap
+(`MAX_ACCELERATED_SCENARIO_MS`), so a 10% roll can have enough trials in one scenario.
+
+Reaper: Painbringer 680995 "If Masochistic Rage is already active, it will instead extend the duration by
+$/1000;520877s1 sec." (lot D claim 174): `aura` 570097 (15000 ms), `extension_spell` 520877 Effect[0] 3000 ms, trigger
+Soul Strike 500646 with `auras` [[500363, 0]] (a soul gain is what rolls, HandleAscensionReaperResource ->
+ApplyHarvestedSoulTalents -> ApplyPainbringer, AscensionReaperTalents.cpp:113-136). RollTalent is a raw
+roll_chance_i(10): no extended trial in a run has probability 0.9^N, so a pair stays under 0.001 from 73 trials
+(2 x 0.9^73 = 9.2e-4).
+
+`caster_health_pct` (cast trigger only, opt-in, ADR 1431, provisional): a whole percentage in (0, 100]; each trial
+opens with the caster set to that share of the 10000 health fixture (`values.fixture_health_step`, `set_health` with
+`maximum` 10000) before `aura` is removed and cast again. An aura that damages its caster (Masochistic Rage 570097
+Effect[0] SCHOOL_DAMAGE on the caster) otherwise kills it after a few trials and every later cast fails with
+SPELL_FAILED_CASTER_DEAD (23). Without the key no health step is added.
+
 ## `block: 0` (zero arm, opt-in)
 
 `block: 0` forces the block chance to 0 and inverts the strike condition: a trial is void unless its strike is one

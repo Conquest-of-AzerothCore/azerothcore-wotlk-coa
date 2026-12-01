@@ -1167,6 +1167,109 @@ class ExcludedTriggerCastBaselineTest(unittest.TestCase):
         self.assertEqual(verdict.status, 'alert')
         self.assertIn('1 events beyond its 19 completed player casts', verdict.explanation)
 
+RELIQUARY_OF_THE_LOST, RELIQUARY_FIRST_BOLT = 500631, 500618
+
+
+class ExcludedTriggerCastOtherEventSpellTest(unittest.TestCase):
+    PROCS = 340
+    TRIALS = 1699
+
+    def setUp(self):
+        self.workspace = Workspace()
+
+    def tearDown(self):
+        self.workspace.close()
+
+    def verdict(self, excluded: bool = True, trigger_failures: int = 0, event_failures: int = 0):
+        self.workspace.close()
+        self.workspace = Workspace()
+        model = proc_model(trigger={'action': 'cast', 'spell': RELIQUARY_OF_THE_LOST})
+        model.update({'proc_spell': RELIQUARY_FIRST_BOLT, 'part_attempts': self.TRIALS,
+                      'exclude_trigger_casts': excluded})
+        expectation = Expectation(PROC_LABEL, PROC_CHECK, SCOURGEBANE, SCOURGEBANE, None, CHANCE_TOKEN, 'rule', model)
+        completed = self.TRIALS - trigger_failures
+        self.workspace.scenario(PROC_KEY, 'proc', [expectation],
+                                steps=proc_steps(self.TRIALS, completed + self.PROCS))
+        self.workspace.cast_failures[PROC_KEY] = (
+            [{'spell': str(RELIQUARY_OF_THE_LOST), 'reason': '22'}] * trigger_failures
+            + [{'spell': str(RELIQUARY_FIRST_BOLT), 'reason': '22'}] * event_failures)
+        manifest, results = self.workspace.manifest()
+        from compare import compare
+        [verdict] = [verdict for verdict in compare(manifest, results, tooltips=chance_reader())
+                     if verdict.check == PROC_CHECK]
+        return verdict
+
+    def test_the_completed_trigger_casts_are_taken_from_the_events_of_another_spell(self):
+        verdict = self.verdict()
+        self.assertEqual(verdict.status, 'ok', verdict.explanation)
+        self.assertAlmostEqual(verdict.measured, self.PROCS / self.TRIALS)
+        self.assertIn(f'minus the completed player casts of {RELIQUARY_OF_THE_LOST}', verdict.explanation)
+
+    def test_only_refused_trigger_casts_lower_the_subtraction(self):
+        for trigger_failures, event_failures in ((7, 0), (0, 5), (7, 5)):
+            with self.subTest(trigger=trigger_failures, event=event_failures):
+                verdict = self.verdict(trigger_failures=trigger_failures, event_failures=event_failures)
+                self.assertEqual(verdict.status, 'ok', verdict.explanation)
+                self.assertAlmostEqual(verdict.measured, self.PROCS / self.TRIALS)
+
+    def test_without_the_exclusion_every_trigger_cast_counts_as_a_proc(self):
+        verdict = self.verdict(excluded=False)
+        self.assertEqual(verdict.status, 'alert', verdict.explanation)
+        self.assertNotIn('minus the completed player casts', verdict.explanation)
+
+
+
+BEYOND_DEATH, REAPED_SOUL = 301193, 500363
+
+
+def self_trigger_entry(**changes) -> dict:
+    entry = {'aura': BEYOND_DEATH, 'name': 'Beyond Death', 'chance_token': '$h', 'band': True, 'baseline': True,
+             'trigger': {'action': 'cast', 'spell': RELIQUARY_OF_THE_LOST, 'target': 'self'},
+             'trigger_text': 'Reliquary of the Lost', 'event_metric': 'spell_cast_count',
+             'proc_spell': RELIQUARY_FIRST_BOLT, 'events_per_proc': 1, 'events_exclude_trigger_casts': True,
+             'trial_casts': True,
+             'attempt_auras': [{'spell': REAPED_SOUL, 'stacks': 1, 'source': 'one bolt per cast'}],
+             'dbc': {str(BEYOND_DEATH): {'ProcChance': 8, 'ProcFlags': 0, 'ProcCharges': 0}},
+             'internal_cooldown_ms': 0}
+    entry.update(changes)
+    return entry
+
+
+@unittest.skipUnless(Path('/srv/coa/server-data/dbc').is_dir(), 'client DBC set not found')
+class SelfCastTriggerTest(unittest.TestCase):
+    def scenario(self, entry: dict) -> tuple[dict, list]:
+        from profile import load_class_file
+        return proc_scenario(load_class_file(30), entry)
+
+    def trigger_casts(self, scenario: dict) -> list[dict]:
+        return [step for step in scenario['steps']
+                if step.get('action') == 'cast' and step.get('spell') == RELIQUARY_OF_THE_LOST]
+
+    def test_without_the_option_a_self_cast_trigger_is_refused(self):
+        entry = self_trigger_entry(trigger={'action': 'cast', 'spell': RELIQUARY_OF_THE_LOST})
+        with self.assertRaisesRegex(Unmodelled, 'is not cast at an enemy'):
+            self.scenario(entry)
+
+    def test_a_self_trigger_is_cast_with_no_explicit_target_and_counts_completed_casts(self):
+        scenario, expectations = self.scenario(self_trigger_entry())
+        casts = self.trigger_casts(scenario)
+        self.assertTrue(casts)
+        self.assertTrue(all('target' not in step for step in casts))
+        trials = next(step for step in scenario['steps'] if step.get('label') == f'{BEYOND_DEATH} proc trials')
+        self.assertEqual(trials['metric'], 'spell_cast_count')
+        self.assertIn('baseline', expectations[0].model)
+        self.assertIn(f'completed casts of {RELIQUARY_OF_THE_LOST} on the caster', expectations[0].rule)
+
+    def test_a_self_trigger_needs_completed_casts_or_added_landed_hits_as_trials(self):
+        with self.assertRaisesRegex(ValueError, 'whose trials are its completed casts'):
+            self.scenario(self_trigger_entry(trial_casts=False))
+
+    def test_a_hostile_spell_is_not_a_self_trigger(self):
+        entry = self_trigger_entry(trigger={'action': 'cast', 'spell': 500627, 'target': 'self'})
+        with self.assertRaisesRegex(Unmodelled, 'is not a self cast'):
+            self.scenario(entry)
+
+
 DUSK_BLADE, DUSK_BLADE_OFF_HAND = 802258, 803502
 OFF_HAND_TRIALS = '92111 proc trials spell_damage_count 803502'
 OFF_HAND_BASELINE = '92111 proc baseline trials 803502'
@@ -1368,6 +1471,7 @@ class SpearsOfGloryScenarioTest(unittest.TestCase):
 
 from test_proc_avoided import (AvoidedProcJudgeTest, AvoidedProcLabelTest, AvoidedProcMissesTest,  # noqa: E402,F401
                                AvoidedProcPreconditionTest, AvoidedProcScenarioTest, AvoidedProcStackEventsTest)
+from test_proc_target_state import ProcTargetStateJudgeTests, ProcTargetStateScenarioTests  # noqa: E402,F401
 
 
 @unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')

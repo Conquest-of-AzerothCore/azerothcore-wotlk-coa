@@ -7,6 +7,9 @@ from test_crit_rate_refresh import ENTRY as CRIT_RATE_ENTRY
 
 NECROMANCER = 23
 FOUL_INVOCATION = 804371
+TEMPLAR = 19
+ARGENT_BLADE_CAST = 804929
+ARGENT_BLADE_HEAL = 807414
 
 
 def necromancer_stat_gain() -> dict:
@@ -16,8 +19,8 @@ def necromancer_stat_gain() -> dict:
 
 @unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
 class P5LinkLabelTests(unittest.TestCase):
-    def labels(self, entry: dict) -> list[str]:
-        _, expectations = behaviour_scenario(load_fixture_class_file(NECROMANCER), entry)
+    def labels(self, entry: dict, class_id: int = NECROMANCER) -> list[str]:
+        _, expectations = behaviour_scenario(load_fixture_class_file(class_id), entry)
         return [expectation.label for expectation in expectations]
 
     def test_a_crit_rate_link_names_the_label_its_scenario_writes(self):
@@ -35,6 +38,18 @@ class P5LinkLabelTests(unittest.TestCase):
             with self.subTest(suffix=seeded.get('label_suffix')):
                 self.assertEqual(behaviour_label(seeded), self.labels(seeded))
         self.assertEqual(BEHAVIOUR_LABELS['stat_gain'](entry), [f'{FOUL_INVOCATION} behaviour_metric_delta stamina'])
+
+    def test_a_cast_leech_ratio_link_names_the_label_its_scenario_writes(self):
+        entries = [entry for entry in load_fixture_class_file(TEMPLAR)['behaviours']
+                   if entry['kind'] == 'cast_leech_ratio']
+        self.assertTrue(any(entry.get('label_suffix') for entry in entries))
+        self.assertTrue(any(not entry.get('label_suffix') for entry in entries))
+        for entry in entries:
+            with self.subTest(spell=entry['spell'], suffix=entry.get('label_suffix')):
+                self.assertEqual(behaviour_label(entry), self.labels(entry, TEMPLAR))
+        argent_blade = next(entry for entry in entries if entry['spell'] == ARGENT_BLADE_CAST)
+        self.assertEqual(BEHAVIOUR_LABELS['cast_leech_ratio'](argent_blade),
+                         [f'{ARGENT_BLADE_CAST} {ARGENT_BLADE_HEAL} behaviour_ratio'])
 
     def test_a_kind_without_a_format_is_still_refused(self):
         with self.assertRaisesRegex(ValueError, "behaviour kind 'seeded_kind' has no known label format"):

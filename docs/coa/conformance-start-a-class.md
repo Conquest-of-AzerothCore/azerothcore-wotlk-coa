@@ -30,6 +30,16 @@ that layout; without such transcripts the checkpoint reads "not recorded".
    (`CONF/docs/scaffolding.md`).
 6. Class map, aura 354 and extra-spells audit: guide 9.1 and 9.2 (`conformance.py aura354 --class-map OUT/class-map.json --class N`,
    `conformance.py audit-extra --class N --class-file "$FILE" --strict`); populate `extra_spells` and `excluded_extra_spells` until zero unaccounted spells remain (ADR 1327).
+   - `unaccounted=0` only means every spell is listed somewhere; it does not mean the lists are right. Each
+     `extra_spells` entry carries a citation you checked yourself; each `excluded_extra_spells` entry carries a
+     verifiable reason (grant rows, skill line, class-neutral text). The absence of log events alone never justifies an
+     exclusion (check the DBC `SPELL_ATTR0_DO_NOT_LOG` bit before reading anything into silence).
+   - Decide shared stock passives (Resilient Constitution 552011 and the like) explicitly, with the reason written.
+   - Read `missing_dbc` and the unchained ranks in the audit output, not only the counts, and list missing ranks.
+   - The lists are living data: whenever a ruling moves a spell in or out of scope, update `extra_spells` /
+     `excluded_extra_spells` and the class's first ADR in the same step. A spell that has ledger clauses must never
+     stay in `excluded_extra_spells` (Reaper: Dominion 807735 was ruled in scope and proven, yet stayed excluded until
+     the closing check).
 7. Write the first ledger: `conformance.py ledger` (guide 9.4, `CONF/docs/clause-ledger.md`); it refuses if
    `audit-extra` still reports unaccounted spells unless `--allow-unaccounted-extra` is passed. Review its output before the first batch.
 8. Generate, run, compare: `conformance.py generate --class N --out DIR`, then the runs through `tools/verify_all.py`
@@ -41,6 +51,19 @@ that layout; without such transcripts the checkpoint reads "not recorded".
     checkpoint it writes (without transcripts, leave `cost` out: the checkpoint reads "not recorded").
 11. Then run `python3 -B conformance.py cycle --config cycle.json` (guide 9.8, ADR 0655). Agents are needed only where
     it stops. Compact the controller's context and send the checkpoint to the mentor.
+    Before the class-end pair, run the extra-spell and resource closing check on the final class file:
+    - `audit-extra --strict` again: `unaccounted=0` and `missing_dbc=0`, and no spell that has ledger clauses sits in
+      `excluded_extra_spells`.
+    - Every extra spell has ledger clauses, each with a final status and a behaviour label judged against its tooltip
+      (a data readback alone is not enough).
+    - Every resource generator a tooltip announces (Runic Power, souls, fragments, any class resource) has a label that
+      measures the exact expected amount and the exact number of gains per cast, taken from the tooltip or the DBC
+      donor spell (Effect 30 energize). Never "> 0", "at least 1", or the amount the current code gives. A generator
+      with no label at all is a gap (Reaper: Withering Touch granted nothing and Tormented Souls gave one gain for
+      three souls; neither was caught until the closing check). When neither the tooltip, the DBC nor live logs give an
+      amount, ask the owner before proving; a code constant is not an expectation (Reaper: the "15 Runic Power" was a
+      code placeholder; the owner ruled Reap and Dirge to the DBC donor 355461, whose Rank reads "Reap", and the Soul
+      Infusion spenders to a 20..30 roll, Reaper ADRs 0032 and 0034).
 12. Before a PR: `python -B tools/verify_all.py --stages source --base origin/main`, the codestyle linters on changed
     C++ and SQL, class ADRs under `docs/adr/conformance/<class>/` (guide 14.4).
 

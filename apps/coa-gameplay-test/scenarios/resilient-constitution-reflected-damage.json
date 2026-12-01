@@ -1,0 +1,556 @@
+{
+  "schema": 1,
+  "name": "Resilient Constitution: reflected spell damage stays reduced",
+  "contract": [
+    "ADR 1424 regression (owner ruling 2026-12-01, review finding I-1): a reflected spell lands on its caster, yet it",
+    "comes from another player's reflect, so Resilient Constitution 552011 ('Damage taken from other players is",
+    "reduced', 50%) still applies to it; only genuine self damage skips the resilience step",
+    "(reaper-masochistic-rage-power-arms). Two level 60 Human Reapers cast at a level 60 Orc Reaper under Rebuke",
+    "525026 (aura 28, 100%, one charge, set again before every cast): hero keeps 552011, plain has it unlearned.",
+    "Six Damage 100 (TEST) 2653 casts each (fire, 100 fixed) are all reflected; the PvP tuning of",
+    "CoA Aura - Reaper Class 887118 (aura 322, -10%) gives 90 per non-critical hit on plain and 45 on hero",
+    "(x 0.50). One Blaze 16898 each (aura 3, 10 per tick every 3 s, 30 s) is reflected as well: its ticks read",
+    "9 on plain and 4 on hero (10 x 0.90 x 0.50 = 4.5, truncated). Without the reflection state the hero",
+    "arm read 90 and 9, the unreduced values."
+  ],
+  "timeout_ms": 300000,
+  "location": {
+    "map": 0,
+    "x": -9617.06,
+    "y": -288.949,
+    "z": 57.3053
+  },
+  "players": [
+    {
+      "id": "hero",
+      "race": 1,
+      "class": 30,
+      "level": 60,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "plain",
+      "race": 1,
+      "class": 30,
+      "level": 60,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "foe",
+      "race": 2,
+      "class": 30,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "settle",
+      "ms": 5000
+    },
+    {
+      "action": "pvp",
+      "actor": "hero",
+      "enabled": true
+    },
+    {
+      "action": "pvp",
+      "actor": "plain",
+      "enabled": true
+    },
+    {
+      "action": "pvp",
+      "actor": "foe",
+      "enabled": true
+    },
+    {
+      "action": "unlearn",
+      "actor": "plain",
+      "spell": 552011
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "aura",
+      "spell": 552011,
+      "equals": 1,
+      "within_ms": 3000,
+      "label": "hero carries Resilient Constitution"
+    },
+    {
+      "action": "assert",
+      "actor": "plain",
+      "metric": "aura",
+      "spell": 552011,
+      "equals": 0,
+      "within_ms": 3000,
+      "label": "plain no longer carries Resilient Constitution"
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "aura",
+      "spell": 887118,
+      "equals": 1,
+      "within_ms": 3000,
+      "label": "hero carries the Reaper PvP tuning aura 887118"
+    },
+    {
+      "action": "assert",
+      "actor": "plain",
+      "metric": "aura",
+      "spell": 887118,
+      "equals": 1,
+      "within_ms": 3000,
+      "label": "plain carries the Reaper PvP tuning aura 887118"
+    },
+    {
+      "action": "learn",
+      "actor": "hero",
+      "spell": 2653
+    },
+    {
+      "action": "learn",
+      "actor": "hero",
+      "spell": 16898
+    },
+    {
+      "action": "learn",
+      "actor": "plain",
+      "spell": 2653
+    },
+    {
+      "action": "learn",
+      "actor": "plain",
+      "spell": 16898
+    },
+    {
+      "action": "set_aura",
+      "actor": "foe",
+      "spell": 525026,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "hero",
+      "spell": 2653,
+      "target": "foe",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "foe",
+      "spell": 525026,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "hero",
+      "spell": 2653,
+      "target": "foe",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "foe",
+      "spell": 525026,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "hero",
+      "spell": 2653,
+      "target": "foe",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "foe",
+      "spell": 525026,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "hero",
+      "spell": 2653,
+      "target": "foe",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "foe",
+      "spell": 525026,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "hero",
+      "spell": 2653,
+      "target": "foe",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "foe",
+      "spell": 525026,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "hero",
+      "spell": 2653,
+      "target": "foe",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "foe",
+      "spell": 525026,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "plain",
+      "spell": 2653,
+      "target": "foe",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "foe",
+      "spell": 525026,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "plain",
+      "spell": 2653,
+      "target": "foe",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "foe",
+      "spell": 525026,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "plain",
+      "spell": 2653,
+      "target": "foe",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "foe",
+      "spell": 525026,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "plain",
+      "spell": 2653,
+      "target": "foe",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "foe",
+      "spell": 525026,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "plain",
+      "spell": 2653,
+      "target": "foe",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "foe",
+      "spell": 525026,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "plain",
+      "spell": 2653,
+      "target": "foe",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "spell_damage_count",
+      "spell": 2653,
+      "target": "foe",
+      "equals": 0,
+      "label": "Rebuke reflects every 2653 cast of hero: none lands on foe"
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "spell_damage_count",
+      "spell": 2653,
+      "target": "hero",
+      "equals": 6,
+      "within_ms": 2000,
+      "label": "every 2653 cast of hero is reflected onto hero"
+    },
+    {
+      "action": "snapshot",
+      "actor": "hero",
+      "metric": "spell_damage_count",
+      "spell": 2653,
+      "target": "hero",
+      "critical": false,
+      "save_as": "hero_direct_hits"
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "spell_damage_count",
+      "spell": 2653,
+      "target": "hero",
+      "critical": false,
+      "min": 1,
+      "label": "hero takes at least one non-critical reflected 2653 hit"
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "spell_damage_total",
+      "spell": 2653,
+      "target": "hero",
+      "critical": false,
+      "ratio_to": "hero_direct_hits",
+      "min": 44.5,
+      "max": 45.5,
+      "label": "reflected 2653 is 45 per non-critical hit on hero (with Resilient Constitution)"
+    },
+    {
+      "action": "assert",
+      "actor": "plain",
+      "metric": "spell_damage_count",
+      "spell": 2653,
+      "target": "foe",
+      "equals": 0,
+      "label": "Rebuke reflects every 2653 cast of plain: none lands on foe"
+    },
+    {
+      "action": "assert",
+      "actor": "plain",
+      "metric": "spell_damage_count",
+      "spell": 2653,
+      "target": "plain",
+      "equals": 6,
+      "within_ms": 2000,
+      "label": "every 2653 cast of plain is reflected onto plain"
+    },
+    {
+      "action": "snapshot",
+      "actor": "plain",
+      "metric": "spell_damage_count",
+      "spell": 2653,
+      "target": "plain",
+      "critical": false,
+      "save_as": "plain_direct_hits"
+    },
+    {
+      "action": "assert",
+      "actor": "plain",
+      "metric": "spell_damage_count",
+      "spell": 2653,
+      "target": "plain",
+      "critical": false,
+      "min": 1,
+      "label": "plain takes at least one non-critical reflected 2653 hit"
+    },
+    {
+      "action": "assert",
+      "actor": "plain",
+      "metric": "spell_damage_total",
+      "spell": 2653,
+      "target": "plain",
+      "critical": false,
+      "ratio_to": "plain_direct_hits",
+      "min": 89.5,
+      "max": 90.5,
+      "label": "reflected 2653 is 90 per non-critical hit on plain (without Resilient Constitution)"
+    },
+    {
+      "action": "set_aura",
+      "actor": "foe",
+      "spell": 525026,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "hero",
+      "spell": 16898,
+      "target": "foe",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "foe",
+      "spell": 525026,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "plain",
+      "spell": 16898,
+      "target": "foe",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "wait",
+      "ms": 10000
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "spell_damage_count",
+      "spell": 16898,
+      "target": "foe",
+      "equals": 0,
+      "label": "Blaze of hero is reflected: no tick lands on foe"
+    },
+    {
+      "action": "snapshot",
+      "actor": "hero",
+      "metric": "spell_damage_count",
+      "spell": 16898,
+      "target": "hero",
+      "periodic": true,
+      "critical": false,
+      "save_as": "hero_ticks"
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "spell_damage_count",
+      "spell": 16898,
+      "target": "hero",
+      "periodic": true,
+      "critical": false,
+      "min": 3,
+      "label": "the reflected Blaze ticks at least three times on hero"
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "spell_damage_total",
+      "spell": 16898,
+      "target": "hero",
+      "periodic": true,
+      "critical": false,
+      "ratio_to": "hero_ticks",
+      "min": 3.5,
+      "max": 4.5,
+      "label": "reflected Blaze is 4 per non-critical tick on hero (with Resilient Constitution)"
+    },
+    {
+      "action": "assert",
+      "actor": "plain",
+      "metric": "spell_damage_count",
+      "spell": 16898,
+      "target": "foe",
+      "equals": 0,
+      "label": "Blaze of plain is reflected: no tick lands on foe"
+    },
+    {
+      "action": "snapshot",
+      "actor": "plain",
+      "metric": "spell_damage_count",
+      "spell": 16898,
+      "target": "plain",
+      "periodic": true,
+      "critical": false,
+      "save_as": "plain_ticks"
+    },
+    {
+      "action": "assert",
+      "actor": "plain",
+      "metric": "spell_damage_count",
+      "spell": 16898,
+      "target": "plain",
+      "periodic": true,
+      "critical": false,
+      "min": 3,
+      "label": "the reflected Blaze ticks at least three times on plain"
+    },
+    {
+      "action": "assert",
+      "actor": "plain",
+      "metric": "spell_damage_total",
+      "spell": 16898,
+      "target": "plain",
+      "periodic": true,
+      "critical": false,
+      "ratio_to": "plain_ticks",
+      "min": 8.5,
+      "max": 9.5,
+      "label": "reflected Blaze is 9 per non-critical tick on plain (without Resilient Constitution)"
+    }
+  ]
+}

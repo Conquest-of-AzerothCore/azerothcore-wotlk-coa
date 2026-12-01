@@ -320,9 +320,21 @@ entry is a `hit_ratio`: the pilot generates those entries at 20 trials (`generat
 verdict's `detail.sized_trials` (the trials whose 99% half-width would be 0.8 of half the owner's band, ADR 0125)
 sizes the judged runs, never below the pilot's 20 and capped at what one scenario holds (`detail.trial_limit`;
 `capped` in the record); an entry's `min_trials` floors the size (ADR 1255, `min_trials` in the record); a label
-without a pilot verdict or interval keeps its class-file trials. A label whose 20 trials do not fit one scenario
-(its `trial_limit` below 20) pilots ceil(20 / limit) parts of ceil(20 / parts) trials, pooled like the judged parts
-(ADR 1372, `conformance.pooled_pilot_sizes`); the judged runs keep the entry's own parts.
+without a pilot verdict or interval keeps its class-file trials (60 by default), capped at the `trial_limit` of
+its one-trial scenario when they would not fit one scenario (`conformance.generated_trial_ceilings`, `capped` in the
+record; ADR 1435), so a long `cast_wait_ms` entry no longer stops the sized generation. A label whose 20 trials do
+not fit one scenario (its `trial_limit` below 20) pilots ceil(20 / limit) parts of ceil(20 / parts) trials, pooled
+like the judged parts (ADR 1372, `conformance.pooled_pilot_sizes`); the judged runs keep the entry's own parts.
+
+The pilot sizes `hit_ratio` entries only (`pilot.sizable_labels`), including the `rate` modes; a rate kind that
+needs its 99% interval inside the band (proc `band` entries, `flat_chance_rate`, `stack_chance_rate`,
+`aura_keep_rate`, `cooldown_reset_rate`) is sized when it is generated (`procs.band_trials_needed`,
+`stack_chance_rate.flip_proof_trials`), never by the pilot. The pilot's 0.8 is a share of half the band, so its target
+half-width is 0.4 of the band, tighter than `band_trials_needed`'s half of the band (the bonus band and `rate_band`
+are the same rule: the larger of 5% and 2 points). The `hit_ratio` judge (`bonus.bonus_status`) passes a reading
+inside the band once the half-width is at most half the band, so a server at the exact rate fails it only when the
+sized interval widens past that limit. The often cited 48% belongs to a half-width of 0.8 of the whole band under an
+interval-inside judge, a rule no sizing uses (Reaper mentor check M-r7-8, 2026-11-30).
 
 ### Server mutants and K3 consumption
 
