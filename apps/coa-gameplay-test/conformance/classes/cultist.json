@@ -53721,64 +53721,6 @@
     },
     {
       "spell": 803037,
-      "name": "Presence of N'Zoth (20% proc rate on damage dealt)",
-      "kind": "flat_chance_rate",
-      "variant": "proc_rate",
-      "label_suffix": "proc_rate",
-      "quote": "giving damage dealt a $h% chance to summon Tentacles on your back that attack a nearby enemy for $500707d.",
-      "chance_pct": 20,
-      "talents": [
-        803037
-      ],
-      "setup": {
-        "spell": 803037,
-        "target": "caster",
-        "every": 200,
-        "power": 2000
-      },
-      "setup_wait_ms": 1600,
-      "trigger_spell": 502220,
-      "trigger_target": "dummy",
-      "dummy_distance": 10,
-      "cast_power": 2000,
-      "attempt_auras": [
-        {
-          "spell": 823764,
-          "stacks": 1,
-          "source": "spellpen precondition fixture so Darkwither ticks never resist"
-        },
-        {
-          "spell": 500706,
-          "stacks": 0,
-          "source": "clears Insanity before each Darkwither cast so Insane 803060 never triggers"
-        }
-      ],
-      "stop_trigger_aura": true,
-      "cast_wait_ms": 15500,
-      "trial": {
-        "metric": "spell_damage_count",
-        "spell": 502220,
-        "target": "dummy",
-        "periodic": true
-      },
-      "event": {
-        "metric": "owned_creature_summon_count",
-        "entry": 500464
-      },
-      "events_per_proc": 2,
-      "cycles": 107,
-      "unlearned_cycles": 2,
-      "trials_per_cycle": 5,
-      "parts": 5,
-      "streams": 6,
-      "isolation": {
-        "reach_yd": 15,
-        "source": "Each proc summons two Eldritch Tentacles 500464 that melee the enemy the caster hit and apply no Thoughtseize (#9435); 6 streams spaced 20.0 yd apart (> 15 + 4 yd) keep each stream's tentacles isolated, and their melee is not the player's damage, so it cannot re-proc 803037."
-      },
-      "observe_source": "Spell.dbc 803037 ProcChance 20 ($h = 20%); AscensionCultistEvents.cpp:105-106,261-267 rolls Chance(player, 803037) on player damage dealt (excluding Thoughtseize 806596), adds visual aura 500707, and summons two Eldritch Tentacles 500464 (counted via owned_creature_summon_count, events_per_proc 2, #9435). Drives 107 * 5 * 5 * 6 = 16050 Darkwither ticks (>= 15851 needed for G-20 +-2 pt band at 20%) vs unlearned control (0 summons). Reference search 2026-11-27: coa-history 803037 SPELL_CAST_SUCCESS 2026-08-23 20:44:44.727; sidekick Cultist Godblade kit; owner ruling Q-cu-ex-3 superseded by the PR author's footage review 2026-12-01 (#9435)."
-    },
-    {
-      "spell": 803037,
       "name": "Presence of N'Zoth (summons two back tentacles 500464 that melee a nearby enemy; #9435)",
       "kind": "metric_delta",
       "variant": "tentacle_attacks",

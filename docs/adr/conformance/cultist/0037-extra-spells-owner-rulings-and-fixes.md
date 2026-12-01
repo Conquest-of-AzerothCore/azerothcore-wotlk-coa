@@ -175,10 +175,13 @@ No SQL, DBC, or client text files are modified.
 - **Decision.** Creature `500464` melees the owner's target natively and never applies `806596`
   (`AscensionCultistSummons.cpp`); it takes the creature damage and attack power of its level through
   `AscensionLevelDamageSummons`; one `803037` proc summons two of them (`AscensionCultistEvents.cpp`). Thoughtseize,
-  its silence and its `15 yd` range stay with `572103` / `501464`. The consequence line for `803037` above no longer
-  holds.
+  its silence and its `15 yd` range stay with `572103` / `501464`. A proc while those two live refreshes their
+  lifetime and summons none, so one proc or many gives one hit per tentacle every `2 s` (PR author's ruling,
+  2026-12-01). The consequence line for `803037` above no longer holds.
 - **Not changed.** The attached back visual (`889830`, five `cfx_priest_voidform_tentacle` models) is kept; the
   footage shows two grey tentacles, recorded as a known issue for a follow-up.
 - **Checks.** `cultist-presence-of-nzoth-melee-tentacles-9435`, the corrected
-  `cultist-presence-of-nzoth-back-tentacle-8638`, and the `803037` `tentacle_attacks` and `proc_rate` conformance
-  checks; `572103` `presence_eternal_grasp_expiry` is removed.
+  `cultist-presence-of-nzoth-back-tentacle-8638` and the `803037` `tentacle_attacks` conformance check. `572103`
+  `presence_eternal_grasp_expiry` is removed. `803037` `proc_rate` is retired: with the refresh, summons no longer
+  count procs and the proc casts nothing the tooling counts. Its roll is the same proc check as `803082` and
+  `803339`, whose `proc_rate` checks stay; the ledger claim now cites `803339`.

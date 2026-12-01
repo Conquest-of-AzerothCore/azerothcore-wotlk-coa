@@ -5,7 +5,7 @@
     "all": {
       "arguments": [],
       "files": {
-        "manifest.json": "db4800c4776b420e5945e1ab1609bcee2ffa6362fc68cdfad549016454db0a01",
+        "manifest.json": "1c9f9873d41bd15c58205cc525f931e2711b18c07881dac35f7207aab71925e7",
         "scenarios/conformance-cultist-behaviour-1119892-metric-delta-non-stacking.json": "f169d94f53d41c15a90941267983a25e9926273297391cac66bfff3a1b91567d",
         "scenarios/conformance-cultist-behaviour-1119892-metric-delta-resist-raid.json": "b84e7951db5db2763ad5918246fc903474e5ab98aa3e4e694ee4da7155afce10",
         "scenarios/conformance-cultist-behaviour-1200011-summon-ritual-summon-ritual.json": "0569e8f033e211036ae6bb138bb07c42fd422864938a0e89ada32339fdfa6fa4",
@@ -1068,11 +1068,6 @@
         "scenarios/conformance-cultist-behaviour-803035-metric-delta-damage-sp.json": "ec000026fefbf31ccde6754e30176ad88f36ce49355c64ede521d5eade4a3b66",
         "scenarios/conformance-cultist-behaviour-803035-metric-delta-duration.json": "2826d23ae02e8e579b4f3c5b9c625db0960d4270e4fb40b5bd784c969a037c19",
         "scenarios/conformance-cultist-behaviour-803035-metric-delta-tick-interval.json": "19d7bbd652c0104f865e00529e61f9fd0e33e5508a8e25036363dd54ffb8da58",
-        "scenarios/conformance-cultist-behaviour-803037-flat-chance-rate-proc-rate-part-1.json": "fe1b8d0ba5b6cebf1e37012e65f9aeb0b2e4c6115f6af556ab24247c4164f54f",
-        "scenarios/conformance-cultist-behaviour-803037-flat-chance-rate-proc-rate-part-2.json": "eacf0f60cc00e2ef85c19b2ba9625efc3084f84f43e1b6ded4606db300a15791",
-        "scenarios/conformance-cultist-behaviour-803037-flat-chance-rate-proc-rate-part-3.json": "1213bce2444e15d176b35559408bf68a36f8ddb3200c251f337d2d7047b29fc5",
-        "scenarios/conformance-cultist-behaviour-803037-flat-chance-rate-proc-rate-part-4.json": "da8b49250c1f8bed56185c01e333f121567f3660bca1f01bdcf75b2fe0da3b70",
-        "scenarios/conformance-cultist-behaviour-803037-flat-chance-rate-proc-rate-part-5.json": "b15b1c7b57dd96ced791c31162a253514de2b8ece19b319fb49026fb18e183ca",
         "scenarios/conformance-cultist-behaviour-803037-metric-delta-duration.json": "43fd71512152ea3de52c112d3f93386fab6e608d15494dfb1939a602a92858dd",
         "scenarios/conformance-cultist-behaviour-803037-metric-delta-tentacle-attacks.json": "2609fa8659e50babbbb847814f461d4865256acdfc20330b1e433ebd780ad935",
         "scenarios/conformance-cultist-behaviour-803082-exclusivity.json": "f59a39697735a0b77a01a7443ff918520b25dcf1534355fde18b8726514e65fa",
