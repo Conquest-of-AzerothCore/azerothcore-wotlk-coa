@@ -414,13 +414,14 @@
       {
         "claim": "Dealing damage with Barbed Stinger now increases the target's Nature damage taken by $570153s1%",
         "labels": [
-          "503812 effect_value 570153e0 #0"
+          "503812 behaviour_metric_delta applies",
+          "503812 behaviour_metric_delta nature_taken"
         ]
       },
       {
         "claim": "for $570153d",
         "labels": [
-          "503812 spell_duration 570153 #1"
+          "503812 behaviour_metric_delta gift_duration"
         ]
       }
     ],
@@ -2656,7 +2657,7 @@
     "spell": 705967,
     "clause": "When a stack of Exposed Flesh is applied you are now healed for $s1% of your maximum health.",
     "labels": [
-      "705967 effect_value e0 #0"
+      "705967 behaviour_metric_delta stack_heal"
     ],
     "kind": "claim"
   },
@@ -2664,7 +2665,7 @@
     "spell": 705969,
     "clause": "Dodging an attack now generates $/10;572909s1 Rage.",
     "labels": [
-      "705969 effect_value 572909e0 #0"
+      "705969 behaviour_metric_delta rage_dodge"
     ],
     "kind": "claim"
   },
@@ -2753,7 +2754,12 @@
   {
     "spell": 705982,
     "clause": "Critical strikes with Chitin Rush, Carapace Crash, and Hivebreak now apply Wicked Poison.",
-    "labels": [],
+    "labels": [
+      "705982 behaviour_metric_delta applies_hivebreak",
+      "705982 behaviour_metric_delta applies_crash",
+      "705982 behaviour_metric_delta applies_rush",
+      "705982 behaviour_metric_delta no_crit"
+    ],
     "kind": "claim"
   },
   {
@@ -2763,7 +2769,7 @@
       {
         "claim": "Deals ${$m1*$<scalingbp>+$sps*0.0566667+$AP*0.032} Shadow Damage",
         "labels": [
-          "705982 effect_value 705985e0 #0"
+          "705985 behaviour_metric_delta tick_damage"
         ]
       },
       {
@@ -2910,7 +2916,9 @@
   {
     "spell": 706001,
     "clause": "Carapace Crash now creates a pool of Beetle Slime under each enemy struck.",
-    "labels": [],
+    "labels": [
+      "706001 behaviour_metric_delta pool_struck"
+    ],
     "kind": "claim"
   },
   {
@@ -2920,19 +2928,19 @@
       {
         "claim": "Deals ${$m1+0} Nature Damage",
         "labels": [
-          "706001 effect_value 704347e0 #0"
+          "704347 behaviour_metric_delta tick_damage"
         ]
       },
       {
         "claim": "to up to $i enemies",
         "labels": [
-          "706001 effect_value #1"
+          "704347 behaviour_metric_delta cap"
         ]
       },
       {
         "claim": "within $a1 yds",
         "labels": [
-          "706001 effect_radius 704347e0 #2"
+          "704347 behaviour_metric_delta radius"
         ]
       },
       {
@@ -2945,7 +2953,7 @@
       {
         "claim": "for $d.",
         "labels": [
-          "706001 spell_duration 704347 #4"
+          "704347 behaviour_metric_delta pool_duration"
         ]
       }
     ],
