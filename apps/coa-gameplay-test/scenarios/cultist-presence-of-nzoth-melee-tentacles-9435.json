@@ -20,7 +20,9 @@
     "back visual and the client's damage text colour are client rendering this harness cannot observe. The",
     "tentacles follow the cultist's target while it is a valid enemy in combat (PR author's ruling 2026-12-01):",
     "the second proc lands on a second golem while the first stays selected, and they stay on the first; after",
-    "the cultist selects the second golem they turn to it at their next 2 sec pulse."
+    "the cultist selects the second golem (4 yd) they turn to it at their next 2 sec pulse. When the selected",
+    "enemy is out of their melee reach (a far golem at 15 yd, brought into combat after Presence is removed so",
+    "it cannot proc), they attack the closest eligible enemy instead: the first golem at 3 yd."
   ],
   "timeout_ms": 90000,
   "players": [
@@ -32,7 +34,11 @@
       "stationary": true
     },
     {
-      "id": "second_golem", "owner": "cultist", "entry": 36, "level": 80, "health": 5000000, "dx": 0, "dy": 3,
+      "id": "second_golem", "owner": "cultist", "entry": 36, "level": 80, "health": 5000000, "dx": 0, "dy": 4,
+      "stationary": true
+    },
+    {
+      "id": "far_golem", "owner": "cultist", "entry": 36, "level": 80, "health": 5000000, "dx": -15, "dy": 0,
       "stationary": true
     }
   ],
@@ -96,7 +102,20 @@
       "actor": "cultist", "metric": "owned_creature_victim", "entry": 500464, "target": "second_golem",
       "equals": 1, "within_ms": 2500
     },
-    { "action": "wait", "label": "Pass the first proc's 8 sec end", "ms": 3300 },
+    {
+      "action": "set_aura", "label": "Remove Presence so the next hit cannot proc", "actor": "cultist",
+      "spell": 803037, "stacks": 0
+    },
+    { "action": "cast", "label": "Bring the far golem into combat without a proc", "actor": "cultist",
+      "spell": 92559, "target": "far_golem" },
+    { "action": "select", "label": "The cultist targets the far golem, 15 yd away", "actor": "cultist",
+      "target": "far_golem" },
+    {
+      "action": "assert", "label": "DISCRIMINATING: with the target out of reach they attack the closest golem",
+      "actor": "cultist", "metric": "owned_creature_victim", "entry": 500464, "target": "golem", "equals": 1,
+      "within_ms": 2500
+    },
+    { "action": "wait", "label": "Pass the first proc's 8 sec end", "ms": 1300 },
     {
       "action": "assert", "label": "DISCRIMINATING: the second proc refreshed the tentacles' 8 sec lifetime",
       "actor": "cultist", "metric": "owned_creature_count", "entry": 500464, "equals": 2
