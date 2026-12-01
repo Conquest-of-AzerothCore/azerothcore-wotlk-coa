@@ -5972,7 +5972,9 @@
   {
     "spell": 807605,
     "clause": "Damage dealt pierces resistances.",
-    "labels": [],
+    "labels": [
+      "807605 behaviour_hit_ratio pierce"
+    ],
     "kind": "claim"
   },
   {
@@ -6486,7 +6488,7 @@
       {
         "claim": "to $i enemies within it",
         "labels": [
-          "570208 cloud_targets behaviour_fixed_count"
+          "570208 behaviour_metric_delta cloud_targets"
         ]
       },
       {
@@ -6625,7 +6627,8 @@
       {
         "claim": "At the end of the duration, allies inside are healed for ${$681301m1+$681301ppl1+$spn*0.65}.",
         "labels": [
-          "805238 behaviour_metric_delta ring_heal"
+          "805238 behaviour_metric_delta ring_heal",
+          "805238 behaviour_metric_delta ring_heal_ally"
         ]
       }
     ],

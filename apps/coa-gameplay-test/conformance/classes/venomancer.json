@@ -15427,7 +15427,7 @@
       "wait_ms": 3600,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Lethargy 804979 tooltip: 'Reduces an enemy's chance to hit by $503952s1%'; Spell.dbc 503952 Effect[0] BasePoints -4 + DieSides 1 = -3 ($503952s1 = 3, as Dark Mark 707375's -4 reads -3%). Lethargy 573307 applies the debuff 804979 on Wilt damage (AscensionVenomancerEvents.cpp:194). Wilt 804982 is cast at a PvP-flagged enemy Orc player before and after the passive is learned; the first tick lands 3000 ms after the cast, so the enemy's live melee_hit_chance (its m_modMeleeHitChance, as the Bloodmage Dark Mark 705731 enemy_hit_chance arm) is read 3600 ms after the cast: before the learn 0 (control, no Lethargy), after it a gain of -3 points within 0.01, which excludes 0 (does nothing), -6 (applies twice) and the -2.7/-3.3 of a 10% error. Reference search 2026-12-01 (coa-history spell 573307: 0 events in 186 logs, passive or talent-named; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+      "observe_source": "Lethargy 804979 tooltip: 'Reduces an enemy's chance to hit by $503952s1%'; Spell.dbc 503952 Effect[0] BasePoints -4 + DieSides 1 = -3 ($503952s1 = 3, as Dark Mark 707375's -4 reads -3%). Lethargy 573307 applies the debuff 804979 on Wilt damage (AscensionVenomancerEvents.cpp:194). Wilt 804982 is cast at a PvP-flagged enemy Orc player before and after the passive is learned; the first tick lands 3000 ms after the cast, so the enemy's live melee_hit_chance (its m_modMeleeHitChance, as the Bloodmage Dark Mark 705731 enemy_hit_chance arm) is read 3600 ms after the cast: before the learn 0 (control, no Lethargy), after it a gain of -3 points within 0.01, which excludes 0 (does nothing), -6 (applies twice) and the -2.7/-3.3 of a 10% error. 804979 Effect[0] carries 503952 Effect[0] (aura 333 SPELL_AURA_ASCENSION_MOD_HIT_CHANCE_ALL_PCT, -4 + 1) through the class contract (AscensionVenomancerContracts.cpp, Venomancer ADR 0012); before that fix the read stayed 0. Reference search 2026-12-01 (coa-history spell 573307: 0 events in 186 logs, passive or talent-named; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs."
     },
     {
       "spell": 805238,
@@ -15503,7 +15503,7 @@
       "wait_ms": 10300,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Mycelial Ring 681291 Effect[1] aura 23 (periodic trigger spell) EffectAmplitude 9500 ms triggers 681301 near the end of the 10000 ms ring (DurationIndex 1); 681301 Effect[0] SPELL_EFFECT_HEAL BasePoints 299 + 1 = 300 ($681301m1), RealPointsPerLevel 0, plus $spn x 0.65 = 0 at spell power 0 (value verdict 805238 681301e0 #5: 300), TargetA 21 (the allies inside the ring). The Ring is cast at the caster with 805238 learned at the start and the caster, standing inside its own ring at 500 of 200000 health (no overheal), is the ally healed: its 681301 heal events are read 10300 ms after the cast in [298, 302] (0 before the cast, the control), which excludes no heal (0), a doubled heal (600) and 10% off (270, 330). A first arm with a grouped ally read 0. Precondition 984954 prevents critical heals. Reference search 2026-12-01 (coa-history spell 805238: 0 events in 186 logs, passive or talent-named; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+      "observe_source": "Mycelial Ring 681291 Effect[1] aura 23 (periodic trigger spell) EffectAmplitude 9500 ms triggers 681301 near the end of the 10000 ms ring (DurationIndex 1); 681301 Effect[0] SPELL_EFFECT_HEAL BasePoints 299 + 1 = 300 ($681301m1), RealPointsPerLevel 0, plus $spn x 0.65 = 0 at spell power 0 (value verdict 805238 681301e0 #5: 300), TargetA 21 (the allies inside the ring). The Ring is cast at the caster with 805238 learned at the start and the caster, standing inside its own ring at 500 of 200000 health (no overheal), is the ally healed: its 681301 heal events are read 10300 ms after the cast in [298, 302] (0 before the cast, the control), which excludes no heal (0), a doubled heal (600) and 10% off (270, 330). The ring end is the expiry of the ground aura (Aura::IsExpired at its removal, Venomancer ADR 0013) and the ally side of the ring (681291 Effect[1], TargetB TARGET_DEST_DYNOBJ_ALLY) holds the caster and grouped allies, so the heal no longer needs an enemy inside; before that fix both this arm and a grouped-ally arm read 0. The grouped ally is the ring_heal_ally entry. Precondition 984954 prevents critical heals. Reference search 2026-12-01 (coa-history spell 805238: 0 events in 186 logs, passive or talent-named; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs."
     },
     {
       "spell": 681056,
@@ -15613,7 +15613,10 @@
       ],
       "expected_pct": 70,
       "repeats": 4,
-      "observe_source": "Weaver Form 804980 applies the helper 804981 while the form is held (AscensionVenomancer.cpp:382 SetHelper); 804981 Effect[1] aura 149 SPELL_AURA_REDUCE_PUSHBACK, BasePoints 69 + 1 = 70 ($804981s2; Spell.dbc). The Witch Doctor Serene Idol 504759 design (ADR 0543): Mycosis 804986 (CastingTimeIndex 19 = 2500 ms, cast_power 1500) is cast at the dummy unhit, hit once by the passive striker's Light of the Naaru 41394 1000 ms into the cast (+500 ms of stock pushback), and the same after a real cast of Weaver Form 804980 (reducer_wait_ms 1600): the reduction 1 - (reduced end - unhit end) / (hit end - unhit end) is judged against 70 in the G-19 band (66.5 to 73.5); the unhit and hit casts without the form are the control. Reference search 2026-12-01 (coa-history spell 706940: 0 events in 186 logs, passive or talent-named; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+      "observe_source": "Weaver Form 804980 applies the helper 804981 while the form is held (AscensionVenomancer.cpp:382 SetHelper); 804981 Effect[1] aura 149 SPELL_AURA_REDUCE_PUSHBACK, BasePoints 69 + 1 = 70 ($804981s2; Spell.dbc). The Witch Doctor Serene Idol 504759 design (ADR 0543): Mycosis 804986 (CastingTimeIndex 19 = 2500 ms, cast_power 1500) is cast at the dummy unhit, hit once by the passive striker's Light of the Naaru 41394 1000 ms into the cast (+500 ms of stock pushback), and the same after a real cast of Weaver Form 804980 (reducer_wait_ms 1600): the reduction 1 - (reduced end - unhit end) / (hit end - unhit end) is judged against 70 in the G-19 band (66.5 to 73.5); the unhit and hit casts without the form are the control. The talent Weaver Form 706940 is co-learned with Mycosis before the first cast (co_learn, ADR 1409): the Venomancer refresh unlearns 804980 unless 706940 is known (AscensionVenomancer.cpp:409-415), so without it the form was gone before the reduced casts (c5 item 2, 0% read). Reference search 2026-12-01 (coa-history spell 706940: 0 events in 186 logs, passive or talent-named; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "co_learn": [
+        706940
+      ]
     },
     {
       "spell": 681056,
@@ -15834,7 +15837,7 @@
       "wait_ms": 3600,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Same arm as enemy_hit, reading the enemy player's spell_hit_chance (m_modSpellHitChance) in place of its melee_hit_chance: Lethargy 804979 reduces an enemy's chance to hit by $503952s1% = 3 (503952 Effect[0] BasePoints -4 + 1), so the read must fall by 3 points within 0.01 after the passive is learned (0, control, before). Reference search 2026-12-01 (coa-history spell 573307: 0 events in 186 logs, passive or talent-named; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+      "observe_source": "Same arm as enemy_hit, reading the enemy player's spell_hit_chance (m_modSpellHitChance) in place of its melee_hit_chance: Lethargy 804979 reduces an enemy's chance to hit by $503952s1% = 3 (503952 Effect[0] BasePoints -4 + 1), so the read must fall by 3 points within 0.01 after the passive is learned (0, control, before). 804979 Effect[0] carries 503952 Effect[0] (aura 333 SPELL_AURA_ASCENSION_MOD_HIT_CHANCE_ALL_PCT, -4 + 1) through the class contract (AscensionVenomancerContracts.cpp, Venomancer ADR 0012); before that fix the read stayed 0. Reference search 2026-12-01 (coa-history spell 573307: 0 events in 186 logs, passive or talent-named; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs."
     },
     {
       "spell": 92143,
@@ -16913,11 +16916,11 @@
         "target": "dummy"
       },
       "before_expected": 0,
-      "expected": 2,
+      "expected": 3,
       "tolerance": 0,
       "wait_ms": 4600,
       "expire_ms": 500,
-      "observe_source": "Miasma 570208 (PERSISTENT_AREA_AURA, Effect[0] aura 3 PERIODIC_DAMAGE, EffectAmplitude 2000, DurationIndex 29 = 12000 ms, radius index 14 = 8 yd, MaxAffectedTargets 8) is cast by AscensionVenomancerAuras.cpp:54-55 at the target's position when Withering Venom is applied to a Spider Form caster that has Serpent Lord 805104. One real Withering Venom 707090 at the dummy (Spider Form is its CasterAuraSpell, set by the harness; spell crit removed 984954, no resist 823764), the Miasma's damage events at the dummy counted 4600 ms later: ticks at 2000 and 4000 ms make 2, before Serpent Lord is learned 0 (the before phase makes no cast, the control), so a missing cloud or a second one (4) fails. Reference search 2026-12-01: coa-history spell 570208 (186 logs): 0 events (no cast in the logs); ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust) Serpent Lord 29-77-2-9 \"and causes it to create a Miasma\" (older state); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "observe_source": "Miasma 570208 (PERSISTENT_AREA_AURA, Effect[0] aura 3 PERIODIC_DAMAGE, EffectAmplitude 2000, DurationIndex 29 = 12000 ms, radius index 14 = 8 yd, MaxAffectedTargets 8, AttributesEx5 0x200 SPELL_ATTR5_EXTRA_INITIAL_PERIOD: a tick on apply, SpellAuraEffects.cpp) is cast by AscensionVenomancerAuras.cpp at the target unit (TargetA 53 TARGET_DEST_TARGET_ENEMY places the cloud on it) when Withering Venom is applied to a Spider Form caster that has Serpent Lord 805104 (Venomancer ADR 0014). One real Withering Venom 707090 at the dummy (Spider Form is its CasterAuraSpell, set by the harness; spell crit removed 984954, no resist 823764), the Miasma's damage events at the dummy counted 4600 ms later: ticks on apply and at 2000 and 4000 ms make 3, before Serpent Lord is learned 0 (the before phase makes no cast, the control), so a missing cloud (0) or a second cloud ticking on the same dummy (6) fails. Before the fix the cast was refused (result.json: 570208 reason 27, 0 events); the earlier expectation of 2 left out the tick on apply. Reference search 2026-12-01: coa-history spell 570208 (186 logs): 0 events (no cast in the logs); ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust) Serpent Lord 29-77-2-9 \"and causes it to create a Miasma\" (older state); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
       "cast_in_before": false
     },
     {
@@ -16962,21 +16965,21 @@
       "before_expected": 0,
       "expected": 1,
       "after_expiry_expected": 0,
-      "wait_ms": 11500,
+      "wait_ms": 13500,
       "expiry_wait_ms": 900,
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "game_time": {
         "after": [
-          11400,
-          11900
+          13400,
+          13900
         ],
         "expired": [
-          12300,
-          12800
+          14300,
+          14800
         ]
       },
-      "observe_source": "Miasma 570208 is cast directly at the dummy (it is a spell with a unit target, TARGET_DEST_TARGET_ENEMY), so the cloud's own properties are read independently of how Serpent Lord creates it (the creation is the miasma_created entry of 805104). Miasma 570208 (PERSISTENT_AREA_AURA, Effect[0] aura 3 PERIODIC_DAMAGE, EffectAmplitude 2000, DurationIndex 29 = 12000 ms, radius index 14 = 8 yd, MaxAffectedTargets 8) is cast by AscensionVenomancerAuras.cpp:54-55 at the target's position when Withering Venom is applied to a Spider Form caster that has Serpent Lord 805104. The Miasma aura from the caster on the dummy standing in the cloud: present when read 11400 to 11900 ms after the real Miasma cast at the dummy (game time; 10800 is 10% under 12000) and gone when read 12300 to 12800 ms after it (13200 is 10% over); the before phase withholds the cast (control: 0). Reference search 2026-12-01: coa-history spell 570208 (186 logs): 0 events (no cast in the logs); ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust) Serpent Lord 29-77-2-9 (no duration in the older text); the installed /srv/coa/server-data/dbc Spell.dbc governs. Miasma costs 10% of the base mana (ManaCostPercentage 10), so the harness mana is set to 1500 before the cast. Probes of the same cast (wait 13000/1500, 13700/500, 14400/500, 15500/3000, one run each, run 20261201 probe sets): present at 13007 and 13709 ms, gone at 14218, 14516 and 14918 ms after the cast: the aura lasts about 14000 ms, not 12000 (alert, cause not found)."
+      "observe_source": "Miasma 570208 is cast directly at the dummy (TARGET_DEST_TARGET_ENEMY needs a unit target), so the cloud's own duration is read independently of how Serpent Lord creates it (the creation is the miasma_created entry of 805104). 570208: PERSISTENT_AREA_AURA, Effect[0] aura 3 PERIODIC_DAMAGE, EffectAmplitude 2000, DurationIndex 29 = 12000 ms ($d, SpellDuration), CastingTimeIndex 5 = 2000 ms (SpellCastTimes), radius index 14 = 8 yd, MaxAffectedTargets 8. The cloud and its aura on the dummy start at the cast end, 2000 ms after the cast command the game-time windows count from, so both windows sit 2000 ms later than the duration: the aura is present when read 13400 to 13900 ms after the cast command (11400 to 11900 ms after the cast end; a 10% shorter cloud, 10800 ms, has ended) and gone when read 14300 to 14800 ms after it (12300 to 12800 ms after the cast end; a 10% longer cloud, 13200 ms, would still hold); the before phase withholds the cast (control: 0). The B4 probes read the aura present at 13007 and 13709 ms and gone at 14218 ms after the cast command, which is the 2000 ms cast plus 12000 ms (c5 item 5b: the earlier windows counted from the cast command, not the cast end). Reference search 2026-12-01: coa-history spell 570208 (186 logs): 0 events (no cast in the logs); ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust) Serpent Lord 29-77-2-9 (no duration in the older text); the installed /srv/coa/server-data/dbc Spell.dbc governs. Miasma costs 10% of the base mana (ManaCostPercentage 10), so the harness mana is set to 1500 before the cast."
     },
     {
       "spell": 570208,
@@ -16998,17 +17001,40 @@
     },
     {
       "spell": 570208,
-      "name": "Serpent Lord (the Miasma strikes the target and 7 more enemies within it)",
-      "kind": "fixed_count",
+      "name": "Miasma (the cloud holds 8 of 9 enemies inside it)",
+      "kind": "metric_delta",
       "variant": "cloud_targets",
       "label_suffix": "cloud_targets",
       "quote": "to $i enemies within it",
-      "expected": 7,
-      "radius": 8.0,
-      "cast_spell": 570208,
-      "target_rank": 570208,
-      "settle_ms": 2600,
-      "radius_reason": "Miasma 570208 (cast directly at the first dummy, as Contagion's burst 503857 is: the Withering Venom route is the miasma_created entry) Effect[0] PERSISTENT_AREA_AURA, TargetA TARGET_DEST_TARGET_ENEMY, EffectRadiusIndex 14 (8 yd) and MaxAffectedTargets 8 ($i): the cloud strikes the dummy and 7 more inside 8 yd of it (8 enemies in all, the count includes the primary as for Contagion 503851) and never the extra dummies beyond that count (9 are offered inside the radius, one more stands beyond it). Reference search 2026-12-01: coa-history spell 570208 (186 logs): 0 events (no cast in the logs); ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust) Serpent Lord 29-77-2-9 (no target count in the older text); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+      "trigger_spell": 570208,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 1500,
+      "area_dummies": [
+        1,
+        1.5,
+        2,
+        2.5,
+        3.5,
+        4,
+        4.5,
+        5
+      ],
+      "area_sum": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 570208,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 8,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Miasma 570208 MaxAffectedTargets 8 ($i; Spell.dbc), radius index 14 = 8 yd. The dummy stands 3 yd from the caster and eight area dummies at 1 to 5 yd on its line (at most 2 yd from it), so nine enemies stand inside the cloud cast at the dummy. One real Miasma cast (2000 ms cast time, harness mana 1500 for its 10% base mana cost); 3000 ms after the cast command the Miasma aura from the caster is read on the dummy and each area dummy and summed (area_sum): 8 expected, 0 before (no cast, the control). It excludes no cloud (0) and an uncapped cloud (9, the c5-B4 reading). The ground aura applies no MaxAffectedTargets by itself (DynObjAura::FillTargetMap); the class AuraScript aura_ascension_venomancer_miasma (DoCheckAreaTarget, bound to 570208 by spell_script_names, Venomancer ADR 0015) admits a new target only while fewer than 8 hold the cloud. Which eight hold it follows the engine's target map order, so the sum over all nine is judged, not the primary's share (a fixed_count entry counting extra dummies on casts that strike the primary read 8 extras because a later cloud took the primary the first cloud had left out). Reference search 2026-12-01: coa-history spell 570208 (186 logs): 0 events (no cast in the logs); ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust) Serpent Lord 29-77-2-9 (no target count in the older text); the installed /srv/coa/server-data/dbc Spell.dbc governs."
     },
     {
       "spell": 805104,
@@ -22306,6 +22332,106 @@
       "expire_ms": 1500,
       "void_on_cast_failure": true,
       "observe_source": "AscensionVenomancerAuras.cpp:268-278: each 1000 ms tick of Carapace Regeneration 805931 Effect[1] drains max(0, Amount(805931, 2) + Amount(705999)) x stacks raw Rage, 100 (BasePoints 99 + 1, $/10;s3 = 10 Rage) less 30 with Reconstructive Carapace 705999 (Effect[0] BasePoints -31 + 1 = -30, $/10;s1 = 3 Rage, batch-1 verdict effect_value e0 measured -30), and removes the aura when the Rage is below the cost. The Beetle Form fixture zeroes the Rage, so the setup cast Exposed Flesh 805100 (SPELL_EFFECT_ENERGIZE 100 raw Rage, Effect[0] BasePoints 99 + 1) is cast after the form and gives the caster exactly 100 Rage (a precondition fixture). One real Carapace Regeneration cast: after its first tick (1500 ms) the Rage reads 0 without the passive (100 - 100, control) and 30 after a real learn (100 - 70); the second tick (2000 ms) removes the aura in both phases because the pool is below the cost, which the 1500 ms expire wait covers. Reference search 2026-12-01: coa-history spell 705999 (186 logs): 0 events (passive); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Reconstructive Carapace: 'Reduces the amount of Rage drained by Carapace Regeneration by -3.' (snapshot sign convention); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 805238,
+      "name": "Mycelial Ring (the ring heals a grouped ally inside for 300 at its end)",
+      "kind": "metric_delta",
+      "variant": "ring_heal_ally",
+      "label_suffix": "ring_heal_ally",
+      "quote": "and teaches you Mycelial Ring.",
+      "trigger_spell": 681056,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1500,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 681301,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 300,
+      "after_at_least": 298,
+      "after_at_most": 302,
+      "wait_ms": 10300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Same ring as ring_heal, read on a grouped ally player standing at the shared spawn with the caster, inside the 681291 ring (EffectRadiusIndex 14), at 500 of 200000 health (no overheal): its 681301 heal events read 10300 ms after the cast in [298, 302] ($681301m1 = 299 + 1 = 300, $spn x 0.65 = 0 at spell power 0), 0 before the cast (control), which excludes no heal, a doubled heal and 10% off. 681291 Effect[1] reaches allies through its TargetB TARGET_DEST_DYNOBJ_ALLY (class contract, Venomancer ADR 0013), and the heal runs once at the ground aura's expiry (Aura::IsExpired), up to 681301 MaxAffectedTargets 15 allies inside the ring (AscensionVenomancerAuras.cpp Remove). Precondition 984954 prevents critical heals. Reference search 2026-12-01 (coa-history spell 805238: 0 events in 186 logs, passive or talent-named; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          500,
+          200000
+        ]
+      }
+    },
+    {
+      "spell": 807605,
+      "name": "Rotfang (ticks against the dummy's own resistance read as ticks against none)",
+      "kind": "hit_ratio",
+      "variant": "pierce",
+      "label_suffix": "pierce",
+      "quote": "Damage dealt pierces resistances.",
+      "expected": 1.0,
+      "observe_spell": 807605,
+      "metric": "spell_damage_total",
+      "critical": false,
+      "trials": 20,
+      "cast_power": 100,
+      "cast_wait_ms": 3600,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "control": {
+        "auras": [
+          [
+            804972,
+            1
+          ],
+          [
+            800841,
+            1
+          ],
+          [
+            984954,
+            1
+          ],
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            804972,
+            1
+          ],
+          [
+            800841,
+            1
+          ],
+          [
+            984954,
+            1
+          ]
+        ]
+      },
+      "void_on_cast_failure": true,
+      "expected_source": "The tooltip says the damage pierces resistances: the mean per tick of Rotfang 807605 (Plague: Nature and Shadow, SchoolMask 40) against the dummy with its own level-based magic resistance (treatment arm, no 823764) equals the mean against the dummy whose resistance the no-resist aura 823764 removes (control arm): ratio 1.00 (band: 2 points around 0).",
+      "observe_source": "Rotfang 807605 is cast at the dummy 20 times per arm with one Brood Mark and Spider Form set (precondition fixtures), spell crit removed (984954) and 100000 spell power so the per tick amount dominates its die; the control arm adds 823764 (SPELL_AURA_MOD_TARGET_RESISTANCE -9999 on the magic schools), the treatment arm leaves the dummy's partial resist roll in place unless the spell is marked unresistable (Unit::CalcAbsorbResist skips it for SPELL_ATTR4_NO_CAST_LOG). The class contract sets that attribute on every rank of the Rotfang chain (Named 804977, Venomancer ADR 0016). Before the fix the c5-B6 attempt read ratio 0.8923 (99% interval -13.79% to -7.75%) and 0.8962 in its two runs. Reference search 2026-12-01: coa-history spell 807605: 0 events in 186 logs (passive or helper spell); bindmysoul talents.normalized.json (fetched 2026-07-22, older state, lowest trust): Rotfang 29-77-6-4 \"pierces absorption effects and resistances\" (older text); the installed /srv/coa/server-data/dbc Spell.dbc governs."
     }
   ],
   "player_observations": [],

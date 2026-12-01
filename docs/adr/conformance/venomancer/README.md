@@ -18,3 +18,8 @@ never renumbered once published. Decisions that bind every class stay in `docs/a
 | [0009](0009-venomancer-self-heal-procs-roll-once.md) | Self-heal procs roll their chance once | accepted |
 | [0010](0010-venomancer-serpents-fang-heal-stops-at-max-level.md) | Serpent's Fang heal expects the per-level term stopped at MaxLevel | accepted |
 | [0011](0011-venomancer-slimy-pool-targets-the-attacker.md) | Slimy casts Beetle Slime at the attacker | accepted |
+| [0012](0012-venomancer-lethargy-reduces-hit-chance.md) | Lethargy reduces the enemy's chance to hit | accepted |
+| [0013](0013-venomancer-mycelial-ring-heals-at-its-end.md) | Mycelial Ring heals the allies inside at its end | accepted |
+| [0014](0014-venomancer-withering-venom-casts-miasma-at-the-target.md) | Withering Venom casts Miasma at the target | accepted |
+| [0015](0015-venomancer-miasma-strikes-at-most-eight-enemies.md) | Miasma strikes at most eight enemies | accepted |
+| [0016](0016-venomancer-rotfang-pierces-resistances.md) | Rotfang pierces resistances | accepted |

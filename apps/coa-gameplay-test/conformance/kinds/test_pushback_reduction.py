@@ -84,6 +84,24 @@ class PushbackReductionTests(unittest.TestCase):
         self.assertNotIn('the same in every phase', scenario['contract'])
 
     @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+    def test_co_learn_spells_are_learned_before_the_first_cast(self):
+        scenario, [expectation] = self.conditioned(caster_auras=[], co_learn=[48263])
+        run.validate(scenario)
+        steps = scenario['steps']
+        learn = steps.index({'action': 'learn', 'actor': 'caster', 'spell': 48263})
+        self.assertLess(learn, cast_indices(steps, 501978)[0])
+        self.assertIn('so every phase holds them: 48263.', scenario['contract'])
+        _, [plain] = self.built()
+        self.assertEqual(expectation.model, plain.model)
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+    def test_without_co_learn_the_scenario_is_unchanged(self):
+        scenario, _ = self.built()
+        empty, _ = self.conditioned(caster_auras=[], co_learn=[])
+        self.assertEqual(scenario, empty)
+        self.assertNotIn('so every phase holds them', scenario['contract'])
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
     def test_a_condition_aura_below_one_stack_is_refused(self):
         with self.assertRaises(ValueError):
             self.conditioned(caster_auras=[[48263, 0]])
