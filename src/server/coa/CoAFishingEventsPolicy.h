@@ -2,7 +2,9 @@
 #ifndef COA_FISHING_EVENTS_POLICY_H
 #define COA_FISHING_EVENTS_POLICY_H
 
+#include <cstddef>
 #include <cstdint>
+#include <mutex>
 #include <optional>
 #include <unordered_map>
 #include <vector>
@@ -51,6 +53,16 @@ inline std::vector<EventRow> FilterBySkill(std::vector<EventRow> const& rows, st
     return allowed;
 }
 
+template <typename LivesHere>
+std::vector<EventRow> FilterGiantFish(std::vector<EventRow> const& rows, LivesHere livesHere)
+{
+    std::vector<EventRow> allowed;
+    for (EventRow const& row : rows)
+        if (row.type != EventType::GiantFish || livesHere(row.entry))
+            allowed.push_back(row);
+    return allowed;
+}
+
 inline std::optional<EventRow> PickEvent(std::vector<EventRow> const& rows, std::uint64_t roll)
 {
     std::uint64_t total = 0;
@@ -88,6 +100,64 @@ inline std::uint32_t ResolveLootOwner(std::uint32_t rowId, std::uint32_t parentZ
         return parentZoneId;
     return 1;
 }
+
+class PlayerEventState
+{
+public:
+    void Arm(std::uint64_t player, EventRow row)
+    {
+        std::lock_guard lock(_lock);
+        _armed[player] = row;
+    }
+
+    std::optional<EventRow> TakeArmed(std::uint64_t player)
+    {
+        std::lock_guard lock(_lock);
+        auto const found = _armed.find(player);
+        if (found == _armed.end())
+            return std::nullopt;
+        EventRow const row = found->second;
+        _armed.erase(found);
+        return row;
+    }
+
+    bool IsReady(std::uint64_t player, std::uint64_t now, std::uint32_t cooldownSeconds) const
+    {
+        std::lock_guard lock(_lock);
+        auto const found = _lastEventTimes.find(player);
+        return found == _lastEventTimes.end() || CooldownElapsed(now, found->second, cooldownSeconds);
+    }
+
+    void Record(std::uint64_t player, std::uint64_t now)
+    {
+        std::lock_guard lock(_lock);
+        _lastEventTimes[player] = now;
+    }
+
+    void Logout(std::uint64_t player, std::uint64_t now, std::uint32_t cooldownSeconds)
+    {
+        std::lock_guard lock(_lock);
+        _armed.erase(player);
+        auto const found = _lastEventTimes.find(player);
+        if (found != _lastEventTimes.end() && CooldownElapsed(now, found->second, cooldownSeconds))
+            _lastEventTimes.erase(found);
+    }
+
+    std::size_t TrackedPlayers() const
+    {
+        std::lock_guard lock(_lock);
+        std::size_t count = _lastEventTimes.size();
+        for (auto const& [player, row] : _armed)
+            if (!_lastEventTimes.contains(player))
+                ++count;
+        return count;
+    }
+
+private:
+    mutable std::mutex _lock;
+    std::unordered_map<std::uint64_t, std::uint64_t> _lastEventTimes;
+    std::unordered_map<std::uint64_t, EventRow> _armed;
+};
 }
 
 #endif

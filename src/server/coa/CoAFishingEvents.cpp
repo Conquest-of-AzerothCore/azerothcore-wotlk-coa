@@ -41,45 +41,17 @@ namespace
     std::shared_mutex EventsLock;
     std::unordered_map<uint32, std::vector<EventRow>> Events;
 
-    std::mutex PlayerStateLock;
-    std::unordered_map<ObjectGuid, uint64> LastEventTimes;
-    std::unordered_map<ObjectGuid, EventRow> ArmedEvents;
+    CoAFishingEventsPolicy::PlayerEventState PlayerState;
 
-    std::optional<EventRow> TakeArmedEvent(ObjectGuid player)
+    uint32 CooldownSeconds()
     {
-        std::lock_guard lock(PlayerStateLock);
-        auto const itr = ArmedEvents.find(player);
-        if (itr == ArmedEvents.end())
-            return std::nullopt;
-        EventRow const row = itr->second;
-        ArmedEvents.erase(itr);
-        return row;
-    }
-
-    bool CooldownElapsed(ObjectGuid player, uint64 now)
-    {
-        uint32 const cooldown = sConfigMgr->GetOption<uint32>("CoA.FishingEvents.CooldownSeconds", 0);
-        std::lock_guard lock(PlayerStateLock);
-        auto const itr = LastEventTimes.find(player);
-        return itr == LastEventTimes.end() || CoAFishingEventsPolicy::CooldownElapsed(now, itr->second, cooldown);
-    }
-
-    void RecordEvent(ObjectGuid player, uint64 now)
-    {
-        std::lock_guard lock(PlayerStateLock);
-        LastEventTimes[player] = now;
-    }
-
-    void ForgetPlayer(ObjectGuid player)
-    {
-        std::lock_guard lock(PlayerStateLock);
-        LastEventTimes.erase(player);
-        ArmedEvents.erase(player);
+        return sConfigMgr->GetOption<uint32>("CoA.FishingEvents.CooldownSeconds", 0);
     }
 
     std::optional<EventRow> RollEvent(Player* player, uint32 areaId, uint32 zoneId, int32 zoneSkill, uint64 now)
     {
-        if (!sConfigMgr->GetOption<bool>("CoA.FishingEvents.Enable", false) || !CooldownElapsed(player->GetGUID(), now))
+        if (!sConfigMgr->GetOption<bool>("CoA.FishingEvents.Enable", false)
+            || !PlayerState.IsReady(player->GetGUID().GetRawValue(), now, CooldownSeconds()))
             return std::nullopt;
         if (!CoAFishingEventsPolicy::RollHits(sConfigMgr->GetOption<float>("CoA.FishingEvents.Chance", 0.0f),
             frand(0.0f, 100.0f)))
@@ -93,6 +65,10 @@ namespace
                 return std::nullopt;
             candidates = CoAFishingEventsPolicy::FilterBySkill(*rows, player->GetSkillValue(SKILL_FISHING), zoneSkill);
         }
+        candidates = CoAFishingEventsPolicy::FilterGiantFish(candidates, [areaId, zoneId](uint32 itemId)
+            {
+                return CoAFishingEvents::IsGiantFishAllowed(areaId, zoneId, itemId);
+            });
         return CoAFishingEventsPolicy::PickEvent(candidates, (uint64(rand32()) << 32) | rand32());
     }
 
@@ -239,7 +215,7 @@ namespace
 
         void OnPlayerLogout(Player* player) override
         {
-            ForgetPlayer(player->GetGUID());
+            PlayerState.Logout(player->GetGUID().GetRawValue(), GameTime::GetGameTime().count(), CooldownSeconds());
         }
     };
 
@@ -375,18 +351,17 @@ void CoAFishingEvents::OnOpenWaterCatch(Player* player, GameObject* bobber, int3
     bobber->GetZoneAndAreaId(zoneId, areaId);
     uint64 const now = GameTime::GetGameTime().count();
 
-    std::optional<EventRow> event = TakeArmedEvent(player->GetGUID());
+    std::optional<EventRow> event = PlayerState.TakeArmed(player->GetGUID().GetRawValue());
     if (!event)
         event = RollEvent(player, areaId, zoneId, zoneSkill, now);
 
     if (event && RunEvent(player, bobber, *event, areaId, zoneId))
-        RecordEvent(player->GetGUID(), now);
+        PlayerState.Record(player->GetGUID().GetRawValue(), now);
 }
 
 void CoAFishingEvents::Arm(ObjectGuid player, EventRow row)
 {
-    std::lock_guard lock(PlayerStateLock);
-    ArmedEvents[player] = row;
+    PlayerState.Arm(player.GetRawValue(), row);
 }
 
 void AddSC_CoAFishingEvents()

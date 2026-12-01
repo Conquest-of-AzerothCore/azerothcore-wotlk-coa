@@ -2,6 +2,7 @@
 #include <cassert>
 #include <cstdint>
 #include <limits>
+#include <optional>
 #include <unordered_map>
 #include <vector>
 
@@ -112,6 +113,51 @@ void ResolveLootOwnerRules()
     assert(ResolveLootOwner(12, 0, true, false) == 12);
 }
 
+void FilterGiantFishDropsFishTheCatchAreaLacks()
+{
+    std::vector<EventRow> rows = { Row(EventType::GiantFish, 6295), Row(EventType::GiantFish, 6256),
+        Row(EventType::HostilePull, 735), Row(EventType::RarePool, 180248) };
+    std::vector<EventRow> allowed = FilterGiantFish(rows, [](std::uint32_t item) { return item == 6295; });
+    assert(allowed.size() == 3);
+    assert(allowed[0].entry == 6295);
+    assert(allowed[1].entry == 735);
+    assert(allowed[2].entry == 180248);
+    assert(!PickEvent(FilterGiantFish({ Row(EventType::GiantFish, 6256) }, [](std::uint32_t) { return false; }), 0));
+}
+
+void ArmedEventIsSingleUse()
+{
+    PlayerEventState state;
+    assert(!state.TakeArmed(7));
+    state.Arm(7, Row(EventType::HostilePull, 735));
+    std::optional<EventRow> armed = state.TakeArmed(7);
+    assert(armed && armed->entry == 735);
+    assert(!state.TakeArmed(7));
+}
+
+void LogoutKeepsARunningCooldown()
+{
+    PlayerEventState state;
+    state.Record(7, 1000);
+    state.Arm(7, Row(EventType::RarePool, 180248));
+    state.Logout(7, 1030, 60);
+    assert(!state.TakeArmed(7));
+    assert(!state.IsReady(7, 1030, 60));
+    assert(state.IsReady(7, 1060, 60));
+    assert(state.IsReady(8, 1030, 60));
+}
+
+void LogoutForgetsAnElapsedCooldown()
+{
+    PlayerEventState state;
+    state.Record(7, 1000);
+    state.Logout(7, 1060, 60);
+    assert(state.TrackedPlayers() == 0);
+    state.Record(7, 1000);
+    state.Logout(7, 1000, 0);
+    assert(state.TrackedPlayers() == 0);
+}
+
 void IsValidEventTypeRules()
 {
     assert(IsValidEventType(0));
@@ -134,5 +180,9 @@ int main()
     RollHitsRules();
     ResolveLootOwnerRules();
     IsValidEventTypeRules();
+    FilterGiantFishDropsFishTheCatchAreaLacks();
+    ArmedEventIsSingleUse();
+    LogoutKeepsARunningCooldown();
+    LogoutForgetsAnElapsedCooldown();
     return 0;
 }
