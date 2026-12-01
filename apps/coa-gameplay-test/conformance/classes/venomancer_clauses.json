@@ -2617,7 +2617,8 @@
       {
         "claim": "to $803202i enemies",
         "labels": [
-          "705959 effect_value #2"
+          "705959 slime_cap behaviour_fixed_count",
+          "705959 slime_cap_control behaviour_fixed_count"
         ]
       },
       {

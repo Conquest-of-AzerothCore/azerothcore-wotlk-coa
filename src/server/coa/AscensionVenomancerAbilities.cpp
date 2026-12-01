@@ -1,6 +1,7 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 #include "AscensionVenomancer.h"
 #include "AscensionVenomancerData.h"
+#include "Containers.h"
 #include "DynamicObject.h"
 #include "Map.h"
 #include "ObjectAccessor.h"
@@ -428,9 +429,30 @@ class spell_ascension_venomancer_ability : public SpellScript
         AfterHit += SpellHitFn(spell_ascension_venomancer_ability::After);
     }
 };
+class spell_ascension_venomancer_target_cap : public SpellScript
+{
+    PrepareSpellScript(spell_ascension_venomancer_target_cap);
+    void CountPrimary(std::list<WorldObject*>& targets)
+    {
+        Unit* primary = GetExplTargetUnit();
+        uint32 const cap = GetSpellValue()->MaxAffectedTargets;
+        if (!primary || !cap)
+            return;
+        targets.remove(primary);
+        int32 const others = int32(cap) - 1 +
+            GetCaster()->GetTotalAuraModifierByAffectMask(SPELL_AURA_MOD_MAX_AFFECTED_TARGETS, GetSpellInfo());
+        Acore::Containers::RandomResize(targets, std::size_t(std::max<int32>(0,others)));
+    }
+    void Register() override
+    {
+        OnObjectAreaTargetSelect += SpellObjectAreaTargetSelectFn(spell_ascension_venomancer_target_cap::CountPrimary,
+            EFFECT_0,TARGET_UNIT_DEST_AREA_ENEMY);
+    }
+};
 }
 void AddSC_AscensionVenomancerAbilities()
 {
     new venomancer_spells();
     RegisterSpellScript(spell_ascension_venomancer_ability);
+    RegisterSpellScript(spell_ascension_venomancer_target_cap);
 }
