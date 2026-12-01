@@ -7,9 +7,9 @@ from typing import Mapping, Sequence
 
 from block_value import block_value_steps
 from classes import PASSIVE_ATTRIBUTE, ClassSpell, DataSet, dataset
-from profile import (CASTER, DBC_DIR, EQUIP_FIELDS, WEAPON_REQUIREMENT_FIELDS, armed, base_steps, character_of,
-                     known_aura_label, max_mana_steps, measurement, player_fixture, server_requirement,
-                     skill_target)
+from profile import (CASTER, DBC_DIR, EQUIP_FIELDS, WEAPON_REQUIREMENT_FIELDS, armed, base_steps,
+                     bonus_healing_label, bonus_healing_steps, character_of, known_aura_label, max_mana_steps,
+                     measurement, player_fixture, server_requirement, skill_target)
 from tooltip import (MIXED_PERIOD, OVER_TICKS, PERMANENT_DURATION_MS, TICKING_AURAS, CasterStats, Displayed,
                      ForcedPoints, Records, Tooltip, Unreadable, mixed_period_reason, period_reading, read_tooltip)
 
@@ -232,6 +232,7 @@ def structure_stats(class_file: dict, known_spells: frozenset[int] = frozenset()
         stats={stat: LEVEL_PLACEHOLDER_STAT for stat in range(5)},
         known_spells=known_spells,
         max_mana=LEVEL_PLACEHOLDER_STAT,
+        bonus_healing=None if bonus_healing_label(class_file) is None else LEVEL_PLACEHOLDER_STAT,
         **character_of(class_file, skills))
 
 
@@ -239,7 +240,8 @@ def sizing_stats(caster: CasterStats) -> CasterStats:
     return replace(caster, ap=LEVEL_PLACEHOLDER_STAT, rap=LEVEL_PLACEHOLDER_STAT,
                    sp_by_school={school: LEVEL_PLACEHOLDER_STAT for school in range(1, 7)},
                    stats={stat: LEVEL_PLACEHOLDER_STAT for stat in range(5)},
-                   max_mana=None if caster.max_mana is None else LEVEL_PLACEHOLDER_STAT)
+                   max_mana=None if caster.max_mana is None else LEVEL_PLACEHOLDER_STAT,
+                   bonus_healing=None if caster.bonus_healing is None else LEVEL_PLACEHOLDER_STAT)
 
 
 def is_hostile(facts: RankFacts) -> bool:
@@ -1146,6 +1148,7 @@ def value_scenario(class_file: dict, spell: ClassSpell, rank_id: int,
         expectations.append(Expectation(
             known_aura_label(aura), 'known_aura', aura, aura, None, str(aura), 'reference profile aura'))
     learn = (base_steps(class_file) + max_mana_steps(shown.text for shown in readout.values)
+             + bonus_healing_steps(class_file, [shown.text for shown in readout.values])
              + block_value_steps(class_file, spell.spell_id)
             + [{'action': 'learn', 'actor': CASTER, 'spell': rank_id}]
             + [{'action': 'learn', 'actor': CASTER, 'spell': gating} for gating in sorted(known_spells)]

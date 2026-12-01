@@ -11,6 +11,8 @@ from inspect_dbc import DataSet
 from streamed import streamed_field
 
 MAX_MANA_VARIABLE = 'POWER1'
+BONUS_HEALING_READER = 'BH'
+DAMAGE_MULTIPLIER_READER = 'f'
 SPELL_POWER_SCHOOLS = {'sph': 1, 'spfi': 2, 'spn': 3, 'spfr': 4, 'sps': 5, 'spa': 6}
 EFFECTIVE_STATS = {'STR': 0, 'AGI': 1, 'STA': 2, 'INT': 3, 'SPI': 4}
 EFFECT_DIGITS = '123'
@@ -91,6 +93,7 @@ class CasterStats:
     known_spells: frozenset[int] = field(default_factory=frozenset)
     bonus_healing: float | None = None
     max_mana: float | None = None
+    readers: frozenset[str] = frozenset()
 
 
 @dataclass(frozen=True)
@@ -259,6 +262,9 @@ class Records:
         if amplitude <= 0:
             raise Unreadable(f'EffectAmplitude[{effect}] {amplitude} of spell {spell_id}')
         return float(amplitude)
+
+    def damage_multiplier(self, spell_id: int, effect: int) -> float:
+        return float(self.field('Spell', spell_id, f'EffectDamageMultiplier[{effect}]'))
 
     def radius(self, spell_id: int, effect: int) -> float:
         index = self.field('Spell', spell_id, f'EffectRadiusIndex[{effect}]')
@@ -525,6 +531,10 @@ class Tooltip:
                 return self.records.amplitude_ms(spell_id, effect), None, None
             return (self.effect_points(spell_id, effect, upper=name[0] == 'M'), self.own_effect(spell_id, effect),
                     spell_id)
+        if (len(name) == 2 and name[0] == DAMAGE_MULTIPLIER_READER and name[1] in EFFECT_DIGITS
+                and DAMAGE_MULTIPLIER_READER in self.caster.readers):
+            spell_id = self.spell_reference(digits)
+            return self.records.damage_multiplier(spell_id, int(name[1]) - 1), None, None
         if len(name) == 2 and name[0] in CHAIN_TARGET_LETTERS and name[1] in EFFECT_DIGITS:
             spell_id = self.spell_reference(digits)
             return float(self.records.field('Spell', spell_id, f'EffectChainTarget[{int(name[1]) - 1}]')), None, None

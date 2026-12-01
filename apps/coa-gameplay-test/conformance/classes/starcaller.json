@@ -247,6 +247,17 @@
       "reason": "AscensionStarcallerContracts.cpp:112-113 sets info->Effects[2].Effect = 0 for Scattered Star 804995 at load time"
     }
   ],
+  "tooltip_readers": [
+    {
+      "token": "BH",
+      "school": 6,
+      "reason": "$BH/$bh read the Arcane healing power (harness healing_power, school 6): the Starcaller coefficient rows add row.healing * HealingPower(SPELL_SCHOOL_MASK_ARCANE) in ModifySpellEffectBaseValue (AscensionStarcallerContracts.cpp:329), inside CalcValue; no client source names the school the client uses for $BH (Q-T-1, C-7)"
+    },
+    {
+      "token": "f",
+      "reason": "$fN reads EffectDamageMultiplier[N-1] (m_effectChainAmplitude, DBCStructure.h:1775): Umbral Blade 680704 holds 0.8 and the community snapshots render its sentence as 20% less damage (Q-T-1, C-7)"
+    }
+  ],
   "foreign_aura_grants": [],
   "effect_overrides": [],
   "item_armor_subclass_effects": [],

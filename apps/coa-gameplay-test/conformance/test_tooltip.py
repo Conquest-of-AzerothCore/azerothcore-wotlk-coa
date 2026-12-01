@@ -458,7 +458,7 @@ def write_fixture(directory: Path, spells: dict[int, dict], variables: dict[int,
         for name, value in fields.items():
             if name in ('Description[enUS]', 'ToolTip[enUS]'):
                 struct.pack_into('<I', row, offsets[name], strings.add(value))
-            elif name.startswith('EffectRealPointsPerLevel'):
+            elif name.startswith(('EffectRealPointsPerLevel', 'EffectDamageMultiplier')):
                 struct.pack_into('<f', row, offsets[name], value)
             else:
                 struct.pack_into('<i', row, offsets[name], value)
@@ -542,6 +542,8 @@ FIXTURE_SPELLS = {
          'EffectBasePoints[0]': 99, 'EffectDieSides[0]': 1},
     86: {'Description[enUS]': 'Strikes for ${$m1+$POWER1*0.1}, ${$POWER1*.45} and ${$m1+$power1*0.1}.',
          'EffectBasePoints[0]': 99, 'EffectDieSides[0]': 1},
+    87: {'Description[enUS]': 'Each bounce is reduced by ${($f1-1)*100* -1}%, then ${$86f1*10}, $f1 and ${$F1}.',
+         'EffectBasePoints[0]': 99, 'EffectDieSides[0]': 1, 'EffectDamageMultiplier[0]': 0.75},
 }
 FIXTURE_VARIABLES = {
     1: '$bonus=${$m1*2+$PL}\r\n',
@@ -796,6 +798,24 @@ class FixtureTooltipTest(unittest.TestCase):
         self.assertEqual(readout.unreadable, ['${$m1+$power1*0.1}'])
         richer = read_tooltip(self.dbc, 86, replace(FIXTURE_CASTER, max_mana=2000.0))
         self.assertEqual([shown.value for shown in richer.values], [300.0, 900.0])
+
+    def test_damage_multiplier_reads_effect_damage_multiplier_only_for_an_opted_in_caster(self):
+        default_readout = read_tooltip(self.dbc, 87, FIXTURE_CASTER)
+        self.assertEqual(default_readout.values, [])
+        self.assertEqual(default_readout.unreadable, ['${($f1-1)*100* -1}', '${$86f1*10}', '$f1', '${$F1}'])
+        readout = read_tooltip(self.dbc, 87, replace(FIXTURE_CASTER, readers=frozenset({'f'})))
+        self.assertEqual(readout.values, [
+            Displayed('${($f1-1)*100* -1}', 25.0, None, 'percent', None),
+            Displayed('${$86f1*10}', 0.0, None, 'flat', None),
+        ])
+        self.assertEqual(readout.unreadable, ['$f1', '${$F1}'])
+
+    def test_damage_multiplier_follows_the_records(self):
+        spells = {**FIXTURE_SPELLS, 87: {**FIXTURE_SPELLS[87], 'EffectDamageMultiplier[0]': 0.5}}
+        with tempfile.TemporaryDirectory() as directory:
+            write_fixture(Path(directory), spells, FIXTURE_VARIABLES)
+            readout = read_tooltip(DataSet(Path(directory)), 87, replace(FIXTURE_CASTER, readers=frozenset({'f'})))
+        self.assertEqual(readout.values[0].value, 50.0)
 
 
 class StreamedTextTests(unittest.TestCase):

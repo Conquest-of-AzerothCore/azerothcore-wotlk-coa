@@ -14,7 +14,7 @@ from profile import (ATTACK_FIELDS, EQUIP_FIELDS, MAIN_HAND, OFF_HAND, RANGED, W
                      for_entry, load_class_file, load_fixture_class_file, server_requirement, skill_label, unfit_reason,
                      weapon_set_unfit_reason)
 from tooltip import DataSet
-from values import armed_for, equip_requirement, weapon_requirement
+from values import armed_for, equip_requirement, sizing_stats, structure_stats, weapon_requirement
 
 DBC_DIR = Path('/srv/coa/server-data/dbc')
 HEADER = Path(__file__).resolve().parents[3] / 'src/server/coa/AscensionSpellProgressionData.h'
@@ -22,6 +22,7 @@ ITEM_RECORD = struct.Struct('<3i')
 
 TEMPLAR_CLASS_ID = 19
 WITCH_HUNTER_CLASS_ID = 15
+STARCALLER_CLASS_ID = 26
 BLACK_KNIGHT, INQUISITION, BOLTSLINGER, HOUNDMASTER = 'Black Knight', 'Inquisition', 'Boltslinger', 'Houndmaster'
 TAB_WEAPON_SETS = {39: BOLTSLINGER, 40: HOUNDMASTER, 41: INQUISITION, 94: BLACK_KNIGHT}
 SCIMITAR, ZWEIHANDER, HEAVY_CROSSBOW, GUN = 2027, 2529, 15809, 3025
@@ -93,6 +94,51 @@ class MaxManaTest(unittest.TestCase):
         self.assertIsNone(profile.caster_stats_from(self.MEASURED, class_file).max_mana)
         caster = profile.caster_stats_from({**self.MEASURED, 'max_power 0': 2566.0}, class_file)
         self.assertEqual(caster.max_mana, 2566.0)
+
+
+class TooltipReadersTest(unittest.TestCase):
+    MEASURED = MaxManaTest.MEASURED
+    OPTED = {'level': 60, 'tooltip_readers': [{'token': 'BH', 'school': 6, 'reason': 'server'},
+                                              {'token': 'f', 'reason': 'dbc'}]}
+    PLAIN = {'level': 60}
+
+    def test_an_opted_in_class_reads_bonus_healing_of_its_school(self):
+        self.assertEqual(profile.bonus_healing_steps(self.OPTED, ['${$m1+$BH*.87}', '$s2']), [
+            {'action': 'assert', 'label': 'healing_power 6', 'actor': 'caster', 'metric': 'healing_power',
+             'school': 6, 'min': -profile.UNBOUNDED, 'max': profile.UNBOUNDED}])
+        self.assertEqual(len(profile.bonus_healing_steps(self.OPTED, ['${($m1+0+$bh*0.27)*2}'])), 1)
+
+    def test_no_bonus_healing_read_without_the_token_or_the_opt_in(self):
+        for class_file, texts in ((self.OPTED, ['$s1', '${$m1+$SP*0.3}', '${$m1+$Bh*0.5}', '${$BHX}']),
+                                  (self.PLAIN, ['${$m1+$BH*.87}'])):
+            with self.subTest(class_file=class_file, texts=texts):
+                self.assertEqual(profile.bonus_healing_steps(class_file, texts), [])
+
+    def test_the_measured_bonus_healing_reaches_only_an_opted_in_caster(self):
+        measured = {**self.MEASURED, 'healing_power 6': 321.0}
+        opted = profile.caster_stats_from(measured, self.OPTED)
+        self.assertEqual(opted.bonus_healing, 321.0)
+        self.assertEqual(opted.readers, frozenset({'BH', 'f'}))
+        self.assertIsNone(profile.caster_stats_from(self.MEASURED, self.OPTED).bonus_healing)
+        plain = profile.caster_stats_from(measured, self.PLAIN)
+        self.assertIsNone(plain.bonus_healing)
+        self.assertEqual(plain.readers, frozenset())
+
+    def test_structure_and_sizing_stats_hold_bonus_healing_only_when_opted_in(self):
+        self.assertIsNotNone(structure_stats(self.OPTED).bonus_healing)
+        self.assertIsNone(structure_stats(self.PLAIN).bonus_healing)
+        self.assertIsNone(sizing_stats(structure_stats(self.PLAIN)).bonus_healing)
+
+    def test_a_malformed_entry_is_refused(self):
+        for entries in ([{'token': 'POWER1'}], [{'token': 'BH'}], [{'token': 'BH', 'school': 0}],
+                        [{'token': 'f'}, {'token': 'f'}]):
+            with self.subTest(entries=entries), self.assertRaises(ValueError):
+                profile.tooltip_readers({'level': 60, 'tooltip_readers': entries})
+
+    def test_the_starcaller_opts_in_with_the_arcane_school(self):
+        readers = profile.tooltip_readers(load_class_file(STARCALLER_CLASS_ID))
+        self.assertEqual(sorted(readers), ['BH', 'f'])
+        self.assertEqual(readers['BH']['school'], 6)
 
 
 class WeaponSetChoiceTest(unittest.TestCase):

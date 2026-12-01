@@ -27,6 +27,13 @@ an optional spell id; `$pplN`/`$<id>pplN` (below); `$AP`, `$RAP`, `$PL`; `$SP` i
 `$POWER1` the caster's maximum mana (ADR 1442, provisional; uppercase only): a value scenario with such a token reads
 `max_power` (power 0) into the `max_power 0` label next to its base stats, and other scenarios leave it unreadable;
 `$<name>` a variable defined earlier.
+Two readers are opt-in per class file (ADR 1443, provisional), so a class that does not list them generates
+unchanged. `tooltip_readers` (`[{"token": "BH", "school": <1-6>, "reason": ...}, {"token": "f", "reason": ...}]`):
+`BH` resolves `$BH`/`$bh` to the healing power of that school (`Unit::SpellBaseHealingBonusDone`); a value scenario
+whose readable tokens use it reads the `healing_power` metric into the `healing_power <school>` label next to its
+base stats, and compare takes the caster's bonus healing from that label. `f` resolves `$fN`/`$<id>fN` (inside
+`${...}` only) to `EffectDamageMultiplier[N-1]`, a DBC constant with no `effect_index`. Only the Starcaller lists
+them (`BH` with school 6, Arcane, the school its server contract uses).
 One unmatched `)` as the last character before the closing `}` is dropped (ADR 0994): Shadow Rage 680275 states
 `${$m3+$AP*0.15)}` and the running client renders it as a number. Any other unbalanced parenthesis is unreadable.
 `$<name>` resolves against the `SpellDescriptionVariables` formula of the spell most recently named by a `$mN`/
@@ -99,8 +106,8 @@ Sacred Oath 712346 is then a tooltip without value.
 
 Everything else goes to `unreadable` verbatim and is never guessed: a `$?` conditional with an unhandled operator
 or a chained conditional (above), other `@...@` markup, other `|` escapes, other tokens (`$x`, `$l`, `$g`...),
-expression functions and variables such as `$BH`, durations that scale with level
-(`DurationPerLevel` not zero), points that scale with level when the skill rank cannot be read (see below), spread
+expression functions and variables such as `$BH` or `$fN` for a class without the opt-in, durations that scale
+with level (`DurationPerLevel` not zero), points that scale with level when the skill rank cannot be read (see below), spread
 values (`EffectDieSides` not 1 for `$sN`), missing records, non-positive durations, a `$<name>` whose spell (the
 one it is scoped to, above) has no `SpellDescriptionVariables` formula of that name, and a stat or school missing
 from `CasterStats`. A tooltip with no `$`/`@` token at all, or a `readout.unreadable` entry that is only a client
