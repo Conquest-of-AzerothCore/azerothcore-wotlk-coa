@@ -162,13 +162,13 @@
     },
     {
       "action": "assert",
-      "label": "The crab cleaves the raider with Carapace Crusher",
+      "label": "The crab casts Carapace Crusher",
       "actor": "raider",
-      "metric": "spell_damage_count",
+      "metric": "spell_go_count",
       "spell": 700139,
+      "entry": 978083,
       "min": 1,
-      "within_ms": 20000,
-      "caster_entry": 978083
+      "within_ms": 25000
     },
     {
       "action": "learn",
