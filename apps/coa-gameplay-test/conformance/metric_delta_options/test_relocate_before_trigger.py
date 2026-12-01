@@ -35,9 +35,15 @@ class RelocateBeforeTriggerTests(unittest.TestCase):
         self.assertNotIn('relocate_before_trigger', expectation.model)
 
     def test_a_shift_is_nonzero_and_bounded(self):
-        for raw in ({'dx': 0}, {'dx': 41}, {'dx': True}, {'dy': 3}, -12):
+        for raw in ({'dx': 0}, {'dx': 21}, {'dx': -21}, {'dx': 41}, {'dx': True}, {'dy': 3}, -12):
             with self.subTest(raw=raw), self.assertRaises(ValueError):
                 behaviour_scenario(load_fixture_class_file(23), haste_entry(relocate_before_trigger=raw))
+        for dx in (20, -20):
+            with self.subTest(dx=dx):
+                scenario, [expectation] = behaviour_scenario(load_fixture_class_file(23),
+                                                             haste_entry(relocate_before_trigger={'dx': dx}))
+                run.validate(scenario)
+                self.assertEqual(expectation.model['relocate_before_trigger'], float(dx))
 
 
 if __name__ == '__main__':

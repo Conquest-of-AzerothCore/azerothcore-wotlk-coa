@@ -1,8 +1,8 @@
 from dataclasses import dataclass, replace
 from pathlib import Path
 
-from behaviours import BEHAVIOUR_METRIC_DELTA, LEARNED_CONTRAST, METRIC_DELTA_MAX_DUMMY_DISTANCE, behaviour_entry, \
-    prose_rule, waited_ms
+from behaviours import BEHAVIOUR_METRIC_DELTA, CONDITION_CONTRAST, LEARNED_CONTRAST, METRIC_DELTA_MAX_DUMMY_DISTANCE, \
+    behaviour_entry, prose_rule, waited_ms
 from compare import CONTRAST, Verdict, Run, missing_measurement
 from hits import MAX_ACCELERATED_SCENARIO_MS, creature_fixture, timed
 from kinds.stack_chance_rate import (CONTROL_MINIMUM_TRIALS, DUMMY_DISTANCE, PILOT_TRIALS, STATUS_ORDER, Isolation,
@@ -23,14 +23,23 @@ UNLEARNED = 'unlearned'
 TREATMENT = 'treatment'
 TRIGGER, SETUP, START, END, WAIT = 'trigger', 'setup', 'start', 'end', 'wait'
 TOKENS = (TRIGGER, SETUP, START, END, WAIT)
-TRIAL_METRICS = ('spell_damage_count', 'spell_heal_count', 'spell_cast_count', 'owned_creature_spell_cast_count')
-EVENT_METRICS = ('spell_cast_count', 'owned_creature_summon_count', 'owned_creature_spell_cast_count')
-OWNED_METRICS = ('owned_creature_spell_cast_count',)
+CREATURE_MELEE_METRICS = ('pet_melee_hits', 'pet_melee_swings')
+TRIAL_METRICS = ('spell_damage_count', 'spell_heal_count', 'spell_cast_count', 'owned_creature_spell_cast_count',
+                 *CREATURE_MELEE_METRICS)
+EVENT_METRICS = ('spell_cast_count', 'owned_creature_summon_count', 'owned_creature_spell_cast_count',
+                 'spell_cooldown_modify_count')
+OWNED_METRICS = ('owned_creature_spell_cast_count', *CREATURE_MELEE_METRICS)
+ENTRY_ONLY_METRICS = ('owned_creature_summon_count', *CREATURE_MELEE_METRICS)
 TARGETS = (TARGET, CASTER)
 EDGES = ('start trials', 'start events', 'end trials', 'end events')
 RATING_FIXTURES = ('spell_hit_rating', 'spell_crit_rating', 'melee_crit_rating', 'ranged_crit_rating',
                    'ranged_hit_rating', 'melee_hit_rating', 'expertise_rating')
 MAX_COMBAT_RATING = 24
+ATTEMPT_AURA_KEYS = {'spell', 'stacks', 'source', 'effect', 'amount'}
+ATTACK_HANDS = (0, 1, 2)
+OUT_OF_COMBAT = 'out_of_combat'
+LEAVE_COMBAT_COMMAND = '.combatstop'
+COMMAND_SECURITY = 2
 
 
 @dataclass(frozen=True)
@@ -64,6 +73,22 @@ class RatingBonus:
 
 
 @dataclass(frozen=True)
+class AttemptAura:
+    spell: int
+    stacks: int
+    source: str
+    effect: int | None = None
+    amount: int | None = None
+
+
+@dataclass(frozen=True)
+class AttackTime:
+    hand: int
+    expected_ms: float
+    tolerance_ms: float
+
+
+@dataclass(frozen=True)
 class FlatChanceSpec:
     spell: int
     name: str
@@ -75,7 +100,7 @@ class FlatChanceSpec:
     trigger_target: str
     cast_power: int | None
     caster_health_pct: int | None
-    attempt_auras: tuple[tuple[int, int, str], ...]
+    attempt_auras: tuple[AttemptAura, ...]
     stop_trigger_aura: bool
     setup: Setup | None
     unlearned_setup: Setup | None
@@ -94,6 +119,48 @@ class FlatChanceSpec:
     isolation: Isolation = Isolation(1, DUMMY_DISTANCE, 0.0, '', ())
     player_ratings: tuple[tuple[str, int], ...] = ()
     rating_bonus: RatingBonus | None = None
+    attack_time: AttackTime | None = None
+    out_of_combat_control: bool = False
+
+
+def attempt_auras_of(entry: dict) -> tuple[AttemptAura, ...]:
+    auras = []
+    for raw in entry.get('attempt_auras', ()):
+        if not isinstance(raw, dict) or set(raw) - ATTEMPT_AURA_KEYS or ('effect' in raw) != ('amount' in raw) or (
+                'effect' in raw and (raw['effect'] not in (0, 1, 2) or type(raw['amount']) is not int)):
+            raise ValueError(f'{entry["spell"]} {KIND} attempt_auras item {{spell, stacks, source}} takes an effect '
+                             f'0..2 and a whole amount together or neither, not {raw!r}')
+        auras.append(AttemptAura(int(raw['spell']), int(raw['stacks']), raw['source'], raw.get('effect'),
+                                 raw.get('amount')))
+    return tuple(auras)
+
+
+def attack_time_of(entry: dict) -> AttackTime | None:
+    raw = entry.get('attack_time')
+    if raw is None:
+        return None
+    if not isinstance(raw, dict) or set(raw) != {'hand', 'expected_ms', 'tolerance_ms'} or \
+            raw['hand'] not in ATTACK_HANDS or float(raw['expected_ms']) <= 0 or float(raw['tolerance_ms']) <= 0:
+        raise ValueError(f'{entry["spell"]} {KIND} attack_time is {{"hand": {ATTACK_HANDS}, "expected_ms": n > 0, '
+                         f'"tolerance_ms": n > 0}}, not {raw!r}')
+    return AttackTime(raw['hand'], float(raw['expected_ms']), float(raw['tolerance_ms']))
+
+
+def attempt_aura_step(aura: AttemptAura) -> dict:
+    step = {'action': 'set_aura', 'actor': CASTER, 'spell': aura.spell, 'stacks': aura.stacks}
+    if aura.effect is not None:
+        step.update(effect=aura.effect, amount=aura.amount)
+    return step
+
+
+def attempt_aura_text(aura: AttemptAura) -> str:
+    amount = f' with effect {aura.effect} amount {aura.amount}' if aura.effect is not None else ''
+    return (f'{aura.spell} ({aura.stacks} stack){amount} set by harness set_aura before every trigger cast: '
+            f'{aura.source}')
+
+
+def attack_time_mark(spec: 'FlatChanceSpec', stream: Stream) -> str:
+    return chance_mark(spec, f'attack time{stream.suffix}')
 
 
 def player_ratings_of(entry: dict) -> tuple[tuple[str, int], ...]:
@@ -127,9 +194,10 @@ def read_of(entry: dict, allowed: tuple[str, ...], role: str, spell: int) -> Rea
     read = Read(metric, int(entry['spell']) if entry.get('spell') is not None else None,
                 int(entry['entry']) if entry.get('entry') is not None else None, target,
                 bool(entry['periodic']) if entry.get('periodic') is not None else None)
-    if metric == 'owned_creature_summon_count' and (read.entry is None or read.spell is not None):
-        raise ValueError(f'{spell} {KIND} {role} counts summons of one creature entry and names no spell')
-    if metric != 'owned_creature_summon_count' and read.spell is None:
+    if metric in ENTRY_ONLY_METRICS and (read.entry is None or read.spell is not None):
+        raise ValueError(f'{spell} {KIND} {role} metric {metric} counts the events of one creature entry and names no '
+                         f'spell')
+    if metric not in ENTRY_ONLY_METRICS and read.spell is None:
         raise ValueError(f'{spell} {KIND} {role} metric {metric} needs its spell')
     if metric in OWNED_METRICS and read.entry is None:
         raise ValueError(f'{spell} {KIND} {role} metric {metric} needs the owned creature entry')
@@ -175,7 +243,7 @@ def flat_chance_spec(entry: dict) -> FlatChanceSpec:
         tuple(int(item) for item in entry.get('learn', ())), int(entry['trigger_spell']),
         entry.get('trigger_target', TARGET), int(entry['cast_power']) if entry.get('cast_power') is not None else None,
         int(entry['caster_health_pct']) if entry.get('caster_health_pct') is not None else None,
-        tuple((int(aura['spell']), int(aura['stacks']), aura['source']) for aura in entry.get('attempt_auras', ())),
+        attempt_auras_of(entry),
         bool(entry.get('stop_trigger_aura', False)), setup, setup_of(unlearned.get('setup')),
         int(unlearned['entry']) if unlearned.get('entry') is not None else None, layout_of(entry, setup is not None),
         read_of(entry['trial'], TRIAL_METRICS, 'trial', spell), read_of(entry['event'], EVENT_METRICS, 'event', spell),
@@ -183,12 +251,15 @@ def flat_chance_spec(entry: dict) -> FlatChanceSpec:
         float(entry['trials_per_cycle']), int(entry.get('parts', 1)), bool(entry.get('pilot', False)),
         entry.get('label_suffix', 'flat_chance'),
         float(entry['dummy_distance']) if entry.get('dummy_distance') is not None else None,
-        player_ratings=player_ratings_of(entry), rating_bonus=rating_bonus_of(entry))
+        player_ratings=player_ratings_of(entry), rating_bonus=rating_bonus_of(entry), attack_time=attack_time_of(entry),
+        out_of_combat_control=entry.get('out_of_combat_control', False))
     spec = replace(spec, isolation=isolation_of(entry, KIND, spec.dummy_distance))
     if spec.rating_bonus is not None and spec.isolation.streams > 1:
         raise ValueError(f'{spell} {KIND} reads a rating bonus on the first caster only, so it runs one stream')
     streams = spec.isolation.streams
     chance = spec.chance_pct / 100
+    if type(spec.out_of_combat_control) is not bool:
+        raise ValueError(f'{spell} {KIND} out_of_combat_control is a boolean, not {spec.out_of_combat_control!r}')
     if not 0 < chance < 1 or spec.events_per_proc < 1 or spec.trials_per_cycle <= 0:
         raise ValueError(f'{spell} {KIND} needs a chance below 100%, a positive events_per_proc and trials_per_cycle')
     if spec.trigger_target not in TARGETS:
@@ -272,8 +343,14 @@ def check_spacing(records: Records, spec: FlatChanceSpec, setup: Setup | None):
                              f'{minimum_wait_ms(records, spell)} ms cast and global cooldown')
 
 
+def leave_combat_steps(spec: FlatChanceSpec, index: int) -> list[dict]:
+    return [{'action': 'command', 'actor': CASTER, 'command': LEAVE_COMBAT_COMMAND},
+            {'action': 'assert', 'label': chance_mark(spec, f'{UNLEARNED} c{index} out of combat'), 'actor': CASTER,
+             'metric': 'combat', 'equals': 0}]
+
+
 def cycle_steps(records: Records, spec: FlatChanceSpec, setup: Setup | None, index: int, reads,
-                streams: list[Stream], wards) -> list[dict]:
+                streams: list[Stream], wards, out_of_combat: bool = False) -> list[dict]:
     steps = []
     for step in spec.layout:
         if step.token == SETUP:
@@ -283,9 +360,9 @@ def cycle_steps(records: Records, spec: FlatChanceSpec, setup: Setup | None, ind
                 steps.append({'action': 'wait', 'label': 'setup', 'ms': step.wait_ms})
             continue
         if step.token == TRIGGER:
-            one = [fixture_health_step(CASTER, spec.caster_health_pct)] if spec.caster_health_pct is not None else []
-            one += [{'action': 'set_aura', 'actor': CASTER, 'spell': aura, 'stacks': stacks}
-                    for aura, stacks, _ in spec.attempt_auras]
+            one = leave_combat_steps(spec, index) if out_of_combat else []
+            one += [fixture_health_step(CASTER, spec.caster_health_pct)] if spec.caster_health_pct is not None else []
+            one += [attempt_aura_step(aura) for aura in spec.attempt_auras]
             one += cast_steps(records, spec.trigger_spell, spec.trigger_target, spec.cast_power)
             one.append({'action': 'wait', 'label': 'cast', 'ms': step.wait_ms})
             if spec.stop_trigger_aura:
@@ -356,7 +433,8 @@ def arm_plan(records: Records, spec: FlatChanceSpec, role: str, cycles: int, str
     if not per_cycle(spec):
         steps += reads(None, START)
     for index in range(cycles):
-        steps += cycle_steps(records, spec, setup, index, reads if per_cycle(spec) else None, streams, wards)
+        steps += cycle_steps(records, spec, setup, index, reads if per_cycle(spec) else None, streams, wards,
+                             role == UNLEARNED and spec.out_of_combat_control)
     if not per_cycle(spec):
         steps += reads(None, END)
     return steps, segments
@@ -385,9 +463,16 @@ def flat_chance_scenario(class_file: dict, spec: FlatChanceSpec) -> tuple[dict, 
     cast = {'ward': False}
     unlearned_steps, unlearned_segments = arm_plan(records, spec, UNLEARNED, spec.unlearned_cycles, streams, cast)
     treatment_steps, treatment_segments = arm_plan(records, spec, TREATMENT, spec.cycles, streams, cast)
-    steps += unlearned_steps + each_stream([{'action': 'learn', 'actor': CASTER, 'spell': talent}
-                                            for talent in spec.talents], streams)
+    talent_steps = each_stream([{'action': 'learn', 'actor': CASTER, 'spell': talent} for talent in spec.talents],
+                               streams)
+    if spec.out_of_combat_control:
+        steps += talent_steps + unlearned_steps
+    else:
+        steps += unlearned_steps + talent_steps
     steps += treatment_steps
+    if spec.attack_time is not None:
+        steps += [on_stream(measurement(attack_time_mark(spec, stream), CASTER, 'attack_time_ms',
+                                        hand=spec.attack_time.hand), stream) for stream in streams]
     if cast['ward'] and not per_cycle(spec):
         steps += WardChecks(spec, TREATMENT, streams, cast).hits('end')
     healing = spec.trial.metric == 'spell_heal_count'
@@ -399,15 +484,15 @@ def flat_chance_scenario(class_file: dict, spec: FlatChanceSpec) -> tuple[dict, 
     if len(steps) > MAX_SCENARIO_STEPS:
         raise ValueError(f'{spec.spell} {KIND} needs {len(steps)} steps, more than {MAX_SCENARIO_STEPS}: split the '
                          f'cycles over more parts')
-    arms = [{'name': UNLEARNED, 'role': UNLEARNED, 'minimum': CONTROL_MINIMUM_TRIALS, 'expected': 0.0,
+    control = OUT_OF_COMBAT if spec.out_of_combat_control else UNLEARNED
+    arms = [{'name': control, 'role': UNLEARNED, 'minimum': CONTROL_MINIMUM_TRIALS, 'expected': 0.0,
              'segments': unlearned_segments},
             {'name': TREATMENT, 'role': TREATMENT, 'minimum': needed, 'expected': chance,
              'segments': treatment_segments}]
     dummy = creature_fixture(armed)
     if spec.dummy_distance is not None:
         dummy['distance'] = spec.dummy_distance
-    fixtures = '; '.join([f'{aura} ({stacks} stack) set by harness set_aura before every trigger cast: {source}'
-                          for aura, stacks, source in spec.attempt_auras]
+    fixtures = '; '.join([attempt_aura_text(aura) for aura in spec.attempt_auras]
                          + ([f'the caster held at {spec.caster_health_pct}% of the 10000 health fixture before every '
                              f'trigger cast'] if spec.caster_health_pct is not None else [])
                          + ([f'{spec.trigger_spell} removed from the dummy after each cast wait (harness set_aura 0)']
@@ -428,6 +513,14 @@ def flat_chance_scenario(class_file: dict, spec: FlatChanceSpec) -> tuple[dict, 
         'creatures': [dummy],
         'steps': steps}
     scenario = stream_scenario(scenario, armed, spec.isolation, streams)
+    if spec.out_of_combat_control:
+        scenario['players'] = [{**player, 'security': COMMAND_SECURITY} for player in scenario['players']]
+        scenario['contract'] += (f'; out_of_combat_control: {list(spec.talents)} are learned before the control '
+                                 f'arm instead, and every control trigger cast follows a player '
+                                 f'{LEAVE_COMBAT_COMMAND} (Player::CombatStop and RemoveMeFromThreatLists, the caster '
+                                 f'at security {COMMAND_SECURITY}) and an assert that the caster is out of combat '
+                                 f'(the scenario fails otherwise), so the control holds the talent with the caster '
+                                 f'out of combat before each cast (no event)')
     model = {'kind': KIND, 'metric': METRIC, 'evidence_metric': METRIC, 'quote': entry.quote,
              'chance_pct': spec.chance_pct, 'events_per_proc': spec.events_per_proc, 'fixtures': fixtures,
              'trial': spec.trial.metric, 'event': spec.event.metric, 'arms': arms}
@@ -438,8 +531,17 @@ def flat_chance_scenario(class_file: dict, spec: FlatChanceSpec) -> tuple[dict, 
         scenario['contract'] += (f'; the bonus of combat rating {spec.rating_bonus.rating} is read once per part and '
                                  f'must be {spec.rating_bonus.expected_pct:g} points within '
                                  f'{spec.rating_bonus.tolerance:g}, else the part is not the stated arm')
+    if spec.attack_time is not None:
+        model['attack_time'] = {'labels': [attack_time_mark(spec, stream) for stream in streams],
+                                'hand': spec.attack_time.hand, 'expected_ms': spec.attack_time.expected_ms,
+                                'tolerance_ms': spec.attack_time.tolerance_ms}
+        scenario['contract'] += (f'; the caster\'s attack time of hand {spec.attack_time.hand} is read at the end of '
+                                 f'the treatment arm and must be {spec.attack_time.expected_ms:g} ms within '
+                                 f'{spec.attack_time.tolerance_ms:g}, else the part is not the stated arm')
     if spec.isolation.streams > 1:
         model.update(streams=spec.isolation.streams, isolation=isolation_bounds(steps))
+    if spec.out_of_combat_control:
+        model['control'] = OUT_OF_COMBAT
     expectation = Expectation(chance_mark(spec, ''), BEHAVIOUR_METRIC_DELTA, spec.spell, spec.trigger_spell, None,
                               f'{spec.chance_pct:g}% per trial', prose_rule(entry.quote, spec.spell), model)
     return timed(scenario, waited_ms(steps), MAX_ACCELERATED_SCENARIO_MS), [expectation]
@@ -472,12 +574,29 @@ def rating_bonus_reading(runs: list[Run], bonus: dict) -> str | None:
     return None
 
 
+def attack_time_reading(runs: list[Run], attack_time: dict) -> str | None:
+    for run in runs:
+        for label in attack_time['labels']:
+            value = run.values.get(label)
+            if value is None:
+                return missing_measurement(run, label)
+            if abs(value - attack_time['expected_ms']) > attack_time['tolerance_ms']:
+                return (f'the attack time of hand {attack_time["hand"]} reads {value:g} ms ("{label}"), not the stated '
+                        f'{attack_time["expected_ms"]:g} within {attack_time["tolerance_ms"]:g}, so the part is not '
+                        f'the stated arm')
+    return None
+
+
 def flat_chance_judgement(base: Verdict, runs: list[Run], model: dict) -> Verdict:
     isolation = isolation_reading(runs, model.get('isolation', []))
     if isolation:
         return replace(base, status=isolation[0], explanation=isolation[1])
     if model.get('rating_bonus') is not None:
         off = rating_bonus_reading(runs, model['rating_bonus'])
+        if off is not None:
+            return replace(base, status='unmeasured', explanation=off)
+    if model.get('attack_time') is not None:
+        off = attack_time_reading(runs, model['attack_time'])
         if off is not None:
             return replace(base, status='unmeasured', explanation=off)
     detail, controls_held, deciding = [], True, {}
@@ -500,9 +619,14 @@ def flat_chance_judgement(base: Verdict, runs: list[Run], model: dict) -> Verdic
         reading.update(status=status, reason=why)
         detail.append(reading)
     status = min((item['status'] for item in detail), key=STATUS_ORDER.index)
-    contrast = {CONTRAST: LEARNED_CONTRAST} if controls_held else {}
+    held = CONDITION_CONTRAST if model.get('control') == OUT_OF_COMBAT else LEARNED_CONTRAST
+    contrast = {CONTRAST: held} if controls_held else {}
     notes = '; '.join(item['reason'] for item in detail)
     fixtures = f'fixtures: {model["fixtures"]}; ' if model.get('fixtures') else ''
+    if model.get('attack_time') is not None:
+        held = model['attack_time']
+        notes += (f'; attack time of hand {held["hand"]} held at {held["expected_ms"]:g} ms within '
+                  f'{held["tolerance_ms"]:g} in every part')
     return replace(base, status=status, measured=deciding.get('measured'), expected=deciding.get('expected'),
                    low=deciding.get('low'), high=deciding.get('high'),
                    detail={'arms': detail, 'parts': len(runs), **contrast}, explanation=f'{fixtures}{notes}')

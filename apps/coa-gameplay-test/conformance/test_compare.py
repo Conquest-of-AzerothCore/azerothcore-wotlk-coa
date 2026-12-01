@@ -338,6 +338,25 @@ class CompareTest(unittest.TestCase):
         verdict = self.per_tick_verdict('54', ticks=None)
         self.assertEqual((verdict.status, verdict.expected), ('ok', 54.0))
 
+    def test_a_rolled_per_tick_foreign_total_is_judged_per_tick(self):
+        label = '1001 effect_value 2002e0 #0'
+        text = '${($2002d*1000/$2002T1)*($2002m1+0)}'
+        model = {'effect_spell': 2002, 'effect': 0, 'ticks': 4, 'samples': 2}
+        item = expectation(label, 'effect_value', text, 'read flat per tick', model=model)
+        labels = sample_labels(label, 2)
+
+        def tokens(caster, forced):
+            roll = forced[2] if forced else 95
+            return [Displayed(text, 4.0 * roll, None, 'flat', 2002)]
+
+        reader = FakeTooltips(tokens, {(2002, 0): (94, 2)})
+        ok = self.value_run([item], [text], [assert_step(labels[0], '95'), assert_step(labels[1], '96')], reader)[label]
+        self.assertEqual((ok.status, ok.expected), ('ok', 95.5))
+        self.assertIn('divided by 4 ticks', ok.explanation)
+        self.fresh()
+        bad = self.value_run([item], [text], [assert_step(labels[0], '380'), assert_step(labels[1], '384')], reader)[label]
+        self.assertEqual(bad.status, 'alert')
+
     def rolled_verdict(self, reads, value_of_roll=lambda roll: roll, samples=None):
         text = '${$m1+0+$AP*0.45}'
         label = '1001 effect_value e0 #0'
@@ -443,6 +462,38 @@ class CompareTest(unittest.TestCase):
             verdict = self.value_run([item], [text], steps, reader)[label]
         self.assertEqual(verdict.status, NOT_MEASURED)
         self.assertIn('rev_x.sql: REPLACE', verdict.explanation)
+
+    def fixed_bonus_verdict(self, row, read=600.0, effect=2):
+        text = '${$m1+0+$AP*.25}'
+        label = '1001 effect_value e0 #0'
+        reader = BonusTooltips(lambda caster, forced: [Displayed(text, 600 + caster.ap * 0.25, 0, 'flat')],
+                               {(RANK, 0): (599, 1)},
+                               {(RANK, 'Effect[0]'): effect, (RANK, 'SchoolMask'): 1, (RANK, 'SpellLevel'): 0,
+                                (RANK, 'MaxLevel'): 80, (RANK, 'DmgClass'): 2})
+        item = expectation(label, 'effect_value', text, 'read flat', 0)
+        with mock.patch('compare.bonus_table', return_value=BonusTable({RANK: row} if row else {})):
+            verdict = self.value_run([item], [text], [assert_step(label, str(read))], reader)[label]
+        self.fresh()
+        return verdict
+
+    def test_a_fixed_read_plus_the_bonus_data_terms_is_ok(self):
+        verdict = self.fixed_bonus_verdict(BonusRow(RANK, 0.0, 0.0, 0.25, 0.0, 'rev_fixed.sql'))
+        self.assertEqual(verdict.status, 'ok')
+        self.assertEqual(verdict.measured, 600.0)
+        self.assertIn('spell_bonus_data 1001 (rev_fixed.sql)', verdict.explanation)
+        self.assertEqual(verdict.detail['bonus_data']['ap_term'], 78.0)
+
+    def test_a_fixed_read_without_a_row_or_with_a_lowered_read_alerts(self):
+        row = BonusRow(RANK, 0.0, 0.0, 0.25, 0.0, 'rev_fixed.sql')
+        self.assertEqual(self.fixed_bonus_verdict(None).status, 'alert')
+        self.assertEqual(self.fixed_bonus_verdict(BonusRow(RANK, 0.0, 0.0, 0.0, 0.0, 'mutant.sql')).status, 'alert')
+        self.assertEqual(self.fixed_bonus_verdict(row, read=590.0).status, 'tolerated')
+        self.assertEqual(self.fixed_bonus_verdict(row, read=520.0).status, 'alert')
+
+    def test_a_fixed_read_with_a_row_on_a_heal_effect_is_not_measured(self):
+        verdict = self.fixed_bonus_verdict(BonusRow(RANK, 0.0, 0.0, 0.25, 0.0, 'rev_fixed.sql'), effect=10)
+        self.assertEqual(verdict.status, NOT_MEASURED)
+        self.assertIn('not a direct damage effect', verdict.explanation)
 
     def test_reads_of_a_rolled_effect_follow_the_hit_mean_rule(self):
         values, needed = rolled_reads_needed()
@@ -668,6 +719,30 @@ class CompareTest(unittest.TestCase):
         self.assertEqual(verdict.status, 'measured')
         self.assertIn('needs 10 reads', verdict.explanation)
 
+    def test_one_read_of_a_rolled_effect_outside_its_roll_range_alerts_before_sample_check(self):
+        verdict = self.rolled_verdict([999])
+        self.assertEqual(verdict.status, 'alert')
+        self.assertIn('lie outside the formula range', verdict.explanation)
+
+    def zero_mean_roll_verdict(self, read: str) -> Verdict:
+        label = '1001 effect_value e0 #0'
+
+        def tokens(caster, forced):
+            roll = forced[2] if forced else -2
+            return [Displayed('$s1', abs(roll), 0, 'flat')]
+
+        item = expectation(label, 'effect_value', '$s1', 'read flat', 0, {'samples': 1})
+        reader = FakeTooltips(tokens, {(RANK, 0): (-3, 5)})
+        return self.value_run([item], ['$s1'], [assert_step(label, read)], reader)[label]
+
+    def test_zero_mean_roll_measures_a_valid_read(self):
+        self.assertEqual(self.zero_mean_roll_verdict('0').status, 'measured')
+
+    def test_zero_mean_roll_alerts_on_an_impossible_read(self):
+        verdict = self.zero_mean_roll_verdict('50')
+        self.assertEqual(verdict.status, 'alert')
+        self.assertIn('lie outside the formula range', verdict.explanation)
+
     def spell_power_roll_verdict(self, count, flagged=True):
         text = '${$m3+0+$sps*.175}'
         label = '1001 effect_value e2 #0'
@@ -806,6 +881,37 @@ class CompareTest(unittest.TestCase):
         for verdict in self.carrier_verdicts(aura=226):
             self.assertEqual(verdict.status, 'alert')
             self.assertNotIn('trigger_with_value', verdict.detail or {})
+
+    DOT_TEXT = '${$m1+0+$RAP*.25}'
+
+    def dot_amount(self, measured, aura=3, school=1, tuning='1'):
+        label = '1001 aura_amount e0 #0'
+        reader = FakeTooltips([Displayed(self.DOT_TEXT, 196.0, 0, 'flat')],
+                              fields={(RANK, 'EffectApplyAuraName[0]'): aura, (RANK, 'SchoolMask'): school})
+        self.workspace.scenario(VALUE_KEY, 'value', [expectation(label, 'aura_amount', self.DOT_TEXT, 'read flat', 0)],
+                                [self.DOT_TEXT], [assert_step(label, measured)])
+        verdicts = {verdict.label: verdict for verdict in self.verdicts(reader, **{'known_aura 887007': tuning})}
+        return verdicts[label]
+
+    def test_a_periodic_damage_amount_carries_the_known_damage_modifiers(self):
+        verdict = self.dot_amount('156')
+        self.assertEqual(verdict.status, 'ok', verdict.explanation)
+        self.assertAlmostEqual(verdict.expected, 196 * 0.8)
+        self.assertEqual(verdict.detail['done_damage_fold'],
+                         {'factor': 0.8, 'modifiers': ['known aura 887007 effect 0 aura 341']})
+        self.assertIn('SpellAuraEffects.cpp:613-616', verdict.explanation)
+        self.fresh()
+        self.assertEqual(self.dot_amount('196').status, 'alert')
+        self.fresh()
+        self.assertEqual(self.dot_amount('156', aura=53).status, 'ok')
+
+    def test_an_absent_tuning_aura_another_aura_or_school_keeps_the_plain_token(self):
+        for changes in ({'tuning': '0'}, {'aura': 4}, {'school': 0}):
+            with self.subTest(changes=changes):
+                self.fresh()
+                verdict = self.dot_amount('196', **changes)
+                self.assertEqual((verdict.status, verdict.expected), ('ok', 196.0))
+                self.assertNotIn('done_damage_fold', verdict.detail or {})
 
     def test_an_aura_227_carrier_without_a_power_term_keeps_its_plain_judgement(self):
         for verdict in self.carrier_verdicts(term=0.0):
@@ -1287,6 +1393,17 @@ class CompareTest(unittest.TestCase):
         self.fresh()
         bad = self.value_run([expectation(label, 'power_cost', '141', rule)], [],
                              [assert_step(label, '155')], constant_reader())
+        self.assertEqual(bad[label].status, 'alert')
+
+    def test_base_energy_percent_power_cost_is_compared_and_alerts_on_mismatch(self):
+        label = '1001 power_cost'
+        rule = 'ManaCost 0 + 24% of base_energy 100 divisor 1'
+        ok = self.value_run([expectation(label, 'power_cost', '24', rule)], [],
+                            [assert_step(label, '24')], constant_reader())
+        self.assertEqual((ok[label].status, ok[label].measured, ok[label].expected), ('ok', 24.0, 24.0))
+        self.fresh()
+        bad = self.value_run([expectation(label, 'power_cost', '24', rule)], [],
+                             [assert_step(label, '30')], constant_reader())
         self.assertEqual(bad[label].status, 'alert')
 
     def test_known_aura_absent_is_an_alert(self):
@@ -2698,6 +2815,16 @@ class ApplyValueLinksTest(unittest.TestCase):
     def test_an_ambiguous_sign_value_label_follows_its_link(self):
         self.assertEqual(self.linked('ok', 'ambiguous_tooltip').status, 'closed')
         self.assertEqual(self.linked('alert', 'ambiguous_tooltip').status, 'alert')
+
+    def test_an_unreadable_value_label_follows_its_link(self):
+        self.assertEqual(self.linked('ok', 'unreadable').status, 'closed')
+        self.assertEqual(self.linked('alert', 'unreadable').status, 'alert')
+        self.assertEqual(self.linked('unmeasured', 'unreadable').status, 'unreadable')
+
+    def test_an_unlinked_unreadable_value_label_keeps_its_status(self):
+        verdicts = [replace(value_verdict('unreadable'), label='2 effect_value #1'),
+                    verdict('1 behaviour_metric_delta rate', 'ok')]
+        self.assertEqual(resolve_linked_statuses(apply_value_links(verdicts, VALUE_LINKS))[0].status, 'unreadable')
 
     def test_an_unlinked_ambiguous_value_label_keeps_its_status(self):
         verdicts = [replace(value_verdict('ambiguous_tooltip'), label='2 effect_value #1'),

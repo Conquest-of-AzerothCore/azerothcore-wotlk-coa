@@ -92,6 +92,13 @@ namespace
             BossAI::JustDied(killer);
         }
 
+        void EnterEvadeMode(EvadeReason why) override
+        {
+            StopPursuit();
+            ResetEncounter(me, why);
+            BossAI::EnterEvadeMode(why);
+        }
+
         void KilledUnit(Unit* victim) override
         {
             if (victim->GetGUID() == _hunted)

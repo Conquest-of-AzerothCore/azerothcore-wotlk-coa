@@ -1,0 +1,2466 @@
+{
+  "schema": 1,
+  "name": "Battleground rank catch-up lowers an above-top rank and leaves a below-top one alone for Necromancer damage against an NPC target",
+  "contract": "3 Alliance Human Necromancers (n15 level 15, n24 level 24, n29 level 29) enter a Warsong Gulch of the 10-29 bracket against 3 level 29 Undead Necromancers and each casts Lichfrost at a fresh hostile Mortar Team Advanced Target Dummy (creature 12385, not a player, summoned unowned) ten times. Only CoA.Battleground.WideBrackets.SpellParity.LowerSpellsAboveTop is on (battleground_rank_catch_up lower_above_top true): a factor K below 1 is applied and a factor above 1 is not. Rule (SpellEffectInfo::CalcValue via AscensionBattlegroundCombat::RankCatchUpBasePoints): for a lifted player the base points of a registered rank-chain SCHOOL_DAMAGE effect, after the per-level points and the die roll, are multiplied by K = mean(top rank at 29) / (mean(own rank) x R) and rounded; R is the output ratio, the mean of a rank is its base points plus int(effective level x points per level) plus (die sides + 1) / 2, and the own rank is the higher of the player's best rank at its level and the cast rank. The output ratio scales damage only against a hostile player (AscensionBattlegroundCombat::ScaledOutput), which is asserted with scaled_output of 1000 at the dummy equal to 1000, so against a creature no ratio follows and the base-point change is the whole difference: an accepted side effect of the rebase, which is target-free. n15 (level 15) casts Lichfrost 501970 (DBC: bp 65, die 5, 0.99 per level, levels 12/12/16): R = 1.8597, own effect 68-72, K = 1.3981 (above 1); in this state K is not applied, so effect 0 is 68-72 and each non-critical hit before resist is that value (no ratio, no damage done factor: the damage done pipeline for a base of 1000 against the dummy is asserted 1000, so the player-only tuning aura 322 and the creature-only aura 341 at 0 change nothing). Outside the battleground, and after leaving it, effect 0 is the own value 68-72. n24 (level 24) casts Lichfrost 501972 (DBC: bp 168, die 9, 2.425 per level, levels 24/24/28): R = 1.2510, own effect 169-177, K = 0.8409 (below 1); in this state K is applied, so effect 0 is 142-149 and each non-critical hit before resist is that value (no ratio, no damage done factor: the damage done pipeline for a base of 1000 against the dummy is asserted 1000, so the player-only tuning aura 322 and the creature-only aura 341 at 0 change nothing). Outside the battleground, and after leaving it, effect 0 is the own value 169-177. n29 (level 29, the bracket top, not lifted, ratio 1) casts Lichfrost 501972 (DBC: bp 168, die 9, 2.425 per level, levels 24/24/28): effect 0 is 178-186 in every state and each non-critical hit before resist is that value. Each burst also asserts that all ten casts landed (the count of the spell without the critical filter reaches exactly 10, waited for up to 5000 ms before the burst is averaged, as the last cast can still be in flight), and each intended dummy must have exactly one matching hit regardless of critical status, so a rejected, missed, lost or misdirected cast fails the scenario. No probabilistic assertion: the die roll is covered by the per-roll minimum and maximum (every single read and every average lies within them, never a mean); a creature victim uses monster resistance so a partial resist can occur, and spell_damage_with_resist_total sums each log's landed damage plus its resisted amount, so the average before resist does not depend on it; a partial resist only lowers a landed hit, so the largest non-critical landed hit is also bounded per hit by the top of each window, while the lower side stays the average before resist, as no per-hit read includes the resisted amount; crits are removed by the critical false filter and the average and the largest hit are asserted only when at least one non-critical hit landed, the sole failure being all ten casts critting, which has probability at most (crit chance / 100)^10 with the Frost crit chance asserted at most 20 percent, so at most 1.0e-07; misses are excluded by 10000 spell hit rating on the casters; spell power is asserted 0 before the match; a fresh dummy is summoned for every cast because one hit can exceed its 120 health; mana is refilled and the cooldown reset before every cast.",
+  "timeout_ms": 300000,
+  "location": {
+    "map": 0,
+    "x": -8914,
+    "y": -133,
+    "z": 80.6
+  },
+  "battleground_rank_catch_up": {
+    "raise_below_top": false,
+    "lower_above_top": true
+  },
+  "players": [
+    {
+      "id": "n15",
+      "race": 1,
+      "class": 23,
+      "level": 15,
+      "allow_regeneration": false,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "n24",
+      "race": 1,
+      "class": 23,
+      "level": 24,
+      "allow_regeneration": false,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "n29",
+      "race": 1,
+      "class": 23,
+      "level": 29,
+      "allow_regeneration": false,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "h1",
+      "race": 5,
+      "class": 23,
+      "level": 29,
+      "allow_regeneration": false
+    },
+    {
+      "id": "h2",
+      "race": 5,
+      "class": 23,
+      "level": 29,
+      "allow_regeneration": false
+    },
+    {
+      "id": "h3",
+      "race": 5,
+      "class": 23,
+      "level": 29,
+      "allow_regeneration": false
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground n15 has output ratio 1",
+      "actor": "n15",
+      "metric": "battleground_output_ratio",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground n15 (level 15) has no Frost spell power",
+      "actor": "n15",
+      "metric": "spell_power",
+      "school": 4,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground n15 Lichfrost 501970 effect 0 is the own-level 68-72",
+      "actor": "n15",
+      "metric": "spell_effect_value",
+      "spell": 501970,
+      "effect": 0,
+      "min": 68,
+      "max": 72
+    },
+    {
+      "action": "assert",
+      "label": "n15 Lichfrost Frost crit chance is at most 20 percent",
+      "actor": "n15",
+      "metric": "spell_crit_chance",
+      "school": 4,
+      "max": 20
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground n24 has output ratio 1",
+      "actor": "n24",
+      "metric": "battleground_output_ratio",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground n24 (level 24) has no Frost spell power",
+      "actor": "n24",
+      "metric": "spell_power",
+      "school": 4,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground n24 Lichfrost 501972 effect 0 is the own-level 169-177",
+      "actor": "n24",
+      "metric": "spell_effect_value",
+      "spell": 501972,
+      "effect": 0,
+      "min": 169,
+      "max": 177
+    },
+    {
+      "action": "assert",
+      "label": "n24 Lichfrost Frost crit chance is at most 20 percent",
+      "actor": "n24",
+      "metric": "spell_crit_chance",
+      "school": 4,
+      "max": 20
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground n29 has output ratio 1",
+      "actor": "n29",
+      "metric": "battleground_output_ratio",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground n29 (level 29) has no Frost spell power",
+      "actor": "n29",
+      "metric": "spell_power",
+      "school": 4,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground n29 Lichfrost 501972 effect 0 is the own-level 178-186",
+      "actor": "n29",
+      "metric": "spell_effect_value",
+      "spell": 501972,
+      "effect": 0,
+      "min": 178,
+      "max": 186
+    },
+    {
+      "action": "assert",
+      "label": "n29 Lichfrost Frost crit chance is at most 20 percent",
+      "actor": "n29",
+      "metric": "spell_crit_chance",
+      "school": 4,
+      "max": 20
+    },
+    {
+      "action": "client_packet",
+      "actor": "n15",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "h1",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "n24",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "h2",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "n29",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "h3",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "n15 is invited to the 10-29 bracket",
+      "actor": "n15",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "h1 is invited to the 10-29 bracket",
+      "actor": "h1",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "n24 is invited to the 10-29 bracket",
+      "actor": "n24",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "h2 is invited to the 10-29 bracket",
+      "actor": "h2",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "n29 is invited to the 10-29 bracket",
+      "actor": "n29",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "h3 is invited to the 10-29 bracket",
+      "actor": "h3",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "n15",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "n15"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "n15 enters Warsong Gulch",
+      "actor": "n15",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "h1",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "h1"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "h1 enters Warsong Gulch",
+      "actor": "h1",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "n24",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "n24"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "n24 enters Warsong Gulch",
+      "actor": "n24",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "h2",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "h2"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "h2 enters Warsong Gulch",
+      "actor": "h2",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "n29",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "n29"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "n29 enters Warsong Gulch",
+      "actor": "n29",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "h3",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "h3"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "h3 enters Warsong Gulch",
+      "actor": "h3",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "teleport",
+      "label": "n15 meets the others outdoors",
+      "actor": "n15",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "h1 meets the others outdoors",
+      "actor": "h1",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "n24 meets the others outdoors",
+      "actor": "n24",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "h2 meets the others outdoors",
+      "actor": "h2",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "n29 meets the others outdoors",
+      "actor": "n29",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "h3 meets the others outdoors",
+      "actor": "h3",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "n15 fights for the expected side",
+      "actor": "n15",
+      "metric": "battleground_team",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "h1 fights for the expected side",
+      "actor": "h1",
+      "metric": "battleground_team",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "n24 fights for the expected side",
+      "actor": "n24",
+      "metric": "battleground_team",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "h2 fights for the expected side",
+      "actor": "h2",
+      "metric": "battleground_team",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "n29 fights for the expected side",
+      "actor": "n29",
+      "metric": "battleground_team",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "h3 fights for the expected side",
+      "actor": "h3",
+      "metric": "battleground_team",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "Warsong Gulch is in progress",
+      "actor": "n15",
+      "metric": "battleground_status",
+      "equals": 3,
+      "within_ms": 180000
+    },
+    {
+      "action": "teleport",
+      "label": "n15 meets the others again once the match starts",
+      "actor": "n15",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "h1 meets the others again once the match starts",
+      "actor": "h1",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "n24 meets the others again once the match starts",
+      "actor": "n24",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "h2 meets the others again once the match starts",
+      "actor": "h2",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "n29 meets the others again once the match starts",
+      "actor": "n29",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "h3 meets the others again once the match starts",
+      "actor": "h3",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "label": "n15 loses the entry Honorless Target",
+      "actor": "n15",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "h1 loses the entry Honorless Target",
+      "actor": "h1",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "n24 loses the entry Honorless Target",
+      "actor": "n24",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "h2 loses the entry Honorless Target",
+      "actor": "h2",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "n29 loses the entry Honorless Target",
+      "actor": "n29",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "h3 loses the entry Honorless Target",
+      "actor": "h3",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "summon",
+      "label": "A hostile dummy appears in the battleground for the damage done read",
+      "actor": "n29",
+      "entry": 12385,
+      "as": "probe",
+      "distance": 5,
+      "unowned": true
+    },
+    {
+      "action": "assert",
+      "label": "n15 has the Necromancer output ratio 1.8597",
+      "actor": "n15",
+      "metric": "battleground_output_ratio",
+      "min": 1.8596,
+      "max": 1.8598
+    },
+    {
+      "action": "assert",
+      "label": "n15 damage done pipeline against the dummy for a base of 1000 is 1000",
+      "actor": "n15",
+      "metric": "spell_damage_done",
+      "spell": 501970,
+      "target": "probe",
+      "effect": 0,
+      "equals": 1000
+    },
+    {
+      "action": "assert",
+      "label": "n15 Lichfrost 501970 effect 0 read 1 is within 68-72",
+      "actor": "n15",
+      "metric": "spell_effect_value",
+      "spell": 501970,
+      "effect": 0,
+      "min": 68,
+      "max": 72
+    },
+    {
+      "action": "assert",
+      "label": "n15 Lichfrost 501970 effect 0 read 2 is within 68-72",
+      "actor": "n15",
+      "metric": "spell_effect_value",
+      "spell": 501970,
+      "effect": 0,
+      "min": 68,
+      "max": 72
+    },
+    {
+      "action": "assert",
+      "label": "n15 Lichfrost 501970 effect 0 read 3 is within 68-72",
+      "actor": "n15",
+      "metric": "spell_effect_value",
+      "spell": 501970,
+      "effect": 0,
+      "min": 68,
+      "max": 72
+    },
+    {
+      "action": "assert",
+      "label": "n15 Lichfrost 501970 effect 0 read 4 is within 68-72",
+      "actor": "n15",
+      "metric": "spell_effect_value",
+      "spell": 501970,
+      "effect": 0,
+      "min": 68,
+      "max": 72
+    },
+    {
+      "action": "assert",
+      "label": "n15 Lichfrost 501970 effect 0 read 5 is within 68-72",
+      "actor": "n15",
+      "metric": "spell_effect_value",
+      "spell": 501970,
+      "effect": 0,
+      "min": 68,
+      "max": 72
+    },
+    {
+      "action": "assert",
+      "label": "n15 scaled_output of 1000 from Lichfrost 501970 at the dummy is 1000",
+      "actor": "n15",
+      "metric": "scaled_output",
+      "target": "probe",
+      "amount": 1000,
+      "spell": 501970,
+      "healing": false,
+      "equals": 1000
+    },
+    {
+      "action": "assert",
+      "label": "n24 has the Necromancer output ratio 1.2510",
+      "actor": "n24",
+      "metric": "battleground_output_ratio",
+      "min": 1.2509,
+      "max": 1.2511
+    },
+    {
+      "action": "assert",
+      "label": "n24 damage done pipeline against the dummy for a base of 1000 is 1000",
+      "actor": "n24",
+      "metric": "spell_damage_done",
+      "spell": 501972,
+      "target": "probe",
+      "effect": 0,
+      "equals": 1000
+    },
+    {
+      "action": "assert",
+      "label": "n24 Lichfrost 501972 effect 0 read 1 is within 142-149",
+      "actor": "n24",
+      "metric": "spell_effect_value",
+      "spell": 501972,
+      "effect": 0,
+      "min": 142,
+      "max": 149
+    },
+    {
+      "action": "assert",
+      "label": "n24 Lichfrost 501972 effect 0 read 2 is within 142-149",
+      "actor": "n24",
+      "metric": "spell_effect_value",
+      "spell": 501972,
+      "effect": 0,
+      "min": 142,
+      "max": 149
+    },
+    {
+      "action": "assert",
+      "label": "n24 Lichfrost 501972 effect 0 read 3 is within 142-149",
+      "actor": "n24",
+      "metric": "spell_effect_value",
+      "spell": 501972,
+      "effect": 0,
+      "min": 142,
+      "max": 149
+    },
+    {
+      "action": "assert",
+      "label": "n24 Lichfrost 501972 effect 0 read 4 is within 142-149",
+      "actor": "n24",
+      "metric": "spell_effect_value",
+      "spell": 501972,
+      "effect": 0,
+      "min": 142,
+      "max": 149
+    },
+    {
+      "action": "assert",
+      "label": "n24 Lichfrost 501972 effect 0 read 5 is within 142-149",
+      "actor": "n24",
+      "metric": "spell_effect_value",
+      "spell": 501972,
+      "effect": 0,
+      "min": 142,
+      "max": 149
+    },
+    {
+      "action": "assert",
+      "label": "n24 scaled_output of 1000 from Lichfrost 501972 at the dummy is 1000",
+      "actor": "n24",
+      "metric": "scaled_output",
+      "target": "probe",
+      "amount": 1000,
+      "spell": 501972,
+      "healing": false,
+      "equals": 1000
+    },
+    {
+      "action": "assert",
+      "label": "n29 at the bracket top has output ratio 1",
+      "actor": "n29",
+      "metric": "battleground_output_ratio",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "n29 damage done pipeline against the dummy for a base of 1000 is 1000",
+      "actor": "n29",
+      "metric": "spell_damage_done",
+      "spell": 501972,
+      "target": "probe",
+      "effect": 0,
+      "equals": 1000
+    },
+    {
+      "action": "assert",
+      "label": "n29 Lichfrost 501972 effect 0 read 1 is within 178-186",
+      "actor": "n29",
+      "metric": "spell_effect_value",
+      "spell": 501972,
+      "effect": 0,
+      "min": 178,
+      "max": 186
+    },
+    {
+      "action": "assert",
+      "label": "n29 Lichfrost 501972 effect 0 read 2 is within 178-186",
+      "actor": "n29",
+      "metric": "spell_effect_value",
+      "spell": 501972,
+      "effect": 0,
+      "min": 178,
+      "max": 186
+    },
+    {
+      "action": "assert",
+      "label": "n29 Lichfrost 501972 effect 0 read 3 is within 178-186",
+      "actor": "n29",
+      "metric": "spell_effect_value",
+      "spell": 501972,
+      "effect": 0,
+      "min": 178,
+      "max": 186
+    },
+    {
+      "action": "assert",
+      "label": "n29 Lichfrost 501972 effect 0 read 4 is within 178-186",
+      "actor": "n29",
+      "metric": "spell_effect_value",
+      "spell": 501972,
+      "effect": 0,
+      "min": 178,
+      "max": 186
+    },
+    {
+      "action": "assert",
+      "label": "n29 Lichfrost 501972 effect 0 read 5 is within 178-186",
+      "actor": "n29",
+      "metric": "spell_effect_value",
+      "spell": 501972,
+      "effect": 0,
+      "min": 178,
+      "max": 186
+    },
+    {
+      "action": "assert",
+      "label": "n29 scaled_output of 1000 from Lichfrost 501972 at the dummy is 1000",
+      "actor": "n29",
+      "metric": "scaled_output",
+      "target": "probe",
+      "amount": 1000,
+      "spell": 501972,
+      "healing": false,
+      "equals": 1000
+    },
+    {
+      "action": "learn",
+      "actor": "n15",
+      "spell": 501970
+    },
+    {
+      "action": "learn",
+      "actor": "n24",
+      "spell": 501972
+    },
+    {
+      "action": "learn",
+      "actor": "n29",
+      "spell": 501972
+    },
+    {
+      "action": "summon",
+      "label": "A fresh dummy dn15x1 for n15 cast 1",
+      "actor": "n15",
+      "entry": 12385,
+      "as": "dn15x1",
+      "distance": 5,
+      "unowned": true
+    },
+    {
+      "action": "set_power",
+      "actor": "n15",
+      "power": 0,
+      "value": 278
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n15",
+      "spell": 501970
+    },
+    {
+      "action": "cast",
+      "label": "n15 casts Lichfrost 501970 at dn15x1 (1)",
+      "actor": "n15",
+      "spell": 501970,
+      "target": "dn15x1",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "summon",
+      "label": "A fresh dummy dn15x2 for n15 cast 2",
+      "actor": "n15",
+      "entry": 12385,
+      "as": "dn15x2",
+      "distance": 5,
+      "unowned": true
+    },
+    {
+      "action": "set_power",
+      "actor": "n15",
+      "power": 0,
+      "value": 278
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n15",
+      "spell": 501970
+    },
+    {
+      "action": "cast",
+      "label": "n15 casts Lichfrost 501970 at dn15x2 (2)",
+      "actor": "n15",
+      "spell": 501970,
+      "target": "dn15x2",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "summon",
+      "label": "A fresh dummy dn15x3 for n15 cast 3",
+      "actor": "n15",
+      "entry": 12385,
+      "as": "dn15x3",
+      "distance": 5,
+      "unowned": true
+    },
+    {
+      "action": "set_power",
+      "actor": "n15",
+      "power": 0,
+      "value": 278
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n15",
+      "spell": 501970
+    },
+    {
+      "action": "cast",
+      "label": "n15 casts Lichfrost 501970 at dn15x3 (3)",
+      "actor": "n15",
+      "spell": 501970,
+      "target": "dn15x3",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "summon",
+      "label": "A fresh dummy dn15x4 for n15 cast 4",
+      "actor": "n15",
+      "entry": 12385,
+      "as": "dn15x4",
+      "distance": 5,
+      "unowned": true
+    },
+    {
+      "action": "set_power",
+      "actor": "n15",
+      "power": 0,
+      "value": 278
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n15",
+      "spell": 501970
+    },
+    {
+      "action": "cast",
+      "label": "n15 casts Lichfrost 501970 at dn15x4 (4)",
+      "actor": "n15",
+      "spell": 501970,
+      "target": "dn15x4",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "summon",
+      "label": "A fresh dummy dn15x5 for n15 cast 5",
+      "actor": "n15",
+      "entry": 12385,
+      "as": "dn15x5",
+      "distance": 5,
+      "unowned": true
+    },
+    {
+      "action": "set_power",
+      "actor": "n15",
+      "power": 0,
+      "value": 278
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n15",
+      "spell": 501970
+    },
+    {
+      "action": "cast",
+      "label": "n15 casts Lichfrost 501970 at dn15x5 (5)",
+      "actor": "n15",
+      "spell": 501970,
+      "target": "dn15x5",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "summon",
+      "label": "A fresh dummy dn15x6 for n15 cast 6",
+      "actor": "n15",
+      "entry": 12385,
+      "as": "dn15x6",
+      "distance": 5,
+      "unowned": true
+    },
+    {
+      "action": "set_power",
+      "actor": "n15",
+      "power": 0,
+      "value": 278
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n15",
+      "spell": 501970
+    },
+    {
+      "action": "cast",
+      "label": "n15 casts Lichfrost 501970 at dn15x6 (6)",
+      "actor": "n15",
+      "spell": 501970,
+      "target": "dn15x6",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "summon",
+      "label": "A fresh dummy dn15x7 for n15 cast 7",
+      "actor": "n15",
+      "entry": 12385,
+      "as": "dn15x7",
+      "distance": 5,
+      "unowned": true
+    },
+    {
+      "action": "set_power",
+      "actor": "n15",
+      "power": 0,
+      "value": 278
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n15",
+      "spell": 501970
+    },
+    {
+      "action": "cast",
+      "label": "n15 casts Lichfrost 501970 at dn15x7 (7)",
+      "actor": "n15",
+      "spell": 501970,
+      "target": "dn15x7",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "summon",
+      "label": "A fresh dummy dn15x8 for n15 cast 8",
+      "actor": "n15",
+      "entry": 12385,
+      "as": "dn15x8",
+      "distance": 5,
+      "unowned": true
+    },
+    {
+      "action": "set_power",
+      "actor": "n15",
+      "power": 0,
+      "value": 278
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n15",
+      "spell": 501970
+    },
+    {
+      "action": "cast",
+      "label": "n15 casts Lichfrost 501970 at dn15x8 (8)",
+      "actor": "n15",
+      "spell": 501970,
+      "target": "dn15x8",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "summon",
+      "label": "A fresh dummy dn15x9 for n15 cast 9",
+      "actor": "n15",
+      "entry": 12385,
+      "as": "dn15x9",
+      "distance": 5,
+      "unowned": true
+    },
+    {
+      "action": "set_power",
+      "actor": "n15",
+      "power": 0,
+      "value": 278
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n15",
+      "spell": 501970
+    },
+    {
+      "action": "cast",
+      "label": "n15 casts Lichfrost 501970 at dn15x9 (9)",
+      "actor": "n15",
+      "spell": 501970,
+      "target": "dn15x9",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "summon",
+      "label": "A fresh dummy dn15x10 for n15 cast 10",
+      "actor": "n15",
+      "entry": 12385,
+      "as": "dn15x10",
+      "distance": 5,
+      "unowned": true
+    },
+    {
+      "action": "set_power",
+      "actor": "n15",
+      "power": 0,
+      "value": 278
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n15",
+      "spell": 501970
+    },
+    {
+      "action": "cast",
+      "label": "n15 casts Lichfrost 501970 at dn15x10 (10)",
+      "actor": "n15",
+      "spell": 501970,
+      "target": "dn15x10",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "All ten n15 casts of 501970 landed as hits, critical or not",
+      "actor": "n15",
+      "metric": "spell_damage_count",
+      "spell": 501970,
+      "equals": 10,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "n15 dealt exactly one hit with 501970 to dn15x1",
+      "actor": "n15",
+      "metric": "spell_damage_count",
+      "spell": 501970,
+      "target": "dn15x1",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "n15 dealt exactly one hit with 501970 to dn15x2",
+      "actor": "n15",
+      "metric": "spell_damage_count",
+      "spell": 501970,
+      "target": "dn15x2",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "n15 dealt exactly one hit with 501970 to dn15x3",
+      "actor": "n15",
+      "metric": "spell_damage_count",
+      "spell": 501970,
+      "target": "dn15x3",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "n15 dealt exactly one hit with 501970 to dn15x4",
+      "actor": "n15",
+      "metric": "spell_damage_count",
+      "spell": 501970,
+      "target": "dn15x4",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "n15 dealt exactly one hit with 501970 to dn15x5",
+      "actor": "n15",
+      "metric": "spell_damage_count",
+      "spell": 501970,
+      "target": "dn15x5",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "n15 dealt exactly one hit with 501970 to dn15x6",
+      "actor": "n15",
+      "metric": "spell_damage_count",
+      "spell": 501970,
+      "target": "dn15x6",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "n15 dealt exactly one hit with 501970 to dn15x7",
+      "actor": "n15",
+      "metric": "spell_damage_count",
+      "spell": 501970,
+      "target": "dn15x7",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "n15 dealt exactly one hit with 501970 to dn15x8",
+      "actor": "n15",
+      "metric": "spell_damage_count",
+      "spell": 501970,
+      "target": "dn15x8",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "n15 dealt exactly one hit with 501970 to dn15x9",
+      "actor": "n15",
+      "metric": "spell_damage_count",
+      "spell": 501970,
+      "target": "dn15x9",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "n15 dealt exactly one hit with 501970 to dn15x10",
+      "actor": "n15",
+      "metric": "spell_damage_count",
+      "spell": 501970,
+      "target": "dn15x10",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "n15",
+      "metric": "spell_damage_count",
+      "save_as": "n15_501970_dummy_hits",
+      "spell": 501970,
+      "critical": false
+    },
+    {
+      "action": "assert",
+      "label": "At least one non-critical n15 Lichfrost hit landed on a dummy",
+      "actor": "n15",
+      "metric": "spell_damage_count",
+      "min": 1,
+      "spell": 501970,
+      "critical": false
+    },
+    {
+      "action": "assert",
+      "label": "Each non-critical n15 Lichfrost 501970 hit on a dummy averages 68-72 before resist",
+      "actor": "n15",
+      "metric": "spell_damage_with_resist_total",
+      "ratio_to": "n15_501970_dummy_hits",
+      "min": 68,
+      "max": 72,
+      "spell": 501970,
+      "critical": false
+    },
+    {
+      "action": "assert",
+      "label": "Largest non-critical n15 Lichfrost 501970 hit landed on a dummy is at most 72",
+      "actor": "n15",
+      "metric": "spell_damage_max",
+      "max": 72,
+      "spell": 501970,
+      "critical": false
+    },
+    {
+      "action": "summon",
+      "label": "A fresh dummy dn24x1 for n24 cast 1",
+      "actor": "n24",
+      "entry": 12385,
+      "as": "dn24x1",
+      "distance": 5,
+      "unowned": true
+    },
+    {
+      "action": "set_power",
+      "actor": "n24",
+      "power": 0,
+      "value": 467
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n24",
+      "spell": 501972
+    },
+    {
+      "action": "cast",
+      "label": "n24 casts Lichfrost 501972 at dn24x1 (1)",
+      "actor": "n24",
+      "spell": 501972,
+      "target": "dn24x1",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3300
+    },
+    {
+      "action": "summon",
+      "label": "A fresh dummy dn24x2 for n24 cast 2",
+      "actor": "n24",
+      "entry": 12385,
+      "as": "dn24x2",
+      "distance": 5,
+      "unowned": true
+    },
+    {
+      "action": "set_power",
+      "actor": "n24",
+      "power": 0,
+      "value": 467
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n24",
+      "spell": 501972
+    },
+    {
+      "action": "cast",
+      "label": "n24 casts Lichfrost 501972 at dn24x2 (2)",
+      "actor": "n24",
+      "spell": 501972,
+      "target": "dn24x2",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3300
+    },
+    {
+      "action": "summon",
+      "label": "A fresh dummy dn24x3 for n24 cast 3",
+      "actor": "n24",
+      "entry": 12385,
+      "as": "dn24x3",
+      "distance": 5,
+      "unowned": true
+    },
+    {
+      "action": "set_power",
+      "actor": "n24",
+      "power": 0,
+      "value": 467
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n24",
+      "spell": 501972
+    },
+    {
+      "action": "cast",
+      "label": "n24 casts Lichfrost 501972 at dn24x3 (3)",
+      "actor": "n24",
+      "spell": 501972,
+      "target": "dn24x3",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3300
+    },
+    {
+      "action": "summon",
+      "label": "A fresh dummy dn24x4 for n24 cast 4",
+      "actor": "n24",
+      "entry": 12385,
+      "as": "dn24x4",
+      "distance": 5,
+      "unowned": true
+    },
+    {
+      "action": "set_power",
+      "actor": "n24",
+      "power": 0,
+      "value": 467
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n24",
+      "spell": 501972
+    },
+    {
+      "action": "cast",
+      "label": "n24 casts Lichfrost 501972 at dn24x4 (4)",
+      "actor": "n24",
+      "spell": 501972,
+      "target": "dn24x4",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3300
+    },
+    {
+      "action": "summon",
+      "label": "A fresh dummy dn24x5 for n24 cast 5",
+      "actor": "n24",
+      "entry": 12385,
+      "as": "dn24x5",
+      "distance": 5,
+      "unowned": true
+    },
+    {
+      "action": "set_power",
+      "actor": "n24",
+      "power": 0,
+      "value": 467
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n24",
+      "spell": 501972
+    },
+    {
+      "action": "cast",
+      "label": "n24 casts Lichfrost 501972 at dn24x5 (5)",
+      "actor": "n24",
+      "spell": 501972,
+      "target": "dn24x5",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3300
+    },
+    {
+      "action": "summon",
+      "label": "A fresh dummy dn24x6 for n24 cast 6",
+      "actor": "n24",
+      "entry": 12385,
+      "as": "dn24x6",
+      "distance": 5,
+      "unowned": true
+    },
+    {
+      "action": "set_power",
+      "actor": "n24",
+      "power": 0,
+      "value": 467
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n24",
+      "spell": 501972
+    },
+    {
+      "action": "cast",
+      "label": "n24 casts Lichfrost 501972 at dn24x6 (6)",
+      "actor": "n24",
+      "spell": 501972,
+      "target": "dn24x6",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3300
+    },
+    {
+      "action": "summon",
+      "label": "A fresh dummy dn24x7 for n24 cast 7",
+      "actor": "n24",
+      "entry": 12385,
+      "as": "dn24x7",
+      "distance": 5,
+      "unowned": true
+    },
+    {
+      "action": "set_power",
+      "actor": "n24",
+      "power": 0,
+      "value": 467
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n24",
+      "spell": 501972
+    },
+    {
+      "action": "cast",
+      "label": "n24 casts Lichfrost 501972 at dn24x7 (7)",
+      "actor": "n24",
+      "spell": 501972,
+      "target": "dn24x7",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3300
+    },
+    {
+      "action": "summon",
+      "label": "A fresh dummy dn24x8 for n24 cast 8",
+      "actor": "n24",
+      "entry": 12385,
+      "as": "dn24x8",
+      "distance": 5,
+      "unowned": true
+    },
+    {
+      "action": "set_power",
+      "actor": "n24",
+      "power": 0,
+      "value": 467
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n24",
+      "spell": 501972
+    },
+    {
+      "action": "cast",
+      "label": "n24 casts Lichfrost 501972 at dn24x8 (8)",
+      "actor": "n24",
+      "spell": 501972,
+      "target": "dn24x8",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3300
+    },
+    {
+      "action": "summon",
+      "label": "A fresh dummy dn24x9 for n24 cast 9",
+      "actor": "n24",
+      "entry": 12385,
+      "as": "dn24x9",
+      "distance": 5,
+      "unowned": true
+    },
+    {
+      "action": "set_power",
+      "actor": "n24",
+      "power": 0,
+      "value": 467
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n24",
+      "spell": 501972
+    },
+    {
+      "action": "cast",
+      "label": "n24 casts Lichfrost 501972 at dn24x9 (9)",
+      "actor": "n24",
+      "spell": 501972,
+      "target": "dn24x9",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3300
+    },
+    {
+      "action": "summon",
+      "label": "A fresh dummy dn24x10 for n24 cast 10",
+      "actor": "n24",
+      "entry": 12385,
+      "as": "dn24x10",
+      "distance": 5,
+      "unowned": true
+    },
+    {
+      "action": "set_power",
+      "actor": "n24",
+      "power": 0,
+      "value": 467
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n24",
+      "spell": 501972
+    },
+    {
+      "action": "cast",
+      "label": "n24 casts Lichfrost 501972 at dn24x10 (10)",
+      "actor": "n24",
+      "spell": 501972,
+      "target": "dn24x10",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3300
+    },
+    {
+      "action": "assert",
+      "label": "All ten n24 casts of 501972 landed as hits, critical or not",
+      "actor": "n24",
+      "metric": "spell_damage_count",
+      "spell": 501972,
+      "equals": 10,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "n24 dealt exactly one hit with 501972 to dn24x1",
+      "actor": "n24",
+      "metric": "spell_damage_count",
+      "spell": 501972,
+      "target": "dn24x1",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "n24 dealt exactly one hit with 501972 to dn24x2",
+      "actor": "n24",
+      "metric": "spell_damage_count",
+      "spell": 501972,
+      "target": "dn24x2",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "n24 dealt exactly one hit with 501972 to dn24x3",
+      "actor": "n24",
+      "metric": "spell_damage_count",
+      "spell": 501972,
+      "target": "dn24x3",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "n24 dealt exactly one hit with 501972 to dn24x4",
+      "actor": "n24",
+      "metric": "spell_damage_count",
+      "spell": 501972,
+      "target": "dn24x4",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "n24 dealt exactly one hit with 501972 to dn24x5",
+      "actor": "n24",
+      "metric": "spell_damage_count",
+      "spell": 501972,
+      "target": "dn24x5",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "n24 dealt exactly one hit with 501972 to dn24x6",
+      "actor": "n24",
+      "metric": "spell_damage_count",
+      "spell": 501972,
+      "target": "dn24x6",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "n24 dealt exactly one hit with 501972 to dn24x7",
+      "actor": "n24",
+      "metric": "spell_damage_count",
+      "spell": 501972,
+      "target": "dn24x7",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "n24 dealt exactly one hit with 501972 to dn24x8",
+      "actor": "n24",
+      "metric": "spell_damage_count",
+      "spell": 501972,
+      "target": "dn24x8",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "n24 dealt exactly one hit with 501972 to dn24x9",
+      "actor": "n24",
+      "metric": "spell_damage_count",
+      "spell": 501972,
+      "target": "dn24x9",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "n24 dealt exactly one hit with 501972 to dn24x10",
+      "actor": "n24",
+      "metric": "spell_damage_count",
+      "spell": 501972,
+      "target": "dn24x10",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "n24",
+      "metric": "spell_damage_count",
+      "save_as": "n24_501972_dummy_hits",
+      "spell": 501972,
+      "critical": false
+    },
+    {
+      "action": "assert",
+      "label": "At least one non-critical n24 Lichfrost hit landed on a dummy",
+      "actor": "n24",
+      "metric": "spell_damage_count",
+      "min": 1,
+      "spell": 501972,
+      "critical": false
+    },
+    {
+      "action": "assert",
+      "label": "Each non-critical n24 Lichfrost 501972 hit on a dummy averages 142-149 before resist",
+      "actor": "n24",
+      "metric": "spell_damage_with_resist_total",
+      "ratio_to": "n24_501972_dummy_hits",
+      "min": 142,
+      "max": 149,
+      "spell": 501972,
+      "critical": false
+    },
+    {
+      "action": "assert",
+      "label": "Largest non-critical n24 Lichfrost 501972 hit landed on a dummy is at most 149",
+      "actor": "n24",
+      "metric": "spell_damage_max",
+      "max": 149,
+      "spell": 501972,
+      "critical": false
+    },
+    {
+      "action": "summon",
+      "label": "A fresh dummy dn29x1 for n29 cast 1",
+      "actor": "n29",
+      "entry": 12385,
+      "as": "dn29x1",
+      "distance": 5,
+      "unowned": true
+    },
+    {
+      "action": "set_power",
+      "actor": "n29",
+      "power": 0,
+      "value": 602
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n29",
+      "spell": 501972
+    },
+    {
+      "action": "cast",
+      "label": "n29 casts Lichfrost 501972 at dn29x1 (1)",
+      "actor": "n29",
+      "spell": 501972,
+      "target": "dn29x1",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3300
+    },
+    {
+      "action": "summon",
+      "label": "A fresh dummy dn29x2 for n29 cast 2",
+      "actor": "n29",
+      "entry": 12385,
+      "as": "dn29x2",
+      "distance": 5,
+      "unowned": true
+    },
+    {
+      "action": "set_power",
+      "actor": "n29",
+      "power": 0,
+      "value": 602
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n29",
+      "spell": 501972
+    },
+    {
+      "action": "cast",
+      "label": "n29 casts Lichfrost 501972 at dn29x2 (2)",
+      "actor": "n29",
+      "spell": 501972,
+      "target": "dn29x2",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3300
+    },
+    {
+      "action": "summon",
+      "label": "A fresh dummy dn29x3 for n29 cast 3",
+      "actor": "n29",
+      "entry": 12385,
+      "as": "dn29x3",
+      "distance": 5,
+      "unowned": true
+    },
+    {
+      "action": "set_power",
+      "actor": "n29",
+      "power": 0,
+      "value": 602
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n29",
+      "spell": 501972
+    },
+    {
+      "action": "cast",
+      "label": "n29 casts Lichfrost 501972 at dn29x3 (3)",
+      "actor": "n29",
+      "spell": 501972,
+      "target": "dn29x3",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3300
+    },
+    {
+      "action": "summon",
+      "label": "A fresh dummy dn29x4 for n29 cast 4",
+      "actor": "n29",
+      "entry": 12385,
+      "as": "dn29x4",
+      "distance": 5,
+      "unowned": true
+    },
+    {
+      "action": "set_power",
+      "actor": "n29",
+      "power": 0,
+      "value": 602
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n29",
+      "spell": 501972
+    },
+    {
+      "action": "cast",
+      "label": "n29 casts Lichfrost 501972 at dn29x4 (4)",
+      "actor": "n29",
+      "spell": 501972,
+      "target": "dn29x4",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3300
+    },
+    {
+      "action": "summon",
+      "label": "A fresh dummy dn29x5 for n29 cast 5",
+      "actor": "n29",
+      "entry": 12385,
+      "as": "dn29x5",
+      "distance": 5,
+      "unowned": true
+    },
+    {
+      "action": "set_power",
+      "actor": "n29",
+      "power": 0,
+      "value": 602
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n29",
+      "spell": 501972
+    },
+    {
+      "action": "cast",
+      "label": "n29 casts Lichfrost 501972 at dn29x5 (5)",
+      "actor": "n29",
+      "spell": 501972,
+      "target": "dn29x5",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3300
+    },
+    {
+      "action": "summon",
+      "label": "A fresh dummy dn29x6 for n29 cast 6",
+      "actor": "n29",
+      "entry": 12385,
+      "as": "dn29x6",
+      "distance": 5,
+      "unowned": true
+    },
+    {
+      "action": "set_power",
+      "actor": "n29",
+      "power": 0,
+      "value": 602
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n29",
+      "spell": 501972
+    },
+    {
+      "action": "cast",
+      "label": "n29 casts Lichfrost 501972 at dn29x6 (6)",
+      "actor": "n29",
+      "spell": 501972,
+      "target": "dn29x6",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3300
+    },
+    {
+      "action": "summon",
+      "label": "A fresh dummy dn29x7 for n29 cast 7",
+      "actor": "n29",
+      "entry": 12385,
+      "as": "dn29x7",
+      "distance": 5,
+      "unowned": true
+    },
+    {
+      "action": "set_power",
+      "actor": "n29",
+      "power": 0,
+      "value": 602
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n29",
+      "spell": 501972
+    },
+    {
+      "action": "cast",
+      "label": "n29 casts Lichfrost 501972 at dn29x7 (7)",
+      "actor": "n29",
+      "spell": 501972,
+      "target": "dn29x7",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3300
+    },
+    {
+      "action": "summon",
+      "label": "A fresh dummy dn29x8 for n29 cast 8",
+      "actor": "n29",
+      "entry": 12385,
+      "as": "dn29x8",
+      "distance": 5,
+      "unowned": true
+    },
+    {
+      "action": "set_power",
+      "actor": "n29",
+      "power": 0,
+      "value": 602
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n29",
+      "spell": 501972
+    },
+    {
+      "action": "cast",
+      "label": "n29 casts Lichfrost 501972 at dn29x8 (8)",
+      "actor": "n29",
+      "spell": 501972,
+      "target": "dn29x8",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3300
+    },
+    {
+      "action": "summon",
+      "label": "A fresh dummy dn29x9 for n29 cast 9",
+      "actor": "n29",
+      "entry": 12385,
+      "as": "dn29x9",
+      "distance": 5,
+      "unowned": true
+    },
+    {
+      "action": "set_power",
+      "actor": "n29",
+      "power": 0,
+      "value": 602
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n29",
+      "spell": 501972
+    },
+    {
+      "action": "cast",
+      "label": "n29 casts Lichfrost 501972 at dn29x9 (9)",
+      "actor": "n29",
+      "spell": 501972,
+      "target": "dn29x9",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3300
+    },
+    {
+      "action": "summon",
+      "label": "A fresh dummy dn29x10 for n29 cast 10",
+      "actor": "n29",
+      "entry": 12385,
+      "as": "dn29x10",
+      "distance": 5,
+      "unowned": true
+    },
+    {
+      "action": "set_power",
+      "actor": "n29",
+      "power": 0,
+      "value": 602
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n29",
+      "spell": 501972
+    },
+    {
+      "action": "cast",
+      "label": "n29 casts Lichfrost 501972 at dn29x10 (10)",
+      "actor": "n29",
+      "spell": 501972,
+      "target": "dn29x10",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3300
+    },
+    {
+      "action": "assert",
+      "label": "All ten n29 casts of 501972 landed as hits, critical or not",
+      "actor": "n29",
+      "metric": "spell_damage_count",
+      "spell": 501972,
+      "equals": 10,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "n29 dealt exactly one hit with 501972 to dn29x1",
+      "actor": "n29",
+      "metric": "spell_damage_count",
+      "spell": 501972,
+      "target": "dn29x1",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "n29 dealt exactly one hit with 501972 to dn29x2",
+      "actor": "n29",
+      "metric": "spell_damage_count",
+      "spell": 501972,
+      "target": "dn29x2",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "n29 dealt exactly one hit with 501972 to dn29x3",
+      "actor": "n29",
+      "metric": "spell_damage_count",
+      "spell": 501972,
+      "target": "dn29x3",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "n29 dealt exactly one hit with 501972 to dn29x4",
+      "actor": "n29",
+      "metric": "spell_damage_count",
+      "spell": 501972,
+      "target": "dn29x4",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "n29 dealt exactly one hit with 501972 to dn29x5",
+      "actor": "n29",
+      "metric": "spell_damage_count",
+      "spell": 501972,
+      "target": "dn29x5",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "n29 dealt exactly one hit with 501972 to dn29x6",
+      "actor": "n29",
+      "metric": "spell_damage_count",
+      "spell": 501972,
+      "target": "dn29x6",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "n29 dealt exactly one hit with 501972 to dn29x7",
+      "actor": "n29",
+      "metric": "spell_damage_count",
+      "spell": 501972,
+      "target": "dn29x7",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "n29 dealt exactly one hit with 501972 to dn29x8",
+      "actor": "n29",
+      "metric": "spell_damage_count",
+      "spell": 501972,
+      "target": "dn29x8",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "n29 dealt exactly one hit with 501972 to dn29x9",
+      "actor": "n29",
+      "metric": "spell_damage_count",
+      "spell": 501972,
+      "target": "dn29x9",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "n29 dealt exactly one hit with 501972 to dn29x10",
+      "actor": "n29",
+      "metric": "spell_damage_count",
+      "spell": 501972,
+      "target": "dn29x10",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "n29",
+      "metric": "spell_damage_count",
+      "save_as": "n29_501972_dummy_hits",
+      "spell": 501972,
+      "critical": false
+    },
+    {
+      "action": "assert",
+      "label": "At least one non-critical n29 Lichfrost hit landed on a dummy",
+      "actor": "n29",
+      "metric": "spell_damage_count",
+      "min": 1,
+      "spell": 501972,
+      "critical": false
+    },
+    {
+      "action": "assert",
+      "label": "Each non-critical n29 Lichfrost 501972 hit on a dummy averages 178-186 before resist",
+      "actor": "n29",
+      "metric": "spell_damage_with_resist_total",
+      "ratio_to": "n29_501972_dummy_hits",
+      "min": 178,
+      "max": 186,
+      "spell": 501972,
+      "critical": false
+    },
+    {
+      "action": "assert",
+      "label": "Largest non-critical n29 Lichfrost 501972 hit landed on a dummy is at most 186",
+      "actor": "n29",
+      "metric": "spell_damage_max",
+      "max": 186,
+      "spell": 501972,
+      "critical": false
+    },
+    {
+      "action": "teleport",
+      "label": "n15 leaves Warsong Gulch by teleport, as combat blocks the leave packet",
+      "actor": "n15",
+      "ignore_access": true,
+      "map": 0,
+      "x": -8914,
+      "y": -133,
+      "z": 80.6
+    },
+    {
+      "action": "assert",
+      "label": "n15 leaves Warsong Gulch",
+      "actor": "n15",
+      "metric": "map_id",
+      "equals": 0,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "n15 output ratio is 1 after leaving",
+      "actor": "n15",
+      "metric": "battleground_output_ratio",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "After leaving, n15 Lichfrost 501970 effect 0 is the own-level 68-72",
+      "actor": "n15",
+      "metric": "spell_effect_value",
+      "spell": 501970,
+      "effect": 0,
+      "min": 68,
+      "max": 72
+    },
+    {
+      "action": "teleport",
+      "label": "n24 leaves Warsong Gulch by teleport, as combat blocks the leave packet",
+      "actor": "n24",
+      "ignore_access": true,
+      "map": 0,
+      "x": -8914,
+      "y": -133,
+      "z": 80.6
+    },
+    {
+      "action": "assert",
+      "label": "n24 leaves Warsong Gulch",
+      "actor": "n24",
+      "metric": "map_id",
+      "equals": 0,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "n24 output ratio is 1 after leaving",
+      "actor": "n24",
+      "metric": "battleground_output_ratio",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "After leaving, n24 Lichfrost 501972 effect 0 is the own-level 169-177",
+      "actor": "n24",
+      "metric": "spell_effect_value",
+      "spell": 501972,
+      "effect": 0,
+      "min": 169,
+      "max": 177
+    }
+  ]
+}

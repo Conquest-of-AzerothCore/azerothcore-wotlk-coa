@@ -294,8 +294,25 @@ void CoAAddDungeonReleaseCheckpoint(uint32 mapId, uint32 bossId, Position const&
     g_checkpoints[mapId].push_back({ bossId, position });
 }
 
+class ascension_dungeon_last_player : public PlayerScript
+{
+public:
+    ascension_dungeon_last_player() : PlayerScript("ascension_dungeon_last_player", { PLAYERHOOK_ON_UPDATE }) { }
+
+    void OnPlayerUpdate(Player* player, uint32) override
+    {
+        if (player->m_InstanceValid || player->GetGroup())
+            return;
+
+        Map* map = player->FindMap();
+        if (map && map->IsDungeon() && !map->IsRaid() && map->GetPlayersCountExceptGMs() == 1)
+            player->m_InstanceValid = true;
+    }
+};
+
 void AddSC_AscensionDungeonRelease()
 {
     new ascension_dungeon_release_player();
     new ascension_dungeon_release_map();
+    new ascension_dungeon_last_player();
 }

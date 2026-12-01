@@ -12,6 +12,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+import threading
 import time
 
 from check_change_boundaries import ROOT, changed_paths
@@ -33,6 +34,10 @@ ENGINE_FILES = ['src/server/game/Entities/Unit/Unit.cpp', 'src/server/game/Entit
                 'src/server/game/Spells/SpellInfoCorrections.cpp', 'src/server/game/Spells/SpellMgr.cpp',
                 'src/server/game/Spells/SpellMgr.h', 'src/server/game/Spells/SpellScript.cpp',
                 'src/server/game/Spells/Auras/SpellAuraEffects.cpp', 'src/server/game/Spells/Auras/SpellAuras.cpp']
+COMMAND_TIMEOUT = 120
+HEAVY_TIMEOUT = 240
+HEAVY_JOBS = 6
+HEAVY_SCRIPTS = {CONFORMANCE + 'test_kinds.py', CONFORMANCE + 'test_coverage.py', CONFORMANCE + 'snapshots.py'}
 CONTROL_FILES = {'tools/check_source.py', 'tools/test_source.py', '.github/workflows/quality.yml'}
 SUITES = {
     'source-tools': {
@@ -40,6 +45,11 @@ SUITES = {
                   GAMEPLAY + 'batch.py', GAMEPLAY + 'catalog.py', GAMEPLAY + 'run.py'],
         'commands': [['tools/test_source.py'], ['tools/test_change_boundaries.py'], ['tools/test_registrations.py'],
                      ['tools/test_comments.py'], ['tools/test_verify_all.py']],
+    },
+    'class-buffs': {
+        'paths': ['tools/coa_class_buffs.py', 'tools/test_coa_class_buffs.py',
+                  'data/sql/updates/pending_db_world/*.sql'],
+        'commands': [['tools/test_coa_class_buffs.py']],
     },
     'molten-core-sql': {
         'paths': ['data/sql/updates/pending_db_world/*molten_core*.sql'],
@@ -198,12 +208,16 @@ def commands_for(selection, base, all_checks=False, allow_historical_sql=False):
             *snapshots]
 
 
+def is_heavy(arguments):
+    return bool(arguments) and arguments[0] in HEAVY_SCRIPTS
+
+
 def run_command(arguments, root, environment):
     started = time.monotonic()
     record = {'command': [sys.executable, '-B', *arguments], 'status': 'failed'}
     try:
         result = subprocess.run(record['command'], cwd=root, capture_output=True, text=True,
-                                timeout=120, env=environment)
+                                timeout=HEAVY_TIMEOUT if is_heavy(arguments) else COMMAND_TIMEOUT, env=environment)
         record.update(status='passed' if result.returncode == 0 else 'failed', returncode=result.returncode,
                       output=(result.stdout + result.stderr)[-20000:])
     except (OSError, subprocess.TimeoutExpired) as error:
@@ -212,14 +226,22 @@ def run_command(arguments, root, environment):
     return record
 
 
-def execute(commands, root=ROOT, jobs=None):
+def execute(commands, root=ROOT, jobs=None, heavy_jobs=HEAVY_JOBS):
     environment = dict(os.environ)
     environment.pop('PYTHONOPTIMIZE', None)
     workers = max(1, min(jobs or os.cpu_count() or 1, len(commands))) if commands else 1
     if workers <= 1:
         return [run_command(arguments, root, environment) for arguments in commands]
+    heavy_slots = threading.BoundedSemaphore(max(1, heavy_jobs))
+
+    def run(arguments):
+        if not is_heavy(arguments):
+            return run_command(arguments, root, environment)
+        with heavy_slots:
+            return run_command(arguments, root, environment)
+
     with ThreadPoolExecutor(max_workers=workers) as pool:
-        return list(pool.map(lambda arguments: run_command(arguments, root, environment), commands))
+        return list(pool.map(run, commands))
 
 
 def main(argv=None):
@@ -231,6 +253,9 @@ def main(argv=None):
                         help='Only for an explicitly authorized SQL exception; CI uses its maintainer label')
     parser.add_argument('--github-output', type=Path, help='Append the client_compat selection for the CI build step')
     parser.add_argument('--jobs', type=int, help='Concurrent commands to run; defaults to the CPU count')
+    parser.add_argument('--heavy-jobs', type=int, default=HEAVY_JOBS,
+                        help='Concurrent heavy commands (test_kinds, test_coverage, snapshot checks); default '
+                             + str(HEAVY_JOBS))
     args = parser.parse_args(argv)
     try:
         paths = changed_paths(args.base)
@@ -249,7 +274,7 @@ def main(argv=None):
             with args.github_output.open('a', encoding='utf-8') as output:
                 output.write('client_compat=' + str(selection['client_compat']).lower() + '\n')
         if not args.plan:
-            result['results'] = execute(commands, jobs=args.jobs)
+            result['results'] = execute(commands, jobs=args.jobs, heavy_jobs=args.heavy_jobs)
             result['status'] = 'failed' if any(r['status'] == 'failed' for r in result['results']) else 'passed'
         print(json.dumps(result, indent=2))
         return int(result['status'] == 'failed')

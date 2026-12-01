@@ -1,0 +1,218 @@
+{
+  "schema": 1,
+  "name": "Bearskin leaves a shared smoke cloud's duration unchanged for the Primalist and other enemies",
+  "contract": [
+    "Bearskin 800094 reduces the duration of root, stun and incapacitate effects on the Primalist by 30% (OD-14 A; incapacitate includes MECHANIC_DISORIENTED 2, OQ-1). The reduction belongs to auras the Primalist owns. A persistent area aura belongs to its dynamic object and is shared by every unit inside it, so a Primalist entering it must not change its duration for anyone.",
+    "A Witch Hunter's Smoke Grenade 805756 (Spell.dbc Mechanic 2, Effect[0] SPELL_EFFECT_PERSISTENT_AREA_AURA, DurationIndex 31 = 8000 ms) covers a Horde Primalist with an active Bearskin and a Horde mage, both PvP-enabled. Right after the cast the cloud, the mage's smoke aura and the Primalist's smoke aura all keep more than 6800 ms of 8000 ms; a 30% cut would leave at most 5600 ms.",
+    "Control: a Blind 2094 (Mechanic 2, DurationIndex 1 = 10000 ms) that the Primalist owns, applied directly, lasts 7000 ms, and the same Blind on the mage keeps 10000 ms."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -9617.41,
+    "y": -288,
+    "z": 57.65,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "hunter",
+      "race": 1,
+      "class": 15,
+      "level": 60
+    },
+    {
+      "id": "primalist",
+      "race": 2,
+      "class": 31,
+      "level": 60
+    },
+    {
+      "id": "other",
+      "race": 2,
+      "class": 8,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "teleport",
+      "actor": "hunter",
+      "map": 0,
+      "x": -9617.41,
+      "y": -288,
+      "z": 57.65,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "primalist",
+      "map": 0,
+      "x": -9614.41,
+      "y": -288,
+      "z": 57.65,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "other",
+      "map": 0,
+      "x": -9613.41,
+      "y": -288,
+      "z": 57.65,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1000,
+      "label": "Let fixture teleports settle"
+    },
+    {
+      "action": "pvp",
+      "actor": "hunter",
+      "enabled": true
+    },
+    {
+      "action": "pvp",
+      "actor": "primalist",
+      "enabled": true
+    },
+    {
+      "action": "pvp",
+      "actor": "other",
+      "enabled": true
+    },
+    {
+      "action": "learn",
+      "actor": "hunter",
+      "spell": 805756
+    },
+    {
+      "action": "learn",
+      "actor": "primalist",
+      "spell": 800094
+    },
+    {
+      "action": "set_power",
+      "actor": "primalist",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "cast",
+      "actor": "primalist",
+      "spell": 800094
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Primalist carries their own Bearskin",
+      "actor": "primalist",
+      "metric": "aura",
+      "spell": 800094,
+      "caster": "primalist",
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "hunter",
+      "spell": 805756
+    },
+    {
+      "action": "assert",
+      "label": "The hostile smoke cloud exists",
+      "actor": "hunter",
+      "metric": "dynamic_object",
+      "spell": 805756,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "The Primalist inside the cloud receives the shared smoke aura",
+      "actor": "primalist",
+      "metric": "aura",
+      "spell": 805756,
+      "caster": "hunter",
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "The other enemy inside the cloud receives the same smoke aura",
+      "actor": "other",
+      "metric": "aura",
+      "spell": 805756,
+      "caster": "hunter",
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "The cloud keeps its 8-second lifetime after Bearskin's owner enters it",
+      "actor": "hunter",
+      "metric": "dynamic_object_duration_ms",
+      "spell": 805756,
+      "min": 6800,
+      "max": 8000
+    },
+    {
+      "action": "assert",
+      "label": "The other enemy's smoke is not shortened by the Primalist's Bearskin",
+      "actor": "other",
+      "metric": "aura_duration_ms",
+      "spell": 805756,
+      "caster": "hunter",
+      "min": 6800,
+      "max": 8000
+    },
+    {
+      "action": "assert",
+      "label": "The shared smoke on the Primalist is not shortened either",
+      "actor": "primalist",
+      "metric": "aura_duration_ms",
+      "spell": 805756,
+      "caster": "hunter",
+      "min": 6800,
+      "max": 8000
+    },
+    {
+      "action": "set_aura",
+      "actor": "primalist",
+      "spell": 2094,
+      "stacks": 1,
+      "caster": "hunter"
+    },
+    {
+      "action": "set_aura",
+      "actor": "other",
+      "spell": 2094,
+      "stacks": 1,
+      "caster": "hunter"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Bearskin still shortens a Blind the Primalist owns to 7 seconds",
+      "actor": "primalist",
+      "metric": "aura_duration_ms",
+      "spell": 2094,
+      "caster": "hunter",
+      "min": 6500,
+      "max": 7000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the same Blind on the other enemy keeps its 10 seconds",
+      "actor": "other",
+      "metric": "aura_duration_ms",
+      "spell": 2094,
+      "caster": "hunter",
+      "min": 9500,
+      "max": 10000
+    }
+  ]
+}

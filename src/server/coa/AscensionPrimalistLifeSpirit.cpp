@@ -1,7 +1,12 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
+#include "AscensionBattlegroundCombat.h"
+#include "CellImpl.h"
+#include "GridNotifiers.h"
+#include "GridNotifiersImpl.h"
 #include "Player.h"
 #include "ScriptMgr.h"
+#include "Spell.h"
 #include "SpellInfo.h"
 #include "SpellScript.h"
 #include "TemporarySummon.h"
@@ -102,17 +107,48 @@ public:
         if (!owner || !owner->IsPlayer() || owner->getClass() != CLASS_WILDWALKER)
             return;
 
-        value += 0.2f * (std::max(0, const_cast<Unit*>(owner)->SpellBaseDamageBonusDone(SPELL_SCHOOL_MASK_NATURE)) +
-            std::max(0.0f, owner->GetTotalAttackPowerValue(BASE_ATTACK)));
+        AscensionBattlegroundCombat::StatTermReader const terms(const_cast<Unit*>(owner)->ToPlayer(), info, index);
+        value += 0.2f * (std::max(0, terms.SpellPower(SPELL_SCHOOL_MASK_NATURE)) +
+            std::max(0.0f, terms.AttackPower(BASE_ATTACK)));
     }
+};
+
+class NearestPartyUnitOtherThanSpiritCheck
+{
+public:
+    NearestPartyUnitOtherThanSpiritCheck(float range, Unit* caster, SpellInfo const* info, ConditionList* conditions)
+        : _partyCheck(range, caster, info, TARGET_CHECK_PARTY, conditions) { }
+
+    bool operator()(WorldObject* object)
+    {
+        return !(object->IsCreature() && object->GetEntry() == SpiritOfLife) && _partyCheck(object);
+    }
+
+private:
+    Acore::WorldObjectSpellNearbyTargetCheck _partyCheck;
 };
 
 class spell_ascension_lesser_spirit_charge : public SpellScript
 {
     PrepareSpellScript(spell_ascension_lesser_spirit_charge);
 
+    WorldObject* NearestPartyUnitOtherThanSpirit()
+    {
+        Unit* caster = GetCaster();
+        float range = GetSpellInfo()->GetMaxRange(true, caster, GetSpell());
+        NearestPartyUnitOtherThanSpiritCheck check(range, caster, GetSpellInfo(),
+            GetSpellInfo()->Effects[EFFECT_0].ImplicitTargetConditions);
+        WorldObject* nearest = nullptr;
+        Acore::WorldObjectLastSearcher<NearestPartyUnitOtherThanSpiritCheck> searcher(caster, nearest, check,
+            GRID_MAP_TYPE_MASK_CREATURE | GRID_MAP_TYPE_MASK_PLAYER);
+        Cell::VisitObjects(caster, searcher, range);
+        return nearest;
+    }
+
     void SelectDestination(WorldObject*& target)
     {
+        if (target && target->IsCreature() && target->GetEntry() == SpiritOfLife)
+            target = NearestPartyUnitOtherThanSpirit();
         if (!target)
             return;
 
@@ -124,6 +160,8 @@ class spell_ascension_lesser_spirit_charge : public SpellScript
     {
         OnObjectTargetSelect += SpellObjectTargetSelectFn(spell_ascension_lesser_spirit_charge::SelectDestination,
             EFFECT_0, TARGET_UNIT_NEARBY_PARTY);
+        OnObjectTargetSelect += SpellObjectTargetSelectFn(spell_ascension_lesser_spirit_charge::SelectDestination,
+            EFFECT_1, TARGET_UNIT_NEARBY_PARTY);
     }
 };
 }

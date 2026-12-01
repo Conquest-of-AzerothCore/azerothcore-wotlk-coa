@@ -1,10 +1,12 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
+#include "DBCStores.h"
 #include "Player.h"
 #include "ScriptMgr.h"
 #include "Spell.h"
 #include "SpellInfo.h"
 #include "SpellMgr.h"
+#include "SpellScript.h"
 
 namespace
 {
@@ -12,8 +14,14 @@ enum PulverizeSpells : uint32
 {
     TotemicSmash = 800178,
     Pulverize = 301087,
-    SmashArea = 500945
+    SmashArea = 500945,
+    EightYardRadius = 14
 };
+
+bool IsTotemicSmash(uint32 id)
+{
+    return id == TotemicSmash || id == 803914 || (id >= 802553 && id <= 802557);
+}
 
 class primalist_pulverize_metadata : public GlobalScript
 {
@@ -28,6 +36,9 @@ public:
             info->Effects[EFFECT_0].TargetA = SpellImplicitTargetInfo(TARGET_DEST_DEST);
             info->Effects[EFFECT_0].TargetB = SpellImplicitTargetInfo(TARGET_UNIT_DEST_AREA_ENEMY);
         }
+        if (IsTotemicSmash(info->Id) && info->SpellFamilyName == 37 &&
+            info->Effects[EFFECT_1].Effect == SPELL_EFFECT_SCHOOL_DAMAGE)
+            info->Effects[EFFECT_1].RadiusEntry = sSpellRadiusStore.LookupEntry(EightYardRadius);
     }
 };
 
@@ -56,10 +67,45 @@ public:
         caster->CastSpell(targets, sSpellMgr->GetSpellInfo(SmashArea), &values, TRIGGERED_FULL_MASK);
     }
 };
+
+class spell_ascension_totemic_smash : public SpellScript
+{
+    PrepareSpellScript(spell_ascension_totemic_smash);
+
+    bool Validate(SpellInfo const*) override
+    {
+        return ValidateSpellInfo({SmashArea});
+    }
+
+    void LimitVictims(std::list<WorldObject*>& targets)
+    {
+        std::size_t const limit = sSpellMgr->AssertSpellInfo(SmashArea)->MaxAffectedTargets;
+        if (!limit)
+            return;
+        Unit* primary = GetExplTargetUnit();
+        std::size_t const before = targets.size();
+        if (primary)
+            targets.remove(primary);
+        bool const primaryVictim = targets.size() != before;
+        WorldObject const* centre = primary ? static_cast<WorldObject const*>(primary) : GetCaster();
+        targets.sort(Acore::ObjectDistanceOrderPred(centre));
+        if (targets.size() > limit - primaryVictim)
+            targets.resize(limit - primaryVictim);
+        if (primaryVictim)
+            targets.push_front(primary);
+    }
+
+    void Register() override
+    {
+        OnObjectAreaTargetSelect += SpellObjectAreaTargetSelectFn(spell_ascension_totemic_smash::LimitVictims,
+            EFFECT_1, TARGET_UNIT_DEST_AREA_ENEMY);
+    }
+};
 }
 
 void AddSC_AscensionPrimalistPulverize()
 {
     new primalist_pulverize_metadata();
     new primalist_pulverize();
+    RegisterSpellScript(spell_ascension_totemic_smash);
 }

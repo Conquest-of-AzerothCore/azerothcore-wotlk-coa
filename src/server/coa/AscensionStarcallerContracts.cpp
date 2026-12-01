@@ -1,4 +1,5 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
+#include "AscensionBattlegroundCombat.h"
 #include "AscensionStarcaller.h"
 #include "AscensionStarcallerData.h"
 #include "DBCStores.h"
@@ -324,13 +325,13 @@ class starcaller_scaling : public UnitScript
         for (auto const& row : StarcallerCoefficients)
             if (row.spell == info->Id && row.effect == index)
             {
-                float healing = row.healing * player->SpellBaseHealingBonusDone(SPELL_SCHOOL_MASK_ARCANE);
+                AscensionBattlegroundCombat::StatTermReader const terms(player, info, index);
+                float healing = row.healing * terms.HealingPower(SPELL_SCHOOL_MASK_ARCANE);
                 if (player->HasAura(300995) && Any(info, {800370, 575039, 801401}))
                     healing *= 1.2f;
-                value += row.sp * std::max(0, player->SpellBaseDamageBonusDone(SPELL_SCHOOL_MASK_ARCANE)) +
-                         row.ap * player->GetTotalAttackPowerValue(BASE_ATTACK) +
-                         row.rap * player->GetTotalAttackPowerValue(RANGED_ATTACK) +
-                         row.intellect * player->GetStat(STAT_INTELLECT) + row.mana * player->GetMaxPower(POWER_MANA) +
+                value += row.sp * std::max(0, terms.SpellPower(SPELL_SCHOOL_MASK_ARCANE)) +
+                         row.ap * terms.AttackPower(BASE_ATTACK) + row.rap * terms.AttackPower(RANGED_ATTACK) +
+                         row.intellect * terms.Stat(STAT_INTELLECT) + row.mana * player->GetMaxPower(POWER_MANA) +
                          healing;
             }
         if (info->Id == 100250 && !index)

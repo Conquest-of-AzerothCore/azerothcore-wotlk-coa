@@ -1,0 +1,2860 @@
+{
+  "schema": 1,
+  "name": "Ranger Woodland Arrow damage per Advantage stack (806448)",
+  "contract": "Exploratory reproduction for the fix lane (claim 395). Woodland Arrow 806448 \"Damage and cooldown reduction increased for each stack of Advantage\"; Advantage 804329 Effect[2] is aura 108 SPELLMOD_DAMAGE BasePoints 29 (+30%) on SpellFamilyFlags[2] 8192, Woodland Arrow's own flag; aura amounts scale with stacks (SpellAuraEffects.cpp:659). The lb hit_ratio entry set 2 stacks, then the generator's CasterAuraSpell fixture reset Advantage to 1 stack right before every cast in both arms. Here Advantage is set to 1, 2, 3 and 5 stacks as the last step before each of 16 casts per arm, the stack count is read at the cast, 1000 ms into the first cast and after it, and the non-critical Woodland Arrow damage is summed per arm. Dummy at 15 yd. No judgement.",
+  "timeout_ms": 300000,
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "ranged_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "stationary": true,
+      "min_level_armor": true,
+      "distance": 15
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 5000,
+      "label": "settle"
+    },
+    {
+      "action": "add_item",
+      "actor": "caster",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "caster",
+      "item": 2534,
+      "slot": 15
+    },
+    {
+      "action": "add_item",
+      "actor": "caster",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "caster",
+      "item": 2534,
+      "slot": 16
+    },
+    {
+      "action": "add_item",
+      "actor": "caster",
+      "item": 3027
+    },
+    {
+      "action": "equip",
+      "actor": "caster",
+      "item": 3027,
+      "slot": 17
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster",
+      "skill": 76,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster",
+      "skill": 77,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster",
+      "skill": 78,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster",
+      "skill": 173,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster",
+      "skill": 45,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster",
+      "skill": 229,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster",
+      "skill": 43,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 806448
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "caster ranged_attack_power",
+      "actor": "caster",
+      "metric": "ranged_attack_power",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "caster 1 stacks start total",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 806448,
+      "target": "dummy",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "caster 1 stacks start count",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 806448,
+      "target": "dummy",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "caster 1 stacks start crit count",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 806448,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 806448
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "caster 1 stacks cast 1 stacks at cast",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 806448,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "caster 1 stacks cast 1 stacks at 1000 ms",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "caster 1 stacks cast 1 casting at 1000 ms",
+      "actor": "caster",
+      "metric": "casting",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "wait",
+      "ms": 2600
+    },
+    {
+      "action": "assert",
+      "label": "caster 1 stacks cast 1 stacks after",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 806448
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "caster 1 stacks cast 2 stacks at cast",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 806448,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 806448
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "caster 1 stacks cast 3 stacks at cast",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 806448,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 806448
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "caster 1 stacks cast 4 stacks at cast",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 806448,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 806448
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "caster 1 stacks cast 5 stacks at cast",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 806448,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 806448
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "caster 1 stacks cast 6 stacks at cast",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 806448,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 806448
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "caster 1 stacks cast 7 stacks at cast",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 806448,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 806448
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "caster 1 stacks cast 8 stacks at cast",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 806448,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 806448
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "caster 1 stacks cast 9 stacks at cast",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 806448,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 806448
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "caster 1 stacks cast 10 stacks at cast",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 806448,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 806448
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "caster 1 stacks cast 11 stacks at cast",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 806448,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 806448
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "caster 1 stacks cast 12 stacks at cast",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 806448,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 806448
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "caster 1 stacks cast 13 stacks at cast",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 806448,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 806448
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "caster 1 stacks cast 14 stacks at cast",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 806448,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 806448
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "caster 1 stacks cast 15 stacks at cast",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 806448,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 806448
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "caster 1 stacks cast 16 stacks at cast",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 806448,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "caster 1 stacks end total",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 806448,
+      "target": "dummy",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "caster 1 stacks end count",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 806448,
+      "target": "dummy",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "caster 1 stacks end crit count",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 806448,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "caster 1 stacks cast_failure",
+      "actor": "caster",
+      "metric": "cast_failure",
+      "spell": 806448,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "caster 2 stacks start total",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 806448,
+      "target": "dummy",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "caster 2 stacks start count",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 806448,
+      "target": "dummy",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "caster 2 stacks start crit count",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 806448,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 806448
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 2
+    },
+    {
+      "action": "assert",
+      "label": "caster 2 stacks cast 1 stacks at cast",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 806448,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "caster 2 stacks cast 1 stacks at 1000 ms",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "caster 2 stacks cast 1 casting at 1000 ms",
+      "actor": "caster",
+      "metric": "casting",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "wait",
+      "ms": 2600
+    },
+    {
+      "action": "assert",
+      "label": "caster 2 stacks cast 1 stacks after",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 806448
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 2
+    },
+    {
+      "action": "assert",
+      "label": "caster 2 stacks cast 2 stacks at cast",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 806448,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 806448
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 2
+    },
+    {
+      "action": "assert",
+      "label": "caster 2 stacks cast 3 stacks at cast",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 806448,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 806448
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 2
+    },
+    {
+      "action": "assert",
+      "label": "caster 2 stacks cast 4 stacks at cast",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 806448,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 806448
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 2
+    },
+    {
+      "action": "assert",
+      "label": "caster 2 stacks cast 5 stacks at cast",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 806448,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 806448
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 2
+    },
+    {
+      "action": "assert",
+      "label": "caster 2 stacks cast 6 stacks at cast",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 806448,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 806448
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 2
+    },
+    {
+      "action": "assert",
+      "label": "caster 2 stacks cast 7 stacks at cast",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 806448,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 806448
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 2
+    },
+    {
+      "action": "assert",
+      "label": "caster 2 stacks cast 8 stacks at cast",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 806448,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 806448
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 2
+    },
+    {
+      "action": "assert",
+      "label": "caster 2 stacks cast 9 stacks at cast",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 806448,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 806448
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 2
+    },
+    {
+      "action": "assert",
+      "label": "caster 2 stacks cast 10 stacks at cast",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 806448,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 806448
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 2
+    },
+    {
+      "action": "assert",
+      "label": "caster 2 stacks cast 11 stacks at cast",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 806448,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 806448
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 2
+    },
+    {
+      "action": "assert",
+      "label": "caster 2 stacks cast 12 stacks at cast",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 806448,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 806448
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 2
+    },
+    {
+      "action": "assert",
+      "label": "caster 2 stacks cast 13 stacks at cast",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 806448,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 806448
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 2
+    },
+    {
+      "action": "assert",
+      "label": "caster 2 stacks cast 14 stacks at cast",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 806448,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 806448
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 2
+    },
+    {
+      "action": "assert",
+      "label": "caster 2 stacks cast 15 stacks at cast",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 806448,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 806448
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 2
+    },
+    {
+      "action": "assert",
+      "label": "caster 2 stacks cast 16 stacks at cast",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 806448,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "caster 2 stacks end total",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 806448,
+      "target": "dummy",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "caster 2 stacks end count",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 806448,
+      "target": "dummy",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "caster 2 stacks end crit count",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 806448,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "caster 2 stacks cast_failure",
+      "actor": "caster",
+      "metric": "cast_failure",
+      "spell": 806448,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "caster 3 stacks start total",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 806448,
+      "target": "dummy",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "caster 3 stacks start count",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 806448,
+      "target": "dummy",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "caster 3 stacks start crit count",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 806448,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 806448
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 3
+    },
+    {
+      "action": "assert",
+      "label": "caster 3 stacks cast 1 stacks at cast",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 806448,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "caster 3 stacks cast 1 stacks at 1000 ms",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "caster 3 stacks cast 1 casting at 1000 ms",
+      "actor": "caster",
+      "metric": "casting",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "wait",
+      "ms": 2600
+    },
+    {
+      "action": "assert",
+      "label": "caster 3 stacks cast 1 stacks after",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 806448
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 3
+    },
+    {
+      "action": "assert",
+      "label": "caster 3 stacks cast 2 stacks at cast",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 806448,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 806448
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 3
+    },
+    {
+      "action": "assert",
+      "label": "caster 3 stacks cast 3 stacks at cast",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 806448,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 806448
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 3
+    },
+    {
+      "action": "assert",
+      "label": "caster 3 stacks cast 4 stacks at cast",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 806448,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 806448
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 3
+    },
+    {
+      "action": "assert",
+      "label": "caster 3 stacks cast 5 stacks at cast",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 806448,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 806448
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 3
+    },
+    {
+      "action": "assert",
+      "label": "caster 3 stacks cast 6 stacks at cast",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 806448,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 806448
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 3
+    },
+    {
+      "action": "assert",
+      "label": "caster 3 stacks cast 7 stacks at cast",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 806448,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 806448
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 3
+    },
+    {
+      "action": "assert",
+      "label": "caster 3 stacks cast 8 stacks at cast",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 806448,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 806448
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 3
+    },
+    {
+      "action": "assert",
+      "label": "caster 3 stacks cast 9 stacks at cast",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 806448,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 806448
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 3
+    },
+    {
+      "action": "assert",
+      "label": "caster 3 stacks cast 10 stacks at cast",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 806448,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 806448
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 3
+    },
+    {
+      "action": "assert",
+      "label": "caster 3 stacks cast 11 stacks at cast",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 806448,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 806448
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 3
+    },
+    {
+      "action": "assert",
+      "label": "caster 3 stacks cast 12 stacks at cast",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 806448,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 806448
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 3
+    },
+    {
+      "action": "assert",
+      "label": "caster 3 stacks cast 13 stacks at cast",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 806448,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 806448
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 3
+    },
+    {
+      "action": "assert",
+      "label": "caster 3 stacks cast 14 stacks at cast",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 806448,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 806448
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 3
+    },
+    {
+      "action": "assert",
+      "label": "caster 3 stacks cast 15 stacks at cast",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 806448,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 806448
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 3
+    },
+    {
+      "action": "assert",
+      "label": "caster 3 stacks cast 16 stacks at cast",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 806448,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "caster 3 stacks end total",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 806448,
+      "target": "dummy",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "caster 3 stacks end count",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 806448,
+      "target": "dummy",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "caster 3 stacks end crit count",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 806448,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "caster 3 stacks cast_failure",
+      "actor": "caster",
+      "metric": "cast_failure",
+      "spell": 806448,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "caster 5 stacks start total",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 806448,
+      "target": "dummy",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "caster 5 stacks start count",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 806448,
+      "target": "dummy",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "caster 5 stacks start crit count",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 806448,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 806448
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 5
+    },
+    {
+      "action": "assert",
+      "label": "caster 5 stacks cast 1 stacks at cast",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 806448,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "caster 5 stacks cast 1 stacks at 1000 ms",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "caster 5 stacks cast 1 casting at 1000 ms",
+      "actor": "caster",
+      "metric": "casting",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "wait",
+      "ms": 2600
+    },
+    {
+      "action": "assert",
+      "label": "caster 5 stacks cast 1 stacks after",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 806448
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 5
+    },
+    {
+      "action": "assert",
+      "label": "caster 5 stacks cast 2 stacks at cast",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 806448,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 806448
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 5
+    },
+    {
+      "action": "assert",
+      "label": "caster 5 stacks cast 3 stacks at cast",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 806448,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 806448
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 5
+    },
+    {
+      "action": "assert",
+      "label": "caster 5 stacks cast 4 stacks at cast",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 806448,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 806448
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 5
+    },
+    {
+      "action": "assert",
+      "label": "caster 5 stacks cast 5 stacks at cast",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 806448,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 806448
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 5
+    },
+    {
+      "action": "assert",
+      "label": "caster 5 stacks cast 6 stacks at cast",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 806448,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 806448
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 5
+    },
+    {
+      "action": "assert",
+      "label": "caster 5 stacks cast 7 stacks at cast",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 806448,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 806448
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 5
+    },
+    {
+      "action": "assert",
+      "label": "caster 5 stacks cast 8 stacks at cast",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 806448,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 806448
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 5
+    },
+    {
+      "action": "assert",
+      "label": "caster 5 stacks cast 9 stacks at cast",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 806448,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 806448
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 5
+    },
+    {
+      "action": "assert",
+      "label": "caster 5 stacks cast 10 stacks at cast",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 806448,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 806448
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 5
+    },
+    {
+      "action": "assert",
+      "label": "caster 5 stacks cast 11 stacks at cast",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 806448,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 806448
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 5
+    },
+    {
+      "action": "assert",
+      "label": "caster 5 stacks cast 12 stacks at cast",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 806448,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 806448
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 5
+    },
+    {
+      "action": "assert",
+      "label": "caster 5 stacks cast 13 stacks at cast",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 806448,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 806448
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 5
+    },
+    {
+      "action": "assert",
+      "label": "caster 5 stacks cast 14 stacks at cast",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 806448,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 806448
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 5
+    },
+    {
+      "action": "assert",
+      "label": "caster 5 stacks cast 15 stacks at cast",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 806448,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 806448
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 5
+    },
+    {
+      "action": "assert",
+      "label": "caster 5 stacks cast 16 stacks at cast",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 806448,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "caster 5 stacks end total",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 806448,
+      "target": "dummy",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "caster 5 stacks end count",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 806448,
+      "target": "dummy",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "caster 5 stacks end crit count",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 806448,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "caster 5 stacks cast_failure",
+      "actor": "caster",
+      "metric": "cast_failure",
+      "spell": 806448,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    }
+  ]
+}

@@ -44,6 +44,25 @@ class VoidOnCastFailureTests(unittest.TestCase):
         plain = {key: value for key, value in lasts_entry().items() if key != 'void_on_cast_failure'}
         self.assertEqual(self.judged({500143: [105]}, plain).status, 'ok')
 
+    def test_a_named_refusal_does_not_void_and_any_other_still_does(self):
+        entry = lasts_entry(void_on_cast_failure={'except': [[560962, 27]]})
+        scenario, [expectation] = behaviour_scenario(load_fixture_class_file(23), entry)
+        self.assertEqual(expectation.model['void_on_cast_failure'], {'except': [[560962, 27]]})
+        self.assertIn('Named refusals that the fixture itself causes do not void it: 560962 refused with ',
+                      scenario['contract'])
+        self.assertEqual(self.judged({560962: [27, 27]}, entry).status, 'ok')
+        self.assertEqual(self.judged({560962: [27], 500143: [105]}, entry).status, 'unmeasured')
+        self.assertEqual(self.judged({560962: [105]}, entry).status, 'unmeasured')
+        plain, [plain_expectation] = behaviour_scenario(load_fixture_class_file(23), lasts_entry())
+        self.assertIs(plain_expectation.model['void_on_cast_failure'], True)
+        self.assertNotIn('Named refusals', plain['contract'])
+
+    def test_malformed_exceptions_are_refused(self):
+        for raw in ({'except': []}, {'except': [[560962]]}, {'except': [[560962, 0]]}, {'except': [[560962, '27']]},
+                    {'except': [[560962, 27], [560962, 27]]}, {'except': [[560962, 27]], 'other': 1}, [[560962, 27]]):
+            with self.subTest(raw=raw), self.assertRaises(ValueError):
+                behaviour_scenario(load_fixture_class_file(23), lasts_entry(void_on_cast_failure=raw))
+
     def test_the_flag_is_refused_for_a_cast_failure_metric(self):
         for changes in ({'void_on_cast_failure': False}, {'metric': 'cast_failure'}):
             with self.subTest(changes=changes), self.assertRaises(ValueError):

@@ -1,5 +1,6 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
+#include "AscensionBattlegroundCombat.h"
 #include "DBCStores.h"
 #include "Player.h"
 #include "ScriptMgr.h"
@@ -32,6 +33,8 @@ public:
         if (info->Id == MountainFuryCone &&
             info->Effects[EFFECT_0].TargetA.GetTarget() == TARGET_UNIT_CONE_ENEMY_54)
             info->Effects[EFFECT_0].RadiusEntry = sSpellRadiusStore.LookupEntry(13);
+        if (info->Id == MountainFuryHit && info->Effects[EFFECT_1].Effect == SPELL_EFFECT_SCHOOL_DAMAGE)
+            info->Effects[EFFECT_1].RealPointsPerLevel = 0.0f;
         if (info->Id == MountainFury && info->Effects[EFFECT_1].TriggerSpell == MountainFuryDefense)
         {
             info->Effects[EFFECT_1].Effect = 0;
@@ -52,7 +55,8 @@ public:
             info->SpellFamilyName != 37 || info->Id != MountainFuryHit || index != EFFECT_1 ||
             info->Effects[index].Effect != SPELL_EFFECT_SCHOOL_DAMAGE)
             return;
-        value = std::clamp(value + caster->GetStat(STAT_STAMINA) * 1.25f,
+        AscensionBattlegroundCombat::StatTermReader const terms(const_cast<Player*>(caster->ToPlayer()), info, index);
+        value = std::clamp(value + terms.Stat(STAT_STAMINA) * 1.25f,
             -float(std::numeric_limits<int32>::max() / 2), float(std::numeric_limits<int32>::max() / 2));
     }
 };

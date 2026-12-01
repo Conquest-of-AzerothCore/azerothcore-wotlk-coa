@@ -1,0 +1,731 @@
+{
+  "schema": 1,
+  "name": "Ranger Toxic Dart ranged haste on period and duration (807330)",
+  "contract": "Ranger ADR 0006 regression (Toxic Dart 807330, rank 8 of 807237, level 60): 'Periodic damage dealt by this benefits from your ranged haste.' Ruling M-r11-1: the caster's ranged haste factor divides both the period and the duration, so the tick count (ticks include the one at application, SPELL_ATTR5_EXTRA_INITIAL_PERIOD) does not change. spell_ascension_ranger_toxic_dart multiplies the amplitude by m_modAttackSpeedPct[RANGED_ATTACK] before SPELLMOD_ACTIVATION_TIME and sets the aura duration at BeforeHit, for a new aura and a refresh. Daggers set and bow 3027 (base ranged attack time 2400), Elude 801345 (form 30) and 823764 set before every cast, the previous dart removed. Arms: control 3000 ms / 24000 ms / 9 ticks; ranged haste from Light Quiver 800261 (set) and Deft Hands 707417 (learned), attack time 2077.92 ms, factor 0.8658: 2597 ms / 20779 ms / 9 ticks; refresh, a recast 5 s into a hasted dart: 2597 ms and 20779 ms again (an unrefreshed dart reads about 15.8 s, a 24000 ms refresh about 23.6 s); Razorquills 705072 and 500022 on top (SPELLMOD_ACTIVATION_TIME -20% and -30%, summed x0.5): 1298 ms (2597 x 0.5 truncated) / 20779 ms / 17 ticks. Durations are read 600 ms after the cast, so within 600 ms below the maximum (the read is about 400 ms after the application). Cast speed stays 1 in every arm, and the caster neither knows nor carries 707699 (the DBC's ungranted Toxic Dart PERIODIC_HASTE passive, which would add cast speed). A cast-speed-only arm is not included: no cast-speed-only source available to the class was identified. Needs the spell_script_names rows of Q-sql-1 (rows 13-20); without them the hasted arms read 3000 ms and 24000 ms. Before the fix: N20 pair 20261127-191658 / -191850 and run 20261127-203526 read 3000 / 1500 ms and 23600 ms under the same ranged haste.",
+  "timeout_ms": 200000,
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "ranged_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 10.0,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "settle",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "caster",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "caster",
+      "item": 2534,
+      "slot": 15
+    },
+    {
+      "action": "add_item",
+      "actor": "caster",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "caster",
+      "item": 2534,
+      "slot": 16
+    },
+    {
+      "action": "add_item",
+      "actor": "caster",
+      "item": 3027
+    },
+    {
+      "action": "equip",
+      "actor": "caster",
+      "item": 3027,
+      "slot": 17
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster",
+      "skill": 76,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster",
+      "skill": 77,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster",
+      "skill": 78,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster",
+      "skill": 173,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster",
+      "skill": 45,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 807330
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807330,
+      "stacks": 0,
+      "target": "dummy",
+      "caster": "caster"
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "control 707699 not known",
+      "actor": "caster",
+      "metric": "knows_spell",
+      "spell": 707699,
+      "min": 0,
+      "max": 0
+    },
+    {
+      "action": "assert",
+      "label": "control 707699 aura absent",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 707699,
+      "min": 0,
+      "max": 0
+    },
+    {
+      "action": "assert",
+      "label": "control ranged attack_time_ms",
+      "actor": "caster",
+      "metric": "attack_time_ms",
+      "hand": 2,
+      "min": 2399.5,
+      "max": 2400.5
+    },
+    {
+      "action": "assert",
+      "label": "control cast_speed_multiplier",
+      "actor": "caster",
+      "metric": "cast_speed_multiplier",
+      "min": 0.9999,
+      "max": 1.0001
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 807330,
+      "target": "dummy",
+      "periodic": true,
+      "save_as": "ticks_control"
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 807330
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 807330,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 600
+    },
+    {
+      "action": "assert",
+      "label": "control cast_failure",
+      "actor": "caster",
+      "metric": "cast_failure",
+      "spell": 807330,
+      "min": 0,
+      "max": 0
+    },
+    {
+      "action": "assert",
+      "label": "control amplitude",
+      "actor": "dummy",
+      "metric": "aura_amplitude_ms",
+      "spell": 807330,
+      "caster": "caster",
+      "min": 3000,
+      "max": 3000
+    },
+    {
+      "action": "assert",
+      "label": "control duration at application",
+      "actor": "dummy",
+      "metric": "aura_duration_ms",
+      "spell": 807330,
+      "caster": "caster",
+      "min": 23400,
+      "max": 24000
+    },
+    {
+      "action": "wait",
+      "ms": 24700
+    },
+    {
+      "action": "assert",
+      "label": "control dart expired",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 807330,
+      "caster": "caster",
+      "min": 0,
+      "max": 0
+    },
+    {
+      "action": "assert",
+      "label": "control periodic ticks",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 807330,
+      "target": "dummy",
+      "periodic": true,
+      "relative_to": "ticks_control",
+      "min": 9,
+      "max": 9
+    },
+    {
+      "action": "assert",
+      "label": "control median interval",
+      "actor": "caster",
+      "metric": "event_interval_median_ms",
+      "stream": "spell_damage",
+      "spell": 807330,
+      "target": "dummy",
+      "since_spell": 807330,
+      "min": 2900,
+      "max": 3100
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 800261,
+      "stacks": 1
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 707417
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807330,
+      "stacks": 0,
+      "target": "dummy",
+      "caster": "caster"
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "ranged haste 707699 not known",
+      "actor": "caster",
+      "metric": "knows_spell",
+      "spell": 707699,
+      "min": 0,
+      "max": 0
+    },
+    {
+      "action": "assert",
+      "label": "ranged haste 707699 aura absent",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 707699,
+      "min": 0,
+      "max": 0
+    },
+    {
+      "action": "assert",
+      "label": "ranged haste ranged attack_time_ms",
+      "actor": "caster",
+      "metric": "attack_time_ms",
+      "hand": 2,
+      "min": 2077.5,
+      "max": 2078.5
+    },
+    {
+      "action": "assert",
+      "label": "ranged haste cast_speed_multiplier",
+      "actor": "caster",
+      "metric": "cast_speed_multiplier",
+      "min": 0.9999,
+      "max": 1.0001
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 807330,
+      "target": "dummy",
+      "periodic": true,
+      "save_as": "ticks_haste"
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 807330
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 807330,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 600
+    },
+    {
+      "action": "assert",
+      "label": "ranged haste cast_failure",
+      "actor": "caster",
+      "metric": "cast_failure",
+      "spell": 807330,
+      "min": 0,
+      "max": 0
+    },
+    {
+      "action": "assert",
+      "label": "ranged haste amplitude",
+      "actor": "dummy",
+      "metric": "aura_amplitude_ms",
+      "spell": 807330,
+      "caster": "caster",
+      "min": 2597,
+      "max": 2597
+    },
+    {
+      "action": "assert",
+      "label": "ranged haste duration at application",
+      "actor": "dummy",
+      "metric": "aura_duration_ms",
+      "spell": 807330,
+      "caster": "caster",
+      "min": 20179,
+      "max": 20779
+    },
+    {
+      "action": "wait",
+      "ms": 21400
+    },
+    {
+      "action": "assert",
+      "label": "ranged haste dart expired",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 807330,
+      "caster": "caster",
+      "min": 0,
+      "max": 0
+    },
+    {
+      "action": "assert",
+      "label": "ranged haste periodic ticks",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 807330,
+      "target": "dummy",
+      "periodic": true,
+      "relative_to": "ticks_haste",
+      "min": 9,
+      "max": 9
+    },
+    {
+      "action": "assert",
+      "label": "ranged haste median interval",
+      "actor": "caster",
+      "metric": "event_interval_median_ms",
+      "stream": "spell_damage",
+      "spell": 807330,
+      "target": "dummy",
+      "since_spell": 807330,
+      "min": 2500,
+      "max": 2700
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807330,
+      "stacks": 0,
+      "target": "dummy",
+      "caster": "caster"
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "refresh 707699 not known",
+      "actor": "caster",
+      "metric": "knows_spell",
+      "spell": 707699,
+      "min": 0,
+      "max": 0
+    },
+    {
+      "action": "assert",
+      "label": "refresh 707699 aura absent",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 707699,
+      "min": 0,
+      "max": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 807330
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 807330,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 600
+    },
+    {
+      "action": "wait",
+      "ms": 4400
+    },
+    {
+      "action": "assert",
+      "label": "refresh first dart left",
+      "actor": "dummy",
+      "metric": "aura_duration_ms",
+      "spell": 807330,
+      "caster": "caster",
+      "min": 15179,
+      "max": 16379
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 807330
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 807330,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 600
+    },
+    {
+      "action": "assert",
+      "label": "refresh cast_failure",
+      "actor": "caster",
+      "metric": "cast_failure",
+      "spell": 807330,
+      "min": 0,
+      "max": 0
+    },
+    {
+      "action": "assert",
+      "label": "refresh amplitude",
+      "actor": "dummy",
+      "metric": "aura_amplitude_ms",
+      "spell": 807330,
+      "caster": "caster",
+      "min": 2597,
+      "max": 2597
+    },
+    {
+      "action": "assert",
+      "label": "refresh duration at application",
+      "actor": "dummy",
+      "metric": "aura_duration_ms",
+      "spell": 807330,
+      "caster": "caster",
+      "min": 20179,
+      "max": 20779
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 705072
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 500022,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807330,
+      "stacks": 0,
+      "target": "dummy",
+      "caster": "caster"
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "razorquills 500022 and ranged haste 707699 not known",
+      "actor": "caster",
+      "metric": "knows_spell",
+      "spell": 707699,
+      "min": 0,
+      "max": 0
+    },
+    {
+      "action": "assert",
+      "label": "razorquills 500022 and ranged haste 707699 aura absent",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 707699,
+      "min": 0,
+      "max": 0
+    },
+    {
+      "action": "assert",
+      "label": "razorquills 500022 and ranged haste ranged attack_time_ms",
+      "actor": "caster",
+      "metric": "attack_time_ms",
+      "hand": 2,
+      "min": 2077.5,
+      "max": 2078.5
+    },
+    {
+      "action": "assert",
+      "label": "razorquills 500022 and ranged haste cast_speed_multiplier",
+      "actor": "caster",
+      "metric": "cast_speed_multiplier",
+      "min": 0.9999,
+      "max": 1.0001
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 807330,
+      "target": "dummy",
+      "periodic": true,
+      "save_as": "ticks_razorquills"
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 807330
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 807330,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 600
+    },
+    {
+      "action": "assert",
+      "label": "razorquills 500022 and ranged haste cast_failure",
+      "actor": "caster",
+      "metric": "cast_failure",
+      "spell": 807330,
+      "min": 0,
+      "max": 0
+    },
+    {
+      "action": "assert",
+      "label": "razorquills 500022 and ranged haste amplitude",
+      "actor": "dummy",
+      "metric": "aura_amplitude_ms",
+      "spell": 807330,
+      "caster": "caster",
+      "min": 1298,
+      "max": 1299
+    },
+    {
+      "action": "assert",
+      "label": "razorquills 500022 and ranged haste duration at application",
+      "actor": "dummy",
+      "metric": "aura_duration_ms",
+      "spell": 807330,
+      "caster": "caster",
+      "min": 20179,
+      "max": 20779
+    },
+    {
+      "action": "wait",
+      "ms": 21400
+    },
+    {
+      "action": "assert",
+      "label": "razorquills 500022 and ranged haste dart expired",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 807330,
+      "caster": "caster",
+      "min": 0,
+      "max": 0
+    },
+    {
+      "action": "assert",
+      "label": "razorquills 500022 and ranged haste periodic ticks",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 807330,
+      "target": "dummy",
+      "periodic": true,
+      "relative_to": "ticks_razorquills",
+      "min": 17,
+      "max": 17
+    },
+    {
+      "action": "assert",
+      "label": "razorquills 500022 and ranged haste median interval",
+      "actor": "caster",
+      "metric": "event_interval_median_ms",
+      "stream": "spell_damage",
+      "spell": 807330,
+      "target": "dummy",
+      "since_spell": 807330,
+      "min": 1250,
+      "max": 1350
+    }
+  ]
+}

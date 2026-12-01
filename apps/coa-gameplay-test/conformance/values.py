@@ -28,12 +28,23 @@ ALLY = 'ally'
 ALLY_CASTS_KEY = 'value_ally_casts'
 VALUE_REAGENTS_KEY = 'value_reagents'
 HONOUR_MIN_RANGE_KEY = 'honour_min_range'
+SKIP_RANKS_ABOVE_LEVEL_KEY = 'skip_ranks_above_level'
+MISSILE_WAIT_AT_MELEE_DISTANCE_KEY = 'missile_wait_at_melee_distance'
+SPELL_ATTR0_COOLDOWN_ON_EVENT = 0x02000000
+COOLDOWN_ON_EVENT_RULE = ('; read after cancelling the rank\'s own aura: SPELL_ATTR0_COOLDOWN_ON_EVENT holds the '
+                          'cooldown until the aura is removed (Aura::_UnapplyForTarget, Player::SendCooldownEvent)')
+MISSILE_WAIT_AT_DUMMY_KEY = 'missile_wait_at_dummy'
 BASE_MANA_POWER_COST_KEY = 'base_mana_power_cost'
 BASE_HEALTH_KEY = 'base_health'
+BASE_ENERGY_KEY = 'base_energy'
 PERCENT_POWER_COST_CONTRACT = (
     ' Percentage power_cost multiplies ManaCostPercentage by server create mana/health from the class file '
     '(the same server table SpellInfo::CalcPowerCost reads), proving the percentage is applied in '
     'CalcPowerCost rather than that the base mana/health table value is right or that power was spent in a cast.')
+PERCENT_ENERGY_COST_CONTRACT = (
+    ' Percentage power_cost multiplies ManaCostPercentage by server create energy from the class file '
+    '(the same value SpellInfo::CalcPowerCost reads via GetCreatePowers(POWER_ENERGY)), proving the percentage is '
+    'applied in CalcPowerCost rather than that the base energy value is right or that energy was spent in a cast.')
 ALLY_SETUP_SETTLE_MS = 2000
 CHARGE_OFFSET_YD = 10
 NOMINAL_MELEE_RANGE_YD = 5.0
@@ -42,6 +53,7 @@ GAP_CLOSER_MARGIN_YD = 2.0
 GAP_CLOSER_DISTANCE = 'gap_closer_distance'
 POWER_DISPLAY_DIVISOR = {0: 1, 1: 10, 2: 1, 3: 1, 4: 1000, 5: 1, 6: 10}
 MANA = 0
+ENERGY = 3
 HEALTH_POWER = 4294967294
 CAST_MARGIN_MS = 500
 GCD_WAIT_MS = 1600
@@ -158,13 +170,29 @@ def armed_for(class_file: dict, records: Records, rank_id: int) -> dict:
     return armed(class_file, weapon_requirement(records, rank_id, class_file), rank_id)
 
 
-def honour_min_range(class_file: dict | None) -> bool:
-    if class_file is None or HONOUR_MIN_RANGE_KEY not in class_file:
+def class_flag(class_file: dict | None, key: str) -> bool:
+    if class_file is None or key not in class_file:
         return False
-    value = class_file[HONOUR_MIN_RANGE_KEY]
+    value = class_file[key]
     if type(value) is not bool:
-        raise ValueError(f'{HONOUR_MIN_RANGE_KEY} must be a boolean')
+        raise ValueError(f'{key} must be a boolean')
     return value
+
+
+def honour_min_range(class_file: dict | None) -> bool:
+    return class_flag(class_file, HONOUR_MIN_RANGE_KEY)
+
+
+def skip_ranks_above_level(class_file: dict | None) -> bool:
+    return class_flag(class_file, SKIP_RANKS_ABOVE_LEVEL_KEY)
+
+
+def missile_wait_at_melee_distance(class_file: dict | None) -> bool:
+    return class_flag(class_file, MISSILE_WAIT_AT_MELEE_DISTANCE_KEY)
+
+
+def missile_wait_at_dummy(class_file: dict | None) -> bool:
+    return class_flag(class_file, MISSILE_WAIT_AT_DUMMY_KEY)
 
 
 def cast_distance(records: Records, spell_id: int, min_range: bool = False) -> float:
@@ -316,10 +344,21 @@ def pay_power_steps(power_type: int, cost: int, actor: str = CASTER) -> list[dic
     return [{'action': 'set_power', 'actor': actor, 'power': power_type, 'value': cost}]
 
 
-def required_aura_steps(facts: RankFacts) -> list[dict]:
+def stacks_set_since_last_cast(steps: list[dict], spell: int) -> int | None:
+    for step in reversed(steps):
+        if step.get('action') == 'cast':
+            return None
+        if (step.get('action') == 'set_aura' and step.get('spell') == spell and step.get('actor') == CASTER
+                and 'target' not in step):
+            return step['stacks'] if step['stacks'] > 0 else None
+    return None
+
+
+def required_aura_steps(facts: RankFacts, preceding: list[dict] | None = None) -> list[dict]:
     if not facts.caster_aura_spell:
         return []
-    return [{'action': 'set_aura', 'actor': CASTER, 'spell': facts.caster_aura_spell, 'stacks': 1}]
+    stacks = 1 if preceding is None else stacks_set_since_last_cast(preceding, facts.caster_aura_spell) or 1
+    return [{'action': 'set_aura', 'actor': CASTER, 'spell': facts.caster_aura_spell, 'stacks': stacks}]
 
 
 def cast_aura_entry(aura) -> tuple[int, int]:
@@ -453,6 +492,12 @@ FIXTURE_MAX_HEALTH = 10000
 def fixture_health_step(actor: str, pct: int) -> dict:
     value = (pct * FIXTURE_MAX_HEALTH) // 100
     return {'action': 'set_health', 'actor': actor, 'value': value, 'maximum': FIXTURE_MAX_HEALTH}
+
+
+def cooldown_starts_on_aura_removal(records: Records, rank_id: int, facts: RankFacts) -> bool:
+    return (bool(records.field('Spell', rank_id, 'Attributes') & SPELL_ATTR0_COOLDOWN_ON_EVENT)
+            and any(facts.effects[effect] and facts.aura_names[effect] and facts.target_a[effect] in SELF_TARGETS
+                    for effect in EFFECTS))
 
 
 def first_aura_effect(facts: RankFacts, removed: frozenset[int] = frozenset()) -> int | None:
@@ -602,8 +647,6 @@ def per_tick_foreign_totals(class_file: dict) -> frozenset[tuple[int, int]]:
 
 
 def per_tick_ticks(records: Records, spell_id: int, effect: int) -> float:
-    if records.field('Spell', spell_id, f'EffectDieSides[{effect}]') not in FIXED_DIE_SIDES:
-        raise ValueError(f'{PER_TICK_FOREIGN_TOTALS} lists spell {spell_id} effect {effect}, whose points roll')
     ticks = records.duration_ms(spell_id) / records.amplitude_ms(spell_id, effect)
     return int(ticks) if ticks.is_integer() else ticks
 
@@ -618,8 +661,9 @@ def base_mana_for_power_cost(class_file: dict | None) -> int | None:
         return None
     base = class_file.get('base_mana')
     if (not isinstance(base, dict) or base.get('power') != MANA
-            or type(base.get('value')) is not int or base['value'] <= 0):
-        raise ValueError(f'{BASE_MANA_POWER_COST_KEY} requires base_mana with power {MANA} and a positive integer value')
+            or type(base.get('value')) is not int or base['value'] < 0):
+        raise ValueError(f'{BASE_MANA_POWER_COST_KEY} requires base_mana with power {MANA} and a non-negative integer '
+                         f'value')
     return base['value']
 
 
@@ -632,8 +676,27 @@ def base_health_for_power_cost(class_file: dict | None) -> int | None:
     return base['value']
 
 
+def base_energy_for_power_cost(class_file: dict | None) -> int | None:
+    if base_mana_for_power_cost(class_file) is None or BASE_ENERGY_KEY not in class_file:
+        return None
+    base = class_file[BASE_ENERGY_KEY]
+    if (not isinstance(base, dict) or base.get('power') != ENERGY
+            or type(base.get('value')) is not int or base['value'] <= 0):
+        raise ValueError(f'{BASE_ENERGY_KEY} requires power {ENERGY} and a positive integer value')
+    return base['value']
+
+
+def cast_power_cost(facts: RankFacts, base_energy: int | None) -> int:
+    if facts.power_type == MANA:
+        return 0
+    if facts.power_type == ENERGY and facts.mana_cost_percentage and base_energy is not None:
+        return facts.mana_cost + (base_energy * facts.mana_cost_percentage) // 100
+    return facts.mana_cost
+
+
 def power_cost_expectation(label: str, spell_id: int, rank_id: int, facts: RankFacts,
-                           base_mana: int | None = None, base_health: int | None = None) -> Expectation:
+                           base_mana: int | None = None, base_health: int | None = None,
+                           base_energy: int | None = None) -> Expectation:
     divisor = POWER_DISPLAY_DIVISOR.get(facts.power_type, 1)
     if facts.mana_cost_per_level:
         displayed = f'{facts.mana_cost} + {facts.mana_cost_per_level} per level'
@@ -648,6 +711,11 @@ def power_cost_expectation(label: str, spell_id: int, rank_id: int, facts: RankF
             expected = facts.mana_cost + (base_health * facts.mana_cost_percentage) // 100
             displayed = str(expected // divisor)
             rule = (f'ManaCost {facts.mana_cost} + {facts.mana_cost_percentage}% of base_health {base_health} '
+                    f'divisor {divisor}')
+        elif base_energy is not None and facts.power_type == ENERGY:
+            expected = facts.mana_cost + (base_energy * facts.mana_cost_percentage) // 100
+            displayed = str(expected // divisor)
+            rule = (f'ManaCost {facts.mana_cost} + {facts.mana_cost_percentage}% of base_energy {base_energy} '
                     f'divisor {divisor}')
         else:
             displayed = f'{facts.mana_cost} + {facts.mana_cost_percentage}% of base power'
@@ -719,6 +787,7 @@ def value_scenario(class_file: dict, spell: ClassSpell, rank_id: int,
                             'referenced value does not depend on caster state')
     measured: list[dict] = []
     after_cast: list[dict] = []
+    after_removal: list[dict] = []
     ally_grant_proofs: list[dict] = []
     expectations: list[Expectation] = []
     periodic_totals: list[dict] = []
@@ -729,6 +798,9 @@ def value_scenario(class_file: dict, spell: ClassSpell, rank_id: int,
     first_effect = next((effect for effect in EFFECTS if facts.effects[effect] and (rank_id, effect) not in removed),
                         None)
     rolled: dict[str, int] = {}
+    base_mana = base_mana_for_power_cost(class_file)
+    base_health = base_health_for_power_cost(class_file)
+    base_energy = base_energy_for_power_cost(class_file)
     disabled_effects = disabled_foreign_effects(class_file)
     aura_grants = foreign_aura_grants(class_file)
     per_tick_totals = per_tick_foreign_totals(class_file)
@@ -864,8 +936,9 @@ def value_scenario(class_file: dict, spell: ClassSpell, rank_id: int,
                     needs_ally_target = True
                     ally_grant_proofs.append({'action': 'reset_cooldown', 'actor': CASTER, 'spell': rank_id})
                     ally_grant_proofs.append({'action': 'wait', 'label': 'Global cooldown', 'ms': GCD_WAIT_MS})
-                    if facts.mana_cost > 0 and facts.power_type != MANA:
-                        ally_grant_proofs.extend(pay_power_steps(facts.power_type, facts.mana_cost))
+                    cost = cast_power_cost(facts, base_energy)
+                    if cost > 0:
+                        ally_grant_proofs.extend(pay_power_steps(facts.power_type, cost))
                     ally_grant_proofs.append({'action': 'cast', 'actor': CASTER, 'spell': rank_id,
                                               'target': ALLY})
                     ally_grant_proofs.append(measurement(f'{rank_id} cast_failure {duration_spell} #{ordinal}',
@@ -894,6 +967,7 @@ def value_scenario(class_file: dict, spell: ClassSpell, rank_id: int,
                        note_rule(f'read {shown.kind} per tick: the total over the {ticks:g} ticks of spell {token[0]} '
                                  f'effect {token[1]} divided by its tick count', note),
                        {**foreign, PER_TICK_TICKS: ticks})
+                sample_rolled(label, ordinal, shown.text, *token)
                 return
             if periodic.startswith(OVER_TICKS_REASON):
                 periodic_totals.append({'label': label, 'effect': foreign['effect'], **foreign})
@@ -966,34 +1040,46 @@ def value_scenario(class_file: dict, spell: ClassSpell, rank_id: int,
         label = f'{rank_id} power_cost'
         measured.append(measurement(label, CASTER, 'spell_power_cost', spell=rank_id))
         power_cost = power_cost_expectation(label, spell.spell_id, rank_id, facts,
-                                            base_mana_for_power_cost(class_file),
-                                            base_health_for_power_cost(class_file))
+                                            base_mana, base_health, base_energy)
         expectations.append(power_cost)
         percent_cost_checked = (not facts.mana_cost_per_level and bool(facts.mana_cost_percentage)
                                 and not power_cost.rule.startswith(UNREADABLE))
         if facts.recast_ms > 0:
             label = f'{rank_id} cooldown_ms'
-            after_cast.append(measurement(label, CASTER, 'cooldown_ms', spell=rank_id))
-            expect(label, 'cooldown_ms', None, str(facts.recast_ms), 'max(RecoveryTime, CategoryRecoveryTime)')
+            cooldown_read = measurement(label, CASTER, 'cooldown_ms', spell=rank_id)
+            rule = 'max(RecoveryTime, CategoryRecoveryTime)'
+            if cooldown_starts_on_aura_removal(records, rank_id, facts):
+                after_removal.extend([{'action': 'cancel_aura', 'actor': CASTER, 'spell': rank_id}, cooldown_read])
+                rule += COOLDOWN_ON_EVENT_RULE
+            else:
+                after_cast.append(cooldown_read)
+            expect(label, 'cooldown_ms', None, str(facts.recast_ms), rule)
             cast_wanted = True
     target_aura_steps = value_target_auras(class_file, rank_id)
     if target_aura_steps and not cast_wanted:
         raise ValueError(f'{VALUE_REAGENTS_KEY} target_auras for {rank_id} requires a cast, but no cast is generated')
     if cast_wanted:
-        if facts.mana_cost > 0 and facts.power_type != MANA:
-            cast_steps.extend(pay_power_steps(facts.power_type, facts.mana_cost))
+        cost = cast_power_cost(facts, base_energy)
         cast = {'action': 'cast', 'actor': CASTER, 'spell': rank_id}
         if is_hostile(facts):
+            if cost > 0:
+                cast_steps.extend(pay_power_steps(facts.power_type, cost))
             cast['target'] = TARGET
             cast_steps += required_target_health_steps(facts)
         elif targets_resurrect(facts):
+            if cost > 0:
+                cast_steps.extend(pay_power_steps(facts.power_type, cost))
             cast_steps.append({'action': 'die', 'actor': ALLY})
             cast['target'] = ALLY
         elif ally_cast is not None:
             if targets_raid(facts):
                 cast_steps.append({'action': 'group', 'actor': CASTER, 'target': ALLY})
             cast_steps += ally_setup_steps(records, ally_cast)
+            if cost > 0:
+                cast_steps.extend(pay_power_steps(facts.power_type, cost))
             cast['target'] = ALLY
+        elif cost > 0:
+            cast_steps.extend(pay_power_steps(facts.power_type, cost))
         cast_steps += required_aura_steps(facts) + cast_aura_steps(class_file, rank_id) + target_aura_steps
         for item_id, count in reagent_items:
             cast_steps.append({'action': 'add_item', 'actor': CASTER, 'item': item_id, 'count': count})
@@ -1006,9 +1092,13 @@ def value_scenario(class_file: dict, spell: ClassSpell, rank_id: int,
             cast_steps.append({'action': 'wait', 'label': CAST_WAIT_LABEL,
                                'ms': facts.cast_time_ms + CAST_MARGIN_MS})
         use_min_range = honour_min_range(class_file)
+        wait_at_dummy = missile_wait_at_dummy(class_file) and any(
+            step.get('metric', '').startswith('aura_') or step.get('metric') in SUMMON_AURA_METRICS.values()
+            for step in after_cast)
         distance = (target_distance_override if target_distance_override is not None
                     else cast_distance(records, rank_id, use_min_range))
-        travel_ms = (missile_wait_ms(records, rank_id, distance, force=destination_unit == TARGET)
+        force_wait = wait_at_dummy or destination_unit == TARGET or missile_wait_at_melee_distance(class_file)
+        travel_ms = (missile_wait_ms(records, rank_id, distance, force=force_wait)
                      if is_hostile(facts) or destination_unit == TARGET else 0)
         if travel_ms:
             cast_steps.append({'action': 'wait', 'label': MISSILE_WAIT_LABEL, 'ms': travel_ms})
@@ -1026,17 +1116,19 @@ def value_scenario(class_file: dict, spell: ClassSpell, rank_id: int,
             + [{'action': 'learn', 'actor': CASTER, 'spell': gating} for gating in sorted(known_spells)]
             + [{'action': 'learn', 'actor': CASTER, 'spell': setup} for setup in ally_cast or ()])
     budget = min(MAX_SCENARIO_STEPS - len(learn) - len(measured) - len(cast_steps) - len(after_cast)
-                 - len(ally_grant_proofs), READ_BUDGET_MS // READ_STEP_MS)
+                 - len(after_removal) - len(ally_grant_proofs), READ_BUDGET_MS // READ_STEP_MS)
     sampled, samples = sampled_reads(measured, rolled, budget)
     expectations = [replace(item, model={**(item.model or {}), 'samples': samples[item.label]})
                     if item.check == 'effect_value' and item.label in samples else item for item in expectations]
+    percent_contract = (PERCENT_ENERGY_COST_CONTRACT if percent_cost_checked and facts.power_type == ENERGY
+                        else PERCENT_POWER_COST_CONTRACT if percent_cost_checked else '')
     scenario = {
         'schema': 1,
         'name': f'Conformance {class_file["name"]} {spell.name} {rank_id}',
         'contract': ('No-combat check of the effect values, cost, cooldown and aura of one rank against its tooltip.'
-                     + (PERCENT_POWER_COST_CONTRACT if percent_cost_checked else '')),
+                     + percent_contract),
         'players': [player_fixture(class_file)],
-        'steps': learn + sampled + cast_steps + after_cast + ally_grant_proofs}
+        'steps': learn + sampled + cast_steps + after_cast + after_removal + ally_grant_proofs}
     summon_target = summon_reads and is_hostile(facts_of(records, summon_carrier['summon']))
     if (is_hostile(facts) or destination_unit == TARGET or summon_target or target_aura_steps) and cast_wanted:
         placed = (rank_id if is_hostile(facts) or destination_unit == TARGET or target_aura_steps

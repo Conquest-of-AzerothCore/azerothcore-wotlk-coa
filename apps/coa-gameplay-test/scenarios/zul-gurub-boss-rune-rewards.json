@@ -1,12 +1,13 @@
 {
   "schema": 1,
-  "name": "Zul'Gurub: boss kills give the live-video Runes of Ascension, commendations and Dungeon Spoils",
+  "name": "Zul'Gurub: boss kills give the live-video Runes of Ascension and commendations",
   "contract": [
     "The launch-day Normal kill video (youtube c7iqfz04PmI) gives each player 175 Runes of Ascension (375250) and",
-    "two Raider's Commendations (400750) per boss. Hakkar (14834) gives six commendations, Dungeon Spoils (2021814)",
-    "and 2500 runes: more than a loot row's 8-bit count holds, so boss_hakkar_coa.cpp adds them to every player who",
-    "tapped him at his death, and his corpse carries no rune slot. High Priest Venoxis (14507) stands for the other",
-    "bosses. Runes and commendations are currency tokens (BagFamily 8192), which the looter stores as the corpse loot",
+    "two Raider's Commendations (400750) per boss. Hakkar (14834) gives six commendations and 2500 runes: more than",
+    "a loot row's 8-bit count holds, so boss_hakkar_coa.cpp adds them to every player who tapped him at his death,",
+    "and his corpse carries no rune slot. Since round 12 he drops no Dungeon Spoils (2021814), a five-player",
+    "dungeon reward (zul-gurub-hakkar-no-dungeon-spoils). High Priest Venoxis (14507) stands for the other bosses.",
+    "Runes and commendations are currency tokens (BagFamily 8192), which the looter stores as the corpse loot",
     "opens, so their counts are read from the bags."
   ],
   "timeout_ms": 120000,
@@ -155,25 +156,11 @@
     },
     {
       "action": "assert",
-      "label": "Hakkar's corpse holds Dungeon Spoils",
+      "label": "Hakkar's corpse holds no Dungeon Spoils, a five-player dungeon reward",
       "actor": "hero",
       "metric": "loot_count",
       "item": 2021814,
-      "equals": 1
-    },
-    {
-      "action": "loot_slot",
-      "actor": "hero",
-      "item": 2021814
-    },
-    {
-      "action": "assert",
-      "label": "The hero loots Dungeon Spoils",
-      "actor": "hero",
-      "metric": "item_count",
-      "item": 2021814,
-      "equals": 1,
-      "within_ms": 2000
+      "equals": 0
     },
     {
       "action": "assert",

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "name": "CoA classes take the Dungeon Set 2 quest An Earnest Proposition of their gear family (#14224)",
+  "contract": [
+    "Report #14224: Mokvar (16012) in Orgrimmar offers a Primalist no An Earnest Proposition, and Alliance CoA classes get none from Deliana (16013).",
+    "Each Earnest Proposition variant (8905-8920, 10492, 10493) and the later single-class Dungeon Set 2 quests allow one stock class, and a single stock-class mask stays closed to CoA classes.",
+    "The variants need level 58 and have no previous quest or condition, so at level 60 only the class and race checks decide.",
+    "Rule from #8082: a CoA class takes the quests of the stock class GetLegacyClassForCustomClass maps it to. A Primalist (Druid family) takes the Horde Druid variant 8913, a Starcaller (Druid family) takes the Alliance Druid variant 8905, a Barbarian (Rogue family) takes the Horde Rogue variant 8917 but not 8913, and a stock Druid keeps 8913."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    { "id": "druid", "race": 6, "class": 11, "level": 60 },
+    { "id": "primalist", "race": 6, "class": 31, "level": 60 },
+    { "id": "starcaller", "race": 1, "class": 26, "level": 60 },
+    { "id": "barbarian", "race": 2, "class": 12, "level": 60 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let login settle", "ms": 3000 },
+    { "action": "assert", "label": "A stock Druid can take the Horde Druid variant", "actor": "druid", "metric": "quest_takeable", "quest": 8913, "equals": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: a Primalist can take the Horde Druid variant", "actor": "primalist", "metric": "quest_takeable", "quest": 8913, "equals": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: a Starcaller can take the Alliance Druid variant", "actor": "starcaller", "metric": "quest_takeable", "quest": 8905, "equals": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: a Barbarian can take the Horde Rogue variant", "actor": "barbarian", "metric": "quest_takeable", "quest": 8917, "equals": 1 },
+    { "action": "assert", "label": "A Barbarian cannot take the Druid family's variant", "actor": "barbarian", "metric": "quest_takeable", "quest": 8913, "equals": 0 }
+  ]
+}

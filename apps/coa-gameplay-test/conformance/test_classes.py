@@ -4,7 +4,8 @@ import struct
 import tempfile
 import unittest
 
-from classes import ClassSpell, DataSet, advancement_levels, class_skill_lines, class_spells, table_rows
+from classes import (ClassSpell, DataSet, advancement_levels, class_skill_lines, class_spells, ranks_above_level,
+                     table_rows)
 from profile import load_fixture_class_file
 import schemas
 
@@ -129,6 +130,12 @@ class FixtureClassSpellTest(unittest.TestCase):
         self.assertEqual([by_level[level][200] for level in (20, 30, 57, 58, 60, 64)],
                          [200, 201, 201, 202, 202, 203])
         self.assertEqual(by_level[60][100], 100)
+
+    def test_ranks_above_level_are_the_progression_ranks_learned_past_the_character_level(self):
+        self.assertEqual(ranks_above_level(self.directory, 19, self.header, 60), {203})
+        self.assertEqual(ranks_above_level(self.directory, 19, self.header, 64), set())
+        self.assertEqual(ranks_above_level(self.directory, 19, self.header, 20), {201, 202, 203})
+        self.assertEqual(ranks_above_level(self.directory, 20, self.header, 9), {401})
 
     def test_extra_spells_join_with_their_progression_ranks_and_base_level(self):
         spells = {spell.spell_id: spell for spell in class_spells(self.directory, 19, self.header,

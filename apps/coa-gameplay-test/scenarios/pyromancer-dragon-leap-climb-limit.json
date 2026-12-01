@@ -1,0 +1,206 @@
+{
+  "schema": 1,
+  "name": "Dragon Leap refuses climbs above 3 yd and rank 1 uses the later ranks' arc",
+  "contract": [
+    "Owner ruling 2026-11-29: Dragon Leap 806611 and its ranks are refused, everywhere, when the chosen point is more than 3 yd above the caster, because players climbed unreachable hills in Warsong Gulch.",
+    "Owner ruling 2026-11-29: rank 1 jumps with the arc of ranks 2-6 (807615 effect 1 MiscValue 55, MiscValueB 155: 5.5 yd minimum height) instead of its own 100 (10 yd).",
+    "SPELL_FAILED_NOPATH is 56."
+  ],
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -8917.41,
+    "y": -115.853,
+    "z": 82.3711,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "pyro",
+      "race": 1,
+      "class": 24,
+      "level": 80
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "pyro",
+      "spell": 806611
+    },
+    {
+      "action": "cast",
+      "label": "Rank 1: leap 3.5 yd uphill",
+      "actor": "pyro",
+      "spell": 806611,
+      "destination": {
+        "x": -8912.41,
+        "y": -115.853,
+        "z": 85.8711
+      }
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Rank 1: a climb above 3 yd is refused with no path",
+      "actor": "pyro",
+      "metric": "cast_failure",
+      "spell": 806611,
+      "equals": 56
+    },
+    {
+      "action": "assert",
+      "label": "Rank 1: the refused leap starts no cooldown",
+      "actor": "pyro",
+      "metric": "cooldown_ms",
+      "spell": 806611,
+      "equals": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "pyro",
+      "metric": "position_z",
+      "save_as": "ground"
+    },
+    {
+      "action": "cast",
+      "label": "Rank 1: level leap of 20 yd",
+      "actor": "pyro",
+      "spell": 806611,
+      "destination": {
+        "x": -8897.41,
+        "y": -115.853,
+        "z": 82.3711
+      }
+    },
+    {
+      "action": "wait",
+      "ms": 450
+    },
+    {
+      "action": "assert",
+      "label": "Rank 1 arc is the 5.5 yd arc of the later ranks, not 10 yd",
+      "actor": "pyro",
+      "metric": "position_z",
+      "relative_to": "ground",
+      "min": 3.5,
+      "max": 7
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Rank 1: a level leap is accepted",
+      "actor": "pyro",
+      "metric": "cast_failure",
+      "spell": 806611,
+      "equals": 0
+    },
+    {
+      "action": "learn",
+      "actor": "pyro",
+      "spell": 807619
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "pyro",
+      "spell": 807619
+    },
+    {
+      "action": "cast",
+      "label": "Rank 6: leap 3.5 yd uphill from the landing spot",
+      "actor": "pyro",
+      "spell": 807619,
+      "destination": {
+        "x": -8902.41,
+        "y": -115.853,
+        "z": 86.8711
+      }
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Rank 6: a climb above 3 yd is refused with no path",
+      "actor": "pyro",
+      "metric": "cast_failure",
+      "spell": 807619,
+      "equals": 56
+    },
+    {
+      "action": "assert",
+      "label": "Rank 6: the refused leap starts no cooldown",
+      "actor": "pyro",
+      "metric": "cooldown_ms",
+      "spell": 807619,
+      "equals": 0
+    },
+    {
+      "action": "cast",
+      "label": "Rank 6: level leap back",
+      "actor": "pyro",
+      "spell": 807619,
+      "destination": {
+        "x": -8912.41,
+        "y": -115.853,
+        "z": 82.3711
+      }
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Rank 6: a level leap is accepted",
+      "actor": "pyro",
+      "metric": "cast_failure",
+      "spell": 807619,
+      "equals": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "pyro",
+      "spell": 807619
+    },
+    {
+      "action": "cast",
+      "label": "Rank 6: climb of about 2 yd",
+      "actor": "pyro",
+      "spell": 807619,
+      "destination": {
+        "x": -8909.41,
+        "y": -115.853,
+        "z": 84.3711
+      }
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Rank 6: a climb under 3 yd is accepted",
+      "actor": "pyro",
+      "metric": "cast_failure",
+      "spell": 807619,
+      "equals": 0
+    }
+  ]
+}

@@ -3,7 +3,7 @@ from dataclasses import replace
 NAME = 'use_time_contrast'
 ORDER = 25
 METRICS = frozenset({'spell_cast_time_ms', 'spell_power_cost'})
-STATE_PROMISES = {'spell_cast_time_ms': r'cast time|instant|casting time', 'spell_power_cost': r'cost|mana|free'}
+STATE_PROMISES = {'spell_cast_time_ms': r'cast time|instant|casting time', 'spell_power_cost': r'costs?|mana|free'}
 
 
 def parse(raw) -> tuple[str, ...]:

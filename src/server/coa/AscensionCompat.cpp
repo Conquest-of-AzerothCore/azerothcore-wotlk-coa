@@ -73,6 +73,7 @@
 #include "AscensionPrimalistEarthshaping.h"
 #include "AscensionPrimalistSpiritBeast.h"
 #include "AscensionPrimalistWeapons.h"
+#include "AscensionFiregutEmblem.h"
 #include "AscensionRunemasterTalents.h"
 #include "AscensionRangerTalents.h"
 #include "AscensionChronomancerTalents.h"
@@ -846,11 +847,12 @@ struct FelswornRiftGrant
     uint8 RequiredLevel;
 };
 
-constexpr std::array<FelswornRiftGrant, 3> FelswornHordeCapitalRifts =
+constexpr std::array<FelswornRiftGrant, 4> FelswornHordeCapitalRifts =
 {{
     {535598, 26},
     {535599, 30},
-    {535600, 36}
+    {535600, 36},
+    {535602, 40}
 }};
 
 struct SpellTaughtBySpell
@@ -10801,8 +10803,12 @@ public:
                     spellInfo->AttributesEx4 |= SPELL_ATTR4_ONLY_FLYING_AREAS;
                     break;
                 case 256779:
+                {
+                    constexpr uint32 TenYardRadius = 13;
                     spellInfo->AttributesEx5 |= SPELL_ATTR5_AI_DOESNT_FACE_TARGET;
+                    spellInfo->Effects[EFFECT_0].RadiusEntry = sSpellRadiusStore.LookupEntry(TenYardRadius);
                     break;
+                }
                 case 979871:
                 case 979872:
                     if (spellInfo->Effects[EFFECT_2].Effect == SPELL_EFFECT_APPLY_AURA &&
@@ -10839,6 +10845,7 @@ public:
             ApplyAscensionPrimalistEarthshapingContracts(spellInfo);
             ApplyAscensionPrimalistSpiritBeastContract(spellInfo);
             ApplyAscensionPrimalistWeaponsContract(spellInfo);
+            ApplyAscensionFiregutEmblemContract(spellInfo);
             ApplyAscensionRunemasterTalentContracts(spellInfo);
             ApplyAscensionManuscriptionContracts(spellInfo);
             ApplyAscensionRunemasterTravelContracts(spellInfo);

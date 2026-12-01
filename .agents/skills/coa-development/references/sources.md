@@ -4,6 +4,11 @@ Use these, in order, to establish what a spell, talent, item or class is meant t
 lacks. The installed DBC, DB and code win when they have the value; a differing snapshot is a finding to report.
 All community sources are snapshots, not the live server.
 
+Stale local DBC set: `~/CoaServer/dbc_clientset` (a third-party upload, received 2026-09-19) predates the
+2026-09-17 client the server set derives from. A 2026-09-13 database export and live combat logs of August 2026
+agree with the server set where the two differ, and it lacks spells live players used. Never read expected values
+from it or treat it as the last live version; cite it only as evidence of an older state.
+
 1. **The tooltip** in the installed client data (`apps/coa-dbc` viewer, `.agents/docs/systems/ascension-spell-parity.md`
    for how tooltip variables resolve).
 2. **https://ascensionsidekick.com/** — `https://ascensionsidekick.com/data.js` (`window.ASC.coaKits[class]

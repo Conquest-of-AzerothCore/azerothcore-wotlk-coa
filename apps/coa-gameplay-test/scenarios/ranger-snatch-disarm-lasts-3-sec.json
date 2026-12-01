@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "name": "Ranger Snatch disarms an armed target for 3 sec (803115 -> 803123)",
+  "contract": "Ranger ADR 0015 regression (owner ruling Q-rg-3 follow_3s). Snatch 803115 reads 'Snatch an enemy's melee weapons, disarming them for $d.' ($d = 803115 DurationIndex 35 = 4000 ms); its Effect[2] triggers the disarm 803123 (aura 254 SPELL_AURA_MOD_DISARM_OFFHAND and aura 67 SPELL_AURA_MOD_DISARM, Mechanic disarm), whose own DurationIndex 27 is 3000 ms in the server Spell.dbc. The owner ruled the disarm lasts 3 sec like the data and the live log (one disarm applied and removed 2.94 s apart). ApplyAscensionRangerTalentContracts used to copy 803115's DurationEntry onto 803123, so the disarm lasted 4000 ms (tool lane run 20261127-173612). The disarm needs a weapon-bearing target (SpellInfo::CheckTarget refuses an unarmed one), so the snatch arm's dummy is creature entry 38, whose creature_equip_template row (38, 1, 1896, 0, 0, 18019) holds a main-hand item. Snatch arm: the disarm is absent before the cast, then its remaining duration right after the cast is within 500 ms below 3000 ms (instant-cast tick loss), it is still present 2 sec later and absent 1.3 sec after that (about 3.3 sec after the cast; the 4000 ms build fails this read and the readback). Control arm: the same cast on the unarmed default dummy entry 36 leaves no disarm, so the readback belongs to the disarm acting on the armed target. Run 20261127-213307 read 2988 ms, present, absent, and no disarm on the control.",
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "snatcher",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "control",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "armed",
+      "owner": "snatcher",
+      "entry": 38,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "unarmed",
+      "owner": "control",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    { "action": "wait", "label": "settle", "ms": 5000 },
+    { "action": "add_item", "actor": "snatcher", "item": 2534 },
+    { "action": "equip", "actor": "snatcher", "item": 2534, "slot": 15 },
+    { "action": "add_item", "actor": "control", "item": 2534 },
+    { "action": "equip", "actor": "control", "item": 2534, "slot": 15 },
+    { "action": "learn", "actor": "snatcher", "spell": 803115 },
+    { "action": "learn", "actor": "control", "spell": 803115 },
+    { "action": "wait", "label": "Let the equipment settle", "ms": 1500 },
+    {
+      "action": "assert", "label": "SETUP: no disarm on the armed dummy before the cast",
+      "actor": "armed", "metric": "aura", "spell": 803123, "equals": 0
+    },
+    {
+      "action": "assert", "label": "SETUP: no disarm on the unarmed dummy before the cast",
+      "actor": "unarmed", "metric": "aura", "spell": 803123, "equals": 0
+    },
+    { "action": "set_power", "actor": "snatcher", "power": 2, "value": 40 },
+    { "action": "set_power", "actor": "control", "power": 2, "value": 40 },
+    { "action": "cast", "label": "Snatch the armed dummy", "actor": "snatcher", "spell": 803115, "target": "armed" },
+    {
+      "action": "assert", "label": "SETUP: Snatch is accepted on the armed dummy",
+      "actor": "snatcher", "metric": "cast_failure", "spell": 803115, "equals": 0
+    },
+    {
+      "action": "assert", "label": "SETUP: the disarm landed on the armed dummy",
+      "actor": "armed", "metric": "aura", "spell": 803123, "equals": 1, "within_ms": 1000
+    },
+    {
+      "action": "assert", "label": "Q-rg-3: the disarm's remaining duration right after the cast is 3000 ms (not 4000)",
+      "actor": "armed", "metric": "aura_duration_ms", "spell": 803123, "min": 2500, "max": 3000
+    },
+    { "action": "wait", "ms": 2000 },
+    {
+      "action": "assert", "label": "The disarm is still up about 2 sec later",
+      "actor": "armed", "metric": "aura", "spell": 803123, "equals": 1
+    },
+    { "action": "wait", "ms": 1300 },
+    {
+      "action": "assert", "label": "Q-rg-3: the disarm is gone about 3.3 sec after the cast",
+      "actor": "armed", "metric": "aura", "spell": 803123, "equals": 0
+    },
+    { "action": "cast", "label": "CONTROL: Snatch the unarmed dummy", "actor": "control", "spell": 803115, "target": "unarmed" },
+    { "action": "wait", "ms": 500 },
+    {
+      "action": "assert", "label": "CONTROL: no disarm on the unarmed dummy",
+      "actor": "unarmed", "metric": "aura", "spell": 803123, "equals": 0
+    }
+  ]
+}

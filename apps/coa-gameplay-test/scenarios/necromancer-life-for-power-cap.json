@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "name": "Necromancer: Life For Power shield is capped (#4172)",
- "contract": "Life For Power (705746) converts 20% of healing taken into a shield (707194, 10 s) that cannot grow past the Necromancer's maximum health. Greater Heal (25213) heals 1248-1465 at level 60, so one heal converts 249-293 (439 on a critical heal), 0.1-0.3 of the 1956 maximum health the fixture sets (independent of the class stats), and eight heals at the 3.2 s cadence convert at least 1992: the shield reaches exactly maximum health by the eighth heal. The heal that reaches the cap still converts and refreshes the shield, so it is present at that reading. Heals at the cap convert nothing and, as the tooltip says the shield is gained for the amount absorbed, do not refresh it, so after them the shield is either at maximum health or has expired 10 s after the capping heal; it never exceeds maximum health.",
+ "name": "Necromancer: Life For Power shield is capped at 10% of maximum health (#4172)",
+ "contract": "Life For Power (705746) converts 20% of healing taken into a shield (707194, 10 s) that cannot grow past 10% of the Necromancer's maximum health, the ceiling Ascension live combat logs show (August 2026: a shield that had banked far more breaks after absorbing about 611 to 658 for a Necromancer of about 6,000 to 7,300 health). Greater Heal (25213) heals 1248-1465 at level 60, so one heal converts 249-293 (439 on a critical heal), 0.012-0.023 of the 19560 maximum health the fixture sets (independent of the class stats), and eight heals at the 3.2 s cadence convert at least 1992: the shield reaches exactly 10% of maximum health (1956) by the eighth heal. The heal that reaches the cap still converts and refreshes the shield, so it is present at that reading. Heals at the cap convert nothing and, as the tooltip says the shield is gained for the amount absorbed, do not refresh it, so after them the shield is either at 10% of maximum health or has expired 10 s after the capping heal; it never exceeds 10% of maximum health. A ratio band of [0.09995, 0.10001] admits 1956 / 19560 and rejects 1955 and 1957.",
  "timeout_ms": 120000,
  "players": [
   {
@@ -29,8 +29,8 @@
   },
   {
    "action": "set_health",
-   "value": 1956,
-   "maximum": 1956,
+   "value": 19560,
+   "maximum": 19560,
    "actor": "n"
   },
   {
@@ -60,8 +60,8 @@
    "metric": "aura_amount",
    "spell": 707194,
    "ratio_to": "mh",
-   "min": 0.1,
-   "max": 0.3,
+   "min": 0.012,
+   "max": 0.023,
    "actor": "n"
   },
   {
@@ -171,11 +171,12 @@
   },
   {
    "action": "assert",
-   "label": "eight heals fill the shield to exactly maximum health",
+   "label": "eight heals fill the shield to exactly 10% of maximum health",
    "metric": "aura_amount",
    "spell": 707194,
    "ratio_to": "mh",
-   "equals": 1,
+   "min": 0.09995,
+   "max": 0.10001,
    "actor": "n"
   },
   {
@@ -195,11 +196,11 @@
   },
   {
    "action": "assert",
-   "label": "heal 9: the shield never exceeds maximum health",
+   "label": "heal 9: the shield never exceeds 10% of maximum health",
    "metric": "aura_amount",
    "spell": 707194,
    "ratio_to": "mh",
-   "max": 1,
+   "max": 0.10001,
    "actor": "n"
   },
   {
@@ -219,11 +220,11 @@
   },
   {
    "action": "assert",
-   "label": "heal 10: the shield never exceeds maximum health",
+   "label": "heal 10: the shield never exceeds 10% of maximum health",
    "metric": "aura_amount",
    "spell": 707194,
    "ratio_to": "mh",
-   "max": 1,
+   "max": 0.10001,
    "actor": "n"
   }
  ]
