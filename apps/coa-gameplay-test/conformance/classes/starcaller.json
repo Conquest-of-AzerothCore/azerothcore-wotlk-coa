@@ -751,6 +751,44 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "AscensionStarcallerAbilities.cpp:199-200: with Elune's Grace 504001 held, a Moonwell Splash 800370 cast at a unit other than the caster adds the caster as a target (AddUnitTargetForScript). Moonwell Splash (CastingTimeIndex 19, Effect[0] heal on TARGET_UNIT_TARGET_ALLY) is cast at the grouped ally with the caster held at 50% health: heals of 800370 on the caster count 0 without the passive (before) and 1 with it."
+    },
+    {
+      "spell": 707638,
+      "name": "Celestial Mind (the Lunar Phase driver ticks 1 sec faster)",
+      "kind": "metric_delta",
+      "variant": "faster",
+      "label_suffix": "faster",
+      "quote": "You now passively gain 1 stack of Lunar Phase 1 sec faster.",
+      "trigger_spell": 800370,
+      "gate_spell": 707638,
+      "target": "caster",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          524781,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          524781,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 2000,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 802985
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 3400,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 707638 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 19 (SPELLMOD_ACTIVATION_TIME, the period) on class mask 8192, BasePoints -26 + 1 = -25%: the Lunar Phase driver 524781 (Effect[0] periodic trigger every 4000 ms, gaining 1 stack of 802985 per tick, AscensionStarcallerAuras.cpp:153) ticks every 3000 ms. The driver is removed and set again at the start of each phase, after the passive is learned in the second one; the stacks of 802985 are read 3400 ms after the harmless Moonwell Splash cast: 0 without the passive (the first tick is at 4000 ms), 1 with it (tick at 3000 ms)."
     }
   ],
   "player_observations": [],
