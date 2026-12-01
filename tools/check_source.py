@@ -10,6 +10,7 @@ from fnmatch import fnmatchcase
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 import threading
@@ -34,6 +35,30 @@ ENGINE_FILES = ['src/server/game/Entities/Unit/Unit.cpp', 'src/server/game/Entit
                 'src/server/game/Spells/SpellInfoCorrections.cpp', 'src/server/game/Spells/SpellMgr.cpp',
                 'src/server/game/Spells/SpellMgr.h', 'src/server/game/Spells/SpellScript.cpp',
                 'src/server/game/Spells/Auras/SpellAuraEffects.cpp', 'src/server/game/Spells/Auras/SpellAuras.cpp']
+COA_FILE_CLASSES = 'tools/coa_file_classes.json'
+CLASS_FILE_PREFIXES = {
+    12: ('AscensionBarbarian', 'CLASS_BARBARIAN'),
+    13: ('AscensionWitchDoctor', 'CLASS_WITCH_DOCTOR'),
+    14: ('AscensionFelsworn', 'CLASS_DEMON_HUNTER'),
+    15: ('AscensionWitchHunter', 'CLASS_WITCH_HUNTER'),
+    16: ('AscensionStormbringer', 'CLASS_STORMBRINGER'),
+    17: ('AscensionXoroth', 'CLASS_FLESHWARDEN'),
+    18: ('AscensionGuardian', 'CLASS_GUARDIAN'),
+    19: ('AscensionTemplar', 'CLASS_MONK'),
+    20: ('AscensionBloodmage', 'CLASS_SON_OF_ARUGAL'),
+    21: ('AscensionRanger', 'CLASS_RANGER'),
+    22: ('AscensionChronomancer', 'CLASS_CHRONOMANCER'),
+    23: ('AscensionNecromancer', 'CLASS_NECROMANCER'),
+    24: ('AscensionPyromancer', 'CLASS_PYROMANCER'),
+    25: ('AscensionCultist', 'CLASS_CULTIST'),
+    26: ('AscensionStarcaller', 'CLASS_STARCALLER'),
+    27: ('AscensionSunCleric', 'CLASS_SUN_CLERIC'),
+    28: ('AscensionTinker', 'CLASS_TINKER'),
+    29: ('AscensionVenomancer', 'CLASS_PROPHET'),
+    30: ('AscensionReaper', 'CLASS_REAPER'),
+    31: ('AscensionPrimalist', 'CLASS_WILDWALKER'),
+    32: ('AscensionRunemaster', 'CLASS_SPIRIT_MAGE'),
+}
 COMMAND_TIMEOUT = 120
 HEAVY_TIMEOUT = 240
 HEAVY_JOBS = 6
@@ -128,6 +153,11 @@ SUITES = {
                   'tools/*registrations.py'],
         'commands': [['tools/check_registrations.py']],
     },
+    'class-files': {
+        'paths': [COA + '*.cpp', COA + '*.h', COA_FILE_CLASSES, SNAPSHOTS + '*.json', CONFORMANCE + 'snapshots.py',
+                  'tools/test_class_files.py'],
+        'commands': [['tools/test_class_files.py']],
+    },
 }
 CLIENT_COMPAT_PATHS = [COA_TESTS + 'client_compat/*', COA_TESTS + 'core_integration/*',
                        COA + 'CoASpellbook.*', COA + 'CMakeLists.txt', 'src/server/game/Server/WorldSocket.*',
@@ -159,6 +189,65 @@ def finished_classes(root=ROOT):
                         'generations': {name: generation['arguments']
                                         for name, generation in sorted(snapshot['generations'].items())}})
     return classes
+
+
+def coa_file_classes(root=ROOT):
+    return json.loads((root / COA_FILE_CLASSES).read_text(encoding='utf-8'))
+
+
+def class_file_owner(path, classes):
+    if path in classes['shared'] or path in classes['no_effect']:
+        return None
+    name = path[len(COA):]
+    if not path.startswith(COA) or '/' in name or not name.endswith(('.cpp', '.h')):
+        return None
+    for class_id, (prefix, _) in CLASS_FILE_PREFIXES.items():
+        if re.match(prefix + r'[A-Z.]', name):
+            return class_id
+    return None
+
+
+def class_reference_pattern(class_ids):
+    if not class_ids:
+        return None
+    prefixes = '|'.join(CLASS_FILE_PREFIXES[class_id][0] for class_id in class_ids)
+    constants = '|'.join(CLASS_FILE_PREFIXES[class_id][1] for class_id in class_ids)
+    return re.compile(rf'#include\s*"(?:{prefixes})(?:[A-Z]\w*)?\.h"|\b(?:{prefixes})::|\b(?:{constants})\b')
+
+
+def reads_class(path, pattern, root):
+    text = (root / path).read_text(encoding='utf-8', errors='replace')
+    return pattern is not None and pattern.search(text) is not None
+
+
+def names_finished_class(path, root=ROOT):
+    pattern = class_reference_pattern([entry['class_id'] for entry in finished_classes(root)])
+    return reads_class(path, pattern, root)
+
+
+def classification_errors(root=ROOT):
+    classes = coa_file_classes(root)
+    shared, no_effect = set(classes['shared']), set(classes['no_effect'])
+    finished = [entry['class_id'] for entry in finished_classes(root)]
+    errors = []
+    present = {path.relative_to(root).as_posix() for suffix in ('*.cpp', '*.h')
+               for path in (root / COA).rglob(suffix) if path.is_file()}
+    for path in sorted(present):
+        owner = class_file_owner(path, classes)
+        if path in shared and path in no_effect:
+            errors.append(f'{path}: listed in both shared and no_effect')
+        elif owner is None and path not in shared and path not in no_effect:
+            errors.append(f'{path}: in no category')
+        elif owner is not None and reads_class(path, class_reference_pattern(
+                [class_id for class_id in finished if class_id != owner]), root):
+            errors.append(f'{path}: owned by class {owner} but names another finished class')
+    for path in sorted(shared | no_effect):
+        if not (root / path).is_file():
+            errors.append(f'{path}: listed but not a file')
+    for path in sorted(no_effect):
+        if class_file_owner(path, {'shared': [], 'no_effect': {}}) is not None:
+            errors.append(f'{path}: no_effect file matches a class prefix')
+    return sorted(errors)
 
 
 def snapshot_commands(root=ROOT):

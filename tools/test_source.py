@@ -112,7 +112,7 @@ class SourceSelectionTests(unittest.TestCase):
     def test_new_or_deleted_module_sources_require_registration_check(self):
         for path in ['src/server/coa/AscensionExample.cpp',
                      'src/server/coa/nested/Example.cpp']:
-            self.assertEqual(check_source.select([path])['checks'], ['registrations'])
+            self.assertEqual(check_source.select([path])['checks'], ['registrations', 'class-files'])
 
     def test_native_spell_layout_sources_select_dbc_and_mechanic_checks(self):
         for path in ['src/server/shared/DataStores/DBCStructure.h', 'src/server/shared/DataStores/DBCfmt.h']:

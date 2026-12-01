@@ -1180,6 +1180,14 @@ in the same commit; the owner assigns the final number at merge.
   against its count of record. `rerun.json` in its output directory states each generation `clean`, `review`,
   `incomplete`, `no_record` or `error`; the PR states each diff's result. Another engine file (`Player.cpp`, for
   example) prints nothing, and the same rerun applies when it can reach a finished class's measurements.
+- **Finished-class and shared CoA files** (ADR 1397). Every `.cpp` and `.h` file directly under `src/server/coa/` is
+  in exactly one of three categories. A file is *owned* by a class when its name starts with that class's prefix
+  (`Ascension<Class>`, table `CLASS_FILE_PREFIXES` in `tools/check_source.py`, classes 12-32) followed by an
+  upper-case letter or `.`; *shared* files and *no-effect* files are listed in `tools/coa_file_classes.json` and win
+  over the prefixes. The `class-files` suite of the source stage fails on a file in no category or in both lists, a
+  listed path that is no file, a no-effect file named like a class file, and an owned file that names another
+  finished class (move it to `shared`). To classify a new file: a class's own file takes the class prefix; every
+  other file is shared by default; `no_effect` only with a one-line reason the reviewer checks.
 - **Shared spells and fixtures** (ADR 0597). The class map flags, per spell, the other classes whose spell list holds
   it (`shared_with`), and lists the spell ids more than one class file uses (`shared_class_file_spells`). At
   019887b267: 81 Dodge, 107 Block, 6603 Auto Attack and 552011 Resilient Constitution in both Templar and Necromancer
