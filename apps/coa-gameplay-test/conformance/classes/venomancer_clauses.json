@@ -5473,7 +5473,9 @@
     "spell": 803525,
     "clause": "Damage caused may interrupt the effect.",
     "labels": [
-      "803525 behaviour_metric_delta root_broken"
+      "803525 behaviour_metric_delta root_broken",
+      "803525 behaviour_metric_delta root_kept",
+      "803525 behaviour_metric_delta root_kept_sp"
     ],
     "kind": "claim"
   },

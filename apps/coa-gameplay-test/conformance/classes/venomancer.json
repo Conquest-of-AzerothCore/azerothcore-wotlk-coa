@@ -29525,7 +29525,7 @@
     },
     {
       "spell": 803525,
-      "name": "Brood Trap (damage taken ends the root)",
+      "name": "Brood Trap (a Venom Fang of 1480 damage ends the root)",
       "kind": "metric_delta",
       "variant": "root_broken",
       "label_suffix": "root_broken",
@@ -29537,10 +29537,15 @@
       "dummy_distance": 3,
       "measure_actor": "dummy",
       "cast_power": 100,
+      "learn": [
+        502903
+      ],
+      "player_spell_power": 3000,
       "after_trigger_casts": [
         {
           "spell": 502903,
-          "delay_ms": 1200
+          "delay_ms": 1200,
+          "target": "dummy"
         }
       ],
       "phase_auras": [
@@ -29567,7 +29572,7 @@
       "wait_ms": 3000,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Brood Trap 803525 Effect[0] SPELL_EFFECT_SUMMON 52121 (Brood Egg) at TARGET_DEST_CASTER_FRONT, radius index 7 = 2 yd, DurationIndex 5 = 300000 ms ($d, SpellDuration.dbc), instant, 50 Energy, CasterAuraSpell 800841 (Spider Form, set by the harness), SPELL_ATTR0_NOT_IN_COMBAT_ONLY_PEACEFUL and SPELL_ATTR1_ALLOW_WHILE_STEALTHED. Brood Trap 803724 has AuraInterruptFlags 4718592 (CHANGE_MAP and TELEPORTED only, no AURA_INTERRUPT_FLAG_TAKE_DAMAGE) and no class code adds it (the Venomancer contract only retargets 803724, AscensionVenomancerContracts.cpp:323-328). Live logs: 803724 SPELL_AURA_BROKEN_SPELL 23 events by players in 6 logs and 4 by minions in 2 logs, SPELL_AURA_BROKEN 7 events in 3 logs: the root breaks on damage. After the egg roots the dummy, a real Venom Fang 502903 (1200 ms after the cast) hits it; the root of the caster must be gone (0) 3000 ms after the cast. Reference search 2026-12-01 (coa-history spell, 186 logs): 803525: 115 casts and summons in 22 logs, 307 failed casts; 803724: 61 applications; 807611: 93 damage events by minions in 14 logs; ~/CoaServer/reference snapshots (advancement.tsv, bindmysoul, sidekick) carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+      "observe_source": "Brood Trap 803525 Effect[0] SPELL_EFFECT_SUMMON 52121 (Brood Egg) at TARGET_DEST_CASTER_FRONT, radius index 7 = 2 yd, instant, 50 Energy, CasterAuraSpell 800841 (Spider Form, set by the harness), SPELL_ATTR0_NOT_IN_COMBAT_ONLY_PEACEFUL. The egg roots the dummy 1 yd from it with Brood Trap 803724 (aura 26 SPELL_AURA_MOD_ROOT, ProcFlags 0xA22A8, ProcChance 100). The root is a breakable crowd control: SpellAuraEffects.cpp:546-560 sets its amount to BaseHealth / 4.75 at the caster's level, int(4979 / 4.75) = 1048 at level 60 (creature_classlevelstats 60/1 basehp1 4979), and HandleBreakableCCAuraProc ends it only once the damage taken exceeds that amount (rootcause c7 2b, mentor D-21). Venom Fang 502903 (the level-60 rank of 800880, AscensionSpellProgressionData.h:2216, learned first: an unlearned cast is dropped silently by HandleCastSpellOpcode, the c8 cause of the old 0 damage) is cast at the dummy 1200 ms after the trap with spell power 3000: ${$m1+0+$spn*.4} = 280 to 307 + 0.40 x 3000 (AscensionVenomancerData.h:31) = 1480 to 1507, above 1048; 502903 is DmgClass 1 (magic), so the 984954 fixture (spell crit -1000) keeps it from critting. 3000 ms after the trap the root of the caster is gone (0). Controls: root_kept (the same Venom Fang without spell power, 280 to 307 under 1048: root held) and root_kept_sp (spell power 3000 without Venom Fang: root held, so the egg and the Spiderlings alone do not end it). Live logs: 803724 SPELL_AURA_BROKEN_SPELL 23 events by players in 6 logs, 4 by minions in 2 logs, SPELL_AURA_BROKEN 7 events in 3 logs. Reference search 2026-12-01 (coa-history spell, 186 logs): 803525: 115 casts and summons in 22 logs; 803724: 61 applications; ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
     },
     {
       "spell": 803525,
@@ -31680,6 +31685,97 @@
       "read_ms": 1500,
       "cast_power": 100,
       "observe_source": "Brood Trap 803525 summons the egg creature 52121 (BroodTrapEntry) through Summon(player, nullptr, 803525) at player->GetNearPosition(2, 0) when no target or position is given (AscensionVenomancerSummons.cpp:54-72, 65), a summoner-only TempSummon (no owner GUID, so the owned-creature reads refuse it: wave c5-B14). The kind reads the caster position_x/_y and facing position_o before the cast, exactly one live 52121 within 60 yd after it (nearby_creature_count, 0 before), then moves the caster onto it (relocate_to_creature) and reads the position again: \"in front of you\" is judged as a bearing under 90 degrees from the facing at 1 yd or more (an egg at the caster's feet or behind it alerts). Reference search 2026-12-01 (coa-history spell 803525: 115 SPELL_CAST_SUCCESS and 115 SPELL_SUMMON in 22 logs, no positions logged; 52121: 0 events; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 803525,
+      "name": "Brood Trap (control: a Venom Fang of 280 to 307 damage leaves the root)",
+      "kind": "metric_delta",
+      "variant": "root_kept",
+      "label_suffix": "root_kept",
+      "quote": "Damage caused may interrupt the effect.",
+      "trigger_spell": 803525,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "dummy_distance": 3,
+      "measure_actor": "dummy",
+      "cast_power": 100,
+      "learn": [
+        502903
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 502903,
+          "delay_ms": 1200,
+          "target": "dummy"
+        }
+      ],
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 803724,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Control of root_broken: the same trap and the same learned Venom Fang 502903 at the dummy 1200 ms later, without spell power: 280 to 307 Nature damage (no crit: DmgClass 1 under the 984954 spell crit -1000 fixture), under the 1048 damage the root 803724 absorbs before it breaks (BaseHealth 4979 / 4.75 at level 60, SpellAuraEffects.cpp:546-560, HandleBreakableCCAuraProc; rootcause c7 2b). The root of the caster is still on the dummy 3000 ms after the trap (1); no trap before (0). This is the reading the old root_broken entry took with an unlearned Venom Fang (no damage at all); here the hit lands and stays under the threshold. Reference search 2026-12-01: as root_broken; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 803525,
+      "name": "Brood Trap (control: spell power 3000 without a Venom Fang leaves the root)",
+      "kind": "metric_delta",
+      "variant": "root_kept_sp",
+      "label_suffix": "root_kept_sp",
+      "quote": "Damage caused may interrupt the effect.",
+      "trigger_spell": 803525,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "dummy_distance": 3,
+      "measure_actor": "dummy",
+      "cast_power": 100,
+      "player_spell_power": 3000,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 803724,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Control of root_broken: the same trap with spell power 3000 and no Venom Fang. The egg's damage 807611 (${$807611m1*$<scalingbp>+$spn*1.5}) lands before the missile root (rootcause c7 2a) and the Spiderlings strike after it; the root of the caster must still hold 3000 ms after the trap (1), so the break in root_broken comes from the Venom Fang above 1048 damage, not from the spell power on the egg or the Spiderlings. No trap before (0). Reference search 2026-12-01: as root_broken; the installed /srv/coa/server-data/dbc Spell.dbc governs."
     },
     {
       "spell": 681052,
