@@ -16,3 +16,5 @@ never renumbered once published. Decisions that bind every class stay in `docs/a
 | [0007](0007-venomancer-serpents-embrace-rank-2-scaling.md) | Serpent's Embrace rank 2 raises Serpent's Fang's spell power scaling | accepted |
 | [0008](0008-venomancer-venoxis-rage-reaches-the-fungarian.md) | Venoxis Rage reaches the Fungarian | accepted |
 | [0009](0009-venomancer-self-heal-procs-roll-once.md) | Self-heal procs roll their chance once | accepted |
+| [0010](0010-venomancer-serpents-fang-heal-stops-at-max-level.md) | Serpent's Fang heal expects the per-level term stopped at MaxLevel | accepted |
+| [0011](0011-venomancer-slimy-pool-targets-the-attacker.md) | Slimy casts Beetle Slime at the attacker | accepted |

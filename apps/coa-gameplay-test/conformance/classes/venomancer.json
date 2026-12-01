@@ -11527,7 +11527,7 @@
       ],
       "window_ms": 9000,
       "poll_ms": 20,
-      "observe_source": "Slimy 705998 pulls Beetle Slime 704347 (@s:704347:0@): Effect[0] SPELL_EFFECT_PERSISTENT_AREA_AURA aura 3 PERIODIC_DAMAGE, EffectAmplitude 2000 ms ($t1 = 2 sec), DurationIndex 31 (8000 ms). Route: the 705998 proc on direct damage taken (AscensionVenomancerEvents.cpp:53, !periodic, Chance ProcChance 20 with a 3000 ms timer) casts 704347 at the attacker's position (:240). Cause: the dummy casts Light of the Naaru 41394 (1100 Holy, instant, no cooldown) at the caster (health set to 100000) 35 times 20 ms apart (about 1.3 s, inside the 3000 ms timer and before a pool's first 2000 ms tick), so at most one pool forms; P(no pool) = 0.8^35 = 4.1e-4 per run (8.1e-4 per pair). Chance() rolls roll_chance_i, which forced_roll cannot force. 704347 hits on the dummy polled every 20 ms over 9000 ms after the strikes. Live logs: 704347 SPELL_PERIODIC_DAMAGE 90718 events in 83 logs; raw 2026-08-16-18.59.34 median gap 2011 ms over 2963 gaps (2000 ms bucket 1874)."
+      "observe_source": "Slimy 705998 pulls Beetle Slime 704347 (@s:704347:0@): Effect[0] SPELL_EFFECT_PERSISTENT_AREA_AURA aura 3 PERIODIC_DAMAGE, EffectAmplitude 2000 ms ($t1 = 2 sec), DurationIndex 31 (8000 ms). Route: the 705998 proc on direct damage taken (AscensionVenomancerEvents.cpp:53, !periodic, Chance ProcChance 20 with a 3000 ms timer) casts 704347 at the attacker (:242, Venomancer ADR 0011; TargetA 53 places the pool at its position). Cause: the dummy casts Light of the Naaru 41394 (1100 Holy, instant, no cooldown) at the caster (health set to 100000) 35 times 20 ms apart (about 1.3 s, inside the 3000 ms timer and before a pool's first 2000 ms tick), so at most one pool forms; P(no pool) = 0.8^35 = 4.1e-4 per run (8.1e-4 per pair). Chance() rolls roll_chance_i, which forced_roll cannot force. 704347 hits on the dummy polled every 20 ms over 9000 ms after the strikes. Live logs: 704347 SPELL_PERIODIC_DAMAGE 90718 events in 83 logs; raw 2026-08-16-18.59.34 median gap 2011 ms over 2963 gaps (2000 ms bucket 1874)."
     },
     {
       "spell": 705998,
@@ -12783,6 +12783,7 @@
     "chain_targets",
     "proc_charges",
     "numberless_conditionals",
-    "bonus_healing"
+    "bonus_healing",
+    "per_level_max_level"
   ]
 }

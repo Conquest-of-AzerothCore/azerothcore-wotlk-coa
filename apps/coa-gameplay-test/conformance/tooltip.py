@@ -46,8 +46,9 @@ CHAIN_TARGETS = 'chain_targets'
 PROC_CHARGES = 'proc_charges'
 NUMBERLESS_CONDITIONALS = 'numberless_conditionals'
 BONUS_HEALING = 'bonus_healing'
+PER_LEVEL_MAX_LEVEL = 'per_level_max_level'
 TOKEN_READS = frozenset({MISC_VALUE, FIRST_EFFECT, CHAIN_TARGETS, PROC_CHARGES, NUMBERLESS_CONDITIONALS,
-                         BONUS_HEALING})
+                         BONUS_HEALING, PER_LEVEL_MAX_LEVEL})
 FIRST_PROC_FLAG = 1
 FIRST_PROC_FLAG_PERIOD_MS = 5000
 HASTED_PERIOD_ATTRIBUTE_EX5 = 0x2000
@@ -494,7 +495,13 @@ class Tooltip:
         per_level = self.records.per_level(spell_id, effect)
         if per_level == 0:
             return 0.0
-        return per_level * self.records.levels_above_base(spell_id, self.caster.level)
+        return per_level * self.records.levels_above_base(spell_id, self.per_level_points_level(spell_id))
+
+    def per_level_points_level(self, spell_id: int) -> int:
+        max_level = self.records.field('Spell', spell_id, 'MaxLevel')
+        if self.reads(PER_LEVEL_MAX_LEVEL) and 0 < max_level < self.caster.level:
+            return max_level
+        return self.caster.level
 
     def points_level(self, spell_id: int, named: bool) -> int:
         if named and self.records.field('Spell', spell_id, 'AttributesEx2') & CHARACTER_LEVEL_ATTRIBUTE_EX2:
