@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "name": "Fishing events: a bot session never starts a fishing event",
+  "contract": [
+    "Playerbot sessions are excluded: even an event armed for a bot's next catch does not run.",
+    "hook_fish summons an owned, ready Fishing Bobber (35591) in front of the angler and use_gameobject runs the native catch in GameObject::Use, so the Fishing cast and the water check are not tested."
+  ],
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -9617.06,
+    "y": -288.949,
+    "z": 57.3053,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "angler",
+      "race": 1,
+      "class": 22,
+      "level": 10,
+      "security": 2,
+      "bot": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login scripts settle",
+      "ms": 3000
+    },
+    {
+      "action": "set_skill",
+      "label": "SETUP: Fishing 75/75 makes every Elwynn catch succeed",
+      "actor": "angler",
+      "skill": 356,
+      "value": 75,
+      "maximum": 75
+    },
+    {
+      "action": "command",
+      "actor": "angler",
+      "command": ".fishingevent force hostile 735 60"
+    },
+    {
+      "action": "hook_fish",
+      "actor": "angler"
+    },
+    {
+      "action": "use_gameobject",
+      "actor": "angler",
+      "entry": 35591
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the catch succeeded and opened stock fishing loot",
+      "actor": "angler",
+      "metric": "loot_count",
+      "min": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "angler"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the bot's catch pulls nothing",
+      "actor": "angler",
+      "metric": "nearby_creature_count",
+      "entry": 735,
+      "equals": 0
+    }
+  ]
+}
