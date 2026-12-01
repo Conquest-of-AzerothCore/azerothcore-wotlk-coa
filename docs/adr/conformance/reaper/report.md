@@ -72,11 +72,12 @@ each rerun, so no status changes, and they were not re-tallied.
 | G: Runic Power recollection pair (ADR 0032) | pair: 0258b112..., built from an uncommitted tree at 24595ce5e321 whose content equals 19deb15fbf / a18bf74a37; reruns: 59bc1afc...0c66, clean 0947ef7c35 | pair 20261201-093028 (30/31: the #2177 recast resisted by the dummy, not the energize), -093146 (31/31); reruns 20261201-094154, -094244, -094330, -094420, -094506 (31/31 each, 155/155); compare 21/21 ok per pair run | a18bf74a37 | label changes, status unchanged: 27, 157, 161, 225, 249, 359 |
 | H: Backswing reach pair (ADR 0033) | ab69cc0a2fe4..., built from an uncommitted tree at 99f4e49b46f8 whose C++ equals 5cc6ab54a2 | pair 20261201-101919, -102033 (16/16 each, compare 13/13 ok); reruns 20261201-102156, -102311, -102425, -102540, -102654 (16/16 each, compare 65/65 ok) | 25835025d2 | labels added, status unchanged: 225 (+8) |
 | I: Reap on 355461 pair (ADR 0034) | `61efc40bac56e7b880e6dacd9cfe92f98b3cbf23044539099bf938b8bae1db8a`, clean 3c54b28c14 | pair 20261201-113214, -113412 (69/69 each: 59 generated + 10 catalog; every ledger label ok); reruns 20261201-113545, -113659, -113816, -113930, -114049 (6/6 each, compare 25/25 ok) | 3c54b28c14 | label changes, status unchanged: 27, 225; every other Runic Power label of the class rerun on this build: 37, 84, 91, 157, 161, 249, 272, 359 |
+| J: combined head (ADR 0034 with the ADR 1424 reflection fix) | `5dc108cae32abbc1f845820048d9fce61f3df4ef37ee96eb7d33717c406bacfe`, clean ae135d929b | 20261201-124210, -124345 (72/72 each: 58 generated + 10 Runic Power catalog + 4 resilience catalog; compare 58 ok, 0 alert, 1 unmodelled) | 372059c5ae | status unchanged: every label of row I rerun on the combined build; `706790 e0` unmodelled (ADR 0033) |
 | Ruled without a label | none | none | none | 45.1, 61 (status 2, PAIRDEC) |
 
 - **0 refused as another build**, for every claim: every compare reports it (pair: 1681 scenarios per run; -203037:
   103; -203333: 104; -203512 and the five C runs: 1 each; D: 38 generated scenarios with a result per run; E: 16;
-  F: 14, 2 and 20; G: 21; H: 13; I: 59) [REC; FINAL; ROWF].
+  F: 14, 2 and 20; G: 21; H: 13; I: 59; J: 58) [REC; FINAL; ROWF].
 - **Flips:** 0 in the pair, 0 in each focused pair, 0 against the record [REC; ROWE].
 - **Claims with labels from two builds** (7c0d42b3 and f19129f3), 32 parts. A + B (31): 23, 32, 35, 44, 53, 67, 68,
   72, 80, 81, 91, 94, 111, 160, 177, 183, 202, 216, 272, 281, 284, 297 (status 2), 298, 308, 312, 327, 344, 345, 351,
@@ -98,7 +99,12 @@ each rerun, so no status changes, and they were not re-tallied.
   Tormented Souls, the Backswing bounds and Soul Generator `dirge_crit_rp`) and the Runic Power catalog scenarios
   (review M-1). Its compares also read 6 static modifier deltas of `conformance-reaper-passive-706790` (no ledger
   label): since ADR 0033 vetoes Backswing on 355461, no spell shows the +50 at rest (4 alert, 2 measured, every run;
-  ambiguous_tooltip in A).
+  ambiguous_tooltip in A). Since 372059c5ae the class file's `unmodelled_effects` names `706790` effect 0 with ADR
+  0033 (the Ranger ADR 0042 shape), so generation no longer builds that scenario and the compare reports the effect
+  `unmodelled` with that reason; the `energize_range` entries of 706790 carry the bonus. Row J reruns row I's
+  selection and the four resilience scenarios (`resilient-constitution-reflected-damage`,
+  `cursed-damage-ignores-resilient-constitution`, `battleground-templar-tuning`, `reaper-masochistic-rage-power-arms`)
+  on a clean build of the combined head, with the ADR 1424 reflection fix: 72/72 per run, 58 ok and 0 alert.
 - **Per-label origin** of the claims D and E settle (latest layer wins):
   - 96 (524939): `effect_value #0` (closed), `str_amount`, `soul_strike_value`: A then D, D wins;
     `soul_strike_damage`: D, replaced by E (expected corrected to (B + 25) / B with B = 295.75, +8.453%; read

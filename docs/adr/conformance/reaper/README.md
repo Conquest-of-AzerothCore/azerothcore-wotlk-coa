@@ -63,6 +63,7 @@ they were not re-tallied:
 | G: Runic Power recollection pair (ADR 0032) | pair: 0258b112... (built from an uncommitted tree at 24595ce5e321 whose content equals 19deb15fbf / a18bf74a37); reruns: 59bc1afc...0c66 (clean 0947ef7c35) | pair 20261201-093028 (30/31; the #2177 recast resisted by the dummy, not the energize), -093146 (31/31); reruns 20261201-094154, -094244, -094330, -094420, -094506 (31/31 each); compare 21/21 ok per pair run | a18bf74a37 | label changes, no status change: 27, 157, 161, 225, 249, 359 |
 | H: Backswing reach pair (ADR 0033) | ab69cc0a2fe4... (built from an uncommitted tree at 99f4e49b46f8 whose C++ equals 5cc6ab54a2) | pair 20261201-101919, -102033 (16/16 each, compare 13/13 ok); reruns 20261201-102156, -102311, -102425, -102540, -102654 (16/16 each, compare 65/65 ok) | 25835025d2 | labels added, no status change: 225 (+8) |
 | I: Reap on 355461 pair (ADR 0034) | 61efc40bac56... (clean 3c54b28c14) | pair 20261201-113214, -113412 (69/69 each: 59 generated + 10 catalog; every ledger label ok); reruns 20261201-113545, -113659, -113816, -113930, -114049 (6/6 each, compare 25/25 ok) | 3c54b28c14 | label changes, no status change: 27, 225; every other Runic Power label of the class rerun on this build (37, 84, 91, 157, 161, 249, 272, 359) |
+| J: combined head (ADR 0034 with the ADR 1424 reflection fix) | 5dc108ca... (clean ae135d929b) | 20261201-124210, -124345 (72/72 each: 58 generated + 10 Runic Power catalog + 4 resilience catalog; compare 58 ok, 0 alert, 1 unmodelled) | 372059c5ae | no status change: row I's labels rerun on the combined build; Backswing 706790 effect 0 static reads unmodelled by ADR 0033 |
 
 Claims 45.1 and 61 are status 2 by ruling, without a label. Every compare reports 0 results refused as another build;
 flips 0 in every pair and 0 against the record. The server changes after A's head reach only 705413 (Reaper ADR 0028)
@@ -70,7 +71,8 @@ and 300979 (Reaper ADR 0027), both settled in D, and the Runic Power gains of So
 Touch and Tormented Souls (Reaper ADRs 0030 and 0031), settled in F, and the Reap and spender amounts of ADR 0032
 (`AscensionReaperRunicPowerGains.cpp`, 359504), settled in G, the Backswing reach of ADR 0033, settled in H, and
 Reap's return to 355461 (ADR 0034), settled in I, whose pair reruns every Runic Power label of the class on a clean
-build of the final server source. The [class report](report.md) gives the
+build of the final server source. Row J reruns that selection and the resilience scenarios of ADR 1424 on the
+combined build of the final server source (the reflection fix joins it). The [class report](report.md) gives the
 per-label origin, the coverage by status, the server fixes with their evidence, the owner rulings, the tool gaps and
 what could not be verified.
 
