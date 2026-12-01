@@ -1,4 +1,4 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import lru_cache
 import hashlib
 import json
@@ -23,6 +23,10 @@ COLUMNS = ('entry', 'direct_bonus', 'dot_bonus', 'ap_bonus', 'ap_dot_bonus', 'co
 MENTION = re.compile(rf'(?i)(?<!\w){TABLE}(?!\w)')
 INSERT = re.compile(rf'(?is)^INSERT\s+(IGNORE\s+)?INTO\s+`?{TABLE}`?\s*(?:\(([^)]*)\))?\s*VALUES\s*(.*)$')
 DELETE = re.compile(rf'(?is)^DELETE\s+FROM\s+`?{TABLE}`?(?:\s+WHERE\s+(.*))?$')
+UPDATE = re.compile(rf'(?is)^UPDATE\s+`?{TABLE}`?\s+SET\s+(.*)$')
+ASSIGNMENT = re.compile(r"(?s)\s*`?(\w+)`?\s*=\s*('(?:[^'\\]|\\.|'')*'|[^\s,']+)\s*")
+WHERE = re.compile(r'(?is)^WHERE\s+(.*)$')
+ROW_FIELDS = dict(zip(COLUMNS[1:5], ('direct', 'dot', 'ap', 'ap_dot')))
 KEYED = re.compile(r'(?is)^`?entry`?\s*(?:=\s*(\d+)|IN\s*\(\s*(\d+(?:\s*,\s*\d+)*)\s*\))$')
 RESET = re.compile(rf'(?is)^(?:DROP\s+TABLE(?:\s+IF\s+EXISTS)?|CREATE\s+TABLE(?:\s+IF\s+NOT\s+EXISTS)?)\s+`?{TABLE}`?')
 DUMP_ONLY = re.compile(rf'(?is)^(?:LOCK\s+TABLES\s+`?{TABLE}`?\s+WRITE|/\*!\d+\s+ALTER\s+TABLE\s+`?{TABLE}`?\s+'
@@ -158,6 +162,36 @@ def number(value: str | None) -> float:
         raise UnreadableTable(f'coefficient {value!r} is not a number') from None
 
 
+def keyed_entries(condition: str, source: str) -> list[int]:
+    keyed = KEYED.match(condition.strip())
+    if not keyed:
+        raise UnreadableTable(f'{source}: condition {condition.strip()[:80]!r} is not keyed by entry')
+    return [int(entry) for entry in re.findall(r'\d+', keyed.group(1) or keyed.group(2))]
+
+
+def assignments(text: str, source: str) -> tuple[dict[str, float], str]:
+    fields, index = {}, 0
+    while True:
+        assigned = ASSIGNMENT.match(text, index)
+        if not assigned:
+            raise UnreadableTable(f'{source}: {TABLE} assignment {text[index:index + 80]!r} is not modelled')
+        name, value = assigned.group(1).lower(), assigned.group(2)
+        if name not in COLUMNS[1:]:
+            raise UnreadableTable(f'{source}: {name!r} is not a column {TABLE} updates')
+        if name == 'comments':
+            if not value.startswith("'"):
+                raise UnreadableTable(f'{source}: comments value {value[:80]!r} is not a quoted string')
+        else:
+            try:
+                fields[ROW_FIELDS[name]] = number(None if value.upper() == 'NULL' else value)
+            except UnreadableTable as error:
+                raise UnreadableTable(f'{source}: {name} gets {error}') from None
+        index = assigned.end()
+        if text[index:index + 1] != ',':
+            return fields, text[index:]
+        index += 1
+
+
 def apply(table: dict[int, BonusRow], statement: str, source: str, columns: tuple[str, ...]):
     if DUMP_ONLY.match(statement):
         return
@@ -169,15 +203,23 @@ def apply(table: dict[int, BonusRow], statement: str, source: str, columns: tupl
         if deleted.group(1) is None:
             table.clear()
             return
-        keyed = KEYED.match(deleted.group(1).strip())
-        if not keyed:
-            raise UnreadableTable(f'{source}: DELETE condition {deleted.group(1).strip()[:80]!r} is not keyed by entry')
-        for entry in re.findall(r'\d+', keyed.group(1) or keyed.group(2)):
-            table.pop(int(entry), None)
+        for entry in keyed_entries(deleted.group(1), source):
+            table.pop(entry, None)
+        return
+    changed = UPDATE.match(statement)
+    if changed:
+        fields, condition = assignments(changed.group(1), source)
+        where = WHERE.match(condition)
+        if not where:
+            raise UnreadableTable(f'{source}: UPDATE {statement[:80]!r} is not a literal assignment keyed by entry')
+        for entry in keyed_entries(where.group(1), source):
+            if entry in table:
+                table[entry] = replace(table[entry], source=source, **fields)
         return
     inserted = INSERT.match(statement)
     if not inserted or re.search(r'(?i)\bON\s+DUPLICATE\s+KEY\b', inserted.group(3)):
-        raise UnreadableTable(f'{source}: statement {statement[:80]!r} changes {TABLE} outside DELETE and INSERT')
+        raise UnreadableTable(f'{source}: statement {statement[:80]!r} changes {TABLE} outside DELETE, INSERT and '
+                              f'keyed UPDATE')
     names = (tuple(column.strip(' `\r\n\t') for column in inserted.group(2).split(','))
              if inserted.group(2) else columns)
     for values in rows(inserted.group(3)):
