@@ -244,7 +244,10 @@ void ApplyContracts(SpellInfo* info)
     if (id == 706271)
         info->Effects[EFFECT_0].TriggerSpell = 706272;
     if (id == 803202)
+    {
         info->Effects[EFFECT_0].RealPointsPerLevel = 0.0f;
+        info->Effects[EFFECT_1].Effect = 0;
+    }
     if (id == 805932)
         info->Effects[1].Effect = 0;
     if (id == 680764)

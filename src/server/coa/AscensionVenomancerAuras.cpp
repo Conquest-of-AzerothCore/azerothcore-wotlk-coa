@@ -383,9 +383,9 @@ class aura_ascension_venomancer_lifecycle : public AuraScript
         OnEffectUpdatePeriodic += AuraEffectUpdatePeriodicFn(aura_ascension_venomancer_lifecycle::UpdateTick,EFFECT_ALL,SPELL_AURA_ANY);
     }
 };
-class aura_ascension_venomancer_miasma : public AuraScript
+class aura_ascension_venomancer_target_cap : public AuraScript
 {
-    PrepareAuraScript(aura_ascension_venomancer_miasma);
+    PrepareAuraScript(aura_ascension_venomancer_target_cap);
     bool Check(Unit* target)
     {
         return GetAura()->GetApplicationOfTarget(target->GetGUID()) || !GetSpellInfo()->MaxAffectedTargets ||
@@ -393,12 +393,12 @@ class aura_ascension_venomancer_miasma : public AuraScript
     }
     void Register() override
     {
-        DoCheckAreaTarget += AuraCheckAreaTargetFn(aura_ascension_venomancer_miasma::Check);
+        DoCheckAreaTarget += AuraCheckAreaTargetFn(aura_ascension_venomancer_target_cap::Check);
     }
 };
 }
 void AddSC_AscensionVenomancerAuras()
 {
     RegisterSpellScript(aura_ascension_venomancer_lifecycle);
-    RegisterSpellScript(aura_ascension_venomancer_miasma);
+    RegisterSpellScript(aura_ascension_venomancer_target_cap);
 }

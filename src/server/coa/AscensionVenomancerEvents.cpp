@@ -223,7 +223,7 @@ class aura_ascension_venomancer_event : public AuraScript
                     }
                 }
                 if (consumed)
-                    player->CastSpell(target->GetPositionX(),target->GetPositionY(),target->GetPositionZ(),803202,true);
+                    Cast(player,target,803202);
                 break;
             }
             case 705961:

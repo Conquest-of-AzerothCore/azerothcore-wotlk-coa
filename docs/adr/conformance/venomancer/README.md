@@ -23,3 +23,5 @@ never renumbered once published. Decisions that bind every class stay in `docs/a
 | [0014](0014-venomancer-withering-venom-casts-miasma-at-the-target.md) | Withering Venom casts Miasma at the target | accepted |
 | [0015](0015-venomancer-miasma-strikes-at-most-eight-enemies.md) | Miasma strikes at most eight enemies | accepted |
 | [0016](0016-venomancer-rotfang-pierces-resistances.md) | Rotfang pierces resistances | accepted |
+| [0017](0017-venomancer-toxic-expulsion-casts-its-slime-at-the-target.md) | Toxic Expulsion casts its slime at the target | accepted |
+| [0018](0018-venomancer-beetle-slime-strikes-at-most-ten-enemies.md) | Beetle Slime strikes at most ten enemies | accepted |
