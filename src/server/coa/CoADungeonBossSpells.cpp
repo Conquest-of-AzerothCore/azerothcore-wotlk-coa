@@ -665,6 +665,8 @@ class spell_coa_cone_aimed_at_cast_start : public SpellScript
 {
     PrepareSpellScript(spell_coa_cone_aimed_at_cast_start);
 
+    static constexpr Milliseconds StayAfterCastTime = 2s;
+
     float _facing = 0.0f;
     bool _aimed = false;
 
@@ -682,14 +684,41 @@ class spell_coa_cone_aimed_at_cast_start : public SpellScript
     void HoldAim()
     {
         Unit* caster = GetCaster();
-        if (_aimed && caster && caster->IsCreature())
-            caster->SetFacingTo(_facing);
+        if (!_aimed || !caster || !caster->IsCreature())
+            return;
+        caster->SetOrientation(_facing);
+        caster->SetFacingTo(_facing);
+    }
+
+    void StayAfterCast()
+    {
+        Creature* boss = GetCaster() ? GetCaster()->ToCreature() : nullptr;
+        if (!_aimed || !boss || !boss->IsAlive() || boss->HasReactState(REACT_PASSIVE))
+            return;
+
+        ReactStates const react = boss->GetReactState();
+        boss->SetReactState(REACT_PASSIVE);
+        boss->AttackStop();
+        boss->SetTarget();
+        boss->GetMotionMaster()->Clear();
+        boss->StopMoving();
+        boss->SetOrientation(_facing);
+        boss->SetFacingTo(_facing);
+        boss->m_Events.AddEventAtOffset([boss, react]()
+        {
+            if (!boss->IsAlive())
+                return;
+            boss->SetReactState(react);
+            if (Unit* victim = boss->SelectVictim())
+                boss->AI()->AttackStart(victim);
+        }, StayAfterCastTime);
     }
 
     void Register() override
     {
         OnCheckCast += SpellCheckCastFn(spell_coa_cone_aimed_at_cast_start::Aim);
         BeforeCast += SpellCastFn(spell_coa_cone_aimed_at_cast_start::HoldAim);
+        AfterCast += SpellCastFn(spell_coa_cone_aimed_at_cast_start::StayAfterCast);
     }
 };
 
