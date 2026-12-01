@@ -3,16 +3,29 @@
  */
 
 #include "CoAFishingEvents.h"
+#include "Chat.h"
+#include "Config.h"
+#include "CreatureAI.h"
 #include "DBCStores.h"
 #include "DatabaseEnv.h"
 #include "Field.h"
+#include "GameObject.h"
+#include "GameTime.h"
 #include "Log.h"
 #include "LootMgr.h"
+#include "Map.h"
 #include "ObjectMgr.h"
+#include "Player.h"
+#include "PlayerScript.h"
 #include "QueryResult.h"
+#include "Random.h"
+#include "TemporarySummon.h"
 #include "Timer.h"
 #include "WorldScript.h"
+#include "WorldSession.h"
 #include <algorithm>
+#include <mutex>
+#include <optional>
 #include <shared_mutex>
 #include <unordered_map>
 #include <vector>
@@ -24,6 +37,125 @@ namespace
 {
     std::shared_mutex EventsLock;
     std::unordered_map<uint32, std::vector<EventRow>> Events;
+
+    std::mutex PlayerStateLock;
+    std::unordered_map<ObjectGuid, uint64> LastEventTimes;
+    std::unordered_map<ObjectGuid, EventRow> ArmedEvents;
+
+    std::optional<EventRow> TakeArmedEvent(ObjectGuid player)
+    {
+        std::lock_guard lock(PlayerStateLock);
+        auto const itr = ArmedEvents.find(player);
+        if (itr == ArmedEvents.end())
+            return std::nullopt;
+        EventRow const row = itr->second;
+        ArmedEvents.erase(itr);
+        return row;
+    }
+
+    bool CooldownElapsed(ObjectGuid player, uint64 now)
+    {
+        uint32 const cooldown = sConfigMgr->GetOption<uint32>("CoA.FishingEvents.CooldownSeconds", 0);
+        std::lock_guard lock(PlayerStateLock);
+        auto const itr = LastEventTimes.find(player);
+        return itr == LastEventTimes.end() || CoAFishingEventsPolicy::CooldownElapsed(now, itr->second, cooldown);
+    }
+
+    void RecordEvent(ObjectGuid player, uint64 now)
+    {
+        std::lock_guard lock(PlayerStateLock);
+        LastEventTimes[player] = now;
+    }
+
+    void ForgetPlayer(ObjectGuid player)
+    {
+        std::lock_guard lock(PlayerStateLock);
+        LastEventTimes.erase(player);
+        ArmedEvents.erase(player);
+    }
+
+    std::optional<EventRow> RollEvent(Player* player, uint32 areaId, uint32 zoneId, int32 zoneSkill, uint64 now)
+    {
+        if (!sConfigMgr->GetOption<bool>("CoA.FishingEvents.Enable", false) || !CooldownElapsed(player->GetGUID(), now))
+            return std::nullopt;
+        if (!CoAFishingEventsPolicy::RollHits(sConfigMgr->GetOption<float>("CoA.FishingEvents.Chance", 0.0f),
+            frand(0.0f, 100.0f)))
+            return std::nullopt;
+
+        std::vector<EventRow> candidates;
+        {
+            std::shared_lock lock(EventsLock);
+            std::vector<EventRow> const* rows = CoAFishingEventsPolicy::SelectRows(Events, areaId, zoneId);
+            if (!rows)
+                return std::nullopt;
+            candidates = CoAFishingEventsPolicy::FilterBySkill(*rows, player->GetSkillValue(SKILL_FISHING), zoneSkill);
+        }
+        return CoAFishingEventsPolicy::PickEvent(candidates, (uint64(rand32()) << 32) | rand32());
+    }
+
+    bool HookGiantFish(Player* player, GameObject* bobber, EventRow const& row, uint32 areaId, uint32 zoneId)
+    {
+        ChatHandler chat(player->GetSession());
+        ItemTemplate const* item = sObjectMgr->GetItemTemplate(row.entry);
+        if (!item || !CoAFishingEvents::IsGiantFishAllowed(areaId, zoneId, row.entry))
+        {
+            chat.SendSysMessage("That fish does not live in these waters.");
+            return false;
+        }
+
+        bobber->loot.clear();
+        bobber->loot.AddItem(LootStoreItem(row.entry, 0, 100.0f, false, LOOT_MODE_DEFAULT, 0, 1, 1));
+        bobber->SetLootState(GO_ACTIVATED);
+        chat.PSendSysMessage("You hooked a giant fish: {}!", item->Name1);
+        return true;
+    }
+
+    bool PullHostile(Player* player, GameObject* bobber, EventRow const& row)
+    {
+        CreatureTemplate const* creatureTemplate = sObjectMgr->GetCreatureTemplate(row.entry);
+        if (!creatureTemplate)
+            return false;
+
+        Position position = bobber->GetPosition();
+        position.SetOrientation(bobber->GetAngle(player));
+        TempSummon* creature = bobber->SummonCreature(row.entry, position, TEMPSUMMON_TIMED_DESPAWN_OUT_OF_COMBAT,
+            row.durationSeconds * IN_MILLISECONDS);
+        if (!creature)
+            return false;
+
+        if (CreatureAI* ai = creature->AI())
+            ai->AttackStart(player);
+        ChatHandler(player->GetSession()).PSendSysMessage("{} was pulled from the water!", creatureTemplate->Name);
+        return true;
+    }
+
+    bool RaisePool(Player* player, GameObject* bobber, EventRow const& row)
+    {
+        GameObjectTemplate const* poolTemplate = sObjectMgr->GetGameObjectTemplate(row.entry);
+        if (!poolTemplate)
+            return false;
+
+        if (!bobber->SummonGameObject(row.entry, bobber->GetPositionX(), bobber->GetPositionY(),
+            bobber->GetPositionZ(), bobber->GetOrientation(), 0.0f, 0.0f, 0.0f, 0.0f, row.durationSeconds))
+            return false;
+
+        ChatHandler(player->GetSession()).PSendSysMessage("A {} appears nearby!", poolTemplate->name);
+        return true;
+    }
+
+    bool RunEvent(Player* player, GameObject* bobber, EventRow const& row, uint32 areaId, uint32 zoneId)
+    {
+        switch (row.type)
+        {
+            case EventType::GiantFish:
+                return HookGiantFish(player, bobber, row, areaId, zoneId);
+            case EventType::HostilePull:
+                return PullHostile(player, bobber, row);
+            case EventType::RarePool:
+                return RaisePool(player, bobber, row);
+        }
+        return false;
+    }
 
     bool FishingLootContains(uint32 lootId, uint32 itemId)
     {
@@ -90,6 +222,23 @@ namespace
             CoAFishingEvents::Load();
         }
     };
+
+    class CoAFishingEventsPlayerScript final : public PlayerScript
+    {
+    public:
+        CoAFishingEventsPlayerScript() : PlayerScript("CoAFishingEventsPlayerScript",
+            { PLAYERHOOK_ON_OPEN_WATER_FISHING_CATCH, PLAYERHOOK_ON_LOGOUT }) { }
+
+        void OnPlayerOpenWaterFishingCatch(Player* player, GameObject* bobber, int32 zoneSkill) override
+        {
+            CoAFishingEvents::OnOpenWaterCatch(player, bobber, zoneSkill);
+        }
+
+        void OnPlayerLogout(Player* player) override
+        {
+            ForgetPlayer(player->GetGUID());
+        }
+    };
 }
 
 void CoAFishingEvents::Load()
@@ -137,7 +286,30 @@ bool CoAFishingEvents::IsGiantFishAllowed(uint32 areaId, uint32 zoneId, uint32 i
     return false;
 }
 
+void CoAFishingEvents::OnOpenWaterCatch(Player* player, GameObject* bobber, int32 zoneSkill)
+{
+    if (!player->GetSession() || player->GetSession()->IsBot())
+        return;
+
+    Map* map = bobber->GetMap();
+    if (!map->IsWorldMap() || map->GetInstanceId())
+        return;
+
+    uint32 zoneId = 0;
+    uint32 areaId = 0;
+    bobber->GetZoneAndAreaId(zoneId, areaId);
+    uint64 const now = GameTime::GetGameTime().count();
+
+    std::optional<EventRow> event = TakeArmedEvent(player->GetGUID());
+    if (!event)
+        event = RollEvent(player, areaId, zoneId, zoneSkill, now);
+
+    if (event && RunEvent(player, bobber, *event, areaId, zoneId))
+        RecordEvent(player->GetGUID(), now);
+}
+
 void AddSC_CoAFishingEvents()
 {
     new CoAFishingEventsWorldScript();
+    new CoAFishingEventsPlayerScript();
 }

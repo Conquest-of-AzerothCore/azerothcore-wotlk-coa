@@ -1404,3 +1404,10 @@ CoA.ChatLog.IgnoreChannels = "BBLC25C KLCE25C questiecomm FSK FSK-EVT xtensionxt
 CoA.ChatLog.IgnoreChannelMessagesStartingWith = "LC1: LCPOI1: LCR1 LCRD1 LCS3; PFQ6: DCOAS3; DCOAL31; DCOAR2"
 CoA.EconomyLog.Enable = 0
 CoA.EconomyLog.KeepDays = 90
+
+# Turns random fishing events on (1) or off (0).
+CoA.FishingEvents.Enable = 0
+# Percent chance (0-100) that a successful open-water catch triggers an event.
+CoA.FishingEvents.Chance = 0
+# Minimum seconds between two events for the same player; 0 means no cooldown.
+CoA.FishingEvents.CooldownSeconds = 0

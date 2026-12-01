@@ -1814,7 +1814,10 @@ void GameObject::Use(Unit* user)
                                     SetLootState(GO_JUST_DEACTIVATED);
                                 }
                                 else
+                                {
+                                    sScriptMgr->OnPlayerOpenWaterFishingCatch(player, this, zoneSkill);
                                     player->SendLoot(GetGUID(), LOOT_FISHING);
+                                }
                             }
                             else // else: junk
                                 player->SendLoot(GetGUID(), LOOT_FISHING_JUNK);
