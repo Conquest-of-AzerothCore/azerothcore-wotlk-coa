@@ -374,6 +374,8 @@ struct npc_ascension_cultist_summon : public ScriptedAI
             me->SetByteValue(UNIT_FIELD_BYTES_2, 1, pvp);
         if (me->GetEntry() == 501464)
             UpdateThoughtseize(player);
+        if (me->GetEntry() == 500464)
+            DoMeleeAttackIfReady();
         timers.Update(diff);
         if (!timers.ExecuteEvent())
             return;
@@ -414,7 +416,7 @@ struct npc_ascension_cultist_summon : public ScriptedAI
         else if (entry == CthunTentacle && !me->HasUnitState(UNIT_STATE_CASTING))
             me->CastSpell(target, MentalAssault, false);
         else if (entry == 500464)
-            ApplyThoughtseize(player);
+            AttackStart(target);
         else if (entry == 397771)
         {
             AttackStart(target);

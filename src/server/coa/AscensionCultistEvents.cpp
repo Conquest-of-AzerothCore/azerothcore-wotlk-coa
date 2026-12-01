@@ -20,6 +20,7 @@ namespace
 {
 using namespace AscensionCultist;
 constexpr uint32 NzothTentacleSummon = 500707;
+constexpr uint32 PresenceOfNzothTentacles = 2;
 constexpr uint32 YshaarjCurse = 807632;
 constexpr uint32 DespoiledGround = 805180;
 bool Infusion(uint32 id)
@@ -262,8 +263,9 @@ class aura_ascension_cultist_event : public AuraScript
                 OverrideSpellVisual(player, NzothTentacleSummon, PresenceTentacleVisual);
                 if (Aura* tentacles = player->AddAura(NzothTentacleSummon, player))
                     tentacles->SetDuration(ModifiedDuration(player, NzothTentacleSummon));
-                Summon(player, 500464, player->GetPosition(),
-                    ModifiedDuration(player, NzothTentacleSummon), target, id);
+                for (uint32 tentacle = 0; tentacle < PresenceOfNzothTentacles; ++tentacle)
+                    Summon(player, 500464, player->GetPosition(),
+                        ModifiedDuration(player, NzothTentacleSummon), target, id);
                 break;
             case 803082: Cast(player, target, 803083); break;
             case 803339: Cast(player, player, 803340); break;
