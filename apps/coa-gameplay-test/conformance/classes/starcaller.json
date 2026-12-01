@@ -722,6 +722,35 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "Spell.dbc 800386 AttributesEx4 SPELL_ATTR4_ALLOW_CAST_WHILE_CASTING. Lunar Phase 802985 is set to 4 stacks. 1500 ms into an 8000 ms Evocation 12051 channel (a stock channel, the Starcaller has none) Lunar Eclipse is cast: cast_failure 0, the channel is still active (casting 1) and the aura 800386 reads 1 (uncast before: 0). Cultist Sanity Tap 802575 while_channeling is the same shape."
+    },
+    {
+      "spell": 504001,
+      "name": "Elune's Grace (Moonwell Splash cast on an ally also heals the caster)",
+      "kind": "metric_delta",
+      "variant": "splash_self",
+      "label_suffix": "splash_self",
+      "quote": "In addition, Moonwell Splash now always heals you when you cast it on an ally.",
+      "trigger_spell": 800370,
+      "gate_spell": 504001,
+      "target": "ally",
+      "measure_actor": "caster",
+      "caster_health_pct": 50,
+      "ally_arm": {
+        "allies": 1
+      },
+      "cast_power": 2000,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 800370,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 3200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionStarcallerAbilities.cpp:199-200: with Elune's Grace 504001 held, a Moonwell Splash 800370 cast at a unit other than the caster adds the caster as a target (AddUnitTargetForScript). Moonwell Splash (CastingTimeIndex 19, Effect[0] heal on TARGET_UNIT_TARGET_ALLY) is cast at the grouped ally with the caster held at 50% health: heals of 800370 on the caster count 0 without the passive (before) and 1 with it."
     }
   ],
   "player_observations": [],
