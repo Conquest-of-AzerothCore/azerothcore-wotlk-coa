@@ -20313,7 +20313,7 @@
         "spell": 503160,
         "target": "dummy"
       },
-      "before_expected": 2304.5,
+      "before_expected": 2304,
       "expected": 2996.0,
       "expected_ratio": 1.3,
       "tolerance": 0.005,
@@ -20326,7 +20326,7 @@
       "refill_power_after_setup_casts": {
         "power": 1
       },
-      "observe_source": "Drown In Poison 504407 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, BasePoints 29 + 1 = +30 ($s1), EffectSpellClassMask word 2 0x800000 = SpellFamilyFlags[2] 8388608 of Venomtip Poison 503160. One real Venomtip Poison cast at the dummy per phase at 20000 spell power, the passive learned between the phases (the before phase is the control): the hit before any partial resist (spell_damage_with_resist_total, crits removed by 984954) reads 2305 (81..82 + 0.11 x 20000 + 0.1 x 238) before and about 2996 after, ratio 1.30 within 0.005 (no effect reads 1.00, a double application 1.60). Each phase is read from its own trigger cast (phase_since): the actor's damage events are summed from the scenario start (CoAGameplayTest.cpp spell_damage_with_resist_total), so the cumulative after read was 5301 = 2305 (before hit) + 2996 (after hit), the x2.30 of c5-B7, not a second hit. Beetle Form 803183 (CasterAuraSpell) is cast for real before the treatment cast and the Rage refilled after it (refill_power_after_setup_casts): the harness's own form fixture set after the power resets the Rage to 0 (SPELL_FAILED_NO_POWER 85, measured in cycle 1). Reference search 2026-12-01 (coa-history spell 504407, 503160: 504407: 0 events (passive); 503160: 21745 SPELL_DAMAGE in 72 logs; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "observe_source": "Drown In Poison 504407 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, BasePoints 29 + 1 = +30 ($s1), EffectSpellClassMask word 2 0x800000 = SpellFamilyFlags[2] 8388608 of Venomtip Poison 503160. One real Venomtip Poison cast at the dummy per phase at 20000 spell power, the passive learned between the phases (the before phase is the control): the hit before any partial resist (spell_damage_with_resist_total, crits removed by 984954) reads 2304 or 2305 (81..82 + 0.11 x 20000 + 0.1 x 238 = 2304.8 or 2305.8, truncated; floor 2304, the low roll: FX5 read 2304 in both runs) before and about 2996 after, ratio 1.30 within 0.005 (no effect reads 1.00, a double application 1.60). Each phase is read from its own trigger cast (phase_since): the actor's damage events are summed from the scenario start (CoAGameplayTest.cpp spell_damage_with_resist_total), so the cumulative after read was 5301 = 2305 (before hit) + 2996 (after hit), the x2.30 of c5-B7, not a second hit. Beetle Form 803183 (CasterAuraSpell) is cast for real before the treatment cast and the Rage refilled after it (refill_power_after_setup_casts): the harness's own form fixture set after the power resets the Rage to 0 (SPELL_FAILED_NO_POWER 85, measured in cycle 1). Reference search 2026-12-01 (coa-history spell 504407, 503160: 504407: 0 events (passive); 503160: 21745 SPELL_DAMAGE in 72 logs; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
       "kind": "metric_delta",
       "expire_ms": 500,
       "void_on_cast_failure": true,
@@ -21005,6 +21005,12 @@
           1,
           "dummy",
           "caster"
+        ],
+        [
+          64481,
+          1,
+          "caster",
+          "caster"
         ]
       ],
       "setup_casts": [
@@ -21032,7 +21038,7 @@
           ]
         ]
       },
-      "observe_source": "Toxic Expulsion 705959 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL (EffectTriggerSpell 803202): AscensionVenomancerEvents.cpp:92 accepts a damage event of Hivebreak 803193 and :211-226 subtracts |Amount(803202,1)| = 2000 ms (803202 Effect[1] BasePoints -2001 + 1 = -2000, $/1000;803202s2) from the Venomtip Poison debuff 572058 of the caster on the target and, when the debuff had at least that much left, casts 803202 at the target unit (Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE, BasePoints 19 + 1 = 20 with no per-level term and Effect[1] zeroed (AscensionVenomancerContracts.cpp:246-250, Venomancer ADR 0017), TARGET_UNIT_DEST_AREA_ENEMY radius index 8 = 5 yd, MaxAffectedTargets 5). Hivebreak 803193: 20 Rage, CasterAuraSpell 803183 (Beetle Form), range index 2. The Venomtip Poison debuff 572058 is set on the dummy as a precondition fixture (a real Venomtip setup cast was refused with SPELL_FAILED_NO_POWER (85) after the form); Beetle Form is cast for real, then one Hivebreak at the dummy. The toxic slime 803202 damage on the dummy (read before any partial resist) is 0 uncast (control) and 20 after (flat $803202m1, no coefficient in the tooltip), read 800 ms after the cast in [19, 21]. Before Venomancer ADR 0017 (prove c5-B7) the debuff duration was consumed (entry consumes_expiry) but the helper, cast at the target's coordinates, was refused with SPELL_FAILED_DONT_REPORT (27) (the helper has TargetA TARGET_UNIT_TARGET_ENEMY), so the dummy took no 803202 damage: 0 against 20. The proc now casts it at the unit (AscensionVenomancerEvents.cpp:226). That refusal stays the only one tolerated (void_on_cast_failure except [803202, 27]). Reference search 2026-12-01 (coa-history spell 705959, 803202, 803193, 572058: 705959 and 803202: 0 events (passive and helper); 803193: not in the history index; 572058: 11002 SPELL_AURA_APPLIED in 74 logs; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "observe_source": "Toxic Expulsion 705959 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL (EffectTriggerSpell 803202): AscensionVenomancerEvents.cpp:92 accepts a damage event of Hivebreak 803193 and :211-226 subtracts |Amount(803202,1)| = 2000 ms (803202 Effect[1] BasePoints -2001 + 1 = -2000, $/1000;803202s2) from the Venomtip Poison debuff 572058 of the caster on the target and, when the debuff had at least that much left, casts 803202 at the target unit (Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE, BasePoints 19 + 1 = 20 with no per-level term and Effect[1] zeroed (AscensionVenomancerContracts.cpp:246-250, Venomancer ADR 0017), TARGET_UNIT_DEST_AREA_ENEMY radius index 8 = 5 yd, MaxAffectedTargets 5). Hivebreak 803193: 20 Rage, CasterAuraSpell 803183 (Beetle Form), range index 2. The Venomtip Poison debuff 572058 is set on the dummy as a precondition fixture (a real Venomtip setup cast was refused with SPELL_FAILED_NO_POWER (85) after the form); Beetle Form is cast for real, then one Hivebreak at the dummy. The toxic slime 803202 damage on the dummy (read before any partial resist) is 0 uncast (control) and 20 after (flat $803202m1, no coefficient in the tooltip), read 800 ms after the cast in [19, 21]. Before Venomancer ADR 0017 (prove c5-B7) the debuff duration was consumed (entry consumes_expiry) but the helper, cast at the target's coordinates, was refused with SPELL_FAILED_DONT_REPORT (27) (the helper has TargetA TARGET_UNIT_TARGET_ENEMY), so the dummy took no 803202 damage: 0 against 20. The proc now casts it at the unit (AscensionVenomancerEvents.cpp:226). 803202 has DmgClass 2 (melee), so its hit rolls the weapon crit chance: the crit fixture 984954 (Effect[0] aura 52 MOD_WEAPON_CRIT_PERCENT +101, Effect[1] aura 57 spell crit -1000) forced a crit (FX5 diagnostic: one 803202 hit of 40, critical, melee crit chance 105.9%); 64481 (aura 52, -999% weapon crit) is set with it in each phase so the hit cannot crit. That refusal stays the only one tolerated (void_on_cast_failure except [803202, 27]). Reference search 2026-12-01 (coa-history spell 705959, 803202, 803193, 572058: 705959 and 803202: 0 events (passive and helper); 803193: not in the history index; 572058: 11002 SPELL_AURA_APPLIED in 74 logs; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
       "kind": "metric_delta",
       "expire_ms": 500
     },
@@ -21585,32 +21591,58 @@
     },
     {
       "spell": 705998,
-      "name": "Slimy (the pool hits up to 10 enemies)",
-      "kind": "fixed_count",
+      "name": "Slimy (the pool holds 10 of 11 enemies within 5 yd)",
+      "kind": "metric_delta",
       "variant": "slime_targets",
       "label_suffix": "slime_targets",
       "quote": "Direct damage taken now has a $h% chance to create a pool of Beetle Slime under the enemy.@s:704347:0@",
-      "expected": 10,
-      "radius": 5,
-      "far_dummy": true,
-      "metric": "spell_damage_count",
-      "cast_spell": 704347,
-      "target_rank": 704347,
-      "repeats": 1,
-      "count_primary": true,
-      "auras": [
+      "trigger_spell": 704347,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "cast_power": 1000,
+      "phase_auras": [
         [
           823764,
-          1
+          1,
+          "caster",
+          "caster"
         ]
       ],
-      "learn": [
-        704347
+      "setup_casts": [
+        803183
       ],
-      "setup_casts": [],
-      "settle_ms": 2500,
-      "radius_reason": "Beetle Slime 704347 EffectRadiusIndex 8 = 5 yd around the primary and MaxAffectedTargets 10 (Spell.dbc); candidate dummies stand inside 5 yd of the primary and one beyond it",
-      "observe_source": "Slimy 705998 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL (ProcChance 20 = $h, EffectTriggerSpell 704347), AscensionVenomancerEvents.cpp:53 and :242 (a non-periodic damage event the caster receives, Chance(player, 705998, 3000)) cast Beetle Slime 704347 at the attacker. Beetle Slime 704347: Effect[0] SPELL_EFFECT_PERSISTENT_AREA_AURA aura 3 periodic damage, BasePoints 48 + die 2 (49..50), EffectAmplitude 2000 ms, DurationIndex 31 = 8000 ms ($d), TARGET_DEST_TARGET_ENEMY, EffectRadiusIndex 8 = 5 yd ($a1), MaxAffectedTargets 10 ($i), CasterAuraSpell 803183 (Beetle Form), ManaCost 30. The proc is a class roll the harness cannot force (roll_chance_i), so the effect spell is cast directly (precedent: A Pit of Snakes 706007, Wilt 706370). One cast at the primary (Beetle Form cast for real by the scenario, the pool lands under the primary) with the Beetle Slime tick damage 704347 counted on every dummy after the first tick (2500 ms): the primary and the dummies inside 5 yd, up to ten in all; the scenario offers one candidate beyond the cap. Before Venomancer ADR 0018 (prove c5-B7) 11 of the 12 extra dummies and the primary took the damage, 12 against the stated 10: the persistent area aura applies no MaxAffectedTargets (DynObjAura::FillTargetMap). The class AuraScript aura_ascension_venomancer_target_cap, bound to 704347 by spell_script_names, now admits a new target only while fewer than 10 hold the pool. Reference search 2026-12-01 (coa-history spell 705998, 704347: 704347: 90718 SPELL_PERIODIC_DAMAGE (mean 181), 40953 SPELL_AURA_APPLIED in 83 logs; 705998: 0 events (passive); ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 1
+      },
+      "area_dummies": [
+        3.4,
+        3.8,
+        4.2,
+        4.6,
+        5.0,
+        5.4,
+        5.8,
+        6.2,
+        6.6,
+        7.0
+      ],
+      "area_sum": true,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 704347,
+        "target": "dummy",
+        "periodic": true
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "after_at_least": 10,
+      "after_at_most": 10,
+      "wait_ms": 2300,
+      "expire_ms": 8500,
+      "void_on_cast_failure": true,
+      "observe_source": "Slimy 705998 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL (ProcChance 20 = $h, EffectTriggerSpell 704347), AscensionVenomancerEvents.cpp:53 and :242 cast Beetle Slime 704347 at the attacker. Beetle Slime 704347: Effect[0] SPELL_EFFECT_PERSISTENT_AREA_AURA aura 3 periodic damage, EffectAmplitude 2000 ms, DurationIndex 31 = 8000 ms, EffectRadiusIndex 8 = 5 yd ($a1), MaxAffectedTargets 10 ($i), CasterAuraSpell 803183 (Beetle Form). The proc is a class roll the harness cannot force (roll_chance_i), so the effect spell is cast directly at the primary dummy (precedent: the slime_damage entry). The primary and ten more dummies (3.4 to 7.0 yd from the caster, 0.4 to 4.0 yd from the primary: all inside the 5.0 + 1.275 yd pool edge) stand in the pool, one more than the cap. One read 2300 ms after the cast holds exactly the first tick: the periodic hit counts of 704347 summed over the 11 dummies (area_sum) read 10 when the cap holds (11 is every dummy hit, the c5-B7 reading of the old fixed_count entry was 12 of 13); before the cast (the control) 0. The ground aura applies no MaxAffectedTargets by itself (DynObjAura::FillTargetMap); the class AuraScript aura_ascension_venomancer_target_cap, bound to 704347 by spell_script_names (Venomancer ADR 0018), admits a new target only while fewer than 10 hold the pool. Which ten hold it follows the engine's target map order, so the primary can be the one left out (FX5 first pair: 10 of 12 extra dummies, primary out, fixed_count unmeasured); the sum over all eleven is judged, as for Miasma (ADR 0015). Beetle Form is cast for real before the cast and the power refilled after it. Reference search 2026-12-01 (coa-history spell 705998, 704347: 704347: 90718 SPELL_PERIODIC_DAMAGE (mean 181), 40953 SPELL_AURA_APPLIED in 83 logs; 705998: 0 events (passive); ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs."
     },
     {
       "spell": 705959,

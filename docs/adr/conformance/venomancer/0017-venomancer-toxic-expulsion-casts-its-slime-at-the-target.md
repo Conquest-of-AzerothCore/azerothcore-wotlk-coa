@@ -39,4 +39,7 @@ Trap: once 803202 lands, its Effect[1] takes another 2000 ms off the caster's Ve
 - Regression: `705959 behaviour_metric_delta slime_damage` (one Hivebreak at a dummy holding the caster's Venomtip
   Poison: 0 uncast, 20 after) turns from alert to ok. `705959 behaviour_metric_delta consumes_expiry` guards the
   double consumption: the debuff is still held 11.3 s after the cast (gone near 9.4 s with 4 s consumed).
-- Reruns: `slime_edge` and the ADR 0005 damage entry. The returned "to 5 enemies" claim can now be authored.
+- The first pair after the fix read one 803202 hit of 40, a crit: 803202 has DmgClass 2 (melee) and the entry's
+  crit fixture 984954 adds +101% weapon crit (aura 52) while it removes spell crit. The entry now also sets 64481
+  (aura 52, -999% weapon crit); the second pair read 20 in both runs.
+- Reruns: `slime_edge` and `consumes_expiry`, ok in both runs. The returned "to 5 enemies" claim can now be authored.

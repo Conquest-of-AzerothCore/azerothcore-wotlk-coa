@@ -30,6 +30,8 @@ Cause: `DynObjAura::FillTargetMap` applies no MaxAffectedTargets, the case of Mi
 
 ## Consequences
 
-- Regressions: `705998 slime_targets behaviour_fixed_count` (one pool among 13 candidates: 10 struck) and
-  `704347 behaviour_metric_delta cap` (one Hivebreak pool among 11 dummies: 10 ticks summed) turn from alert to ok.
+- Regressions: `704347 behaviour_metric_delta cap` (one Hivebreak pool among 11 dummies: 10 ticks summed) turns
+  from alert to ok. The Slimy `fixed_count` entry read the cap held (10 of 12 extra dummies) but left the primary
+  out, as Miasma did (ADR 0015), so it could not judge; it becomes `705998 behaviour_metric_delta slime_targets`
+  (one Beetle Slime cast at the dummy among 11 dummies: 10 first ticks summed, 0 before the cast), ok in both runs.
 - Reruns: every 704347 entry of Slimy and Slimy Stingers, and the Miasma cap entries of ADR 0015 (renamed script).
