@@ -270,7 +270,13 @@
       "citation": "2026-08-29 18:28:06.909, spell 807759 Lure, Ascension combat log, private archive"
     }
   ],
-  "disabled_foreign_effects": [],
+  "disabled_foreign_effects": [
+    {
+      "spell": 803202,
+      "effect": 1,
+      "reason": "AscensionVenomancerContracts.cpp:247-251 zeroes Effects[EFFECT_1].Effect of Venomtip Poison 803202 at SpellInfo load, so spell_effect_value refuses the read (\"Spell effect does not exist\"); the Hivebreak consumption reads the amount through Amount(803202,1) (AscensionVenomancerEvents.cpp:219-221) and is measured by 705959 behaviour_metric_delta consumes_expiry."
+    }
+  ],
   "foreign_aura_grants": [],
   "effect_overrides": [],
   "item_armor_subclass_effects": [],
@@ -11125,11 +11131,11 @@
     },
     {
       "spell": 502981,
-      "name": "Green Salve (the seeking heal on the lowest-health nearby ally at 0 healing power: 13)",
+      "name": "Green Salve (the seeking heal on the lowest-health nearby ally at 0 healing power: 188)",
       "kind": "metric_delta",
       "variant": "seek_base",
       "label_suffix": "seek_base",
-      "quote": "and heal them for ${$803529m1+$803529ppl1+$BH*0.244572}.",
+      "quote": "and heal them for ${$m2+$BH*0.244572}.",
       "trigger_spell": 502981,
       "gate_timing": "start",
       "trigger_only_after": true,
@@ -11167,18 +11173,18 @@
         "spell": 803529,
         "target": "ally2"
       },
-      "expected": 13,
-      "after_at_least": 13,
-      "after_at_most": 13,
-      "observe_source": "Green Salve 502981 (level 60 rank of 800902, BaseLevel 58, MaxLevel 64, instant cast, 15% base mana, category cooldown 10000 ms) Effect[0] SPELL_AURA_PERIODIC_HEAL BasePoints 51, DieSides 8, RealPointsPerLevel 0.46667, EffectAmplitude 1000 ms, DurationIndex 32 = 6000 ms: $o1 is the whole run, six ticks each 51 + int(2 x 0.46667) + [1..8] = [52, 59], so [312, 354] over $d. Effect[1] SPELL_AURA_PERIODIC_TRIGGER_SPELL_WITH_VALUE, EffectAmplitude 5999 ms ($t2), triggers the seeking heal 803529 (Effect[0] SPELL_EFFECT_HEAL BasePoints 12, DieSides 1, RealPointsPerLevel 0, TargetA ally, TargetB TARGET_UNIT_DEST_AREA_ALLY radius index 13 = 10 yd, MaxAffectedTargets 1). The ledger's seeking heal reading is the DBC value 13 ($803529m1 + $803529ppl1, ppl 0). Precondition 984954 prevents critical heals. Arm seek_base: Green Salve is cast at ally; ally2 stands at the lowest health, so the seek heal 803529 (at 5999 ms) lands on it; read 6700 ms after the cast: tooltip value 13 + int(0.244572 x 0) = 13 (the table row is {502981, 1, healing 0.244572} and {800902, 1, ...}). Control 0. Reference search 2026-11-30: coa-history spell 803529: 713 SPELL_HEAL events (min 69, max 993, mean 231, 171 crits) in 17 logs; installed /srv/coa/server-data/dbc and pending_db_world govern."
+      "expected": 188,
+      "after_at_least": 188,
+      "after_at_most": 188,
+      "observe_source": "Green Salve 502981 (level 60 rank of 800902, BaseLevel 58, MaxLevel 64, instant cast, 15% base mana, category cooldown 10000 ms) Effect[0] SPELL_AURA_PERIODIC_HEAL BasePoints 51, DieSides 8, RealPointsPerLevel 0.46667, EffectAmplitude 1000 ms, DurationIndex 32 = 6000 ms: $o1 is the whole run, six ticks each 51 + int(2 x 0.46667) + [1..8] = [52, 59], so [312, 354] over $d. Effect[1] SPELL_AURA_PERIODIC_TRIGGER_SPELL_WITH_VALUE, EffectAmplitude 5999 ms ($t2), triggers the seeking heal 803529 (Effect[0] SPELL_EFFECT_HEAL BasePoints 12, DieSides 1, RealPointsPerLevel 0, TargetA ally, TargetB TARGET_UNIT_DEST_AREA_ALLY radius index 13 = 10 yd, MaxAffectedTargets 1). The seeking heal reading is the rank's own $m2 = 187 + 1 = 188 (Effect[1] BasePoints 187, DieSides 1, no per-level points), as ranks 1 to 8 print it: the streamed text of rev_20261201_40_venomancer_client_texts.sql (owner ruling O-14 / Q-v-8, Venomancer ADR 0026) prints ${$m2+$BH*0.244572}, where the DBC text printed ${$803529m1+$803529ppl1+$BH*0.244572} = 13. Precondition 984954 prevents critical heals. Arm seek_base: Green Salve is cast at ally; ally2 stands at the lowest health, so the seek heal 803529 (at 5999 ms) lands on it; read 6700 ms after the cast: tooltip value 188 + int(0.244572 x 0) = 188 (the table row is {502981, 1, healing 0.244572} and {800902, 1, ...}). Control 0. Reference search 2026-11-30: coa-history spell 803529: 713 SPELL_HEAL events (min 69, max 993, mean 231, 171 crits) in 17 logs; installed /srv/coa/server-data/dbc and pending_db_world govern."
     },
     {
       "spell": 502981,
-      "name": "Green Salve (the seeking heal on the lowest-health nearby ally at +20000 healing power: 4904)",
+      "name": "Green Salve (the seeking heal on the lowest-health nearby ally at +20000 healing power: 5079)",
       "kind": "metric_delta",
       "variant": "seek_bh",
       "label_suffix": "seek_bh",
-      "quote": "and heal them for ${$803529m1+$803529ppl1+$BH*0.244572}.",
+      "quote": "and heal them for ${$m2+$BH*0.244572}.",
       "trigger_spell": 502981,
       "gate_timing": "start",
       "trigger_only_after": true,
@@ -11216,14 +11222,14 @@
         "spell": 803529,
         "target": "ally2"
       },
-      "expected": 4904,
-      "after_at_least": 4904,
-      "after_at_most": 4904,
+      "expected": 5079,
+      "after_at_least": 5079,
+      "after_at_most": 5079,
       "player_spell_power": {
         "amount": 20000,
         "hit_arm": true
       },
-      "observe_source": "Green Salve 502981 (level 60 rank of 800902, BaseLevel 58, MaxLevel 64, instant cast, 15% base mana, category cooldown 10000 ms) Effect[0] SPELL_AURA_PERIODIC_HEAL BasePoints 51, DieSides 8, RealPointsPerLevel 0.46667, EffectAmplitude 1000 ms, DurationIndex 32 = 6000 ms: $o1 is the whole run, six ticks each 51 + int(2 x 0.46667) + [1..8] = [52, 59], so [312, 354] over $d. Effect[1] SPELL_AURA_PERIODIC_TRIGGER_SPELL_WITH_VALUE, EffectAmplitude 5999 ms ($t2), triggers the seeking heal 803529 (Effect[0] SPELL_EFFECT_HEAL BasePoints 12, DieSides 1, RealPointsPerLevel 0, TargetA ally, TargetB TARGET_UNIT_DEST_AREA_ALLY radius index 13 = 10 yd, MaxAffectedTargets 1). The ledger's seeking heal reading is the DBC value 13 ($803529m1 + $803529ppl1, ppl 0). Precondition 984954 prevents critical heals. Arm seek_bh: Green Salve is cast at ally; ally2 stands at the lowest health, so the seek heal 803529 (at 5999 ms) lands on it; read 6700 ms after the cast: tooltip value 13 + int(0.244572 x 20000) = 4904 (the table row is {502981, 1, healing 0.244572} and {800902, 1, ...}). Control 0. Reference search 2026-11-30: coa-history spell 803529: 713 SPELL_HEAL events (min 69, max 993, mean 231, 171 crits) in 17 logs; installed /srv/coa/server-data/dbc and pending_db_world govern."
+      "observe_source": "Green Salve 502981 (level 60 rank of 800902, BaseLevel 58, MaxLevel 64, instant cast, 15% base mana, category cooldown 10000 ms) Effect[0] SPELL_AURA_PERIODIC_HEAL BasePoints 51, DieSides 8, RealPointsPerLevel 0.46667, EffectAmplitude 1000 ms, DurationIndex 32 = 6000 ms: $o1 is the whole run, six ticks each 51 + int(2 x 0.46667) + [1..8] = [52, 59], so [312, 354] over $d. Effect[1] SPELL_AURA_PERIODIC_TRIGGER_SPELL_WITH_VALUE, EffectAmplitude 5999 ms ($t2), triggers the seeking heal 803529 (Effect[0] SPELL_EFFECT_HEAL BasePoints 12, DieSides 1, RealPointsPerLevel 0, TargetA ally, TargetB TARGET_UNIT_DEST_AREA_ALLY radius index 13 = 10 yd, MaxAffectedTargets 1). The seeking heal reading is the rank's own $m2 = 187 + 1 = 188 (Effect[1] BasePoints 187, DieSides 1, no per-level points), as ranks 1 to 8 print it: the streamed text of rev_20261201_40_venomancer_client_texts.sql (owner ruling O-14 / Q-v-8, Venomancer ADR 0026) prints ${$m2+$BH*0.244572}, where the DBC text printed ${$803529m1+$803529ppl1+$BH*0.244572} = 13. Precondition 984954 prevents critical heals. Arm seek_bh: Green Salve is cast at ally; ally2 stands at the lowest health, so the seek heal 803529 (at 5999 ms) lands on it; read 6700 ms after the cast: tooltip value 188 + int(0.244572 x 20000) = 188 + 4891 = 5079 (the table row is {502981, 1, healing 0.244572} and {800902, 1, ...}). Control 0. Reference search 2026-11-30: coa-history spell 803529: 713 SPELL_HEAL events (min 69, max 993, mean 231, 171 crits) in 17 logs; installed /srv/coa/server-data/dbc and pending_db_world govern."
     },
     {
       "spell": 502981,
@@ -15692,11 +15698,11 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "dummy_distance": 10,
-      "observe_source": "Mushroom 504543 Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE BasePoints 302, DieSides 46 (303 to 348), scaled by the CoA level curve 0.98743 at level 60: 299.19 to 343.63 (the claim's $m1*$<scalingbp>, effect_value verdict 504543e0 #0); the class contract adds the Mushroom coefficient x spell power (AscensionVenomancerContracts.cpp:402, Mushroom coefficient from AscensionVenomancerSummons.cpp:202-203). Precondition 984954 (aura 57, -1000% spell crit) prevents critical hits. The damage read is spell_damage_with_resist_total (the hit before any partial resistance): the first runs read the plain spell_damage_total 10 to 25% low in some runs and in range in others on the same build, a partial resist roll of the dummy, not a property of the spell. Sporelord has Fungal Assailant 504344 call Mushroom(player, position) three times (AscensionVenomancerAbilities.cpp:380-381, default coefficient .25, AscensionVenomancer.h:79). Arm dmg_sp0: spell power 0: the dummy takes 3 detonation(s) of 504543, 3 x (299.19 to 343.63) (+ 0.35 x 0 (tooltip)); read 3500 ms after the cast (the Mushroom is summoned inside the cast and detonates 2000 ms later) in [897, 1032] against 0 before the passive is learned (control, no Mushroom). Reference search 2026-12-01 (coa-history spell 804989: 0 events in 186 logs, passive or talent-named; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+      "observe_source": "Mushroom 504543 Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE BasePoints 302, DieSides 46 (303 to 348), scaled by the CoA level curve 0.98743 at level 60: 299.19 to 343.63 (the claim's $m1*$<scalingbp>, effect_value verdict 504543e0 #0); the class contract adds the Mushroom coefficient x spell power (AscensionVenomancerContracts.cpp:402, Mushroom coefficient from AscensionVenomancerSummons.cpp:202-203). Precondition 984954 (aura 57, -1000% spell crit) prevents critical hits. The damage read is spell_damage_with_resist_total (the hit before any partial resistance): the first runs read the plain spell_damage_total 10 to 25% low in some runs and in range in others on the same build, a partial resist roll of the dummy, not a property of the spell. Sporelord has Fungal Assailant 504344 call Mushroom(player, position) three times (AscensionVenomancerAbilities.cpp:380-381, default coefficient .25, AscensionVenomancer.h:79). Arm dmg_sp0: spell power 0: the dummy takes 3 detonation(s) of 504543, 3 x (299.19 to 343.63) (+ 0.25 x 0 (tooltip)); read 3500 ms after the cast (the Mushroom is summoned inside the cast and detonates 2000 ms later) in [897, 1032] against 0 before the passive is learned (control, no Mushroom). Reference search 2026-12-01 (coa-history spell 804989: 0 events in 186 logs, passive or talent-named; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs."
     },
     {
       "spell": 804989,
-      "name": "Sporelord (three Mushrooms at spell power 20000, tooltip coefficient .35: [21897, 22032])",
+      "name": "Sporelord (three Mushrooms at spell power 20000, tooltip coefficient .25: [15897, 16032])",
       "kind": "metric_delta",
       "variant": "dmg_sp20000",
       "label_suffix": "dmg_sp20000",
@@ -15718,15 +15724,15 @@
         "target": "dummy"
       },
       "before_expected": 0,
-      "expected": 21965,
-      "after_at_least": 21897,
-      "after_at_most": 22032,
+      "expected": 15964,
+      "after_at_least": 15897,
+      "after_at_most": 16032,
       "wait_ms": 3500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "player_spell_power": 20000,
       "dummy_distance": 10,
-      "observe_source": "Mushroom 504543 Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE BasePoints 302, DieSides 46 (303 to 348), scaled by the CoA level curve 0.98743 at level 60: 299.19 to 343.63 (the claim's $m1*$<scalingbp>, effect_value verdict 504543e0 #0); the class contract adds the Mushroom coefficient x spell power (AscensionVenomancerContracts.cpp:402, Mushroom coefficient from AscensionVenomancerSummons.cpp:202-203). Precondition 984954 (aura 57, -1000% spell crit) prevents critical hits. The damage read is spell_damage_with_resist_total (the hit before any partial resistance): the first runs read the plain spell_damage_total 10 to 25% low in some runs and in range in others on the same build, a partial resist roll of the dummy, not a property of the spell. Sporelord has Fungal Assailant 504344 call Mushroom(player, position) three times (AscensionVenomancerAbilities.cpp:380-381, default coefficient .25, AscensionVenomancer.h:79). The tooltip .35 is expected; the server coefficient .25 would give 3 x 5000. Arm dmg_sp20000: spell power 20000: the dummy takes 3 detonation(s) of 504543, 3 x (299.19 to 343.63 + 0.35 x 20000 = 7000) (+ 3 x 7000 (tooltip .35)); read 3500 ms after the cast (the Mushroom is summoned inside the cast and detonates 2000 ms later) in [21897, 22032] against 0 before the passive is learned (control, no Mushroom). Reference search 2026-12-01 (coa-history spell 804989: 0 events in 186 logs, passive or talent-named; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+      "observe_source": "Mushroom 504543 Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE BasePoints 302, DieSides 46 (303 to 348), scaled by the CoA level curve 0.98743 at level 60: 299.19 to 343.63 (the claim's $m1*$<scalingbp>, effect_value verdict 504543e0 #0); the class contract adds the Mushroom coefficient x spell power (AscensionVenomancerContracts.cpp:402, Mushroom coefficient from AscensionVenomancerSummons.cpp:202-203). Precondition 984954 (aura 57, -1000% spell crit) prevents critical hits. The damage read is spell_damage_with_resist_total (the hit before any partial resistance): the first runs read the plain spell_damage_total 10 to 25% low in some runs and in range in others on the same build, a partial resist roll of the dummy, not a property of the spell. Sporelord has Fungal Assailant 504344 call Mushroom(player, position) three times (AscensionVenomancerAbilities.cpp:380-381, default coefficient .25, AscensionVenomancer.h:79). The streamed Mushroom text of rev_20261201_40_venomancer_client_texts.sql (owner ruling O-15 / Q-v-9, Venomancer ADR 0026) prints .25, the server coefficient: 3 x 5000. Arm dmg_sp20000: spell power 20000: the dummy takes 3 detonation(s) of 504543, 3 x (299.19 to 343.63 + 0.25 x 20000 = 5000) (+ 3 x 5000 (tooltip .25)); read 3500 ms after the cast (the Mushroom is summoned inside the cast and detonates 2000 ms later) in [21897, 22032] against 0 before the passive is learned (control, no Mushroom). Reference search 2026-12-01 (coa-history spell 804989: 0 events in 186 logs, passive or talent-named; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs."
     },
     {
       "spell": 805238,
@@ -18990,7 +18996,7 @@
       "kind": "metric_delta",
       "variant": "marks_1",
       "label_suffix": "marks_1",
-      "quote": "1 Mark: ${(35+$sps*0.45)*1.25} Shadow damage.",
+      "quote": "1 Mark: ${(605+$sps*0.45)*1.25} Shadow damage.",
       "trigger_spell": 573342,
       "target": "dummy",
       "cast_in_before": false,
@@ -19015,14 +19021,14 @@
         "target": "dummy"
       },
       "before_expected": 0,
-      "expected": 43.75,
-      "after_at_least": 41.56,
-      "after_at_most": 45.94,
+      "expected": 756.25,
+      "after_at_least": 718.44,
+      "after_at_most": 794.06,
       "tolerance": 0,
       "wait_ms": 1500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Widowmaker 573342 (rank 9 of the chain 804961 -> 573342, learned at level 58; SpellLevel 58, MaxLevel 64): Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE Shadow, BasePoints 605 + die 43 + 6.98 per level over BaseLevel 58, Speed 45; CasterAuraSpell Brood Mark 804972 (set in the phase as a precondition fixture); class coefficient 0.45 (AscensionVenomancerData.h:158, 0 at the reference spell power); the Brood Mark multiplier (1, 1.25, 1.60, 2.05, 2.60, 3.50) is AscensionVenomancer.cpp:244-248. Tooltip value at the reference stats (spell power 0): (35 + 0) x 1.25 = 43.75; the window is the tooltip value within the larger of 5% and 2 points (41.56 to 45.94). MEASURED: the server hit is 605 + 6.98 x 2 (levels 58 to 60) + a die roll of 1 to 43 = 620 to 662 per hit before the Marks, times 1.25: 775 to 828; over seven runs the reads were 786 to 822 at 1 Mark, 995 to 1044 at 2, 1291 to 1342 at 3, 1612 to 1687 at 4 and 2187 to 2303 at 5, against the tooltip 43.75. The tooltip literal 35 matches no field of this rank (rank 1 shows 44 = its BasePoints 44; rank 8 573341 shows the same 35 over BasePoints 379): ALERT, tooltip against DBC, owner ruling needed (the Q-v-1 pattern). The damage of 573342 on the dummy is read 1500 ms after one real cast with 1 Brood Mark (precondition fixture) and the no-resist aura 823764; the read before the cast is 0 (control). Reference search 2026-12-01 (coa-history spell 573342 and 800884, 186 logs): 573342: 0 events; 800884: SPELL_AURA_APPLIED 1 in 1 log (the healing reduction exists in play); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Widowmaker 804961 (rank 1) \"Inject shadow venom into an enemy, dealing Shadow damage and reducing their healing received by 50% for 8 seconds. 1 Mark: 55 + 56.25% shadow SP\" (rank 1 figures, older state); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+      "observe_source": "Widowmaker 573342 (rank 9 of the chain 804961 -> 573342, learned at level 58; SpellLevel 58, MaxLevel 64): Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE Shadow, BasePoints 605 + die 43 + 6.98 per level over BaseLevel 58, Speed 45; CasterAuraSpell Brood Mark 804972 (set in the phase as a precondition fixture); class coefficient 0.45 (AscensionVenomancerData.h:158, 0 at the reference spell power); the Brood Mark multiplier (1, 1.25, 1.60, 2.05, 2.60, 3.50) is AscensionVenomancer.cpp:244-248. Tooltip value at the reference stats (spell power 0): (605 + 0) x 1.25 = 756.25; the window is the tooltip value within the larger of 5% and 2 points (718.44 to 794.06). MEASURED: the server hit is 605 + 6.98 x 2 (levels 58 to 60) + a die roll of 1 to 43 = 620 to 662 per hit before the Marks, times 1.25: 775 to 828; over seven runs the reads were 786 to 822 at 1 Mark, 995 to 1044 at 2, 1291 to 1342 at 3, 1612 to 1687 at 4 and 2187 to 2303 at 5, against the tooltip 756.25. The streamed text of rev_20261201_40_venomancer_client_texts.sql (owner ruling O-14 / Q-v-8, Venomancer ADR 0026) prints this rank's own BasePoints 605 in place of the DBC literal 35, as ranks 1 to 7 print theirs (rank 1 44, rank 7 311); the server keeps its per-level term and die roll on top (owner ruling O-14: the server value stands), so a read above the window is the ruled difference, not a defect. The reads quoted above were taken against the literal 35 and are not re-measured here. The damage of 573342 on the dummy is read 1500 ms after one real cast with 1 Brood Mark (precondition fixture) and the no-resist aura 823764; the read before the cast is 0 (control). Reference search 2026-12-01 (coa-history spell 573342 and 800884, 186 logs): 573342: 0 events; 800884: SPELL_AURA_APPLIED 1 in 1 log (the healing reduction exists in play); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Widowmaker 804961 (rank 1) \"Inject shadow venom into an enemy, dealing Shadow damage and reducing their healing received by 50% for 8 seconds. 1 Mark: 55 + 56.25% shadow SP\" (rank 1 figures, older state); the installed /srv/coa/server-data/dbc Spell.dbc governs."
     },
     {
       "spell": 573342,
@@ -19030,7 +19036,7 @@
       "kind": "metric_delta",
       "variant": "marks_2",
       "label_suffix": "marks_2",
-      "quote": "2 Marks: ${(35+$sps*0.45)*1.60} Shadow damage.",
+      "quote": "2 Marks: ${(605+$sps*0.45)*1.60} Shadow damage.",
       "trigger_spell": 573342,
       "target": "dummy",
       "cast_in_before": false,
@@ -19055,14 +19061,14 @@
         "target": "dummy"
       },
       "before_expected": 0,
-      "expected": 56.0,
-      "after_at_least": 53.2,
-      "after_at_most": 58.8,
+      "expected": 968.0,
+      "after_at_least": 919.6,
+      "after_at_most": 1016.4,
       "tolerance": 0,
       "wait_ms": 1500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Widowmaker 573342 (rank 9 of the chain 804961 -> 573342, learned at level 58; SpellLevel 58, MaxLevel 64): Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE Shadow, BasePoints 605 + die 43 + 6.98 per level over BaseLevel 58, Speed 45; CasterAuraSpell Brood Mark 804972 (set in the phase as a precondition fixture); class coefficient 0.45 (AscensionVenomancerData.h:158, 0 at the reference spell power); the Brood Mark multiplier (1, 1.25, 1.60, 2.05, 2.60, 3.50) is AscensionVenomancer.cpp:244-248. Tooltip value at the reference stats (spell power 0): (35 + 0) x 1.60 = 56; the window is the tooltip value within the larger of 5% and 2 points (53.2 to 58.8). MEASURED: the server hit is 605 + 6.98 x 2 (levels 58 to 60) + a die roll of 1 to 43 = 620 to 662 per hit before the Marks, times 1.60: 992 to 1059; over seven runs the reads were 786 to 822 at 1 Mark, 995 to 1044 at 2, 1291 to 1342 at 3, 1612 to 1687 at 4 and 2187 to 2303 at 5, against the tooltip 56. The tooltip literal 35 matches no field of this rank (rank 1 shows 44 = its BasePoints 44; rank 8 573341 shows the same 35 over BasePoints 379): ALERT, tooltip against DBC, owner ruling needed (the Q-v-1 pattern). The damage of 573342 on the dummy is read 1500 ms after one real cast with 2 Brood Marks (precondition fixture) and the no-resist aura 823764; the read before the cast is 0 (control). Reference search 2026-12-01 (coa-history spell 573342 and 800884, 186 logs): 573342: 0 events; 800884: SPELL_AURA_APPLIED 1 in 1 log (the healing reduction exists in play); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Widowmaker 804961 (rank 1) \"Inject shadow venom into an enemy, dealing Shadow damage and reducing their healing received by 50% for 8 seconds. 1 Mark: 55 + 56.25% shadow SP\" (rank 1 figures, older state); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+      "observe_source": "Widowmaker 573342 (rank 9 of the chain 804961 -> 573342, learned at level 58; SpellLevel 58, MaxLevel 64): Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE Shadow, BasePoints 605 + die 43 + 6.98 per level over BaseLevel 58, Speed 45; CasterAuraSpell Brood Mark 804972 (set in the phase as a precondition fixture); class coefficient 0.45 (AscensionVenomancerData.h:158, 0 at the reference spell power); the Brood Mark multiplier (1, 1.25, 1.60, 2.05, 2.60, 3.50) is AscensionVenomancer.cpp:244-248. Tooltip value at the reference stats (spell power 0): (605 + 0) x 1.60 = 968; the window is the tooltip value within the larger of 5% and 2 points (919.6 to 1016.4). MEASURED: the server hit is 605 + 6.98 x 2 (levels 58 to 60) + a die roll of 1 to 43 = 620 to 662 per hit before the Marks, times 1.60: 992 to 1059; over seven runs the reads were 786 to 822 at 1 Mark, 995 to 1044 at 2, 1291 to 1342 at 3, 1612 to 1687 at 4 and 2187 to 2303 at 5, against the tooltip 968. The streamed text of rev_20261201_40_venomancer_client_texts.sql (owner ruling O-14 / Q-v-8, Venomancer ADR 0026) prints this rank's own BasePoints 605 in place of the DBC literal 35, as ranks 1 to 7 print theirs (rank 1 44, rank 7 311); the server keeps its per-level term and die roll on top (owner ruling O-14: the server value stands), so a read above the window is the ruled difference, not a defect. The reads quoted above were taken against the literal 35 and are not re-measured here. The damage of 573342 on the dummy is read 1500 ms after one real cast with 2 Brood Marks (precondition fixture) and the no-resist aura 823764; the read before the cast is 0 (control). Reference search 2026-12-01 (coa-history spell 573342 and 800884, 186 logs): 573342: 0 events; 800884: SPELL_AURA_APPLIED 1 in 1 log (the healing reduction exists in play); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Widowmaker 804961 (rank 1) \"Inject shadow venom into an enemy, dealing Shadow damage and reducing their healing received by 50% for 8 seconds. 1 Mark: 55 + 56.25% shadow SP\" (rank 1 figures, older state); the installed /srv/coa/server-data/dbc Spell.dbc governs."
     },
     {
       "spell": 573342,
@@ -19070,7 +19076,7 @@
       "kind": "metric_delta",
       "variant": "marks_3",
       "label_suffix": "marks_3",
-      "quote": "3 Marks: ${(35+$sps*0.45)*2.05} Shadow damage.",
+      "quote": "3 Marks: ${(605+$sps*0.45)*2.05} Shadow damage.",
       "trigger_spell": 573342,
       "target": "dummy",
       "cast_in_before": false,
@@ -19095,14 +19101,14 @@
         "target": "dummy"
       },
       "before_expected": 0,
-      "expected": 71.75,
-      "after_at_least": 68.16,
-      "after_at_most": 75.34,
+      "expected": 1240.25,
+      "after_at_least": 1178.24,
+      "after_at_most": 1302.26,
       "tolerance": 0,
       "wait_ms": 1500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Widowmaker 573342 (rank 9 of the chain 804961 -> 573342, learned at level 58; SpellLevel 58, MaxLevel 64): Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE Shadow, BasePoints 605 + die 43 + 6.98 per level over BaseLevel 58, Speed 45; CasterAuraSpell Brood Mark 804972 (set in the phase as a precondition fixture); class coefficient 0.45 (AscensionVenomancerData.h:158, 0 at the reference spell power); the Brood Mark multiplier (1, 1.25, 1.60, 2.05, 2.60, 3.50) is AscensionVenomancer.cpp:244-248. Tooltip value at the reference stats (spell power 0): (35 + 0) x 2.05 = 71.75; the window is the tooltip value within the larger of 5% and 2 points (68.16 to 75.34). MEASURED: the server hit is 605 + 6.98 x 2 (levels 58 to 60) + a die roll of 1 to 43 = 620 to 662 per hit before the Marks, times 2.05: 1271 to 1357; over seven runs the reads were 786 to 822 at 1 Mark, 995 to 1044 at 2, 1291 to 1342 at 3, 1612 to 1687 at 4 and 2187 to 2303 at 5, against the tooltip 71.75. The tooltip literal 35 matches no field of this rank (rank 1 shows 44 = its BasePoints 44; rank 8 573341 shows the same 35 over BasePoints 379): ALERT, tooltip against DBC, owner ruling needed (the Q-v-1 pattern). The damage of 573342 on the dummy is read 1500 ms after one real cast with 3 Brood Marks (precondition fixture) and the no-resist aura 823764; the read before the cast is 0 (control). Reference search 2026-12-01 (coa-history spell 573342 and 800884, 186 logs): 573342: 0 events; 800884: SPELL_AURA_APPLIED 1 in 1 log (the healing reduction exists in play); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Widowmaker 804961 (rank 1) \"Inject shadow venom into an enemy, dealing Shadow damage and reducing their healing received by 50% for 8 seconds. 1 Mark: 55 + 56.25% shadow SP\" (rank 1 figures, older state); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+      "observe_source": "Widowmaker 573342 (rank 9 of the chain 804961 -> 573342, learned at level 58; SpellLevel 58, MaxLevel 64): Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE Shadow, BasePoints 605 + die 43 + 6.98 per level over BaseLevel 58, Speed 45; CasterAuraSpell Brood Mark 804972 (set in the phase as a precondition fixture); class coefficient 0.45 (AscensionVenomancerData.h:158, 0 at the reference spell power); the Brood Mark multiplier (1, 1.25, 1.60, 2.05, 2.60, 3.50) is AscensionVenomancer.cpp:244-248. Tooltip value at the reference stats (spell power 0): (605 + 0) x 2.05 = 1240.25; the window is the tooltip value within the larger of 5% and 2 points (1178.24 to 1302.26). MEASURED: the server hit is 605 + 6.98 x 2 (levels 58 to 60) + a die roll of 1 to 43 = 620 to 662 per hit before the Marks, times 2.05: 1271 to 1357; over seven runs the reads were 786 to 822 at 1 Mark, 995 to 1044 at 2, 1291 to 1342 at 3, 1612 to 1687 at 4 and 2187 to 2303 at 5, against the tooltip 1240.25. The streamed text of rev_20261201_40_venomancer_client_texts.sql (owner ruling O-14 / Q-v-8, Venomancer ADR 0026) prints this rank's own BasePoints 605 in place of the DBC literal 35, as ranks 1 to 7 print theirs (rank 1 44, rank 7 311); the server keeps its per-level term and die roll on top (owner ruling O-14: the server value stands), so a read above the window is the ruled difference, not a defect. The reads quoted above were taken against the literal 35 and are not re-measured here. The damage of 573342 on the dummy is read 1500 ms after one real cast with 3 Brood Marks (precondition fixture) and the no-resist aura 823764; the read before the cast is 0 (control). Reference search 2026-12-01 (coa-history spell 573342 and 800884, 186 logs): 573342: 0 events; 800884: SPELL_AURA_APPLIED 1 in 1 log (the healing reduction exists in play); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Widowmaker 804961 (rank 1) \"Inject shadow venom into an enemy, dealing Shadow damage and reducing their healing received by 50% for 8 seconds. 1 Mark: 55 + 56.25% shadow SP\" (rank 1 figures, older state); the installed /srv/coa/server-data/dbc Spell.dbc governs."
     },
     {
       "spell": 573342,
@@ -19110,7 +19116,7 @@
       "kind": "metric_delta",
       "variant": "marks_4",
       "label_suffix": "marks_4",
-      "quote": "4 Marks: ${(35+$sps*0.45)*2.60} Shadow damage.",
+      "quote": "4 Marks: ${(605+$sps*0.45)*2.60} Shadow damage.",
       "trigger_spell": 573342,
       "target": "dummy",
       "cast_in_before": false,
@@ -19135,14 +19141,14 @@
         "target": "dummy"
       },
       "before_expected": 0,
-      "expected": 91.0,
-      "after_at_least": 86.45,
-      "after_at_most": 95.55,
+      "expected": 1573.0,
+      "after_at_least": 1494.35,
+      "after_at_most": 1651.65,
       "tolerance": 0,
       "wait_ms": 1500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Widowmaker 573342 (rank 9 of the chain 804961 -> 573342, learned at level 58; SpellLevel 58, MaxLevel 64): Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE Shadow, BasePoints 605 + die 43 + 6.98 per level over BaseLevel 58, Speed 45; CasterAuraSpell Brood Mark 804972 (set in the phase as a precondition fixture); class coefficient 0.45 (AscensionVenomancerData.h:158, 0 at the reference spell power); the Brood Mark multiplier (1, 1.25, 1.60, 2.05, 2.60, 3.50) is AscensionVenomancer.cpp:244-248. Tooltip value at the reference stats (spell power 0): (35 + 0) x 2.60 = 91; the window is the tooltip value within the larger of 5% and 2 points (86.45 to 95.55). MEASURED: the server hit is 605 + 6.98 x 2 (levels 58 to 60) + a die roll of 1 to 43 = 620 to 662 per hit before the Marks, times 2.60: 1612 to 1721; over seven runs the reads were 786 to 822 at 1 Mark, 995 to 1044 at 2, 1291 to 1342 at 3, 1612 to 1687 at 4 and 2187 to 2303 at 5, against the tooltip 91. The tooltip literal 35 matches no field of this rank (rank 1 shows 44 = its BasePoints 44; rank 8 573341 shows the same 35 over BasePoints 379): ALERT, tooltip against DBC, owner ruling needed (the Q-v-1 pattern). The damage of 573342 on the dummy is read 1500 ms after one real cast with 4 Brood Marks (precondition fixture) and the no-resist aura 823764; the read before the cast is 0 (control). Reference search 2026-12-01 (coa-history spell 573342 and 800884, 186 logs): 573342: 0 events; 800884: SPELL_AURA_APPLIED 1 in 1 log (the healing reduction exists in play); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Widowmaker 804961 (rank 1) \"Inject shadow venom into an enemy, dealing Shadow damage and reducing their healing received by 50% for 8 seconds. 1 Mark: 55 + 56.25% shadow SP\" (rank 1 figures, older state); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+      "observe_source": "Widowmaker 573342 (rank 9 of the chain 804961 -> 573342, learned at level 58; SpellLevel 58, MaxLevel 64): Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE Shadow, BasePoints 605 + die 43 + 6.98 per level over BaseLevel 58, Speed 45; CasterAuraSpell Brood Mark 804972 (set in the phase as a precondition fixture); class coefficient 0.45 (AscensionVenomancerData.h:158, 0 at the reference spell power); the Brood Mark multiplier (1, 1.25, 1.60, 2.05, 2.60, 3.50) is AscensionVenomancer.cpp:244-248. Tooltip value at the reference stats (spell power 0): (605 + 0) x 2.60 = 1573; the window is the tooltip value within the larger of 5% and 2 points (1494.35 to 1651.65). MEASURED: the server hit is 605 + 6.98 x 2 (levels 58 to 60) + a die roll of 1 to 43 = 620 to 662 per hit before the Marks, times 2.60: 1612 to 1721; over seven runs the reads were 786 to 822 at 1 Mark, 995 to 1044 at 2, 1291 to 1342 at 3, 1612 to 1687 at 4 and 2187 to 2303 at 5, against the tooltip 1573. The streamed text of rev_20261201_40_venomancer_client_texts.sql (owner ruling O-14 / Q-v-8, Venomancer ADR 0026) prints this rank's own BasePoints 605 in place of the DBC literal 35, as ranks 1 to 7 print theirs (rank 1 44, rank 7 311); the server keeps its per-level term and die roll on top (owner ruling O-14: the server value stands), so a read above the window is the ruled difference, not a defect. The reads quoted above were taken against the literal 35 and are not re-measured here. The damage of 573342 on the dummy is read 1500 ms after one real cast with 4 Brood Marks (precondition fixture) and the no-resist aura 823764; the read before the cast is 0 (control). Reference search 2026-12-01 (coa-history spell 573342 and 800884, 186 logs): 573342: 0 events; 800884: SPELL_AURA_APPLIED 1 in 1 log (the healing reduction exists in play); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Widowmaker 804961 (rank 1) \"Inject shadow venom into an enemy, dealing Shadow damage and reducing their healing received by 50% for 8 seconds. 1 Mark: 55 + 56.25% shadow SP\" (rank 1 figures, older state); the installed /srv/coa/server-data/dbc Spell.dbc governs."
     },
     {
       "spell": 573342,
@@ -19150,7 +19156,7 @@
       "kind": "metric_delta",
       "variant": "marks_5",
       "label_suffix": "marks_5",
-      "quote": "5 Marks: ${(35+$sps*0.45)*3.50} Shadow damage.",
+      "quote": "5 Marks: ${(605+$sps*0.45)*3.50} Shadow damage.",
       "trigger_spell": 573342,
       "target": "dummy",
       "cast_in_before": false,
@@ -19175,14 +19181,14 @@
         "target": "dummy"
       },
       "before_expected": 0,
-      "expected": 122.5,
-      "after_at_least": 116.38,
-      "after_at_most": 128.62,
+      "expected": 2117.5,
+      "after_at_least": 2011.62,
+      "after_at_most": 2223.38,
       "tolerance": 0,
       "wait_ms": 1500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Widowmaker 573342 (rank 9 of the chain 804961 -> 573342, learned at level 58; SpellLevel 58, MaxLevel 64): Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE Shadow, BasePoints 605 + die 43 + 6.98 per level over BaseLevel 58, Speed 45; CasterAuraSpell Brood Mark 804972 (set in the phase as a precondition fixture); class coefficient 0.45 (AscensionVenomancerData.h:158, 0 at the reference spell power); the Brood Mark multiplier (1, 1.25, 1.60, 2.05, 2.60, 3.50) is AscensionVenomancer.cpp:244-248. Tooltip value at the reference stats (spell power 0): (35 + 0) x 3.50 = 122.5; the window is the tooltip value within the larger of 5% and 2 points (116.38 to 128.62). MEASURED: the server hit is 605 + 6.98 x 2 (levels 58 to 60) + a die roll of 1 to 43 = 620 to 662 per hit before the Marks, times 3.50: 2170 to 2317; over seven runs the reads were 786 to 822 at 1 Mark, 995 to 1044 at 2, 1291 to 1342 at 3, 1612 to 1687 at 4 and 2187 to 2303 at 5, against the tooltip 122.5. The tooltip literal 35 matches no field of this rank (rank 1 shows 44 = its BasePoints 44; rank 8 573341 shows the same 35 over BasePoints 379): ALERT, tooltip against DBC, owner ruling needed (the Q-v-1 pattern). The damage of 573342 on the dummy is read 1500 ms after one real cast with 5 Brood Marks (precondition fixture) and the no-resist aura 823764; the read before the cast is 0 (control). Reference search 2026-12-01 (coa-history spell 573342 and 800884, 186 logs): 573342: 0 events; 800884: SPELL_AURA_APPLIED 1 in 1 log (the healing reduction exists in play); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Widowmaker 804961 (rank 1) \"Inject shadow venom into an enemy, dealing Shadow damage and reducing their healing received by 50% for 8 seconds. 1 Mark: 55 + 56.25% shadow SP\" (rank 1 figures, older state); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+      "observe_source": "Widowmaker 573342 (rank 9 of the chain 804961 -> 573342, learned at level 58; SpellLevel 58, MaxLevel 64): Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE Shadow, BasePoints 605 + die 43 + 6.98 per level over BaseLevel 58, Speed 45; CasterAuraSpell Brood Mark 804972 (set in the phase as a precondition fixture); class coefficient 0.45 (AscensionVenomancerData.h:158, 0 at the reference spell power); the Brood Mark multiplier (1, 1.25, 1.60, 2.05, 2.60, 3.50) is AscensionVenomancer.cpp:244-248. Tooltip value at the reference stats (spell power 0): (605 + 0) x 3.50 = 2117.5; the window is the tooltip value within the larger of 5% and 2 points (2011.62 to 2223.38). MEASURED: the server hit is 605 + 6.98 x 2 (levels 58 to 60) + a die roll of 1 to 43 = 620 to 662 per hit before the Marks, times 3.50: 2170 to 2317; over seven runs the reads were 786 to 822 at 1 Mark, 995 to 1044 at 2, 1291 to 1342 at 3, 1612 to 1687 at 4 and 2187 to 2303 at 5, against the tooltip 2117.5. The streamed text of rev_20261201_40_venomancer_client_texts.sql (owner ruling O-14 / Q-v-8, Venomancer ADR 0026) prints this rank's own BasePoints 605 in place of the DBC literal 35, as ranks 1 to 7 print theirs (rank 1 44, rank 7 311); the server keeps its per-level term and die roll on top (owner ruling O-14: the server value stands), so a read above the window is the ruled difference, not a defect. The reads quoted above were taken against the literal 35 and are not re-measured here. The damage of 573342 on the dummy is read 1500 ms after one real cast with 5 Brood Marks (precondition fixture) and the no-resist aura 823764; the read before the cast is 0 (control). Reference search 2026-12-01 (coa-history spell 573342 and 800884, 186 logs): 573342: 0 events; 800884: SPELL_AURA_APPLIED 1 in 1 log (the healing reduction exists in play); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Widowmaker 804961 (rank 1) \"Inject shadow venom into an enemy, dealing Shadow damage and reducing their healing received by 50% for 8 seconds. 1 Mark: 55 + 56.25% shadow SP\" (rank 1 figures, older state); the installed /srv/coa/server-data/dbc Spell.dbc governs."
     },
     {
       "spell": 804969,

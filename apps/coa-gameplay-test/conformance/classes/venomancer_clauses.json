@@ -1317,11 +1317,12 @@
   },
   {
     "spell": 504855,
-    "clause": "dealing ${$m1*$<scalingbp>+$SP*.35} Plague Damage to all nearby enemies.",
+    "clause": "dealing ${$m1*$<scalingbp>+$SP*.25} Plague Damage to all nearby enemies.",
     "labels": [
       "504855 effect_value 504543e0 #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Owner ruling O-15 (Q-v-9, 2026-12-01, Venomancer ADR 0026): the server keeps the Mushroom coefficient .25; the pulled Mushroom text 504543 is streamed with `$SP*.25` (rev_20261201_40_venomancer_client_texts.sql)."
   },
   {
     "spell": 504867,
@@ -1472,7 +1473,8 @@
     "labels": [
       "560188 behaviour_metric_delta regen_interrupted"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Owner ruling O-17 (Q-v-11, 2026-12-01): \"in combat\" is CoA wording for the stock five-second rule (aura 134 MOD_MANA_REGEN_INTERRUPT): regeneration continues in the five seconds after a mana use and nothing gates it on combat, as for the six other spells with the wording (Ashen Skin 504720, Ashen Priest 707432, Focusing Crystals 705564 and 707879, Luck 706085 and 707828). Conformant by ruling (status 2); regen_interrupted measures the stock rule (ratio 0.50 with the passive, 0 without)."
   },
   {
     "spell": 560194,
@@ -2474,7 +2476,8 @@
     "labels": [
       "704235 effect_value 706000e0 #3"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Owner ruling O-7 (Q-v-1, 2026-12-01): the server value stands. The text prints the base only, 23; the server adds the per-level points (-4.4 per level), 234, as the text of Weakening Venom already says. The client text is aligned later; the difference is conformant by ruling (status 2)."
   },
   {
     "spell": 704264,
@@ -3793,7 +3796,8 @@
         "labels": []
       }
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Owner ruling O-10 (Q-v-4, 2026-12-01, Venomancer ADR 0026): the server applies 30% (805431 Effect[1] is set to 30 in AscensionVenomancerContracts.cpp); the buff text of 805431 printed 50% (BasePoints 49 + 1) and is streamed with 30% in its Description and aura ToolTip (rev_20261201_40_venomancer_client_texts.sql). The claim \"and attack speed by $805431s1%\" still has no label: it needs a value label on 805431 Effect[1]."
   },
   {
     "spell": 707233,
@@ -3868,7 +3872,8 @@
         ]
       }
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Owner ruling O-11 (Q-v-5, 2026-12-01): the server keeps the CoA level curve for the Mushroom 504543 for every source (AscensionScalingBaseData.h:135): 299.19 to 343.63 at level 60 (mean 321.41, c(60) = 0.98743) against the 303 to 348 this text prints without the curve. The difference is conformant by ruling (status 2); the text is aligned later with the owner's go."
   },
   {
     "spell": 707320,
@@ -4839,7 +4844,17 @@
         ]
       }
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261201_40_venomancer_client_texts.sql",
+      "commit": "298c17b2d9",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling O-14 (Q-v-8, 2026-12-01, Venomancer ADR 0026): Green Salve rank 9 prints its seek heal by its own Effect[1] like ranks 1 to 8 (rev_20261201_40_venomancer_client_texts.sql); the server value stands.",
+      "spell": 502981,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 502981,
@@ -4858,16 +4873,38 @@
           "502981 behaviour_metric_delta seek_lowest"
         ]
       }
-    ]
+    ],
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261201_40_venomancer_client_texts.sql",
+      "commit": "298c17b2d9",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling O-14 (Q-v-8, 2026-12-01, Venomancer ADR 0026): Green Salve rank 9 prints its seek heal by its own Effect[1] like ranks 1 to 8 (rev_20261201_40_venomancer_client_texts.sql); the server value stands.",
+      "spell": 502981,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 502981,
-    "clause": "and heal them for ${$803529m1+$803529ppl1+$BH*0.244572}.",
+    "clause": "and heal them for ${$m2+$BH*0.244572}.",
     "labels": [
       "502981 behaviour_metric_delta seek_base",
       "502981 behaviour_metric_delta seek_bh"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "dbc_clause": "and heal them for ${$803529m1+$803529ppl1+$BH*0.244572}.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261201_40_venomancer_client_texts.sql",
+      "commit": "298c17b2d9",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling O-14 (Q-v-8, 2026-12-01, Venomancer ADR 0026): Green Salve rank 9 prints its seek heal by its own Effect[1] like ranks 1 to 8 (rev_20261201_40_venomancer_client_texts.sql); the server value stands.",
+      "spell": 502981,
+      "dbc_differs": "Description differs from Spell.dbc"
+    },
+    "reason": "Owner ruling O-14 (Q-v-8, 2026-12-01, Venomancer ADR 0026): the server applies the rank's own seek heal (Effect[1] 187 + 1 = 188 at rank 9, 5079 at +20000 healing power: 188 + int(0.244572 x 20000)); the text printed the 13 of spell 803529 and is streamed as `${$m2+$BH*0.244572}`, as ranks 1 to 8 print it. The server value stands and the text now states it."
   },
   {
     "spell": 800905,
@@ -4947,7 +4984,8 @@
     "labels": [
       "800910 effect_value 504543e0 #1"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Owner ruling O-11 (Q-v-5, 2026-12-01): the server keeps the CoA level curve for the Mushroom 504543 for every source (AscensionScalingBaseData.h:135): 299.19 to 343.63 at level 60 (mean 321.41, c(60) = 0.98743) against the 303 to 348 this text prints without the curve. The difference is conformant by ruling (status 2); the text is aligned later with the owner's go."
   },
   {
     "spell": 800914,
@@ -5099,7 +5137,8 @@
       "801152 behaviour_metric_delta absorbed_sp0",
       "801152 behaviour_metric_delta absorbed_sp5000"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Owner ruling O-8 (Q-v-2, 2026-12-01): engine behaviour accepted for Emerald Veil rank 1 (levels 16 to 21, SpellLevel 16 above BaseLevel 14, 3.0 points per level): it absorbs 54, because the engine counts levels from max(BaseLevel, SpellLevel) (SpellInfo.cpp:497); the test model counting from BaseLevel reads 60. Ranks 2 to 6 read correct. The shared rule is not changed; the difference is conformant by ruling (status 2)."
   },
   {
     "spell": 801152,
@@ -5244,10 +5283,14 @@
     "spell": 572038,
     "clause": "$?s705959[\r\n\r\nConsumes $/1000;803202s2 sec of Venomtip Poison's duration to cause $803202s1 Nature damage to nearby enemies.][]",
     "labels": [
-      "572038 effect_value 803202e1 #1",
+      "705959 behaviour_metric_delta consumes_expiry",
       "572038 effect_value 803202e0 #2"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "dropped_labels": [
+      "572038 effect_value 803202e1 #1"
+    ],
+    "reason": "The label 572038 effect_value 803202e1 #1 reads effect 1 of Venomtip Poison 803202, which AscensionVenomancerContracts.cpp:247-251 zeroes at SpellInfo load (the value scenario failed with \"Spell effect does not exist\"; the class file lists the pair in disabled_foreign_effects). The consumption of $/1000;803202s2 sec it stated is measured by the behaviour label 705959 behaviour_metric_delta consumes_expiry (a Hivebreak cast with Toxic Expulsion 705959 learned shortens the Venomtip Poison debuff by 2 s, the same Amount(803202,1) read, AscensionVenomancerEvents.cpp:219-221)."
   },
   {
     "spell": 503160,
@@ -5747,7 +5790,17 @@
     "spell": 573342,
     "clause": "$?a800841[][]Requires Spider Form",
     "labels": [],
-    "kind": "claim"
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261201_40_venomancer_client_texts.sql",
+      "commit": "298c17b2d9",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling O-14 (Q-v-8, 2026-12-01, Venomancer ADR 0026): Widowmaker rank 9 prints its own BasePoints 605 in place of the literal 35, as ranks 1 to 7 print theirs (rev_20261201_40_venomancer_client_texts.sql); the server value stands.",
+      "spell": 573342,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 573342,
@@ -5755,7 +5808,17 @@
     "labels": [
       "573342 behaviour_metric_delta consumes_marks"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261201_40_venomancer_client_texts.sql",
+      "commit": "298c17b2d9",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling O-14 (Q-v-8, 2026-12-01, Venomancer ADR 0026): Widowmaker rank 9 prints its own BasePoints 605 in place of the literal 35, as ranks 1 to 7 print theirs (rev_20261201_40_venomancer_client_texts.sql); the server value stands.",
+      "spell": 573342,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 573342,
@@ -5781,47 +5844,117 @@
         ]
       }
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261201_40_venomancer_client_texts.sql",
+      "commit": "298c17b2d9",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling O-14 (Q-v-8, 2026-12-01, Venomancer ADR 0026): Widowmaker rank 9 prints its own BasePoints 605 in place of the literal 35, as ranks 1 to 7 print theirs (rev_20261201_40_venomancer_client_texts.sql); the server value stands.",
+      "spell": 573342,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 573342,
-    "clause": "1 Mark: ${(35+$sps*0.45)*1.25} Shadow damage.",
+    "clause": "1 Mark: ${(605+$sps*0.45)*1.25} Shadow damage.",
     "labels": [
       "573342 behaviour_metric_delta marks_1"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "dbc_clause": "1 Mark: ${(35+$sps*0.45)*1.25} Shadow damage.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261201_40_venomancer_client_texts.sql",
+      "commit": "298c17b2d9",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling O-14 (Q-v-8, 2026-12-01, Venomancer ADR 0026): Widowmaker rank 9 prints its own BasePoints 605 in place of the literal 35, as ranks 1 to 7 print theirs (rev_20261201_40_venomancer_client_texts.sql); the server value stands.",
+      "spell": 573342,
+      "dbc_differs": "Description differs from Spell.dbc"
+    },
+    "reason": "Owner ruling O-14 (Q-v-8, 2026-12-01, Venomancer ADR 0026): the server value stands: 605 + about 14 per-level points + a die roll of 1 to 43 per hit, times the Mark multiplier. The text printed the literal 35 and is streamed with the rank's own BasePoints 605 (rank 8: 379), as ranks 1 to 7 print theirs, without per-level points or die. A read above the 5% window of the new text is the ruled difference (status 2); not re-measured since the text change."
   },
   {
     "spell": 573342,
-    "clause": "2 Marks: ${(35+$sps*0.45)*1.60} Shadow damage.",
+    "clause": "2 Marks: ${(605+$sps*0.45)*1.60} Shadow damage.",
     "labels": [
       "573342 behaviour_metric_delta marks_2"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "dbc_clause": "2 Marks: ${(35+$sps*0.45)*1.60} Shadow damage.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261201_40_venomancer_client_texts.sql",
+      "commit": "298c17b2d9",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling O-14 (Q-v-8, 2026-12-01, Venomancer ADR 0026): Widowmaker rank 9 prints its own BasePoints 605 in place of the literal 35, as ranks 1 to 7 print theirs (rev_20261201_40_venomancer_client_texts.sql); the server value stands.",
+      "spell": 573342,
+      "dbc_differs": "Description differs from Spell.dbc"
+    },
+    "reason": "Owner ruling O-14 (Q-v-8, 2026-12-01, Venomancer ADR 0026): the server value stands: 605 + about 14 per-level points + a die roll of 1 to 43 per hit, times the Mark multiplier. The text printed the literal 35 and is streamed with the rank's own BasePoints 605 (rank 8: 379), as ranks 1 to 7 print theirs, without per-level points or die. A read above the 5% window of the new text is the ruled difference (status 2); not re-measured since the text change."
   },
   {
     "spell": 573342,
-    "clause": "3 Marks: ${(35+$sps*0.45)*2.05} Shadow damage.",
+    "clause": "3 Marks: ${(605+$sps*0.45)*2.05} Shadow damage.",
     "labels": [
       "573342 behaviour_metric_delta marks_3"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "dbc_clause": "3 Marks: ${(35+$sps*0.45)*2.05} Shadow damage.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261201_40_venomancer_client_texts.sql",
+      "commit": "298c17b2d9",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling O-14 (Q-v-8, 2026-12-01, Venomancer ADR 0026): Widowmaker rank 9 prints its own BasePoints 605 in place of the literal 35, as ranks 1 to 7 print theirs (rev_20261201_40_venomancer_client_texts.sql); the server value stands.",
+      "spell": 573342,
+      "dbc_differs": "Description differs from Spell.dbc"
+    },
+    "reason": "Owner ruling O-14 (Q-v-8, 2026-12-01, Venomancer ADR 0026): the server value stands: 605 + about 14 per-level points + a die roll of 1 to 43 per hit, times the Mark multiplier. The text printed the literal 35 and is streamed with the rank's own BasePoints 605 (rank 8: 379), as ranks 1 to 7 print theirs, without per-level points or die. A read above the 5% window of the new text is the ruled difference (status 2); not re-measured since the text change."
   },
   {
     "spell": 573342,
-    "clause": "4 Marks: ${(35+$sps*0.45)*2.60} Shadow damage.",
+    "clause": "4 Marks: ${(605+$sps*0.45)*2.60} Shadow damage.",
     "labels": [
       "573342 behaviour_metric_delta marks_4"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "dbc_clause": "4 Marks: ${(35+$sps*0.45)*2.60} Shadow damage.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261201_40_venomancer_client_texts.sql",
+      "commit": "298c17b2d9",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling O-14 (Q-v-8, 2026-12-01, Venomancer ADR 0026): Widowmaker rank 9 prints its own BasePoints 605 in place of the literal 35, as ranks 1 to 7 print theirs (rev_20261201_40_venomancer_client_texts.sql); the server value stands.",
+      "spell": 573342,
+      "dbc_differs": "Description differs from Spell.dbc"
+    },
+    "reason": "Owner ruling O-14 (Q-v-8, 2026-12-01, Venomancer ADR 0026): the server value stands: 605 + about 14 per-level points + a die roll of 1 to 43 per hit, times the Mark multiplier. The text printed the literal 35 and is streamed with the rank's own BasePoints 605 (rank 8: 379), as ranks 1 to 7 print theirs, without per-level points or die. A read above the 5% window of the new text is the ruled difference (status 2); not re-measured since the text change."
   },
   {
     "spell": 573342,
-    "clause": "5 Marks: ${(35+$sps*0.45)*3.50} Shadow damage.",
+    "clause": "5 Marks: ${(605+$sps*0.45)*3.50} Shadow damage.",
     "labels": [
       "573342 behaviour_metric_delta marks_5"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "dbc_clause": "5 Marks: ${(35+$sps*0.45)*3.50} Shadow damage.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261201_40_venomancer_client_texts.sql",
+      "commit": "298c17b2d9",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling O-14 (Q-v-8, 2026-12-01, Venomancer ADR 0026): Widowmaker rank 9 prints its own BasePoints 605 in place of the literal 35, as ranks 1 to 7 print theirs (rev_20261201_40_venomancer_client_texts.sql); the server value stands.",
+      "spell": 573342,
+      "dbc_differs": "Description differs from Spell.dbc"
+    },
+    "reason": "Owner ruling O-14 (Q-v-8, 2026-12-01, Venomancer ADR 0026): the server value stands: 605 + about 14 per-level points + a die roll of 1 to 43 per hit, times the Mark multiplier. The text printed the literal 35 and is streamed with the rank's own BasePoints 605 (rank 8: 379), as ranks 1 to 7 print theirs, without per-level points or die. A read above the 5% window of the new text is the ruled difference (status 2); not re-measured since the text change."
   },
   {
     "spell": 804962,
@@ -6371,12 +6504,13 @@
   },
   {
     "spell": 804989,
-    "clause": "dealing ${$m1*$<scalingbp>+$SP*.35} Plague Damage to all nearby enemies.",
+    "clause": "dealing ${$m1*$<scalingbp>+$SP*.25} Plague Damage to all nearby enemies.",
     "labels": [
       "804989 behaviour_metric_delta dmg_sp0",
       "804989 behaviour_metric_delta dmg_sp20000"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Owner ruling O-15 (Q-v-9, 2026-12-01, Venomancer ADR 0026): the server keeps the Mushroom coefficient .25 (AscensionVenomancer.h:79, default); the Mushroom text 504543 is streamed with `$SP*.25` in place of .35 (rev_20261201_40_venomancer_client_texts.sql) and the pulled sentence now states the server value. Read at 20000 spell power before the text change: 15917, 15938, 15977 and 15970 for three detonations (3 x (321.4 + 0.25 x 20000) = 15964)."
   },
   {
     "spell": 804993,
@@ -6566,7 +6700,8 @@
     "spell": 805104,
     "clause": "Augments Spider Form into a Serpent Lord, giving some of your Spider Form abilities a 1 second cast time",
     "labels": [],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Owner ruling O-16 (Q-v-10, 2026-12-01): leave the abilities instant. The text names no ability; the 73 family-35 spells selected by the override class mask are all instant (CastingTimeIndex 1) except Nullifying Venom 805777 (1000 ms in any form), no class code sets a cast time and live logs show no cast start for them. Conformant by ruling (status 2); reopen on a live video showing a cast bar."
   },
   {
     "spell": 805104,
@@ -6824,7 +6959,8 @@
     "labels": [
       "805238 effect_value 504543e0 #6"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Owner ruling O-15 (Q-v-9, 2026-12-01, Venomancer ADR 0026): the Mushroom text this empty extension pulls (`@s:504543:0@` in 681056) is streamed with `$SP*.25`, the server coefficient (rev_20261201_40_venomancer_client_texts.sql)."
   },
   {
     "spell": 807675,
@@ -7529,7 +7665,8 @@
     "labels": [
       "807600 effect_value 504705e0 #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Owner ruling O-7 (Q-v-1, 2026-12-01): the server value stands. The text prints the base only, 162 (91 + 0.3 x 238 attack power), because the copied spell has no SkillLineAbility row; the server adds the per-level points (5.6 per level), 442 at level 60. The client text is aligned later; the difference is conformant by ruling (status 2)."
   },
   {
     "spell": 807600,
