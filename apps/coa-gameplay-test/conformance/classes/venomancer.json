@@ -1241,6 +1241,282 @@
         "power": 2000,
         "source": "Noxious Empowerment 804964 is an active 12000 ms Enrage (DurationIndex 29, RecoveryTime 180000 ms, CasterAuraSpell 800841 Spider Form set as its cast condition, 20% of base mana): its Effect[0] aura 107 MiscValue 18 SPELLMOD_CHANCE_OF_SUCCESS BasePoints 49 + 1 = 50 ($s1) with class mask word 2 = 268435456 = SpellFamilyFlags[2] of Blight Venom 805776 (SpellFamilyName 35), raising the core ProcChance roll of the Venom (30 + 50 = 80); a harness set_aura of 804964 would be the subject itself (guide 3.4), so it is cast for real"
       }
+    },
+    {
+      "aura": 805731,
+      "name": "Debilitating Venom (with Venomizer)",
+      "tooltip": "Activate |cffffffffDebilitating Venom|r for $d, giving your casts a $h% chance to inject a target and enemies around them with a crippling venom that slows their movement speed by $805895s1% for $805895d.\r\n\r\nYou can have a maximum of 2 unique |cffffffffVenoms|r active at a time.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "cast_self_buff": true,
+      "cast_self_buff_power": 1000,
+      "trigger": {
+        "action": "cast",
+        "spell": 502903
+      },
+      "trial_casts": true,
+      "residual_target": 0.001,
+      "min_detectable": 5,
+      "min_parts": 10,
+      "trigger_text": "your casts",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 805895,
+      "events_per_proc": 1,
+      "proc_spell_source": "805731 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL EffectTriggerSpell 805895 (Debilitating Venom helper 805895 (slow aura 33)); Spell.dbc.",
+      "handler": "spell_proc row rev_20260916_50_venomancer_venom_activation_procs.sql (805731: ProcFlags 87312, SpellTypeMask 7, SpellPhaseMask 1 CAST, Chance 0 after rev_20260919_20_coa_proc_chance_parity.sql so the DBC ProcChance 30 governs) with aura_ascension_venomancer_venom_proc (AscensionVenomancerVenomProcs.cpp:CheckCast, Trigger: a non-triggered cast of the owner at cast phase casts the helper 805895; the roll is the core ProcChance roll, so a completed trigger cast is one trial whether it hits or not). The trigger is Venom Fang 502903 (instant, 35 Energy, hostile). The activation is cast for real before the trials (cast_self_buff, 2 h duration). Reference search 2026-11-30 (coa-history spell, 186 logs): 805731: 2 casts and 2 aura applications in 2 logs; 805895: 3 applications and removals in 3 logs; installed /srv/coa/server-data/dbc Spell.dbc governs. Venomizer 680794 (learned with the aura): Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, SPELLMOD_CHANCE_OF_SUCCESS (MiscValue 18), BasePoints 9 + 1 = +10 ($680794s1), class mask [2] 268435456 = word 2 of the SpellFamilyFlags of every Venom activation (AscensionVenomancerVenoms.cpp:51-52: flag96(0, mask, 268435456)); the core proc roll applies it to the ProcChance 30: 30 + 10 = 40%, judged in the G-19 band. Reference search 2026-12-01: coa-history spell 680794: 0 events in 186 logs (a passive); bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Venomizer 29-87-8-6 \"Increases the proc chance of all Venoms by 10%.\"; the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "dbc": {
+        "805731": {
+          "ProcChance": 30,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "805731": {
+          "SchoolMask": 0,
+          "SpellFamilyName": 0,
+          "SpellFamilyMask0": 0,
+          "SpellFamilyMask1": 0,
+          "SpellFamilyMask2": 0,
+          "ProcFlags": 87312,
+          "SpellTypeMask": 7,
+          "SpellPhaseMask": 1,
+          "HitMask": 0,
+          "AttributesMask": 0,
+          "DisableEffectsMask": 0,
+          "Chance": 0,
+          "Cooldown": 0
+        }
+      },
+      "internal_cooldown_ms": 0,
+      "chance_modifiers": [
+        [
+          680794,
+          "$s1"
+        ]
+      ]
+    },
+    {
+      "aura": 805775,
+      "name": "Adrenal Venom (with Venomizer)",
+      "tooltip": "Activate |cffffffffAdrenal Venom|r for $d, giving your casts a $h% chance to increase your haste by $805894s1% for $805894d, stacking $805894u times.\r\n\r\nYou can have a maximum of 2 unique |cffffffffVenoms|r active at a time.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "cast_self_buff": true,
+      "cast_self_buff_power": 1000,
+      "trigger": {
+        "action": "cast",
+        "spell": 502903
+      },
+      "trial_casts": true,
+      "residual_target": 0.001,
+      "min_detectable": 5,
+      "min_parts": 10,
+      "trigger_text": "your casts",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 805894,
+      "events_per_proc": 1,
+      "proc_spell_source": "805775 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL EffectTriggerSpell 805894 (Adrenal Venom helper 805894 (haste aura 192)); Spell.dbc.",
+      "handler": "spell_proc row rev_20260916_50_venomancer_venom_activation_procs.sql (805775: ProcFlags 87312, SpellTypeMask 7, SpellPhaseMask 1 CAST, Chance 0 after rev_20260919_20_coa_proc_chance_parity.sql so the DBC ProcChance 25 governs) with aura_ascension_venomancer_venom_proc (AscensionVenomancerVenomProcs.cpp:CheckCast, Trigger: a non-triggered cast of the owner at cast phase casts the helper 805894; the roll is the core ProcChance roll, so a completed trigger cast is one trial whether it hits or not). The trigger is Venom Fang 502903 (instant, 35 Energy, hostile). The activation is cast for real before the trials (cast_self_buff, 2 h duration). Reference search 2026-11-30 (coa-history spell, 186 logs): 805775: 13 applications and 16 removals in 10-11 logs; 805894: 584 stack applications and 1418 refreshes in 19-21 logs; installed /srv/coa/server-data/dbc Spell.dbc governs. Venomizer 680794 (learned with the aura): Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, SPELLMOD_CHANCE_OF_SUCCESS (MiscValue 18), BasePoints 9 + 1 = +10 ($680794s1), class mask [2] 268435456 = word 2 of the SpellFamilyFlags of every Venom activation (AscensionVenomancerVenoms.cpp:51-52: flag96(0, mask, 268435456)); the core proc roll applies it to the ProcChance 25: 25 + 10 = 35%, judged in the G-19 band. Reference search 2026-12-01: coa-history spell 680794: 0 events in 186 logs (a passive); bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Venomizer 29-87-8-6 \"Increases the proc chance of all Venoms by 10%.\"; the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "dbc": {
+        "805775": {
+          "ProcChance": 25,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "805775": {
+          "SchoolMask": 0,
+          "SpellFamilyName": 0,
+          "SpellFamilyMask0": 0,
+          "SpellFamilyMask1": 0,
+          "SpellFamilyMask2": 0,
+          "ProcFlags": 87312,
+          "SpellTypeMask": 7,
+          "SpellPhaseMask": 1,
+          "HitMask": 0,
+          "AttributesMask": 0,
+          "DisableEffectsMask": 0,
+          "Chance": 0,
+          "Cooldown": 0
+        }
+      },
+      "internal_cooldown_ms": 0,
+      "chance_modifiers": [
+        [
+          680794,
+          "$s1"
+        ]
+      ]
+    },
+    {
+      "aura": 805776,
+      "name": "Blight Venom (with Venomizer)",
+      "tooltip": "Activate |cffffffffBlight Venom|r for $d, giving your harmful spells and abilities a $h% chance to poison an enemy dealing ${($805896d*1000/$805896T1)*($805896m1*$<scalingbp>+$SP*.18)} Shadow Damage over $805896d.\r\n\r\nYou can have a maximum of 2 unique |cffffffffVenoms|r active at a time.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "cast_self_buff": true,
+      "cast_self_buff_power": 1000,
+      "trigger": {
+        "action": "cast",
+        "spell": 502903
+      },
+      "trial_casts": true,
+      "residual_target": 0.001,
+      "min_detectable": 5,
+      "min_parts": 10,
+      "trigger_text": "your casts",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 805896,
+      "events_per_proc": 1,
+      "proc_spell_source": "805776 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL EffectTriggerSpell 805896 (Blight Venom helper 805896 (periodic damage aura 3)); Spell.dbc.",
+      "handler": "spell_proc row rev_20260916_50_venomancer_venom_activation_procs.sql (805776: ProcFlags 87312, SpellTypeMask 7, SpellPhaseMask 1 CAST, Chance 0 after rev_20260919_20_coa_proc_chance_parity.sql so the DBC ProcChance 30 governs) with aura_ascension_venomancer_venom_proc (AscensionVenomancerVenomProcs.cpp:CheckCast, Trigger: a non-triggered cast of the owner at cast phase casts the helper 805896; the roll is the core ProcChance roll, so a completed trigger cast is one trial whether it hits or not). The trigger is Venom Fang 502903 (instant, 35 Energy, hostile). The activation is cast for real before the trials (cast_self_buff, 2 h duration). Reference search 2026-11-30 (coa-history spell, 186 logs): 805776: 52 cast starts and 51 applications in 32 logs; 805896: 193196 periodic damage events in 88 logs; installed /srv/coa/server-data/dbc Spell.dbc governs. Venomizer 680794 (learned with the aura): Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, SPELLMOD_CHANCE_OF_SUCCESS (MiscValue 18), BasePoints 9 + 1 = +10 ($680794s1), class mask [2] 268435456 = word 2 of the SpellFamilyFlags of every Venom activation (AscensionVenomancerVenoms.cpp:51-52: flag96(0, mask, 268435456)); the core proc roll applies it to the ProcChance 30: 30 + 10 = 40%, judged in the G-19 band. Reference search 2026-12-01: coa-history spell 680794: 0 events in 186 logs (a passive); bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Venomizer 29-87-8-6 \"Increases the proc chance of all Venoms by 10%.\"; the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "dbc": {
+        "805776": {
+          "ProcChance": 30,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "805776": {
+          "SchoolMask": 0,
+          "SpellFamilyName": 0,
+          "SpellFamilyMask0": 0,
+          "SpellFamilyMask1": 0,
+          "SpellFamilyMask2": 0,
+          "ProcFlags": 87312,
+          "SpellTypeMask": 7,
+          "SpellPhaseMask": 1,
+          "HitMask": 0,
+          "AttributesMask": 0,
+          "DisableEffectsMask": 0,
+          "Chance": 0,
+          "Cooldown": 0
+        }
+      },
+      "internal_cooldown_ms": 0,
+      "chance_modifiers": [
+        [
+          680794,
+          "$s1"
+        ]
+      ]
+    },
+    {
+      "aura": 805777,
+      "name": "Nullifying Venom (with Venomizer)",
+      "tooltip": "Activate |cffffffffNullifying Venom|r for $d, giving your casts a $h% chance to reduce an enemy's casting speed by $805897s1% for $805897d.\r\n\r\nYou can have a maximum of 2 unique |cffffffffVenoms|r active at a time.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "cast_self_buff": true,
+      "cast_self_buff_power": 1000,
+      "trigger": {
+        "action": "cast",
+        "spell": 502903
+      },
+      "trial_casts": true,
+      "residual_target": 0.001,
+      "min_detectable": 5,
+      "min_parts": 10,
+      "trigger_text": "your casts",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 805897,
+      "events_per_proc": 1,
+      "proc_spell_source": "805777 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL EffectTriggerSpell 805897 (Nullifying Venom helper 805897 (casting speed aura 65)); Spell.dbc.",
+      "handler": "spell_proc row rev_20260916_50_venomancer_venom_activation_procs.sql (805777: ProcFlags 87312, SpellTypeMask 7, SpellPhaseMask 1 CAST, Chance 0 after rev_20260919_20_coa_proc_chance_parity.sql so the DBC ProcChance 30 governs) with aura_ascension_venomancer_venom_proc (AscensionVenomancerVenomProcs.cpp:CheckCast, Trigger: a non-triggered cast of the owner at cast phase casts the helper 805897; the roll is the core ProcChance roll, so a completed trigger cast is one trial whether it hits or not). The trigger is Venom Fang 502903 (instant, 35 Energy, hostile). The activation is cast for real before the trials (cast_self_buff, 2 h duration). Reference search 2026-11-30 (coa-history spell, 186 logs): 805777: 4 removals and 3 failed casts in 3-4 logs; 805897: 152 refreshes and 136 removals in 6-12 logs; installed /srv/coa/server-data/dbc Spell.dbc governs. Venomizer 680794 (learned with the aura): Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, SPELLMOD_CHANCE_OF_SUCCESS (MiscValue 18), BasePoints 9 + 1 = +10 ($680794s1), class mask [2] 268435456 = word 2 of the SpellFamilyFlags of every Venom activation (AscensionVenomancerVenoms.cpp:51-52: flag96(0, mask, 268435456)); the core proc roll applies it to the ProcChance 30: 30 + 10 = 40%, judged in the G-19 band. Reference search 2026-12-01: coa-history spell 680794: 0 events in 186 logs (a passive); bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Venomizer 29-87-8-6 \"Increases the proc chance of all Venoms by 10%.\"; the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "dbc": {
+        "805777": {
+          "ProcChance": 30,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "805777": {
+          "SchoolMask": 0,
+          "SpellFamilyName": 0,
+          "SpellFamilyMask0": 0,
+          "SpellFamilyMask1": 0,
+          "SpellFamilyMask2": 0,
+          "ProcFlags": 87312,
+          "SpellTypeMask": 7,
+          "SpellPhaseMask": 1,
+          "HitMask": 0,
+          "AttributesMask": 0,
+          "DisableEffectsMask": 0,
+          "Chance": 0,
+          "Cooldown": 0
+        }
+      },
+      "internal_cooldown_ms": 0,
+      "chance_modifiers": [
+        [
+          680794,
+          "$s1"
+        ]
+      ]
+    },
+    {
+      "aura": 805778,
+      "name": "Weakening Venom (with Venomizer)",
+      "tooltip": "Activate |cffffffffWeakening Venom|r for $d, giving your casts a $h% chance to deal ${$706000m2+$706000ppl2+$SP*.125} Shadow damage and reduce an enemy's attack power by ${-($706000ppl1+$706000m1)} for $706000d.\r\n\r\nYou can have a maximum of 2 unique |cffffffffVenoms|r active at a time.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "cast_self_buff": true,
+      "cast_self_buff_power": 1000,
+      "trigger": {
+        "action": "cast",
+        "spell": 502903
+      },
+      "trial_casts": true,
+      "residual_target": 0.001,
+      "min_detectable": 5,
+      "min_parts": 10,
+      "trigger_text": "your casts",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 706000,
+      "events_per_proc": 1,
+      "proc_spell_source": "805778 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL EffectTriggerSpell 706000 (Weakening Venom helper 706000 (attack power aura 344 + school damage)); Spell.dbc.",
+      "handler": "spell_proc row rev_20260916_50_venomancer_venom_activation_procs.sql (805778: ProcFlags 87312, SpellTypeMask 7, SpellPhaseMask 1 CAST, Chance 0 after rev_20260919_20_coa_proc_chance_parity.sql so the DBC ProcChance 35 governs) with aura_ascension_venomancer_venom_proc (AscensionVenomancerVenomProcs.cpp:CheckCast, Trigger: a non-triggered cast of the owner at cast phase casts the helper 706000; the roll is the core ProcChance roll, so a completed trigger cast is one trial whether it hits or not). The trigger is Venom Fang 502903 (instant, 35 Energy, hostile). The activation is cast for real before the trials (cast_self_buff, 2 h duration). Reference search 2026-11-30 (coa-history spell, 186 logs): 805778: 43 casts and 43 applications in 30 logs; 706000: 20569 damage events and 14762 refreshes in 79-81 logs; installed /srv/coa/server-data/dbc Spell.dbc governs. Venomizer 680794 (learned with the aura): Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, SPELLMOD_CHANCE_OF_SUCCESS (MiscValue 18), BasePoints 9 + 1 = +10 ($680794s1), class mask [2] 268435456 = word 2 of the SpellFamilyFlags of every Venom activation (AscensionVenomancerVenoms.cpp:51-52: flag96(0, mask, 268435456)); the core proc roll applies it to the ProcChance 35: 35 + 10 = 45%, judged in the G-19 band. Reference search 2026-12-01: coa-history spell 680794: 0 events in 186 logs (a passive); bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Venomizer 29-87-8-6 \"Increases the proc chance of all Venoms by 10%.\"; the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "dbc": {
+        "805778": {
+          "ProcChance": 35,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "805778": {
+          "SchoolMask": 0,
+          "SpellFamilyName": 0,
+          "SpellFamilyMask0": 0,
+          "SpellFamilyMask1": 0,
+          "SpellFamilyMask2": 0,
+          "ProcFlags": 87312,
+          "SpellTypeMask": 7,
+          "SpellPhaseMask": 1,
+          "HitMask": 0,
+          "AttributesMask": 0,
+          "DisableEffectsMask": 0,
+          "Chance": 0,
+          "Cooldown": 0
+        }
+      },
+      "internal_cooldown_ms": 0,
+      "chance_modifiers": [
+        [
+          680794,
+          "$s1"
+        ]
+      ],
+      "sized_attempts": 24000
     }
   ],
   "triggers": [],
@@ -32301,6 +32577,1408 @@
         }
       ],
       "observe_source": "681492 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 3 (SPELLMOD_EFFECT1), BasePoints -7 + 1 = -6 ($s1 = 6), class mask word 256 = Beetle Form helper 803216 (SpellFamilyFlags[0] 256; Effect[0] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN, MiscValue 127, BasePoints -1 + 1 = 0), which the Beetle script holds on the caster with Beetle Form (AscensionVenomancer.cpp:379-380; 807726 adds -10%). Every trial removes the form aura (harness set_aura 0, a fixture), casts a real Beetle Form 803183 (mana set to 1500) and is struck once by a passive striker with Void Zone 92559 (1000 Physical, never misses or crits): the control arm has 681492 unlearned (900 after the 807726 reduction) and the treatment arm has it learned (a real learn): 846, a ratio of 0.94 (+0% reads 1.0, twice the reduction 0.88; band +-2 points). Authoring run of a Beetle Form read through SpellDamageBonusTaken gave 900 and 846 (the same figures). Reference search 2026-12-01: coa-history spell 681492 (186 logs); ~/CoaServer/reference snapshots (ascension-data advancement.tsv / bindmysoul, older state, lowest trust) list the talent and its tooltip text only, no figure; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 803212,
+      "name": "Sea Serpent Form (the cast shapeshifts the caster in water)",
+      "kind": "metric_delta",
+      "variant": "form",
+      "label_suffix": "form",
+      "quote": "Shapeshift into Sea Serpent form",
+      "trigger_spell": 803212,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1500,
+      "teleport_site": {
+        "map": 0,
+        "x": -10650,
+        "y": 2200,
+        "z": -3,
+        "o": 0,
+        "source": "felsworn-sunder-water-5972.json: the scenario teleports the caster to this point and asserts terrain_in_water 1 and a seabed below -14"
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 803212
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Sea Serpent Form 803212 Effect[1] aura 56 SPELL_AURA_TRANSFORM (MiscValue 5872), Effect[0] aura 58 swim speed, Effect[2] aura 82 water breathing, AuraInterruptFlags 131328 holds 0x100 (AURA_INTERRUPT_FLAG_NOT_UNDERWATER, removed by leaving water, SpellDefines.h:51; Unit::ProcessTerrainStatusUpdate Unit.cpp:5344-5346), so the caster is teleported into open water (map 0, -10650 2200 -3, the point felsworn-sunder-water-5972.json asserts terrain_in_water) before both phases. A real cast (mana set to 1500 for the 25 + 30% cost) puts the form aura 803212 on the caster: 0 before (control: the before phase casts nothing), 1 after. Reference search 2026-12-01: coa-history spell 803212 (186 logs): 4 SPELL_CAST_SUCCESS, 4 SPELL_AURA_APPLIED, 5 SPELL_AURA_REMOVED, 12 SPELL_CAST_FAILED in 4-9 logs; ~/CoaServer/reference snapshots: no Sea Serpent entry in bindmysoul; the installed /srv/coa/server-data/dbc Spell.dbc governs. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 803212,
+      "name": "Sea Serpent Form (swim speed +75%)",
+      "kind": "metric_delta",
+      "variant": "swim_speed",
+      "label_suffix": "swim_speed",
+      "quote": "increasing swim speed by $s1%",
+      "trigger_spell": 803212,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1500,
+      "teleport_site": {
+        "map": 0,
+        "x": -10650,
+        "y": 2200,
+        "z": -3,
+        "o": 0,
+        "source": "felsworn-sunder-water-5972.json: the scenario teleports the caster to this point and asserts terrain_in_water 1 and a seabed below -14"
+      },
+      "metric": "swim_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.75,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Sea Serpent Form 803212 Effect[0] aura 58 SPELL_AURA_MOD_INCREASE_SWIM_SPEED, BasePoints 74 + 1 = +75 ($s1; Spell.dbc). The caster's swim speed rate (Unit::GetSpeedRate(MOVE_SWIM), 1.0 base) is read in open water (the point of the form entry) before and after one real cast: 1.0 and 1.75 (+/-0.01, which excludes +50% and +100%). The effect_value and aura_amount verdicts read 75 from the data. Reference search 2026-12-01: coa-history spell 803212: 4 casts in 4 logs, no speed value logged; the installed /srv/coa/server-data/dbc Spell.dbc governs. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 805141,
+      "name": "Wasp Form (the cast shapeshifts the caster in Outland)",
+      "kind": "metric_delta",
+      "variant": "form",
+      "label_suffix": "form",
+      "quote": "Shapeshift into Wasp Form",
+      "trigger_spell": 805141,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "teleport_site": {
+        "map": 530,
+        "x": -211.237,
+        "y": 4278.54,
+        "z": 86.5678,
+        "o": 4.59776,
+        "source": "game_tele 475 HellfirePeninsula (data/sql/base/db_world/game_tele.sql)"
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 805141
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Wasp Form 805141 Effect[0] aura 36 SPELL_AURA_MOD_SHAPESHIFT (MiscValue 29), Effect[2] aura 206 flight speed; it carries SPELL_ATTR4_ONLY_FLYING_AREAS, so the caster stands in Hellfire Peninsula (map 530, game_tele 475) like the fly entry. A real cast puts the form aura 805141 on the caster: 0 before (the before phase casts nothing), 1 after. Reference search 2026-12-01: coa-history spell 805141: 0 events in 186 logs; ~/CoaServer/reference ascension-data coabuildhub spells_master_index.json and sidekick data.js list Wasp Form; the installed /srv/coa/server-data/dbc Spell.dbc governs. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 805141,
+      "name": "Wasp Form (movement speed +150%)",
+      "kind": "metric_delta",
+      "variant": "speed",
+      "label_suffix": "speed",
+      "quote": "increasing movement speed by $805142s2%",
+      "trigger_spell": 805141,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "teleport_site": {
+        "map": 530,
+        "x": -211.237,
+        "y": 4278.54,
+        "z": 86.5678,
+        "o": 4.59776,
+        "source": "game_tele 475 HellfirePeninsula (data/sql/base/db_world/game_tele.sql)"
+      },
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 2.5,
+      "tolerance": 0.01,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Wasp Form 805141 casts the helper 805142 (AscensionVenomancerWasp.cpp:34-39) whose Effect[1] aura 31 SPELL_AURA_MOD_INCREASE_SPEED has BasePoints 149 + 1 = +150 ($805142s2, the second effect); Unit::UpdateSpeed(MOVE_RUN) multiplies the base rate 1.0 by 2.5. The caster's run speed rate is read in Hellfire Peninsula (the flying area the form needs) before and after one real cast: 1.0 and 2.5 (+/-0.01, which excludes +100% and +200%). Reference search 2026-12-01: coa-history spells 805141 and 805142: 0 events in 186 logs; the installed /srv/coa/server-data/dbc Spell.dbc governs. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 805141,
+      "name": "Wasp Form (the cast is accepted in Outland)",
+      "kind": "metric_delta",
+      "variant": "area_allowed",
+      "label_suffix": "area_allowed",
+      "quote": "Can only shapeshift into Wasp Form in Outland or Northrend",
+      "trigger_spell": 805141,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "teleport_site": {
+        "map": 530,
+        "x": -211.237,
+        "y": 4278.54,
+        "z": 86.5678,
+        "o": 4.59776,
+        "source": "game_tele 475 HellfirePeninsula (data/sql/base/db_world/game_tele.sql)"
+      },
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 805141
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "observe_source": "Wasp Form 805141 SPELL_ATTR4_ONLY_FLYING_AREAS (SpellInfo::CheckLocation, SpellInfo.cpp:1872-1884) allows a flying area; Outland needs no Cold Weather Flying (Player.cpp:14941-14948). The caster stands in Hellfire Peninsula (map 530, game_tele 475) and casts it: cast_failure 0 (SPELL_CAST_OK). Control: area_blocked, the same cast in Elwynn Forest is refused with 39 (SPELL_FAILED_INCORRECT_AREA). Reference search 2026-12-01: coa-history spell 805141: 0 events in 186 logs; the installed /srv/coa/server-data/dbc Spell.dbc governs. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 805141,
+      "name": "Wasp Form (the cast is refused outside Outland and Northrend)",
+      "kind": "metric_delta",
+      "variant": "area_blocked",
+      "label_suffix": "area_blocked",
+      "quote": "Can only shapeshift into Wasp Form in Outland or Northrend",
+      "trigger_spell": 805141,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "teleport_site": {
+        "map": 0,
+        "x": -9617.06,
+        "y": -288.949,
+        "z": 57.3053,
+        "o": 0,
+        "source": "the open-world outdoor site of the cast_condition kind (reaper-ghost-form-indoor-corpse-reclaim-6437.json): Elwynn Forest, outdoors, not a flyable area"
+      },
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 805141
+      },
+      "before_expected": 0,
+      "expected": 39,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "observe_source": "Wasp Form 805141 SPELL_ATTR4_ONLY_FLYING_AREAS makes SpellInfo::CheckLocation return SPELL_FAILED_INCORRECT_AREA (39, SharedDefines.h:1089) outside a flyable area (SpellInfo.cpp:1872-1884). The caster stands in Elwynn Forest outdoors (map 0, -9617.06 -288.949 57.3053, the open-world outdoor site of the cast_condition kind, so SPELL_FAILED_ONLY_OUTDOORS cannot be the cause) and casts it: cast_failure 39; the same cast in Hellfire Peninsula reads 0 (area_allowed). Reference search 2026-12-01: coa-history spell 805141: 0 events in 186 logs; the installed /srv/coa/server-data/dbc Spell.dbc governs. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 804968,
+      "name": "Hive Instinct (generates 100 Rage)",
+      "kind": "metric_delta",
+      "variant": "rage",
+      "label_suffix": "rage",
+      "quote": "instantly generating $s1 Rage",
+      "trigger_spell": 804968,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "setup_casts": [
+        803183
+      ],
+      "setup_wait_ms": 1600,
+      "phase_power": [
+        1,
+        0,
+        0
+      ],
+      "phase_power_in_uncast_before": true,
+      "disable_regeneration": true,
+      "metric": "power",
+      "fields": {
+        "power": 1
+      },
+      "before_expected": 0,
+      "expected": 1000,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Hive Instinct 804968 Effect[0] 137 SPELL_EFFECT_ENERGIZE_PCT, MiscValue 1 (Rage), BasePoints 99 + 1 = 100 ($s1, 100% of the maximum, mentor ruling Q3 2026-11-30 as for the energy entry); Rage is stored in tenths, so the maximum 1000 (800894 e1 max_power 1: 1000 before, 1100 with Fury of Anub'Rekhan) is 100 displayed Rage. A real Beetle Form 803183 cast (the form entry of 800895 rage_hold, which sets Rage 0 afterwards through phase_power) provides the caster aura 803184 the script needs; with Rage 0 and regeneration off a real cast reads 1000 (100 Rage): 0 before (the before phase casts nothing), 1000 after. The generated form set_aura would zero Rage, so the form is a real cast. Reference search 2026-12-01: coa-history spell 804968: 129 casts, 258 SPELL_ENERGIZE 100 to 113 in 56 logs (a raised maximum from July); bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Hive Instinct 29-87-1-0 'instantly generating 100 Rage or Energy'. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 803650,
+      "name": "Spider Pheromones rank 6 (Agility +77 on an ally)",
+      "kind": "metric_delta",
+      "variant": "agility",
+      "label_suffix": "agility",
+      "quote": "increasing their Agility by $s1.",
+      "trigger_spell": 803650,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "cast_power": 1500,
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "stat",
+      "fields": {
+        "stat": 1
+      },
+      "before_expected": 0,
+      "expected": 77,
+      "expected_gain": 77,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "803650 Effect[0] aura 29 SPELL_AURA_MOD_STAT, MiscValue 1 (Agility), BasePoints 76 + 1 = +77 ($s1), TARGET_UNIT_TARGET_ALLY, DurationIndex 30 (1800000 ms); no Stances or shapeshift restriction in Spell.dbc. The grouped ally's Agility is read before and after one real cast at the ally: the gain is 77 within 1 (excludes +76 rank 5 and +78, and a missing effect). Reference search 2026-12-01: coa-history spell 803650: 6 casts, 6 applications, 4 removals in 1-2 logs; ~/CoaServer/reference ascension-data coabuildhub spells_master_index.json and sidekick data.js list Spider Pheromones; the installed /srv/coa/server-data/dbc Spell.dbc governs. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 803650,
+      "name": "Spider Pheromones rank 6 (the aura on the ally lasts 30 minutes)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Lasts $d.",
+      "trigger_spell": 803650,
+      "target": "ally",
+      "measure_actor": "ally",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 1500,
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 803650
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 1696000,
+      "expiry_wait_ms": 176000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          1694000,
+          1698000
+        ],
+        "expired": [
+          1871000,
+          1875000
+        ]
+      },
+      "observe_source": "803650 DurationIndex 30 = 1800000 ms ($d, SpellDuration.dbc), one aura on the ally (Effect[0] aura 29). The read is the aura present 1694000 to 1698000 ms after the cast (10% under the duration is 1620000 ms) and gone 1871000 to 1875000 ms after it (10% over is 1980000 ms); the before phase withholds the cast (control: absent). Reference search 2026-12-01: coa-history spell 803650: 6 applications, 4 removals in 1-2 logs; the installed /srv/coa/server-data/dbc Spell.dbc governs. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 806154,
+      "name": "Burrow (the stun lasts 8 s)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "for $d,",
+      "trigger_spell": 806154,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 806154
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 7520,
+      "expiry_wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          7510,
+          7590
+        ],
+        "expired": [
+          8310,
+          8390
+        ]
+      },
+      "observe_source": "Burrow 806154 DurationIndex 31 = 8000 ms ($d, SpellDuration.dbc). The read is the aura present 7510 to 7590 ms after the cast (10% under the duration is 7200 ms) and gone 8310 to 8390 ms after it (10% over is 8800 ms); the before phase withholds the cast (control: absent). Reference search 2026-12-01: coa-history spell 806154: 0 events in 186 logs; bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Burrow 29-87-4-7 'Burrow beneath the ground for 8 seconds'; the installed /srv/coa/server-data/dbc Spell.dbc governs. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 804963,
+      "name": "Lifeblood (the aura lasts 10 s)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Lasts for $d.",
+      "trigger_spell": 804963,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 1500,
+      "metric": "aura",
+      "fields": {
+        "spell": 804963
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 9460,
+      "expiry_wait_ms": 900,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          9450,
+          9550
+        ],
+        "expired": [
+          10350,
+          10450
+        ]
+      },
+      "observe_source": "Lifeblood 804963 DurationIndex 1 = 10000 ms ($d, SpellDuration.dbc; the batch-1 aura_duration_ms verdict reads 9988). The read is the aura present 9450 to 9550 ms after the cast (10% under the duration is 9000 ms) and gone 10350 to 10450 ms after it (10% over is 11000 ms); the before phase withholds the cast (control: absent). Reference search 2026-12-01: coa-history spell 804963: 211 casts, 211 applications and removals in 57 logs; bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Lifeblood 29-87-7-7 'Lasts for 10 seconds'; the installed /srv/coa/server-data/dbc Spell.dbc governs. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 804963,
+      "name": "Lifeblood (the Rejuvenating Venom heal lasts 6 s)",
+      "kind": "metric_delta",
+      "variant": "heal_duration",
+      "label_suffix": "heal_duration",
+      "quote": "causing all damage taken to cast",
+      "trigger_spell": 630869,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_power": 1500,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          500,
+          200000
+        ]
+      },
+      "ally_offsets": {
+        "ally": 35
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 630869
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 5660,
+      "expiry_wait_ms": 600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          5650,
+          5750
+        ],
+        "expired": [
+          6250,
+          6350
+        ]
+      },
+      "observe_source": "Rejuvenating Venom 630869 DurationIndex 32 = 6000 ms ($630869d, SpellDuration.dbc), Effect[0] aura 8 SPELL_AURA_PERIODIC_HEAL on TARGET_UNIT_DEST_AREA_ALLY, MaxAffectedTargets 1. As in the heal_base entry the helper is cast directly at the grouped ally standing 35 yd from the caster (outside its radius index 10 = 30 yd, so the ally is the only candidate). The read is the aura on the ally 5650 to 5750 ms after the cast (10% under the duration is 5400 ms) and gone 6250 to 6350 ms after it (10% over is 6600 ms); the before phase withholds the cast (control: absent). Reference search 2026-12-01: coa-history spell 630869: 9991 SPELL_PERIODIC_HEAL events in 61 logs (see heal_base); bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Lifeblood 'Heal a random ally within 30 yds of your target for 67 + 9.2% healing over 6 seconds'; the installed /srv/coa/server-data/dbc Spell.dbc governs. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 804963,
+      "name": "Lifeblood (damage taken casts Rejuvenating Venom)",
+      "kind": "metric_delta",
+      "variant": "proc_cast",
+      "label_suffix": "proc_cast",
+      "quote": "and causing all damage taken to cast Rejuvenating Venom.",
+      "trigger_spell": 804963,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1500,
+      "strike": {
+        "spell": 92559,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 300,
+        "after_trigger_ms": 1000
+      },
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 630869
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Lifeblood 804963 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL, EffectTriggerSpell 630869, ProcChance 100 (Spell.dbc). A passive striker casts Void Zone 92559 (1000 Physical, never misses or crits) at the caster once, 1000 ms after the phase's cast: before the cast (control) the caster casts no 630869, after a real Lifeblood cast it casts it once. Reference search 2026-12-01: coa-history spell 804963: 211 casts in 57 logs; 630869: 9991 SPELL_PERIODIC_HEAL events in 61 logs; the installed /srv/coa/server-data/dbc Spell.dbc governs. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 804963,
+      "name": "Lifeblood (damage taken -20%)",
+      "kind": "taken_hit",
+      "variant": "damage_taken",
+      "label_suffix": "damage_taken",
+      "judge": "damage_ratio",
+      "expected": 0.8,
+      "quote": "reducing your damage taken and pushback from casting spells by $s2%",
+      "strike_spell": 92559,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "cast_power": 1500,
+      "trials": 4,
+      "strikes": 1,
+      "settle_ms": 500,
+      "learn": [
+        804963
+      ],
+      "arms": [
+        {
+          "name": "control"
+        },
+        {
+          "name": "treatment",
+          "opening_casts": [
+            [
+              804963,
+              "caster"
+            ]
+          ],
+          "opening_settle_ms": 500,
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 804963,
+              "equals": 1
+            }
+          ]
+        }
+      ],
+      "observe_source": "Lifeblood 804963 Effect[1] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN, MiscValue 127, BasePoints -21 + 1 = -20 ($s2). A passive striker casts Void Zone 92559 (1000 Physical, DmgClass 0, never misses or crits) at the caster, 4 trials per arm: control without the aura (1000), treatment after one real Lifeblood cast (the aura is checked present; it lasts 10 s, so the four trials fit): ratio 0.8. Reference search 2026-12-01: coa-history spell 804963: 211 casts in 57 logs; bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Lifeblood 'reducing your damage taken and pushback from casting spells by -20%'; the installed /srv/coa/server-data/dbc Spell.dbc governs. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 800921,
+      "kind": "metric_delta",
+      "trigger_spell": 800921,
+      "target": "ally",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 10
+      },
+      "setup_casts": [
+        800843
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1500,
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "name": "Parasite (the embedded state lasts 60 s)",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "for $d,",
+      "metric": "aura",
+      "fields": {
+        "spell": 800921
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 56960,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "after_expiry_expected": 0,
+      "expiry_wait_ms": 5440,
+      "game_time": {
+        "after": [
+          56900,
+          57100
+        ],
+        "expired": [
+          62300,
+          62500
+        ]
+      },
+      "observe_source": "Parasite 800921 DurationIndex 3 = 60000 ms ($d, SpellDuration.dbc). Parasite 800921 needs Skulk 800843 (CasterAuraSpell set in AscensionVenomancerContracts.cpp:266-268, ONLY_STEALTHED), a player target and no combat (AscensionVenomancerAbilities.cpp:78-79); the caster is rooted on the host (AscensionVenomancerAuras.cpp:57-67). The grouped ally stands 10 yd away. Control (before phase): Skulk is cast, Parasite is not. The read is the caster's own aura 800921 present 56900 to 57100 ms after the cast (10% under the duration is 54000 ms) and gone 62300 to 62500 ms after it (10% over is 66000 ms; the end of the duration makes the caster reappear, ExitParasite). Reference search 2026-12-01: coa-history spell 800921: 11 SPELL_CAST_FAILED in 4 logs (no cast landed in the logs); 807758 and 804003: 0 events in 186 logs; ~/CoaServer/reference ascension-data advancement.tsv and sidekick data.js list Parasite; the installed /srv/coa/server-data/dbc Spell.dbc governs. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 800921,
+      "kind": "metric_delta",
+      "trigger_spell": 800921,
+      "target": "ally",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 10
+      },
+      "setup_casts": [
+        800843
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1500,
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "name": "Parasite (the embedded caster takes no damage)",
+      "variant": "immune_damage",
+      "label_suffix": "immune_damage",
+      "quote": "becoming immune to all damage",
+      "metric": "spell_immune",
+      "fields": {
+        "spell": 41394,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1500,
+      "observe_source": "Parasite 800921 Effect[0] is made a SPELL_AURA_SCHOOL_IMMUNITY of every school (SPELL_SCHOOL_MASK_ALL, AscensionVenomancerContracts.cpp:267-268). Parasite 800921 needs Skulk 800843 (CasterAuraSpell set in AscensionVenomancerContracts.cpp:266-268, ONLY_STEALTHED), a player target and no combat (AscensionVenomancerAbilities.cpp:78-79); the caster is rooted on the host (AscensionVenomancerAuras.cpp:57-67). The grouped ally stands 10 yd away. Control (before phase): Skulk is cast, Parasite is not. The harness probe Unit::IsImmunedToSpell of the caster against Light of the Naaru 41394 (1100 Holy damage) cast by the dummy reads 0 without the cast (control) and 1 once the caster is embedded (1500 ms after the cast). A real strike cannot be used: the striker cannot target a Skulking caster, and a landed strike would put the caster in combat, which refuses Parasite. Reference search 2026-12-01: coa-history spell 800921: 11 SPELL_CAST_FAILED in 4 logs (no cast landed in the logs); 807758 and 804003: 0 events in 186 logs; ~/CoaServer/reference ascension-data advancement.tsv and sidekick data.js list Parasite; the installed /srv/coa/server-data/dbc Spell.dbc governs. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 800921,
+      "kind": "metric_delta",
+      "trigger_spell": 800921,
+      "target": "ally",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 10
+      },
+      "setup_casts": [
+        800843
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1500,
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "name": "Parasite (the embedded caster cannot attack the dummy)",
+      "variant": "cannot_attack",
+      "label_suffix": "cannot_attack",
+      "quote": "but unable to attack",
+      "metric": "can_attack",
+      "fields": {
+        "target": "dummy"
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 1500,
+      "observe_source": "Parasite 800921 Effect[2] aura 60 SPELL_AURA_MOD_PACIFY_SILENCE and venomancer_scaling::CanUnitAttack (AscensionVenomancerContracts.cpp:375-376) refuse every attack of a unit holding 800921. Parasite 800921 needs Skulk 800843 (CasterAuraSpell set in AscensionVenomancerContracts.cpp:266-268, ONLY_STEALTHED), a player target and no combat (AscensionVenomancerAbilities.cpp:78-79); the caster is rooted on the host (AscensionVenomancerAuras.cpp:57-67). The grouped ally stands 10 yd away. Control (before phase): Skulk is cast, Parasite is not. The caster's Unit::IsValidAttackTarget on the dummy reads 1 without the cast (control) and 0 after it. Reference search 2026-12-01: coa-history spell 800921: 11 SPELL_CAST_FAILED in 4 logs (no cast landed in the logs); 807758 and 804003: 0 events in 186 logs; ~/CoaServer/reference ascension-data advancement.tsv and sidekick data.js list Parasite; the installed /srv/coa/server-data/dbc Spell.dbc governs. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 800921,
+      "kind": "metric_delta",
+      "trigger_spell": 800921,
+      "target": "ally",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 10
+      },
+      "setup_casts": [
+        800843
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1500,
+      "cast_power": 100,
+      "expire_ms": 500,
+      "name": "Parasite (the embedded caster cannot cast Venom Bolt)",
+      "variant": "cannot_cast",
+      "label_suffix": "cannot_cast",
+      "quote": "or cast spells.",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 800869,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 173,
+      "wait_ms": 1500,
+      "after_trigger_casts": [
+        {
+          "spell": 800869,
+          "target": "dummy",
+          "delay_ms": 3000
+        }
+      ],
+      "observe_source": "Parasite 800921 Effect[2] aura 60 SPELL_AURA_MOD_PACIFY_SILENCE sets UNIT_FLAG_SILENCED, which refuses a PreventionType 1 (silence) spell such as Venom Bolt 800869 with SPELL_FAILED_SILENCED (104), and venomancer_spells::OnSpellCheckCast refuses every other cast with 173 (AscensionVenomancerAbilities.cpp:67-68). Parasite 800921 needs Skulk 800843 (CasterAuraSpell set in AscensionVenomancerContracts.cpp:266-268, ONLY_STEALTHED), a player target and no combat (AscensionVenomancerAbilities.cpp:78-79); the caster is rooted on the host (AscensionVenomancerAuras.cpp:57-67). The grouped ally stands 10 yd away. Control (before phase): Skulk is cast, Parasite is not. Venom Bolt is cast at the dummy 3000 ms after Parasite: refused with 173 (the before phase makes no cast; Venom Bolt is cast without a refusal in the Toxic Stride entries). Reference search 2026-12-01: coa-history spell 800921: 11 SPELL_CAST_FAILED in 4 logs (no cast landed in the logs); 807758 and 804003: 0 events in 186 logs; ~/CoaServer/reference ascension-data advancement.tsv and sidekick data.js list Parasite; the installed /srv/coa/server-data/dbc Spell.dbc governs. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 800921,
+      "kind": "metric_delta",
+      "trigger_spell": 800921,
+      "target": "ally",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 10
+      },
+      "setup_casts": [
+        800843
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1500,
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "name": "Parasite (no cooldown while embedded)",
+      "variant": "cooldown_held",
+      "label_suffix": "cooldown_held",
+      "quote": "This ability goes on cooldown upon exiting your target.",
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 800921
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 2000,
+      "observe_source": "Parasite 800921 carries SPELL_ATTR0_COOLDOWN_ON_EVENT (Spell.dbc Attributes 304218112) and RecoveryTime 10000: the cast starts no cooldown, so the cooldown reads 0 two seconds into the embedded state. Parasite 800921 needs Skulk 800843 (CasterAuraSpell set in AscensionVenomancerContracts.cpp:266-268, ONLY_STEALTHED), a player target and no combat (AscensionVenomancerAbilities.cpp:78-79); the caster is rooted on the host (AscensionVenomancerAuras.cpp:57-67). The grouped ally stands 10 yd away. Control (before phase): Skulk is cast, Parasite is not. Reference search 2026-12-01: coa-history spell 800921: 11 SPELL_CAST_FAILED in 4 logs (no cast landed in the logs); 807758 and 804003: 0 events in 186 logs; ~/CoaServer/reference ascension-data advancement.tsv and sidekick data.js list Parasite; the installed /srv/coa/server-data/dbc Spell.dbc governs. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 800921,
+      "kind": "metric_delta",
+      "trigger_spell": 800921,
+      "target": "ally",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 10
+      },
+      "setup_casts": [
+        800843
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1500,
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "name": "Parasite (the cooldown starts when the caster exits)",
+      "variant": "cooldown_on_exit",
+      "label_suffix": "cooldown_on_exit",
+      "quote": "This ability goes on cooldown upon exiting your target.",
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 800921
+      },
+      "before_expected": 0,
+      "expected": 9500,
+      "wait_ms": 500,
+      "after_at_least": 9200,
+      "after_at_most": 10000,
+      "after_trigger_casts": [
+        {
+          "spell": 803537,
+          "target": "caster",
+          "delay_ms": 5000
+        }
+      ],
+      "observe_source": "ExitParasite adds a cooldown of max(RecoveryTime 10000, CategoryRecoveryTime) = 10000 ms to 800921 and sends the packet (AscensionVenomancerSummons.cpp:116-122). Parasite 800921 needs Skulk 800843 (CasterAuraSpell set in AscensionVenomancerContracts.cpp:266-268, ONLY_STEALTHED), a player target and no combat (AscensionVenomancerAbilities.cpp:78-79); the caster is rooted on the host (AscensionVenomancerAuras.cpp:57-67). The grouped ally stands 10 yd away. Control (before phase): Skulk is cast, Parasite is not. Parasite: Unburrow 803537 is cast 5000 ms after Parasite; 500 ms later the cooldown reads 9200 to 10000 ms (it was 0 while embedded and before the cast; 10% off 10000 is 9000 and 11000). Reference search 2026-12-01: coa-history spell 800921: 11 SPELL_CAST_FAILED in 4 logs (no cast landed in the logs); 807758 and 804003: 0 events in 186 logs; ~/CoaServer/reference ascension-data advancement.tsv and sidekick data.js list Parasite; the installed /srv/coa/server-data/dbc Spell.dbc governs. Expected values come from the tooltip and /srv/coa/server-data/dbc only.",
+      "tolerance": 300
+    },
+    {
+      "spell": 800921,
+      "kind": "metric_delta",
+      "name": "Parasite (an enemy host receives Parasite Poison on exit)",
+      "variant": "poison_applied",
+      "label_suffix": "poison_applied",
+      "quote": "If they are an enemy, you inflict them with Parasite Poison.",
+      "trigger_spell": 800921,
+      "target": "enemy",
+      "measure_actor": "enemy",
+      "cast_in_before": false,
+      "enemy_player_race": 2,
+      "setup_casts": [
+        800843
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1500,
+      "cast_power": 100,
+      "after_trigger_casts": [
+        {
+          "spell": 803537,
+          "target": "caster",
+          "delay_ms": 5000
+        }
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 807758
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Parasite 800921: when the caster exits (ExitParasite, AscensionVenomancerSummons.cpp:96-117) and the host is a valid attack target, the caster casts Parasite Poison 807758 on it (Cast(player,host,807758), line 114). The host is an orc player (enemy_player_race 2, PvP flagged with the caster at TAKEN_HIT_PVP_LOCATION). Parasite is cast at it after a real Skulk (CasterAuraSpell and ONLY_STEALTHED), Parasite: Unburrow 803537 is cast 5000 ms later (the caster exits at once). The enemy's aura 807758 reads 0 without the cast (control) and 1 one second after the exit. Reference search 2026-12-01: coa-history spell 800921: 11 SPELL_CAST_FAILED in 4 logs (no cast landed in the logs); 807758 and 804003: 0 events in 186 logs; ~/CoaServer/reference ascension-data advancement.tsv and sidekick data.js list Parasite; the installed /srv/coa/server-data/dbc Spell.dbc governs. Expected values come from the tooltip and /srv/coa/server-data/dbc only.",
+      "tolerance": 0
+    },
+    {
+      "spell": 800921,
+      "kind": "metric_delta",
+      "name": "Parasite Poison (movement speed -50%)",
+      "variant": "poison_speed",
+      "label_suffix": "poison_speed",
+      "quote": "If they are an enemy, you inflict them with Parasite Poison.",
+      "trigger_spell": 800921,
+      "target": "enemy",
+      "measure_actor": "enemy",
+      "cast_in_before": false,
+      "enemy_player_race": 2,
+      "setup_casts": [
+        800843
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1500,
+      "cast_power": 100,
+      "after_trigger_casts": [
+        {
+          "spell": 803537,
+          "target": "caster",
+          "delay_ms": 5000
+        }
+      ],
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 0.5,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Parasite 800921: when the caster exits (ExitParasite, AscensionVenomancerSummons.cpp:96-117) and the host is a valid attack target, the caster casts Parasite Poison 807758 on it (Cast(player,host,807758), line 114). The host is an orc player (enemy_player_race 2, PvP flagged with the caster at TAKEN_HIT_PVP_LOCATION). Parasite is cast at it after a real Skulk (CasterAuraSpell and ONLY_STEALTHED), Parasite: Unburrow 803537 is cast 5000 ms later (the caster exits at once). Parasite Poison 807758 Effect[0] aura 33 SPELL_AURA_MOD_DECREASE_SPEED, BasePoints -51 + 1 = -50 ($s1 shown unsigned): the enemy's run speed rate reads 1.0 without the cast (control) and 0.5 one second after the exit. Reference search 2026-12-01: coa-history spell 800921: 11 SPELL_CAST_FAILED in 4 logs (no cast landed in the logs); 807758 and 804003: 0 events in 186 logs; ~/CoaServer/reference ascension-data advancement.tsv and sidekick data.js list Parasite; the installed /srv/coa/server-data/dbc Spell.dbc governs. Expected values come from the tooltip and /srv/coa/server-data/dbc only.",
+      "tolerance": 0.01
+    },
+    {
+      "spell": 800921,
+      "kind": "metric_delta",
+      "name": "Parasite Poison (lasts 10 s)",
+      "variant": "poison_duration",
+      "label_suffix": "poison_duration",
+      "quote": "If they are an enemy, you inflict them with Parasite Poison.",
+      "trigger_spell": 800921,
+      "target": "enemy",
+      "measure_actor": "enemy",
+      "cast_in_before": false,
+      "enemy_player_race": 2,
+      "setup_casts": [
+        800843
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1500,
+      "cast_power": 100,
+      "after_trigger_casts": [
+        {
+          "spell": 803537,
+          "target": "caster",
+          "delay_ms": 5000
+        }
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 807758
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 9500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Parasite 800921: when the caster exits (ExitParasite, AscensionVenomancerSummons.cpp:96-117) and the host is a valid attack target, the caster casts Parasite Poison 807758 on it (Cast(player,host,807758), line 114). The host is an orc player (enemy_player_race 2, PvP flagged with the caster at TAKEN_HIT_PVP_LOCATION). Parasite is cast at it after a real Skulk (CasterAuraSpell and ONLY_STEALTHED), Parasite: Unburrow 803537 is cast 5000 ms later (the caster exits at once). Parasite Poison 807758 DurationIndex 1 = 10000 ms ($d, SpellDuration.dbc). The enemy's aura 807758 is present 9500 ms after the exit cast (10% under the duration is 9000 ms) and gone 900 ms later, at about 10400 ms (10% over is 11000 ms); the before phase makes no cast (control: absent). Reference search 2026-12-01: coa-history spell 800921: 11 SPELL_CAST_FAILED in 4 logs (no cast landed in the logs); 807758 and 804003: 0 events in 186 logs; ~/CoaServer/reference ascension-data advancement.tsv and sidekick data.js list Parasite; the installed /srv/coa/server-data/dbc Spell.dbc governs. Expected values come from the tooltip and /srv/coa/server-data/dbc only.",
+      "tolerance": 0,
+      "after_expiry_expected": 0,
+      "expiry_wait_ms": 900,
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "spell": 800921,
+      "kind": "metric_delta",
+      "name": "Parasite Poison (the enemy cannot critically strike)",
+      "variant": "poison_crit",
+      "label_suffix": "poison_crit",
+      "quote": "If they are an enemy, you inflict them with Parasite Poison.",
+      "trigger_spell": 800921,
+      "target": "enemy",
+      "measure_actor": "enemy",
+      "cast_in_before": false,
+      "enemy_player_race": 2,
+      "setup_casts": [
+        800843
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1500,
+      "cast_power": 100,
+      "after_trigger_casts": [
+        {
+          "spell": 803537,
+          "target": "caster",
+          "delay_ms": 5000
+        }
+      ],
+      "metric": "melee_crit_chance_refreshed",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Parasite 800921: when the caster exits (ExitParasite, AscensionVenomancerSummons.cpp:96-117) and the host is a valid attack target, the caster casts Parasite Poison 807758 on it (Cast(player,host,807758), line 114). The host is an orc player (enemy_player_race 2, PvP flagged with the caster at TAKEN_HIT_PVP_LOCATION). Parasite is cast at it after a real Skulk (CasterAuraSpell and ONLY_STEALTHED), Parasite: Unburrow 803537 is cast 5000 ms later (the caster exits at once). Parasite Poison 807758 Effect[1] aura 290 SPELL_AURA_MOD_CRIT_PCT, BasePoints -101 + 1 = -100 (Unit::GetUnitCriticalChance and Player::UpdateCritPercentage add it to the critical chance, which Player::UpdateCritPercentage floors at 0): the enemy's melee critical chance (read after UpdateCritPercentage) divided by its reading before reads 1 without the cast (control) and 0 after the exit. Reference search 2026-12-01: coa-history spell 800921: 11 SPELL_CAST_FAILED in 4 logs (no cast landed in the logs); 807758 and 804003: 0 events in 186 logs; ~/CoaServer/reference ascension-data advancement.tsv and sidekick data.js list Parasite; the installed /srv/coa/server-data/dbc Spell.dbc governs. Expected values come from the tooltip and /srv/coa/server-data/dbc only.",
+      "expected_ratio": 0,
+      "tolerance": 0.001
+    },
+    {
+      "spell": 803183,
+      "name": "Beetle Form (armor contribution +100%)",
+      "kind": "metric_delta",
+      "variant": "armor",
+      "label_suffix": "armor",
+      "quote": "increasing your armor contribution by $803216s3%",
+      "trigger_spell": 803183,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1500,
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 118,
+      "expected": 130,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Beetle Form 803183 (Effect[1] aura 36 SPELL_AURA_MOD_SHAPESHIFT, MiscValue 53) makes Refresh (AscensionVenomancer.cpp:379-380) cast the helpers 803216 (Effect[2] aura 142 SPELL_AURA_MOD_BASE_RESISTANCE_PCT, BasePoints 99 + 1 = +100, $803216s3) and 807726 (Tank Stance Aura Fortitude Venomancer: Effect[0] aura 87 MOD_DAMAGE_PERCENT_TAKEN BasePoints -11 + 1 = -10, $807726s1; Effect[1] aura 10 MOD_THREAT MiscValue 119 (every school but Nature) BasePoints 139 + 1 = +140, $807726s2; Effect[2] aura 10 MOD_THREAT MiscValue 8 (Nature) BasePoints 199 + 1 = +200, $807726s3). Player::UpdateArmor (StatSystem.cpp:372-410) sets armor = (item armor x BASE_PCT + 2 x Agility + flat) x TOTAL_PCT, so the helper's +100% BASE_PCT doubles the armor of the worn items and leaves the Agility part alone. The reference character reads 118 armor before the cast (the value the Reinforced Shell 705966 armor entry records): 2 x Agility 53 (reference_stats stat 1) = 106 from Agility and 12 from the starter equipment; one real cast doubles the equipment part: 106 + 24 = 130 (+50% would read 124, no effect 118). A worn mail chest is not used: it replaces a starter piece, so its total is not a sum of the stated figures (the measured gain with Void Slayer's Tunic 30298 was 580 on a 686 base, 574 from the item). Control: the reading before the cast. Reference search 2026-12-01: coa-history spell 803183: 465 SPELL_CAST_SUCCESS, 465 SPELL_AURA_APPLIED, 453 SPELL_AURA_REMOVED in 90 logs (no value logged); 803216 and 807726: 0 events; ~/CoaServer/reference sidekick data.js and coabuildhub spells_master_index.json list Beetle Form; bindmysoul talents.normalized.json (fetched 2026-09-18, older state) has no Beetle Form entry with these figures; the installed /srv/coa/server-data/dbc Spell.dbc governs. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 803183,
+      "name": "Beetle Form (threat multiplier of non-Nature schools +140%)",
+      "kind": "metric_delta",
+      "variant": "threat_mult_physical",
+      "label_suffix": "threat_mult_physical",
+      "quote": "and your threat generated is increased by $807726s2%,",
+      "trigger_spell": 803183,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1500,
+      "metric": "threat_multiplier",
+      "fields": {
+        "school_mask": 1
+      },
+      "before_expected": 1.0,
+      "expected": 2.4,
+      "tolerance": 0.0001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Beetle Form 803183 (Effect[1] aura 36 SPELL_AURA_MOD_SHAPESHIFT, MiscValue 53) makes Refresh (AscensionVenomancer.cpp:379-380) cast the helpers 803216 (Effect[2] aura 142 SPELL_AURA_MOD_BASE_RESISTANCE_PCT, BasePoints 99 + 1 = +100, $803216s3) and 807726 (Tank Stance Aura Fortitude Venomancer: Effect[0] aura 87 MOD_DAMAGE_PERCENT_TAKEN BasePoints -11 + 1 = -10, $807726s1; Effect[1] aura 10 MOD_THREAT MiscValue 119 (every school but Nature) BasePoints 139 + 1 = +140, $807726s2; Effect[2] aura 10 MOD_THREAT MiscValue 8 (Nature) BasePoints 199 + 1 = +200, $807726s3). The caster's Physical threat multiplier (Unit::GetTotalAuraMultiplierByMiscMask(SPELL_AURA_MOD_THREAT, school mask 1), the 807727 and 807732 threat_mult precedents) reads 1.0 before the cast and 1 + 1.40 = 2.4 after one real cast. Reference search 2026-12-01: coa-history spell 803183: 465 SPELL_CAST_SUCCESS, 465 SPELL_AURA_APPLIED, 453 SPELL_AURA_REMOVED in 90 logs (no value logged); 803216 and 807726: 0 events; ~/CoaServer/reference sidekick data.js and coabuildhub spells_master_index.json list Beetle Form; bindmysoul talents.normalized.json (fetched 2026-09-18, older state) has no Beetle Form entry with these figures; the installed /srv/coa/server-data/dbc Spell.dbc governs. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 803183,
+      "name": "Beetle Form (threat multiplier of Nature +200%)",
+      "kind": "metric_delta",
+      "variant": "threat_mult_nature",
+      "label_suffix": "threat_mult_nature",
+      "quote": "and your threat generated is increased by $807726s2%, plus an additional $807726s3% from Nature damage dealt.",
+      "trigger_spell": 803183,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1500,
+      "metric": "threat_multiplier",
+      "fields": {
+        "school_mask": 8
+      },
+      "before_expected": 1.0,
+      "expected": 3.0,
+      "tolerance": 0.0001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Beetle Form 803183 (Effect[1] aura 36 SPELL_AURA_MOD_SHAPESHIFT, MiscValue 53) makes Refresh (AscensionVenomancer.cpp:379-380) cast the helpers 803216 (Effect[2] aura 142 SPELL_AURA_MOD_BASE_RESISTANCE_PCT, BasePoints 99 + 1 = +100, $803216s3) and 807726 (Tank Stance Aura Fortitude Venomancer: Effect[0] aura 87 MOD_DAMAGE_PERCENT_TAKEN BasePoints -11 + 1 = -10, $807726s1; Effect[1] aura 10 MOD_THREAT MiscValue 119 (every school but Nature) BasePoints 139 + 1 = +140, $807726s2; Effect[2] aura 10 MOD_THREAT MiscValue 8 (Nature) BasePoints 199 + 1 = +200, $807726s3). Effect[1] of 807726 excludes the Nature bit (MiscValue 119), so the Nature multiplier is the Nature effect alone: the caster's Nature threat multiplier (school mask 8) reads 1.0 before the cast and 1 + 2.00 = 3.0 after one real cast (an additive +140% on top would read 4.4). Reference search 2026-12-01: coa-history spell 803183: 465 SPELL_CAST_SUCCESS, 465 SPELL_AURA_APPLIED, 453 SPELL_AURA_REMOVED in 90 logs (no value logged); 803216 and 807726: 0 events; ~/CoaServer/reference sidekick data.js and coabuildhub spells_master_index.json list Beetle Form; bindmysoul talents.normalized.json (fetched 2026-09-18, older state) has no Beetle Form entry with these figures; the installed /srv/coa/server-data/dbc Spell.dbc governs. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 803183,
+      "name": "Beetle Form (control: Physical threat per damage without the form is 1.0)",
+      "kind": "metric_delta",
+      "variant": "threat_physical_control",
+      "label_suffix": "threat_physical_control",
+      "quote": "and your threat generated is increased by $807726s2%,",
+      "trigger_spell": 92559,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "threat_per_damage",
+      "fields": {
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1.0,
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Control without Beetle Form: Void Zone 92559 (1000 Physical, DmgClass 0, never misses; its crit is removed with 16255 at -100) cast by the caster generates 1.0 threat per damage on the dummy (the Felsworn 807727 and Sun Cleric 807732 controls). Reference search 2026-12-01: coa-history spell 803183: 465 SPELL_CAST_SUCCESS, 465 SPELL_AURA_APPLIED, 453 SPELL_AURA_REMOVED in 90 logs (no value logged); 803216 and 807726: 0 events; ~/CoaServer/reference sidekick data.js and coabuildhub spells_master_index.json list Beetle Form; bindmysoul talents.normalized.json (fetched 2026-09-18, older state) has no Beetle Form entry with these figures; the installed /srv/coa/server-data/dbc Spell.dbc governs. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 803183,
+      "name": "Beetle Form (Physical threat per damage under the form is 4.8)",
+      "kind": "metric_delta",
+      "variant": "threat_physical_stance",
+      "label_suffix": "threat_physical_stance",
+      "quote": "and your threat generated is increased by $807726s2%,",
+      "trigger_spell": 92559,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "setup_casts": [
+        803183
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "cast_power": 1500,
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 803183
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Beetle Form 803183 active from the real cast."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 92559,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Exactly one landed Void Zone 92559 hit drives the dummy's threat_per_damage."
+          }
+        ]
+      },
+      "metric": "threat_per_damage",
+      "fields": {
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 4.8,
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Beetle Form 803183 (Effect[1] aura 36 SPELL_AURA_MOD_SHAPESHIFT, MiscValue 53) makes Refresh (AscensionVenomancer.cpp:379-380) cast the helpers 803216 (Effect[2] aura 142 SPELL_AURA_MOD_BASE_RESISTANCE_PCT, BasePoints 99 + 1 = +100, $803216s3) and 807726 (Tank Stance Aura Fortitude Venomancer: Effect[0] aura 87 MOD_DAMAGE_PERCENT_TAKEN BasePoints -11 + 1 = -10, $807726s1; Effect[1] aura 10 MOD_THREAT MiscValue 119 (every school but Nature) BasePoints 139 + 1 = +140, $807726s2; Effect[2] aura 10 MOD_THREAT MiscValue 8 (Nature) BasePoints 199 + 1 = +200, $807726s3). 807726 is inside the tank stance aura range [807725, 807736] (AscensionTankStances.h), so ThreatManager multiplies the threat by Rate.Threat.TankStance 2.0 (ThreatManager.cpp:757-758, worldserver.conf.dist:2225), as for the Sun Cleric 807732 (3.7 = 1.85 x 2) and Primalist 807734 (5.0 = 2.5 x 2) entries: Void Zone 92559 (Physical) under a real Beetle Form generates 2.4 x 2.0 = 4.8 threat per damage (control 1.0, unmultiplied 2.4). Reference search 2026-12-01: coa-history spell 803183: 465 SPELL_CAST_SUCCESS, 465 SPELL_AURA_APPLIED, 453 SPELL_AURA_REMOVED in 90 logs (no value logged); 803216 and 807726: 0 events; ~/CoaServer/reference sidekick data.js and coabuildhub spells_master_index.json list Beetle Form; bindmysoul talents.normalized.json (fetched 2026-09-18, older state) has no Beetle Form entry with these figures; the installed /srv/coa/server-data/dbc Spell.dbc governs. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 803183,
+      "name": "Beetle Form (damage taken -10%)",
+      "kind": "taken_hit",
+      "variant": "damage_taken",
+      "label_suffix": "damage_taken",
+      "judge": "damage_ratio",
+      "expected": 0.9,
+      "quote": "your damage taken is reduced by $807726s1%,",
+      "strike_spell": 92559,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "cast_power": 1500,
+      "trials": 8,
+      "strikes": 1,
+      "settle_ms": 500,
+      "learn": [
+        803183
+      ],
+      "arms": [
+        {
+          "name": "control"
+        },
+        {
+          "name": "treatment",
+          "opening_casts": [
+            [
+              803183,
+              "caster"
+            ]
+          ],
+          "opening_settle_ms": 1600,
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 803183,
+              "equals": 1
+            }
+          ]
+        }
+      ],
+      "observe_source": "Beetle Form 803183 (Effect[1] aura 36 SPELL_AURA_MOD_SHAPESHIFT, MiscValue 53) makes Refresh (AscensionVenomancer.cpp:379-380) cast the helpers 803216 (Effect[2] aura 142 SPELL_AURA_MOD_BASE_RESISTANCE_PCT, BasePoints 99 + 1 = +100, $803216s3) and 807726 (Tank Stance Aura Fortitude Venomancer: Effect[0] aura 87 MOD_DAMAGE_PERCENT_TAKEN BasePoints -11 + 1 = -10, $807726s1; Effect[1] aura 10 MOD_THREAT MiscValue 119 (every school but Nature) BasePoints 139 + 1 = +140, $807726s2; Effect[2] aura 10 MOD_THREAT MiscValue 8 (Nature) BasePoints 199 + 1 = +200, $807726s3). A passive striker casts Void Zone 92559 (1000 Physical, DmgClass 0, never misses or crits) at the caster, 8 trials per arm: control without the form (1000), treatment after one real Beetle Form cast (the form aura is checked present; it has no duration): ratio 0.9 (Reborn damage taken -10% excludes the unreduced 1.0 and -20%). Reference search 2026-12-01: coa-history spell 803183: 465 SPELL_CAST_SUCCESS, 465 SPELL_AURA_APPLIED, 453 SPELL_AURA_REMOVED in 90 logs (no value logged); 803216 and 807726: 0 events; ~/CoaServer/reference sidekick data.js and coabuildhub spells_master_index.json list Beetle Form; bindmysoul talents.normalized.json (fetched 2026-09-18, older state) has no Beetle Form entry with these figures; the installed /srv/coa/server-data/dbc Spell.dbc governs. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 806154,
+      "name": "Burrow (immune to physical attacks and to spells)",
+      "kind": "immunity",
+      "quote": "becoming immune to all physical attacks and spells,",
+      "effects": [
+        {
+          "spell": 38767,
+          "words": "physical attacks"
+        },
+        {
+          "spell": 35317,
+          "words": "spells"
+        }
+      ],
+      "caster_auras": [
+        803184
+      ],
+      "observe_source": "Burrow 806154 Effect[1] aura 39 SPELL_AURA_SCHOOL_IMMUNITY, MiscValue 127 (every school, Physical included), DurationIndex 31 = 8000 ms, Effect[0] aura 12 SPELL_AURA_MOD_STUN. Fixtures: Daze 38767 (SchoolMask 1 Physical, DmgClass 0, one effect apply aura 33, the Physical landing fixture of the Witching Shroud 805770 entries) for \"physical attacks\" and Chilled Blood 35317 (Frost, DmgClass 1, one effect aura 33) for \"spells\". Burrow needs the caster aura 803184 (Beetle or Spider Form, CasterAuraSpell), set as a precondition fixture before the cast attempt. The dummy lands each fixture before the cast (set_aura, a fixture-existence read), the caster casts Burrow, the dummy casts each fixture at it three times inside the 8000 ms window (none may land), and again after the aura has expired (a real cast must land: the control that the cast route lands at all). Reference search 2026-12-01: coa-history spell 806154: 0 events in 186 logs; bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Burrow 29-87-4-7 'immune to all physical attacks and spells'; the installed /srv/coa/server-data/dbc Spell.dbc governs. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 806154,
+      "name": "Burrow (the burrowed caster cannot cast)",
+      "kind": "metric_delta",
+      "variant": "cannot_act",
+      "label_suffix": "cannot_act",
+      "quote": "but unable to move or act for the duration.",
+      "trigger_spell": 800869,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "setup_casts": [
+        806154
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1000,
+      "cast_power": 1500,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 800869
+      },
+      "before_expected": 0,
+      "expected": 108,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 9000,
+      "observe_source": "Burrow 806154 Effect[0] aura 12 SPELL_AURA_MOD_STUN: a stunned caster is refused every cast without the allow-while-stunned attribute with SPELL_FAILED_STUNNED (108, SharedDefines.h:1158; Spell::CheckCasterAuras). Venom Bolt 800869 (hard cast, mana, no such attribute) is cast at the dummy: accepted (0) in the before phase (control: no Burrow) and, 1000 ms after a real Burrow cast in the after phase, refused with 108. Reference search 2026-12-01: coa-history spell 806154: 0 events in 186 logs; the installed /srv/coa/server-data/dbc Spell.dbc governs. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 805777,
+      "name": "Nullifying Venom (the helper slows enemy casting by 30%)",
+      "kind": "metric_delta",
+      "variant": "cast_speed",
+      "label_suffix": "cast_speed",
+      "quote": "to reduce an enemy's casting speed by $805897s1% for $805897d.",
+      "trigger_spell": 805897,
+      "target": "enemy",
+      "measure_actor": "enemy",
+      "cast_in_before": false,
+      "enemy_player_race": 2,
+      "cast_power": 1500,
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.3,
+      "tolerance": 0.01,
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Nullifying Venom helper 805897 Effect[0] aura 65 SPELL_AURA_MOD_CASTING_SPEED_NOT_STACK, BasePoints -31 + 1 = -30 ($805897s1 shown unsigned), TARGET_UNIT_TARGET_ENEMY, DurationIndex 31 = 8000 ms. AuraEffect::HandleModCastingSpeed applies the amount through Unit::ApplyCastTimePercentMod (Unit.cpp:15113-15123): a negative amount of 30 multiplies the cast time modifier UNIT_MOD_CAST_SPEED by 1.30 (casts take 30% longer, as for every other 'casting speed reduced' effect of the server). The enemy player (an orc, PvP flagged with the caster) reads 1.0 without the cast (control: the before phase casts nothing) and 1.3 after a real cast of the helper at it; the proc route of Nullifying Venom 805777 is proven by its proc_rate entry. Reference search 2026-12-01: coa-history spell 805897: 135 SPELL_AURA_APPLIED, 152 SPELL_AURA_REFRESH, 136 SPELL_AURA_REMOVED in 6-12 logs; 805777: 2 casts in 2 logs; the installed /srv/coa/server-data/dbc Spell.dbc governs. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 805777,
+      "name": "Nullifying Venom (the casting speed debuff lasts 8 s)",
+      "kind": "metric_delta",
+      "variant": "cast_speed_duration",
+      "label_suffix": "cast_speed_duration",
+      "quote": "to reduce an enemy's casting speed by $805897s1% for $805897d.",
+      "trigger_spell": 805897,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 1500,
+      "metric": "aura",
+      "fields": {
+        "spell": 805897
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 7520,
+      "expiry_wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          7510,
+          7590
+        ],
+        "expired": [
+          8310,
+          8390
+        ]
+      },
+      "observe_source": "Nullifying Venom helper 805897 DurationIndex 31 = 8000 ms ($805897d, SpellDuration.dbc). It is cast directly at the dummy (the Debilitating Venom helper 805895 slow_duration pattern). The read is the aura present 7510 to 7590 ms after the cast (10% under the duration is 7200 ms) and gone 8310 to 8390 ms after it (10% over is 8800 ms); the before phase withholds the cast (control: absent). Reference search 2026-12-01: coa-history spell 805897: 135 applications, 152 refreshes, 136 removals in 6-12 logs; the installed /srv/coa/server-data/dbc Spell.dbc governs. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 706035,
+      "name": "Surprise Strategy (the Shadra's Prayer window lasts 10 s)",
+      "kind": "metric_delta",
+      "variant": "window_duration",
+      "label_suffix": "window_duration",
+      "quote": "and make it instant cast for $504211d.",
+      "trigger_spell": 504211,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1500,
+      "metric": "aura",
+      "fields": {
+        "spell": 504211
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 9460,
+      "expiry_wait_ms": 900,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          9450,
+          9550
+        ],
+        "expired": [
+          10350,
+          10450
+        ]
+      },
+      "observe_source": "Surprise Strategy 706035 triggers its window 504211 (AscensionVenomancerEvents.cpp:266 Cast(player,player,504211); the window itself is a script-rolled proc: 15% per critical strike, once per 5 s, a class roll the harness cannot force, see 248.0). 504211 DurationIndex 1 = 10000 ms ($504211d, SpellDuration.dbc), cast directly at the caster. The read is the aura present 9450 to 9550 ms after the cast (10% under the duration is 9000 ms) and gone 10350 to 10450 ms after it (10% over is 11000 ms); the before phase withholds the cast (control: absent). Reference search 2026-12-01: coa-history spell 504211: 114 SPELL_AURA_APPLIED, 114 SPELL_AURA_REMOVED, 36 SPELL_AURA_REFRESH in 3 logs; 706035: 0 events (a passive); bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Surprise Strategy 29-87-6-8 'make it instant cast for 10 seconds'; the installed /srv/coa/server-data/dbc Spell.dbc governs. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 503172,
+      "name": "Claw Strike (needs the Beetle Form aura)",
+      "kind": "caster_aura_gate",
+      "quote": "Smash an enemy and up to $x enemies with your claw",
+      "observe_source": "Claw Strike 503172 CasterAuraSpell 803183 (Spell.dbc): attempted without the Beetle Form aura it is refused with 22 SPELL_FAILED_CASTER_AURASTATE, with the aura set by the harness it is cast (0). With 803183 behaviour_metric_delta form (a real Beetle Form cast puts the aura on the caster) it supports \"allowing the use of abilities that require this form\", as the Skitter 800848 gate does for Spider Form 800841. Reference search 2026-12-01: coa-history spell 803183: 465 SPELL_CAST_SUCCESS in 90 logs; the installed /srv/coa/server-data/dbc Spell.dbc governs. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 800921,
+      "kind": "metric_delta",
+      "trigger_spell": 800921,
+      "target": "ally",
+      "measure_actor": "caster",
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 10
+      },
+      "setup_casts": [
+        502903,
+        800843
+      ],
+      "setup_wait_ms": 1500,
+      "cast_power": 100,
+      "expire_ms": 12000,
+      "name": "Parasite (the cast is refused in combat)",
+      "variant": "combat_blocked",
+      "label_suffix": "combat_blocked",
+      "quote": "Not usable in combat.",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 800921
+      },
+      "before_expected": 95,
+      "expected": 12,
+      "wait_ms": 1500,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "select_dummy": true,
+      "setup_cast_targets": [
+        "dummy",
+        "caster"
+      ],
+      "setup_only_after": true,
+      "observe_source": "Parasite 800921 carries SPELL_ATTR0_NOT_IN_COMBAT_ONLY_PEACEFUL (Spell.dbc Attributes 304218112), refused in combat by the script with SPELL_FAILED_BAD_TARGETS (12, AscensionVenomancerAbilities.cpp:78; the stock SPELL_FAILED_AFFECTING_COMBAT check at Spell.cpp:5960 is not reached first). Parasite 800921 needs Skulk 800843 (CasterAuraSpell set in AscensionVenomancerContracts.cpp:266-268, ONLY_STEALTHED), a player target and no combat (AscensionVenomancerAbilities.cpp:78-79); the caster is rooted on the host (AscensionVenomancerAuras.cpp:57-67). The grouped ally stands 10 yd away. Control (before phase): Skulk is cast, Parasite is not. The after phase first has the caster hit the dummy with Venom Fang 502903 (combat), then casts Skulk at itself, then Parasite at the ally: refused with 12 (SPELL_FAILED_BAD_TARGETS, the script check IsInCombat); the before phase attempts the cast with no Skulk and no combat and reads 95 (SPELL_FAILED_ONLY_STEALTHED, the stealth check comes first); the embed entry is the same cast with Skulk out of combat, which succeeds. Reference search 2026-12-01: coa-history spell 800921: 11 SPELL_CAST_FAILED in 4 logs (no cast landed in the logs); 807758 and 804003: 0 events in 186 logs; ~/CoaServer/reference ascension-data advancement.tsv and sidekick data.js list Parasite; the installed /srv/coa/server-data/dbc Spell.dbc governs. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 805141,
+      "name": "Wasp Form (the cast is refused in combat)",
+      "kind": "metric_delta",
+      "variant": "combat_blocked",
+      "label_suffix": "combat_blocked",
+      "quote": "and cannot be used in Combat.",
+      "trigger_spell": 805141,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 100,
+        "reaction": 0
+      },
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 805141
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 12000,
+      "observe_source": "Wasp Form 805141 carries SPELL_ATTR0_NOT_IN_COMBAT_ONLY_PEACEFUL (Spell.dbc Attributes 268795920), refused with SPELL_FAILED_AFFECTING_COMBAT (1, Spell.cpp:5960, before the area check of SpellInfo::CheckLocation, which refuses it with 39 out of Outland when the caster is out of combat: the area_blocked entry). The caster stays at the scenario's default site and is hit by Light of the Naaru 41394 from the passive striker (combat) before the cast: the cast reads 1 (AFFECTING_COMBAT), not the 39 of a location refusal; the before phase makes no cast but is struck as well. Reference search 2026-12-01: coa-history spell 805141: 0 events in 186 logs; the installed /srv/coa/server-data/dbc Spell.dbc governs. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 804963,
+      "name": "Lifeblood (the heal reaches an ally 28 yd from the target)",
+      "kind": "metric_delta",
+      "variant": "radius_inside",
+      "label_suffix": "radius_inside",
+      "quote": "causing all damage taken to cast",
+      "trigger_spell": 630869,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1500,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          500,
+          200000
+        ]
+      },
+      "before_expected": 0,
+      "wait_ms": 6700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 630869,
+        "target": "ally"
+      },
+      "expected": 205,
+      "after_at_least": 198,
+      "after_at_most": 213,
+      "observe_source": "Rejuvenating Venom 630869 Effect[0] aura 8 SPELL_AURA_PERIODIC_HEAL on TARGET_UNIT_DEST_AREA_ALLY, EffectRadiusIndex 10 = 30 yd ($630869a1), MaxAffectedTargets 1: the heal goes to a random ally within the radius of the position of the cast's target. As the proc casts it at the enemy it hit, it is cast directly at the dummy standing 34 yd from the caster (RangeIndex 5), so the caster, 34 yd from the dummy, is no candidate; the grouped ally stands 6 yd from the caster along the dummy's line, so 28 yd from the dummy. Three ticks of [66, 71] = [198, 213] land on the ally when it stands inside the radius and none when it stands outside it (control of the other entry). Reference search 2026-12-01: coa-history spell 630869: 9991 SPELL_PERIODIC_HEAL events in 61 logs; bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Lifeblood 'Heal a random ally within 30 yds of your target'; the installed /srv/coa/server-data/dbc Spell.dbc governs. Expected values come from the tooltip and /srv/coa/server-data/dbc only.",
+      "ally_offsets": {
+        "ally": 6
+      },
+      "dummy_distance": 34
+    },
+    {
+      "spell": 804963,
+      "name": "Lifeblood (the heal reaches an ally 32 yd from the target)",
+      "kind": "metric_delta",
+      "variant": "radius_outside",
+      "label_suffix": "radius_outside",
+      "quote": "causing all damage taken to cast",
+      "trigger_spell": 630869,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1500,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          500,
+          200000
+        ]
+      },
+      "before_expected": 0,
+      "wait_ms": 6700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 630869,
+        "target": "ally"
+      },
+      "expected": 0,
+      "after_at_least": 0,
+      "after_at_most": 0,
+      "observe_source": "Rejuvenating Venom 630869 Effect[0] aura 8 SPELL_AURA_PERIODIC_HEAL on TARGET_UNIT_DEST_AREA_ALLY, EffectRadiusIndex 10 = 30 yd ($630869a1), MaxAffectedTargets 1: the heal goes to a random ally within the radius of the position of the cast's target. As the proc casts it at the enemy it hit, it is cast directly at the dummy standing 34 yd from the caster (RangeIndex 5), so the caster, 34 yd from the dummy, is no candidate; the grouped ally stands 2 yd from the caster along the dummy's line, so 32 yd from the dummy. Three ticks of [66, 71] = [198, 213] land on the ally when it stands inside the radius and none when it stands outside it (control of the other entry). Reference search 2026-12-01: coa-history spell 630869: 9991 SPELL_PERIODIC_HEAL events in 61 logs; bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Lifeblood 'Heal a random ally within 30 yds of your target'; the installed /srv/coa/server-data/dbc Spell.dbc governs. Expected values come from the tooltip and /srv/coa/server-data/dbc only.",
+      "ally_offsets": {
+        "ally": 2
+      },
+      "dummy_distance": 34
     }
   ],
   "player_observations": [],
