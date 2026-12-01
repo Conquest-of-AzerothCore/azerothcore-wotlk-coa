@@ -495,8 +495,8 @@ world phase (mask 1) automatically runs exclusively, including in an exploratory
 separate creature text with
 area, zone or map range, which `system_messages` counts.
 
-The native fixture-cleanup companion cases also reserve the same phase to observe a deterministic case
-boundary. They use the accelerated clock and normal queue without slower or isolated retries.
+The native fixture-cleanup and lane leftover-summon companion cases also reserve the same phase to observe a
+deterministic case boundary. They use the accelerated clock and normal queue without slower or isolated retries.
 
 Creatures require `id`, player `owner` and template `entry`. Optional `distance` offsets X from their owner
 (default 3 yards); `faction`, `level`, `health` default to 14, 80, 100000. They retain template data and AI,
