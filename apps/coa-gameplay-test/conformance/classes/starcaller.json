@@ -848,6 +848,120 @@
       "target": "caster",
       "wait_ms": 3200,
       "observe_source": "AscensionStarcallerEvents.cpp:233-246: with Rippling Moonwater 804733 held, a heal applies Moonwater 804735 on its target (StackAmount 5); the aura procs when its holder deals damage and Moonwater 804736 (Effect[0] heal) heals the holder, consuming a stack. The caster is held at 50% health, healed by Hand of Elune 801990 (self), then reads the heals of 804736 on the caster with no damage dealt: 0 with the passive, so the heal needs the damage (control of consumed). The hit of Huntress Shot is the damage dealt."
+    },
+    {
+      "spell": 574360,
+      "name": "Aspect of the Moonwell (shared cooldown read on the other Aspect)",
+      "kind": "metric_delta",
+      "variant": "shared_cooldown",
+      "label_suffix": "shared_cooldown",
+      "quote": "@ext:Shares a cooldown with other Aspects.:ext@",
+      "trigger_spell": 574360,
+      "learn": [
+        574360,
+        802203
+      ],
+      "target": "caster",
+      "cast_in_before": false,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "cast_power": 2000,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 802203
+      },
+      "before_expected": 0,
+      "expected": 9500,
+      "tolerance": 1500,
+      "void_on_cast_failure": true,
+      "observe_source": "574360 and 802203 both carry Category 235 with CategoryRecoveryTime 10000 (Spell.dbc). One cast of 574360 is followed 500 ms later by a read of the remaining cooldown of 802203, which was never cast: 0 before the cast (control) and 10000 less the elapsed time after it, expected 9500 within 1500. Sun Cleric 806159 is the same shape."
+    },
+    {
+      "spell": 574360,
+      "name": "Aspect of the Moonwell (cast refused after the other Aspect)",
+      "kind": "metric_delta",
+      "variant": "shared_refused",
+      "label_suffix": "shared_refused",
+      "quote": "@ext:Shares a cooldown with other Aspects.:ext@",
+      "trigger_spell": 802203,
+      "learn": [
+        574360,
+        802203
+      ],
+      "target": "caster",
+      "cast_power": 2000,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 802203
+      },
+      "before_expected": 0,
+      "expected": 67,
+      "setup_casts": [
+        574360
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "observe_source": "574360 and 802203 both carry Category 235 with CategoryRecoveryTime 10000 (Spell.dbc). Without any cast of 574360 the cast of 802203 goes through (cast_failure 0, the control); 574360 is cast for real and 1600 ms later, past the 1000 ms global cooldown category, 802203 is refused with SPELL_FAILED_NOT_READY (67). Sun Cleric 806159 is the same shape."
+    },
+    {
+      "spell": 802203,
+      "name": "Aspect of the Goddess (shared cooldown read on the other Aspect)",
+      "kind": "metric_delta",
+      "variant": "shared_cooldown",
+      "label_suffix": "shared_cooldown",
+      "quote": "@ext:Shares a cooldown with other Aspects.:ext@",
+      "trigger_spell": 802203,
+      "learn": [
+        802203,
+        574360
+      ],
+      "target": "caster",
+      "cast_in_before": false,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "cast_power": 2000,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 574360
+      },
+      "before_expected": 0,
+      "expected": 9500,
+      "tolerance": 1500,
+      "void_on_cast_failure": true,
+      "observe_source": "802203 and 574360 both carry Category 235 with CategoryRecoveryTime 10000 (Spell.dbc). One cast of 802203 is followed 500 ms later by a read of the remaining cooldown of 574360, which was never cast: 0 before the cast (control) and 10000 less the elapsed time after it, expected 9500 within 1500. Sun Cleric 806159 is the same shape."
+    },
+    {
+      "spell": 802203,
+      "name": "Aspect of the Goddess (cast refused after the other Aspect)",
+      "kind": "metric_delta",
+      "variant": "shared_refused",
+      "label_suffix": "shared_refused",
+      "quote": "@ext:Shares a cooldown with other Aspects.:ext@",
+      "trigger_spell": 574360,
+      "learn": [
+        802203,
+        574360
+      ],
+      "target": "caster",
+      "cast_power": 2000,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 574360
+      },
+      "before_expected": 0,
+      "expected": 67,
+      "setup_casts": [
+        802203
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "observe_source": "802203 and 574360 both carry Category 235 with CategoryRecoveryTime 10000 (Spell.dbc). Without any cast of 802203 the cast of 574360 goes through (cast_failure 0, the control); 802203 is cast for real and 1600 ms later, past the 1000 ms global cooldown category, 574360 is refused with SPELL_FAILED_NOT_READY (67). Sun Cleric 806159 is the same shape."
     }
   ],
   "player_observations": [],
