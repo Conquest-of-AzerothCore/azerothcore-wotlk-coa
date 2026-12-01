@@ -1180,6 +1180,8 @@ in the same commit; the owner assigns the final number at merge.
   against its count of record. `rerun.json` in its output directory states each generation `clean`, `review`,
   `incomplete`, `no_record` or `error`; the PR states each diff's result. Another engine file (`Player.cpp`, for
   example) prints nothing, and the same rerun applies when it can reach a finished class's measurements.
+  The short rerun (ADR 1396) needs a count of record per generation; what a finishing session records is in
+  [conformance-start-a-class.md](conformance-start-a-class.md), step 13.
 - **Finished-class and shared CoA files** (ADR 1397). Every `.cpp` and `.h` file under `src/server/coa/` is
   in exactly one of three categories. A file is *owned* by a class when its name starts with that class's prefix
   (`Ascension<Class>`, table `CLASS_FILE_PREFIXES` in `tools/check_source.py`, classes 12-32) followed by an
@@ -1188,6 +1190,7 @@ in the same commit; the owner assigns the final number at merge.
   listed path that is no file, a no-effect file named like a class file, and an owned file that names another
   finished class (move it to `shared`). To classify a new file: a class's own file takes the class prefix; every
   other file is shared by default; `no_effect` only with a one-line reason the reviewer checks.
+  The steps are in [conformance-start-a-class.md](conformance-start-a-class.md), steps 9 and 13.
   When the diff touches a file owned by a finished class, the source stage prints, and keeps in `report.json`
   (`conformance_reruns`, `class_files`), the rerun of that class only: `conformance.py rerun --records <count-of-record
   map> --class N`, one `--class` per changed class in id order. A shared or unclassified CoA file prints the

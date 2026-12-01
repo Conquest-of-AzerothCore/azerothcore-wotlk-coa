@@ -35,7 +35,12 @@ that layout; without such transcripts the checkpoint reads "not recorded".
 8. Generate, run, compare: `conformance.py generate --class N --out DIR`, then the runs through `tools/verify_all.py`
    or `coa-verify` selections only (guide 9.5).
 9. Work in batches and cycles (guide 9.6): write each cycle's plan (claims taken, target count) first; fresh agents
-   only; no clock.
+   only; no clock. When a batch adds a C++ file under `src/server/coa/`, classify it (guide 14.5, ADR 1397): a file
+   named after its class (`Ascension<Class>` followed by an upper-case letter or `.`) is classified automatically;
+   any other new file (a shared mechanic, a helper several classes use) is added to `tools/coa_file_classes.json`,
+   to `shared` (a sorted list of paths), or to `no_effect` (path to a one-line reason) only when it cannot change a
+   class's measurements. An unclassified file fails the `class-files` suite of the source stage with
+   `<path>: in no category`; until it is listed, the rerun printed by the source stage treats it as shared.
 10. After each merged pair, record the cost first: `python3 -B conformance.py cost --transcripts DIR --since ISO --out
     cost.json` (ADR 0656), and name that file in the `cost` field of `cycle.json`; the cycle copies it into the
     checkpoint it writes (without transcripts, leave `cost` out: the checkpoint reads "not recorded").
@@ -43,6 +48,21 @@ that layout; without such transcripts the checkpoint reads "not recorded".
     it stops. Compact the controller's context and send the checkpoint to the mentor.
 12. Before a PR: `python -B tools/verify_all.py --stages source --base origin/main`, the codestyle linters on changed
     C++ and SQL, class ADRs under `docs/adr/conformance/<class>/` (guide 14.4).
+13. Finishing the class (guide 9.9, 14.5, ADR 1396, ADR 1397): the commit that records the count adds the class to
+    `FINISHED_CLASSES` and `GENERATIONS` in `CONF/snapshots.py`. The short rerun
+    (`conformance.py rerun --short --records FILE`, `CONF/README.md`, Short rerun) judges each generation against its
+    count of record and refuses to start when one is missing: nothing runs, no `rerun.json` is written, exit 2, and
+    stderr reads `rerun: --short needs a count of record for every selected generation; none for
+    <class>/<generation>, ...: add each to the --records map as a compare/<generation> directory of a long rerun
+    (rerun without --short), or select only generations that have one with --class`. So the finishing session
+    produces the `compare/<class_name>-<generation>/` directory of a long `rerun` (without `--short`), holding
+    `verdicts.json`, for every generation of the class in `GENERATIONS`, and adds one entry per generation to the
+    records map, a JSON object `{"<class_name>/<generation>": "<that directory>"}` (relative paths resolve against
+    the map's folder). A short rerun's `compare/` output (it holds `screen.md`) is refused as a record. Where the
+    records map lives in the repository is not yet decided (ADR 1396, owner question O-4): ask the owner, and state
+    in the PR which map you updated. Once the class is in `FINISHED_CLASSES`, the source stage prints the advisory
+    rerun of that class by itself (`rerun --records <count-of-record map> --class N`) whenever a diff touches a file
+    the class owns; nothing else is needed.
 
 ## What the owner decides
 
