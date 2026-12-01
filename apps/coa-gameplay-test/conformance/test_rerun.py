@@ -873,7 +873,8 @@ class ShortRerunTest(RerunCase):
 
     def test_a_failed_part_of_the_confirmation_leaves_its_family_not_judged(self):
         self.runner.rate_statuses[(NECRO, 'short')] = 'alert'
-        self.failed_cases([rate_keys(NECRO, 4)[3]])
+        self.runner.confirm_stage = {'status': 'failed', 'seconds': GAMEPLAY_SECONDS,
+                                     'summary': {'returncode': 1, 'failed_cases': [rate_keys(NECRO, 4)[3]]}}
         code, printed = self.short_command({NECRO: 4})
         document = self.written()
         entry = self.entries(document)[NECRO]
