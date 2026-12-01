@@ -585,6 +585,143 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "AscensionStarcallerEvents.cpp:87 (case 504786: crit and Chance 1000, an outgoing damage or effective heal) gives GainPhase, which needs the Lunar Phase driver 524781 (set by phase_auras, periodic trigger every 4000 ms, so the read at 3000 ms precedes its first tick). A forced ranged crit on Huntress Shot 680589 (Sentinel weapon set) at the dummy: Lunar Phase 802985 reads 0 stacks without the passive (before) and 1 with it. The driver is removed and set again at the start of each phase so its 4000 ms tick of the before phase cannot fall into the after phase (a first read gave 2 stacks: 1 tick + 1 crit). Spell.dbc 504786 ProcChance 100."
+    },
+    {
+      "spell": 800386,
+      "name": "Lunar Eclipse (usable while casting)",
+      "kind": "metric_delta",
+      "variant": "while_casting",
+      "label_suffix": "while_casting",
+      "quote": "Can be used while casting or channeling another spell.",
+      "trigger_spell": 801990,
+      "target": "caster",
+      "learn": [
+        801990,
+        800386
+      ],
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          802985,
+          4,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 2000,
+      "after_trigger_casts": [
+        {
+          "spell": 800386,
+          "target": "caster",
+          "delay_ms": 1500,
+          "in_before": false,
+          "reset_cooldown": true
+        }
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "cast_failure",
+            "fields": {
+              "spell": 800386
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Lunar Eclipse 800386 is not refused while casting (cast_failure 0)"
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 800386
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 800386 AttributesEx4 SPELL_ATTR4_ALLOW_CAST_WHILE_CASTING, StartRecoveryTime 1000. Lunar Phase 802985 is set to 4 stacks (LunarPhaseThreshold 4, AscensionStarcallerAbilities.cpp:165 refuses the cast under 4). 1500 ms into a 2000 ms Hand of Elune 801990 cast (after its 1250 ms global cooldown) Lunar Eclipse is cast: cast_failure 0 and the aura 800386 reads 1 (uncast before: 0). Cultist Sanity Tap 802575 is the same shape."
+    },
+    {
+      "spell": 800386,
+      "name": "Lunar Eclipse (usable while channeling)",
+      "kind": "metric_delta",
+      "variant": "while_channeling",
+      "label_suffix": "while_channeling",
+      "quote": "Can be used while casting or channeling another spell.",
+      "trigger_spell": 12051,
+      "target": "caster",
+      "learn": [
+        12051,
+        800386
+      ],
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          802985,
+          4,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 2000,
+      "after_trigger_casts": [
+        {
+          "spell": 800386,
+          "target": "caster",
+          "delay_ms": 1500,
+          "in_before": false,
+          "reset_cooldown": true
+        }
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "cast_failure",
+            "fields": {
+              "spell": 800386
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Lunar Eclipse 800386 is not refused while channeling (cast_failure 0)"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "casting",
+            "fields": {},
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "The Evocation channel is still active after the mid-channel cast"
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 800386
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 800386 AttributesEx4 SPELL_ATTR4_ALLOW_CAST_WHILE_CASTING. Lunar Phase 802985 is set to 4 stacks. 1500 ms into an 8000 ms Evocation 12051 channel (a stock channel, the Starcaller has none) Lunar Eclipse is cast: cast_failure 0, the channel is still active (casting 1) and the aura 800386 reads 1 (uncast before: 0). Cultist Sanity Tap 802575 while_channeling is the same shape."
     }
   ],
   "player_observations": [],
