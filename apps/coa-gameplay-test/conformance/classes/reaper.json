@@ -224,7 +224,13 @@
   "foreign_aura_grants": [],
   "effect_overrides": [],
   "item_armor_subclass_effects": [],
-  "unmodelled_effects": [],
+  "unmodelled_effects": [
+    {
+      "spell": 706790,
+      "effect": 0,
+      "reason": "Reaper ADR 0033 keeps Backswing's flat modifier off its class mask target Energize Runic Power 355461 (reaper_backswing_reach, GLOBALHOOK_ON_SPELL_MOD_FAMILY_MASK, AscensionReaperRunicPowerGains.cpp:64-75); Reaper code adds the 706790 Effect[0] amount to the 355461 energize of Reap and Dirge instead (RunicPowerWithBackswing, AscensionReaperRunicPowerGains.cpp:56-62 and 102), so no static spell modifier is registered on 573303, 803839 or 355461 and the behaviour entries bound_low, talent_high, dirge_bound_low and dirge_talent_high of 706790 carry the bonus."
+    }
+  ],
   "literal_tokens": [],
   "effect_notes": [],
   "passive_targets": [],
