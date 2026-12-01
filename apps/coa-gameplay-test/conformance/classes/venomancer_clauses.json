@@ -349,13 +349,14 @@
       {
         "claim": "casts $800861s1% faster",
         "labels": [
-          "500219 effect_value 800861e0 #1"
+          "800861 behaviour_metric_delta bolt_cast_held",
+          "800861 behaviour_metric_delta bolt_cast_done"
         ]
       },
       {
         "claim": "for $800861d",
         "labels": [
-          "500219 spell_duration 800861 #2"
+          "800861 behaviour_metric_delta buff_duration"
         ]
       },
       {
@@ -816,7 +817,7 @@
       {
         "claim": "dealing ${$503929m1*$<scalingbp>+$SP*0.65} Nature damage",
         "labels": [
-          "504344 effect_value 503929e0 #0"
+          "504344 behaviour_metric_delta fungarian_damage"
         ]
       },
       {
@@ -827,7 +828,9 @@
       },
       {
         "claim": "and instantly apply Debilitating Venom to your target.",
-        "labels": []
+        "labels": [
+          "504344 behaviour_metric_delta venom_applied"
+        ]
       }
     ],
     "kind": "claim"
@@ -836,7 +839,7 @@
     "spell": 504344,
     "clause": "Lasts $d.",
     "labels": [
-      "504344 aura_duration_ms #1"
+      "504344 behaviour_metric_delta fungarian_lasts"
     ],
     "kind": "claim"
   },
@@ -847,13 +850,13 @@
       {
         "claim": "Movement speed slowed by $s1%",
         "labels": [
-          "504344 effect_value 805895e0 #2"
+          "805895 behaviour_metric_delta slow_speed"
         ]
       },
       {
         "claim": "for $d",
         "labels": [
-          "504344 spell_duration 805895 #3"
+          "805895 behaviour_metric_delta slow_duration"
         ]
       }
     ],
@@ -862,7 +865,10 @@
   {
     "spell": 504344,
     "clause": "Can be used in any form.",
-    "labels": [],
+    "labels": [
+      "504344 behaviour_metric_delta form_spider",
+      "504344 behaviour_metric_delta form_beetle"
+    ],
     "kind": "claim"
   },
   {
@@ -1276,7 +1282,7 @@
       {
         "claim": "for $d",
         "labels": [
-          "504867 aura_duration_ms #0"
+          "504867 behaviour_metric_delta disorient_duration"
         ]
       },
       {
@@ -2237,7 +2243,8 @@
       {
         "claim": "Reduces the cast time of Decay by $s2%",
         "labels": [
-          "681057 e0 spell_cast_time_ms 800910"
+          "681057 behaviour_metric_delta decay_cast_held",
+          "681057 behaviour_metric_delta decay_cast_done"
         ]
       }
     ],
@@ -2944,13 +2951,13 @@
       {
         "claim": "Serpent's Fang now increases the damage of subsequent Serpent's Fangs by $572767s1%",
         "labels": [
-          "706007 effect_value 572767e0 #0"
+          "706007 behaviour_hit_ratio buff_damage"
         ]
       },
       {
         "claim": "for $572767d,",
         "labels": [
-          "706007 spell_duration 572767 #1"
+          "706007 behaviour_metric_delta buff_duration"
         ]
       }
     ],
@@ -2960,7 +2967,7 @@
     "spell": 706007,
     "clause": "stacking up to $572767u times.",
     "labels": [
-      "706007 max_stacks 572767 #2"
+      "706007 behaviour_metric_delta stack_cap"
     ],
     "kind": "claim"
   },
@@ -3142,7 +3149,8 @@
     "spell": 706023,
     "clause": "Debilitating Venom: Reduces the cast time by $s1%.",
     "labels": [
-      "706023 effect_value e0 #0"
+      "706023 behaviour_metric_delta debilitating_held",
+      "706023 behaviour_metric_delta debilitating_done"
     ],
     "kind": "claim"
   },
@@ -3150,7 +3158,7 @@
     "spell": 706023,
     "clause": "Blight Venom: Extends the duration of Spore on the target by $/1000;706454s1 sec.",
     "labels": [
-      "706023 effect_value 706454e0 #1"
+      "706023 behaviour_metric_delta blight_extends"
     ],
     "kind": "claim"
   },
@@ -3158,7 +3166,7 @@
     "spell": 706023,
     "clause": "Adrenal Venom: Strikes $s3 additional nearby target.",
     "labels": [
-      "706023 effect_value e2 #2"
+      "706023 adrenal_targets behaviour_fixed_count"
     ],
     "kind": "claim"
   },
@@ -3397,7 +3405,7 @@
       {
         "claim": "over $706456d,",
         "labels": [
-          "706455 spell_duration 706456 #0"
+          "706455 behaviour_metric_delta dot_duration"
         ]
       },
       {
@@ -3420,7 +3428,7 @@
     "spell": 706455,
     "clause": "stacking up to $706456u times.",
     "labels": [
-      "706455 max_stacks 706456 #1"
+      "706455 behaviour_metric_delta dot_stack_cap"
     ],
     "kind": "claim"
   },
@@ -3545,7 +3553,8 @@
     "spell": 706942,
     "clause": "Increases the duration of your Venomancer periodic damage effects by $/1000;s2 sec.",
     "labels": [
-      "706942 effect_value e1 #0"
+      "706942 behaviour_metric_delta wilt_extended",
+      "706942 behaviour_metric_delta spore_extended"
     ],
     "kind": "claim"
   },
@@ -3633,12 +3642,14 @@
       {
         "claim": "for $805431d,",
         "labels": [
-          "707224 spell_duration 805431 #0"
+          "707224 behaviour_metric_delta enrage_duration"
         ]
       },
       {
         "claim": "Your Mycosis now enrages your Fungarians",
-        "labels": []
+        "labels": [
+          "707224 behaviour_metric_delta enrage_applies"
+        ]
       }
     ],
     "kind": "claim"
@@ -3656,7 +3667,7 @@
       {
         "claim": "for $805431d.",
         "labels": [
-          "707224 spell_duration 805431 #2"
+          "707224 behaviour_metric_delta enrage_duration"
         ]
       },
       {
@@ -3681,19 +3692,19 @@
       {
         "claim": "inflicting ${$m2*$<scalingbp>+$spn*0.12} Nature damage",
         "labels": [
-          "707233 effect_value 707234e1 #1"
+          "707234 behaviour_metric_delta coil_damage"
         ]
       },
       {
         "claim": "for $d.",
         "labels": [
-          "707233 spell_duration 707234 #2"
+          "707234 behaviour_metric_delta coil_duration"
         ]
       },
       {
         "claim": "every $t2 sec",
         "labels": [
-          "707233 effect_value #6"
+          "707233 behaviour_metric_delta coil_tick"
         ]
       }
     ],
@@ -3703,7 +3714,7 @@
     "spell": 707233,
     "clause": "After $d,",
     "labels": [
-      "707233 spell_duration 707234 #3"
+      "707234 behaviour_metric_delta coil_duration"
     ],
     "kind": "claim"
   },
@@ -3987,7 +3998,8 @@
     "spell": 707871,
     "clause": "Increases the duration of your Venomancer periodic damage effects by $/1000;s2 sec.",
     "labels": [
-      "707871 effect_value e1 #0"
+      "707871 behaviour_metric_delta wilt_extended",
+      "707871 behaviour_metric_delta spore_extended"
     ],
     "kind": "claim"
   },
@@ -4746,11 +4758,15 @@
       },
       {
         "claim": "Apply Wilt",
-        "labels": []
+        "labels": [
+          "800910 behaviour_metric_delta decay_wilt"
+        ]
       },
       {
         "claim": "and Spore",
-        "labels": []
+        "labels": [
+          "800910 behaviour_metric_delta decay_spore"
+        ]
       }
     ],
     "kind": "claim"
@@ -5927,13 +5943,13 @@
       {
         "claim": "over $d.",
         "labels": [
-          "620072 aura_duration_ms #0"
+          "620072 behaviour_metric_delta wilt_duration"
         ]
       },
       {
         "claim": "Wilt the life of an enemy with vile poison, dealing $o1 Nature damage",
         "labels": [
-          "620072 effect_value #1"
+          "620072 behaviour_metric_delta wilt_total"
         ]
       }
     ],
@@ -6072,7 +6088,7 @@
       {
         "claim": "for $804971d,",
         "labels": [
-          "804987 spell_duration 804971 #2"
+          "804987 behaviour_metric_delta buff_duration"
         ]
       }
     ],
@@ -6082,7 +6098,7 @@
     "spell": 804987,
     "clause": "stacking $804971u times.",
     "labels": [
-      "804987 max_stacks 804971 #3"
+      "804987 behaviour_metric_delta buff_stack_cap"
     ],
     "kind": "claim"
   },

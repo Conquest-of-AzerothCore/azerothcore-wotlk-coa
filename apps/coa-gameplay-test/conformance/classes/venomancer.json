@@ -12421,6 +12421,1321 @@
       "tolerance": 1,
       "wait_ms": 1500,
       "observe_source": "Weakening Venom 706000 Effect[0] is an attack power aura (Spell.dbc); the tooltip of Weakening Venom 805778 reads ${-($706000ppl1+$706000m1)} = 234.2 as a reduction (the tooltip negates the negative modifier, mentor-decisions D-8). A real Pinch 704235 cast applies 706000 to the dummy (as the weakening entry; Beetle Form 803183 set by the harness, Rage refilled by the setup cast Remove Venoms 630872): the aura amount of effect 0 is absent before (0) and reads -234 on the dummy 1500 ms after the cast (the verdict '805778 effect_value 706000e0 #3' measured -234.0 against the tooltip's +234.2). Reference search 2026-12-01: coa-history spell 706000 (batch-0 entry weakening: 20569 damage events and 14762 refreshes in 79-81 logs); installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 800861,
+      "name": "Cycle of Decay (the Venom Bolt buff lasts 6000 ms: held at 5.6 s, gone by 6.2 s)",
+      "kind": "metric_delta",
+      "variant": "buff_duration",
+      "label_suffix": "buff_duration",
+      "quote": "for $800861d",
+      "trigger_spell": 800861,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 800861
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 5640,
+      "expiry_wait_ms": 600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          5630,
+          5710
+        ],
+        "expired": [
+          6230,
+          6310
+        ]
+      },
+      "observe_source": "Cycle of Decay buff 800861 DurationIndex 32 = 6000 ms ($800861d, SpellDuration.dbc); 800861 is the spell the 500219 proc casts on its owner (AscensionVenomancerAbilities.cpp:172-173), cast here directly at the caster (the proc roll is the chance claim). The read is the aura (or creature) present 5630 to 5710 ms after the cast start (10% under the duration is 5400 ms) and gone 6230 to 6310 ms after it (10% over is 6600 ms); the before phase withholds the cast (control: absent). Reference search 2026-12-01 (coa-history spell, 186 logs): 800861: 162 aura applications, 163 removals in 6 logs; 500219: 0 events (passive); ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 706007,
+      "name": "A Pit of Snakes (the Serpent's Fang buff lasts 8000 ms)",
+      "kind": "metric_delta",
+      "variant": "buff_duration",
+      "label_suffix": "buff_duration",
+      "quote": "for $572767d,",
+      "trigger_spell": 572767,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 572767
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 7520,
+      "expiry_wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          7510,
+          7590
+        ],
+        "expired": [
+          8310,
+          8390
+        ]
+      },
+      "observe_source": "A Pit of Snakes buff 572767 DurationIndex 31 = 8000 ms ($572767d, SpellDuration.dbc); 706007's Effect[0] proc casts it on the caster (AscensionVenomancerAbilities.cpp:182-183), cast here directly at the caster. The read is the aura (or creature) present 7510 to 7590 ms after the cast start (10% under the duration is 7200 ms) and gone 8310 to 8390 ms after it (10% over is 8800 ms); the before phase withholds the cast (control: absent). Reference search 2026-12-01 (coa-history spell, 186 logs): 572767: 72 aura applications and 72 removals in 2 logs; 706007: 0 events (passive); ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 706007,
+      "name": "A Pit of Snakes (a fourth application leaves the buff at 3 stacks)",
+      "kind": "metric_delta",
+      "variant": "stack_cap",
+      "label_suffix": "stack_cap",
+      "quote": "stacking up to $572767u times.",
+      "trigger_spell": 572767,
+      "target": "caster",
+      "measure_actor": "caster",
+      "setup_casts": [
+        572767,
+        572767,
+        572767
+      ],
+      "setup_only_after": true,
+      "setup_target": "caster",
+      "setup_wait_ms": 100,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 572767,
+        "caster": "caster"
+      },
+      "before_expected": 1,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 9000,
+      "void_on_cast_failure": true,
+      "observe_source": "A Pit of Snakes buff 572767 StackAmount 3 ($572767u, Spell.dbc). Four real casts of the effect spell on the caster (the 706007 proc casts it on the caster at each Serpent's Fang, AscensionVenomancerAbilities.cpp:181-183; a real Fang is refused NOT_READY by its 8000 ms cooldown within the scenario, so the effect spell is cast directly): stacks read 3, not 4 (cap + 1 applications). The before phase casts it once (control: 1 stack, below the cap). Reference search 2026-12-01 (coa-history spell, 186 logs): 572767: 34 SPELL_AURA_APPLIED_DOSE events in 2 logs, 72 applications; 706007: 0 events (passive); ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 706455,
+      "name": "Fungic (the damage over time lasts 3000 ms)",
+      "kind": "metric_delta",
+      "variant": "dot_duration",
+      "label_suffix": "dot_duration",
+      "quote": "over $706456d,",
+      "trigger_spell": 706456,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 706456
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 2820,
+      "expiry_wait_ms": 300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          2810,
+          2890
+        ],
+        "expired": [
+          3110,
+          3190
+        ]
+      },
+      "observe_source": "Fungic 706456 DurationIndex 27 = 3000 ms ($706456d, SpellDuration.dbc), Effect[0] aura 3 PERIODIC_DAMAGE every 1000 ms on TARGET_UNIT_TARGET_ENEMY. 706455 applies it on a Venom Bolt or Serpent's Fang hit against a Lethargy target (the applies claim); the effect spell is cast here directly at the dummy. The read is the aura (or creature) present 2810 to 2890 ms after the cast start (10% under the duration is 2700 ms) and gone 3110 to 3190 ms after it (10% over is 3300 ms); the before phase withholds the cast (control: absent). Reference search 2026-12-01 (coa-history spell, 186 logs): 706456: 4 aura applications and 4 removals in 1 log; 706455: 0 events (passive); ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "learn": [
+        706456
+      ]
+    },
+    {
+      "spell": 706455,
+      "name": "Fungic (a third application leaves the damage over time at 2 stacks)",
+      "kind": "metric_delta",
+      "variant": "dot_stack_cap",
+      "label_suffix": "dot_stack_cap",
+      "quote": "stacking up to $706456u times.",
+      "trigger_spell": 706456,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "learn": [
+        706456
+      ],
+      "setup_casts": [
+        706456,
+        706456
+      ],
+      "setup_only_after": true,
+      "setup_target": "dummy",
+      "setup_wait_ms": 300,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 706456,
+        "caster": "caster"
+      },
+      "before_expected": 1,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 4500,
+      "void_on_cast_failure": true,
+      "observe_source": "Fungic 706456 StackAmount 2 ($706456u, Spell.dbc). Three real casts of the effect spell at the dummy 300 ms apart (inside its 3000 ms duration): stacks read 2, not 3. The before phase applies it once (control: 1 stack). Reference search 2026-12-01 (coa-history spell, 186 logs): 706456: 3 SPELL_AURA_APPLIED_DOSE events in 1 log; 706455: 0 events (passive); ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 804987,
+      "name": "Fungal Growth (the periodic damage buff lasts 30000 ms)",
+      "kind": "metric_delta",
+      "variant": "buff_duration",
+      "label_suffix": "buff_duration",
+      "quote": "for $804971d,",
+      "trigger_spell": 804971,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 804971
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 28200,
+      "expiry_wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          28190,
+          28270
+        ],
+        "expired": [
+          31190,
+          31270
+        ]
+      },
+      "observe_source": "Fungal Growth 804971 DurationIndex 9 = 30000 ms ($804971d, SpellDuration.dbc), Effect[1] aura 271 MOD_DAMAGE_FROM_CASTER on TARGET_UNIT_TARGET_ENEMY; the 804987 proc applies it, cast here directly at the dummy as the hit_ratio entry stack_periodic does. The read is the aura (or creature) present 28190 to 28270 ms after the cast start (10% under the duration is 27000 ms) and gone 31190 to 31270 ms after it (10% over is 33000 ms); the before phase withholds the cast (control: absent). Reference search 2026-12-01 (coa-history spell, 186 logs): 804971: 297 aura applications, 295 removals in 7 logs; 804987: 0 events (passive); ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "cast_power": 100,
+      "learn": [
+        804971
+      ]
+    },
+    {
+      "spell": 804987,
+      "name": "Fungal Growth (an eleventh application leaves the buff at 10 stacks)",
+      "kind": "metric_delta",
+      "variant": "buff_stack_cap",
+      "label_suffix": "buff_stack_cap",
+      "quote": "stacking $804971u times.",
+      "trigger_spell": 804971,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "learn": [
+        804971
+      ],
+      "setup_casts": [
+        804971,
+        804971,
+        804971,
+        804971,
+        804971,
+        804971,
+        804971,
+        804971,
+        804971,
+        804971
+      ],
+      "setup_only_after": true,
+      "setup_target": "dummy",
+      "setup_wait_ms": 100,
+      "cast_power": 100,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804971,
+        "caster": "caster"
+      },
+      "before_expected": 1,
+      "expected": 10,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 31000,
+      "void_on_cast_failure": true,
+      "observe_source": "Fungal Growth 804971 StackAmount 10 ($804971u, Spell.dbc). Eleven real casts of the effect spell at the dummy: stacks read 10 (cap + 1 applications). The before phase applies it once (control: 1 stack). Reference search 2026-12-01 (coa-history spell, 186 logs): 804971: 608 SPELL_AURA_APPLIED_DOSE events in 8 logs; 804987: 0 events (passive); ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 504344,
+      "name": "Fungal Assailant (the Fungarian lasts 20000 ms)",
+      "kind": "metric_delta",
+      "variant": "fungarian_lasts",
+      "label_suffix": "fungarian_lasts",
+      "quote": "Lasts $d.",
+      "trigger_spell": 504344,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 45896
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 18800,
+      "expiry_wait_ms": 2000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          18790,
+          18870
+        ],
+        "expired": [
+          20790,
+          20870
+        ]
+      },
+      "observe_source": "Fungal Assailant 504344 DurationIndex 18 = 20000 ms ($d, SpellDuration.dbc); Effect[0] SPELL_EFFECT_SUMMON 45896 (Fungarian), replaced by Summon(player, target, 504344) (AscensionVenomancerSummons.cpp:54-95). The owned Fungarian count is 1 and then 0. The read is the aura (or creature) present 18790 to 18870 ms after the cast start (10% under the duration is 18000 ms) and gone 20790 to 20870 ms after it (10% over is 22000 ms); the before phase withholds the cast (control: absent). Reference search 2026-12-01 (coa-history spell, 186 logs): 504344: 9 SPELL_SUMMON events in 3 logs; ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "cast_power": 1500
+    },
+    {
+      "spell": 504344,
+      "name": "Fungal Assailant (the cast applies Debilitating Venom to the target)",
+      "kind": "metric_delta",
+      "variant": "venom_applied",
+      "label_suffix": "venom_applied",
+      "quote": "and instantly apply Debilitating Venom to your target.",
+      "trigger_spell": 504344,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1500,
+      "metric": "aura",
+      "fields": {
+        "spell": 805895
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Fungal Assailant 504344 Effect[2] SPELL_EFFECT_TRIGGER_SPELL 805895 (Debilitating Venom) on TARGET_UNIT_TARGET_ENEMY (Spell.dbc), instant (CastingTimeIndex 1, TARGET 0 ms). One cast at the dummy: the aura 805895 is on the dummy 600 ms later; the before phase casts nothing (control: absent). Reference search 2026-12-01 (coa-history spell, 186 logs): 805895: 3 aura applications in 3 logs; 504344 9 casts in 3 logs; ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 805895,
+      "name": "Debilitating Venom (the slow reads 60 percent of the base speed)",
+      "kind": "metric_delta",
+      "variant": "slow_speed",
+      "label_suffix": "slow_speed",
+      "quote": "Movement speed slowed by $s1% for $d.",
+      "trigger_spell": 504344,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1500,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.1428571429,
+      "expected": 0.6857142857,
+      "tolerance": 0.001,
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Debilitating Venom 805895 Effect[0] aura 33 SPELL_AURA_MOD_DECREASE_SPEED, BasePoints -41 + 1 = -40 ($s1 = 40, shown unsigned): the dummy run rate 1.142857 (Night Hunter's Howl 501682 reads the same base) times 0.60 = 0.685714 600 ms after one Fungal Assailant 504344 cast that applies it (Effect[2]); the before phase casts nothing (control: 1.142857). Reference search 2026-12-01 (coa-history spell, 186 logs): 805895: 3 aura applications in 3 logs; 504344 9 casts in 3 logs; ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 805895,
+      "name": "Debilitating Venom (the slow lasts 8000 ms)",
+      "kind": "metric_delta",
+      "variant": "slow_duration",
+      "label_suffix": "slow_duration",
+      "quote": "Movement speed slowed by $s1% for $d.",
+      "trigger_spell": 504344,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 805895
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 7520,
+      "expiry_wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          7510,
+          7590
+        ],
+        "expired": [
+          8310,
+          8390
+        ]
+      },
+      "observe_source": "Debilitating Venom 805895 DurationIndex 31 = 8000 ms ($d, SpellDuration.dbc); applied by Fungal Assailant 504344 Effect[2] on the dummy at the cast. The read is the aura (or creature) present 7510 to 7590 ms after the cast start (10% under the duration is 7200 ms) and gone 8310 to 8390 ms after it (10% over is 8800 ms); the before phase withholds the cast (control: absent). Reference search 2026-12-01 (coa-history spell, 186 logs): 805895: 3 aura applications and 3 removals in 3 logs; ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "cast_power": 1500
+    },
+    {
+      "spell": 504344,
+      "name": "Fungal Assailant (usable in Spider Form)",
+      "kind": "metric_delta",
+      "variant": "form_spider",
+      "label_suffix": "form_spider",
+      "quote": "Can be used in any form.",
+      "trigger_spell": 504344,
+      "target": "dummy",
+      "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1500,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 504344
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 800841
+            },
+            "before_expected": 1,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Spider Form 800841 is on the caster in both phases"
+          }
+        ]
+      },
+      "observe_source": "Fungal Assailant 504344 has no Stances or CasterAuraSpell requirement (Spell.dbc: both 0): the cast is accepted (cast_failure 0, no refusal) with Spider Form 800841 on the caster, which the same caster aura arm reads present; the second form entry covers the other Venomancer form and the plain cast of the other entries covers no form. Spider Form 800841 and Beetle Form 803183 are the two forms the class code names (Remove Venoms 630872 uses the same pair for its own any-form claim). Reference search 2026-12-01 (coa-history spell, 186 logs): 504344 9 casts in 3 logs; ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 504344,
+      "name": "Fungal Assailant (usable in Beetle Form)",
+      "kind": "metric_delta",
+      "variant": "form_beetle",
+      "label_suffix": "form_beetle",
+      "quote": "Can be used in any form.",
+      "trigger_spell": 504344,
+      "target": "dummy",
+      "phase_auras": [
+        [
+          803183,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1500,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 504344
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 803183
+            },
+            "before_expected": 1,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Beetle Form 803183 is on the caster in both phases"
+          }
+        ]
+      },
+      "observe_source": "Fungal Assailant 504344 has no Stances or CasterAuraSpell requirement (Spell.dbc: both 0): the cast is accepted (cast_failure 0, no refusal) with Beetle Form 803183 on the caster, which the same caster aura arm reads present; the second form entry covers the other Venomancer form and the plain cast of the other entries covers no form. Spider Form 800841 and Beetle Form 803183 are the two forms the class code names (Remove Venoms 630872 uses the same pair for its own any-form claim). Reference search 2026-12-01 (coa-history spell, 186 logs): 504344 9 casts in 3 logs; ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 504344,
+      "name": "Fungal Assailant (Fungarian strike reads the tooltip base at reference stats)",
+      "kind": "metric_delta",
+      "variant": "fungarian_damage",
+      "label_suffix": "fungarian_damage",
+      "quote": "dealing ${$503929m1*$<scalingbp>+$SP*0.65} Nature damage",
+      "trigger_spell": 504344,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "owned_creature_damage_total",
+      "fields": {
+        "entry": 45896
+      },
+      "before_expected": 0,
+      "expected": 223.16,
+      "same_arm_ratio": {
+        "metric": "owned_creature_damage_count",
+        "fields": {
+          "entry": 45896
+        },
+        "ratio": 223.16,
+        "tolerance": 11.2,
+        "least": 1,
+        "source": "Fungarian strike 503929 base 225 + 1, scaled per the tooltip $<scalingbp> to 223.16 at reference stats (data check 504344 effect_value 503929e0 #0, SP 0, 5 percent band)"
+      },
+      "wait_ms": 5000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Fungarian 45896 casts Fungal Assailant strike 503929 on its target every attack time in melee range (AscensionVenomancerSummons.cpp:238-239), Effect[0] SCHOOL_DAMAGE BasePoints 225, coefficient 0.65 spell power (AscensionVenomancerData.h:104); the data check 504344 effect_value 503929e0 #0 reads 223.16 at the measured stats. owned_creature_damage_total divided by owned_creature_damage_count over the hits within 5000 ms is the mean landed strike, judged in the larger of 5 percent and 2 points; target resistance -9999 is a caster fixture. Reference search 2026-12-01 (coa-history spell, 186 logs): 503929: 6 SPELL_DAMAGE events (171 to 905, mean 624) and 3 misses in 3 logs, live spell power unknown; ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 681057,
+      "name": "Limb Decayer (Decay still casting at 1180 ms)",
+      "kind": "metric_delta",
+      "variant": "decay_cast_held",
+      "label_suffix": "decay_cast_held",
+      "quote": "Reduces the cast time and increases the mana cost of Decay by $s2%.",
+      "trigger_spell": 800910,
+      "gate_spell": 681057,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 1,
+      "wait_ms": 1180,
+      "expire_ms": 4500,
+      "game_time": {
+        "after": [
+          1170,
+          1240
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Decay 800910 has a 2500 ms cast time (CastingTimeIndex 19, SpellCastTimes.dbc); 681057 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 10 (SPELLMOD_CASTING_TIME) BasePoints -51 + 1 = -50 ($s2 = 50), class mask on Decay: 1250 ms. The real Decay cast is still casting 1170 to 1240 ms after it starts (10 percent under 1250 is 1125 ms) before and after the learn; the done entry reads it finished by 1320 to 1370 ms (10 percent over is 1375 ms). Reference search 2026-12-01 (coa-history spell, 186 logs): 800910: 51 SPELL_CAST_START events in 5 logs; 681057 passive; ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 681057,
+      "name": "Limb Decayer (Decay finished by 1330 ms)",
+      "kind": "metric_delta",
+      "variant": "decay_cast_done",
+      "label_suffix": "decay_cast_done",
+      "quote": "Reduces the cast time and increases the mana cost of Decay by $s2%.",
+      "trigger_spell": 800910,
+      "gate_spell": 681057,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 1330,
+      "expire_ms": 4500,
+      "game_time": {
+        "after": [
+          1320,
+          1370
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Decay 800910 has a 2500 ms cast time (CastingTimeIndex 19, SpellCastTimes.dbc); 681057 Effect[0] aura 108 MiscValue 10 (SPELLMOD_CASTING_TIME) BasePoints -51 + 1 = -50: 1250 ms. The cast is still going 1330 ms after it starts without the talent (control: 2500 ms) and finished 1320 to 1370 ms after it with the talent (10 percent over 1250 is 1375 ms). Reference search 2026-12-01 (coa-history spell, 186 logs): 800910: 51 SPELL_CAST_START events in 5 logs; 681057 passive; ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 800861,
+      "name": "Cycle of Decay (Venom Bolt still casting at 1320 ms)",
+      "kind": "metric_delta",
+      "variant": "bolt_cast_held",
+      "label_suffix": "bolt_cast_held",
+      "quote": "casts $800861s1% faster",
+      "trigger_spell": 800869,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "setup_casts": [
+        800861
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "cast_power": 1500,
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 1,
+      "wait_ms": 1320,
+      "expire_ms": 4500,
+      "game_time": {
+        "after": [
+          1310,
+          1390
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Venom Bolt 800869 has a 2000 ms cast time (CastingTimeIndex 5, SpellCastTimes.dbc); Cycle of Decay 800861 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 10 (SPELLMOD_CASTING_TIME) BasePoints -31 + 1 = -30 ($800861s1 = 30): 1400 ms. A real 800861 cast sets the aura before the second phase (setup_only_after; the before phase has none: control, still casting at 1500 ms). The Venom Bolt cast is still casting [1310, 1390] ms after it starts (10 percent under 1400 is 1260 ms) and finished by [1310, 1390] (10 percent over is 1540 ms). Reference search 2026-12-01 (coa-history spell, 186 logs): 800861: 162 aura applications in 6 logs; 800869 0 events; ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 800861,
+      "name": "Cycle of Decay (Venom Bolt finished at 1480 ms)",
+      "kind": "metric_delta",
+      "variant": "bolt_cast_done",
+      "label_suffix": "bolt_cast_done",
+      "quote": "casts $800861s1% faster",
+      "trigger_spell": 800869,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "setup_casts": [
+        800861
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "cast_power": 1500,
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 1480,
+      "expire_ms": 4500,
+      "game_time": {
+        "after": [
+          1470,
+          1540
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Venom Bolt 800869 has a 2000 ms cast time (CastingTimeIndex 5, SpellCastTimes.dbc); Cycle of Decay 800861 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 10 (SPELLMOD_CASTING_TIME) BasePoints -31 + 1 = -30 ($800861s1 = 30): 1400 ms. A real 800861 cast sets the aura before the second phase (setup_only_after; the before phase has none: control, still casting at 1500 ms). The Venom Bolt cast is still casting [1470, 1540] ms after it starts (10 percent under 1400 is 1260 ms) and finished by [1470, 1540] (10 percent over is 1540 ms). Reference search 2026-12-01 (coa-history spell, 186 logs): 800861: 162 aura applications in 6 logs; 800869 0 events; ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 706942,
+      "name": "Protraction (wilt lasts 21000 ms instead of 18000)",
+      "kind": "metric_delta",
+      "variant": "wilt_extended",
+      "label_suffix": "wilt_extended",
+      "quote": "Increases the duration of your Venomancer periodic damage effects by $/1000;s2 sec.",
+      "trigger_spell": 804982,
+      "gate_spell": 706942,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 1500,
+      "metric": "aura",
+      "fields": {
+        "spell": 804982,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 20760,
+      "expiry_wait_ms": 480,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          20750,
+          20830
+        ],
+        "expired": [
+          21230,
+          21310
+        ]
+      },
+      "observe_source": "Protraction 706942 Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 1 (SPELLMOD_DURATION) BasePoints 2999 + 1 = 3000 ms ($/1000;s2 = 3 sec) on the class mask of Wilt and Spore (Spell.dbc). Wilt 804982 has a base duration of 18000 ms (DurationIndex 85, SpellDuration.dbc) and a 0 ms cast: with the talent it is 21000 ms after the cast starts. The aura of the caster is present 20750 to 20830 ms after the cast start (8 percent under the extension is 20760 ms) and gone 21230 to 21310 ms after it (8 percent over is 21240 ms; both inside the 10 percent band); the before phase withholds the cast and the talent (control: absent). The unextended duration 18000 ms would read gone at the first read. Reference search 2026-12-01 (coa-history spell, 186 logs): 706942: 0 events (passive); 804982: 152 periodic damage events in 2 logs; ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 706942,
+      "name": "Protraction (spore lasts 24000 ms instead of 21000)",
+      "kind": "metric_delta",
+      "variant": "spore_extended",
+      "label_suffix": "spore_extended",
+      "quote": "Increases the duration of your Venomancer periodic damage effects by $/1000;s2 sec.",
+      "trigger_spell": 804983,
+      "gate_spell": 706942,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 1500,
+      "metric": "aura",
+      "fields": {
+        "spell": 804983,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 25260,
+      "expiry_wait_ms": 480,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          25250,
+          25330
+        ],
+        "expired": [
+          25730,
+          25810
+        ]
+      },
+      "observe_source": "Protraction 706942 Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 1 (SPELLMOD_DURATION) BasePoints 2999 + 1 = 3000 ms ($/1000;s2 = 3 sec) on the class mask of Wilt and Spore (Spell.dbc). Spore 804983 has a base duration of 21000 ms (DurationIndex 86, SpellDuration.dbc) and a 1500 ms cast: with the talent it is 25500 ms after the cast starts. The aura of the caster is present 25250 to 25330 ms after the cast start (8 percent under the extension is 25260 ms) and gone 25730 to 25810 ms after it (8 percent over is 25740 ms; both inside the 10 percent band); the before phase withholds the cast and the talent (control: absent). The unextended duration 22500 ms would read gone at the first read. Reference search 2026-12-01 (coa-history spell, 186 logs): 706942: 0 events (passive); 804983: 116 periodic damage events in 2 logs; ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 707871,
+      "name": "Protraction (wilt lasts 24000 ms instead of 18000)",
+      "kind": "metric_delta",
+      "variant": "wilt_extended",
+      "label_suffix": "wilt_extended",
+      "quote": "Increases the duration of your Venomancer periodic damage effects by $/1000;s2 sec.",
+      "trigger_spell": 804982,
+      "gate_spell": 707871,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 1500,
+      "metric": "aura",
+      "fields": {
+        "spell": 804982,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 23520,
+      "expiry_wait_ms": 960,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          23510,
+          23590
+        ],
+        "expired": [
+          24470,
+          24550
+        ]
+      },
+      "observe_source": "Protraction 707871 Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 1 (SPELLMOD_DURATION) BasePoints 5999 + 1 = 6000 ms ($/1000;s2 = 6 sec) on the class mask of Wilt and Spore (Spell.dbc). Wilt 804982 has a base duration of 18000 ms (DurationIndex 85, SpellDuration.dbc) and a 0 ms cast: with the talent it is 24000 ms after the cast starts. The aura of the caster is present 23510 to 23590 ms after the cast start (8 percent under the extension is 23520 ms) and gone 24470 to 24550 ms after it (8 percent over is 24480 ms; both inside the 10 percent band); the before phase withholds the cast and the talent (control: absent). The unextended duration 18000 ms would read gone at the first read. Reference search 2026-12-01 (coa-history spell, 186 logs): 707871: 0 events (passive); 804982: 152 periodic damage events in 2 logs; ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 707871,
+      "name": "Protraction (spore lasts 27000 ms instead of 21000)",
+      "kind": "metric_delta",
+      "variant": "spore_extended",
+      "label_suffix": "spore_extended",
+      "quote": "Increases the duration of your Venomancer periodic damage effects by $/1000;s2 sec.",
+      "trigger_spell": 804983,
+      "gate_spell": 707871,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 1500,
+      "metric": "aura",
+      "fields": {
+        "spell": 804983,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 28020,
+      "expiry_wait_ms": 960,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          28010,
+          28090
+        ],
+        "expired": [
+          28970,
+          29050
+        ]
+      },
+      "observe_source": "Protraction 707871 Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 1 (SPELLMOD_DURATION) BasePoints 5999 + 1 = 6000 ms ($/1000;s2 = 6 sec) on the class mask of Wilt and Spore (Spell.dbc). Spore 804983 has a base duration of 21000 ms (DurationIndex 86, SpellDuration.dbc) and a 1500 ms cast: with the talent it is 28500 ms after the cast starts. The aura of the caster is present 28010 to 28090 ms after the cast start (8 percent under the extension is 28020 ms) and gone 28970 to 29050 ms after it (8 percent over is 28980 ms; both inside the 10 percent band); the before phase withholds the cast and the talent (control: absent). The unextended duration 22500 ms would read gone at the first read. Reference search 2026-12-01 (coa-history spell, 186 logs): 707871: 0 events (passive); 804983: 116 periodic damage events in 2 logs; ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 707234,
+      "name": "Suffocating Coil (the beam lasts 4000 ms)",
+      "kind": "metric_delta",
+      "variant": "coil_duration",
+      "label_suffix": "coil_duration",
+      "quote": "every $t2 sec for $d.",
+      "trigger_spell": 707234,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 707234
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 3760,
+      "expiry_wait_ms": 400,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          3750,
+          3830
+        ],
+        "expired": [
+          4150,
+          4230
+        ]
+      },
+      "observe_source": "Suffocating Coil 707234 DurationIndex 35 = 4000 ms ($d, SpellDuration.dbc), Effect[1] aura 3 PERIODIC_DAMAGE every 1000 ms on TARGET_UNIT_TARGET_ENEMY; 707233 Effect[0] casts it on a periodic damage proc (the chance claim), cast here directly at the dummy. The read is the aura (or creature) present 3750 to 3830 ms after the cast start (10% under the duration is 3600 ms) and gone 4150 to 4230 ms after it (10% over is 4400 ms); the before phase withholds the cast (control: absent). Reference search 2026-12-01 (coa-history spell, 186 logs): 707234: 22 aura applications and 22 removals in 1 log; 707233: 0 events (passive); ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "learn": [
+        707234
+      ]
+    },
+    {
+      "spell": 707233,
+      "name": "Suffocating Coils (the beam ticks every 1000 ms)",
+      "kind": "aura_tick_period",
+      "variant": "coil_tick",
+      "label_suffix": "coil_tick",
+      "quote": "every $t2 sec",
+      "quote_spell": 707234,
+      "amplitude": [
+        707234,
+        1
+      ],
+      "stream": "spell_damage",
+      "event_spell": 707234,
+      "on": "dummy",
+      "trigger_spell": 707234,
+      "trigger_target": "dummy",
+      "learn": [
+        707234
+      ],
+      "window_ms": 4600,
+      "poll_ms": 10,
+      "observe_source": "Suffocating Coil 707234 Effect[1] aura 3 PERIODIC_DAMAGE, EffectAmplitude 1000 ms ($t2 = 1 sec, the second effect), DurationIndex 35 (4000 ms, 4 ticks); AttributesEx5 0x2000 only changes the period the client shows. The effect spell is cast directly at the dummy; its hits on the dummy are polled every 10 ms (+9 ms step) over 4600 ms. Reference search 2026-12-01 (coa-history spell 707234, 186 logs): 107 SPELL_PERIODIC_DAMAGE events in 1 log, 22 aura applications; 707233: 0 events (passive); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 707234,
+      "name": "Suffocating Coil (four ticks of the tooltip amount)",
+      "kind": "metric_delta",
+      "variant": "coil_damage",
+      "label_suffix": "coil_damage",
+      "quote": "inflicting ${$m2*$<scalingbp>+$spn*0.12} Nature damage",
+      "trigger_spell": 707234,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "learn": [
+        707234
+      ],
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 707234,
+        "target": "dummy",
+        "periodic": true
+      },
+      "before_expected": 0,
+      "expected": 363.4,
+      "after_at_least": 345.2,
+      "after_at_most": 381.6,
+      "tolerance": 0,
+      "wait_ms": 4600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Suffocating Coil 707234 Effect[1] aura 3 PERIODIC_DAMAGE every 1000 ms for 4000 ms (4 ticks); the data check 707233 effect_value 707234e1 #1 reads 90.84 per tick at the measured stats (tooltip ${$m2*$<scalingbp>+$spn*0.12}, spell power 0): 4 ticks = 363.4, judged in the larger of 5 percent and 2 points (345.2 to 381.6); target resistance -9999 is a caster fixture. Reference search 2026-12-01 (coa-history spell 707234, 186 logs): 107 periodic hits 265 to 330, mean 298 at live spell power; installed Spell.dbc governs."
+    },
+    {
+      "spell": 800910,
+      "name": "Decay (the cast applies Wilt to the target)",
+      "kind": "metric_delta",
+      "variant": "decay_wilt",
+      "label_suffix": "decay_wilt",
+      "quote": "Apply Wilt and Spore to up to $i enemies at target location",
+      "trigger_spell": 800910,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 804982,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 3300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Decay 800910 Effect[0] SPELL_EFFECT_TRIGGER_SPELL 804982 (Wilt) and Effect[2] 804983 (Spore) on TARGET_UNIT_DEST_AREA_ENEMY (Spell.dbc), 2500 ms cast (CastingTimeIndex 19): the wilt aura 804982 of the caster is on the dummy at the target location 3300 ms after one cast; the before phase casts nothing (control: absent). Reference search 2026-12-01 (coa-history spell, 186 logs): 800910: 51 SPELL_CAST_START events in 5 logs; 804982 36 applications, 804983 in 2 logs; ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 800910,
+      "name": "Decay (the cast applies Spore to the target)",
+      "kind": "metric_delta",
+      "variant": "decay_spore",
+      "label_suffix": "decay_spore",
+      "quote": "Apply Wilt and Spore to up to $i enemies at target location",
+      "trigger_spell": 800910,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 804983,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 3300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Decay 800910 Effect[0] SPELL_EFFECT_TRIGGER_SPELL 804982 (Wilt) and Effect[2] 804983 (Spore) on TARGET_UNIT_DEST_AREA_ENEMY (Spell.dbc), 2500 ms cast (CastingTimeIndex 19): the spore aura 804983 of the caster is on the dummy at the target location 3300 ms after one cast; the before phase casts nothing (control: absent). Reference search 2026-12-01 (coa-history spell, 186 logs): 800910: 51 SPELL_CAST_START events in 5 logs; 804982 36 applications, 804983 in 2 logs; ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 620072,
+      "name": "Wilt (the rank 620072 aura lasts 18000 ms)",
+      "kind": "metric_delta",
+      "variant": "wilt_duration",
+      "label_suffix": "wilt_duration",
+      "quote": "over $d.",
+      "trigger_spell": 620072,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 620072
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 16920,
+      "expiry_wait_ms": 1800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          16910,
+          16990
+        ],
+        "expired": [
+          18710,
+          18790
+        ]
+      },
+      "observe_source": "Wilt 620072 DurationIndex 85 = 18000 ms ($d, SpellDuration.dbc), Effect[0] aura 3 PERIODIC_DAMAGE every 3000 ms (6 ticks); learned rank of Wilt 804982 at level 58 (AscensionSpellProgressionData.h:2334). The read is the aura (or creature) present 16910 to 16990 ms after the cast start (10% under the duration is 16200 ms) and gone 18710 to 18790 ms after it (10% over is 19800 ms); the before phase withholds the cast (control: absent). Reference search 2026-12-01 (coa-history spell, 186 logs): 620072: 20 aura applications and 15 removals in 1 log; ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "cast_power": 1500,
+      "learn": [
+        620072
+      ]
+    },
+    {
+      "spell": 620072,
+      "name": "Wilt (six ticks of the rank value)",
+      "kind": "metric_delta",
+      "variant": "wilt_total",
+      "label_suffix": "wilt_total",
+      "quote": "Wilt the life of an enemy with vile poison, dealing $o1 Nature damage",
+      "trigger_spell": 620072,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "learn": [
+        620072
+      ],
+      "cast_in_before": false,
+      "cast_power": 1500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 620072,
+        "target": "dummy",
+        "periodic": true
+      },
+      "before_expected": 0,
+      "expected": 1134,
+      "after_at_least": 1077.3,
+      "after_at_most": 1190.7,
+      "tolerance": 0,
+      "wait_ms": 18600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Wilt 620072 Effect[0] aura 3 PERIODIC_DAMAGE every 3000 ms for 18000 ms (6 ticks), BasePoints 183 per level 1.45; CalcValue at level 60 rolls 186 to 192 per tick (the data check reads 192 with a roll spread of 6; the runs read 186, 190 and 189 per tick), mean 189; $o1 is 6 ticks = 1134, no spell power or attack power coefficient (the rank is absent from AscensionVenomancerData.h; no Venomancer class tuning aura). The periodic hits over 18600 ms total 1134 within the larger of 5 percent and 2 points; target resistance -9999 is a caster fixture. Reference search 2026-12-01 (coa-history spell 620072, 186 logs): 127 periodic hits 748 to 1876, mean 889 at live spell power; installed Spell.dbc governs."
+    },
+    {
+      "spell": 504867,
+      "name": "Sepsis Bloom (the disorient lasts 6000 ms)",
+      "kind": "metric_delta",
+      "variant": "disorient_duration",
+      "label_suffix": "disorient_duration",
+      "quote": "Create pustules that swell and then burst, disorienting a target enemy for $d.",
+      "trigger_spell": 504867,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 504867
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 5640,
+      "expiry_wait_ms": 600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          5630,
+          5710
+        ],
+        "expired": [
+          6230,
+          6310
+        ]
+      },
+      "observe_source": "Sepsis Bloom 504867 DurationIndex 32 = 6000 ms ($d, SpellDuration.dbc), Effect[0] aura 5 MOD_CONFUSE on TARGET_UNIT_TARGET_ENEMY. The read is the aura (or creature) present 5630 to 5710 ms after the cast start (10% under the duration is 5400 ms) and gone 6230 to 6310 ms after it (10% over is 6600 ms); the before phase withholds the cast (control: absent). Reference search 2026-12-01 (coa-history spell, 186 logs): 504867: 3 casts, 2 SPELL_AURA_REMOVED in 3 logs; ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "cast_power": 1500
+    },
+    {
+      "spell": 706007,
+      "name": "A Pit of Snakes (Serpent's Fang hits with the full 3-stack buff 145 percent of those without)",
+      "kind": "hit_ratio",
+      "variant": "buff_damage",
+      "label_suffix": "buff_damage",
+      "quote": "Serpent's Fang now increases the damage of subsequent Serpent's Fangs by $572767s1% for $572767d,",
+      "expected": 1.45,
+      "metric": "spell_damage_total",
+      "observe_spell": 800946,
+      "critical": false,
+      "trials": 60,
+      "cast_power": 2000,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 572767,
+            "target": "caster"
+          },
+          {
+            "spell": 572767,
+            "target": "caster"
+          },
+          {
+            "spell": 572767,
+            "target": "caster"
+          }
+        ]
+      },
+      "fixture": {
+        "spell_power": 0
+      },
+      "void_on_cast_failure": true,
+      "parts": 8,
+      "expected_source": "A Pit of Snakes buff 572767 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, BasePoints 14 + 1 = +15 percent per stack ($572767s1) on Serpent's Fang (EffectSpellClassMask[1] 16777216 = SpellFamilyFlags[1] of 552783): the mean ratio of Serpent's Fang hits at 3 stacks (cap, the aura is cast for real 3 times before every treatment cast) over without is 1.45 (additive percent stacks: 3 x 15; the first run read +44.06 and +43.42 percent with a stack count drifting between 1 and 3 at the 8000 ms cooldown spacing, so the exact stack count is set); band: the larger of 5 percent of 45 and 2 points, which excludes 1.15 and 1.30. 706007 Effect[0] casts it at every Fang (AscensionVenomancerAbilities.cpp:181-183). Reference search 2026-12-01: 572767 72 applications in 2 logs; 706007 passive, 0 events."
+    },
+    {
+      "spell": 706023,
+      "name": "Intoxicating Venoms (Mycosis with Debilitating Venom still casting at 1900 ms)",
+      "kind": "metric_delta",
+      "variant": "debilitating_held",
+      "label_suffix": "debilitating_held",
+      "quote": "Debilitating Venom: Reduces the cast time by $s1%.",
+      "trigger_spell": 804986,
+      "gate_spell": 706023,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "setup_casts": [
+        805731
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "cast_power": 1500,
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 1,
+      "wait_ms": 1900,
+      "expire_ms": 4500,
+      "game_time": {
+        "after": [
+          1890,
+          1970
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Mycosis 804986 has a 2500 ms cast time (CastingTimeIndex 19, SpellCastTimes.dbc); Debilitating Venom 805731 Effect[1] aura 108 SPELLMOD_CASTING_TIME on Mycosis with BasePoints -1 + 1 = 0 percent by itself; Intoxicating Venoms 706023 Effect[0] aura 107 SPELLMOD_EFFECT2 BasePoints -21 + 1 = -20 ($s1 = 20) on its mask: -20 percent, 2000 ms (AscensionVenomancerVenomTalents.cpp:51-60, 91-107). A real 805731 cast activates the venom in both phases; the talent is learned between them (before: still casting at 2100 ms). The cast is still casting [1890, 1970] ms after it starts (10 percent under 2000 is 1800 ms) and finished by [1890, 1970] (10 percent over is 2200 ms). Reference search 2026-12-01 (coa-history spell, 186 logs): 805731: 2 casts in 2 logs; 706023 passive; ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 706023,
+      "name": "Intoxicating Venoms (Mycosis with Debilitating Venom finished at 2100 ms)",
+      "kind": "metric_delta",
+      "variant": "debilitating_done",
+      "label_suffix": "debilitating_done",
+      "quote": "Debilitating Venom: Reduces the cast time by $s1%.",
+      "trigger_spell": 804986,
+      "gate_spell": 706023,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "setup_casts": [
+        805731
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "cast_power": 1500,
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 2100,
+      "expire_ms": 4500,
+      "game_time": {
+        "after": [
+          2090,
+          2170
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Mycosis 804986 has a 2500 ms cast time (CastingTimeIndex 19, SpellCastTimes.dbc); Debilitating Venom 805731 Effect[1] aura 108 SPELLMOD_CASTING_TIME on Mycosis with BasePoints -1 + 1 = 0 percent by itself; Intoxicating Venoms 706023 Effect[0] aura 107 SPELLMOD_EFFECT2 BasePoints -21 + 1 = -20 ($s1 = 20) on its mask: -20 percent, 2000 ms (AscensionVenomancerVenomTalents.cpp:51-60, 91-107). A real 805731 cast activates the venom in both phases; the talent is learned between them (before: still casting at 2100 ms). The cast is still casting [2090, 2170] ms after it starts (10 percent under 2000 is 1800 ms) and finished by [2090, 2170] (10 percent over is 2200 ms). Reference search 2026-12-01 (coa-history spell, 186 logs): 805731: 2 casts in 2 logs; 706023 passive; ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 707224,
+      "name": "Venoxis Rage (a Mycosis hit enrages the owned Fungarian)",
+      "kind": "metric_delta",
+      "variant": "enrage_applies",
+      "label_suffix": "enrage_applies",
+      "quote": "Your Mycosis now enrages your Fungarians for $805431d,",
+      "trigger_spell": 804986,
+      "target": "dummy",
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 45896,
+        "spell": 805431
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 4500,
+      "expire_ms": 19000,
+      "void_on_cast_failure": true,
+      "observe_source": "Venoxis Rage 707224 Effect[0] aura 42 (AscensionVenomancerEvents.cpp Check case 707224 passes a damage event of the owner from Mycosis 804986, Proc casts Venoxis Rage 805431 on every owned Fungarian 45896; 805431 Spell.dbc DurationIndex 32 = 6000 ms ($805431d)). Fungarian 45896 is summoned by a real Fungal Assailant 504344 at the dummy (20000 ms) before every Mycosis. The owned creatures of entry 45896 holding aura 805431 count 0 before the learn (control: a real Mycosis without 707224) and 1 after a real Mycosis with it. Reference search 2026-12-01 (coa-history spell, 186 logs): 805431: 8 aura applications in 3 logs; 707224: 0 events (passive); ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "learn": [
+        504344
+      ],
+      "setup_casts": [
+        504344
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 1800,
+      "cast_power": 1500
+    },
+    {
+      "spell": 707224,
+      "name": "Venoxis Rage (the enrage lasts 6000 ms)",
+      "kind": "metric_delta",
+      "variant": "enrage_duration",
+      "label_suffix": "enrage_duration",
+      "quote": "Your Mycosis now enrages your Fungarians for $805431d,",
+      "trigger_spell": 804986,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 45896,
+        "spell": 805431
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 8140,
+      "expiry_wait_ms": 600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          8130,
+          8210
+        ],
+        "expired": [
+          8730,
+          8810
+        ]
+      },
+      "observe_source": "Venoxis Rage 707224 Effect[0] aura 42 (AscensionVenomancerEvents.cpp Check case 707224 passes a damage event of the owner from Mycosis 804986, Proc casts Venoxis Rage 805431 on every owned Fungarian 45896; 805431 Spell.dbc DurationIndex 32 = 6000 ms ($805431d)). Fungarian 45896 is summoned by a real Fungal Assailant 504344 at the dummy (20000 ms) before every Mycosis.  The read is the aura (or creature) present 8130 to 8210 ms after the cast start (10% under the duration is 7900 ms) and gone 8730 to 8810 ms after it (10% over is 9100 ms); the before phase withholds the cast (control: absent). Reference search 2026-12-01 (coa-history spell, 186 logs): 805431: 8 aura applications and 6 removals in 3 logs; 707224: 0 events (passive); ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "learn": [
+        504344
+      ],
+      "setup_casts": [
+        504344
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 1800,
+      "cast_power": 1500
+    },
+    {
+      "spell": 706023,
+      "kind": "fixed_count",
+      "name": "Intoxicating Venoms (Adrenal Venom: Mycosis strikes one more target)",
+      "variant": "adrenal_targets",
+      "label_suffix": "adrenal_targets",
+      "quote": "Adrenal Venom: Strikes $s3 additional nearby target.",
+      "expected": 1,
+      "radius": 8,
+      "far_dummy": true,
+      "metric": "spell_damage_count",
+      "cast_spell": 804986,
+      "target_rank": 804986,
+      "repeats": 3,
+      "settle_ms": 3300,
+      "auras": [
+        [
+          823764,
+          1
+        ],
+        [
+          805775,
+          1
+        ]
+      ],
+      "learn": [
+        706023
+      ],
+      "count_primary": false,
+      "radius_reason": "Mycosis 804986 Effect[0] TARGET_UNIT_TARGET_ENEMY with EffectChainTarget 1 (Spell.dbc); Adrenal Venom 805775 Effect[1] aura 107 SPELLMOD_JUMP_TARGETS (op 17) BasePoints -1 + 1 = 0 on Mycosis, raised by Intoxicating Venoms 706023 Effect[2] (SPELLMOD_EFFECT2 on it) to 1 ($s3 = 1 additional target): the chain search adds one target (Spell::SearchChainTargets, jump radius 10 yd for a magic spell, Spell.cpp:2218-2221), so the additional dummies stand inside 8 yd of the primary and one beyond it. Adrenal Venom 805775 is set on the caster as a precondition fixture in both phases (the subject is the talent, not the venom); Mycosis is cast for real. Reference search 2026-12-01 (coa-history spell 805775, 186 logs): see the Adrenal Venom entries; 706023 passive; installed Spell.dbc governs."
+    },
+    {
+      "spell": 706023,
+      "name": "Intoxicating Venoms (Blight Venom: Mycosis lengthens Spore by 4000 ms)",
+      "kind": "metric_delta",
+      "variant": "blight_extends",
+      "label_suffix": "blight_extends",
+      "quote": "Blight Venom: Extends the duration of Spore on the target by $/1000;706454s1 sec.",
+      "trigger_spell": 804986,
+      "gate_spell": 706023,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "setup_casts": [
+        805776,
+        804983
+      ],
+      "setup_cast_targets": [
+        "caster",
+        "dummy"
+      ],
+      "setup_wait_ms": 1700,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 1500,
+      "metric": "aura",
+      "fields": {
+        "spell": 804983,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 24450,
+      "expiry_wait_ms": 700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          24440,
+          24540
+        ],
+        "expired": [
+          25140,
+          25240
+        ]
+      },
+      "game_time_anchor": {
+        "setup_spell": 804983,
+        "after": [
+          26140,
+          26240
+        ],
+        "expired": [
+          26840,
+          26940
+        ],
+        "source": "Spore 804983 DurationIndex 86 = 21000 ms, applied 1500 ms (CastingTimeIndex 16) after its cast stamp; Intoxicating Venoms 706454 Effect[0] ADD_AURA_DURATION +4000 ms (BasePoints 3999 + 1): the aura ends 26500 ms after the Spore cast stamp; the windows hold it at 26150..26240 ms (8.75 percent under the extension) and gone at 26840..26940 ms (8.5 percent over), both inside the 10 percent band; unextended it ends at 22500 ms"
+      },
+      "observe_source": "Blight Venom 805776 is activated by a real cast and a real Spore 804983 is cast at the dummy 1700 ms later; Mycosis 804986 follows, and with Intoxicating Venoms 706023 learned (the gate, only in the treatment phase, which alone casts) the proc 706454 (Effect[0] SPELL_EFFECT_ASCENSION_MODIFY_AURA_DURATION, MiscValue 804983, CasterAuraSpell 805776) lengthens the Spore on the target by 4000 ms ($/1000;706454s1; AscensionVenomancerVenomTalents.cpp:244). The before phase casts nothing (control: absent). Reference search 2026-12-01 (coa-history spell 804983, 186 logs): 116 periodic damage events in 2 logs; 706023 passive; installed Spell.dbc governs."
     }
   ],
   "player_observations": [],
