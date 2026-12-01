@@ -233,7 +233,52 @@
   "talent_modifiers": [],
   "rotation": [],
   "stack": [],
-  "behaviours": [],
+  "behaviours": [
+    {
+      "spell": 803617,
+      "name": "Celestial Awakening (resurrects a dead ally with 820 health and 1030 mana; refused in combat)",
+      "kind": "peaceful_resurrect",
+      "variant": "peaceful",
+      "label_suffix": "peaceful",
+      "quote": "Brings a dead ally back to life with $s1 Health",
+      "ally_class": 26,
+      "claims": [
+        {
+          "claim": "health",
+          "quote": "Brings a dead ally back to life with $s1 Health"
+        },
+        {
+          "claim": "mana",
+          "quote": "and $q1 Mana."
+        },
+        {
+          "claim": "refusal",
+          "quote": "Cannot be cast when in combat."
+        }
+      ],
+      "observe_source": "Spell.dbc 803617 Celestial Awakening Rank 6 Effect[0] SPELL_EFFECT_RESURRECT_NEW (113) EffectBasePoints 819 + DieSides 1 = 820 health ($s1), EffectMiscValue 1030 mana ($q1), Attributes SPELL_ATTR0_NOT_IN_COMBAT_ONLY_PEACEFUL. peaceful_resurrect proves the unoffered control, the out-of-combat resurrect to 820 health and 1030 mana on a Starcaller ally (class 26), and the in-combat refusal with SPELL_FAILED_AFFECTING_COMBAT (1). Cultist 803599 is the same shape. combat_cast 805546 Moonlit Slumber (instant hostile Moon Priest spell) puts the caster in combat at the dummy, because the swing of the Moon Guard default weapon did not reach combat in the first run (combat_fighting 0).",
+      "combat_cast": 805546
+    },
+    {
+      "spell": 803635,
+      "name": "Tidal Rebirth (usable in combat)",
+      "kind": "cast_combat",
+      "quote": "This spell is usable in combat.",
+      "observe_source": "Spell.dbc 803635 Tidal Rebirth Rank 3 Effect[0] SPELL_EFFECT_RESURRECT_NEW (113); Attributes carry no SPELL_ATTR0_NOT_IN_COMBAT_ONLY_PEACEFUL (NOT_SHAPESHIFTED only), so the stock refusal SPELL_FAILED_AFFECTING_COMBAT never applies. The caster attacks the dummy (combat reads 1) and casts 803635 at the dead ally while fighting: cast_failure reads 0. Necromancer 803605 is the same shape."
+    },
+    {
+      "spell": 803635,
+      "name": "Tidal Rebirth (revive with 820 health and 1030 mana)",
+      "kind": "cast_combat",
+      "variant": "revive",
+      "label_suffix": "revive",
+      "quote": "Instantly brings a dead ally back to life with $s1 health",
+      "cast_spell": 803635,
+      "resurrect": true,
+      "resurrect_amounts": true,
+      "observe_source": "Spell.dbc 803635 Effect[0] 113 SPELL_EFFECT_RESURRECT_NEW, EffectBasePoints 819 + DieSides 1 = 820 health ($s1), EffectMiscValue 1030 mana ($q1). The dead ally answers CMSG_RESURRECT_RESPONSE 348 before any cast and stays dead (control); after the cast made in combat it answers again and must be alive, with health and mana read with its regeneration off. Necromancer 803605 is the same shape (ADR 0537)."
+    }
+  ],
   "player_observations": [],
   "player_tooltip_readings": [],
   "hit_notes": [],
