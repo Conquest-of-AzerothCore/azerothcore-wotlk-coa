@@ -24,7 +24,10 @@
       },
       {
         "claim": "and allies Replenishment.",
-        "labels": []
+        "labels": [
+          "92142 behaviour_metric_delta ally_replenish",
+          "92142 behaviour_metric_delta ally_outsider"
+        ]
       }
     ],
     "kind": "claim",
@@ -37,7 +40,7 @@
       {
         "claim": "within $706032d",
         "labels": [
-          "92142 spell_duration 706032 #1"
+          "706032 behaviour_metric_delta rot_lich_duration"
         ]
       },
       {
@@ -54,18 +57,20 @@
       {
         "claim": "Replenishes $s1% of maximum mana",
         "labels": [
-          "92142 effect_value 1257670e0 #2"
+          "1257670 behaviour_metric_delta replenish_share"
         ]
       },
       {
         "claim": "for $1257669d",
         "labels": [
-          "92142 spell_duration 1257669 #3"
+          "1257670 behaviour_metric_delta replenish_duration"
         ]
       },
       {
         "claim": "per 5 sec",
-        "labels": []
+        "labels": [
+          "1257670 behaviour_metric_delta period_5s"
+        ]
       }
     ],
     "kind": "claim"
@@ -259,21 +264,25 @@
     "spell": 300959,
     "clause": "Increases the spell haste of all party and raid members by $s1%.",
     "labels": [
-      "300959 effect_value e0 #0"
+      "300959 behaviour_party_stat_ratio party_haste"
     ],
     "kind": "claim"
   },
   {
     "spell": 300959,
     "clause": "Does not stack with similar effects.",
-    "labels": [],
+    "labels": [
+      "300959 behaviour_metric_delta no_stack",
+      "300959 behaviour_metric_delta no_stack_aura"
+    ],
     "kind": "claim"
   },
   {
     "spell": 300959,
     "clause": "In addition, the range of your Rot spells is increased by $s2%",
     "labels": [
-      "300959 effect_value e1 #1"
+      "300959 behaviour_metric_delta range_extended",
+      "300959 behaviour_metric_delta range_capped"
     ],
     "kind": "claim"
   },
@@ -281,7 +290,8 @@
     "spell": 300959,
     "clause": "and the threat they generate is reduced by $s3%.",
     "labels": [
-      "300959 effect_value e2 #2"
+      "300959 behaviour_threat_slope 572156 threat_control",
+      "300959 behaviour_threat_slope 572156 threat"
     ],
     "kind": "claim"
   },
@@ -595,7 +605,7 @@
     "spell": 503919,
     "clause": "Increases the damage of Wilt by $s2%",
     "labels": [
-      "503919 effect_value e1 #0"
+      "503919 behaviour_hit_ratio wilt_damage"
     ],
     "kind": "claim"
   },
@@ -606,13 +616,13 @@
       {
         "claim": "and it now increases the chance to hit the target with spells by $572059s1%",
         "labels": [
-          "503919 effect_value 572059e0 #1"
+          "503919 behaviour_metric_delta hit_taken"
         ]
       },
       {
         "claim": "for $572059d",
         "labels": [
-          "503919 spell_duration 572059 #2"
+          "503919 behaviour_metric_delta debuff_duration"
         ]
       }
     ],
@@ -655,7 +665,7 @@
     "spell": 503930,
     "clause": "Increases Mycosis's damage through Fungal Growth stacks by $s1%.",
     "labels": [
-      "503930 effect_value e0 #0"
+      "503930 behaviour_hit_ratio stack_bonus"
     ],
     "kind": "claim"
   },
@@ -995,7 +1005,8 @@
     "spell": 504361,
     "clause": "Harmful critical strikes now increase the duration of Wilt by $/1000;504360s1 sec.",
     "labels": [
-      "504361 effect_value 504360e0 #0"
+      "504361 behaviour_metric_delta wilt_extend_held",
+      "504361 behaviour_metric_delta wilt_extend_gone"
     ],
     "kind": "claim"
   },
@@ -1428,7 +1439,7 @@
       {
         "claim": "Increases the damage of Serpent's Fang by $s1%",
         "labels": [
-          "560194 effect_value e0 #0"
+          "560194 behaviour_hit_ratio sp_zero"
         ]
       },
       {
@@ -1610,7 +1621,7 @@
       {
         "claim": "Increases the damage of Serpent's Fang by $s1%",
         "labels": [
-          "561349 effect_value e0 #0"
+          "561349 behaviour_hit_ratio sp_zero"
         ]
       },
       {
@@ -3174,7 +3185,7 @@
     "spell": 706025,
     "clause": "Increases the damage of Venom Bolt by $s1%",
     "labels": [
-      "706025 effect_value e0 #0"
+      "706025 behaviour_hit_ratio damage"
     ],
     "kind": "claim"
   },
@@ -3182,7 +3193,7 @@
     "spell": 706025,
     "clause": "and its critical strike chance by $s2%.",
     "labels": [
-      "706025 effect_value e1 #1"
+      "706025 behaviour_metric_delta crit_chance"
     ],
     "kind": "claim"
   },
@@ -3299,7 +3310,7 @@
     "spell": 706209,
     "clause": "Increases your spell critical damage by $s2%.",
     "labels": [
-      "706209 effect_value e1 #0"
+      "706209 behaviour_hit_ratio crit_damage"
     ],
     "kind": "claim"
   },
@@ -3982,7 +3993,7 @@
     "spell": 707870,
     "clause": "Increases the damage of Venom Bolt by $s1%",
     "labels": [
-      "707870 effect_value e0 #0"
+      "707870 behaviour_hit_ratio damage"
     ],
     "kind": "claim"
   },
@@ -3990,7 +4001,7 @@
     "spell": 707870,
     "clause": "and its critical strike chance by $s2%.",
     "labels": [
-      "707870 effect_value e1 #1"
+      "707870 behaviour_metric_delta crit_chance"
     ],
     "kind": "claim"
   },
@@ -4059,7 +4070,7 @@
     "spell": 712480,
     "clause": "Increases the damage of Venom Bolt by $s1%",
     "labels": [
-      "712480 effect_value e0 #0"
+      "712480 behaviour_hit_ratio damage"
     ],
     "kind": "claim"
   },
@@ -4067,7 +4078,7 @@
     "spell": 712480,
     "clause": "and its critical strike chance by $s2%.",
     "labels": [
-      "712480 effect_value e1 #1"
+      "712480 behaviour_metric_delta crit_chance"
     ],
     "kind": "claim"
   },
@@ -5959,7 +5970,7 @@
     "spell": 572869,
     "clause": "Inject an enemy with parasitic spores, dealing ${$m2+0+$spn*.175} Shadow damage,",
     "labels": [
-      "572869 effect_value e1 #0"
+      "572869 behaviour_metric_delta direct_sp0"
     ],
     "kind": "claim"
   },
@@ -5970,13 +5981,13 @@
       {
         "claim": "over $d.",
         "labels": [
-          "572869 aura_duration_ms #1"
+          "572869 behaviour_metric_delta duration_expiry"
         ]
       },
       {
         "claim": "plus an additional $o1",
         "labels": [
-          "572869 effect_value #4"
+          "572869 behaviour_metric_delta dot_total"
         ]
       }
     ],
@@ -5996,7 +6007,9 @@
     "claims": [
       {
         "claim": "drop a Mushroom below the target",
-        "labels": []
+        "labels": [
+          "572869 behaviour_metric_delta mushroom_below"
+        ]
       },
       {
         "claim": "that explodes after 2 sec,",
@@ -6020,7 +6033,7 @@
       {
         "claim": "Increases the damage of your poison effects by $s1%",
         "labels": [
-          "804984 effect_value e0 #0"
+          "804984 behaviour_hit_ratio above50"
         ]
       },
       {
@@ -6941,7 +6954,8 @@
     "spell": 805900,
     "clause": "Reduces the cast time of Venom Bolt by $/1000;S1 sec.",
     "labels": [
-      "805900 effect_value e0 #0"
+      "805900 behaviour_metric_delta venom_bolt_cast",
+      "805900 behaviour_metric_delta mycosis_control"
     ],
     "kind": "claim"
   },
