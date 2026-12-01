@@ -543,7 +543,7 @@
       {
         "claim": "for $504377d",
         "labels": [
-          "503856 spell_duration 504377 #1"
+          "503856 behaviour_metric_delta curse_duration"
         ]
       }
     ],
@@ -557,12 +557,14 @@
       {
         "claim": "Dealing damage with Serpent's Fang, Claw Strike, or Venom Fang on an enemy that is cursed will deal damage for an additional $504792s1% of the value",
         "labels": [
-          "503856 effect_value 504792e0 #2"
+          "503856 behaviour_metric_delta curse_damage"
         ]
       },
       {
         "claim": "Dealing healing with Serpent's Fang, Claw Strike, or Venom Fang on an enemy that is cursed will heal them for an additional $504792s1% of the value",
-        "labels": []
+        "labels": [
+          "503856 behaviour_metric_delta curse_heal"
+        ]
       }
     ],
     "kind": "claim"
@@ -571,7 +573,7 @@
     "spell": 503856,
     "clause": "and heal you for ${$504376m1+$504376ppl1}.",
     "labels": [
-      "503856 effect_value 504376e0 #3"
+      "503856 behaviour_metric_delta curse_self_heal"
     ],
     "kind": "claim"
   },
@@ -720,13 +722,13 @@
       {
         "claim": "Critical strikes with Venom Bolt, Hivebreak, or Venom Fang now increase your movement speed by $503977s1%",
         "labels": [
-          "503976 effect_value 503977e0 #0"
+          "503976 behaviour_metric_delta speed"
         ]
       },
       {
         "claim": "for $503977d",
         "labels": [
-          "503976 spell_duration 503977 #1"
+          "503976 behaviour_metric_delta speed_duration"
         ]
       }
     ],
@@ -4411,7 +4413,8 @@
       {
         "claim": "Bite an enemy for ${$m1+0+$spn*.4} Nature damage.",
         "labels": [
-          "502903 effect_value e0 #0"
+          "502903 behaviour_metric_delta damage_base",
+          "502903 behaviour_metric_delta damage_sp"
         ]
       },
       {
@@ -5239,7 +5242,7 @@
     "spell": 503172,
     "clause": "dealing ${$m1+0} Nature damage, scaling with your Stamina.",
     "labels": [
-      "503172 effect_value e0 #1"
+      "503172 behaviour_metric_delta damage_base"
     ],
     "kind": "claim"
   },
@@ -5247,7 +5250,7 @@
     "spell": 503172,
     "clause": "Generates $/10;800001s3 Rage.",
     "labels": [
-      "503172 effect_value 800001e2 #2"
+      "503172 behaviour_metric_delta rage"
     ],
     "kind": "claim"
   },
@@ -5338,7 +5341,7 @@
       {
         "claim": "for $d,",
         "labels": [
-          "803525 aura_duration_ms #0"
+          "803525 behaviour_metric_delta eggs_last"
         ]
       },
       {
@@ -5352,7 +5355,8 @@
     "spell": 803525,
     "clause": "enemies who walk over the eggs take ${$807611m1*$<scalingbp>+$spn*1.5} Nature damage",
     "labels": [
-      "803525 effect_value 807611e0 #1"
+      "803525 behaviour_metric_delta damage_base",
+      "803525 behaviour_metric_delta damage_sp"
     ],
     "kind": "claim"
   },
@@ -5363,12 +5367,14 @@
       {
         "claim": "and are rooted for $803724d",
         "labels": [
-          "803525 spell_duration 803724 #2"
+          "803525 behaviour_metric_delta root_creature"
         ]
       },
       {
         "claim": "(6 sec vs players)",
-        "labels": []
+        "labels": [
+          "803525 behaviour_metric_delta root_player"
+        ]
       },
       {
         "claim": "and then attacked by Spiderlings.",
@@ -5382,25 +5388,34 @@
   {
     "spell": 803525,
     "clause": "Damage caused may interrupt the effect.",
-    "labels": [],
+    "labels": [
+      "803525 behaviour_metric_delta root_broken"
+    ],
     "kind": "claim"
   },
   {
     "spell": 803525,
     "clause": "You can have a maximum of 6 Brood Traps active at once.",
-    "labels": [],
+    "labels": [
+      "803525 behaviour_metric_delta trap_cap"
+    ],
     "kind": "claim"
   },
   {
     "spell": 803525,
     "clause": "Usable while Skulking.",
-    "labels": [],
+    "labels": [
+      "803525 behaviour_metric_delta skulk_kept",
+      "803525 behaviour_metric_delta skulk_control"
+    ],
     "kind": "claim"
   },
   {
     "spell": 803525,
     "clause": "Cannot be used in combat.",
-    "labels": [],
+    "labels": [
+      "803525 behaviour_metric_delta in_combat_refused"
+    ],
     "kind": "claim"
   },
   {
@@ -5446,7 +5461,7 @@
       {
         "claim": "for $d.",
         "labels": [
-          "803655 aura_duration_ms #2"
+          "803655 behaviour_metric_delta duration"
         ]
       },
       {
@@ -5509,7 +5524,7 @@
       {
         "claim": "for $d.",
         "labels": [
-          "803657 aura_duration_ms #2"
+          "803657 behaviour_metric_delta duration"
         ]
       },
       {
@@ -5576,8 +5591,7 @@
     "spell": 804687,
     "clause": "Reduces the duration of all poison effects used on you by $s1%,",
     "labels": [
-      "804687 effect_value e0 #0",
-      "804687 aura_amount e0 #0"
+      "804687 behaviour_metric_delta poison_duration"
     ],
     "kind": "claim"
   },
@@ -5585,8 +5599,7 @@
     "spell": 804687,
     "clause": "and reduces all periodic Magic damage taken by $s2%.",
     "labels": [
-      "804687 effect_value e1 #1",
-      "804687 aura_amount e1 #1"
+      "804687 behaviour_hit_ratio periodic_taken"
     ],
     "kind": "claim"
   },
@@ -5684,7 +5697,7 @@
       {
         "claim": "for $d.",
         "labels": [
-          "804962 aura_duration_ms #1"
+          "804962 behaviour_metric_delta duration"
         ]
       }
     ],
@@ -5982,7 +5995,7 @@
       {
         "claim": "for $d.",
         "labels": [
-          "804978 aura_duration_ms #0"
+          "804978 behaviour_metric_delta duration"
         ]
       },
       {
@@ -5999,8 +6012,7 @@
       {
         "claim": "and their movement speed is slowed by $s1%.",
         "labels": [
-          "804978 effect_value e0 #1",
-          "804978 aura_amount e0 #1"
+          "804978 behaviour_metric_delta slow"
         ]
       },
       {
@@ -6314,7 +6326,8 @@
       {
         "claim": "preventing any spell from that school from being cast for $d.",
         "labels": [
-          "805096 aura_duration_ms #0"
+          "805096 behaviour_metric_delta lockout_held",
+          "805096 behaviour_metric_delta lockout_free"
         ]
       },
       {
@@ -6333,7 +6346,7 @@
       {
         "claim": "for $d.",
         "labels": [
-          "805097 aura_duration_ms #0"
+          "805097 behaviour_metric_delta duration"
         ]
       },
       {
@@ -6782,13 +6795,13 @@
       {
         "claim": "to increase your haste by $805894s1%",
         "labels": [
-          "805775 effect_value 805894e0 #2"
+          "805775 behaviour_metric_delta haste"
         ]
       },
       {
         "claim": "for $805894d,",
         "labels": [
-          "805775 spell_duration 805894 #3"
+          "805775 behaviour_metric_delta haste_duration"
         ]
       }
     ],
@@ -6799,7 +6812,7 @@
     "spell": 805775,
     "clause": "stacking $805894u times.",
     "labels": [
-      "805775 max_stacks 805894 #4"
+      "805775 behaviour_metric_delta haste_stack_cap"
     ],
     "kind": "claim"
   },
@@ -7399,7 +7412,7 @@
       {
         "claim": "Lure an enemy, attracting their attention for $d",
         "labels": [
-          "807759 aura_duration_ms #0"
+          "807759 behaviour_metric_delta duration"
         ]
       },
       {
@@ -7414,7 +7427,9 @@
   {
     "spell": 807759,
     "clause": "Does not break stealth.",
-    "labels": [],
+    "labels": [
+      "807759 behaviour_metric_delta stealth_kept"
+    ],
     "kind": "claim"
   },
   {
