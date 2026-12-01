@@ -48,7 +48,7 @@ in one `verify_all.py` invocation and judges each generation against its count o
 
 ```sh
 python3 -B conformance.py rerun [--class N]... [--records FILE] [--out DIR] [--gameplay-jobs N] \
-  [--gameplay-db-workers N] [--settings FILE]
+  [--gameplay-db-workers N] [--settings FILE] [--tool-jobs N]
 ```
 
 `--class` narrows the selection (an unfinished class is refused). `--out` must be new or empty; it defaults to
@@ -56,7 +56,11 @@ python3 -B conformance.py rerun [--class N]... [--records FILE] [--out DIR] [--g
 and `--settings` are passed to `verify_all.py`. The command always passes `--gameplay-cpu-spread`, which starts each
 simulated worldserver pinned to one L3 cache group and pins nothing on a CPU with a single L3 (see
 `docs/coa/verification.md`, Several simulated servers); `rerun.json` `gameplay` records `cpu_spread` and each
-server's `cpu_affinity`.
+server's `cpu_affinity`. `--tool-jobs` runs that many `generate` commands at once, then that many `compare` commands
+(default: the number of selected generations, at most half the CPU count; `1` runs them one after the other). Each
+writes only under its own `--out` directory and log; `rerun.json` keeps the entries in selection order, the
+`generate` and `compare` phases are the wall time of the whole stage, and a failing `generate` starts no new one and
+stops the run naming the first failing generation in selection order.
 
 The records map is a JSON object from `<class_name>/<generation>` to the compare output directory of its count of
 record, relative paths resolved against the map's folder:

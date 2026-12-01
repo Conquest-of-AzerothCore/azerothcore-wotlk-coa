@@ -171,6 +171,10 @@ At this tree `snapshots.py` lists 9 finished classes (Ranger included) and 10 ge
   - six of the seven failed cases came from one Cultist scenario
     (`conformance-cultist-behaviour-804777-gossip-ritual-gossip-ritual`) leaking an unowned summon onto its lane; the
     seventh is a Templar striker without a hit bonus (hypothesis). Neither is fixed here.
+- `--tool-jobs N` (default: the generation count, at most half the CPU count) runs the per-generation `generate` and
+  `compare` commands concurrently in threads, because the two loops ran one after the other; `1` keeps that serial
+  order. Each command writes only under its own `--out` and log, and the entries, the diff and `rerun.json` keep the
+  selection order; tests in `test_rerun.py` (`ToolJobsTest`).
 - Phase 3 of the design reuses `rerun_entries`, `RerunOptions` and `rerun_invocation` to narrow the selection.
 - The `docs/coa/class-conformance.md` 14.5 rule, `docs/coa/verification.md` and the conformance README name the one
   command.
