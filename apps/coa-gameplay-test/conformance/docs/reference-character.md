@@ -82,6 +82,14 @@ read (`values.equip_requirement`, `values.weapon_requirement`, `compare.read_tok
 entry keep the DBC mask. `check_server_inventory_masks` refuses an entry without a source, and `server_requirement` a
 mask that drops a DBC bit. Witch Hunter: 501349 = 71335936 (`AscensionClassMechanics.cpp:1006-1019`, `:1225-1227`).
 
+`form_before_power` [spell ids] names the forms whose generated `set_aura` fixture must precede the power fixture
+(a shapeshift reapplied after `set_power` clamps Rage to 0; ADR
+[1410](../../../../docs/adr/1410-a-class-can-set-its-forms-before-the-power-fixture.md), provisional).
+`ManifestWriter.add` runs `hoisted_forms`: inside a run of caster `set_power`, `reset_cooldown`, `add_item` and
+`set_aura` steps, a listed caster `set_aura` after the run's first `set_power` moves to just before it; any other step
+ends the run, so nothing crosses a cast or a read. `check_form_before_power` refuses a value that is not a non-empty
+list of distinct positive ids. Without the field the scenario is unchanged. Venomancer: 800841, 803183, 804980.
+
 `rank_hit_effects` {rank id: {`hit_mean`, `periodic_total`, `source`}} names the effect each hit label of a rank
 models when its tooltip states a direct hit and a periodic total that both own tokens (`hits.hit_kind` otherwise
 refuses the rank as several hit models; ADR [0920](../../../../docs/adr/0920-a-rank-can-split-its-direct-hit-from-its-periodic-total.md)).

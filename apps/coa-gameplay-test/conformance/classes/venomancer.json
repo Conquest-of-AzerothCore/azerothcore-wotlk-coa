@@ -24260,5 +24260,10 @@
       ],
       "arithmetic": "the tooltip negates the negative attack power points with -(...) (${-($706000ppl1+$706000m1)} = +234.2 while CalcValue returns -234); ap_amount reads the live aura amount of 706000 effect 0 on the dummy after a real Pinch cast: -234, the tooltip's magnitude with the reduction sign"
     }
+  ],
+  "form_before_power": [
+    800841,
+    803183,
+    804980
   ]
 }

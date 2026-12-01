@@ -30,6 +30,8 @@ WEAPON_REQUIREMENT_FIELDS = EQUIP_FIELDS + ATTACK_FIELDS
 INVENTORY_TYPE_MASK_FIELD = 'EquippedItemInventoryTypeMask'
 SERVER_INVENTORY_MASKS = 'server_inventory_masks'
 WEAPON_SET_SPELLS = 'weapon_set_spells'
+FORM_BEFORE_POWER = 'form_before_power'
+FIXTURE_RUN_ACTIONS = frozenset({'set_power', 'reset_cooldown', 'add_item', 'set_aura'})
 EQUIPMENT_SLOT_RANGED = 17
 MAIN_HAND, OFF_HAND, RANGED = 'main_hand', 'off_hand', 'ranged'
 WEAPON_SET_HANDS = ((MAIN_HAND, EQUIPMENT_SLOT_MAIN_HAND), (OFF_HAND, EQUIPMENT_SLOT_OFF_HAND),
@@ -173,6 +175,55 @@ def check_weapon_set_relearns(class_file: dict, key: str, scenario: dict) -> Non
             known.add(spell)
 
 
+def check_form_before_power(class_file: dict) -> None:
+    if FORM_BEFORE_POWER not in class_file:
+        return
+    forms = class_file[FORM_BEFORE_POWER]
+    if (not isinstance(forms, list) or not forms
+            or any(isinstance(form, bool) or not isinstance(form, int) or form <= 0 for form in forms)
+            or len(set(forms)) != len(forms)):
+        raise ValueError(f'{FORM_BEFORE_POWER} must be a non-empty list of distinct positive spell ids, not {forms!r}')
+
+
+def in_fixture_run(step: dict) -> bool:
+    return step.get('actor') == CASTER and step.get('action') in FIXTURE_RUN_ACTIONS
+
+
+def is_hoisted_form(step: dict, forms: frozenset[int]) -> bool:
+    return step.get('action') == 'set_aura' and 'target' not in step and step.get('spell') in forms
+
+
+def hoisted_run(run: list[dict], forms: frozenset[int]) -> list[dict]:
+    first_power = next((index for index, step in enumerate(run) if step['action'] == 'set_power'), None)
+    if first_power is None:
+        return run
+    tail = run[first_power:]
+    return (run[:first_power] + [step for step in tail if is_hoisted_form(step, forms)]
+            + [step for step in tail if not is_hoisted_form(step, forms)])
+
+
+def hoisted_forms(class_file: dict, scenario: dict) -> dict:
+    forms = frozenset(class_file.get(FORM_BEFORE_POWER, ()))
+    if not forms:
+        return scenario
+    steps = scenario['steps']
+    result: list[dict] = []
+    index = 0
+    while index < len(steps):
+        if not in_fixture_run(steps[index]):
+            result.append(steps[index])
+            index += 1
+            continue
+        end = index
+        while end < len(steps) and in_fixture_run(steps[end]):
+            end += 1
+        result += hoisted_run(steps[index:end], forms)
+        index = end
+    if result == steps:
+        return scenario
+    return {**scenario, 'steps': result}
+
+
 def check_server_inventory_masks(class_file: dict) -> None:
     for spell_id, entry in class_file.get(SERVER_INVENTORY_MASKS, {}).items():
         if set(entry) != {'mask', 'source'}:
@@ -203,6 +254,7 @@ def class_file_among(paths: list[Path], class_id: int) -> dict:
                 check_weapon_sets(class_file)
             check_weapon_set_spells(class_file)
             check_server_inventory_masks(class_file)
+            check_form_before_power(class_file)
             return class_file
     raise ValueError(f'No class file for class {class_id}')
 
