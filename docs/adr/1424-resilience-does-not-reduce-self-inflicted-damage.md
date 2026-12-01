@@ -83,5 +83,9 @@ unchanged.
 - `check_reaper_power_coefficients.py` judges `570097` on the landed hit again (slope against 0.36 x m x armor factor,
   and each arm's landed mean against (660 + 0.36 x AP) x m x armor factor, +-5%); its `read: probe` mode is removed.
 - Finished-class snapshot digests are generation-only and do not read the engine (ADR 0590). Section 14.5 of the
-  class conformance guide asks for a per-class generation rerun after an engine-file change; it was not run here,
-  the impact search above found no finished-class spell on the changed path.
+  class conformance guide asks for a per-class generation rerun after an engine-file change. It was run for the
+  finished classes: fresh generations of the nine finished class files and the Templar stack matched their committed
+  digests, and every generated scenario naming Resilient Constitution `552011` or a self-hit spell of the impact
+  search (Templar 2, Necromancer 9, Primalist 4) ran with the three catalog scenarios above, after the self-hit fix
+  (gameplay `20261130-215708`) and again after the reflection fix (gameplay `20261201-123129`); VERIFY ALL: PASSED,
+  18/18 each, 0 alerts in the class compares.
