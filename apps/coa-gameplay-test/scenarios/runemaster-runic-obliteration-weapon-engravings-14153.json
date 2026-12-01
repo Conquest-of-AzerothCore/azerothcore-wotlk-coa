@@ -1,0 +1,725 @@
+{
+  "schema": 1,
+  "name": "Runemaster Runic Obliteration damage procs Weapon Engravings like Primordial Blast (#14153)",
+  "contract": [
+    "Runic Obliteration 805794 replaces Primordial Blast; its periodic aura triggers the 807014 damage, which",
+    "'Scales with modifiers to Primordial Blast'. Fire Engraving 653211 rolls 30% on direct damage, but its spell_proc row",
+    "does not let triggered spells proc, so 807014 never applied Firebrand 653210. Ten casts land about thirty hits",
+    "(at least ten asserted: P(no Firebrand) = 0.7^10 < 3%); before the fix Firebrand stayed at zero from Runic Obliteration."
+  ],
+  "timeout_ms": 150000,
+  "players": [
+    {
+      "id": "rm",
+      "race": 1,
+      "class": 32,
+      "level": 60,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "rm",
+      "entry": 36,
+      "level": 60,
+      "health": 10000000,
+      "distance": 3
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI settle",
+      "ms": 3000
+    },
+    {
+      "action": "learn",
+      "actor": "rm",
+      "spell": 800732
+    },
+    {
+      "action": "learn",
+      "actor": "rm",
+      "spell": 1180
+    },
+    {
+      "action": "add_item",
+      "actor": "rm",
+      "item": 2092
+    },
+    {
+      "action": "equip",
+      "label": "Fire Engraving needs a held weapon",
+      "actor": "rm",
+      "item": 2092,
+      "slot": 15
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_aura",
+      "label": "Fire Engraving, the equip spell of Weapon Engraving: Fire",
+      "actor": "rm",
+      "spell": 653211,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Fire Engraving is active",
+      "actor": "rm",
+      "metric": "aura",
+      "spell": 653211,
+      "equals": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "Runic Obliteration replaces the next Primordial Blast",
+      "actor": "rm",
+      "spell": 805742,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Runic Obliteration is ready",
+      "actor": "rm",
+      "metric": "aura",
+      "spell": 805742,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "snapshot",
+      "actor": "dummy",
+      "metric": "aura_apply_count",
+      "spell": 653210,
+      "save_as": "firebrand_before"
+    },
+    {
+      "action": "set_aura",
+      "actor": "rm",
+      "spell": 805742,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "rm",
+      "spell": 805794
+    },
+    {
+      "action": "set_power",
+      "actor": "rm",
+      "power": 0,
+      "value": 500
+    },
+    {
+      "action": "cast",
+      "actor": "rm",
+      "spell": 805794,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "set_aura",
+      "actor": "rm",
+      "spell": 805742,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "rm",
+      "spell": 805794
+    },
+    {
+      "action": "set_power",
+      "actor": "rm",
+      "power": 0,
+      "value": 500
+    },
+    {
+      "action": "cast",
+      "actor": "rm",
+      "spell": 805794,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "set_aura",
+      "actor": "rm",
+      "spell": 805742,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "rm",
+      "spell": 805794
+    },
+    {
+      "action": "set_power",
+      "actor": "rm",
+      "power": 0,
+      "value": 500
+    },
+    {
+      "action": "cast",
+      "actor": "rm",
+      "spell": 805794,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "set_aura",
+      "actor": "rm",
+      "spell": 805742,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "rm",
+      "spell": 805794
+    },
+    {
+      "action": "set_power",
+      "actor": "rm",
+      "power": 0,
+      "value": 500
+    },
+    {
+      "action": "cast",
+      "actor": "rm",
+      "spell": 805794,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "set_aura",
+      "actor": "rm",
+      "spell": 805742,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "rm",
+      "spell": 805794
+    },
+    {
+      "action": "set_power",
+      "actor": "rm",
+      "power": 0,
+      "value": 500
+    },
+    {
+      "action": "cast",
+      "actor": "rm",
+      "spell": 805794,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "set_aura",
+      "actor": "rm",
+      "spell": 805742,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "rm",
+      "spell": 805794
+    },
+    {
+      "action": "set_power",
+      "actor": "rm",
+      "power": 0,
+      "value": 500
+    },
+    {
+      "action": "cast",
+      "actor": "rm",
+      "spell": 805794,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "set_aura",
+      "actor": "rm",
+      "spell": 805742,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "rm",
+      "spell": 805794
+    },
+    {
+      "action": "set_power",
+      "actor": "rm",
+      "power": 0,
+      "value": 500
+    },
+    {
+      "action": "cast",
+      "actor": "rm",
+      "spell": 805794,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "set_aura",
+      "actor": "rm",
+      "spell": 805742,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "rm",
+      "spell": 805794
+    },
+    {
+      "action": "set_power",
+      "actor": "rm",
+      "power": 0,
+      "value": 500
+    },
+    {
+      "action": "cast",
+      "actor": "rm",
+      "spell": 805794,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "set_aura",
+      "actor": "rm",
+      "spell": 805742,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "rm",
+      "spell": 805794
+    },
+    {
+      "action": "set_power",
+      "actor": "rm",
+      "power": 0,
+      "value": 500
+    },
+    {
+      "action": "cast",
+      "actor": "rm",
+      "spell": 805794,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "set_aura",
+      "actor": "rm",
+      "spell": 805742,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "rm",
+      "spell": 805794
+    },
+    {
+      "action": "set_power",
+      "actor": "rm",
+      "power": 0,
+      "value": 500
+    },
+    {
+      "action": "cast",
+      "actor": "rm",
+      "spell": 805794,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: every Runic Obliteration cast was accepted",
+      "actor": "rm",
+      "metric": "cast_failure",
+      "spell": 805794,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Runic Obliteration damage hit the dummy",
+      "actor": "rm",
+      "metric": "spell_damage_count",
+      "spell": 807014,
+      "target": "dummy",
+      "min": 10
+    },
+    {
+      "action": "assert",
+      "label": "Runic Obliteration hits apply Firebrand through Fire Engraving",
+      "actor": "dummy",
+      "metric": "aura_apply_count",
+      "spell": 653210,
+      "relative_to": "firebrand_before",
+      "min": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "CONTROL: remove Fire Engraving",
+      "actor": "rm",
+      "spell": 653211,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Fire Engraving is gone",
+      "actor": "rm",
+      "metric": "aura",
+      "spell": 653211,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "snapshot",
+      "actor": "dummy",
+      "metric": "aura_apply_count",
+      "spell": 653210,
+      "save_as": "firebrand_control"
+    },
+    {
+      "action": "snapshot",
+      "actor": "rm",
+      "metric": "spell_damage_count",
+      "spell": 807014,
+      "target": "dummy",
+      "save_as": "hits_control"
+    },
+    {
+      "action": "set_aura",
+      "actor": "rm",
+      "spell": 805742,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "rm",
+      "spell": 805794
+    },
+    {
+      "action": "set_power",
+      "actor": "rm",
+      "power": 0,
+      "value": 500
+    },
+    {
+      "action": "cast",
+      "actor": "rm",
+      "spell": 805794,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "set_aura",
+      "actor": "rm",
+      "spell": 805742,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "rm",
+      "spell": 805794
+    },
+    {
+      "action": "set_power",
+      "actor": "rm",
+      "power": 0,
+      "value": 500
+    },
+    {
+      "action": "cast",
+      "actor": "rm",
+      "spell": 805794,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "set_aura",
+      "actor": "rm",
+      "spell": 805742,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "rm",
+      "spell": 805794
+    },
+    {
+      "action": "set_power",
+      "actor": "rm",
+      "power": 0,
+      "value": 500
+    },
+    {
+      "action": "cast",
+      "actor": "rm",
+      "spell": 805794,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "set_aura",
+      "actor": "rm",
+      "spell": 805742,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "rm",
+      "spell": 805794
+    },
+    {
+      "action": "set_power",
+      "actor": "rm",
+      "power": 0,
+      "value": 500
+    },
+    {
+      "action": "cast",
+      "actor": "rm",
+      "spell": 805794,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "set_aura",
+      "actor": "rm",
+      "spell": 805742,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "rm",
+      "spell": 805794
+    },
+    {
+      "action": "set_power",
+      "actor": "rm",
+      "power": 0,
+      "value": 500
+    },
+    {
+      "action": "cast",
+      "actor": "rm",
+      "spell": 805794,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "set_aura",
+      "actor": "rm",
+      "spell": 805742,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "rm",
+      "spell": 805794
+    },
+    {
+      "action": "set_power",
+      "actor": "rm",
+      "power": 0,
+      "value": 500
+    },
+    {
+      "action": "cast",
+      "actor": "rm",
+      "spell": 805794,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "set_aura",
+      "actor": "rm",
+      "spell": 805742,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "rm",
+      "spell": 805794
+    },
+    {
+      "action": "set_power",
+      "actor": "rm",
+      "power": 0,
+      "value": 500
+    },
+    {
+      "action": "cast",
+      "actor": "rm",
+      "spell": 805794,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "set_aura",
+      "actor": "rm",
+      "spell": 805742,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "rm",
+      "spell": 805794
+    },
+    {
+      "action": "set_power",
+      "actor": "rm",
+      "power": 0,
+      "value": 500
+    },
+    {
+      "action": "cast",
+      "actor": "rm",
+      "spell": 805794,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "set_aura",
+      "actor": "rm",
+      "spell": 805742,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "rm",
+      "spell": 805794
+    },
+    {
+      "action": "set_power",
+      "actor": "rm",
+      "power": 0,
+      "value": 500
+    },
+    {
+      "action": "cast",
+      "actor": "rm",
+      "spell": 805794,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "set_aura",
+      "actor": "rm",
+      "spell": 805742,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "rm",
+      "spell": 805794
+    },
+    {
+      "action": "set_power",
+      "actor": "rm",
+      "power": 0,
+      "value": 500
+    },
+    {
+      "action": "cast",
+      "actor": "rm",
+      "spell": 805794,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: control casts hit the dummy",
+      "actor": "rm",
+      "metric": "spell_damage_count",
+      "spell": 807014,
+      "target": "dummy",
+      "relative_to": "hits_control",
+      "min": 10
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: without Fire Engraving the hits apply no Firebrand",
+      "actor": "dummy",
+      "metric": "aura_apply_count",
+      "spell": 653210,
+      "relative_to": "firebrand_control",
+      "equals": 0
+    }
+  ]
+}

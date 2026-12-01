@@ -614,6 +614,126 @@
         "wildcard-solar-strike-five-points-6806"
       ],
       "args": []
+    },
+    {
+      "script": "check_ranger_power_coefficients.py",
+      "scenarios": [
+        "ranger-neurotoxin-arrow-power-arms"
+      ],
+      "args": [
+        "500071"
+      ]
+    },
+    {
+      "script": "check_ranger_power_coefficients.py",
+      "scenarios": [
+        "ranger-serrated-shot-power-arms"
+      ],
+      "args": [
+        "500073"
+      ]
+    },
+    {
+      "script": "check_ranger_power_coefficients.py",
+      "scenarios": [
+        "ranger-incendiary-shot-power-arms"
+      ],
+      "args": [
+        "524870"
+      ]
+    },
+    {
+      "script": "check_ranger_power_coefficients.py",
+      "scenarios": [
+        "ranger-queldorei-poison-power-arms"
+      ],
+      "args": [
+        "586212"
+      ]
+    },
+    {
+      "script": "check_ranger_power_coefficients.py",
+      "scenarios": [
+        "ranger-hookshot-power-arms"
+      ],
+      "args": [
+        "800360"
+      ]
+    },
+    {
+      "script": "check_ranger_power_coefficients.py",
+      "scenarios": [
+        "ranger-ravage-power-arms"
+      ],
+      "args": [
+        "803851"
+      ]
+    },
+    {
+      "script": "check_ranger_power_coefficients.py",
+      "scenarios": [
+        "ranger-emerald-arrow-power-arms"
+      ],
+      "args": [
+        "804712"
+      ]
+    },
+    {
+      "script": "check_ranger_power_coefficients.py",
+      "scenarios": [
+        "ranger-whipvine-arrow-power-arms"
+      ],
+      "args": [
+        "806342"
+      ]
+    },
+    {
+      "script": "check_ranger_power_coefficients.py",
+      "scenarios": [
+        "ranger-woodland-arrow-power-arms"
+      ],
+      "args": [
+        "806368"
+      ]
+    },
+    {
+      "script": "check_ranger_dagger_factor.py",
+      "scenarios": [
+        "ranger-assault-dagger-either-hand"
+      ],
+      "args": [
+        "assault"
+      ]
+    },
+    {
+      "script": "check_ranger_dagger_factor.py",
+      "scenarios": [
+        "ranger-flank-dagger-either-hand"
+      ],
+      "args": [
+        "flank"
+      ]
+    },
+    {
+      "script": "check_ranger_falconstrike_ranged_weapon.py",
+      "scenarios": [
+        "ranger-falconstrike-ranged-weapon-arms"
+      ],
+      "args": []
+    },
+    {
+      "script": "check_cursed_helper_picks.py",
+      "scenarios": [
+        "cursed-clumsiness-picks-helper"
+      ],
+      "args": []
+    },
+    {
+      "script": "check_cursed_helper_picks.py",
+      "scenarios": [
+        "cursed-sickness-picks-helper"
+      ],
+      "args": []
     }
   ]
 }

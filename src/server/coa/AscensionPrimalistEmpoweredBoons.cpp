@@ -20,7 +20,8 @@ enum EmpoweredBoonSpells : uint32
     EmpoweredTurtle = 523523,
     EmpoweredHawk = 523526,
     EmpoweredWolf = 523527,
-    EmpoweredLion = 505220
+    EmpoweredLion = 505220,
+    BoonOfTheLionDispel = 853226
 };
 
 constexpr std::array<std::pair<uint32, uint32>, 5> Boons = {{
@@ -76,6 +77,11 @@ public:
 
     void OnLoadSpellCustomAttr(SpellInfo* info) override
     {
+        if (info->Id == BoonOfTheLionDispel && info->SpellFamilyName == 37)
+            for (SpellEffectInfo& effect : info->Effects)
+                if (effect.Effect == SPELL_EFFECT_DISPEL_MECHANIC && effect.BasePoints == 0 && effect.DieSides == 1)
+                    effect.BasePoints = 1;
+
         if (info->Id != EmpoweredHawk || info->SpellFamilyName != 37)
             return;
         if (info->Effects[EFFECT_0].Effect == SPELL_EFFECT_ENERGIZE_PCT &&

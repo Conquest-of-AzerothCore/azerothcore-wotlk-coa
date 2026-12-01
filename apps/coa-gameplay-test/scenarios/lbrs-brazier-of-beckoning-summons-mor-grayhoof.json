@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "name": "Blackrock Spire: the Brazier of Beckoning summons Mor Grayhoof",
+  "contract": [
+    "Found with report #14207: Brazier of Beckoning: Mor Grayhoof (22049) casts Summon Mor Grayhoof DND (27184), whose installed Spell.dbc row (server and client alike) keeps only a caster DUMMY in effect 0 and no duration, like 27184; the stock spell and its intact sibling 27190 summon gameobject 181045 (SUMMON_OBJECT_WILD, targets 22/32, radius 15) for 600 s.",
+    "Gameobject 181045 runs SmartAI on spawn and, with the Mor Grayhoof Trigger (16044, guid 45841) within 30 yd, sets data 1 1 on it; its SmartAI summons Mor Grayhoof (16080).",
+    "The hero stands 4 yd from the spell focus (181046, guid 99901) and 5 yd from the trigger. Expected: the cast is not refused, the brazier appears and Mor Grayhoof is summoned."
+  ],
+  "timeout_ms": 90000,
+  "location": { "map": 0, "x": -8914.0, "y": -133.0, "z": 80.6, "o": 0.0 },
+  "players": [
+    { "id": "hero", "race": 1, "class": 1, "level": 60 }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 1000 },
+    { "action": "set_phase", "actor": "hero", "value": 1 },
+    { "action": "teleport", "actor": "hero", "map": 229, "x": -20.0, "y": -453.5, "z": -18.6, "o": 0.0 },
+    { "action": "assert", "label": "CONTROL: the hero is in Blackrock Spire", "actor": "hero", "metric": "map_id",
+      "equals": 229, "within_ms": 15000 },
+    { "action": "wait", "ms": 2000 },
+    { "action": "set_health", "actor": "hero", "value": 2000000, "maximum": 2000000 },
+    { "action": "assert", "label": "CONTROL: Mor Grayhoof is not out yet", "actor": "hero",
+      "metric": "nearby_creature_count", "entry": 16080, "equals": 0 },
+    { "action": "assert", "label": "CONTROL: no Brazier of Beckoning stands here yet", "actor": "hero",
+      "metric": "nearby_gameobject_count", "entry": 181045, "equals": 0 },
+    { "action": "learn", "actor": "hero", "spell": 27184 },
+    { "action": "cast", "label": "Summon Mor Grayhoof DND, the spell the brazier item casts", "actor": "hero",
+      "spell": 27184 },
+    { "action": "wait", "ms": 1500 },
+    { "action": "assert", "label": "The cast is not refused", "actor": "hero", "metric": "cast_failure",
+      "spell": 27184, "equals": 0 },
+    { "action": "assert", "label": "DISCRIMINATING: the Brazier of Beckoning appears", "actor": "hero",
+      "metric": "nearby_gameobject_count", "entry": 181045, "equals": 1, "within_ms": 3000 },
+    { "action": "assert", "label": "DISCRIMINATING: Mor Grayhoof is summoned", "actor": "hero",
+      "metric": "nearby_creature_count", "entry": 16080, "equals": 1, "within_ms": 8000 }
+  ]
+}

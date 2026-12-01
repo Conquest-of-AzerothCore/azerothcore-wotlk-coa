@@ -92,7 +92,8 @@ Other local choices where exact behavior is absent:
   resilience then applies. Only the existing player-controlled damage path invokes it; ordinary NPC damage does
   not gain a new reduction.
 * Life For Power converts 20% of healing remaining after earlier healing absorbs into a ten-second
-  accumulating shield. It does not consume its passive as a finite twenty-point absorb.
+  accumulating shield capped at 10% of maximum health, the ceiling Ascension live combat logs show. It does not
+  consume its passive as a finite twenty-point absorb.
 
 Lich Form grants Undead creature type and the recovered immunity helper. Phylactery intercepts health
 falling below 10%, creates a protected timed Shade, restores 40% health on reaching the owned phylactery,

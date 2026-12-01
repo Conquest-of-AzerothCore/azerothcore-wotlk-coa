@@ -1,0 +1,351 @@
+{
+  "schema": 1,
+  "name": "Ranger Falconstrike redirects the active summons to its target (806443)",
+  "contract": "Ranger ADR 0036 regression (mentor decision 25, M-r34). Falconstrike 806443 reads 'Redirects all active summons to attack your target.' Each Ranger casts Falcon's Call 804715 at a dummy 10 yd away; a second dummy stands 25 yd away on the same line; the control Ranger's two dummies stand 16 yd to the side, out of reach of the treatment Falcon's Call and the one War Falcon 50264 settles on it (owned count 1, at most 3 yd from it, asserted before the shot so a geometry change fails instead of passing). The treatment Ranger then casts Falconstrike 806443 at the near dummy and 3000 ms later the falcon is at most 5 yd from it. The control Ranger casts Quick Shot 572732 at its near dummy, without the ready aura, and its falcon stays on the far dummy, so the stock owner-attack assist is not what moves the treatment falcon. Passed only with the AfterCast hook of spell_ascension_ranger_falconstrike.",
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "treat",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "ranged_hit_rating": 10000,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "ctrl",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "ranged_hit_rating": 10000,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "d_treat",
+      "owner": "treat",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "stationary": true,
+      "min_level_armor": true,
+      "dx": 10.0,
+      "dy": 0.0
+    },
+    {
+      "id": "area_treat",
+      "owner": "treat",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "stationary": true,
+      "min_level_armor": true,
+      "dx": 25.0,
+      "dy": 0.0
+    },
+    {
+      "id": "d_ctrl",
+      "owner": "ctrl",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "stationary": true,
+      "min_level_armor": true,
+      "dx": 10.0,
+      "dy": -16.0
+    },
+    {
+      "id": "area_ctrl",
+      "owner": "ctrl",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "stationary": true,
+      "min_level_armor": true,
+      "dx": 25.0,
+      "dy": -16.0
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "settle",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "treat",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "treat",
+      "item": 2534,
+      "slot": 15
+    },
+    {
+      "action": "add_item",
+      "actor": "treat",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "treat",
+      "item": 2534,
+      "slot": 16
+    },
+    {
+      "action": "add_item",
+      "actor": "treat",
+      "item": 3027
+    },
+    {
+      "action": "equip",
+      "actor": "treat",
+      "item": 3027,
+      "slot": 17
+    },
+    {
+      "action": "set_skill",
+      "actor": "treat",
+      "skill": 45,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "treat",
+      "spell": 804715
+    },
+    {
+      "action": "learn",
+      "actor": "treat",
+      "spell": 572732
+    },
+    {
+      "action": "learn",
+      "actor": "treat",
+      "spell": 806443
+    },
+    {
+      "action": "learn",
+      "actor": "treat",
+      "spell": 573060
+    },
+    {
+      "action": "add_item",
+      "actor": "ctrl",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "ctrl",
+      "item": 2534,
+      "slot": 15
+    },
+    {
+      "action": "add_item",
+      "actor": "ctrl",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "ctrl",
+      "item": 2534,
+      "slot": 16
+    },
+    {
+      "action": "add_item",
+      "actor": "ctrl",
+      "item": 3027
+    },
+    {
+      "action": "equip",
+      "actor": "ctrl",
+      "item": 3027,
+      "slot": 17
+    },
+    {
+      "action": "set_skill",
+      "actor": "ctrl",
+      "skill": 45,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "ctrl",
+      "spell": 804715
+    },
+    {
+      "action": "learn",
+      "actor": "ctrl",
+      "spell": 572732
+    },
+    {
+      "action": "learn",
+      "actor": "ctrl",
+      "spell": 806443
+    },
+    {
+      "action": "learn",
+      "actor": "ctrl",
+      "spell": 573060
+    },
+    {
+      "action": "wait",
+      "label": "Let the equipment settle",
+      "ms": 1500
+    },
+    {
+      "action": "set_aura",
+      "actor": "treat",
+      "spell": 573338,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "treat",
+      "power": 2,
+      "value": 30
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "treat",
+      "spell": 804715
+    },
+    {
+      "action": "cast",
+      "actor": "treat",
+      "spell": 804715,
+      "target": "d_treat"
+    },
+    {
+      "action": "set_power",
+      "actor": "ctrl",
+      "power": 2,
+      "value": 30
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ctrl",
+      "spell": 804715
+    },
+    {
+      "action": "cast",
+      "actor": "ctrl",
+      "spell": 804715,
+      "target": "d_ctrl"
+    },
+    {
+      "action": "wait",
+      "label": "Falcon's Call falcons settle",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: treat owns one War Falcon",
+      "actor": "treat",
+      "metric": "owned_creature_count",
+      "entry": 50264,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: treat falcon fights on the far dummy",
+      "actor": "treat",
+      "metric": "owned_creature_distance_2d",
+      "entry": 50264,
+      "target": "area_treat",
+      "max": 3.0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: ctrl owns one War Falcon",
+      "actor": "ctrl",
+      "metric": "owned_creature_count",
+      "entry": 50264,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: ctrl falcon fights on the far dummy",
+      "actor": "ctrl",
+      "metric": "owned_creature_distance_2d",
+      "entry": 50264,
+      "target": "area_ctrl",
+      "max": 3.0
+    },
+    {
+      "action": "set_power",
+      "actor": "treat",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "treat",
+      "spell": 806443
+    },
+    {
+      "action": "cast",
+      "actor": "treat",
+      "spell": 806443,
+      "target": "d_treat"
+    },
+    {
+      "action": "set_power",
+      "actor": "ctrl",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ctrl",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "ctrl",
+      "spell": 572732,
+      "target": "d_ctrl"
+    },
+    {
+      "action": "wait",
+      "label": "Let the falcons act",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Falconstrike sends the falcon to the target",
+      "actor": "treat",
+      "metric": "owned_creature_distance_2d",
+      "entry": 50264,
+      "target": "d_treat",
+      "max": 5.0
+    },
+    {
+      "action": "assert",
+      "label": "A Quick Shot leaves the falcon on its victim",
+      "actor": "ctrl",
+      "metric": "owned_creature_distance_2d",
+      "entry": 50264,
+      "target": "area_ctrl",
+      "max": 3.0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Quick Shot falcon stays off the target",
+      "actor": "ctrl",
+      "metric": "owned_creature_distance_2d",
+      "entry": 50264,
+      "target": "d_ctrl",
+      "min": 7.0
+    }
+  ]
+}

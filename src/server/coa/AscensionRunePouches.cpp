@@ -1,4 +1,5 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
+#include "CoAEconomyLog.h"
 #include "Item.h"
 #include "ItemScript.h"
 #include "Player.h"
@@ -19,9 +20,13 @@ struct RunePouch
     uint32 amount;
 };
 
-constexpr std::array<RunePouch, 18> RunePouches{ {
+constexpr std::array<RunePouch, 22> RunePouches{ {
     { 1235070,   1000 },
+    { 1201002,    250 },
+    { 1201003,   1000 },
     { 1303551,     50 },
+    { 1303552,     10 },
+    { 1201001,    100 },
     {  509872,  12500 },
     {  509873,  15000 },
     {  509886,  17500 },
@@ -69,9 +74,11 @@ bool PayRunePouch(Player* player, Item* item)
     if (!runes || player->GetItemCount(RuneOfAscensionItem, false) <= held)
         return true;
 
+    uint32 const pouch = item->GetEntry();
     uint32 count = 1;
     player->DestroyItemCount(item, count, true);
     player->SendNewItem(runes, amount, false, false, true);
+    CoAEconomyLog::Gained(player, CoAEconomyLog::Tag(CoAEconomyEvent::CacheOpen, pouch), runes, amount);
     return true;
 }
 

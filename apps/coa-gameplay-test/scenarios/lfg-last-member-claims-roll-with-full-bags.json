@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "name": "The last Dungeon Finder member can claim a won item after freeing bag space",
+  "contract": [
+    "With LFG.MailItemOnFullInventory disabled, a full inventory leaves the roll reward reserved on the corpse.",
+    "The Rake (5807) drops Lionfur Armor (17922) at 100%. The last member wins it by greed with no room in their bags.",
+    "The winner stays in Deadmines until they free a slot and loot the armor, and stays in Deadmines afterwards (#13929)."
+  ],
+  "timeout_ms": 120000,
+  "location": { "map": 0, "x": -8914.0, "y": -133.0, "z": 80.6 },
+  "players": [
+    { "id": "stayer", "race": 1, "class": 1, "level": 20 },
+    { "id": "leaver", "race": 1, "class": 1, "level": 20 }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 3000 },
+    { "action": "group", "actor": "stayer", "target": "leaver" },
+    { "action": "lfg_dungeon", "label": "The group is assigned Deadmines", "actor": "stayer", "dungeon": 6 },
+    { "action": "lfg_teleport", "actor": "stayer" },
+    { "action": "lfg_teleport", "actor": "leaver" },
+    { "action": "assert", "label": "The stayer enters Deadmines", "actor": "stayer", "metric": "map_id", "equals": 36, "within_ms": 15000 },
+    { "action": "assert", "label": "The leaver enters Deadmines", "actor": "leaver", "metric": "map_id", "equals": 36, "within_ms": 15000 },
+    { "action": "wait", "ms": 1000 },
+    { "action": "lfg_final_credit", "label": "The group finishes Deadmines", "actor": "stayer" },
+    { "action": "assert", "label": "CONTROL: the dungeon is finished", "actor": "stayer", "metric": "lfg_state", "equals": 6, "within_ms": 5000 },
+    { "action": "summon", "actor": "stayer", "as": "rake", "entry": 5807, "distance": 3, "unowned": true },
+    { "action": "attack_nearby", "label": "The stayer kills The Rake", "actor": "stayer", "entry": 5807, "radius": 10, "kill": true },
+    { "action": "wait", "ms": 500 },
+    { "action": "loot_creature", "actor": "stayer", "target": "rake" },
+    { "action": "wait", "ms": 500 },
+    { "action": "assert", "label": "CONTROL: the armor is in the loot", "actor": "stayer", "metric": "loot_count", "item": 17922, "equals": 1 },
+    { "action": "close_loot", "actor": "stayer" },
+    { "action": "leave_group", "actor": "leaver" },
+    { "action": "assert", "label": "CONTROL: the leaver is teleported out", "actor": "leaver", "metric": "map_id", "equals": 0, "within_ms": 15000 },
+    { "action": "wait", "ms": 3000 },
+    { "action": "assert", "label": "DISCRIMINATING: the last member stays while the roll is open", "actor": "stayer", "metric": "map_id", "equals": 36 },
+    { "action": "add_item", "actor": "stayer", "item": 117 },
+    { "action": "fill_bags", "actor": "stayer" },
+    { "action": "assert", "actor": "stayer", "metric": "free_inventory_slots", "equals": 0 },
+    { "action": "snapshot", "actor": "stayer", "metric": "item_count", "item": 17922, "save_as": "armor_before_roll" },
+    { "action": "loot_roll", "actor": "stayer", "item": 17922, "vote": 2 },
+    { "action": "wait", "ms": 3000 },
+    { "action": "assert", "label": "The full bag winner stays after the roll ends", "actor": "stayer", "metric": "map_id", "equals": 36 },
+    { "action": "assert", "actor": "stayer", "metric": "item_count", "item": 17922, "relative_to": "armor_before_roll", "equals": 0 },
+    { "action": "destroy_item", "actor": "stayer", "item": 117 },
+    { "action": "loot_creature", "actor": "stayer", "target": "rake" },
+    { "action": "assert", "actor": "stayer", "metric": "loot_count", "item": 17922, "equals": 1 },
+    { "action": "loot_slot", "actor": "stayer", "item": 17922 },
+    { "action": "assert", "label": "The winner claims the armor", "actor": "stayer", "metric": "item_count", "item": 17922, "relative_to": "armor_before_roll", "equals": 1 },
+    { "action": "wait", "ms": 5000 },
+    { "action": "assert", "label": "The winner stays in the dungeon after claiming the armor (#13929)", "actor": "stayer", "metric": "map_id", "equals": 36 }
+  ]
+}

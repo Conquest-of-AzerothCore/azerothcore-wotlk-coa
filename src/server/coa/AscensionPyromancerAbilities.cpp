@@ -1,4 +1,5 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
+#include "AscensionBattlegroundCombat.h"
 #include "AscensionPyromancer.h"
 #include "AscensionPyromancerData.h"
 #include "MotionMaster.h"
@@ -12,9 +13,11 @@
 #include "SpellMgr.h"
 #include "SpellScript.h"
 #include <algorithm>
+#include <cmath>
 namespace
 {
 using namespace AscensionPyromancer;
+constexpr float DragonLeapMaxClimb = 3.0f;
 constexpr uint32 selected[] = {802168, 520927, 573284, 520823, 524707, 806783, 707478};
 bool Select(uint32 id, SpellInfo const* info)
 {
@@ -80,8 +83,17 @@ class pyromancer_spells : public AllSpellScript
     pyromancer_spells()
         : AllSpellScript("pyromancer_spells", {ALLSPELLHOOK_ON_BEFORE_EFFECTS, ALLSPELLHOOK_ON_CAST,
                                                ALLSPELLHOOK_ON_HIT_RESULT, ALLSPELLHOOK_ON_CRIT_CHANCE,
-                                               ALLSPELLHOOK_ON_INTERRUPT_DURATION})
+                                               ALLSPELLHOOK_ON_INTERRUPT_DURATION, ALLSPELLHOOK_ON_SPELL_CHECK_CAST})
     {
+    }
+    void OnSpellCheckCast(Spell* spell, bool, SpellCastResult& result) override
+    {
+        Unit* caster = spell->GetCaster();
+        if (result != SPELL_CAST_OK || !caster || !caster->IsPlayer() || !spell->m_targets.HasDst() ||
+            !Named(spell->GetSpellInfo(), 806611))
+            return;
+        if (spell->m_targets.GetDstPos()->GetPositionZ() - caster->GetPositionZ() > DragonLeapMaxClimb)
+            result = SPELL_FAILED_NOPATH;
     }
     void OnSpellInterruptDuration(Spell* spell, Unit*, int32& duration) override
     {
@@ -95,6 +107,11 @@ class pyromancer_spells : public AllSpellScript
         if (!player || info->SpellFamilyName != 30)
             return;
         Snapshot(player, spell);
+        if (info->Id == 503864 && State(player).aspectRemaining)
+        {
+            spell->SetScriptValue(504750, State(player).aspectRemaining);
+            State(player).aspectRemaining = 0;
+        }
         if (info->Id == 680369 && !spell->IsTriggered())
         {
             spell->SetScriptValue(680369, Count(player, FlamecastingAura));
@@ -201,9 +218,19 @@ class pyromancer_spells : public AllSpellScript
         uint32 id = info->Id;
         if (id == 503864)
         {
-            State(player).aspectDamage = damage;
-            if (damage && Chance(player, 520770))
-                Cast(player, player, 520927);
+            if (damage)
+            {
+                bool const old = State(player).event;
+                State(player).event = true;
+                if (player->HasAura(707479))
+                    Copy(player, player, 707595, CalculatePct(damage, Amount(707479)));
+                if (Chance(player, 520770))
+                    Cast(player, player, 520927);
+                if (uint64 const remaining = spell->GetScriptValue(504750);
+                    remaining && target->IsAlive() && Chance(player, 504750))
+                    AspectChain(player, target, damage, uint32(remaining - 1));
+                State(player).event = old;
+            }
             return;
         }
         if (Derived(info))
@@ -287,14 +314,14 @@ class pyromancer_spells : public AllSpellScript
                 if (tender)
                     for (Unit* ally : Allies(player, target, 10, sSpellMgr->GetSpellInfo(704274)->MaxAffectedTargets))
                         Copy(player, ally, 704274, CalculatePct(healing, Amount(tender->GetId())));
-                if (player->GetOwnedAura(806747, player->GetGUID()) && target->ToCreature() && AnyPet(target))
-                {
-                    SpellInfo const* fuel = sSpellMgr->GetSpellInfo(806749);
-                    for (Unit* ally :
-                         Allies(player, target, fuel->Effects[0].CalcRadius(player), fuel->MaxAffectedTargets))
-                        Cast(player, ally, 806749);
-                }
             }
+        }
+        if (Named(info, 800818) && spell->GetScriptHealingIncludingOverheal() &&
+            player->GetOwnedAura(806747, player->GetGUID()) && target->ToCreature() && AnyPet(target))
+        {
+            SpellInfo const* fuel = sSpellMgr->GetSpellInfo(806749);
+            for (Unit* ally : Allies(player, target, fuel->Effects[0].CalcRadius(player), fuel->MaxAffectedTargets))
+                Cast(player, ally, 806749);
         }
         if (id == 802120 && target != player && player->HasAura(807686))
             Mana(player, (player->GetMaxPower(POWER_MANA) - player->GetPower(POWER_MANA)) / 4);
@@ -306,6 +333,24 @@ class pyromancer_spells : public AllSpellScript
         return owner && (target->GetEntry() == 50258 || target->GetEntry() == 50359);
     }
 };
+class pyromancer_dragon_leap_arc : public GlobalScript
+{
+  public:
+    pyromancer_dragon_leap_arc() : GlobalScript("pyromancer_dragon_leap_arc", {GLOBALHOOK_ON_LOAD_SPELL_CUSTOM_ATTR})
+    {
+    }
+    void OnLoadSpellCustomAttr(SpellInfo* info) override
+    {
+        if (!info || info->Id != 806611)
+            return;
+        if (SpellInfo const* rankTwo = sSpellMgr->GetSpellInfo(807615))
+        {
+            info->Effects[EFFECT_1].MiscValue = rankTwo->Effects[EFFECT_1].MiscValue;
+            info->Effects[EFFECT_1].MiscValueB = rankTwo->Effects[EFFECT_1].MiscValueB;
+        }
+    }
+};
+
 class spell_ascension_pyromancer_resource : public SpellScript
 {
     PrepareSpellScript(spell_ascension_pyromancer_resource);
@@ -415,7 +460,7 @@ class spell_ascension_pyromancer_ability : public SpellScript
                 Position position =
                     GetExplTargetDest() ? GetExplTargetDest()->GetPosition() : player->GetNearPosition(2, 0);
                 Summon(player, GetSpellInfo()->Effects[index].MiscValue, GetSpellInfo()->Effects[index].MiscValueB,
-                       position, std::max(0, GetSpellInfo()->GetDuration()));
+                       position, std::max(0, GetSpellInfo()->GetDuration()), GetSpellInfo()->Id);
             }
         }
         if (id == 520019 && GetHitUnit())
@@ -424,12 +469,22 @@ class spell_ascension_pyromancer_ability : public SpellScript
             Unit* target = GetHitUnit();
             uint64 total = 0;
             std::vector<uint32> consumed;
+            SpellInfo const* pyroclasm = sSpellMgr->GetSpellInfo(520826);
             for (auto const& pair : target->GetAppliedAuras())
             {
                 Aura* aura = pair.second->GetBase();
-                if (aura->GetCasterGUID() == player->GetGUID() && aura->GetSpellInfo()->SpellFamilyName == 30 &&
-                    aura->GetSpellInfo()->HasAura(SPELL_AURA_PERIODIC_DAMAGE))
-                    total += Remaining(aura), consumed.push_back(aura->GetId());
+                SpellInfo const* auraInfo = aura->GetSpellInfo();
+                if (aura->GetCasterGUID() == player->GetGUID() && auraInfo->SpellFamilyName == 30 &&
+                    auraInfo->HasAura(SPELL_AURA_PERIODIC_DAMAGE))
+                {
+                    uint64 remaining = Remaining(aura);
+                    if (remaining && (auraInfo->AscensionInheritsResolvedAmount ||
+                        (auraInfo->AscensionBattlegroundCatchUpSkip & BG_CATCH_UP_SKIP_DAMAGE) != 0))
+                        remaining = uint64(std::max<long long>(0, std::llround(double(remaining) *
+                            double(AscensionBattlegroundCombat::UnscaledFactor(player, target, pyroclasm, false)))));
+                    total += remaining;
+                    consumed.push_back(aura->GetId());
+                }
             }
             for (uint32 aura : consumed)
                 target->RemoveAurasDueToSpell(aura, player->GetGUID());
@@ -473,6 +528,7 @@ class spell_ascension_pyromancer_pillar_of_flame : public SpellScript
 void AddSC_AscensionPyromancerAbilities()
 {
     new pyromancer_spells();
+    new pyromancer_dragon_leap_arc();
     RegisterSpellScript(spell_ascension_pyromancer_resource);
     RegisterSpellScript(spell_ascension_pyromancer_ability);
     RegisterSpellScript(spell_ascension_pyromancer_pillar_of_flame);

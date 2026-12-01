@@ -5,6 +5,7 @@
 #include "AscensionRaidReleasePolicy.h"
 #include "AscensionSpecLoot.h"
 #include "Chat.h"
+#include "CoAEconomyLog.h"
 #include "Config.h"
 #include "DatabaseEnv.h"
 #include "GameTime.h"
@@ -223,6 +224,23 @@ uint32 ResolveGenericTier(Player* player, uint32 cacheItemId)
     return chosen ? chosen : lowest;
 }
 
+uint32 BestArmorClass(Player const* player)
+{
+    if (player->HasSkill(SKILL_PLATE_MAIL))
+        return ITEM_SUBCLASS_ARMOR_PLATE;
+    if (player->HasSkill(SKILL_MAIL))
+        return ITEM_SUBCLASS_ARMOR_MAIL;
+    if (player->HasSkill(SKILL_LEATHER))
+        return ITEM_SUBCLASS_ARMOR_LEATHER;
+    return ITEM_SUBCLASS_ARMOR_CLOTH;
+}
+
+bool IsLowerArmorClass(ItemTemplate const* item, uint32 bestArmorClass)
+{
+    return item->Class == ITEM_CLASS_ARMOR && item->InventoryType != INVTYPE_CLOAK &&
+        item->SubClass >= ITEM_SUBCLASS_ARMOR_CLOTH && item->SubClass < bestArmorClass;
+}
+
 bool PickReward(Player* player, CallboardPool const& pool, uint32 averageItemLevel,
     AscensionCacheRewards::Reward& out)
 {
@@ -234,6 +252,15 @@ bool PickReward(Player* player, CallboardPool const& pool, uint32 averageItemLev
             (!proto->GetSkill() || player->GetSkillValue(proto->GetSkill())))
             usable.push_back(&reward);
     }
+
+    uint32 const bestArmorClass = BestArmorClass(player);
+    std::vector<AscensionCacheRewards::Reward const*> bestArmor;
+    for (AscensionCacheRewards::Reward const* reward : usable)
+        if (!IsLowerArmorClass(sObjectMgr->GetItemTemplate(reward->itemId), bestArmorClass))
+            bestArmor.push_back(reward);
+    if (!bestArmor.empty())
+        usable = std::move(bestArmor);
+
     usable = AscensionSpecLoot::PreferSpecialization(player, usable,
         [](AscensionCacheRewards::Reward const* reward) { return sObjectMgr->GetItemTemplate(reward->itemId); });
 
@@ -257,10 +284,11 @@ bool PickReward(Player* player, CallboardPool const& pool, uint32 averageItemLev
     return true;
 }
 
-void GrantGold(Player* player, uint32 copper)
+void GrantGold(Player* player, uint32 copper, uint32 cache)
 {
     if (!player->ModifyMoney(int32(copper)))
         return;
+    CoAEconomyLog::GainedGold(player, CoAEconomyLog::Tag(CoAEconomyEvent::CacheOpen, cache), copper);
 
     WorldPacket notice(SMSG_LOOT_MONEY_NOTIFY, 4 + 1);
     notice << copper << uint8(1);
@@ -269,6 +297,7 @@ void GrantGold(Player* player, uint32 copper)
 
 bool OpenCallboardCache(Player* player, Item* item)
 {
+    uint32 const opened = item->GetEntry();
     uint32 cacheItemId = item->GetEntry();
     if (cacheItemId == CallboardGeneric || cacheItemId == CallboardGenericOld ||
         cacheItemId == CallboardGenericVoucher || cacheItemId == CallboardBonus)
@@ -292,7 +321,7 @@ bool OpenCallboardCache(Player* player, Item* item)
 
     std::vector<AscensionCacheRewards::Reward> payout = { reward };
     if (AscensionCacheRewards::Deliver(player, payout, item) && g_goldMax)
-        GrantGold(player, urand(g_goldMin, g_goldMax) * GOLD);
+        GrantGold(player, urand(g_goldMin, g_goldMax) * GOLD, opened);
 
     return true;
 }
@@ -419,6 +448,7 @@ void SendCacheConfig(Player* player)
 
 bool GrantCache(Player* player, uint32 cacheItemId)
 {
+    CoAEconomyLog::GainScope scope(player, CoAEconomyLog::Tag(CoAEconomyEvent::Reward, CoAGrantSource::CallBoard));
     ItemPosCountVec dest;
     if (player->CanStoreNewItem(NULL_BAG, NULL_SLOT, dest, cacheItemId, 1) == EQUIP_ERR_OK)
     {

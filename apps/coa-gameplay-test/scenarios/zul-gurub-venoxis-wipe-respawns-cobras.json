@@ -1,0 +1,284 @@
+{
+  "schema": 1,
+  "name": "Zul'Gurub: a Venoxis wipe brings him and his four cobras back together",
+  "contract": [
+    "Round 12 (user, 2026-11-27): on a wipe High Priest Venoxis (14507) respawns at his start point 5 s later,",
+    "and his four Razzashi Cobras (11373, spawns 52323-52326, 15 yards or less from his home) respawn with him,",
+    "dead or alive; before, they walked home and kept fighting outside the arena. The hero joins phase 1,",
+    "kills one cobra, pulls Venoxis and dies; the raid release lock revives the hero at the instance start once the",
+    "fight is over, and the hero runs back to the temple. There",
+    "four living cobras and no corpse stand, nothing fights the hero, and Venoxis stands within 5 yards of his",
+    "home (-12029.8, -1707.93). On the old behaviour the killed cobra stayed a corpse. A second pull and wipe",
+    "ends the same way; the leash line has its own scenario."
+  ],
+  "timeout_ms": 180000,
+  "location": {
+    "map": 309,
+    "x": -12018.0,
+    "y": -1700.0,
+    "z": 39.413,
+    "o": 3.71755,
+    "ignore_access": true
+  },
+  "players": [
+    {
+      "id": "hero",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_health",
+      "actor": "hero",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "wait",
+      "label": "Let the transfer settle",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the hero is in Zul'Gurub",
+      "actor": "hero",
+      "metric": "map_id",
+      "equals": 309
+    },
+    {
+      "action": "set_phase",
+      "label": "See the instance's own spawns",
+      "actor": "hero",
+      "value": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: High Priest Venoxis stands in his temple",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 14507,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: his four cobras stand with him",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 11373,
+      "equals": 4
+    },
+    {
+      "action": "encounter_start",
+      "actor": "hero",
+      "boss_entry": 14507
+    },
+    {
+      "action": "attack_nearby",
+      "label": "Kill one cobra",
+      "actor": "hero",
+      "entry": 11373,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: one cobra lies dead",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 11373,
+      "dead": true,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "attack_nearby",
+      "label": "Pull Venoxis",
+      "actor": "hero",
+      "entry": 14507,
+      "damage_pct": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the hero fights Venoxis",
+      "actor": "hero",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "stop_attack",
+      "actor": "hero"
+    },
+    {
+      "action": "die",
+      "label": "The raid wipes",
+      "actor": "hero"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the wipe revives the hero at the instance start",
+      "actor": "hero",
+      "metric": "alive",
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "teleport",
+      "label": "The hero runs back to the temple",
+      "actor": "hero",
+      "map": 309,
+      "x": -12018.0,
+      "y": -1700.0,
+      "z": 39.413,
+      "o": 3.71755,
+      "ignore_access": true
+    },
+    {
+      "action": "set_phase",
+      "label": "See the instance's own spawns again",
+      "actor": "hero",
+      "value": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: all four cobras live again",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 11373,
+      "equals": 4,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: no cobra corpse is left",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 11373,
+      "dead": true,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Venoxis is back",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 14507,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Venoxis stands within 5 yards of his home",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 14507,
+      "min_home_distance": 5,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: nothing fights the hero",
+      "actor": "hero",
+      "metric": "combat",
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "attack_nearby",
+      "label": "Pull Venoxis a second time",
+      "actor": "hero",
+      "entry": 14507,
+      "damage_pct": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the hero fights Venoxis again",
+      "actor": "hero",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "stop_attack",
+      "actor": "hero"
+    },
+    {
+      "action": "die",
+      "label": "The raid wipes again",
+      "actor": "hero"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the wipe revives the hero at the instance start again",
+      "actor": "hero",
+      "metric": "alive",
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "teleport",
+      "label": "The hero runs back to the temple again",
+      "actor": "hero",
+      "map": 309,
+      "x": -12018.0,
+      "y": -1700.0,
+      "z": 39.413,
+      "o": 3.71755,
+      "ignore_access": true
+    },
+    {
+      "action": "set_phase",
+      "label": "See the instance's own spawns after the second wipe",
+      "actor": "hero",
+      "value": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: after the second wipe all four cobras live",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 11373,
+      "equals": 4,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: after the second wipe no cobra corpse is left",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 11373,
+      "dead": true,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Venoxis is back after the second wipe",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 14507,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: after the second wipe Venoxis stands within 5 yards of his home",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 14507,
+      "min_home_distance": 5,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: after the second wipe nothing fights the hero",
+      "actor": "hero",
+      "metric": "combat",
+      "equals": 0,
+      "within_ms": 5000
+    }
+  ]
+}

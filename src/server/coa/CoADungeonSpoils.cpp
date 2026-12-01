@@ -4,6 +4,7 @@
 
 #include "AscensionCacheRewards.h"
 #include "AscensionSpecLoot.h"
+#include "CoAEconomyLog.h"
 #include "Containers.h"
 #include "Creature.h"
 #include "DatabaseEnv.h"
@@ -22,6 +23,7 @@
 #include "UnitScript.h"
 #include "WorldScript.h"
 #include <algorithm>
+#include <array>
 #include <iterator>
 #include <limits>
 #include <unordered_set>
@@ -33,6 +35,8 @@ namespace
     constexpr uint32 DungeonSpoils = 2021814;
     constexpr uint32 DungeonSpoilsHeroic = 1202039;
     constexpr uint32 DungeonSpoilsMythic = 1027965;
+    constexpr std::array<uint32, 10> BattlegroundSpoils = { 1175636, 1175637, 1175638, 1175639, 1175640,
+        1675636, 1675637, 1675638, 1675639, 1675640 };
     constexpr uint32 SpoilsLevelWindow = 3;
 
     std::unordered_set<uint32> MarkBosses;
@@ -177,9 +181,17 @@ namespace
 
     void OpenDungeonSpoils(Player* player, Item* item)
     {
-        player->SendEquipError(EQUIP_ERR_NONE, item, nullptr);
-        if (!player->IsAlive() || player->IsInCombat())
+        if (!player->IsAlive())
+        {
+            player->SendEquipError(EQUIP_ERR_YOU_ARE_DEAD, item, nullptr);
             return;
+        }
+        if (player->IsInCombat())
+        {
+            player->SendEquipError(EQUIP_ERR_NOT_IN_COMBAT, item, nullptr);
+            return;
+        }
+        player->SendEquipError(EQUIP_ERR_NONE, item, nullptr);
 
         Loot loot;
         loot.containerGUID = item->GetGUID();
@@ -245,7 +257,7 @@ public:
         if (!container || !IsSpoilsBag(container->GetEntry()))
             return true;
 
-        bool const levelScaled = container->GetEntry() == DungeonSpoils;
+        bool const levelScaled = container->GetEntry() == DungeonSpoils || IsBattlegroundSpoils(container->GetEntry());
         std::vector<LootStoreItem*> spoils = SpoilsFor(player, entries, loot, levelScaled, true);
         if (spoils.empty())
             spoils = SpoilsFor(player, entries, loot, levelScaled, false);
@@ -257,7 +269,13 @@ public:
 private:
     static bool IsSpoilsBag(uint32 entry)
     {
-        return entry == DungeonSpoils || entry == DungeonSpoilsHeroic || entry == DungeonSpoilsMythic;
+        return entry == DungeonSpoils || entry == DungeonSpoilsHeroic || entry == DungeonSpoilsMythic ||
+            IsBattlegroundSpoils(entry);
+    }
+
+    static bool IsBattlegroundSpoils(uint32 entry)
+    {
+        return std::ranges::find(BattlegroundSpoils, entry) != BattlegroundSpoils.end();
     }
 };
 
@@ -277,8 +295,10 @@ public:
             return;
         map->DoForAllPlayers([reward](Player* player)
         {
-            if (reward != DungeonSpoils || !InDungeonFinderGroup(player))
-                player->AddItem(reward, 1);
+            if (reward == DungeonSpoils && InDungeonFinderGroup(player))
+                return;
+            CoAEconomyLog::GainScope scope(player, CoAEconomyLog::Tag(CoAEconomyEvent::Reward, CoAGrantSource::DungeonBoss));
+            player->AddItem(reward, 1);
         });
     }
 
@@ -328,6 +348,7 @@ public:
             return;
         boss->GetMap()->DoForAllPlayers([](Player* player)
         {
+            CoAEconomyLog::GainScope scope(player, CoAEconomyLog::Tag(CoAEconomyEvent::Reward, CoAGrantSource::DungeonBoss));
             player->AddItem(MarkOfTriumph, 1);
         });
     }

@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "name": "Zul'Gurub: a Mar'li wipe respawns her at her spawn",
+  "contract": [
+    "Round 12 (user, 2026-11-27): on a wipe High Priestess Mar'li (14510) despawns and respawns at her spawn",
+    "5 s later instead of walking home; her Drain Life Splash and Menacing Gaze end first. The hero joins",
+    "phase 1 on her spawn, pulls her and dies; the raid release lock revives the hero at the instance start",
+    "once the fight is over, and the hero runs back. Her own spawn event after the wipe tells a respawn from",
+    "the old walk home; the respawned Mar'li may engage the hero standing on her spawn, so the hero's combat",
+    "is not asserted. A second pull engages her."
+  ],
+  "timeout_ms": 180000,
+  "location": {
+    "map": 309,
+    "x": -12326.5,
+    "y": -1577.11,
+    "z": 133.588,
+    "o": 4.817,
+    "ignore_access": true
+  },
+  "players": [
+    {
+      "id": "hero",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_health",
+      "actor": "hero",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "wait",
+      "label": "Let the transfer settle",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the hero is in Zul'Gurub",
+      "actor": "hero",
+      "metric": "map_id",
+      "equals": 309
+    },
+    {
+      "action": "set_phase",
+      "label": "See the instance's own spawns",
+      "actor": "hero",
+      "value": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Mar'li stands at her spawn",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 14510,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "encounter_start",
+      "actor": "hero",
+      "boss_entry": 14510,
+      "radius": 10
+    },
+    {
+      "action": "attack_nearby",
+      "label": "Pull Mar'li",
+      "actor": "hero",
+      "entry": 14510,
+      "damage_pct": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the hero fights Mar'li",
+      "actor": "hero",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "stop_attack",
+      "actor": "hero"
+    },
+    {
+      "action": "die",
+      "label": "The raid wipes",
+      "actor": "hero"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the wipe revives the hero at the instance start",
+      "actor": "hero",
+      "metric": "alive",
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "teleport",
+      "label": "The hero runs back to Mar'li's chamber",
+      "actor": "hero",
+      "map": 309,
+      "x": -12326.5,
+      "y": -1577.11,
+      "z": 133.588,
+      "o": 4.817,
+      "ignore_access": true
+    },
+    {
+      "action": "set_phase",
+      "label": "See the instance's own spawns again",
+      "actor": "hero",
+      "value": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Mar'li despawned and came back as a new spawn",
+      "actor": "hero",
+      "metric": "timeline_count",
+      "event": "spawn",
+      "source_entry": 14510,
+      "min": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: one Mar'li stands in view",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 14510,
+      "equals": 1,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Mar'li stands within 5 yards of her spawn",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 14510,
+      "min_home_distance": 5,
+      "equals": 0,
+      "within_ms": 8000
+    },
+    {
+      "action": "attack_nearby",
+      "label": "Pull Mar'li again",
+      "actor": "hero",
+      "entry": 14510,
+      "damage_pct": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the hero fights Mar'li",
+      "actor": "hero",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 10000
+    }
+  ]
+}

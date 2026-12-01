@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "name": "Cursed!: Doom landing beside Hemophilia leaves a full-health player alive",
+  "contract": [
+    "Issue #10788. Doom 901866 (75% in one hit after 90 s) and Hemophilia 901827 (12% over 30 s) may",
+    "overlap: 87% stays below the damage cap. Doom's hit is measured at 75% and Hemophilia at no more",
+    "than 12% of max health (less if a tick falls in Doom's 1 s immunity), so a level 20 player starting",
+    "at full health with regeneration off survives with at least 13% left."
+  ],
+  "timeout_ms": 400000,
+  "location": {
+    "map": 0,
+    "x": -9617.06,
+    "y": -288.949,
+    "z": 57.3053
+  },
+  "players": [
+    {
+      "id": "hero",
+      "race": 1,
+      "class": 1,
+      "level": 1,
+      "allow_regeneration": false
+    }
+  ],
+  "steps": [
+    {
+      "action": "start_challenge",
+      "actor": "hero",
+      "challenge": 617,
+      "level": 1
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "challenge_start_code",
+      "equals": 0,
+      "within_ms": 3000,
+      "label": "the Cursed! trial activates"
+    },
+    {
+      "action": "set_level",
+      "actor": "hero",
+      "value": 20
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "console",
+      "command": "coa cursed presence Harnessa present"
+    },
+    {
+      "action": "console",
+      "command": "coa cursed force Harnessa 901866"
+    },
+    {
+      "action": "wait",
+      "ms": 16000
+    },
+    {
+      "action": "console",
+      "command": "coa cursed reply Harnessa major"
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "aura",
+      "spell": 901866,
+      "equals": 1,
+      "within_ms": 6000,
+      "label": "Doom lands 5 s after its reminder"
+    },
+    {
+      "action": "wait",
+      "ms": 55000
+    },
+    {
+      "action": "console",
+      "command": "coa cursed force Harnessa 901827"
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "console",
+      "command": "coa cursed reply Harnessa minor"
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "aura",
+      "spell": 901827,
+      "equals": 1,
+      "within_ms": 6000,
+      "label": "Hemophilia lands while Doom is counting down"
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "aura",
+      "spell": 901866,
+      "equals": 1,
+      "label": "Doom is still counting down"
+    },
+    {
+      "action": "wait",
+      "ms": 40000
+    },
+    {
+      "action": "snapshot",
+      "actor": "hero",
+      "metric": "max_health",
+      "save_as": "max"
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "spell_damage_total",
+      "spell": 901867,
+      "target": "hero",
+      "ratio_to": "max",
+      "min": 0.74,
+      "max": 0.76,
+      "label": "Doom's hit is 75% of max health"
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "spell_damage_total",
+      "spell": 901828,
+      "target": "hero",
+      "ratio_to": "max",
+      "min": 0.01,
+      "max": 0.121,
+      "label": "Hemophilia deals some damage and no more than 12% of max health"
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "alive",
+      "equals": 1,
+      "label": "a player who started full survives Doom with Hemophilia"
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "health_pct",
+      "min": 13,
+      "label": "at least 13% is left: the combined damage never exceeds the 87% worst case"
+    }
+  ]
+}

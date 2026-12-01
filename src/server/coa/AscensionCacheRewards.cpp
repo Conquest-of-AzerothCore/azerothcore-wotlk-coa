@@ -2,12 +2,14 @@
 #include "AscensionCacheRewards.h"
 #include "Bag.h"
 #include "Chat.h"
+#include "CoAEconomyLog.h"
 #include "Item.h"
 #include "Log.h"
 #include "ObjectMgr.h"
 #include "Player.h"
 #include <algorithm>
 #include <memory>
+#include <optional>
 #include <string>
 #include <utility>
 
@@ -22,23 +24,38 @@ bool IsVisiblePosition(uint8 bag, uint8 slot)
     return bag >= INVENTORY_SLOT_BAG_START && bag < INVENTORY_SLOT_BAG_END;
 }
 
+bool FitsAt(Player* player, uint8 bag, uint8 slot, uint32 itemId, uint32 count, bool onExistingStack,
+    ItemPosCountVec& dest)
+{
+    Item const* held = player->GetItemByPos(bag, slot);
+    if (onExistingStack != (held && held->GetEntry() == itemId))
+        return false;
+
+    dest.clear();
+    return player->CanStoreItem(bag, slot, dest, itemId, count) == EQUIP_ERR_OK;
+}
+
 bool FindVisibleDestination(Player* player, uint32 itemId, uint32 count, ItemPosCountVec& dest)
 {
-    for (uint8 slot = INVENTORY_SLOT_ITEM_START; slot < INVENTORY_SLOT_ITEM_END; ++slot)
-        if (player->CanStoreItem(INVENTORY_SLOT_BAG_0, slot, dest, itemId, count) == EQUIP_ERR_OK)
-            return true;
-
-    for (uint8 bag = INVENTORY_SLOT_BAG_START; bag < INVENTORY_SLOT_BAG_END; ++bag)
+    for (bool const onExistingStack : { true, false })
     {
-        Bag* container = player->GetBagByPos(bag);
-        if (!container)
-            continue;
-
-        for (uint8 slot = 0; slot < container->GetBagSize(); ++slot)
-            if (player->CanStoreItem(bag, slot, dest, itemId, count) == EQUIP_ERR_OK)
+        for (uint8 slot = INVENTORY_SLOT_ITEM_START; slot < INVENTORY_SLOT_ITEM_END; ++slot)
+            if (FitsAt(player, INVENTORY_SLOT_BAG_0, slot, itemId, count, onExistingStack, dest))
                 return true;
+
+        for (uint8 bag = INVENTORY_SLOT_BAG_START; bag < INVENTORY_SLOT_BAG_END; ++bag)
+        {
+            Bag* container = player->GetBagByPos(bag);
+            if (!container)
+                continue;
+
+            for (uint8 slot = 0; slot < container->GetBagSize(); ++slot)
+                if (FitsAt(player, bag, slot, itemId, count, onExistingStack, dest))
+                    return true;
+        }
     }
 
+    dest.clear();
     return false;
 }
 
@@ -94,7 +111,7 @@ void UndoOne(Player* player, Item* item, uint32 count)
 }
 }
 
-bool Deliver(Player* player, std::vector<Reward> const& rewards, Item* cache)
+bool Deliver(Player* player, std::vector<Reward> const& rewards, Item* cache, CoAEconomyRow const* tag)
 {
     if (rewards.empty())
         return false;
@@ -141,8 +158,22 @@ bool Deliver(Player* player, std::vector<Reward> const& rewards, Item* cache)
         return false;
     }
 
-    for (std::unique_ptr<Item>& item : mailItems)
-        player->SendItemRetrievalMail(item.release());
+    std::optional<CoAEconomyRow> log;
+    if (tag)
+        log = *tag;
+    else if (cache)
+        log = CoAEconomyLog::Tag(CoAEconomyEvent::CacheOpen, cache->GetEntry());
+    if (log)
+        for (auto const& given : stored)
+            CoAEconomyLog::Gained(player, CoAEconomyLog::NextRow(*log), given.first, given.second);
+
+    {
+        std::optional<CoAEconomyLog::GainScope> scope;
+        if (log)
+            scope.emplace(player, *log);
+        for (std::unique_ptr<Item>& item : mailItems)
+            player->SendItemRetrievalMail(item.release());
+    }
 
     for (auto const& given : stored)
         player->SendNewItem(given.first, given.second, true, false, false);

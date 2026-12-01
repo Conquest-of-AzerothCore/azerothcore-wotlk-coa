@@ -17,6 +17,18 @@ CoA.RotationAssist.Enable = 1
 # Shirts, bags/quivers, Arclight Spanner and excluded ambiguous families cannot be upgraded.
 CoA.Crafting.MaxUpgradeSteps = 2
 
+# Summoned guardians and class minions (Necromancer minions, Shaman Feral Spirit wolves and similar) follow the
+# player through far travel, as a hunter or warlock pet does: hearthstones and portals, dungeon and raid entries and
+# exits, and teleports of more than 100 yards on the same map. On the same map and instance the guardians are moved
+# to the player; on another map or instance each one is made again as the same creature with its remaining time and
+# health, without casting the spell again, so no mana, reagent, cooldown or Life Force is charged twice. Taxi
+# flights, battlegrounds and arenas are not affected. Guardians the class placed (totem-like or stationary
+# summons) and ones that have run out stay where they are or are gone.
+# 1 - enabled (default).
+# 0 - guardians are lost on a map change and left behind on a far teleport, as in the stock core.
+# Applies on startup and config reload.
+CoA.Guardians.FollowTravel = 1
+
 # Apply the Ascension protocol settings to remote connections as well as loopback
 # (extension opcodes, ping interval, spell-modifier layout, class-10 mapping).
 # Enable only on realms dedicated to the matching Ascension client build.
@@ -43,10 +55,11 @@ CoA.LevelBoostNpc.RuneOfDescensionReward = 2000000
 # Log each consumed extension packet during protocol discovery.
 CoA.LogConsumedPackets = 1
 
-# Realm Bound Bazaar Tokens from the Elite Warchest (2977351). The 1500 Bazaar Tokens (975001) it holds are
-# counted as a per-account reserve: purchases use the reserve first, and tokens can only be traded, mailed to
-# another account, auctioned or put in a guild bank while the account keeps at least the reserve. Mail between
-# the account's own characters is free. Farmed tokens above the reserve stay tradeable.
+# Realm Bound Bazaar Tokens from the Elite Warchest (2977351) and the Daily Login Reward. The 1500 Bazaar Tokens
+# (975001) the warchest holds and the reward's tokens are counted as a per-account reserve: purchases use the
+# reserve first, and tokens can only be traded, mailed to another account, auctioned or put in a guild bank while
+# the account keeps at least the reserve. Mail between the account's own characters is free. Refunded tokens come
+# back into the reserve. Farmed tokens above the reserve stay tradeable.
 CoA.BazaarTokens.WarchestRealmBound = 1
 
 CoA.BazaarTokens.HourlyCap.Amount = 0
@@ -376,6 +389,79 @@ HighRisk.ResourceChance = 50
 HighRisk.GoldChance = 50
 
 ###################################################################################################
+# BATTLEGROUND BRACKETS
+#
+#    CoA.Battleground.WideBrackets.Enable
+#        Description: Merge the stock ten-level battleground brackets below level 60 into the wider
+#                     brackets of CoA.Battleground.WideBrackets.Ranges. Arenas and the brackets from
+#                     level 60 up keep their stock ranges. Read at startup only.
+#        Default:     1 - (Enabled)
+#                     0 - (Disabled, stock brackets)
+
+CoA.Battleground.WideBrackets.Enable = 1
+
+#    CoA.Battleground.WideBrackets.Ranges
+#        Description: Comma-separated, ascending level ranges between 1 and 59. Each range must hold
+#                     whole stock brackets (10-19, 20-29, ...) and keep the same lead bracket on every
+#                     battleground. An invalid value logs an error and keeps the stock brackets. Read at
+#                     startup only.
+#        Default:     "10-29,30-49,50-59"
+
+CoA.Battleground.WideBrackets.Ranges = "10-29,30-49,50-59"
+
+#    CoA.Battleground.WideBrackets.MaxLiftLevels
+#        Description: Most levels the health lift and output scaling bridge for a player or pet below the
+#                     bracket top. Combat rolls still use the bracket top. Read at startup only.
+#        Default:     0 - (No cap)
+#                     N - (Lift to at most own level + N)
+
+CoA.Battleground.WideBrackets.MaxLiftLevels = 0
+
+#    CoA.Battleground.WideBrackets.GearCatchUp.Enable
+#        Description: Compensate missing gear Health and Armor for lifted players below the bracket
+#                     top up to a green-gear reference budget scaled by the level gap. Read at startup
+#                     only.
+#        Default:     1 - (Enabled)
+#                     0 - (Disabled)
+
+CoA.Battleground.WideBrackets.GearCatchUp.Enable = 1
+
+#    CoA.Battleground.WideBrackets.GearCatchUp.Scale
+#        Description: Multiplier applied to the reference gear Health and Armor budgets used for
+#                     wide-bracket defensive equipment catch-up. Read at startup only.
+#        Default:     1.0
+
+CoA.Battleground.WideBrackets.GearCatchUp.Scale = 1.0
+
+###################################################################################################
+# BATTLEGROUND CLASS TUNING
+#
+#    CoA.Battleground.Templar.DamageScale
+#        Description: Multiplier applied to Templar player and summon damage against players and
+#                     their pets inside battlegrounds (non-arena); excludes potions, and derived
+#                     damage copies (Retribution 525028, Deliverance 801456) inherit the scaled
+#                     source hit without scaling twice. Applies on startup and .reload config.
+#        Default:     0.80
+
+CoA.Battleground.Templar.DamageScale = 0.80
+
+#    CoA.Battleground.Templar.HealingScale
+#        Description: Multiplier applied to Templar healing (direct heals, HoTs, percent-health
+#                     heals, health leeches and copied heals; excludes potions) on friendly players
+#                     and their pets inside battlegrounds. Applies on startup and .reload config.
+#        Default:     0.50
+
+CoA.Battleground.Templar.HealingScale = 0.50
+
+#    CoA.Battleground.Templar.AbsorbScale
+#        Description: Multiplier applied to Templar absorb shields (such as Tome of Light and
+#                     Staffguard; excludes potions) on friendly players and their pets inside
+#                     battlegrounds. Applies on startup and .reload config.
+#        Default:     0.50
+
+CoA.Battleground.Templar.AbsorbScale = 0.50
+
+###################################################################################################
 # RATED SOLO ARENA
 #
 #    RatedSoloArena.RoleBalanceWaitSeconds
@@ -473,6 +559,17 @@ Ascension.PvPVendors.ReleaseStage = 1
 
 HighRisk.FelCommutation.Enable = 0
 
+#    HighRisk.FelCommutation.InsureAllSlotsByDefault
+#        Description: Fel Commutation is always on and every character starts with all equipment slots
+#                     insured (all but shirt and tabard). Players remove or re-add slots in the Fel
+#                     Commutation window; using the portal only opens the window. Each character gets all
+#                     slots once. When Fel Commutation or this setting is turned off, those characters are
+#                     reset to no slots.
+#        Default:     1 - (Enabled)
+#                     0 - (Disabled)
+
+HighRisk.FelCommutation.InsureAllSlotsByDefault = 1
+
 #    HighRisk.FelCommutation.FeeMultiplier
 #        Description: Multiplier applied to the fee. The fee is one amount per death, as the client shows it:
 #                     the whole average equipped item level times the client's rate band for that level, plus
@@ -505,6 +602,7 @@ HighRisk.FelCommutation.ToggleAnywhere = 0
 #                     Fel Commutation for all equipped gear. Using the portal only opens or closes the
 #                     window. The original client still sends the switch itself when the portal is used
 #                     (its Extensions.dll raises GAMEOBJECT_USED and its Lua sends the switch packet).
+#                     Not shown while HighRisk.FelCommutation.InsureAllSlotsByDefault = 1.
 #        Default:     0 - (Disabled)
 #                     1 - (Enabled)
 
@@ -595,9 +693,9 @@ Bloodforged.EliteHeroicUpgradePercent = 2.5
 #                     High-Risk release stage 0-8 (HighRisk.ReleaseStage). The lowest allowed
 #                     value is 57, the lowest item level of the level 60 blue items: a lower value is
 #                     raised to 57 and logged. Raid gear of released raids is not limited by it.
-#        Default:     "57 57 57 57 57 57 57 57 57"
+#        Default:     "60 60 60 60 60 60 60 60 60"
 
-Bloodforged.BlueMaxItemLevelByStage = "57 57 57 57 57 57 57 57 57"
+Bloodforged.BlueMaxItemLevelByStage = "60 60 60 60 60 60 60 60 60"
 
 #    Bloodforged.EpicMaxItemLevelByStage
 #        Description: Highest item level of an epic Bloodforged item that drops, one value per
@@ -702,16 +800,25 @@ Bloodforged.EndgameRareMinRequiredLevel = 60
 #    Bloodforged.RareHiddenCachePercent
 #    Bloodforged.EpicHiddenCachePercent
 #        Description: High-Risk Hidden Caches (loot 9670 / 9671 / 9672, opened with an Ephemeral Key) add
-#                     Bloodforged items that require level 60 within the stage cap. A Hidden Cache always
-#                     gives one rare (blue) item. A Rare Hidden Cache always gives one epic and has the
-#                     two percent chances for a Heroic Bloodforged item and for raid gear of a released
-#                     raid. An Epic Hidden Cache always gives one raid item of a released raid (an epic
-#                     before any raid is released) and one epic; the two percent chances are for the raid
-#                     item to be its Heroic copy and for the epic to be a Heroic Bloodforged item.
+#                     Bloodforged items within the stage cap. A Hidden Cache always gives one rare (blue)
+#                     item that requires level Bloodforged.HiddenCacheBlueMinRequiredLevel to 60; the other
+#                     caches give items that require level 60. A Rare Hidden Cache always gives one epic
+#                     and has the two percent chances for a Heroic Bloodforged item and for raid gear of a
+#                     released raid. An Epic Hidden Cache always gives one raid item of a released raid (an
+#                     epic before any raid is released) and one epic; the two percent chances are for the
+#                     raid item to be its Heroic copy and for the epic to be a Heroic Bloodforged item.
 #        Default:     "15 5", "5 15"
 
 Bloodforged.RareHiddenCachePercent = "15 5"
 Bloodforged.EpicHiddenCachePercent = "5 15"
+
+#    Bloodforged.HiddenCacheBlueMinRequiredLevel
+#        Description: Lowest required level of the rare (blue) Bloodforged item a Hidden Cache (loot 9670)
+#                     gives; the item requires this level up to 60 and stays within
+#                     Bloodforged.BlueMaxItemLevelByStage. Values above 60 count as 60.
+#        Default:     55
+
+Bloodforged.HiddenCacheBlueMinRequiredLevel = 55
 
 #    Bloodforged.EphemeralKeyPercent
 #        Description: Percent chance for an Ephemeral Key (967680, opens a Hidden Cache) from a creature
@@ -882,8 +989,8 @@ Ascension.PrestigiousCache.TbcStages = 0
 #                     0 - normal dungeons only
 #                     1 - Heroic Dungeons
 #                     2 - Mythic Dungeons
-#                     3 - Zul'Gurub
-#                     4 - Molten Core
+#                     3 - Zul'Gurub and the world boss Setis (map 880)
+#                     4 - Molten Core and the world boss Korrim Snowgrave (map 889)
 #                     5 - Onyxia's Lair
 #                     6 - Blackwing Lair
 #                     7 - Ruins of Ahn'Qiraj and Temple of Ahn'Qiraj
@@ -1010,6 +1117,58 @@ CoA.CallboardContracts.MinTokenCost = 50
 CoA.DungeonTuning.Enable = 1
 
 #
+#    CoA.DungeonDifficulty.Heroic.Health
+#    CoA.DungeonDifficulty.Heroic.PhysicalDamage
+#    CoA.DungeonDifficulty.Heroic.MagicDamage
+#        Description: Realm-wide difficulty of Heroic 5-man dungeons, in percent of the current
+#                     creature health, physical damage and magic damage there (100 = unchanged,
+#                     range 5-1100). Normal, Mythic, Mythic+, raids and the open world keep their
+#                     values, and creatures owned or summoned by players are never scaled.
+#                     Damage follows a `.reload config` at once; health applies to creatures as they
+#                     spawn, not to creatures already alive. Works whatever CoA.DungeonTuning.Enable
+#                     says. `.mythic damage N` and `.mythic health N` add N percent on top of it,
+#                     multiplied: with 100 here `.mythic damage 50` equals 150 here, with 200 here
+#                     it gives 300. The defaults keep the values calibrated on Ascension live;
+#                     another value is a deliberate deviation from them.
+#        Default:     100, 100, 100
+
+CoA.DungeonDifficulty.Heroic.Health = 100
+CoA.DungeonDifficulty.Heroic.PhysicalDamage = 100
+CoA.DungeonDifficulty.Heroic.MagicDamage = 100
+
+#
+#    CoA.DungeonDifficulty.Heroic.MapHealth
+#    CoA.DungeonDifficulty.Heroic.MapPhysicalDamage
+#    CoA.DungeonDifficulty.Heroic.MapMagicDamage
+#        Description: Per-dungeon values for the three settings above, as "mapId:percent" entries
+#                     separated by spaces and/or ';', for example "34:150 36:120". An entry replaces
+#                     the setting above for that map, it does not multiply it; a kind without an
+#                     entry for a map keeps the setting above. Same range 5-1100, plain numbers
+#                     only: an entry that is malformed or not above 0 is logged as an error at
+#                     load and ignored. Empty = no overrides. Heroic dungeon maps:
+#                     33 Shadowfang Keep; 34 Stormwind Stockade; 36 Deadmines; 43 Wailing Caverns; 47 Razorfen Kraul;
+#                     48 Blackfathom Deeps; 70 Uldaman; 90 Gnomeregan; 109 Sunken Temple; 129 Razorfen Downs;
+#                     189 Scarlet Monastery; 209 Zul'Farrak; 229 Blackrock Spire; 230 Blackrock Depths;
+#                     269 Opening of the Dark Portal; 289 Scholomance; 329 Stratholme; 349 Maraudon;
+#                     389 Ragefire Chasm; 429 Dire Maul; 540 Hellfire Citadel: The Shattered Halls;
+#                     542 Hellfire Citadel: The Blood Furnace; 543 Hellfire Citadel: Ramparts;
+#                     545 Coilfang: The Steamvault; 546 Coilfang: The Underbog; 547 Coilfang: The Slave Pens;
+#                     552 Tempest Keep: The Arcatraz; 553 Tempest Keep: The Botanica; 554 Tempest Keep: The Mechanar;
+#                     555 Auchindoun: Shadow Labyrinth; 556 Auchindoun: Sethekk Halls; 557 Auchindoun: Mana-Tombs;
+#                     558 Auchindoun: Auchenai Crypts; 560 The Escape From Durnholde; 574 Utgarde Keep;
+#                     575 Utgarde Pinnacle; 576 The Nexus; 578 The Oculus; 585 Magister's Terrace;
+#                     595 The Culling of Stratholme; 599 Halls of Stone; 600 Drak'Tharon Keep; 601 Azjol-Nerub;
+#                     602 Halls of Lightning; 604 Gundrak; 608 Violet Hold; 619 Ahn'kahet: The Old Kingdom;
+#                     632 The Forge of Souls; 645 Blackrock Caverns; 650 Trial of the Champion; 658 Pit of Saron;
+#                     668 Halls of Reflection; 936 Vaults of the Inquisition; 937 Road to De Other Side;
+#                     1912 TorWatha.
+#        Default:     "" (none)
+
+CoA.DungeonDifficulty.Heroic.MapHealth = ""
+CoA.DungeonDifficulty.Heroic.MapPhysicalDamage = ""
+CoA.DungeonDifficulty.Heroic.MapMagicDamage = ""
+
+#
 #    CoA.DungeonNormal.Enable
 #        Description: Normal tuning of the Ascension boss kits in 5-man dungeons. The kit spells listed
 #                     in coa_dungeon_normal_spell_damage deal Ascension's Normal rank damage (casters
@@ -1087,6 +1246,16 @@ CrowsCache.GoldenMarksOfWar = "10 10"
 #        Default:     400
 
 CrowsCache.BazaarTokens = 400
+
+#
+#    CrowsCache.WallRange
+#        Description: Yards around a Crow's Cache (chest, carrier or dropped cache) in which a
+#                     Mercenary for Hire! player and a player without it cannot attack, heal or
+#                     buff each other, also when grouped. Applies when either of the two is in range.
+#                     0 = no wall. Maximum 500.
+#        Default:     100
+
+CrowsCache.WallRange = 100
 CrowsCache.X = -7831
 CrowsCache.Y = -3465
 CrowsCache.Z = 56.87
@@ -1117,3 +1286,15 @@ XPHotspots.ActiveCount = 3
 XPHotspots.BuffSpell = 993945
 # Brand: a short label (32 characters at most, no "|") the client shows with the hotspots; empty = none.
 XPHotspots.Brand = ""
+
+CoA.ChatLog.Enable = 0
+CoA.ChatLog.KeepDays = 30
+# Most rows held in memory while the character database writes earlier ones. Rows beyond it are not logged,
+# and the worldserver log reports how many once a minute; chat itself is never held back.
+CoA.ChatLog.MaxPendingRows = 20000
+# Channel names, and starts of channel messages in any channel, the chat log skips (separated by spaces).
+# The defaults are the data channels and messages of addons such as LootCollector, Questie and pfQuest.
+CoA.ChatLog.IgnoreChannels = "BBLC25C KLCE25C questiecomm FSK FSK-EVT xtensionxtooltip2 ConquestFinder JohnnysAddons CoARUru ALCSync K_LFGForwarder2IIll"
+CoA.ChatLog.IgnoreChannelMessagesStartingWith = "LC1: LCPOI1: LCR1 LCRD1 LCS3; PFQ6: DCOAS3; DCOAL31; DCOAR2"
+CoA.EconomyLog.Enable = 0
+CoA.EconomyLog.KeepDays = 90

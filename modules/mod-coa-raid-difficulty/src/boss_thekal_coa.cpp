@@ -47,13 +47,19 @@
  */
 
 #include "CreatureScript.h"
+#include "GlobalScript.h"
 #include "InstanceScript.h"
 #include "ScriptedCreature.h"
 #include "SpellAuraEffects.h"
+#include "SpellInfo.h"
 #include "SpellScript.h"
 #include "SpellScriptLoader.h"
 #include "../../../src/server/scripts/EasternKingdoms/ZulGurub/zulgurub.h"
 #include "zg_coa_common.h"
+#include "zg_coa_leash.h"
+
+#include <algorithm>
+#include <array>
 
 using namespace coa_zg;
 
@@ -107,13 +113,21 @@ namespace
     constexpr uint32 POINT_SPEED_SLASH = 1;
 
     constexpr float CLEAVE_RANGE = 10.0f;
+    constexpr float TIGER_POST_RANGE = 15.0f;
     constexpr float CLEAVE_ARC   = float(M_PI) / 2;
 
     constexpr uint8 STORM_SHIELD_CHARGES = 20;
 
+    // Rip by difficulty (SpellDifficulty 2351). The DBC lets it stay on a dead
+    // player, so a battle-resurrected player bled to death again (round-7 tester).
+    constexpr std::array<uint32, 4> RIP_BLEEDS = { 2118240, 2118241, 2118242, 2118243 };
+
     struct boss_thekal_coa : public BossAI
     {
-        boss_thekal_coa(Creature* creature) : BossAI(creature, DATA_THEKAL) { }
+        boss_thekal_coa(Creature* creature) : BossAI(creature, DATA_THEKAL)
+        {
+            SetBoundary(coa_zg::LeashFor(DATA_THEKAL));
+        }
 
         void Reset() override
         {
@@ -143,12 +157,22 @@ namespace
                 zealot->Kill(zealot, zealot);
             if (Creature* zealot = instance->GetCreature(DATA_ZATH))
                 zealot->Kill(zealot, zealot);
+            me->GetMap()->DoForAllPlayers([](Player* p)
+            {
+                for (uint32 bleed : RIP_BLEEDS)
+                    p->RemoveAurasDueToSpell(bleed);
+            });
         }
 
         void JustEngagedWith(Unit* /*who*/) override
         {
             _JustEngagedWith();
             _avatar.Restore(me);
+            _companions = Companions(me, NPC_ZULGURUB_TIGER, TIGER_POST_RANGE);
+            for (uint32 data : { DATA_LORKHAN, DATA_ZATH })
+                if (Creature* zealot = instance->GetCreature(data))
+                    if (zealot->GetSpawnId())
+                        _companions.push_back(zealot->GetSpawnId());
             scheduler.CancelAll();
             ScheduleTroll();
         }
@@ -292,6 +316,7 @@ namespace
         void EnterEvadeMode(EvadeReason why) override
         {
             _avatar.Release(me);
+            ResetEncounter(me, why, _companions);
             BossAI::EnterEvadeMode(why);
         }
 
@@ -342,6 +367,7 @@ namespace
     private:
         bool _drained = false;
         LoaAvatar _avatar{ NPC_AVATAR_OF_SHIRVALLAH, SPELL_DRAIN_POWER };
+        SpawnIds _companions;
     };
 
     // Zath's Sinister Strike and Blind are dummies with a cast bar; the hit lands with the cast.
@@ -409,6 +435,19 @@ namespace
                 SPELL_AURA_DUMMY);
         }
     };
+
+    class ThekalRipEndsOnDeath final : public GlobalScript
+    {
+    public:
+        ThekalRipEndsOnDeath()
+            : GlobalScript("ThekalRipEndsOnDeath", { GLOBALHOOK_ON_LOAD_SPELL_CUSTOM_ATTR }) { }
+
+        void OnLoadSpellCustomAttr(SpellInfo* info) override
+        {
+            if (std::find(RIP_BLEEDS.begin(), RIP_BLEEDS.end(), info->Id) != RIP_BLEEDS.end())
+                info->AttributesEx3 &= ~SPELL_ATTR3_ALLOW_AURA_WHILE_DEAD;
+        }
+    };
 }
 
 void AddCoaThekalScripts()
@@ -417,4 +456,5 @@ void AddCoaThekalScripts()
     RegisterSpellScript(spell_thekal_coa_zath_strike);
     RegisterSpellScript(spell_thekal_coa_storm_shield);
     RegisterSpellScript(spell_thekal_coa_storm_shield_charge);
+    new ThekalRipEndsOnDeath();
 }

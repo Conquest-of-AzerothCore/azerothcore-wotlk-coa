@@ -1,0 +1,284 @@
+{
+  "schema": 1,
+  "name": "Zul'Gurub: Zulian Prowlers join the instance's Hakkar when every High Priest lives",
+  "contract": [
+    "Round 12 (user, 2026-11-27): on a full-priest pull Arlokk's Zulian Prowlers (15101) do not come. The",
+    "instance's own Hakkar (14834, spawn 49678) ran his delayed first-tick JustRespawned, which resets him,",
+    "3 ms after a player standing on him engaged him: that reset despawned the five loa avatars he had just",
+    "summoned, so he had nothing to drain, took no aspect and called no prowlers. A Hakkar a player summons",
+    "skips JustRespawned and was never affected (zul-gurub-hakkar-bethekk-zulian-prowlers). In a fresh Normal",
+    "instance no High Priest is DONE and Arlokk was never called; the hero arrives on Hakkar's altar and joins",
+    "phase 1. It first clears the trash within 120 yards of the altar, as a raid does: a Soulflayer's Soul Tap",
+    "would send the only hero to the Blood Realm and Hakkar would evade. Hakkar then engages the hero, and all",
+    "five avatars must still stand 2 s later. Once Hakkar is at 20 % he drains the avatars in turn, takes the",
+    "Aspect of Bethekk (2118705) and four prowlers come and stay at the hero."
+  ],
+  "timeout_ms": 300000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "hero",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "security": 3
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "hero",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "teleport",
+      "actor": "hero",
+      "map": 309,
+      "x": -11787.4,
+      "y": -1649.34,
+      "z": 54.1017,
+      "o": 4.76475,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "label": "Let the transfer finish",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the hero is in Zul'Gurub on Normal",
+      "actor": "hero",
+      "metric": "map_difficulty",
+      "equals": 0
+    },
+    {
+      "action": "set_phase",
+      "label": "Join the instance's own phase on Hakkar's altar",
+      "actor": "hero",
+      "value": 1
+    },
+    {
+      "action": "attack_nearby",
+      "label": "The raid has cleared the Sons of Hakkar",
+      "actor": "hero",
+      "entry": 11357,
+      "radius": 120,
+      "kill": true,
+      "all": true
+    },
+    {
+      "action": "attack_nearby",
+      "label": "the Soulflayers, whose Soul Tap sends the hero to the Blood Realm",
+      "actor": "hero",
+      "entry": 11359,
+      "radius": 120,
+      "kill": true,
+      "all": true
+    },
+    {
+      "action": "attack_nearby",
+      "label": "the Hakkari Blood Priests",
+      "actor": "hero",
+      "entry": 11340,
+      "radius": 120,
+      "kill": true,
+      "all": true
+    },
+    {
+      "action": "attack_nearby",
+      "label": "the Hakkari Priests",
+      "actor": "hero",
+      "entry": 11830,
+      "radius": 120,
+      "kill": true,
+      "all": true
+    },
+    {
+      "action": "attack_nearby",
+      "label": "the Gurubashi Champions",
+      "actor": "hero",
+      "entry": 11356,
+      "radius": 120,
+      "kill": true,
+      "all": true
+    },
+    {
+      "action": "attack_nearby",
+      "label": "the Gurubashi Berserkers",
+      "actor": "hero",
+      "entry": 11352,
+      "radius": 120,
+      "kill": true,
+      "all": true
+    },
+    {
+      "action": "attack_nearby",
+      "label": "the Gurubashi Blood Drinker",
+      "actor": "hero",
+      "entry": 11353,
+      "radius": 120,
+      "kill": true,
+      "all": true
+    },
+    {
+      "action": "attack_nearby",
+      "label": "and the Hakkari Shadowcaster around the altar",
+      "actor": "hero",
+      "entry": 11338,
+      "radius": 120,
+      "kill": true,
+      "all": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the instance's Hakkar stands on his altar",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 14834,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "encounter_start",
+      "label": "Record the instance's boss states",
+      "actor": "hero",
+      "boss_entry": 14834,
+      "radius": 10
+    },
+    {
+      "action": "attack_nearby",
+      "label": "Pull Hakkar",
+      "actor": "hero",
+      "entry": 14834
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the hero fights Hakkar",
+      "actor": "hero",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "stop_attack",
+      "actor": "hero"
+    },
+    {
+      "action": "wait",
+      "label": "Let Hakkar's first ticks pass",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Avatar of Bethekk still stands with Hakkar",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 666988,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the second avatar still stands with Hakkar",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 666989,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the third avatar still stands with Hakkar",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 666990,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the fourth avatar still stands with Hakkar",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 666991,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the fifth avatar still stands with Hakkar",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 666992,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: no Zulian Prowler before the drain",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 15101,
+      "equals": 0
+    },
+    {
+      "action": "attack_nearby",
+      "label": "Hakkar to 20 %, past all five drain steps",
+      "actor": "hero",
+      "entry": 14834,
+      "damage_pct": 80
+    },
+    {
+      "action": "stop_attack",
+      "actor": "hero"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Hakkar drains every avatar in turn and takes the Aspect of Bethekk",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 14834,
+      "spell": 2118705,
+      "equals": 1,
+      "within_ms": 150000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: four Zulian Prowlers come with the Aspect",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 15101,
+      "min": 4,
+      "within_ms": 30000
+    },
+    {
+      "action": "wait",
+      "label": "Give a prowler that walks off to Arlokk time to leave",
+      "ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: exactly four prowlers are still here before the 45 s repeat",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 15101,
+      "min": 4,
+      "max": 4
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: they fight the hero instead of walking to Arlokk",
+      "actor": "hero",
+      "metric": "nearest_creature_distance",
+      "entry": 15101,
+      "min": 0,
+      "max": 8
+    }
+  ]
+}

@@ -1,4 +1,6 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
+#include "Creature.h"
+#include "CreatureAI.h"
 #include "Player.h"
 #include "ScriptMgr.h"
 #include "Spell.h"
@@ -7,6 +9,7 @@
 #include "SpellScript.h"
 #include "TemporarySummon.h"
 #include <array>
+#include <vector>
 
 namespace
 {
@@ -87,7 +90,7 @@ public:
         {
             player->CastSpell(player, SPELL_FALCONSTRIKE_COUNTER, true);
             Aura const* counter = player->GetAura(SPELL_FALCONSTRIKE_COUNTER, player->GetGUID());
-            if (counter && uint32(counter->GetStackAmount()) + 1 >= counter->GetSpellInfo()->CalcMaxAuraStacks(player))
+            if (counter && uint32(counter->GetStackAmount()) >= counter->GetSpellInfo()->CalcMaxAuraStacks(player))
             {
                 int32 remaining = counter->GetDuration();
                 player->CastSpell(player, SPELL_FALCONSTRIKE_READY, true);
@@ -109,9 +112,28 @@ class spell_ascension_ranger_falconstrike : public SpellScript
         return FalconstrikeReady(GetCaster()->ToPlayer()) ? SPELL_CAST_OK : SPELL_FAILED_CANT_DO_THAT_RIGHT_NOW;
     }
 
+    void RedirectSummons()
+    {
+        Unit* caster = GetCaster();
+        Unit* target = GetExplTargetUnit();
+        if (!target || !target->IsAlive())
+            return;
+        std::vector<Unit*> controlled(caster->m_Controlled.begin(), caster->m_Controlled.end());
+        for (Unit* unit : controlled)
+        {
+            Creature* creature = unit->ToCreature();
+            if (!creature || !creature->IsAlive() || !creature->IsSummon() || creature->IsTotem() ||
+                creature->isPossessed() || creature->HasReactState(REACT_PASSIVE) || !creature->AI() ||
+                creature->GetVictim() == target)
+                continue;
+            creature->AI()->AttackStart(target);
+        }
+    }
+
     void Register() override
     {
         OnCheckCast += SpellCheckCastFn(spell_ascension_ranger_falconstrike::CheckReady);
+        AfterCast += SpellCastFn(spell_ascension_ranger_falconstrike::RedirectSummons);
     }
 };
 

@@ -1,7 +1,11 @@
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import redirect_stdout
 import io
 import json
+import os
 import subprocess
+import threading
+import time
 import unittest
 from unittest.mock import patch
 
@@ -45,6 +49,62 @@ class SourceSelectionTests(unittest.TestCase):
         self.assertIn('gameplay', result['checks'])
         self.assertIn(['apps/coa-gameplay-test/test_world_cache.py'], check_source.SUITES['gameplay']['commands'])
 
+    def test_conformance_dependencies_select_the_conformance_suite(self):
+        paths = ['apps/coa-gameplay-test/conformance/compare.py', 'apps/coa-gameplay-test/run.py',
+                 'apps/coa-gameplay-test/batch.py', 'apps/coa-gameplay-test/catalog.py',
+                 'apps/coa-gameplay-test/verification.py', 'apps/coa-gameplay-test/world_cache.py',
+                 'apps/coa-dbc/inspect_dbc.py', 'src/server/coa/AscensionSpellProgressionData.h',
+                 'src/server/coa/AscensionCustomClassData.h', 'src/server/coa/AscensionTaughtAbilityData.h',
+                 'src/server/shared/SharedDefines.h']
+        for path in paths:
+            with self.subTest(path=path):
+                self.assertIn('conformance', check_source.select([path])['checks'])
+
+    def test_conformance_commands_include_extra_spells(self):
+        selection = check_source.select(['apps/coa-gameplay-test/conformance/extra_spells.py'])
+        self.assertIn(['apps/coa-gameplay-test/conformance/test_extra_spells.py'],
+                      check_source.commands_for(selection, 'HEAD'))
+
+    def test_conformance_selection_checks_every_finished_class_snapshot(self):
+        commands = check_source.commands_for(check_source.select(['apps/coa-gameplay-test/conformance/compare.py']),
+                                             'HEAD')
+        classes = [entry['class_id'] for entry in check_source.finished_classes()]
+        self.assertTrue({19, 23} <= set(classes))
+        for class_id in classes:
+            self.assertIn(['apps/coa-gameplay-test/conformance/snapshots.py', 'check', '--class', str(class_id)],
+                          commands)
+        self.assertIn(['apps/coa-gameplay-test/conformance/test_snapshots.py'], commands)
+        documentation = check_source.commands_for(check_source.select(['README.md']), 'HEAD')
+        self.assertFalse(any('snapshots.py' in part for command in documentation for part in command))
+
+    def test_shared_engine_files_print_the_rerun_of_every_finished_class(self):
+        self.assertIsNone(check_source.conformance_reruns(['src/server/coa/AscensionTemplar.cpp', 'README.md']))
+        reruns = check_source.conformance_reruns(['src/server/game/Spells/SpellEffects.cpp', 'README.md'])
+        self.assertEqual(reruns['engine_files'], ['src/server/game/Spells/SpellEffects.cpp'])
+        self.assertFalse(reruns['enforced'])
+        selections = {(entry['class_id'], entry['generation']): entry['commands'] for entry in reruns['classes']}
+        self.assertTrue({(19, 'all'), (19, 'stack'), (23, 'all')} <= set(selections))
+        self.assertIn('generate --class 19 --stack --out .cache/conformance/rerun-templar-stack',
+                      selections[(19, 'stack')][0])
+        self.assertIn('--stages build,gameplay --scenario .cache/conformance/rerun-necromancer-all/scenarios/*.json',
+                      selections[(23, 'all')][1])
+        self.assertIn('diff --before <count of record compare output>', selections[(23, 'all')][3])
+        self.assertIn('necromancer (23) all:', check_source.rerun_text(reruns))
+
+    def test_the_rerun_listing_reaches_the_json_result_without_failing_it(self):
+        output = io.StringIO()
+        errors = io.StringIO()
+        with patch.object(check_source, 'changed_paths', return_value=['src/server/game/Entities/Unit/Unit.cpp']), \
+                patch.object(check_source, 'reviewed_sources', return_value=set()), \
+                patch.object(check_source, 'execute', return_value=[
+                    {'command': ['tools/check_comments.py'], 'status': 'passed'}]), redirect_stdout(output), \
+                patch('sys.stderr', errors):
+            status = check_source.main([])
+        self.assertEqual(status, 0)
+        result = json.loads(output.getvalue())
+        self.assertEqual(result['conformance_reruns']['engine_files'], ['src/server/game/Entities/Unit/Unit.cpp'])
+        self.assertIn('Shared engine files changed', errors.getvalue())
+
     def test_new_or_deleted_module_sources_require_registration_check(self):
         for path in ['src/server/coa/AscensionExample.cpp',
                      'src/server/coa/nested/Example.cpp']:
@@ -59,6 +119,13 @@ class SourceSelectionTests(unittest.TestCase):
         path = 'src/server/game/Handlers/QuestHandler.cpp'
         result = check_source.select([path], mechanic_sources=[path])
         self.assertEqual(result['checks'], ['mechanics'])
+
+    def test_class_buff_audit_changes_run_its_tests(self):
+        for path in ['tools/coa_class_buffs.py', 'tools/test_coa_class_buffs.py',
+                     'data/sql/updates/pending_db_world/rev_20261201_00_later.sql']:
+            with self.subTest(path=path):
+                self.assertIn('class-buffs', check_source.select([path])['checks'])
+        self.assertEqual(check_source.SUITES['class-buffs']['commands'], [['tools/test_coa_class_buffs.py']])
 
     def test_test_selection_changes_run_all_fast_suites(self):
         for path in check_source.CONTROL_FILES:
@@ -88,9 +155,84 @@ class SourceSelectionTests(unittest.TestCase):
                 patch.object(check_source.subprocess, 'run', side_effect=[
                     subprocess.CompletedProcess([], 1, '', 'first failed'),
                     subprocess.CompletedProcess([], 0, 'second passed', '')]) as execute:
-            result = check_source.execute([['one.py'], ['two.py']])
+            result = check_source.execute([['one.py'], ['two.py']], jobs=1)
         self.assertEqual([entry['status'] for entry in result], ['failed', 'passed'])
         self.assertNotIn('PYTHONOPTIMIZE', execute.call_args.kwargs['env'])
+
+    def test_commands_run_concurrently_up_to_the_job_limit(self):
+        barrier = threading.Barrier(2, timeout=5)
+
+        def run(command, **_kwargs):
+            barrier.wait()
+            return subprocess.CompletedProcess(command, 0, 'ok', '')
+
+        with patch.object(check_source.subprocess, 'run', side_effect=run):
+            result = check_source.execute([['one.py'], ['two.py']], jobs=2)
+        self.assertEqual([entry['status'] for entry in result], ['passed', 'passed'])
+
+    def test_jobs_defaults_to_the_cpu_count_but_never_exceeds_the_command_count(self):
+        with patch.object(check_source.os, 'cpu_count', return_value=8), \
+                patch.object(check_source, 'ThreadPoolExecutor', wraps=ThreadPoolExecutor) as pool, \
+                patch.object(check_source.subprocess, 'run',
+                            return_value=subprocess.CompletedProcess([], 0, '', '')):
+            check_source.execute([['one.py'], ['two.py']])
+        pool.assert_called_once_with(max_workers=2)
+
+    def test_results_keep_command_order_regardless_of_finish_order(self):
+        delays = {'slow.py': 0.05, 'fast.py': 0.0}
+
+        def run(command, **_kwargs):
+            time.sleep(delays[command[-1]])
+            return subprocess.CompletedProcess(command, 0, command[-1], '')
+
+        with patch.object(check_source.subprocess, 'run', side_effect=run):
+            result = check_source.execute([['slow.py'], ['fast.py']], jobs=2)
+        self.assertEqual([entry['command'][-1] for entry in result], ['slow.py', 'fast.py'])
+
+    def test_heavy_commands_get_the_longer_timeout_and_the_others_keep_the_default(self):
+        heavy = [check_source.CONFORMANCE + 'test_kinds.py'], [check_source.CONFORMANCE + 'test_coverage.py'], \
+            [check_source.CONFORMANCE + 'snapshots.py', 'check', '--class', '14']
+        light = [['tools/test_source.py'], [check_source.CONFORMANCE + 'test_behaviours.py']]
+        with patch.object(check_source.subprocess, 'run',
+                          return_value=subprocess.CompletedProcess([], 0, '', '')) as run:
+            check_source.execute([*heavy, *light], jobs=1)
+        timeouts = [call.kwargs['timeout'] for call in run.call_args_list]
+        self.assertEqual(timeouts, [240, 240, 240, 120, 120])
+
+    def test_every_snapshot_check_command_is_heavy(self):
+        commands = check_source.snapshot_commands()
+        self.assertTrue(commands)
+        self.assertTrue(all(check_source.is_heavy(command) for command in commands))
+
+    def test_heavy_commands_run_up_to_the_heavy_limit_while_light_ones_keep_running(self):
+        lock = threading.Lock()
+        state = {'heavy': 0, 'peak': 0}
+
+        def run(command, **_kwargs):
+            if command[2].endswith('test_kinds.py'):
+                with lock:
+                    state['heavy'] += 1
+                    state['peak'] = max(state['peak'], state['heavy'])
+                time.sleep(0.05)
+                with lock:
+                    state['heavy'] -= 1
+            return subprocess.CompletedProcess(command, 0, '', '')
+
+        heavy = [[check_source.CONFORMANCE + 'test_kinds.py'] for _ in range(6)]
+        with patch.object(check_source.subprocess, 'run', side_effect=run):
+            result = check_source.execute([*heavy, ['light.py']], jobs=7, heavy_jobs=2)
+        self.assertEqual(state['peak'], 2)
+        self.assertEqual([entry['status'] for entry in result], ['passed'] * 7)
+
+    def test_heavy_limit_defaults_and_is_a_command_line_option(self):
+        self.assertEqual(check_source.HEAVY_JOBS, 6)
+        with patch.object(check_source, 'changed_paths', return_value=[]), \
+                patch.object(check_source, 'reviewed_sources', return_value=set()), \
+                patch.object(check_source, 'execute', return_value=[]) as execute, \
+                redirect_stdout(io.StringIO()):
+            check_source.main([])
+            check_source.main(['--heavy-jobs', '3'])
+        self.assertEqual([call.kwargs['heavy_jobs'] for call in execute.call_args_list], [6, 3])
 
 
 if __name__ == '__main__':

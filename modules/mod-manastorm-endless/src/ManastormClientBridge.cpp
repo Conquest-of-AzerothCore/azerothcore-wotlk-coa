@@ -118,7 +118,7 @@ namespace
         if (ManastormMgr::Instance().GetRunFor(player))
             return "SET_MANASTORM_LOADOUT_ACTIVE_MANASTORM";
         auto const* gadget = FindGadget(spell);
-        if (!gadget || gadget->passive || !sSpellMgr->GetSpellInfo(spell))
+        if (!gadget || !Ascension::Manastorm::IsLoadoutGadget(*gadget) || !sSpellMgr->GetSpellInfo(spell))
             return "SET_MANASTORM_LOADOUT_BAD_SPELL";
         if (!player->HasSpell(spell))
             return "SET_MANASTORM_LOADOUT_NOT_KNOWN";
@@ -410,12 +410,11 @@ void ManastormClientBridge::SendState(Player* player, ManastormRun const* run) c
         }
     }
 
-    if (ManastormRewards::Instance().IsCoALootMode(player->GetGUID().GetCounter()))
-    {
-        cacheChancePct = 0.0f;
-        if (!guaranteedCaches)
-            cacheItem = 0;
-    }
+    ManastormCoALoot::ClientCache const clientCache = ManastormCoALoot::ClientCacheState(
+        { cacheItem, cacheChancePct },
+        ManastormRewards::Instance().IsCoALootMode(player->GetGUID().GetCounter()));
+    cacheItem = clientCache.Item;
+    cacheChancePct = clientCache.ChancePct;
 
     WorldPacket packet(
         ManastormNativeOpcode::ActiveState,

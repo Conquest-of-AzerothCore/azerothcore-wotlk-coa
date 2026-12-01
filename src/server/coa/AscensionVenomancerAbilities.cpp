@@ -21,7 +21,7 @@ bool HasPowerCost(SpellInfo const* info)
     return info && (info->ManaCost || info->ManaCostPerlevel || info->ManaCostPercentage ||
         info->ManaPerSecond || info->ManaPerSecondPerLevel);
 }
-bool Select(uint32 id, SpellInfo const* info)
+bool Select(uint32 id, Spell const* spell, SpellInfo const* info)
 {
     switch (id)
     {
@@ -33,7 +33,7 @@ bool Select(uint32 id, SpellInfo const* info)
         case 681321: case 706032: return Named(info,800946);
         case 706272: return Any(info,{800880,504705});
         case 800906: return Any(info,{800880,504705});
-        case 504341: return HasPowerCost(info);
+        case 504341: return HasPowerCost(info) && !spell->GetPowerCost();
         case 806602: return Any(info,{804977,706962,800871});
         default: return false;
     }
@@ -93,7 +93,7 @@ public:
         if (!player || caster != player || spell->IsTriggered())
             return;
         for (uint32 id : VenomancerFinite)
-            if (Select(id,info))
+            if (Select(id,spell,info))
                 if (Aura* aura = player->GetAura(id))
                 {
                     if (!aura->GetScriptValue(Brood))
@@ -109,10 +109,10 @@ public:
                 spell->SetScriptValue(800848,std::max(1,window->GetDuration()));
         if (Spender(info))
         {
-            uint32 marks = Count(player,Brood);
-            spell->SetScriptValue(Brood,marks);
-            spell->SetScriptValue(Brood+1,uint64(BroodMultiplier(marks,player->HasAura(804969) ? Amount(804969) : 0)*10000));
-            Resource(player,Brood,-int32(marks));
+            uint32 marks = std::min(Count(player, Brood), 5u);
+            spell->SetScriptValue(Brood, marks);
+            spell->SetScriptValue(Brood + 1, uint64(BroodMultiplier(marks, player->HasAura(804969) ? Amount(804969) : 0) * 10000));
+            Resource(player, Brood, -int32(marks));
         }
         if (Any(info,{803197,805094,803196}))
         {
@@ -355,6 +355,7 @@ class spell_ascension_venomancer_ability : public SpellScript
             for (uint32 n = 0; n < 12; ++n)
                 Mushroom(player,player->GetRandomPoint(*player,Radius(680764)));
             player->CastSpell(player->GetPositionX(),player->GetPositionY(),player->GetPositionZ(),681291,true);
+            player->SendClearCooldown(681291, player);
         }
         if (id == 806217 && GetExplTargetDest())
         {

@@ -1,0 +1,626 @@
+{
+  "schema": 1,
+  "name": "Ranger Searing Quiver Fire Arrows deal 15% of the shot the Ranger dealt (500103, 681109)",
+  "contract": "Ranger ADR 0009 regression (owner ruling Q-r7-1 ranger_only). Searing Quiver 500103 reads 'Ranged abilities deal $s1% additional direct Fire damage to your target' ($s1 = 15). HandleRangerQuiverHit casts Fire Arrows 681109 with 15% of the shot as dealt, which already carries the Ranger class tuning 887009 (aura 341, -20% at level 60), and Unit::SpellPctDamageModsDone applied the tuning again to the Fire Arrows: 0.15 x 0.8 = 0.12 of the shot (fix note N16). The Ranger code now divides the Fire Arrows base points by the caster's normal tuning multiplier, so the tuning counts once. Two Rangers with bow 3027, 10000 ranged attack power, spell penetration 823764 (no average Fire resist, asserted) and Searing Quiver set on themselves each fire 10 Quick Shots 572732 at their own dummy: level 60 (tuning -20, asserted) and level 35 (tuning -10, asserted). On each arm every Quick Shot lands with one Fire Arrows, none is critical or resisted, and the Fire Arrows total over the Quick Shot total lies in [0.147, 0.1505]. Before the fix the level-60 share read 0.1196 (N16) and the level-35 one would be 0.135; a fixed x1.25 instead of the tuning would read 0.169 on the level-35 arm. Run 20261127-211959 read 0.1496 and 0.1497.",
+  "timeout_ms": 300000,
+  "players": [
+    {
+      "id": "level60",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "ranged_hit_rating": 10000,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "ranged_attack_power": 10000
+    },
+    {
+      "id": "level35",
+      "race": 1,
+      "class": 21,
+      "level": 35,
+      "ranged_hit_rating": 10000,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "ranged_attack_power": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy60",
+      "owner": "level60",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "dx": 15.0,
+      "dy": 10.0,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "dummy35",
+      "owner": "level35",
+      "entry": 36,
+      "level": 35,
+      "health": 50000000,
+      "dx": 15.0,
+      "dy": -10.0,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "settle",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "level60",
+      "item": 3027
+    },
+    {
+      "action": "equip",
+      "actor": "level60",
+      "item": 3027,
+      "slot": 17
+    },
+    {
+      "action": "add_item",
+      "actor": "level35",
+      "item": 3027
+    },
+    {
+      "action": "equip",
+      "actor": "level35",
+      "item": 3027,
+      "slot": 17
+    },
+    {
+      "action": "wait",
+      "label": "Let the equipment settle",
+      "ms": 1500
+    },
+    {
+      "action": "learn",
+      "actor": "level60",
+      "spell": 572732
+    },
+    {
+      "action": "set_aura",
+      "label": "SETUP: spell penetration removes the dummy's Fire resistance",
+      "actor": "level60",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "SETUP: Searing Quiver is the active quiver",
+      "actor": "level60",
+      "spell": 500103,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the class tuning is -20% at level 60",
+      "actor": "level60",
+      "metric": "aura_amount",
+      "spell": 887009,
+      "effect": 0,
+      "equals": -20
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: no average Fire resist on the dummy (level60)",
+      "actor": "level60",
+      "metric": "spell_resist_chance",
+      "school": 2,
+      "target": "dummy60",
+      "equals": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "level60",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "level60",
+      "spell": 572732,
+      "target": "dummy60"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "level60",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "level60",
+      "spell": 572732,
+      "target": "dummy60"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "level60",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "level60",
+      "spell": 572732,
+      "target": "dummy60"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "level60",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "level60",
+      "spell": 572732,
+      "target": "dummy60"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "level60",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "level60",
+      "spell": 572732,
+      "target": "dummy60"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "level60",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "level60",
+      "spell": 572732,
+      "target": "dummy60"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "level60",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "level60",
+      "spell": 572732,
+      "target": "dummy60"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "level60",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "level60",
+      "spell": 572732,
+      "target": "dummy60"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "level60",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "level60",
+      "spell": 572732,
+      "target": "dummy60"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "level60",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "level60",
+      "spell": 572732,
+      "target": "dummy60"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: every Quick Shot landed (level60)",
+      "actor": "level60",
+      "metric": "spell_damage_count",
+      "spell": 572732,
+      "target": "dummy60",
+      "equals": 10,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: one Fire Arrows per Quick Shot (level60)",
+      "actor": "level60",
+      "metric": "spell_damage_count",
+      "spell": 681109,
+      "target": "dummy60",
+      "equals": 10,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: no critical Quick Shot (level60)",
+      "actor": "level60",
+      "metric": "spell_damage_count",
+      "spell": 572732,
+      "target": "dummy60",
+      "critical": true,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: no critical Fire Arrows (level60)",
+      "actor": "level60",
+      "metric": "spell_damage_count",
+      "spell": 681109,
+      "target": "dummy60",
+      "critical": true,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: nothing of the Fire Arrows was resisted (level60)",
+      "actor": "level60",
+      "metric": "spell_resist_total",
+      "spell": 681109,
+      "target": "dummy60",
+      "equals": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "level60",
+      "metric": "spell_damage_total",
+      "spell": 572732,
+      "target": "dummy60",
+      "save_as": "level60_shots"
+    },
+    {
+      "action": "assert",
+      "label": "Q-r7-1: Fire Arrows deal 15% of the Quick Shots the Ranger dealt at level 60",
+      "actor": "level60",
+      "metric": "spell_damage_total",
+      "spell": 681109,
+      "target": "dummy60",
+      "ratio_to": "level60_shots",
+      "min": 0.147,
+      "max": 0.1505
+    },
+    {
+      "action": "learn",
+      "actor": "level35",
+      "spell": 572732
+    },
+    {
+      "action": "set_aura",
+      "label": "SETUP: spell penetration removes the dummy's Fire resistance",
+      "actor": "level35",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "SETUP: Searing Quiver is the active quiver",
+      "actor": "level35",
+      "spell": 500103,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the class tuning is -10% at level 35",
+      "actor": "level35",
+      "metric": "aura_amount",
+      "spell": 887009,
+      "effect": 0,
+      "equals": -10
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: no average Fire resist on the dummy (level35)",
+      "actor": "level35",
+      "metric": "spell_resist_chance",
+      "school": 2,
+      "target": "dummy35",
+      "equals": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "level35",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "level35",
+      "spell": 572732,
+      "target": "dummy35"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "level35",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "level35",
+      "spell": 572732,
+      "target": "dummy35"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "level35",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "level35",
+      "spell": 572732,
+      "target": "dummy35"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "level35",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "level35",
+      "spell": 572732,
+      "target": "dummy35"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "level35",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "level35",
+      "spell": 572732,
+      "target": "dummy35"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "level35",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "level35",
+      "spell": 572732,
+      "target": "dummy35"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "level35",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "level35",
+      "spell": 572732,
+      "target": "dummy35"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "level35",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "level35",
+      "spell": 572732,
+      "target": "dummy35"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "level35",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "level35",
+      "spell": 572732,
+      "target": "dummy35"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "level35",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "level35",
+      "spell": 572732,
+      "target": "dummy35"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: every Quick Shot landed (level35)",
+      "actor": "level35",
+      "metric": "spell_damage_count",
+      "spell": 572732,
+      "target": "dummy35",
+      "equals": 10,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: one Fire Arrows per Quick Shot (level35)",
+      "actor": "level35",
+      "metric": "spell_damage_count",
+      "spell": 681109,
+      "target": "dummy35",
+      "equals": 10,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: no critical Quick Shot (level35)",
+      "actor": "level35",
+      "metric": "spell_damage_count",
+      "spell": 572732,
+      "target": "dummy35",
+      "critical": true,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: no critical Fire Arrows (level35)",
+      "actor": "level35",
+      "metric": "spell_damage_count",
+      "spell": 681109,
+      "target": "dummy35",
+      "critical": true,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: nothing of the Fire Arrows was resisted (level35)",
+      "actor": "level35",
+      "metric": "spell_resist_total",
+      "spell": 681109,
+      "target": "dummy35",
+      "equals": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "level35",
+      "metric": "spell_damage_total",
+      "spell": 572732,
+      "target": "dummy35",
+      "save_as": "level35_shots"
+    },
+    {
+      "action": "assert",
+      "label": "Q-r7-1: Fire Arrows deal 15% of the Quick Shots the Ranger dealt at level 35",
+      "actor": "level35",
+      "metric": "spell_damage_total",
+      "spell": 681109,
+      "target": "dummy35",
+      "ratio_to": "level35_shots",
+      "min": 0.147,
+      "max": 0.1505
+    }
+  ]
+}

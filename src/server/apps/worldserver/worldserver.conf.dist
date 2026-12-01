@@ -3098,10 +3098,12 @@ Quests.IgnoreAutoComplete = 0
 
 #
 #    Quests.LogSize
-#        Description: Number of quests a character can hold. The client shows the first 25 in its quest log;
-#                     further quests are kept by the server and listed by the server-sent Extra Quests window.
+#        Description: Number of quests a character can hold. Clients that announce the extended quest log
+#                     (CMSG 0x8F6) show all quests, up to the number of slots the client announces.
+#                     Other clients show the first 25 in their quest log; further quests are kept by the
+#                     server and listed by the server-sent Extra Quests window.
 #                     A kill, item or exploration update on such a quest counts as normal. Abandoning or turning
-#                     in a quest from the client log moves the next extra quest into the freed slot.
+#                     in a quest from the native log moves the next extra quest into the freed slot.
 #        Default:     25 - (Client quest log only)
 #        Range:       25-64
 
@@ -4840,6 +4842,16 @@ RecruitAFriend.MaxLevel = 60
 
 #    Legacy value 4 is automatically treated as 30 when loading or reloading the config.
 RecruitAFriend.MaxDifference = 30
+
+#
+#    RecruitAFriend.SharedAddressLinks
+#        Description: Number of Recruit-A-Friend links one IP address can hold between a recruiter
+#                     and a recruit who both play from that address. Links between different
+#                     addresses are not limited.
+#        Default:     2
+#                     0 - (Recruiter and recruit must use different IP addresses)
+
+RecruitAFriend.SharedAddressLinks = 2
 
 #
 #    MaxRecruitAFriendBonusDistance

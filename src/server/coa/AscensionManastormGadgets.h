@@ -156,5 +156,12 @@ namespace Ascension::Manastorm
         {339042, 991576, 0, 20, 1, 15, false},
         {339062, 991874, 0, 21, 1, 15, false},
     }};
+
+    inline constexpr std::uint32_t InterruptRodFamily = 7;
+
+    constexpr bool IsLoadoutGadget(Gadget const& gadget)
+    {
+        return !gadget.passive && gadget.family != InterruptRodFamily;
+    }
 }
 #endif
