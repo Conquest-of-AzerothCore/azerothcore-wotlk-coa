@@ -1228,14 +1228,16 @@ CoA.DungeonTuning.Enable = 1
 #    CoA.DungeonDifficulty.Heroic.MagicDamage
 #        Description: Realm-wide difficulty of Heroic 5-man dungeons, in percent of the current
 #                     creature health, physical damage and magic damage there (100 = unchanged,
-#                     range 5-1100). Normal, Mythic, Mythic+, raids and the open world keep their
-#                     values, and creatures owned or summoned by players are never scaled.
-#                     Damage follows a `.reload config` at once; health applies to creatures as they
-#                     spawn, not to creatures already alive. Works whatever CoA.DungeonTuning.Enable
-#                     says. `.mythic damage N` and `.mythic health N` add N percent on top of it,
-#                     multiplied: with 100 here `.mythic damage 50` equals 150 here, with 200 here
-#                     it gives 300. The defaults keep the values calibrated on Ascension live;
-#                     another value is a deliberate deviation from them.
+#                     range 5-1100). Normal, raids and the open world keep their values, Mythic has
+#                     its own settings below, and creatures owned or summoned by players are never
+#                     scaled. Ascension percentage-of-max-health spells (effect 174 with
+#                     MiscValue != 1, e.g. Vicious Bite and Life Steal) are excluded from damage
+#                     scaling. Damage follows a `.reload config` at once; health applies to
+#                     creatures as they spawn, not to creatures already alive. Works whatever
+#                     CoA.DungeonTuning.Enable says. `.mythic damage N` and `.mythic health N` add
+#                     N percent on top of it, multiplied: with 100 here `.mythic damage 50` equals
+#                     150 here, with 200 here it gives 300. The defaults keep the values calibrated
+#                     on Ascension live; another value is a deliberate deviation from them.
 #        Default:     100, 100, 100
 
 CoA.DungeonDifficulty.Heroic.Health = 100
@@ -1243,15 +1245,27 @@ CoA.DungeonDifficulty.Heroic.PhysicalDamage = 100
 CoA.DungeonDifficulty.Heroic.MagicDamage = 100
 
 #
+#    CoA.DungeonDifficulty.Heroic.TrashSpellCap
+#        Description: Soft cap on spell damage cast by non-boss, non-summoned trash in Heroic
+#                     5-man dungeons, before the Heroic damage multipliers above (excess above the
+#                     cap deals one twentieth). Bosses in coa_dungeon_bosses and spells in
+#                     coa_dungeon_spell_damage are exempt. 0 disables the cap. Applies on startup
+#                     and `.reload config`.
+#        Default:     460
+
+CoA.DungeonDifficulty.Heroic.TrashSpellCap = 460
+
+#
 #    CoA.DungeonDifficulty.Heroic.MapHealth
 #    CoA.DungeonDifficulty.Heroic.MapPhysicalDamage
 #    CoA.DungeonDifficulty.Heroic.MapMagicDamage
-#        Description: Per-dungeon values for the three settings above, as "mapId:percent" entries
-#                     separated by spaces and/or ';', for example "34:150 36:120". An entry replaces
-#                     the setting above for that map, it does not multiply it; a kind without an
-#                     entry for a map keeps the setting above. Same range 5-1100, plain numbers
-#                     only: an entry that is malformed or not above 0 is logged as an error at
-#                     load and ignored. Empty = no overrides. Heroic dungeon maps:
+#        Description: Per-dungeon values for the three Heroic settings above, as "mapId:percent"
+#                     entries separated by spaces and/or ';', for example "34:150 36:120". An entry
+#                     replaces the global Heroic setting above for that map, it does not multiply
+#                     it; a kind without an entry for a map keeps the global setting above. Same
+#                     range 5-1100, plain numbers only: an entry that is malformed or not above 0
+#                     is logged as an error at load and ignored. Empty = no overrides. Heroic and
+#                     Mythic 5-man dungeon maps (55 maps, same list for both tiers):
 #                     33 Shadowfang Keep; 34 Stormwind Stockade; 36 Deadmines; 43 Wailing Caverns; 47 Razorfen Kraul;
 #                     48 Blackfathom Deeps; 70 Uldaman; 90 Gnomeregan; 109 Sunken Temple; 129 Razorfen Downs;
 #                     189 Scarlet Monastery; 209 Zul'Farrak; 229 Blackrock Spire; 230 Blackrock Depths;
@@ -1273,6 +1287,50 @@ CoA.DungeonDifficulty.Heroic.MagicDamage = 100
 CoA.DungeonDifficulty.Heroic.MapHealth = ""
 CoA.DungeonDifficulty.Heroic.MapPhysicalDamage = ""
 CoA.DungeonDifficulty.Heroic.MapMagicDamage = ""
+
+#
+#    CoA.DungeonDifficulty.Mythic.Health
+#    CoA.DungeonDifficulty.Mythic.PhysicalDamage
+#    CoA.DungeonDifficulty.Mythic.MagicDamage
+#    CoA.DungeonDifficulty.Mythic.ApplyToMythicPlus
+#        Description: Realm-wide difficulty of Mythic 5-man dungeons, in percent of the current
+#                     creature health, physical damage and magic damage there (100 = unchanged,
+#                     range 5-1100). Same exclusions and `.reload config` / `.mythic` stacking
+#                     rules as Heroic above.
+#                     ApplyToMythicPlus controls Mythic+ keystone runs (same dungeon difficulty 2):
+#                     1 - Mythic+ runs multiply on top of these Mythic percentages (default).
+#                     0 - Mythic+ runs ignore these Mythic percentages (already-spawned creatures
+#                         restore their pre-config health when the keystone starts).
+#        Default:     100, 100, 100, 1
+
+CoA.DungeonDifficulty.Mythic.Health = 100
+CoA.DungeonDifficulty.Mythic.PhysicalDamage = 100
+CoA.DungeonDifficulty.Mythic.MagicDamage = 100
+CoA.DungeonDifficulty.Mythic.ApplyToMythicPlus = 1
+
+#
+#    CoA.DungeonDifficulty.Mythic.TrashSpellCap
+#        Description: Soft cap on spell damage cast by non-boss, non-summoned trash in Mythic
+#                     5-man dungeons, before the Mythic damage multipliers above (excess above the
+#                     cap deals one twentieth). Bosses in coa_dungeon_bosses and spells in
+#                     coa_dungeon_spell_damage are exempt. 0 disables the cap. Applies on startup
+#                     and `.reload config`.
+#        Default:     600
+
+CoA.DungeonDifficulty.Mythic.TrashSpellCap = 600
+
+#
+#    CoA.DungeonDifficulty.Mythic.MapHealth
+#    CoA.DungeonDifficulty.Mythic.MapPhysicalDamage
+#    CoA.DungeonDifficulty.Mythic.MapMagicDamage
+#        Description: Per-dungeon values for the Mythic settings above, in the same "mapId:percent"
+#                     format and range 5-1100 as the Heroic Map* settings (see the 55-map list
+#                     above). Empty = no overrides.
+#        Default:     "" (none)
+
+CoA.DungeonDifficulty.Mythic.MapHealth = ""
+CoA.DungeonDifficulty.Mythic.MapPhysicalDamage = ""
+CoA.DungeonDifficulty.Mythic.MapMagicDamage = ""
 
 #
 #    CoA.DungeonNormal.Enable

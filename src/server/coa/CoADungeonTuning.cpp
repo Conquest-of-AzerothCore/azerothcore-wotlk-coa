@@ -28,6 +28,7 @@
 #include <mutex>
 #include <optional>
 #include <unordered_map>
+#include <unordered_set>
 
 using namespace Acore::ChatCommands;
 
@@ -40,34 +41,60 @@ namespace
         int32 health = 0;
     };
 
-    enum class HeroicKind : size_t
+    enum class DifficultyTier : size_t
+    {
+        Heroic,
+        Mythic
+    };
+
+    constexpr size_t DifficultyTiers = 2;
+
+    enum class TuningKind : size_t
     {
         Health,
         Physical,
         Magic
     };
 
-    constexpr size_t HeroicKinds = 3;
+    constexpr size_t TuningKinds = 3;
 
-    using HeroicFactors = std::array<float, HeroicKinds>;
-    using HeroicMapFactors = std::array<std::optional<float>, HeroicKinds>;
+    using TierFactors = std::array<float, TuningKinds>;
+    using TierMapFactors = std::array<std::optional<float>, TuningKinds>;
 
-    struct HeroicSettings
+    struct CompiledTierSettings
     {
-        HeroicFactors global = { 1.0f, 1.0f, 1.0f };
-        std::unordered_map<uint32, HeroicMapFactors> maps;
+        TierFactors global = { 1.0f, 1.0f, 1.0f };
+        std::unordered_map<uint32, TierMapFactors> maps;
+    };
+
+    struct CompiledDifficultySettings
+    {
+        std::array<CompiledTierSettings, DifficultyTiers> tiers;
+        bool applyToMythicPlus = true;
     };
 
     bool Enabled = false;
     std::mutex Lock;
     std::unordered_map<uint32, Tuning> Tunings;
-    HeroicSettings HeroicConfigured;
-    std::optional<HeroicSettings> HeroicOverride;
-    std::unordered_map<uint32, HeroicMapFactors> HeroicMaps;
-    std::atomic<float> HeroicGlobal[HeroicKinds] = { { 1.0f }, { 1.0f }, { 1.0f } };
-    std::atomic<bool> HeroicHasMaps{ false };
+    CompiledDifficultySettings Configured;
+    std::optional<CompiledDifficultySettings> Override;
+    std::array<std::unordered_map<uint32, TierMapFactors>, DifficultyTiers> ActiveMaps;
+    std::array<std::array<std::atomic<float>, TuningKinds>, DifficultyTiers> GlobalFactors = { {
+        { { { 1.0f }, { 1.0f }, { 1.0f } } },
+        { { { 1.0f }, { 1.0f }, { 1.0f } } }
+    } };
+    std::array<std::atomic<bool>, DifficultyTiers> HasMaps = { { { false }, { false } } };
+    std::atomic<bool> ApplyToMythicPlusActive{ true };
+    std::atomic<bool> HasMythicPlusInstances{ false };
+    std::unordered_set<uint32> MythicPlusInstances;
+    std::unordered_map<uint32, std::unordered_map<ObjectGuid, uint32>> MythicPreConfigHealth;
 
-    size_t HeroicIndex(HeroicKind kind)
+    size_t TierIndex(DifficultyTier tier)
+    {
+        return size_t(tier);
+    }
+
+    size_t KindIndex(TuningKind kind)
     {
         return size_t(kind);
     }
@@ -77,49 +104,89 @@ namespace
         return DungeonTuning::ClampPercent(percent) / 100.0f;
     }
 
-    HeroicSettings SettingsOf(DungeonTuning::HeroicPercentages const& percentages,
-        std::map<uint32, DungeonTuning::HeroicMapPercentages> const& maps)
+    CompiledTierSettings CompileTier(DungeonTuning::TierSettings const& tier)
     {
-        HeroicSettings settings;
-        settings.global = { FactorOf(percentages.health), FactorOf(percentages.physicalDamage),
-            FactorOf(percentages.magicDamage) };
-        for (auto const& [mapId, percent] : maps)
+        CompiledTierSettings compiled;
+        compiled.global = {
+            FactorOf(tier.global.health),
+            FactorOf(tier.global.physicalDamage),
+            FactorOf(tier.global.magicDamage)
+        };
+        for (auto const& [mapId, percent] : tier.maps)
         {
-            HeroicMapFactors& factors = settings.maps[mapId];
+            TierMapFactors& factors = compiled.maps[mapId];
             if (percent.health)
-                factors[HeroicIndex(HeroicKind::Health)] = FactorOf(*percent.health);
+                factors[KindIndex(TuningKind::Health)] = FactorOf(*percent.health);
             if (percent.physicalDamage)
-                factors[HeroicIndex(HeroicKind::Physical)] = FactorOf(*percent.physicalDamage);
+                factors[KindIndex(TuningKind::Physical)] = FactorOf(*percent.physicalDamage);
             if (percent.magicDamage)
-                factors[HeroicIndex(HeroicKind::Magic)] = FactorOf(*percent.magicDamage);
+                factors[KindIndex(TuningKind::Magic)] = FactorOf(*percent.magicDamage);
         }
-        return settings;
+        return compiled;
     }
 
-    void PublishHeroic()
+    CompiledDifficultySettings CompileSettings(DungeonTuning::DifficultyOverrides const& overrides)
     {
-        HeroicSettings const& settings = HeroicOverride ? *HeroicOverride : HeroicConfigured;
-        for (size_t kind = 0; kind < HeroicKinds; ++kind)
-            HeroicGlobal[kind] = settings.global[kind];
-        HeroicMaps = settings.maps;
-        HeroicHasMaps = !HeroicMaps.empty();
+        CompiledDifficultySettings compiled;
+        compiled.tiers[TierIndex(DifficultyTier::Heroic)] = CompileTier(overrides.heroic);
+        compiled.tiers[TierIndex(DifficultyTier::Mythic)] = CompileTier(overrides.mythic);
+        compiled.applyToMythicPlus = overrides.applyToMythicPlus;
+        return compiled;
     }
 
-    float HeroicFactor(Map const* map, HeroicKind kind)
+    void PublishDifficulty()
     {
-        if (!map || !map->IsNonRaidDungeon() || map->GetDifficulty() != DUNGEON_DIFFICULTY_HEROIC)
+        CompiledDifficultySettings const& settings = Override ? *Override : Configured;
+        for (size_t tier = 0; tier < DifficultyTiers; ++tier)
+        {
+            for (size_t kind = 0; kind < TuningKinds; ++kind)
+                GlobalFactors[tier][kind] = settings.tiers[tier].global[kind];
+            ActiveMaps[tier] = settings.tiers[tier].maps;
+            HasMaps[tier] = !ActiveMaps[tier].empty();
+        }
+        ApplyToMythicPlusActive = settings.applyToMythicPlus;
+    }
+
+    std::optional<DifficultyTier> TierFor(Map const* map)
+    {
+        if (!map || !map->IsNonRaidDungeon())
+            return std::nullopt;
+        switch (map->GetDifficulty())
+        {
+            case DUNGEON_DIFFICULTY_HEROIC: return DifficultyTier::Heroic;
+            case DUNGEON_DIFFICULTY_EPIC:   return DifficultyTier::Mythic;
+            default:                        return std::nullopt;
+        }
+    }
+
+    bool IsMythicPlusInstance(Map const* map)
+    {
+        if (!HasMythicPlusInstances.load())
+            return false;
+        std::lock_guard<std::mutex> guard(Lock);
+        return MythicPlusInstances.count(map->GetInstanceId()) != 0;
+    }
+
+    float DifficultyFactor(Map const* map, TuningKind kind)
+    {
+        std::optional<DifficultyTier> const tier = TierFor(map);
+        if (!tier)
             return 1.0f;
-        if (HeroicHasMaps)
+        if (*tier == DifficultyTier::Mythic && !ApplyToMythicPlusActive.load() && IsMythicPlusInstance(map))
+            return 1.0f;
+        size_t const t = TierIndex(*tier);
+        size_t const k = KindIndex(kind);
+        if (HasMaps[t].load())
         {
             std::lock_guard<std::mutex> guard(Lock);
-            auto itr = HeroicMaps.find(map->GetId());
-            if (itr != HeroicMaps.end() && itr->second[HeroicIndex(kind)])
-                return *itr->second[HeroicIndex(kind)];
+            auto itr = ActiveMaps[t].find(map->GetId());
+            if (itr != ActiveMaps[t].end() && itr->second[k])
+                return *itr->second[k];
         }
-        return HeroicGlobal[HeroicIndex(kind)].load();
+        return GlobalFactors[t][k].load();
     }
 
-    float ReadHeroicPercent(char const* key, float fallback)
+    float ReadDifficultyPercent(char const* key, float fallback)
     {
         float const value = sConfigMgr->GetOption<float>(key, fallback);
         if (DungeonTuning::IsFinitePercent(value))
@@ -141,6 +208,37 @@ namespace
     std::string DescribeMapPercentages(std::map<uint32, float> const& entries)
     {
         return entries.empty() ? "none" : DungeonTuning::FormatMapPercentages(entries);
+    }
+
+    struct LoadedTier
+    {
+        CompiledTierSettings settings;
+        std::map<uint32, float> healthMaps;
+        std::map<uint32, float> physicalMaps;
+        std::map<uint32, float> magicMaps;
+    };
+
+    LoadedTier LoadTier(char const* prefix)
+    {
+        std::string const base(prefix);
+        DungeonTuning::TierSettings tier;
+        tier.global.health = ReadDifficultyPercent((base + ".Health").c_str(), tier.global.health);
+        tier.global.physicalDamage = ReadDifficultyPercent((base + ".PhysicalDamage").c_str(),
+            tier.global.physicalDamage);
+        tier.global.magicDamage = ReadDifficultyPercent((base + ".MagicDamage").c_str(),
+            tier.global.magicDamage);
+        LoadedTier loaded;
+        loaded.healthMaps = ReadMapPercentages((base + ".MapHealth").c_str());
+        loaded.physicalMaps = ReadMapPercentages((base + ".MapPhysicalDamage").c_str());
+        loaded.magicMaps = ReadMapPercentages((base + ".MapMagicDamage").c_str());
+        for (auto const& [mapId, percent] : loaded.healthMaps)
+            tier.maps[mapId].health = percent;
+        for (auto const& [mapId, percent] : loaded.physicalMaps)
+            tier.maps[mapId].physicalDamage = percent;
+        for (auto const& [mapId, percent] : loaded.magicMaps)
+            tier.maps[mapId].magicDamage = percent;
+        loaded.settings = CompileTier(tier);
+        return loaded;
     }
 
     bool Tuned(Map const* map, Tuning& out)
@@ -177,17 +275,31 @@ namespace
             && !SummonedByPlayer(creature);
     }
 
-    void ScaleHealth(Creature* creature, float factor)
+    void ApplyCreateHealth(Creature* creature, uint32 health)
     {
-        if (!IsTunable(creature) || factor <= 0.0f || factor == 1.0f)
-            return;
         float const pct = creature->GetMaxHealth() ? float(creature->GetHealth()) / creature->GetMaxHealth() : 1.0f;
-        uint32 const health = std::max<uint32>(1, uint32(creature->GetCreateHealth() * factor));
         creature->SetCreateHealth(health);
         creature->SetStatFlatModifier(UNIT_MOD_HEALTH, BASE_VALUE, float(health));
         creature->UpdateMaxHealth();
         if (creature->IsAlive())
             creature->SetHealth(std::max<uint32>(1, uint32(creature->GetMaxHealth() * pct)));
+    }
+
+    void ScaleHealth(Creature* creature, float factor)
+    {
+        if (!IsTunable(creature) || factor <= 0.0f || factor == 1.0f)
+            return;
+        ApplyCreateHealth(creature, std::max<uint32>(1, uint32(creature->GetCreateHealth() * factor)));
+    }
+
+    bool IsHealthShare(SpellInfo const* spellInfo)
+    {
+        if (!spellInfo)
+            return false;
+        for (SpellEffectInfo const& effect : spellInfo->Effects)
+            if (effect.Effect == 174 && effect.MiscValue != 1)
+                return true;
+        return false;
     }
 
     float DamageFactor(Unit const* attacker, bool physical)
@@ -196,7 +308,7 @@ namespace
         if (!creature)
             return 1.0f;
         Map const* map = creature->GetMap();
-        float factor = HeroicFactor(map, physical ? HeroicKind::Physical : HeroicKind::Magic);
+        float factor = DifficultyFactor(map, physical ? TuningKind::Physical : TuningKind::Magic);
         Tuning tuning;
         if (Tuned(map, tuning))
             factor *= Percent(physical ? tuning.physical : tuning.magic);
@@ -236,36 +348,38 @@ public:
     void OnAfterConfigLoad(bool) override
     {
         Enabled = sConfigMgr->GetOption<bool>("CoA.DungeonTuning.Enable", true);
-        DungeonTuning::HeroicPercentages percentages;
-        percentages.health = ReadHeroicPercent("CoA.DungeonDifficulty.Heroic.Health", percentages.health);
-        percentages.physicalDamage = ReadHeroicPercent("CoA.DungeonDifficulty.Heroic.PhysicalDamage",
-            percentages.physicalDamage);
-        percentages.magicDamage = ReadHeroicPercent("CoA.DungeonDifficulty.Heroic.MagicDamage",
-            percentages.magicDamage);
-        std::map<uint32, float> const health = ReadMapPercentages("CoA.DungeonDifficulty.Heroic.MapHealth");
-        std::map<uint32, float> const physical =
-            ReadMapPercentages("CoA.DungeonDifficulty.Heroic.MapPhysicalDamage");
-        std::map<uint32, float> const magic = ReadMapPercentages("CoA.DungeonDifficulty.Heroic.MapMagicDamage");
-        std::map<uint32, DungeonTuning::HeroicMapPercentages> maps;
-        for (auto const& [mapId, percent] : health)
-            maps[mapId].health = percent;
-        for (auto const& [mapId, percent] : physical)
-            maps[mapId].physicalDamage = percent;
-        for (auto const& [mapId, percent] : magic)
-            maps[mapId].magicDamage = percent;
-        HeroicSettings settings = SettingsOf(percentages, maps);
-        HeroicFactors const factors = settings.global;
+        LoadedTier heroic = LoadTier("CoA.DungeonDifficulty.Heroic");
+        LoadedTier mythic = LoadTier("CoA.DungeonDifficulty.Mythic");
+        bool const applyToMythicPlus = sConfigMgr->GetOption<bool>(
+            "CoA.DungeonDifficulty.Mythic.ApplyToMythicPlus", true);
+        TierFactors const heroicFactors = heroic.settings.global;
+        TierFactors const mythicFactors = mythic.settings.global;
         {
             std::lock_guard<std::mutex> guard(Lock);
-            HeroicConfigured = std::move(settings);
-            PublishHeroic();
+            Configured.tiers[TierIndex(DifficultyTier::Heroic)] = std::move(heroic.settings);
+            Configured.tiers[TierIndex(DifficultyTier::Mythic)] = std::move(mythic.settings);
+            Configured.applyToMythicPlus = applyToMythicPlus;
+            PublishDifficulty();
         }
         LOG_INFO("server.loading",
             ">> CoA Heroic dungeon difficulty: health {}%, physical damage {}%, magic damage {}%; per map: health {},"
             " physical damage {}, magic damage {}",
-            factors[HeroicIndex(HeroicKind::Health)] * 100.0f, factors[HeroicIndex(HeroicKind::Physical)] * 100.0f,
-            factors[HeroicIndex(HeroicKind::Magic)] * 100.0f, DescribeMapPercentages(health),
-            DescribeMapPercentages(physical), DescribeMapPercentages(magic));
+            heroicFactors[KindIndex(TuningKind::Health)] * 100.0f,
+            heroicFactors[KindIndex(TuningKind::Physical)] * 100.0f,
+            heroicFactors[KindIndex(TuningKind::Magic)] * 100.0f,
+            DescribeMapPercentages(heroic.healthMaps),
+            DescribeMapPercentages(heroic.physicalMaps),
+            DescribeMapPercentages(heroic.magicMaps));
+        LOG_INFO("server.loading",
+            ">> CoA Mythic dungeon difficulty: health {}%, physical damage {}%, magic damage {}%; per map: health {},"
+            " physical damage {}, magic damage {} (apply to Mythic+: {})",
+            mythicFactors[KindIndex(TuningKind::Health)] * 100.0f,
+            mythicFactors[KindIndex(TuningKind::Physical)] * 100.0f,
+            mythicFactors[KindIndex(TuningKind::Magic)] * 100.0f,
+            DescribeMapPercentages(mythic.healthMaps),
+            DescribeMapPercentages(mythic.physicalMaps),
+            DescribeMapPercentages(mythic.magicMaps),
+            applyToMythicPlus ? "yes" : "no");
     }
 };
 
@@ -283,6 +397,8 @@ public:
 
     void ModifySpellDamageTaken(Unit*, Unit* attacker, int32& damage, SpellInfo const* spellInfo) override
     {
+        if (IsHealthShare(spellInfo))
+            return;
         if (float f = DamageFactor(attacker, IsPhysical(spellInfo)); f != 1.0f)
             damage = int32(damage * f);
     }
@@ -302,11 +418,17 @@ public:
     void OnCreatureSelectLevel(CreatureTemplate const*, Creature* creature) override
     {
         Map const* map = creature->FindMap();
-        float factor = HeroicFactor(map, HeroicKind::Health);
+        float const difficultyFactor = DifficultyFactor(map, TuningKind::Health);
         Tuning tuning;
-        if (Tuned(map, tuning))
-            factor *= Percent(tuning.health);
-        ScaleHealth(creature, factor);
+        float const tuningFactor = Tuned(map, tuning) ? Percent(tuning.health) : 1.0f;
+        if (difficultyFactor != 1.0f && IsTunable(creature) && TierFor(map) == DifficultyTier::Mythic)
+        {
+            std::lock_guard<std::mutex> guard(Lock);
+            uint32 const instanceId = map->GetInstanceId();
+            if (!MythicPlusInstances.count(instanceId))
+                MythicPreConfigHealth[instanceId][creature->GetGUID()] = creature->GetCreateHealth();
+        }
+        ScaleHealth(creature, difficultyFactor * tuningFactor);
     }
 };
 
@@ -318,7 +440,11 @@ public:
     void OnDestroyInstance(MapInstanced*, Map* map) override
     {
         std::lock_guard<std::mutex> guard(Lock);
-        Tunings.erase(map->GetInstanceId());
+        uint32 const instanceId = map->GetInstanceId();
+        Tunings.erase(instanceId);
+        MythicPlusInstances.erase(instanceId);
+        MythicPreConfigHealth.erase(instanceId);
+        HasMythicPlusInstances = !MythicPlusInstances.empty();
     }
 };
 
@@ -433,19 +559,52 @@ private:
     }
 };
 
-DungeonTuning::TestOverride::TestOverride(HeroicPercentages const& heroic,
-    std::map<std::uint32_t, HeroicMapPercentages> const& maps)
+DungeonTuning::TestOverride::TestOverride(DifficultyOverrides const& overrides)
 {
     std::lock_guard<std::mutex> guard(Lock);
-    HeroicOverride = SettingsOf(heroic, maps);
-    PublishHeroic();
+    Override = CompileSettings(overrides);
+    PublishDifficulty();
 }
 
 DungeonTuning::TestOverride::~TestOverride()
 {
     std::lock_guard<std::mutex> guard(Lock);
-    HeroicOverride.reset();
-    PublishHeroic();
+    Override.reset();
+    PublishDifficulty();
+}
+
+void DungeonTuning::OnMythicPlusStart(Map* map)
+{
+    if (!map || !map->IsNonRaidDungeon() || map->GetDifficulty() != DUNGEON_DIFFICULTY_EPIC)
+        return;
+
+    std::unordered_map<ObjectGuid, uint32> toRestore;
+    float tuningFactor = 1.0f;
+    {
+        std::lock_guard<std::mutex> guard(Lock);
+        uint32 const instanceId = map->GetInstanceId();
+        MythicPlusInstances.insert(instanceId);
+        HasMythicPlusInstances = true;
+        auto preItr = MythicPreConfigHealth.find(instanceId);
+        if (preItr != MythicPreConfigHealth.end())
+        {
+            if (!ApplyToMythicPlusActive.load())
+            {
+                toRestore = std::move(preItr->second);
+                if (Enabled)
+                    if (auto tItr = Tunings.find(instanceId); tItr != Tunings.end())
+                        tuningFactor = Percent(tItr->second.health);
+            }
+            MythicPreConfigHealth.erase(preItr);
+        }
+    }
+
+    for (auto const& [guid, baseHealth] : toRestore)
+    {
+        Creature* creature = map->GetCreature(guid);
+        if (creature && IsTunable(creature))
+            ApplyCreateHealth(creature, std::max<uint32>(1, uint32(baseHealth * tuningFactor)));
+    }
 }
 
 void AddSC_CoADungeonTuning()
