@@ -62,12 +62,16 @@ At this tree `snapshots.py` lists 9 finished classes (Ranger included) and 10 ge
   against the file's folder; unknown keys and directories without `verdicts.json` are refused before generation. A
   generation without an entry ends `no_record`; the tool never guesses a record.
 - Entry states, first match wins: `error` (compare failure, `ScenarioDrift`, or a record `diff` refuses),
-  `incomplete` (failed or missing cases), `no_record`, `review` (unintended listed changes), `clean`. Run status
-  `failed` on a generate or verify stop, an `error` entry or an interrupt; `review` when any entry is not `clean`;
-  else `clean`. Exits 0, 1, 2. A `verify_all.py` run without a gameplay result stops before `compare`.
+  `incomplete` (failed or missing cases, or batch failures in `gameplay.json` such as a worldserver that failed to
+  start or stop), `no_record`, `review` (unintended listed changes), `clean`. The `VERIFY ALL: INCOMPLETE` of an
+  exploratory-only run is the normal outcome and changes no state. Run status `failed` on a generate or verify stop,
+  an `error` entry or an interrupt; `review` when any entry is not `clean`; else `clean`. Exits 0, 1, 2. A
+  `verify_all.py` run without a gameplay result stops before `compare`.
 - `<out>/rerun.json` (schema 1) holds total and per-phase wall time, cases, minutes per 1,000 cases, the gameplay
-  settings, the `machine` block and every entry's state; it is written in a `finally`, so an interrupt still leaves it.
-  A refusal before generation (selection, records, `--out`) exits 2 without it.
+  settings, the `machine` block and every entry's state; it is written in a `finally` around generation,
+  verification and comparison, so an interrupt there still leaves it (an interrupt while reading HEAD or creating the
+  output directory, just before, leaves none). A refusal before generation (selection, records, `--out`) exits 2
+  without it.
 - `verify_all.py` changes that make a 29k-file selection practical: catalog paths resolved once per selection;
   oversized POSIX selections go through the `@FILE` list file (half of `ARG_MAX`, a deliberate conservative
   margin); `report.json` gains `machine` (load average, running worldservers and CPU count at start and end).

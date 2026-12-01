@@ -77,9 +77,9 @@ class FakeRunner:
     def __init__(self, root: Path, gameplay_stage: dict | None = None, failing: str | None = None,
                  verify_line: bool = True):
         self.root, self.failing, self.verify_line = root, failing, verify_line
-        self.gameplay_stage = gameplay_stage or {'status': 'passed', 'seconds': GAMEPLAY_SECONDS,
-                                                 'summary': {'returncode': 0, 'failed_cases': []}}
-        self.verify, self.verify_exit = 'PASSED', 0
+        self.gameplay_stage = gameplay_stage or {'status': 'unavailable', 'seconds': GAMEPLAY_SECONDS,
+                                                 'summary': {'returncode': 3, 'failed_cases': []}}
+        self.verify, self.verify_exit = 'INCOMPLETE', 3
         self.statuses = {}
         self.missing = set()
         self.rate = {}
@@ -391,19 +391,23 @@ class JudgementTest(RerunCase):
         self.assertEqual((entries['templar-all']['state'], entries['templar-all']['missing']), (INCOMPLETE, 1))
         self.assertEqual(entries['templar-stack']['state'], CLEAN)
 
-    def test_run_level_failures_make_an_otherwise_clean_run_incomplete(self):
-        cases = [('INCOMPLETE', 'unavailable', []), ('FAILED', 'passed', []),
-                 ('PASSED', 'failed', []), ('PASSED', 'passed', ['server stopped'])]
-        for index, (verify, stage, failures) in enumerate(cases):
-            with self.subTest(verify=verify, stage=stage, failures=failures):
+    def test_batch_failures_without_failed_cases_make_an_otherwise_clean_run_incomplete(self):
+        cases = [('INCOMPLETE', 3, 'unavailable', [], CLEAN), ('PASSED', 0, 'passed', [], CLEAN),
+                 ('FAILED', 1, 'failed', ['slot-0 stopped after 3 consecutive worldserver failures'], INCOMPLETE)]
+        for index, (verify, code, stage, failures, state) in enumerate(cases):
+            with self.subTest(verify=verify, failures=failures):
                 self.runner = FakeRunner(self.root, gameplay_stage={
                     'status': stage, 'seconds': GAMEPLAY_SECONDS,
-                    'summary': {'returncode': 0, 'failed_cases': [], 'batch_failures': failures}})
-                self.runner.verify = verify
+                    'summary': {'returncode': code, 'failed_cases': [], 'batch_failures': failures}})
+                self.runner.verify, self.runner.verify_exit = verify, code
                 document = self.run_rerun((23,), out=self.root / str(index), records=self.records())
                 entry = self.entries(document)[NECRO]
-                self.assertEqual((document['status'], entry['state'], entry['failed_cases']), (REVIEW, INCOMPLETE, 0))
-                self.assertIn('batch failures' if failures else verify, document['reason'])
+                self.assertEqual((entry['state'], entry['failed_cases']), (state, 0))
+                if failures:
+                    self.assertEqual(document['status'], REVIEW)
+                    self.assertIn(f'gameplay batch failures: {failures[0]}', document['reason'])
+                else:
+                    self.assertEqual((document['status'], document['reason']), (CLEAN, None))
 
     def test_a_broken_record_is_an_error_for_that_generation_only(self):
         records = self.records()
@@ -493,7 +497,7 @@ class RecordTest(RerunCase):
         self.assertIsInstance(document['head'], str)
         self.assertGreater(document['seconds'], 0)
         self.assertEqual(document['schema'], 1)
-        self.assertEqual(document['verify']['status'], 'PASSED')
+        self.assertEqual(document['verify']['status'], 'INCOMPLETE')
         for entry in document['entries']:
             self.assertGreater(entry['compare_seconds'], 0)
             self.assertEqual(entry['diff'], {'changes': 0, 'listed': 0, 'unintended': 0, 'significant': 0,

@@ -146,7 +146,8 @@ flags a 20% drop no more often (`no_power_gain`), 16 because their short judge p
   then one `compare` per generation with flags. A confirmation run on another worldserver build stops the command
   (exit 2) and its flagged families could not be judged.
 - Output and exits. A generation's state, first match: `error`; `incomplete` (failed or missing cases outside the
-  screened families, a family flagged for `cases` whatever its confirmation, or a family that could not be judged);
+  screened families, a family flagged for `cases` whatever its confirmation, a family that could not be judged, or
+  batch failures of the short run, or of the confirmation run for a generation it confirmed);
   `review` (an unintended listed change of another label, or a confirmed family); `clean`. Exits unchanged
   (`RERUN_EXITS`): 0 clean, 1 review or incomplete, 2 failed. Each rate family falls in exactly one category (`nothing
   flagged`, `flagged and confirmed`, `flagged and not confirmed` with its case failures and void checks, `could not be

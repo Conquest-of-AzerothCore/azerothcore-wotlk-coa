@@ -249,12 +249,8 @@ def gameplay_run(document: dict, log: Path, out: Path) -> tuple[dict, str | None
                                 cpu_affinity=[server.get('cpu_affinity') for server in played.get('servers') or []])
     if not played.get('binary_sha256'):
         raise RerunStop(f'{out / "verify-all"}/gameplay/gameplay.json names no binary_sha256 to judge')
-    issue = None
-    if summary.get('batch_failures'):
-        issue = f'gameplay batch failures ({log})'
-    elif status != 'PASSED' or gameplay_stage.get('status') != 'passed':
-        issue = f"VERIFY ALL: {status}, gameplay stage {gameplay_stage.get('status')} ({log})"
-    return summary, issue
+    failures = summary.get('batch_failures') or []
+    return summary, f'gameplay batch failures: {"; ".join(map(str, failures))} ({log})' if failures else None
 
 
 def diff_counts(changes: list) -> dict:
@@ -474,9 +470,7 @@ def confirm(document: dict, entries: list[RerunEntry], manifests: dict, records:
                                (confirming[entry.name], root / 'verify-all', records[entry.record_key],
                                 root / 'compare' / entry.name), failed)
             write_confirmation_screen(entry.name)
-        if issue and (not failed or summary.get('batch_failures')):
-            return issue, {entry.name for entry in chosen}
-        return issue, set()
+        return issue, {entry.name for entry in chosen} if issue else set()
     finally:
         sub['seconds'] = round(clock() - started, 3)
         for entry in chosen:
@@ -556,9 +550,8 @@ def execute(document: dict, entries: list[RerunEntry], records: dict, context: d
                     result['state'] = entry_state(result)
             document['short'] = {'budget': SHORT_BUDGET, **short_counts(document['entries']),
                                  'confirm': document['short']['confirm']}
-    batch_issue = gameplay_issue if not failed or summary.get('batch_failures') else None
     for entry, result in zip(entries, document['entries']):
-        issue = batch_issue or (confirm_issue if entry.name in affected else None)
+        issue = gameplay_issue or (confirm_issue if entry.name in affected else None)
         if result['state'] == CLEAN and issue:
             result.update(state=INCOMPLETE, reason=issue)
     document['status'], document['reason'] = run_status(document['entries'], gameplay_issue or confirm_issue)

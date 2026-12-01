@@ -89,11 +89,12 @@ run's worldserver sha256 and diffs it against the record (no intended spells). O
 Each generation ends in one state, the first that applies: `error` (compare failed, scenario drift, or a record the
 diff refuses), `incomplete` (failed or missing cases), `no_record` (no entry in the map), `review` (unintended listed
 changes against the record), `clean`. The run ends `failed` (exit 2) on a generate or verify stop, an `error`
-generation or an interrupt; `review` (exit 1) when a generation is not `clean`, verification did not pass, or
-the gameplay batch reports failures; else `clean` (exit 0). Batch failures or a verification failure without
-identified failed cases make otherwise clean generations incomplete. This includes exploratory runs reported as
-`INCOMPLETE` by `verify_all.py`. A run without a gameplay result stops before `compare`. `rerun.json` is written
-even on a stop or an interrupt; a refusal before generation (bad selection, records or `--out`) exits 2 without it.
+generation or an interrupt; `review` (exit 1) when a generation is not `clean`; else `clean` (exit 0). Batch
+failures (`failures` in `gameplay.json`, such as a worldserver that failed to start or stop, or a failed database
+cleanup) make every otherwise clean generation `incomplete`; the usual `VERIFY ALL: INCOMPLETE` of an
+exploratory-only run does not. A `verify_all.py` run without a gameplay result stops before `compare`. `rerun.json`
+is written on a stop or an interrupt once generation starts; a refusal before that (bad selection, records or
+`--out`) exits 2 without it.
 
 ## Short rerun
 
@@ -193,14 +194,13 @@ confirmed`, `flagged and not confirmed` (split into statistical flags, case fail
 judged` (the confirmation's parts failed or are missing, the confirmation stopped or found no verdict of the family,
 or a compare failed; a generation whose short compare ended in `error` counts every screened family here), or `not
 screened (long form run instead)`. A generation's state, first match: `error`; `incomplete` (failed or missing cases
-outside the screened families, a family flagged for `cases` whatever its confirmation, or a family that could not be
-judged); `review` (an unintended listed change of another label, or a confirmed family); `clean`. Its
-`failed_cases` and `missing` count keys outside the screened families. Exits are the long rerun's: 0 `CLEAN` when
-every generation is clean and verification passes without batch failures (including confirmation if run);
-1 `REVIEW`; 2 `FAILED` on an `error` generation or a stop. Printed, in this order, each on one console line
-(wrapped here). Measured, run W
-(Necromancer, unchanged code, `--class 23 --short`, 2026-12-01), copied from its console log, the output directory
-shortened to `<out>`:
+outside the screened families, a family flagged for `cases` whatever its confirmation, a family that could not be
+judged, or batch failures of the short run, or of the confirmation run for a generation it confirmed); `review` (an
+unintended listed change of another label, or a confirmed family); `clean`. Its `failed_cases` and `missing` count
+keys outside the screened families. Exits are the long rerun's: 0 `CLEAN` when every generation is clean,
+statistical flags and void checks not confirmed included; 1 `REVIEW`; 2 `FAILED` on an `error` generation or a stop.
+Printed, in this order, each on one console line (wrapped here). Measured, run W (Necromancer, unchanged code,
+`--class 23 --short`, 2026-12-01), copied from its console log, the output directory shortened to `<out>`:
 
 ```text
 necromancer-all: review (2176 scenarios, 22 unintended, 0 missing; 26 screened, 1 flagged: 0 confirmed,
