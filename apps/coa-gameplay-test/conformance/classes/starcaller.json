@@ -404,6 +404,133 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "Control of kept in the same pair: the same Darkrend Scythe damage taken ends Grace of the Moon 570124 (AuraInterruptFlags 2, damage taken), so the fixture damage does cancel an aura that carries the damage bit; Cosmic Shift 801134 learned between the phases as the gate."
+    },
+    {
+      "spell": 805546,
+      "name": "Moonlit Slumber (the sleep holds without damage)",
+      "kind": "metric_delta",
+      "variant": "holds",
+      "label_suffix": "holds",
+      "quote": "Damage dealt will end the effect.",
+      "trigger_spell": 805546,
+      "target": "dummy",
+      "dummy_distance": 3,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 805546,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionStarcallerContracts.cpp:182 adds AURA_INTERRUPT_FLAG_TAKE_DAMAGE to 805546 (Spell.dbc AuraInterruptFlags 0, Effect[0] aura 12 MOD_STUN, DurationIndex 9 = 30000 ms). Control: the same cast with no damage keeps the sleep on the dummy 2500 ms later; uncast before reads 0."
+    },
+    {
+      "spell": 805546,
+      "name": "Moonlit Slumber (damage dealt ends it)",
+      "kind": "metric_delta",
+      "variant": "damage_ends",
+      "label_suffix": "damage_ends",
+      "quote": "Damage dealt will end the effect.",
+      "trigger_spell": 805546,
+      "target": "dummy",
+      "dummy_distance": 3,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 805546,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "after_trigger_auras": [
+        [
+          704256,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "observe_source": "AscensionStarcallerContracts.cpp:182 adds AURA_INTERRUPT_FLAG_TAKE_DAMAGE to 805546 (Spell.dbc AuraInterruptFlags 0, Effect[0] aura 12 MOD_STUN, DurationIndex 9 = 30000 ms). Darkrend Scythe 704256 (periodic damage every 2000 ms) is set on the dummy by the caster right after the cast; the sleep aura is gone 2500 ms later, after a tick."
+    },
+    {
+      "spell": 801990,
+      "name": "Hand of Elune (the 2000 ms cast is not refused while moving)",
+      "kind": "metric_delta",
+      "variant": "moving_cast",
+      "label_suffix": "moving_cast",
+      "quote": "Usable while moving.",
+      "trigger_spell": 801990,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 801990
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "moving_before_trigger": {
+        "flag": "forward"
+      },
+      "observe_source": "Hand of Elune 801990: CastingTimeIndex 5, InterruptFlags 42 (pushback, no movement bit 0x1). Spell::prepare (Spell.cpp:3645-3657) refuses a player cast that has a cast time and the movement interrupt flag while the caster moves. The caster holds the forward movement flag (moving_before_trigger) from before the cast to the read: cast_failure 0 in both phases. Control entry moving_control: Prayer of Elune 575334 (InterruptFlags 15, movement bit set) is refused with SPELL_FAILED_MOVING (51) under the same flag. Witch Doctor 572383 is the same shape."
+    },
+    {
+      "spell": 801990,
+      "name": "Hand of Elune (control: a spell with the movement interrupt bit is refused while moving)",
+      "kind": "metric_delta",
+      "variant": "moving_control",
+      "label_suffix": "moving_control",
+      "quote": "Usable while moving.",
+      "trigger_spell": 575334,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 575334
+      },
+      "before_expected": 51,
+      "expected": 51,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "moving_before_trigger": {
+        "flag": "forward"
+      },
+      "observe_source": "Control arm of moving_cast: Prayer of Elune 575334 (CastingTimeIndex 5, InterruptFlags 15, movement bit 0x1 set) under the same forward movement flag is refused at Spell::prepare with SPELL_FAILED_MOVING (51) in both phases, so the flag does make the caster count as moving."
+    },
+    {
+      "spell": 707637,
+      "name": "Last Prayer (Stellar Convergence resets Prayer of Elune)",
+      "kind": "cost_gate",
+      "variant": "reset",
+      "label_suffix": "reset",
+      "quote": "Casting Stellar Convergence now resets the cooldown of Prayer of Elune.",
+      "gated_spell": 801987,
+      "resource": "cooldown",
+      "reduction": 30000,
+      "resets": true,
+      "target": "caster",
+      "after_casts": [
+        [
+          572784,
+          "caster"
+        ]
+      ],
+      "after_wait_ms": 2600,
+      "margin_ms": 1600,
+      "cast_power": 2000,
+      "observe_source": "AscensionStarcallerAbilities.cpp:415-416: with Last Prayer 707637 held, a cast of Stellar Convergence 572784 calls Reduce(player, 801987, INT32_MAX). Prayer of Elune 801987 (RecoveryTime 30000, CategoryRecoveryTime 30000) is cast as the priming cast, Stellar Convergence 2000 ms later in both arms, Prayer of Elune is attempted 500 ms after that: refused without the passive (control), through with it. Reaper 561102 is the same shape."
     }
   ],
   "player_observations": [],
