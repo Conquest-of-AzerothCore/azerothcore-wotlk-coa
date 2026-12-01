@@ -12390,12 +12390,54 @@
       "read_ms": 1500,
       "cast_power": 100,
       "observe_source": "Brood Trap 803525 Effect[0] SPELL_EFFECT_SUMMON 52121 (Brood Egg) at TARGET_DEST_CASTER_FRONT, radius index 7 = 2 yd: the eggs lie 2 yd in front of the caster, 1 yd from the dummy 3 yd away. The egg's 200 ms pulse (AscensionVenomancerSummons.cpp:217-233) finds an enemy within 3 yd, roots and damages it (803724, 807611) and calls Summon(player, enemy, 807611): Spiderlings 999298 at the enemy with their command set to it (:54-95, count 2 for 807611). 'Spiderlings' (plural, no number in the tooltip): 807611 Effect[1] SPELL_EFFECT_SUMMON 999298, BasePoints 1, DieSides 5 = 2 to 6 creatures (Spell.dbc; the server clears that effect, Contracts.cpp:329-334, and summons them in code), so copies [2, 6]; 'attacked by' = each live Spiderling's victim is the dummy. Control: no cast (the trigger itself summons): no 999298. Treatment: one Brood Trap at the caster, out of combat: 2 to 6 999298 summoned, alive 1500 ms later and all attacking the dummy. Reference search 2026-11-30 (coa-history, 186 logs): 803525 SPELL_SUMMON 115 events in 22 logs; 807611 SPELL_DAMAGE 93 events by minions in 14 logs; ~/CoaServer/reference snapshots (advancement.tsv, bindmysoul, sidekick) carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 704235,
+      "kind": "metric_delta",
+      "trigger_spell": 704235,
+      "target": "dummy",
+      "target_entry": 38,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "setup_casts": [
+        630872
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "measure_actor": "dummy",
+      "name": "Pinch (Weakening Venom 706000 reduces attack power by 234: aura amount read)",
+      "variant": "ap_amount",
+      "label_suffix": "ap_amount",
+      "quote": "and apply Weakening Venom to them for $/1000;s3 sec.",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 706000,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": -234,
+      "tolerance": 1,
+      "wait_ms": 1500,
+      "observe_source": "Weakening Venom 706000 Effect[0] is an attack power aura (Spell.dbc); the tooltip of Weakening Venom 805778 reads ${-($706000ppl1+$706000m1)} = 234.2 as a reduction (the tooltip negates the negative modifier, mentor-decisions D-8). A real Pinch 704235 cast applies 706000 to the dummy (as the weakening entry; Beetle Form 803183 set by the harness, Rage refilled by the setup cast Remove Venoms 630872): the aura amount of effect 0 is absent before (0) and reads -234 on the dummy 1500 ms after the cast (the verdict '805778 effect_value 706000e0 #3' measured -234.0 against the tooltip's +234.2). Reference search 2026-12-01: coa-history spell 706000 (batch-0 entry weakening: 20569 damage events and 14762 refreshes in 79-81 logs); installed /srv/coa/server-data/dbc Spell.dbc governs."
     }
   ],
   "player_observations": [],
   "player_tooltip_readings": [],
   "hit_notes": [],
-  "conditional_spells": [],
+  "conditional_spells": [
+    {
+      "spell": 573334,
+      "learn": 560282,
+      "reason": "true branch of $?s560282: $800868s1, $800868d and $800868u name the healing-reduction debuff 800868 (Effect/Duration/StackAmount in Spell.dbc), values that do not depend on caster state"
+    },
+    {
+      "spell": 572038,
+      "learn": 705959,
+      "reason": "true branch of $?s705959: $/1000;803202s2 and $803202s1 name effects of the Venomtip helper 803202 (Spell.dbc), values that do not depend on caster state"
+    }
+  ],
   "weapon_percent_before_flat": [],
   "self_stack_bonus": [],
   "dual_target_effects": [],
@@ -12785,5 +12827,14 @@
     "numberless_conditionals",
     "bonus_healing",
     "per_level_max_level"
+  ],
+  "value_links": [
+    {
+      "label": "805778 effect_value 706000e0 #3",
+      "checked_by": [
+        "704235 behaviour_metric_delta ap_amount"
+      ],
+      "arithmetic": "the tooltip negates the negative attack power points with -(...) (${-($706000ppl1+$706000m1)} = +234.2 while CalcValue returns -234); ap_amount reads the live aura amount of 706000 effect 0 on the dummy after a real Pinch cast: -234, the tooltip's magnitude with the reduction sign"
+    }
   ]
 }
