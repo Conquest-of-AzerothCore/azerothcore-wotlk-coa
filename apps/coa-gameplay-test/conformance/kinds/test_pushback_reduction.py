@@ -95,6 +95,30 @@ class PushbackReductionTests(unittest.TestCase):
         self.assertEqual(expectation.model, plain.model)
 
     @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+    def test_reducer_each_casts_the_reducer_before_every_reduced_repeat(self):
+        scenario, [expectation] = self.conditioned(caster_auras=[], repeats=3, reducer_each=True)
+        run.validate(scenario)
+        steps = scenario['steps']
+        reducers = cast_indices(steps, 807813)
+        casts = cast_indices(steps, 501978)
+        self.assertEqual(len(casts), 9)
+        self.assertEqual(len(reducers), 3)
+        self.assertTrue(all(casts[5 + index] < reducers[index] < casts[6 + index] for index in range(3)))
+        self.assertIn('before every reduced cast', scenario['contract'])
+        plain, [once] = self.conditioned(caster_auras=[], repeats=3)
+        self.assertEqual(len(cast_indices(plain['steps'], 807813)), 1)
+        self.assertEqual(expectation.model, once.model)
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+    def test_reducer_each_needs_a_cast_reducer_and_repeats(self):
+        for changes in ({'reducer_each': True}, {'reducer_each': True, 'repeats': 3, 'reducer_learn': True,
+                                                 'windows': [[2440, 2480], [2930, 2970], [2440, 2480],
+                                                             [2680, 2720]]},
+                        {'reducer_each': 1, 'repeats': 3}):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                self.conditioned(caster_auras=[], **changes)
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
     def test_without_co_learn_the_scenario_is_unchanged(self):
         scenario, _ = self.built()
         empty, _ = self.conditioned(caster_auras=[], co_learn=[])

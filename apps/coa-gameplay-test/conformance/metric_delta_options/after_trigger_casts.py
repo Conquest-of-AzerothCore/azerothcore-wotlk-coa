@@ -6,6 +6,9 @@ import re
 NAME = 'after_trigger_casts'
 ORDER = 28
 UNITS = ('caster', 'dummy')
+ALLY = 'ally'
+TARGETS = (*UNITS, ALLY)
+ALLY_OPTIONS = ('ally_arm', 'grouped_ally')
 MAX_RELOCATE_YD = 20
 POSITION_METRICS = frozenset({'distance_2d', 'point_distance_2d', 'nearest_creature_distance', 'moving',
                               'run_speed_rate', 'rooted'})
@@ -35,12 +38,12 @@ def parse(raw) -> tuple[AfterTriggerCast, ...]:
                                 'relocate_dx', 'set_power'} \
                 or type(item['spell']) is not int or item['spell'] < 1 \
                 or type(item['delay_ms']) is not int or item['delay_ms'] < 0 \
-                or item.get('target', 'caster') not in UNITS \
+                or item.get('target', 'caster') not in TARGETS \
                 or item.get('destination_unit', 'caster') not in UNITS \
                 or type(item.get('in_before', False)) is not bool \
                 or type(item.get('reset_cooldown', True)) is not bool:
-            raise ValueError(f'after_trigger_casts item is {{"spell": id, "delay_ms": n, optional "target" and '
-                             f'"destination_unit" of {UNITS}, optional booleans "in_before" and '
+            raise ValueError(f'after_trigger_casts item is {{"spell": id, "delay_ms": n, optional "target" of '
+                             f'{TARGETS} and "destination_unit" of {UNITS}, optional booleans "in_before" and '
                              f'"reset_cooldown"}}, not {item!r}')
         casts.append(AfterTriggerCast(item['spell'], item.get('target', 'caster'), item.get('destination_unit'),
                                       item['delay_ms'], item.get('in_before', False),
@@ -76,6 +79,8 @@ def check(spec, casts):
     units = {unit for cast in casts for unit in (cast.target, cast.destination_unit) if unit is not None}
     if TARGET in units and TARGET not in (spec.target, spec.measure_actor, spec.fields.get('target')):
         raise ValueError(f'{spec.spell} after_trigger_casts names the dummy without the dummy in its scenario')
+    if ALLY in units and not any(name in dict(spec.options) for name in ALLY_OPTIONS):
+        raise ValueError(f'{spec.spell} after_trigger_casts casts at the ally only with {" or ".join(ALLY_OPTIONS)}')
     if any(cast.in_before for cast in casts) and not spec.attack_swings and (not spec.cast_in_before
                                                                              or spec.trigger_only_after):
         raise ValueError(f'{spec.spell} after_trigger_casts repeats a cast in the control phase only when that phase '

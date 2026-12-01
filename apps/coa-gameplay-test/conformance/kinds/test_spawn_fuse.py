@@ -121,3 +121,55 @@ class SpawnFuseFormTests(unittest.TestCase):
             self.generated({**DECAY, 'fuse_caster': 'pet'})
         with self.assertRaises(ValueError):
             self.generated({**SPORE, 'anchor': {'event': 'spawn', 'spell': 572869}})
+
+
+KILL = {'spell': 504855, 'name': 'From Life Comes Death (kill Mushroom fuse)', 'kind': 'spawn_fuse',
+        'label_suffix': 'kill_fuse', 'quote': 'that explodes after 2 sec', 'talent': 504855, 'trigger_spell': 500237,
+        'entry': 506018, 'fuse_spell': 504543, 'fuse_caster': 'owner', 'expected_ms': 2000, 'casts': 1,
+        'control_casts': 1, 'settle_ms': 4000, 'kill': True}
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class SpawnFuseKillTests(unittest.TestCase):
+    def judged(self, **values):
+        _, [expectation] = behaviour_scenario(load_fixture_class_file(23), KILL)
+        reads = expectation.model['reads']
+        merged = {'control spawns': 0.0, 'spawns': 1.0, 'first spawn': 4000.0, 'first fuse': 6010.0, 'released': 0.0,
+                  'control alive': 0.0, 'treatment alive': 0.0, **values}
+        return judge_behaviour(base_verdict(expectation), FakeRun({reads[mark]: merged[mark] for mark in reads}),
+                               expectation)
+
+    def test_each_arm_kills_its_own_creature_and_a_bystander_stands_by_the_dummy(self):
+        scenario, _ = behaviour_scenario(load_fixture_class_file(23), KILL)
+        run.validate(scenario, run.SIMULATED_CLOCK)
+        steps = scenario['steps']
+        casts = [step for step in steps if step['action'] == 'cast']
+        self.assertEqual([cast['target'] for cast in casts], ['fuse_control', 'dummy'])
+        for cast in casts:
+            index = steps.index(cast)
+            self.assertIn({'action': 'set_health', 'actor': cast['target'], 'value': 1}, steps[index - 2:index])
+        units = {unit['id']: unit for unit in scenario['creatures']}
+        self.assertEqual(sorted(units), ['dummy', 'fuse_bystander', 'fuse_control'])
+        self.assertEqual((units['fuse_bystander']['dx'], units['fuse_bystander']['dy']),
+                         (units['dummy']['distance'] + 0.5, 0.0))
+        self.assertIn('Kill arms', scenario['contract'])
+
+    def test_a_fuse_after_two_kills_passes_and_a_surviving_creature_is_unmeasured(self):
+        self.assertEqual(self.judged().status, 'ok')
+        self.assertEqual(self.judged(**{'control alive': 1.0}).status, 'unmeasured')
+        self.assertEqual(self.judged(**{'treatment alive': 1.0}).status, 'unmeasured')
+        self.assertEqual(self.judged(**{'control spawns': 1.0}).status, 'alert')
+        self.assertEqual(self.judged(**{'first fuse': 4000.0}).status, 'alert')
+
+    def test_kill_arms_need_the_talent_and_one_cast_per_arm(self):
+        for changes in ({'talent': None}, {'casts': 2}, {'control_casts': 2}, {'kill': 1}):
+            entry = {key: value for key, value in {**KILL, **changes}.items() if value is not None}
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                behaviour_scenario(load_fixture_class_file(23), entry)
+
+    def test_without_kill_the_scenario_is_unchanged(self):
+        plain = {key: value for key, value in KILL.items() if key != 'kill'}
+        scenario, [expectation] = behaviour_scenario(load_fixture_class_file(23), plain)
+        self.assertEqual([unit['id'] for unit in scenario['creatures']], ['dummy'])
+        self.assertFalse(any(step['action'] == 'set_health' for step in scenario['steps']))
+        self.assertNotIn('control alive', expectation.model['reads'])

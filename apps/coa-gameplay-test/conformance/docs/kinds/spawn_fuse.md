@@ -26,3 +26,13 @@ Necromancer: Muck Summoner 806086, Rotlings 50133 casting 500585 after $807640t2
 
 Venomancer: Sporelord 804989 (Mushroom 504543 text, `sporelord_fuse`), Decay 800910 `mushroom_fuse`, Spore 572869
 `spore_fuse` and `spore_delay`.
+
+## Kill arms (ADR 1427, provisional)
+
+`kill: true` (with a `talent`, one control cast and one treatment cast) is for a creature that a kill spawns: the
+control casts `trigger_spell` at its own creature `fuse_control` (12 yd aside of the dummy) and the treatment at the
+dummy, each set to 1 health right before the cast, which must kill it (`alive` read 0 after the settle, else
+`unmeasured`). A bystander `fuse_bystander` stands 0.5 yd behind the dummy, so a detonation that the owner casts at
+enemies in range has an enemy left once the dummy is dead. Absent, the scenario is unchanged.
+
+Venomancer: From Life Comes Death 504855 `kill_fuse` (a kill spawns the Mushroom 506018, which explodes 2000 ms later).
