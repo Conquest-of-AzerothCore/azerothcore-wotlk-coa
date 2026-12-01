@@ -714,7 +714,10 @@
   {
     "spell": 503960,
     "clause": "Can only occur once per sec.",
-    "labels": [],
+    "labels": [
+      "503960 behaviour_metric_delta icd_closed",
+      "503960 behaviour_metric_delta icd_open"
+    ],
     "kind": "claim"
   },
   {
@@ -1131,7 +1134,8 @@
       {
         "claim": "to retaliate for $s1% of the damage taken.",
         "labels": [
-          "504406 effect_value e0 #1"
+          "504406 effect_value e0 #1",
+          "504406 behaviour_metric_delta retaliate"
         ]
       }
     ],
@@ -1295,7 +1299,10 @@
   {
     "spell": 504855,
     "clause": "Can only occur once per sec.",
-    "labels": [],
+    "labels": [
+      "504855 behaviour_metric_delta icd_closed",
+      "504855 behaviour_metric_delta icd_open"
+    ],
     "kind": "claim"
   },
   {
@@ -2542,12 +2549,15 @@
       {
         "claim": "for $560989d.",
         "labels": [
-          "704264 spell_duration 560989 #4"
+          "704264 spell_duration 560989 #4",
+          "704264 behaviour_metric_delta scarab_lasts"
         ]
       },
       {
         "claim": "to summon 1 Scarab to aid you in combat",
-        "labels": []
+        "labels": [
+          "704264 behaviour_metric_delta scarab_summon"
+        ]
       }
     ],
     "kind": "claim"
@@ -2957,7 +2967,10 @@
   {
     "spell": 705998,
     "clause": "Can only occur once every 3 sec.",
-    "labels": [],
+    "labels": [
+      "705998 behaviour_metric_delta icd_closed",
+      "705998 behaviour_metric_delta icd_open"
+    ],
     "kind": "claim"
   },
   {
@@ -3176,21 +3189,27 @@
       },
       {
         "claim": "to grant you Serpent Lord's Amulet",
-        "labels": []
+        "labels": [
+          "706018 behaviour_metric_delta grant_five"
+        ]
       },
       {
         "claim": "@ext: If Serpent Lord's Amulet is already active, triggering this will instead extend its duration by 5 seconds.",
         "labels": [
-          "706018 effect_value #4"
+          "706018 behaviour_metric_delta extend_cap"
         ]
       },
       {
         "claim": "to grant you 5 sec of Serpent Lord's Amulet.",
-        "labels": []
+        "labels": [
+          "706018 behaviour_metric_delta grant_five"
+        ]
       },
       {
         "claim": "This cannot extend it past its maximum duration.",
-        "labels": []
+        "labels": [
+          "706018 behaviour_metric_delta extend_cap"
+        ]
       }
     ],
     "kind": "claim"
@@ -3341,7 +3360,9 @@
   {
     "spell": 706030,
     "clause": "and Fungal Assailant by 20% of the remaining cooldown.",
-    "labels": [],
+    "labels": [
+      "706030 behaviour_metric_delta cut_assailant"
+    ],
     "kind": "claim",
     "reason": "B6: needs a new kind: the size of a random percent cooldown cut. flat_chance_rate counts the SMSG_MODIFY_COOLDOWN packets (spell_cooldown_modify_count) but no kind reads the delta of the packet, so the 20% is not proven. The chance claim above it is proven by the 706030 proc_rate entry."
   },
@@ -3367,7 +3388,7 @@
       {
         "claim": "to increase the healing of your next Shadra's Prayer by $504211s1%",
         "labels": [
-          "706035 effect_value 504211e0 #1"
+          "706035 behaviour_metric_delta heal_pct"
         ]
       }
     ],
@@ -3386,7 +3407,9 @@
       },
       {
         "claim": "and make it instant cast",
-        "labels": []
+        "labels": [
+          "706035 behaviour_metric_delta instant"
+        ]
       }
     ],
     "kind": "claim"
@@ -3394,7 +3417,10 @@
   {
     "spell": 706035,
     "clause": "Can only occur once per 5 sec.",
-    "labels": [],
+    "labels": [
+      "706035 behaviour_metric_delta icd_closed",
+      "706035 behaviour_metric_delta icd_open"
+    ],
     "kind": "claim"
   },
   {
@@ -3507,7 +3533,10 @@
   {
     "spell": 706271,
     "clause": "Can occur only once every 2 sec.",
-    "labels": [],
+    "labels": [
+      "706271 behaviour_metric_delta icd_closed",
+      "706271 behaviour_metric_delta icd_open"
+    ],
     "kind": "claim"
   },
   {
@@ -3644,7 +3673,8 @@
       {
         "claim": "to restore $681289s1% of your base mana.",
         "labels": [
-          "706940 effect_value 681289e0 #2"
+          "706940 effect_value 681289e0 #2",
+          "804980 behaviour_metric_delta mana_restore"
         ]
       }
     ],
