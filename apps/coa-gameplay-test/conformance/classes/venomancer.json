@@ -703,7 +703,14 @@
           "Cooldown": 0
         }
       },
-      "internal_cooldown_ms": 1000
+      "internal_cooldown_ms": 1000,
+      "energize_amounts": [
+        {
+          "power": 0,
+          "expected": 45,
+          "source": "503953 Effect[1] SPELL_EFFECT_ASCENSION_RESTORE_BASE_MANA_PCT (166), BasePoints 2 + 1 = 3 ($503953s2%) of the base mana; the base mana of class 29 at level 60 is 1520 (Blight Venom 805776 costs 304 at ManaCostPercentage 20, the batch-1 power_cost verdict), 3% of 1520 = 45.6, whole mana 45 per energize"
+        }
+      ]
     },
     {
       "aura": 504406,
@@ -29935,6 +29942,1140 @@
         }
       ],
       "observe_source": "804687 Effect[0] aura 245 SPELL_AURA_MOD_AURA_DURATION_BY_DISPEL, EffectMiscValue[0] 4 (DISPEL_POISON), BasePoints -11 + 1 = -10 ($s1 = 10); Effect[1] aura 214, BasePoints -6 + 1 = -5 ($s2 = 5), made a dummy by AscensionVenomancerContracts.cpp:190-191. It is an ability (SPELL_ATTR0_IS_ABILITY, not passive), DurationIndex 21 (no duration), 8% base mana, instant, on TARGET_UNIT_CASTER: its aura exists only after a real cast (a learn alone applies nothing, measured in the first design, which read 15000 ms and 1000 after a learn). The reduction is applied by ModifyPeriodicDamageAurasTick (AscensionVenomancerContracts.cpp:443-450): a periodic damage tick of a Magic school spell on a Venom Shield holder loses abs(Amount(804687, 1)) percent (CalculatePct, truncated). The striker (creature 36, spell hit forced) casts the stock Shadow Word: Pain 25368 (Shadow, DmgClass 1 Magic, Effect[0] aura 3 periodic damage, BasePoints 185 + 1 = 186 per 3000 ms tick, DurationIndex 85 = 18000 ms) at the caster once per trial; the six ticks are read after 19000 ms: control (no Venom Shield) against treatment (a real Venom Shield cast): each tick 186 against 186 - floor(0.05 x 186) = 177, ratio 0.9516 on the total. Reference search 2026-12-01 (coa-history spell, 186 logs): 804687: 60 casts, 8 aura applications and 25 refreshes in 31 logs, 5 removals; ~/CoaServer/reference snapshots (advancement.tsv, bindmysoul, sidekick) carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 552783,
+      "name": "Serpent's Fang (Nature damage at spell power 0: [775, 860])",
+      "kind": "metric_delta",
+      "variant": "dmg_sp0",
+      "label_suffix": "dmg_sp0",
+      "quote": "Launch vile poison at an enemy, dealing ${$m1+0+$spn*1.3} Nature damage",
+      "trigger_spell": 552783,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1500,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_with_resist_total",
+      "fields": {
+        "spell": 552783,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 817.5,
+      "after_at_least": 775,
+      "after_at_most": 860,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Serpent's Fang 552783 (level 60 rank of 800946, BaseLevel 60, MaxLevel 66, instant, 20% base mana, cooldown 8 s) Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE Nature, BasePoints 774, DieSides 86, RealPointsPerLevel 10.8767 over BaseLevel 60 (0 levels at 60): the roll is 774 + [1..86] = [775, 860] ($m1). The class coefficient row {552783, effect 0, spell power 1.3} (AscensionVenomancerData.h:125) matches the tooltip $spn*1.3. Precondition 984954 (aura 57, -1000% spell crit) prevents critical hits. The read is spell_damage_with_resist_total (damage plus the resisted part): a plain total reads 10 to 25% low on a partial resist roll of the dummy. Arm dmg_sp0: spell power 0, the damage is [775, 860]. One real cast at the dummy, read 3500 ms after it; control: 0 before the cast. Class tuning aura 887017 has 0 points (-1 + 1). Reference search 2026-12-01 (coa-history spell 552783: 98 SPELL_DAMAGE events in 7 logs, min 11, max 4137, mean 1443 (aggregates, no spell power contrast)); ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 552783,
+      "name": "Serpent's Fang (Nature damage at spell power 20000: [26775, 26860])",
+      "kind": "metric_delta",
+      "variant": "dmg_sp20000",
+      "label_suffix": "dmg_sp20000",
+      "quote": "Launch vile poison at an enemy, dealing ${$m1+0+$spn*1.3} Nature damage",
+      "trigger_spell": 552783,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1500,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_with_resist_total",
+      "fields": {
+        "spell": 552783,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 26817.5,
+      "after_at_least": 26775,
+      "after_at_most": 26860,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "player_spell_power": 20000,
+      "observe_source": "Serpent's Fang 552783 (level 60 rank of 800946, BaseLevel 60, MaxLevel 66, instant, 20% base mana, cooldown 8 s) Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE Nature, BasePoints 774, DieSides 86, RealPointsPerLevel 10.8767 over BaseLevel 60 (0 levels at 60): the roll is 774 + [1..86] = [775, 860] ($m1). The class coefficient row {552783, effect 0, spell power 1.3} (AscensionVenomancerData.h:125) matches the tooltip $spn*1.3. Precondition 984954 (aura 57, -1000% spell crit) prevents critical hits. The read is spell_damage_with_resist_total (damage plus the resisted part): a plain total reads 10 to 25% low on a partial resist roll of the dummy. Arm dmg_sp20000: spell power 20000, the term is 1.3 x 20000 = 26000, so [26775, 26860]. One real cast at the dummy, read 3500 ms after it; control: 0 before the cast. Class tuning aura 887017 has 0 points (-1 + 1). Reference search 2026-12-01 (coa-history spell 552783: 98 SPELL_DAMAGE events in 7 logs, min 11, max 4137, mean 1443 (aggregates, no spell power contrast)); ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 573334,
+      "name": "Venom Bolt (Nature damage at spell power 0: [513, 561])",
+      "kind": "metric_delta",
+      "variant": "dmg_sp0",
+      "label_suffix": "dmg_sp0",
+      "quote": "Spew poison on an enemy, dealing ${$m1+0+$spn*.814} Nature damage",
+      "trigger_spell": 573334,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1500,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_with_resist_total",
+      "fields": {
+        "spell": 573334,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 537.0,
+      "after_at_least": 513,
+      "after_at_most": 561,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Venom Bolt 573334 (level 60 rank of 800869, BaseLevel 56, MaxLevel 61, cast time index 14, 13% base mana) Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE Nature, BasePoints 477, DieSides 49, RealPointsPerLevel 8.84 over BaseLevel 56: int(4 x 8.84) = 35, so the roll is 477 + 35 + [1..49] = [513, 561] ($m1). The class coefficient row {573334, effect 0, spell power 0.814} (AscensionVenomancerData.h:155) matches the tooltip $spn*.814. Precondition 984954 prevents critical hits; the read is spell_damage_with_resist_total (a plain total reads low on a partial resist roll). Arm dmg_sp0: spell power 0, [513, 561]. One real cast at the dummy, read 3500 ms after it; control: 0 before the cast. The conditional healing reduction of the clause (560282) is another claim. Reference search 2026-12-01 (coa-history spell 573334: 111 SPELL_DAMAGE events in 3 logs, min 212, max 4640, mean 1543 (aggregates only)); ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 573334,
+      "name": "Venom Bolt (Nature damage at spell power 20000: [16793, 16841])",
+      "kind": "metric_delta",
+      "variant": "dmg_sp20000",
+      "label_suffix": "dmg_sp20000",
+      "quote": "Spew poison on an enemy, dealing ${$m1+0+$spn*.814} Nature damage",
+      "trigger_spell": 573334,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1500,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_with_resist_total",
+      "fields": {
+        "spell": 573334,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 16817.0,
+      "after_at_least": 16793,
+      "after_at_most": 16841,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "player_spell_power": 20000,
+      "observe_source": "Venom Bolt 573334 (level 60 rank of 800869, BaseLevel 56, MaxLevel 61, cast time index 14, 13% base mana) Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE Nature, BasePoints 477, DieSides 49, RealPointsPerLevel 8.84 over BaseLevel 56: int(4 x 8.84) = 35, so the roll is 477 + 35 + [1..49] = [513, 561] ($m1). The class coefficient row {573334, effect 0, spell power 0.814} (AscensionVenomancerData.h:155) matches the tooltip $spn*.814. Precondition 984954 prevents critical hits; the read is spell_damage_with_resist_total (a plain total reads low on a partial resist roll). Arm dmg_sp20000: the term is 0.814 x 20000 = 16280, so [16793, 16841]. One real cast at the dummy, read 3500 ms after it; control: 0 before the cast. The conditional healing reduction of the clause (560282) is another claim. Reference search 2026-12-01 (coa-history spell 573334: 111 SPELL_DAMAGE events in 3 logs, min 212, max 4640, mean 1543 (aggregates only)); ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 572038,
+      "name": "Hivebreak (forced critical hit at the reference powers: [868, 914])",
+      "kind": "metric_delta",
+      "variant": "dmg_base",
+      "label_suffix": "dmg_base",
+      "quote": "Pierce an enemy with your front leg, dealing ${$m1+0+$spn*.35+$AP*0.15} Nature damage.",
+      "trigger_spell": 572038,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_with_resist_total",
+      "fields": {
+        "spell": 572038,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 891.0,
+      "after_at_least": 868,
+      "after_at_most": 914,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "setup_casts": [
+        630872
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 3000,
+      "force_crit": "melee",
+      "observe_source": "Hivebreak 572038 (level 60 rank of 803193, BaseLevel 60, MaxLevel 64, instant, 20 Rage ManaCost 200, CasterAuraSpell 803183 Beetle Form, DmgClass 2 melee) Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE Nature, BasePoints 398, DieSides 24, no per-level points: the roll is 398 + [1..24] = [399, 422] ($m1). Coefficient row {572038, effect 0, spell power 0.35, attack power 0.15} (AscensionVenomancerData.h:131): Unit::SpellDamageBonusDone adds int32(0.15 x attack power) and int32(0.35 x spell power) (Unit.cpp:9885, 9914). The reference attack power is 238 (class file reference_stats; Beetle Form 803183 has no attack power effect), int32(0.15 x 238) = 35. A melee-class spell crit doubles the hit (Unit::SpellCriticalDamageBonus); the melee crit is forced (force_crit melee) so the hit is deterministic and reads 2 x (roll + terms). The read is spell_damage_with_resist_total. Beetle Form is set by the harness (CasterAuraSpell) and zeroes the Rage; the setup cast Remove Venoms 630872 (no cost, no effect here) re-pays the 200 Rage before the cast, a precondition fixture (as Pinch 704235). Arm dmg_base: attack power 238, spell power 0: 2 x (399..422 + 35) = [868, 914]. Control: 0 before the cast. Reference search 2026-12-01 (coa-history spell 572038: 12786 SPELL_DAMAGE events in 70 logs, mean 1952 (aggregates only)); ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 572038,
+      "name": "Hivebreak (forced critical hit at spell power 20000: [14868, 14914])",
+      "kind": "metric_delta",
+      "variant": "dmg_sp20000",
+      "label_suffix": "dmg_sp20000",
+      "quote": "Pierce an enemy with your front leg, dealing ${$m1+0+$spn*.35+$AP*0.15} Nature damage.",
+      "trigger_spell": 572038,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_with_resist_total",
+      "fields": {
+        "spell": 572038,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 14891.0,
+      "after_at_least": 14868,
+      "after_at_most": 14914,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "player_spell_power": 20000,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "setup_casts": [
+        630872
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 3000,
+      "force_crit": "melee",
+      "observe_source": "Hivebreak 572038 (level 60 rank of 803193, BaseLevel 60, MaxLevel 64, instant, 20 Rage ManaCost 200, CasterAuraSpell 803183 Beetle Form, DmgClass 2 melee) Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE Nature, BasePoints 398, DieSides 24, no per-level points: the roll is 398 + [1..24] = [399, 422] ($m1). Coefficient row {572038, effect 0, spell power 0.35, attack power 0.15} (AscensionVenomancerData.h:131): Unit::SpellDamageBonusDone adds int32(0.15 x attack power) and int32(0.35 x spell power) (Unit.cpp:9885, 9914). The reference attack power is 238 (class file reference_stats; Beetle Form 803183 has no attack power effect), int32(0.15 x 238) = 35. A melee-class spell crit doubles the hit (Unit::SpellCriticalDamageBonus); the melee crit is forced (force_crit melee) so the hit is deterministic and reads 2 x (roll + terms). The read is spell_damage_with_resist_total. Beetle Form is set by the harness (CasterAuraSpell) and zeroes the Rage; the setup cast Remove Venoms 630872 (no cost, no effect here) re-pays the 200 Rage before the cast, a precondition fixture (as Pinch 704235). Arm dmg_sp20000: int32(0.35 x 20000) = 7000, so 2 x (399..422 + 35 + 7000) = [14868, 14914]. Control: 0 before the cast. Reference search 2026-12-01 (coa-history spell 572038: 12786 SPELL_DAMAGE events in 70 logs, mean 1952 (aggregates only)); ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 572038,
+      "name": "Hivebreak (forced critical hit at +20000 attack power: [6868, 6914])",
+      "kind": "metric_delta",
+      "variant": "dmg_ap20000",
+      "label_suffix": "dmg_ap20000",
+      "quote": "Pierce an enemy with your front leg, dealing ${$m1+0+$spn*.35+$AP*0.15} Nature damage.",
+      "trigger_spell": 572038,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_with_resist_total",
+      "fields": {
+        "spell": 572038,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 6891.0,
+      "after_at_least": 6868,
+      "after_at_most": 6914,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "player_attack_power": 20000,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "setup_casts": [
+        630872
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 3000,
+      "force_crit": "melee",
+      "observe_source": "Hivebreak 572038 (level 60 rank of 803193, BaseLevel 60, MaxLevel 64, instant, 20 Rage ManaCost 200, CasterAuraSpell 803183 Beetle Form, DmgClass 2 melee) Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE Nature, BasePoints 398, DieSides 24, no per-level points: the roll is 398 + [1..24] = [399, 422] ($m1). Coefficient row {572038, effect 0, spell power 0.35, attack power 0.15} (AscensionVenomancerData.h:131): Unit::SpellDamageBonusDone adds int32(0.15 x attack power) and int32(0.35 x spell power) (Unit.cpp:9885, 9914). The reference attack power is 238 (class file reference_stats; Beetle Form 803183 has no attack power effect), int32(0.15 x 238) = 35. A melee-class spell crit doubles the hit (Unit::SpellCriticalDamageBonus); the melee crit is forced (force_crit melee) so the hit is deterministic and reads 2 x (roll + terms). The read is spell_damage_with_resist_total. Beetle Form is set by the harness (CasterAuraSpell) and zeroes the Rage; the setup cast Remove Venoms 630872 (no cost, no effect here) re-pays the 200 Rage before the cast, a precondition fixture (as Pinch 704235). Arm dmg_ap20000: attack power 238 + 20000 = 20238, int32(0.15 x 20238) = 3035, so 2 x (399..422 + 3035) = [6868, 6914]. Control: 0 before the cast. Reference search 2026-12-01 (coa-history spell 572038: 12786 SPELL_DAMAGE events in 70 logs, mean 1952 (aggregates only)); ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 573063,
+      "name": "Carapace Crash (Nature damage at the reference powers: [311, 327])",
+      "kind": "metric_delta",
+      "variant": "dmg_base",
+      "label_suffix": "dmg_base",
+      "quote": "Slam your body against the ground dealing ${$m1+0+$AP*0.140625+$spn*.2} Nature damage",
+      "trigger_spell": 573063,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_with_resist_total",
+      "fields": {
+        "spell": 573063,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 319.0,
+      "after_at_least": 311,
+      "after_at_most": 327,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "setup_casts": [
+        630872
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 3000,
+      "observe_source": "Carapace Crash 573063 (level 60 rank of 803199, BaseLevel 58, MaxLevel 64, instant, 25 Rage ManaCost 250, CasterAuraSpell 803183 Beetle Form, DmgClass 1 magic) Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE Nature, BasePoints 271, DieSides 17, RealPointsPerLevel 3.18333 over BaseLevel 58: int(2 x 3.18333) = 6, so the roll is 271 + 6 + [1..17] = [278, 294] ($m1). Coefficient row {573063, effect 0, spell power 0.2, attack power 0.140625} (AscensionVenomancerData.h:153): int32(0.140625 x attack power) and int32(0.2 x spell power) (Unit.cpp:9885, 9914). Reference attack power 238 (Beetle Form has no attack power effect): int32(0.140625 x 238) = 33. Precondition 984954 prevents critical hits; the read is spell_damage_with_resist_total. Beetle Form is set by the harness and zeroes the Rage; the setup cast Remove Venoms 630872 re-pays the 250 Rage before the cast (precondition fixture, as Pinch 704235). Arm dmg_base: attack power 238, spell power 0: 278..294 + 33 = [311, 327]. Control: 0 before the cast. Reference search 2026-12-01 (coa-history spell 573063: 73119 SPELL_DAMAGE events in 72 logs, mean 709 (aggregates only)); ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 573063,
+      "name": "Carapace Crash (Nature damage at spell power 20000: [4311, 4327])",
+      "kind": "metric_delta",
+      "variant": "dmg_sp20000",
+      "label_suffix": "dmg_sp20000",
+      "quote": "Slam your body against the ground dealing ${$m1+0+$AP*0.140625+$spn*.2} Nature damage",
+      "trigger_spell": 573063,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_with_resist_total",
+      "fields": {
+        "spell": 573063,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 4319.0,
+      "after_at_least": 4311,
+      "after_at_most": 4327,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "player_spell_power": 20000,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "setup_casts": [
+        630872
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 3000,
+      "observe_source": "Carapace Crash 573063 (level 60 rank of 803199, BaseLevel 58, MaxLevel 64, instant, 25 Rage ManaCost 250, CasterAuraSpell 803183 Beetle Form, DmgClass 1 magic) Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE Nature, BasePoints 271, DieSides 17, RealPointsPerLevel 3.18333 over BaseLevel 58: int(2 x 3.18333) = 6, so the roll is 271 + 6 + [1..17] = [278, 294] ($m1). Coefficient row {573063, effect 0, spell power 0.2, attack power 0.140625} (AscensionVenomancerData.h:153): int32(0.140625 x attack power) and int32(0.2 x spell power) (Unit.cpp:9885, 9914). Reference attack power 238 (Beetle Form has no attack power effect): int32(0.140625 x 238) = 33. Precondition 984954 prevents critical hits; the read is spell_damage_with_resist_total. Beetle Form is set by the harness and zeroes the Rage; the setup cast Remove Venoms 630872 re-pays the 250 Rage before the cast (precondition fixture, as Pinch 704235). Arm dmg_sp20000: int32(0.2 x 20000) = 4000, so 278..294 + 33 + 4000 = [4311, 4327]. Control: 0 before the cast. Reference search 2026-12-01 (coa-history spell 573063: 73119 SPELL_DAMAGE events in 72 logs, mean 709 (aggregates only)); ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 573063,
+      "name": "Carapace Crash (Nature damage at +20000 attack power: [3124, 3140])",
+      "kind": "metric_delta",
+      "variant": "dmg_ap20000",
+      "label_suffix": "dmg_ap20000",
+      "quote": "Slam your body against the ground dealing ${$m1+0+$AP*0.140625+$spn*.2} Nature damage",
+      "trigger_spell": 573063,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_with_resist_total",
+      "fields": {
+        "spell": 573063,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 3132.0,
+      "after_at_least": 3124,
+      "after_at_most": 3140,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "player_attack_power": 20000,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "setup_casts": [
+        630872
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 3000,
+      "observe_source": "Carapace Crash 573063 (level 60 rank of 803199, BaseLevel 58, MaxLevel 64, instant, 25 Rage ManaCost 250, CasterAuraSpell 803183 Beetle Form, DmgClass 1 magic) Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE Nature, BasePoints 271, DieSides 17, RealPointsPerLevel 3.18333 over BaseLevel 58: int(2 x 3.18333) = 6, so the roll is 271 + 6 + [1..17] = [278, 294] ($m1). Coefficient row {573063, effect 0, spell power 0.2, attack power 0.140625} (AscensionVenomancerData.h:153): int32(0.140625 x attack power) and int32(0.2 x spell power) (Unit.cpp:9885, 9914). Reference attack power 238 (Beetle Form has no attack power effect): int32(0.140625 x 238) = 33. Precondition 984954 prevents critical hits; the read is spell_damage_with_resist_total. Beetle Form is set by the harness and zeroes the Rage; the setup cast Remove Venoms 630872 re-pays the 250 Rage before the cast (precondition fixture, as Pinch 704235). Arm dmg_ap20000: attack power 20238, int32(0.140625 x 20238) = 2846, so 278..294 + 2846 = [3124, 3140]. Control: 0 before the cast. Reference search 2026-12-01 (coa-history spell 573063: 73119 SPELL_DAMAGE events in 72 logs, mean 709 (aggregates only)); ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 573063,
+      "name": "Carapace Crash (the slam strikes enemies inside 8 yd and not beyond)",
+      "kind": "metric_delta",
+      "variant": "radius_edge",
+      "label_suffix": "radius_edge",
+      "quote": "to enemies within $a1 yds.",
+      "trigger_spell": 573063,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "setup_casts": [
+        630872
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 3000,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 573063,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "area_dummies": {
+        "edge": {
+          "radius": 8,
+          "source": "Spell.dbc 573063 EffectRadiusIndex[0] 14 = 8 yd ($a1)",
+          "reach": 1.275,
+          "reach_source": "creature_model_info CombatReach of display 367, read 1.275 in Templar 1161 run 20261112-053731",
+          "leeway": false
+        }
+      },
+      "observe_source": "Carapace Crash 573063 Effect[0] has TargetA 16 TARGET_DEST_AREA_ENEMY around the caster, EffectRadiusIndex 14 = 8 yd ($a1, SpellRadius.dbc; the same index gives Miasma 570208 its 8 yd), MaxAffectedTargets 25. The dummy (entry 36, combat reach 1.275 yd: creature_model_info CombatReach of display 367, read 1.275 in Templar 1161 run 20261112-053731) plus the 8 yd radius is the edge a player caster's area search uses (Spell.cpp:9437-9442): area1 stands 10% inside it, area2 10% beyond it, on the dummy line; the verdict recomputes the distances and voids a layout that does not bracket the edge. The primary dummy is struck once (before: 0), area1 is struck, area2 never. Beetle Form is set by the harness and zeroes the Rage; the setup cast Remove Venoms 630872 re-pays the Rage (precondition fixture). Precondition 984954 prevents critical hits. Reference search 2026-12-01 (coa-history spell 573063: 73119 SPELL_DAMAGE events in 72 logs, mean 709 (aggregates only)); ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 706000,
+      "name": "Pinch (Weakening Venom 706000 damage at spell power 0: [58, 61])",
+      "kind": "metric_delta",
+      "variant": "pinch_dmg_sp0",
+      "label_suffix": "pinch_dmg_sp0",
+      "quote": "Deals ${$706000m2+$706000ppl2+$SP*.125} Shadow Damage",
+      "trigger_spell": 704235,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_with_resist_total",
+      "fields": {
+        "spell": 706000,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 59.5,
+      "after_at_least": 58,
+      "after_at_most": 61,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "setup_casts": [
+        630872
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 3000,
+      "target_entry": 38,
+      "observe_source": "Pinch 704235 Effect[2] SPELL_EFFECT_TRIGGER_SPELL 178 triggers Weakening Venom 706000 on the target (the weakening entry reads its aura); 706000 Effect[1] SPELL_EFFECT_SCHOOL_DAMAGE Shadow, BasePoints 17, DieSides 4, RealPointsPerLevel 0.85 over BaseLevel 12: int(48 x 0.85) = 40, so the roll is 17 + 40 + [1..4] = [58, 61] ($706000m2+$706000ppl2). Coefficient: the tooltip $SP*.125, class contract in the same table as the Venom helpers. Creature 38 is the armed creature Pinch needs (an unarmed dummy refuses with SPELL_FAILED_TARGET_NO_WEAPONS 124). Beetle Form 803183 is set by the harness (zeroes the Rage); the setup cast Remove Venoms 630872 re-pays the 150 Rage (precondition fixture, as the other Pinch entries). Precondition 984954 prevents critical hits; the read is spell_damage_with_resist_total of the 706000 hit on the dummy. Arm dmg_sp0: spell power 0, [58, 61]. Control: 0 before the cast. Reference search 2026-12-01 (coa-history spell 704235: 81 SPELL_CAST_SUCCESS, 154 SPELL_CAST_FAILED and 49 SPELL_AURA_APPLIED events in 21-31 logs; 706000: 20569 SPELL_DAMAGE events and 14762 SPELL_AURA_REFRESH in 79-81 logs, mean 177 (aggregates only)); ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 706000,
+      "name": "Pinch (Weakening Venom 706000 damage at spell power 20000: [2558, 2561])",
+      "kind": "metric_delta",
+      "variant": "pinch_dmg_sp20000",
+      "label_suffix": "pinch_dmg_sp20000",
+      "quote": "Deals ${$706000m2+$706000ppl2+$SP*.125} Shadow Damage",
+      "trigger_spell": 704235,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_with_resist_total",
+      "fields": {
+        "spell": 706000,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 2559.5,
+      "after_at_least": 2558,
+      "after_at_most": 2561,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "player_spell_power": 20000,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "setup_casts": [
+        630872
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 3000,
+      "target_entry": 38,
+      "observe_source": "Pinch 704235 Effect[2] SPELL_EFFECT_TRIGGER_SPELL 178 triggers Weakening Venom 706000 on the target (the weakening entry reads its aura); 706000 Effect[1] SPELL_EFFECT_SCHOOL_DAMAGE Shadow, BasePoints 17, DieSides 4, RealPointsPerLevel 0.85 over BaseLevel 12: int(48 x 0.85) = 40, so the roll is 17 + 40 + [1..4] = [58, 61] ($706000m2+$706000ppl2). Coefficient: the tooltip $SP*.125, class contract in the same table as the Venom helpers. Creature 38 is the armed creature Pinch needs (an unarmed dummy refuses with SPELL_FAILED_TARGET_NO_WEAPONS 124). Beetle Form 803183 is set by the harness (zeroes the Rage); the setup cast Remove Venoms 630872 re-pays the 150 Rage (precondition fixture, as the other Pinch entries). Precondition 984954 prevents critical hits; the read is spell_damage_with_resist_total of the 706000 hit on the dummy. Arm dmg_sp20000: 0.125 x 20000 = 2500, so [2558, 2561]. Control: 0 before the cast. Reference search 2026-12-01 (coa-history spell 704235: 81 SPELL_CAST_SUCCESS, 154 SPELL_CAST_FAILED and 49 SPELL_AURA_APPLIED events in 21-31 logs; 706000: 20569 SPELL_DAMAGE events and 14762 SPELL_AURA_REFRESH in 79-81 logs, mean 177 (aggregates only)); ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 805778,
+      "name": "Weakening Venom (706000 damage at spell power 0: [58, 61])",
+      "kind": "metric_delta",
+      "variant": "dmg_sp0",
+      "label_suffix": "dmg_sp0",
+      "quote": "to deal ${$706000m2+$706000ppl2+$SP*.125} Shadow damage",
+      "trigger_spell": 706000,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_with_resist_total",
+      "fields": {
+        "spell": 706000,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 59.5,
+      "after_at_least": 58,
+      "after_at_most": 61,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Weakening Venom 805778 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL EffectTriggerSpell 706000 (35% on a cast, the proc_rate entry measures the chance); the damage of the claim is Effect[1] of the helper 706000: SPELL_EFFECT_SCHOOL_DAMAGE Shadow, BasePoints 17, DieSides 4, RealPointsPerLevel 0.85 over BaseLevel 12: int(48 x 0.85) = 40, so 17 + 40 + [1..4] = [58, 61], plus the tooltip $SP*.125. The proc is a class roll the harness cannot force, so the helper is cast directly at the dummy (precedent: Blight 805896 in the Venomagus entries); Precondition 984954 prevents critical hits; the read is spell_damage_with_resist_total of the 706000 hit. Arm dmg_sp0: spell power 0, [58, 61]. One cast, read 3500 ms after it; control: 0 before the cast. Reference search 2026-12-01 (coa-history spell 706000: 20569 SPELL_DAMAGE events and 14762 SPELL_AURA_REFRESH in 79-81 logs, mean 177 (aggregates only)); ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 805778,
+      "name": "Weakening Venom (706000 damage at spell power 20000: [2558, 2561])",
+      "kind": "metric_delta",
+      "variant": "dmg_sp20000",
+      "label_suffix": "dmg_sp20000",
+      "quote": "to deal ${$706000m2+$706000ppl2+$SP*.125} Shadow damage",
+      "trigger_spell": 706000,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_with_resist_total",
+      "fields": {
+        "spell": 706000,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 2559.5,
+      "after_at_least": 2558,
+      "after_at_most": 2561,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "player_spell_power": 20000,
+      "observe_source": "Weakening Venom 805778 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL EffectTriggerSpell 706000 (35% on a cast, the proc_rate entry measures the chance); the damage of the claim is Effect[1] of the helper 706000: SPELL_EFFECT_SCHOOL_DAMAGE Shadow, BasePoints 17, DieSides 4, RealPointsPerLevel 0.85 over BaseLevel 12: int(48 x 0.85) = 40, so 17 + 40 + [1..4] = [58, 61], plus the tooltip $SP*.125. The proc is a class roll the harness cannot force, so the helper is cast directly at the dummy (precedent: Blight 805896 in the Venomagus entries); Precondition 984954 prevents critical hits; the read is spell_damage_with_resist_total of the 706000 hit. Arm dmg_sp20000: 0.125 x 20000 = 2500, [2558, 2561]. One cast, read 3500 ms after it; control: 0 before the cast. Reference search 2026-12-01 (coa-history spell 706000: 20569 SPELL_DAMAGE events and 14762 SPELL_AURA_REFRESH in 79-81 logs, mean 177 (aggregates only)); ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 805776,
+      "name": "Blight Venom (six ticks of 805896 at spell power 0: [808, 832])",
+      "kind": "metric_delta",
+      "variant": "dmg_sp0",
+      "label_suffix": "dmg_sp0",
+      "quote": "dealing ${($805896d*1000/$805896T1)*($805896m1*$<scalingbp>+$SP*.18)} Shadow Damage",
+      "trigger_spell": 805896,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1500,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_with_resist_total",
+      "fields": {
+        "spell": 805896,
+        "target": "dummy",
+        "periodic": true
+      },
+      "before_expected": 0,
+      "expected": 820.0,
+      "after_at_least": 808,
+      "after_at_most": 832,
+      "wait_ms": 6600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Blight Venom 805776 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL EffectTriggerSpell 805896 (30% on a harmful cast, measured by the proc_rate entry); the poison of the claim is the helper 805896: Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE Shadow, BasePoints 136, DieSides 4 (137..140 per tick), EffectAmplitude 1000 ms, DurationIndex 32 = 6000 ms: 6 ticks. ScalePeriodicBaseValue (AscensionVenomancerVenomPayloads.cpp:67-84) multiplies the base value by the CoA level curve 0.0267291844 + 0.0048541098 x 60 + 0.0001859598 x 60^2 = 0.987431 at level 60: 135.28 to 138.24 per tick ($805896m1*$<scalingbp>), whole ticks of 135 to 138 after truncation; the tooltip total is $805896d*1000/$805896T1 = 6 ticks of (that + 0.18 x spell power). The proc is a class roll, so the helper is cast directly at the dummy; no-resist 984954 is not needed because the read is spell_damage_with_resist_total with periodic true (the six ticks, 6500 ms after the cast); spell crit is prevented by 984954. Arm dmg_sp0: spell power 0, 6 x (135..138) = [810, 828], judged [808, 832]. Control: 0 before the cast. Reference search 2026-12-01 (coa-history spell 805896: 193196 SPELL_PERIODIC_DAMAGE events in 88 logs, mean 350 (aggregates only)); ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 805776,
+      "name": "Blight Venom (six ticks of 805896 at spell power 20000: [22400, 22440])",
+      "kind": "metric_delta",
+      "variant": "dmg_sp20000",
+      "label_suffix": "dmg_sp20000",
+      "quote": "dealing ${($805896d*1000/$805896T1)*($805896m1*$<scalingbp>+$SP*.18)} Shadow Damage",
+      "trigger_spell": 805896,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1500,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_with_resist_total",
+      "fields": {
+        "spell": 805896,
+        "target": "dummy",
+        "periodic": true
+      },
+      "before_expected": 0,
+      "expected": 22420.0,
+      "after_at_least": 22400,
+      "after_at_most": 22440,
+      "wait_ms": 6600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "player_spell_power": 20000,
+      "observe_source": "Blight Venom 805776 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL EffectTriggerSpell 805896 (30% on a harmful cast, measured by the proc_rate entry); the poison of the claim is the helper 805896: Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE Shadow, BasePoints 136, DieSides 4 (137..140 per tick), EffectAmplitude 1000 ms, DurationIndex 32 = 6000 ms: 6 ticks. ScalePeriodicBaseValue (AscensionVenomancerVenomPayloads.cpp:67-84) multiplies the base value by the CoA level curve 0.0267291844 + 0.0048541098 x 60 + 0.0001859598 x 60^2 = 0.987431 at level 60: 135.28 to 138.24 per tick ($805896m1*$<scalingbp>), whole ticks of 135 to 138 after truncation; the tooltip total is $805896d*1000/$805896T1 = 6 ticks of (that + 0.18 x spell power). The proc is a class roll, so the helper is cast directly at the dummy; no-resist 984954 is not needed because the read is spell_damage_with_resist_total with periodic true (the six ticks, 6500 ms after the cast); spell crit is prevented by 984954. Arm dmg_sp20000: 6 x (135.28..138.24 + 0.18 x 20000 = 3600) = [22412, 22430], judged [22400, 22440]; a coefficient of 0.18 over the whole poison would read about 4420. Control: 0 before the cast. Reference search 2026-12-01 (coa-history spell 805896: 193196 SPELL_PERIODIC_DAMAGE events in 88 logs, mean 350 (aggregates only)); ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 805776,
+      "name": "Blight Venom (the poison 805896 lasts 6 s: held at 5.6 s, gone at 6.5 s)",
+      "kind": "metric_delta",
+      "variant": "poison_duration",
+      "label_suffix": "poison_duration",
+      "quote": "over $805896d.",
+      "trigger_spell": 805896,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 1500,
+      "metric": "aura",
+      "fields": {
+        "spell": 805896,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 5600,
+      "expiry_wait_ms": 900,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          5500,
+          5800
+        ],
+        "expired": [
+          6450,
+          6750
+        ]
+      },
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Blight Venom helper 805896 DurationIndex 32 = 6000 ms ($805896d, SpellDuration.dbc), cast directly at the dummy (the Venom 805776 applies it on a proc; the proc is a class roll). The aura is absent before the cast (control), read 5600 ms after it (held: a 10% short aura, 5400 ms, would be gone) and 900 ms later (gone at 6500 ms: a 10% long aura, 6600 ms, would still be there); both reads are stamped in game time. Reference search 2026-12-01 (coa-history spell 805896: 193196 SPELL_PERIODIC_DAMAGE events in 88 logs, mean 350 (aggregates only)); ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 805778,
+      "name": "Weakening Venom (the helper 706000 lasts 8 s: held at 7.3 s, gone at 8.3 s)",
+      "kind": "metric_delta",
+      "variant": "helper_duration",
+      "label_suffix": "helper_duration",
+      "quote": "for $706000d.",
+      "trigger_spell": 706000,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 706000,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 7300,
+      "expiry_wait_ms": 1000,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          7200,
+          7500
+        ],
+        "expired": [
+          8250,
+          8550
+        ]
+      },
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Weakening Venom helper 706000 DurationIndex 31 = 8000 ms ($706000d, SpellDuration.dbc), cast directly at the dummy (the Venom 805778 applies it on a proc; the proc is a class roll). The aura is absent before the cast (control), read 7300 ms after it (held: a 10% short aura, 7200 ms, would be gone) and 1000 ms later (gone at 8300 ms; a 10% long aura, 8800 ms, would still be there); both reads are stamped in game time. Reference search 2026-12-01 (coa-history spell 706000: 20569 SPELL_DAMAGE events and 14762 SPELL_AURA_REFRESH in 79-81 logs, mean 177 (aggregates only)); ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 801152,
+      "name": "Emerald Veil (damage absorbed at spell power 0: 394)",
+      "kind": "metric_delta",
+      "variant": "absorbed_sp0",
+      "label_suffix": "absorbed_sp0",
+      "quote": "and shielding them, absorbing up to ${$m2+0+$SPN*0.95} damage.",
+      "trigger_spell": 801152,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1500,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 300,
+        "after_trigger_ms": 2700
+      },
+      "metric": "spell_absorb_total",
+      "fields": {
+        "spell": 41394,
+        "caster": "striker",
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 394,
+      "after_at_least": 392,
+      "after_at_most": 396,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Emerald Veil 801152 Effect[1] SPELL_AURA_SCHOOL_ABSORB (aura 69) MiscValue 127 (all schools), BasePoints 375, DieSides 1, RealPointsPerLevel 3 over BaseLevel 54: 375 + int(6 x 3) + 1 = 394 ($m2); the class row {801152, effect 1, spell power 0.95, Nature} adds 0.95 x Nature spell power ($SPN, AscensionVenomancerData.h:200). The Veil is cast on the caster itself (2500 ms cast, 39% base mana) and a stationary striker then hits the caster with Light of the Naaru 41394 (1099 + 1 = 1100 Holy damage each, Spell.dbc), the harness `strike`; spell_absorb_total counts what the shield absorbed from those hits. Arm absorbed_sp0: spell power 0, one 1100 hit meets a 394 shield: 394 absorbed. Control: 0 before the cast. Precondition 984954 prevents critical hits. Reference search 2026-12-01 (coa-history spell 801152: 17 SPELL_HEAL events in 8 logs, mean 1991; the absorbed amount is not logged); ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 801152,
+      "name": "Emerald Veil (damage absorbed at spell power 5000: 5144)",
+      "kind": "metric_delta",
+      "variant": "absorbed_sp5000",
+      "label_suffix": "absorbed_sp5000",
+      "quote": "and shielding them, absorbing up to ${$m2+0+$SPN*0.95} damage.",
+      "trigger_spell": 801152,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1500,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "player_spell_power": 5000,
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 6,
+        "wait_ms": 300,
+        "after_trigger_ms": 2700
+      },
+      "metric": "spell_absorb_total",
+      "fields": {
+        "spell": 41394,
+        "caster": "striker",
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 5144,
+      "after_at_least": 5142,
+      "after_at_most": 5146,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Emerald Veil 801152 Effect[1] SPELL_AURA_SCHOOL_ABSORB (aura 69) MiscValue 127 (all schools), BasePoints 375, DieSides 1, RealPointsPerLevel 3 over BaseLevel 54: 375 + int(6 x 3) + 1 = 394 ($m2); the class row {801152, effect 1, spell power 0.95, Nature} adds 0.95 x Nature spell power ($SPN, AscensionVenomancerData.h:200). The Veil is cast on the caster itself (2500 ms cast, 39% base mana) and a stationary striker then hits the caster with Light of the Naaru 41394 (1099 + 1 = 1100 Holy damage each, Spell.dbc), the harness `strike`; spell_absorb_total counts what the shield absorbed from those hits. Arm absorbed_sp5000: spell power 5000, shield 394 + 0.95 x 5000 = 5144; six 1100 hits (6600) exhaust it: 5144 absorbed. Control: 0 before the cast. Precondition 984954 prevents critical hits. Reference search 2026-12-01 (coa-history spell 801152: 17 SPELL_HEAL events in 8 logs, mean 1991; the absorbed amount is not logged); ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 705996,
+      "name": "Empowering Pheromones (Greater Spider Pheromones Agility 77 becomes 92 on an ally with Agility 53)",
+      "kind": "effectiveness_delta",
+      "variant": "agility_effect",
+      "label_suffix": "agility_effect",
+      "quote": "Increases the effectiveness of your Pheromones by $s1%",
+      "trigger_spell": 680312,
+      "gate_spell": 705996,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_power": 1500,
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "stat",
+      "fields": {
+        "stat": 1
+      },
+      "before_expected": 130,
+      "expected": 145,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 1801000,
+      "void_on_cast_failure": true,
+      "observe_source": "Empowering Pheromones 705996 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 8 (SPELLMOD_ALL_EFFECTS), BasePoints 19 + 1 = +20% ($s1) and Effect[1] aura 108 MiscValue 1 (SPELLMOD_DURATION), BasePoints 49 + 1 = +50% ($s2), both with the class mask SpellFamilyFlags[1] 4096 of the Pheromones (Beetle Pheromones 803655, Greater Beetle Pheromones 803657, Greater Spider Pheromones 680312, Spider, Toxic and Greater Toxic Pheromones). Greater Spider Pheromones 680312 (Effect[0] aura 29 SPELL_AURA_MOD_STAT Agility, BasePoints 76 + 1 = 77, target 56 party members, DurationIndex 30 = 1800000 ms, 20% base mana) is cast for real at a grouped ally. The ally (a grouped player of the reference character, Agility 53) is read after one cast without the passive (53 + 77 = 130) and after one cast with it learned between the phases (the first aura lasts 1800000 ms and is allowed to end): 53 + int(77 x 1.20) = 53 + 92 = 145 (the percent modifier applies to the whole amount, as Venomics 705975 in the same class); a talent that does nothing reads 130, one applied twice 160. Reference search 2026-12-01 (coa-history spell 705996: 0 events (passive)); ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 705996,
+      "name": "Empowering Pheromones (Greater Spider Pheromones lasts 45 min: held at 41 min, gone at 49 min)",
+      "kind": "metric_delta",
+      "variant": "duration_extension",
+      "label_suffix": "duration_extension",
+      "quote": "and their duration by $s2%.",
+      "trigger_spell": 680312,
+      "gate_spell": 705996,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_power": 1500,
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 680312
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 2460000,
+      "expiry_wait_ms": 480000,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          2440000,
+          2480000
+        ],
+        "expired": [
+          2920000,
+          2960000
+        ]
+      },
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Empowering Pheromones 705996 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 8 (SPELLMOD_ALL_EFFECTS), BasePoints 19 + 1 = +20% ($s1) and Effect[1] aura 108 MiscValue 1 (SPELLMOD_DURATION), BasePoints 49 + 1 = +50% ($s2), both with the class mask SpellFamilyFlags[1] 4096 of the Pheromones (Beetle Pheromones 803655, Greater Beetle Pheromones 803657, Greater Spider Pheromones 680312, Spider, Toxic and Greater Toxic Pheromones). Greater Spider Pheromones 680312 (Effect[0] aura 29 SPELL_AURA_MOD_STAT Agility, BasePoints 76 + 1 = 77, target 56 party members, DurationIndex 30 = 1800000 ms, 20% base mana) is cast for real at a grouped ally. With the passive learned at the start the aura lasts 1800000 x 1.50 = 2700000 ms: it is absent before the cast (control), still on the ally 2460000 ms after it (a base aura of 1800000 ms, or one 10% short of the claim, 2430000 ms, would be gone) and gone 480000 ms later at 2940000 ms (one 10% long, 2970000 ms, would still be there); both reads are stamped in game time. Reference search 2026-12-01 (coa-history spell 705996: 0 events (passive)); ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 707563,
+      "name": "Playing With Poison (Nature damage dealt +5%)",
+      "kind": "hit_ratio",
+      "variant": "nature_damage",
+      "label_suffix": "nature_damage",
+      "quote": "Increases your Nature damage by $s1%",
+      "metric": "spell_damage_total",
+      "expected": 1.05,
+      "observe_spell": 502903,
+      "cast_power": 100,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          707563
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "parts": 4,
+      "void_on_cast_failure": true,
+      "expected_source": "Playing With Poison 707563 Effect[0] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE MiscValue 8 (Nature), BasePoints 4 + 1 = +5% ($s1) and Effect[1] SPELL_AURA_MOD_HEALING_DONE_PERCENT (the class contract turns the DBC aura 118 into 136, AscensionVenomancerContracts.cpp:167), BasePoints 2 + 1 = +3% ($s2). Venom Fang 502903 (Nature) is cast at the dummy with no-resist 823764 in both arms and the learn between them: the expected mean ratio is 1.05 (band: the larger of 5% of 5 and 2 points, so 1.0 and 1.10 are outside). Reference search 2026-12-01 (coa-history spell 707563: 0 events (passive)); ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 707563,
+      "name": "Playing With Poison (healing done +3%)",
+      "kind": "hit_ratio",
+      "variant": "healing_done",
+      "label_suffix": "healing_done",
+      "quote": "and healing done by $s2%.",
+      "observe_spell": 800926,
+      "critical": false,
+      "trials": 40,
+      "cast_power": 1500,
+      "metric": "spell_heal_total",
+      "caster": "caster",
+      "target": "ally",
+      "control": {},
+      "treatment": {
+        "learn": [
+          707563
+        ]
+      },
+      "fixture": {
+        "spell_power": 20000
+      },
+      "ally_distance": 5,
+      "target_health_pct": 60,
+      "expected": 1.03,
+      "parts": 3,
+      "expected_source": "Playing With Poison 707563 Effect[0] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE MiscValue 8 (Nature), BasePoints 4 + 1 = +5% ($s1) and Effect[1] SPELL_AURA_MOD_HEALING_DONE_PERCENT (the class contract turns the DBC aura 118 into 136, AscensionVenomancerContracts.cpp:167), BasePoints 2 + 1 = +3% ($s2). Emerald Veil 800926 is cast at a grouped ally at 60% health (as Venom Glands 706015) with and without the learn: the expected mean ratio is 1.03 (band: the larger of 5% of 3 and 2 points, so 1.0 is outside). Reference search 2026-12-01 (coa-history spell 707563: 0 events (passive)); ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 300664,
+      "name": "Acute Senses 300664 (Intellect +5%)",
+      "kind": "metric_delta",
+      "variant": "intellect",
+      "label_suffix": "intellect",
+      "quote": "Increases your Intellect and Agility by $s1%",
+      "trigger_spell": 60235,
+      "gate_spell": 300664,
+      "target": "caster",
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 3
+      },
+      "before_expected": 93.0,
+      "expected": 97.65,
+      "expected_ratio": 1.05,
+      "tolerance": 0.002,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Acute Senses 300664 Effect[0] aura 137 SPELL_AURA_MOD_TOTAL_STAT_PERCENTAGE MiscValue 3 (Intellect), BasePoints 4 + 1 = +5% ($s1); Effect[1] adds Spirit +3% which the tooltip does not name. The reference character reads Intellect 93 (class file reference_stats stat 3); the exact stat (pre-truncation float, Player::GetExactStatValue) is read before and after the passive is learned, with the fixture buff Greatness 60235 (Spirit +300, no effect on this stat) cast in both phases as the Alacrity 504285 entry does: the ratio is 1.05 within 0.002, a talent that does nothing reads 1.0 and one applied twice 1.10. Reference search 2026-12-01 (coa-history spell 300664: 0 events (passive)); ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 300664,
+      "name": "Acute Senses 300664 (Agility +5%)",
+      "kind": "metric_delta",
+      "variant": "agility",
+      "label_suffix": "agility",
+      "quote": "Increases your Intellect and Agility by $s1%",
+      "trigger_spell": 60235,
+      "gate_spell": 300664,
+      "target": "caster",
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 1
+      },
+      "before_expected": 53.0,
+      "expected": 55.65,
+      "expected_ratio": 1.05,
+      "tolerance": 0.002,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Acute Senses 300664 Effect[2] aura 137 SPELL_AURA_MOD_TOTAL_STAT_PERCENTAGE MiscValue 1 (Agility), BasePoints 4 + 1 = +5% ($s1); Effect[1] adds Spirit +3% which the tooltip does not name. The reference character reads Agility 53 (class file reference_stats stat 1); the exact stat (pre-truncation float, Player::GetExactStatValue) is read before and after the passive is learned, with the fixture buff Greatness 60235 (Spirit +300, no effect on this stat) cast in both phases as the Alacrity 504285 entry does: the ratio is 1.05 within 0.002, a talent that does nothing reads 1.0 and one applied twice 1.10. Reference search 2026-12-01 (coa-history spell 300664: 0 events (passive)); ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 300665,
+      "name": "Acute Senses 300665 (Intellect +10%)",
+      "kind": "metric_delta",
+      "variant": "intellect",
+      "label_suffix": "intellect",
+      "quote": "Increases your Intellect and Agility by $s1%",
+      "trigger_spell": 60235,
+      "gate_spell": 300665,
+      "target": "caster",
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 3
+      },
+      "before_expected": 93.0,
+      "expected": 102.3,
+      "expected_ratio": 1.1,
+      "tolerance": 0.002,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Acute Senses 300665 Effect[0] aura 137 SPELL_AURA_MOD_TOTAL_STAT_PERCENTAGE MiscValue 3 (Intellect), BasePoints 9 + 1 = +10% ($s1); Effect[1] adds Spirit +3% which the tooltip does not name. The reference character reads Intellect 93 (class file reference_stats stat 3); the exact stat (pre-truncation float, Player::GetExactStatValue) is read before and after the passive is learned, with the fixture buff Greatness 60235 (Spirit +300, no effect on this stat) cast in both phases as the Alacrity 504285 entry does: the ratio is 1.10 within 0.002, a talent that does nothing reads 1.0 and one applied twice 1.20. Reference search 2026-12-01 (coa-history spell 300665: 0 events (passive)); ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 300665,
+      "name": "Acute Senses 300665 (Agility +10%)",
+      "kind": "metric_delta",
+      "variant": "agility",
+      "label_suffix": "agility",
+      "quote": "Increases your Intellect and Agility by $s1%",
+      "trigger_spell": 60235,
+      "gate_spell": 300665,
+      "target": "caster",
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 1
+      },
+      "before_expected": 53.0,
+      "expected": 58.3,
+      "expected_ratio": 1.1,
+      "tolerance": 0.002,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Acute Senses 300665 Effect[2] aura 137 SPELL_AURA_MOD_TOTAL_STAT_PERCENTAGE MiscValue 1 (Agility), BasePoints 9 + 1 = +10% ($s1); Effect[1] adds Spirit +3% which the tooltip does not name. The reference character reads Agility 53 (class file reference_stats stat 1); the exact stat (pre-truncation float, Player::GetExactStatValue) is read before and after the passive is learned, with the fixture buff Greatness 60235 (Spirit +300, no effect on this stat) cast in both phases as the Alacrity 504285 entry does: the ratio is 1.10 within 0.002, a talent that does nothing reads 1.0 and one applied twice 1.20. Reference search 2026-12-01 (coa-history spell 300665: 0 events (passive)); ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 503960,
+      "name": "Enduring Exoskeleton (the energize 503953 generates 2 Rage in Beetle Form)",
+      "kind": "metric_delta",
+      "variant": "rage_gain",
+      "label_suffix": "rage_gain",
+      "quote": "to generate $/10;503953s1 Rage",
+      "trigger_spell": 503953,
+      "target": "caster",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          803183,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_power": [
+        1,
+        0,
+        0
+      ],
+      "phase_power_in_uncast_before": true,
+      "disable_regeneration": true,
+      "metric": "power",
+      "fields": {
+        "power": 1
+      },
+      "before_expected": 0,
+      "expected": 20,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Enduring Exoskeleton 503960 Effect[1] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL EffectTriggerSpell 503953; the script casts 503953 on the owner (AscensionVenomancerEvents.cpp:180). 503953 Effect[0] SPELL_EFFECT_ENERGIZE MiscValue 1 (Rage), BasePoints 19 + 1 = 20 raw, shown as $/10;503953s1 = 2 Rage. The proc is a class roll, so the effect spell is cast directly at the caster (the proc_rate entry measures the chance and the proc_energize_amount 0 verdict the mana part through the real proc); the harness holds Beetle Form 803183 (the only form with a Rage pool) and sets the Rage to 0 after it (phase_power, regeneration disabled), as Hive Instinct 804968 does for Energy: the Rage reads 0 before the cast (control) and 20 after it. Reference search 2026-12-01 (coa-history spell 503953: 24272 SPELL_ENERGIZE events in 45 logs, min 2, max 54, mean 28); ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 805778,
+      "name": "Weakening Venom (the helper 706000 lowers an enemy's attack power by 234)",
+      "kind": "metric_delta",
+      "variant": "ap_reduction",
+      "label_suffix": "ap_reduction",
+      "quote": "and reduce an enemy's attack power by ${-($706000ppl1+$706000m1)}",
+      "trigger_spell": 706000,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          35785,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 500,
+      "expected": 265.8,
+      "expected_gain": -234.2,
+      "tolerance": 1,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Weakening Venom helper 706000 Effect[0] aura 344 (the Ascension flat attack power modifier), BasePoints -24, DieSides 1, RealPointsPerLevel -4.4 over BaseLevel 12: the tooltip ${-($706000ppl1+$706000m1)} negates the negative modifier and shows the reduction 234.2 (mentor decision D-8: the sign already works). The helper is cast directly at the dummy (the Venom proc is a class roll); the dummy carries Attack Power 980 35785 (precondition fixture, as Improved Sermon of Dread 706177) so its attack power is far above the reduction and does not clamp at 0; its attack power is read before the cast (control) and 1000 ms after it: the change is -234.2 within 1, which excludes 0 (does nothing) and -468 (applied twice). Reference search 2026-12-01 (coa-history spell 706000: 20569 SPELL_DAMAGE events and 14762 SPELL_AURA_REFRESH in 79-81 logs, mean 177 (aggregates only)); ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 552783,
+      "name": "Serpent's Fang (heal of an ally near the target at healing power 0: tooltip [150, 154])",
+      "kind": "metric_delta",
+      "variant": "heal_sp0",
+      "label_suffix": "heal_sp0",
+      "quote": "for ${$560202m1+$560202ppl1+$bh*0.42}.",
+      "trigger_spell": 552783,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1500,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          500,
+          200000
+        ]
+      },
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 560202,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 152,
+      "after_at_least": 150,
+      "after_at_most": 154,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Serpent's Fang 552783 casts the heal 560202 at the target's position (AscensionVenomancerSerpentFang.cpp OnSpellHitResult, TRIGGERED_FULL_MASK; Effect[0] SPELL_EFFECT_HEAL, TargetA changed to TARGET_DEST_DEST, EffectRadiusIndex 18, MaxAffectedTargets 5). The tooltip ${$560202m1+$560202ppl1+$bh*0.42} adds $560202m1 = 44 + [1..3] (45..47) and $560202ppl1 = 1.89 x (60 - 4) = 105.84 per-level points, so [150.84, 152.84] at healing power 0 (value verdict 552783 560202e0 #2: 151.84 expected, 57.5 measured). The stock CalcValue clamps the level to the rank MaxLevel 10: int(1.89 x 6) = 11, so the engine rolls 44 + 11 + [1..3] = [56, 58]. A grouped ally (health 500 to 200000, so it can be healed) stands near the target; the caster reads the 560202 heals on it 3500 ms after the cast; control: 0 before the cast. Precondition 984954 prevents critical hits. Reference search 2026-12-01 (coa-history spell 552783: 98 SPELL_DAMAGE events in 7 logs, min 11, max 4137, mean 1443 (aggregates, no spell power contrast)); ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
     }
   ],
   "player_observations": [],
