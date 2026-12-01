@@ -30,7 +30,7 @@ copied from Spell.dbc `4e4ed9ba` (server set, read with `coa-dbc-viewer`) with t
 | Part | Spell whose text changes | Change to the Spell.dbc string | Server value it states |
 |---|---|---|---|
 | 4 | `300553` Soul Protector | `${$ppl2}` to `${$m2+$ppl2}` | resistance 22 at level 60 (Effect[1] 0 + DieSides 1 + 0.35 per level) |
-| 45.1 | `500484` Spectral Scythe | "attack that enemy and 5 nearby enemies." to "attack that enemy and 1 nearby enemy." | Scythe Sweep `500489` MaxAffectedTargets 2 (live 385 sweeps, 422 hits) |
+| 45.1 | `500484` Spectral Scythe | "attack that enemy and 5 nearby enemies." to "attack that enemy, its sweep striking up to 2 enemies." | Scythe Sweep `500489` MaxAffectedTargets 2 (live 385 sweeps, 422 hits) |
 | 61 | `504537` Crow's Harvest | "up to a maximum of 3." to "up to a maximum of 2." | 1 fragment for one target, 2 for 2-4 (owner Q-r5-2 `follow_live`; live never 3) |
 | 63, 209 | `573050` Soul Harvest (shown by `504012` and `705436` through `@s:573050:0@`) | `$m1+0` to `$m1+$ppl1` | 1 + 49 per-level points + 0.05 x AP (owner Q-c1-3 v2 `server_wins`) |
 | 100 | `560434` Spirit Chaser | "by $s1%." to "by $s1% and $s2%." | critical chance 10 (Effect[0]), critical damage 15 (Effect[1]) (owner Q-r2-1 `dbc_wins`) |

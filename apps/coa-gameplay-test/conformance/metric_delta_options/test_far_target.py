@@ -65,4 +65,3 @@ class FarTargetTests(unittest.TestCase):
                     {'dx': -45}, {'dx': True, 'moves': [-1]}, {'dx': -45, 'moves': [-20, -20, -2], 'dy': 1}):
             with self.subTest(raw=raw), self.assertRaises(ValueError):
                 scenario_of(scythe_entry(far_target=raw))
-

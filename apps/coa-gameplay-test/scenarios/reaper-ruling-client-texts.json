@@ -65,12 +65,12 @@
     },
     {
       "action": "assert",
-      "label": "Spectral Scythe 500484 streams the aligned text: to attack that enemy and 1 nearby enemy.",
+      "label": "Spectral Scythe 500484 streams the aligned text: to attack that enemy, its sweep striking up to 2 enemies.",
       "actor": "reaper",
       "metric": "server_packet_contains",
       "opcode": 2346,
       "row": 500484,
-      "text": "to attack that enemy and 1 nearby enemy.",
+      "text": "to attack that enemy, its sweep striking up to 2 enemies.",
       "equals": 1,
       "within_ms": 5000
     },
