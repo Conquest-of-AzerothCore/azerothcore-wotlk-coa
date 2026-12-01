@@ -10,6 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'coa-dbc'))
 from inspect_dbc import DataSet
 from streamed import streamed_field
 
+MAX_MANA_VARIABLE = 'POWER1'
 SPELL_POWER_SCHOOLS = {'sph': 1, 'spfi': 2, 'spn': 3, 'spfr': 4, 'sps': 5, 'spa': 6}
 EFFECTIVE_STATS = {'STR': 0, 'AGI': 1, 'STA': 2, 'INT': 3, 'SPI': 4}
 EFFECT_DIGITS = '123'
@@ -89,6 +90,7 @@ class CasterStats:
     class_id: int | None = None
     known_spells: frozenset[int] = field(default_factory=frozenset)
     bonus_healing: float | None = None
+    max_mana: float | None = None
 
 
 @dataclass(frozen=True)
@@ -503,6 +505,8 @@ class Tooltip:
             return self.school_spell_power(SPELL_POWER_SCHOOLS.values())
         if name in ('BH', 'bh') and self.caster.bonus_healing is not None:
             return self.caster.bonus_healing
+        if name == MAX_MANA_VARIABLE and self.caster.max_mana is not None:
+            return self.caster.max_mana
         if name.lower() in SPELL_POWER_SCHOOLS and name in (name.lower(), name.upper()):
             return self.school_spell_power([SPELL_POWER_SCHOOLS[name.lower()]])
         if name in ('PL', 'pl'):

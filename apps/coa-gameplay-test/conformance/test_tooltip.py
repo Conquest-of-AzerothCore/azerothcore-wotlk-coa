@@ -540,6 +540,8 @@ FIXTURE_SPELLS = {
          'EffectChainTarget[0]': 4},
     85: {'Description[enUS]': 'Heals for ${$m1+$bh*0.5}, ${$m1+$BH*0.5}, and ${$m1+$Bh*0.5}.',
          'EffectBasePoints[0]': 99, 'EffectDieSides[0]': 1},
+    86: {'Description[enUS]': 'Strikes for ${$m1+$POWER1*0.1}, ${$POWER1*.45} and ${$m1+$power1*0.1}.',
+         'EffectBasePoints[0]': 99, 'EffectDieSides[0]': 1},
 }
 FIXTURE_VARIABLES = {
     1: '$bonus=${$m1*2+$PL}\r\n',
@@ -780,6 +782,20 @@ class FixtureTooltipTest(unittest.TestCase):
             Displayed('${$m1+$BH*0.5}', 140.0, 0, 'flat', 85),
         ])
         self.assertEqual(readout.unreadable, ['${$m1+$Bh*0.5}'])
+
+    def test_power1_reads_the_caster_maximum_mana_only_when_supplied(self):
+        default_readout = read_tooltip(self.dbc, 86, FIXTURE_CASTER)
+        self.assertEqual(default_readout.values, [])
+        self.assertEqual(default_readout.unreadable,
+                         ['${$m1+$POWER1*0.1}', '${$POWER1*.45}', '${$m1+$power1*0.1}'])
+        readout = read_tooltip(self.dbc, 86, replace(FIXTURE_CASTER, max_mana=1000.0))
+        self.assertEqual(readout.values, [
+            Displayed('${$m1+$POWER1*0.1}', 200.0, 0, 'flat', 86),
+            Displayed('${$POWER1*.45}', 450.0, None, 'flat', None),
+        ])
+        self.assertEqual(readout.unreadable, ['${$m1+$power1*0.1}'])
+        richer = read_tooltip(self.dbc, 86, replace(FIXTURE_CASTER, max_mana=2000.0))
+        self.assertEqual([shown.value for shown in richer.values], [300.0, 900.0])
 
 
 class StreamedTextTests(unittest.TestCase):

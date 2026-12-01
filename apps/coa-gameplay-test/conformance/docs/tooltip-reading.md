@@ -24,6 +24,8 @@ token as written in the DBC, `value` the number before any player modifier.
 Inside `${...}`: `$mN`/`$MN` (signed), `$h $u $i`, `$d` in seconds, `$aN`, `$xN`, `$tN`/`$TN` the period in ms, each with
 an optional spell id; `$pplN`/`$<id>pplN` (below); `$AP`, `$RAP`, `$PL`; `$SP` is the lowest spell power of schools
 1 to 6, `$sph $spfi $spn $spfr $sps $spa` one school each; `$STR $AGI $STA $INT $SPI` the effective stats 0 to 4;
+`$POWER1` the caster's maximum mana (ADR 1442, provisional; uppercase only): a value scenario with such a token reads
+`max_power` (power 0) into the `max_power 0` label next to its base stats, and other scenarios leave it unreadable;
 `$<name>` a variable defined earlier.
 One unmatched `)` as the last character before the closing `}` is dropped (ADR 0994): Shadow Rage 680275 states
 `${$m3+$AP*0.15)}` and the running client renders it as a number. Any other unbalanced parenthesis is unreadable.

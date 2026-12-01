@@ -73,6 +73,28 @@ def learned(steps):
     return [step['spell'] for step in steps if step['action'] == 'learn']
 
 
+class MaxManaTest(unittest.TestCase):
+    MEASURED = {'attack_power': 1.0, 'ranged_attack_power': 2.0,
+                **{profile.spell_power_label(school): 3.0 for school in profile.SPELL_POWER_SCHOOLS},
+                **{profile.stat_label(stat): 4.0 for stat in profile.STATS}}
+
+    def test_a_power1_token_adds_one_maximum_mana_read(self):
+        self.assertEqual(profile.max_mana_steps(['${$m1+$POWER1*0.03}', '$s2']), [
+            {'action': 'assert', 'label': 'max_power 0', 'actor': 'caster', 'metric': 'max_power', 'power': 0,
+             'min': -profile.UNBOUNDED, 'max': profile.UNBOUNDED}])
+
+    def test_other_tokens_add_no_read(self):
+        for texts in ([], ['$s1', '${$m1+$SP*0.3}'], ['${$POWER10*2}'], ['${$m1+$power1*0.1}']):
+            with self.subTest(texts=texts):
+                self.assertEqual(profile.max_mana_steps(texts), [])
+
+    def test_the_measured_maximum_mana_reaches_the_caster_stats(self):
+        class_file = {'level': 60}
+        self.assertIsNone(profile.caster_stats_from(self.MEASURED, class_file).max_mana)
+        caster = profile.caster_stats_from({**self.MEASURED, 'max_power 0': 2566.0}, class_file)
+        self.assertEqual(caster.max_mana, 2566.0)
+
+
 class WeaponSetChoiceTest(unittest.TestCase):
     def setUp(self):
         self.witch_hunter = load_class_file(WITCH_HUNTER_CLASS_ID)

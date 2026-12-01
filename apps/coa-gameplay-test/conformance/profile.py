@@ -2,9 +2,10 @@ from functools import lru_cache
 import hashlib
 import json
 from pathlib import Path
+import re
 from typing import Mapping
 
-from tooltip import SKILL_PER_LEVEL, CasterStats
+from tooltip import MAX_MANA_VARIABLE, SKILL_PER_LEVEL, CasterStats
 
 CLASSES_DIR = Path(__file__).resolve().parent / 'classes'
 FIXTURE_CLASSES_DIR = Path(__file__).resolve().parent / 'fixtures' / 'classes'
@@ -15,6 +16,9 @@ UNBOUNDED = 10**15
 SPELL_POWER_SCHOOLS = range(1, 7)
 STATS = range(5)
 CASTER = 'caster'
+POWER_MANA = 0
+MAX_MANA_LABEL = 'max_power 0'
+MAX_MANA_TOKEN = re.compile(r'\$' + MAX_MANA_VARIABLE + r'(?![0-9])')
 DISPEL_TYPE_NAMES = {1: 'magic', 2: 'curse', 3: 'disease', 4: 'poison'}
 EQUIPMENT_SLOT_MAIN_HAND = 15
 EQUIPMENT_SLOT_OFF_HAND = 16
@@ -405,4 +409,11 @@ def caster_stats_from(measured: Mapping[str, float], class_file: dict,
         sp_by_school={school: measured[spell_power_label(school)] for school in SPELL_POWER_SCHOOLS},
         stats={stat: measured[stat_label(stat)] for stat in STATS},
         known_spells=known_spells,
+        max_mana=measured.get(MAX_MANA_LABEL),
         **character_of(class_file, skills))
+
+
+def max_mana_steps(texts) -> list[dict]:
+    if not any(MAX_MANA_TOKEN.search(text) for text in texts):
+        return []
+    return [measurement(MAX_MANA_LABEL, CASTER, 'max_power', power=POWER_MANA)]
