@@ -89,8 +89,8 @@ class pyromancer_spells : public AllSpellScript
     void OnSpellCheckCast(Spell* spell, bool, SpellCastResult& result) override
     {
         Unit* caster = spell->GetCaster();
-        if (result != SPELL_CAST_OK || !caster || !caster->IsPlayer() || !spell->m_targets.HasDst() ||
-            !Named(spell->GetSpellInfo(), 806611))
+        if (result != SPELL_CAST_OK || !caster || !caster->IsPlayer() || !caster->GetMap()->IsBattleground() ||
+            !spell->m_targets.HasDst() || !Named(spell->GetSpellInfo(), 806611))
             return;
         if (spell->m_targets.GetDstPos()->GetPositionZ() - caster->GetPositionZ() > DragonLeapMaxClimb)
             result = SPELL_FAILED_NOPATH;
@@ -333,24 +333,6 @@ class pyromancer_spells : public AllSpellScript
         return owner && (target->GetEntry() == 50258 || target->GetEntry() == 50359);
     }
 };
-class pyromancer_dragon_leap_arc : public GlobalScript
-{
-  public:
-    pyromancer_dragon_leap_arc() : GlobalScript("pyromancer_dragon_leap_arc", {GLOBALHOOK_ON_LOAD_SPELL_CUSTOM_ATTR})
-    {
-    }
-    void OnLoadSpellCustomAttr(SpellInfo* info) override
-    {
-        if (!info || info->Id != 806611)
-            return;
-        if (SpellInfo const* rankTwo = sSpellMgr->GetSpellInfo(807615))
-        {
-            info->Effects[EFFECT_1].MiscValue = rankTwo->Effects[EFFECT_1].MiscValue;
-            info->Effects[EFFECT_1].MiscValueB = rankTwo->Effects[EFFECT_1].MiscValueB;
-        }
-    }
-};
-
 class spell_ascension_pyromancer_resource : public SpellScript
 {
     PrepareSpellScript(spell_ascension_pyromancer_resource);
@@ -528,7 +510,6 @@ class spell_ascension_pyromancer_pillar_of_flame : public SpellScript
 void AddSC_AscensionPyromancerAbilities()
 {
     new pyromancer_spells();
-    new pyromancer_dragon_leap_arc();
     RegisterSpellScript(spell_ascension_pyromancer_resource);
     RegisterSpellScript(spell_ascension_pyromancer_ability);
     RegisterSpellScript(spell_ascension_pyromancer_pillar_of_flame);
