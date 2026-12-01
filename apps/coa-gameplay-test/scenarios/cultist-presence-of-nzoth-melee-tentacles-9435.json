@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "name": "Cultist: Presence of N'Zoth back tentacles melee instead of silencing (#9435, #14527)",
+  "name": "Cultist: Presence of N'Zoth back tentacles melee instead of silencing (#9435, #14527, #12525, #14513)",
   "contract": [
     "Presence of N'Zoth 803037 (Spell.dbc) reads 'summon Tentacles on your back that attack a nearby enemy for",
     "$500707d'; its ToolTip says they 'deal damage to enemies in melee range'. Eldritch Tentacle 500707 says its",
@@ -13,7 +13,10 @@
     "creature_classlevelstats level 80 class 1 gives damage_base 47.2377 and attackpower 642, so",
     "Guardian::UpdateDamagePhysical sets the minimum to 47.2377 + 642 / 14 x 2.0 = 138.95. A spell_mod_mutant",
     "raises 803037's roll by 1000% so the single Void Zone 92559 hit (1000 Shadow, instant) procs it for certain;",
-    "the tentacles' own melee is not the player's damage and cannot proc it again. Coverage limit: the attached",
+    "the tentacles' own melee is not the player's damage and cannot proc it again. A proc while both tentacles",
+    "live refreshes their lifetime and adds none (PR author's ruling 2026-12-01): a second hit about 3 sec in keeps",
+    "two tentacles until about 11 sec, each swinging at 0.1, 2.1 ... 10.1 sec, 12 swings in all; stacking would",
+    "add two more (20 swings) and no refresh would end them at 8 sec (8 swings). Coverage limit: the attached",
     "back visual and the client's damage text colour are client rendering this harness cannot observe."
   ],
   "timeout_ms": 90000,
@@ -65,14 +68,27 @@
       "action": "assert", "label": "DISCRIMINATING: the living tentacles leave the enemy without Thoughtseize",
       "actor": "golem", "metric": "aura", "spell": 806596, "equals": 0
     },
-    { "action": "wait", "label": "Outlast the 8 sec tentacle lifetime", "ms": 8000 },
+    { "action": "wait", "label": "Reach about 3 sec into the first proc", "ms": 1300 },
+    { "action": "cast", "label": "A second Void Zone hit procs Presence again while both tentacles live",
+      "actor": "cultist", "spell": 92559, "target": "golem" },
+    { "action": "wait", "label": "Let the second proc resolve", "ms": 1000 },
     {
-      "action": "assert", "label": "The tentacles expire on their 8 sec lifetime",
+      "action": "assert", "label": "DISCRIMINATING: the second proc keeps two tentacles instead of adding two more",
+      "actor": "cultist", "metric": "owned_creature_count", "entry": 500464, "equals": 2
+    },
+    { "action": "wait", "label": "Pass the first proc's 8 sec end", "ms": 5500 },
+    {
+      "action": "assert", "label": "DISCRIMINATING: the second proc refreshed the tentacles' 8 sec lifetime",
+      "actor": "cultist", "metric": "owned_creature_count", "entry": 500464, "equals": 2
+    },
+    { "action": "wait", "label": "Outlast 8 sec after the second proc", "ms": 2500 },
+    {
+      "action": "assert", "label": "The tentacles expire 8 sec after the last proc",
       "actor": "cultist", "metric": "owned_creature_count", "entry": 500464, "equals": 0
     },
     {
-      "action": "assert", "label": "DISCRIMINATING: two tentacles swing four times each, not one tentacle or none",
-      "actor": "cultist", "metric": "owned_creature_attack_count", "entry": 500464, "min": 7, "max": 10
+      "action": "assert", "label": "DISCRIMINATING: one swing per tentacle every 2 sec across both procs, 12 in all",
+      "actor": "cultist", "metric": "owned_creature_attack_count", "entry": 500464, "min": 11, "max": 13
     },
     {
       "action": "assert", "label": "Their swings land melee damage",
