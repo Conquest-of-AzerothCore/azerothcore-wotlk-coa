@@ -455,6 +455,34 @@ modifier to the aura, so `compare` reads the token again from the aura's tooltip
 while active (not a learned passive) also needs `attempt_auras`. Witch Hunter: Flames of the Sinned 560207 with
 Flames of Sin 803422 (`$803422s3` = 10, judged at 35%, claim 97.0; 803422 set before every Smite Evil cast).
 
+### A chance modifier cast for real (ADR 1417, provisional)
+
+`modifier_casts` (`{"spell", "power", "source"}`, a `cast` trigger without `critical_trials`) names one of the
+entry's `chance_modifiers` that is an active spell with a duration, held while active: harness `set_aura` of it would
+set the subject itself (guide 3.4). The modifier is still learned with the aura (never in the baseline); before the
+first attempt of every part and again before each block of attempts its duration covers (duration less 1500 ms less
+its cast wait, divided by the attempt spacing) it is cast for real at the caster: cooldown reset, `power` of its own
+power type, its CasterAuraSpell set as for any cast. After every block an assert reads its aura on the caster
+(`aura_stacks` at least 1), so a modifier that drops before the block ends fails the run. The plan budgets the casts.
+Venomancer: Blight Venom 805776 with Noxious Empowerment 804964 (`$s1` = 50, flat SPELLMOD_CHANCE_OF_SUCCESS on
+SpellFamilyFlags[2] of the Venoms, judged at 30 + 50 = 80%; claim 436.0).
+
+### A held cast and crit-free swings of an attack proc (ADR 1416, provisional)
+
+`held_casts` (a list of `{"spell", "power", "source"}`, `attack` trigger only, never the proc aura) learns each spell
+and casts it for real at the caster before the swings of every part, before the baseline swings in part 1, so the
+baseline (the proc aura unlearned) and the treatment both hold the condition the tooltip names ("While Blight Venom is
+active"). With it an attack trigger may run the attack baseline without `cast_self_buff`. After every swing block an
+assert reads each held aura on the caster (`aura_stacks` at least 1).
+
+`uncritical_swings` (`{"source"}`, `attack` trigger without `most_procs_per_trigger`) sets 34640 with effects 0 and 1
+at -100000 (the `critical_trials` suppression) before the swings and again every 6000 ms of swinging (34640 lasts
+8000 ms), and asserts after every swing block that no landed swing was critical (`melee_damage_count`, `critical`
+true, at most 0), for a handler whose critical branch skips the roll. The source cites that branch.
+
+Venomancer: Vulnerability 574354 (`$h` = 10, both daggers, Blight Venom 805776 held, crits removed: a critical
+auto attack applies 805896 without the roll, AscensionVenomancerEvents.cpp:85-86, 195-196; claim 132.0).
+
 ### Off-hand trials of an attack proc (ADR 0718)
 
 `trial_hand: 1` on an `attack` proc without `most_procs_per_trigger` counts the trials and attempts on the off hand
