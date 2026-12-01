@@ -32,3 +32,4 @@ never renumbered once published. Decisions that bind every class stay in `docs/a
 | [0023](0023-venomancer-toxic-expulsion-strikes-five-enemies-in-all.md) | Toxic Expulsion strikes five enemies in all | accepted |
 | [0024](0024-venomancer-dispelling-lethargy-makes-the-dispeller-lethargic.md) | Dispelling Lethargy makes the dispeller Lethargic | accepted |
 | [0026](0026-venomancer-client-texts-follow-the-server-values.md) | Venomancer client texts follow the server values | accepted |
+| [0027](0027-venomancer-owner-rulings-recorded-in-the-ledger.md) | Venomancer owner rulings recorded in the ledger | accepted |
