@@ -814,7 +814,8 @@
     "spell": 578310,
     "clause": "Bless an ally with Shadra's grace, healing them for ${$m1+0+$bh*0.314397}",
     "labels": [
-      "578310 effect_value e0 #0"
+      "578310 behaviour_metric_delta direct_base",
+      "578310 behaviour_metric_delta direct_bh"
     ],
     "kind": "claim"
   },
@@ -822,7 +823,8 @@
     "spell": 578310,
     "clause": "and extending the duration of Shadra's Prayer on them by $/1000;s2 sec.",
     "labels": [
-      "578310 effect_value e1 #1"
+      "578310 behaviour_metric_delta extend_prayer",
+      "578310 behaviour_metric_delta extend_prayer_control"
     ],
     "kind": "claim"
   },
@@ -1502,7 +1504,7 @@
       {
         "claim": "within $560201d",
         "labels": [
-          "560200 spell_duration 560201 #1"
+          "560200 behaviour_metric_delta window_duration"
         ]
       },
       {
@@ -1513,7 +1515,10 @@
       },
       {
         "claim": "and cost no mana.",
-        "labels": []
+        "labels": [
+          "560200 behaviour_metric_delta free_cost",
+          "560200 behaviour_metric_delta free_cost_control"
+        ]
       }
     ],
     "kind": "claim"
@@ -2112,13 +2117,15 @@
       {
         "claim": "Extend the duration of Shadra's Balm and Mending Mist by $/1000;s1 sec",
         "labels": [
-          "680767 effect_value e0 #0"
+          "680767 behaviour_metric_delta extend_mist",
+          "680767 behaviour_metric_delta extend_balm"
         ]
       },
       {
         "claim": "on all allies within $a1 yds.",
         "labels": [
-          "680767 effect_radius e0 #1"
+          "680767 behaviour_metric_delta radius_in",
+          "680767 behaviour_metric_delta radius_out"
         ]
       }
     ],
@@ -2303,7 +2310,7 @@
     "spell": 681315,
     "clause": "Increases the duration of Rejuvenating Venom by $/1000;s1 sec",
     "labels": [
-      "681315 effect_value e0 #0"
+      "681315 behaviour_metric_delta extend_duration"
     ],
     "kind": "claim"
   },
@@ -2311,7 +2318,7 @@
     "spell": 681315,
     "clause": "and increases its tick rate by $s2%.",
     "labels": [
-      "681315 effect_value e1 #1"
+      "681315 behaviour_metric_delta tick_period"
     ],
     "kind": "claim"
   },
@@ -2322,7 +2329,7 @@
       {
         "claim": "for $681321d",
         "labels": [
-          "681320 spell_duration 681321 #0"
+          "681320 behaviour_metric_delta sublime_duration"
         ]
       },
       {
@@ -2335,7 +2342,10 @@
       },
       {
         "claim": "and removes the cost of your next Serpent's Fang",
-        "labels": []
+        "labels": [
+          "681320 behaviour_metric_delta free_fang_cost",
+          "681320 behaviour_metric_delta free_fang_control"
+        ]
       }
     ],
     "kind": "claim",
@@ -3096,7 +3106,7 @@
       {
         "claim": "for $706017d.",
         "labels": [
-          "706016 spell_duration 706017 #1"
+          "706016 behaviour_metric_delta duration"
         ]
       }
     ],
@@ -3511,7 +3521,9 @@
     "spell": 706937,
     "clause": "Reduces the cast time of Shadra's Prayer and Emerald Veil by $s3%",
     "labels": [
-      "706937 effect_value e2 #0"
+      "706937 behaviour_metric_delta prayer_cast",
+      "706937 behaviour_metric_delta veil_cast",
+      "706937 behaviour_metric_delta cast_control"
     ],
     "kind": "claim"
   },
@@ -3519,7 +3531,7 @@
     "spell": 706937,
     "clause": "and your spell pushback suffered from damaging attacks by $s2%.",
     "labels": [
-      "706937 effect_value e1 #1"
+      "706937 behaviour_metric_delta pushback_game_time"
     ],
     "kind": "claim"
   },
@@ -4019,7 +4031,9 @@
     "spell": 707868,
     "clause": "Reduces the cast time of Shadra's Prayer and Emerald Veil by $s3%",
     "labels": [
-      "707868 effect_value e2 #0"
+      "707868 behaviour_metric_delta prayer_cast",
+      "707868 behaviour_metric_delta veil_cast",
+      "707868 behaviour_metric_delta cast_control"
     ],
     "kind": "claim"
   },
@@ -4027,7 +4041,7 @@
     "spell": 707868,
     "clause": "and your spell pushback suffered from damaging attacks by $s2%.",
     "labels": [
-      "707868 effect_value e1 #1"
+      "707868 behaviour_metric_delta pushback_game_time"
     ],
     "kind": "claim"
   },
@@ -4647,13 +4661,13 @@
       {
         "claim": "Spread a precarious mist to up to $i allies",
         "labels": [
-          "502957 effect_value #0"
+          "502957 behaviour_metric_delta aura_cap"
         ]
       },
       {
         "claim": "within $a1 yds,",
         "labels": [
-          "502957 effect_radius e0 #1"
+          "502957 behaviour_metric_delta aura_radius"
         ]
       }
     ],
@@ -4666,20 +4680,20 @@
       {
         "claim": "every $t1 sec",
         "labels": [
-          "502957 aura_amplitude_ms #3"
+          "502957 behaviour_metric_delta tick_period"
         ]
       },
       {
         "claim": "for $d.",
         "labels": [
-          "502957 aura_duration_ms #4"
+          "502957 behaviour_metric_delta duration"
         ]
       },
       {
         "claim": "healing them for ${$m1+0+$bh*0.15}",
         "labels": [
-          "502957 effect_value e0 #2",
-          "502957 aura_amount e0 #2"
+          "502957 behaviour_metric_delta tick_base",
+          "502957 behaviour_metric_delta tick_bh"
         ]
       }
     ],
@@ -4689,7 +4703,7 @@
     "spell": 502957,
     "clause": "After $/1000;S2 sec,",
     "labels": [
-      "502957 effect_value e1 #5"
+      "502957 behaviour_metric_delta delay"
     ],
     "kind": "claim"
   },
@@ -4700,19 +4714,20 @@
       {
         "claim": "up to $803545i allies",
         "labels": [
-          "502957 effect_value #6"
+          "502957 behaviour_metric_delta heal_cap"
         ]
       },
       {
         "claim": "within $803545a1 yds",
         "labels": [
-          "502957 effect_radius 803545e0 #7"
+          "502957 behaviour_metric_delta heal_radius"
         ]
       },
       {
         "claim": "are healed for an additional ${$803545m1+$803545ppl1+$BH*.33}.",
         "labels": [
-          "502957 effect_value 803545e0 #8"
+          "502957 behaviour_metric_delta extra_base",
+          "502957 behaviour_metric_delta extra_bh"
         ]
       }
     ],
@@ -7013,7 +7028,7 @@
     "spell": 805884,
     "clause": "For $d,",
     "labels": [
-      "805884 aura_duration_ms #0"
+      "805884 behaviour_metric_delta duration"
     ],
     "kind": "claim"
   },
@@ -7024,7 +7039,7 @@
       {
         "claim": "all critical periodic healing done by you restores $681289s1% of your missing mana.",
         "labels": [
-          "805884 effect_value 681289e0 #1"
+          "805884 behaviour_metric_delta mana_restore"
         ]
       },
       {
@@ -7213,7 +7228,7 @@
       {
         "claim": "for $806454d,",
         "labels": [
-          "806449 spell_duration 806454 #1"
+          "806449 behaviour_metric_delta duration"
         ]
       }
     ],
@@ -7223,7 +7238,7 @@
     "spell": 806449,
     "clause": "stacking $806454u times.",
     "labels": [
-      "806449 max_stacks 806454 #2"
+      "806449 behaviour_metric_delta stack_cap"
     ],
     "kind": "claim"
   },
@@ -7456,12 +7471,14 @@
       {
         "claim": "for $d,",
         "labels": [
-          "808082 aura_duration_ms #0"
+          "808082 behaviour_metric_delta duration"
         ]
       },
       {
         "claim": "Encases a friendly target in a venomous chrysalis",
-        "labels": []
+        "labels": [
+          "808082 behaviour_metric_delta applies"
+        ]
       }
     ],
     "kind": "claim"
@@ -7470,8 +7487,7 @@
     "spell": 808082,
     "clause": "storing $s1% of the effective healing you deal to them.",
     "labels": [
-      "808082 effect_value e0 #1",
-      "808082 aura_amount e0 #1"
+      "808082 behaviour_metric_delta store"
     ],
     "kind": "claim"
   },
@@ -7479,7 +7495,8 @@
     "spell": 808082,
     "clause": "When the chrysalis matures, each of the next $808083n direct attacks against the target heals them for the stored amount.",
     "labels": [
-      "808082 effect_value #2"
+      "808082 behaviour_metric_delta release_count",
+      "808082 behaviour_metric_delta release_amount"
     ],
     "kind": "claim"
   }
