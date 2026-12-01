@@ -661,8 +661,41 @@ class spell_coa_petrifying_gaze : public SpellScript
     }
 };
 
+class spell_coa_cone_aimed_at_cast_start : public SpellScript
+{
+    PrepareSpellScript(spell_coa_cone_aimed_at_cast_start);
+
+    float _facing = 0.0f;
+    bool _aimed = false;
+
+    SpellCastResult Aim()
+    {
+        if (!_aimed)
+            if (Unit* caster = GetCaster())
+            {
+                _facing = caster->GetOrientation();
+                _aimed = true;
+            }
+        return SPELL_CAST_OK;
+    }
+
+    void HoldAim()
+    {
+        Unit* caster = GetCaster();
+        if (_aimed && caster && caster->IsCreature())
+            caster->SetFacingTo(_facing);
+    }
+
+    void Register() override
+    {
+        OnCheckCast += SpellCheckCastFn(spell_coa_cone_aimed_at_cast_start::Aim);
+        BeforeCast += SpellCastFn(spell_coa_cone_aimed_at_cast_start::HoldAim);
+    }
+};
+
 void AddSC_CoADungeonBossSpells()
 {
+    RegisterSpellScript(spell_coa_cone_aimed_at_cast_start);
     RegisterSpellScript(spell_coa_petrifying_gaze);
     RegisterSpellScript(spell_coa_summon_hearty_heart);
     RegisterSpellScript(spell_coa_krastinov_ghoulish_potion);
