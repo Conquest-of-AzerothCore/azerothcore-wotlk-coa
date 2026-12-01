@@ -64,6 +64,7 @@ PROCESS_GROUP_FLAG = getattr(subprocess, 'CREATE_NEW_PROCESS_GROUP', 0x200)
 BREAK_SIGNAL = getattr(signal, 'CTRL_BREAK_EVENT', None)
 WINDOWS_COMMAND_LIMIT = 32767
 COMMAND_MARGIN = 1024
+WINDOWS_PROCESS_POOL_LIMIT = 61
 HARNESS_TIMEOUT = 900
 STOP_GRACE = 300
 TAIL = 4000
@@ -921,9 +922,7 @@ def validate_scenario_files(files, clock, jobs):
     if not files:
         return {}
     resolved, values = list(files), list(files.values())
-    workers = min(jobs, len(files))
-    if sys.platform == 'win32':
-        workers = min(workers, 61)
+    workers = min(jobs, len(files), WINDOWS_PROCESS_POOL_LIMIT if WINDOWS else len(files))
     if workers < 2 or len(files) < PARALLEL_VALIDATION_MINIMUM:
         outcomes = map(scenario_digest, values, resolved, itertools.repeat(clock))
         return collect_digests(resolved, outcomes)

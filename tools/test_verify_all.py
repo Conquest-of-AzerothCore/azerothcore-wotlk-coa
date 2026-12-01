@@ -911,11 +911,10 @@ class GameplayTests(WorkspaceTest):
         self.assertTrue(sequential.startswith(f'Invalid scenario file {files[10]}: '), sequential)
 
     def test_validation_pool_respects_the_windows_worker_limit(self):
-        for platform, jobs, count, expected in [('win32', 128, 80, 61), ('win32', 8, 80, 8),
-                                                ('linux', 128, 80, 80)]:
-            with self.subTest(platform=platform, jobs=jobs):
+        for windows, jobs, count, expected in [(True, 128, 80, 61), (True, 8, 80, 8), (False, 128, 80, 80)]:
+            with self.subTest(windows=windows, jobs=jobs):
                 files = {Path(str(index)): str(index) for index in range(count)}
-                with patch.object(verify_all.sys, 'platform', platform), \
+                with patch.object(verify_all, 'WINDOWS', windows), \
                         patch.object(verify_all, 'validation_pool') as pool:
                     pool.return_value.map.return_value = [('digest', None)] * count
                     self.assertEqual(len(verify_all.validate_scenario_files(files, 'sim', jobs)), count)
@@ -1178,7 +1177,8 @@ class GameplayTests(WorkspaceTest):
         workspace = self.workspace()
         selection = [f'scenario-{index:05d}-' + 'x' * 40 for index in range(800)]
         small, large = workspace.context(scenarios=selection[:10]), workspace.context(scenarios=selection)
-        with patch.object(verify_all, 'WINDOWS', False):
+        with patch.object(verify_all, 'WINDOWS', False), \
+                patch.object(verify_all, 'posix_argument_limit', return_value=128 * 1024):
             self.assertEqual(verify_all.gameplay_command(large)[-801:], ['--scenario', *selection])
         with patch.object(verify_all, 'WINDOWS', True):
             self.assertEqual(verify_all.gameplay_command(small)[-11:], ['--scenario', *selection[:10]])
@@ -1247,7 +1247,7 @@ class ReportTests(WorkspaceTest):
         self.assertEqual(report['machine'], {'start': states[0], 'end': states[1]})
 
     def test_worldserver_count_reads_process_names(self):
-        proc = Path(tempfile.mkdtemp())
+        proc = Path(tempfile.mkdtemp(dir=self.directory.name))
         for pid, name in (('101', 'worldserver'), ('102', 'mysqld'), ('103', 'worldserver')):
             write(proc / pid / 'comm', name + '\n')
         write(proc / 'self' / 'comm', 'worldserver\n')
