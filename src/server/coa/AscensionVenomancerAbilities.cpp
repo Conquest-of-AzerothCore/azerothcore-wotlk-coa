@@ -219,6 +219,8 @@ public:
             Cast(player,player,807244);
         if (id == 504705)
             player->RemoveAurasDueToSpell(807244);
+        if (Any(info,{800880,504705}))
+            player->RemoveAurasDueToSpell(Skulk);
         if (id == 800848)
         {
             if (Aura* window = player->GetAura(id))

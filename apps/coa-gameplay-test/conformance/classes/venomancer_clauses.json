@@ -1415,7 +1415,9 @@
       },
       {
         "claim": "allowing you to hover",
-        "labels": []
+        "labels": [
+          "520307 behaviour_metric_delta hover_order"
+        ]
       },
       {
         "claim": "and slowing your falling speed.",

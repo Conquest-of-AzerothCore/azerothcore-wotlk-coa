@@ -2486,6 +2486,92 @@
       "observe_source": ""
     },
     {
+      "spell": 800843,
+      "name": "Skulk (a Venom Fang cast ends Skulk)",
+      "kind": "metric_delta",
+      "variant": "fang_ends",
+      "label_suffix": "fang_ends",
+      "quote": "While Skulking, your next Venom Fang",
+      "trigger_spell": 502903,
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          800843,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 800843
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 100,
+      "observe_source": "Venom Fang 502903 carries SPELL_ATTR1_ALLOW_WHILE_STEALTHED (AttributesEx 544), so the stock cast path keeps Skulk 800843 (Spell.cpp:3758-3773); the Venomancer cast hook (AscensionVenomancerAbilities.cpp, OnSpellCast) removes Skulk after a non-triggered Venom Fang or Widow's Kiss, so only the next Fang is free. Skulk and its CasterAuraSpell Spider Form 800841 are set by the harness as fixtures: 800843 is on the caster in the uncast before phase (1) and gone 600 ms after a real Fang at the dummy (0). Control: Skitter 800848 skulk_kept (an ALLOW_WHILE_STEALTHED spell keeps Skulk: 1, then 1). Reference search 2026-12-01 (coa-history spell 800843, 186 logs): 44 casts, 40 applications, 45 removals in 24-29 logs; live data/logs/2026-06-06-03.39.47 WoWCombatLog.txt:170-174: Venom Fang 502899 SPELL_CAST_SUCCESS at 03:40:51.021 and Skulk SPELL_AURA_REMOVED at 03:40:51.022 (one occurrence); owner ruling O-9 (Q-v-3): the Fang or Widow's Kiss ends Skulk; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 800843,
+      "name": "Skulk (a Widow's Kiss cast ends Skulk)",
+      "kind": "metric_delta",
+      "variant": "kiss_ends",
+      "label_suffix": "kiss_ends",
+      "quote": "or Widow's Kiss",
+      "trigger_spell": 504705,
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          800843,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807600,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807244,
+          2,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 800843
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 100,
+      "observe_source": "Widow's Kiss 504705 (no SPELL_ATTR1_ALLOW_WHILE_STEALTHED) is accepted only with 807600 and two stacks of 807244 (AscensionVenomancerAbilities.cpp, OnSpellCheckCast), both set by the harness as precondition fixtures with Skulk 800843 and Spider Form 800841 (its CasterAuraSpell). Widow's Kiss has no ALLOW_WHILE_STEALTHED, so the stock Spell::prepare path already ends Skulk when its cast starts (Spell.cpp:3758-3777), and the Venomancer cast hook also removes Skulk after a non-triggered Widow's Kiss (Venomancer ADR 0025): 800843 reads 1 in the uncast before phase and 0 600 ms after a real cast at the dummy. Reference search 2026-12-01 (coa-history spell 800843, 186 logs): 44 casts, 40 applications, 45 removals in 24-29 logs; live data/logs/2026-06-06-03.39.47 WoWCombatLog.txt:170-174: Venom Fang 502899 SPELL_CAST_SUCCESS at 03:40:51.021 and Skulk SPELL_AURA_REMOVED at 03:40:51.022 (one occurrence); owner ruling O-9 (Q-v-3): the Fang or Widow's Kiss ends Skulk; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
       "spell": 800848,
       "name": "Skitter (charges forward)",
       "kind": "metric_delta",
@@ -12526,6 +12612,54 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "SMSG_MOVE_FEATHER_FALL is opcode 0x0F2 = 242 (Opcodes.h:272); Unit::SetFeatherFall sends it to the player's own session (Unit.cpp:18399-18431) when aura 105 FEATHER_FALL lands, here from helper 520330 cast by the 520307 shapeshift script (AscensionVenomancerWasp.cpp:34-39); the harness counts it per actor (ObserveExtensionPacket, CoAGameplayTest.cpp:1750-1774). Uncast control reads 0 packets; 1500 ms after a real cast of 520307 exactly 1 (one feather-fall order). Reference search 2026-11-30: coa-history spell (186 logs) 520307: 3 casts, 3 aura applications in 3 logs; skill_line_ability.csv and coabuildhub spells_master_index.json list it; installed Spell.dbc governs."
+    },
+    {
+      "spell": 520307,
+      "kind": "metric_delta",
+      "trigger_spell": 520307,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "metric": "server_packets",
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Venomwing Form (the server orders the hover)",
+      "variant": "hover_order",
+      "label_suffix": "hover_order",
+      "quote": "allowing you to hover",
+      "fields": {
+        "opcode": 244
+      },
+      "expected": 1,
+      "observe_source": "520307 Effect[2] is aura 106 SPELL_AURA_HOVER (Spell.dbc). On a client-controlled player Unit::SetHover sends SMSG_MOVE_SET_HOVER (0x0F4 = 244, Opcodes.h:274) to the player's own session and leaves MOVEMENTFLAG_HOVER to the client acknowledgement (Unit.cpp:18447-18490), which the harness never sends, so the order is the server-side reading; the harness counts it per actor since shared ADR 1422 (ObserveExtensionPacket, CoAGameplayTest.cpp, owner ruling O-13). Uncast control reads 0 packets; 1500 ms after a real cast of 520307 exactly 1. Reference search 2026-12-01: coa-history spell (186 logs) 520307: 3 casts, 3 aura applications in 3 logs (a combat log writes no movement order); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 520307,
+      "kind": "metric_delta",
+      "trigger_spell": 520307,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "metric": "server_packets",
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Venomwing Form (the hover grants no flight)",
+      "variant": "no_flight",
+      "label_suffix": "no_flight",
+      "quote": "allowing you to hover",
+      "fields": {
+        "opcode": 835
+      },
+      "expected": 0,
+      "observe_source": "Owner ruling O-13: flying is not possible in this game version. 520307 (aura 31 speed, 106 hover, 36 shapeshift) and its helper 520330 (aura 104 water walk, 105 feather fall, 311) carry no aura 201 SPELL_AURA_FLY or 206-211 flight speed (Spell.dbc), so no SMSG_MOVE_SET_CAN_FLY (0x343 = 835, Opcodes.h:865) is sent: 0 in the uncast control and 0 1500 ms after a real cast. Positive control of the packet count: Wasp Form 805141 fly (SMSG_MOVE_SET_CAN_FLY 0 to 1 in Hellfire Peninsula). Reference search 2026-12-01: coa-history spell (186 logs) 520307: 3 casts, 3 aura applications in 3 logs (a combat log writes no movement order); the installed /srv/coa/server-data/dbc Spell.dbc governs."
     },
     {
       "spell": 570123,
@@ -31411,6 +31545,34 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "Enduring Exoskeleton 503960 Effect[1] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL EffectTriggerSpell 503953; the script casts 503953 on the owner (AscensionVenomancerEvents.cpp:180). 503953 Effect[0] SPELL_EFFECT_ENERGIZE MiscValue 1 (Rage), BasePoints 19 + 1 = 20 raw, shown as $/10;503953s1 = 2 Rage. The proc is a class roll, so the effect spell is cast directly at the caster (the proc_rate entry measures the chance and the proc_energize_amount 0 verdict the mana part through the real proc); the harness holds Beetle Form 803183 (the only form with a Rage pool) and sets the Rage to 0 after it (phase_power, regeneration disabled), as Hive Instinct 804968 does for Energy: the Rage reads 0 before the cast (control) and 20 after it. Reference search 2026-12-01 (coa-history spell 503953: 24272 SPELL_ENERGIZE events in 45 logs, min 2, max 54, mean 28); ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 503960,
+      "name": "Enduring Exoskeleton (a forced class roll procs on every strike past the 1 sec gate)",
+      "kind": "metric_delta",
+      "variant": "forced_roll",
+      "label_suffix": "forced_roll",
+      "quote": "Direct damage taken now has a $h% chance to generate $/10;503953s1 Rage and $503953s2% base mana.",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "forced_roll": 503960,
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 5,
+        "wait_ms": 1200
+      },
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 503953
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "observe_source": "Enduring Exoskeleton 503960 (ProcChance 30, spell_proc Chance 100 so the script roll is the only gate) rolls in AscensionVenomancer::Chance (AscensionVenomancer.cpp), which applies SPELLMOD_CHANCE_OF_SUCCESS before the roll (owner ruling O-12, Venomancer ADR 0028), with a 1000 ms script timer (AscensionVenomancerEvents.cpp:52), then casts 503953 on the owner. forced_roll sets the +1000% mutant on 503960 (30% x 11, clamped to 100%) and reads it removed. A striker (creature 36) casts Light of the Naaru 41394 (SCHOOL_DAMAGE) at the caster five times 1200 ms apart (past the 1000 ms timer), after a Greatness 60235 self cast as the trigger step. Control: the same strikes before 503960 is learned give no 503953 cast (0). After the learn every strike procs: 503953 spell_cast_count 5. Unforced, five procs out of five strikes is 0.3^5 = 0.24% per run (both runs of a pair 5.9e-6), so 5 shows the forcing reaches the class roll. Reference search 2026-12-01 (coa-history spell 503953, 186 logs): 24272 SPELL_ENERGIZE events in 45 logs, min 2, max 54, mean 28; the installed /srv/coa/server-data/dbc Spell.dbc governs."
     },
     {
       "spell": 805778,
