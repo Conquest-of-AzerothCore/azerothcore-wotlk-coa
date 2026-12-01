@@ -851,22 +851,27 @@
         "claim": "dealing ${$503929m1*$<scalingbp>+$SP*0.65} Nature damage",
         "labels": [
           "504344 behaviour_metric_delta fungarian_damage"
-        ]
+        ],
+        "evidence": "behaviour"
       },
       {
         "claim": "Summon a Fungarian to attack an enemy",
         "labels": [
           "504344 behaviour_metric_delta fungarian_attacks"
-        ]
+        ],
+        "evidence": "behaviour"
       },
       {
         "claim": "and instantly apply Debilitating Venom to your target.",
         "labels": [
           "504344 behaviour_metric_delta venom_applied"
-        ]
+        ],
+        "evidence": "behaviour"
       }
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 504344,
@@ -874,7 +879,9 @@
     "labels": [
       "504344 behaviour_metric_delta fungarian_lasts"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 504344,
@@ -902,7 +909,9 @@
       "504344 behaviour_metric_delta form_spider",
       "504344 behaviour_metric_delta form_beetle"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 504347,
@@ -2724,7 +2733,9 @@
     "labels": [
       "705969 behaviour_metric_delta rage_dodge"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 705970,
@@ -7643,7 +7654,10 @@
       "807243 behaviour_metric_delta end_damage",
       "807243 behaviour_metric_delta end_damage_sp"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Owner ruling O-20 (Q-v-12, 2026-12-01): the tooltip token $807242m1 is a typo for 807342. The server keeps Corrosive Toxin 807342 (Spell.dbc base 495..514 times the level curve, plus 0.725 spell power), and end_damage/end_damage_sp expect the 807342 value. The client text alignment to $807342m1 waits for a separate go.",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 807600,
