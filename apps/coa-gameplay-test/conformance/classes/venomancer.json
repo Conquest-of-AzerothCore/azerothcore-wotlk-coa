@@ -31641,6 +31641,666 @@
       "read_ms": 1500,
       "cast_power": 100,
       "observe_source": "Brood Trap 803525 summons the egg creature 52121 (BroodTrapEntry) through Summon(player, nullptr, 803525) at player->GetNearPosition(2, 0) when no target or position is given (AscensionVenomancerSummons.cpp:54-72, 65), a summoner-only TempSummon (no owner GUID, so the owned-creature reads refuse it: wave c5-B14). The kind reads the caster position_x/_y and facing position_o before the cast, exactly one live 52121 within 60 yd after it (nearby_creature_count, 0 before), then moves the caster onto it (relocate_to_creature) and reads the position again: \"in front of you\" is judged as a bearing under 90 degrees from the facing at 1 yd or more (an egg at the caster's feet or behind it alerts). Reference search 2026-12-01 (coa-history spell 803525: 115 SPELL_CAST_SUCCESS and 115 SPELL_SUMMON in 22 logs, no positions logged; 52121: 0 events; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 681052,
+      "name": "Versatile and Deadly rank 1 (Spider Form movement speed +5%)",
+      "kind": "metric_delta",
+      "variant": "spider_speed",
+      "label_suffix": "spider_speed",
+      "quote": "and increases your movement speed while in Spider Form by $s2%",
+      "trigger_spell": 800841,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1500,
+      "phase_auras": [
+        [
+          800841,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.2,
+      "expected": 1.25,
+      "tolerance": 0.002,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "681052 Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 3 (SPELLMOD_EFFECT1), BasePoints 4 + 1 = 5 ($s2), class mask word 1024 = Spider Form 800841 (SpellFamilyFlags[0] 1024; Effect[0] aura 31 SPELL_AURA_MOD_INCREASE_SPEED, BasePoints 19 + 1 = 20). A real Spider Form cast (mana set to 1500) is read twice: the form aura is removed at the start of each phase and cast again, with the passive unlearned in the before phase (run speed 1.2) and learned in the after phase: 1.25 (+0 would stay 1.2). Reference search 2026-12-01: coa-history spell 681052 (186 logs); ~/CoaServer/reference snapshots (ascension-data advancement.tsv / bindmysoul, older state, lowest trust) list the talent and its tooltip text only, no figure; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 681492,
+      "name": "Versatile and Deadly rank 2 (Spider Form movement speed +10%)",
+      "kind": "metric_delta",
+      "variant": "spider_speed",
+      "label_suffix": "spider_speed",
+      "quote": "and increases your movement speed while in Spider Form by $s2%",
+      "trigger_spell": 800841,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1500,
+      "phase_auras": [
+        [
+          800841,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.2,
+      "expected": 1.3,
+      "tolerance": 0.002,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "681492 Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 3 (SPELLMOD_EFFECT1), BasePoints 9 + 1 = 10 ($s2), class mask word 1024 = Spider Form 800841 (SpellFamilyFlags[0] 1024; Effect[0] aura 31 SPELL_AURA_MOD_INCREASE_SPEED, BasePoints 19 + 1 = 20). A real Spider Form cast (mana set to 1500) is read twice: the form aura is removed at the start of each phase and cast again, with the passive unlearned in the before phase (run speed 1.2) and learned in the after phase: 1.3 (+0 would stay 1.2). Reference search 2026-12-01: coa-history spell 681492 (186 logs); ~/CoaServer/reference snapshots (ascension-data advancement.tsv / bindmysoul, older state, lowest trust) list the talent and its tooltip text only, no figure; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 520307,
+      "name": "Venomwing Form (movement speed +40%)",
+      "kind": "metric_delta",
+      "variant": "speed",
+      "label_suffix": "speed",
+      "quote": "increasing your movement speed by $s2%",
+      "trigger_spell": 520307,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1500,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.4,
+      "tolerance": 0.002,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520307 Effect[1] aura 31 SPELL_AURA_MOD_INCREASE_SPEED, BasePoints 39 + 1 = 40 ($s2). A real cast (mana set to 1500 for the 33% cost) at the open-world fixture site: run speed 1.0 before (the before phase makes no cast) and 1.4 after. Reference search 2026-12-01: coa-history spell 520307 (186 logs): 7 SPELL_AURA_REMOVED events in 7 logs and 6 SPELL_CAST_FAILED in 5 logs, no application; ~/CoaServer/reference snapshots (ascension-data advancement.tsv / bindmysoul, older state, lowest trust) list the talent and its tooltip text only, no figure; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 520307,
+      "name": "Venomwing Form (the cast shapeshifts the caster)",
+      "kind": "metric_delta",
+      "variant": "form",
+      "label_suffix": "form",
+      "quote": "Shapeshift into a Venom Spitter",
+      "trigger_spell": 520307,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1500,
+      "metric": "aura",
+      "fields": {
+        "spell": 520307
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520307 Effect[0] aura 36 SPELL_AURA_MOD_SHAPESHIFT MiscValue 47 (the Venom Spitter form): the form aura 520307 is absent before the cast (0) and on the caster after a real cast (1), as the Spider Form 800841 form entry. Reference search 2026-12-01: coa-history spell 520307 (186 logs); ~/CoaServer/reference snapshots (ascension-data advancement.tsv / bindmysoul, older state, lowest trust) list the talent and its tooltip text only, no figure; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 520307,
+      "name": "Venomwing Form (can only be used outdoors)",
+      "kind": "cast_condition",
+      "quote": "Can only be used outdoors.",
+      "condition": "outdoors",
+      "blocked_result": 93,
+      "observe_source": "520307 carries SPELL_ATTR0_ONLY_OUTDOORS (Attributes 360464, bit 0x8000; Spell.dbc): Spell::CheckCast refuses it indoors with SPELL_FAILED_ONLY_OUTDOORS (93) and allows it outdoors (0), as Divine Charge 527023 and Running Wild 800175. Reference search 2026-12-01: coa-history spell 520307 (186 logs); ~/CoaServer/reference snapshots (ascension-data advancement.tsv / bindmysoul, older state, lowest trust) list the talent and its tooltip text only, no figure; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 560188,
+      "name": "Hallucinogenic Venom (50% of the mana regeneration continues)",
+      "kind": "metric_delta",
+      "variant": "regen_interrupted",
+      "label_suffix": "regen_interrupted",
+      "quote": "Allows $s1% of your mana to regenerate while in combat",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "mana_regen_interrupted",
+      "fields": {},
+      "ratio_to_metric": {
+        "metric": "mana_regen"
+      },
+      "before_expected": 0,
+      "expected": 0.5,
+      "tolerance": 0.001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "560188 Effect[0] aura 134 SPELL_AURA_MOD_MANA_REGEN_INTERRUPT, BasePoints 49 + 1 = 50 ($s1). Player::UpdateManaRegen (StatSystem.cpp:1098-1130) stores the regeneration outside the 5 s window after a mana use (UNIT_FIELD_POWER_REGEN_FLAT_MODIFIER) and inside it (UNIT_FIELD_POWER_REGEN_INTERRUPTED_FLAT_MODIFIER = mp5 + the spirit regeneration times the summed aura 134 amount, capped at 100); Player::Regenerate (Player.cpp:2005-2014) uses the interrupted value after a recent mana use. Each judged reading is mana_regen_interrupted divided by mana_regen of the caster (option ratio_to_metric): 0 without the passive (the before phase, the control) and 0.50 with it, as the Spiritual Traditions 705911 regen_casting entry. Open point for the controller: the tooltip says \"while in combat\", the engine aura is the stock 5 s window after a mana use; no server code gates mana regeneration on combat state (grep of Player.cpp, AscensionVenomancer*), so the measured share is that of the window. Reference search 2026-12-01: coa-history spell 560188 (186 logs); ~/CoaServer/reference snapshots (ascension-data advancement.tsv / bindmysoul, older state, lowest trust) list the talent and its tooltip text only, no figure; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 578320,
+      "name": "Relentless (Energy regeneration +20%)",
+      "kind": "metric_delta",
+      "variant": "energy_regen",
+      "label_suffix": "energy_regen",
+      "quote": "Increases your Energy and mana regeneration rate by $s1%",
+      "trigger_spell": 630872,
+      "target": "caster",
+      "phase_power": [
+        3,
+        0,
+        0
+      ],
+      "metric": "power",
+      "fields": {
+        "power": 3
+      },
+      "before_expected": 1,
+      "expected": 1.2,
+      "expected_ratio": 1.2,
+      "tolerance": 0.03,
+      "wait_ms": 6000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Relentless 578320 Effect[0] aura 110 SPELL_AURA_MOD_POWER_REGEN_PERCENT, MiscValue 3 (Energy), BasePoints 19 + 1 = 20 ($s1). The stock Energy base is 10 per second (Player::Regenerate, Player.cpp:2028-2033). Both phases cast Remove Venoms 630872 (no cost, no global cooldown) with Energy set to 0 first and read 6000 ms later (about 60 before, about 72 after; the maximum is 100): the ratio band 1.17 to 1.23 excludes +0% (1.0) and +40% (1.4). Same shape as the Noxious Empowerment 804964 energy_regen entry. Reference search 2026-12-01: coa-history spell 578320 (186 logs); ~/CoaServer/reference snapshots (ascension-data advancement.tsv / bindmysoul, older state, lowest trust) list the talent and its tooltip text only, no figure; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 705962,
+      "name": "Genesis (spell haste +4%)",
+      "kind": "metric_delta",
+      "variant": "spell_haste",
+      "label_suffix": "spell_haste",
+      "quote": "Increases your haste by $s2%",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 0.961538,
+      "tolerance": 0.0005,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Genesis 705962 Effect[0] aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE and Effect[1] aura 216 SPELL_AURA_HASTE_SPELLS, BasePoints 3 + 1 = +4% ($s2). Unit::ApplyCastTimePercentMod(+4) sets cast_speed_multiplier to 1 / 1.04 = 0.961538 and the main-hand attack time falls to 1 / 1.04 of its base (band 0.0005 excludes 1.0 and 1 / 1.08 = 0.925926) after a real learn against 1.0 before it, as the Consolidation 706603 spell_haste entry. Reference search 2026-12-01: coa-history spell 705962 (186 logs); ~/CoaServer/reference snapshots (ascension-data advancement.tsv / bindmysoul, older state, lowest trust) list the talent and its tooltip text only, no figure; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 705962,
+      "name": "Genesis (melee haste +4%)",
+      "kind": "metric_delta",
+      "variant": "melee_haste",
+      "label_suffix": "melee_haste",
+      "quote": "Increases your haste by $s2%",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 1.0,
+      "expected": 0.961538,
+      "tolerance": 0.005,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Genesis 705962 Effect[0] aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE and Effect[1] aura 216 SPELL_AURA_HASTE_SPELLS, BasePoints 3 + 1 = +4% ($s2). Unit::ApplyCastTimePercentMod(+4) sets cast_speed_multiplier to 1 / 1.04 = 0.961538 and the main-hand attack time falls to 1 / 1.04 of its base (band 0.0005 excludes 1.0 and 1 / 1.08 = 0.925926) after a real learn against 1.0 before it, as the Consolidation 706603 spell_haste entry. Reference search 2026-12-01: coa-history spell 705962 (186 logs); ~/CoaServer/reference snapshots (ascension-data advancement.tsv / bindmysoul, older state, lowest trust) list the talent and its tooltip text only, no figure; the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "expected_ratio": 0.961538
+    },
+    {
+      "spell": 707692,
+      "name": "Toxic Pheromones (+62 spell power on the ally)",
+      "kind": "metric_delta",
+      "variant": "sp_ally",
+      "label_suffix": "sp_ally",
+      "quote": "Create a magic edict with an ally, increasing their spell power by $s1.",
+      "trigger_spell": 707692,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "spell_power",
+      "fields": {
+        "school": 5
+      },
+      "before_expected": 0.0,
+      "expected": 62.0,
+      "expected_gain": 62.0,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Toxic Pheromones 707692 Effect[0] aura 345 SPELL_AURA_ASCENSION_MOD_SPELL_POWER_FLAT, MiscValue 127, BasePoints 61 + 1 = 62 ($s1), target TARGET_UNIT_TARGET_ALLY: a real cast at the grouped ally raises its spell power (school 5) from 0 to 62 (the before phase makes no cast); the Witching Edict 707687 sp_ally entry is the precedent. Reference search 2026-12-01: coa-history spell 707692 (186 logs): 2 SPELL_AURA_APPLIED and 2 SPELL_AURA_REMOVED events in 2 logs; ~/CoaServer/reference snapshots (ascension-data advancement.tsv / bindmysoul, older state, lowest trust) list the talent and its tooltip text only, no figure; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 712459,
+      "name": "Greater Toxic Pheromones (+62 spell power on the ally)",
+      "kind": "metric_delta",
+      "variant": "sp_ally",
+      "label_suffix": "sp_ally",
+      "quote": "Create a magic edict with an ally, increasing their spell power by $s1.",
+      "trigger_spell": 712459,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "spell_power",
+      "fields": {
+        "school": 5
+      },
+      "before_expected": 0.0,
+      "expected": 62.0,
+      "expected_gain": 62.0,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Greater Toxic Pheromones 712459 Effect[0] aura 345 SPELL_AURA_ASCENSION_MOD_SPELL_POWER_FLAT, MiscValue 127, BasePoints 61 + 1 = 62 ($s1), target TARGET_UNIT_CASTER_AREA_RAID (radius index 9): a real cast at the caster raises the spell power (school 5) of the grouped ally from 0 to 62 (the before phase makes no cast). Reference search 2026-12-01: coa-history spell 712459 (186 logs): 99 SPELL_AURA_APPLIED and 111 SPELL_AURA_REFRESH events in 13 logs; ~/CoaServer/reference snapshots (ascension-data advancement.tsv / bindmysoul, older state, lowest trust) list the talent and its tooltip text only, no figure; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 705961,
+      "name": "Runed Carapace (Holy damage taken -10% after a Holy hit)",
+      "kind": "taken_hit",
+      "variant": "holy_taken",
+      "label_suffix": "holy_taken",
+      "judge": "damage_ratio",
+      "expected": 0.95,
+      "quote": "reduce damage taken by that magic school by $503989s1%",
+      "strike_spell": 41394,
+      "strikes": 2,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 8,
+      "settle_ms": 29800,
+      "striker_spell_hit": true,
+      "arms": [
+        {
+          "name": "control",
+          "unlearn": [
+            705961
+          ]
+        },
+        {
+          "name": "treatment",
+          "learn": [
+            705961
+          ]
+        }
+      ],
+      "observe_source": "705961 holds a per-school timer of 30 s (AscensionVenomancerEvents.cpp:229-236) and casts the school helper on the first Magic hit (Holy helper 503990); the Fire helper 503989 Effect[0] is aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN, BasePoints -11 + 1 = -10 ($503989s1 = 10), DurationIndex 1 = 10000 ms. A passive striker casts 41394 (Holy, 1100) at the caster twice per trial, 300 ms apart: without the passive both strikes read 1100 (2 x 1100); with it the first strike lands in full and the second is reduced by 10% (1100 + 990), a ratio of 0.95 (+0% reads 1.0, a double reduction 0.90). Trials are 30.4 s apart so the 30 s timer has run out; the striker has a spell hit bonus of 100 (no natural miss). 8 trials per arm, each arm needs 4 landed non-critical trials. Reference search 2026-12-01: coa-history spell 705961 and 503989 (186 logs); ~/CoaServer/reference snapshots (ascension-data advancement.tsv / bindmysoul, older state, lowest trust) list the talent and its tooltip text only, no figure; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 705961,
+      "name": "Runed Carapace (Shadow damage taken -10% after a Shadow hit)",
+      "kind": "taken_hit",
+      "variant": "shadow_taken",
+      "label_suffix": "shadow_taken",
+      "judge": "damage_ratio",
+      "expected": 0.95,
+      "quote": "reduce damage taken by that magic school by $503989s1%",
+      "strike_spell": 47632,
+      "strikes": 2,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 8,
+      "settle_ms": 29800,
+      "striker_spell_hit": true,
+      "arms": [
+        {
+          "name": "control",
+          "unlearn": [
+            705961
+          ]
+        },
+        {
+          "name": "treatment",
+          "learn": [
+            705961
+          ]
+        }
+      ],
+      "observe_source": "705961 holds a per-school timer of 30 s (AscensionVenomancerEvents.cpp:229-236) and casts the school helper on the first Magic hit (Shadow helper 503993); the Fire helper 503989 Effect[0] is aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN, BasePoints -11 + 1 = -10 ($503989s1 = 10), DurationIndex 1 = 10000 ms. A passive striker casts 47632 (Shadow, 600) at the caster twice per trial, 300 ms apart: without the passive both strikes read 600 (2 x 600); with it the first strike lands in full and the second is reduced by 10% (600 + 540), a ratio of 0.95 (+0% reads 1.0, a double reduction 0.90). Trials are 30.4 s apart so the 30 s timer has run out; the striker has a spell hit bonus of 100 (no natural miss). 8 trials per arm, each arm needs 4 landed non-critical trials. Reference search 2026-12-01: coa-history spell 705961 and 503989 (186 logs); ~/CoaServer/reference snapshots (ascension-data advancement.tsv / bindmysoul, older state, lowest trust) list the talent and its tooltip text only, no figure; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 705961,
+      "name": "Runed Carapace (the Shadow helper lasts 10 s: held at 9.5 s, gone by 10.9 s)",
+      "kind": "metric_delta",
+      "variant": "helper_duration",
+      "label_suffix": "helper_duration",
+      "quote": "for $503989d",
+      "trigger_spell": 60235,
+      "gate_spell": 705961,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "disable_regeneration": true,
+      "caster_health": [
+        100000,
+        100000
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 503993
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "after_trigger_strike": {
+        "spell": 47632,
+        "delay_ms": 100,
+        "count": 1,
+        "wait_ms": 9100
+      },
+      "wait_ms": 300,
+      "expiry_wait_ms": 1400,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          9300,
+          9700
+        ],
+        "expired": [
+          10700,
+          11000
+        ]
+      },
+      "observe_source": "Runed Carapace 705961 casts the school helper on the first Magic hit (AscensionVenomancerEvents.cpp:229-236); the Shadow helper 503993 (Effect[0] aura 87, MiscValue 32) has DurationIndex 1 = 10000 ms, the duration of the Fire helper 503989 ($503989d, SpellDuration.dbc). A Grave Coil 47632 strike (Shadow 600) 100 ms after the cast starts the helper: it is on the caster when read 9300 to 9700 ms after the cast (9000 ms, 10% under, would be gone) and gone when read 10700 to 11000 ms after it (11000 ms, 10% over, would still be on); the before phase makes no strike (control: absent). Reference search 2026-12-01: coa-history spell 705961 and 503993 (186 logs); ~/CoaServer/reference snapshots (ascension-data advancement.tsv / bindmysoul, older state, lowest trust) list the talent and its tooltip text only, no figure; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 504799,
+      "name": "Tranquil Essence (Shadra's Balm ticks +3%)",
+      "kind": "hit_ratio",
+      "variant": "periodic_healing",
+      "label_suffix": "periodic_healing",
+      "quote": "and increases your periodic healing by $s2%",
+      "observe_spell": 800901,
+      "critical": false,
+      "metric": "spell_heal_total",
+      "caster": "caster",
+      "target": "ally",
+      "ally_distance": 5,
+      "cast_power": 1500,
+      "cast_wait_ms": 21600,
+      "control": {},
+      "treatment": {
+        "learn": [
+          504799
+        ]
+      },
+      "fixture": {
+        "spell_power": 4000
+      },
+      "target_health_pct": 5,
+      "expected": 1.03,
+      "trials": 11,
+      "observe_source": "504799 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 22 (SPELLMOD_DOT), BasePoints 2 + 1 = +3% ($s2), class mask words 526337, 134250496, 524288 matching Shadra's Balm 800901 (SpellFamilyFlags[0] 2048; Effect[0] aura 8 SPELL_AURA_PERIODIC_HEAL every 3000 ms for 21000 ms). Each trial casts Shadra's Balm at a grouped ally held at 5% health (no overheal) and reads the periodic heals of the cast after 21600 ms, at spell power 4000, non-critical hits only: the treatment arm (passive learned) against the control arm is 1.03 (the larger of 5% of the bonus and 2 points is the band, so +0% and +6% fall outside). The Book of Shadra 705957 healing_doubled entry is the precedent. Reference search 2026-12-01: coa-history spell 504799 (186 logs); ~/CoaServer/reference snapshots (ascension-data advancement.tsv / bindmysoul, older state, lowest trust) list the talent and its tooltip text only, no figure; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 505204,
+      "name": "Tranquil Essence (Shadra's Balm ticks +6%)",
+      "kind": "hit_ratio",
+      "variant": "periodic_healing",
+      "label_suffix": "periodic_healing",
+      "quote": "and increases your periodic healing by $s2%",
+      "observe_spell": 800901,
+      "critical": false,
+      "metric": "spell_heal_total",
+      "caster": "caster",
+      "target": "ally",
+      "ally_distance": 5,
+      "cast_power": 1500,
+      "cast_wait_ms": 21600,
+      "control": {},
+      "treatment": {
+        "learn": [
+          505204
+        ]
+      },
+      "fixture": {
+        "spell_power": 4000
+      },
+      "target_health_pct": 5,
+      "expected": 1.06,
+      "trials": 11,
+      "observe_source": "505204 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 22 (SPELLMOD_DOT), BasePoints 5 + 1 = +6% ($s2), class mask words 526337, 134250496, 524288 matching Shadra's Balm 800901 (SpellFamilyFlags[0] 2048; Effect[0] aura 8 SPELL_AURA_PERIODIC_HEAL every 3000 ms for 21000 ms). Each trial casts Shadra's Balm at a grouped ally held at 5% health (no overheal) and reads the periodic heals of the cast after 21600 ms, at spell power 4000, non-critical hits only: the treatment arm (passive learned) against the control arm is 1.06 (the larger of 5% of the bonus and 2 points is the band, so +0% and +12% fall outside). The Book of Shadra 705957 healing_doubled entry is the precedent. Reference search 2026-12-01: coa-history spell 505204 (186 logs); ~/CoaServer/reference snapshots (ascension-data advancement.tsv / bindmysoul, older state, lowest trust) list the talent and its tooltip text only, no figure; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 504799,
+      "name": "Tranquil Essence (healing threat -10%)",
+      "kind": "metric_delta",
+      "variant": "heal_threat",
+      "label_suffix": "heal_threat",
+      "quote": "Reduces the threat generated by your healing spells by $s1%",
+      "trigger_spell": 800901,
+      "gate_spell": 504799,
+      "target": "caster",
+      "measure_actor": "dummy",
+      "setup_casts": [
+        572156
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 3300,
+      "cast_power": 1500,
+      "caster_health": [
+        1000,
+        100000
+      ],
+      "player_spell_power": 4000,
+      "phase_since": true,
+      "metric": "threat",
+      "fields": {
+        "target": "caster"
+      },
+      "before_expected": 1,
+      "expected": 0.927,
+      "expected_ratio": 0.927,
+      "tolerance": 0.01,
+      "wait_ms": 3600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "504799 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 2 (SPELLMOD_THREAT), BasePoints -11 + 1 = -10 ($s1 = 10), class mask words 526337, 134250496, 524288 matching Shadra's Balm 800901 (SpellFamilyFlags[0] 2048). The caster damages the dummy with Mycosis 572156 first (setup cast, 3300 ms wait: the dummy holds the caster in its threat list), is held at 1000 of 100000 health with spell power 4000, and casts Shadra's Balm at itself: the threat the dummy gains on the caster by 3600 ms (the first 3000 ms tick, phase_since reads only the phase) is 0.5 x the heal in both phases; the passive is learned between them. The same passive also adds +3% periodic healing (Effect[1] SPELLMOD_DOT, BasePoints 2 + 1, proved by the periodic_healing entry), so the heal after the learn is 1.03 x larger and the threat ratio is (1 - 0.10) x 1.03 = 0.927 (band +-0.01; no threat reduction reads 1.03, a double reduction 0.824). Measured in the first runs: 274.75 before, 254.25 after. Reference search 2026-12-01: coa-history spell 504799 (186 logs); ~/CoaServer/reference snapshots (ascension-data advancement.tsv / bindmysoul, older state, lowest trust) list the talent and its tooltip text only, no figure; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 505204,
+      "name": "Tranquil Essence (healing threat -20%)",
+      "kind": "metric_delta",
+      "variant": "heal_threat",
+      "label_suffix": "heal_threat",
+      "quote": "Reduces the threat generated by your healing spells by $s1%",
+      "trigger_spell": 800901,
+      "gate_spell": 505204,
+      "target": "caster",
+      "measure_actor": "dummy",
+      "setup_casts": [
+        572156
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 3300,
+      "cast_power": 1500,
+      "caster_health": [
+        1000,
+        100000
+      ],
+      "player_spell_power": 4000,
+      "phase_since": true,
+      "metric": "threat",
+      "fields": {
+        "target": "caster"
+      },
+      "before_expected": 1,
+      "expected": 0.848,
+      "expected_ratio": 0.848,
+      "tolerance": 0.01,
+      "wait_ms": 3600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "505204 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 2 (SPELLMOD_THREAT), BasePoints -21 + 1 = -20 ($s1 = 20), class mask words 526337, 134250496, 524288 matching Shadra's Balm 800901 (SpellFamilyFlags[0] 2048). The caster damages the dummy with Mycosis 572156 first (setup cast, 3300 ms wait: the dummy holds the caster in its threat list), is held at 1000 of 100000 health with spell power 4000, and casts Shadra's Balm at itself: the threat the dummy gains on the caster by 3600 ms (the first 3000 ms tick, phase_since reads only the phase) is 0.5 x the heal in both phases; the passive is learned between them. The same passive also adds +6% periodic healing (Effect[1] SPELLMOD_DOT, BasePoints 5 + 1, proved by the periodic_healing entry), so the heal after the learn is 1.06 x larger and the threat ratio is (1 - 0.20) x 1.06 = 0.848 (band +-0.01; no threat reduction reads 1.06, a double reduction 0.636). Measured in the first runs: 274.75 before, 232 after. Reference search 2026-12-01: coa-history spell 505204 (186 logs); ~/CoaServer/reference snapshots (ascension-data advancement.tsv / bindmysoul, older state, lowest trust) list the talent and its tooltip text only, no figure; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 560282,
+      "name": "Blightcap Ingestion (disease resist +30 points)",
+      "kind": "taken_hit",
+      "variant": "disease_resist",
+      "label_suffix": "disease_resist",
+      "judge": "resist_rate",
+      "expected_points": 30,
+      "quote": "Increases your chance to resist poison and disease effects by $s1%",
+      "strike_spell": 8014,
+      "trials": 800,
+      "parts": 28,
+      "arms": [
+        {
+          "name": "control"
+        },
+        {
+          "name": "treatment",
+          "auras": [
+            [
+              560282,
+              1
+            ]
+          ]
+        }
+      ],
+      "observe_source": "560282 Effect[0] aura 178 SPELL_AURA_MOD_DEBUFF_RESISTANCE MiscValue 4 (poison) and Effect[1] MiscValue 3 (disease), BasePoints 29 + 1 = 30 ($s1); Unit::MagicSpellHitResult (Unit.cpp:4156-4157) adds the amount x 100 to the resist roll of a negative magic-class spell of that Dispel type. A level 60 striker (entry 36) casts Tetanus 8014 (Dispel 3 disease, DmgClass 1 magic, one aura effect on the target) at the caster; each trial reads whether 8014 is on the caster 300 ms later and removes it. The control arm (560282 absent) resists at the same-level creature miss chance; the treatment arm (the passive set on the caster with the harness set_aura, as the Holy Constitution 706323 entry: a resist_rate arm takes no real learn) must resist 30 points more often (the larger of 5% and 2 points). 800 trials per arm in each of 28 pooled parts, the sizing of the Holy Constitution 706323 disease_resist entry (the band must exclude +0 and +60). Reference search 2026-12-01: coa-history spell 560282 (186 logs); ~/CoaServer/reference snapshots (ascension-data advancement.tsv / bindmysoul, older state, lowest trust) list the talent and its tooltip text only, no figure; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 560282,
+      "name": "Blightcap Ingestion (poison resist +30 points)",
+      "kind": "taken_hit",
+      "variant": "poison_resist",
+      "label_suffix": "poison_resist",
+      "judge": "resist_rate",
+      "expected_points": 30,
+      "quote": "Increases your chance to resist poison and disease effects by $s1%",
+      "strike_spell": 25809,
+      "trials": 800,
+      "parts": 28,
+      "arms": [
+        {
+          "name": "control"
+        },
+        {
+          "name": "treatment",
+          "auras": [
+            [
+              560282,
+              1
+            ]
+          ]
+        }
+      ],
+      "observe_source": "560282 Effect[0] aura 178 SPELL_AURA_MOD_DEBUFF_RESISTANCE MiscValue 4 (poison) and Effect[1] MiscValue 3 (disease), BasePoints 29 + 1 = 30 ($s1); Unit::MagicSpellHitResult (Unit.cpp:4156-4157) adds the amount x 100 to the resist roll of a negative magic-class spell of that Dispel type. A level 60 striker (entry 36) casts Crippling Poison 25809 (Dispel 4 poison, DmgClass 1 magic, one aura effect on the target) at the caster; each trial reads whether 25809 is on the caster 300 ms later and removes it. The control arm (560282 absent) resists at the same-level creature miss chance; the treatment arm (the passive set on the caster with the harness set_aura, as the Holy Constitution 706323 entry: a resist_rate arm takes no real learn) must resist 30 points more often (the larger of 5% and 2 points). 800 trials per arm in each of 28 pooled parts, the sizing of the Holy Constitution 706323 disease_resist entry (the band must exclude +0 and +60). Reference search 2026-12-01: coa-history spell 560282 (186 logs); ~/CoaServer/reference snapshots (ascension-data advancement.tsv / bindmysoul, older state, lowest trust) list the talent and its tooltip text only, no figure; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 681052,
+      "name": "Versatile and Deadly rank 1 (Beetle Form damage taken -3% more)",
+      "kind": "taken_hit",
+      "variant": "beetle_strike",
+      "label_suffix": "beetle_strike",
+      "judge": "damage_ratio",
+      "expected": 0.97,
+      "quote": "Reduce all damage taken while in Beetle Form by $s1%",
+      "strike_spell": 92559,
+      "strikes": 1,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 10,
+      "settle_ms": 2000,
+      "cast_power": 1500,
+      "arms": [
+        {
+          "name": "control",
+          "unlearn": [
+            681052
+          ],
+          "auras": [
+            [
+              803183,
+              0
+            ]
+          ],
+          "casts": [
+            [
+              803183,
+              "caster"
+            ]
+          ]
+        },
+        {
+          "name": "treatment",
+          "learn": [
+            681052
+          ],
+          "auras": [
+            [
+              803183,
+              0
+            ]
+          ],
+          "casts": [
+            [
+              803183,
+              "caster"
+            ]
+          ]
+        }
+      ],
+      "observe_source": "681052 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 3 (SPELLMOD_EFFECT1), BasePoints -4 + 1 = -3 ($s1 = 3), class mask word 256 = Beetle Form helper 803216 (SpellFamilyFlags[0] 256; Effect[0] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN, MiscValue 127, BasePoints -1 + 1 = 0), which the Beetle script holds on the caster with Beetle Form (AscensionVenomancer.cpp:379-380; 807726 adds -10%). Every trial removes the form aura (harness set_aura 0, a fixture), casts a real Beetle Form 803183 (mana set to 1500) and is struck once by a passive striker with Void Zone 92559 (1000 Physical, never misses or crits): the control arm has 681052 unlearned (900 after the 807726 reduction) and the treatment arm has it learned (a real learn): 873, a ratio of 0.97 (+0% reads 1.0, twice the reduction 0.94; band +-2 points). Authoring run of a Beetle Form read through SpellDamageBonusTaken gave 900 and 873 (the same figures). Reference search 2026-12-01: coa-history spell 681052 (186 logs); ~/CoaServer/reference snapshots (ascension-data advancement.tsv / bindmysoul, older state, lowest trust) list the talent and its tooltip text only, no figure; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 681492,
+      "name": "Versatile and Deadly rank 2 (Beetle Form damage taken -6% more)",
+      "kind": "taken_hit",
+      "variant": "beetle_strike",
+      "label_suffix": "beetle_strike",
+      "judge": "damage_ratio",
+      "expected": 0.94,
+      "quote": "Reduce all damage taken while in Beetle Form by $s1%",
+      "strike_spell": 92559,
+      "strikes": 1,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 10,
+      "settle_ms": 2000,
+      "cast_power": 1500,
+      "arms": [
+        {
+          "name": "control",
+          "unlearn": [
+            681492
+          ],
+          "auras": [
+            [
+              803183,
+              0
+            ]
+          ],
+          "casts": [
+            [
+              803183,
+              "caster"
+            ]
+          ]
+        },
+        {
+          "name": "treatment",
+          "learn": [
+            681492
+          ],
+          "auras": [
+            [
+              803183,
+              0
+            ]
+          ],
+          "casts": [
+            [
+              803183,
+              "caster"
+            ]
+          ]
+        }
+      ],
+      "observe_source": "681492 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 3 (SPELLMOD_EFFECT1), BasePoints -7 + 1 = -6 ($s1 = 6), class mask word 256 = Beetle Form helper 803216 (SpellFamilyFlags[0] 256; Effect[0] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN, MiscValue 127, BasePoints -1 + 1 = 0), which the Beetle script holds on the caster with Beetle Form (AscensionVenomancer.cpp:379-380; 807726 adds -10%). Every trial removes the form aura (harness set_aura 0, a fixture), casts a real Beetle Form 803183 (mana set to 1500) and is struck once by a passive striker with Void Zone 92559 (1000 Physical, never misses or crits): the control arm has 681492 unlearned (900 after the 807726 reduction) and the treatment arm has it learned (a real learn): 846, a ratio of 0.94 (+0% reads 1.0, twice the reduction 0.88; band +-2 points). Authoring run of a Beetle Form read through SpellDamageBonusTaken gave 900 and 846 (the same figures). Reference search 2026-12-01: coa-history spell 681492 (186 logs); ~/CoaServer/reference snapshots (ascension-data advancement.tsv / bindmysoul, older state, lowest trust) list the talent and its tooltip text only, no figure; the installed /srv/coa/server-data/dbc Spell.dbc governs."
     }
   ],
   "player_observations": [],
