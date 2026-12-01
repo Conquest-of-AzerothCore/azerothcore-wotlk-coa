@@ -227,7 +227,24 @@
   "unmodelled_effects": [],
   "literal_tokens": [],
   "effect_notes": [],
-  "passive_targets": [],
+  "passive_targets": [
+    {
+      "spell": 704343,
+      "effect": 0,
+      "targets": [
+        800391
+      ],
+      "tooltip_words": "Full Moon"
+    },
+    {
+      "spell": 704343,
+      "effect": 2,
+      "targets": [
+        800394
+      ],
+      "tooltip_words": "New Moon"
+    }
+  ],
   "procs": [],
   "triggers": [],
   "talent_modifiers": [],
@@ -1262,6 +1279,70 @@
         ]
       },
       "observe_source": "Unit.cpp:9425 and SpellAuraEffects.cpp:7161/7195 skip the energize threat of a unit with 504786 (Unit::GainsManaWithoutThreat). Setup, before phase only: Light of the Naaru 41394 at the dummy, so the dummy holds the caster on its threat list (the reading, about 1000, varies by 10% between runs, so the gain is judged). After phase: Evocation 12051 self-cast with the mana pool at 500, one 15% energize tick by 2500 ms (385 mana, threat 0.5 per point = 192) plus the flat 20 threat of the cast itself. Control, Moon Gazing not learned (800386 learned as a no-op gate): the same cast raises it by 212 = 20 + 192."
+    },
+    {
+      "spell": 704343,
+      "name": "Full Cycle (Hand of Elune heals 10% more in the Full Moon phase)",
+      "kind": "metric_delta",
+      "variant": "full_moon_heal",
+      "label_suffix": "full_moon_heal",
+      "quote": "Hand of Elune gains the following Full Moon and New Moon effects.",
+      "trigger_spell": 801990,
+      "gate_spell": 704343,
+      "target": "caster",
+      "phase_auras": [
+        [
+          800393,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_modifier",
+      "fields": {
+        "spell": 801990,
+        "op": 0,
+        "base": 1000
+      },
+      "before_expected": 1000,
+      "expected": 1100,
+      "tolerance": 0.5,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "704343 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 23 (SPELLMOD_EFFECT3) +10 on class mask (0, 512, 0) = Full Moon Hidden 800391 (SpellFamilyFlags[1] 512), whose Effect[2] is an ADD_PCT_MODIFIER on SPELLMOD_DAMAGE (healing) for mask (0, 262144, 0) = Hand of Elune 801990 at 0%; 800393 Full Moon casts 800391 on apply (AscensionStarcallerAuras.cpp:50-51). Full Moon 800393 set on the caster in both phases, 704343 learned between them: the caster's SPELLMOD_DAMAGE on a base of 1000 for Hand of Elune reads 1000 without 704343 and 1100 with it (Full Moon: Healing increased by $s1% = 10)."
+    },
+    {
+      "spell": 704343,
+      "name": "Full Cycle (Hand of Elune costs 10% less in the New Moon phase)",
+      "kind": "metric_delta",
+      "variant": "new_moon_cost",
+      "label_suffix": "new_moon_cost",
+      "quote": "Hand of Elune gains the following Full Moon and New Moon effects.",
+      "trigger_spell": 801990,
+      "gate_spell": 704343,
+      "target": "caster",
+      "phase_auras": [
+        [
+          800394,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_modifier",
+      "fields": {
+        "spell": 801990,
+        "op": 14,
+        "base": 1000
+      },
+      "before_expected": 1000,
+      "expected": 900,
+      "tolerance": 0.5,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "704343 Effect[2] aura 107 ADD_FLAT_MODIFIER MiscValue 12 (SPELLMOD_EFFECT2) -10 (BasePoints -11 + 1, $s3) on class mask (4194304, 0, 0) = New Moon 800394 (SpellFamilyFlags[0] 4194304); the server rewrites 800394 Effect[1] to SPELLMOD_COST on mask (0, 0x40000, 0) = Hand of Elune (AscensionStarcallerContracts.cpp:153-156). New Moon 800394 set on the caster in both phases, 704343 learned between them: the caster's SPELLMOD_COST on a base of 1000 for Hand of Elune reads 1000 without 704343 and 900 with it."
     }
   ],
   "player_observations": [],
