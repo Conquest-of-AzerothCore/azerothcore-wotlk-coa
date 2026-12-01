@@ -677,7 +677,8 @@
         "striker_entry": 36
       },
       "residual_target": 0.001,
-      "min_detectable": 5,
+      "min_detectable": 4,
+      "sized_attempts": 38165,
       "min_parts": 10,
       "trigger_text": "Direct damage taken",
       "event_metric": "spell_cast_count",
@@ -27578,7 +27579,7 @@
     },
     {
       "spell": 800892,
-      "name": "Harden (the carapace decays over 10000 ms)",
+      "name": "Harden (the carapace decays in 15 ticks of 500 ms: gone at 7500 ms, within $800960d)",
       "kind": "metric_delta",
       "variant": "decay_duration",
       "label_suffix": "decay_duration",
@@ -27603,21 +27604,21 @@
       "before_expected": 0,
       "expected": 1,
       "after_expiry_expected": 0,
-      "wait_ms": 9300,
-      "expiry_wait_ms": 1000,
+      "wait_ms": 7100,
+      "expiry_wait_ms": 800,
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "game_time": {
         "after": [
-          9100,
-          9500
+          6900,
+          7300
         ],
         "expired": [
-          10300,
-          10800
+          7700,
+          8100
         ]
       },
-      "observe_source": "Harden 800960 (DurationIndex 1 = 10000 ms, $800960d, SpellDuration.dbc; StackAmount 30) is raised to 15 stacks by Harden 800892 Effect[1] (AscensionVenomancerAbilities.cpp:320-323); Effect[2] SPELL_AURA_PERIODIC_TRIGGER_SPELL, EffectAmplitude 500 ms, removes one stack per tick (AscensionVenomancerAuras.cpp:251-258) and the aura 800892 ends when none is left. With the tooltip read as the carapace decaying over $800960d = 10000 ms, the aura 800960 is expected on the caster when read 9100 to 9500 ms after a real cast (game time; 9000 ms is 10% under) and gone when read 10300 to 10800 ms after it (11000 ms is 10% over); the before phase withholds the cast (control: absent). Beetle Form 803183 (CasterAuraSpell) is a precondition fixture set by the harness as in the reduction entry. The code removes the 15 stacks over 15 x 500 = 7500 ms, so the aura is gone before the first read: measured against the tooltip it is an alert. Measured end of the aura: a diagnostic variant of this entry (reads 6900 to 7300 ms present, 7700 to 8100 ms gone) passed in both runs, so 800960 ends at about 7500 ms, not 10000 ms; the live log shows the same decay (14 stacks 450 ms after the application, last stack removed 5.5 s after it with physical hits taken). Reference search 2026-12-01 (coa-history spell, 186 logs): 800892: 340 SPELL_CAST_SUCCESS in 72 logs; 800960: 340 SPELL_AURA_APPLIED, 340 SPELL_AURA_REMOVED and 4605 SPELL_AURA_REMOVED_DOSE (13.5 per cast, 15 stacks applied); 680839: 9744 SPELL_HEAL (min 0, max 285, mean 138) in 72 logs; raw log 2026-06-06-03.53.17: 800960 applied at 03:54:53.318, 14 stacks left at .766 and removed at 03:54:58.790 (5.5 s, with physical hits taken); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+      "observe_source": "Harden 800960 (DurationIndex 1 = 10000 ms, $800960d, SpellDuration.dbc; StackAmount 30) is raised to 15 stacks by Harden 800892 Effect[1] (AscensionVenomancerAbilities.cpp:320-323); Effect[2] SPELL_AURA_PERIODIC_TRIGGER_SPELL, EffectAmplitude 500 ms, removes one stack per tick (AscensionVenomancerAuras.cpp:253-260) and the aura 800892 ends when none is left. The DBC data decays the 15 stacks over 15 x EffectAmplitude[2] = 15 x 500 = 7500 ms; $800960d = 10000 ms is the lifetime cap of 800960, never reached (the tooltip's 'decaying quickly over $800960d' holds as 'gone within $800960d'). Expected: the aura 800960 on the caster when read 6900 to 7300 ms after a real cast (game time; 6750 ms is 10% under 7500 ms) and gone when read 7700 to 8100 ms after it (8250 ms is 10% over); the before phase withholds the cast (control: absent). Beetle Form 803183 (CasterAuraSpell) is a precondition fixture set by the harness as in the reduction entry. An aura that never decays stays past 8100 ms and fails the second read; a decay twice as fast (3750 ms) fails the first. Live (mentor decision D-21, root cause c7 item 1): of 340 live 800960 applications in all 186 logs the longest lasted 7.5 s (42 at 7.5 s, none above), and 2599 REMOVED_DOSE gaps sit at 0.5 s, the natural tick; shorter gaps come from physical hits. Reference search 2026-12-01 (coa-history spell, 186 logs): 800892: 340 SPELL_CAST_SUCCESS in 72 logs; 800960: 340 SPELL_AURA_APPLIED, 340 SPELL_AURA_REMOVED and 4605 SPELL_AURA_REMOVED_DOSE (13.5 per cast, 15 stacks applied); 680839: 9744 SPELL_HEAL (min 0, max 285, mean 138) in 72 logs; raw log 2026-06-06-03.53.17: 800960 applied at 03:54:53.318, 14 stacks left at .766 and removed at 03:54:58.790 (5.5 s, with physical hits taken); the installed /srv/coa/server-data/dbc Spell.dbc governs."
     },
     {
       "spell": 800892,
@@ -31039,7 +31040,7 @@
     },
     {
       "spell": 552783,
-      "name": "Serpent's Fang (heal of an ally near the target at healing power 0: tooltip [150, 154])",
+      "name": "Serpent's Fang (heal of an ally near the target at healing power 0: [56, 58], per-level points capped at MaxLevel 10)",
       "kind": "metric_delta",
       "variant": "heal_sp0",
       "label_suffix": "heal_sp0",
@@ -31070,13 +31071,13 @@
         "target": "ally"
       },
       "before_expected": 0,
-      "expected": 152,
-      "after_at_least": 150,
-      "after_at_most": 154,
+      "expected": 57,
+      "after_at_least": 56,
+      "after_at_most": 58,
       "wait_ms": 3500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Serpent's Fang 552783 casts the heal 560202 at the target's position (AscensionVenomancerSerpentFang.cpp OnSpellHitResult, TRIGGERED_FULL_MASK; Effect[0] SPELL_EFFECT_HEAL, TargetA changed to TARGET_DEST_DEST, EffectRadiusIndex 18, MaxAffectedTargets 5). The tooltip ${$560202m1+$560202ppl1+$bh*0.42} adds $560202m1 = 44 + [1..3] (45..47) and $560202ppl1 = 1.89 x (60 - 4) = 105.84 per-level points, so [150.84, 152.84] at healing power 0 (value verdict 552783 560202e0 #2: 151.84 expected, 57.5 measured). The stock CalcValue clamps the level to the rank MaxLevel 10: int(1.89 x 6) = 11, so the engine rolls 44 + 11 + [1..3] = [56, 58]. A grouped ally (health 500 to 200000, so it can be healed) stands near the target; the caster reads the 560202 heals on it 3500 ms after the cast; control: 0 before the cast. Precondition 984954 prevents critical hits. Reference search 2026-12-01 (coa-history spell 552783: 98 SPELL_DAMAGE events in 7 logs, min 11, max 4137, mean 1443 (aggregates, no spell power contrast)); ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+      "observe_source": "Serpent's Fang 552783 casts the heal 560202 at the target's position (AscensionVenomancerSerpentFang.cpp OnSpellHitResult, TRIGGERED_FULL_MASK; Effect[0] SPELL_EFFECT_HEAL, TargetA changed to TARGET_DEST_DEST, EffectRadiusIndex 18, MaxAffectedTargets 5). The tooltip ${$560202m1+$560202ppl1+$bh*0.42} adds $560202m1 = 44 + [1..3] (45..47) and $560202ppl1, the per-level points of 560202 (BaseLevel 4, MaxLevel 10, EffectRealPointsPerLevel[0] 1.89). The stock SpellEffectInfo::CalcValue caps the level at the rank MaxLevel 10 (SpellInfo.cpp:489-490), and the class reads $ppl with that cap (token_reads per_level_max_level, ADR 1408; mentor decision D-11): int(1.89 x (10 - 4)) = 11, so the engine rolls 44 + 11 + [1..3] = [56, 58] at healing power 0. The band [56, 58] excludes the uncapped reading [150.84, 152.84] (the batch1 value verdict, generated before ADR 1408), a missing heal (0) and a doubled one (112 to 116). A grouped ally (health 500 to 200000, so it can be healed) stands near the target; the caster reads the 560202 heals on it 3500 ms after the cast; control: 0 before the cast. Precondition 984954 prevents critical hits. Reference search 2026-12-01 (coa-history spell 552783: 98 SPELL_DAMAGE events in 7 logs, min 11, max 4137, mean 1443 (aggregates, no spell power contrast)); ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
     }
   ],
   "player_observations": [],
