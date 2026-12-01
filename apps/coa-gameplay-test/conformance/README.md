@@ -116,6 +116,18 @@ generated manifest; the option of `rerun` that runs it comes in a later change.
 - **Judge**: `compare` passes the manifest through `short.scaled_manifest`. Without the block it is judged as before;
   with it, a screened family's models read `parts` = kept and its proc `minimum_trials` = max(1, minimum x kept //
   parts), without the `residual` key (banded 99% intervals, not the long form's residual z).
+- **Screen**: `screen.screen_verdicts` matches record and short verdicts of each screened family on (label, check)
+  and flags it, first match: `cases` (a kept part failed or is missing), `one_side`, `alert` (short `alert`, record
+  not), `void` (short status outside `screen.SHORT_QUIET`, {`ok`, `measured`} for a proc, {`ok`,
+  `insufficient_trials`} for a hit ratio, and different from the record's), `shift` or `shift_not_judged`
+  (`screen.shifted`: a hit ratio always, against the hypot of the two `detail.bonus.half` half-widths; a proc only
+  when its record is outside the quiet set, through `diff.significance`); otherwise `quiet`. Other labels are diffed
+  as in the long rerun; a linked label referencing a screened label is compared on its own status.
+  `screen.write_screen` writes `screen.md`.
+- **Confirmation**: a flagged family's long form runs once from fresh data. `screen.confirmation` returns
+  `not_judged` when a part failed or is missing, `confirmed` when one of the family's labels is on one side only,
+  changes status or moved (`shifted` for a hit ratio, `diff.significance` otherwise), else `not_confirmed`. Each
+  family falls in one category (`screen.category`): `nothing_flagged` or its confirmation; nothing reads as cleared.
 
 ## Method rule
 

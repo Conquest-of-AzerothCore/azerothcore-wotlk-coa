@@ -32,8 +32,8 @@ Owner rulings, quoted from `.agents/plans/faster-test-execution/design.md`:
 
 ## Decision
 
-The short rerun. This change builds its foundation; the flag rules, the long-form confirmation and the
-`conformance.py rerun --short` option come in later changes and will be recorded here.
+The short rerun. The plan, the judge, the flag rules and the confirmation verdict are built; the
+`conformance.py rerun --short` option that runs them comes in a later change and will be recorded here.
 
 - `procs.attempt_trials(entry)` gives the trials of one attempt of a class-file proc entry: the strikers of an avoided
   proc, else `trials_per_attempt` (1 by default). `proc_plan` calls it; the generated scenarios do not change.
@@ -61,6 +61,35 @@ The short rerun. This change builds its foundation; the flag rules, the long-for
   screened family's entries reads `parts` = kept, the family's proc model reads `minimum_trials` =
   max(1, minimum x kept // parts) and loses its `residual` key, so a screened residual family is judged at the banded
   99% intervals instead of the residual z sized for the long form. No tolerance moves; `diff.py` does not change.
+- `screen.py` (new) judges each screened family against the count of record. Record and short verdicts are matched on
+  (label, check), not on the scenario, which for a pooled hit ratio joins the parts that ran; two verdicts for one
+  (label, check) of a family on a side are refused. Per family, first match:
+  - `cases`: a kept part failed or has no result; `one_side`: the label exists on one side only;
+  - `alert`: the short verdict is `alert` and the record's is not;
+  - `void`: the short status is outside the short run's quiet set (`ok` and `measured` for `proc_rate`, `ok` and
+    `insufficient_trials` for a rate hit ratio, the statuses a smaller sample reads on a healthy server) and differs
+    from the record's;
+  - `shift` or `shift_not_judged`: `screen.shifted` says moved or cannot tell. A rate hit ratio is always tested,
+    whatever the record's status, because its band judge reads a total breakage of a +3.0 family as
+    `insufficient_trials` in most short runs: moved when |short - record| > hypot of the two `detail.bonus.half`
+    99% half-widths + `FLOAT_EPSILON` (`diff` would use the deterministic tolerance). A `proc_rate` is tested only
+    when its record is outside the quiet set (a chronic alert), through `diff.significance`; a conformant proc record
+    relies on `alert`. No interval on a side and different values cannot be told, and flag;
+  - otherwise `quiet`.
+- Every other label is diffed as the long rerun diffs it, with two exceptions: the screened labels are judged by the
+  rules above only, and a verdict carrying `linked_from` whose references name a screened label is compared on its own
+  status on both sides, so a linked label turning from `closed` to `unmodelled` because the rate label reads
+  `measured` is not listed. `compare/<generation>/screen.md` lists every screened family.
+- A flagged family is confirmed by one fresh long-form run of all its parts, never a vote and never the screen's data.
+  `screen.confirmation`, first match: `not_judged` when a part of the family failed or has no result; `confirmed` when
+  one of the family's labels (the rate label and a riding energize label), matched on (label, check), exists on one
+  side only, changes status, or moved: `shifted` is not `False` for a rate hit ratio (statistical, not the 1.0
+  deterministic tolerance that lists `felsworn-all 707902 melee_crit` 50.46 to 49.31 between two runs of one tree),
+  `diff.significance` says moved or not judged for the other checks; otherwise `not_confirmed`.
+- Each screened family falls in exactly one category: `nothing_flagged` (quiet), or its confirmation (`confirmed`,
+  `not_confirmed`, `not_judged`; a flagged family without a confirmation counts as `not_judged`). Nothing is reported
+  as cleared: a `not_confirmed` family keeps the reason it was flagged for, and case failures (`cases`) and void
+  checks (`void`, `one_side`) are told apart from the statistical flags.
 
 ## Consequences
 
@@ -71,9 +100,16 @@ The short rerun. This change builds its foundation; the flag rules, the long-for
   screened and 29 stay long; the short manifests keep 1,741 rate parts and 19,381 of 29,113 cases. For Necromancer the
   plan equals the measured experiment's (27 families, 2,175 cases). Derived with a read-only script on the manifests
   of a full rerun of this tree.
-- Limits, for the later changes to state: a short run sees small rate shifts less often than the long form, nothing
-  after the kept parts, and never makes a count of record; the weekly long pass stays the net.
-- Tests: `test_short.py` (new),
+- At 99% per test, about 1% of screened families flag on a healthy server: 1.4 to 2.6 flags per nine-class pass of
+  138 families, from the nominal 1.0% to the experiment's pooled 1.9% per family. A flag costs a long-form run, never
+  a verdict.
+- Limits: a short run sees small rate shifts less often than the long form (15% to 12% in about 3 runs of 4), a total
+  breakage of a +3.0 to +5.0 crit family in 66% to 99% of runs (review-derived), nothing after the kept parts, nor a
+  conformant proc record moving inside its band. Crit shifts were never injected in a measurement: that power is
+  computed. A borderline real shift can read `not_confirmed`; void checks and case failures that do not repeat read
+  `not_confirmed`. A linked label is compared on its own status. It never makes a count of record; the weekly long
+  pass stays the net.
+- Tests: `test_short.py` and `test_screen.py` (new),
   `test_attempt_trials_count_strikers_of_an_avoided_proc_and_trials_per_attempt_otherwise` and
   `test_a_short_manifest_judges_its_kept_parts_against_the_scaled_minimum` in `test_procs.py`,
   `test_a_short_pooled_family_is_judged_on_its_kept_parts` and
