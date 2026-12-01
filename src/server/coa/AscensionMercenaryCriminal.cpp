@@ -8,6 +8,7 @@
 #include "DataMap.h"
 #include "Group.h"
 #include "LFGMgr.h"
+#include "Map.h"
 #include "ObjectAccessor.h"
 #include "Player.h"
 #include "ReputationMgr.h"
@@ -15,6 +16,7 @@
 #include "Spell.h"
 #include "SpellAuras.h"
 #include "SpellInfo.h"
+#include "StringFormat.h"
 #include "WorldPacket.h"
 #include "WorldSession.h"
 #include <array>
@@ -30,6 +32,7 @@ constexpr int32 CRIMINAL_HIT_DURATION = 3 * MINUTE * IN_MILLISECONDS;
 constexpr int32 CRIMINAL_KILL_DURATION = 8 * MINUTE * IN_MILLISECONDS;
 constexpr char NoRetreatMessage[] = "You cannot escape while the No Retreat debuff is active!";
 constexpr char const* AggressionKey = "ascension_mercenary_criminal_aggression";
+constexpr char CriminalIntentIcon[] = "|TInterface\\Icons\\Achievement_Boss_EdwinVancleef:0|t";
 
 struct Aggression final : DataMap::Base
 {
@@ -81,6 +84,30 @@ void StrikeInnocent(Unit* attacker, Unit* victim)
     MarkCriminal(mercenary, CRIMINAL_HIT_DURATION);
 }
 
+AreaTableEntry const* PlaceOf(Player const* player)
+{
+    if (AreaTableEntry const* area = sAreaTableStore.LookupEntry(player->GetAreaId()))
+        return area;
+    return sAreaTableStore.LookupEntry(player->GetZoneId());
+}
+
+void AnnounceCriminalKill(Player* criminal, Player* victim)
+{
+    Map* map = victim->FindMap();
+    AreaTableEntry const* place = PlaceOf(victim);
+    if (!map || !place)
+        return;
+
+    std::string const line = Acore::StringFormat(
+        "{0} |cffd97d1a[Criminal Intent]|r {0} |cffff0000{1}|r has slain |cff15a6ca{2}|r near you at {3}!",
+        CriminalIntentIcon, criminal->GetName(), victim->GetName(), place->area_name[LOCALE_enUS]);
+    uint32 const zone = victim->GetZoneId();
+    for (MapReference const& reference : map->GetPlayers())
+        if (Player* player = reference.GetSource();
+            player->IsInWorld() && player->GetZoneId() == zone && player->InSamePhase(victim))
+            ChatHandler(player->GetSession()).SendSysMessage(line);
+}
+
 void KillInnocent(Unit* killer, Unit* victim)
 {
     Player* innocent = nullptr;
@@ -89,8 +116,11 @@ void KillInnocent(Unit* killer, Unit* victim)
         return;
 
     Aggression* state = mercenary->CustomData.Get<Aggression>(AggressionKey);
-    if (state && state->Victims.erase(innocent->GetGUID()))
-        MarkCriminal(mercenary, CRIMINAL_KILL_DURATION);
+    if (!state || !state->Victims.erase(innocent->GetGUID()))
+        return;
+
+    MarkCriminal(mercenary, CRIMINAL_KILL_DURATION);
+    AnnounceCriminalKill(mercenary, innocent);
 }
 
 void ForgetAggressionOnceOutOfCombat(Player* player)
