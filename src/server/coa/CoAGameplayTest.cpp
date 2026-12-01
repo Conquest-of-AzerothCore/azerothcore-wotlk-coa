@@ -31,6 +31,7 @@
 #include "ClientDBC.h"
 #include "CoAChatLog.h"
 #include "CoACreatureScaling.h"
+#include "CoADungeonSpellDamage.h"
 #include "CoADungeonTuning.h"
 #include "CoAEconomyLog.h"
 #include "CoAPtrCharacterCopy.h"
@@ -1554,6 +1555,7 @@ struct Target
     uint32 map;
     uint32 instance;
     ObjectGuid guid;
+    bool bound = false;
 };
 
 uint32 ResolveLiveEntry(Player* player, ObjectGuid const& guid)
@@ -2589,23 +2591,37 @@ public:
             _creatureScaling.emplace();
         if (auto difficulty = _scenario.get_child_optional("dungeon_difficulty"))
         {
-            DungeonTuning::HeroicPercentages heroic;
-            heroic.health = difficulty->get<float>("heroic.health", heroic.health);
-            heroic.physicalDamage = difficulty->get<float>("heroic.physical_damage", heroic.physicalDamage);
-            heroic.magicDamage = difficulty->get<float>("heroic.magic_damage", heroic.magicDamage);
-            std::map<uint32, DungeonTuning::HeroicMapPercentages> heroicMaps;
-            if (auto maps = difficulty->get_child_optional("heroic.maps"))
-                for (auto const& [mapKey, node] : *maps)
-                {
-                    DungeonTuning::HeroicMapPercentages& percentages = heroicMaps[uint32(std::stoul(mapKey))];
-                    if (auto value = node.get_optional<float>("health"))
-                        percentages.health = *value;
-                    if (auto value = node.get_optional<float>("physical_damage"))
-                        percentages.physicalDamage = *value;
-                    if (auto value = node.get_optional<float>("magic_damage"))
-                        percentages.magicDamage = *value;
-                }
-            _dungeonDifficulty.emplace(heroic, heroicMaps);
+            auto parseTier = [](Tree const& root, char const* name,
+                DungeonTuning::TierSettings& out, std::optional<int32>& trashCap)
+            {
+                auto child = root.get_child_optional(name);
+                if (!child)
+                    return;
+                out.global.health = child->get<float>("health", out.global.health);
+                out.global.physicalDamage = child->get<float>("physical_damage", out.global.physicalDamage);
+                out.global.magicDamage = child->get<float>("magic_damage", out.global.magicDamage);
+                if (auto cap = child->get_optional<int32>("trash_spell_cap"))
+                    trashCap = *cap;
+                if (auto maps = child->get_child_optional("maps"))
+                    for (auto const& [mapKey, node] : *maps)
+                    {
+                        DungeonTuning::TierMapPercentages& percentages = out.maps[uint32(std::stoul(mapKey))];
+                        if (auto value = node.get_optional<float>("health"))
+                            percentages.health = *value;
+                        if (auto value = node.get_optional<float>("physical_damage"))
+                            percentages.physicalDamage = *value;
+                        if (auto value = node.get_optional<float>("magic_damage"))
+                            percentages.magicDamage = *value;
+                    }
+            };
+            DungeonTuning::DifficultyOverrides overrides;
+            DungeonSpellDamage::TrashCaps caps;
+            parseTier(*difficulty, "heroic", overrides.heroic, caps.heroic);
+            parseTier(*difficulty, "mythic", overrides.mythic, caps.mythic);
+            overrides.applyToMythicPlus = difficulty->get<bool>("mythic.apply_to_mythic_plus", true);
+            _dungeonDifficulty.emplace(overrides);
+            if (caps.heroic || caps.mythic)
+                _dungeonTrashCaps.emplace(caps);
         }
         if (_scenario.get<bool>("ptr_character_copy", false))
         {
@@ -3014,9 +3030,10 @@ public:
         RemoveFixtureDescendants(units);
         for (auto const& [id, target] : _targets)
         {
-            if (Map* map = sMapMgr->FindMap(target.map, target.instance))
-                if (Creature* creature = map->GetCreature(target.guid))
-                    creature->DespawnOrUnsummon();
+            if (!target.bound)
+                if (Map* map = sMapMgr->FindMap(target.map, target.instance))
+                    if (Creature* creature = map->GetCreature(target.guid))
+                        creature->DespawnOrUnsummon();
             units.insert(ProcCounter::OwnerOf(target.guid, target.map, target.instance));
         }
         bool ungrouped = true;
@@ -9597,6 +9614,16 @@ private:
             }
             record.put("result", creature->GetCreatureTemplate()->Entry);
         }
+        else if (action == "bind_nearby")
+        {
+            std::string id = step.get<std::string>("as");
+            Require(!_actors.count(id) && !_targets.count(id), "Duplicate actor id");
+            Creature* creature = player->FindNearestCreature(step.get<uint32>("entry"),
+                step.get<float>("radius", 60.0f), true);
+            Require(creature != nullptr, "Could not find nearby creature: " + id);
+            _targets.emplace(id, Target{ creature->GetMapId(), creature->GetInstanceId(), creature->GetGUID(), true });
+            record.put("result", creature->GetCreatureTemplate()->Entry);
+        }
         else if (action == "pet_stance")
         {
             Pet* pet = player->GetPet();
@@ -10419,6 +10446,7 @@ private:
     QueryCallbackProcessor _queries;
     std::optional<CreatureScaling::TestOverride> _creatureScaling;
     std::optional<DungeonTuning::TestOverride> _dungeonDifficulty;
+    std::optional<DungeonSpellDamage::TestOverride> _dungeonTrashCaps;
     std::optional<PtrCharacterCopy::TestOverride> _ptrCharacterCopy;
     std::optional<AscensionVanityOwnership::TestOverride> _vanityOwnership;
     std::optional<TwoSideConfig> _twoSide;
