@@ -164,13 +164,13 @@
       {
         "claim": "Increases your Intellect by $s1%",
         "labels": [
-          "300664 effect_value e0 #0"
+          "300664 behaviour_metric_delta intellect"
         ]
       },
       {
         "claim": "Increases your Agility by $s1%",
         "labels": [
-          "300664 e2 stat 1"
+          "300664 behaviour_metric_delta agility"
         ]
       }
     ],
@@ -183,13 +183,13 @@
       {
         "claim": "Increases your Intellect by $s1%",
         "labels": [
-          "300665 effect_value e0 #0"
+          "300665 behaviour_metric_delta intellect"
         ]
       },
       {
         "claim": "Increases your Agility by $s1%",
         "labels": [
-          "300665 e2 stat 1"
+          "300665 behaviour_metric_delta agility"
         ]
       }
     ],
@@ -685,7 +685,7 @@
       {
         "claim": "to generate $/10;503953s1 Rage",
         "labels": [
-          "503960 effect_value 503953e0 #1"
+          "503960 behaviour_metric_delta rage_gain"
         ]
       }
     ],
@@ -695,7 +695,7 @@
     "spell": 503960,
     "clause": "and $503953s2% base mana.",
     "labels": [
-      "503960 effect_value 503953e1 #2"
+      "503960 proc_energize_amount 0"
     ],
     "kind": "claim"
   },
@@ -2419,7 +2419,8 @@
     "spell": 704235,
     "clause": "Deals ${$706000m2+$706000ppl2+$SP*.125} Shadow Damage",
     "labels": [
-      "704235 effect_value 706000e1 #2"
+      "706000 behaviour_metric_delta pinch_dmg_sp0",
+      "706000 behaviour_metric_delta pinch_dmg_sp20000"
     ],
     "kind": "claim"
   },
@@ -2835,7 +2836,7 @@
     "spell": 705996,
     "clause": "Increases the effectiveness of your Pheromones by $s1%",
     "labels": [
-      "705996 effect_value e0 #0"
+      "705996 behaviour_metric_delta agility_effect"
     ],
     "kind": "claim"
   },
@@ -2843,7 +2844,7 @@
     "spell": 705996,
     "clause": "and their duration by $s2%.",
     "labels": [
-      "705996 effect_value e1 #1"
+      "705996 behaviour_metric_delta duration_extension"
     ],
     "kind": "claim"
   },
@@ -3838,7 +3839,7 @@
     "spell": 707563,
     "clause": "Increases your Nature damage by $s1%",
     "labels": [
-      "707563 effect_value e0 #0"
+      "707563 behaviour_hit_ratio nature_damage"
     ],
     "kind": "claim"
   },
@@ -3846,7 +3847,7 @@
     "spell": 707563,
     "clause": "and healing done by $s2%.",
     "labels": [
-      "707563 effect_value e1 #1"
+      "707563 behaviour_hit_ratio healing_done"
     ],
     "kind": "claim"
   },
@@ -4255,7 +4256,8 @@
       {
         "claim": "Spew poison on an enemy, dealing ${$m1+0+$spn*.814} Nature damage",
         "labels": [
-          "573334 effect_value e0 #0"
+          "573334 behaviour_metric_delta dmg_sp0",
+          "573334 behaviour_metric_delta dmg_sp20000"
         ]
       },
       {
@@ -4980,8 +4982,8 @@
     "spell": 801152,
     "clause": "and shielding them, absorbing up to ${$m2+0+$SPN*0.95} damage.",
     "labels": [
-      "801152 behaviour_metric_delta absorb_sp0",
-      "801152 behaviour_metric_delta absorb_sp"
+      "801152 behaviour_metric_delta absorbed_sp0",
+      "801152 behaviour_metric_delta absorbed_sp5000"
     ],
     "kind": "claim"
   },
@@ -4997,7 +4999,8 @@
     "spell": 552783,
     "clause": "Launch vile poison at an enemy, dealing ${$m1+0+$spn*1.3} Nature damage",
     "labels": [
-      "552783 effect_value e0 #0"
+      "552783 behaviour_metric_delta dmg_sp0",
+      "552783 behaviour_metric_delta dmg_sp20000"
     ],
     "kind": "claim"
   },
@@ -5014,7 +5017,7 @@
       {
         "claim": "for ${$560202m1+$560202ppl1+$bh*0.42}.",
         "labels": [
-          "552783 effect_value 560202e0 #2"
+          "552783 behaviour_metric_delta heal_sp0"
         ]
       }
     ],
@@ -5101,7 +5104,9 @@
     "spell": 572038,
     "clause": "Pierce an enemy with your front leg, dealing ${$m1+0+$spn*.35+$AP*0.15} Nature damage.",
     "labels": [
-      "572038 effect_value e0 #0"
+      "572038 behaviour_metric_delta dmg_base",
+      "572038 behaviour_metric_delta dmg_sp20000",
+      "572038 behaviour_metric_delta dmg_ap20000"
     ],
     "kind": "claim"
   },
@@ -5258,13 +5263,15 @@
       {
         "claim": "Slam your body against the ground dealing ${$m1+0+$AP*0.140625+$spn*.2} Nature damage",
         "labels": [
-          "573063 effect_value e0 #0"
+          "573063 behaviour_metric_delta dmg_base",
+          "573063 behaviour_metric_delta dmg_sp20000",
+          "573063 behaviour_metric_delta dmg_ap20000"
         ]
       },
       {
         "claim": "to enemies within $a1 yds.",
         "labels": [
-          "573063 effect_radius e0 #1"
+          "573063 behaviour_metric_delta radius_edge"
         ]
       }
     ],
@@ -6847,13 +6854,14 @@
       {
         "claim": "dealing ${($805896d*1000/$805896T1)*($805896m1*$<scalingbp>+$SP*.18)} Shadow Damage",
         "labels": [
-          "805776 effect_value 805896e0 #2"
+          "805776 behaviour_metric_delta dmg_sp0",
+          "805776 behaviour_metric_delta dmg_sp20000"
         ]
       },
       {
         "claim": "over $805896d.",
         "labels": [
-          "805776 spell_duration 805896 #3"
+          "805776 behaviour_metric_delta poison_duration"
         ]
       }
     ],
@@ -6961,7 +6969,8 @@
       {
         "claim": "to deal ${$706000m2+$706000ppl2+$SP*.125} Shadow damage",
         "labels": [
-          "805778 effect_value 706000e1 #2"
+          "805778 behaviour_metric_delta dmg_sp0",
+          "805778 behaviour_metric_delta dmg_sp20000"
         ]
       }
     ],
@@ -6975,13 +6984,13 @@
       {
         "claim": "and reduce an enemy's attack power by ${-($706000ppl1+$706000m1)}",
         "labels": [
-          "805778 effect_value 706000e0 #3"
+          "805778 behaviour_metric_delta ap_reduction"
         ]
       },
       {
         "claim": "for $706000d.",
         "labels": [
-          "805778 spell_duration 706000 #4"
+          "805778 behaviour_metric_delta helper_duration"
         ]
       }
     ],
