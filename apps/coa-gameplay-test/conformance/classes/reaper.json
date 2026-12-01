@@ -4929,7 +4929,7 @@
     },
     {
       "spell": 567532,
-      "name": "Doomrend (Runic Power of one cast in the 355461 roll, 70..130)",
+      "name": "Doomrend (Runic Power of one cast in the 200..300 roll)",
       "kind": "metric_delta",
       "variant": "runic_power",
       "label_suffix": "runic_power",
@@ -4949,7 +4949,7 @@
         "power": 6
       },
       "before_expected": 0,
-      "expected": 100,
+      "expected": 250,
       "wait_ms": 1000,
       "expire_ms": 500,
       "void_on_cast_failure": true,
@@ -4973,10 +4973,10 @@
           "caster"
         ]
       ],
-      "observe_source": "Doomrend 567532 (CasterAuraSpell Soul Infusion 803031, consumes 3 Reaped Souls; 823764): Effects 2 SCHOOL_DAMAGE, 31 WEAPON_PERCENT_DAMAGE, 142 TRIGGER 560361, no energize of its own. Owner decision 2026-12-01 (Q-ex-1, Reaper ADR 0030): the gain is Energize Runic Power 355461, the donor Reap and Dirge use; server rule {30, <ranks>, 355461, 1, TriggerSpell, FirstSuccessfulHostileTarget} casts it once per cast on the first successful hostile target. Energize Runic Power 355461 (Effect[0] 30 ENERGIZE MiscValue 6, EffectBasePoints 69 + EffectDieSides 61: 70..130 raw, 7..13 Runic Power). Runic Power set to 0 with regeneration off: 0 in the uncast before phase (control), at least 70 and at most 130 after one real cast; the former fixed 150 placeholder reads outside the band. Expected written before the run. Reference search 2026-11-30: coa-history holds 0 SPELL_ENERGIZE events of 355461 in 186 logs (positive control: 525081 Energize +5 Focus, 37,658 player events), so no live amount exists; Spell.dbc governs.",
+      "observe_source": "Doomrend 567532 (CasterAuraSpell Soul Infusion 803031, consumes 3 Reaped Souls; 823764): Effects 2 SCHOOL_DAMAGE, 31 WEAPON_PERCENT_DAMAGE, 142 TRIGGER 560361, no energize of its own. Owner decision 2026-12-01 (Reaper ADR 0032, supersedes the 355461 amount of ADR 0030; evidence level: player recollection, the donors are DO_NOT_LOG so the 186 combat logs hold no SPELL_ENERGIZE line of any Reaper Runic Power spell): the gain is a 200..300 raw roll (20..30 Runic Power); no DBC donor rolls that range, so AscensionReaperRunicPowerGains.cpp sends EnergizeBySpell 359504 with urand(200, 300) once per cast on the first successful hostile target (no spell modifier applies). Runic Power set to 0 with regeneration off: 0 in the uncast before phase (control), at least 200 and at most 300 after one real cast; the former 355461 roll (70..130) reads below the band. Expected written before the run.",
       "tolerance": 0,
-      "after_at_least": 70,
-      "after_at_most": 130
+      "after_at_least": 200,
+      "after_at_most": 300
     },
     {
       "spell": 567532,
@@ -4990,7 +4990,7 @@
       "target": "dummy",
       "metric": "spell_energize_count",
       "fields": {
-        "spell": 355461
+        "spell": 359504
       },
       "phase_auras": [
         [
@@ -5018,17 +5018,17 @@
       "wait_ms": 1000,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Doomrend 567532 (CasterAuraSpell Soul Infusion 803031, consumes 3 Reaped Souls; 823764): Effects 2 SCHOOL_DAMAGE, 31 WEAPON_PERCENT_DAMAGE, 142 TRIGGER 560361, no energize of its own. Owner decision 2026-12-01 (Q-ex-1, Reaper ADR 0030): the gain is Energize Runic Power 355461, the donor Reap and Dirge use; server rule {30, <ranks>, 355461, 1, TriggerSpell, FirstSuccessfulHostileTarget} casts it once per cast on the first successful hostile target. Count of 355461 energize events by the caster: 0 in the uncast before phase (control), exactly 1 after one real cast. Expected written before the run. Reference search 2026-11-30: coa-history holds 0 SPELL_ENERGIZE events of 355461 in 186 logs (positive control: 525081 Energize +5 Focus, 37,658 player events), so no live amount exists; Spell.dbc governs."
+      "observe_source": "Doomrend 567532 (CasterAuraSpell Soul Infusion 803031, consumes 3 Reaped Souls; 823764): Effects 2 SCHOOL_DAMAGE, 31 WEAPON_PERCENT_DAMAGE, 142 TRIGGER 560361, no energize of its own. Owner decision 2026-12-01 (Reaper ADR 0032, supersedes the 355461 amount of ADR 0030; evidence level: player recollection, the donors are DO_NOT_LOG so the 186 combat logs hold no SPELL_ENERGIZE line of any Reaper Runic Power spell): the gain is a 200..300 raw roll (20..30 Runic Power); no DBC donor rolls that range, so AscensionReaperRunicPowerGains.cpp sends EnergizeBySpell 359504 with urand(200, 300) once per cast on the first successful hostile target (no spell modifier applies). Count of 359504 energize events by the caster: 0 in the uncast before phase (control), exactly 1 after one real cast. Expected written before the run."
     },
     {
       "spell": 567532,
-      "name": "Doomrend (Runic Power at least 70 per cast)",
+      "name": "Doomrend (Runic Power at least 200 per cast)",
       "kind": "energize_range",
       "variant": "rp_low",
       "label_suffix": "rp_low",
       "quote": "causing you to apply a dark shield to them that absorbs the next ${$m3} healing done to them for $560361d, and generates Runic Power.",
       "cast_spell": 567532,
-      "energize_spell": 355461,
+      "energize_spell": 359504,
       "bound": "low",
       "caster_auras": [
         [
@@ -5044,21 +5044,21 @@
           1
         ]
       ],
-      "low": 70,
+      "low": 200,
       "casts": 20,
       "minimum_events": 10,
       "polls_per_cast": 6,
-      "observe_source": "Doomrend 567532 (CasterAuraSpell Soul Infusion 803031, consumes 3 Reaped Souls; 823764): Effects 2 SCHOOL_DAMAGE, 31 WEAPON_PERCENT_DAMAGE, 142 TRIGGER 560361, no energize of its own. Owner decision 2026-12-01 (Q-ex-1, Reaper ADR 0030): the gain is Energize Runic Power 355461, the donor Reap and Dirge use; server rule {30, <ranks>, 355461, 1, TriggerSpell, FirstSuccessfulHostileTarget} casts it once per cast on the first successful hostile target. Energize Runic Power 355461 (Effect[0] 30 ENERGIZE MiscValue 6, EffectBasePoints 69 + EffectDieSides 61: 70..130 raw, 7..13 Runic Power). Soul Infusion, 3 Reaped Souls and 823764 set and Runic Power 0 before each cast, 6 polls of 250 ms per cast (past the 1250 ms GCD); every single 355461 event after 20 real casts must be at least 70, the bottom of the DBC roll, at least 10 events; the opposite bound is the paired entry. Expected written before the run from the DBC. Reference search 2026-11-30: coa-history holds 0 SPELL_ENERGIZE events of 355461 in 186 logs (positive control: 525081 Energize +5 Focus, 37,658 player events), so no live amount exists; Spell.dbc governs."
+      "observe_source": "Doomrend 567532 (CasterAuraSpell Soul Infusion 803031, consumes 3 Reaped Souls; 823764): Effects 2 SCHOOL_DAMAGE, 31 WEAPON_PERCENT_DAMAGE, 142 TRIGGER 560361, no energize of its own. Owner decision 2026-12-01 (Reaper ADR 0032, supersedes the 355461 amount of ADR 0030; evidence level: player recollection, the donors are DO_NOT_LOG so the 186 combat logs hold no SPELL_ENERGIZE line of any Reaper Runic Power spell): the gain is a 200..300 raw roll (20..30 Runic Power); no DBC donor rolls that range, so AscensionReaperRunicPowerGains.cpp sends EnergizeBySpell 359504 with urand(200, 300) once per cast on the first successful hostile target (no spell modifier applies). Soul Infusion, 3 Reaped Souls and 823764 set and Runic Power 0 before each cast; every single 359504 event after 20 real casts must be at least 200, the bottom of the roll; 6 polls of 250 ms per cast (past the 1250 ms GCD), at least 10 events; the opposite bound is the paired entry. Expected written before the run."
     },
     {
       "spell": 567532,
-      "name": "Doomrend (Runic Power at most 130 per cast)",
+      "name": "Doomrend (Runic Power at most 300 per cast)",
       "kind": "energize_range",
       "variant": "rp_high",
       "label_suffix": "rp_high",
       "quote": "causing you to apply a dark shield to them that absorbs the next ${$m3} healing done to them for $560361d, and generates Runic Power.",
       "cast_spell": 567532,
-      "energize_spell": 355461,
+      "energize_spell": 359504,
       "bound": "high",
       "caster_auras": [
         [
@@ -5074,11 +5074,11 @@
           1
         ]
       ],
-      "high": 130,
+      "high": 300,
       "casts": 20,
       "minimum_events": 10,
       "polls_per_cast": 6,
-      "observe_source": "Doomrend 567532 (CasterAuraSpell Soul Infusion 803031, consumes 3 Reaped Souls; 823764): Effects 2 SCHOOL_DAMAGE, 31 WEAPON_PERCENT_DAMAGE, 142 TRIGGER 560361, no energize of its own. Owner decision 2026-12-01 (Q-ex-1, Reaper ADR 0030): the gain is Energize Runic Power 355461, the donor Reap and Dirge use; server rule {30, <ranks>, 355461, 1, TriggerSpell, FirstSuccessfulHostileTarget} casts it once per cast on the first successful hostile target. Energize Runic Power 355461 (Effect[0] 30 ENERGIZE MiscValue 6, EffectBasePoints 69 + EffectDieSides 61: 70..130 raw, 7..13 Runic Power). Soul Infusion, 3 Reaped Souls and 823764 set and Runic Power 0 before each cast, 6 polls of 250 ms per cast (past the 1250 ms GCD); every single 355461 event after 20 real casts must be at most 130, the top of the DBC roll, at least 10 events; the opposite bound is the paired entry. Expected written before the run from the DBC. Reference search 2026-11-30: coa-history holds 0 SPELL_ENERGIZE events of 355461 in 186 logs (positive control: 525081 Energize +5 Focus, 37,658 player events), so no live amount exists; Spell.dbc governs."
+      "observe_source": "Doomrend 567532 (CasterAuraSpell Soul Infusion 803031, consumes 3 Reaped Souls; 823764): Effects 2 SCHOOL_DAMAGE, 31 WEAPON_PERCENT_DAMAGE, 142 TRIGGER 560361, no energize of its own. Owner decision 2026-12-01 (Reaper ADR 0032, supersedes the 355461 amount of ADR 0030; evidence level: player recollection, the donors are DO_NOT_LOG so the 186 combat logs hold no SPELL_ENERGIZE line of any Reaper Runic Power spell): the gain is a 200..300 raw roll (20..30 Runic Power); no DBC donor rolls that range, so AscensionReaperRunicPowerGains.cpp sends EnergizeBySpell 359504 with urand(200, 300) once per cast on the first successful hostile target (no spell modifier applies). Soul Infusion, 3 Reaped Souls and 823764 set and Runic Power 0 before each cast; every single 359504 event after 20 real casts must be at most 300, the top of the roll; 6 polls of 250 ms per cast (past the 1250 ms GCD), at least 10 events; the opposite bound is the paired entry. Expected written before the run."
     },
     {
       "spell": 805205,
@@ -14125,7 +14125,7 @@
     },
     {
       "spell": 806844,
-      "name": "Requiem (Runic Power of one cast in the 355461 roll, 70..130)",
+      "name": "Requiem (Runic Power of one cast in the 200..300 roll)",
       "kind": "metric_delta",
       "variant": "runic_power",
       "label_suffix": "runic_power",
@@ -14145,7 +14145,7 @@
         "power": 6
       },
       "before_expected": 0,
-      "expected": 100,
+      "expected": 250,
       "wait_ms": 1000,
       "expire_ms": 500,
       "void_on_cast_failure": true,
@@ -14169,10 +14169,10 @@
           "caster"
         ]
       ],
-      "observe_source": "Requiem 806844 (CasterAuraSpell Soul Infusion 803031, consumes 3 Reaped Souls; 823764): Effects 2 SCHOOL_DAMAGE, 64 TRIGGER 572179, no energize of its own; one gain per cast, not per target. Owner decision 2026-12-01 (Q-ex-1, Reaper ADR 0030): the gain is Energize Runic Power 355461, the donor Reap and Dirge use; server rule {30, <ranks>, 355461, 1, TriggerSpell, FirstSuccessfulHostileTarget} casts it once per cast on the first successful hostile target. Energize Runic Power 355461 (Effect[0] 30 ENERGIZE MiscValue 6, EffectBasePoints 69 + EffectDieSides 61: 70..130 raw, 7..13 Runic Power). Runic Power set to 0 with regeneration off: 0 in the uncast before phase (control), at least 70 and at most 130 after one real cast; the former fixed 150 placeholder reads outside the band. Expected written before the run. Reference search 2026-11-30: coa-history holds 0 SPELL_ENERGIZE events of 355461 in 186 logs (positive control: 525081 Energize +5 Focus, 37,658 player events), so no live amount exists; Spell.dbc governs.",
+      "observe_source": "Requiem 806844 (CasterAuraSpell Soul Infusion 803031, consumes 3 Reaped Souls; 823764): Effects 2 SCHOOL_DAMAGE, 64 TRIGGER 572179, no energize of its own; one gain per cast, not per target. Owner decision 2026-12-01 (Reaper ADR 0032, supersedes the 355461 amount of ADR 0030; evidence level: player recollection, the donors are DO_NOT_LOG so the 186 combat logs hold no SPELL_ENERGIZE line of any Reaper Runic Power spell): the gain is a 200..300 raw roll (20..30 Runic Power); no DBC donor rolls that range, so AscensionReaperRunicPowerGains.cpp sends EnergizeBySpell 359504 with urand(200, 300) once per cast on the first successful hostile target (no spell modifier applies). Runic Power set to 0 with regeneration off: 0 in the uncast before phase (control), at least 200 and at most 300 after one real cast; the former 355461 roll (70..130) reads below the band. Expected written before the run.",
       "tolerance": 0,
-      "after_at_least": 70,
-      "after_at_most": 130
+      "after_at_least": 200,
+      "after_at_most": 300
     },
     {
       "spell": 806844,
@@ -14186,7 +14186,7 @@
       "target": "dummy",
       "metric": "spell_energize_count",
       "fields": {
-        "spell": 355461
+        "spell": 359504
       },
       "phase_auras": [
         [
@@ -14214,17 +14214,17 @@
       "wait_ms": 1000,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Requiem 806844 (CasterAuraSpell Soul Infusion 803031, consumes 3 Reaped Souls; 823764): Effects 2 SCHOOL_DAMAGE, 64 TRIGGER 572179, no energize of its own; one gain per cast, not per target. Owner decision 2026-12-01 (Q-ex-1, Reaper ADR 0030): the gain is Energize Runic Power 355461, the donor Reap and Dirge use; server rule {30, <ranks>, 355461, 1, TriggerSpell, FirstSuccessfulHostileTarget} casts it once per cast on the first successful hostile target. Count of 355461 energize events by the caster: 0 in the uncast before phase (control), exactly 1 after one real cast. Expected written before the run. Reference search 2026-11-30: coa-history holds 0 SPELL_ENERGIZE events of 355461 in 186 logs (positive control: 525081 Energize +5 Focus, 37,658 player events), so no live amount exists; Spell.dbc governs."
+      "observe_source": "Requiem 806844 (CasterAuraSpell Soul Infusion 803031, consumes 3 Reaped Souls; 823764): Effects 2 SCHOOL_DAMAGE, 64 TRIGGER 572179, no energize of its own; one gain per cast, not per target. Owner decision 2026-12-01 (Reaper ADR 0032, supersedes the 355461 amount of ADR 0030; evidence level: player recollection, the donors are DO_NOT_LOG so the 186 combat logs hold no SPELL_ENERGIZE line of any Reaper Runic Power spell): the gain is a 200..300 raw roll (20..30 Runic Power); no DBC donor rolls that range, so AscensionReaperRunicPowerGains.cpp sends EnergizeBySpell 359504 with urand(200, 300) once per cast on the first successful hostile target (no spell modifier applies). Count of 359504 energize events by the caster: 0 in the uncast before phase (control), exactly 1 after one real cast. Expected written before the run."
     },
     {
       "spell": 806844,
-      "name": "Requiem (Runic Power at least 70 per cast)",
+      "name": "Requiem (Runic Power at least 200 per cast)",
       "kind": "energize_range",
       "variant": "rp_low",
       "label_suffix": "rp_low",
       "quote": "reducing their melee and ranged attack speed by $572179s1% for $572179d, and generating Runic Power.",
       "cast_spell": 806844,
-      "energize_spell": 355461,
+      "energize_spell": 359504,
       "bound": "low",
       "caster_auras": [
         [
@@ -14240,21 +14240,21 @@
           1
         ]
       ],
-      "low": 70,
+      "low": 200,
       "casts": 20,
       "minimum_events": 10,
       "polls_per_cast": 6,
-      "observe_source": "Requiem 806844 (CasterAuraSpell Soul Infusion 803031, consumes 3 Reaped Souls; 823764): Effects 2 SCHOOL_DAMAGE, 64 TRIGGER 572179, no energize of its own; one gain per cast, not per target. Owner decision 2026-12-01 (Q-ex-1, Reaper ADR 0030): the gain is Energize Runic Power 355461, the donor Reap and Dirge use; server rule {30, <ranks>, 355461, 1, TriggerSpell, FirstSuccessfulHostileTarget} casts it once per cast on the first successful hostile target. Energize Runic Power 355461 (Effect[0] 30 ENERGIZE MiscValue 6, EffectBasePoints 69 + EffectDieSides 61: 70..130 raw, 7..13 Runic Power). Soul Infusion, 3 Reaped Souls and 823764 set and Runic Power 0 before each cast, 6 polls of 250 ms per cast (past the 1250 ms GCD); every single 355461 event after 20 real casts must be at least 70, the bottom of the DBC roll, at least 10 events; the opposite bound is the paired entry. Expected written before the run from the DBC. Reference search 2026-11-30: coa-history holds 0 SPELL_ENERGIZE events of 355461 in 186 logs (positive control: 525081 Energize +5 Focus, 37,658 player events), so no live amount exists; Spell.dbc governs."
+      "observe_source": "Requiem 806844 (CasterAuraSpell Soul Infusion 803031, consumes 3 Reaped Souls; 823764): Effects 2 SCHOOL_DAMAGE, 64 TRIGGER 572179, no energize of its own; one gain per cast, not per target. Owner decision 2026-12-01 (Reaper ADR 0032, supersedes the 355461 amount of ADR 0030; evidence level: player recollection, the donors are DO_NOT_LOG so the 186 combat logs hold no SPELL_ENERGIZE line of any Reaper Runic Power spell): the gain is a 200..300 raw roll (20..30 Runic Power); no DBC donor rolls that range, so AscensionReaperRunicPowerGains.cpp sends EnergizeBySpell 359504 with urand(200, 300) once per cast on the first successful hostile target (no spell modifier applies). Soul Infusion, 3 Reaped Souls and 823764 set and Runic Power 0 before each cast; every single 359504 event after 20 real casts must be at least 200, the bottom of the roll; 6 polls of 250 ms per cast (past the 1250 ms GCD), at least 10 events; the opposite bound is the paired entry. Expected written before the run."
     },
     {
       "spell": 806844,
-      "name": "Requiem (Runic Power at most 130 per cast)",
+      "name": "Requiem (Runic Power at most 300 per cast)",
       "kind": "energize_range",
       "variant": "rp_high",
       "label_suffix": "rp_high",
       "quote": "reducing their melee and ranged attack speed by $572179s1% for $572179d, and generating Runic Power.",
       "cast_spell": 806844,
-      "energize_spell": 355461,
+      "energize_spell": 359504,
       "bound": "high",
       "caster_auras": [
         [
@@ -14270,11 +14270,11 @@
           1
         ]
       ],
-      "high": 130,
+      "high": 300,
       "casts": 20,
       "minimum_events": 10,
       "polls_per_cast": 6,
-      "observe_source": "Requiem 806844 (CasterAuraSpell Soul Infusion 803031, consumes 3 Reaped Souls; 823764): Effects 2 SCHOOL_DAMAGE, 64 TRIGGER 572179, no energize of its own; one gain per cast, not per target. Owner decision 2026-12-01 (Q-ex-1, Reaper ADR 0030): the gain is Energize Runic Power 355461, the donor Reap and Dirge use; server rule {30, <ranks>, 355461, 1, TriggerSpell, FirstSuccessfulHostileTarget} casts it once per cast on the first successful hostile target. Energize Runic Power 355461 (Effect[0] 30 ENERGIZE MiscValue 6, EffectBasePoints 69 + EffectDieSides 61: 70..130 raw, 7..13 Runic Power). Soul Infusion, 3 Reaped Souls and 823764 set and Runic Power 0 before each cast, 6 polls of 250 ms per cast (past the 1250 ms GCD); every single 355461 event after 20 real casts must be at most 130, the top of the DBC roll, at least 10 events; the opposite bound is the paired entry. Expected written before the run from the DBC. Reference search 2026-11-30: coa-history holds 0 SPELL_ENERGIZE events of 355461 in 186 logs (positive control: 525081 Energize +5 Focus, 37,658 player events), so no live amount exists; Spell.dbc governs."
+      "observe_source": "Requiem 806844 (CasterAuraSpell Soul Infusion 803031, consumes 3 Reaped Souls; 823764): Effects 2 SCHOOL_DAMAGE, 64 TRIGGER 572179, no energize of its own; one gain per cast, not per target. Owner decision 2026-12-01 (Reaper ADR 0032, supersedes the 355461 amount of ADR 0030; evidence level: player recollection, the donors are DO_NOT_LOG so the 186 combat logs hold no SPELL_ENERGIZE line of any Reaper Runic Power spell): the gain is a 200..300 raw roll (20..30 Runic Power); no DBC donor rolls that range, so AscensionReaperRunicPowerGains.cpp sends EnergizeBySpell 359504 with urand(200, 300) once per cast on the first successful hostile target (no spell modifier applies). Soul Infusion, 3 Reaped Souls and 823764 set and Runic Power 0 before each cast; every single 359504 event after 20 real casts must be at most 300, the top of the roll; 6 polls of 250 ms per cast (past the 1250 ms GCD), at least 10 events; the opposite bound is the paired entry. Expected written before the run."
     },
     {
       "spell": 707909,
@@ -18364,19 +18364,35 @@
     },
     {
       "spell": 573303,
-      "name": "Reap (Runic Power at least 70 per cast)",
+      "name": "Reap (Runic Power at least 200 per cast)",
       "kind": "energize_range",
       "variant": "rp_low",
       "label_suffix": "rp_low",
       "quote": "Strike an enemy $?s800479[with both weapons each dealing ][for ]$s1% Weapon Damage plus ${$m2+0}, and generates Runic Power.",
       "cast_spell": 573303,
-      "energize_spell": 355461,
+      "energize_spell": 359504,
       "bound": "low",
-      "low": 70,
+      "low": 200,
       "casts": 20,
       "minimum_events": 10,
       "polls_per_cast": 6,
-      "observe_source": "Reap 573303 (no ENERGIZE effect of its own) grants Runic Power through 355461: Backswing 706790 EffectSpellClassMask[2] 8 names 355461 (SpellFamilyFlags[2] 8) as \"the Runic Power generated by Reap\", and the server rule {30, 573302, 573303, 355461, TriggerSpell} casts it on the first damaging hit. Energize Runic Power 355461 (Effect[0] 30 ENERGIZE MiscValue 6, EffectBasePoints 69 + EffectDieSides 61: 70..130 raw, 7..13 Runic Power). Runic Power 0 before each cast, 6 polls of 250 ms per cast (past the 1250 ms GCD); every single 355461 event after 20 real casts must be at least 70, the bottom of the DBC roll, at least 10 events; the opposite bound is the paired entry. Expected written before the run from the DBC. Reference search 2026-11-30: coa-history holds 0 SPELL_ENERGIZE events of 355461 in 186 logs (positive control: 525081 Energize +5 Focus, 37,658 player events), so no live amount exists; Spell.dbc governs."
+      "observe_source": "Reap 573303 has no ENERGIZE effect of its own. Owner decision 2026-12-01 (Reaper ADR 0032, supersedes the 355461 amount of ADR 0030; evidence level: player recollection, the donors are DO_NOT_LOG so the 186 combat logs hold no SPELL_ENERGIZE line of any Reaper Runic Power spell): Reap 573303 grants the fixed 200 of Energize Runic Power +20 359504 (Effect[0] 30 ENERGIZE MiscValue 6, EffectBasePoints 199 + EffectDieSides 1 = 200 raw, 20 Runic Power) once per cast on the first successful hostile target: AscensionReaperRunicPowerGains.cpp sends EnergizeBySpell 359504 with the DBC value plus Backswing 706790 Effect[0] when known; Ghastly Advance (805192/807885, 359504 class mask, Spectre Stride only) does not apply. Runic Power 0 before each cast, Backswing not known; every single 359504 event after 20 real Reap casts must be at least 200; with rp_high (at most 200) every gain is exactly 200. 6 polls of 250 ms per cast (past the 1250 ms GCD), at least 10 events; the opposite bound is the paired entry. Expected written before the run."
+    },
+    {
+      "spell": 573303,
+      "name": "Reap (Runic Power at most 200 per cast)",
+      "kind": "energize_range",
+      "variant": "rp_high",
+      "label_suffix": "rp_high",
+      "quote": "Strike an enemy $?s800479[with both weapons each dealing ][for ]$s1% Weapon Damage plus ${$m2+0}, and generates Runic Power.",
+      "cast_spell": 573303,
+      "energize_spell": 359504,
+      "bound": "high",
+      "casts": 20,
+      "minimum_events": 10,
+      "polls_per_cast": 6,
+      "observe_source": "Reap 573303 has no ENERGIZE effect of its own. Owner decision 2026-12-01 (Reaper ADR 0032, supersedes the 355461 amount of ADR 0030; evidence level: player recollection, the donors are DO_NOT_LOG so the 186 combat logs hold no SPELL_ENERGIZE line of any Reaper Runic Power spell): Reap 573303 grants the fixed 200 of Energize Runic Power +20 359504 (Effect[0] 30 ENERGIZE MiscValue 6, EffectBasePoints 199 + EffectDieSides 1 = 200 raw, 20 Runic Power) once per cast on the first successful hostile target: AscensionReaperRunicPowerGains.cpp sends EnergizeBySpell 359504 with the DBC value plus Backswing 706790 Effect[0] when known; Ghastly Advance (805192/807885, 359504 class mask, Spectre Stride only) does not apply. Runic Power 0 before each cast, Backswing not known; every single 359504 event after 20 real Reap casts must be at most 200; with rp_low (at least 200) every gain is exactly 200; the former 355461 roll (70..130) and a stray +50/+100 Ghastly Advance both fall outside. 6 polls of 250 ms per cast (past the 1250 ms GCD), at least 10 events; the opposite bound is the paired entry. Expected written before the run.",
+      "high": 200
     },
     {
       "spell": 805185,
@@ -20408,7 +20424,7 @@
     },
     {
       "spell": 572342,
-      "name": "Soulrend (Runic Power of one cast in the 355461 roll, 70..130)",
+      "name": "Soulrend (Runic Power of one cast in the 200..300 roll)",
       "kind": "metric_delta",
       "variant": "runic_power",
       "label_suffix": "runic_power",
@@ -20428,7 +20444,7 @@
         "power": 6
       },
       "before_expected": 0,
-      "expected": 100,
+      "expected": 250,
       "wait_ms": 1000,
       "expire_ms": 500,
       "void_on_cast_failure": true,
@@ -20452,10 +20468,10 @@
           "caster"
         ]
       ],
-      "observe_source": "Soulrend 572342 (CasterAuraSpell Soul Infusion 803031, consumes 3 Reaped Souls; 823764 against the binary resist): Effects 2 SCHOOL_DAMAGE, 64 TRIGGER 573320, 31 WEAPON_PERCENT_DAMAGE, no energize of its own. Owner decision 2026-12-01 (Q-ex-1, Reaper ADR 0030): the gain is Energize Runic Power 355461, the donor Reap and Dirge use; server rule {30, <ranks>, 355461, 1, TriggerSpell, FirstSuccessfulHostileTarget} casts it once per cast on the first successful hostile target. Energize Runic Power 355461 (Effect[0] 30 ENERGIZE MiscValue 6, EffectBasePoints 69 + EffectDieSides 61: 70..130 raw, 7..13 Runic Power). Runic Power set to 0 with regeneration off: 0 in the uncast before phase (control), at least 70 and at most 130 after one real cast; the former fixed 150 placeholder reads outside the band. Expected written before the run. Reference search 2026-11-30: coa-history holds 0 SPELL_ENERGIZE events of 355461 in 186 logs (positive control: 525081 Energize +5 Focus, 37,658 player events), so no live amount exists; Spell.dbc governs.",
+      "observe_source": "Soulrend 572342 (CasterAuraSpell Soul Infusion 803031, consumes 3 Reaped Souls; 823764 against the binary resist): Effects 2 SCHOOL_DAMAGE, 64 TRIGGER 573320, 31 WEAPON_PERCENT_DAMAGE, no energize of its own. Owner decision 2026-12-01 (Reaper ADR 0032, supersedes the 355461 amount of ADR 0030; evidence level: player recollection, the donors are DO_NOT_LOG so the 186 combat logs hold no SPELL_ENERGIZE line of any Reaper Runic Power spell): the gain is a 200..300 raw roll (20..30 Runic Power); no DBC donor rolls that range, so AscensionReaperRunicPowerGains.cpp sends EnergizeBySpell 359504 with urand(200, 300) once per cast on the first successful hostile target (no spell modifier applies). Runic Power set to 0 with regeneration off: 0 in the uncast before phase (control), at least 200 and at most 300 after one real cast; the former 355461 roll (70..130) reads below the band. Expected written before the run.",
       "tolerance": 0,
-      "after_at_least": 70,
-      "after_at_most": 130
+      "after_at_least": 200,
+      "after_at_most": 300
     },
     {
       "spell": 572342,
@@ -20469,7 +20485,7 @@
       "target": "dummy",
       "metric": "spell_energize_count",
       "fields": {
-        "spell": 355461
+        "spell": 359504
       },
       "phase_auras": [
         [
@@ -20497,17 +20513,17 @@
       "wait_ms": 1000,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Soulrend 572342 (CasterAuraSpell Soul Infusion 803031, consumes 3 Reaped Souls; 823764 against the binary resist): Effects 2 SCHOOL_DAMAGE, 64 TRIGGER 573320, 31 WEAPON_PERCENT_DAMAGE, no energize of its own. Owner decision 2026-12-01 (Q-ex-1, Reaper ADR 0030): the gain is Energize Runic Power 355461, the donor Reap and Dirge use; server rule {30, <ranks>, 355461, 1, TriggerSpell, FirstSuccessfulHostileTarget} casts it once per cast on the first successful hostile target. Count of 355461 energize events by the caster: 0 in the uncast before phase (control), exactly 1 after one real cast. Expected written before the run. Reference search 2026-11-30: coa-history holds 0 SPELL_ENERGIZE events of 355461 in 186 logs (positive control: 525081 Energize +5 Focus, 37,658 player events), so no live amount exists; Spell.dbc governs."
+      "observe_source": "Soulrend 572342 (CasterAuraSpell Soul Infusion 803031, consumes 3 Reaped Souls; 823764 against the binary resist): Effects 2 SCHOOL_DAMAGE, 64 TRIGGER 573320, 31 WEAPON_PERCENT_DAMAGE, no energize of its own. Owner decision 2026-12-01 (Reaper ADR 0032, supersedes the 355461 amount of ADR 0030; evidence level: player recollection, the donors are DO_NOT_LOG so the 186 combat logs hold no SPELL_ENERGIZE line of any Reaper Runic Power spell): the gain is a 200..300 raw roll (20..30 Runic Power); no DBC donor rolls that range, so AscensionReaperRunicPowerGains.cpp sends EnergizeBySpell 359504 with urand(200, 300) once per cast on the first successful hostile target (no spell modifier applies). Count of 359504 energize events by the caster: 0 in the uncast before phase (control), exactly 1 after one real cast. Expected written before the run."
     },
     {
       "spell": 572342,
-      "name": "Soulrend (Runic Power at least 70 per cast)",
+      "name": "Soulrend (Runic Power at least 200 per cast)",
       "kind": "energize_range",
       "variant": "rp_low",
       "label_suffix": "rp_low",
       "quote": "generating Runic Power and causing your attacks to ignore $573320s1% of their Armor for $573320d.",
       "cast_spell": 572342,
-      "energize_spell": 355461,
+      "energize_spell": 359504,
       "bound": "low",
       "caster_auras": [
         [
@@ -20523,21 +20539,21 @@
           1
         ]
       ],
-      "low": 70,
+      "low": 200,
       "casts": 20,
       "minimum_events": 10,
       "polls_per_cast": 6,
-      "observe_source": "Soulrend 572342 (CasterAuraSpell Soul Infusion 803031, consumes 3 Reaped Souls; 823764 against the binary resist): Effects 2 SCHOOL_DAMAGE, 64 TRIGGER 573320, 31 WEAPON_PERCENT_DAMAGE, no energize of its own. Owner decision 2026-12-01 (Q-ex-1, Reaper ADR 0030): the gain is Energize Runic Power 355461, the donor Reap and Dirge use; server rule {30, <ranks>, 355461, 1, TriggerSpell, FirstSuccessfulHostileTarget} casts it once per cast on the first successful hostile target. Energize Runic Power 355461 (Effect[0] 30 ENERGIZE MiscValue 6, EffectBasePoints 69 + EffectDieSides 61: 70..130 raw, 7..13 Runic Power). Soul Infusion, 3 Reaped Souls and 823764 set and Runic Power 0 before each cast, 6 polls of 250 ms per cast (past the 1250 ms GCD); every single 355461 event after 20 real casts must be at least 70, the bottom of the DBC roll, at least 10 events; the opposite bound is the paired entry. Expected written before the run from the DBC. Reference search 2026-11-30: coa-history holds 0 SPELL_ENERGIZE events of 355461 in 186 logs (positive control: 525081 Energize +5 Focus, 37,658 player events), so no live amount exists; Spell.dbc governs."
+      "observe_source": "Soulrend 572342 (CasterAuraSpell Soul Infusion 803031, consumes 3 Reaped Souls; 823764 against the binary resist): Effects 2 SCHOOL_DAMAGE, 64 TRIGGER 573320, 31 WEAPON_PERCENT_DAMAGE, no energize of its own. Owner decision 2026-12-01 (Reaper ADR 0032, supersedes the 355461 amount of ADR 0030; evidence level: player recollection, the donors are DO_NOT_LOG so the 186 combat logs hold no SPELL_ENERGIZE line of any Reaper Runic Power spell): the gain is a 200..300 raw roll (20..30 Runic Power); no DBC donor rolls that range, so AscensionReaperRunicPowerGains.cpp sends EnergizeBySpell 359504 with urand(200, 300) once per cast on the first successful hostile target (no spell modifier applies). Soul Infusion, 3 Reaped Souls and 823764 set and Runic Power 0 before each cast; every single 359504 event after 20 real casts must be at least 200, the bottom of the roll; 6 polls of 250 ms per cast (past the 1250 ms GCD), at least 10 events; the opposite bound is the paired entry. Expected written before the run."
     },
     {
       "spell": 572342,
-      "name": "Soulrend (Runic Power at most 130 per cast)",
+      "name": "Soulrend (Runic Power at most 300 per cast)",
       "kind": "energize_range",
       "variant": "rp_high",
       "label_suffix": "rp_high",
       "quote": "generating Runic Power and causing your attacks to ignore $573320s1% of their Armor for $573320d.",
       "cast_spell": 572342,
-      "energize_spell": 355461,
+      "energize_spell": 359504,
       "bound": "high",
       "caster_auras": [
         [
@@ -20553,11 +20569,11 @@
           1
         ]
       ],
-      "high": 130,
+      "high": 300,
       "casts": 20,
       "minimum_events": 10,
       "polls_per_cast": 6,
-      "observe_source": "Soulrend 572342 (CasterAuraSpell Soul Infusion 803031, consumes 3 Reaped Souls; 823764 against the binary resist): Effects 2 SCHOOL_DAMAGE, 64 TRIGGER 573320, 31 WEAPON_PERCENT_DAMAGE, no energize of its own. Owner decision 2026-12-01 (Q-ex-1, Reaper ADR 0030): the gain is Energize Runic Power 355461, the donor Reap and Dirge use; server rule {30, <ranks>, 355461, 1, TriggerSpell, FirstSuccessfulHostileTarget} casts it once per cast on the first successful hostile target. Energize Runic Power 355461 (Effect[0] 30 ENERGIZE MiscValue 6, EffectBasePoints 69 + EffectDieSides 61: 70..130 raw, 7..13 Runic Power). Soul Infusion, 3 Reaped Souls and 823764 set and Runic Power 0 before each cast, 6 polls of 250 ms per cast (past the 1250 ms GCD); every single 355461 event after 20 real casts must be at most 130, the top of the DBC roll, at least 10 events; the opposite bound is the paired entry. Expected written before the run from the DBC. Reference search 2026-11-30: coa-history holds 0 SPELL_ENERGIZE events of 355461 in 186 logs (positive control: 525081 Energize +5 Focus, 37,658 player events), so no live amount exists; Spell.dbc governs."
+      "observe_source": "Soulrend 572342 (CasterAuraSpell Soul Infusion 803031, consumes 3 Reaped Souls; 823764 against the binary resist): Effects 2 SCHOOL_DAMAGE, 64 TRIGGER 573320, 31 WEAPON_PERCENT_DAMAGE, no energize of its own. Owner decision 2026-12-01 (Reaper ADR 0032, supersedes the 355461 amount of ADR 0030; evidence level: player recollection, the donors are DO_NOT_LOG so the 186 combat logs hold no SPELL_ENERGIZE line of any Reaper Runic Power spell): the gain is a 200..300 raw roll (20..30 Runic Power); no DBC donor rolls that range, so AscensionReaperRunicPowerGains.cpp sends EnergizeBySpell 359504 with urand(200, 300) once per cast on the first successful hostile target (no spell modifier applies). Soul Infusion, 3 Reaped Souls and 823764 set and Runic Power 0 before each cast; every single 359504 event after 20 real casts must be at most 300, the top of the roll; 6 polls of 250 ms per cast (past the 1250 ms GCD), at least 10 events; the opposite bound is the paired entry. Expected written before the run."
     },
     {
       "spell": 573071,
@@ -20614,7 +20630,7 @@
     },
     {
       "spell": 573071,
-      "name": "Withering Touch (Runic Power of one cast in the 355461 roll, 70..130)",
+      "name": "Withering Touch (Runic Power of one cast in the 200..300 roll)",
       "kind": "metric_delta",
       "variant": "runic_power",
       "label_suffix": "runic_power",
@@ -20634,7 +20650,7 @@
         "power": 6
       },
       "before_expected": 0,
-      "expected": 100,
+      "expected": 250,
       "wait_ms": 1000,
       "expire_ms": 500,
       "void_on_cast_failure": true,
@@ -20658,10 +20674,10 @@
           "caster"
         ]
       ],
-      "observe_source": "Withering Touch 573071 (CasterAuraSpell Soul Infusion 803031, consumes 3 Reaped Souls; 823764 against the 12% binary resist of the dummy, so every cast lands): Effect[0] aura 101 only, no energize of its own. Owner decision 2026-12-01 (Q-ex-1, Reaper ADR 0030): the gain is Energize Runic Power 355461, the donor Reap and Dirge use; server rule {30, <ranks>, 355461, 1, TriggerSpell, FirstSuccessfulHostileTarget} casts it once per cast on the first successful hostile target. Energize Runic Power 355461 (Effect[0] 30 ENERGIZE MiscValue 6, EffectBasePoints 69 + EffectDieSides 61: 70..130 raw, 7..13 Runic Power). Runic Power set to 0 with regeneration off: 0 in the uncast before phase (control), at least 70 and at most 130 after one real cast; the former fixed 150 placeholder reads outside the band. Expected written before the run. Reference search 2026-11-30: coa-history holds 0 SPELL_ENERGIZE events of 355461 in 186 logs (positive control: 525081 Energize +5 Focus, 37,658 player events), so no live amount exists; Spell.dbc governs.",
+      "observe_source": "Withering Touch 573071 (CasterAuraSpell Soul Infusion 803031, consumes 3 Reaped Souls; 823764 against the 12% binary resist of the dummy, so every cast lands): Effect[0] aura 101 only, no energize of its own. Owner decision 2026-12-01 (Reaper ADR 0032, supersedes the 355461 amount of ADR 0030; evidence level: player recollection, the donors are DO_NOT_LOG so the 186 combat logs hold no SPELL_ENERGIZE line of any Reaper Runic Power spell): the gain is a 200..300 raw roll (20..30 Runic Power); no DBC donor rolls that range, so AscensionReaperRunicPowerGains.cpp sends EnergizeBySpell 359504 with urand(200, 300) once per cast on the first successful hostile target (no spell modifier applies). Runic Power set to 0 with regeneration off: 0 in the uncast before phase (control), at least 200 and at most 300 after one real cast; the former 355461 roll (70..130) reads below the band. Expected written before the run.",
       "tolerance": 0,
-      "after_at_least": 70,
-      "after_at_most": 130
+      "after_at_least": 200,
+      "after_at_most": 300
     },
     {
       "spell": 573071,
@@ -20675,7 +20691,7 @@
       "target": "dummy",
       "metric": "spell_energize_count",
       "fields": {
-        "spell": 355461
+        "spell": 359504
       },
       "phase_auras": [
         [
@@ -20703,17 +20719,17 @@
       "wait_ms": 1000,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Withering Touch 573071 (CasterAuraSpell Soul Infusion 803031, consumes 3 Reaped Souls; 823764 against the 12% binary resist of the dummy, so every cast lands): Effect[0] aura 101 only, no energize of its own. Owner decision 2026-12-01 (Q-ex-1, Reaper ADR 0030): the gain is Energize Runic Power 355461, the donor Reap and Dirge use; server rule {30, <ranks>, 355461, 1, TriggerSpell, FirstSuccessfulHostileTarget} casts it once per cast on the first successful hostile target. Count of 355461 energize events by the caster: 0 in the uncast before phase (control), exactly 1 after one real cast. Expected written before the run. Reference search 2026-11-30: coa-history holds 0 SPELL_ENERGIZE events of 355461 in 186 logs (positive control: 525081 Energize +5 Focus, 37,658 player events), so no live amount exists; Spell.dbc governs."
+      "observe_source": "Withering Touch 573071 (CasterAuraSpell Soul Infusion 803031, consumes 3 Reaped Souls; 823764 against the 12% binary resist of the dummy, so every cast lands): Effect[0] aura 101 only, no energize of its own. Owner decision 2026-12-01 (Reaper ADR 0032, supersedes the 355461 amount of ADR 0030; evidence level: player recollection, the donors are DO_NOT_LOG so the 186 combat logs hold no SPELL_ENERGIZE line of any Reaper Runic Power spell): the gain is a 200..300 raw roll (20..30 Runic Power); no DBC donor rolls that range, so AscensionReaperRunicPowerGains.cpp sends EnergizeBySpell 359504 with urand(200, 300) once per cast on the first successful hostile target (no spell modifier applies). Count of 359504 energize events by the caster: 0 in the uncast before phase (control), exactly 1 after one real cast. Expected written before the run."
     },
     {
       "spell": 573071,
-      "name": "Withering Touch (Runic Power at least 70 per cast)",
+      "name": "Withering Touch (Runic Power at least 200 per cast)",
       "kind": "energize_range",
       "variant": "rp_low",
       "label_suffix": "rp_low",
       "quote": "and increasing their Magic damage taken by $573076s1% for $d, and generates Runic Power.",
       "cast_spell": 573071,
-      "energize_spell": 355461,
+      "energize_spell": 359504,
       "bound": "low",
       "caster_auras": [
         [
@@ -20729,21 +20745,21 @@
           1
         ]
       ],
-      "low": 70,
+      "low": 200,
       "casts": 20,
       "minimum_events": 10,
       "polls_per_cast": 6,
-      "observe_source": "Withering Touch 573071 (CasterAuraSpell Soul Infusion 803031, consumes 3 Reaped Souls; 823764 against the 12% binary resist of the dummy, so every cast lands): Effect[0] aura 101 only, no energize of its own. Owner decision 2026-12-01 (Q-ex-1, Reaper ADR 0030): the gain is Energize Runic Power 355461, the donor Reap and Dirge use; server rule {30, <ranks>, 355461, 1, TriggerSpell, FirstSuccessfulHostileTarget} casts it once per cast on the first successful hostile target. Energize Runic Power 355461 (Effect[0] 30 ENERGIZE MiscValue 6, EffectBasePoints 69 + EffectDieSides 61: 70..130 raw, 7..13 Runic Power). Soul Infusion, 3 Reaped Souls and 823764 set and Runic Power 0 before each cast, 6 polls of 250 ms per cast (past the 1250 ms GCD); every single 355461 event after 20 real casts must be at least 70, the bottom of the DBC roll, at least 10 events; the opposite bound is the paired entry. Expected written before the run from the DBC. Reference search 2026-11-30: coa-history holds 0 SPELL_ENERGIZE events of 355461 in 186 logs (positive control: 525081 Energize +5 Focus, 37,658 player events), so no live amount exists; Spell.dbc governs."
+      "observe_source": "Withering Touch 573071 (CasterAuraSpell Soul Infusion 803031, consumes 3 Reaped Souls; 823764 against the 12% binary resist of the dummy, so every cast lands): Effect[0] aura 101 only, no energize of its own. Owner decision 2026-12-01 (Reaper ADR 0032, supersedes the 355461 amount of ADR 0030; evidence level: player recollection, the donors are DO_NOT_LOG so the 186 combat logs hold no SPELL_ENERGIZE line of any Reaper Runic Power spell): the gain is a 200..300 raw roll (20..30 Runic Power); no DBC donor rolls that range, so AscensionReaperRunicPowerGains.cpp sends EnergizeBySpell 359504 with urand(200, 300) once per cast on the first successful hostile target (no spell modifier applies). Soul Infusion, 3 Reaped Souls and 823764 set and Runic Power 0 before each cast; every single 359504 event after 20 real casts must be at least 200, the bottom of the roll; 6 polls of 250 ms per cast (past the 1250 ms GCD), at least 10 events; the opposite bound is the paired entry. Expected written before the run."
     },
     {
       "spell": 573071,
-      "name": "Withering Touch (Runic Power at most 130 per cast)",
+      "name": "Withering Touch (Runic Power at most 300 per cast)",
       "kind": "energize_range",
       "variant": "rp_high",
       "label_suffix": "rp_high",
       "quote": "and increasing their Magic damage taken by $573076s1% for $d, and generates Runic Power.",
       "cast_spell": 573071,
-      "energize_spell": 355461,
+      "energize_spell": 359504,
       "bound": "high",
       "caster_auras": [
         [
@@ -20759,11 +20775,11 @@
           1
         ]
       ],
-      "high": 130,
+      "high": 300,
       "casts": 20,
       "minimum_events": 10,
       "polls_per_cast": 6,
-      "observe_source": "Withering Touch 573071 (CasterAuraSpell Soul Infusion 803031, consumes 3 Reaped Souls; 823764 against the 12% binary resist of the dummy, so every cast lands): Effect[0] aura 101 only, no energize of its own. Owner decision 2026-12-01 (Q-ex-1, Reaper ADR 0030): the gain is Energize Runic Power 355461, the donor Reap and Dirge use; server rule {30, <ranks>, 355461, 1, TriggerSpell, FirstSuccessfulHostileTarget} casts it once per cast on the first successful hostile target. Energize Runic Power 355461 (Effect[0] 30 ENERGIZE MiscValue 6, EffectBasePoints 69 + EffectDieSides 61: 70..130 raw, 7..13 Runic Power). Soul Infusion, 3 Reaped Souls and 823764 set and Runic Power 0 before each cast, 6 polls of 250 ms per cast (past the 1250 ms GCD); every single 355461 event after 20 real casts must be at most 130, the top of the DBC roll, at least 10 events; the opposite bound is the paired entry. Expected written before the run from the DBC. Reference search 2026-11-30: coa-history holds 0 SPELL_ENERGIZE events of 355461 in 186 logs (positive control: 525081 Energize +5 Focus, 37,658 player events), so no live amount exists; Spell.dbc governs."
+      "observe_source": "Withering Touch 573071 (CasterAuraSpell Soul Infusion 803031, consumes 3 Reaped Souls; 823764 against the 12% binary resist of the dummy, so every cast lands): Effect[0] aura 101 only, no energize of its own. Owner decision 2026-12-01 (Reaper ADR 0032, supersedes the 355461 amount of ADR 0030; evidence level: player recollection, the donors are DO_NOT_LOG so the 186 combat logs hold no SPELL_ENERGIZE line of any Reaper Runic Power spell): the gain is a 200..300 raw roll (20..30 Runic Power); no DBC donor rolls that range, so AscensionReaperRunicPowerGains.cpp sends EnergizeBySpell 359504 with urand(200, 300) once per cast on the first successful hostile target (no spell modifier applies). Soul Infusion, 3 Reaped Souls and 823764 set and Runic Power 0 before each cast; every single 359504 event after 20 real casts must be at most 300, the top of the roll; 6 polls of 250 ms per cast (past the 1250 ms GCD), at least 10 events; the opposite bound is the paired entry. Expected written before the run."
     },
     {
       "spell": 561108,
@@ -21822,38 +21838,57 @@
     },
     {
       "spell": 706790,
-      "name": "Backswing (Reap Runic Power at least 120 with the talent)",
+      "name": "Backswing (Reap Runic Power at least 250 with the talent)",
       "kind": "energize_range",
       "variant": "bound_low",
       "label_suffix": "bound_low",
       "quote": "Increases the Runic Power generated by Reap$?s801328[ and Dirge][] by $/10;s1.",
       "cast_spell": 573303,
-      "energize_spell": 355461,
+      "energize_spell": 359504,
       "learn": [
         706790
       ],
       "bound": "low",
-      "low": 120,
+      "low": 250,
       "casts": 20,
       "minimum_events": 10,
       "polls_per_cast": 6,
-      "observe_source": "Reap 573303 grants Runic Power through Energize Runic Power 355461 (Effect[0] 30 ENERGIZE MiscValue 6, BasePoints 69 + DieSides 61: 70..130 raw). Backswing 706790 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 3 (SPELLMOD_EFFECT1) BasePoints 49 + 1 = +50 ($/10;s1 = 5), EffectSpellClassMask[2] 8 = 355461 SpellFamilyFlags[2] 8 (family 36): 120..180 with the talent. ADR 1396 bound judge: every single 355461 event after 20 real Reap casts (Runic Power 0 before each, 6 polls of 250 ms per cast, past the 1250 ms GCD) must be at least 120, at least 10 events; the control roll 70..130 meets this bound on 11 of 61 values, (11/61)^10 = 3.6e-8. Dirge 801328 not known: the Dirge branch is not exercised. Control: bound_high entry."
+      "observe_source": "Backswing 706790 tooltip: \"Increases the Runic Power generated by Reap$?s801328[ and Dirge][] by $/10;s1.\" Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 3 (SPELLMOD_EFFECT1) BasePoints 49 + 1 = 50 ($/10;s1 = 5); its class mask [2] 8 matches 355461 (Dirge keeps the bonus through it) but not 359504 (SpellFamilyFlags[0] 0x2000000), so the Reap arm is Reaper code. Owner decision 2026-12-01 (Reaper ADR 0032, supersedes the 355461 amount of ADR 0030; evidence level: player recollection, the donors are DO_NOT_LOG so the 186 combat logs hold no SPELL_ENERGIZE line of any Reaper Runic Power spell): Reap 573303 grants the fixed 200 of Energize Runic Power +20 359504 (Effect[0] 30 ENERGIZE MiscValue 6, EffectBasePoints 199 + EffectDieSides 1 = 200 raw, 20 Runic Power) once per cast on the first successful hostile target: AscensionReaperRunicPowerGains.cpp sends EnergizeBySpell 359504 with the DBC value plus Backswing 706790 Effect[0] when known; Ghastly Advance (805192/807885, 359504 class mask, Spectre Stride only) does not apply. With Backswing learned every single 359504 event after 20 real Reap 573303 casts (Runic Power 0 before each) must be at least 250 (200 + 50); talent_high caps it at 250, bound_high is the control without the talent (at most 200). Dirge 801328 not known: the Dirge branch keeps the DBC class mask on 355461 and is not exercised here. 6 polls of 250 ms per cast (past the 1250 ms GCD), at least 10 events; the opposite bound is the paired entry. Expected written before the run."
     },
     {
       "spell": 706790,
-      "name": "Backswing (Reap Runic Power at most 130 without the talent, control)",
+      "name": "Backswing (Reap Runic Power at most 250 with the talent)",
+      "kind": "energize_range",
+      "variant": "talent_high",
+      "label_suffix": "talent_high",
+      "quote": "Increases the Runic Power generated by Reap$?s801328[ and Dirge][] by $/10;s1.",
+      "cast_spell": 573303,
+      "energize_spell": 359504,
+      "learn": [
+        706790
+      ],
+      "bound": "high",
+      "casts": 20,
+      "minimum_events": 10,
+      "polls_per_cast": 6,
+      "observe_source": "Backswing 706790 tooltip: \"Increases the Runic Power generated by Reap$?s801328[ and Dirge][] by $/10;s1.\" Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 3 (SPELLMOD_EFFECT1) BasePoints 49 + 1 = 50 ($/10;s1 = 5); its class mask [2] 8 matches 355461 (Dirge keeps the bonus through it) but not 359504 (SpellFamilyFlags[0] 0x2000000), so the Reap arm is Reaper code. Owner decision 2026-12-01 (Reaper ADR 0032, supersedes the 355461 amount of ADR 0030; evidence level: player recollection, the donors are DO_NOT_LOG so the 186 combat logs hold no SPELL_ENERGIZE line of any Reaper Runic Power spell): Reap 573303 grants the fixed 200 of Energize Runic Power +20 359504 (Effect[0] 30 ENERGIZE MiscValue 6, EffectBasePoints 199 + EffectDieSides 1 = 200 raw, 20 Runic Power) once per cast on the first successful hostile target: AscensionReaperRunicPowerGains.cpp sends EnergizeBySpell 359504 with the DBC value plus Backswing 706790 Effect[0] when known; Ghastly Advance (805192/807885, 359504 class mask, Spectre Stride only) does not apply. With Backswing learned every single 359504 event after 20 real Reap 573303 casts (Runic Power 0 before each) must be at most 250; with bound_low (at least 250) every gain is exactly 200 + 50 = 250. 6 polls of 250 ms per cast (past the 1250 ms GCD), at least 10 events; the opposite bound is the paired entry. Expected written before the run.",
+      "high": 250
+    },
+    {
+      "spell": 706790,
+      "name": "Backswing (Reap Runic Power at most 200 without the talent, control)",
       "kind": "energize_range",
       "variant": "bound_high",
       "label_suffix": "bound_high",
       "quote": "Increases the Runic Power generated by Reap$?s801328[ and Dirge][] by $/10;s1.",
       "cast_spell": 573303,
-      "energize_spell": 355461,
+      "energize_spell": 359504,
       "bound": "high",
-      "high": 130,
+      "high": 200,
       "casts": 20,
       "minimum_events": 10,
       "polls_per_cast": 6,
-      "observe_source": "Control of bound_low: the same 20 Reap 573303 casts without Backswing 706790; every 355461 event must be at most 130 (70..130 raw, BasePoints 69 + DieSides 61), at least 10 events; the treatment roll 120..180 meets this bound on 11 of 61 values, (11/61)^10 = 3.6e-8, so a +50 applied without the talent alerts here."
+      "observe_source": "Control of bound_low: the same 20 Reap 573303 casts without Backswing 706790; every 359504 event must be at most 200 (359504 BasePoints 199 + DieSides 1), so a +50 applied without the talent alerts here. Backswing 706790 tooltip: \"Increases the Runic Power generated by Reap$?s801328[ and Dirge][] by $/10;s1.\" Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 3 (SPELLMOD_EFFECT1) BasePoints 49 + 1 = 50 ($/10;s1 = 5); its class mask [2] 8 matches 355461 (Dirge keeps the bonus through it) but not 359504 (SpellFamilyFlags[0] 0x2000000), so the Reap arm is Reaper code. Owner decision 2026-12-01 (Reaper ADR 0032, supersedes the 355461 amount of ADR 0030; evidence level: player recollection, the donors are DO_NOT_LOG so the 186 combat logs hold no SPELL_ENERGIZE line of any Reaper Runic Power spell): Reap 573303 grants the fixed 200 of Energize Runic Power +20 359504 (Effect[0] 30 ENERGIZE MiscValue 6, EffectBasePoints 199 + EffectDieSides 1 = 200 raw, 20 Runic Power) once per cast on the first successful hostile target: AscensionReaperRunicPowerGains.cpp sends EnergizeBySpell 359504 with the DBC value plus Backswing 706790 Effect[0] when known; Ghastly Advance (805192/807885, 359504 class mask, Spectre Stride only) does not apply. 6 polls of 250 ms per cast (past the 1250 ms GCD), at least 10 events; the opposite bound is the paired entry. Expected written before the run."
     },
     {
       "spell": 805188,
