@@ -30311,6 +30311,37 @@
       "observe_source": "The same cast as damage_base at a spell power of 5000 (hit_arm): 280 to 307 + 0.4 x 5000 = 2280 to 2307, which excludes a missing spell power term (280 to 307) and a coefficient 10% off (2080 or 2480 to 2507). Reference search 2026-12-01 (coa-history spell, 186 logs): 502903: 4 casts and 4 damage events (601 to 1030) in 1 log; the installed /srv/coa/server-data/dbc Spell.dbc governs."
     },
     {
+      "spell": 502903,
+      "gate_spell": 807600,
+      "name": "Venom Fang (trial: Brood Mark gained per Fang without and with Widow's Kiss 807600)",
+      "kind": "metric_delta",
+      "variant": "mark_gate_trial",
+      "label_suffix": "mark_gate_trial",
+      "quote": "Applies 1 Brood Mark",
+      "trigger_spell": 502903,
+      "target": "dummy",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          92143,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804972
+      },
+      "before_expected": 1,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Venom Fang 502903 tooltip $?s807600[Applies 1 Brood Mark]: 807600 (Widow's Kiss passive) only selects the text branch; the mark comes from Brood Marks 92143 (entry 92143 applies_mark). Brood Marks 92143 is held on the caster in both phases; one real Venom Fang at the dummy before Widow's Kiss 807600 is learned (1 mark) and one after (2: Brood Mark 804972 has DurationIndex 21 = infinite, so the first mark carries over). Trial only (rootcause c12 Q3): both phases add one mark, so the gate does not separate 807600's contribution; not a ledger label."
+    },
+    {
       "spell": 503172,
       "name": "Claw Strike (damage at the reference stats: [199, 219])",
       "kind": "metric_delta",
@@ -30759,6 +30790,62 @@
       "void_on_cast_failure": true,
       "player_spell_power": 20000,
       "observe_source": "Venom Bolt 573334 (level 60 rank of 800869, BaseLevel 56, MaxLevel 61, cast time index 14, 13% base mana) Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE Nature, BasePoints 477, DieSides 49, RealPointsPerLevel 8.84 over BaseLevel 56: int(4 x 8.84) = 35, so the roll is 477 + 35 + [1..49] = [513, 561] ($m1). The class coefficient row {573334, effect 0, spell power 0.814} (AscensionVenomancerData.h:155) matches the tooltip $spn*.814. Precondition 984954 prevents critical hits; the read is spell_damage_with_resist_total (a plain total reads low on a partial resist roll). Arm dmg_sp20000: the term is 0.814 x 20000 = 16280, so [16793, 16841]. One real cast at the dummy, read 3500 ms after it; control: 0 before the cast. The conditional healing reduction of the clause (560282) is another claim. Reference search 2026-12-01 (coa-history spell 573334: 111 SPELL_DAMAGE events in 3 logs, min 212, max 4640, mean 1543 (aggregates only)); ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 573334,
+      "name": "Venom Bolt (with Blightcap Ingestion a hit applies one Blightcaps 800868 to the dummy)",
+      "kind": "metric_delta",
+      "variant": "blightcaps",
+      "label_suffix": "blightcaps",
+      "quote": "and reducing healing received by $800868s1% for $800868d",
+      "trigger_spell": 573334,
+      "gate_spell": 560282,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 1500,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 800868,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Venom Bolt 573334 tooltip $?s560282[ and reducing healing received by $800868s1% for $800868d, stacking $800868u times]: Blightcaps 800868 (Effect[0] aura 118 SPELL_AURA_MOD_HEALING_PCT, BasePoints -16 = -15%, DurationIndex 1 = 10000 ms, StackAmount 2, TargetA TARGET_UNIT_TARGET_ENEMY) is cast at the hit target by AscensionVenomancerAbilities.cpp OnSpellHitResult when a rank of Venom Bolt 800869 hits and the caster has Blightcap Ingestion 560282 (Venomancer ADR 0029). One real Venom Bolt 573334 (3000 ms cast, speed 40) at the dummy, read 3500 ms after the cast start, before the passive 560282 is learned (control: 0) and after it (1 stack owned by the caster): a missing application reads 0, a double application 2. Live: Sub 2026-08-02 20:33:23.233 and 20:38:27.148 (log 2026-08-02-18.28.55) Blightcaps SPELL_AURA_APPLIED at Gri'lek right after a Venom Bolt 573334 cast start, SPELL_AURA_APPLIED_DOSE 2 on the next bolt; coa-history spell 800868: applied/dosed by Sub and Noghri (Venom Bolt 502873) and Spiderwom. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 573334,
+      "name": "Venom Bolt (with Blightcap Ingestion three hits leave Blightcaps at its 2-stack cap)",
+      "kind": "metric_delta",
+      "variant": "blightcaps_cap",
+      "label_suffix": "blightcaps_cap",
+      "quote": "stacking $800868u times",
+      "trigger_spell": 573334,
+      "gate_spell": 560282,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 1500,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 800868,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 10500,
+      "void_on_cast_failure": true,
+      "observe_source": "Blightcaps 800868 StackAmount 2 ($800868u = 2), DurationIndex 1 = 10000 ms, applied by each Venom Bolt hit while Blightcap Ingestion 560282 is known (AscensionVenomancerAbilities.cpp OnSpellHitResult, Venomancer ADR 0029; entry blightcaps proves 1 per hit). Three real Venom Bolt 573334 casts at the dummy (two setup casts spaced 3600 ms for the 3000 ms cast time, then the trigger cast, read 3500 ms after it; each hit refreshes the 10 s duration) in both phases: before 560282 is learned 0 (control), after it 2 (one per hit would reach 3 without the cap, no stacking reads 1). The phases are 10500 ms apart (no Blightcaps exists before, so nothing carries over). Live: Sub 2026-08-02 20:33:24.590 and 20:38:28.526 SPELL_AURA_APPLIED_DOSE 2 (log 2026-08-02-18.28.55), no dose above 2 in coa-history spell 800868. Expected values come from the tooltip and /srv/coa/server-data/dbc only.",
+      "setup_casts": [
+        573334,
+        573334
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 3600
     },
     {
       "spell": 572038,
@@ -34168,6 +34255,43 @@
       "observe_source": "Parasite 800921 carries SPELL_ATTR0_NOT_IN_COMBAT_ONLY_PEACEFUL (Spell.dbc Attributes 304218112), refused in combat by the script with SPELL_FAILED_BAD_TARGETS (12, AscensionVenomancerAbilities.cpp:78; the stock SPELL_FAILED_AFFECTING_COMBAT check at Spell.cpp:5960 is not reached first). Parasite 800921 needs Skulk 800843 (CasterAuraSpell set in AscensionVenomancerContracts.cpp:266-268, ONLY_STEALTHED), a player target and no combat (AscensionVenomancerAbilities.cpp:78-79); the caster is rooted on the host (AscensionVenomancerAuras.cpp:57-67). The grouped ally stands 10 yd away. Control (before phase): Skulk is cast, Parasite is not. The after phase first has the caster hit the dummy with Venom Fang 502903 (combat), then casts Skulk at itself, then Parasite at the ally: refused with 12 (SPELL_FAILED_BAD_TARGETS, the script check IsInCombat); the before phase attempts the cast with no Skulk and no combat and reads 95 (SPELL_FAILED_ONLY_STEALTHED, the stealth check comes first); the embed entry is the same cast with Skulk out of combat, which succeeds. Reference search 2026-12-01: coa-history spell 800921: 11 SPELL_CAST_FAILED in 4 logs (no cast landed in the logs); 807758 and 804003: 0 events in 186 logs; ~/CoaServer/reference ascension-data advancement.tsv and sidekick data.js list Parasite; the installed /srv/coa/server-data/dbc Spell.dbc governs. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
     },
     {
+      "spell": 800921,
+      "kind": "metric_delta",
+      "trigger_spell": 800921,
+      "target": "ally",
+      "measure_actor": "caster",
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 10
+      },
+      "setup_casts": [
+        800843
+      ],
+      "setup_wait_ms": 1500,
+      "cast_power": 100,
+      "expire_ms": 12000,
+      "name": "Parasite (the cast is refused without Skulking and allowed with it)",
+      "variant": "requires_skulking",
+      "label_suffix": "requires_skulking",
+      "quote": "Requires Skulking",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 800921
+      },
+      "before_expected": 95,
+      "expected": 0,
+      "wait_ms": 1500,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_only_after": true,
+      "observe_source": "Parasite 800921 tooltip $?a520890[][]Requires Skulking. AscensionVenomancerContracts.cpp:270-272 sets its CasterAuraSpell to Skulk 800843 (the raw DBC value 800841 is replaced), Parasite carries SPELL_ATTR0_ONLY_STEALTHED (checked first, SPELL_FAILED_ONLY_STEALTHED 95), and Skulk applies 520890 (AscensionVenomancerAuras.cpp Skulk apply) and removes it with itself. Cloned from combat_blocked without the Venom Fang combat setup: the grouped ally stands 10 yd away, nobody is in combat. Before phase: Parasite at the ally without Skulk is refused with 95; after phase: Skulk 800843 is cast at the caster, then Parasite at the ally is accepted (no failure recorded: 0; the embed entry reads the host aura of the same cast). Reference search 2026-12-01: coa-history spell 800921: 11 SPELL_CAST_FAILED in 4 logs (energy, cooldown, dead, addon strings), nothing on the requirement. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
       "spell": 805141,
       "name": "Wasp Form (the cast is refused in combat)",
       "kind": "metric_delta",
@@ -35327,6 +35451,31 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "Miasma 570208 Effect[0] PERSISTENT_AREA_AURA aura 3 PERIODIC_DAMAGE, BasePoints 56 + DieSides 2 ($m1 = 57 or 58), EffectAmplitude 2000, DurationIndex 29 = 12000 ms, SPELL_ATTR5_EXTRA_INITIAL_PERIOD (a tick on apply). The tooltip ${$m1*$<scalingbp>+$spn*0.125} multiplies $m1 by the CoA level curve $scalingbp = 0.0267291844 + 0.0048541098 x 60 + 0.0001859598 x 60^2 = 0.98745 at level 60 (the formula of the Mushroom 504543 and Wicked Poison 707234 on the same class, SpellDescriptionVariables; the precedent entries 504543 and 707234): 56.28 to 57.27 per tick, plus 0.125 x spell power. One real Miasma 570208 at the dummy (cast directly, as the entries cloud_duration and cloud_targets; spell crit removed 984954, no resist 823764; its 2000 ms cast time, then the first six ticks at 0, 2, 4, 6, 8 and 10 s of the cloud, read 13500 ms after the cast start) are summed. At spell power 20000 each tick adds int(0.125 x 20000) = 2500: six ticks sum to [15336, 15342] (a coefficient of 0.25 or 0 moves the sum by 15000). The before phase makes no cast (control: 0). Reference search 2026-12-01: coa-history spell 570208 (186 logs): 0 events (no cast in the logs); ~/CoaServer/reference bindmysoul snapshot grep by name: nothing beyond the tooltip for the value; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 570208,
+      "name": "Miasma (with Lethargy 573307 a Miasma tick applies Lethargy 804979 to the dummy)",
+      "kind": "metric_delta",
+      "variant": "lethargy",
+      "label_suffix": "lethargy",
+      "quote": "and applying Lethargy to them",
+      "trigger_spell": 570208,
+      "gate_spell": 573307,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 1500,
+      "metric": "aura",
+      "fields": {
+        "spell": 804979,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 12500,
+      "void_on_cast_failure": true,
+      "observe_source": "Miasma 570208 tooltip $?s573307[ and applying Lethargy to them]: with the Lethargy passive 573307 (Effect[0] aura 42 PROC_TRIGGER_SPELL 804979, spell_proc all flags, hit phase) the Miasma damage ticks cast Lethargy 804979 (DurationIndex 31 = 8000 ms) at the enemy: AscensionVenomancerEvents.cpp Check case 573307 passes damage from Wilt 804982 or Miasma 570208 (Venomancer ADR 0030), Proc casts 804979. One real Miasma 570208 at the dummy (2000 ms cast, PERSISTENT_AREA_AURA with SPELL_ATTR5_EXTRA_INITIAL_PERIOD: a tick on apply), read 3000 ms after the cast start, before 573307 is learned (control: 0) and after it (1, owned by the caster); no Wilt is cast. The phases are 12500 ms apart so the first cloud (12000 ms) has ended. Reference search 2026-12-02: coa-history spell 570208 (186 logs): 0 events; 804979 applied by Toxicveno, Retox, Sub, Spiderwom (source spell not separable). Expected values come from the tooltip and /srv/coa/server-data/dbc only."
     },
     {
       "spell": 807243,
