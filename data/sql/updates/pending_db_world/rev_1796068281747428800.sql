@@ -81,7 +81,8 @@ UPDATE `item_template` SET `Flags` = `Flags` | 2048 WHERE `entry` IN (
     12845  -- Medallion of Faith
 );
 
--- Dungeon lootables that despawn on loot stay gone for the rest of the run (instance spawns only)
+-- Listed dungeon lootable objects that despawn on loot stay gone for the rest of the run.
+-- Only `gameobject` spawns of these entries on instance maps change; creatures and open-world spawns are untouched.
 UPDATE `gameobject` `g`
 JOIN `instance_template` `i` ON `i`.`map` = `g`.`map`
 SET `g`.`spawntimesecs` = 604800
