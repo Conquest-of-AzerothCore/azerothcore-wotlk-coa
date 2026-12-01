@@ -35618,7 +35618,8 @@
       "metric": "spell_heal_total",
       "fields": {
         "spell": 800870,
-        "target": "caster"
+        "target": "caster",
+        "critical": true
       },
       "before_expected": 1000,
       "expected": 2200,
@@ -35627,7 +35628,7 @@
       "wait_ms": 2600,
       "expire_ms": 2600,
       "void_on_cast_failure": true,
-      "observe_source": "Surprise Strategy 706035 casts 504211 on the caster after a critical hit (AscensionVenomancerEvents.cpp:102, :266); 504211 Effect[0] aura 108 ADD_PCT_MODIFIER misc 0 SPELLMOD_DAMAGE BasePoints 19 + 1 = 20 ($504211s1) on the class mask of Shadra's Prayer 800870 (SpellFamilyFlags[1] 134217728), whose direct heal is Effect[1] SPELL_EFFECT_HEAL (BasePoints 31, no die sides). A real Serpent's Fang 800946 (a direct Nature hit usable out of any form, 1500 ms global cooldown) with the spell critical rating forced is the critical hit; the same forced rating makes both phases' heals critical, so the direct heals of 800870 on the caster (a running total of its heal events, periodic ticks excluded) read H after the control phase and H + 1.2 H after the treatment phase: the after reading over the before reading is 2.2 (2.0 without the modifier). Spell power 20000 makes each heal about 5000, so rounding is below 0.1%. Control phase: no proc; treatment: the proc is forced. Expected ratio 2.2 +- 0.005 (a 22% or 18% modifier reads 2.22 or 2.18). The forcing fixture (owner ruling O-12, Venomancer ADR 0026: Chance applies SPELLMOD_CHANCE_OF_SUCCESS) makes the roll certain; it is removed and read gone at the end. The reading proves the effect and the gate, not the stated percentage, which stays with the rate entries. Reference search 2026-12-01 (coa-history, 186 logs; ~/CoaServer/reference snapshots carry tooltip text only): coa-history spell 504211 SPELL_AURA_APPLIED 114 events in 3 logs. The installed /srv/coa/server-data/dbc Spell.dbc governs. The Serpent's Fang's 1500 ms global cooldown ends before the Shadra's Prayer cast, 1700 ms after it; Venom Fang is not used because its Spider Form requirement leaves the caster shapeshifted, which Shadra's Prayer refuses (SPELL_FAILED_NOT_SHAPESHIFTED).",
+      "observe_source": "Surprise Strategy 706035 casts 504211 on the caster after a critical hit (AscensionVenomancerEvents.cpp:102, :266); 504211 Effect[0] aura 108 ADD_PCT_MODIFIER misc 0 SPELLMOD_DAMAGE BasePoints 19 + 1 = 20 ($504211s1) on the class mask of Shadra's Prayer 800870 (SpellFamilyFlags[1] 134217728), whose direct heal is Effect[1] SPELL_EFFECT_HEAL (BasePoints 31, no die sides). A real Serpent's Fang 800946 (a direct Nature hit usable out of any form, 1500 ms global cooldown) with the spell critical rating forced is the critical hit; the same forced rating makes both phases' heals critical, so the critical heals of 800870 on the caster (spell_heal_total with the critical filter, a running total) read H after the control phase and H + 1.2 H after the treatment phase: the after reading over the before reading is 2.2 (2.0 without the modifier). The filter is needed because spell_heal_total also counts the periodic ticks of 800870 Effect[0] (SPELL_AURA_PERIODIC_HEAL, amplitude 3000 ms): the control cast's HoT ticks once, not critically (2628), during the expire wait, and an unfiltered read would add it to the after reading (measured 20141 over 7960 = 2.53); the direct heals are critical under the forced rating, the ticks are not, and the treatment read is taken before its own first tick. Spell power 20000 makes each heal about 5000, so rounding is below 0.1%. Control phase: no proc; treatment: the proc is forced. Expected ratio 2.2 +- 0.005 (a 22% or 18% modifier reads 2.22 or 2.18). The forcing fixture (owner ruling O-12, Venomancer ADR 0026: Chance applies SPELLMOD_CHANCE_OF_SUCCESS) makes the roll certain; it is removed and read gone at the end. The reading proves the effect and the gate, not the stated percentage, which stays with the rate entries. Reference search 2026-12-01 (coa-history, 186 logs; ~/CoaServer/reference snapshots carry tooltip text only): coa-history spell 504211 SPELL_AURA_APPLIED 114 events in 3 logs. The installed /srv/coa/server-data/dbc Spell.dbc governs. The Serpent's Fang's 1500 ms global cooldown ends before the Shadra's Prayer cast, 1700 ms after it; Venom Fang is not used because its Spider Form requirement leaves the caster shapeshifted, which Shadra's Prayer refuses (SPELL_FAILED_NOT_SHAPESHIFTED).",
       "player_spell_power": 20000
     },
     {
@@ -36506,6 +36507,52 @@
       "window_ms": 27500,
       "poll_ms": 100,
       "observe_source": "Lethargy 804979 DurationIndex 31 = 8000 ms ($d, SpellDuration.dbc). Lethargy 573307 casts 804979 at the target on each damage event of the owner's Wilt 804982 (AscensionVenomancerEvents.cpp:194); Wilt is a periodic damage aura (Effect[0] aura 3, EffectAmplitude 3000, DurationIndex 85 = 18000 ms), so each tick refreshes the debuff and no single application anchors the duration: the kind times the removal from the last application (ADR 0593). Control: Wilt at the dummy before 573307 is learned, polled 4000 ms (the first tick at 3000 ms lies inside): no 804979 application. Treatment: Wilt at the dummy after the learn, polled every 100 ms for 27500 ms (the last tick by 18000 ms, the removal by 26000 ms): the bracket from the last rise of the aura_apply_count of 804979 to its removal must lie in the G-19 band 7600 to 8400 ms (10% off, 7200 or 8800 ms, falls outside). Reference search 2026-12-01 (coa-history spell 804979: 147 applications in 4 logs, 510 refreshes in 5 logs); ~/CoaServer/reference snapshots (advancement.tsv, bindmysoul, sidekick) carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 573307,
+      "name": "Lethargy (an enemy takes 5% more Nature damage from the caster: Serpent's Fang per hit [28113, 28203])",
+      "kind": "metric_delta",
+      "variant": "nature_taken",
+      "label_suffix": "nature_taken",
+      "quote": "Damage dealt by your Wilt now applies Lethargy to affected enemies.",
+      "trigger_spell": 552783,
+      "gate_spell": 573307,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1500,
+      "setup_casts": [
+        804982
+      ],
+      "setup_wait_ms": 3600,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_with_resist_total",
+      "fields": {
+        "spell": 552783,
+        "target": "dummy"
+      },
+      "ratio_to_metric": {
+        "metric": "spell_damage_count",
+        "fields": {
+          "spell": 552783,
+          "target": "dummy"
+        },
+        "increments": true
+      },
+      "before_expected": 26817.5,
+      "expected": 28158,
+      "tolerance": 45,
+      "wait_ms": 3500,
+      "expire_ms": 20500,
+      "void_on_cast_failure": true,
+      "player_spell_power": 20000,
+      "observe_source": "Clause \"and increases their Nature Damage taken from you by $s3%\" (the 804979 tooltip that 573307 embeds as @s:804979:0@; the entry quotes the 573307 text because the quote must be in its own tooltip). Lethargy 804979 Effect[2] SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN (aura 271) misc 8 (Nature), BasePoints 4 + DieSides 1 = 5 ($s3, read as aura_amount 5 on a real application), taken from the applying caster only (Unit::SpellDamageBonusTaken, Unit.cpp:10214-10222, AuraEffect::IsAffectedOnSpell). Lethargy 573307 applies it on a Wilt 804982 tick (first tick 3000 ms after the cast), so Wilt is a real setup cast at the dummy in both phases, 3600 ms before one Serpent's Fang 552783 (instant Nature, [775, 860] + 1.3 x 20000 spell power = [26775, 26860] unmodified, entry 552783 dmg_sp20000); the 984954 aura (-1000% spell crit) prevents critical hits. The read is spell_damage_with_resist_total divided by spell_damage_count of the same hit (ratio_to_metric increments): the Nature resist of the level 60 dummy (12% on average, 10% steps) takes 10 to 30% off a single landed hit, so the landed amount alone is a random draw; landed plus resisted is the unresisted hit. Control (talent unknown, Wilt cast the same way): [26775, 26860]; with Lethargy [26775, 26860] x 1.05 = [28113, 28203] (expected 28158 +- 45, which also covers the control: 26817.5 +- 45); no effect reads the control range, 5% applied twice 29500 to 29600, and a 3.9% effect (T2 measure) reads at most 27906. Known open point: every application of Lethargy also casts Sporelord 804990 on the caster (804979 Effect[1] SPELL_EFFECT_TRIGGER_SPELL; aura 79 +10% damage done per stack, all schools), so the treatment reads about x1.155 (1.05 x 1.10 after one tick) until the owner rules on it (card Q-v-14, rootcause/c11.md): pending Q-v-14, the expectation is not tuned to it. Reference search 2026-12-01 (coa-history, 186 logs): 804979 138 SPELL_AURA_APPLIED and 493 SPELL_AURA_REFRESH events, 804990 0 events; ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs. Class tuning aura 887017 has 0 points."
     },
     {
       "spell": 552783,
