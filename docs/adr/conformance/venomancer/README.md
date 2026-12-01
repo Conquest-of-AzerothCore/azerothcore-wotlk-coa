@@ -35,3 +35,5 @@ never renumbered once published. Decisions that bind every class stay in `docs/a
 | [0026](0026-venomancer-client-texts-follow-the-server-values.md) | Venomancer client texts follow the server values | accepted |
 | [0027](0027-venomancer-owner-rulings-recorded-in-the-ledger.md) | Venomancer owner rulings recorded in the ledger | accepted |
 | [0028](0028-venomancer-class-rolls-apply-chance-of-success-modifiers.md) | Venomancer class rolls apply chance-of-success modifiers | accepted |
+| [0029](0029-venomancer-blightcap-ingestion-venom-bolt-applies-blightcaps.md) | With Blightcap Ingestion, Venom Bolt applies Blightcaps | accepted |
+| [0030](0030-venomancer-lethargy-also-applies-from-miasma.md) | Lethargy also applies from Miasma | accepted |
