@@ -299,7 +299,8 @@
     "spell": 300974,
     "clause": "Reduces damage taken by all party and raid members by $s1%.",
     "labels": [
-      "300974 effect_value e0 #0"
+      "300974 behaviour_hit_ratio damage_taken",
+      "300974 behaviour_metric_delta ally_aura"
     ],
     "kind": "claim"
   },
@@ -316,7 +317,7 @@
     "spell": 300974,
     "clause": "In addition, reduces your chance to be hit by spells by $s2%.",
     "labels": [
-      "300974 effect_value e1 #1"
+      "300974 behaviour_metric_delta hit_taken"
     ],
     "kind": "claim"
   },
@@ -1042,7 +1043,9 @@
     "spell": 504393,
     "clause": "Increases the critical strike chance of all Beetle Form abilities by $s1%.",
     "labels": [
-      "504393 effect_value e0 #0"
+      "504393 behaviour_metric_delta crit_hivebreak",
+      "504393 behaviour_metric_delta crit_crash",
+      "504393 behaviour_metric_delta crit_venomtip"
     ],
     "kind": "claim"
   },
@@ -1244,7 +1247,7 @@
     "spell": 504837,
     "clause": "Reduces the Rage cost of Venomtip Poison by $/10;s1.",
     "labels": [
-      "504837 effect_value e0 #0"
+      "504837 behaviour_metric_delta venomtip_cost"
     ],
     "kind": "claim"
   },
@@ -2679,7 +2682,9 @@
     "spell": 705973,
     "clause": "Reduces the cooldown of Chitin Rush by $/1000;s1 sec",
     "labels": [
-      "705973 effect_value e0 #0"
+      "705973 cost_gate 803570 cooldown_cut without",
+      "705973 cost_gate 803570 cooldown_cut with",
+      "705973 cost_gate 803570 cooldown_cut beyond"
     ],
     "kind": "claim"
   },
@@ -2687,7 +2692,7 @@
     "spell": 705973,
     "clause": "and increases its damage by $s2%.",
     "labels": [
-      "705973 effect_value e1 #1"
+      "705973 behaviour_metric_delta rush_damage"
     ],
     "kind": "claim"
   },
@@ -2695,7 +2700,7 @@
     "spell": 705975,
     "clause": "Increases the effectiveness of your Venoms by $s1%.",
     "labels": [
-      "705975 effect_value e0 #0"
+      "705975 behaviour_metric_delta slow_effect"
     ],
     "kind": "claim"
   },
@@ -2752,7 +2757,7 @@
       {
         "claim": "for $d",
         "labels": [
-          "705982 spell_duration 705985 #2"
+          "705985 behaviour_metric_delta poison_duration"
         ]
       }
     ],
@@ -2879,7 +2884,7 @@
     "spell": 705999,
     "clause": "Reduces the amount of Rage drained by Carapace Regeneration by $/10;s1.",
     "labels": [
-      "705999 effect_value e0 #0"
+      "705999 behaviour_metric_delta drain"
     ],
     "kind": "claim"
   },
@@ -2934,7 +2939,7 @@
       {
         "claim": "Increases your maximum health by $s1%",
         "labels": [
-          "706002 effect_value e0 #0"
+          "706002 behaviour_metric_delta max_health"
         ]
       },
       {
@@ -2950,7 +2955,8 @@
     "spell": 706006,
     "clause": "Reduces the Rage cost of Hivebreak and Carapace Crash by $/10;s1",
     "labels": [
-      "706006 effect_value e0 #0"
+      "706006 behaviour_metric_delta hivebreak_cost",
+      "706006 behaviour_metric_delta crash_cost"
     ],
     "kind": "claim"
   },
@@ -2958,7 +2964,8 @@
     "spell": 706006,
     "clause": "and increases your chance to hit by $s2%.",
     "labels": [
-      "706006 effect_value e1 #1"
+      "706006 behaviour_metric_delta melee_hit",
+      "706006 behaviour_metric_delta spell_hit"
     ],
     "kind": "claim"
   },
@@ -3785,7 +3792,7 @@
       {
         "claim": "Increases your spell damage by $s1% of your attack power",
         "labels": [
-          "707320 effect_value e0 #0"
+          "707320 behaviour_metric_delta sp_base"
         ]
       },
       {
