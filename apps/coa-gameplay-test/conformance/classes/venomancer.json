@@ -25628,6 +25628,1056 @@
         "ally": 33
       },
       "observe_source": "Toxic Communion 680767 (instant, 30% mana) extends the caster's own Shadra's Balm 800901 (21000 ms, DurationIndex 86) by 15000 ms on every ally of Allies(player, player, Radius): AscensionVenomancerAbilities.cpp:332-335 with Radius the 30 yd of SpellRadius 10 ($a1, Effect[0] radius index 10), searched with Nearby(), a range check on the units around the caster. The caster casts Balm at the grouped ally 2000 ms before Toxic Communion (ally_casts, its base duration ends about 19000 ms after the Toxic Communion cast, the extended one at about 34000 ms) and reads the ally's Balm 22000 ms after the Toxic Communion cast: present if the extension reached it, gone otherwise; the before phase makes no Toxic Communion cast (control: 0). The ally stands 33 yd from the caster along x, 3 yd outside the 30 yd radius: its Balm (21000 ms) is gone at 22000 ms, while the caster's own Mending Mist (setup cast, 10000 ms base) is still there (arm). Reference search 2026-12-01 (coa-history spell 680767, 186 logs): 9 SPELL_CAST_SUCCESS and 2 SPELL_CAST_FAILED, the extension is not logged; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 706021,
+      "name": "Mycelial Replenishment (critical heals +20%)",
+      "kind": "metric_delta",
+      "variant": "crit_heal",
+      "label_suffix": "crit_heal",
+      "quote": "Increases your critical strike chance and critical healing done by $s1%",
+      "trigger_spell": 800926,
+      "target": "caster",
+      "measure_actor": "caster",
+      "setup_casts": [
+        706021
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "force_crit": "spell",
+      "cast_power": 1500,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 800926,
+        "target": "caster",
+        "critical": true
+      },
+      "phase_since": true,
+      "player_spell_power": 50000,
+      "before_expected": 50000,
+      "expected": 60000,
+      "expected_ratio": 1.2,
+      "tolerance": 0.01,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Mycelial Replenishment 706021 Effect[0] aura 50 SPELL_AURA_MOD_CRITICAL_HEALING_AMOUNT, BasePoints 19 + DieSides 1 = +20% ($s1); Unit::SpellCriticalHealingBonus (Unit.cpp:10790-10826) multiplies the whole critical heal by GetTotalAuraMultiplier(SPELL_AURA_MOD_CRITICAL_HEALING_AMOUNT) = 1.20 (the same reading as Blessing of Yogg-Saron 807128 `crit_healing`, the Cultist aura 807312, ratio 1.20). Emerald Veil 800926 (direct heal, cast time 2500 ms) is cast at the caster in both phases with 50000 healing power fixed and spell crits forced (critical heals only): the control phase has no 706021, the treatment phase casts the real 706021 1700 ms before (setup cast, treatment phase only; the 706021 spell is learned from the start so the cast is allowed). The critical heal of each phase alone (phase_since) gives a ratio of 1.20 within 0.01, which excludes 1.0 (no effect), 1.10 (half) and 1.44 (applied twice). Reference search 2026-12-01 (coa-history spell 706021, 186 logs): 0 events (passive); bindmysoul snapshot (~/CoaServer/reference, fetched 2026-09-18, lowest trust) reads 'Increases your critical strike chance and critical healing done by 20% for 20 seconds and instantly restore 30% of your maximum mana, but consumes all stacks of Mycelial Healing on all nearby allies.While active, all periodic critical strikes heal for an additional 20% of the healing done.'; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 706021,
+      "name": "Mycelial Replenishment (lasts 20000 ms: expiry pair)",
+      "kind": "metric_delta",
+      "variant": "duration_expiry",
+      "label_suffix": "duration_expiry",
+      "quote": "for $d",
+      "trigger_spell": 706021,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 706021
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 19000,
+      "expiry_wait_ms": 3400,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          18850,
+          19350
+        ],
+        "expired": [
+          22250,
+          22800
+        ]
+      },
+      "observe_source": "Mycelial Replenishment 706021 DurationIndex 18 = 20000 ms ($d, SpellDuration.dbc), instant cast (CastingTimeIndex 1). The aura is present at a game time of 18850 to 19350 ms after the cast start (above 90% of $d) and absent at 22250 to 22800 ms (above 110% of $d); the before phase withholds the cast (control: 0). Reference search 2026-12-01 (coa-history spell 706021, 186 logs): 0 events (passive); bindmysoul snapshot (~/CoaServer/reference, fetched 2026-09-18, lowest trust) reads 'Increases your critical strike chance and critical healing done by 20% for 20 seconds and instantly restore 30% of your maximum mana, but consumes all stacks of Mycelial Healing on all nearby allies.While active, all periodic critical strikes heal for an additional 20% of the healing done.'; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 706021,
+      "name": "Mycelial Replenishment (restores 30% of maximum mana)",
+      "kind": "metric_delta",
+      "variant": "mana_share",
+      "label_suffix": "mana_share",
+      "quote": "and instantly restore $706022s1% of your maximum mana",
+      "trigger_spell": 706021,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 681318
+      },
+      "ratio_to_metric": {
+        "metric": "max_power",
+        "fields": {
+          "power": 0
+        }
+      },
+      "before_expected": 0,
+      "expected": 0.3,
+      "tolerance": 0.003,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$706022s1 = 30 (706022 Effect[0] 137 SPELL_EFFECT_ENERGIZE_PCT mana, BasePoints 29 + DieSides 1; Spell.dbc). AscensionVenomancerAbilities.cpp:235-237: a cast of 706021 restores CalculatePct(max mana, Amount(706022)) with EnergizeBySpell(681318) (AscensionVenomancer.cpp:215-218). The mana energized by 681318 over the 1500 ms after a real cast, divided by the caster's maximum mana read right after (ratio_to_metric), is 0.30 within 0.003 (integer truncation of 30% of the maximum under 0.0004), which excludes 0.25 and 0.35 and 0.60 (applied twice); the before phase makes no cast (0). Reference search 2026-12-01 (coa-history spell 706021, 186 logs): 0 events (passive); bindmysoul snapshot (~/CoaServer/reference, fetched 2026-09-18, lowest trust) reads 'Increases your critical strike chance and critical healing done by 20% for 20 seconds and instantly restore 30% of your maximum mana, but consumes all stacks of Mycelial Healing on all nearby allies.While active, all periodic critical strikes heal for an additional 20% of the healing done.'; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 706021,
+      "name": "Mycelial Replenishment (periodic critical heals copy 20% of the heal)",
+      "kind": "metric_delta",
+      "variant": "periodic_crit_extra",
+      "label_suffix": "periodic_crit_extra",
+      "quote": "While active, all periodic critical strikes heal for an additional $s3% of the healing done.",
+      "trigger_spell": 800901,
+      "target": "ally",
+      "measure_actor": "caster",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          200000
+        ]
+      },
+      "setup_casts": [
+        706021
+      ],
+      "setup_only_after": true,
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_wait_ms": 1700,
+      "force_crit": "spell",
+      "cast_power": 1500,
+      "phase_auras": [
+        [
+          800912,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 707594,
+        "target": "ally"
+      },
+      "ratio_to_metric": {
+        "metric": "spell_heal_total",
+        "fields": {
+          "spell": 800901,
+          "target": "ally"
+        }
+      },
+      "phase_since": true,
+      "player_spell_power": 100000,
+      "before_expected": 0,
+      "expected": 0.2,
+      "tolerance": 0.01,
+      "wait_ms": 6500,
+      "expire_ms": 21500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s3 = 20 (706021 Effect[2] aura 354, BasePoints 19 + DieSides 1; Spell.dbc). AscensionVenomancerEvents.cpp:125 selects a periodic critical heal of the owner while 706021 is held, :308 casts the heal 707594 (Effect[0] SPELL_EFFECT_HEAL) with CalculatePct(effective heal, Amount(706021,2)) as its base points. Shadra's Balm 800901 (Effect[0] SPELL_AURA_PERIODIC_HEAL every 3000 ms) is cast at a grouped ally injured at 1000 of 200000 with 100000 healing power fixed and spell crits forced: periodic heals can critically strike only while an ABILITY_PERIODIC_CRIT aura covers the spell (AuraEffect::CalcPeriodicCritChance, SpellAuraEffects.cpp:1180-1201), which Vizier Form 800912 (Effect[2] aura 286, class mask word 0 = 1074268161 with the Balm flag 2048) provides; it is set on the caster in both phases as a precondition fixture (set_aura; the claim is the 706021 copy, not the periodic crit), and the control phase's Balm is left to expire (21500 ms) so that the treatment phase creates a fresh aura whose periodic crit chance is computed at creation. The treatment phase casts the real 706021 1700 ms before the Balm (setup cast, treatment phase only). The healing of 707594 on the ally over the first two ticks (6500 ms), divided by the healing of the Balm ticks on it over the same phase (ratio_to_metric, phase_since), is 0 without 706021 (control) and 0.20 with it within 0.01, which excludes 0.10 (half) and 0.40 (applied twice). Reference search 2026-12-01 (coa-history spell 706021, 186 logs): 0 events (passive); bindmysoul snapshot (~/CoaServer/reference, fetched 2026-09-18, lowest trust) reads 'Increases your critical strike chance and critical healing done by 20% for 20 seconds and instantly restore 30% of your maximum mana, but consumes all stacks of Mycelial Healing on all nearby allies.While active, all periodic critical strikes heal for an additional 20% of the healing done.'; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 520153,
+      "name": "Blight Antidote (dispels 2 of 3 curses)",
+      "kind": "dispel_count",
+      "label_suffix": "curse_dispel",
+      "quote": "dispelling $s1 curse effects from them.",
+      "cast_spell": 520153,
+      "debuffs": [
+        [
+          2,
+          [
+            18267,
+            8282,
+            13583
+          ]
+        ]
+      ],
+      "trials": 3,
+      "wait_ms": 1800,
+      "arms": [
+        {
+          "name": "no_cast",
+          "cast": false,
+          "expected": [
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "name": "cast",
+          "expected": [
+            [
+              2,
+              2
+            ]
+          ]
+        }
+      ],
+      "expected_source": "520153 Effect[0] 38 SPELL_EFFECT_DISPEL, EffectMiscValue[0] 2 (DISPEL_CURSE), EffectBasePoints[0] 1 + EffectDieSides[0] 1 = 2 ($s1 = 2), instant cast (CastingTimeIndex 1), TARGET_UNIT_TARGET_ALLY (Spell.dbc). The grouped ally carries three curses (Curse of Agony 18267, 8282, 13583, each Dispel 2) before every cast, so two removed is strictly less than all three; the no_cast control waits the same time and expects no removal, three casts per arm. Reference search 2026-12-01 (coa-history spell 520153, 186 logs): 1 SPELL_CAST_SUCCESS and 1 SPELL_DISPEL by a player in 1 log (no count per cast is read from them); bindmysoul snapshot (~/CoaServer/reference, fetched 2026-09-18, lowest trust) reads 'Inject an ally with a powerful magic antidote, dispelling 2 curse effects from them.'; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 504348,
+      "name": "Shadra's Presence (Antivenom dispels 2 poisons instead of 1)",
+      "kind": "dispel_count",
+      "label_suffix": "antivenom_extra",
+      "quote": "In addition, your Antivenom now dispels $s2 additional effect.",
+      "cast_spell": 800905,
+      "debuffs": [
+        [
+          4,
+          [
+            2818,
+            25810,
+            3409
+          ]
+        ]
+      ],
+      "trials": 2,
+      "wait_ms": 2000,
+      "arms": [
+        {
+          "name": "base",
+          "expected": [
+            [
+              4,
+              1
+            ]
+          ]
+        },
+        {
+          "name": "learned",
+          "learns": [
+            504348
+          ],
+          "expected": [
+            [
+              4,
+              2
+            ]
+          ]
+        }
+      ],
+      "expected_source": "Shadra's Presence 504348 Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, MiscValue 3 (SPELLMOD_EFFECT1), BasePoints 0 + DieSides 1 = +1 ($s2), class mask word 0 = 16384 = SpellFamilyFlags[0] of Antivenom 800905 and of its dispel 803680 (Effect[0] SPELL_EFFECT_DISPEL, MiscValue 4 poison, BasePoints 0 + 1 = 1 per cast; 800905 Effect[0] aura 23 triggers 803680 every 4000 ms). The ally carries three poisons (Deadly Poison 2818, 25810, Crippling Poison 3409, each Dispel 4) before every cast and the read follows 2000 ms after it, before the 4000 ms tick: the base arm (nothing learned, control) removes 1 per cast, the learned arm 2, one poison remaining. The passive is learned, never set with set_aura. Reference search 2026-12-01 (coa-history spell 504348, 186 logs): 0 events (passive); bindmysoul snapshot (~/CoaServer/reference, fetched 2026-09-18, lowest trust) reads 'Allies within 100 yds receive 6% more healing. Does not stack with similar effects. In addition, your Antivenom now dispels 1 additional effect.'; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 707726,
+      "name": "Soothing Venoms rank 1 (Emerald Veil critical heal bonus +25% -> x1.083333)",
+      "kind": "hit_ratio",
+      "variant": "crit_veil",
+      "label_suffix": "crit_veil",
+      "quote": "Increases the critical healing of Shadra's Prayer and Emerald Veil by $s1%.",
+      "observe_spell": 800926,
+      "critical": true,
+      "trials": 40,
+      "cast_power": 1500,
+      "metric": "spell_heal_total",
+      "caster": "caster",
+      "target": "ally",
+      "control": {},
+      "treatment": {
+        "learn": [
+          707726
+        ]
+      },
+      "fixture": {
+        "spell_power": 20000
+      },
+      "ally_distance": 5,
+      "target_health_pct": 5,
+      "expected": 1.083333,
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 25 (707726 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 15 SPELLMOD_CRIT_DAMAGE_BONUS, BasePoints 24 + DieSides 1; class mask word 1 = 134217728 (Shadra's Prayer) and word 2 = 262144 (Emerald Veil); Spell.dbc). Per the owner ruling of 2026-11-12 (Legacy of the Silver Hand, class-conformance-rulings.md) and Q-r1b-1, a stated critical bonus grows the critical bonus, not the whole hit: Unit::SpellCriticalHealingBonus (Unit.cpp:10790-10826) adds damage / 2 (50%, a magic heal) and applies SPELLMOD_CRIT_DAMAGE_BONUS to that bonus, so a critical heal goes from 1.5 x to 1 + 0.5 x 1.25 = 1.625 x of the base heal, ratio 1.083333 (+8.33%). Emerald Veil 800926 is cast 40 times per arm at a grouped ally held at 5% health with 20000 spell power fixed and spell crits forced (critical heals only); the passive 707726 is learned in the treatment arm only (control). The band of the +-2 points excludes +0% (no effect), double (16.67%) and a whole-hit +25%. Reference search 2026-12-01 (coa-history spell 707726, 186 logs): 0 events (passive); bindmysoul snapshot (~/CoaServer/reference, fetched 2026-09-18, lowest trust) reads 'Increases the critical healing of Shadra's Prayer by 25%.'; the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "force_crit": "spell"
+    },
+    {
+      "spell": 707726,
+      "name": "Soothing Venoms rank 1 (Shadra's Prayer critical heal bonus +25% -> x1.083333)",
+      "kind": "hit_ratio",
+      "variant": "crit_prayer",
+      "label_suffix": "crit_prayer",
+      "quote": "Increases the critical healing of Shadra's Prayer and Emerald Veil by $s1%.",
+      "observe_spell": 800870,
+      "critical": true,
+      "trials": 40,
+      "cast_power": 1500,
+      "metric": "spell_heal_total",
+      "caster": "caster",
+      "target": "ally",
+      "control": {},
+      "treatment": {
+        "learn": [
+          707726
+        ]
+      },
+      "fixture": {
+        "spell_power": 20000
+      },
+      "ally_distance": 5,
+      "target_health_pct": 5,
+      "expected": 1.083333,
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 25 (707726 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 15 SPELLMOD_CRIT_DAMAGE_BONUS, BasePoints 24 + DieSides 1; class mask word 1 = 134217728 (Shadra's Prayer) and word 2 = 262144 (Emerald Veil); Spell.dbc). Per the owner ruling of 2026-11-12 (Legacy of the Silver Hand, class-conformance-rulings.md) and Q-r1b-1, a stated critical bonus grows the critical bonus, not the whole hit: Unit::SpellCriticalHealingBonus (Unit.cpp:10790-10826) adds damage / 2 (50%, a magic heal) and applies SPELLMOD_CRIT_DAMAGE_BONUS to that bonus, so a critical heal goes from 1.5 x to 1 + 0.5 x 1.25 = 1.625 x of the base heal, ratio 1.083333 (+8.33%). Shadra's Prayer 800870 is cast 40 times per arm at a grouped ally held at 5% health with 20000 spell power fixed and spell crits forced (critical heals only); the passive 707726 is learned in the treatment arm only (control). The band of the +-2 points excludes +0% (no effect), double (16.67%) and a whole-hit +25%. Reference search 2026-12-01 (coa-history spell 707726, 186 logs): 0 events (passive); bindmysoul snapshot (~/CoaServer/reference, fetched 2026-09-18, lowest trust) reads 'Increases the critical healing of Shadra's Prayer by 25%.'; the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "force_crit": "spell"
+    },
+    {
+      "spell": 707869,
+      "name": "Soothing Venoms rank 2 (Emerald Veil critical heal bonus +50% -> x1.166667)",
+      "kind": "hit_ratio",
+      "variant": "crit_veil",
+      "label_suffix": "crit_veil",
+      "quote": "Increases the critical healing of Shadra's Prayer and Emerald Veil by $s1%.",
+      "observe_spell": 800926,
+      "critical": true,
+      "trials": 40,
+      "cast_power": 1500,
+      "metric": "spell_heal_total",
+      "caster": "caster",
+      "target": "ally",
+      "control": {},
+      "treatment": {
+        "learn": [
+          707869
+        ]
+      },
+      "fixture": {
+        "spell_power": 20000
+      },
+      "ally_distance": 5,
+      "target_health_pct": 5,
+      "expected": 1.166667,
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 50 (707869 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 15 SPELLMOD_CRIT_DAMAGE_BONUS, BasePoints 49 + DieSides 1; class mask word 1 = 134217728 (Shadra's Prayer) and word 2 = 262144 (Emerald Veil); Spell.dbc). Per the owner ruling of 2026-11-12 (Legacy of the Silver Hand, class-conformance-rulings.md) and Q-r1b-1, a stated critical bonus grows the critical bonus, not the whole hit: Unit::SpellCriticalHealingBonus (Unit.cpp:10790-10826) adds damage / 2 (50%, a magic heal) and applies SPELLMOD_CRIT_DAMAGE_BONUS to that bonus, so a critical heal goes from 1.5 x to 1 + 0.5 x 1.5 = 1.75 x of the base heal, ratio 1.166667 (+16.67%). Emerald Veil 800926 is cast 40 times per arm at a grouped ally held at 5% health with 20000 spell power fixed and spell crits forced (critical heals only); the passive 707869 is learned in the treatment arm only (control). The band of the +-2 points excludes +0% (no effect), double (33.33%) and a whole-hit +50%. Reference search 2026-12-01 (coa-history spell 707869, 186 logs): 0 events (passive); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "force_crit": "spell"
+    },
+    {
+      "spell": 707869,
+      "name": "Soothing Venoms rank 2 (Shadra's Prayer critical heal bonus +50% -> x1.166667)",
+      "kind": "hit_ratio",
+      "variant": "crit_prayer",
+      "label_suffix": "crit_prayer",
+      "quote": "Increases the critical healing of Shadra's Prayer and Emerald Veil by $s1%.",
+      "observe_spell": 800870,
+      "critical": true,
+      "trials": 40,
+      "cast_power": 1500,
+      "metric": "spell_heal_total",
+      "caster": "caster",
+      "target": "ally",
+      "control": {},
+      "treatment": {
+        "learn": [
+          707869
+        ]
+      },
+      "fixture": {
+        "spell_power": 20000
+      },
+      "ally_distance": 5,
+      "target_health_pct": 5,
+      "expected": 1.166667,
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 50 (707869 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 15 SPELLMOD_CRIT_DAMAGE_BONUS, BasePoints 49 + DieSides 1; class mask word 1 = 134217728 (Shadra's Prayer) and word 2 = 262144 (Emerald Veil); Spell.dbc). Per the owner ruling of 2026-11-12 (Legacy of the Silver Hand, class-conformance-rulings.md) and Q-r1b-1, a stated critical bonus grows the critical bonus, not the whole hit: Unit::SpellCriticalHealingBonus (Unit.cpp:10790-10826) adds damage / 2 (50%, a magic heal) and applies SPELLMOD_CRIT_DAMAGE_BONUS to that bonus, so a critical heal goes from 1.5 x to 1 + 0.5 x 1.5 = 1.75 x of the base heal, ratio 1.166667 (+16.67%). Shadra's Prayer 800870 is cast 40 times per arm at a grouped ally held at 5% health with 20000 spell power fixed and spell crits forced (critical heals only); the passive 707869 is learned in the treatment arm only (control). The band of the +-2 points excludes +0% (no effect), double (33.33%) and a whole-hit +50%. Reference search 2026-12-01 (coa-history spell 707869, 186 logs): 0 events (passive); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "force_crit": "spell"
+    },
+    {
+      "spell": 706009,
+      "name": "Bountiful Gifts rank 1 (Shadra's Prayer +10%)",
+      "kind": "hit_ratio",
+      "variant": "prayer",
+      "label_suffix": "prayer",
+      "quote": "Increases the healing of Shadra's Prayer, Green Salve, and Alkahest by $s1%.",
+      "observe_spell": 800870,
+      "critical": false,
+      "trials": 40,
+      "cast_power": 1500,
+      "metric": "spell_heal_total",
+      "caster": "caster",
+      "target": "ally",
+      "control": {
+        "auras": [
+          [
+            984954,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            984954,
+            1
+          ]
+        ],
+        "learn": [
+          706009
+        ]
+      },
+      "fixture": {
+        "spell_power": 20000
+      },
+      "ally_distance": 5,
+      "target_health_pct": 5,
+      "expected": 1.1,
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 10 (706009 Effect[0] BasePoints 9 + DieSides 1, made a dummy by AscensionVenomancerContracts.cpp:180-183 and read as GetAuraEffectOfRankedSpell(706009,EFFECT_0)); AscensionVenomancer.cpp:173-183 HealingFactor multiplies the healing of Shadra's Prayer 800870, Green Salve 800902 and Alkahest 504342 (and the Green Salve seek heal 803529) by 1 + Amount/100, applied to direct heals in OnSpellCalculatedTarget (AscensionVenomancerAbilities.cpp:157-158) and to periodic ticks (AscensionVenomancerContracts.cpp:454-456). Only rank 1 706009 is learned, in the treatment phase or arm (control: not learned; a lower rank cannot be cast while a higher rank is known). The window excludes +0% and double (+20%). Shadra's Prayer 800870 (Effect[1] direct heal on the target, Effect[0] periodic heal every 3000 ms) is cast 40 times per arm in each of 3 parts at a grouped ally held at 5% health with 20000 spell power fixed (aura 984954 removes spell crits in both arms, so no direct heal is a critical one that the filter drops); each trial waits 2000 ms past the cast so that its direct heal and the first tick (4500 ms after the cast start) are always both counted. Reference search 2026-12-01 (coa-history spell 706009, 186 logs): 0 events (passive); bindmysoul snapshot (~/CoaServer/reference, fetched 2026-09-18, lowest trust) reads 'Increases the healing of Shadra's Prayer, Green Salve, and Alkahest by 10%.'; the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "cast_wait_ms": 2000,
+      "parts": 3
+    },
+    {
+      "spell": 706009,
+      "name": "Bountiful Gifts rank 1 (Green Salve ticks +10%)",
+      "kind": "hit_ratio",
+      "variant": "salve",
+      "label_suffix": "salve",
+      "quote": "Increases the healing of Shadra's Prayer, Green Salve, and Alkahest by $s1%.",
+      "observe_spell": 502981,
+      "critical": false,
+      "trials": 60,
+      "cast_power": 1500,
+      "metric": "spell_heal_total",
+      "caster": "caster",
+      "target": "ally",
+      "control": {},
+      "treatment": {
+        "learn": [
+          706009
+        ]
+      },
+      "fixture": {
+        "spell_power": 20000
+      },
+      "ally_distance": 5,
+      "target_health_pct": 5,
+      "expected": 1.1,
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 10 (706009 Effect[0] BasePoints 9 + DieSides 1, made a dummy by AscensionVenomancerContracts.cpp:180-183 and read as GetAuraEffectOfRankedSpell(706009,EFFECT_0)); AscensionVenomancer.cpp:173-183 HealingFactor multiplies the healing of Shadra's Prayer 800870, Green Salve 800902 and Alkahest 504342 (and the Green Salve seek heal 803529) by 1 + Amount/100, applied to direct heals in OnSpellCalculatedTarget (AscensionVenomancerAbilities.cpp:157-158) and to periodic ticks (AscensionVenomancerContracts.cpp:454-456). Only rank 1 706009 is learned, in the treatment phase or arm (control: not learned; a lower rank cannot be cast while a higher rank is known). The window excludes +0% and double (+20%). Green Salve rank 9 502981 (Effect[0] SPELL_AURA_PERIODIC_HEAL every 1000 ms, BasePoints 51 + DieSides 8, one roll per application; a rank of the chain of 800902) is cast 60 times per arm in each of 6 parts at a grouped ally held at 5% health, non-critical ticks only; its tick carries no spell power term, so the integer truncation of the bonus on a tick of 52 to 59 (about -0.9 point at +10%, none at +20%) stays inside the band. Reference search 2026-12-01 (coa-history spell 706009, 186 logs): 0 events (passive); bindmysoul snapshot (~/CoaServer/reference, fetched 2026-09-18, lowest trust) reads 'Increases the healing of Shadra's Prayer, Green Salve, and Alkahest by 10%.'; the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "cast_wait_ms": 1500,
+      "parts": 6
+    },
+    {
+      "spell": 706009,
+      "name": "Bountiful Gifts rank 1 (Alkahest +10%)",
+      "kind": "metric_delta",
+      "variant": "alkahest",
+      "label_suffix": "alkahest",
+      "quote": "Increases the healing of Shadra's Prayer, Green Salve, and Alkahest by $s1%.",
+      "trigger_spell": 504342,
+      "target": "ally",
+      "measure_actor": "caster",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          200000
+        ]
+      },
+      "cast_power": 1500,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 504342,
+        "target": "ally",
+        "critical": false
+      },
+      "phase_since": true,
+      "player_spell_power": 100000,
+      "before_expected": 20000,
+      "expected": 22000.0,
+      "expected_ratio": 1.1,
+      "tolerance": 0.01,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 10 (706009 Effect[0] BasePoints 9 + DieSides 1, made a dummy by AscensionVenomancerContracts.cpp:180-183 and read as GetAuraEffectOfRankedSpell(706009,EFFECT_0)); AscensionVenomancer.cpp:173-183 HealingFactor multiplies the healing of Shadra's Prayer 800870, Green Salve 800902 and Alkahest 504342 (and the Green Salve seek heal 803529) by 1 + Amount/100, applied to direct heals in OnSpellCalculatedTarget (AscensionVenomancerAbilities.cpp:157-158) and to periodic ticks (AscensionVenomancerContracts.cpp:454-456). Only rank 1 706009 is learned, in the treatment phase or arm (control: not learned; a lower rank cannot be cast while a higher rank is known). The window excludes +0% and double (+20%). Alkahest 504342 (Effect[0] direct heal) is cast once per phase at the grouped ally. 100000 healing power is fixed (player_spell_power), so the die of the base heal is under 0.3% of the heal; the ratio of the treatment phase over the control phase is 1.1 within 0.01 (aura 984954 removes spell crits). Reference search 2026-12-01 (coa-history spell 706009, 186 logs): 0 events (passive); bindmysoul snapshot (~/CoaServer/reference, fetched 2026-09-18, lowest trust) reads 'Increases the healing of Shadra's Prayer, Green Salve, and Alkahest by 10%.'; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 706009,
+      "name": "Bountiful Gifts rank 1 (Green Salve seek heal +10%)",
+      "kind": "metric_delta",
+      "variant": "salve_seek",
+      "label_suffix": "salve_seek",
+      "quote": "Increases the healing of Shadra's Prayer, Green Salve, and Alkahest by $s1%.",
+      "trigger_spell": 502981,
+      "target": "ally",
+      "measure_actor": "caster",
+      "ally_arm": {
+        "allies": 2,
+        "ally_health": {
+          "ally": [
+            100000,
+            200000
+          ],
+          "ally2": [
+            1000,
+            200000
+          ]
+        }
+      },
+      "cast_power": 1500,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 803529,
+        "target": "ally2",
+        "critical": false
+      },
+      "phase_since": true,
+      "player_spell_power": 100000,
+      "before_expected": 20000,
+      "expected": 22000.0,
+      "expected_ratio": 1.1,
+      "tolerance": 0.01,
+      "wait_ms": 7500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 10 (706009 Effect[0] BasePoints 9 + DieSides 1, made a dummy by AscensionVenomancerContracts.cpp:180-183 and read as GetAuraEffectOfRankedSpell(706009,EFFECT_0)); AscensionVenomancer.cpp:173-183 HealingFactor multiplies the healing of Shadra's Prayer 800870, Green Salve 800902 and Alkahest 504342 (and the Green Salve seek heal 803529) by 1 + Amount/100, applied to direct heals in OnSpellCalculatedTarget (AscensionVenomancerAbilities.cpp:157-158) and to periodic ticks (AscensionVenomancerContracts.cpp:454-456). Only rank 1 706009 is learned, in the treatment phase or arm (control: not learned; a lower rank cannot be cast while a higher rank is known). The window excludes +0% and double (+20%). Green Salve rank 9 502981 is cast once per phase at the grouped ally; at the end of its 6000 ms it casts the seek heal 803529 on the lowest-health other ally (ally2, 1000 of 200000, against the target at 100000 of 200000), read over each phase alone. 100000 healing power is fixed (player_spell_power), so the die of the base heal is under 0.3% of the heal; the ratio of the treatment phase over the control phase is 1.1 within 0.01 (aura 984954 removes spell crits). Reference search 2026-12-01 (coa-history spell 706009, 186 logs): 0 events (passive); bindmysoul snapshot (~/CoaServer/reference, fetched 2026-09-18, lowest trust) reads 'Increases the healing of Shadra's Prayer, Green Salve, and Alkahest by 10%.'; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 706010,
+      "name": "Bountiful Gifts rank 2 (Shadra's Prayer +20%)",
+      "kind": "hit_ratio",
+      "variant": "prayer",
+      "label_suffix": "prayer",
+      "quote": "Increases the healing of Shadra's Prayer, Green Salve, and Alkahest by $s1%.",
+      "observe_spell": 800870,
+      "critical": false,
+      "trials": 40,
+      "cast_power": 1500,
+      "metric": "spell_heal_total",
+      "caster": "caster",
+      "target": "ally",
+      "control": {
+        "auras": [
+          [
+            984954,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            984954,
+            1
+          ]
+        ],
+        "learn": [
+          706010
+        ]
+      },
+      "fixture": {
+        "spell_power": 20000
+      },
+      "ally_distance": 5,
+      "target_health_pct": 5,
+      "expected": 1.2,
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 20 (706010 Effect[0] BasePoints 19 + DieSides 1, made a dummy by AscensionVenomancerContracts.cpp:180-183 and read as GetAuraEffectOfRankedSpell(706009,EFFECT_0)); AscensionVenomancer.cpp:173-183 HealingFactor multiplies the healing of Shadra's Prayer 800870, Green Salve 800902 and Alkahest 504342 (and the Green Salve seek heal 803529) by 1 + Amount/100, applied to direct heals in OnSpellCalculatedTarget (AscensionVenomancerAbilities.cpp:157-158) and to periodic ticks (AscensionVenomancerContracts.cpp:454-456). Only rank 2 706010 is learned, in the treatment phase or arm (control: not learned; a lower rank cannot be cast while a higher rank is known). The window excludes +0% and double (+40%). Shadra's Prayer 800870 (Effect[1] direct heal on the target, Effect[0] periodic heal every 3000 ms) is cast 40 times per arm in each of 3 parts at a grouped ally held at 5% health with 20000 spell power fixed (aura 984954 removes spell crits in both arms, so no direct heal is a critical one that the filter drops); each trial waits 2000 ms past the cast so that its direct heal and the first tick (4500 ms after the cast start) are always both counted. Reference search 2026-12-01 (coa-history spell 706010, 186 logs): 0 events (passive); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "cast_wait_ms": 2000,
+      "parts": 3
+    },
+    {
+      "spell": 706010,
+      "name": "Bountiful Gifts rank 2 (Green Salve ticks +20%)",
+      "kind": "hit_ratio",
+      "variant": "salve",
+      "label_suffix": "salve",
+      "quote": "Increases the healing of Shadra's Prayer, Green Salve, and Alkahest by $s1%.",
+      "observe_spell": 502981,
+      "critical": false,
+      "trials": 60,
+      "cast_power": 1500,
+      "metric": "spell_heal_total",
+      "caster": "caster",
+      "target": "ally",
+      "control": {},
+      "treatment": {
+        "learn": [
+          706010
+        ]
+      },
+      "fixture": {
+        "spell_power": 20000
+      },
+      "ally_distance": 5,
+      "target_health_pct": 5,
+      "expected": 1.2,
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 20 (706010 Effect[0] BasePoints 19 + DieSides 1, made a dummy by AscensionVenomancerContracts.cpp:180-183 and read as GetAuraEffectOfRankedSpell(706009,EFFECT_0)); AscensionVenomancer.cpp:173-183 HealingFactor multiplies the healing of Shadra's Prayer 800870, Green Salve 800902 and Alkahest 504342 (and the Green Salve seek heal 803529) by 1 + Amount/100, applied to direct heals in OnSpellCalculatedTarget (AscensionVenomancerAbilities.cpp:157-158) and to periodic ticks (AscensionVenomancerContracts.cpp:454-456). Only rank 2 706010 is learned, in the treatment phase or arm (control: not learned; a lower rank cannot be cast while a higher rank is known). The window excludes +0% and double (+40%). Green Salve rank 9 502981 (Effect[0] SPELL_AURA_PERIODIC_HEAL every 1000 ms, BasePoints 51 + DieSides 8, one roll per application; a rank of the chain of 800902) is cast 60 times per arm in each of 6 parts at a grouped ally held at 5% health, non-critical ticks only; its tick carries no spell power term, so the integer truncation of the bonus on a tick of 52 to 59 (about -0.9 point at +10%, none at +20%) stays inside the band. Reference search 2026-12-01 (coa-history spell 706010, 186 logs): 0 events (passive); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "cast_wait_ms": 1500,
+      "parts": 6
+    },
+    {
+      "spell": 706010,
+      "name": "Bountiful Gifts rank 2 (Alkahest +20%)",
+      "kind": "metric_delta",
+      "variant": "alkahest",
+      "label_suffix": "alkahest",
+      "quote": "Increases the healing of Shadra's Prayer, Green Salve, and Alkahest by $s1%.",
+      "trigger_spell": 504342,
+      "target": "ally",
+      "measure_actor": "caster",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          200000
+        ]
+      },
+      "cast_power": 1500,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 504342,
+        "target": "ally",
+        "critical": false
+      },
+      "phase_since": true,
+      "player_spell_power": 100000,
+      "before_expected": 20000,
+      "expected": 24000.0,
+      "expected_ratio": 1.2,
+      "tolerance": 0.01,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 20 (706010 Effect[0] BasePoints 19 + DieSides 1, made a dummy by AscensionVenomancerContracts.cpp:180-183 and read as GetAuraEffectOfRankedSpell(706009,EFFECT_0)); AscensionVenomancer.cpp:173-183 HealingFactor multiplies the healing of Shadra's Prayer 800870, Green Salve 800902 and Alkahest 504342 (and the Green Salve seek heal 803529) by 1 + Amount/100, applied to direct heals in OnSpellCalculatedTarget (AscensionVenomancerAbilities.cpp:157-158) and to periodic ticks (AscensionVenomancerContracts.cpp:454-456). Only rank 2 706010 is learned, in the treatment phase or arm (control: not learned; a lower rank cannot be cast while a higher rank is known). The window excludes +0% and double (+40%). Alkahest 504342 (Effect[0] direct heal) is cast once per phase at the grouped ally. 100000 healing power is fixed (player_spell_power), so the die of the base heal is under 0.3% of the heal; the ratio of the treatment phase over the control phase is 1.2 within 0.01 (aura 984954 removes spell crits). Reference search 2026-12-01 (coa-history spell 706010, 186 logs): 0 events (passive); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 706010,
+      "name": "Bountiful Gifts rank 2 (Green Salve seek heal +20%)",
+      "kind": "metric_delta",
+      "variant": "salve_seek",
+      "label_suffix": "salve_seek",
+      "quote": "Increases the healing of Shadra's Prayer, Green Salve, and Alkahest by $s1%.",
+      "trigger_spell": 502981,
+      "target": "ally",
+      "measure_actor": "caster",
+      "ally_arm": {
+        "allies": 2,
+        "ally_health": {
+          "ally": [
+            100000,
+            200000
+          ],
+          "ally2": [
+            1000,
+            200000
+          ]
+        }
+      },
+      "cast_power": 1500,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 803529,
+        "target": "ally2",
+        "critical": false
+      },
+      "phase_since": true,
+      "player_spell_power": 100000,
+      "before_expected": 20000,
+      "expected": 24000.0,
+      "expected_ratio": 1.2,
+      "tolerance": 0.01,
+      "wait_ms": 7500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 20 (706010 Effect[0] BasePoints 19 + DieSides 1, made a dummy by AscensionVenomancerContracts.cpp:180-183 and read as GetAuraEffectOfRankedSpell(706009,EFFECT_0)); AscensionVenomancer.cpp:173-183 HealingFactor multiplies the healing of Shadra's Prayer 800870, Green Salve 800902 and Alkahest 504342 (and the Green Salve seek heal 803529) by 1 + Amount/100, applied to direct heals in OnSpellCalculatedTarget (AscensionVenomancerAbilities.cpp:157-158) and to periodic ticks (AscensionVenomancerContracts.cpp:454-456). Only rank 2 706010 is learned, in the treatment phase or arm (control: not learned; a lower rank cannot be cast while a higher rank is known). The window excludes +0% and double (+40%). Green Salve rank 9 502981 is cast once per phase at the grouped ally; at the end of its 6000 ms it casts the seek heal 803529 on the lowest-health other ally (ally2, 1000 of 200000, against the target at 100000 of 200000), read over each phase alone. 100000 healing power is fixed (player_spell_power), so the die of the base heal is under 0.3% of the heal; the ratio of the treatment phase over the control phase is 1.2 within 0.01 (aura 984954 removes spell crits). Reference search 2026-12-01 (coa-history spell 706010, 186 logs): 0 events (passive); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 504348,
+      "name": "Shadra's Presence (a grouped ally receives +6% healing)",
+      "kind": "hit_ratio",
+      "variant": "heal_taken",
+      "label_suffix": "heal_taken",
+      "quote": "receive $s1% more healing.",
+      "observe_spell": 800926,
+      "critical": false,
+      "trials": 40,
+      "cast_power": 1500,
+      "metric": "spell_heal_total",
+      "caster": "caster",
+      "target": "ally",
+      "control": {},
+      "treatment": {
+        "learn": [
+          504348
+        ]
+      },
+      "fixture": {
+        "spell_power": 20000
+      },
+      "ally_distance": 5,
+      "target_health_pct": 5,
+      "expected": 1.06,
+      "void_on_cast_failure": true,
+      "observe_source": "Shadra's Presence 504348 Effect[0] 65 SPELL_EFFECT_APPLY_AREA_AURA_RAID on TARGET_UNIT_CASTER, aura 118 SPELL_AURA_MOD_HEALING_PCT (healing received), MiscValue 127, BasePoints 5 + DieSides 1 = +6% ($s1), radius index 12 = 100 yd (Spell.dbc). Emerald Veil 800926 (a direct heal) is cast 40 times per arm at a grouped ally standing 5 yd away and held at 5% health, with 20000 spell power fixed, non-critical heals: the passive is learned in the treatment arm only (control: not learned), the aura reaches the ally and the heal rises by +6%; the band of +-2 points excludes +0% and double (+12%). Reference search 2026-12-01 (coa-history spell 504348, 186 logs): 0 events (passive); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 504348,
+      "name": "Shadra's Presence (100 yd radius: grouped ally at 101 yd inside, at 105 yd outside)",
+      "kind": "metric_delta",
+      "variant": "radius",
+      "label_suffix": "radius",
+      "quote": "Allies within $a1 yds",
+      "trigger_spell": 800926,
+      "gate_spell": 504348,
+      "cast_power": 1500,
+      "target": "caster",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 2,
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 101,
+            "expected": 101,
+            "tolerance": 0.2,
+            "precondition": true,
+            "source": "Precondition: ally stands at 101 yd from the caster (inside 100 yd + 1.5 + 1.5 combat reaches = 103 yd, dz 0)"
+          },
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 105,
+            "expected": 105,
+            "tolerance": 0.2,
+            "precondition": true,
+            "source": "Precondition: ally2 stands at 105 yd from the caster (outside the 103 yd effective edge, dz 0)"
+          },
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 504348,
+              "caster": "caster"
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Tooltip states within $a1 = 100 yds: ally2 at 105 yd must NOT receive Shadra's Presence 504348"
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 101,
+        "ally2": 105
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 504348,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$a1 = 100 yd (504348 Effect[0] RadiusIndex 12 = 100 yd, SpellRadius.dbc), Effect[0] 65 SPELL_EFFECT_APPLY_AREA_AURA_RAID. SpellAuras.cpp:2937-2941 finds the targets with AnyGroupedUnitInObjectRangeCheck (GridNotifiers.h:1051, IsWithinDistInMap), whose edge adds both combat reaches (1.5 yd each on players, Object.cpp:1260-1264,2900): 100 + 1.5 + 1.5 = 103 yd. The grouped ally at 101 yd (inside by 2 yd, +1% of the radius) receives the aura 3500 ms after the passive is learned; ally2 at 105 yd (outside by 2 yd) does not; both distances are read by precondition arms in both phases (the same rule as Eyes In The Night 801959). Emerald Veil 800926 is cast at the caster in both phases only as the scenario trigger; the control reading is the phase before the learn (0), taken with the passive not learned. Reference search 2026-12-01 (coa-history spell 504348, 186 logs): 0 events (passive); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 706477,
+      "name": "Lifemender (Serpent's Fang heals up to 10 allies instead of 5)",
+      "kind": "metric_delta",
+      "variant": "fang_extra",
+      "label_suffix": "fang_extra",
+      "quote": "Your Serpent's Fang now heals up to $s1 additional nearby allies",
+      "trigger_spell": 800946,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "ally_arm": {
+        "allies": 12,
+        "ally_health": [
+          1000,
+          200000
+        ]
+      },
+      "cast_power": 1500,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 560202
+      },
+      "phase_since": true,
+      "before_expected": 5,
+      "expected": 10,
+      "wait_ms": 1800,
+      "expire_ms": 8500,
+      "void_on_cast_failure": true,
+      "observe_source": "Lifemender 706477 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, MiscValue 34 (SPELLMOD_MAX_TARGETS, SpellDefines.h:111), BasePoints 4 + DieSides 1 = +5 ($s1), class mask word 0 = 4194304 = SpellFamilyFlags[0] of Serpent's Fang's heal 560202 (Effect[0] SPELL_EFFECT_HEAL on TARGET_UNIT_DEST_AREA_ALLY around the struck enemy, radius index 18 = 15 yd, MaxAffectedTargets 5; Spell.cpp:1318-1323 and :1416-1418 add the modifier to the cap). Serpent's Fang 800946 is cast at the dummy with the caster and twelve injured grouped allies standing together (13 candidates within 15 yd of the dummy, more than either cap): the heals of 560202 by the caster are counted over each phase alone (phase_since) 1800 ms after the cast: 5 before the learn (the cap of 5: control), 10 after it (5 + 5). Reference search 2026-12-01 (coa-history spell 706477 and 560202, 186 logs): 0 events (passive and helper); bindmysoul snapshot (~/CoaServer/reference, lowest trust) reads 'Your Serpent's Fang now heals up to 5 additional nearby allies and Alkahest now heals an additional nearby target.'; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 504356,
+      "name": "Mycelial Synchronization (Emerald Veil absorbs 10% more per stack: 3 stacks, 394 -> 512)",
+      "kind": "metric_delta",
+      "variant": "absorb_hit",
+      "label_suffix": "absorb_hit",
+      "quote": "In addition, each stack of Mycelial Healing now also increases the amount absorbed by Emerald Veil on the target by $s2%.",
+      "trigger_spell": 801152,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1500,
+      "phase_auras": [
+        [
+          806454,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_absorb_total",
+      "fields": {
+        "spell": 41394,
+        "caster": "striker",
+        "target": "caster"
+      },
+      "phase_since": true,
+      "before_expected": 394,
+      "expected": 512.2,
+      "expected_ratio": 1.3,
+      "tolerance": 0.01,
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 300,
+        "after_trigger_ms": 3000
+      },
+      "wait_ms": 4500,
+      "expire_ms": 3000,
+      "void_on_cast_failure": true,
+      "observe_source": "Mycelial Synchronization 504356 Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, BasePoints 9 + DieSides 1 = 10 ($s2); AscensionVenomancerAuras.cpp:141-143 adds AddPct(amount, stacks of Mycelial Healing 806454 x Amount(504356,1)) to the absorb of Emerald Veil's Effect[1] (SPELL_AURA_SCHOOL_ABSORB) for the caster's own 806454 on the target. The caster holds 3 stacks of 806454 from itself as a precondition fixture (set_aura; the aura is not the subject, the passive is) in both phases. Emerald Veil 801152 (level 60 rank of 800926, cast 2500 ms; Effect[1] BasePoints 375 + 3 per level x 6 + DieSides 1 = 394 at level 60 with 0 spell power) is cast at the caster; 3000 ms after the cast the striker hits the caster with Light of the Naaru 41394 (1100 Holy, above the shield, whose absorb takes all schools, MiscValue 127), and the damage absorbed by the shield is read with spell_absorb_total over each phase alone (phase_since): 394 without the passive (control, the full shield) and 394 + 30% = 512 (CalculatePct 394 x 30 / 100 = 118) after a real learn, a ratio of 1.30 within 0.01, which excludes 1.0 (no effect), 1.10 (a flat 10% instead of per stack) and 1.60 (applied twice). Aura 984954 removes spell crits so the heal cannot differ. The aura_amount of the same shield at 5000 spell power read 5144 and 6687 (1.29996) on the exploratory run: the term applies to the whole amount. Reference search 2026-12-01 (coa-history spell 504356 and 806454, 186 logs): 504356 0 events (passive); bindmysoul snapshot (~/CoaServer/reference, lowest trust) reads 'Casting Shadra's Aid on an ally now also casts it on yourself.' only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 560195,
+      "name": "Fangbinder (Serpent's Fang heal +50%)",
+      "kind": "metric_delta",
+      "variant": "fang_heal",
+      "label_suffix": "fang_heal",
+      "quote": "Increases the healing of Serpent's Fang by $s1%",
+      "trigger_spell": 800946,
+      "gate_spell": 560195,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          200000
+        ]
+      },
+      "cast_power": 1500,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 560202,
+        "target": "ally",
+        "critical": false
+      },
+      "phase_since": true,
+      "player_spell_power": 100000,
+      "before_expected": 40000,
+      "expected": 60000,
+      "expected_ratio": 1.5,
+      "tolerance": 0.02,
+      "wait_ms": 1800,
+      "expire_ms": 8500,
+      "void_on_cast_failure": true,
+      "observe_source": "Fangbinder 560195 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 0 (SPELLMOD_DAMAGE, which multiplies healing in Unit::SpellHealingBonusDone, Unit.cpp:11039), BasePoints 49 + DieSides 1 = +50% ($s1), class mask word 0 = 4194304 = SpellFamilyFlags[0] of Serpent's Fang's heal 560202 (Effect[0] SPELL_EFFECT_HEAL). Serpent's Fang 800946 is cast at the dummy with a grouped ally injured at 1000 of 200000 beside it; the heal of 560202 on the ally (non-critical: aura 984954 removes spell crits; 100000 spell power fixed so the die of the base heal, 44 + 1..3, is under 0.2% of 0.42 x 100000) is read over each phase alone (phase_since): ratio with the passive learned over the control phase 1.50 within 0.02, which excludes 1.0 (no effect), 1.25 (half) and 2.0 (applied twice). Reference search 2026-12-01 (coa-history spell 560195 and 560202, 186 logs): 0 events (passive and helper); bindmysoul snapshot (~/CoaServer/reference, lowest trust) reads 'Increases the healing of Serpent's Fang by 50% and Serpent's Fang can no longer miss.'; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 300685,
+      "name": "Advisor's Perfidy (Serpent's Fang heal bonus scaling +20%)",
+      "kind": "metric_delta",
+      "variant": "fang_scaling",
+      "label_suffix": "fang_scaling",
+      "quote": "Increases the bonus healing scaling of Serpent's Fang, Mending Mist, and Shadra's Balm by $s1%.",
+      "trigger_spell": 800946,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          200000
+        ]
+      },
+      "cast_power": 1500,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 560202,
+        "target": "ally",
+        "critical": false
+      },
+      "phase_since": true,
+      "player_spell_power": 100000,
+      "before_expected": 40000,
+      "expected": 48000,
+      "expected_ratio": 1.2,
+      "tolerance": 0.01,
+      "wait_ms": 1800,
+      "expire_ms": 8500,
+      "void_on_cast_failure": true,
+      "observe_source": "Advisor's Perfidy 300685 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 41, BasePoints 19 + DieSides 1 = +20% ($s1), class mask word 0 = 4720641 (Serpent's Fang heal 560202 4194304, Mending Mist 800899 524288, Shadra's Balm 800901 2048, plus 1); AscensionVenomancerContracts.cpp:176-178 makes the effect a dummy and :404-406 multiplies the healing coefficient of 560202, 800899 and 800901 (AscensionVenomancerData.h rows 560202 0.42, 800899 0.15, 800901 0.251685) by 1 + Amount/100 when the effect is built. With 100000 healing power fixed (player_spell_power) the term is 0.42 x 100000 = 42000 against a base heal of under 250, so the heal reads M + 1.2 x C against M + C: ratio within 0.01 of 1.20 (the base M moves it by under 0.2%), which excludes 1.0 (no effect), 1.1 (half) and 1.44 (applied twice). The heal is read over each phase alone (phase_since) and is non-critical (aura 984954 removes spell crits). Serpent's Fang 800946 is cast at the dummy, the heal of 560202 on the grouped ally is read. Reference search 2026-12-01 (coa-history spell 300685, 186 logs): 0 events (passive); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 300685,
+      "name": "Advisor's Perfidy (Mending Mist heal bonus scaling +20%)",
+      "kind": "metric_delta",
+      "variant": "mist_scaling",
+      "label_suffix": "mist_scaling",
+      "quote": "Increases the bonus healing scaling of Serpent's Fang, Mending Mist, and Shadra's Balm by $s1%.",
+      "trigger_spell": 800899,
+      "target": "caster",
+      "measure_actor": "caster",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          200000
+        ]
+      },
+      "cast_power": 1500,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 800899,
+        "target": "ally",
+        "critical": false
+      },
+      "phase_since": true,
+      "player_spell_power": 100000,
+      "before_expected": 20000,
+      "expected": 24000,
+      "expected_ratio": 1.2,
+      "tolerance": 0.01,
+      "wait_ms": 4500,
+      "expire_ms": 11000,
+      "void_on_cast_failure": true,
+      "observe_source": "Advisor's Perfidy 300685 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 41, BasePoints 19 + DieSides 1 = +20% ($s1), class mask word 0 = 4720641 (Serpent's Fang heal 560202 4194304, Mending Mist 800899 524288, Shadra's Balm 800901 2048, plus 1); AscensionVenomancerContracts.cpp:176-178 makes the effect a dummy and :404-406 multiplies the healing coefficient of 560202, 800899 and 800901 (AscensionVenomancerData.h rows 560202 0.42, 800899 0.15, 800901 0.251685) by 1 + Amount/100 when the effect is built. With 100000 healing power fixed (player_spell_power) the term is 0.42 x 100000 = 42000 against a base heal of under 250, so the heal reads M + 1.2 x C against M + C: ratio within 0.01 of 1.20 (the base M moves it by under 0.2%), which excludes 1.0 (no effect), 1.1 (half) and 1.44 (applied twice). The heal is read over each phase alone (phase_since) and is non-critical (aura 984954 removes spell crits). Mending Mist 800899 (Effect[0] SPELL_AURA_PERIODIC_HEAL every 1000 ms on the allies around the caster) is cast at the caster; its ticks on the grouped ally during the first 4500 ms (cast time 1800 ms, ticks at 2800 and 3800 ms) are read (the delayed helper heal 803538 is another spell and is not counted). Reference search 2026-12-01 (coa-history spell 300685, 186 logs): 0 events (passive); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 300685,
+      "name": "Advisor's Perfidy (Shadra's Balm heal bonus scaling +20%)",
+      "kind": "metric_delta",
+      "variant": "balm_scaling",
+      "label_suffix": "balm_scaling",
+      "quote": "Increases the bonus healing scaling of Serpent's Fang, Mending Mist, and Shadra's Balm by $s1%.",
+      "trigger_spell": 800901,
+      "target": "ally",
+      "measure_actor": "caster",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          200000
+        ]
+      },
+      "cast_power": 1500,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 800901,
+        "target": "ally",
+        "critical": false
+      },
+      "phase_since": true,
+      "player_spell_power": 100000,
+      "before_expected": 40000,
+      "expected": 48000,
+      "expected_ratio": 1.2,
+      "tolerance": 0.01,
+      "wait_ms": 6500,
+      "expire_ms": 21500,
+      "void_on_cast_failure": true,
+      "observe_source": "Advisor's Perfidy 300685 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 41, BasePoints 19 + DieSides 1 = +20% ($s1), class mask word 0 = 4720641 (Serpent's Fang heal 560202 4194304, Mending Mist 800899 524288, Shadra's Balm 800901 2048, plus 1); AscensionVenomancerContracts.cpp:176-178 makes the effect a dummy and :404-406 multiplies the healing coefficient of 560202, 800899 and 800901 (AscensionVenomancerData.h rows 560202 0.42, 800899 0.15, 800901 0.251685) by 1 + Amount/100 when the effect is built. With 100000 healing power fixed (player_spell_power) the term is 0.42 x 100000 = 42000 against a base heal of under 250, so the heal reads M + 1.2 x C against M + C: ratio within 0.01 of 1.20 (the base M moves it by under 0.2%), which excludes 1.0 (no effect), 1.1 (half) and 1.44 (applied twice). The heal is read over each phase alone (phase_since) and is non-critical (aura 984954 removes spell crits). Shadra's Balm 800901 (Effect[0] SPELL_AURA_PERIODIC_HEAL every 3000 ms) is cast at the grouped ally; its first two ticks (3000 and 6000 ms, read at 6500 ms) are read. Reference search 2026-12-01 (coa-history spell 300685, 186 logs): 0 events (passive); the installed /srv/coa/server-data/dbc Spell.dbc governs."
     }
   ],
   "player_observations": [],

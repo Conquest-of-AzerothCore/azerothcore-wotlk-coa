@@ -231,7 +231,9 @@
     "spell": 300685,
     "clause": "Increases the bonus healing scaling of Serpent's Fang, Mending Mist, and Shadra's Balm by $s1%.",
     "labels": [
-      "300685 effect_value e0 #0"
+      "300685 behaviour_metric_delta fang_scaling",
+      "300685 behaviour_metric_delta mist_scaling",
+      "300685 behaviour_metric_delta balm_scaling"
     ],
     "kind": "claim"
   },
@@ -928,13 +930,13 @@
       {
         "claim": "Allies within $a1 yds",
         "labels": [
-          "504348 effect_radius e0 #0"
+          "504348 behaviour_metric_delta radius"
         ]
       },
       {
         "claim": "receive $s1% more healing.",
         "labels": [
-          "504348 effect_value e0 #1"
+          "504348 behaviour_hit_ratio heal_taken"
         ]
       }
     ],
@@ -953,7 +955,8 @@
     "spell": 504348,
     "clause": "In addition, your Antivenom now dispels $s2 additional effect.",
     "labels": [
-      "504348 effect_value e1 #2"
+      "504348 behaviour_dispel_count antivenom_extra base poison",
+      "504348 behaviour_dispel_count antivenom_extra learned poison"
     ],
     "kind": "claim"
   },
@@ -1006,7 +1009,7 @@
     "spell": 504356,
     "clause": "In addition, each stack of Mycelial Healing now also increases the amount absorbed by Emerald Veil on the target by $s2%.",
     "labels": [
-      "504356 effect_value e1 #0"
+      "504356 behaviour_metric_delta absorb_hit"
     ],
     "kind": "claim"
   },
@@ -1375,7 +1378,8 @@
     "spell": 520153,
     "clause": "Inject an ally with a powerful magic antidote, dispelling $s1 curse effects from them.",
     "labels": [
-      "520153 effect_value e0 #0"
+      "520153 behaviour_dispel_count curse_dispel no_cast curse",
+      "520153 behaviour_dispel_count curse_dispel cast curse"
     ],
     "kind": "claim"
   },
@@ -1481,7 +1485,7 @@
       {
         "claim": "Increases the healing of Serpent's Fang by $s1%",
         "labels": [
-          "560195 effect_value e0 #0"
+          "560195 behaviour_metric_delta fang_heal"
         ]
       },
       {
@@ -3039,7 +3043,10 @@
     "spell": 706009,
     "clause": "Increases the healing of Shadra's Prayer, Green Salve, and Alkahest by $s1%.",
     "labels": [
-      "706009 effect_value e0 #0"
+      "706009 behaviour_hit_ratio prayer",
+      "706009 behaviour_hit_ratio salve",
+      "706009 behaviour_metric_delta salve_seek",
+      "706009 behaviour_metric_delta alkahest"
     ],
     "kind": "claim"
   },
@@ -3047,7 +3054,10 @@
     "spell": 706010,
     "clause": "Increases the healing of Shadra's Prayer, Green Salve, and Alkahest by $s1%.",
     "labels": [
-      "706010 effect_value e0 #0"
+      "706010 behaviour_hit_ratio prayer",
+      "706010 behaviour_hit_ratio salve",
+      "706010 behaviour_metric_delta salve_seek",
+      "706010 behaviour_metric_delta alkahest"
     ],
     "kind": "claim"
   },
@@ -3074,7 +3084,8 @@
       {
         "claim": "Increases your healing done by $s1%",
         "labels": [
-          "706015 effect_value e0 #0"
+          "706015 behaviour_hit_ratio healing_below35",
+          "706015 behaviour_hit_ratio healing_poisoned"
         ]
       },
       {
@@ -3150,13 +3161,13 @@
       {
         "claim": "Increases your critical healing done by $s1%",
         "labels": [
-          "706021 aura_amount e0 #0"
+          "706021 behaviour_metric_delta crit_heal"
         ]
       },
       {
         "claim": "for $d",
         "labels": [
-          "706021 aura_duration_ms #1"
+          "706021 behaviour_metric_delta duration_expiry"
         ]
       },
       {
@@ -3175,7 +3186,7 @@
       {
         "claim": "and instantly restore $706022s1% of your maximum mana",
         "labels": [
-          "706021 effect_value 706022e0 #2"
+          "706021 behaviour_metric_delta mana_share"
         ]
       },
       {
@@ -3191,8 +3202,7 @@
     "spell": 706021,
     "clause": "While active, all periodic critical strikes heal for an additional $s3% of the healing done.",
     "labels": [
-      "706021 effect_value e2 #3",
-      "706021 aura_amount e2 #3"
+      "706021 behaviour_metric_delta periodic_crit_extra"
     ],
     "kind": "claim"
   },
@@ -3505,7 +3515,7 @@
       {
         "claim": "Your Serpent's Fang now heals up to $s1 additional nearby allies",
         "labels": [
-          "706477 effect_value e0 #0"
+          "706477 behaviour_metric_delta fang_extra"
         ]
       },
       {
@@ -4023,7 +4033,8 @@
     "spell": 707726,
     "clause": "Increases the critical healing of Shadra's Prayer and Emerald Veil by $s1%.",
     "labels": [
-      "707726 effect_value e0 #0"
+      "707726 behaviour_hit_ratio crit_veil",
+      "707726 behaviour_hit_ratio crit_prayer"
     ],
     "kind": "claim"
   },
@@ -4049,7 +4060,8 @@
     "spell": 707869,
     "clause": "Increases the critical healing of Shadra's Prayer and Emerald Veil by $s1%.",
     "labels": [
-      "707869 effect_value e0 #0"
+      "707869 behaviour_hit_ratio crit_veil",
+      "707869 behaviour_hit_ratio crit_prayer"
     ],
     "kind": "claim"
   },
