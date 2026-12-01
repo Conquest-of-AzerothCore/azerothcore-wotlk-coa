@@ -34296,6 +34296,567 @@
         "cost_rage"
       ],
       "observe_source": "Venomancy Expert 706027 Effect[0] aura 72 SPELL_AURA_MOD_POWER_COST_SCHOOL_PCT, MiscValue 127, BasePoints -6 + 1 = -5 ($s1): -0.05f on UNIT_FIELD_POWER_COST_MULTIPLIER of every school (AuraEffect::HandleModPowerCostPCT), applied by SpellInfo::CalcPowerCost to every power type with int32 truncation. Rage arm: Chitin Rush 803570 (PowerType 1, ManaCost 150 = 15 Rage) costs 150 before the learn (the 707874 cost_control entry reads the same 150) and int32(150 x 0.95f) = int32(142.5) = 142 after: gain -8, tolerance 0. It excludes no effect (150) and the reduction applied twice (int32(150 x 0.9f) = 135). Reference search 2026-12-01: coa-history spell 706027: 0 events (passive); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 804978,
+      "name": "Shadra's Lair (an enemy outside the Lair cannot target the caster inside it)",
+      "kind": "metric_delta",
+      "variant": "lair_into",
+      "label_suffix": "lair_into",
+      "quote": "Enemies are unable to target into or out of the Lair",
+      "trigger_spell": 804978,
+      "target": "caster",
+      "measure_actor": "enemy",
+      "enemy_player_race": 2,
+      "cast_in_before": false,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 800946,
+        "target": "caster"
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "expected_gain": 0,
+      "tolerance": 0,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "enemy_shooter": {
+        "mode": "ability",
+        "class": 29,
+        "weapons": [
+          {
+            "item": 2535,
+            "slot": 15
+          }
+        ],
+        "skills": [],
+        "learn": [],
+        "spell": 800946,
+        "power": [
+          0,
+          1500
+        ],
+        "window_ms": 5000,
+        "relocate": [
+          15,
+          0
+        ],
+        "distance_yd": [
+          13,
+          17
+        ],
+        "trigger_on": "caster",
+        "applied_on": "caster",
+        "source": "An enemy Venomancer (class 29, staff 2535) casts Serpent's Fang 800946 (instant single-target, RangeIndex 4, a 30 yd/s missile; SpellFamilyName 35 with DmgClass 0, so Unit::SpellHitResult never rolls a miss, Unit.cpp:4243-4247) at the caster; the cooldown is reset and mana set to 1500 before each cast. The reading is the enemy's Serpent's Fang damage events on the caster (a CheckCast refusal lands none). Control: the first cast, with no Lair, must land (at least 1 hit)."
+      },
+      "observe_source": "Shadra's Lair 804978: Effect[0..2] SPELL_EFFECT_PERSISTENT_AREA_AURA, EffectRadiusIndex 14 = 8 yd (SpellRadius.dbc), Effect[0] TARGET_UNIT_DEST_AREA_ENEMY (the slow), Effect[2] TARGET_UNIT_DEST_AREA_ALLY, DurationIndex 31 = 8000 ms, CasterAuraSpell 803184 (set by the harness, a precondition fixture). AscensionVenomancer.cpp:185-199 CrossesLair: for the attacker and the target, an 804978 aura whose caster is hostile to the attacker, with that caster's Lair dynamic object holding exactly one of the two inside its radius; AscensionVenomancerAbilities.cpp:63-64 OnSpellCheckCast then refuses a non-area spell with SPELL_FAILED_LINE_OF_SIGHT for any caster. Into: the enemy Orc player stands 15 yd east of the caster (distance read 13 to 17 yd, outside the 8 yd Lair) and its control Serpent's Fang lands on the caster (1 hit); the caster then casts the Lair on itself, its 804978 aura is read on the caster 1000 ms later (the Lair landed), and the enemy's second Serpent's Fang at the caster inside is refused: the hits stay 1 (gain 0, tolerance 0). A Lair that does nothing reads a gain of 1. Reference search 2026-12-01 (coa-history spell 804978: 91 casts, 3023 aura applications and 3020 removals in 21 of 186 logs); ~/CoaServer/reference snapshots (advancement.tsv, bindmysoul, sidekick) carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 804978,
+      "name": "Shadra's Lair (an enemy inside the Lair cannot target the caster outside it)",
+      "kind": "metric_delta",
+      "variant": "lair_out",
+      "label_suffix": "lair_out",
+      "quote": "Enemies are unable to target into or out of the Lair",
+      "trigger_spell": 804978,
+      "target": "caster",
+      "measure_actor": "enemy",
+      "enemy_player_race": 2,
+      "cast_in_before": false,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 800946,
+        "target": "caster"
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "expected_gain": 0,
+      "tolerance": 0,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "enemy_shooter": {
+        "mode": "ability",
+        "class": 29,
+        "weapons": [
+          {
+            "item": 2535,
+            "slot": 15
+          }
+        ],
+        "skills": [],
+        "learn": [],
+        "spell": 800946,
+        "power": [
+          0,
+          1500
+        ],
+        "window_ms": 5000,
+        "relocate": [
+          4,
+          0
+        ],
+        "distance_yd": [
+          2,
+          6
+        ],
+        "trigger_on": "caster",
+        "applied_on": "enemy",
+        "source": "An enemy Venomancer (class 29, staff 2535) casts Serpent's Fang 800946 (instant single-target, RangeIndex 4, a 30 yd/s missile; SpellFamilyName 35 with DmgClass 0, so Unit::SpellHitResult never rolls a miss, Unit.cpp:4243-4247) at the caster; the cooldown is reset and mana set to 1500 before each cast. The reading is the enemy's Serpent's Fang damage events on the caster (a CheckCast refusal lands none). Control: the first cast, with no Lair, must land (at least 1 hit).",
+        "caster_relocate": [
+          -12,
+          0
+        ],
+        "relocated_yd": [
+          14,
+          18
+        ]
+      },
+      "observe_source": "Shadra's Lair 804978: Effect[0..2] SPELL_EFFECT_PERSISTENT_AREA_AURA, EffectRadiusIndex 14 = 8 yd (SpellRadius.dbc), Effect[0] TARGET_UNIT_DEST_AREA_ENEMY (the slow), Effect[2] TARGET_UNIT_DEST_AREA_ALLY, DurationIndex 31 = 8000 ms, CasterAuraSpell 803184 (set by the harness, a precondition fixture). AscensionVenomancer.cpp:185-199 CrossesLair: for the attacker and the target, an 804978 aura whose caster is hostile to the attacker, with that caster's Lair dynamic object holding exactly one of the two inside its radius; AscensionVenomancerAbilities.cpp:63-64 OnSpellCheckCast then refuses a non-area spell with SPELL_FAILED_LINE_OF_SIGHT for any caster. Out of: the enemy stands 4 yd east (2 to 6 yd, inside the 8 yd radius) and its control cast lands; the caster casts the Lair, the enemy holds the caster's 804978 slow aura 1000 ms later, then the caster moves 12 yd west (the Lair stays where it was cast) and the enemy's distance to it reads 14 to 18 yd; the enemy's second Serpent's Fang from inside at the caster outside is refused: the hits stay 1 (gain 0). A Lair that does nothing reads a gain of 1. Reference search 2026-12-01 (coa-history spell 804978: 91 casts, 3023 aura applications and 3020 removals in 21 of 186 logs); ~/CoaServer/reference snapshots (advancement.tsv, bindmysoul, sidekick) carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 804978,
+      "name": "Shadra's Lair (an enemy inside the Lair still targets the caster inside it)",
+      "kind": "metric_delta",
+      "variant": "lair_inside",
+      "label_suffix": "lair_inside",
+      "quote": "Designate the area around you as your Lair",
+      "trigger_spell": 804978,
+      "target": "caster",
+      "measure_actor": "enemy",
+      "enemy_player_race": 2,
+      "cast_in_before": false,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 800946,
+        "target": "caster"
+      },
+      "before_expected": 1,
+      "expected": 2,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "enemy_shooter": {
+        "mode": "ability",
+        "class": 29,
+        "weapons": [
+          {
+            "item": 2535,
+            "slot": 15
+          }
+        ],
+        "skills": [],
+        "learn": [],
+        "spell": 800946,
+        "power": [
+          0,
+          1500
+        ],
+        "window_ms": 5000,
+        "relocate": [
+          4,
+          0
+        ],
+        "distance_yd": [
+          2,
+          6
+        ],
+        "trigger_on": "caster",
+        "applied_on": "enemy",
+        "source": "An enemy Venomancer (class 29, staff 2535) casts Serpent's Fang 800946 (instant single-target, RangeIndex 4, a 30 yd/s missile; SpellFamilyName 35 with DmgClass 0, so Unit::SpellHitResult never rolls a miss, Unit.cpp:4243-4247) at the caster; the cooldown is reset and mana set to 1500 before each cast. The reading is the enemy's Serpent's Fang damage events on the caster (a CheckCast refusal lands none). Control: the first cast, with no Lair, must land (at least 1 hit)."
+      },
+      "observe_source": "Shadra's Lair 804978: Effect[0..2] SPELL_EFFECT_PERSISTENT_AREA_AURA, EffectRadiusIndex 14 = 8 yd (SpellRadius.dbc), Effect[0] TARGET_UNIT_DEST_AREA_ENEMY (the slow), Effect[2] TARGET_UNIT_DEST_AREA_ALLY, DurationIndex 31 = 8000 ms, CasterAuraSpell 803184 (set by the harness, a precondition fixture). AscensionVenomancer.cpp:185-199 CrossesLair: for the attacker and the target, an 804978 aura whose caster is hostile to the attacker, with that caster's Lair dynamic object holding exactly one of the two inside its radius; AscensionVenomancerAbilities.cpp:63-64 OnSpellCheckCast then refuses a non-area spell with SPELL_FAILED_LINE_OF_SIGHT for any caster. The area: the enemy stands 4 yd east, inside the Lair with the caster; after the Lair (the enemy holds its 804978 aura) the enemy's second Serpent's Fang at the caster lands (2 hits, gain 1). With lair_into and lair_out, a refusal happens only across the edge of the area around the caster, so the Lair is an area around the caster and not a targeting block on the unit: a global block reads a gain of 0 here. Reference search 2026-12-01 (coa-history spell 804978: 91 casts, 3023 aura applications and 3020 removals in 21 of 186 logs); ~/CoaServer/reference snapshots (advancement.tsv, bindmysoul, sidekick) carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 805238,
+      "name": "Mycelial Ring (the cast grows 12 Mushrooms within 4 yd of the caster)",
+      "kind": "spawn_placement",
+      "variant": "ring_mushrooms",
+      "label_suffix": "ring_mushrooms",
+      "quote": "and teaches you Mycelial Ring.",
+      "trigger_spell": 681056,
+      "trigger_target": "caster",
+      "centre": "caster",
+      "learn": [
+        805238
+      ],
+      "entry": 506018,
+      "copies": 12,
+      "radius_spell": 680764,
+      "radius_effect": 0,
+      "dummy_distance": 15,
+      "read_ms": 1000,
+      "cast_power": 1500,
+      "observe_source": "Mycelial Ring 681056 (taught by 805238; the tooltip line \"and immediately grows 12 Mushrooms in a circle around you\" is the taught spell's, quoted through the teaching sentence as ring_heal_ally does): AscensionVenomancerAbilities.cpp:354-358 calls Mushroom(player, GetRandomPoint(*player, Radius(680764))) 12 times, then casts the ring 681291 at the caster. Radius(680764) is Mushroom 680764 Effect[0] EffectRadiusIndex 26 = 4 yd (SpellRadius.dbc), read by radius_spell 680764 effect 0: \"around you\" is judged as within 4 yd (2D) of the caster (centre caster). Each Mushroom is creature 506018 owned by the caster (AscensionVenomancerSummons.cpp:36-53, 10000 ms timed). Control: no cast, no 506018. Treatment: one real cast at the caster (805238 learned first, so 681056 stays known): exactly 12 506018 summoned and alive 1000 ms after the cast (before the 2000 ms detonation), each within 4 yd of the caster, with the dummy 15 yd away so a spawn at the dummy alerts. 11 or 13 alert (\"does nothing\" 0, \"applies twice\" 24). Reference search 2026-12-01 (coa-history spell 805238: 0 events in 186 logs, passive or talent-named; 681056 not searched separately); ~/CoaServer/reference snapshots (advancement.tsv, bindmysoul, sidekick) carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 804963,
+      "name": "Lifeblood (spell pushback reduced by 20%, game time)",
+      "kind": "pushback_reduction",
+      "label_suffix": "pushback_game_time",
+      "quote": "and pushback from casting spells by $s2%",
+      "cast_spell": 804986,
+      "cast_power": 1500,
+      "reducer_spell": 804963,
+      "reducer_wait_ms": 500,
+      "reducer_each_repeat": true,
+      "strike_spell": 41394,
+      "strike_at_ms": 1000,
+      "windows": [
+        [
+          2440,
+          2480
+        ],
+        [
+          2930,
+          2970
+        ],
+        [
+          2830,
+          2890
+        ]
+      ],
+      "expected_pct": 20,
+      "repeats": 10,
+      "observe_source": "Lifeblood 804963 Effect[2] aura 149 SPELL_AURA_REDUCE_PUSHBACK, BasePoints 19 + 1 = 20 ($s2 reads Effect[1] -21 + 1 = -20, the same 20%); DurationIndex 1 = 10000 ms, RecoveryTime 90000 (reset before each cast). The Weaver Form design (ADR 0543): Mycosis 804986 (CastingTimeIndex 19 = 2500 ms, cast_power 1500) cast at the dummy unhit, hit once by the passive striker's Light of the Naaru 41394 1000 ms into the cast (+500 ms of stock pushback), and hit the same way 500 ms after a real Lifeblood cast at the caster: reduction 1 - (reduced end - unhit end) / (hit end - unhit end) against 20 in the G-19 band (18 to 22; 0% and 40% fall outside). Lifeblood is cast again before every reduced repeat (reducer_each_repeat): the c5-B17 attempt cast it once and read 4.0% / 4.5% because the 10 s aura was gone after the first reduced cast. 10 repeats of each cast, 99% interval of the mean bracket middles (ADR 0546). The damage-taken -20% and the Rejuvenating Venom proc on the strike change neither the pushback nor the cast. Reference search 2026-12-01 (coa-history spell 804963: not separately searched for pushback; the duration entry cites the casts); ~/CoaServer/reference snapshots (advancement.tsv, bindmysoul, sidekick) carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 705966,
+      "name": "Reinforced Shell (in Spider Form the caster's swings cannot be parried)",
+      "kind": "outgoing_avoidance_elimination",
+      "variant": "shell_parry",
+      "label_suffix": "shell_parry",
+      "quote": "In addition, while Spider or Beetle form is active your attacks are unable to be parried",
+      "gate_spell": 705966,
+      "outcomes": [
+        "parries"
+      ],
+      "form_spell": 800841,
+      "window_ms": 180000,
+      "min_swings": 220,
+      "min_control_rate": 0.04,
+      "residual": 0.001,
+      "haste_auras": [
+        62531,
+        2116852
+      ],
+      "dummy_entry": 36,
+      "dummy_distance": 3.0,
+      "dummy_health": 500000,
+      "hand": 0,
+      "observe_source": "AscensionVenomancerContracts.cpp:498-503 OnBeforeRollMeleeOutcomeAgainst sets the dodge and parry chances of the roll to 0 when the attacker holds 705966 and Spider Form 800841 or Beetle Form 803183. Arms (ADR 1312 with ADR 1431 outcomes and form_spell): Spider Form 800841 cast for real before both arms and read on the caster at the start and end of each; hit and expertise ratings removed so the control can be parried; a level 60 Harvest Golem 36 facing the caster 3 yd away (front arc, parry possible). Control (705966 unknown) must record at least 1 parry, treatment (after a real learn) 0 parries with every swing accounted for. Sizing: one judged outcome at a control rate of at least 4% needs 187 swings per arm per run (pair control false fail 2 x 0.96^187 <= 0.001, treatment false pass 0.96^374 <= 0.001); min_swings 220. Haste fixtures 62531 and 2116852 as the Cultist design. Reference search 2026-12-01 (coa-history spell 705966: 0 events in 186 logs, passive); ~/CoaServer/reference snapshots (advancement.tsv, bindmysoul, sidekick) carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 705966,
+      "name": "Reinforced Shell (in Spider Form the caster's swings cannot be dodged)",
+      "kind": "outgoing_avoidance_elimination",
+      "variant": "shell_dodge",
+      "label_suffix": "shell_dodge",
+      "quote": "In addition, while Spider or Beetle form is active your attacks are unable to be parried or dodged.",
+      "gate_spell": 705966,
+      "outcomes": [
+        "dodges"
+      ],
+      "form_spell": 800841,
+      "window_ms": 180000,
+      "min_swings": 220,
+      "min_control_rate": 0.04,
+      "residual": 0.001,
+      "haste_auras": [
+        62531,
+        2116852
+      ],
+      "dummy_entry": 36,
+      "dummy_distance": 3.0,
+      "dummy_health": 500000,
+      "hand": 0,
+      "observe_source": "Same code and arms as shell_parry (AscensionVenomancerContracts.cpp:498-503), judged on dodges: the control (705966 unknown, Spider Form held, no expertise) must record at least 1 dodge, the treatment 0 dodges, every swing accounted for; same sizing (187 swings per arm per run at a 4% control rate, min_swings 220). Reference search 2026-12-01 (coa-history spell 705966: 0 events in 186 logs, passive); ~/CoaServer/reference snapshots (advancement.tsv, bindmysoul, sidekick) carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 573307,
+      "name": "Lethargy (the debuff lasts 8 s after the last Wilt tick refreshes it)",
+      "kind": "last_application_expiry",
+      "variant": "lethargy_duration",
+      "label_suffix": "lethargy_duration",
+      "quote": "for $d",
+      "quote_spell": 804979,
+      "gate_spell": 573307,
+      "trigger_spell": 804982,
+      "trigger_power": 1500,
+      "aura": 804979,
+      "expected_ms": 8000,
+      "control_window_ms": 4000,
+      "window_ms": 27500,
+      "poll_ms": 100,
+      "observe_source": "Lethargy 804979 DurationIndex 31 = 8000 ms ($d, SpellDuration.dbc). Lethargy 573307 casts 804979 at the target on each damage event of the owner's Wilt 804982 (AscensionVenomancerEvents.cpp:194); Wilt is a periodic damage aura (Effect[0] aura 3, EffectAmplitude 3000, DurationIndex 85 = 18000 ms), so each tick refreshes the debuff and no single application anchors the duration: the kind times the removal from the last application (ADR 0593). Control: Wilt at the dummy before 573307 is learned, polled 4000 ms (the first tick at 3000 ms lies inside): no 804979 application. Treatment: Wilt at the dummy after the learn, polled every 100 ms for 27500 ms (the last tick by 18000 ms, the removal by 26000 ms): the bracket from the last rise of the aura_apply_count of 804979 to its removal must lie in the G-19 band 7600 to 8400 ms (10% off, 7200 or 8800 ms, falls outside). Reference search 2026-12-01 (coa-history spell 804979: 147 applications in 4 logs, 510 refreshes in 5 logs); ~/CoaServer/reference snapshots (advancement.tsv, bindmysoul, sidekick) carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 552783,
+      "name": "Serpent's Fang (the heal reaches 5 of 7 eligible allies near the target)",
+      "kind": "metric_delta",
+      "variant": "heal_cap",
+      "label_suffix": "heal_cap",
+      "quote": "and healing up to $?s706477[${$560202i+$706477m1}][$560202i] allies near them",
+      "trigger_spell": 552783,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1500,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 6,
+        "ally_health": [
+          500,
+          200000
+        ]
+      },
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 560202
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$560202i = 5 (Spell.dbc 560202 MaxAffectedTargets 5); Lifemender 706477 is not known, so the $?s706477 branch reads $560202i. Serpent's Fang 552783 casts the heal 560202 at the target's position (AscensionVenomancerSerpentFang.cpp:20-38, TRIGGERED_FULL_MASK, TargetA set to TARGET_DEST_DEST), whose Effect[0] TargetB 31 TARGET_UNIT_DEST_AREA_ALLY selects allies within EffectRadiusIndex 18 = 15 yd (SpellRadius.dbc) of the target, TARGET_CHECK_ALLY (any valid assist target, so ally5 and ally6 in raid subgroup 2 are eligible), kept to MaxAffectedTargets. Six grouped allies (500 of 200000 health) stand at the caster's spawn with the caster, 3 yd from the dummy: 7 candidates. The caster's own heal log counts every 560202 heal it casts (spell_heal_count with no target field: one event per healed unit, SMSG_SPELLHEALLOG), 3500 ms after one real cast: exactly 5 (tolerance 0), which excludes 0 (no heal), 6 or 7 (no cap) and 10 (applied twice); 0 before the cast (control). Precondition 984954 prevents critical heals. Reference search 2026-12-01 (coa-history spell 552783: 98 SPELL_DAMAGE events in 7 logs; no healed-target counts); ~/CoaServer/reference snapshots (advancement.tsv, bindmysoul, sidekick) carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 805238,
+      "name": "Mycelial Ring (the end heal reaches 15 of 17 allies inside the ring)",
+      "kind": "metric_delta",
+      "variant": "ring_cap",
+      "label_suffix": "ring_cap",
+      "quote": "and teaches you Mycelial Ring.",
+      "trigger_spell": 681056,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1500,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 681301
+      },
+      "before_expected": 0,
+      "expected": 15,
+      "tolerance": 0,
+      "wait_ms": 10300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 16,
+        "ally_health": [
+          500,
+          200000
+        ]
+      },
+      "observe_source": "$681301i = 15 (Spell.dbc 681301 MaxAffectedTargets 15; the ring text is the taught spell's, quoted through the teaching sentence as ring_heal_ally does). At the ring's expiry AscensionVenomancerAuras.cpp:165-176 takes Allies(player, target, 2 x radius) (AscensionVenomancer.cpp:134-151: the caster and units in its raid, IsInRaidWith, so raid subgroups 2 to 4 count, sorted by health percent then GUID) inside the ring dynamic object and casts 681301 on each until MaxAffectedTargets are healed. Sixteen grouped allies (schema 2 raid, ally5 to ally16 in subgroups 2 to 4) at 500 of 200000 health stand at the caster's spawn inside the ring with the caster: 17 candidates. The caster's own heal log counts every 681301 heal it casts (one event per healed unit) 10300 ms after one real ring cast: exactly 15 (tolerance 0), which excludes 0, 16 or 17 (no cap) and 30 (twice); 0 before (control). Precondition 984954 prevents critical heals. Reference search 2026-12-01 (coa-history spell 805238: 0 events in 186 logs, passive or talent-named); ~/CoaServer/reference snapshots (advancement.tsv, bindmysoul, sidekick) carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 803210,
+      "name": "Regenerative Properties (the reduction returns once the shattered state ends)",
+      "kind": "taken_hit",
+      "variant": "regrow",
+      "label_suffix": "regrow",
+      "judge": "damage_ratio",
+      "health_loss": true,
+      "expected": 0.95,
+      "quote": "after this duration your exoskeleton regenerates.",
+      "strike_spell": 92559,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 3,
+      "strikes": 1,
+      "settle_ms": 500,
+      "targets": [
+        [
+          "far",
+          20
+        ]
+      ],
+      "arms": [
+        {
+          "name": "control",
+          "learn": [
+            803210
+          ],
+          "opening_casts": [
+            [
+              803211,
+              "caster"
+            ]
+          ],
+          "opening_settle_ms": 1600,
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 803211,
+              "equals": 1
+            }
+          ]
+        },
+        {
+          "name": "treatment",
+          "auras": [
+            [
+              803211,
+              0
+            ]
+          ],
+          "refresh": true,
+          "opening_casts": [
+            [
+              803211,
+              "caster"
+            ]
+          ],
+          "opening_settle_ms": 0,
+          "select": "far",
+          "select_settle_ms": 12500,
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 803211,
+              "equals": 0
+            }
+          ]
+        }
+      ],
+      "observe_source": "Regenerative Properties 803210: the damage reduction ($s2 = 5%, Effect[1] -6 + 1, made a dummy by AscensionVenomancerContracts.cpp:185-186) is applied by OnDamage (AscensionVenomancerContracts.cpp:492-497) only while the shattered state 803211 is absent; 803211 (DurationIndex 29 = 12000 ms, $803211d, Effect[0] made a dummy by AscensionVenomancerContracts.cpp:189-190, Effect[1] a 3000 ms periodic heal trigger 801519) is what a shatter casts (AscensionVenomancerEvents.cpp:313). The exoskeleton has no aura of its own: it regenerates when 803211 runs out. The reduction acts after the combat log, so the health lost is read (health_loss; the damage log reads 979 in both states). Control arm (shattered): 803210 learned, 803211 cast for real on the caster and asserted present; three Void Zone 92559 strikes (979 after armor) read 3.2 to 5.6 s after the cast, between the 803211 heal ticks at 3 and 6 s: 979 lost each. Treatment arm (regrown): 803211 cast for real again, then the caster selects a far creature and waits 12500 ms, so 803211 ends by its own duration (about 14 s after its cast, past its 12000 ms and its last heal tick); 803211 is asserted absent before any harness removal, then three strikes: 931 lost each (979 less int(979 x 5%) = 48), ratio 0.951 against 0.95. Before the second and third treatment strikes the harness removes an 803211 that a 10% shatter on the previous strike may have cast (refresh), after the natural-expiry assertion. A shatter that never removes the reduction reads 931 in both arms and a reduction that never returns reads 979 in both (ratio 1, alert). Reference search 2026-12-01 (CoaServer reference snapshots carry the tooltip text only; coa-history not searched for 803211 separately); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 504855,
+      "name": "From Life Comes Death (the Mushroom from a kill explodes 2 s after it appears)",
+      "kind": "spawn_fuse",
+      "variant": "kill_fuse",
+      "label_suffix": "kill_fuse",
+      "quote": "When you kill an enemy that yields experience or honor they now spawn a Mushroom beneath them.",
+      "talent": 504855,
+      "kill": true,
+      "trigger_spell": 800946,
+      "entry": 506018,
+      "fuse_spell": 504543,
+      "fuse_caster": "owner",
+      "expected_ms": 2000,
+      "casts": 1,
+      "control_casts": 1,
+      "settle_ms": 3500,
+      "cast_power": 1500,
+      "observe_source": "The pulled Mushroom line \"Drop a Mushroom near the target that explodes after 2 sec\" (row of 504855); the kill Mushroom: AscensionVenomancerSummons.cpp:264-273 venomancer_kills calls Mushroom(player, *killed) when From Life Comes Death 504855 is held, the kill is an experience target (Player::isHonorOrXPTarget) and Chance(504855, 1000) passes (ProcChance 100; roll_chance_i(100) always holds). The Mushroom 506018 schedules Detonate 2000 ms after it is summoned (AscensionVenomancerSummons.cpp:162-163); on it the owner casts 504543 at every enemy within Radius(504543) (EffectRadiusIndex 8) of the Mushroom and the Mushroom despawns (:197-205). Kill arms (ADR 1432): two level 60 Harvest Golems 36 stand 2 yd to either side of the dummy; each arm sets its own to 1 health and kills it with one real Serpent's Fang 800946 (alive read 0). Control: the kill before 504855 is learned: no 506018 spawn on the encounter timeline. Treatment: the kill with 504855 learned: the first 504543 cast by the owner follows the first 506018 spawn by 2000 ms within the G-19 band (1900 to 2100 ms; 1800 and 2200 fall outside), the dummy 2 yd from the corpse being the enemy in reach. The forcing fixture of the kind raises nothing here (the class roll ignores spell modifiers) and is read gone. Reference search 2026-12-01 (coa-history spell 504855: 0 events (passive); Mushroom 680764 SPELL_SUMMON 850 events in 7 logs, no fuse timing); CoaServer reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 504322,
+      "name": "Black Widow (a detecting lurker 70.5 yd away loses the Skulking caster)",
+      "kind": "metric_delta",
+      "variant": "widow_stealth",
+      "label_suffix": "widow_stealth",
+      "quote": "Reduces the chance enemies have to detect you while using Skulk.",
+      "trigger_spell": 800843,
+      "target": "caster",
+      "cast_in_before": false,
+      "measure_actor": "lurker",
+      "metric": "can_detect",
+      "fields": {
+        "target": "caster"
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "lurker": {
+        "distance": 70.5,
+        "observer": "lurker",
+        "auras": [
+          [
+            706617,
+            1
+          ]
+        ]
+      },
+      "observe_source": "Skulk 800843 Effect[1] aura 16 SPELL_AURA_MOD_STEALTH, EffectBasePoints 4 + 1 + 8 per level above SpellLevel 1 (EffectRealPointsPerLevel 8.0, MaxLevel 0, no cap) = 477 stealth at level 60 (CasterAuraSpell 800841 set by the harness, a precondition fixture). Black Widow 504322 Effect[1] aura 154 SPELL_AURA_MOD_STEALTH_LEVEL, EffectBasePoints 26 + 1 = +27 stealth. WorldObject::CanDetectStealthOf (Object.cpp:2065-2145): detection = 30 + 5 x (level - 1) + stealth detection, range = 0.3 x (detection - stealth) + combat reach, in the observer's front half. Lurker (ADR 1410): a level 60 creature 70.5 yd along x, facing the caster, with Life Scent 706617 (aura 17 MOD_STEALTH_DETECT +400) set on itself each phase: detection 30 + 295 + 400 = 725, inside the map sight range (c5-B6 found a bare level 60 dummy beyond sight at 93 yd). Without Black Widow the lurker sees a Skulking caster up to 0.3 x (725 - 477) = 74.4 yd + reach; with it 0.3 x (725 - 504) = 66.3 yd + reach. Before: caster not stealthed, detected (1). Black Widow learned, then a real Skulk cast, read 1000 ms later: 0 (not detected at 70.5 yd). The control widow_control (Skulk without Black Widow, same lurker) must read 1, else the lurker would not see a plain Skulk either. Reference search 2026-12-01 (coa-history spell 504322: 0 events (passive); Skulk not separately counted); CoaServer reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 800843,
+      "name": "Skulk (control for Black Widow: the lurker 70.5 yd away still sees a plain Skulk)",
+      "kind": "metric_delta",
+      "variant": "widow_control",
+      "label_suffix": "widow_control",
+      "quote": "Skulk through the shadows, entering stealth.",
+      "trigger_spell": 800843,
+      "target": "caster",
+      "cast_in_before": false,
+      "measure_actor": "lurker",
+      "metric": "can_detect",
+      "fields": {
+        "target": "caster"
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "lurker": {
+        "distance": 70.5,
+        "observer": "lurker",
+        "auras": [
+          [
+            706617,
+            1
+          ]
+        ]
+      },
+      "observe_source": "Skulk 800843 Effect[1] aura 16 SPELL_AURA_MOD_STEALTH, EffectBasePoints 4 + 1 + 8 per level above SpellLevel 1 (EffectRealPointsPerLevel 8.0, MaxLevel 0, no cap) = 477 stealth at level 60 (CasterAuraSpell 800841 set by the harness, a precondition fixture). Black Widow 504322 Effect[1] aura 154 SPELL_AURA_MOD_STEALTH_LEVEL, EffectBasePoints 26 + 1 = +27 stealth. WorldObject::CanDetectStealthOf (Object.cpp:2065-2145): detection = 30 + 5 x (level - 1) + stealth detection, range = 0.3 x (detection - stealth) + combat reach, in the observer's front half. Lurker (ADR 1410): a level 60 creature 70.5 yd along x, facing the caster, with Life Scent 706617 (aura 17 MOD_STEALTH_DETECT +400) set on itself each phase: detection 30 + 295 + 400 = 725, inside the map sight range (c5-B6 found a bare level 60 dummy beyond sight at 93 yd). Control of 504322 widow_stealth, without Black Widow: the same lurker sees the caster before (1) and after a real Skulk cast (1): 70.5 yd lies inside the 74.4 yd + reach of a 477 stealth. A 0 here voids the Black Widow reading. Reference search 2026-12-01 (coa-history spell 504322: 0 events (passive); Skulk not separately counted); CoaServer reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 504322,
+      "name": "Black Widow (the lurker 62 yd away still sees the Skulking caster: the reduction is bounded)",
+      "kind": "metric_delta",
+      "variant": "widow_reach",
+      "label_suffix": "widow_reach",
+      "quote": "Reduces the chance enemies have to detect you while using Skulk.",
+      "trigger_spell": 800843,
+      "target": "caster",
+      "cast_in_before": false,
+      "measure_actor": "lurker",
+      "metric": "can_detect",
+      "fields": {
+        "target": "caster"
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "lurker": {
+        "distance": 62,
+        "observer": "lurker",
+        "auras": [
+          [
+            706617,
+            1
+          ]
+        ]
+      },
+      "observe_source": "Skulk 800843 Effect[1] aura 16 SPELL_AURA_MOD_STEALTH, EffectBasePoints 4 + 1 + 8 per level above SpellLevel 1 (EffectRealPointsPerLevel 8.0, MaxLevel 0, no cap) = 477 stealth at level 60 (CasterAuraSpell 800841 set by the harness, a precondition fixture). Black Widow 504322 Effect[1] aura 154 SPELL_AURA_MOD_STEALTH_LEVEL, EffectBasePoints 26 + 1 = +27 stealth. WorldObject::CanDetectStealthOf (Object.cpp:2065-2145): detection = 30 + 5 x (level - 1) + stealth detection, range = 0.3 x (detection - stealth) + combat reach, in the observer's front half. Lurker (ADR 1410): a level 60 creature 62 yd along x, facing the caster, with Life Scent 706617 (aura 17 MOD_STEALTH_DETECT +400) set on itself each phase: detection 30 + 295 + 400 = 725, inside the map sight range (c5-B6 found a bare level 60 dummy beyond sight at 93 yd). Upper bound of widow_stealth: with Black Widow (504 stealth) the lurker still sees the Skulking caster at 62 yd (66.3 yd + reach), so before (1) and after Black Widow and a real Skulk (1). Together with widow_stealth (hidden at 70.5 yd) the added stealth x satisfies 0.3 x (248 - x) + reach < 70.5 and >= 62, about 18 < x <= 46 at a 1.5 yd reach: it excludes no reduction (0) and a doubled one (54); a binary detection read cannot resolve a 10% error in the 27 points. Reference search 2026-12-01 (coa-history spell 504322: 0 events (passive)); CoaServer reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
     }
   ],
   "player_observations": [],
