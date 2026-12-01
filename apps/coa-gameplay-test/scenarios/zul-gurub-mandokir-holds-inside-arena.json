@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "name": "Zul'Gurub: Mandokir keeps fighting at his arena's entrance",
+  "contract": [
+    "Control for the round-13 arena circle (tester 2026-12-01): Bloodlord Mandokir (11382) must not reset while he",
+    "stays in his arena. The circle is centred on the Chained Spirit ring (-12219.7, -1945.0) with a radius of",
+    "85 yards (an estimate the user approved on 2026-12-01), and the round-11 leash line through",
+    "(-12285.58, -1905.04) stays. The hero stands at the arena entrance (-12274.7, -1913.96), 63 yards from the",
+    "centre and on the inside of the line, summons Mandokir next to them and pulls him; after three boundary",
+    "checks (8 s) he is still fighting and has not evaded."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "hero",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "hero",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "teleport",
+      "actor": "hero",
+      "map": 309,
+      "x": -12274.7,
+      "y": -1913.96,
+      "z": 133.34,
+      "o": 5.92,
+      "ignore_access": true,
+      "label": "The hero stands at the arena entrance"
+    },
+    {
+      "action": "wait",
+      "label": "Let the transfer finish",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the hero is in Zul'Gurub on Normal",
+      "actor": "hero",
+      "metric": "map_difficulty",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the hero stands on the arena floor",
+      "actor": "hero",
+      "metric": "position_z",
+      "min": 125.0,
+      "max": 140.0
+    },
+    {
+      "action": "summon",
+      "actor": "hero",
+      "entry": 11382,
+      "as": "mandokir",
+      "distance": 4
+    },
+    {
+      "action": "encounter_start",
+      "actor": "hero",
+      "boss_entry": 11382
+    },
+    {
+      "action": "attack",
+      "label": "Pull Mandokir",
+      "actor": "hero",
+      "target": "mandokir"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Mandokir fights",
+      "actor": "mandokir",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "wait",
+      "label": "Three boundary checks",
+      "ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Mandokir is still fighting",
+      "actor": "mandokir",
+      "metric": "combat",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Mandokir does not evade inside his arena",
+      "actor": "hero",
+      "metric": "timeline_count",
+      "event": "evade",
+      "source_entry": 11382,
+      "equals": 0
+    }
+  ]
+}

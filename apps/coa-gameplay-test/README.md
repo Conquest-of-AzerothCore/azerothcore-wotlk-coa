@@ -1170,6 +1170,8 @@ the map's top terrain/collision height at its X/Y; it fails when no such ground 
 zero when no such ground effect exists and change nothing.
 `display_id` reads the unit's selected server display ID; it does not verify client rendering or animations.
 `target_entry` reads the entry of the unit's current target, or zero without one.
+`unit_target` with a `target` returns one while that unit is the actor's current target (`UNIT_FIELD_TARGET`, set
+by a creature's cast focus), otherwise zero.
 `global_cooldown_ms` requires `spell` and reads the remaining native global cooldown for its recovery category.
 Player commands retain normal permission and gameplay checks; verify their effects with assertions.
 `owned_creature_count` requires a player and `entry`. It counts living creatures of that entry owned, created or summoned by

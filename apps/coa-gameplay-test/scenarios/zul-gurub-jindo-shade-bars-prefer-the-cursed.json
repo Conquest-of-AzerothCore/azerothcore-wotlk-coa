@@ -1,0 +1,348 @@
+{
+  "schema": 1,
+  "name": "Zul'Gurub: a Shade of Jin'do aims its Seeking Shadow Bolts at the cursed player",
+  "contract": [
+    "Round 13 (tester 2026-12-01, user decision 2026-12-01): only a player cursed with the Delusions vision",
+    "(2118511) sees the shades, so the shade's Seeking Shadow Bolts bar (2118556) aims at a cursed player first",
+    "and at any other player only when nobody on its threat list is cursed. A Warlock with an Imp (416) and",
+    "three Mirror Images (31216) and a Mage share one instance; the Mage is cursed, then the Warlock",
+    "summons a shade. In each of 8 bars the shade's target is the Mage. Before the fix a bar picked the Mage 1",
+    "time in 6 while the images lived (30 s) and 1 in 3 after, so 8 Mage bars came by chance with a probability",
+    "below 2e-4."
+  ],
+  "timeout_ms": 150000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "warlock",
+      "race": 1,
+      "class": 9,
+      "level": 60
+    },
+    {
+      "id": "mage",
+      "race": 1,
+      "class": 8,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "group",
+      "label": "The Warlock and the Mage share one Zul'Gurub instance",
+      "actor": "warlock",
+      "target": "mage"
+    },
+    {
+      "action": "teleport",
+      "actor": "warlock",
+      "map": 309,
+      "x": -11515.8,
+      "y": -1275.48,
+      "z": 79.6621,
+      "o": 3.15905,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Warlock is in Zul'Gurub",
+      "actor": "warlock",
+      "metric": "map_id",
+      "equals": 309,
+      "within_ms": 15000
+    },
+    {
+      "action": "teleport",
+      "actor": "mage",
+      "map": 309,
+      "x": -11515.8,
+      "y": -1275.48,
+      "z": 79.6621,
+      "o": 3.15905,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Mage is in Zul'Gurub",
+      "actor": "mage",
+      "metric": "map_id",
+      "equals": 309,
+      "within_ms": 15000
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "warlock",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "set_health",
+      "actor": "mage",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "learn",
+      "label": "Summon Imp",
+      "actor": "warlock",
+      "spell": 688
+    },
+    {
+      "action": "cast",
+      "label": "The Warlock summons the Imp",
+      "actor": "warlock",
+      "spell": 688
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Imp is summoned",
+      "actor": "warlock",
+      "metric": "pet_entry",
+      "equals": 416,
+      "within_ms": 15000
+    },
+    {
+      "action": "set_health",
+      "actor": "warlock",
+      "pet": true,
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "learn",
+      "label": "Mirror Image",
+      "actor": "warlock",
+      "spell": 55342
+    },
+    {
+      "action": "cast",
+      "label": "The Warlock casts Mirror Image",
+      "actor": "warlock",
+      "spell": 55342
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the three Mirror Images are summoned",
+      "actor": "warlock",
+      "metric": "owned_creature_count",
+      "entry": 31216,
+      "min": 3,
+      "within_ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "label": "Curse the Mage with the Delusions vision",
+      "actor": "mage",
+      "spell": 2118511,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Mage carries the vision",
+      "actor": "mage",
+      "metric": "aura",
+      "spell": 2118511,
+      "equals": 1
+    },
+    {
+      "action": "summon",
+      "label": "The Warlock summons a Shade of Jin'do",
+      "actor": "warlock",
+      "entry": 14986,
+      "as": "shade",
+      "distance": 5
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the shade fights",
+      "actor": "shade",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the shade casts Seeking Shadow Bolts (bar 1)",
+      "actor": "shade",
+      "metric": "cast_remaining_ms",
+      "spell": 2118556,
+      "min": 26,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: bar 1 aims at the cursed Mage",
+      "actor": "shade",
+      "metric": "unit_target",
+      "target": "mage",
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "Let this bar end",
+      "ms": 4200
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the shade casts Seeking Shadow Bolts (bar 2)",
+      "actor": "shade",
+      "metric": "cast_remaining_ms",
+      "spell": 2118556,
+      "min": 26,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: bar 2 aims at the cursed Mage",
+      "actor": "shade",
+      "metric": "unit_target",
+      "target": "mage",
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "Let this bar end",
+      "ms": 4200
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the shade casts Seeking Shadow Bolts (bar 3)",
+      "actor": "shade",
+      "metric": "cast_remaining_ms",
+      "spell": 2118556,
+      "min": 26,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: bar 3 aims at the cursed Mage",
+      "actor": "shade",
+      "metric": "unit_target",
+      "target": "mage",
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "Let this bar end",
+      "ms": 4200
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the shade casts Seeking Shadow Bolts (bar 4)",
+      "actor": "shade",
+      "metric": "cast_remaining_ms",
+      "spell": 2118556,
+      "min": 26,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: bar 4 aims at the cursed Mage",
+      "actor": "shade",
+      "metric": "unit_target",
+      "target": "mage",
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "Let this bar end",
+      "ms": 4200
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the shade casts Seeking Shadow Bolts (bar 5)",
+      "actor": "shade",
+      "metric": "cast_remaining_ms",
+      "spell": 2118556,
+      "min": 26,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: bar 5 aims at the cursed Mage",
+      "actor": "shade",
+      "metric": "unit_target",
+      "target": "mage",
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "Let this bar end",
+      "ms": 4200
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the shade casts Seeking Shadow Bolts (bar 6)",
+      "actor": "shade",
+      "metric": "cast_remaining_ms",
+      "spell": 2118556,
+      "min": 26,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: bar 6 aims at the cursed Mage",
+      "actor": "shade",
+      "metric": "unit_target",
+      "target": "mage",
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "Let this bar end",
+      "ms": 4200
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the shade casts Seeking Shadow Bolts (bar 7)",
+      "actor": "shade",
+      "metric": "cast_remaining_ms",
+      "spell": 2118556,
+      "min": 26,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: bar 7 aims at the cursed Mage",
+      "actor": "shade",
+      "metric": "unit_target",
+      "target": "mage",
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "Let this bar end",
+      "ms": 4200
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the shade casts Seeking Shadow Bolts (bar 8)",
+      "actor": "shade",
+      "metric": "cast_remaining_ms",
+      "spell": 2118556,
+      "min": 26,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: bar 8 aims at the cursed Mage",
+      "actor": "shade",
+      "metric": "unit_target",
+      "target": "mage",
+      "equals": 1
+    }
+  ]
+}
