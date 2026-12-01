@@ -22958,6 +22958,888 @@
       },
       "void_on_cast_failure": true,
       "observe_source": "Slimy Stingers 706001 casts Beetle Slime 704347 at the target of a Hivebreak 803193 or Carapace Crash 803199 damage event (AscensionVenomancerEvents.cpp:96, :243-244); Beetle Slime 704347 Effect[0] PERSISTENT_AREA_AURA aura 3 PERIODIC_DAMAGE, BasePoints 48 + DieSides 2, EffectRadiusIndex 8 (5.0 yd), EffectAmplitude 2000 ms, DurationIndex 31 (8000 ms), MaxAffectedTargets 10 (Spell.dbc, SpellRadius.dbc, SpellDuration.dbc). One real Hivebreak 803193 after the learn: the dummy holds 704347 when read 7400 to 7850 ms after the cast (a duration 10% short, 7200 ms, is gone by then) and has lost it when read 8300 to 8750 ms after it (a duration 10% long, 8800 ms, is still present); the before phase makes no cast (control: absent). Remove Venoms 630872 (no cost, no effect) is cast after the Beetle Form fixture so that the Rage the form zeroed is paid again before the cast. Reference search 2026-12-01: coa-history spell 706001 (186 logs): 0 events (passive); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Slimy Stingers: 'Carapace Crash now creates a pool of Beetle Slime under each enemy struck. Beetle Slime deals 49 Nature Damage to up to 10 enemies within 5 yds every 2 sec for 8 seconds.'; coa-history spell 704347 (Beetle Slime): 90718 SPELL_PERIODIC_DAMAGE events in 83 logs; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 706955,
+      "name": "Enchanted Chitin rank 1 (mail armor contribution +25%)",
+      "kind": "metric_delta",
+      "variant": "mail_armor",
+      "label_suffix": "mail_armor",
+      "quote": "Increases your Armor contribution from mail by $s1%.",
+      "trigger_spell": 60229,
+      "gate_spell": 706955,
+      "target": "caster",
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 143.5,
+      "expected_gain": 143.5,
+      "tolerance": 1.5,
+      "shield_after_learn": {
+        "item": 30298,
+        "slot": 4,
+        "rejected_before": false
+      },
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "706955 Effect[0] aura 142 SPELL_AURA_MOD_BASE_RESISTANCE_PCT, MiscValue 1, MiscValueB 8 (1<<ITEM_SUBCLASS_ARMOR_MAIL), BasePoints 24 + 1 = 25 ($s1); SpellInfo.cpp:378 gives 706955 the mail subclass mask and StatSystem.cpp Player::UpdateArmor scales only the armor of the mail items. The caster wears Void Slayer's Tunic 30298 (mail chest, slot 4, RequiredLevel 60, the item the Templar Blessed Padding entry cites; a non-Hero class gets its Reborn armor 574 from ItemAddon.dbc, as the Templar measured). Expected gain = 25% of 574 = 143.5; the armor read before and after the real learn of 706955 is judged by its gain within 1.5. Control: the reading before the learn with the same chest. Reference search 2026-12-01: coa-history spell 706955: 0 events in 186 logs (a passive leaves no event); ~/CoaServer/reference bindmysoul snapshot grep by name: nothing beyond the tooltip for the value; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 707872,
+      "name": "Enchanted Chitin rank 2 (mail armor contribution +50%)",
+      "kind": "metric_delta",
+      "variant": "mail_armor",
+      "label_suffix": "mail_armor",
+      "quote": "Increases your Armor contribution from mail by $s1%.",
+      "trigger_spell": 60229,
+      "gate_spell": 707872,
+      "target": "caster",
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 287.0,
+      "expected_gain": 287.0,
+      "tolerance": 1.5,
+      "shield_after_learn": {
+        "item": 30298,
+        "slot": 4,
+        "rejected_before": false
+      },
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "707872 Effect[0] aura 142 SPELL_AURA_MOD_BASE_RESISTANCE_PCT, MiscValue 1, MiscValueB 8 (1<<ITEM_SUBCLASS_ARMOR_MAIL), BasePoints 49 + 1 = 50 ($s1); SpellInfo.cpp:378 gives 707872 the mail subclass mask and StatSystem.cpp Player::UpdateArmor scales only the armor of the mail items. The caster wears Void Slayer's Tunic 30298 (mail chest, slot 4, RequiredLevel 60, the item the Templar Blessed Padding entry cites; a non-Hero class gets its Reborn armor 574 from ItemAddon.dbc, as the Templar measured). Expected gain = 50% of 574 = 287.0; the armor read before and after the real learn of 707872 is judged by its gain within 1.5. Control: the reading before the learn with the same chest. Reference search 2026-12-01: coa-history spell 707872: 0 events in 186 logs (a passive leaves no event); ~/CoaServer/reference bindmysoul snapshot grep by name: nothing beyond the tooltip for the value; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 707873,
+      "name": "Reinforced Exoskeleton rank 2 (maximum health +6%)",
+      "kind": "metric_delta",
+      "variant": "max_health",
+      "label_suffix": "max_health",
+      "quote": "Increases your maximum health",
+      "trigger_spell": 60229,
+      "gate_spell": 707873,
+      "target": "caster",
+      "metric": "max_health",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 1.06,
+      "expected_ratio": 1.06,
+      "tolerance": 0.005,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "707873 Effect[0] aura 133 SPELL_AURA_MOD_INCREASE_HEALTH_PERCENT, BasePoints 5 + 1 = 6 ($s1). The caster's max_health is read before the real learn (control) and after it: ratio 1.06 within 0.5 points. Reference search 2026-12-01: coa-history spell 707873: 0 events in 186 logs (a passive leaves no event); ~/CoaServer/reference bindmysoul snapshot grep by name: nothing beyond the tooltip for the value; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 707874,
+      "name": "Vile Fury rank 2 (melee hit chance +4%)",
+      "kind": "metric_delta",
+      "variant": "melee_hit",
+      "label_suffix": "melee_hit",
+      "quote": "and increases your chance to hit by $s2%.",
+      "trigger_spell": 60235,
+      "gate_spell": 707874,
+      "target": "caster",
+      "metric": "melee_hit_chance",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 4,
+      "expected_gain": 4,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "707874 Effect[1] aura 333 SPELL_AURA_ASCENSION_MOD_HIT_CHANCE_ALL_PCT, BasePoints 3 + 1 = 4 ($s2); StatSystem.cpp:1032-1044 sums it into the melee and spell hit chance. The player's hit chance is read before and after the real learn (the ratings override is in both, so the gain is the aura alone). Reference search 2026-12-01: coa-history spell 707874: 0 events in 186 logs (a passive leaves no event); ~/CoaServer/reference bindmysoul snapshot grep by name: nothing beyond the tooltip for the value; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 707874,
+      "name": "Vile Fury rank 2 (spell hit chance +4%)",
+      "kind": "metric_delta",
+      "variant": "spell_hit",
+      "label_suffix": "spell_hit",
+      "quote": "and increases your chance to hit by $s2%.",
+      "trigger_spell": 60235,
+      "gate_spell": 707874,
+      "target": "caster",
+      "metric": "spell_hit_chance",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 4,
+      "expected_gain": 4,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "707874 Effect[1] aura 333 SPELL_AURA_ASCENSION_MOD_HIT_CHANCE_ALL_PCT, BasePoints 3 + 1 = 4 ($s2); StatSystem.cpp:1032-1044 sums it into the melee and spell hit chance. The player's hit chance is read before and after the real learn (the ratings override is in both, so the gain is the aura alone). Reference search 2026-12-01: coa-history spell 707874: 0 events in 186 logs (a passive leaves no event); ~/CoaServer/reference bindmysoul snapshot grep by name: nothing beyond the tooltip for the value; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 800895,
+      "name": "Catalyst (generates 15 Rage at once)",
+      "kind": "metric_delta",
+      "variant": "rage_immediate",
+      "label_suffix": "rage_immediate",
+      "quote": "Generates $/10;803640s1 Rage",
+      "trigger_spell": 800895,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "setup_casts": [
+        803183
+      ],
+      "setup_wait_ms": 1600,
+      "phase_power": [
+        1,
+        0,
+        0
+      ],
+      "phase_power_in_uncast_before": true,
+      "metric": "power",
+      "fields": {
+        "power": 1
+      },
+      "before_expected": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "expected": 150,
+      "tolerance": 0,
+      "wait_ms": 400,
+      "observe_source": "Catalyst 800895 Effect[0] aura 24 periodic energize 1 Rage (BasePoints 49 + 1 = 50 units = 5 Rage, EffectAmplitude 1000 ms); Catalyst's AfterCast (AscensionVenomancerCatalyst.cpp) casts 803640, an ENERGIZE of BasePoints 149 + 1 = 150 units = 15 Rage ($/10;803640s1). Power reads are in tenths of Rage. Beetle Form 803183 is cast for real (setup cast), Rage starts at 0 (phase_power), the uncast control reads 0. Read 400 ms after the cast, before the first tick at 1000 ms: 150 units. Reference search 2026-12-01: coa-history spell 800895: 0 events in 186 logs (a passive leaves no event); ~/CoaServer/reference bindmysoul snapshot grep by name: nothing beyond the tooltip for the value; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 800895,
+      "name": "Catalyst (5 Rage per tick)",
+      "kind": "metric_delta",
+      "variant": "rage_tick",
+      "label_suffix": "rage_tick",
+      "quote": "plus $/10;s1",
+      "trigger_spell": 800895,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "setup_casts": [
+        803183
+      ],
+      "setup_wait_ms": 1600,
+      "phase_power": [
+        1,
+        0,
+        0
+      ],
+      "phase_power_in_uncast_before": true,
+      "metric": "power",
+      "fields": {
+        "power": 1
+      },
+      "before_expected": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "expected": 200,
+      "tolerance": 0,
+      "wait_ms": 1400,
+      "observe_source": "Catalyst 800895 Effect[0] aura 24 periodic energize 1 Rage (BasePoints 49 + 1 = 50 units = 5 Rage, EffectAmplitude 1000 ms); Catalyst's AfterCast (AscensionVenomancerCatalyst.cpp) casts 803640, an ENERGIZE of BasePoints 149 + 1 = 150 units = 15 Rage ($/10;803640s1). Power reads are in tenths of Rage. Beetle Form 803183 is cast for real (setup cast), Rage starts at 0 (phase_power), the uncast control reads 0. Read 1400 ms after the cast, between the first (1000 ms) and second (2000 ms) tick: 150 + 50 = 200 units, so with rage_immediate one tick is 50 units = 5 Rage. Reference search 2026-12-01: coa-history spell 800895: 0 events in 186 logs (a passive leaves no event); ~/CoaServer/reference bindmysoul snapshot grep by name: nothing beyond the tooltip for the value; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 800895,
+      "name": "Catalyst (lasts 10 s: expiry pair)",
+      "kind": "metric_delta",
+      "variant": "duration_expiry",
+      "label_suffix": "duration_expiry",
+      "quote": "for $d.",
+      "trigger_spell": 800895,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "setup_casts": [
+        803183
+      ],
+      "setup_wait_ms": 1600,
+      "phase_power": [
+        1,
+        0,
+        0
+      ],
+      "phase_power_in_uncast_before": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 800895
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 9400,
+      "expiry_wait_ms": 1100,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          9300,
+          9700
+        ],
+        "expired": [
+          10400,
+          10900
+        ]
+      },
+      "observe_source": "Catalyst 800895 DurationIndex 1 = 10000 ms ($d). Beetle Form is cast for real as a setup. The aura is on the caster 9300 to 9700 ms after the cast (9000 ms is 10% under) and gone 10400 to 10900 ms after it (11000 ms is 10% over). Reference search 2026-12-01: coa-history spell 800895: 0 events in 186 logs (a passive leaves no event); ~/CoaServer/reference bindmysoul snapshot grep by name: nothing beyond the tooltip for the value; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 803197,
+      "name": "Regrow Exoskeleton (damage taken -20%)",
+      "kind": "taken_hit",
+      "variant": "reduction",
+      "label_suffix": "reduction",
+      "judge": "damage_ratio",
+      "expected": 0.8,
+      "quote": "to reduce your damage taken by $s1%",
+      "strike_spell": 92559,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 4,
+      "strikes": 1,
+      "settle_ms": 400,
+      "arms": [
+        {
+          "name": "control",
+          "auras": [
+            [
+              803183,
+              1
+            ]
+          ]
+        },
+        {
+          "name": "treatment",
+          "auras": [
+            [
+              803183,
+              1
+            ]
+          ],
+          "casts": [
+            [
+              803197,
+              "caster"
+            ]
+          ]
+        }
+      ],
+      "observe_source": "803197 Effect[0] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN, MiscValue 1 (Physical), BasePoints -21 + 1 = -20 ($s1), DurationIndex 28 = 5000 ms. Void Zone 92559 (1000 Physical, DmgClass 0, it neither misses nor crits) strikes the caster once per trial, four trials, without the cast (control, Beetle Form 803183 set as the precondition Regrow Exoskeleton requires) and, in the treatment arm, after a real cast of Regrow Exoskeleton (cooldown 60 s: the first trial's cast applies the 5 s aura, the later trials of the arm run inside it): damage ratio treatment over control judged against 0.8. Reference search 2026-12-01: coa-history spell 803197: casts and aura applications in 73 logs; ~/CoaServer/reference bindmysoul snapshot grep by name: nothing beyond the tooltip for the value; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 803197,
+      "name": "Regrow Exoskeleton (the aura lasts 5 s without stacks: expiry pair)",
+      "kind": "metric_delta",
+      "variant": "duration_base",
+      "label_suffix": "duration_base",
+      "quote": "to reduce your damage taken by $s1% for $d",
+      "trigger_spell": 803197,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 803197
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 4700,
+      "expiry_wait_ms": 600,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          4600,
+          4900
+        ],
+        "expired": [
+          5100,
+          5400
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "803197 DurationIndex 28 = 5000 ms ($d); with no Exposed Flesh stack the aura lasts the base 5000 ms (stack_duration covers the stacks). It is on the caster 4600 to 4900 ms after the cast (4500 ms is 10% under) and gone 5100 to 5400 ms after it (5500 ms is 10% over). Reference search 2026-12-01: coa-history spell 803197: casts only; ~/CoaServer/reference bindmysoul snapshot grep by name: nothing beyond the tooltip for the value; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 805102,
+      "name": "Molt (movement speed +30%)",
+      "kind": "metric_delta",
+      "variant": "speed",
+      "label_suffix": "speed",
+      "quote": "and increasing your movement speed by $s3%",
+      "trigger_spell": 805102,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.3,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "805102 Effect[2] aura 31 SPELL_AURA_MOD_INCREASE_SPEED, BasePoints 29 + 1 = 30 ($s3). Beetle Form 803183 is the spell's CasterAuraSpell and the harness sets it before the cast (required aura). The caster's run_speed_rate is read without the cast and 500 ms after a real Molt cast: 1.0 then 1.3. Reference search 2026-12-01: coa-history spell 805102: 0 events in 186 logs (a passive leaves no event); ~/CoaServer/reference bindmysoul snapshot grep by name: nothing beyond the tooltip for the value; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 805102,
+      "name": "Molt (the speed aura lasts 8 s: expiry pair)",
+      "kind": "metric_delta",
+      "variant": "duration_expiry",
+      "label_suffix": "duration_expiry",
+      "quote": "for $d.",
+      "trigger_spell": 805102,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 805102
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 7600,
+      "expiry_wait_ms": 700,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          7500,
+          7700
+        ],
+        "expired": [
+          8200,
+          8500
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "805102 DurationIndex 31 = 8000 ms ($d). The aura is on the caster 7500 to 7700 ms after the cast (7200 ms is 10% under) and gone 8200 to 8500 ms after it (8800 ms is 10% over). Reference search 2026-12-01: coa-history spell 805102: 0 events in 186 logs (a passive leaves no event); ~/CoaServer/reference bindmysoul snapshot grep by name: nothing beyond the tooltip for the value; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 805931,
+      "name": "Carapace Regeneration (restores 1% of maximum health per tick)",
+      "kind": "metric_delta",
+      "variant": "heal_tick",
+      "label_suffix": "heal_tick",
+      "quote": "and restoring $802325s1% maximum health every $t2 sec,",
+      "trigger_spell": 805931,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "setup_casts": [
+        803183
+      ],
+      "setup_wait_ms": 1600,
+      "cast_power": 500,
+      "caster_health_pct": 50,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 805932,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "hold_power_during_wait": {
+        "power": 1,
+        "every_ms": 200,
+        "count": 4
+      },
+      "wait_ms": 600,
+      "expected": 100,
+      "after_at_least": 95,
+      "after_at_most": 105,
+      "observe_source": "805931 Effect[1] periodic (made a periodic dummy) every 1000 ms; its tick casts the helper 805932 with base points Amount(802325) x stacks (AscensionVenomancerAuras.cpp:279), 802325 Effect[0] BasePoints 0 + 1 = 1 ($802325s1 = 1%); the tick drains 100 units of Rage per stack or removes the aura when the pool is below that. Beetle Form is a real setup cast; the form's own aura zeroes Rage at the cast, so hold_power_during_wait sets the Rage back to 500 every 200 ms after the trigger cast (the heal and the period are what is read, the Rage is only kept above the drain). The caster is held at 50% of the 10000 health fixture. Read 1400 ms after the cast: one tick (at 1000 ms) heals 1% of 10000 = 100 (band 95 to 105). Reference search 2026-12-01: coa-history spell 805932: SPELL_HEAL mean 139 over 13988 events at all stack counts; ~/CoaServer/reference bindmysoul snapshot grep by name: nothing beyond the tooltip for the value; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 707874,
+      "name": "Vile Fury rank 2 (the cost of hivebreak read before and after the learn)",
+      "kind": "metric_delta",
+      "variant": "cost_hivebreak",
+      "label_suffix": "cost_hivebreak",
+      "quote": "Reduces the Rage cost of Hivebreak and Carapace Crash by $/10;s1",
+      "trigger_spell": 60235,
+      "gate_spell": 707874,
+      "target": "caster",
+      "metric": "spell_power_cost",
+      "fields": {
+        "spell": 572038
+      },
+      "before_expected": 200,
+      "expected": 140,
+      "expected_gain": -60,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "707874 Effect[0] aura 107 flat SPELLMOD_COST -60 units on the Hivebreak / Carapace Crash family flags; 572038 costs 200 units (Spell.dbc ManaCost, PowerType 1). The harness reads the use-time cost (spell_power_cost) of the spell before and after the real learn: the gain is judged exactly. Reference search 2026-12-01: coa-history spell 707874: 0 events in 186 logs (a passive leaves no event); ~/CoaServer/reference bindmysoul snapshot grep by name: nothing beyond the tooltip for the value; the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "use_time_contrast": [
+        "cost_hivebreak",
+        "cost_carapace_crash",
+        "cost_control"
+      ]
+    },
+    {
+      "spell": 707874,
+      "name": "Vile Fury rank 2 (the cost of carapace_crash read before and after the learn)",
+      "kind": "metric_delta",
+      "variant": "cost_carapace_crash",
+      "label_suffix": "cost_carapace_crash",
+      "quote": "Reduces the Rage cost of Hivebreak and Carapace Crash by $/10;s1",
+      "trigger_spell": 60235,
+      "gate_spell": 707874,
+      "target": "caster",
+      "metric": "spell_power_cost",
+      "fields": {
+        "spell": 573063
+      },
+      "before_expected": 250,
+      "expected": 190,
+      "expected_gain": -60,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "707874 Effect[0] aura 107 flat SPELLMOD_COST -60 units on the Hivebreak / Carapace Crash family flags; 573063 costs 250 units (Spell.dbc ManaCost, PowerType 1). The harness reads the use-time cost (spell_power_cost) of the spell before and after the real learn: the gain is judged exactly. Reference search 2026-12-01: coa-history spell 707874: 0 events in 186 logs (a passive leaves no event); ~/CoaServer/reference bindmysoul snapshot grep by name: nothing beyond the tooltip for the value; the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "use_time_contrast": [
+        "cost_hivebreak",
+        "cost_carapace_crash",
+        "cost_control"
+      ]
+    },
+    {
+      "spell": 707874,
+      "name": "Vile Fury rank 2 (control: the cost of Chitin Rush is unchanged)",
+      "kind": "metric_delta",
+      "variant": "cost_control",
+      "label_suffix": "cost_control",
+      "quote": "Reduces the Rage cost of Hivebreak and Carapace Crash by $/10;s1",
+      "trigger_spell": 60235,
+      "gate_spell": 707874,
+      "target": "caster",
+      "metric": "spell_power_cost",
+      "fields": {
+        "spell": 803570
+      },
+      "before_expected": 150,
+      "expected": 150,
+      "expected_gain": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Chitin Rush 803570 (family flags[2] 33554432, outside the class mask 2097154 of 707874) costs 150 units (ManaCost): the read before and after the learn is unchanged. Reference search 2026-12-01: coa-history spell 707874: 0 events in 186 logs (a passive leaves no event); ~/CoaServer/reference bindmysoul snapshot grep by name: nothing beyond the tooltip for the value; the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "use_time_contrast": [
+        "cost_hivebreak",
+        "cost_carapace_crash",
+        "cost_control"
+      ]
+    },
+    {
+      "spell": 804993,
+      "name": "Empowered Exoskeleton (Chitin Rush charges 5 yd farther)",
+      "kind": "metric_delta",
+      "variant": "rush_range",
+      "label_suffix": "rush_range",
+      "quote": "and increases its range by $s2 yds.",
+      "trigger_spell": 803570,
+      "gate_spell": 804993,
+      "target": "caster",
+      "setup_casts": [
+        803183
+      ],
+      "setup_wait_ms": 1600,
+      "phase_power": [
+        1,
+        500,
+        500
+      ],
+      "metric": "position_x",
+      "fields": {},
+      "displacement": {
+        "bearing": 0
+      },
+      "before_expected": 20,
+      "expected": 25,
+      "after_at_least": 24,
+      "after_at_most": 26,
+      "tolerance": 1.5,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Chitin Rush 803570 Effect[1] 149 SPELL_EFFECT_CHARGE_DEST, EffectRadiusIndex 9 = SpellRadius 20 yd (Spell.dbc); Empowered Exoskeleton 804993 Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, MiscValue 5 (SPELLMOD_RADIUS, set by AscensionVenomancerContracts.cpp:113-115), BasePoints 4 + 1 = 5 ($s2). Beetle Form is a real setup cast, Rage 500 units after it (Chitin Rush costs 150, free with the passive). The caster casts Chitin Rush at nothing before and after the real learn and the position is read 3000 ms after (the first run read 22.4 yd after 1500 ms): position_x moves 20 yd forward, then 25 (band 24 to 26). Reference search 2026-12-01: coa-history spell 804993: 0 events in 186 logs (a passive leaves no event); ~/CoaServer/reference bindmysoul snapshot grep by name: nothing beyond the tooltip for the value; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 805093,
+      "name": "Cunning (Chitin Rush critical strike chance +20%)",
+      "kind": "metric_delta",
+      "variant": "rush_crit",
+      "label_suffix": "rush_crit",
+      "quote": "Increases the critical strike chance of Chitin Rush by $s1%",
+      "trigger_spell": 60229,
+      "gate_spell": 805093,
+      "target": "dummy",
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 803644,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 20,
+      "expected_gain": 20,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "805093 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, MiscValue 7 (SPELLMOD_CRIT_CHANCE), BasePoints 19 + 1 = 20 ($s1), class mask 33554432 = Chitin Rush (803644 rank 5, passive_targets). The done crit chance of 803644 against the dummy is read before and after the real learn: gain 20 points. Reference search 2026-12-01: coa-history spell 805093: 0 events in 186 logs (a passive leaves no event); ~/CoaServer/reference bindmysoul snapshot grep by name: nothing beyond the tooltip for the value; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 704264,
+      "name": "Spider Lord (damage taken -5% in Beetle Form)",
+      "kind": "taken_hit",
+      "variant": "reduction",
+      "label_suffix": "reduction",
+      "judge": "damage_ratio",
+      "expected": 0.95,
+      "quote": "reducing damage taken by $805139s3%,",
+      "strike_spell": 92559,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 3,
+      "strikes": 1,
+      "settle_ms": 600,
+      "arms": [
+        {
+          "name": "control",
+          "unlearn": [
+            704264
+          ],
+          "opening_casts": [
+            [
+              803183,
+              "caster"
+            ]
+          ]
+        },
+        {
+          "name": "treatment",
+          "learn": [
+            704264
+          ],
+          "opening_casts": [
+            [
+              803183,
+              "caster"
+            ]
+          ]
+        }
+      ],
+      "observe_source": "Spider Lord 704264 raises the helper 805139 in Beetle Form (AscensionVenomancer.cpp:386 SetHelper); 805139 Effect[2] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN, MiscValue 127 (all schools), BasePoints -6 + 1 = -5 ($805139s3). Void Zone 92559 (1000 Physical) strikes the caster in Beetle Form (a real cast) with the passive unlearned (control) and learned (treatment): ratio 0.95. Reference search 2026-12-01: coa-history spell 704264: 0 events in 186 logs (a passive leaves no event); ~/CoaServer/reference bindmysoul snapshot grep by name: nothing beyond the tooltip for the value; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 803210,
+      "name": "Regenerative Properties (the shattered state 803211 lasts 12 s: expiry pair)",
+      "kind": "metric_delta",
+      "variant": "shatter_duration",
+      "label_suffix": "shatter_duration",
+      "quote": "over $803211d,",
+      "trigger_spell": 803211,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 803211
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 11400,
+      "expiry_wait_ms": 900,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          11300,
+          11700
+        ],
+        "expired": [
+          12200,
+          12800
+        ]
+      },
+      "observe_source": "Regenerative Properties 803211 DurationIndex 29 = 12000 ms ($803211d). The shattered state is cast directly (the passive casts it on a shatter, a 10% class roll the harness cannot force): on the caster 11300 to 11700 ms after the cast (10800 ms is 10% under) and gone 12200 to 12800 ms after it (13200 ms is 10% over). Reference search 2026-12-01: coa-history spell 803210: 0 events in 186 logs (a passive leaves no event); ~/CoaServer/reference bindmysoul snapshot grep by name: nothing beyond the tooltip for the value; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 803210,
+      "name": "Regenerative Properties (the shattered state heals 8% of maximum health over 12 s)",
+      "kind": "metric_delta",
+      "variant": "shatter_heal",
+      "label_suffix": "shatter_heal",
+      "quote": "When your exoskeleton shatters you regenerate $803211o2% of your maximum health",
+      "trigger_spell": 803211,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "caster_health_pct": 50,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 801519,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 800,
+      "after_at_least": 760,
+      "after_at_most": 840,
+      "wait_ms": 12600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "803211 Effect[1] periodic trigger of 801519 every 3000 ms for 12000 ms ($803211o2: BasePoints 1 + 1 = 2% per tick x 4 ticks = 8%); 801519 Effect[0] SPELL_EFFECT_HEAL_PCT BasePoints 1 + 1 = 2. The state is cast directly and the caster held at 50% of the 10000 health fixture: the heals of 801519 total 8% of 10000 = 800 over the 12 s (band 760 to 840). Reference search 2026-12-01: coa-history spell 803210: 0 events in 186 logs (a passive leaves no event); ~/CoaServer/reference bindmysoul snapshot grep by name: nothing beyond the tooltip for the value; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 560264,
+      "name": "Deadly Sting (the proc aura lasts 8 s: expiry pair)",
+      "kind": "metric_delta",
+      "variant": "window_duration",
+      "label_suffix": "window_duration",
+      "quote": "within $560265d",
+      "trigger_spell": 560265,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 560265
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 7600,
+      "expiry_wait_ms": 700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          7500,
+          7700
+        ],
+        "expired": [
+          8200,
+          8500
+        ]
+      },
+      "observe_source": "Deadly Sting 560265 DurationIndex 31 = 8000 ms ($560265d). The aura is cast directly (the passive casts it on a 10% class roll the harness cannot force): on the caster 7500 to 7700 ms after the cast (7200 ms is 10% under) and gone 8200 to 8500 ms after it (8800 ms is 10% over). Reference search 2026-12-01: coa-history spell 560264: 0 events in 186 logs (a passive leaves no event); ~/CoaServer/reference bindmysoul snapshot grep by name: nothing beyond the tooltip for the value; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 800895,
+      "name": "Catalyst (Rage ticks every 1 sec)",
+      "kind": "aura_tick_period",
+      "variant": "tick_period",
+      "label_suffix": "tick_period",
+      "quote": "every $t1 sec",
+      "amplitude": [
+        800895,
+        0
+      ],
+      "stream": "spell_energize",
+      "event_spell": 800895,
+      "on": "caster",
+      "power": 1,
+      "trigger_spell": 800895,
+      "trigger_target": "caster",
+      "learn": [
+        800895
+      ],
+      "setup_casts": [
+        {
+          "actor": "caster",
+          "spell": 803183,
+          "target": "caster",
+          "wait_ms": 1600
+        }
+      ],
+      "window_ms": 5000,
+      "poll_ms": 10
+    },
+    {
+      "spell": 560264,
+      "kind": "flat_chance_rate",
+      "variant": "sting_rate",
+      "label_suffix": "sting_rate",
+      "name": "Deadly Sting (a periodic tick grants the Hivebreak window 10% of the time)",
+      "quote": "Dealing periodic damage now has a $h% chance",
+      "chance_pct": 10,
+      "trigger_spell": 705985,
+      "trigger_target": "dummy",
+      "attempt_auras": [
+        {
+          "spell": 823764,
+          "stacks": 1,
+          "source": "caster aura 823764 (target resistance -9999 on the magic schools): no Wicked Poison tick is fully resisted, so every logged tick is a damage event the proc check sees (a precondition fixture, not the claim)"
+        }
+      ],
+      "stop_trigger_aura": true,
+      "cast_wait_ms": 1700,
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 705985,
+        "target": "dummy",
+        "periodic": true
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 560265
+      },
+      "cycles": 140,
+      "unlearned_cycles": 2,
+      "trials_per_cycle": 1,
+      "parts": 10,
+      "streams": 8,
+      "isolation": {
+        "reach_yd": 0,
+        "source": "Wicked Poison 705985 has one target (EffectImplicitTargetA 6, no radius, no chain); each stream's caster casts it at its own dummy by id and the 823764 fixture is an aura on the caster only; Deadly Sting 560265 is a caster aura and the passive 560264 an own-caster proc (aura_ascension_venomancer_event accepts only the owner's own outgoing event, AscensionVenomancerEvents.cpp Check, case 560264: damage && periodic && Chance(player,id), roll_chance_i of ProcChance 10); nobody is grouped.",
+        "wards": []
+      },
+      "observe_source": "Deadly Sting 560264 ProcChance 10 ($h); AscensionVenomancerEvents.cpp:82 rolls it on every periodic damage event of the owner and :192 casts 560265. The trial is one tick of Wicked Poison 705985 per cycle, the event is the cast of 560265. 10 parts of 1120 trials (140 cycles x 8 streams) are pooled; the band is the larger of 5% and 2 points. Reference search 2026-12-01: coa-history spell 560264: 0 events in 186 logs (a passive leaves no event); ~/CoaServer/reference bindmysoul snapshot grep by name: nothing beyond the tooltip for the value; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 800895,
+      "name": "Catalyst (the cost of Hivebreak falls by 25%)",
+      "kind": "metric_delta",
+      "variant": "cost_hivebreak",
+      "label_suffix": "cost_hivebreak",
+      "quote": "and reduces the cost of all of your spells and abilities by $s2%",
+      "trigger_spell": 800895,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "setup_casts": [
+        803183
+      ],
+      "setup_wait_ms": 1600,
+      "metric": "spell_power_cost",
+      "fields": {
+        "spell": 572038
+      },
+      "before_expected": 200,
+      "expected": 150,
+      "expected_gain": -50,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "use_time_contrast": [
+        "cost_hivebreak",
+        "cost_none"
+      ],
+      "observe_source": "800895 Effect[1] aura 72 SPELL_AURA_MOD_POWER_COST_SCHOOL_PCT, MiscValue 127 (all schools), BasePoints -26 + 1 = -25 ($s2). Hivebreak 572038 costs 200 units (Spell.dbc): 25% off is 150. The use-time cost of Hivebreak (spell_power_cost) is read before Catalyst and 500 ms after a real Catalyst cast in Beetle Form (real setup cast): gain -50. One spell of the all-schools effect is measured (G-23: the effect carries one mask for every spell); cost_none is the zero-gain arm. Reference search 2026-12-01: coa-history spell 800895: 0 events in 186 logs (a passive leaves no event); ~/CoaServer/reference bindmysoul snapshot grep by name: nothing beyond the tooltip for the value; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 800895,
+      "name": "Catalyst (control: the cost of Hivebreak is unchanged without a cast)",
+      "kind": "metric_delta",
+      "variant": "cost_none",
+      "label_suffix": "cost_none",
+      "quote": "and reduces the cost of all of your spells and abilities by $s2%",
+      "trigger_spell": 60235,
+      "gate_spell": 800895,
+      "target": "caster",
+      "metric": "spell_power_cost",
+      "fields": {
+        "spell": 572038
+      },
+      "before_expected": 200,
+      "expected": 200,
+      "expected_gain": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "use_time_contrast": [
+        "cost_hivebreak",
+        "cost_none"
+      ],
+      "observe_source": "Catalyst is learned and not cast: the use-time cost of Hivebreak 572038 stays 200 units (zero-gain arm of cost_hivebreak). Reference search 2026-12-01: coa-history spell 800895: 0 events in 186 logs (a passive leaves no event); ~/CoaServer/reference bindmysoul snapshot grep by name: nothing beyond the tooltip for the value; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 704264,
+      "name": "Spider Lord (Beetle Form raises the Spider Lord helper 805139)",
+      "kind": "metric_delta",
+      "variant": "helper_aura",
+      "label_suffix": "helper_aura",
+      "quote": "Augments Beetle Form into a Spider Lord",
+      "trigger_spell": 803183,
+      "gate_spell": 704264,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 805139
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionVenomancer.cpp:386 SetHelper(player, 805139, beetle && player->HasAura(SpiderLord)): the helper 805139 (Spider Form Lord, CasterAuraSpell set to Beetle Form by AscensionVenomancerContracts.cpp:122) is on the caster after a real Beetle Form cast with Spider Lord learned, and absent in the same cast without it. Reference search 2026-12-01: coa-history spell 704264: 0 events in 186 logs (a passive leaves no event); ~/CoaServer/reference bindmysoul snapshot grep by name: nothing beyond the tooltip for the value; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 805931,
+      "name": "Carapace Regeneration (8 ticks in 8.4 s: the period is 1 sec)",
+      "kind": "metric_delta",
+      "variant": "heal_ticks_8",
+      "label_suffix": "heal_ticks_8",
+      "quote": "every $t2 sec,",
+      "trigger_spell": 805931,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "setup_casts": [
+        803183
+      ],
+      "setup_wait_ms": 1600,
+      "cast_power": 500,
+      "caster_health_pct": 50,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 805932,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "hold_power_during_wait": {
+        "power": 1,
+        "every_ms": 200,
+        "count": 40
+      },
+      "wait_ms": 400,
+      "expected": 800,
+      "after_at_least": 760,
+      "after_at_most": 840,
+      "observe_source": "805931 Effect[1] periodic (made a periodic dummy) every 1000 ms; its tick casts the helper 805932 with base points Amount(802325) x stacks (AscensionVenomancerAuras.cpp:279), 802325 Effect[0] BasePoints 0 + 1 = 1 ($802325s1 = 1%); the tick drains 100 units of Rage per stack or removes the aura when the pool is below that. Beetle Form is a real setup cast; the form's own aura zeroes Rage at the cast, so hold_power_during_wait sets the Rage back to 500 every 200 ms after the trigger cast (the heal and the period are what is read, the Rage is only kept above the drain). The caster is held at 50% of the 10000 health fixture. Read 8400 ms after the cast: eight ticks heal 8 x 100 = 800 (band 760 to 840): a 1100 ms period would give seven ticks (700) and a 900 ms period nine (900), both 10% off and excluded. Reference search 2026-12-01: coa-history spell 805932: SPELL_HEAL mean 139 over 13988 events at all stack counts; ~/CoaServer/reference bindmysoul snapshot grep by name: nothing beyond the tooltip for the value; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 800895,
+      "name": "Catalyst (a tick energizes 5 Rage)",
+      "kind": "metric_delta",
+      "variant": "rage_tick_event",
+      "label_suffix": "rage_tick_event",
+      "quote": "plus $/10;s1",
+      "trigger_spell": 800895,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "setup_casts": [
+        803183
+      ],
+      "setup_wait_ms": 1600,
+      "phase_power": [
+        1,
+        0,
+        0
+      ],
+      "phase_power_in_uncast_before": true,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 800895
+      },
+      "before_expected": 0,
+      "expected": 50,
+      "tolerance": 0,
+      "wait_ms": 1400,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Catalyst 800895 Effect[0] aura 24 periodic energize 1 Rage, BasePoints 49 + 1 = 50 units = 5 Rage ($/10;s1), EffectAmplitude 1000 ms. The energize log of the aura's own id (the 15 Rage of 803640 is another spell id) is totalled 1400 ms after a real Catalyst cast in Beetle Form (real setup cast): one tick, 50 units. Reference search 2026-12-01: coa-history spell 800895: 0 events in 186 logs; ~/CoaServer/reference bindmysoul snapshot grep by name: nothing beyond the tooltip for the value; the installed /srv/coa/server-data/dbc Spell.dbc governs."
     }
   ],
   "player_observations": [],
