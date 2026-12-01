@@ -41,6 +41,7 @@ never renumbered once published. Decisions that bind every class stay in `docs/a
 | [0032](0032-reap-and-soul-infusion-spenders-runic-power-amounts.md) | Reap grants 20 Runic Power and the Soul Infusion spenders roll 20 to 30 | accepted (owner, player recollection); Backswing note amended by 0033; Reap part superseded by 0034 |
 | [0033](0033-backswing-reaches-only-reap-and-dirge.md) | Backswing raises the Runic Power of Reap and Dirge only | accepted (owner ruling) |
 | [0034](0034-reap-energizes-through-355461.md) | Reap energizes through Energize Runic Power 355461 | accepted (owner ruling) |
+| [0035](0035-reaper-client-texts-state-the-server-values.md) | Reaper client texts state the server values | accepted (owner ruling) |
 
 ## Count of record
 

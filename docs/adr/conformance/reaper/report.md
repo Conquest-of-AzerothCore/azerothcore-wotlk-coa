@@ -283,10 +283,11 @@ ruling), and its regression. The ADR holds the evidence; one line each here.
 
 ### 3.1 SQL files
 
-15 files under `data/sql/updates/pending_db_world/`, all `rev_20261130_*`: `_10`, `_11`, `_12` (coefficients, ADR
+16 files under `data/sql/updates/pending_db_world/`, 15 `rev_20261130_*`: `_10`, `_11`, `_12` (coefficients, ADR
 0003), `_41` (0022), `_42` (0023), `_81` (0004), `_82` (0005), `_83` (0006), `_91` (0010), `_95` (0012), `_96` (0014),
-`_97` (0020), `_120`, `_121` (0025), `_122` (0027). No `rev_20261130_*` file exists in `origin/main`'s
-`pending_db_world` at `9c8d5ca0b4` (checked 2026-11-30); recheck the names against `main` at PR time.
+`_97` (0020), `_120`, `_121` (0025), `_122` (0027), and `rev_20261201_30_reaper_client_texts.sql` (client texts,
+0035). No `rev_20261130_*` file exists in `origin/main`'s `pending_db_world` at `9c8d5ca0b4` (checked 2026-11-30),
+nor `rev_20261201_30_*` (checked 2026-12-01); recheck the names against `main` at PR time.
 
 ### 3.2 Shared engine changes
 
@@ -321,7 +322,7 @@ the same case.
 | Question | Answer | Effect |
 |---|---|---|
 | Q-c1-3 Soul Harvest 573050 per-level points | first `tooltip_wins`, revised in the chat to `server_wins` (v2) | DBC +49 per-level points kept; 63 and 209 status 2 |
-| Q-r2-1 Spirit Chaser critical damage | `dbc_wins` | 15% kept; 100 status 2; client text to align |
+| Q-r2-1 Spirit Chaser critical damage | `dbc_wins` | 15% kept; 100 status 2; client text aligned (ADR 0035) |
 | Q-r5-2 Crow's Harvest fragments | `follow_live` | server kept; 61 status 2 |
 | Q-r7-1 Masochistic Rage halved by resilience | `shared_fix` | ADR 1424 (section 3.2) |
 | Q-r7-2 Deathstalker Humanoid gate | `revert_gate`: the trust-order rule applies retroactively to Reaper decisions | ADR 0020 supersedes ADR 0010; 311 status 2 |
@@ -351,9 +352,13 @@ paragraph of guide section 4 are proposed in this PR for the owner's review.
 
 ### 4.3 Client texts to align
 
-No client text is changed in this PR (M-r11-15). The list (4, 45, 61, 63/209, 100, 110, 140, 240, 242, 297, 311, 362,
-370) is in P/`text-align.md` and goes to a follow-up client-text PR, lab render first (D-217). Claim 142 Gravesite is
-a server fix (ADR 0027), not a text item; 40 is engine rounding.
+The thirteen texts of the list (4, 45.1, 61, 63/209, 100, 110, 140, 240, 242, 297, 311, 362, 370; P/`text-align.md`)
+are aligned to the server values in this PR (owner ruling of 2026-12-01): `rev_20261201_30_reaper_client_texts.sql`
+streams them through `coa_client_spell_description`, each the Spell.dbc string with only the wrong value or token
+changed ([ADR 0035](0035-reaper-client-texts-state-the-server-values.md)), and `reaper-ruling-client-texts.json`
+reads every streamed row on the server. The owner waived the lab render (D-217) for this PR, so the client render of
+the new texts is not verified. Claim 142 Gravesite is a server fix (ADR 0027), not a text item; 40 is engine
+rounding.
 
 ## 5. Tool extensions and gaps
 
