@@ -1798,7 +1798,9 @@
       {
         "claim": "Dispelling this effect increases the dispeller's resource costs by $801013s1%",
         "labels": [
-          "573307 effect_value 801013e0 #3"
+          "573307 behaviour_metric_delta dispel_lethargic",
+          "573307 behaviour_metric_delta dispel_cost",
+          "573307 behaviour_metric_delta dispel_cost_control"
         ]
       },
       {

@@ -16070,6 +16070,107 @@
       "observe_source": "Same arm as enemy_hit, reading the enemy player's spell_hit_chance (m_modSpellHitChance) in place of its melee_hit_chance: Lethargy 804979 reduces an enemy's chance to hit by $503952s1% = 3 (503952 Effect[0] BasePoints -4 + 1), so the read must fall by 3 points within 0.01 after the passive is learned (0, control, before). 804979 Effect[0] carries 503952 Effect[0] (aura 333 SPELL_AURA_ASCENSION_MOD_HIT_CHANCE_ALL_PCT, -4 + 1) through the class contract (AscensionVenomancerContracts.cpp, Venomancer ADR 0012); before that fix the read stayed 0. Reference search 2026-12-01 (coa-history spell 573307: 0 events in 186 logs, passive or talent-named; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs."
     },
     {
+      "spell": 573307,
+      "name": "Lethargy (an enemy player who dispels Lethargy gains Lethargic 801013)",
+      "kind": "metric_delta",
+      "variant": "dispel_lethargic",
+      "label_suffix": "dispel_lethargic",
+      "quote": "Damage dealt by your Wilt now applies Lethargy to affected enemies.@s:804979:0@",
+      "trigger_spell": 804982,
+      "target": "enemy",
+      "measure_actor": "enemy",
+      "enemy_player_race": 2,
+      "enemy_casts": [
+        528
+      ],
+      "enemy_cast_wait_ms": 500,
+      "metric": "aura",
+      "fields": {
+        "spell": 801013,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 3600,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            528,
+            86
+          ]
+        ]
+      },
+      "observe_source": "Lethargy 804979 (Dispel 3 Disease; 573307 makes Wilt 804982 apply it, entry enemy_applies): 'Dispelling this effect increases the dispeller's resource costs by $801013s1% for $801013d.' Lethargic 801013: Effect[0] aura 72 SPELL_AURA_MOD_POWER_COST_SCHOOL_PCT, MiscValue 127, BasePoints 99 + DieSides 1 = 100, Effect[1] aura 216, DurationIndex 28 = 5000 ms, TargetA 6 (enemy). A real Wilt at the enemy player (race 2) applies Lethargy; 3600 ms later the enemy casts Cure Disease 528 (Effect[0] SPELL_EFFECT_DISPEL MiscValue 3, TargetA 21) at itself, its only disease (Wilt 804982 is Dispel 4, Poison); 500 ms later the read on the enemy: Lethargic 801013 from the caster. Before the learn of 573307 no Lethargy is on it, so the Cure Disease is refused with SPELL_FAILED_NOTHING_TO_DISPEL (86), the one tolerated refusal; after the learn the cast is accepted (no refusal), which needs a dispellable disease. FX7 measurement before the fix (reflinked class-head worldserver 0dd4cfc2, prove measure3, both runs): the dispel was accepted and 801013 read 0, Cure Disease cost 182 before and after: no code cast 801013 (no reference in src/server or data/sql, rootcause c8 item 3). The class AuraScript aura_ascension_venomancer_lethargy (AfterDispel, bound to 804979 by spell_script_names, Venomancer ADR 0024) casts 801013 from the Venomancer at the dispeller when it is a valid attack target. Reference search 2026-12-01: coa-history spell 801013 (186 logs): 0 events; 804979: 147 SPELL_AURA_APPLIED, 510 SPELL_AURA_REFRESH, 142 SPELL_AURA_REMOVED by players in 4-5 logs; the only two logged Lethargy dispels (Sanctify 524968 on a self-applied Lethargy) are friendly, where 801013 (enemy target) cannot land; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 573307,
+      "name": "Lethargy (dispelling Lethargy doubles the dispeller's Cure Disease cost: 182 -> 364)",
+      "kind": "metric_delta",
+      "variant": "dispel_cost",
+      "label_suffix": "dispel_cost",
+      "quote": "Damage dealt by your Wilt now applies Lethargy to affected enemies.@s:804979:0@",
+      "trigger_spell": 804982,
+      "target": "enemy",
+      "measure_actor": "enemy",
+      "enemy_player_race": 2,
+      "enemy_casts": [
+        528
+      ],
+      "enemy_cast_wait_ms": 500,
+      "metric": "spell_power_cost",
+      "fields": {
+        "spell": 528
+      },
+      "before_expected": 182,
+      "expected": 364,
+      "expected_gain": 182,
+      "tolerance": 0,
+      "wait_ms": 3600,
+      "expire_ms": 500,
+      "use_time_contrast": [
+        "dispel_cost",
+        "dispel_cost_control"
+      ],
+      "void_on_cast_failure": {
+        "except": [
+          [
+            528,
+            86
+          ]
+        ]
+      },
+      "observe_source": "The route of dispel_lethargic: a real Wilt applies Lethargy 804979 to the enemy player, which dispels it with Cure Disease 528 at itself; 500 ms later the enemy's own cost of Cure Disease (SpellInfo::CalcPowerCost on the enemy, ManaCostPercentage 12 of its base mana) is read. Lethargic 801013 Effect[0] aura 72, MiscValue 127, amount +100 ($801013s1%): AuraEffect::HandleModPowerCostPCT adds 1.0f to UNIT_FIELD_POWER_COST_MULTIPLIER of every school, so int32(182 x 2.0f) = 364 after, 182 before (FX7 measurement, both runs of prove measure3: 182 before and after without the class handler). Gain +182, tolerance 0; it excludes no effect (182) and an effect applied twice (546). The zero arm is dispel_cost_control (Lethargy kept, no dispel: no increase), as the sentence ties the increase to the dispel (ADR 1194). Reference search 2026-12-01: coa-history spell 801013 (186 logs): 0 events; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 573307,
+      "name": "Lethargy (control: an enemy who keeps Lethargy pays the same Cure Disease cost)",
+      "kind": "metric_delta",
+      "variant": "dispel_cost_control",
+      "label_suffix": "dispel_cost_control",
+      "quote": "Damage dealt by your Wilt now applies Lethargy to affected enemies.@s:804979:0@",
+      "trigger_spell": 804982,
+      "target": "enemy",
+      "measure_actor": "enemy",
+      "enemy_player_race": 2,
+      "metric": "spell_power_cost",
+      "fields": {
+        "spell": 528
+      },
+      "before_expected": 182,
+      "expected": 182,
+      "expected_gain": 0,
+      "tolerance": 0,
+      "wait_ms": 4100,
+      "expire_ms": 500,
+      "use_time_contrast": [
+        "dispel_cost",
+        "dispel_cost_control"
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Zero arm of dispel_cost: the same real Wilt applies Lethargy 804979 to the enemy player, which does not dispel it; 4100 ms after the Wilt (the read time of dispel_cost) the enemy's cost of Cure Disease 528 stays 182 before and after the learn of 573307 (gain 0, tolerance 0): Lethargy alone does not raise the cost, only its dispel does (Lethargic 801013). Reference search 2026-12-01: coa-history spell 801013 (186 logs): 0 events; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
       "spell": 92143,
       "name": "Brood Marks (the sixth Venom Fang leaves 5 marks)",
       "kind": "metric_delta",
