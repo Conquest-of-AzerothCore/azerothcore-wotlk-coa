@@ -179,9 +179,10 @@ Requested by the owner on 2026-11-30 (guide `conformance-start-a-class.md` steps
   spells have final behaviour clauses.
 - Resource generators (`flow/extra/generators.md`, 48 rows: Runic Power, Reaped Souls and Soul Fragments): every
   stated amount reads exact, except Crow's Harvest (61, status 2 by owner ruling Q-r5-2) and the Tormented Souls
-  defect below. Reap, Dirge, Thresh and Bloodshatter state no Runic Power amount; they energize through Energize
-  Runic Power `355461` (BasePoints 69 + DieSides 61, 70..130 raw = 7-13 RP), now read by `energize_range` bounds (20
-  casts, at least 10 events each). Soulrend, Doomrend and Requiem gave 150 raw (the "15 Runic Power placeholder" of
+  defect below. Reap, Dirge, Thresh and Bloodshatter state no Runic Power amount; Dirge, Thresh and Bloodshatter
+  energize through Energize Runic Power `355461` (BasePoints 69 + DieSides 61, 70..130 raw = 7-13 RP), read by
+  `energize_range` bounds (20 casts, at least 10 events each). Reap gains the fixed 200 raw of Energize Runic Power
+  +20 `359504` (250 with Backswing), [ADR 0032](0032-reap-and-soul-infusion-spenders-runic-power-amounts.md). Soulrend, Doomrend and Requiem gave 150 raw (the "15 Runic Power placeholder" of
   `NativePowerGainRules`) and Withering Touch 0.
 - Defects found and fixed: **F-ex-2** Withering Touch `573071` generated no Runic Power (no gain rule). With owner
   answer Q-ex-1 on the placeholder amounts of Soulrend `572342`, Doomrend `567532` and Requiem `806844`, the four
@@ -190,14 +191,19 @@ Requested by the owner on 2026-11-30 (guide `conformance-start-a-class.md` steps
   consumed soul ([ADR 0031](0031-tormented-souls-energizes-per-reaped-soul.md), `f6cdee02da`). RP-fix pair (row F):
   each spell 1 gain per cast in 70..130, control 0; Tormented Souls 3 / 3 gains (totals 351 / 302 in 210..390), one
   soul 1 / 1.
-- Owner decisions of 2026-12-01: Q-ex-1 (the four spells energize through 355461, 70..130 raw) and Q-ex-2 (the Red Wake
+- Superseded amount ([ADR 0032](0032-reap-and-soul-infusion-spenders-runic-power-amounts.md), owner decision of
+  2026-12-01 from a player's recollection): `AscensionReaperRunicPowerGains.cpp` sends one `359504` energize per cast
+  on the first successful hostile target, 200 raw for Reap (plus Backswing) and `urand(200, 300)` for Soulrend,
+  Doomrend, Requiem and Withering Touch; their 355461 gain rules are gone. Recollection pair row G.
+- Owner decisions of 2026-12-01: Q-ex-1 (the four spells energize through 355461, 70..130 raw; amount superseded by
+  ADR 0032) and Q-ex-2 (the Red Wake
   and Hungering Scythe actives, on a skill line with no grant, are out of scope).
-- Side effect (ADR 0030): Backswing `706790` (+50 raw on 355461) now also applies to Soulrend, Doomrend, Requiem and
-  Withering Touch, as it already did to Thresh, Bloodshatter and Tormented Souls. Its tooltip names Reap (and Dirge);
-  not measured on the four.
+- Side effect of ADR 0030, removed by ADR 0032: Backswing `706790` (+50 raw on 355461) applied to Soulrend, Doomrend,
+  Requiem and Withering Touch; their 359504 gain no longer takes it. It still applies to Thresh, Bloodshatter and
+  Tormented Souls, which its tooltip does not name (observation, not changed).
 - Not verified: no live Runic Power energize event exists (coa-history, 186 logs: 0 `SPELL_ENERGIZE` events of any
   Reaper Runic Power spell, although the logs hold casts of Soulrend, Doomrend, Requiem and Withering Touch), so the
-  70..130 roll rests on the DBC donor and the owner's decision, not on live logs. Dominion's threat labels use the
+  Reap 200 and spender 200..300 amounts rest on the owner's decision (ADR 0032), not on live logs. Dominion's threat labels use the
   tank-stance rate x2.0 (`src/server/game/Combat/AscensionTankStances.h`, `Rate.Threat.TankStance` = 2, the
   Cultist 807725 precedent); no live threat reading confirms it. Same-tick amounts of the three Tormented Souls
   gains are not readable one by one (tool gap: the count and the total are).
@@ -237,6 +243,7 @@ ruling), and its regression. The ADR holds the evidence; one line each here.
 | [0028](0028-harvesting-grounds-pulls-back-at-the-radius-it-leaves.md) | 197 | Harvesting Grounds `Leave` uses the target map's own distance test (`AscensionReaperSpellContracts.cpp`) |
 | [0030](0030-soul-infusion-spenders-energize-through-355461.md) | 157, 161, 249, 359 | Soulrend, Doomrend, Requiem and Withering Touch energize through 355461 (`AscensionCustomResourceData.h`), owner Q-ex-1 |
 | [0031](0031-tormented-souls-energizes-per-reaped-soul.md) | 37 | Tormented Souls energizes once per consumed Reaped Soul (`AscensionReaperTormentedSouls.cpp`), F-ex-1 |
+| [0032](0032-reap-and-soul-infusion-spenders-runic-power-amounts.md) | 157, 161, 249, 359 | Reap gains 200 raw through 359504, the four spenders roll 200..300 (`AscensionReaperRunicPowerGains.cpp`), supersedes the 0030 amount |
 
 [ADR 0001](0001-reaper-base-spells-in-extra-spells.md) (amended for Dominion) and
 [ADR 0002](0002-reaper-weapon-sets.md) are class-file decisions (no server change);
@@ -293,6 +300,7 @@ Answers of 2026-12-01 (chat) [DEC]:
 | Question | Answer | Effect |
 |---|---|---|
 | Q-ex-1 Runic Power of Soulrend, Doomrend, Requiem, Withering Touch | energize through 355461 (70..130 raw) | ADR 0030 |
+| Reap and spender Runic Power amounts (player recollection) | Reap 20 RP, the four spenders 20-30 RP | ADR 0032 supersedes the 0030 amount |
 | F-ex-1 Tormented Souls one gain for three souls | fix: one gain per consumed soul | ADR 0031 |
 | Q-ex-2 Red Wake / Hungering Scythe actives | out of scope | none |
 
@@ -411,8 +419,8 @@ finishing work are not in it.
   guard protects its generation. Owner observation (M-r11-13), not changed here.
 - **Conformance README list.** The finished-class sentence of `apps/coa-gameplay-test/conformance/README.md` does not
   name the Primalist, which `FINISHED_CLASSES` holds. Observation, not changed here.
-- **Backswing on the four Soul Infusion spenders** (ADR 0030 side effect, section 2.5): not measured; its tooltip
-  names Reap and Dirge only.
+- **Backswing on Thresh, Bloodshatter and Tormented Souls** (section 2.5): its 355461 class mask still reaches them,
+  though its tooltip names Reap and Dirge only. Not measured, not changed (ADR 0032).
 - Text notes with no measurement change: 296 Dreadwake cone reach (accepted engine behaviour G-29), 331 Lord of Death
   reading (a), 308 Deathstalker wording (TA, "Notes").
 
