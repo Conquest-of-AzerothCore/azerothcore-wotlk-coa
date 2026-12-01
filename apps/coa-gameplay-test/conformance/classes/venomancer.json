@@ -13586,26 +13586,30 @@
           "caster"
         ]
       ],
-      "metric": "owned_creature_damage_total",
+      "metric": "spell_damage_total",
       "fields": {
-        "entry": 45896
+        "caster_entry": 45896,
+        "spell": 503929,
+        "critical": false
       },
       "before_expected": 0,
       "expected": 223.16,
       "same_arm_ratio": {
-        "metric": "owned_creature_damage_count",
+        "metric": "spell_damage_count",
         "fields": {
-          "entry": 45896
+          "caster_entry": 45896,
+          "spell": 503929,
+          "critical": false
         },
         "ratio": 223.16,
         "tolerance": 11.2,
         "least": 1,
-        "source": "Fungarian strike 503929 base 225 + 1, scaled per the tooltip $<scalingbp> to 223.16 at reference stats (data check 504344 effect_value 503929e0 #0, SP 0, 5 percent band)"
+        "source": "Fungarian strike 503929 base 225 + 1, scaled per the tooltip $<scalingbp> to 223.16 at reference stats (data check 504344 effect_value 503929e0 #0, SP 0, 5 percent band), per non-critical strike"
       },
       "wait_ms": 5000,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Fungarian 45896 casts Fungal Assailant strike 503929 on its target every attack time in melee range (AscensionVenomancerSummons.cpp:238-239), Effect[0] SCHOOL_DAMAGE BasePoints 225, coefficient 0.65 spell power (AscensionVenomancerData.h:104); the data check 504344 effect_value 503929e0 #0 reads 223.16 at the measured stats. owned_creature_damage_total divided by owned_creature_damage_count over the hits within 5000 ms is the mean landed strike, judged in the larger of 5 percent and 2 points; target resistance -9999 is a caster fixture. Reference search 2026-12-01 (coa-history spell, 186 logs): 503929: 6 SPELL_DAMAGE events (171 to 905, mean 624) and 3 misses in 3 logs, live spell power unknown; ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+      "observe_source": "Fungarian 45896 casts Fungal Assailant strike 503929 on its target every attack time in melee range (AscensionVenomancerSummons.cpp:236), Effect[0] SCHOOL_DAMAGE BasePoints 225, DieSides 1, DmgClass 1 MAGIC, coefficient 0.65 spell power (AscensionVenomancerData.h:104); the data check 504344 effect_value 503929e0 #0 reads 223.16 at the measured stats. The tooltip states the non-critical strike, and a creature with a player owner rolls spell crits (Unit.cpp:10394-10395, base 5 percent; a crit adds damage / 2, Unit.cpp:10762: measured 780 = 223 + 223 + 334 over 3 strikes, rootcause c9 G1), so the reads keep only non-critical strikes: spell_damage_total divided by spell_damage_count of 503929 cast by creature 45896, critical false, over the hits within 5000 ms is the mean non-critical strike, judged in the larger of 5 percent and 2 points (at least one non-critical strike); target resistance -9999 is a caster fixture. Reference search 2026-12-01 (coa-history spell, 186 logs): 503929: 6 SPELL_DAMAGE events (171 to 905, mean 624) and 3 misses in 3 logs, live spell power unknown; ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
     },
     {
       "spell": 681057,
@@ -23396,7 +23400,8 @@
         "count": 3,
         "wait_ms": 300,
         "after_trigger_ms": 200,
-        "reaction": 0
+        "reaction": 0,
+        "melee_hit_bonus": true
       },
       "caster_avoidance": {
         "dodge": 100,
@@ -23412,7 +23417,7 @@
       "tolerance": 0,
       "wait_ms": 300,
       "expire_ms": 500,
-      "observe_source": "Agitation 705969 spell_proc ProcFlags 1048575, HitMask 32767; AscensionVenomancerEvents.cpp:62-63 passes a dodged hit taken by the owner (PROC_HIT_DODGE) and :239 casts Agitation 572909 at the caster: Effect[0] 30 SPELL_EFFECT_ENERGIZE, MiscValue 1 (Rage), BasePoints 29 + DieSides 1 = 30 raw units (3 Rage, $/10;572909s1). The energize needs a Rage power type on the player (Spell::EffectEnergize, CanReceivePowerFromSpell), so Beetle Form 803183 is on the caster in both phases (set_aura). A passive melee strike 11976 (reaction 0) is cast three times at the caster, 300 ms apart, with the caster's dodge at 100 and parry at 0 (caster_avoidance, as Primalist Mountain Mover 805643): the 572909 energize total reads 0 before the learn (control, the same three dodges) and 90 raw units after (3 x 30), exactly: no energize (0) and a doubled one (180) both fail. Reference search 2026-12-01: coa-history spell 705969 (186 logs): 0 events (passive); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Agitation: 'Dodging an attack now generates 3 Rage.'; coa-history spell 572909 (Agitation energize): 23397 SPELL_ENERGIZE events of 3 in 89 logs; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+      "observe_source": "Agitation 705969 spell_proc ProcFlags 1048575, HitMask 32767; AscensionVenomancerEvents.cpp:62-63 passes a dodged hit taken by the owner (PROC_HIT_DODGE) and :239 casts Agitation 572909 at the caster: Effect[0] 30 SPELL_EFFECT_ENERGIZE, MiscValue 1 (Rage), BasePoints 29 + DieSides 1 = 30 raw units (3 Rage, $/10;572909s1). The energize needs a Rage power type on the player (Spell::EffectEnergize, CanReceivePowerFromSpell), so Beetle Form 803183 is on the caster in both phases (set_aura). A passive melee strike 11976 (reaction 0) is cast three times at the caster, 300 ms apart, with the caster's dodge at 100 and parry at 0 (caster_avoidance, as Primalist Mountain Mover 805643) and the striker's melee_hit_bonus at 100 (ADR 1441: the fixture's spell_hit_bonus does not reach the miss roll of the melee Strike, Unit::MeleeSpellMissChance subtracts m_modMeleeHitChance; wave G diagnostic 2026-12-01: without it 7 of 64 strikes logged no energize, 60 = 2 x 30 with an energize count of 2, while with it 52 of 52 strikes did, 600 = 20 x 30 twice): the 572909 energize total reads 0 before the learn (control, the same three dodges) and 90 raw units after (3 x 30), exactly: no energize (0) and a doubled one (180) both fail. Reference search 2026-12-01: coa-history spell 705969 (186 logs): 0 events (passive); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Agitation: 'Dodging an attack now generates 3 Rage.'; coa-history spell 572909 (Agitation energize): 23397 SPELL_ENERGIZE events of 3 in 89 logs; the installed /srv/coa/server-data/dbc Spell.dbc governs."
     },
     {
       "spell": 706001,
@@ -35191,7 +35196,7 @@
     },
     {
       "spell": 807243,
-      "name": "Corrosive Toxin (the end of Withering Venom adds Shadow damage at spell power 0)",
+      "name": "Corrosive Toxin (the end of Withering Venom adds the 807342 base at spell power 0, owner O-20)",
       "kind": "metric_delta",
       "variant": "end_damage",
       "label_suffix": "end_damage",
@@ -35219,18 +35224,18 @@
         "target": "dummy"
       },
       "before_expected": 0,
-      "expected": 0,
-      "after_at_least": 0,
-      "after_at_most": 1,
+      "expected": 498,
+      "after_at_least": 488,
+      "after_at_most": 508,
       "tolerance": 0,
       "wait_ms": 22000,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Corrosive Toxin 807243 ($807242m1 = 0: Spell.dbc 807242 Effect[0] BasePoints 0, DieSides 0, so the tooltip term $807242m1*$<scalingbp> is 0) states Withering Venom's additional Shadow damage at the end of its duration as 0 + $sps*0.725. AscensionVenomancerAuras.cpp:185 casts Corrosive Toxin 807342 (Spell.dbc Effect[0] SCHOOL_DAMAGE Shadow, BasePoints 494, DieSides 20; the class coefficient row {807342, 0.725 spell power}) when Withering Venom 706962 (ranks included) expires on the target and the caster has 807243. One real Withering Venom 707090 at the dummy runs to its end (DurationIndex 86); the caster's 807342 damage on the dummy is read after the aura has ended, with 807243 learned (control: the same cast before the learn). Spell crit removed 984954, no resist 823764. At spell power 0 the tooltip states 0 additional damage; the entry reads the damage of 807342 against that statement. Reference search 2026-12-01: coa-history spell 807342 (186 logs): 0 events (no cast in the logs); ~/CoaServer/reference bindmysoul snapshot grep by name: nothing beyond the tooltip for the value; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+      "observe_source": "Corrosive Toxin 807243 states Withering Venom's additional Shadow damage at the end of its duration. Owner ruling O-20 (Q-v-12, 2026-12-01): the tooltip token $807242m1 is a typo for 807342 (807242 \"Discombobulate!\" is a Nature dummy with BasePoints 0); the expected value is 807342's own base (Spell.dbc Effect[0] SCHOOL_DAMAGE Shadow, BasePoints 494, DieSides 20: 495..514) times the level curve (AscensionVenomancerContracts.cpp:402-406, .0267291844060354 + .0048541098014737 L + .0001859597762293 L^2 = 0.987432 at level 60: 488.78..507.54) plus 0.725 spell power (AscensionVenomancerData.h:238). AscensionVenomancerAuras.cpp:185-186 casts Corrosive Toxin 807342 when Withering Venom 706962 (ranks included) expires on the target and the caster has 807243. One real Withering Venom 707090 at the dummy runs to its end (DurationIndex 86); the caster's 807342 damage on the dummy is read after the aura has ended, with 807243 learned (control: the same cast before the learn). Spell crit removed 984954, no resist 823764. At spell power 0 the expected end hit is the scaled base alone, 488.78..507.54, judged 488..508 (the engine truncates); no hit (0) and a doubled hit (977 or more) both fail. Reference search 2026-12-01: coa-history spell 807342 and \"Corrosive Toxin\" (186 logs): 0 events; ~/CoaServer/reference bindmysoul and coabuildhub snapshots (older state, lowest trust): \"1 + 125% shadow SP\"; the last live client Spell.dbc (patch-T, 2026-09-03) has the same 807242 and 807342 records; the installed /srv/coa/server-data/dbc Spell.dbc governs."
     },
     {
       "spell": 807243,
-      "name": "Corrosive Toxin (the end of Withering Venom adds 0.725 of shadow spell power at 20000)",
+      "name": "Corrosive Toxin (the end of Withering Venom adds the 807342 base plus 0.725 of shadow spell power at 20000, owner O-20)",
       "kind": "metric_delta",
       "variant": "end_damage_sp",
       "label_suffix": "end_damage_sp",
@@ -35259,14 +35264,14 @@
         "target": "dummy"
       },
       "before_expected": 0,
-      "expected": 14500,
-      "after_at_least": 14499,
-      "after_at_most": 14501,
+      "expected": 14998,
+      "after_at_least": 14988,
+      "after_at_most": 15008,
       "tolerance": 0,
       "wait_ms": 22000,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Corrosive Toxin 807243 ($807242m1 = 0: Spell.dbc 807242 Effect[0] BasePoints 0, DieSides 0, so the tooltip term $807242m1*$<scalingbp> is 0) states Withering Venom's additional Shadow damage at the end of its duration as 0 + $sps*0.725. AscensionVenomancerAuras.cpp:185 casts Corrosive Toxin 807342 (Spell.dbc Effect[0] SCHOOL_DAMAGE Shadow, BasePoints 494, DieSides 20; the class coefficient row {807342, 0.725 spell power}) when Withering Venom 706962 (ranks included) expires on the target and the caster has 807243. One real Withering Venom 707090 at the dummy runs to its end (DurationIndex 86); the caster's 807342 damage on the dummy is read after the aura has ended, with 807243 learned (control: the same cast before the learn). Spell crit removed 984954, no resist 823764. At spell power 20000 the tooltip states 0.725 x 20000 = 14500. Reference search 2026-12-01: coa-history spell 807342 (186 logs): 0 events (no cast in the logs); ~/CoaServer/reference bindmysoul snapshot grep by name: nothing beyond the tooltip for the value; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+      "observe_source": "Corrosive Toxin 807243 states Withering Venom's additional Shadow damage at the end of its duration. Owner ruling O-20 (Q-v-12, 2026-12-01): the tooltip token $807242m1 is a typo for 807342 (807242 \"Discombobulate!\" is a Nature dummy with BasePoints 0); the expected value is 807342's own base (Spell.dbc Effect[0] SCHOOL_DAMAGE Shadow, BasePoints 494, DieSides 20: 495..514) times the level curve (AscensionVenomancerContracts.cpp:402-406, .0267291844060354 + .0048541098014737 L + .0001859597762293 L^2 = 0.987432 at level 60: 488.78..507.54) plus 0.725 spell power (AscensionVenomancerData.h:238). AscensionVenomancerAuras.cpp:185-186 casts Corrosive Toxin 807342 when Withering Venom 706962 (ranks included) expires on the target and the caster has 807243. One real Withering Venom 707090 at the dummy runs to its end (DurationIndex 86); the caster's 807342 damage on the dummy is read after the aura has ended, with 807243 learned (control: the same cast before the learn). Spell crit removed 984954, no resist 823764. At spell power 20000 the expected end hit is 488.78..507.54 + 0.725 x 20000 = 14988.78..15007.54, judged 14988..15008; the spell power term alone (14500) and a doubled hit both fail. Reference search 2026-12-01: coa-history spell 807342 and \"Corrosive Toxin\" (186 logs): 0 events; ~/CoaServer/reference bindmysoul and coabuildhub snapshots (older state, lowest trust): \"1 + 125% shadow SP\"; the last live client Spell.dbc (patch-T, 2026-09-03) has the same 807242 and 807342 records; the installed /srv/coa/server-data/dbc Spell.dbc governs."
     },
     {
       "spell": 704264,
