@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "name": "Joining or leaving a cross-faction group resends the faction to players already in view (#7729)",
+  "contract": [
+    "With AllowTwoSide.Interaction.Group, Unit::PatchValuesUpdate sends an opposite-faction raid member",
+    "with the viewer's own faction, so the client offers heals and follows instead of showing an enemy.",
+    "The patch only reaches the client inside a values update, and joining a group changes neither the",
+    "faction template nor UNIT_FIELD_BYTES_2. A player already in view therefore stayed hostile on the",
+    "client until it left and re-entered view. A Human and an Orc warrior stand side by side: after the",
+    "Human groups the Orc, each must be sent the other with its own faction (Human 1, Orc 2). After the",
+    "Orc leaves, each must be sent the other's real faction again. Values are read from the update",
+    "packets the socketless sessions receive."
+  ],
+  "two_side": { "group": true },
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -9617.06,
+    "y": -288.949,
+    "z": 57.3053,
+    "o": 0
+  },
+  "players": [
+    { "id": "human", "race": 1, "class": 1, "level": 60, "allow_regeneration": false },
+    { "id": "orc", "race": 2, "class": 1, "level": 60, "allow_regeneration": false }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let login scripts settle", "ms": 3000 },
+    { "action": "teleport", "actor": "human", "map": 0, "x": -9617.06, "y": -288.949, "z": 57.3053, "o": 0 },
+    { "action": "teleport", "actor": "orc", "map": 0, "x": -9615.06, "y": -288.949, "z": 57.3053, "o": 0 },
+    { "action": "wait", "label": "Let both characters see each other", "ms": 2000 },
+    { "action": "assert", "label": "SETUP: the Human is Alliance", "actor": "human", "metric": "faction", "equals": 1 },
+    { "action": "assert", "label": "SETUP: the Orc is Horde", "actor": "orc", "metric": "faction", "equals": 2 },
+    { "action": "group", "actor": "human", "target": "orc" },
+    {
+      "action": "assert",
+      "label": "CONTRACT: after grouping, the Human is sent the Orc with the Human's faction",
+      "actor": "human",
+      "metric": "sent_faction",
+      "target": "orc",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: and the Orc is sent the Human with the Orc's faction",
+      "actor": "orc",
+      "metric": "sent_faction",
+      "target": "human",
+      "equals": 2,
+      "within_ms": 3000
+    },
+    { "action": "leave_group", "actor": "orc" },
+    {
+      "action": "assert",
+      "label": "CONTRACT: after the Orc leaves, the Human is sent the Orc's real faction again",
+      "actor": "human",
+      "metric": "sent_faction",
+      "target": "orc",
+      "equals": 2,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: and the Orc is sent the Human's real faction again",
+      "actor": "orc",
+      "metric": "sent_faction",
+      "target": "human",
+      "equals": 1,
+      "within_ms": 3000
+    }
+  ]
+}
