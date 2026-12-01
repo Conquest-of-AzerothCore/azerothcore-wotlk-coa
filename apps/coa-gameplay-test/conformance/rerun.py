@@ -155,7 +155,7 @@ def concurrently(units: Sequence, jobs: int, stops=lambda result: False) -> list
         except BaseException:
             stopping.set()
             raise
-        if stops(result):
+        if result is not None and stops(result):
             stopping.set()
         return result
 
@@ -169,7 +169,7 @@ def concurrently(units: Sequence, jobs: int, stops=lambda result: False) -> list
     results = []
     for future in futures:
         results.append(future.result())
-        if stops(results[-1]):
+        if results[-1] is not None and stops(results[-1]):
             break
     return results
 

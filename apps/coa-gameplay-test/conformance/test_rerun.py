@@ -1,3 +1,4 @@
+from concurrent.futures import Future
 import contextlib
 import functools
 import hashlib
@@ -506,6 +507,33 @@ class RecordTest(RerunCase):
 
 
 class ToolJobsTest(RerunCase):
+    def test_a_unit_skipped_before_a_later_stopping_one_does_not_end_the_collection(self):
+        pending = []
+
+        class Pool:
+            def __init__(self, max_workers):
+                pass
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *details):
+                return False
+
+            def submit(self, function, *args):
+                future = Future()
+                pending.append((future, functools.partial(function, *args)))
+                return future
+
+        def last_first(futures):
+            for future, call in reversed(pending):
+                future.set_result(call())
+
+        with mock.patch.object(rerun_module, 'ThreadPoolExecutor', Pool), \
+                mock.patch.object(rerun_module, 'wait', last_first):
+            results = rerun_module.concurrently([lambda: 0, lambda: 7], 2, stops=lambda code: code != 0)
+        self.assertEqual(results, [None, 7])
+
     def test_one_tool_job_runs_every_generate_and_compare_one_after_the_other(self):
         second_entered = {kind: threading.Event() for kind in (GENERATE, COMPARE)}
 
