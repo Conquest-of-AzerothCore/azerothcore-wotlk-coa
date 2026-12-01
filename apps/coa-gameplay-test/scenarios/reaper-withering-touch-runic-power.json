@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Withering Touch generates one Energize Runic Power roll per landed cast",
-  "contract": "Withering Touch 573071 says it 'generates Runic Power' and its only effect is aura 101, no energize. Owner decision 2026-12-01 (Reaper ADR 0030): it casts Energize Runic Power 355461 (EffectBasePoints 69 + EffectDieSides 61: 70..130 raw), the donor Reap and Dirge use, once on the first successful hostile target. Before the rule it granted nothing (focused pair 20261130-220920 / -221033: 0 and 0). A cast refused without Soul Infusion 803031 energizes nothing (control); a landed cast with Soul Infusion, 3 Reaped Souls and the resist fixture 823764 energizes exactly once and raises Runic Power from 0 into 70..130.",
+  "contract": "Withering Touch 573071 says it 'generates Runic Power' and its only effect is aura 101, no energize. It gains a 200..300 raw roll of Runic Power (20..30), sent as one Energize Runic Power +20 359504 energize with the rolled amount by AscensionReaperRunicPowerGains.cpp, once on the first successful hostile target (owner decision 2026-12-01 from player recollection, Reaper ADR 0032, superseding the 355461 amount of ADR 0030). Before ADR 0030 it granted nothing (focused pair 20261130-220920 / -221033: 0 and 0). A cast refused without Soul Infusion 803031 energizes nothing (control); a landed cast with Soul Infusion, 3 Reaped Souls and the resist fixture 823764 energizes exactly once and raises Runic Power from 0 into 200..300.",
   "players": [
     {
       "id": "caster",
@@ -67,7 +67,7 @@
       "label": "CONTROL: a cast refused without Soul Infusion energizes nothing",
       "actor": "caster",
       "metric": "spell_energize_count",
-      "spell": 355461,
+      "spell": 359504,
       "equals": 0
     },
     {
@@ -108,12 +108,12 @@
     },
     {
       "action": "assert",
-      "label": "One 355461 roll of Runic Power (70..130 raw)",
+      "label": "One roll of Runic Power (200..300 raw)",
       "actor": "caster",
       "metric": "power",
       "power": 6,
-      "min": 70,
-      "max": 130,
+      "min": 200,
+      "max": 300,
       "within_ms": 500
     },
     {
@@ -122,10 +122,10 @@
     },
     {
       "action": "assert",
-      "label": "Withering Touch energizes once through Energize Runic Power 355461",
+      "label": "Withering Touch energizes once through Energize Runic Power +20 359504",
       "actor": "caster",
       "metric": "spell_energize_count",
-      "spell": 355461,
+      "spell": 359504,
       "equals": 1
     }
   ]

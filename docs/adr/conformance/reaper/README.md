@@ -36,8 +36,9 @@ never renumbered once published. Decisions that bind every class stay in `docs/a
 | [0027](0027-gravesite-scales-with-attack-power.md) | Gravesite scales with attack power | accepted |
 | [0028](0028-harvesting-grounds-pulls-back-at-the-radius-it-leaves.md) | Harvesting Grounds pulls back at the radius it leaves | accepted |
 | [0029](0029-trust-order-live-logs-then-dbc-then-tooltip.md) | Trust order: live logs, then DBC values, then tooltip text | accepted for the Reaper; G-44 proposed |
-| [0030](0030-soul-infusion-spenders-energize-through-355461.md) | Soulrend, Doomrend, Requiem and Withering Touch energize through Energize Runic Power 355461 | accepted (owner, Q-ex-1) |
+| [0030](0030-soul-infusion-spenders-energize-through-355461.md) | Soulrend, Doomrend, Requiem and Withering Touch energize through Energize Runic Power 355461 | accepted (owner, Q-ex-1); amount superseded by 0032 |
 | [0031](0031-tormented-souls-energizes-per-reaped-soul.md) | Tormented Souls energizes Runic Power once per consumed Reaped Soul | accepted (owner, F-ex-1) |
+| [0032](0032-reap-and-soul-infusion-spenders-runic-power-amounts.md) | Reap grants 20 Runic Power and the Soul Infusion spenders roll 20 to 30 | accepted (owner, player recollection) |
 
 ## Count of record
 

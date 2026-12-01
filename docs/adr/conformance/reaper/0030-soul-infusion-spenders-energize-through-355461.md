@@ -1,6 +1,7 @@
 # 0030. Soulrend, Doomrend, Requiem and Withering Touch energize through Energize Runic Power 355461
 
-- Status: accepted (owner decision of 2026-12-01 on owner question Q-ex-1)
+- Status: accepted (owner decision of 2026-12-01 on owner question Q-ex-1); its 355461 amount is superseded by
+  [ADR 0032](0032-reap-and-soul-infusion-spenders-runic-power-amounts.md)
 - Date: 2026-12-01
 - Decided by: the owner, during the Reaper (class 30) conformance pass
 
