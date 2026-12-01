@@ -1082,6 +1082,186 @@
       "before_expected": 1,
       "expected": 4,
       "observe_source": "S4 fixture: Lunar Phase 802985 set to 4 stacks (AscensionStarcallerAbilities.cpp:165 refuses Lunar Eclipse under 4), Lunar Eclipse 800386 cast for real on the caster, 1500 ms later a real Huntress Shot 680589 (Sentinel weapon set) at the dummy; Scattered Stars 804378 on the dummy owned by the caster. Stars(player, target, 1) on every hit (Abilities.cpp:280-281), Stars(player, target, 2) when the cast carries the Lunar Eclipse script value (Abilities.cpp:282-283), which Snapshot (Abilities.cpp:75-83) sets only when Lunar() (AscensionStarcaller.cpp:45) takes the spell: Huntress Shot with 92134 on the caster. Moon Priest 92134 is learned throughout. Before phase: no Lunar Eclipse, one Huntress Shot: 1 star. After phase: Lunar Eclipse cast then a second Huntress Shot: the star left by the first (30 s duration) plus 1 + 2 additional = 4, the stack cap of 804378 (StackAmount 4); a shot without the Lunar effect would read 2."
+    },
+    {
+      "spell": 503779,
+      "name": "Lunar Swiftness (Moon Arrow cuts the cast time of the next Hand of Elune by 20%)",
+      "kind": "metric_delta",
+      "variant": "cast_time_cut",
+      "label_suffix": "cast_time_cut",
+      "quote": "Moon Arrow now reduces the cast time of the next Hand of Elune",
+      "trigger_spell": 803925,
+      "gate_spell": 503779,
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "measure_actor": "caster",
+      "metric": "spell_cast_time_ms",
+      "fields": {
+        "spell": 801990
+      },
+      "before_expected": 2000,
+      "expected": 1600,
+      "expected_gain": -400,
+      "tolerance": 1,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionStarcallerAbilities.cpp:301-304 casts 503780 on the caster when a Moon Arrow (801972 family) hits and 503779 is on it; 503780 Effect[0] aura 108 SPELLMOD_CASTING_TIME BasePoints -21 + 1 = -20%, EffectSpellClassMask[3] = 0 and [4] = 262144 = SpellFamilyFlags[1] of Hand of Elune 801990 (CastingTimeIndex 5 = 2000 ms, not a ranged-slot spell so no +500 ms), duration 15000 ms. A real Moon Arrow 803925 (Sentinel weapon set) at the dummy, then the live cast time of Hand of Elune 801990 is read: 2000 ms without 503779 (before), 1600 ms with it."
+    },
+    {
+      "spell": 805546,
+      "name": "Moonlit Slumber (no mana drained before the first 3 s tick)",
+      "kind": "metric_delta",
+      "variant": "drain_early",
+      "label_suffix": "drain_early",
+      "quote": "While sleeping, you drain ${$805547m1+$805547ppl1} mana from them every $805547t1 sec.",
+      "trigger_spell": 805546,
+      "target": "dummy",
+      "target_entry": 11795,
+      "dummy_distance": 3,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 2434,
+      "expected": 2434,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "805547 Effect[0] aura 64 SPELL_AURA_PERIODIC_MANA_LEECH EffectAmplitude 3000 ms; 805546 applies it through AscensionStarcallerAuras.cpp:36-37. Mylentha Riverbend 11795 (2434 maximum mana). Read 2500 ms after a real cast: no tick yet, 2434."
+    },
+    {
+      "spell": 805546,
+      "name": "Moonlit Slumber (drains 98 mana at the first tick)",
+      "kind": "metric_delta",
+      "variant": "drain_tick1",
+      "label_suffix": "drain_tick1",
+      "quote": "While sleeping, you drain ${$805547m1+$805547ppl1} mana from them every $805547t1 sec.",
+      "trigger_spell": 805546,
+      "target": "dummy",
+      "target_entry": 11795,
+      "dummy_distance": 3,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 2434,
+      "expected": 2336,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "805547m1 + 805547ppl1 = 98 at the reference level (C0 effect_value 805546 805547e0 ok). Read 3500 ms after a real cast: one tick of 98, 2434 - 98 = 2336."
+    },
+    {
+      "spell": 504786,
+      "name": "Moon Gazing (gaining mana generates no threat)",
+      "kind": "metric_delta",
+      "variant": "mana_no_threat",
+      "label_suffix": "mana_no_threat",
+      "quote": "In addition, gaining mana no longer generates threat.",
+      "trigger_spell": 12051,
+      "gate_spell": 504786,
+      "target": "caster",
+      "select_dummy": true,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "setup_casts": [
+        41394
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 1500,
+      "setup_only_before": true,
+      "metric": "threat",
+      "fields": {
+        "target": "caster"
+      },
+      "before_expected": 500,
+      "expected": 520,
+      "expected_gain": 20,
+      "tolerance": 3,
+      "cast_power": 500,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "power",
+            "fields": {
+              "power": 0
+            },
+            "before_expected": 2564,
+            "expected": 895,
+            "tolerance": 40,
+            "source": "Evocation 12051 energizes the caster: the uncast before reads the full pool 2564, the cast phase sets 500 and one 15% tick (385 of 2564) leaves about 895 by 2500 ms"
+          }
+        ]
+      },
+      "observe_source": "Unit.cpp:9425 and SpellAuraEffects.cpp:7161/7195 skip the energize threat of a unit with 504786 (Unit::GainsManaWithoutThreat). Setup, before phase only: Light of the Naaru 41394 at the dummy, so the dummy holds the caster on its threat list (the reading, about 1000, varies by 10% between runs, so the gain is judged). After phase: Evocation 12051 self-cast with the mana pool at 500, one 15% energize tick by 2500 ms (385 mana, threat 0.5 per point = 192) plus the flat 20 threat of the cast itself. With Moon Gazing learned the dummy threat on the caster rises by 20 only (the cast's flat threat), the energize adds none."
+    },
+    {
+      "spell": 504786,
+      "name": "Moon Gazing (control: without the passive the energize generates threat)",
+      "kind": "metric_delta",
+      "variant": "mana_threat_control",
+      "label_suffix": "mana_threat_control",
+      "quote": "In addition, gaining mana no longer generates threat.",
+      "trigger_spell": 12051,
+      "gate_spell": 800386,
+      "target": "caster",
+      "select_dummy": true,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "setup_casts": [
+        41394
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 1500,
+      "setup_only_before": true,
+      "metric": "threat",
+      "fields": {
+        "target": "caster"
+      },
+      "before_expected": 500,
+      "expected": 712,
+      "expected_gain": 212,
+      "tolerance": 25,
+      "cast_power": 500,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "power",
+            "fields": {
+              "power": 0
+            },
+            "before_expected": 2564,
+            "expected": 895,
+            "tolerance": 40,
+            "source": "Evocation 12051 energizes the caster: the uncast before reads the full pool 2564, the cast phase sets 500 and one 15% tick (385 of 2564) leaves about 895 by 2500 ms"
+          }
+        ]
+      },
+      "observe_source": "Unit.cpp:9425 and SpellAuraEffects.cpp:7161/7195 skip the energize threat of a unit with 504786 (Unit::GainsManaWithoutThreat). Setup, before phase only: Light of the Naaru 41394 at the dummy, so the dummy holds the caster on its threat list (the reading, about 1000, varies by 10% between runs, so the gain is judged). After phase: Evocation 12051 self-cast with the mana pool at 500, one 15% energize tick by 2500 ms (385 mana, threat 0.5 per point = 192) plus the flat 20 threat of the cast itself. Control, Moon Gazing not learned (800386 learned as a no-op gate): the same cast raises it by 212 = 20 + 192."
     }
   ],
   "player_observations": [],
