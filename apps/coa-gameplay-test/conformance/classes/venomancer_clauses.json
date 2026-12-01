@@ -5283,10 +5283,14 @@
     "spell": 572038,
     "clause": "$?s705959[\r\n\r\nConsumes $/1000;803202s2 sec of Venomtip Poison's duration to cause $803202s1 Nature damage to nearby enemies.][]",
     "labels": [
-      "572038 effect_value 803202e1 #1",
+      "705959 behaviour_metric_delta consumes_expiry",
       "572038 effect_value 803202e0 #2"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "dropped_labels": [
+      "572038 effect_value 803202e1 #1"
+    ],
+    "reason": "The label 572038 effect_value 803202e1 #1 reads effect 1 of Venomtip Poison 803202, which AscensionVenomancerContracts.cpp:247-251 zeroes at SpellInfo load (the value scenario failed with \"Spell effect does not exist\"; the class file lists the pair in disabled_foreign_effects). The consumption of $/1000;803202s2 sec it stated is measured by the behaviour label 705959 behaviour_metric_delta consumes_expiry (a Hivebreak cast with Toxic Expulsion 705959 learned shortens the Venomtip Poison debuff by 2 s, the same Amount(803202,1) read, AscensionVenomancerEvents.cpp:219-221)."
   },
   {
     "spell": 503160,

@@ -270,7 +270,13 @@
       "citation": "2026-08-29 18:28:06.909, spell 807759 Lure, Ascension combat log, private archive"
     }
   ],
-  "disabled_foreign_effects": [],
+  "disabled_foreign_effects": [
+    {
+      "spell": 803202,
+      "effect": 1,
+      "reason": "AscensionVenomancerContracts.cpp:247-251 zeroes Effects[EFFECT_1].Effect of Venomtip Poison 803202 at SpellInfo load, so spell_effect_value refuses the read (\"Spell effect does not exist\"); the Hivebreak consumption reads the amount through Amount(803202,1) (AscensionVenomancerEvents.cpp:219-221) and is measured by 705959 behaviour_metric_delta consumes_expiry."
+    }
+  ],
   "foreign_aura_grants": [],
   "effect_overrides": [],
   "item_armor_subclass_effects": [],
