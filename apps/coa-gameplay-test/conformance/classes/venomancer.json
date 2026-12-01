@@ -934,6 +934,84 @@
         }
       },
       "internal_cooldown_ms": 0
+    },
+    {
+      "aura": 92144,
+      "name": "Exposed Flesh",
+      "tooltip": "|cFF66DDFFLevel 10 Passive|r\r\nHostile attacks against you now have a $805098h% chance to grant a stack of |cff66ff66Exposed Flesh|r.\r\n@s:805095:0@",
+      "chance_token": "$805098h",
+      "band": true,
+      "baseline": true,
+      "trigger": {
+        "action": "taken_hit",
+        "spell": 41394,
+        "striker_entry": 36
+      },
+      "residual_target": 0.001,
+      "min_detectable": 10,
+      "min_parts": 10,
+      "trigger_text": "Hostile attacks against you",
+      "event_metric": "aura_stacks",
+      "stack_aura": 805095,
+      "stack_set": 0,
+      "stack_per_cast": 0,
+      "stack_cap": 10,
+      "events_per_proc": 1,
+      "proc_spell": 805095,
+      "attempt_auras": [
+        {
+          "spell": 803183,
+          "stacks": 1,
+          "source": "Beetle Form held before every strike: the clause's condition (the server sets the gain helper 805098 only in Beetle Form, AscensionVenomancer.cpp:381), not its subject."
+        },
+        {
+          "spell": 805095,
+          "stacks": 0,
+          "source": "Exposed Flesh 805095 set to 0 before every strike: the stack read after the strike interval counts the Expose(player, 1) gains (aura_stacks events, ADR 1279, on the taken_hit trigger)."
+        }
+      ],
+      "proc_spell_source": "805098 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL EffectTriggerSpell 805095; the gain is Expose(player, 1) (AscensionVenomancerEvents.cpp:296), one stack of 805095; Spell.dbc.",
+      "handler": "aura_ascension_venomancer_event: Check (AscensionVenomancerEvents.cpp:54) passes a non-periodic damage event the caster receives while Beetle Form is held and rolls Chance(player, 805098, 1000): roll_chance_i(ProcChance 50), a 1000 ms internal cooldown after a success. Trigger: a stationary striker (creature 36) casts Light of the Naaru 41394 (Holy, 1100 damage) at the caster, which is set to full health before every strike; each landed hit is one trial.",
+      "dbc": {
+        "805098": {
+          "ProcChance": 50,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {},
+      "internal_cooldown_ms": 1000
+    },
+    {
+      "aura": 705998,
+      "name": "Slimy",
+      "tooltip": "Direct damage taken now has a $h% chance to create a pool of |cffffffffBeetle Slime|r under the enemy.@s:704347:0@\r\n\r\nCan only occur once every 3 sec.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "trigger": {
+        "action": "taken_hit",
+        "spell": 41394,
+        "striker_entry": 36
+      },
+      "residual_target": 0.001,
+      "min_detectable": 10,
+      "min_parts": 10,
+      "trigger_text": "Direct damage taken",
+      "event_metric": "spell_cast_count",
+      "events_per_proc": 1,
+      "proc_spell": 704347,
+      "proc_spell_source": "705998 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL EffectTriggerSpell 704347; the script casts Beetle Slime 704347 at the attacker (AscensionVenomancerEvents.cpp:242); Spell.dbc.",
+      "handler": "aura_ascension_venomancer_event: Check (AscensionVenomancerEvents.cpp:53) passes a non-periodic damage event the caster receives and rolls Chance(player, 705998, 3000): roll_chance_i(ProcChance 20), a 3000 ms internal cooldown after a success. Trigger: a stationary striker (creature 36) casts Light of the Naaru 41394 (Holy, 1100 damage) at the caster, set to full health before every strike; each landed hit is one trial.",
+      "dbc": {
+        "705998": {
+          "ProcChance": 20,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {},
+      "internal_cooldown_ms": 3000
     }
   ],
   "triggers": [],
@@ -20013,6 +20091,1617 @@
       },
       "expected_source": "503799 Effect[0] aura (Spell.dbc) BasePoints -26 + DieSides 1 = -25, so $s1 = 25 (the code takes std::abs(Amount(503799)), AscensionVenomancerAbilities.cpp:210): each Brood Mark spender cast that consumed marks refunds them with a 25% chance. Rate of refunds per spender cast: 25% (band: 5% of 25 or 2 points).",
       "observe_source": "Trial: a completed Rotfang 807605 cast (instant, 25 Energy, Spider Form 800841 and exactly one Brood Mark 804972 set before it by the harness). Event: a completed Widowmaker 804961 cast 1200 ms later (instant, 20 Energy; another Brood Mark spender, AscensionVenomancer.cpp:152-155), which AscensionVenomancerAbilities.cpp:71 refuses while the caster has no Brood Mark, so it completes only when the Rotfang cast refunded its mark (AscensionVenomancerAbilities.cpp:209-211: roll_chance_i, which cannot be forced, so the trials are sized by arm_trials_needed: 25 parts x 100 cycles x 8 streams = 20000 per arm). A lower Rotfang rank cannot be the second cast: it is inactive while 807605 is known (first attempt, 864 setup casts all spell_active false). Global cooldown 1000 ms, casts 1200 ms apart; the unlearned control arm (8 cycles x 8 streams) must show no event. Reference search 2026-12-01: coa-history spell 503799, 804961, 807605: 0 events in 186 logs (passive or helper spell); bindmysoul talents.normalized.json (fetched 2026-07-22, older state, lowest trust): One Man's Poison...: no entry in the tree with a refund clause; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 503160,
+      "name": "Venomtip Poison (damage at 0 spell power, reference attack power 238)",
+      "variant": "dmg_sp0",
+      "label_suffix": "dmg_sp0",
+      "quote": "Spray poison on an enemy and all enemies near them, dealing ${$m1+0+$spn*0.11+$AP*0.1} Nature damage",
+      "trigger_spell": 503160,
+      "target": "dummy",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_with_resist_total",
+      "fields": {
+        "spell": 503160,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 105,
+      "after_at_least": 103,
+      "after_at_most": 107,
+      "wait_ms": 800,
+      "cast_in_before": false,
+      "setup_casts": [
+        803183
+      ],
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 1
+      },
+      "observe_source": "Venomtip Poison 503160 Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE (Nature, MiscValue 9), BasePoints 77 + die 1, $spn*0.11 + $AP*0.1 (AscensionVenomancerData.h:97), TARGET_DEST_TARGET_ENEMY + TARGET_UNIT_DEST_AREA_ENEMY radius index 14 = 8 yd, MaxAffectedTargets 8, ManaCost 200 (20 Rage), CasterAuraSpell 803183 (Beetle Form); Effect[1] triggers 572058 (aura 4, rewritten to SPELL_AURA_MOD_MELEE_HASTE by AscensionVenomancerContracts.cpp:234-235, BasePoints -21 + 1 = -20, $572058s1; DurationIndex 8 = 15000 ms, $572058d). Level 60 m1 = 78..79 + per-level 3 (SpellInfo.cpp:497 truncation) = 81..82, plus the reference attack power 238 x 0.1 = 23.8 and 0 spell power: 104.8..105.8 (the batch-1 effect_value verdict reads 104..105 after int32 truncation). One real cast at the dummy (spell crit removed by 984954, the hit read before any partial resist: spell_damage_with_resist_total, cycle 5 lesson c5-B3); the read lies in [103, 107] against 0 uncast (control), 0.5 x the value or twice it would miss. Beetle Form 803183 (CasterAuraSpell) is cast for real before the treatment cast and the Rage refilled after it (refill_power_after_setup_casts): the harness's own form fixture set after the power resets the Rage to 0 (SPELL_FAILED_NO_POWER 85, measured in cycle 1). Reference search 2026-12-01 (coa-history spell 503160, 572058: 503160: 21745 SPELL_DAMAGE (4655 crits, mean 380, a geared player) and 6875 casts in 72 logs; 572058: 11002 SPELL_AURA_APPLIED in 74 logs; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "kind": "metric_delta",
+      "expire_ms": 500,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 503160,
+      "name": "Venomtip Poison (damage at 20000 spell power: 0.11 per point)",
+      "variant": "dmg_sp20000",
+      "label_suffix": "dmg_sp20000",
+      "quote": "Spray poison on an enemy and all enemies near them, dealing ${$m1+0+$spn*0.11+$AP*0.1} Nature damage",
+      "trigger_spell": 503160,
+      "target": "dummy",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_with_resist_total",
+      "fields": {
+        "spell": 503160,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 2305,
+      "after_at_least": 2300,
+      "after_at_most": 2310,
+      "wait_ms": 800,
+      "cast_in_before": false,
+      "player_spell_power": 20000,
+      "setup_casts": [
+        803183
+      ],
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 1
+      },
+      "observe_source": "Venomtip Poison 503160 Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE (Nature, MiscValue 9), BasePoints 77 + die 1, $spn*0.11 + $AP*0.1 (AscensionVenomancerData.h:97), TARGET_DEST_TARGET_ENEMY + TARGET_UNIT_DEST_AREA_ENEMY radius index 14 = 8 yd, MaxAffectedTargets 8, ManaCost 200 (20 Rage), CasterAuraSpell 803183 (Beetle Form); Effect[1] triggers 572058 (aura 4, rewritten to SPELL_AURA_MOD_MELEE_HASTE by AscensionVenomancerContracts.cpp:234-235, BasePoints -21 + 1 = -20, $572058s1; DurationIndex 8 = 15000 ms, $572058d). At 20000 spell power the hit is 81..82 + 0.11 x 20000 (2200) + 0.1 x 238 (23.8) = 2304.8..2305.8, read in [2300, 2310] against 0 uncast (control); a coefficient of .25 or .05 would read 5100 or 1300. Beetle Form 803183 (CasterAuraSpell) is cast for real before the treatment cast and the Rage refilled after it (refill_power_after_setup_casts): the harness's own form fixture set after the power resets the Rage to 0 (SPELL_FAILED_NO_POWER 85, measured in cycle 1). Reference search 2026-12-01 (coa-history spell 503160: 21745 SPELL_DAMAGE, 6875 casts in 72 logs; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "kind": "metric_delta",
+      "expire_ms": 500,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 503160,
+      "name": "Venomtip Poison (the target's attack time rises by 20%)",
+      "variant": "attack_speed",
+      "label_suffix": "attack_speed",
+      "quote": "and reducing their attack speed by $572058s1%",
+      "trigger_spell": 503160,
+      "cast_in_before": false,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 2000,
+      "expected": 2400,
+      "expected_ratio": 1.2,
+      "tolerance": 0.005,
+      "wait_ms": 1000,
+      "cast_power": 1000,
+      "setup_casts": [
+        803183
+      ],
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 1
+      },
+      "observe_source": "Venomtip Poison 503160 Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE (Nature, MiscValue 9), BasePoints 77 + die 1, $spn*0.11 + $AP*0.1 (AscensionVenomancerData.h:97), TARGET_DEST_TARGET_ENEMY + TARGET_UNIT_DEST_AREA_ENEMY radius index 14 = 8 yd, MaxAffectedTargets 8, ManaCost 200 (20 Rage), CasterAuraSpell 803183 (Beetle Form); Effect[1] triggers 572058 (aura 4, rewritten to SPELL_AURA_MOD_MELEE_HASTE by AscensionVenomancerContracts.cpp:234-235, BasePoints -21 + 1 = -20, $572058s1; DurationIndex 8 = 15000 ms, $572058d). 572058 Effect[0] is SPELL_AURA_MOD_MELEE_HASTE -20 ($572058s1): Unit::ApplyAttackTimePercentMod multiplies the attack time by 1.2 (the same reading as Cultist Black Prayer 805110 and Ranger Quick-Witted 704311 attack_speed). The dummy's main-hand attack time reads 2000 ms before and 2400 ms after one real cast. 823764 stops a full resist (precondition). Beetle Form 803183 (CasterAuraSpell) is cast for real before the treatment cast and the Rage refilled after it (refill_power_after_setup_casts): the harness's own form fixture set after the power resets the Rage to 0 (SPELL_FAILED_NO_POWER 85, measured in cycle 1). Reference search 2026-12-01 (coa-history spell 572058: 11002 SPELL_AURA_APPLIED in 74 logs; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "kind": "metric_delta",
+      "expire_ms": 500,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 503160,
+      "name": "Venomtip Poison (the attack speed debuff lasts 15 s: held at 14 s and gone by 15.5 s)",
+      "variant": "debuff_duration",
+      "label_suffix": "debuff_duration",
+      "quote": "for $572058d.",
+      "trigger_spell": 503160,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 572058,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 14000,
+      "expiry_wait_ms": 1500,
+      "game_time": {
+        "after": [
+          13900,
+          14500
+        ],
+        "expired": [
+          15400,
+          15950
+        ]
+      },
+      "setup_casts": [
+        803183
+      ],
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 1
+      },
+      "observe_source": "Venomtip Poison 503160 Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE (Nature, MiscValue 9), BasePoints 77 + die 1, $spn*0.11 + $AP*0.1 (AscensionVenomancerData.h:97), TARGET_DEST_TARGET_ENEMY + TARGET_UNIT_DEST_AREA_ENEMY radius index 14 = 8 yd, MaxAffectedTargets 8, ManaCost 200 (20 Rage), CasterAuraSpell 803183 (Beetle Form); Effect[1] triggers 572058 (aura 4, rewritten to SPELL_AURA_MOD_MELEE_HASTE by AscensionVenomancerContracts.cpp:234-235, BasePoints -21 + 1 = -20, $572058s1; DurationIndex 8 = 15000 ms, $572058d). 572058 DurationIndex 8 = 15000 ms. One real cast: the debuff from the caster is on the dummy when read 13900 to 14500 ms after the cast (game time; 13500 ms is 10% under) and gone when read 15400 to 15950 ms after it (16500 ms is 10% over); control (before): uncast, absent. Beetle Form 803183 (CasterAuraSpell) is cast for real before the treatment cast and the Rage refilled after it (refill_power_after_setup_casts): the harness's own form fixture set after the power resets the Rage to 0 (SPELL_FAILED_NO_POWER 85, measured in cycle 1). Reference search 2026-12-01 (coa-history spell 572058: 11002 SPELL_AURA_APPLIED, 10900 SPELL_AURA_REMOVED in 74 logs; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "kind": "metric_delta",
+      "expire_ms": 500,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 504407,
+      "name": "Drown In Poison (Venomtip Poison damage +30%)",
+      "variant": "venomtip_damage",
+      "label_suffix": "venomtip_damage",
+      "quote": "Increases the damage of Venomtip Poison by $s1%.",
+      "trigger_spell": 503160,
+      "target": "dummy",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_with_resist_total",
+      "fields": {
+        "spell": 503160,
+        "target": "dummy"
+      },
+      "before_expected": 2304.5,
+      "expected": 2996.0,
+      "expected_ratio": 1.3,
+      "tolerance": 0.005,
+      "wait_ms": 800,
+      "player_spell_power": 20000,
+      "setup_casts": [
+        803183
+      ],
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 1
+      },
+      "observe_source": "Drown In Poison 504407 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, BasePoints 29 + 1 = +30 ($s1), EffectSpellClassMask word 2 0x800000 = SpellFamilyFlags[2] 8388608 of Venomtip Poison 503160. One real Venomtip Poison cast at the dummy per phase at 20000 spell power, the passive learned between the phases (the before phase is the control): the hit before any partial resist (spell_damage_with_resist_total, crits removed by 984954) reads 2305 (81..82 + 0.11 x 20000 + 0.1 x 238) before and about 2996 after, ratio 1.30 within 0.005 (no effect reads 1.00, a double application 1.60). Beetle Form 803183 (CasterAuraSpell) is cast for real before the treatment cast and the Rage refilled after it (refill_power_after_setup_casts): the harness's own form fixture set after the power resets the Rage to 0 (SPELL_FAILED_NO_POWER 85, measured in cycle 1). Reference search 2026-12-01 (coa-history spell 504407, 503160: 504407: 0 events (passive); 503160: 21745 SPELL_DAMAGE in 72 logs; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "kind": "metric_delta",
+      "expire_ms": 500,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 560266,
+      "name": "Potent Expulsion (Expulsion periodic damage +20%)",
+      "variant": "expulsion_damage",
+      "label_suffix": "expulsion_damage",
+      "quote": "Increases the damage dealt by Expulsion by $s1%.",
+      "gate_spell": 560266,
+      "trigger_spell": 807598,
+      "target": "caster",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 807598,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 2085.0,
+      "expected": 2502.0,
+      "expected_ratio": 1.2,
+      "tolerance": 0.005,
+      "wait_ms": 5600,
+      "player_spell_power": 20000,
+      "setup_casts": [
+        803183
+      ],
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 1
+      },
+      "ratio_to_metric": {
+        "metric": "spell_damage_count",
+        "fields": {
+          "spell": 807598,
+          "target": "dummy",
+          "critical": false
+        },
+        "increments": true
+      },
+      "observe_source": "Potent Expulsion 560266 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 22 (SPELLMOD_DOT), BasePoints 19 + 1 = +20 ($s1), EffectSpellClassMask word 2 0x4 = SpellFamilyFlags[2] 4 of Expulsion 807598 (Effect[0] aura 3 periodic damage, amplitude 1000 ms, DurationIndex 28 = 5000 ms, CasterAuraSpell 803183, ManaCost 200). One real Expulsion cast per phase at 20000 spell power, the passive learned between the phases (the before phase is the control): the mean non-critical tick (spell_damage_total over spell_damage_count, 823764 against partial resists) is 74..75 + 0.05 x 238 + 0.1 x 20000 = 2086 before and about 2503 after, ratio 1.20 within 0.005 (no effect reads 1.00, a double application 1.40). Beetle Form 803183 (CasterAuraSpell) is cast for real before the treatment cast and the Rage refilled after it (refill_power_after_setup_casts): the harness's own form fixture set after the power resets the Rage to 0 (SPELL_FAILED_NO_POWER 85, measured in cycle 1). Reference search 2026-12-01 (coa-history spell 560266, 807598: 560266: 0 events (passive); 807598: 112286 SPELL_PERIODIC_DAMAGE (37984 crits) in 72 logs; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "kind": "metric_delta",
+      "expire_ms": 500,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 504407,
+      "name": "Drown In Poison (one Venomtip Poison cast deals one hit)",
+      "variant": "hit_count",
+      "label_suffix": "hit_count",
+      "quote": "Increases the damage of Venomtip Poison by $s1%.",
+      "trigger_spell": 503160,
+      "target": "dummy",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 503160,
+        "target": "dummy"
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "setup_casts": [
+        803183
+      ],
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 1
+      },
+      "observe_source": "Companion read of venomtip_damage: one real Venomtip Poison 503160 cast (Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE, one enemy in the area) deals one hit on the dummy before the learn (1) and is expected to deal one after it; the passive 504407 is a pure SPELLMOD_DAMAGE +30% on SpellFamilyFlags[2] 0x800000 and adds no hit. Measured on this build: 1 before, 2 after (damage events of 503160 on the dummy), which makes the total x2.30 against the tooltip's +30% (see venomtip_damage). Beetle Form 803183 (CasterAuraSpell) is cast for real before the treatment cast and the Rage refilled after it (refill_power_after_setup_casts): the harness's own form fixture set after the power resets the Rage to 0 (SPELL_FAILED_NO_POWER 85, measured in cycle 1). Reference search 2026-12-01 (coa-history spell 504407, 503160: 504407: 0 events (passive); 503160: 21745 SPELL_DAMAGE in 72 logs; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "kind": "metric_delta",
+      "expire_ms": 500,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 803196,
+      "name": "Barbed Stinger (the stinger lasts 10 s: held at 9.5 s and gone by 10.7 s)",
+      "variant": "stinger_duration",
+      "label_suffix": "stinger_duration",
+      "quote": "for $803206d,",
+      "trigger_spell": 803196,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 1000,
+      "metric": "aura",
+      "fields": {
+        "spell": 803206,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 9500,
+      "expiry_wait_ms": 1000,
+      "game_time": {
+        "after": [
+          9400,
+          9900
+        ],
+        "expired": [
+          10350,
+          10950
+        ]
+      },
+      "observe_source": "Barbed Stinger 803196 Effect[0] triggers 803191, Effect[2] triggers 803220; AscensionVenomancerContracts.cpp:85-89 makes every effect a dummy and AscensionVenomancerAbilities.cpp:296-311 casts the stinger aura 803206 (DurationIndex 1 = 10000 ms, $803206d) on the target, adding the Exposed Flesh effect-1 amount (Exposed Flesh 805095 Effect[1] BasePoints 999 + 1 = 1000 ms per stack, $805095s2) to its duration (:307-311) after AscensionVenomancerAbilities.cpp:117-123 has stored the Exposed Flesh stacks and cleared them (ClearExposed, AscensionVenomancer.cpp:273). The spell has no resource cost and CasterAuraSpell 803183 (Beetle Form, set by the harness as a precondition fixture), cooldown 20 s. One real cast at the dummy (no Exposed Flesh stacks): the stinger from the caster is on the dummy when read 9400 to 9900 ms after the cast (game time; 9000 ms is 10% under) and gone when read 10350 to 10950 ms after it (11000 ms is 10% over); control (before): uncast, absent. Reference search 2026-12-01 (coa-history spell 803196, 803206: 803196: 4917 SPELL_CAST_SUCCESS in 67 logs; 803206: 4505 SPELL_AURA_APPLIED, 4497 SPELL_AURA_REMOVED in 67 logs; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "kind": "metric_delta",
+      "expire_ms": 500,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 803196,
+      "name": "Barbed Stinger (the cast clears the Exposed Flesh stacks)",
+      "variant": "clears_stacks",
+      "label_suffix": "clears_stacks",
+      "quote": "Clears Exposed Flesh stacks",
+      "trigger_spell": 803196,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "phase_auras": [
+        [
+          805095,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1000,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 805095
+      },
+      "before_expected": 5,
+      "expected": 0,
+      "wait_ms": 800,
+      "observe_source": "Barbed Stinger 803196 Effect[0] triggers 803191, Effect[2] triggers 803220; AscensionVenomancerContracts.cpp:85-89 makes every effect a dummy and AscensionVenomancerAbilities.cpp:296-311 casts the stinger aura 803206 (DurationIndex 1 = 10000 ms, $803206d) on the target, adding the Exposed Flesh effect-1 amount (Exposed Flesh 805095 Effect[1] BasePoints 999 + 1 = 1000 ms per stack, $805095s2) to its duration (:307-311) after AscensionVenomancerAbilities.cpp:117-123 has stored the Exposed Flesh stacks and cleared them (ClearExposed, AscensionVenomancer.cpp:273). The spell has no resource cost and CasterAuraSpell 803183 (Beetle Form, set by the harness as a precondition fixture), cooldown 20 s. Five Exposed Flesh stacks set as a precondition fixture in both phases (the clause's subject is the clearing, not how the stacks are gained); the before phase withholds the cast (control: 5 stacks), the after phase casts Barbed Stinger: 0 stacks. Reference search 2026-12-01 (coa-history spell 803196, 803206: 803196: 4917 SPELL_CAST_SUCCESS in 67 logs; 805095: 22593 SPELL_AURA_APPLIED_DOSE in 90 logs; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "kind": "metric_delta",
+      "expire_ms": 500,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 803196,
+      "name": "Barbed Stinger (flings the stinger into the enemy)",
+      "variant": "stinger_applied",
+      "label_suffix": "stinger_applied",
+      "quote": "and flings a Barbed Stinger into an enemy",
+      "trigger_spell": 803196,
+      "cast_in_before": false,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 1000,
+      "metric": "aura",
+      "fields": {
+        "spell": 803206,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 800,
+      "observe_source": "Barbed Stinger 803196 Effect[0] triggers 803191, Effect[2] triggers 803220; AscensionVenomancerContracts.cpp:85-89 makes every effect a dummy and AscensionVenomancerAbilities.cpp:296-311 casts the stinger aura 803206 (DurationIndex 1 = 10000 ms, $803206d) on the target, adding the Exposed Flesh effect-1 amount (Exposed Flesh 805095 Effect[1] BasePoints 999 + 1 = 1000 ms per stack, $805095s2) to its duration (:307-311) after AscensionVenomancerAbilities.cpp:117-123 has stored the Exposed Flesh stacks and cleared them (ClearExposed, AscensionVenomancer.cpp:273). The spell has no resource cost and CasterAuraSpell 803183 (Beetle Form, set by the harness as a precondition fixture), cooldown 20 s. One real cast at the dummy: the stinger aura 803206 from the caster is on the dummy 800 ms after it; control (before): uncast, absent. Reference search 2026-12-01 (coa-history spell 803196, 803206: 803206: 4505 SPELL_AURA_APPLIED in 67 logs; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "kind": "metric_delta",
+      "expire_ms": 500,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 560247,
+      "name": "Locust Swarm (the first Locust tick leeches 74.6 at 0 spell power)",
+      "variant": "leech_sp0",
+      "label_suffix": "leech_sp0",
+      "quote": "Leeches ${$704271m1+$704271ppl1+$SP*.1+$AP*0.03} health from nearby enemies",
+      "trigger_spell": 560247,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_with_resist_total",
+      "fields": {
+        "spell": 704271,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 74.6,
+      "after_at_least": 72.5,
+      "after_at_most": 76.5,
+      "wait_ms": 2500,
+      "setup_casts": [
+        803183
+      ],
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 1
+      },
+      "observe_source": "Locust Swarm 560247 Effect[0] aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL (704271 Locust: Effect[0] SPELL_EFFECT_HEALTH_LEECH, BasePoints 64 + die, EffectValueMultiplier 0.3, radius index 14 = 8 yd, MaxAffectedTargets 12), EffectAmplitude 2000 ms, CasterAuraSpell 803183 (Beetle Form), cooldown 30 s, coefficients 0.10 spell power and 0.03 attack power (AscensionVenomancerData.h:166). The first tick lands one period after the cast. One real cast; the Locust damage on the dummy 3 yd away read 2500 ms after the cast (one tick, 74.14 to 75.14 at level 60 with the reference attack power 238: 65..66 + per-level + 0.03 x 238; the batch-1 effect_value verdict) in [72.5, 76.5] against 0 uncast (control); crits removed by 984954. Beetle Form 803183 (CasterAuraSpell) is cast for real before the treatment cast and the Rage refilled after it (refill_power_after_setup_casts): the harness's own form fixture set after the power resets the Rage to 0 (SPELL_FAILED_NO_POWER 85, measured in cycle 1). Reference search 2026-12-01 (coa-history spell 560247, 704271: 560247: 7405 SPELL_AURA_APPLIED, 1765 casts in 70 logs; 704271: 19828 SPELL_DAMAGE (2257 crits, mean 211), 19906 SPELL_HEAL in 70 logs; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "kind": "metric_delta",
+      "expire_ms": 500,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 560247,
+      "name": "Locust Swarm (the first Locust tick leeches 2074.6 at 20000 spell power)",
+      "variant": "leech_sp20000",
+      "label_suffix": "leech_sp20000",
+      "quote": "Leeches ${$704271m1+$704271ppl1+$SP*.1+$AP*0.03} health from nearby enemies",
+      "trigger_spell": 560247,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_with_resist_total",
+      "fields": {
+        "spell": 704271,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 2074.6,
+      "after_at_least": 2072.5,
+      "after_at_most": 2076.5,
+      "wait_ms": 2500,
+      "player_spell_power": 20000,
+      "setup_casts": [
+        803183
+      ],
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 1
+      },
+      "observe_source": "Locust Swarm 560247 Effect[0] aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL (704271 Locust: Effect[0] SPELL_EFFECT_HEALTH_LEECH, BasePoints 64 + die, EffectValueMultiplier 0.3, radius index 14 = 8 yd, MaxAffectedTargets 12), EffectAmplitude 2000 ms, CasterAuraSpell 803183 (Beetle Form), cooldown 30 s, coefficients 0.10 spell power and 0.03 attack power (AscensionVenomancerData.h:166). The first tick lands one period after the cast. At 20000 spell power the first tick is 74.14..75.14 + 0.1 x 20000 = 2074.1 to 2075.1, read 2500 ms after the cast in [2072.5, 2076.5] against 0 uncast (control); a coefficient of .05 would read 1075. Beetle Form 803183 (CasterAuraSpell) is cast for real before the treatment cast and the Rage refilled after it (refill_power_after_setup_casts): the harness's own form fixture set after the power resets the Rage to 0 (SPELL_FAILED_NO_POWER 85, measured in cycle 1). Reference search 2026-12-01 (coa-history spell 560247, 704271: 704271: 19828 SPELL_DAMAGE in 70 logs; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "kind": "metric_delta",
+      "expire_ms": 500,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 560248,
+      "name": "Impale (damage at 0 spell power: 360..374)",
+      "variant": "dmg_sp0",
+      "label_suffix": "dmg_sp0",
+      "quote": "Fire spikes through the floor impaling all enemies in a $a1 yd line for ${$m1+0+$sps*0.510714} Shadow damage",
+      "trigger_spell": 560248,
+      "cast_in_before": false,
+      "target": "dummy",
+      "target_entry": 6,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_with_resist_total",
+      "fields": {
+        "spell": 560248,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 367.3,
+      "after_at_least": 358,
+      "after_at_most": 377,
+      "wait_ms": 1200,
+      "observe_source": "Impale 560248 Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE (Shadow), BasePoints 82 + die 15 (83..97), TARGET_UNIT_CONE_ENEMY_24, EffectRadiusIndex 18 = 15 yd ($a1), coefficient 0.510714 spell power (AscensionVenomancerData.h:127), ManaCostPercentage 14, cooldown 40 s, CasterAuraSpell 803183 (Beetle Form, set by the harness as a precondition fixture); Effect[1] SPELL_EFFECT_ASCENSION_TRIGGER_SPELL_DELAYED triggers the stun 520663 (DurationIndex 551 = 3500 ms). At 0 spell power one real cast at the Kobold Vermin 6 dummy 3 yd in front reads the hit before any partial resist (spell_damage_with_resist_total, crits removed by 984954): 83..97 plus the level scaling, 360.3 to 374.3 at level 60 (the batch-1 effect_value verdict, uniform mean 367.3), read in [358, 377] against 0 uncast (control). Reference search 2026-12-01 (coa-history spell 560248, 520663: 560248: 923 SPELL_DAMAGE (93 crits, mean 735), 354 casts in 10 logs; 520663: 785 SPELL_AURA_APPLIED in 10 logs; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "kind": "metric_delta",
+      "expire_ms": 500,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 560248,
+      "name": "Impale (damage at 20000 spell power: 0.510714 per point)",
+      "variant": "dmg_sp20000",
+      "label_suffix": "dmg_sp20000",
+      "quote": "Fire spikes through the floor impaling all enemies in a $a1 yd line for ${$m1+0+$sps*0.510714} Shadow damage",
+      "trigger_spell": 560248,
+      "cast_in_before": false,
+      "target": "dummy",
+      "target_entry": 6,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_with_resist_total",
+      "fields": {
+        "spell": 560248,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 10581.5,
+      "after_at_least": 10570,
+      "after_at_most": 10592,
+      "wait_ms": 1200,
+      "player_spell_power": 20000,
+      "observe_source": "Impale 560248 Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE (Shadow), BasePoints 82 + die 15 (83..97), TARGET_UNIT_CONE_ENEMY_24, EffectRadiusIndex 18 = 15 yd ($a1), coefficient 0.510714 spell power (AscensionVenomancerData.h:127), ManaCostPercentage 14, cooldown 40 s, CasterAuraSpell 803183 (Beetle Form, set by the harness as a precondition fixture); Effect[1] SPELL_EFFECT_ASCENSION_TRIGGER_SPELL_DELAYED triggers the stun 520663 (DurationIndex 551 = 3500 ms). At 20000 spell power the hit is 360.3..374.3 + 0.510714 x 20000 (10214.3) = 10574.6 to 10588.6, read in [10570, 10592] against 0 uncast (control); a coefficient of .25 would read 5400. Reference search 2026-12-01 (coa-history spell 560248, 520663: 560248: 923 SPELL_DAMAGE in 10 logs; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "kind": "metric_delta",
+      "expire_ms": 500,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 560248,
+      "name": "Impale (the stun lasts 3.5 s: held at 3.3 s and gone by 3.75 s)",
+      "variant": "stun_duration",
+      "label_suffix": "stun_duration",
+      "quote": "for $520663d",
+      "trigger_spell": 560248,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "target_entry": 6,
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 520663,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 3800,
+      "expiry_wait_ms": 330,
+      "game_time": {
+        "after": [
+          3700,
+          3950
+        ],
+        "expired": [
+          4050,
+          4300
+        ]
+      },
+      "observe_source": "Impale 560248 Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE (Shadow), BasePoints 82 + die 15 (83..97), TARGET_UNIT_CONE_ENEMY_24, EffectRadiusIndex 18 = 15 yd ($a1), coefficient 0.510714 spell power (AscensionVenomancerData.h:127), ManaCostPercentage 14, cooldown 40 s, CasterAuraSpell 803183 (Beetle Form, set by the harness as a precondition fixture); Effect[1] SPELL_EFFECT_ASCENSION_TRIGGER_SPELL_DELAYED triggers the stun 520663 (DurationIndex 551 = 3500 ms). The delayed trigger Effect[1] casts 520663 after max(1, damage) = 500 ms (SpellEffects.cpp:1076-1113, BasePoints 499 + 1), so the stun lasts from about 500 ms to 4000 ms after the cast. One real cast at the humanoid Kobold Vermin 6 (the stun_aura entry applies the stun to it): the stun from the caster is on the target when read 3700 to 3950 ms after the cast (game time; 3650 ms is 10% under the 3500 ms) and gone when read 4050 to 4300 ms after it (4350 ms is 10% over); control (before): uncast, absent. Reference search 2026-12-01 (coa-history spell 560248, 520663: 520663: 785 SPELL_AURA_APPLIED, 785 SPELL_AURA_REMOVED in 10 logs; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "kind": "metric_delta",
+      "expire_ms": 500,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 560248,
+      "name": "Impale (the line reaches 15 yd)",
+      "kind": "radius_edge",
+      "variant": "line_edge",
+      "label_suffix": "line_edge",
+      "quote": "impaling all enemies in a $a1 yd line",
+      "gate_spell": 560248,
+      "cast_spell": 560248,
+      "hit_spell": 560248,
+      "radius": 15,
+      "dummy_reach": 1.275,
+      "repeats": 1,
+      "settle_ms": 1500,
+      "reach_source": "the dummy entry 36 combat reach 1.275 yd (creature_model_info CombatReach of display 367, world DB; read 1.275 in Templar 1161 run 20261112-053731); the judge reads each reach again and refuses a layout that does not bracket the edge",
+      "observe_source": "Impale 560248 Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE (Shadow), BasePoints 82 + die 15 (83..97), TARGET_UNIT_CONE_ENEMY_24, EffectRadiusIndex 18 = 15 yd ($a1), coefficient 0.510714 spell power (AscensionVenomancerData.h:127), ManaCostPercentage 14, cooldown 40 s, CasterAuraSpell 803183 (Beetle Form, set by the harness as a precondition fixture); Effect[1] SPELL_EFFECT_ASCENSION_TRIGGER_SPELL_DELAYED triggers the stun 520663 (DurationIndex 551 = 3500 ms). Impale is learned between the arms (control: not learned, one cast hits none of the three dummies on one line in front of the caster: the primary 3 yd out, one 0.5 yd inside and one 0.5 yd beyond the 15 yd line plus the dummy's combat reach 1.275 yd); treatment: the inside dummy is struck, the outside one is not. Reference search 2026-12-01 (coa-history spell 560248, 520663: 560248: 923 SPELL_DAMAGE in 10 logs; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 504402,
+      "name": "Wicked Barbs (a Chitin Rush hit applies Wicked Poison)",
+      "variant": "applies_chitin",
+      "label_suffix": "applies_chitin",
+      "quote": "Your Barbed Stinger and Chitin Rush now applies Wicked Poison.",
+      "gate_spell": 504402,
+      "trigger_spell": 803644,
+      "cast_in_before": false,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 150,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 705985,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 700,
+      "setup_casts": [
+        630872
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 3000,
+      "observe_source": "Wicked Barbs 504402 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL (ProcChance 100, EffectTriggerSpell 705985 Wicked Poison: Effect[0] aura 3 periodic damage, BasePoints 59 + die 2, EffectAmplitude 1500 ms, DurationIndex 32 = 6000 ms, coefficients 0.0566667 spell power and 0.032 attack power, AscensionVenomancerData.h:167); AscensionVenomancerEvents.cpp:79 accepts a damage event of Barbed Stinger 803196, its rip 803208 or Chitin Rush 803570 and :187 casts 705985 on the target. One real Chitin Rush 803644 cast at the dummy per phase (the Remove Venoms setup cast re-pays the 150 Rage after the form fixture, as in the Chitin Rush entries of this class file); Wicked Barbs is learned between the phases and the cast is made in the after phase only (control: uncast, no 705985 on the dummy). Treatment: Wicked Poison from the caster is on the dummy 700 ms after the cast. Reference search 2026-12-01 (coa-history spell 504402, 705985: 504402: 0 events (passive); 705985: 54022 SPELL_PERIODIC_DAMAGE, 13868 SPELL_AURA_APPLIED in 75 logs; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "kind": "metric_delta",
+      "expire_ms": 500,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 504402,
+      "name": "Wicked Barbs (the first Barbed Stinger cast applies Wicked Poison)",
+      "variant": "applies_stinger",
+      "label_suffix": "applies_stinger",
+      "quote": "Your Barbed Stinger and Chitin Rush now applies Wicked Poison.",
+      "gate_spell": 504402,
+      "trigger_spell": 803196,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 705985,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 900,
+      "observe_source": "Wicked Barbs 504402 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL (ProcChance 100, EffectTriggerSpell 705985 Wicked Poison: Effect[0] aura 3 periodic damage, BasePoints 59 + die 2, EffectAmplitude 1500 ms, DurationIndex 32 = 6000 ms, coefficients 0.0566667 spell power and 0.032 attack power, AscensionVenomancerData.h:167); AscensionVenomancerEvents.cpp:79 accepts a damage event of Barbed Stinger 803196, its rip 803208 or Chitin Rush 803570 and :187 casts 705985 on the target. One real Barbed Stinger 803196 cast at the dummy per phase, Wicked Barbs learned between the phases (control: unlearned, no 705985). The tooltip names the Barbed Stinger cast itself; the first cast flings the stinger and deals no damage (AscensionVenomancerContracts.cpp:85-89 turns every effect of 803196 into a dummy), so the proc of :79 has no damage event of 803196 to read. Treatment expected: Wicked Poison from the caster is on the dummy 900 ms after the cast. Reference search 2026-12-01 (coa-history spell 504402, 705985: 504402: 0 events (passive); 705985: 54022 SPELL_PERIODIC_DAMAGE, 13868 SPELL_AURA_APPLIED in 75 logs; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "kind": "metric_delta",
+      "expire_ms": 500,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 504402,
+      "name": "Wicked Barbs (the Barbed Stinger recast rip applies Wicked Poison)",
+      "variant": "applies_rip",
+      "label_suffix": "applies_rip",
+      "quote": "Your Barbed Stinger and Chitin Rush now applies Wicked Poison.",
+      "gate_spell": 504402,
+      "trigger_spell": 803196,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 1000,
+      "setup_casts": [
+        803196
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 1600,
+      "trigger_reset_after_setup": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 705985,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 900,
+      "observe_source": "Wicked Barbs 504402 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL (ProcChance 100, EffectTriggerSpell 705985 Wicked Poison: Effect[0] aura 3 periodic damage, BasePoints 59 + die 2, EffectAmplitude 1500 ms, DurationIndex 32 = 6000 ms, coefficients 0.0566667 spell power and 0.032 attack power, AscensionVenomancerData.h:167); AscensionVenomancerEvents.cpp:79 accepts a damage event of Barbed Stinger 803196, its rip 803208 or Chitin Rush 803570 and :187 casts 705985 on the target. Barbed Stinger is cast once (setup cast) and recast on the same target (the rip 803208 deals Nature damage, AscensionVenomancerAbilities.cpp:296-305) in both phases; Wicked Barbs is learned between the phases (control: unlearned, no 705985). Treatment: Wicked Poison from the caster is on the dummy 900 ms after the recast. Reference search 2026-12-01 (coa-history spell 504402, 705985: 504402: 0 events (passive); 705985: 54022 SPELL_PERIODIC_DAMAGE, 13868 SPELL_AURA_APPLIED in 75 logs; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "kind": "metric_delta",
+      "expire_ms": 500,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 504402,
+      "name": "Wicked Barbs (a tick deals 67 at 0 spell power)",
+      "variant": "tick_sp0",
+      "label_suffix": "tick_sp0",
+      "quote": "now applies Wicked Poison.@s:705985:0@",
+      "gate_spell": 504402,
+      "trigger_spell": 803644,
+      "cast_in_before": false,
+      "target": "dummy",
+      "cast_power": 150,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 705985,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 67.0,
+      "after_at_least": 64.5,
+      "after_at_most": 69.0,
+      "wait_ms": 2000,
+      "setup_casts": [
+        630872
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 3000,
+      "observe_source": "Wicked Barbs 504402 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL (ProcChance 100, EffectTriggerSpell 705985 Wicked Poison: Effect[0] aura 3 periodic damage, BasePoints 59 + die 2, EffectAmplitude 1500 ms, DurationIndex 32 = 6000 ms, coefficients 0.0566667 spell power and 0.032 attack power, AscensionVenomancerData.h:167); AscensionVenomancerEvents.cpp:79 accepts a damage event of Barbed Stinger 803196, its rip 803208 or Chitin Rush 803570 and :187 casts 705985 on the target. One Chitin Rush cast per phase; the Wicked Poison damage on the dummy read 2000 ms after the cast holds one tick (period 1500 ms): 60..61 x the level scaling + 0.032 x 238 attack power = 66.9 to 67.9 (batch-1 effect_value verdict; the engine truncates to 66..67), read in [64.5, 69.0] against 0 before the learn (control). Reference search 2026-12-01 (coa-history spell 504402, 705985: 504402: 0 events (passive); 705985: 54022 SPELL_PERIODIC_DAMAGE, 13868 SPELL_AURA_APPLIED in 75 logs; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "kind": "metric_delta",
+      "expire_ms": 500,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 504402,
+      "name": "Wicked Barbs (a tick deals 1200 at 20000 spell power)",
+      "variant": "tick_sp20000",
+      "label_suffix": "tick_sp20000",
+      "quote": "now applies Wicked Poison.@s:705985:0@",
+      "gate_spell": 504402,
+      "trigger_spell": 803644,
+      "cast_in_before": false,
+      "target": "dummy",
+      "cast_power": 150,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 705985,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 1200.2,
+      "after_at_least": 1197.5,
+      "after_at_most": 1203.0,
+      "wait_ms": 2000,
+      "player_spell_power": 20000,
+      "setup_casts": [
+        630872
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 3000,
+      "observe_source": "Wicked Barbs 504402 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL (ProcChance 100, EffectTriggerSpell 705985 Wicked Poison: Effect[0] aura 3 periodic damage, BasePoints 59 + die 2, EffectAmplitude 1500 ms, DurationIndex 32 = 6000 ms, coefficients 0.0566667 spell power and 0.032 attack power, AscensionVenomancerData.h:167); AscensionVenomancerEvents.cpp:79 accepts a damage event of Barbed Stinger 803196, its rip 803208 or Chitin Rush 803570 and :187 casts 705985 on the target. At 20000 spell power the tick is 66.9..67.9 + 0.0566667 x 20000 (1133.3) = 1200.2 to 1201.2, read 2000 ms after the cast (one tick) in [1197.5, 1203.0] against 0 before the learn (control); a coefficient of .032 would read 700. Reference search 2026-12-01 (coa-history spell 504402, 705985: 504402: 0 events (passive); 705985: 54022 SPELL_PERIODIC_DAMAGE, 13868 SPELL_AURA_APPLIED in 75 logs; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "kind": "metric_delta",
+      "expire_ms": 500,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 504402,
+      "name": "Wicked Barbs (Wicked Poison lasts 6 s: held at 5.6 s and gone by 6.5 s)",
+      "variant": "dot_duration",
+      "label_suffix": "dot_duration",
+      "quote": "now applies Wicked Poison.@s:705985:0@",
+      "gate_spell": 504402,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "trigger_spell": 803644,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 150,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 705985,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 5600,
+      "expiry_wait_ms": 850,
+      "game_time": {
+        "after": [
+          5500,
+          5950
+        ],
+        "expired": [
+          6350,
+          6560
+        ]
+      },
+      "setup_casts": [
+        630872
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 3000,
+      "observe_source": "Wicked Barbs 504402 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL (ProcChance 100, EffectTriggerSpell 705985 Wicked Poison: Effect[0] aura 3 periodic damage, BasePoints 59 + die 2, EffectAmplitude 1500 ms, DurationIndex 32 = 6000 ms, coefficients 0.0566667 spell power and 0.032 attack power, AscensionVenomancerData.h:167); AscensionVenomancerEvents.cpp:79 accepts a damage event of Barbed Stinger 803196, its rip 803208 or Chitin Rush 803570 and :187 casts 705985 on the target. 705985 DurationIndex 32 = 6000 ms ($d). One real Chitin Rush cast per phase, Wicked Barbs learned at the start, the cast made in the after phase only: Wicked Poison from the caster is on the dummy when read 5500 to 5950 ms after the cast (game time; 5400 ms is 10% under) and gone when read 6350 to 6560 ms after it (6600 ms is 10% over); control (before): uncast, absent. Reference search 2026-12-01 (coa-history spell 504402, 705985: 504402: 0 events (passive); 705985: 54022 SPELL_PERIODIC_DAMAGE, 13868 SPELL_AURA_APPLIED in 75 logs; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "kind": "metric_delta",
+      "expire_ms": 500,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 705959,
+      "name": "Toxic Expulsion (the toxic slime deals 20 Nature damage)",
+      "variant": "slime_damage",
+      "label_suffix": "slime_damage",
+      "quote": "dealing ${$803202m1} Nature damage",
+      "gate_spell": 705959,
+      "trigger_spell": 803193,
+      "cast_in_before": false,
+      "target": "dummy",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          572058,
+          0,
+          "dummy",
+          "caster"
+        ],
+        [
+          572058,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "setup_casts": [
+        803183
+      ],
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 1
+      },
+      "metric": "spell_damage_with_resist_total",
+      "fields": {
+        "spell": 803202,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 20.0,
+      "after_at_least": 19,
+      "after_at_most": 21,
+      "wait_ms": 800,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            803202,
+            27
+          ]
+        ]
+      },
+      "observe_source": "Toxic Expulsion 705959 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL (EffectTriggerSpell 803202): AscensionVenomancerEvents.cpp:92 accepts a damage event of Hivebreak 803193 and :211-226 subtracts |Amount(803202,1)| = 2000 ms (803202 Effect[1] BasePoints -2001 + 1 = -2000, $/1000;803202s2) from the Venomtip Poison debuff 572058 of the caster on the target and, when the debuff had at least that much left, casts 803202 at the target's position (Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE, BasePoints 19 + 1 = 20 with no per-level term (AscensionVenomancerContracts.cpp:245-246), TARGET_UNIT_DEST_AREA_ENEMY radius index 8 = 5 yd, MaxAffectedTargets 5). Hivebreak 803193: 20 Rage, CasterAuraSpell 803183 (Beetle Form), range index 2. The Venomtip Poison debuff 572058 is set on the dummy as a precondition fixture (a real Venomtip setup cast was refused with SPELL_FAILED_NO_POWER (85) after the form); Beetle Form is cast for real, then one Hivebreak at the dummy. The toxic slime 803202 damage on the dummy (read before any partial resist) is 0 uncast (control) and 20 after (flat $803202m1, no coefficient in the tooltip), read 800 ms after the cast in [19, 21]. Measured on this build (prove c5-B7): the debuff duration is consumed (entry consumes_expiry) but the helper cast 803202 at the target position is refused with SPELL_FAILED_DONT_REPORT (27) (cast_failures: spell 803202, reason 27, actor caster; the helper has TargetA TARGET_UNIT_TARGET_ENEMY and the proc casts it at coordinates, AscensionVenomancerEvents.cpp:226), so the dummy takes no 803202 damage: 0 against 20. That refusal is the only one tolerated (void_on_cast_failure except [803202, 27]). Reference search 2026-12-01 (coa-history spell 705959, 803202, 803193, 572058: 705959 and 803202: 0 events (passive and helper); 803193: not in the history index; 572058: 11002 SPELL_AURA_APPLIED in 74 logs; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "kind": "metric_delta",
+      "expire_ms": 500
+    },
+    {
+      "spell": 705959,
+      "name": "Toxic Expulsion (the slime reaches 5 yd around the target)",
+      "kind": "radius_edge",
+      "variant": "slime_edge",
+      "label_suffix": "slime_edge",
+      "quote": "within $803202a1 yds.",
+      "gate_spell": 803202,
+      "cast_spell": 803202,
+      "hit_spell": 803202,
+      "radius": 5,
+      "dummy_reach": 1.275,
+      "repeats": 1,
+      "settle_ms": 1500,
+      "reach_source": "the dummy entry 36 combat reach 1.275 yd (creature_model_info CombatReach of display 367, world DB; read 1.275 in Templar 1161 run 20261112-053731); the judge reads each reach again and refuses a layout that does not bracket the edge",
+      "observe_source": "Toxic Expulsion 705959 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL (EffectTriggerSpell 803202): AscensionVenomancerEvents.cpp:92 accepts a damage event of Hivebreak 803193 and :211-226 subtracts |Amount(803202,1)| = 2000 ms (803202 Effect[1] BasePoints -2001 + 1 = -2000, $/1000;803202s2) from the Venomtip Poison debuff 572058 of the caster on the target and, when the debuff had at least that much left, casts 803202 at the target's position (Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE, BasePoints 19 + 1 = 20 with no per-level term (AscensionVenomancerContracts.cpp:245-246), TARGET_UNIT_DEST_AREA_ENEMY radius index 8 = 5 yd, MaxAffectedTargets 5). Hivebreak 803193: 20 Rage, CasterAuraSpell 803183 (Beetle Form), range index 2. The area of the helper 803202 is read by casting the helper itself at the primary (a spell the caster has not learned is refused: control arm, no dummy is struck; the helper is learned between the arms): the three dummies stand on one line, the primary 3 yd out, one 0.5 yd inside the 5 yd radius around the primary (plus the dummy's combat reach 1.275 yd) and one 0.5 yd beyond it; the inside one is struck and the outside one is not. The route through Hivebreak and the debuff cannot be set up inside radius_edge (its setup casts are cast at the caster), so the helper's own area is the measured effect; its damage through the real proc is the slime_damage entry. Reference search 2026-12-01 (coa-history spell 705959, 803202, 803193, 572058: 705959 and 803202: 0 events (passive and helper); 803193: not in the history index; 572058: 11002 SPELL_AURA_APPLIED in 74 logs; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 705980,
+      "name": "Alacrity (a Chitin Rush hit raises the dodge chance by 1%)",
+      "variant": "dodge_gain",
+      "label_suffix": "dodge_gain",
+      "quote": "Damage dealt by Chitin Rush now increases your dodge chance by $561230s1%",
+      "gate_spell": 705980,
+      "trigger_spell": 803644,
+      "cast_in_before": false,
+      "target": "dummy",
+      "cast_power": 150,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "dodge_chance",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 1.0,
+      "expected_gain": 1.0,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "setup_casts": [
+        630872
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 3000,
+      "observe_source": "Alacrity 705980 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL (EffectTriggerSpell 561230 Scorpid Alacrity: Effect[0] aura 49 SPELL_AURA_MOD_DODGE_PERCENT, BasePoints 0 + 1 = +1 ($561230s1), StackAmount 8 ($561230u), DurationIndex 28 = 5000 ms ($561230d)); AscensionVenomancerEvents.cpp:93 accepts a damage event of Chitin Rush 803570 (the Chitin Rush family, here 803644) and :240 casts 561230 on the caster. One real Chitin Rush cast at the dummy per phase (the Remove Venoms setup cast re-pays the 150 Rage after the form fixture); Alacrity is learned between the phases and the cast is made in the after phase only. The caster's dodge chance (percent points, a live unit read) is read before (control, uncast) and 500 ms after the cast: the gain is +1.00. Reference search 2026-12-01 (coa-history spell 705980, 561230, 803644: 705980 and 561230: 0 events (passive and helper); 803644: 990 casts in 63 logs; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "kind": "metric_delta",
+      "expire_ms": 500,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 705980,
+      "name": "Alacrity (the dodge buff lasts 5 s: held at 4.6 s and gone by 5.3 s)",
+      "variant": "buff_duration",
+      "label_suffix": "buff_duration",
+      "quote": "for $561230d,",
+      "gate_spell": 705980,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "trigger_spell": 803644,
+      "target": "dummy",
+      "cast_power": 150,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 561230
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 4600,
+      "expiry_wait_ms": 700,
+      "game_time": {
+        "after": [
+          4500,
+          4900
+        ],
+        "expired": [
+          5200,
+          5500
+        ]
+      },
+      "setup_casts": [
+        630872
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 3000,
+      "observe_source": "Alacrity 705980 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL (EffectTriggerSpell 561230 Scorpid Alacrity: Effect[0] aura 49 SPELL_AURA_MOD_DODGE_PERCENT, BasePoints 0 + 1 = +1 ($561230s1), StackAmount 8 ($561230u), DurationIndex 28 = 5000 ms ($561230d)); AscensionVenomancerEvents.cpp:93 accepts a damage event of Chitin Rush 803570 (the Chitin Rush family, here 803644) and :240 casts 561230 on the caster. One real Chitin Rush cast per phase, Alacrity learned between the phases: the dodge buff 561230 is on the caster when read 4500 to 4900 ms after the cast (game time; 4500 ms of the 5000 ms is 10% under) and gone when read 5200 to 5500 ms after it (5500 ms is 10% over); control (before): uncast, absent. Reference search 2026-12-01 (coa-history spell 705980, 561230, 803644: 705980 and 561230: 0 events (passive and helper); 803644: 990 casts in 63 logs; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "kind": "metric_delta",
+      "expire_ms": 500,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 705980,
+      "name": "Alacrity (a ninth application leaves the buff at 8 stacks)",
+      "variant": "stack_cap",
+      "label_suffix": "stack_cap",
+      "quote": "stacking $561230u times.",
+      "trigger_spell": 561230,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 561230,
+        "caster": "caster"
+      },
+      "before_expected": 1,
+      "expected": 8,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "setup_casts": [
+        561230,
+        561230,
+        561230,
+        561230,
+        561230,
+        561230,
+        561230,
+        561230
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 100,
+      "gate_spell": 705980,
+      "observe_source": "Alacrity 705980 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL (EffectTriggerSpell 561230 Scorpid Alacrity: Effect[0] aura 49 SPELL_AURA_MOD_DODGE_PERCENT, BasePoints 0 + 1 = +1 ($561230s1), StackAmount 8 ($561230u), DurationIndex 28 = 5000 ms ($561230d)); AscensionVenomancerEvents.cpp:93 accepts a damage event of Chitin Rush 803570 (the Chitin Rush family, here 803644) and :240 casts 561230 on the caster. Scorpid Alacrity 561230 StackAmount 8 ($561230u, Spell.dbc). Nine real casts of the effect spell on the caster (the 705980 proc casts it on the caster at each Chitin Rush hit, AscensionVenomancerEvents.cpp:240; Chitin Rush has a 15000 ms cooldown and a chain of Rage casts after a Beetle Form cast is refused for lack of Rage in the scenario, so the effect spell is cast directly, as for A Pit of Snakes 706007): stacks read 8, not 9 (cap + 1 applications). The before phase casts it once (control: 1 stack, below the cap). Reference search 2026-12-01 (coa-history spell 705980, 561230, 803644: 705980 and 561230: 0 events (passive and helper); 803644: 990 casts in 63 logs; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "kind": "metric_delta",
+      "expire_ms": 500,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 705991,
+      "name": "Unbreakable (5 Exposed Flesh stacks add 2% each: Physical damage x1.10)",
+      "kind": "taken_hit",
+      "variant": "stack_damage",
+      "label_suffix": "stack_damage",
+      "judge": "damage_ratio",
+      "expected": 1.1,
+      "quote": "and increase your Physical damage taken by $s2% less.",
+      "strike_spell": 92559,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 10,
+      "strikes": 1,
+      "settle_ms": 500,
+      "learn": [
+        705991
+      ],
+      "arms": [
+        {
+          "name": "control",
+          "auras": [
+            [
+              805095,
+              0
+            ]
+          ]
+        },
+        {
+          "name": "treatment",
+          "auras": [
+            [
+              805095,
+              5
+            ]
+          ]
+        }
+      ],
+      "observe_source": "Unbreakable 705991 Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, MiscValue 3 (SPELLMOD_EFFECT1), BasePoints -2 + 1 = -1 ($s2), class mask 0x4000000 on Exposed Flesh 805095 (SpellFamilyFlags[2] 67108864): the stack value drops from +3% ($s1 of 805095, BasePoints 2 + 1) to +2% per stack. Unbreakable is learned in both arms; Void Zone 92559 (1000 Physical, neither misses nor crits) strikes the caster once per trial with no stacks (control) and with 5 stacks set as a precondition fixture (the clause's subject is the damage the stacks add, not how they are gained): 1000 and 1100, ratio 1.10 (without the passive 1.15, a doubled reduction 1.05). Reference search 2026-12-01 (coa-history spell 705991: 0 events (passive); 805095: 22593 SPELL_AURA_APPLIED_DOSE in 90 logs); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 707620,
+      "name": "Protogenesis (the heal aura lasts 10 s: held at 9.5 s and gone by 10.6 s)",
+      "kind": "metric_delta",
+      "variant": "aura_duration",
+      "label_suffix": "aura_duration",
+      "quote": "stacking $504404u times.@s:504404:0@",
+      "trigger_spell": 502903,
+      "target": "dummy",
+      "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 100,
+      "force_crit": "spell",
+      "metric": "aura",
+      "fields": {
+        "spell": 504404
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 9500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Protogenesis 707620 triggers Protogenesis 504404 (periodic heal 8, amplitude 2500 ms, DurationIndex 1 = 10000 ms, $d, StackAmount 10); AscensionVenomancerEvents.cpp:106 accepts a critical non-periodic damage event of the caster and :275-281 casts 504404. Venom Fang 502903 (instant, 35 Energy, DmgClass 1) is cast at the dummy with Spider Form 800841 and the no-resist aura 823764 set by the harness (preconditions), spell crit forced (force_crit spell), Energy refilled after each setup cast; the passive is learned at the start and the cast is made in the after phase only (control: uncast, absent). Treatment: the heal aura 504404 is on the caster when read 9400 to 9900 ms after the cast (game time; 9000 ms is 10% under) and gone when read 10300 to 10950 ms after it (11000 ms is 10% over). Reference search 2026-12-01 (coa-history spell 504404: 4636 SPELL_AURA_APPLIED, 4635 SPELL_AURA_REMOVED in 75 logs); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "after_expiry_expected": 0,
+      "expiry_wait_ms": 1000,
+      "game_time": {
+        "after": [
+          9400,
+          9900
+        ],
+        "expired": [
+          10300,
+          10950
+        ]
+      }
+    },
+    {
+      "spell": 92144,
+      "name": "Exposed Flesh (the stacks stop at 10: fifteen hits on 9 stacks leave 10)",
+      "variant": "stack_cap",
+      "label_suffix": "stack_cap",
+      "quote": "Hostile attacks against you now have a $805098h% chance",
+      "trigger_spell": 630872,
+      "gate_spell": 92144,
+      "target": "caster",
+      "select_dummy": true,
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          803183,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          805095,
+          9,
+          "caster",
+          "caster"
+        ]
+      ],
+      "dummy_casts_at_caster": {
+        "spell": 2653,
+        "casts": 15,
+        "gap_ms": 1100,
+        "lead_ms": 100
+      },
+      "caster_health": [
+        100000,
+        100000
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 805095
+      },
+      "before_expected": 9,
+      "expected": 10,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "observe_source": "Exposed Flesh 92144 (passive, Effect[0] aura 4 dummy) has the server set the helper 805098 (Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL, ProcChance 50 = $805098h) while the caster is in Beetle Form (AscensionVenomancer.cpp:381); AscensionVenomancerEvents.cpp:54 accepts a non-periodic damage event the caster receives through Chance(player, 805098, 1000) (roll_chance_i(50), 1000 ms internal cooldown after a success) and :296 calls Expose(player, 1) (AscensionVenomancer.cpp:249-271): one stack of Exposed Flesh 805095 (StackAmount 10, DurationIndex 18 = 20000 ms, +3% Physical damage taken per stack) and an energize of Amount(805100) = 99 + 1 = 100 (10 Rage, $/10;805100s1) through spell 805100. Beetle Form is set by the harness in both phases (a precondition: the clause gates on the form, AscensionVenomancer.cpp:381) and 9 stacks are set as a precondition fixture; the dummy then casts Damage 100 (TEST) 2653 at the caster 15 times, 1100 ms apart. With the passive unlearned (before, control) nothing is gained: 9 stacks. Learned (after): each hit has a 50% chance of a stack (the chance of no gain in 15 hits is 3e-5), so the stacks reach 10 and stay at 10 (not 11). Reference search 2026-12-01 (coa-history spell 92144, 805095, 805100: 805095: 22593 SPELL_AURA_APPLIED_DOSE, 9005 SPELL_AURA_APPLIED, 1695 SPELL_AURA_REFRESH in 90 logs; 92144 and 805100: 0 events; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "kind": "metric_delta",
+      "expire_ms": 500,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 92144,
+      "name": "Exposed Flesh (each stack gained generates 10 Rage)",
+      "variant": "rage_per_gain",
+      "label_suffix": "rage_per_gain",
+      "quote": "Hostile attacks against you now have a $805098h% chance",
+      "trigger_spell": 630872,
+      "gate_spell": 92144,
+      "target": "caster",
+      "select_dummy": true,
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          803183,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "dummy_casts_at_caster": {
+        "spell": 2653,
+        "casts": 15,
+        "gap_ms": 1100,
+        "lead_ms": 100
+      },
+      "caster_health": [
+        100000,
+        100000
+      ],
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 805100
+      },
+      "before_expected": 0,
+      "expected": 100,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "same_arm_ratio": {
+        "metric": "spell_energize_count",
+        "fields": {
+          "spell": 805100
+        },
+        "ratio": 100,
+        "tolerance": 0.5,
+        "least": 3,
+        "source": "805100 Effect[0] SPELL_EFFECT_ENERGIZE BasePoints 99 + die 1 = 100 per event (10 Rage, $/10;805100s1), Spell.dbc"
+      },
+      "observe_source": "Exposed Flesh 92144 (passive, Effect[0] aura 4 dummy) has the server set the helper 805098 (Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL, ProcChance 50 = $805098h) while the caster is in Beetle Form (AscensionVenomancer.cpp:381); AscensionVenomancerEvents.cpp:54 accepts a non-periodic damage event the caster receives through Chance(player, 805098, 1000) (roll_chance_i(50), 1000 ms internal cooldown after a success) and :296 calls Expose(player, 1) (AscensionVenomancer.cpp:249-271): one stack of Exposed Flesh 805095 (StackAmount 10, DurationIndex 18 = 20000 ms, +3% Physical damage taken per stack) and an energize of Amount(805100) = 99 + 1 = 100 (10 Rage, $/10;805100s1) through spell 805100. Beetle Form is set by the harness in both phases (a precondition); the dummy casts Damage 100 (TEST) 2653 at the caster 15 times, 1100 ms apart; the energize total of spell 805100 over its energize count (same_arm_ratio, the gain between the before and the after reading) is 100 (10 Rage in tenths) per event after the learn, with at least 3 events; before the learn there is no energize (control: 0). Reference search 2026-12-01 (coa-history spell 92144, 805095, 805100: 805095: 22593 SPELL_AURA_APPLIED_DOSE, 9005 SPELL_AURA_APPLIED, 1695 SPELL_AURA_REFRESH in 90 logs; 92144 and 805100: 0 events; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "kind": "metric_delta",
+      "expire_ms": 500,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 92144,
+      "name": "Exposed Flesh (the aura lasts 20 s: held at 19.2 s and gone by 20.7 s)",
+      "variant": "aura_duration",
+      "label_suffix": "aura_duration",
+      "quote": "Hostile attacks against you now have a $805098h% chance",
+      "trigger_spell": 805102,
+      "gate_spell": 92144,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 805095,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 19200,
+      "expiry_wait_ms": 1300,
+      "game_time": {
+        "after": [
+          19100,
+          19650
+        ],
+        "expired": [
+          20300,
+          20950
+        ]
+      },
+      "setup_casts": [
+        803183
+      ],
+      "setup_wait_ms": 1600,
+      "observe_source": "Exposed Flesh 92144 (passive, Effect[0] aura 4 dummy) has the server set the helper 805098 (Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL, ProcChance 50 = $805098h) while the caster is in Beetle Form (AscensionVenomancer.cpp:381); AscensionVenomancerEvents.cpp:54 accepts a non-periodic damage event the caster receives through Chance(player, 805098, 1000) (roll_chance_i(50), 1000 ms internal cooldown after a success) and :296 calls Expose(player, 1) (AscensionVenomancer.cpp:249-271): one stack of Exposed Flesh 805095 (StackAmount 10, DurationIndex 18 = 20000 ms, +3% Physical damage taken per stack) and an energize of Amount(805100) = 99 + 1 = 100 (10 Rage, $/10;805100s1) through spell 805100. The aura is applied through the same function by Molt 805102 (Effect[0] SPELL_EFFECT_ASCENSION_MODIFY_AURA_STACKS: Expose(player, 15, true), AscensionVenomancerAbilities.cpp:316; cast for real in Beetle Form, no cost), which is deterministic where the 50% proc is not, so the DBC duration of 805095 is read on a real application: 805095 DurationIndex 18 = 20000 ms ($d). The aura from the caster is on the caster when read 19100 to 19650 ms after the cast (game time; 18000 ms is 10% under) and gone when read 20300 to 20950 ms after it (22000 ms is 10% over); control (before): uncast, absent. Reference search 2026-12-01 (coa-history spell 92144, 805095, 805100: 805095: 22593 SPELL_AURA_APPLIED_DOSE, 9005 SPELL_AURA_APPLIED, 1695 SPELL_AURA_REFRESH in 90 logs; 92144 and 805100: 0 events; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "kind": "metric_delta",
+      "expire_ms": 500,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 705991,
+      "name": "Unbreakable (twenty hits on 10 stacks reach 15 and stop there: the cap is 15)",
+      "variant": "stack_cap_plus5",
+      "label_suffix": "stack_cap_plus5",
+      "quote": "Allows Exposed Flesh to stack $s1 additional times",
+      "trigger_spell": 630872,
+      "gate_spell": 705991,
+      "target": "caster",
+      "select_dummy": true,
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          803183,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          92144,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          805095,
+          10,
+          "caster",
+          "caster"
+        ]
+      ],
+      "dummy_casts_at_caster": {
+        "spell": 2653,
+        "casts": 20,
+        "gap_ms": 1100,
+        "lead_ms": 100
+      },
+      "caster_health": [
+        100000,
+        100000
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 805095
+      },
+      "before_expected": 10,
+      "expected": 15,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "observe_source": "Unbreakable 705991 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, MiscValue 31 (SPELLMOD_MAX_AURA_STACKS), BasePoints 4 + 1 = +5 ($s1), class mask 0x4000000 on Exposed Flesh 805095 (StackAmount 10; the batch-1 spell_max_stacks verdict reads 10 before and 15 after the learn). Expose() (AscensionVenomancer.cpp:249-271) raises the stacks to max(current, min(CalcMaxAuraStacks, current + 1)). Preconditions in both phases: Beetle Form, Exposed Flesh 92144 as an aura (the server sets the gain helper for it, :381) and 10 stacks of Exposed Flesh 805095 (the cap without the passive, a fixture above it is refused). The dummy casts Damage 100 (TEST) 2653 at the caster 20 times, 1100 ms apart; each hit has a 50% chance of a stack. Before the learn (cap 10, control) the stacks stay at 10; after it (cap 15) they reach 15 and stay there (not 16): at least 5 gains are needed in 20 hits, the chance of fewer is 0.6% per run (stated residual: an unmeasured-looking 14 or less would alert). Reference search 2026-12-01 (coa-history spell 92144, 805095, 805100: 805095: 22593 SPELL_AURA_APPLIED_DOSE, 9005 SPELL_AURA_APPLIED, 1695 SPELL_AURA_REFRESH in 90 logs; 92144 and 805100: 0 events; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "kind": "metric_delta",
+      "expire_ms": 500,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 705998,
+      "name": "Slimy (a Beetle Slime tick deals 49.5 at 0 spell power)",
+      "variant": "slime_damage",
+      "label_suffix": "slime_damage",
+      "quote": "Direct damage taken now has a $h% chance to create a pool of Beetle Slime under the enemy.@s:704347:0@",
+      "trigger_spell": 704347,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 704347,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 49.5,
+      "after_at_least": 48.5,
+      "after_at_most": 50.5,
+      "wait_ms": 2500,
+      "setup_casts": [
+        803183
+      ],
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 1
+      },
+      "observe_source": "Slimy 705998 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL (ProcChance 20 = $h, EffectTriggerSpell 704347), AscensionVenomancerEvents.cpp:53 and :242 (a non-periodic damage event the caster receives, Chance(player, 705998, 3000)) cast Beetle Slime 704347 at the attacker. Beetle Slime 704347: Effect[0] SPELL_EFFECT_PERSISTENT_AREA_AURA aura 3 periodic damage, BasePoints 48 + die 2 (49..50), EffectAmplitude 2000 ms, DurationIndex 31 = 8000 ms ($d), TARGET_DEST_TARGET_ENEMY, EffectRadiusIndex 8 = 5 yd ($a1), MaxAffectedTargets 10 ($i), CasterAuraSpell 803183 (Beetle Form), ManaCost 30. The proc is a class roll the harness cannot force (roll_chance_i), so the effect spell is cast directly (precedent: A Pit of Snakes 706007, Wilt 706370). One real cast at the dummy (Beetle Form cast for real, the Rage refilled after it): the Beetle Slime damage on the dummy read 2500 ms after the cast holds one tick (49 or 50, the batch-1 effect_value verdict mean 49.5) in [48.5, 50.5] against 0 uncast (control). Reference search 2026-12-01 (coa-history spell 705998, 704347: 704347: 90718 SPELL_PERIODIC_DAMAGE (mean 181), 40953 SPELL_AURA_APPLIED in 83 logs; 705998: 0 events (passive); ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "kind": "metric_delta",
+      "expire_ms": 500,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 705998,
+      "name": "Slimy (the Beetle Slime lasts 8 s: held at 7.5 s and gone by 8.5 s)",
+      "variant": "slime_duration",
+      "label_suffix": "slime_duration",
+      "quote": "Direct damage taken now has a $h% chance to create a pool of Beetle Slime under the enemy.@s:704347:0@",
+      "trigger_spell": 704347,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 704347,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 7500,
+      "expiry_wait_ms": 900,
+      "game_time": {
+        "after": [
+          7400,
+          7950
+        ],
+        "expired": [
+          8300,
+          8700
+        ]
+      },
+      "setup_casts": [
+        803183
+      ],
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 1
+      },
+      "observe_source": "Slimy 705998 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL (ProcChance 20 = $h, EffectTriggerSpell 704347), AscensionVenomancerEvents.cpp:53 and :242 (a non-periodic damage event the caster receives, Chance(player, 705998, 3000)) cast Beetle Slime 704347 at the attacker. Beetle Slime 704347: Effect[0] SPELL_EFFECT_PERSISTENT_AREA_AURA aura 3 periodic damage, BasePoints 48 + die 2 (49..50), EffectAmplitude 2000 ms, DurationIndex 31 = 8000 ms ($d), TARGET_DEST_TARGET_ENEMY, EffectRadiusIndex 8 = 5 yd ($a1), MaxAffectedTargets 10 ($i), CasterAuraSpell 803183 (Beetle Form), ManaCost 30. The proc is a class roll the harness cannot force (roll_chance_i), so the effect spell is cast directly (precedent: A Pit of Snakes 706007, Wilt 706370). One real cast at the dummy: the Beetle Slime aura from the caster is on the dummy when read 7400 to 7950 ms after the cast (game time; 7200 ms is 10% under) and gone when read 8300 to 8700 ms after it (8800 ms is 10% over); control (before): uncast, absent. Reference search 2026-12-01 (coa-history spell 705998, 704347: 704347: 90718 SPELL_PERIODIC_DAMAGE (mean 181), 40953 SPELL_AURA_APPLIED in 83 logs; 705998: 0 events (passive); ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "kind": "metric_delta",
+      "expire_ms": 500,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 705998,
+      "name": "Slimy (the pool reaches 5 yd around the target)",
+      "kind": "radius_edge",
+      "variant": "slime_edge",
+      "label_suffix": "slime_edge",
+      "quote": "Direct damage taken now has a $h% chance to create a pool of Beetle Slime under the enemy.@s:704347:0@",
+      "gate_spell": 704347,
+      "cast_spell": 704347,
+      "hit_spell": 704347,
+      "hit_metric": "aura",
+      "radius": 5,
+      "dummy_reach": 1.275,
+      "repeats": 1,
+      "settle_ms": 2500,
+      "power": 1000,
+      "setup_casts": [
+        803183
+      ],
+      "reach_source": "the dummy entry 36 combat reach 1.275 yd (creature_model_info CombatReach of display 367, world DB; read 1.275 in Templar 1161 run 20261112-053731); the judge reads each reach again and refuses a layout that does not bracket the edge",
+      "observe_source": "Slimy 705998 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL (ProcChance 20 = $h, EffectTriggerSpell 704347), AscensionVenomancerEvents.cpp:53 and :242 (a non-periodic damage event the caster receives, Chance(player, 705998, 3000)) cast Beetle Slime 704347 at the attacker. Beetle Slime 704347: Effect[0] SPELL_EFFECT_PERSISTENT_AREA_AURA aura 3 periodic damage, BasePoints 48 + die 2 (49..50), EffectAmplitude 2000 ms, DurationIndex 31 = 8000 ms ($d), TARGET_DEST_TARGET_ENEMY, EffectRadiusIndex 8 = 5 yd ($a1), MaxAffectedTargets 10 ($i), CasterAuraSpell 803183 (Beetle Form), ManaCost 30. The proc is a class roll the harness cannot force (roll_chance_i), so the effect spell is cast directly (precedent: A Pit of Snakes 706007, Wilt 706370). Beetle Slime is learned between the arms (control: an unlearned spell is refused, no dummy carries the aura); treatment: one cast at the primary 3 yd out, the aura read on the dummy 0.5 yd inside and 0.5 yd beyond the 5 yd radius (plus the dummy's combat reach 1.275 yd). Reference search 2026-12-01 (coa-history spell 705998, 704347: 704347: 90718 SPELL_PERIODIC_DAMAGE (mean 181), 40953 SPELL_AURA_APPLIED in 83 logs; 705998: 0 events (passive); ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 705998,
+      "name": "Slimy (the pool hits up to 10 enemies)",
+      "kind": "fixed_count",
+      "variant": "slime_targets",
+      "label_suffix": "slime_targets",
+      "quote": "Direct damage taken now has a $h% chance to create a pool of Beetle Slime under the enemy.@s:704347:0@",
+      "expected": 10,
+      "radius": 5,
+      "far_dummy": true,
+      "metric": "spell_damage_count",
+      "cast_spell": 704347,
+      "target_rank": 704347,
+      "repeats": 1,
+      "count_primary": true,
+      "auras": [
+        [
+          823764,
+          1
+        ]
+      ],
+      "learn": [
+        704347
+      ],
+      "setup_casts": [],
+      "settle_ms": 2500,
+      "radius_reason": "Beetle Slime 704347 EffectRadiusIndex 8 = 5 yd around the primary and MaxAffectedTargets 10 (Spell.dbc); candidate dummies stand inside 5 yd of the primary and one beyond it",
+      "observe_source": "Slimy 705998 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL (ProcChance 20 = $h, EffectTriggerSpell 704347), AscensionVenomancerEvents.cpp:53 and :242 (a non-periodic damage event the caster receives, Chance(player, 705998, 3000)) cast Beetle Slime 704347 at the attacker. Beetle Slime 704347: Effect[0] SPELL_EFFECT_PERSISTENT_AREA_AURA aura 3 periodic damage, BasePoints 48 + die 2 (49..50), EffectAmplitude 2000 ms, DurationIndex 31 = 8000 ms ($d), TARGET_DEST_TARGET_ENEMY, EffectRadiusIndex 8 = 5 yd ($a1), MaxAffectedTargets 10 ($i), CasterAuraSpell 803183 (Beetle Form), ManaCost 30. The proc is a class roll the harness cannot force (roll_chance_i), so the effect spell is cast directly (precedent: A Pit of Snakes 706007, Wilt 706370). One cast at the primary (Beetle Form cast for real by the scenario, the pool lands under the primary) with the Beetle Slime tick damage 704347 counted on every dummy after the first tick (2500 ms): the primary and the dummies inside 5 yd, up to ten in all; the scenario offers one candidate beyond the cap. Measured on this build (prove c5-B7): 11 of the 12 extra dummies and the primary take the damage, so 12 dummies are damaged by the pool against the stated 10 (the persistent area aura does not apply MaxAffectedTargets). Reference search 2026-12-01 (coa-history spell 705998, 704347: 704347: 90718 SPELL_PERIODIC_DAMAGE (mean 181), 40953 SPELL_AURA_APPLIED in 83 logs; 705998: 0 events (passive); ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 705959,
+      "name": "Toxic Expulsion (Hivebreak shortens the Venomtip Poison debuff by 2 s: held at 11.3 s and gone by 11.5 s)",
+      "variant": "consumes_expiry",
+      "label_suffix": "consumes_expiry",
+      "quote": "Hivebreak now consumes $/1000;803202s2 sec of Venomtip Poison's duration to gush toxic slime,",
+      "gate_spell": 705959,
+      "trigger_spell": 803193,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          572058,
+          0,
+          "dummy",
+          "caster"
+        ],
+        [
+          572058,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "setup_casts": [
+        803183
+      ],
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 1
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 572058,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 11300,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            803202,
+            27
+          ]
+        ]
+      },
+      "observe_source": "Toxic Expulsion 705959 (AscensionVenomancerEvents.cpp:211-226): the proc of a Hivebreak damage event subtracts 2000 ms (803202 Effect[1] BasePoints -2001 + 1, $/1000;803202s2) from the Venomtip Poison debuff 572058 (DurationIndex 8 = 15000 ms). The debuff is set on the dummy as a precondition fixture 1.9 s before the Hivebreak read in this scenario shape (measured in the c5-B7 diagnostic of this shape: the remaining duration read 300 ms after the cast was 11064 to 11071 ms, i.e. 15000 less about 1931 ms of form wait and steps less 2000 ms), so it ends about 11370 ms after the Hivebreak cast when 2000 ms are consumed (13370 without, 11570 and 11170 for a consumption 10% under or over): the debuff from the caster is on the dummy when read 11230 to 11340 ms after the cast (game time) and gone when read 11400 to 11520 ms after it; control (before): the debuff is not set and Hivebreak is not cast, absent. Reference search 2026-12-01 (coa-history spells 705959, 803202: 0 events; 572058: 11002 SPELL_AURA_APPLIED in 74 logs); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "kind": "metric_delta",
+      "expire_ms": 500,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "after_expiry_expected": 0,
+      "expiry_wait_ms": 110,
+      "game_time": {
+        "after": [
+          11230,
+          11340
+        ],
+        "expired": [
+          11400,
+          11520
+        ]
+      }
+    },
+    {
+      "spell": 803196,
+      "name": "Barbed Stinger (five cleared stacks add 5 s: held at 14.7 s and gone by 15.3 s)",
+      "variant": "stack_expiry",
+      "label_suffix": "stack_expiry",
+      "quote": "plus an additional $/1000;805095s2 sec per cleared stack.",
+      "trigger_spell": 803196,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "phase_auras": [
+        [
+          805095,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1000,
+      "metric": "aura",
+      "fields": {
+        "spell": 803206,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 14700,
+      "observe_source": "Barbed Stinger 803196: the stinger aura 803206 lasts DurationIndex 1 = 10000 ms ($803206d) plus the Exposed Flesh effect-1 amount (805095 Effect[1] BasePoints 999 + 1 = 1000 ms per stack, $/1000;805095s2) for every stack cleared by the cast (AscensionVenomancerAbilities.cpp:117-123 and :307-311). Five Exposed Flesh stacks are set as a precondition fixture (the clause's subject is the added duration, not how the stacks are gained); one real cast at the dummy: the stinger from the caster is on the dummy when read 14650 to 14900 ms after the cast (game time; 14500 ms is 10% under the 5000 ms bonus) and gone when read 15150 to 15400 ms after it (15500 ms is 10% over); control (before): uncast, absent. Reference search 2026-12-01 (coa-history spells 803196, 803206: 4917 casts, 4505 SPELL_AURA_APPLIED, 195 SPELL_AURA_REFRESH in 67 logs); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "kind": "metric_delta",
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "after_expiry_expected": 0,
+      "expiry_wait_ms": 500,
+      "game_time": {
+        "after": [
+          14650,
+          14900
+        ],
+        "expired": [
+          15150,
+          15400
+        ]
+      }
     }
   ],
   "player_observations": [],
