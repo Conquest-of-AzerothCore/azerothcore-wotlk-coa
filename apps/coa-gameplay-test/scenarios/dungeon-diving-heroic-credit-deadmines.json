@@ -1,0 +1,449 @@
+{
+  "schema": 1,
+  "name": "Heroic Dungeon Diving counts a Heroic Deadmines clear",
+  "contract": [
+    "CONTROL for #14423: a Heroic Deadmines Dungeon Finder group, a dungeon with an instance script, already completes Heroic Dungeon Diving",
+    "(81245) when Edwin VanCleef dies, and still does."
+  ],
+  "timeout_ms": 180000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "p1",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "p2",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "p3",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "p4",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "p5",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "group",
+      "actor": "p1",
+      "target": "p2"
+    },
+    {
+      "action": "group",
+      "actor": "p1",
+      "target": "p3"
+    },
+    {
+      "action": "group",
+      "actor": "p1",
+      "target": "p4"
+    },
+    {
+      "action": "group",
+      "actor": "p1",
+      "target": "p5"
+    },
+    {
+      "action": "add_item",
+      "actor": "p1",
+      "item": 1008202
+    },
+    {
+      "action": "equip",
+      "label": "Every member is geared for the queue: Random Classic Dungeon Heroic needs average item level 40; 922 / 16 = 57.6 with the starting Worn Greatsword, pants and boots",
+      "actor": "p1",
+      "item": 1008202,
+      "slot": 1
+    },
+    {
+      "action": "add_item",
+      "actor": "p1",
+      "item": 1008243
+    },
+    {
+      "action": "equip",
+      "actor": "p1",
+      "item": 1008243,
+      "slot": 14
+    },
+    {
+      "action": "add_item",
+      "actor": "p1",
+      "item": 1008280
+    },
+    {
+      "action": "equip",
+      "actor": "p1",
+      "item": 1008280,
+      "slot": 12
+    },
+    {
+      "action": "add_item",
+      "actor": "p2",
+      "item": 1008202
+    },
+    {
+      "action": "equip",
+      "actor": "p2",
+      "item": 1008202,
+      "slot": 1
+    },
+    {
+      "action": "add_item",
+      "actor": "p2",
+      "item": 1008243
+    },
+    {
+      "action": "equip",
+      "actor": "p2",
+      "item": 1008243,
+      "slot": 14
+    },
+    {
+      "action": "add_item",
+      "actor": "p2",
+      "item": 1008280
+    },
+    {
+      "action": "equip",
+      "actor": "p2",
+      "item": 1008280,
+      "slot": 12
+    },
+    {
+      "action": "add_item",
+      "actor": "p3",
+      "item": 1008202
+    },
+    {
+      "action": "equip",
+      "actor": "p3",
+      "item": 1008202,
+      "slot": 1
+    },
+    {
+      "action": "add_item",
+      "actor": "p3",
+      "item": 1008243
+    },
+    {
+      "action": "equip",
+      "actor": "p3",
+      "item": 1008243,
+      "slot": 14
+    },
+    {
+      "action": "add_item",
+      "actor": "p3",
+      "item": 1008280
+    },
+    {
+      "action": "equip",
+      "actor": "p3",
+      "item": 1008280,
+      "slot": 12
+    },
+    {
+      "action": "add_item",
+      "actor": "p4",
+      "item": 1008202
+    },
+    {
+      "action": "equip",
+      "actor": "p4",
+      "item": 1008202,
+      "slot": 1
+    },
+    {
+      "action": "add_item",
+      "actor": "p4",
+      "item": 1008243
+    },
+    {
+      "action": "equip",
+      "actor": "p4",
+      "item": 1008243,
+      "slot": 14
+    },
+    {
+      "action": "add_item",
+      "actor": "p4",
+      "item": 1008280
+    },
+    {
+      "action": "equip",
+      "actor": "p4",
+      "item": 1008280,
+      "slot": 12
+    },
+    {
+      "action": "add_item",
+      "actor": "p5",
+      "item": 1008202
+    },
+    {
+      "action": "equip",
+      "actor": "p5",
+      "item": 1008202,
+      "slot": 1
+    },
+    {
+      "action": "add_item",
+      "actor": "p5",
+      "item": 1008243
+    },
+    {
+      "action": "equip",
+      "actor": "p5",
+      "item": 1008243,
+      "slot": 14
+    },
+    {
+      "action": "add_item",
+      "actor": "p5",
+      "item": 1008280
+    },
+    {
+      "action": "equip",
+      "actor": "p5",
+      "item": 1008280,
+      "slot": 12
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "p1",
+      "quest": 81245,
+      "complete": false,
+      "label": "SETUP: p1 has Heroic Dungeon Diving, not yet complete"
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "p2",
+      "quest": 81245,
+      "complete": false,
+      "label": "SETUP: p2 has Heroic Dungeon Diving, not yet complete"
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "p3",
+      "quest": 81245,
+      "complete": false,
+      "label": "SETUP: p3 has Heroic Dungeon Diving, not yet complete"
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "p4",
+      "quest": 81245,
+      "complete": false,
+      "label": "SETUP: p4 has Heroic Dungeon Diving, not yet complete"
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "p5",
+      "quest": 81245,
+      "complete": false,
+      "label": "SETUP: p5 has Heroic Dungeon Diving, not yet complete"
+    },
+    {
+      "action": "lfg_join",
+      "label": "The leader queues the group for Random Classic Dungeon Heroic",
+      "actor": "p1",
+      "dungeons": [
+        1696
+      ],
+      "roles": 3
+    },
+    {
+      "action": "lfg_set_roles",
+      "actor": "p2",
+      "roles": 4
+    },
+    {
+      "action": "lfg_set_roles",
+      "actor": "p3",
+      "roles": 8
+    },
+    {
+      "action": "lfg_set_roles",
+      "actor": "p4",
+      "roles": 8
+    },
+    {
+      "action": "lfg_set_roles",
+      "actor": "p5",
+      "roles": 8
+    },
+    {
+      "action": "wait",
+      "ms": 20000
+    },
+    {
+      "action": "lfg_accept",
+      "actor": "p1"
+    },
+    {
+      "action": "lfg_accept",
+      "actor": "p2"
+    },
+    {
+      "action": "lfg_accept",
+      "actor": "p3"
+    },
+    {
+      "action": "lfg_accept",
+      "actor": "p4"
+    },
+    {
+      "action": "lfg_accept",
+      "actor": "p5"
+    },
+    {
+      "action": "assert",
+      "label": "p1 enters the dungeon the proposal chose",
+      "actor": "p1",
+      "metric": "map_id",
+      "min": 33,
+      "within_ms": 20000
+    },
+    {
+      "action": "assert",
+      "label": "p2 enters the dungeon the proposal chose",
+      "actor": "p2",
+      "metric": "map_id",
+      "min": 33,
+      "within_ms": 20000
+    },
+    {
+      "action": "assert",
+      "label": "p3 enters the dungeon the proposal chose",
+      "actor": "p3",
+      "metric": "map_id",
+      "min": 33,
+      "within_ms": 20000
+    },
+    {
+      "action": "assert",
+      "label": "p4 enters the dungeon the proposal chose",
+      "actor": "p4",
+      "metric": "map_id",
+      "min": 33,
+      "within_ms": 20000
+    },
+    {
+      "action": "assert",
+      "label": "p5 enters the dungeon the proposal chose",
+      "actor": "p5",
+      "metric": "map_id",
+      "min": 33,
+      "within_ms": 20000
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "summon",
+      "actor": "p1",
+      "as": "dec",
+      "unowned": true,
+      "entry": 639,
+      "distance": 4
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the dungeon runs on Heroic",
+      "actor": "p1",
+      "metric": "map_difficulty",
+      "equals": 1
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p1",
+      "entry": 639,
+      "kill": true,
+      "label": "p1 kills Edwin VanCleef"
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "p1 has the Heroic Dungeon Completion Credit",
+      "actor": "p1",
+      "metric": "quest_objective_count",
+      "quest": 81245,
+      "index": 0,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "p2 has the Heroic Dungeon Completion Credit",
+      "actor": "p2",
+      "metric": "quest_objective_count",
+      "quest": 81245,
+      "index": 0,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "p3 has the Heroic Dungeon Completion Credit",
+      "actor": "p3",
+      "metric": "quest_objective_count",
+      "quest": 81245,
+      "index": 0,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "p4 has the Heroic Dungeon Completion Credit",
+      "actor": "p4",
+      "metric": "quest_objective_count",
+      "quest": 81245,
+      "index": 0,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "p5 has the Heroic Dungeon Completion Credit",
+      "actor": "p5",
+      "metric": "quest_objective_count",
+      "quest": 81245,
+      "index": 0,
+      "equals": 1,
+      "within_ms": 3000
+    }
+  ]
+}
