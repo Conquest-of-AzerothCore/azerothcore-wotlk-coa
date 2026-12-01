@@ -275,7 +275,8 @@ struct npc_ascension_cultist_summon : public ScriptedAI
                 return unit;
         Unit* closest = nullptr;
         for (Unit* unit : Nearby(me, 30.0f))
-            if (eligible(unit) && (!closest || me->GetExactDist(unit) < me->GetExactDist(closest)))
+            if (eligible(unit) && me->IsWithinMeleeRange(unit) &&
+                (!closest || me->GetExactDist(unit) < me->GetExactDist(closest)))
                 closest = unit;
         return closest;
     }

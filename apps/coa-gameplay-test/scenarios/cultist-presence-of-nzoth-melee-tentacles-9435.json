@@ -22,7 +22,8 @@
     "the second proc lands on a second golem while the first stays selected, and they stay on the first; after",
     "the cultist selects the second golem (4 yd) they turn to it at their next 2 sec pulse. When the selected",
     "enemy is out of their melee reach (a far golem at 15 yd, brought into combat after Presence is removed so",
-    "it cannot proc), they attack the closest eligible enemy instead: the first golem at 3 yd."
+    "it cannot proc), they attack the closest eligible enemy within their melee reach instead: the first golem",
+    "at 3 yd."
   ],
   "timeout_ms": 90000,
   "players": [
