@@ -962,6 +962,126 @@
       "wait_ms": 1000,
       "expire_ms": 500,
       "observe_source": "802203 and 574360 both carry Category 235 with CategoryRecoveryTime 10000 (Spell.dbc). Without any cast of 802203 the cast of 574360 goes through (cast_failure 0, the control); 802203 is cast for real and 1600 ms later, past the 1000 ms global cooldown category, 574360 is refused with SPELL_FAILED_NOT_READY (67). Sun Cleric 806159 is the same shape."
+    },
+    {
+      "spell": 92134,
+      "name": "Moon Priest (Huntress Shot applies 2 additional Scattered Stars under Lunar Eclipse)",
+      "kind": "metric_delta",
+      "variant": "extra_stars",
+      "label_suffix": "extra_stars",
+      "quote": "Huntress Shot: Applies 2 additional Scattered Stars.",
+      "trigger_spell": 680589,
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "measure_actor": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804378,
+        "caster": "caster"
+      },
+      "tolerance": 0,
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "setup_casts": [
+        800386
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1500,
+      "phase_auras": [
+        [
+          802985,
+          4,
+          "caster",
+          "caster"
+        ]
+      ],
+      "gate_spell": 92134,
+      "cast_in_before": false,
+      "before_expected": 0,
+      "expected": 3,
+      "observe_source": "S4 fixture: Lunar Phase 802985 set to 4 stacks (AscensionStarcallerAbilities.cpp:165 refuses Lunar Eclipse under 4), Lunar Eclipse 800386 cast for real on the caster, 1500 ms later a real Huntress Shot 680589 (Sentinel weapon set) at the dummy; Scattered Stars 804378 on the dummy owned by the caster. Stars(player, target, 1) on every hit (Abilities.cpp:280-281), Stars(player, target, 2) when the cast carries the Lunar Eclipse script value (Abilities.cpp:282-283), which Snapshot (Abilities.cpp:75-83) sets only when Lunar() (AscensionStarcaller.cpp:45) takes the spell: Huntress Shot with 92134 on the caster. Before: nothing cast, 0 stars. After: Moon Priest 92134 learned, Lunar Eclipse then Huntress Shot: 3 stars (1 + 2 additional). Control without the passive: without_passive reads 1."
+    },
+    {
+      "spell": 92134,
+      "name": "Moon Priest (Huntress Shot has no Lunar Eclipse effect without the passive)",
+      "kind": "metric_delta",
+      "variant": "without_passive",
+      "label_suffix": "without_passive",
+      "quote": "Your Huntress Shot now has a Lunar Eclipse effect.",
+      "trigger_spell": 680589,
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "measure_actor": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804378,
+        "caster": "caster"
+      },
+      "tolerance": 0,
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "setup_casts": [
+        800386
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1500,
+      "phase_auras": [
+        [
+          802985,
+          4,
+          "caster",
+          "caster"
+        ]
+      ],
+      "gate_spell": 800386,
+      "cast_in_before": false,
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "S4 fixture: Lunar Phase 802985 set to 4 stacks (AscensionStarcallerAbilities.cpp:165 refuses Lunar Eclipse under 4), Lunar Eclipse 800386 cast for real on the caster, 1500 ms later a real Huntress Shot 680589 (Sentinel weapon set) at the dummy; Scattered Stars 804378 on the dummy owned by the caster. Stars(player, target, 1) on every hit (Abilities.cpp:280-281), Stars(player, target, 2) when the cast carries the Lunar Eclipse script value (Abilities.cpp:282-283), which Snapshot (Abilities.cpp:75-83) sets only when Lunar() (AscensionStarcaller.cpp:45) takes the spell: Huntress Shot with 92134 on the caster. Control arm of extra_stars: Lunar Eclipse active but Moon Priest 92134 not learned, one real Huntress Shot: 1 star only (Huntress Shot is not a Lunar spell without 92134)."
+    },
+    {
+      "spell": 800386,
+      "name": "Lunar Eclipse (the next Lunar Phase spell triggers its Lunar effect)",
+      "kind": "metric_delta",
+      "variant": "activates_lunar",
+      "label_suffix": "activates_lunar",
+      "quote": "Activate this to cause your next Lunar Phase spell to trigger its Lunar effect.",
+      "trigger_spell": 680589,
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "measure_actor": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804378,
+        "caster": "caster"
+      },
+      "tolerance": 0,
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "setup_casts": [
+        800386
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1500,
+      "phase_auras": [
+        [
+          802985,
+          4,
+          "caster",
+          "caster"
+        ]
+      ],
+      "gate_spell": 92134,
+      "setup_only_after": true,
+      "before_expected": 1,
+      "expected": 4,
+      "observe_source": "S4 fixture: Lunar Phase 802985 set to 4 stacks (AscensionStarcallerAbilities.cpp:165 refuses Lunar Eclipse under 4), Lunar Eclipse 800386 cast for real on the caster, 1500 ms later a real Huntress Shot 680589 (Sentinel weapon set) at the dummy; Scattered Stars 804378 on the dummy owned by the caster. Stars(player, target, 1) on every hit (Abilities.cpp:280-281), Stars(player, target, 2) when the cast carries the Lunar Eclipse script value (Abilities.cpp:282-283), which Snapshot (Abilities.cpp:75-83) sets only when Lunar() (AscensionStarcaller.cpp:45) takes the spell: Huntress Shot with 92134 on the caster. Moon Priest 92134 is learned throughout. Before phase: no Lunar Eclipse, one Huntress Shot: 1 star. After phase: Lunar Eclipse cast then a second Huntress Shot: the star left by the first (30 s duration) plus 1 + 2 additional = 4, the stack cap of 804378 (StackAmount 4); a shot without the Lunar effect would read 2."
     }
   ],
   "player_observations": [],
