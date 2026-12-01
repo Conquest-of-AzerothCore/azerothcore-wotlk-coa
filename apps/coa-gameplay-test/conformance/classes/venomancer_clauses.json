@@ -241,7 +241,7 @@
     "spell": 300855,
     "clause": "Envenoms the weapons of all nearby allies for $d,",
     "labels": [
-      "300855 aura_duration_ms #0"
+      "300855 behaviour_metric_delta duration_expiry"
     ],
     "kind": "claim"
   },
@@ -258,7 +258,8 @@
     "spell": 300855,
     "clause": "dealing ${$803178m1+$803178ppl1+$spn*0.1+$AP*0.1} Nature damage.",
     "labels": [
-      "300855 effect_value 803178e0 #2"
+      "300855 behaviour_metric_delta dmg_sp0",
+      "300855 behaviour_metric_delta dmg_sp20000"
     ],
     "kind": "claim"
   },
@@ -762,7 +763,7 @@
     "spell": 504326,
     "clause": "Increases the duration of your Venoms by $s1%.",
     "labels": [
-      "504326 effect_value e0 #0"
+      "504326 behaviour_metric_delta duration_extended"
     ],
     "kind": "claim"
   },
@@ -773,7 +774,7 @@
       {
         "claim": "for $d",
         "labels": [
-          "504335 aura_duration_ms #0"
+          "504335 behaviour_metric_delta duration_expiry"
         ]
       },
       {
@@ -898,7 +899,7 @@
       {
         "claim": "for $504346d",
         "labels": [
-          "504347 spell_duration 504346 #0"
+          "504347 behaviour_metric_delta duration_expiry"
         ]
       },
       {
@@ -1673,7 +1674,7 @@
       {
         "claim": "for $d",
         "labels": [
-          "570123 aura_duration_ms #0"
+          "570123 behaviour_metric_delta duration_expiry"
         ]
       },
       {
@@ -1714,7 +1715,7 @@
     "spell": 572304,
     "clause": "Inject an enemy with myotoxins, removing $s1 enrage effect,",
     "labels": [
-      "572304 effect_value e0 #0"
+      "572304 behaviour_metric_delta enrage_dispel"
     ],
     "kind": "claim"
   },
@@ -1725,13 +1726,13 @@
       {
         "claim": "repeating every $t2 sec",
         "labels": [
-          "572304 aura_amplitude_ms #1"
+          "572304 behaviour_metric_delta tick_period"
         ]
       },
       {
         "claim": "for $d",
         "labels": [
-          "572304 aura_duration_ms #2"
+          "572304 behaviour_metric_delta duration_expiry"
         ]
       }
     ],
@@ -1895,19 +1896,19 @@
       {
         "claim": "giving your casts a $h% chance to heal a random ally",
         "labels": [
-          "630868 effect_value #1"
+          "630868 proc_rate"
         ]
       },
       {
         "claim": "within $630869a1 yds of your target",
         "labels": [
-          "630868 effect_radius 630869e0 #2"
+          "630868 behaviour_metric_delta hot_radius"
         ]
       },
       {
         "claim": "over $630869d",
         "labels": [
-          "630868 spell_duration 630869 #4"
+          "630868 behaviour_metric_delta hot_duration"
         ]
       },
       {
@@ -2068,7 +2069,7 @@
     "spell": 680312,
     "clause": "Lasts $d.",
     "labels": [
-      "680312 aura_duration_ms #1"
+      "680312 behaviour_metric_delta duration_expiry"
     ],
     "kind": "claim"
   },
@@ -2833,7 +2834,7 @@
       {
         "claim": "for $504341d.",
         "labels": [
-          "705993 spell_duration 504341 #1"
+          "705993 behaviour_metric_delta window_duration"
         ]
       }
     ],
@@ -4261,7 +4262,7 @@
       {
         "claim": "within $d",
         "labels": [
-          "800848 aura_duration_ms #0"
+          "800848 behaviour_metric_delta window_duration"
         ]
       },
       {
@@ -4420,7 +4421,10 @@
   {
     "spell": 800878,
     "clause": "Casting Burrow will now apply Skulk to you if you are in Spider Form.",
-    "labels": [],
+    "labels": [
+      "800878 behaviour_metric_delta skulk_applied",
+      "800878 behaviour_metric_delta skulk_beetle"
+    ],
     "kind": "claim"
   },
   {
@@ -4437,7 +4441,7 @@
       {
         "claim": "While Skulk is active you reduce the cooldown of Burrow by $/1000;802825S1 sec.",
         "labels": [
-          "800878 effect_value 802825e0 #1"
+          "800878 behaviour_metric_delta cooldown_cut"
         ]
       }
     ],
@@ -4558,7 +4562,7 @@
     "spell": 800892,
     "clause": "decaying quickly over $800960d",
     "labels": [
-      "800892 spell_duration 800960 #0"
+      "800892 behaviour_metric_delta decay_duration"
     ],
     "kind": "claim"
   },
@@ -4566,7 +4570,7 @@
     "spell": 800892,
     "clause": "and healing for $680839s1% maximum health each time a stack is removed.",
     "labels": [
-      "800892 effect_value 680839e0 #1"
+      "800892 behaviour_metric_delta stack_heal"
     ],
     "kind": "claim"
   },
@@ -4778,7 +4782,7 @@
       {
         "claim": "over $d.",
         "labels": [
-          "502981 aura_duration_ms #0"
+          "502981 behaviour_metric_delta duration_expiry"
         ]
       },
       {
@@ -4803,7 +4807,9 @@
       },
       {
         "claim": "with the lowest health",
-        "labels": []
+        "labels": [
+          "502981 behaviour_metric_delta seek_lowest"
+        ]
       }
     ]
   },
@@ -4820,7 +4826,8 @@
     "spell": 800905,
     "clause": "Cure $803680s1 poison effect on the target,",
     "labels": [
-      "800905 effect_value 803680e0 #0"
+      "800905 behaviour_dispel_count poison_cure no_cast poison",
+      "800905 behaviour_dispel_count poison_cure cast poison"
     ],
     "kind": "claim"
   },
@@ -4831,13 +4838,13 @@
       {
         "claim": "repeating every $t1 seconds",
         "labels": [
-          "800905 aura_amplitude_ms #1"
+          "800905 behaviour_metric_delta tick_period"
         ]
       },
       {
         "claim": "for $d.",
         "labels": [
-          "800905 aura_duration_ms #2"
+          "800905 behaviour_metric_delta duration_expiry"
         ]
       }
     ],

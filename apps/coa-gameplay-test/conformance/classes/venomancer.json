@@ -1012,6 +1012,55 @@
       },
       "spell_proc": {},
       "internal_cooldown_ms": 3000
+    },
+    {
+      "aura": 630868,
+      "name": "Rejuvenating Venom",
+      "tooltip": "Activate |cffffffffRejuvenating Venom|r for $d, giving your casts a $h% chance to heal a random ally within $630869a1 yds of your target for ${$630869m1*$<scalingbp>+$bh*0.092} over $630869d.\r\n\r\nYou can have a maximum of 2 unique |cffffffffVenoms|r active at a time.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "cast_self_buff": true,
+      "cast_self_buff_power": 1000,
+      "trigger": {
+        "action": "cast",
+        "spell": 502903
+      },
+      "trial_casts": true,
+      "residual_target": 0.001,
+      "min_detectable": 5,
+      "min_parts": 10,
+      "trigger_text": "your casts",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 630869,
+      "events_per_proc": 1,
+      "proc_spell_source": "630868 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL EffectTriggerSpell 630869 (Rejuvenating Venom helper 630869 (periodic heal aura 8, TargetA TARGET_UNIT_DEST_AREA_ALLY, MaxAffectedTargets 1)); Spell.dbc.",
+      "handler": "spell_proc row rev_20260916_50_venomancer_venom_activation_procs.sql (630868: ProcFlags 87312, SpellTypeMask 7, SpellPhaseMask 1 CAST, Chance 0 so the DBC ProcChance 20 governs, as for the sibling Venoms) with aura_ascension_venomancer_venom_proc (AscensionVenomancerVenomProcs.cpp:CheckCast, Trigger: a non-triggered cast of the owner at cast phase casts the helper 630869 at the destination of the cast target, AscensionVenomancerVenomProcs.cpp:149-155); the roll is the core ProcChance roll, so a completed trigger cast is one trial whether it hits or not. The trigger is Venom Fang 502903 (instant, 35 Energy, hostile). The activation is cast for real before the trials (cast_self_buff, 2 h duration). Reference search 2026-12-01 (coa-history spell, 186 logs): 630868: 5 SPELL_CAST_START and 5 SPELL_AURA_APPLIED in 4 logs; 630869: 9991 SPELL_PERIODIC_HEAL and 2029 SPELL_AURA_APPLIED in 61 logs; installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "dbc": {
+        "630868": {
+          "ProcChance": 20,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "630868": {
+          "SchoolMask": 0,
+          "SpellFamilyName": 0,
+          "SpellFamilyMask0": 0,
+          "SpellFamilyMask1": 0,
+          "SpellFamilyMask2": 0,
+          "ProcFlags": 87312,
+          "SpellTypeMask": 7,
+          "SpellPhaseMask": 1,
+          "HitMask": 0,
+          "AttributesMask": 0,
+          "DisableEffectsMask": 0,
+          "Chance": 0,
+          "Cooldown": 0
+        }
+      },
+      "internal_cooldown_ms": 0
     }
   ],
   "triggers": [],
@@ -26715,6 +26764,1106 @@
       "expire_ms": 21500,
       "void_on_cast_failure": true,
       "observe_source": "Advisor's Perfidy 300685 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 41, BasePoints 19 + DieSides 1 = +20% ($s1), class mask word 0 = 4720641 (Serpent's Fang heal 560202 4194304, Mending Mist 800899 524288, Shadra's Balm 800901 2048, plus 1); AscensionVenomancerContracts.cpp:176-178 makes the effect a dummy and :404-406 multiplies the healing coefficient of 560202, 800899 and 800901 (AscensionVenomancerData.h rows 560202 0.42, 800899 0.15, 800901 0.251685) by 1 + Amount/100 when the effect is built. With 100000 healing power fixed (player_spell_power) the term is 0.42 x 100000 = 42000 against a base heal of under 250, so the heal reads M + 1.2 x C against M + C: ratio within 0.01 of 1.20 (the base M moves it by under 0.2%), which excludes 1.0 (no effect), 1.1 (half) and 1.44 (applied twice). The heal is read over each phase alone (phase_since) and is non-critical (aura 984954 removes spell crits). Shadra's Balm 800901 (Effect[0] SPELL_AURA_PERIODIC_HEAL every 3000 ms) is cast at the grouped ally; its first two ticks (3000 and 6000 ms, read at 6500 ms) are read. Reference search 2026-12-01 (coa-history spell 300685, 186 logs): 0 events (passive); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 300855,
+      "name": "Envenomed Weapons (lasts 1800000 ms: expiry pair)",
+      "kind": "metric_delta",
+      "variant": "duration_expiry",
+      "label_suffix": "duration_expiry",
+      "quote": "for $d,",
+      "trigger_spell": 300855,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 300855
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 1740000,
+      "expiry_wait_ms": 140000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          1700000,
+          1780000
+        ],
+        "expired": [
+          1830000,
+          1940000
+        ]
+      },
+      "observe_source": "Envenomed Weapons 300855 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL (trigger 803178), TARGET_UNIT_CASTER_AREA_RAID (radius index 10 = 30 yd), DurationIndex 30 = 1800000 ms ($d, SpellDuration.dbc), instant cast, 15% base mana. One real cast at the caster (an ungrouped caster is its own raid area): the aura 300855 is on the caster when read 1700000 to 1780000 ms after the cast (game time; 1620000 ms is 10% under $d) and gone when read 1830000 to 1940000 ms after it (1980000 ms is 10% over); the before phase withholds the cast (control: absent). The 1800000 ms duration is below hits.MAX_ACCELERATED_SCENARIO_MS (3600000 ms), so it takes an expiry pair. Reference search 2026-12-01 (coa-history spell, 186 logs): 300855: 0 events (the aura is a passive-style helper never logged under this id; its jet 803178 has 113322 SPELL_DAMAGE events); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "cast_power": 1500
+    },
+    {
+      "spell": 680312,
+      "name": "Greater Spider Pheromones (lasts 1800000 ms: expiry pair)",
+      "kind": "metric_delta",
+      "variant": "duration_expiry",
+      "label_suffix": "duration_expiry",
+      "quote": "Lasts $d.",
+      "trigger_spell": 680312,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 680312
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 1740000,
+      "expiry_wait_ms": 140000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          1700000,
+          1780000
+        ],
+        "expired": [
+          1830000,
+          1940000
+        ]
+      },
+      "observe_source": "Greater Spider Pheromones 680312 Effect[0] aura 29 SPELL_AURA_MOD_STAT (Agility), TARGET_UNIT_CASTER_AREA_RAID (radius index 23 = 40 yd), DurationIndex 30 = 1800000 ms ($d, SpellDuration.dbc), instant cast, 20% base mana, no form restriction. One real cast at the caster (an ungrouped caster is its own raid area): the aura 680312 is on the caster when read 1700000 to 1780000 ms after the cast (game time; 1620000 ms is 10% under $d) and gone when read 1830000 to 1940000 ms after it (1980000 ms is 10% over); the before phase withholds the cast (control: absent). The duration is below hits.MAX_ACCELERATED_SCENARIO_MS (3600000 ms). Reference search 2026-12-01 (coa-history spell, 186 logs): 680312: 25 SPELL_AURA_APPLIED and 23 SPELL_AURA_REMOVED in 5 logs (aggregates carry no durations); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "cast_power": 1500
+    },
+    {
+      "spell": 504335,
+      "name": "Web Wrap (the stun lasts 5000 ms: held at 4.8 s and gone by 5.3 s)",
+      "kind": "metric_delta",
+      "variant": "duration_expiry",
+      "label_suffix": "duration_expiry",
+      "quote": "for $d.",
+      "trigger_spell": 504335,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 504335,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 4770,
+      "expiry_wait_ms": 530,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          4650,
+          4900
+        ],
+        "expired": [
+          5150,
+          5450
+        ]
+      },
+      "observe_source": "Web Wrap 504335 Effect[0] aura 12 SPELL_AURA_MOD_STUN (EffectMechanic 12), DurationIndex 28 = 5000 ms ($d, SpellDuration.dbc), CasterAuraSpell 800841 (Spider Form, set by the harness as the form fixture), 10% base energy. One real cast at the humanoid Kobold Vermin 6 (the stun_aura entry applies the stun to it): the stun aura 504335 from the caster is on the target when read 4650 to 4900 ms after the cast (game time; 4500 ms is 10% under $d) and gone when read 5150 to 5450 ms after it (5500 ms is 10% over); the before phase withholds the cast (control: absent). Reference search 2026-12-01 (coa-history spell, 186 logs): 504335: 26 SPELL_CAST_SUCCESS, 17 SPELL_AURA_APPLIED and 17 SPELL_AURA_REMOVED in 14 logs (aggregates carry no durations); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "target_entry": 6,
+      "cast_power": 100,
+      "disable_regeneration": true
+    },
+    {
+      "spell": 504347,
+      "name": "Toxic Stride (the blessing lasts 15000 ms: expiry pair)",
+      "kind": "metric_delta",
+      "variant": "duration_expiry",
+      "label_suffix": "duration_expiry",
+      "quote": "for $504346d",
+      "trigger_spell": 504347,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 504346
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 14400,
+      "expiry_wait_ms": 1100,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          14300,
+          14800
+        ],
+        "expired": [
+          15400,
+          15900
+        ]
+      },
+      "observe_source": "Toxic Stride 504347 Effect[0] SPELL_EFFECT_TRIGGER_SPELL 504346 (instant cast, 90000 ms cooldown, 14% base mana); Toxic Stride 504346 Effect[0] aura 77 SPELL_AURA_MECHANIC_IMMUNITY (silence and interrupt), DurationIndex 8 = 15000 ms ($504346d, SpellDuration.dbc). One real cast at the caster: the aura 504346 is on the caster when read 14300 to 14800 ms after the cast (game time; 13500 ms is 10% under) and gone when read 15400 to 15900 ms after it (16500 ms is 10% over); the before phase withholds the cast (control: absent). Reference search 2026-12-01 (coa-history spell, 186 logs): 504347 and 504346: 0 events in 186 logs (no cast in the logs); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "cast_power": 1500
+    },
+    {
+      "spell": 570123,
+      "name": "Mantid Descent (the slow fall lasts 30000 ms: expiry pair)",
+      "kind": "metric_delta",
+      "variant": "duration_expiry",
+      "label_suffix": "duration_expiry",
+      "quote": "for $d.",
+      "trigger_spell": 570123,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "ally",
+      "metric": "aura",
+      "fields": {
+        "spell": 570123
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 28800,
+      "expiry_wait_ms": 2000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          28000,
+          29500
+        ],
+        "expired": [
+          30600,
+          32000
+        ]
+      },
+      "observe_source": "Mantid Descent 570123 Effect[0] aura 105 SPELL_AURA_FEATHER_FALL, TARGET_UNIT_TARGET_ALLY, DurationIndex 9 = 30000 ms ($d, SpellDuration.dbc), instant cast, 26% base mana. One real cast at the grouped ally: the aura 570123 is on the ally when read 28000 to 29500 ms after the cast (game time; 27000 ms is 10% under $d) and gone when read 30600 to 32000 ms after it (33000 ms is 10% over); the before phase withholds the cast (control: absent). Reference search 2026-12-01 (coa-history spell, 186 logs): 570123: 82 SPELL_CAST_SUCCESS, 74 SPELL_AURA_APPLIED and 74 SPELL_AURA_REMOVED in 14 logs (aggregates carry no durations); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "cast_power": 1500,
+      "ally_arm": {
+        "allies": 1
+      }
+    },
+    {
+      "spell": 705993,
+      "name": "Tome of Ahn'kahet (the free-cost window lasts 15000 ms: expiry pair)",
+      "kind": "metric_delta",
+      "variant": "window_duration",
+      "label_suffix": "window_duration",
+      "quote": "for $504341d.",
+      "trigger_spell": 504341,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 504341
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 14400,
+      "expiry_wait_ms": 1100,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          14300,
+          14800
+        ],
+        "expired": [
+          15400,
+          15900
+        ]
+      },
+      "observe_source": "Tome of Ahn'kahet 504341 (the aura the 8% proc of 705993 applies; DurationIndex 8 = 15000 ms, $504341d, SpellDuration.dbc, ProcCharges 1) is cast directly on the caster, as Death Spray 706272 is: the chance of the proc is the rate entry's claim, not this one. With Tome of Ahn'kahet 705993 learned at the start the aura is on the caster when read 14300 to 14800 ms after the cast (game time; 13500 ms is 10% under) and gone when read 15400 to 15900 ms after it (16500 ms is 10% over); no costed spell is cast, so nothing consumes it; the before phase withholds the cast (control: absent). Reference search 2026-12-01 (coa-history spell, 186 logs): 705993: 0 events (passive); 504341: 7607 SPELL_AURA_APPLIED and 7608 SPELL_AURA_REMOVED in 77 logs; the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "gate_spell": 705993,
+      "cast_power": 100
+    },
+    {
+      "spell": 800848,
+      "name": "Skitter (the use window lasts 10000 ms: expiry pair)",
+      "kind": "metric_delta",
+      "variant": "window_duration",
+      "label_suffix": "window_duration",
+      "quote": "within $d",
+      "trigger_spell": 800848,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 800848
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 9450,
+      "expiry_wait_ms": 1100,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          9300,
+          9700
+        ],
+        "expired": [
+          10300,
+          10900
+        ]
+      },
+      "observe_source": "Skitter 800848 Effect[0] aura 4 SPELL_AURA_DUMMY on the caster, DurationIndex 1 = 10000 ms ($d, SpellDuration.dbc), StackAmount 3, CasterAuraSpell 800841 (Spider Form, set by the harness), 15 Energy. One real cast at nothing: the window aura 800848 is on the caster when read 9300 to 9700 ms after the cast (game time; 9000 ms is 10% under $d) and gone when read 10300 to 10900 ms after it (11000 ms is 10% over); the before phase withholds the cast (control: absent). Reference search 2026-12-01 (coa-history spell, 186 logs): 800848: 374 SPELL_CAST_SUCCESS, 169 SPELL_AURA_APPLIED, 204 SPELL_AURA_APPLIED_DOSE and 166 SPELL_AURA_REMOVED in 59 logs (aggregates carry no durations); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "cast_power": 100
+    },
+    {
+      "spell": 502981,
+      "name": "Green Salve (the heal over time lasts 6000 ms: expiry pair)",
+      "kind": "metric_delta",
+      "variant": "duration_expiry",
+      "label_suffix": "duration_expiry",
+      "quote": "over $d.",
+      "trigger_spell": 502981,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "ally",
+      "metric": "aura",
+      "fields": {
+        "spell": 502981
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 5700,
+      "expiry_wait_ms": 650,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          5550,
+          5850
+        ],
+        "expired": [
+          6200,
+          6550
+        ]
+      },
+      "observe_source": "Green Salve 502981 Effect[0] aura 8 SPELL_AURA_PERIODIC_HEAL (1000 ms), TARGET_UNIT_TARGET_ALLY, DurationIndex 32 = 6000 ms ($d, SpellDuration.dbc), instant cast, 15% base mana, 10000 ms category cooldown. One real cast at the grouped ally: the aura 502981 is on the ally when read 5550 to 5850 ms after the cast (game time; 5400 ms is 10% under $d) and gone when read 6200 to 6550 ms after it (6600 ms is 10% over); the before phase withholds the cast (control: absent). Reference search 2026-12-01 (coa-history spell, 186 logs): 502981: 151 SPELL_CAST_FAILED in 1 log, no other event (the seek heal 803529 has 713 SPELL_HEAL events in 17 logs); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "cast_power": 1500,
+      "ally_arm": {
+        "allies": 1
+      }
+    },
+    {
+      "spell": 800905,
+      "name": "Antivenom (the cleansing lasts 12000 ms: expiry pair)",
+      "kind": "metric_delta",
+      "variant": "duration_expiry",
+      "label_suffix": "duration_expiry",
+      "quote": "for $d.",
+      "trigger_spell": 800905,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "ally",
+      "metric": "aura",
+      "fields": {
+        "spell": 800905
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 11400,
+      "expiry_wait_ms": 1250,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          11000,
+          11800
+        ],
+        "expired": [
+          12300,
+          13000
+        ]
+      },
+      "observe_source": "Antivenom 800905 Effect[0] aura 227 SPELL_AURA_PERIODIC_TRIGGER_SPELL (4000 ms, trigger 803680), TARGET_UNIT_TARGET_ALLY, DurationIndex 29 = 12000 ms ($d, SpellDuration.dbc), instant cast, 25% base mana. One real cast at the grouped ally: the aura 800905 is on the ally when read 11000 to 11800 ms after the cast (game time; 10800 ms is 10% under $d) and gone when read 12300 to 13000 ms after it (13200 ms is 10% over); the before phase withholds the cast (control: absent). Reference search 2026-12-01 (coa-history spell, 186 logs): 800905: 61 SPELL_CAST_SUCCESS, 51 SPELL_AURA_APPLIED and 50 SPELL_AURA_REMOVED in 21 logs (aggregates carry no durations); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "cast_power": 1500,
+      "ally_arm": {
+        "allies": 1
+      }
+    },
+    {
+      "spell": 572304,
+      "name": "Myotoxin (the aura lasts 20000 ms: expiry pair)",
+      "kind": "metric_delta",
+      "variant": "duration_expiry",
+      "label_suffix": "duration_expiry",
+      "quote": "for $d.",
+      "trigger_spell": 572304,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 572304,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 19200,
+      "expiry_wait_ms": 1700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          18700,
+          19700
+        ],
+        "expired": [
+          20400,
+          21400
+        ]
+      },
+      "observe_source": "Myotoxin 572304 Effect[1] aura 227 SPELL_AURA_PERIODIC_TRIGGER_SPELL (4000 ms, trigger 572407), TARGET_UNIT_TARGET_ENEMY, DurationIndex 18 = 20000 ms ($d, SpellDuration.dbc), instant cast, 10% base mana, 10000 ms cooldown. The dummy carries the two Enrage auras 8599 and 50420 as the precondition (Hypovolemic Shock 572412 pattern) so the dispel effects have a subject. One real cast at the dummy: the aura 572304 from the caster is on it when read 18700 to 19700 ms after the cast (game time; 18000 ms is 10% under $d) and gone when read 20400 to 21400 ms after it (22000 ms is 10% over); the before phase withholds the cast (control: absent). Reference search 2026-12-01 (coa-history spell, 186 logs): 572304: 83 SPELL_CAST_SUCCESS, 70 SPELL_AURA_APPLIED, 69 SPELL_AURA_REMOVED and 22 SPELL_DISPEL in 26 logs (aggregates carry no durations); 572407: 72 SPELL_DISPEL in 7 logs; the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "cast_power": 1500,
+      "phase_auras": [
+        [
+          8599,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          50420,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ]
+    },
+    {
+      "spell": 504326,
+      "name": "Master of Venoms (Blight Venom lasts 9000 ms instead of 6000: expiry pair)",
+      "kind": "metric_delta",
+      "variant": "duration_extended",
+      "label_suffix": "duration_extended",
+      "quote": "Increases the duration of your Venoms by $s1%.",
+      "trigger_spell": 805896,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 805896,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 8500,
+      "expiry_wait_ms": 950,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          8300,
+          8700
+        ],
+        "expired": [
+          9200,
+          9700
+        ]
+      },
+      "observe_source": "Master of Venoms 504326 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 1 (SPELLMOD_DURATION), BasePoints 49 + 1 = +50% ($s1), class mask word 1 = 32768 = SpellFamilyFlags[1] of the Venoms (Rejuvenating 630869, Weakening 706000, Adrenal 805894, Debilitating 805895, Blight 805896, Nullifying 805897; Spell.dbc). Blight Venom 805896 (DurationIndex 32 = 6000 ms) is cast at the dummy, as the Venomagus entries cast it. With 504326 learned at the start the aura 805896 from the caster is on the dummy when read 8300 to 8700 ms after the cast (game time; the unmodified 6000 ms would be gone, +50% is 9000 ms) and gone when read 9200 to 9700 ms after it (+100% would be 12000 ms and +60% 9600 ms); the before phase withholds the cast (control: absent). Reference search 2026-12-01 (coa-history spell, 186 logs): 504326: 0 events (passive); 805896: 193196 periodic damage events in 88 logs; the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "gate_spell": 504326,
+      "cast_power": 1500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 572304,
+      "name": "Myotoxin (removes 1 of 2 enrage effects)",
+      "variant": "enrage_dispel",
+      "label_suffix": "enrage_dispel",
+      "quote": "removing $s1 enrage effect,",
+      "expected": 1,
+      "wait_ms": 1200,
+      "observe_source": "Myotoxin 572304 Effect[0] SPELL_EFFECT_DISPEL, EffectMiscValue 9 (DISPEL_ENRAGE), BasePoints 0 + DieSides 1 = 1 ($s1 = 1), TARGET_UNIT_TARGET_ENEMY; Effect[1] aura 227 SPELL_AURA_PERIODIC_TRIGGER_SPELL, EffectAmplitude 4000 ms ($t2), trigger 572407 whose Effect[0] is the same SPELL_EFFECT_DISPEL of one enrage effect (Spell.dbc). The dummy carries two Enrage auras, 8599 (120 s) and 50420 (300 s), both Dispel 9 (Hypovolemic Shock 572412 pattern); fields and fields_sum read their combined presence: 2 before the cast (control, the cast withheld). One real cast: 1 enrage effect is left when read 1200 ms after the cast (the first periodic dispel is at 4000 ms), so exactly one was removed, not 0 or 2. Reference search 2026-12-01 (coa-history spell, 186 logs): 572304: 83 SPELL_CAST_SUCCESS and 22 SPELL_DISPEL in 26 logs, 572407: 72 SPELL_DISPEL in 7 logs; the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "kind": "metric_delta",
+      "trigger_spell": 572304,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 1500,
+      "metric": "aura",
+      "fields": {
+        "spell": 8599
+      },
+      "fields_sum": {
+        "spell": 50420
+      },
+      "phase_auras": [
+        [
+          8599,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          50420,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "before_expected": 2,
+      "expire_ms": 500,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 572304,
+      "name": "Myotoxin (a further enrage effect is removed every 4000 ms)",
+      "variant": "tick_period",
+      "label_suffix": "tick_period",
+      "quote": "repeating every $t2 sec",
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 3800,
+      "expiry_wait_ms": 400,
+      "game_time": {
+        "after": [
+          3700,
+          3900
+        ],
+        "expired": [
+          4100,
+          4300
+        ]
+      },
+      "observe_source": "Myotoxin 572304 Effect[0] SPELL_EFFECT_DISPEL, EffectMiscValue 9 (DISPEL_ENRAGE), BasePoints 0 + DieSides 1 = 1 ($s1 = 1), TARGET_UNIT_TARGET_ENEMY; Effect[1] aura 227 SPELL_AURA_PERIODIC_TRIGGER_SPELL, EffectAmplitude 4000 ms ($t2), trigger 572407 whose Effect[0] is the same SPELL_EFFECT_DISPEL of one enrage effect (Spell.dbc). The dummy carries two Enrage auras, 8599 (120 s) and 50420 (300 s), both Dispel 9 (Hypovolemic Shock 572412 pattern); fields and fields_sum read their combined presence: 2 before the cast (control, the cast withheld). One real cast: 1 enrage effect is left when read 3700 to 3900 ms after the cast (the immediate dispel only; 3600 ms, 10% under the period, would already have removed the second) and none when read 4100 to 4300 ms after it (a period 10% over, 4400 ms, would not yet have). Reference search 2026-12-01 (coa-history spell, 186 logs): 572304: 83 SPELL_CAST_SUCCESS and 22 SPELL_DISPEL in 26 logs, 572407: 72 SPELL_DISPEL in 7 logs; the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "kind": "metric_delta",
+      "trigger_spell": 572304,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 1500,
+      "metric": "aura",
+      "fields": {
+        "spell": 8599
+      },
+      "fields_sum": {
+        "spell": 50420
+      },
+      "phase_auras": [
+        [
+          8599,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          50420,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "before_expected": 2,
+      "expire_ms": 500,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 800905,
+      "name": "Antivenom (a poison is cured every 4000 ms)",
+      "kind": "metric_delta",
+      "variant": "tick_period",
+      "label_suffix": "tick_period",
+      "quote": "repeating every $t1 seconds",
+      "trigger_spell": 800905,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_power": 1500,
+      "metric": "aura",
+      "fields": {
+        "spell": 2818
+      },
+      "fields_sum": {
+        "spell": 25810
+      },
+      "before_expected": 2,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 3800,
+      "expiry_wait_ms": 400,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          3700,
+          3900
+        ],
+        "expired": [
+          4100,
+          4300
+        ]
+      },
+      "ally_arm": {
+        "allies": 1,
+        "ally_auras": [
+          [
+            2818,
+            1,
+            "ally",
+            "ally"
+          ],
+          [
+            25810,
+            1,
+            "ally",
+            "ally"
+          ]
+        ]
+      },
+      "observe_source": "Antivenom 800905 Effect[0] aura 227 SPELL_AURA_PERIODIC_TRIGGER_SPELL, EffectAmplitude 4000 ms ($t1), trigger 803680 whose Effect[0] is SPELL_EFFECT_DISPEL, EffectMiscValue 4 (DISPEL_POISON), BasePoints 0 + DieSides 1 = 1 ($803680s1), TARGET_UNIT_TARGET_ALLY, DurationIndex 29 = 12000 ms (Spell.dbc). The grouped ally carries two poisons, Deadly Poison 2818 and Mind-numbing Poison 25810 (Dispel 4, 12000 ms each), set as the precondition; fields and fields_sum read their combined presence: 2 before the cast (control, the cast withheld). AttributesEx5 512 SPELL_ATTR5_EXTRA_INITIAL_PERIOD makes the first cure land at the cast. One real cast at the ally: one poison is left when read 3700 to 3900 ms after the cast (the cure at the cast only; a period 10% under, 3600 ms, would already have cured the second) and none when read 4100 to 4300 ms after it (a period 10% over, 4400 ms, would not yet have). Reference search 2026-12-01 (coa-history spell, 186 logs): 800905: 61 SPELL_CAST_SUCCESS in 21 logs, 803680: 59 SPELL_DISPEL in 14 logs; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 800905,
+      "name": "Antivenom (cures 1 poison effect)",
+      "kind": "dispel_count",
+      "variant": "poison_cure",
+      "label_suffix": "poison_cure",
+      "quote": "Cure $803680s1 poison effect on the target,",
+      "cast_spell": 800905,
+      "debuffs": [
+        [
+          4,
+          [
+            2818,
+            25810
+          ]
+        ]
+      ],
+      "trials": 1,
+      "wait_ms": 1500,
+      "arms": [
+        {
+          "name": "no_cast",
+          "cast": false,
+          "expected": [
+            [
+              4,
+              0
+            ]
+          ]
+        },
+        {
+          "name": "cast",
+          "expected": [
+            [
+              4,
+              1
+            ]
+          ]
+        }
+      ],
+      "expected_source": "Antivenom 800905 Effect[0] aura 227 SPELL_AURA_PERIODIC_TRIGGER_SPELL, EffectAmplitude 4000 ms, trigger 803680 whose Effect[0] is SPELL_EFFECT_DISPEL, EffectMiscValue 4 (DISPEL_POISON), BasePoints 0 + DieSides 1 = 1 ($803680s1 = 1), TARGET_UNIT_TARGET_ALLY (Spell.dbc). The ally carries two poisons (2818 Deadly Poison and 25810 Mind-numbing Poison, Dispel 4), so 1 removed is strictly less than all 2. AttributesEx5 512 SPELL_ATTR5_EXTRA_INITIAL_PERIOD makes the first cure land at the cast; read 1500 ms after it, before the next at 4000 ms: the no_cast control waits and removes 0, the cast removes exactly 1. Reference search 2026-12-01 (coa-history spell, 186 logs): 800905: 61 SPELL_CAST_SUCCESS in 21 logs, 803680: 59 SPELL_DISPEL in 14 logs; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 300855,
+      "name": "Envenomed Weapons (jet damage at 0 spell power, reference attack power 238)",
+      "variant": "dmg_sp0",
+      "label_suffix": "dmg_sp0",
+      "expected": 32,
+      "after_at_least": 30.5,
+      "after_at_most": 33.5,
+      "observe_source": "Envenomed Weapons 300855 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL (ProcChance 5 = $h) triggers the jet 803178: Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE (Nature, DmgClass magic), BasePoints 2 + die 2 ($803178m1 = 3 to 4), RealPointsPerLevel 0.1 over BaseLevel 10 ($803178ppl1: int(0.1 x 50) = 5 at level 60), TARGET_UNIT_TARGET_ENEMY; the class coefficient table AscensionVenomancerData.h:201 holds {803178, effect 0, attack power 0.1, spell power 0.1} (the tooltip $spn*0.1 and $AP*0.1). At level 60 the base is 8 to 9, plus the reference attack power 238 x 0.1 = 23.8 and 0 spell power x 0.1: 31.8 to 32.8, read 31 to 32 after the integer truncation. One real cast at the dummy: the read lies in [30.5, 33.5] against 0 uncast (control); no attack-power term (8 to 9), no spell-power term and a doubled hit all miss it. Reference search 2026-12-01 (coa-history spell, 186 logs): 803178: 113322 SPELL_DAMAGE (25270 crits, min 1, max 4165, mean 259, geared players) in 95 logs; 300855: 0 events; the installed /srv/coa/server-data/dbc Spell.dbc governs. The jet is cast directly at the dummy, the way the proc casts it (the 5% chance is the proc_rate entry's claim); the spell crit is removed (984954) and the pre-resist hit is read (spell_damage_with_resist_total, cycle 5 lesson c5-B3), so only the amount is judged.",
+      "kind": "metric_delta",
+      "trigger_spell": 803178,
+      "target": "dummy",
+      "cast_power": 1500,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_with_resist_total",
+      "fields": {
+        "spell": 803178,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "wait_ms": 800,
+      "cast_in_before": false,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "quote": "dealing ${$803178m1+$803178ppl1+$spn*0.1+$AP*0.1} Nature damage."
+    },
+    {
+      "spell": 300855,
+      "name": "Envenomed Weapons (jet damage at 20000 spell power: 0.1 per point)",
+      "variant": "dmg_sp20000",
+      "label_suffix": "dmg_sp20000",
+      "expected": 2032,
+      "after_at_least": 2030,
+      "after_at_most": 2034,
+      "player_spell_power": 20000,
+      "observe_source": "Envenomed Weapons 300855 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL (ProcChance 5 = $h) triggers the jet 803178: Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE (Nature, DmgClass magic), BasePoints 2 + die 2 ($803178m1 = 3 to 4), RealPointsPerLevel 0.1 over BaseLevel 10 ($803178ppl1: int(0.1 x 50) = 5 at level 60), TARGET_UNIT_TARGET_ENEMY; the class coefficient table AscensionVenomancerData.h:201 holds {803178, effect 0, attack power 0.1, spell power 0.1} (the tooltip $spn*0.1 and $AP*0.1). At level 60 the base is 8 to 9, plus the reference attack power 238 x 0.1 = 23.8 and 20000 spell power x 0.1 = 2000: 2031.8 to 2032.8, read 2031 to 2032 after the integer truncation. One real cast at the dummy: the read lies in [2030, 2034] against 0 uncast (control); a missing spell-power term (32) or a coefficient 10% off (1830 or 2230) misses it. Reference search 2026-12-01 (coa-history spell, 186 logs): 803178: 113322 SPELL_DAMAGE (25270 crits, min 1, max 4165, mean 259, geared players) in 95 logs; 300855: 0 events; the installed /srv/coa/server-data/dbc Spell.dbc governs. The jet is cast directly at the dummy, the way the proc casts it (the 5% chance is the proc_rate entry's claim); the spell crit is removed (984954) and the pre-resist hit is read (spell_damage_with_resist_total, cycle 5 lesson c5-B3), so only the amount is judged.",
+      "kind": "metric_delta",
+      "trigger_spell": 803178,
+      "target": "dummy",
+      "cast_power": 1500,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_with_resist_total",
+      "fields": {
+        "spell": 803178,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "wait_ms": 800,
+      "cast_in_before": false,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "quote": "dealing ${$803178m1+$803178ppl1+$spn*0.1+$AP*0.1} Nature damage."
+    },
+    {
+      "spell": 800878,
+      "name": "Ambush Predator (Burrow applies Skulk in Spider Form)",
+      "kind": "metric_delta",
+      "variant": "skulk_applied",
+      "label_suffix": "skulk_applied",
+      "quote": "Casting Burrow will now apply Skulk to you if you are in Spider Form.",
+      "trigger_spell": 806154,
+      "target": "caster",
+      "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 800843
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 800,
+      "expire_ms": 9500,
+      "void_on_cast_failure": true,
+      "observe_source": "Ambush Predator 800878 (passive, Attributes 192) is scripted: AscensionVenomancerAuras.cpp:76-83 (apply of Burrow 806154) casts Skulk 800843 on the player when the passive 800878 and Spider Form 800841 are both present. Burrow 806154 (CasterAuraSpell 803184, set by the harness as its precondition; 300000 ms cooldown reset by the scenario; Effect[0] stun for $d 8000 ms) is cast for real at the caster. Spider Form 800841 is a precondition fixture set by the harness (the subject is the Skulk, not the form). Control: the same cast before 800878 is learned. Skulk is absent 800 ms after the cast without the passive (0) and on the caster after it (1). Reference search 2026-12-01 (coa-history spell 800878, 800843, 806154, 186 logs): 800878: 0 events (passive); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 800878,
+      "name": "Ambush Predator (Burrow in Beetle Form applies no Skulk)",
+      "kind": "metric_delta",
+      "variant": "skulk_beetle",
+      "label_suffix": "skulk_beetle",
+      "quote": "Casting Burrow will now apply Skulk to you if you are in Spider Form.",
+      "trigger_spell": 806154,
+      "target": "caster",
+      "phase_auras": [
+        [
+          803183,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 800843
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 800,
+      "expire_ms": 9500,
+      "void_on_cast_failure": true,
+      "observe_source": "Ambush Predator 800878 (passive, Attributes 192) is scripted: AscensionVenomancerAuras.cpp:76-83 (apply of Burrow 806154) casts Skulk 800843 on the player when the passive 800878 and Spider Form 800841 are both present. Burrow 806154 (CasterAuraSpell 803184, set by the harness as its precondition; 300000 ms cooldown reset by the scenario; Effect[0] stun for $d 8000 ms) is cast for real at the caster. Beetle Form 803183 (also a source of 803184) replaces the Spider Form as the precondition fixture: the clause names Spider Form only. Control: the same cast before 800878 is learned. Skulk is absent 800 ms after the cast both without and with the passive (0 and 0), against 1 in skulk_applied. Reference search 2026-12-01 (coa-history spell 800878, 800843, 806154, 186 logs): 800878: 0 events (passive); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 800892,
+      "name": "Harden (the carapace decays over 10000 ms)",
+      "kind": "metric_delta",
+      "variant": "decay_duration",
+      "label_suffix": "decay_duration",
+      "quote": "decaying quickly over $800960d",
+      "trigger_spell": 800892,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          803183,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 800960
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 9300,
+      "expiry_wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          9100,
+          9500
+        ],
+        "expired": [
+          10300,
+          10800
+        ]
+      },
+      "observe_source": "Harden 800960 (DurationIndex 1 = 10000 ms, $800960d, SpellDuration.dbc; StackAmount 30) is raised to 15 stacks by Harden 800892 Effect[1] (AscensionVenomancerAbilities.cpp:320-323); Effect[2] SPELL_AURA_PERIODIC_TRIGGER_SPELL, EffectAmplitude 500 ms, removes one stack per tick (AscensionVenomancerAuras.cpp:251-258) and the aura 800892 ends when none is left. With the tooltip read as the carapace decaying over $800960d = 10000 ms, the aura 800960 is expected on the caster when read 9100 to 9500 ms after a real cast (game time; 9000 ms is 10% under) and gone when read 10300 to 10800 ms after it (11000 ms is 10% over); the before phase withholds the cast (control: absent). Beetle Form 803183 (CasterAuraSpell) is a precondition fixture set by the harness as in the reduction entry. The code removes the 15 stacks over 15 x 500 = 7500 ms, so the aura is gone before the first read: measured against the tooltip it is an alert. Measured end of the aura: a diagnostic variant of this entry (reads 6900 to 7300 ms present, 7700 to 8100 ms gone) passed in both runs, so 800960 ends at about 7500 ms, not 10000 ms; the live log shows the same decay (14 stacks 450 ms after the application, last stack removed 5.5 s after it with physical hits taken). Reference search 2026-12-01 (coa-history spell, 186 logs): 800892: 340 SPELL_CAST_SUCCESS in 72 logs; 800960: 340 SPELL_AURA_APPLIED, 340 SPELL_AURA_REMOVED and 4605 SPELL_AURA_REMOVED_DOSE (13.5 per cast, 15 stacks applied); 680839: 9744 SPELL_HEAL (min 0, max 285, mean 138) in 72 logs; raw log 2026-06-06-03.53.17: 800960 applied at 03:54:53.318, 14 stacks left at .766 and removed at 03:54:58.790 (5.5 s, with physical hits taken); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 800892,
+      "name": "Harden (each removed stack heals 1% of maximum health: 15 stacks, 15%)",
+      "kind": "metric_delta",
+      "variant": "stack_heal",
+      "label_suffix": "stack_heal",
+      "quote": "and healing for $680839s1% maximum health each time a stack is removed.",
+      "trigger_spell": 800892,
+      "target": "caster",
+      "cast_in_before": false,
+      "caster_health_pct": 10,
+      "phase_auras": [
+        [
+          803183,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 680839,
+        "target": "caster"
+      },
+      "ratio_to_metric": {
+        "metric": "max_health",
+        "fields": {}
+      },
+      "before_expected": 0,
+      "expected": 0.15,
+      "after_at_least": 0.14,
+      "after_at_most": 0.16,
+      "wait_ms": 9000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Harden 680839 Effect[0] SPELL_EFFECT_HEAL_PCT, BasePoints 0 + die 1 = 1 ($680839s1 = 1, % of maximum health), cast on the caster by each periodic tick that removes a stack of 800960 (AscensionVenomancerAuras.cpp:251-258, 15 ticks of 500 ms for the 15 stacks raised by 800892 Effect[1]). The caster is held at 10% health so no heal is overheal, Beetle Form 803183 (CasterAuraSpell) is a precondition fixture and 984954 removes spell crits. One real cast: the heals of 680839 over 9000 ms (all 15 stacks, none lost to physical hits) total 15 x 1% = 15% of the caster's maximum health, read as the total divided by max_health in [0.14, 0.16] (each heal truncates to a whole number); 0 uncast (control), none, one tick (0.01) or 2% per stack (0.30) miss it. Reference search 2026-12-01 (coa-history spell, 186 logs): 800892: 340 SPELL_CAST_SUCCESS in 72 logs; 800960: 340 SPELL_AURA_APPLIED, 340 SPELL_AURA_REMOVED and 4605 SPELL_AURA_REMOVED_DOSE (13.5 per cast, 15 stacks applied); 680839: 9744 SPELL_HEAL (min 0, max 285, mean 138) in 72 logs; raw log 2026-06-06-03.53.17: 800960 applied at 03:54:53.318, 14 stacks left at .766 and removed at 03:54:58.790 (5.5 s, with physical hits taken); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 502981,
+      "name": "Green Salve (the seek heal picks the lowest-health other ally)",
+      "kind": "ally_heal_reach",
+      "variant": "seek_lowest",
+      "label_suffix": "seek_lowest",
+      "quote": "this will seek another nearby ally with the lowest health",
+      "allies": [
+        {
+          "id": "low",
+          "dx": 3,
+          "dy": 0,
+          "health": 1000,
+          "maximum": 200000
+        },
+        {
+          "id": "salve",
+          "dx": 12,
+          "dy": 0,
+          "health": 500,
+          "maximum": 200000
+        },
+        {
+          "id": "high",
+          "dx": 20,
+          "dy": 0,
+          "health": 100000,
+          "maximum": 200000
+        }
+      ],
+      "casts": [
+        {
+          "spell": 502981,
+          "target": "salve",
+          "watch_ms": 6800,
+          "poll_ms": 400,
+          "refill_power": 1500
+        }
+      ],
+      "checks": [
+        {
+          "name": "seek_lowest",
+          "judge": "reach",
+          "spell": 803529,
+          "reference": "low",
+          "minimum": 1,
+          "healed": [
+            "low"
+          ],
+          "unhealed": [
+            "high"
+          ]
+        }
+      ],
+      "observe_source": "Green Salve 502981 Effect[1] SPELL_AURA_PERIODIC_TRIGGER_SPELL_WITH_VALUE (5999 ms) casts the seek heal 803529 at the first of the grouped allies within 10 yd of the target other than the target (AscensionVenomancerAuras.cpp:311-325, Allies() with Radius(803529) = radius index 13 = 10 yd, then allies.remove(target), front()). Three grouped allies stand on a line: low (3 yd) at 1000 of 200000 health, salve (12 yd, the Green Salve target) at 500, the lowest of all, and high (20 yd) at 100000, 8 yd from salve (a candidate) and 17 yd from low (outside the 10 yd of low). After one real cast at salve the seek heal must reach low, the lowest other ally, and never high: had the pick been high, high would take the heal. Counts of 803529 over 6800 ms. salve is not judged: 803529 also has TargetB TARGET_UNIT_DEST_AREA_ALLY with MaxAffectedTargets 1, so one random ally within 10 yd of low can take a second heal (an earlier layout with high 5 yd from low read high healed in one run of two: an observation, not a claim). The 0 of high has no witness heal; it stands 17 yd from low on the same line, a placement fault that keeps out only high is unlikely. The amount of 803529 is the standing alert Q-v-8 and is not judged here. Reference search 2026-12-01 (coa-history spell, 186 logs): 502981: 151 SPELL_CAST_FAILED in 1 log; 803529: 713 SPELL_HEAL (171 crits, min 69, max 993, mean 231) in 17 logs; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 630868,
+      "name": "Rejuvenating Venom (the heal over time lasts 6000 ms: expiry pair)",
+      "kind": "metric_delta",
+      "variant": "hot_duration",
+      "label_suffix": "hot_duration",
+      "quote": "over $630869d.",
+      "trigger_spell": 630869,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "ally",
+      "metric": "aura",
+      "fields": {
+        "spell": 630869,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 5700,
+      "expiry_wait_ms": 650,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          5550,
+          5850
+        ],
+        "expired": [
+          6200,
+          6550
+        ]
+      },
+      "observe_source": "Rejuvenating Venom helper 630869 (DurationIndex 32 = 6000 ms, $630869d, SpellDuration.dbc; Effect[0] aura 8 SPELL_AURA_PERIODIC_HEAL, Amplitude 2000 ms, TargetA TARGET_UNIT_DEST_AREA_ALLY radius index 10 = 30 yd, MaxAffectedTargets 1) is cast directly at the grouped ally, as the heal_base entry does: the proc that normally casts it (20% on a cast) is the rate claim. The ally stands 35 yd from the caster, so the caster is no candidate of the one-target pick and the ally takes the heal. The aura 630869 is on the ally when read 5550 to 5850 ms after the cast (game time; 5400 ms is 10% under) and gone when read 6200 to 6550 ms after it (6600 ms is 10% over); the before phase withholds the cast (control: absent). Reference search 2026-12-01 (coa-history spell, 186 logs): 630869: 9991 SPELL_PERIODIC_HEAL, 2029 SPELL_AURA_APPLIED and 2029 SPELL_AURA_REMOVED in 61 logs; the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "cast_power": 1500,
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 35
+      },
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 630868,
+      "name": "Rejuvenating Venom (the heal reaches 30 yd around the target)",
+      "kind": "ally_heal_reach",
+      "variant": "hot_radius",
+      "label_suffix": "hot_radius",
+      "quote": "within $630869a1 yds of your target",
+      "allies": [
+        {
+          "id": "center",
+          "dx": 35,
+          "dy": 0
+        },
+        {
+          "id": "inside",
+          "dx": 5.5,
+          "dy": 0
+        },
+        {
+          "id": "outside",
+          "dx": 4.5,
+          "dy": 0
+        }
+      ],
+      "casts": [
+        {
+          "spell": 630869,
+          "target": "center",
+          "watch_ms": 2200,
+          "poll_ms": 550
+        },
+        {
+          "spell": 630869,
+          "target": "center",
+          "watch_ms": 2200,
+          "poll_ms": 550
+        },
+        {
+          "spell": 630869,
+          "target": "center",
+          "watch_ms": 2200,
+          "poll_ms": 550
+        },
+        {
+          "spell": 630869,
+          "target": "center",
+          "watch_ms": 2200,
+          "poll_ms": 550
+        },
+        {
+          "spell": 630869,
+          "target": "center",
+          "watch_ms": 2200,
+          "poll_ms": 550
+        },
+        {
+          "spell": 630869,
+          "target": "center",
+          "watch_ms": 2200,
+          "poll_ms": 550
+        },
+        {
+          "spell": 630869,
+          "target": "center",
+          "watch_ms": 2200,
+          "poll_ms": 550
+        },
+        {
+          "spell": 630869,
+          "target": "center",
+          "watch_ms": 2200,
+          "poll_ms": 550
+        },
+        {
+          "spell": 630869,
+          "target": "center",
+          "watch_ms": 2200,
+          "poll_ms": 550
+        },
+        {
+          "spell": 630869,
+          "target": "center",
+          "watch_ms": 2200,
+          "poll_ms": 550
+        },
+        {
+          "spell": 630869,
+          "target": "center",
+          "watch_ms": 2200,
+          "poll_ms": 550
+        },
+        {
+          "spell": 630869,
+          "target": "center",
+          "watch_ms": 2200,
+          "poll_ms": 550
+        },
+        {
+          "spell": 630869,
+          "target": "center",
+          "watch_ms": 2200,
+          "poll_ms": 550
+        },
+        {
+          "spell": 630869,
+          "target": "center",
+          "watch_ms": 2200,
+          "poll_ms": 550
+        }
+      ],
+      "checks": [
+        {
+          "name": "hot_radius",
+          "judge": "reach",
+          "spell": 630869,
+          "reference": "inside",
+          "minimum": 1,
+          "healed": [
+            "inside"
+          ],
+          "unhealed": [
+            "outside"
+          ]
+        }
+      ],
+      "observe_source": "Rejuvenating Venom helper 630869 Effect[0] SPELL_AURA_PERIODIC_HEAL (2000 ms), TargetA TARGET_UNIT_DEST_AREA_ALLY, EffectRadiusIndex 10 = 30 yd ($630869a1), MaxAffectedTargets 1. WorldObjectSpellAreaTargetCheck (Spell.cpp:9481-9497) tests a destination-referenced area by exact distance to the centre, adding the target's combat reach only for a player caster and a target not controlled by a player, so the edge is exactly 30 yd between ally centres. The helper is cast directly at the grouped ally center, as the heal_base entry does (the 20% proc is the rate claim); center stands 35 yd from the caster (no candidate), inside 29.5 yd and outside 30.5 yd from center (0.5 yd either side of the edge, the radius_edge margin of ADR 0592), both on the line to the caster at 5.5 and 4.5 yd from it. Fourteen casts 2200 ms apart: each picks one of the allies within 30 yd, so inside is healed in at least one of them with probability 1 - 2^-14 and outside never. The 0 of outside has no witness heal: a placement fault that keeps out only outside, 1 yd from inside on the same line, is unlikely and a wider search would alert. Reference search 2026-12-01 (coa-history spell, 186 logs): 630869: 9991 SPELL_PERIODIC_HEAL, 2029 SPELL_AURA_APPLIED in 61 logs; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 800878,
+      "name": "Ambush Predator (Burrow cooldown is cut 1000 ms per tick, 4000 ms over 4 ticks)",
+      "kind": "metric_delta",
+      "variant": "cooldown_cut",
+      "label_suffix": "cooldown_cut",
+      "quote": "you reduce the cooldown of Burrow by $/1000;802825S1 sec.",
+      "trigger_spell": 806154,
+      "target": "caster",
+      "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 806154
+      },
+      "before_expected": 296000,
+      "expected": 292000,
+      "expected_gain": -4000,
+      "tolerance": 250,
+      "wait_ms": 4000,
+      "expire_ms": 9500,
+      "void_on_cast_failure": true,
+      "observe_source": "Ambush Predator 800878 Effect[1] aura 23 made SPELL_AURA_PERIODIC_DUMMY (AscensionVenomancerContracts.cpp:199-202), EffectAmplitude 1000 ms ($T2): each tick with Skulk 800843 on the player calls Reduce(player, Burrow 806154, |Amount(802825)|) (AscensionVenomancerAuras.cpp:241-245); 802825 Effect[0] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN, BasePoints -1001 + 1 = -1000 ms ($/1000;802825S1 = 1 sec, Spell.dbc). Burrow 806154 (RecoveryTime 300000 ms, CasterAuraSpell 803184) is cast for real with the Spider Form fixture 800841 in both phases, 4000 ms before the read of its remaining cooldown (cooldown_ms). Without the passive (before) the cooldown reads 295994 (no Skulk, no tick); with it (after) the cast applies Skulk (skulk_applied) and 4 ticks cut the cooldown to 291994: a gain of -4000 in both runs, tolerance 250. The ticks come every 1000 ms (tick_period entry) at an offset of about 0.5 s from the cast: diagnostic reads at 3600 and 4400 ms gave the same -4000 in both runs (4 ticks, not 3 or 5), so the 4000 ms read is 0.4 s from the next tick either way. The band excludes no cut (0), 3 or 5 ticks of 1000 (-3000, -5000), a cut 10% off per tick (-3600, -4400) and a doubled cut (-8000). Reference search 2026-12-01 (coa-history spell 800878, 802825, 806154, 186 logs): 0 events (passive and helper); the installed /srv/coa/server-data/dbc Spell.dbc governs."
     }
   ],
   "player_observations": [],
