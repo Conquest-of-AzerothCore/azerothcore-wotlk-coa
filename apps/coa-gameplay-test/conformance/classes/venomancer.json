@@ -12608,6 +12608,54 @@
       "observe_source": "SMSG_MOVE_FEATHER_FALL is opcode 0x0F2 = 242 (Opcodes.h:272); Unit::SetFeatherFall sends it to the player's own session (Unit.cpp:18399-18431) when aura 105 FEATHER_FALL lands, here from helper 520330 cast by the 520307 shapeshift script (AscensionVenomancerWasp.cpp:34-39); the harness counts it per actor (ObserveExtensionPacket, CoAGameplayTest.cpp:1750-1774). Uncast control reads 0 packets; 1500 ms after a real cast of 520307 exactly 1 (one feather-fall order). Reference search 2026-11-30: coa-history spell (186 logs) 520307: 3 casts, 3 aura applications in 3 logs; skill_line_ability.csv and coabuildhub spells_master_index.json list it; installed Spell.dbc governs."
     },
     {
+      "spell": 520307,
+      "kind": "metric_delta",
+      "trigger_spell": 520307,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "metric": "server_packets",
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Venomwing Form (the server orders the hover)",
+      "variant": "hover_order",
+      "label_suffix": "hover_order",
+      "quote": "allowing you to hover",
+      "fields": {
+        "opcode": 244
+      },
+      "expected": 1,
+      "observe_source": "520307 Effect[2] is aura 106 SPELL_AURA_HOVER (Spell.dbc). On a client-controlled player Unit::SetHover sends SMSG_MOVE_SET_HOVER (0x0F4 = 244, Opcodes.h:274) to the player's own session and leaves MOVEMENTFLAG_HOVER to the client acknowledgement (Unit.cpp:18447-18490), which the harness never sends, so the order is the server-side reading; the harness counts it per actor since shared ADR 1422 (ObserveExtensionPacket, CoAGameplayTest.cpp, owner ruling O-13). Uncast control reads 0 packets; 1500 ms after a real cast of 520307 exactly 1. Reference search 2026-12-01: coa-history spell (186 logs) 520307: 3 casts, 3 aura applications in 3 logs (a combat log writes no movement order); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 520307,
+      "kind": "metric_delta",
+      "trigger_spell": 520307,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "metric": "server_packets",
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Venomwing Form (the hover grants no flight)",
+      "variant": "no_flight",
+      "label_suffix": "no_flight",
+      "quote": "allowing you to hover",
+      "fields": {
+        "opcode": 835
+      },
+      "expected": 0,
+      "observe_source": "Owner ruling O-13: flying is not possible in this game version. 520307 (aura 31 speed, 106 hover, 36 shapeshift) and its helper 520330 (aura 104 water walk, 105 feather fall, 311) carry no aura 201 SPELL_AURA_FLY or 206-211 flight speed (Spell.dbc), so no SMSG_MOVE_SET_CAN_FLY (0x343 = 835, Opcodes.h:865) is sent: 0 in the uncast control and 0 1500 ms after a real cast. Positive control of the packet count: Wasp Form 805141 fly (SMSG_MOVE_SET_CAN_FLY 0 to 1 in Hellfire Peninsula). Reference search 2026-12-01: coa-history spell (186 logs) 520307: 3 casts, 3 aura applications in 3 logs (a combat log writes no movement order); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
       "spell": 570123,
       "name": "Mantid Descent (the ally gets the slow-fall order)",
       "kind": "metric_delta",
