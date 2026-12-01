@@ -444,6 +444,24 @@ class aura_ascension_witch_doctor_lifecycle : public AuraScript
     }
 };
 
+bool ModelChanged(Player* player)
+{
+    if (player->HasAuraType(SPELL_AURA_TRANSFORM))
+        return true;
+    for (AuraEffect const* form : player->GetAuraEffectsByType(SPELL_AURA_MOD_SHAPESHIFT))
+        if (player->GetModelForForm(ShapeshiftForm(form->GetMiscValue()), form->GetId()))
+            return true;
+    return false;
+}
+
+void SyncBackCauldron(Player* player)
+{
+    if (!player->HasAura(Brewer) || ModelChanged(player))
+        player->RemoveAurasDueToSpell(BackCauldron);
+    else if (!player->HasAura(BackCauldron))
+        player->AddAura(BackCauldron, player);
+}
+
 class witch_doctor_update : public UnitScript
 {
   public:
@@ -461,6 +479,7 @@ class witch_doctor_update : public UnitScript
         PruneSummons(player);
         SyncIngredients(player);
         SyncReplacements(player);
+        SyncBackCauldron(player);
         if (AuraEffect* gift = player->GetAuraEffect(Gift, EFFECT_0))
             gift->ChangeAmount(HasSummon(player, NpcMimic) ? Amount(Gift) : 0);
         if (AuraEffect* voice = player->GetAuraEffect(Voice, EFFECT_2))
