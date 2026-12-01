@@ -17,13 +17,13 @@ abuse it answers is a battleground one, and the owner found that scope too wide.
 
 Owner ruling of 2026-12-01:
 
-- In battlegrounds, every rank is refused with `SPELL_FAILED_NOPATH` when the destination is more than 6 yd above
+- In battlegrounds, every rank is refused with `SPELL_FAILED_NOPATH` when the destination is more than 8 yd above
   the caster.
 - Arenas and all other maps have no climb limit.
 - The rank 1 arc ruling of 1336 stands: rank 1 takes the arc values of rank 2 (807615) at load, on every map.
 
 ## Consequences
 
-- Legitimate battleground leaps onto ledges higher than 6 yd are refused too.
+- Legitimate battleground leaps onto ledges higher than 8 yd are refused too.
 - Several short climbs can still be chained, one cooldown each.
-- 6 yd is a chosen value, not one read from client data.
+- 8 yd is a chosen value, not one read from client data.

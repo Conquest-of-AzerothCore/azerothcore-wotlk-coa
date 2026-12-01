@@ -17,7 +17,7 @@
 namespace
 {
 using namespace AscensionPyromancer;
-constexpr float DragonLeapMaxClimb = 6.0f;
+constexpr float DragonLeapMaxClimb = 8.0f;
 constexpr uint32 selected[] = {802168, 520927, 573284, 520823, 524707, 806783, 707478};
 bool Select(uint32 id, SpellInfo const* info)
 {

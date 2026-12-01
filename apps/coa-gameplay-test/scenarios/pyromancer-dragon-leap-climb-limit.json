@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "name": "Dragon Leap refuses climbs above 6 yd in battlegrounds only and rank 1 uses the later ranks' arc",
+  "name": "Dragon Leap refuses climbs above 8 yd in battlegrounds only and rank 1 uses the later ranks' arc",
   "contract": [
     "Owner ruling 2026-12-01: Dragon Leap 806611 and its ranks are refused, in battlegrounds only, when the",
-    "chosen point is more than 6 yd above the caster, because players climbed unreachable hills in Warsong Gulch.",
+    "chosen point is more than 8 yd above the caster, because players climbed unreachable hills in Warsong Gulch.",
     "Elsewhere the leap is unchanged. The climb cast here is the reported one. SPELL_FAILED_NOPATH is 56.",
-    "Owner ruling 2026-12-01: every rank jumps with the arc of ranks 2-6 (807615 effect 1 MiscValue 55: 5.6 yd minimum",
+    "Owner ruling 2026-12-01: every rank jumps with the arc of ranks 2-6 (807615 effect 1 MiscValue 55: 5.8 yd minimum",
     "height), on every map, instead of rank 1's own 100 (10 yd)."
   ],
   "timeout_ms": 300000,
@@ -96,13 +96,13 @@
     },
     {
       "action": "cast",
-      "label": "Rank 1 outside battlegrounds: leap 7.5 yd uphill",
+      "label": "Rank 1 outside battlegrounds: leap 9.5 yd uphill",
       "actor": "pyro",
       "spell": 806611,
       "destination": {
         "x": -8912.41,
         "y": -115.853,
-        "z": 89.8711
+        "z": 91.8711
       }
     },
     {
@@ -111,7 +111,7 @@
     },
     {
       "action": "assert",
-      "label": "Outside battlegrounds a climb above 6 yd is accepted",
+      "label": "Outside battlegrounds a climb above 8 yd is accepted",
       "actor": "pyro",
       "metric": "cast_failure",
       "spell": 806611,
@@ -328,6 +328,29 @@
     },
     {
       "action": "cast",
+      "label": "Rank 1: climb of 9 yd",
+      "actor": "pyro",
+      "spell": 806611,
+      "destination": {
+        "x": 1079.7069,
+        "y": 1394.6947,
+        "z": 333.4029
+      }
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Rank 1: a climb above 8 yd is refused in a battleground",
+      "actor": "pyro",
+      "metric": "cast_failure",
+      "spell": 806611,
+      "equals": 56
+    },
+    {
+      "action": "cast",
       "label": "Rank 1: climb of 7 yd",
       "actor": "pyro",
       "spell": 806611,
@@ -339,34 +362,11 @@
     },
     {
       "action": "wait",
-      "ms": 300
-    },
-    {
-      "action": "assert",
-      "label": "Rank 1: a climb above 6 yd is refused in a battleground",
-      "actor": "pyro",
-      "metric": "cast_failure",
-      "spell": 806611,
-      "equals": 56
-    },
-    {
-      "action": "cast",
-      "label": "Rank 1: climb of 5 yd",
-      "actor": "pyro",
-      "spell": 806611,
-      "destination": {
-        "x": 1079.7069,
-        "y": 1394.6947,
-        "z": 329.4029
-      }
-    },
-    {
-      "action": "wait",
       "ms": 2000
     },
     {
       "action": "assert",
-      "label": "Rank 1: a climb under 6 yd is accepted in a battleground",
+      "label": "Rank 1: a climb under 8 yd is accepted in a battleground",
       "actor": "pyro",
       "metric": "cast_failure",
       "spell": 806611,
