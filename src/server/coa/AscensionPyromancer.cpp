@@ -341,6 +341,8 @@ void Spread(Player* player, Unit* source, std::initializer_list<uint32> roots, u
                     copy->SetStackAmount(aura->GetStackAmount());
                     copy->SetMaxDuration(aura->GetMaxDuration());
                     copy->SetDuration(aura->GetDuration());
+                    if (Named(copy->GetSpellInfo(), BlazeRoot))
+                        SyncBlazeHealingReduction(player, target, copy);
                     for (uint32 key : {704856u, aura->GetId(), aura->GetId() + 1})
                         copy->SetScriptValue(key, aura->GetScriptValue(key));
                     for (uint8 i = 0; i < MAX_SPELL_EFFECTS; ++i)

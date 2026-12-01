@@ -11,7 +11,9 @@
     "each Stormbringer's last Drown target and adds one Drowning stack there for every Conductive generated while",
     "that Drown lasts. Two Shocks on a second enemy give the drowned enemy two stacks and the second enemy none;",
     "seeded to the cap, a third Shock keeps it at 8 (effect amount 8 x 80 = 640), and the final hit clears the",
-    "stacks. Three 1.5 s Shocks fit inside Drown's 7.9 s."
+    "stacks. Three 1.5 s Shocks fit inside Drown's 7.9 s. A second Drown with no Conductive gives a zero-stack",
+    "final hit: eight stacks make the first hit 7.4x the second, so their sum over the first is 1 + 1/7.4 =",
+    "1.135, bounded at 1.05-1.30 for a crit on either hit; equal hits would give 1.5-3."
   ],
   "timeout_ms": 90000,
   "players": [
@@ -219,6 +221,67 @@
       "spell": 806406,
       "equals": 0,
       "within_ms": 1000
+    },
+    {
+      "action": "snapshot",
+      "label": "Damage of the eight-stack final hit",
+      "actor": "storm",
+      "metric": "spell_damage_total",
+      "spell": 806408,
+      "save_as": "eight_stack_hit"
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "storm",
+      "spell": 806407
+    },
+    {
+      "action": "set_power",
+      "actor": "storm",
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "storm",
+      "spell": 806407,
+      "target": "drowned"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: a second Drown lands with no Conductive generated",
+      "actor": "drowned",
+      "metric": "aura",
+      "spell": 806407,
+      "caster": "storm",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "BASELINE: the second Drown carries no Drowning stacks",
+      "actor": "drowned",
+      "metric": "aura",
+      "spell": 806406,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the zero-stack final hit lands",
+      "actor": "storm",
+      "metric": "spell_damage_count",
+      "spell": 806408,
+      "min": 2,
+      "within_ms": 9000
+    },
+    {
+      "action": "assert",
+      "label": "The eight-stack hit is about 7.4 times the zero-stack hit (sum over the eight-stack hit 1.05-1.30)",
+      "actor": "storm",
+      "metric": "spell_damage_total",
+      "spell": 806408,
+      "ratio_to": "eight_stack_hit",
+      "min": 1.05,
+      "max": 1.3
     }
   ]
 }

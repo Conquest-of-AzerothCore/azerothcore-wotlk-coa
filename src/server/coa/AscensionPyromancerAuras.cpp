@@ -98,14 +98,14 @@ class aura_ascension_pyromancer_lifecycle : public AuraScript
         if (!First(effect))
             return;
         Player* player = Owner(GetCaster());
+        if (Named(GetSpellInfo(), BlazeRoot))
+            GetTarget()->RemoveAurasDueToSpell(BlazeHealingReduction, player ? player->GetGUID() : GetCasterGUID());
         if (!player)
             return;
         uint32 id = GetId();
         bool expired = GetTargetApplication()->GetRemoveMode() == AURA_REMOVE_BY_EXPIRE;
         if (id == 680842)
             GetTarget()->RemoveAurasDueToSpell(503807, player->GetGUID());
-        if (Named(GetSpellInfo(), BlazeRoot))
-            GetTarget()->RemoveAurasDueToSpell(BlazeHealingReduction, player->GetGUID());
         if (id == 807944 && expired && !player->HasAura(706860))
             HealArea(player, 806742);
         if (GetTarget() != player)
