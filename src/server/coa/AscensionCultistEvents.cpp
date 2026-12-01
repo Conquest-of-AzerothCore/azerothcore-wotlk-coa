@@ -279,7 +279,11 @@ class aura_ascension_cultist_event : public AuraScript
                 uint32 lifetime = ModifiedDuration(player, NzothTentacleSummon);
                 std::vector<TempSummon*> tentacles = PresenceTentacles(player);
                 for (TempSummon* tentacle : tentacles)
+                {
                     tentacle->SetTimer(lifetime);
+                    if (target && tentacle->AI())
+                        tentacle->AI()->SetGUID(target->GetGUID());
+                }
                 for (std::size_t count = tentacles.size(); count < PresenceOfNzothTentacles; ++count)
                     Summon(player, 500464, player->GetPosition(), lifetime, target, id);
                 break;
