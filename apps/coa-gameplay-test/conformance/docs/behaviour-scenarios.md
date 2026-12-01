@@ -1879,10 +1879,10 @@ arm, with a learn and a cooldown reset each, instead of a `set_aura` fixture. Li
 (which must heal nothing) and cannot be combined with `damage_also_spell`. Vampiric Tonic 802276 heals through 802271
 for its stated share of the Physical damage dealt by a Heartseeking Bolt cast inside its window.
 
-`damage_spell` (ADR 1394) names the spell whose `spell_damage_total` on the dummy is the damage read, in both arms,
+`damage_spell` (ADR 1436) names the spell whose `spell_damage_total` on the dummy is the damage read, in both arms,
 when the cast spell deals none itself (default the cast spell); it combines with `auras` and `prelude_casts`.
 Endbringer 800922's Dirge 803839 deals no damage: Effect 142 triggers the strike 801311 per hand, and each 801311 hit
-heals through Endbringing 520419. `wait_ms` (ADR 1394, default 0) adds a wait after every cast, before its reads, for
+heals through Endbringing 520419. `wait_ms` (ADR 1436, default 0) adds a wait after every cast, before its reads, for
 a heal that comes with periodic ticks: Deathwind 502994's leech (aura 53, amplitude 2000, 10 s) heals 25% of each
 tick. Without either field the scenario is unchanged.
 Under mentor ruling M-r4-5, a `damage_spell` other than the cast spell must be triggered by a Spell.dbc effect of the
