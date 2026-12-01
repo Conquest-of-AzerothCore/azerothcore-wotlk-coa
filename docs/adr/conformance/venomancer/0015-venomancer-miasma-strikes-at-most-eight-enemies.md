@@ -26,6 +26,11 @@ Cause: `DynObjAura::FillTargetMap` applies no MaxAffectedTargets, so every enemy
 
 ## Consequences
 
-- Regression: `570208 cloud_targets behaviour_fixed_count` (7 extra dummies besides the primary, 8 extra offered).
+- Regression: `570208 behaviour_metric_delta cloud_targets` (one Miasma at a dummy with eight more inside the cloud:
+  the Miasma aura summed over the nine reads 8; 0 before the cast, the control). It replaces the c5-B4 `fixed_count`
+  entry `570208 cloud_targets behaviour_fixed_count`.
 - Which eight hold the cloud follows the order of the engine's target map (by unit address), not the distance to the
-  cloud's centre; the regression counts the extra dummies of each cast that struck the primary.
+  cloud's centre, so the primary target can be the one left out: the first prove run showed the first cloud leaving
+  out the primary and a later cloud taking it (a unit already holding the caster's Miasma keeps that application),
+  which a count of extra dummies on casts that strike the primary cannot judge. The regression sums one cloud's
+  applications over all nine instead.

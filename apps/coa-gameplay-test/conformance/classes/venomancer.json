@@ -16039,11 +16039,11 @@
         "target": "dummy"
       },
       "before_expected": 0,
-      "expected": 2,
+      "expected": 3,
       "tolerance": 0,
       "wait_ms": 4600,
       "expire_ms": 500,
-      "observe_source": "Miasma 570208 (PERSISTENT_AREA_AURA, Effect[0] aura 3 PERIODIC_DAMAGE, EffectAmplitude 2000, DurationIndex 29 = 12000 ms, radius index 14 = 8 yd, MaxAffectedTargets 8) is cast by AscensionVenomancerAuras.cpp at the target unit (TargetA 53 TARGET_DEST_TARGET_ENEMY places the cloud on it) when Withering Venom is applied to a Spider Form caster that has Serpent Lord 805104. One real Withering Venom 707090 at the dummy (Spider Form is its CasterAuraSpell, set by the harness; spell crit removed 984954, no resist 823764), the Miasma's damage events at the dummy counted 4600 ms later: ticks at 2000 and 4000 ms make 2, before Serpent Lord is learned 0 (the before phase makes no cast, the control), so a missing cloud or a second one (4) fails. Reference search 2026-12-01: coa-history spell 570208 (186 logs): 0 events (no cast in the logs); ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust) Serpent Lord 29-77-2-9 \"and causes it to create a Miasma\" (older state); the installed /srv/coa/server-data/dbc Spell.dbc governs. After Venomancer ADR 0014 (Withering Venom casts 570208 at the target unit, AscensionVenomancerAuras.cpp Apply), the cast lands; before it, result.json showed 570208 refused with reason 27 and 0 events.",
+      "observe_source": "Miasma 570208 (PERSISTENT_AREA_AURA, Effect[0] aura 3 PERIODIC_DAMAGE, EffectAmplitude 2000, DurationIndex 29 = 12000 ms, radius index 14 = 8 yd, MaxAffectedTargets 8, AttributesEx5 0x200 SPELL_ATTR5_EXTRA_INITIAL_PERIOD: a tick on apply, SpellAuraEffects.cpp) is cast by AscensionVenomancerAuras.cpp at the target unit (TargetA 53 TARGET_DEST_TARGET_ENEMY places the cloud on it) when Withering Venom is applied to a Spider Form caster that has Serpent Lord 805104 (Venomancer ADR 0014). One real Withering Venom 707090 at the dummy (Spider Form is its CasterAuraSpell, set by the harness; spell crit removed 984954, no resist 823764), the Miasma's damage events at the dummy counted 4600 ms later: ticks on apply and at 2000 and 4000 ms make 3, before Serpent Lord is learned 0 (the before phase makes no cast, the control), so a missing cloud (0) or a second cloud ticking on the same dummy (6) fails. Before the fix the cast was refused (result.json: 570208 reason 27, 0 events); the earlier expectation of 2 left out the tick on apply. Reference search 2026-12-01: coa-history spell 570208 (186 logs): 0 events (no cast in the logs); ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust) Serpent Lord 29-77-2-9 \"and causes it to create a Miasma\" (older state); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
       "cast_in_before": false
     },
     {
@@ -16124,17 +16124,40 @@
     },
     {
       "spell": 570208,
-      "name": "Serpent Lord (the Miasma strikes the target and 7 more enemies within it)",
-      "kind": "fixed_count",
+      "name": "Miasma (the cloud holds 8 of 9 enemies inside it)",
+      "kind": "metric_delta",
       "variant": "cloud_targets",
       "label_suffix": "cloud_targets",
       "quote": "to $i enemies within it",
-      "expected": 7,
-      "radius": 8.0,
-      "cast_spell": 570208,
-      "target_rank": 570208,
-      "settle_ms": 2600,
-      "radius_reason": "Miasma 570208 (cast directly at the first dummy, as Contagion's burst 503857 is: the Withering Venom route is the miasma_created entry) Effect[0] PERSISTENT_AREA_AURA, TargetA TARGET_DEST_TARGET_ENEMY, EffectRadiusIndex 14 (8 yd) and MaxAffectedTargets 8 ($i): the cloud strikes the dummy and 7 more inside 8 yd of it (8 enemies in all, the count includes the primary as for Contagion 503851) and never the extra dummies beyond that count (9 are offered inside the radius, one more stands beyond it). The ground aura applies no MaxAffectedTargets by itself (DynObjAura::FillTargetMap); the class AuraScript aura_ascension_venomancer_miasma (DoCheckAreaTarget, bound to 570208 by spell_script_names, Venomancer ADR 0015) admits a new target only while fewer than 8 hold the cloud. Before it, the B4 pair read 8 extra dummies on every cast (9 struck). Reference search 2026-12-01: coa-history spell 570208 (186 logs): 0 events (no cast in the logs); ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust) Serpent Lord 29-77-2-9 (no target count in the older text); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+      "trigger_spell": 570208,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 1500,
+      "area_dummies": [
+        1,
+        1.5,
+        2,
+        2.5,
+        3.5,
+        4,
+        4.5,
+        5
+      ],
+      "area_sum": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 570208,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 8,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Miasma 570208 MaxAffectedTargets 8 ($i; Spell.dbc), radius index 14 = 8 yd. The dummy stands 3 yd from the caster and eight area dummies at 1 to 5 yd on its line (at most 2 yd from it), so nine enemies stand inside the cloud cast at the dummy. One real Miasma cast (2000 ms cast time, harness mana 1500 for its 10% base mana cost); 3000 ms after the cast command the Miasma aura from the caster is read on the dummy and each area dummy and summed (area_sum): 8 expected, 0 before (no cast, the control). It excludes no cloud (0) and an uncapped cloud (9, the c5-B4 reading). The ground aura applies no MaxAffectedTargets by itself (DynObjAura::FillTargetMap); the class AuraScript aura_ascension_venomancer_miasma (DoCheckAreaTarget, bound to 570208 by spell_script_names, Venomancer ADR 0015) admits a new target only while fewer than 8 hold the cloud. Which eight hold it follows the engine's target map order, so the sum over all nine is judged, not the primary's share (a fixed_count entry counting extra dummies on casts that strike the primary read 8 extras because a later cloud took the primary the first cloud had left out). Reference search 2026-12-01: coa-history spell 570208 (186 logs): 0 events (no cast in the logs); ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust) Serpent Lord 29-77-2-9 (no target count in the older text); the installed /srv/coa/server-data/dbc Spell.dbc governs."
     },
     {
       "spell": 805104,

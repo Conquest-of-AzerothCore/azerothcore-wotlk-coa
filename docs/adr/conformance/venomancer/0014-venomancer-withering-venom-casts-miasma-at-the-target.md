@@ -25,5 +25,6 @@ The hook calls `Cast(player, target, 570208)`.
 
 ## Consequences
 
-Regression: `805104 behaviour_metric_delta miasma_created` (two Miasma ticks on the dummy 4600 ms after a Withering
-Venom; 0 before Serpent Lord is learned, the control).
+Regression: `805104 behaviour_metric_delta miasma_created` (three Miasma ticks on the dummy 4600 ms after a Withering
+Venom: one on apply, 570208 carries SPELL_ATTR5_EXTRA_INITIAL_PERIOD, then at 2000 and 4000 ms; 0 before Serpent Lord
+is learned, the control). The c5-B4 entry expected two: it left out the tick on apply.
