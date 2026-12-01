@@ -277,6 +277,133 @@
       "resurrect": true,
       "resurrect_amounts": true,
       "observe_source": "Spell.dbc 803635 Effect[0] 113 SPELL_EFFECT_RESURRECT_NEW, EffectBasePoints 819 + DieSides 1 = 820 health ($s1), EffectMiscValue 1030 mana ($q1). The dead ally answers CMSG_RESURRECT_RESPONSE 348 before any cast and stays dead (control); after the cast made in combat it answers again and must be alive, with health and mana read with its regeneration off. Necromancer 803605 is the same shape (ADR 0537)."
+    },
+    {
+      "spell": 570124,
+      "name": "Grace of the Moon (a grouped ally walks on water)",
+      "kind": "aura_presence",
+      "quote": "Grant the grace of the moon to nearby allies, allowing them to walk on water.",
+      "metric": "water_walk",
+      "fields": {},
+      "target": "ally",
+      "wait_ms": 1500
+    },
+    {
+      "spell": 570124,
+      "name": "Grace of the Moon (aura stays without damage)",
+      "kind": "metric_delta",
+      "variant": "stays",
+      "label_suffix": "stays",
+      "quote": "Damage taken will cancel this effect.",
+      "trigger_spell": 570124,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 570124
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 570124 Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_PARTY (35) SPELL_AURA_WATER_WALK, DurationIndex 30, AuraInterruptFlags 2 (damage taken). Control arm of cancels: the cast alone leaves the aura on the caster, read 2500 ms later, uncast before."
+    },
+    {
+      "spell": 570124,
+      "name": "Grace of the Moon (damage taken cancels it)",
+      "kind": "metric_delta",
+      "variant": "cancels",
+      "label_suffix": "cancels",
+      "quote": "Damage taken will cancel this effect.",
+      "trigger_spell": 570124,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "after_trigger_auras": [
+        [
+          704256,
+          1,
+          "caster",
+          "dummy"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 570124
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 570124 AuraInterruptFlags 2 (SPELL_AURA_INTERRUPT_FLAG_TAKE_DAMAGE). Darkrend Scythe 704256 (Effect[0] aura 3 periodic damage every 2000 ms) is set on the caster by the dummy right after the cast (after_trigger_auras, ADR 1407): the first tick lands inside the 2500 ms wait and the aura is gone; control stays: the same cast without the damage keeps it. Reaper Ghost 705427 is the same shape."
+    },
+    {
+      "spell": 801134,
+      "name": "Cosmic Shift (stealth kept through damage taken)",
+      "kind": "metric_delta",
+      "variant": "kept",
+      "label_suffix": "kept",
+      "quote": "Does not break on damage taken.",
+      "trigger_spell": 801134,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "after_trigger_auras": [
+        [
+          704256,
+          1,
+          "caster",
+          "dummy"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 801134
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 801134 Effect[0] aura 16 MOD_STEALTH on the target ally (self cast), AuraInterruptFlags 0xC020004 (no damage bit 0x2), DurationIndex 1. Darkrend Scythe 704256 (periodic damage every 2000 ms) is set on the caster by the dummy right after the cast; the aura is read 2500 ms later after a tick: present. Control: the same damage ends Grace of the Moon 570124 (AuraInterruptFlags 2), entry variant control, and the uncast before reads 0. Reaper Ghost 705427 is the same shape."
+    },
+    {
+      "spell": 801134,
+      "name": "Cosmic Shift (control: the same damage ends a damage-cancelled aura)",
+      "kind": "metric_delta",
+      "variant": "control",
+      "label_suffix": "control",
+      "quote": "Does not break on damage taken.",
+      "trigger_spell": 570124,
+      "gate_spell": 801134,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "after_trigger_auras": [
+        [
+          704256,
+          1,
+          "caster",
+          "dummy"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 570124
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Control of kept in the same pair: the same Darkrend Scythe damage taken ends Grace of the Moon 570124 (AuraInterruptFlags 2, damage taken), so the fixture damage does cancel an aura that carries the damage bit; Cosmic Shift 801134 learned between the phases as the gate."
     }
   ],
   "player_observations": [],
