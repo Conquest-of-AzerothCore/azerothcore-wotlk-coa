@@ -1,4 +1,4 @@
-# ADR 1394 — Simulated-clock tick cuts stay behind the test mode
+# ADR 1440 — Simulated-clock tick cuts stay behind the test mode
 
 - **Status:** proposed (provisional number, renumbered at merge)
 - **Date:** 2026-11-30
