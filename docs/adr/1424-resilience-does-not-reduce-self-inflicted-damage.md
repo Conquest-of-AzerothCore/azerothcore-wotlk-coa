@@ -1,4 +1,4 @@
-# 1419. Resilience does not reduce self-inflicted damage
+# 1424. Resilience does not reduce self-inflicted damage
 
 - Status: accepted (owner answer Q-r7-1 `shared_fix`, 2026-11-30); provisional number, renumbered at merge
 - Date: 2026-11-30

@@ -517,6 +517,18 @@ class EvidenceStatusTest(unittest.TestCase):
         with mock.patch.dict(METRIC_EVIDENCE, unclassed, clear=True), self.assertRaises(EvidenceError):
             evidence_of([promised], learned)
 
+    def test_a_bare_speed_raised_or_lowered_on_a_unit_promises_the_run_speed_rate(self):
+        label = '804054 behaviour_metric_delta speed_inside'
+        verdicts = [judged(label, BEHAVIOUR_METRIC_DELTA, 'run_speed_rate', contrast=OWN_CAST_CONTRAST)]
+        for words in ('Mark an enemy target and increase your speed by 40% while within 20 yds of them.',
+                      'Increases your speed while in Ghost Form by 40%.', 'Increases your movement speed by 40%.'):
+            with self.subTest(words=words):
+                self.assertEqual(evidence_of([claim(words, label)], verdicts)[0], [BEHAVIOUR])
+        for words in ('Increases your attack speed by 40%.', 'Increases your casting speed by 40%.',
+                      'Increases the speed of your Scythes by 40%.'):
+            with self.subTest(words=words):
+                self.assertEqual(evidence_of([claim(words, label)], verdicts)[0], [DATA])
+
     def test_the_point_distance_rows_leave_the_unit_distance_rows_alone(self):
         self.assertEqual(STATE_PROMISES['distance_2d'], r'location|hook\w*|pull\w*')
 
@@ -762,6 +774,14 @@ class EvidenceStatusTest(unittest.TestCase):
         read = judged(label, BEHAVIOUR_METRIC_DELTA, 'rooted', contrast=LEARNED_CONTRAST)
         self.assertEqual(METRIC_EVIDENCE['rooted'], STATE)
         self.assertEqual(evidence_of([claim('Root yourself for 8 sec', label)], [read])[0], [BEHAVIOUR])
+        self.assertEqual(evidence_of([claim('Stuns the target for 8 sec', label)], [read])[0], [DATA])
+
+    def test_a_distracted_state_is_promised_by_a_distraction(self):
+        label = '1 behaviour_metric_delta distract'
+        read = judged(label, BEHAVIOUR_METRIC_DELTA, 'distracted', contrast=LEARNED_CONTRAST)
+        self.assertEqual(METRIC_EVIDENCE['distracted'], STATE)
+        self.assertEqual(evidence_of([claim('Distract enemies in target area with a faint whisper', label)],
+                                     [read])[0], [BEHAVIOUR])
         self.assertEqual(evidence_of([claim('Stuns the target for 8 sec', label)], [read])[0], [DATA])
 
     def test_a_loot_count_is_a_state_read_where_the_clause_promises_a_pocket_or_loot(self):

@@ -1,4 +1,4 @@
-# 1392. A taken spell hit read promises a reduced chance for spells to hit
+# 1434. A taken spell hit read promises a reduced chance for spells to hit
 
 - Status: proposed (provisional number, renumbered at merge)
 - Date: 2026-11-30

@@ -33,6 +33,21 @@ verdict needs a half-width of at most half the band. Unmeasured: a missing part,
 treatment aura read 0 or a control aura read 1 on any attacker (the failing part is named), or a control share within
 `expected` points of the 0 to 60% miss clamp (`Unit::MeleeSpellMissChance`).
 
+`one_sided_clamp: true` (ADR 1419, provisional) checks only the clamp end the stated change moves toward: a control
+share outside 0 to 60%, or one that `expected` points would carry past 60% (a rise) or below 0% (a fall), is
+unmeasured; the other end cannot hide a change in that direction. The contract says so and the model carries
+`one_sided_clamp`. Absent or false keeps the two-sided rule above, so entries without it keep their scenario and
+judgement. Refused: a value that is not a boolean, or the option on a full reduction (its judge leaves the clamp out).
+Reaper Anxiety 807776 (claim 312, +25 points from a ~5% control) needs it: the two-sided rule asks for a control share
+of at least 25%.
+
+`clear_auras` (ADR 1427, provisional), a list of distinct spell ids that names `aura`, removes each listed aura from
+every attacker (harness `set_aura` stacks 0 on the attacker, any caster) right before every treatment cast, with no
+wait between, so each cast applies `aura` afresh instead of refreshing one still running. The fixture text in the
+contract and the model says so; the judge is unchanged. Absent or empty keeps the scenario. Reaper Deathstalker 804054
+(claim 312): its 90 s cooldown, reset every cycle, recast it on a target still carrying Anxiety's 15 s aura, and some
+cycle-end reads of 807776 were 0 (prove-33); a fresh Anxiety per cast keeps one aura per cycle.
+
 Full reduction (ADR 1386): `expected` 100 states that the hit chance falls by 100 points, the attackers' whole
 chance to hit. The quote must carry the literal `100%` and the DBC amount must lower the hit chance by at least 100
 points. Every treatment swing is then expected to miss: the judge reads the treatment miss share against 100% with

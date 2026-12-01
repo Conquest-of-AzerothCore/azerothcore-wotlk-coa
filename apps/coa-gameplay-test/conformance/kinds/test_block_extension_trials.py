@@ -3,6 +3,7 @@ import unittest
 from behaviours import behaviour_scenario
 from compare import judge_behaviour
 from kinds import kind_pooled_judge
+from kinds.block_extension_trials import block_extension_spec
 from profile import DBC_DIR, load_fixture_class_file
 import run
 from test_behaviours import FakeRun, base_verdict
@@ -146,6 +147,105 @@ GRANT = {'mode': 'grant', 'spell': 707629, 'name': 'Sunflare Aegis (grant)', 'ki
          'block': 100, 'chance_pct': 30, 'half_width_points': 1.6, 'void_on_cast_failure': True}
 ZERO_GRANT = {**GRANT, 'variant': 'block_grant_unblocked', 'label_suffix': 'block_grant_unblocked', 'trials': 48,
               'parts': 1, 'control_trials': 0, 'block': 0, 'chance_pct': None, 'half_width_points': None}
+
+
+PAINBRINGER = {'spell': 680995, 'name': 'Painbringer (extension)', 'kind': 'block_extension_trials',
+               'label_suffix': 'rage_extension',
+               'quote': 'If Masochistic Rage is already active, it will instead extend the duration by',
+               'aura': 570097, 'extension_spell': 520877, 'extension_effect': 0, 'cast_power': 0, 'trials': 6,
+               'void_on_cast_failure': True,
+               'cast_trigger': {'spell': 500646, 'power': 1000, 'auras': [[500363, 0]],
+                                'source': 'one landed Soul Strike gains one Reaped Soul, one Painbringer roll.'}}
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class CastTriggerExtensionTests(unittest.TestCase):
+    def generated(self, **changes):
+        from profile import for_entry, load_class_file
+        entry = {**PAINBRINGER, **changes}
+        scenario, [expectation] = behaviour_scenario(for_entry(load_class_file(30), entry['spell'], 'Harvest'), entry)
+        return scenario, expectation
+
+    def judged(self, expiries, landed=None):
+        scenario, expectation = self.generated()
+        offsets = [step['ms'] for step in scenario['steps']
+                   if step['action'] == 'wait' and ' read ' in step.get('label', '') and 'trial 0 ' in step['label']]
+        values, total = {}, 0.0
+        for index, (trial, expiry) in enumerate(zip(expectation.model['trials'], expiries)):
+            start = 100000.0 * (index + 1)
+            values[trial['cast_time']], values[trial['cast_aura']] = start, 1.0
+            total += 1.0 if landed is None else landed[index]
+            values[trial['landed']] = total
+            elapsed = 600.0
+            for read, wait in zip(trial['reads'], offsets):
+                elapsed += wait + STEP_DRIFT_MS
+                values[read['time']] = start + elapsed
+                values[read['aura']] = 1.0 if elapsed < expiry else 0.0
+        return judge_behaviour(base_verdict(expectation), FakeRun(values), expectation)
+
+    def test_each_trial_casts_the_aura_then_the_trigger_at_the_dummy_once(self):
+        scenario, expectation = self.generated()
+        steps = run.validate(scenario)['steps']
+        casts = [(step['spell'], step['target']) for step in steps if step['action'] == 'cast']
+        self.assertEqual(casts, [(570097, 'caster'), (500646, 'dummy')] * 6)
+        self.assertFalse(any(step['action'] == 'set_combat_avoidance'
+                             or (step['action'] == 'learn' and step['spell'] == 107) for step in steps))
+        self.assertEqual([creature['id'] for creature in scenario['creatures']], ['dummy'])
+        clears = [step for step in steps if step['action'] == 'set_aura' and step['spell'] == 500363]
+        self.assertEqual({step['stacks'] for step in clears}, {0})
+        self.assertEqual(len(clears), 6)
+        self.assertEqual((expectation.model['base_ms'], expectation.model['extension_ms']), (15000, 3000))
+        self.assertEqual(expectation.model['cast_trigger']['spell'], 500646)
+        self.assertIn('casts 500646 at the dummy once: one landed Soul Strike', scenario['contract'])
+
+    def test_plain_and_extended_trials_are_ok_and_a_trial_without_one_landed_hit_is_void(self):
+        verdict = self.judged([15000, 18000, 15000, 15000, 18000, 15000])
+        self.assertEqual(verdict.status, 'ok', verdict.explanation)
+        self.assertIn('extended share 2/6', verdict.explanation)
+        voided = self.judged([15000, 18000, 15000, 15000, 15000, 15000], landed=[1, 1, 0, 2, 1, 1])
+        self.assertEqual(voided.detail['void'], 2)
+
+    def test_a_wrong_extension_alerts_and_none_is_unmeasured(self):
+        self.assertEqual(self.judged([15000, 20000, 15000, 15000, 15000, 15000]).status, 'alert')
+        self.assertEqual(self.judged([15000] * 6).status, 'unmeasured')
+
+    def test_the_cast_trigger_runs_under_the_accelerated_cap(self):
+        scenario, _ = self.generated(trials=80)
+        self.assertGreater(scenario['timeout_ms'], 600000)
+
+    def test_bad_cast_triggers_and_block_keys_are_refused(self):
+        trigger = PAINBRINGER['cast_trigger']
+        for changes in ({'shield': 231296}, {'strike_spell': 2118233}, {'block': 0},
+                        {'cast_trigger': {**trigger, 'spell': 0}}, {'cast_trigger': {**trigger, 'source': ''}},
+                        {'cast_trigger': {**trigger, 'auras': [[500363]]}},
+                        {'cast_trigger': {**trigger, 'power': -1}}, {'cast_trigger': {**trigger, 'target': 'x'}}):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                self.generated(**changes)
+
+    def test_a_caster_health_reset_opens_every_trial_before_the_aura_is_removed(self):
+        scenario, _ = self.generated(caster_health_pct=100)
+        steps = run.validate(scenario)['steps']
+        resets = [index for index, step in enumerate(steps) if step['action'] == 'set_health']
+        removals = [index for index, step in enumerate(steps)
+                    if step['action'] == 'cancel_aura' and step['spell'] == 570097]
+        self.assertEqual(len(resets), 6)
+        self.assertEqual([index + 1 for index in resets], removals)
+        self.assertEqual({(steps[index]['actor'], steps[index]['value'], steps[index]['maximum']) for index in resets},
+                         {('caster', 10000, 10000)})
+        self.assertIn('trials sets the caster to 100% of a 10000 health fixture,', scenario['contract'])
+
+    def test_without_a_caster_health_reset_no_health_is_set(self):
+        scenario, _ = self.generated()
+        self.assertFalse(any(step['action'] == 'set_health' for step in scenario['steps']))
+        self.assertNotIn('health fixture', scenario['contract'])
+
+    def test_bad_caster_health_values_and_a_block_mode_health_reset_are_refused(self):
+        for value in (0, 101, 50.5, True, '100'):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                self.generated(caster_health_pct=value)
+        block_entry = {key: value for key, value in PAINBRINGER.items() if key != 'cast_trigger'}
+        with self.assertRaises(ValueError):
+            block_extension_spec({**block_entry, 'shield': 231296, 'strike_spell': 2118233, 'caster_health_pct': 100})
 
 
 @unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')

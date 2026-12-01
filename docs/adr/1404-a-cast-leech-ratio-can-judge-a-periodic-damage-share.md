@@ -3,7 +3,7 @@
 - Status: proposed (provisional number, renumbered at merge)
 - Date: 2026-11-30
 - Decided by: Reaper tool lane 1, mentor ruling M-r5-9 (b) (Reaper lot B claim 201); shared tool change under O-12
-- Extends: ADR 1394 (`cast_leech_ratio` `damage_spell` and `wait_ms`, with the M-r4-5 conditions)
+- Extends: ADR 1436 (`cast_leech_ratio` `damage_spell` and `wait_ms`, with the M-r4-5 conditions)
 
 ## Context
 
@@ -17,7 +17,7 @@ reads exist (`spell_damage_total` per spell on the dummy), so no harness C++ is 
 ## Options
 
 - A new kind for periodic totals against a hit.
-- An opt-in `periodic_damage` on `cast_leech_ratio` (ADR 1394), whose second read is then the periodic damage total.
+- An opt-in `periodic_damage` on `cast_leech_ratio` (ADR 1436), whose second read is then the periodic damage total.
 
 ## Decision
 

@@ -21,6 +21,7 @@
 #include "GridNotifiersImpl.h"
 #include "InstanceMapScript.h"
 #include "InstanceScript.h"
+#include "Player.h"
 #include "SpellScript.h"
 #include "SpellScriptLoader.h"
 #include "TemporarySummon.h"
@@ -127,6 +128,8 @@ public:
 
         GuidList addsAtBase;
         GuidList movedadds;
+        GuidList cageGUIDs;
+        bool pyramidResetPending = false;
 
         uint32 GahzrillaSummoned;
         uint32 PyramidPhase;
@@ -190,6 +193,13 @@ public:
                         HandleGameObject(gameobject->GetGUID(), true, gameobject);
                     }
                     break;
+                case GO_TROLL_CAGE_1:
+                case GO_TROLL_CAGE_2:
+                case GO_TROLL_CAGE_3:
+                case GO_TROLL_CAGE_4:
+                case GO_TROLL_CAGE_5:
+                    cageGUIDs.push_back(gameobject->GetGUID());
+                    break;
                 default:
                     break;
             }
@@ -200,11 +210,21 @@ public:
             switch (unit->GetEntry())
             {
                 case NPC_BLY:
+                    if (IsPyramidEventRunning())
+                    {
+                        pyramidResetPending = true;
+                        break;
+                    }
                     PyramidPhase = PYRAMID_DONE;
                     SaveToDB();
                     HandleGameObject(EndDoorGUID, true);
                     break;
                 case NPC_WEEGLI:
+                    if (IsPyramidEventRunning())
+                    {
+                        pyramidResetPending = true;
+                        break;
+                    }
                     // nobody is left to blow up the gate
                     if (PyramidPhase < PYRAMID_GATES_DESTROYED)
                         HandleGameObject(EndDoorGUID, true);
@@ -267,8 +287,78 @@ public:
             return ObjectGuid::Empty;
         }
 
+        bool IsPyramidEventRunning() const
+        {
+            return PyramidPhase >= PYRAMID_CAGES_OPEN && PyramidPhase < PYRAMID_KILLED_ALL_TROLLS;
+        }
+
+        bool IsAnyPlayerAlive() const
+        {
+            for (MapReference const& ref : instance->GetPlayers())
+                if (Player* player = ref.GetSource())
+                    if (player->IsAlive() && !player->IsGameMaster())
+                        return true;
+
+            return false;
+        }
+
+        void ResetPyramidEvent()
+        {
+            pyramidResetPending = false;
+
+            for (GuidList* adds : { &addsAtBase, &movedadds })
+            {
+                for (ObjectGuid const& guid : *adds)
+                    if (Creature* add = instance->GetCreature(guid))
+                        add->DespawnOrUnsummon();
+
+                adds->clear();
+            }
+
+            for (uint32 entry : { NPC_BLY, NPC_RAVEN, NPC_ORO, NPC_WEEGLI, NPC_MURTA })
+            {
+                Creature* crew = instance->GetCreature(GetGuidData(entry));
+                if (!crew)
+                    continue;
+
+                if (!crew->IsAlive())
+                    crew->Respawn(true);
+
+                crew->CombatStop(true);
+                crew->GetThreatMgr().ClearAllThreat();
+                float x, y, z, o;
+                crew->GetRespawnPosition(x, y, z, &o);
+                crew->GetMotionMaster()->Clear();
+                crew->GetMotionMaster()->MoveIdle();
+                crew->NearTeleportTo(x, y, z, o);
+                crew->SetHomePosition(x, y, z, o);
+                crew->SetFaction(crew->GetCreatureTemplate()->faction);
+                crew->SetReactState(REACT_PASSIVE);
+                if (crew->IsAIEnabled)
+                    crew->AI()->InitializeAI();
+            }
+
+            for (ObjectGuid const& guid : cageGUIDs)
+                if (GameObject* cage = instance->GetGameObject(guid))
+                    cage->ResetDoorOrButton();
+
+            HandleGameObject(EndDoorGUID, false);
+            major_wave_Timer = 0;
+            minor_wave_Timer = 0;
+            addGroupSize = 0;
+            PyramidPhase = PYRAMID_NOT_STARTED;
+            SaveToDB();
+        }
+
         void Update(uint32 diff) override
         {
+            if (IsPyramidEventRunning() && (pyramidResetPending ||
+                (PyramidPhase >= PYRAMID_ARRIVED_AT_STAIR && !IsAnyPlayerAlive())))
+            {
+                ResetPyramidEvent();
+                return;
+            }
+
             switch (PyramidPhase)
             {
                 case PYRAMID_NOT_STARTED:

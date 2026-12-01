@@ -4,7 +4,7 @@
   "contract": [
     "With LFG.MailItemOnFullInventory disabled, a full inventory leaves the roll reward reserved on the corpse.",
     "The Rake (5807) drops Lionfur Armor (17922) at 100%. The last member wins it by greed with no room in their bags.",
-    "The winner stays in Deadmines until they free a slot and loot the armor, then returns to the entry point."
+    "The winner stays in Deadmines until they free a slot and loot the armor, and stays in Deadmines afterwards (#13929)."
   ],
   "timeout_ms": 120000,
   "location": { "map": 0, "x": -8914.0, "y": -133.0, "z": 80.6 },
@@ -47,6 +47,7 @@
     { "action": "assert", "actor": "stayer", "metric": "loot_count", "item": 17922, "equals": 1 },
     { "action": "loot_slot", "actor": "stayer", "item": 17922 },
     { "action": "assert", "label": "The winner claims the armor", "actor": "stayer", "metric": "item_count", "item": 17922, "relative_to": "armor_before_roll", "equals": 1 },
-    { "action": "assert", "label": "The winner leaves after claiming the armor", "actor": "stayer", "metric": "map_id", "equals": 0, "within_ms": 15000 }
+    { "action": "wait", "ms": 5000 },
+    { "action": "assert", "label": "The winner stays in the dungeon after claiming the armor (#13929)", "actor": "stayer", "metric": "map_id", "equals": 36 }
   ]
 }

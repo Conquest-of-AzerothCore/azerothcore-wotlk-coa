@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Issue 11190: Requiem generates Runic Power once per cast",
-  "contract": "Every Requiem rank (805717, 806840-806845) says it is 'generating Runic Power', and none of its records carries an energize effect or a rune cost, so the gain must come from the server's native power rules. A Requiem that lands on two enemies must raise Runic Power above zero and grant it once, not per target. The amount is not stated by the tooltip or any retained source; it matches the 15 Runic Power (150 internal) placeholder of Soulrend and Doomrend, the sibling Soul Infusion spenders with the same wording, until a live value is confirmed.",
+  "contract": "Every Requiem rank (805717, 806840-806845) says it is 'generating Runic Power', and none of its records carries an energize effect or a rune cost, so the gain comes from the server's resource rules. Requiem gains a 200..300 raw roll of Runic Power (20..30), sent as one Energize Runic Power +20 359504 energize with the rolled amount by AscensionReaperRunicPowerGains.cpp, once on the first successful hostile target (owner decision 2026-12-01 from player recollection, Reaper ADR 0032, superseding the 355461 amount of ADR 0030). A Requiem that lands on two enemies must energize exactly once through 359504 and leave Runic Power in 200..300 from 0, not per target (two grants read at least 400); the former 355461 roll (70..130) and the older fixed 150 placeholder fail the range.",
   "players": [
     {
       "id": "reaper",
@@ -124,8 +124,30 @@
       "metric": "power",
       "power": 6,
       "within_ms": 500,
-      "label": "A landed Requiem generates Runic Power once, not per target",
-      "equals": 150
+      "label": "A landed Requiem generates one roll of Runic Power (200..300 raw)",
+      "min": 200,
+      "max": 300
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "actor": "reaper",
+      "metric": "spell_energize_count",
+      "spell": 359504,
+      "equals": 1,
+      "label": "Requiem energizes once through 359504, not per target"
+    },
+    {
+      "action": "assert",
+      "actor": "reaper",
+      "metric": "power",
+      "power": 6,
+      "min": 200,
+      "max": 300,
+      "label": "Runic Power stays one roll after both targets are hit"
     }
   ]
 }

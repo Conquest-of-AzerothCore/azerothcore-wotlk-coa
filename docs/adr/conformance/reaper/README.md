@@ -1,0 +1,90 @@
+# Reaper conformance ADRs
+
+The Reaper's (class 30) own conformance decisions: its fixes, their regressions and its class-scoped method choices.
+They are numbered inside this folder from 0001, cited as "Reaper ADR 00NN" (in JSON strings without a link), and
+never renumbered once published. Decisions that bind every class stay in `docs/adr/` with the shared numbers
+([ADR 0583](../../0583-class-conformance-adrs-live-in-a-per-class-folder.md)).
+
+| ADR | Title | Note |
+|---|---|---|
+| [0001](0001-reaper-base-spells-in-extra-spells.md) | Reaper base spells in extra_spells | proposed |
+| [0002](0002-reaper-weapon-sets.md) | Reaper weapon sets | proposed |
+| [0003](0003-reaper-power-coefficients.md) | Reaper attack power coefficients from the tooltips | accepted |
+| [0004](0004-ethereal-guard-joins-the-raid-damage-reduction-group.md) | Ethereal Guard joins the raid damage reduction group | proposed |
+| [0005](0005-doomrend-on-a-ruin-target-grants-ruinous-frenzy.md) | Doomrend on a Ruin target grants Ruinous Frenzy | proposed |
+| [0006](0006-painmail-keeps-only-the-hit-handler.md) | Painmail keeps only the hit handler | proposed |
+| [0007](0007-between-shadows-grants-through-its-proc-only.md) | Between Shadows grants its Reaped Soul through its proc only | proposed |
+| [0008](0008-tormented-soul-heal-follows-its-tooltip.md) | Tormented Soul heal follows its tooltip | proposed |
+| [0009](0009-dirge-dagger-factor-with-a-dagger-in-either-hand.md) | Dirge dagger factor with a dagger in either hand | proposed |
+| [0010](0010-deathstalker-applies-anxiety-only-to-humanoids.md) | Deathstalker applies Anxiety only to Humanoids | superseded by 0020 |
+| [0011](0011-soulslam-generates-its-runic-power.md) | Soulslam generates its Runic Power | proposed |
+| [0012](0012-darkrend-scythe-stacks-without-refreshing.md) | Darkrend Scythe stacks without refreshing | proposed |
+| [0013](0013-reliquary-launches-one-soul-bolt-per-stored-soul.md) | Reliquary of the Lost launches one Soul Bolt per stored soul | accepted |
+| [0014](0014-masochistic-rage-self-damage-scales-with-attack-power.md) | Masochistic Rage self damage scales with attack power | accepted |
+| [0015](0015-deathstalker-breaks-when-the-reaper-deals-damage.md) | Deathstalker breaks when the Reaper deals damage | accepted |
+| [0016](0016-spectral-summon-threat-goes-to-the-reaper.md) | Spectral Warden and Spectral Scythe threat goes to the Reaper | accepted |
+| [0017](0017-reliquary-consumes-shattered-blood.md) | Reliquary of the Lost consumes Shattered Blood | accepted |
+| [0018](0018-spectral-summons-get-warden-of-the-lost-on-arrival.md) | Spectral summons get Warden of the Lost on arrival | accepted |
+| [0019](0019-soul-strike-sends-the-spectral-scythes-to-its-target.md) | Soul Strike sends the Spectral Scythes to its target | accepted |
+| [0020](0020-deathstalker-applies-anxiety-to-every-creature-type.md) | Deathstalker applies Anxiety to every creature type | accepted |
+| [0021](0021-decimate-damage-reaches-its-8-yard-cone.md) | Decimate damage reaches its 8 yard cone | accepted |
+| [0022](0022-jailers-call-scales-with-attack-power.md) | The Jailer's Call scales with attack power | accepted |
+| [0023](0023-deathstalker-speed-only-within-range-of-the-mark.md) | Deathstalker speed only within range of the mark | accepted |
+| [0024](0024-spiritual-reflexes-dodge-through-its-aura.md) | Spiritual Reflexes grants its dodge through its aura | accepted |
+| [0025](0025-wraithblade-shadow-part-scales-with-attack-power.md) | Wraithblade's Shadow part scales with attack power | accepted |
+| [0026](0026-wraithblade-ignores-resistances-and-absorption.md) | Wraithblade ignores resistances and absorption | accepted |
+| [0027](0027-gravesite-scales-with-attack-power.md) | Gravesite scales with attack power | accepted |
+| [0028](0028-harvesting-grounds-pulls-back-at-the-radius-it-leaves.md) | Harvesting Grounds pulls back at the radius it leaves | accepted |
+| [0029](0029-trust-order-live-logs-then-dbc-then-tooltip.md) | Trust order: live logs, then DBC values, then tooltip text | accepted for the Reaper; G-44 proposed |
+| [0030](0030-soul-infusion-spenders-energize-through-355461.md) | Soulrend, Doomrend, Requiem and Withering Touch energize through Energize Runic Power 355461 | accepted (owner, Q-ex-1); amount superseded by 0032 |
+| [0031](0031-tormented-souls-energizes-per-reaped-soul.md) | Tormented Souls energizes Runic Power once per consumed Reaped Soul | accepted (owner, F-ex-1) |
+| [0032](0032-reap-and-soul-infusion-spenders-runic-power-amounts.md) | Reap grants 20 Runic Power and the Soul Infusion spenders roll 20 to 30 | accepted (owner, player recollection); Backswing note amended by 0033 |
+| [0033](0033-backswing-reaches-only-reap-and-dirge.md) | Backswing raises the Runic Power of Reap and Dirge only | accepted (owner ruling) |
+
+## Count of record
+
+394 parts (383 claims): status 1 = 379, 2 = 15, 3 = 0, 4 = 0, 5 = 0, none left without a final status (guide 9.9,
+ADR 0590). No single pair holds the record: it layers the verdicts of six parts (A-F) run on six worldserver builds,
+each judged with `compare --build` on the build it ran on, re-tallied with `retally.sh` (layer order per run: A, then
+B/C, then D, then E, then F; a later verdict of the same label replaces the earlier one):
+
+| Part | Build (worldserver sha256) | Runs | Generated at | Claims it settles |
+|---|---|---|---|---|
+| A: class-end pair final01 | 7c0d42b3...94c4 (head 453df60305) | 20261130-194357, 20261130-200137 (1681 scenarios each) | 453df60305 | 352 parts alone (340 status 1, 12 status 2); 32 more with B or C |
+| B: focused pair after the pair | f19129f3...ecbf3 (c34aa7cc3a, same source as A) | 20261130-203037, -203333, -203512 | 76998db284, 45dea42a49 | 276, 326, 349.2 alone; 31 parts with A |
+| C: value-803985 x5 | f19129f3...ecbf3 | 20261130-203654 .. -203919 (-203654 and -203731 layered) | fa586c6e75 | 282 with A |
+| D: final close batch | bf314466...575a (source tree da34e7e002, final server source before F) | 20261130-212541, 20261130-212640 (43 scenarios each) | df5af90bb5 | 96, 142, 195, 196, 197 |
+| E: row E focused pair | 93b81dcf...a79b (b358f083d3, same server source as D) | 20261130-214441, 20261130-214614 (16 scenarios each) | 915bf63819 | 30, 96 (soul_strike_damage), 140 (spell_pen) |
+| F: extra-spell pairs and Runic Power fix pair | b5bfbae0...81c6 (227138f746); b20a7ffc...ae2f (6389b75bb223, final server source) | 20261130-220920, -221033; 20261130-221228, -221335 (Thresh); 20261201-084757, -084914 (RP fix) | c0a7f2bdb1, 26cfdf4bd1, 6389b75bb2 | labels added, no status change: 27, 91, 94, 272, 382; 37, 157, 161, 249, 359 |
+
+Claims 45.1 and 61 are status 2 by ruling, without a label. Every compare reports 0 results refused as another build;
+flips 0 in every pair and 0 against the record. The server changes after A's head reach only 705413 (Reaper ADR 0028)
+and 300979 (Reaper ADR 0027), both settled in D, and the Runic Power gains of Soulrend, Doomrend, Requiem, Withering
+Touch and Tormented Souls (Reaper ADRs 0030 and 0031), settled in F, and the Reap and spender amounts of ADR 0032
+(`AscensionReaperRunicPowerGains.cpp`, 359504), settled in G. The [class report](report.md) gives the
+per-label origin, the coverage by status, the server fixes with their evidence, the owner rulings, the tool gaps and
+what could not be verified.
+
+Class 30 is registered in `FINISHED_CLASSES` and `GENERATIONS` with its digest file `snapshots/reaper.json` (1749
+generated files); the ten finished classes match their digests.
+
+## Re-auditable verdict set
+
+The set (guide 9.9) is not in the repository, as for the Ranger (owner answer Q-r43-1, 2026-11-29). It lives in
+`~/coa-resources/conformance-archives/reaper/` on the workstation; the owner copies the folder to the
+`conformance-archives/reaper/` folder of his USB coa-resources drive himself.
+
+| File | Bytes | SHA-256 | Contents |
+|---|---|---|---|
+| `reaper-final01-record-layers.tar.zst` | 1914369 | `8a053983003fc8d422b09fd15f5b2959baa4a79d3dd20cdc2e850be836a44bf3` | `reaper-record/archive-layers/`: every layer of the record (`A/`, `B-C/`, `D/`, `E/` with their `compare` outputs, manifests and ledgers), `scripts/retally.sh` with `cycle-final.json` (part D step) and `scripts/rowE/retally.sh` with `cycle-rowE.json` (the record), `tally/` (status, `decisions.json`, checkpoint), `README.md`; `reaper-record/archive/`: the pair's `compare` outputs, coverage audits, `final01-status`, both verify_all `report.json`, `manifest.json`, ledger, `BUILD.txt`; `reaper-record/pair-out/`: the cycle's output (gate, logs, checkpoint, cycle summary) |
+| `reaper-final01-record-layer-F.tar.zst` | 567754 | `65a866b8d2816f3c492373cf5b3c22a1dd165137af49a014964e6dc9c3a5e388` | `reaper-record/archive-layers-F/`: layer F (`F/extra/` the extra-spell and Thresh pairs, `F/fixex/` the Runic Power fix pair, with their `compare` outputs and focused manifests; `F/manifest-a6050b2740.json`, the audit manifest), `scripts/rowF/retally.sh` with `cycle-rowF.json` (the record), `tally/` (status, coverage, `decisions.json`, checkpoint), `ledger-a6050b2740/` (class file and ledger), the generator table, fix notes, owner questions and the `audit-extra` line, `README.md` |
+
+Each archive has its `.sha256` (`sha256sum -c` from the folder). Six builds hold the record, so every layer is
+archived with its re-tally scripts and configs; the second archive adds layer F to the first. A re-audit needs the
+server DBC set whose Spell.dbc sha256 starts `4e4ed9ba` (`profile.require_server_sha` refuses verdicts of another
+set). Unpack with `zstd -dc reaper-final01-record-layers.tar.zst | tar -x` and follow
+`reaper-record/archive-layers/README.md` (`scripts/rowE/retally.sh` with `E1=20261130-214441 E2=20261130-214614`),
+then unpack `reaper-final01-record-layer-F.tar.zst` the same way and run
+`reaper-record/archive-layers-F/scripts/rowF/retally.sh` for the record. The scripts name the working-record paths of
+the class branch's worktree (`P=` and `CONF=` at their top): point them at the unpacked folders and the conformance
+tool first.

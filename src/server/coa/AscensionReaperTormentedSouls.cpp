@@ -14,6 +14,8 @@ namespace
 constexpr uint32 ReapedSoul = 500363;
 constexpr uint32 TormentedSoulsBuff = 500481;
 constexpr uint32 TormentedSoulHeal = 500482;
+constexpr uint32 EnergizeRunicPower = 355461;
+constexpr uint32 BuffRunicPowerEnergizes = 1;
 constexpr uint32 SoulfusedConstitution = 561100;
 constexpr uint32 SoulfusedConstitutionWard = 561234;
 constexpr uint32 AdditionalTormentedSouls = 525013;
@@ -24,7 +26,10 @@ class spell_ascension_reaper_tormented_souls : public SpellScript
 {
     PrepareSpellScript(spell_ascension_reaper_tormented_souls);
 
-    bool Validate(SpellInfo const*) override { return ValidateSpellInfo({ReapedSoul, TormentedSoulsBuff}); }
+    bool Validate(SpellInfo const*) override
+    {
+        return ValidateSpellInfo({ReapedSoul, TormentedSoulsBuff, EnergizeRunicPower});
+    }
 
     void CountSouls()
     {
@@ -48,6 +53,9 @@ class spell_ascension_reaper_tormented_souls : public SpellScript
         if (caster->HasAura(AdditionalTormentedSouls))
             stacks += AdditionalTormentedSoulCount;
         buff->SetStackAmount(uint8(std::min<uint32>(stacks, UINT8_MAX)));
+
+        for (uint32 soul = BuffRunicPowerEnergizes; soul < _souls; ++soul)
+            caster->CastSpell(caster, EnergizeRunicPower, true);
     }
 
     void Register() override

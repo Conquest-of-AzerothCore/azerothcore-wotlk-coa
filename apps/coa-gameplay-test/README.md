@@ -392,6 +392,13 @@ jumps ahead to it, and the real clock runs the case in single mode with a fixed 
 `realm_local_start`. Optional `creature_scaling: true` enables CoA creature scaling with its built-in multipliers
 for that case, whatever the module config says, and restores the configured state when the case ends; the batch
 runs such a case exclusively because the setting is process-global. Optional
+`dungeon_difficulty: {"heroic": {"health": 150, "physical_damage": 200, "magic_damage": 50}}` replaces the
+`CoA.DungeonDifficulty.Heroic.*` percentages for that case (an omitted field is 100, each 5-1100) and is likewise
+run exclusively. `"maps": {"34": {"health": 150, "physical_damage": 200, "magic_damage": 50}}` inside `heroic`
+replaces the `CoA.DungeonDifficulty.Heroic.Map*` overrides, one object per map id with each field optional (an omitted
+one falls back to the global value). A creature summoned by a player is never scaled, so summon a measured creature
+with `unowned`.
+Optional
 `vanity_ownership: {"unlock_all": false, "starter_items": [98457]}` replaces `CoA.UnlockAllVanity` and
 `CoA.StarterVanityItems` for that case in the same way, and is likewise run exclusively. Optional
 `two_side: {"trade": true, "mail": false}` sets `AllowTwoSide.Trade` and `AllowTwoSide.Interaction.Mail` for that
@@ -1635,7 +1642,9 @@ Invisible triggered spells may omit this packet. A cast count proves dispatch, s
 It does not test network delivery or
 client rendering.
 `spell_hit_bonus_taken` reads the victim aura contribution to the native spell hit calculation for `spell`.
-`rooted` reads the unit's native root state. `spell_healing_taken` queries incoming healing from `target`
+`rooted` reads the unit's native root state; `distracted` reads `UNIT_STATE_DISTRACTED`, which the distract
+movement generator holds while it runs (a `stationary` creature never gets it). `spell_healing_taken` queries
+incoming healing from `target`
 with a base amount of 1000 and requires `spell`; `periodic: true` selects the native HoT path.
 
 `stealth_detection` reads native general stealth detection. `can_detect` requires `target` and invokes

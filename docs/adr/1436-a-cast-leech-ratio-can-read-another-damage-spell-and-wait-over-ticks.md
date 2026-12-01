@@ -1,4 +1,4 @@
-# 1394. A cast leech ratio can read another damage spell and wait over ticks
+# 1436. A cast leech ratio can read another damage spell and wait over ticks
 
 - Status: proposed (provisional number, renumbered at merge)
 - Date: 2026-11-30

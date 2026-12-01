@@ -228,6 +228,9 @@ class AuraKeepRateTakenHitTests(unittest.TestCase):
         for index in strikes:
             self.assertEqual(steps[index - 1], {'action': 'set_aura', 'actor': 'caster', 'spell': TORMENTED_SOULS,
                                                 'stacks': 1})
+            self.assertEqual(steps[index - 2], {'action': 'set_aura', 'actor': 'caster', 'spell': TORMENTED_SOULS,
+                                                'stacks': 0})
+            self.assertNotIn('triggered', steps[index])
             self.assertEqual((steps[index + 2]['metric'], steps[index + 3]['metric']), ('aura', 'spell_damage_count'))
             self.assertEqual(steps[index + 3]['caster'], 'striker')
         [learn] = [index for index, step in enumerate(steps)
@@ -261,9 +264,26 @@ class AuraKeepRateTakenHitTests(unittest.TestCase):
         self.assertEqual(keep_rate_verdict(base_verdict(expectation), [FakeRun(values)], expectation.model).status,
                          'unmeasured')
 
+    def test_an_untriggered_striker_casts_every_strike_with_triggered_false(self):
+        strike = {**TAKEN_ENTRY['taken_hit_consumer'], 'striker_untriggered': True}
+        scenario, [expectation] = self.generated(taken_hit_consumer=strike)
+        run.validate(scenario, run.SIMULATED_CLOCK)
+        strikes = [step for step in scenario['steps'] if step['action'] == 'cast']
+        self.assertEqual(len(strikes), 23)
+        self.assertTrue(all(step['triggered'] is False for step in strikes))
+        self.assertIs(expectation.model['taken_hit_consumer']['striker_untriggered'], True)
+        self.assertIn('as an untriggered cast (TRIGGERED_NONE', scenario['contract'])
+        plain, [unflagged] = self.generated()
+        self.assertNotIn('striker_untriggered', unflagged.model['taken_hit_consumer'])
+        self.assertNotIn('untriggered', plain['contract'])
+        unset = {**TAKEN_ENTRY['taken_hit_consumer'], 'striker_untriggered': False}
+        self.assertEqual(self.generated(taken_hit_consumer=unset)[0], plain)
+
     def test_a_malformed_or_conflicting_taken_hit_entry_is_refused(self):
         strike = TAKEN_ENTRY['taken_hit_consumer']
         for changes in ({'taken_hit_consumer': {**strike, 'interval_ms': 499}},
+                        {'taken_hit_consumer': {**strike, 'striker_untriggered': 1}},
+                        {'taken_hit_consumer': {**strike, 'striker_untriggered': 'true'}},
                         {'taken_hit_consumer': {**strike, 'extra': 1}},
                         {'taken_hit_consumer': {**strike, 'spell': True}},
                         {'control_spell': 803369}, {'consumer': 803369},

@@ -1324,6 +1324,17 @@ partner or own part that did not run, another metric or a missing read is `unmea
 versus, `expected_token` or stated parts. Flank 582530 Daggers set against Polearm set (Ranger claim 376): the
 dagger doubling shows in the absolute means, which a within-entry ratio cancels.
 
+`mean_ratio.per_cast: {"hits", "of_hits", "source", "shared_auras"}` (ADR 1423, provisional, opt-in) compares the
+per-cast damage of two different spells: each side's per-hit mean times its stated landed hits per cast (`hits` for this
+entry, `of_hits` for the partner, whole counts from 1; `source` says where they come from and goes into the contract).
+With it the partner may observe another spell; metric and critical filter must still match, and both entries must
+hold the same caster fixture (`weapon_set`, `fixture`, `caster`, `caster_entry`, `level`, `target_entry`) and every
+`shared_auras` `[spell, stacks]` in the compared arm's `auras` (the stated attack power fixture). A trial that lands more
+hits than its stated count is `unmeasured`; fewer (a miss) leaves the per-hit mean, so the ratio is of landed damage.
+The verdict detail gives the landed hits per trial of both sides. Reaper claim 349 part 4: Shudder Scythe 801322 (5
+strikes per cast) over Murder 504622 (1 hit) at the 35785 attack power arm, stated 1.0759
+(`.agents/plans/reaper-conformance/flow/lot-a/design-349-part4.md`).
+
 `avoided_grant` (ADR 1285; `hit_ratio_avoided.py`) earns the treatment aura by the real dodge route instead of
 setting it: `{"proc_aura", "striker_entry", "strikers", "striker_auras", "swing_ms", "grant_ms", "lead_ms"}`, `grant_ms` and
 `lead_ms` whole numbers of `swing_ms`. The strikers of `proc_avoided` swing at the caster in both arms with the caster's dodge at 100%
@@ -1868,10 +1879,10 @@ arm, with a learn and a cooldown reset each, instead of a `set_aura` fixture. Li
 (which must heal nothing) and cannot be combined with `damage_also_spell`. Vampiric Tonic 802276 heals through 802271
 for its stated share of the Physical damage dealt by a Heartseeking Bolt cast inside its window.
 
-`damage_spell` (ADR 1394) names the spell whose `spell_damage_total` on the dummy is the damage read, in both arms,
+`damage_spell` (ADR 1436) names the spell whose `spell_damage_total` on the dummy is the damage read, in both arms,
 when the cast spell deals none itself (default the cast spell); it combines with `auras` and `prelude_casts`.
 Endbringer 800922's Dirge 803839 deals no damage: Effect 142 triggers the strike 801311 per hand, and each 801311 hit
-heals through Endbringing 520419. `wait_ms` (ADR 1394, default 0) adds a wait after every cast, before its reads, for
+heals through Endbringing 520419. `wait_ms` (ADR 1436, default 0) adds a wait after every cast, before its reads, for
 a heal that comes with periodic ticks: Deathwind 502994's leech (aura 53, amplitude 2000, 10 s) heals 25% of each
 tick. Without either field the scenario is unchanged.
 Under mentor ruling M-r4-5, a `damage_spell` other than the cast spell must be triggered by a Spell.dbc effect of the
@@ -2391,6 +2402,11 @@ claim depends on the attacker's creature type (Unbroken 707407: Demon, Undead an
 A `strike` may set `reaction` (ADR 0654), the striker's react state: 0 passive, 1 defensive (the default), 2
 aggressive. A passive striker swings only through its scripted casts (Ghoul Mastery 503740: the Ghoul's Command: Ghouls
 801514 hits the striker, and a defensive striker could daze the Ghoul before the control reading).
+A `strike` may set `attack_after: true` (ADR 1426): after its strikes in each phase the striker melees the caster
+(harness `creature_attack`), so a striker that must swing at the caster engages only after the setup (an aggressive
+striker engages at spawn and the weapon set equip is refused in combat). It needs a strike at the caster (no
+`owned_entry`) and a reaction other than 2; `cost_gate` refuses it. Spiritual Reflexes 705436: dodged swings at 30%
+health against Soul Harvest 573050 hits (`ratio_to_metric` increments).
 A `script_hit` entry may name `strike_owned_entry`: the striker casts `strike_spell` at that owned creature in the
 treatment arm only, after the arm's casts and one `settle_ms`, while the control arm waits the same time unstruck, so
 `control_casts` may repeat the casts (Raise: Abomination 500335: the cloud fires when the Abomination is attacked).
@@ -2586,6 +2602,9 @@ Options with a module:
   spells at itself for real in the after phase only, before the trigger (ADR 1409, provisional)
 - [`lurker`](metric_delta_options/lurker.md): a second stationary creature with self-set auras, the caster's
   `can_detect` of it or its `can_detect` of the caster (ADR 1410, provisional)
+- [`far_target`](metric_delta_options/far_target.md): a second stationary creature at a stated x offset; the caster
+  moves to it in relocate steps of at most 20 yd right before the one trigger cast, which targets it (ADR 1428,
+  provisional)
 - [`aura_state_before_trigger`](metric_delta_options/aura_state_before_trigger.md): a wait of at least 100 ms, then
   a unit's `has_aura_state` read right before each trigger cast, a mismatch is unmeasured (ADR 1414, provisional)
 - [`target_reaction`](metric_delta_options/target_reaction.md): the dummy's react state, defensive or aggressive
