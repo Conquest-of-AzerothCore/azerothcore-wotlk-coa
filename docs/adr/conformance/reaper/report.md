@@ -199,8 +199,10 @@ Requested by the owner on 2026-11-30 (guide `conformance-start-a-class.md` steps
   ADR 0032) and Q-ex-2 (the Red Wake
   and Hungering Scythe actives, on a skill line with no grant, are out of scope).
 - Side effect of ADR 0030, removed by ADR 0032: Backswing `706790` (+50 raw on 355461) applied to Soulrend, Doomrend,
-  Requiem and Withering Touch; their 359504 gain no longer takes it. It still applies to Thresh, Bloodshatter and
-  Tormented Souls, which its tooltip does not name (observation, not changed).
+  Requiem and Withering Touch; their 359504 gain no longer takes it. Owner ruling of 2026-12-01
+  ([ADR 0033](0033-backswing-reaches-only-reap-and-dirge.md)): Backswing reaches Reap and Dirge only. Its modifier no
+  longer applies to 355461 (`reaper_backswing_reach`), Dirge gains through `AscensionReaperRunicPowerGains.cpp` (roll
+  plus Backswing), and Thresh, Bloodshatter and Tormented Souls keep 70..130 with the talent. Pair row H.
 - Not verified: no live Runic Power energize event exists (coa-history, 186 logs: 0 `SPELL_ENERGIZE` events of any
   Reaper Runic Power spell, although the logs hold casts of Soulrend, Doomrend, Requiem and Withering Touch), so the
   Reap 200 and spender 200..300 amounts rest on the owner's decision (ADR 0032), not on live logs. Dominion's threat labels use the
@@ -244,6 +246,7 @@ ruling), and its regression. The ADR holds the evidence; one line each here.
 | [0030](0030-soul-infusion-spenders-energize-through-355461.md) | 157, 161, 249, 359 | Soulrend, Doomrend, Requiem and Withering Touch energize through 355461 (`AscensionCustomResourceData.h`), owner Q-ex-1 |
 | [0031](0031-tormented-souls-energizes-per-reaped-soul.md) | 37 | Tormented Souls energizes once per consumed Reaped Soul (`AscensionReaperTormentedSouls.cpp`), F-ex-1 |
 | [0032](0032-reap-and-soul-infusion-spenders-runic-power-amounts.md) | 157, 161, 249, 359 | Reap gains 200 raw through 359504, the four spenders roll 200..300 (`AscensionReaperRunicPowerGains.cpp`), supersedes the 0030 amount |
+| [0033](0033-backswing-reaches-only-reap-and-dirge.md) | 225 | Backswing reaches Reap and Dirge only: `reaper_backswing_reach` and the Dirge gain in `AscensionReaperRunicPowerGains.cpp` |
 
 [ADR 0001](0001-reaper-base-spells-in-extra-spells.md) (amended for Dominion) and
 [ADR 0002](0002-reaper-weapon-sets.md) are class-file decisions (no server change);
@@ -301,6 +304,7 @@ Answers of 2026-12-01 (chat) [DEC]:
 |---|---|---|
 | Q-ex-1 Runic Power of Soulrend, Doomrend, Requiem, Withering Touch | energize through 355461 (70..130 raw) | ADR 0030 |
 | Reap and spender Runic Power amounts (player recollection) | Reap 20 RP, the four spenders 20-30 RP | ADR 0032 supersedes the 0030 amount |
+| Backswing reach | Reap and Dirge only (+5 RP), not Thresh, Bloodshatter or Tormented Souls | ADR 0033 |
 | F-ex-1 Tormented Souls one gain for three souls | fix: one gain per consumed soul | ADR 0031 |
 | Q-ex-2 Red Wake / Hungering Scythe actives | out of scope | none |
 
@@ -419,8 +423,8 @@ finishing work are not in it.
   guard protects its generation. Owner observation (M-r11-13), not changed here.
 - **Conformance README list.** The finished-class sentence of `apps/coa-gameplay-test/conformance/README.md` does not
   name the Primalist, which `FINISHED_CLASSES` holds. Observation, not changed here.
-- **Backswing on Thresh, Bloodshatter and Tormented Souls** (section 2.5): its 355461 class mask still reaches them,
-  though its tooltip names Reap and Dirge only. Not measured, not changed (ADR 0032).
+- **Backswing on Thresh, Bloodshatter and Tormented Souls** (section 2.5): resolved by the owner ruling of
+  2026-12-01 ([ADR 0033](0033-backswing-reaches-only-reap-and-dirge.md)); the talent no longer reaches them (row H).
 - Text notes with no measurement change: 296 Dreadwake cone reach (accepted engine behaviour G-29), 331 Lord of Death
   reading (a), 308 Deathstalker wording (TA, "Notes").
 
