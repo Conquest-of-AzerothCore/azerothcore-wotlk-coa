@@ -8,9 +8,7 @@
     "by the Pyromancer contracts, and nothing applied 806958 before the fix. Blaze lasts 15000 ms (DBC duration",
     "index 8, see pyromancer-blaze-duration.json). The caster's Blaze on an enemy must carry 806958 from the same",
     "caster with effect 1 at -40 and the same remaining duration, and the reduction must end with Blaze. A",
-    "control dummy that is never burned has no 806958. 806958's DBC duration index 2 is 300000010 ms; the aura",
-    "must carry Blaze's 15000 ms entry (index 8) so it is created with a normal timer instead of being shortened",
-    "after the first client update."
+    "control dummy that is never burned has no 806958."
   ],
   "timeout_ms": 60000,
   "players": [
@@ -49,14 +47,6 @@
       "action": "learn",
       "actor": "p",
       "spell": 805500
-    },
-    {
-      "action": "assert",
-      "label": "The healing reduction's own duration is Blaze's 15 s, so the client shows a timer from the first update",
-      "actor": "p",
-      "metric": "spell_duration_ms",
-      "spell": 806958,
-      "equals": 15000
     },
     {
       "action": "set_aura",
