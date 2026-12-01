@@ -249,11 +249,63 @@
       "actor": "boss",
       "metric": "health",
       "min": 1040000,
+      "max": 1055000,
+      "within_ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "actor": "healer",
+      "spell": 2119208,
+      "stacks": 1,
+      "caster": "boss"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "cast",
+      "label": "CONTROL: the healer dispels her own Twisted Reflection",
+      "actor": "healer",
+      "spell": 527,
+      "target": "healer"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the healer is clean",
+      "actor": "healer",
+      "metric": "aura",
+      "spell": 2119208,
+      "equals": 0,
       "within_ms": 3000
     },
     {
       "action": "wait",
-      "ms": 160000
+      "ms": 1500
+    },
+    {
+      "action": "set_health",
+      "actor": "boss",
+      "value": 1000000
+    },
+    {
+      "action": "die",
+      "actor": "healer"
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: no heal when the dispelled player dies",
+      "actor": "boss",
+      "metric": "health",
+      "max": 1020000
+    },
+    {
+      "action": "wait",
+      "ms": 153000
     },
     {
       "action": "assert",

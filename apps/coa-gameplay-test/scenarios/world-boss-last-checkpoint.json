@@ -89,6 +89,24 @@
     {
       "action": "teleport",
       "actor": "kazzak_raider",
+      "map": 0,
+      "x": -8913.2,
+      "y": 554.6,
+      "z": 93.8
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: checkpoints are off outside the boss maps",
+      "actor": "kazzak_raider",
+      "metric": "server_packet_u8",
+      "opcode": 1895,
+      "offset": 0,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "teleport",
+      "actor": "kazzak_raider",
       "map": 882,
       "x": -12540.0,
       "y": -2373.3,
