@@ -124,7 +124,12 @@ def concurrently(units: Sequence, jobs: int, stops=lambda result: False) -> list
         except BaseException:
             stopping.set()
             raise
-    return [future.result() for future in futures]
+    results = []
+    for future in futures:
+        results.append(future.result())
+        if stops(results[-1]):
+            break
+    return results
 
 
 def check_output(out: Path) -> None:

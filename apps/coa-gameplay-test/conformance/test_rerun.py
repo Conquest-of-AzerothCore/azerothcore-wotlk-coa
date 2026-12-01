@@ -33,6 +33,7 @@ SELECTED = ('templar-all', 'templar-stack', 'necromancer-all')
 ALL_NAMES = [entry.name for entry in rerun_entries()]
 GENERATE, COMPARE = 'conformance.py generate', 'conformance.py compare'
 WAIT_SECONDS = 10
+OVERLAP_SECONDS = 0.2
 RECORD_KEYS = {entry.name: entry.record_key for entry in rerun_entries()}
 
 
@@ -141,10 +142,12 @@ class FakeRunner:
 class FakeClock:
     def __init__(self):
         self.now = 0.0
+        self.lock = threading.Lock()
 
     def __call__(self):
-        self.now += 10.0
-        return self.now
+        with self.lock:
+            self.now += 10.0
+            return self.now
 
 
 class StillClock:
@@ -444,7 +447,16 @@ class RecordTest(RerunCase):
 
 class ToolJobsTest(RerunCase):
     def test_one_tool_job_runs_every_generate_and_compare_one_after_the_other(self):
-        self.runner = GatedRunner(self.root)
+        second_entered = {kind: threading.Event() for kind in (GENERATE, COMPARE)}
+
+        def gate(kind, name):
+            if kind not in second_entered:
+                return
+            if name == SELECTED[0]:
+                second_entered[kind].wait(OVERLAP_SECONDS)
+            else:
+                second_entered[kind].set()
+        self.runner = GatedRunner(self.root, gate)
         document = self.run_rerun(records=self.records(), tool_jobs=1)
         self.assertEqual(document['status'], CLEAN)
         self.assertEqual(self.runner.peak, 1)
@@ -504,6 +516,22 @@ class ToolJobsTest(RerunCase):
                          f"generate {first} exited 1 ({self.out / 'logs' / f'generate-{first}.log'})")
         self.assertEqual(self.written()['status'], 'failed')
         self.assertTrue((self.out / 'generated' / SELECTED[0] / 'manifest.json').is_file())
+        self.assertEqual(self.runner.of_kind('verify'), [])
+
+    def test_a_failure_before_an_exception_of_a_later_entry_is_the_one_reported(self):
+        first, later = SELECTED[0], SELECTED[1]
+        started = threading.Barrier(len(SELECTED), timeout=WAIT_SECONDS)
+
+        def gate(kind, name):
+            if kind == GENERATE:
+                started.wait()
+            if kind == GENERATE and name == later:
+                raise OSError('log unavailable')
+        self.runner = GatedRunner(self.root, gate)
+        self.runner.failing_units = {(GENERATE, first)}
+        document = self.run_rerun(tool_jobs=len(SELECTED))
+        self.assertEqual(document['reason'],
+                         f"generate {first} exited 1 ({self.out / 'logs' / f'generate-{first}.log'})")
         self.assertEqual(self.runner.of_kind('verify'), [])
 
     def test_after_a_failing_generate_no_new_generate_starts(self):
