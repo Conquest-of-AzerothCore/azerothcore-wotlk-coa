@@ -3,8 +3,8 @@ import math
 from pathlib import Path
 
 from behaviours import (BEHAVIOUR_METRIC_DELTA, CONDITION_CONTRAST, LEARNED_CONTRAST, OWN_CAST_CONTRAST, STRIKER,
-                        STRIKER_DISTANCE, STRIKER_HEALTH, TAKEN_HIT_STRIKER_ENTRY, behaviour_entry, hit_ratio_cast,
-                        prose_rule, waited_ms)
+                        STRIKER_DISTANCE, STRIKER_HEALTH, TAKEN_HIT_STRIKER_ENTRY, behaviour_entry, dummy_placement,
+                        dummy_placement_text, hit_ratio_cast, prose_rule, waited_ms)
 from bonus import bonus_band
 from compare import Run, Verdict, missing_measurement
 from hits import creature_fixture, timed
@@ -40,6 +40,8 @@ class PushbackReductionSpec:
     reducer_learn: bool = False
     repeats: int = 1
     caster_auras: tuple[tuple[int, int], ...] = ()
+    dummy_distance: float | None = None
+    target_auras: tuple[tuple[int, int], ...] = ()
 
 
 def pushback_phases(spec: PushbackReductionSpec) -> tuple[str, ...]:
@@ -74,8 +76,13 @@ def pushback_reduction_scenario(class_file: dict, spec: PushbackReductionSpec) -
     polls = {}
     if any(stacks < 1 for _, stacks in spec.caster_auras):
         raise ValueError(f'{spec.spell} pushback_reduction holds its caster_auras at one stack or more')
+    if any(stacks < 1 for _, stacks in spec.target_auras):
+        raise ValueError(f'{spec.spell} pushback_reduction sets its target_auras at one stack or more')
     condition_steps = [{'action': 'set_aura', 'actor': CASTER, 'spell': aura, 'stacks': count}
                        for aura, stacks in spec.caster_auras for count in (0, stacks)]
+    condition_steps += [{'action': 'set_aura', 'actor': CASTER, 'target': TARGET, 'spell': aura, 'stacks': stacks}
+                        for aura, stacks in spec.target_auras]
+    distance = dummy_placement(records, spec.spell, spec.dummy_distance, None)
 
     def phase(kind: str, sample: int = 0) -> list[dict]:
         name = f'{kind} {sample}' if sample else kind
@@ -137,7 +144,7 @@ def pushback_reduction_scenario(class_file: dict, spec: PushbackReductionSpec) -
                      f'at the same game-time offset into their casts within the poll brackets, else the reading is '
                      f'invalid.'),
         'players': [player_fixture(class_file)],
-        'creatures': [creature_fixture(class_file), striker],
+        'creatures': [creature_fixture(class_file, distance), striker],
         'steps': steps}
     model = {'kind': 'pushback_reduction', 'metric': PUSHBACK_METRIC, 'contrast': pushback_contrast(spec),
              'quote': entry.quote, 'expected_pct': spec.expected_pct,
@@ -149,6 +156,12 @@ def pushback_reduction_scenario(class_file: dict, spec: PushbackReductionSpec) -
         scenario['contract'] += (f' Condition auras on the caster, the same in every phase: right before each cast '
                                  f'they are removed and set again (harness set_aura), {held}, so each cast starts '
                                  f'under a fresh application.')
+    if spec.target_auras:
+        held = ', '.join(f'{aura} at {stacks}' for aura, stacks in spec.target_auras)
+        scenario['contract'] += (f' Target auras on the dummy, the same in every phase: right before each cast they '
+                                 f'are set on the dummy (harness set_aura), {held}, so a cast that needs '
+                                 f'something on its target is not refused for its absence.')
+    scenario['contract'] += dummy_placement_text(distance)
     if spec.repeats > 1:
         model['samples'] = {kind: [pushback_phase_model(spec, kind, f'{kind} {sample}', polls)
                                    for sample in range(1, spec.repeats + 1)] for kind in phases}
@@ -174,7 +187,9 @@ def pushback_reduction_spec(entry: dict) -> PushbackReductionSpec:
                                  tuple((int(low), int(high)) for low, high in entry['windows']),
                                  float(entry['expected_pct']), entry.get('label_suffix', ''),
                                  bool(entry.get('reducer_learn', False)), int(entry.get('repeats', 1)),
-                                 tuple((int(spell), int(stacks)) for spell, stacks in entry.get('caster_auras', ())))
+                                 tuple((int(spell), int(stacks)) for spell, stacks in entry.get('caster_auras', ())),
+                                 None if entry.get('dummy_distance') is None else float(entry['dummy_distance']),
+                                 tuple((int(spell), int(stacks)) for spell, stacks in entry.get('target_auras', ())))
 
 
 def pushback_end_bracket(run: Run, phase: dict) -> tuple[float, float] | str:

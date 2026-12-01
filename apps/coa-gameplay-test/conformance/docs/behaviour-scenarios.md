@@ -1220,6 +1220,15 @@ remove each time instead of being refused with `SPELL_FAILED_NOTHING_TO_DISPEL` 
 readings and the judge are unchanged. Reaper Reaver 807419 (Soul Shear 520862, Effect[0] 38 dispel magic at an enemy)
 sets Power Word: Fortitude 1243 and Arcane Intellect 1459 (both Dispel 1).
 
+`cooldown_from_cast_end` (`true`, cooldown gates only, ADR 1444, provisional) times the gate from the end of the gated
+spell's cast: a spell with a cast time starts its cooldown when the cast ends, so every `cooldown wait` and every arm's
+`global cooldown` wait grow by the gated spell's cast time (`SpellCastTimes` of its `CastingTimeIndex`, plus 500 ms for
+a `SPELL_ATTR0_USES_RANGED_SLOT` spell, as `SpellInfo::CalcCastTime` adds; its class exceptions and haste are not
+modelled). The arms, their levels and readings are unchanged. It refuses an instant gated spell and a gate with
+`resets`, `after_casts`, a `strike`, `charges` or a cooldown that starts on aura removal. Moonmancer 680810 (Starcall
+302569, 2000 ms cast, 12000 ms cooldown, -50%) needs it: timed from the cast start, the `with` attempt came 4500 ms
+into the 6000 ms reduced cooldown and was refused.
+
 `location` (`{"map", "x", "y", "z", "o"[, "ignore_access"]}`, the `metric_delta` `location` module's shape, ADR 1405,
 provisional) starts the scenario at that position, so the dummy stands along x from it. `Spell::CheckCast` refuses a
 dispel at a non-friendly target with `SPELL_FAILED_NOTHING_TO_DISPEL` (86) when the caster or the target is in a

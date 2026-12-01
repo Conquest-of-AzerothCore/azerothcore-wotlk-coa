@@ -377,6 +377,10 @@ metric), `aura_state_label` (the `has_aura_state` label, `None` off aura 303), `
   effect 1, op 40: no step is generated);
 - a target without the effect a `spell_effect_value` consumer reads: `unmodelled: target <id> has no effect <n>`
   (the harness would stop the scenario);
+- a target effect a class contract removes at load time, listed in the class file's `disabled_foreign_effects`
+  (ADR 0028): `unmodelled: effect <n> of target <id> is disabled by a server correction (class file
+  disabled_foreign_effects)`, checked before the DBC (Starcaller: Aspect of the Warden 801129 effect 1 for Moon Runner
+  301236, Scattered Star 804995 effect 1 for 805524; ADR 1441);
 - a target of a `spell_power_cost` consumer with no plain cost (`ManaCost`, `ManaCostPerlevel` and
   `ManaCostPercentage` all 0): `closed: target <id> has no power cost to modify` (`CalcPowerCost` clamps a
   negative cost to 0, so a flat reduction on a 0-cost target would measure a false 0 → 0 instead of its real
