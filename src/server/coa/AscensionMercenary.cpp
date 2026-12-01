@@ -103,10 +103,9 @@ struct Retaliation final : DataMap::Base
     std::unordered_set<ObjectGuid> Mercenaries;
 };
 
-bool GroupedMercenaries(Player const* player, Player const* viewer)
+bool GroupedWithMercenaryViewer(Player const* player, Player const* viewer)
 {
-    return player && viewer && player != viewer && ActiveMercenary(player) && ActiveMercenary(viewer) &&
-        player->IsInRaidWith(viewer);
+    return player && viewer && player != viewer && ActiveMercenary(viewer) && player->IsInRaidWith(viewer);
 }
 
 bool ShowsHostileTo(Player const* player, Player const* viewer)
@@ -351,7 +350,7 @@ public:
             return;
 
         Player const* owner = unit->GetCharmerOrOwnerPlayerOrPlayerItself();
-        bool const allied = GroupedMercenaries(owner, target);
+        bool const allied = GroupedWithMercenaryViewer(owner, target);
         if (pos.UnitFieldFactionTemplatePos >= 0)
         {
             if (allied)
