@@ -59,7 +59,8 @@ B/C, then D, then E, then F; a later verdict of the same label replaces the earl
 Claims 45.1 and 61 are status 2 by ruling, without a label. Every compare reports 0 results refused as another build;
 flips 0 in every pair and 0 against the record. The server changes after A's head reach only 705413 (Reaper ADR 0028)
 and 300979 (Reaper ADR 0027), both settled in D, and the Runic Power gains of Soulrend, Doomrend, Requiem, Withering
-Touch and Tormented Souls (Reaper ADRs 0030 and 0031), settled in F. The [class report](report.md) gives the
+Touch and Tormented Souls (Reaper ADRs 0030 and 0031), settled in F, and the Reap and spender amounts of ADR 0032
+(`AscensionReaperRunicPowerGains.cpp`, 359504), settled in G. The [class report](report.md) gives the
 per-label origin, the coverage by status, the server fixes with their evidence, the owner rulings, the tool gaps and
 what could not be verified.
 
