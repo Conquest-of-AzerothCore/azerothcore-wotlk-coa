@@ -501,12 +501,13 @@
       "500483 behaviour_metric_delta souls",
       "500483 behaviour_metric_delta rp_three_souls",
       "500483 behaviour_metric_delta rp_one_soul",
-      "500483 behaviour_metric_delta rp_amount_one_soul"
+      "500483 behaviour_metric_delta rp_amount_one_soul",
+      "500483 behaviour_metric_delta rp_amount_three_souls"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-04"
+    "source_prove": "fixex/cmp-20261201-084757"
   },
   {
     "spell": 500483,
@@ -2167,7 +2168,10 @@
     "labels": [
       "573071 behaviour_hit_ratio magic_taken",
       "573071 effect_value 573076e0 #1",
-      "573071 behaviour_metric_delta runic_power"
+      "573071 behaviour_metric_delta runic_power",
+      "573071 behaviour_metric_delta rp_count",
+      "573071 behaviour_metric_delta rp_low",
+      "573071 behaviour_metric_delta rp_high"
     ],
     "kind": "claim",
     "text_source": {
@@ -2182,7 +2186,7 @@
     },
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-06"
+    "source_prove": "fixex/cmp-20261201-084757"
   },
   {
     "spell": 572342,
@@ -2258,7 +2262,10 @@
       "572342 behaviour_hit_ratio ignore_armor",
       "572342 effect_value 573320e0 #1",
       "572342 spell_duration 573320 #2",
-      "572342 behaviour_metric_delta runic_power"
+      "572342 behaviour_metric_delta runic_power",
+      "572342 behaviour_metric_delta rp_count",
+      "572342 behaviour_metric_delta rp_low",
+      "572342 behaviour_metric_delta rp_high"
     ],
     "kind": "claim",
     "text_source": {
@@ -2273,7 +2280,7 @@
     },
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-06"
+    "source_prove": "fixex/cmp-20261201-084757"
   },
   {
     "spell": 573425,
@@ -3562,7 +3569,10 @@
       "567532 spell_duration 560361 #3",
       "567532 behaviour_metric_delta heal_absorb",
       "567532 behaviour_metric_delta heal_absorbed",
-      "567532 behaviour_metric_delta runic_power"
+      "567532 behaviour_metric_delta runic_power",
+      "567532 behaviour_metric_delta rp_count",
+      "567532 behaviour_metric_delta rp_low",
+      "567532 behaviour_metric_delta rp_high"
     ],
     "kind": "claim",
     "text_source": {
@@ -3577,7 +3587,7 @@
     },
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "close3/prove-01"
+    "source_prove": "fixex/cmp-20261201-084757"
   },
   {
     "spell": 502994,
@@ -5119,7 +5129,10 @@
       "806844 behaviour_metric_delta ranged_slow",
       "806844 behaviour_metric_delta slow_held",
       "806844 behaviour_metric_delta slow_gone",
-      "806844 behaviour_metric_delta runic_power"
+      "806844 behaviour_metric_delta runic_power",
+      "806844 behaviour_metric_delta rp_count",
+      "806844 behaviour_metric_delta rp_low",
+      "806844 behaviour_metric_delta rp_high"
     ],
     "kind": "claim",
     "text_source": {
@@ -5134,7 +5147,7 @@
     },
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-40"
+    "source_prove": "fixex/cmp-20261201-084757"
   },
   {
     "spell": 805718,
