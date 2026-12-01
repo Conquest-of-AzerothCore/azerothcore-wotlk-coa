@@ -50,13 +50,16 @@ Source key (paths are relative to P unless they start with `docs/`, `src/` or `d
 
 ## 2. Coverage by final status
 
-### 2.1 Count of record (six parts A-F, six worldserver builds)
+### 2.1 Count of record (nine parts A-I, ten worldserver builds)
 
 First pair of the class, so the record handed to the cycle was empty (Ranger precedent, M-r40): no flips against a
 record, nothing lost. No single pair holds the record. The claims the class-end pair left open were settled by focused
 runs, each judged with `compare --build` on its own build; their verdicts are layered on the pair's per run (A run k,
 then B/C, then D, then E, then F; a later verdict of the same label replaces the earlier one, `audit.merged_layers` and
 `relinked`), and the audit stamps the pair build on every layered verdict (`audit --build 7c0d42b3...`) [REC; LAYERS].
+The status counts come from that A-F re-tally. G, H and I rerun labels of claims already at status 1 after the three
+Runic Power rulings (Reaper ADRs 0032, 0033, 0034); every ledger label they read is ok in both runs of each pair and in
+each rerun, so no status changes, and they were not re-tallied.
 
 | Part | Build (worldserver sha256, server commit) | Runs | Generation commit | Claims settled |
 |---|---|---|---|---|
@@ -65,12 +68,15 @@ then B/C, then D, then E, then F; a later verdict of the same label replaces the
 | C: value-803985 x5 | f19129f3...ecbf3, c34aa7cc3a | 20261130-203654, -203731, -203807, -203843, -203919 (all ok; -203654 layered on run 1, -203731 on run 2) | fa586c6e75 | with A: 282 |
 | D: final close batch (close2) | bf314466...575a, binary revision 4f6066c02556+ (built from the uncommitted tree at 4f6066c025; source tree = da34e7e002, the final server source before F) | 20261130-212541, 20261130-212640 (43 scenarios each: 38 generated + 5 catalog) | df5af90bb5 | 96, 142, 195, 196, 197 (every label of these claims rerun; D replaces A per label) |
 | E: row E focused pair | 93b81dcf...a79b, b358f083d3 (clean; same C++ and SQL as D) | 20261130-214441, 20261130-214614 (16 scenarios each) | 915bf63819 (scenarios); ledger 248e0fffcf, a25694d14f | 30 (with A), 96 (`soul_strike_damage`), 140 (`spell_pen` rerun, ruling unchanged); 297 ledger-only drop on the A/B layers |
-| F: extra-spell pairs and the Runic Power fix pair (close3) | extra: b5bfbae0...81c6, 227138f746; RP fix: b20a7ffc...ae2f, 6389b75bb223 (final server source) | 20261130-220920, -221033 (14 scenarios each); Thresh 20261130-221228, -221335 (2 each); RP fix 20261201-084757, -084914 (20 class-file scenarios + 5 catalog each) | c0a7f2bdb1; 26cfdf4bd1; 6389b75bb2 (ledger 584a557ff1) | labels added, status unchanged: 27, 91, 94, 272, 382 (extra pairs); 37, 157, 161, 249, 359 (RP-fix pair, replacing the extra pair's verdicts of the same labels) |
+| F: extra-spell pairs and the Runic Power fix pair (close3) | extra: b5bfbae0...81c6, 227138f746; RP fix: b20a7ffc...ae2f, 6389b75bb223 (the server source of F; G, H and I change it) | 20261130-220920, -221033 (14 scenarios each); Thresh 20261130-221228, -221335 (2 each); RP fix 20261201-084757, -084914 (20 class-file scenarios + 5 catalog each) | c0a7f2bdb1; 26cfdf4bd1; 6389b75bb2 (ledger 584a557ff1) | labels added, status unchanged: 27, 91, 94, 272, 382 (extra pairs); 37, 157, 161, 249, 359 (RP-fix pair, replacing the extra pair's verdicts of the same labels) |
+| G: Runic Power recollection pair (ADR 0032) | pair: 0258b112..., built from an uncommitted tree at 24595ce5e321 whose content equals 19deb15fbf / a18bf74a37; reruns: 59bc1afc...0c66, clean 0947ef7c35 | pair 20261201-093028 (30/31: the #2177 recast resisted by the dummy, not the energize), -093146 (31/31); reruns 20261201-094154, -094244, -094330, -094420, -094506 (31/31 each, 155/155); compare 21/21 ok per pair run | a18bf74a37 | label changes, status unchanged: 27, 157, 161, 225, 249, 359 |
+| H: Backswing reach pair (ADR 0033) | ab69cc0a2fe4..., built from an uncommitted tree at 99f4e49b46f8 whose C++ equals 5cc6ab54a2 | pair 20261201-101919, -102033 (16/16 each, compare 13/13 ok); reruns 20261201-102156, -102311, -102425, -102540, -102654 (16/16 each, compare 65/65 ok) | 25835025d2 | labels added, status unchanged: 225 (+8) |
+| I: Reap on 355461 pair (ADR 0034) | `61efc40bac56e7b880e6dacd9cfe92f98b3cbf23044539099bf938b8bae1db8a`, clean 3c54b28c14 | pair 20261201-113214, -113412 (69/69 each: 59 generated + 10 catalog; every ledger label ok); reruns 20261201-113545, -113659, -113816, -113930, -114049 (6/6 each, compare 25/25 ok) | 3c54b28c14 | label changes, status unchanged: 27, 225; every other Runic Power label of the class rerun on this build: 37, 84, 91, 157, 161, 249, 272, 359 |
 | Ruled without a label | none | none | none | 45.1, 61 (status 2, PAIRDEC) |
 
 - **0 refused as another build**, for every claim: every compare reports it (pair: 1681 scenarios per run; -203037:
   103; -203333: 104; -203512 and the five C runs: 1 each; D: 38 generated scenarios with a result per run; E: 16;
-  F: 14, 2 and 20) [REC; FINAL; ROWF].
+  F: 14, 2 and 20; G: 21; H: 13; I: 59) [REC; FINAL; ROWF].
 - **Flips:** 0 in the pair, 0 in each focused pair, 0 against the record [REC; ROWE].
 - **Claims with labels from two builds** (7c0d42b3 and f19129f3), 32 parts. A + B (31): 23, 32, 35, 44, 53, 67, 68,
   72, 80, 81, 91, 94, 111, 160, 177, 183, 202, 216, 272, 281, 284, 297 (status 2), 298, 308, 312, 327, 344, 345, 351,
@@ -85,7 +91,14 @@ then B/C, then D, then E, then F; a later verdict of the same label replaces the
   Requiem and Withering Touch, `AscensionReaperTormentedSouls.cpp`) reach only Runic Power gains of those five
   spells, which F's RP-fix pair settles, and Backswing (section 2.5). The other layers' labels on these spells read
   damage, durations, values, power cost, cast gates and soul consumption; the Backswing bounds (A) cast Reap
-  `573303`, whose rule did not change [REC "Row F"].
+  `573303`, whose rule did not change [REC "Row F"]. Three server commits follow F, all in
+  `AscensionReaperRunicPowerGains.cpp`: `19deb15fbf` (ADR 0032, row G), `5cc6ab54a2` (ADR 0033, row H) and
+  `e784190ec5` (ADR 0034, row I). Row I's pair, on a clean build of the final server source, reruns every Runic Power
+  label of the class (the spenders' `runic_power`, `rp_count`, `rp_low`, `rp_high`, Reap, Dirge, Thresh, Bloodshatter,
+  Tormented Souls, the Backswing bounds and Soul Generator `dirge_crit_rp`) and the Runic Power catalog scenarios
+  (review M-1). Its compares also read 6 static modifier deltas of `conformance-reaper-passive-706790` (no ledger
+  label): since ADR 0033 vetoes Backswing on 355461, no spell shows the +50 at rest (4 alert, 2 measured, every run;
+  ambiguous_tooltip in A).
 - **Per-label origin** of the claims D and E settle (latest layer wins):
   - 96 (524939): `effect_value #0` (closed), `str_amount`, `soul_strike_value`: A then D, D wins;
     `soul_strike_damage`: D, replaced by E (expected corrected to (B + 25) / B with B = 295.75, +8.453%; read
@@ -181,8 +194,10 @@ Requested by the owner on 2026-11-30 (guide `conformance-start-a-class.md` steps
   stated amount reads exact, except Crow's Harvest (61, status 2 by owner ruling Q-r5-2) and the Tormented Souls
   defect below. Reap, Dirge, Thresh and Bloodshatter state no Runic Power amount; Dirge, Thresh and Bloodshatter
   energize through Energize Runic Power `355461` (BasePoints 69 + DieSides 61, 70..130 raw = 7-13 RP), read by
-  `energize_range` bounds (20 casts, at least 10 events each). Reap gains the fixed 200 raw of Energize Runic Power
-  +20 `359504` (250 with Backswing), [ADR 0032](0032-reap-and-soul-infusion-spenders-runic-power-amounts.md). Soulrend, Doomrend and Requiem gave 150 raw (the "15 Runic Power placeholder" of
+  `energize_range` bounds (20 casts, at least 10 events each). Reap gains the same 355461 roll (120..180 with
+  Backswing), [ADR 0034](0034-reap-energizes-through-355461.md), which supersedes the fixed 200 raw of
+  [ADR 0032](0032-reap-and-soul-infusion-spenders-runic-power-amounts.md). Soulrend, Doomrend and Requiem gave
+  150 raw (the "15 Runic Power placeholder" of
   `NativePowerGainRules`) and Withering Touch 0.
 - Defects found and fixed: **F-ex-2** Withering Touch `573071` generated no Runic Power (no gain rule). With owner
   answer Q-ex-1 on the placeholder amounts of Soulrend `572342`, Doomrend `567532` and Requiem `806844`, the four
@@ -193,8 +208,14 @@ Requested by the owner on 2026-11-30 (guide `conformance-start-a-class.md` steps
   soul 1 / 1.
 - Superseded amount ([ADR 0032](0032-reap-and-soul-infusion-spenders-runic-power-amounts.md), owner decision of
   2026-12-01 from a player's recollection): `AscensionReaperRunicPowerGains.cpp` sends one `359504` energize per cast
-  on the first successful hostile target, 200 raw for Reap (plus Backswing) and `urand(200, 300)` for Soulrend,
-  Doomrend, Requiem and Withering Touch; their 355461 gain rules are gone. Recollection pair row G.
+  on the first successful hostile target, 200 raw for Reap (plus Backswing; ADR 0034 replaces it) and
+  `urand(200, 300)` for Soulrend, Doomrend, Requiem and Withering Touch; their 355461 gain rules are gone.
+  Recollection pair row G.
+- Reap back on the DBC ([ADR 0034](0034-reap-energizes-through-355461.md), owner ruling of 2026-12-01 after review
+  finding I-3): 355461 carries Rank "Reap" and "Gain 10 Runic Power", Reap `354319`'s tooltip names `$/10;355461s1`,
+  and 359504 carries Rank "Spectre Stride". Every Reap rank sends one 355461 energize per cast, 70..130 raw (120..180
+  with Backswing). Pair row I: Reap 70..130 without the talent and 120..180 with it over the pair and five reruns
+  (20 events per label per run).
 - Owner decisions of 2026-12-01: Q-ex-1 (the four spells energize through 355461, 70..130 raw; amount superseded by
   ADR 0032) and Q-ex-2 (the Red Wake
   and Hungering Scythe actives, on a skill line with no grant, are out of scope).
@@ -205,7 +226,8 @@ Requested by the owner on 2026-11-30 (guide `conformance-start-a-class.md` steps
   plus Backswing), and Thresh, Bloodshatter and Tormented Souls keep 70..130 with the talent. Pair row H.
 - Not verified: no live Runic Power energize event exists (coa-history, 186 logs: 0 `SPELL_ENERGIZE` events of any
   Reaper Runic Power spell, although the logs hold casts of Soulrend, Doomrend, Requiem and Withering Touch), so the
-  Reap 200 and spender 200..300 amounts rest on the owner's decision (ADR 0032), not on live logs. Dominion's threat labels use the
+  spender 200..300 amounts rest on the owner's decision (ADR 0032) and Reap's 70..130 on the DBC (ADR 0034), not on
+  live logs. Dominion's threat labels use the
   tank-stance rate x2.0 (`src/server/game/Combat/AscensionTankStances.h`, `Rate.Threat.TankStance` = 2, the
   Cultist 807725 precedent); no live threat reading confirms it. Same-tick amounts of the three Tormented Souls
   gains are not readable one by one (tool gap: the count and the total are).
@@ -247,6 +269,7 @@ ruling), and its regression. The ADR holds the evidence; one line each here.
 | [0031](0031-tormented-souls-energizes-per-reaped-soul.md) | 37 | Tormented Souls energizes once per consumed Reaped Soul (`AscensionReaperTormentedSouls.cpp`), F-ex-1 |
 | [0032](0032-reap-and-soul-infusion-spenders-runic-power-amounts.md) | 157, 161, 249, 359 | Reap gains 200 raw through 359504, the four spenders roll 200..300 (`AscensionReaperRunicPowerGains.cpp`), supersedes the 0030 amount |
 | [0033](0033-backswing-reaches-only-reap-and-dirge.md) | 225 | Backswing reaches Reap and Dirge only: `reaper_backswing_reach` and the Dirge gain in `AscensionReaperRunicPowerGains.cpp` |
+| [0034](0034-reap-energizes-through-355461.md) | 27, 225 | Reap energizes through 355461 (70..130 raw, 120..180 with Backswing) in `AscensionReaperRunicPowerGains.cpp`, supersedes the Reap part of 0032 |
 
 [ADR 0001](0001-reaper-base-spells-in-extra-spells.md) (amended for Dominion) and
 [ADR 0002](0002-reaper-weapon-sets.md) are class-file decisions (no server change);
@@ -305,6 +328,7 @@ Answers of 2026-12-01 (chat) [DEC]:
 | Q-ex-1 Runic Power of Soulrend, Doomrend, Requiem, Withering Touch | energize through 355461 (70..130 raw) | ADR 0030 |
 | Reap and spender Runic Power amounts (player recollection) | Reap 20 RP, the four spenders 20-30 RP | ADR 0032 supersedes the 0030 amount |
 | Backswing reach | Reap and Dirge only (+5 RP), not Thresh, Bloodshatter or Tormented Souls | ADR 0033 |
+| Reap Runic Power after review I-3 (DBC facts shown) | Reap returns to the DBC: 355461, 7-13 RP, one gain per cast | ADR 0034 supersedes the Reap part of 0032 |
 | F-ex-1 Tormented Souls one gain for three souls | fix: one gain per consumed soul | ADR 0031 |
 | Q-ex-2 Red Wake / Hungering Scythe actives | out of scope | none |
 

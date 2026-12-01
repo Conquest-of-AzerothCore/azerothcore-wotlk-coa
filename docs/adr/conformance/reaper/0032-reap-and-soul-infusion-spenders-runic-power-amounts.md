@@ -2,7 +2,8 @@
 
 - Status: accepted (owner decision of 2026-12-01); supersedes the 355461 amount of
   [ADR 0030](0030-soul-infusion-spenders-energize-through-355461.md); its Backswing consequence is amended by
-  [ADR 0033](0033-backswing-reaches-only-reap-and-dirge.md)
+  [ADR 0033](0033-backswing-reaches-only-reap-and-dirge.md); its Reap part is superseded by
+  [ADR 0034](0034-reap-energizes-through-355461.md)
 - Date: 2026-12-01
 - Decided by: the owner, during the Reaper (class 30) conformance pass
 - Evidence level: player recollection, adopted by the owner. The combat logs cannot show these gains: the energize

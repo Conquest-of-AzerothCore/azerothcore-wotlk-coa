@@ -61,8 +61,9 @@ that layout; without such transcripts the checkpoint reads "not recorded".
       donor spell (Effect 30 energize). Never "> 0", "at least 1", or the amount the current code gives. A generator
       with no label at all is a gap (Reaper: Withering Touch granted nothing and Tormented Souls gave one gain for
       three souls; neither was caught until the closing check). When neither the tooltip, the DBC nor live logs give an
-      amount, ask the owner before proving; a code constant is not an expectation (Reaper Q-ex-1: the "15 Runic Power"
-      was a code placeholder; the owner chose the DBC donor 355461).
+      amount, ask the owner before proving; a code constant is not an expectation (Reaper: the "15 Runic Power" was a
+      code placeholder; the owner ruled Reap and Dirge to the DBC donor 355461, whose Rank reads "Reap", and the Soul
+      Infusion spenders to a 20..30 roll, Reaper ADRs 0032 and 0034).
 12. Before a PR: `python -B tools/verify_all.py --stages source --base origin/main`, the codestyle linters on changed
     C++ and SQL, class ADRs under `docs/adr/conformance/<class>/` (guide 14.4).
 

@@ -1,6 +1,6 @@
 # 0005. Doomrend on a Ruin target grants Ruinous Frenzy
 
-- Status: proposed (mentor batch M-r3-2, 2026-11-30)
+- Status: accepted (mentor batch M-r3-2, 2026-11-30)
 - Date: 2026-11-30
 
 ## Context

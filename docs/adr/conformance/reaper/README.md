@@ -7,18 +7,18 @@ never renumbered once published. Decisions that bind every class stay in `docs/a
 
 | ADR | Title | Note |
 |---|---|---|
-| [0001](0001-reaper-base-spells-in-extra-spells.md) | Reaper base spells in extra_spells | proposed |
-| [0002](0002-reaper-weapon-sets.md) | Reaper weapon sets | proposed |
+| [0001](0001-reaper-base-spells-in-extra-spells.md) | Reaper base spells in extra_spells | accepted |
+| [0002](0002-reaper-weapon-sets.md) | Reaper weapon sets | accepted |
 | [0003](0003-reaper-power-coefficients.md) | Reaper attack power coefficients from the tooltips | accepted |
-| [0004](0004-ethereal-guard-joins-the-raid-damage-reduction-group.md) | Ethereal Guard joins the raid damage reduction group | proposed |
-| [0005](0005-doomrend-on-a-ruin-target-grants-ruinous-frenzy.md) | Doomrend on a Ruin target grants Ruinous Frenzy | proposed |
-| [0006](0006-painmail-keeps-only-the-hit-handler.md) | Painmail keeps only the hit handler | proposed |
-| [0007](0007-between-shadows-grants-through-its-proc-only.md) | Between Shadows grants its Reaped Soul through its proc only | proposed |
-| [0008](0008-tormented-soul-heal-follows-its-tooltip.md) | Tormented Soul heal follows its tooltip | proposed |
-| [0009](0009-dirge-dagger-factor-with-a-dagger-in-either-hand.md) | Dirge dagger factor with a dagger in either hand | proposed |
+| [0004](0004-ethereal-guard-joins-the-raid-damage-reduction-group.md) | Ethereal Guard joins the raid damage reduction group | accepted |
+| [0005](0005-doomrend-on-a-ruin-target-grants-ruinous-frenzy.md) | Doomrend on a Ruin target grants Ruinous Frenzy | accepted |
+| [0006](0006-painmail-keeps-only-the-hit-handler.md) | Painmail keeps only the hit handler | accepted |
+| [0007](0007-between-shadows-grants-through-its-proc-only.md) | Between Shadows grants its Reaped Soul through its proc only | accepted |
+| [0008](0008-tormented-soul-heal-follows-its-tooltip.md) | Tormented Soul heal follows its tooltip | accepted |
+| [0009](0009-dirge-dagger-factor-with-a-dagger-in-either-hand.md) | Dirge dagger factor with a dagger in either hand | accepted |
 | [0010](0010-deathstalker-applies-anxiety-only-to-humanoids.md) | Deathstalker applies Anxiety only to Humanoids | superseded by 0020 |
-| [0011](0011-soulslam-generates-its-runic-power.md) | Soulslam generates its Runic Power | proposed |
-| [0012](0012-darkrend-scythe-stacks-without-refreshing.md) | Darkrend Scythe stacks without refreshing | proposed |
+| [0011](0011-soulslam-generates-its-runic-power.md) | Soulslam generates its Runic Power | accepted |
+| [0012](0012-darkrend-scythe-stacks-without-refreshing.md) | Darkrend Scythe stacks without refreshing | accepted |
 | [0013](0013-reliquary-launches-one-soul-bolt-per-stored-soul.md) | Reliquary of the Lost launches one Soul Bolt per stored soul | accepted |
 | [0014](0014-masochistic-rage-self-damage-scales-with-attack-power.md) | Masochistic Rage self damage scales with attack power | accepted |
 | [0015](0015-deathstalker-breaks-when-the-reaper-deals-damage.md) | Deathstalker breaks when the Reaper deals damage | accepted |
@@ -38,15 +38,19 @@ never renumbered once published. Decisions that bind every class stay in `docs/a
 | [0029](0029-trust-order-live-logs-then-dbc-then-tooltip.md) | Trust order: live logs, then DBC values, then tooltip text | accepted for the Reaper; G-44 proposed |
 | [0030](0030-soul-infusion-spenders-energize-through-355461.md) | Soulrend, Doomrend, Requiem and Withering Touch energize through Energize Runic Power 355461 | accepted (owner, Q-ex-1); amount superseded by 0032 |
 | [0031](0031-tormented-souls-energizes-per-reaped-soul.md) | Tormented Souls energizes Runic Power once per consumed Reaped Soul | accepted (owner, F-ex-1) |
-| [0032](0032-reap-and-soul-infusion-spenders-runic-power-amounts.md) | Reap grants 20 Runic Power and the Soul Infusion spenders roll 20 to 30 | accepted (owner, player recollection); Backswing note amended by 0033 |
+| [0032](0032-reap-and-soul-infusion-spenders-runic-power-amounts.md) | Reap grants 20 Runic Power and the Soul Infusion spenders roll 20 to 30 | accepted (owner, player recollection); Backswing note amended by 0033; Reap part superseded by 0034 |
 | [0033](0033-backswing-reaches-only-reap-and-dirge.md) | Backswing raises the Runic Power of Reap and Dirge only | accepted (owner ruling) |
+| [0034](0034-reap-energizes-through-355461.md) | Reap energizes through Energize Runic Power 355461 | accepted (owner ruling) |
 
 ## Count of record
 
 394 parts (383 claims): status 1 = 379, 2 = 15, 3 = 0, 4 = 0, 5 = 0, none left without a final status (guide 9.9,
-ADR 0590). No single pair holds the record: it layers the verdicts of six parts (A-F) run on six worldserver builds,
-each judged with `compare --build` on the build it ran on, re-tallied with `retally.sh` (layer order per run: A, then
-B/C, then D, then E, then F; a later verdict of the same label replaces the earlier one):
+ADR 0590). No single pair holds the record: it layers the verdicts of nine parts (A-I) run on ten worldserver builds,
+each judged with `compare --build` on the build it ran on. The status counts come from the `retally.sh` re-tally of
+A-F (layer order per run: A, then B/C, then D, then E, then F; a later verdict of the same label replaces the earlier
+one). G, H and I rerun labels of claims already at status 1 after the three Runic Power rulings (Reaper ADRs 0032,
+0033, 0034); every ledger label they read is ok in both runs of each pair and in each rerun, so no status changes, and
+they were not re-tallied:
 
 | Part | Build (worldserver sha256) | Runs | Generated at | Claims it settles |
 |---|---|---|---|---|
@@ -55,13 +59,18 @@ B/C, then D, then E, then F; a later verdict of the same label replaces the earl
 | C: value-803985 x5 | f19129f3...ecbf3 | 20261130-203654 .. -203919 (-203654 and -203731 layered) | fa586c6e75 | 282 with A |
 | D: final close batch | bf314466...575a (source tree da34e7e002, final server source before F) | 20261130-212541, 20261130-212640 (43 scenarios each) | df5af90bb5 | 96, 142, 195, 196, 197 |
 | E: row E focused pair | 93b81dcf...a79b (b358f083d3, same server source as D) | 20261130-214441, 20261130-214614 (16 scenarios each) | 915bf63819 | 30, 96 (soul_strike_damage), 140 (spell_pen) |
-| F: extra-spell pairs and Runic Power fix pair | b5bfbae0...81c6 (227138f746); b20a7ffc...ae2f (6389b75bb223, final server source) | 20261130-220920, -221033; 20261130-221228, -221335 (Thresh); 20261201-084757, -084914 (RP fix) | c0a7f2bdb1, 26cfdf4bd1, 6389b75bb2 | labels added, no status change: 27, 91, 94, 272, 382; 37, 157, 161, 249, 359 |
+| F: extra-spell pairs and Runic Power fix pair | b5bfbae0...81c6 (227138f746); b20a7ffc...ae2f (6389b75bb223, the server source of F; G, H and I change it) | 20261130-220920, -221033; 20261130-221228, -221335 (Thresh); 20261201-084757, -084914 (RP fix) | c0a7f2bdb1, 26cfdf4bd1, 6389b75bb2 | labels added, no status change: 27, 91, 94, 272, 382; 37, 157, 161, 249, 359 |
+| G: Runic Power recollection pair (ADR 0032) | pair: 0258b112... (built from an uncommitted tree at 24595ce5e321 whose content equals 19deb15fbf / a18bf74a37); reruns: 59bc1afc...0c66 (clean 0947ef7c35) | pair 20261201-093028 (30/31; the #2177 recast resisted by the dummy, not the energize), -093146 (31/31); reruns 20261201-094154, -094244, -094330, -094420, -094506 (31/31 each); compare 21/21 ok per pair run | a18bf74a37 | label changes, no status change: 27, 157, 161, 225, 249, 359 |
+| H: Backswing reach pair (ADR 0033) | ab69cc0a2fe4... (built from an uncommitted tree at 99f4e49b46f8 whose C++ equals 5cc6ab54a2) | pair 20261201-101919, -102033 (16/16 each, compare 13/13 ok); reruns 20261201-102156, -102311, -102425, -102540, -102654 (16/16 each, compare 65/65 ok) | 25835025d2 | labels added, no status change: 225 (+8) |
+| I: Reap on 355461 pair (ADR 0034) | 61efc40bac56... (clean 3c54b28c14) | pair 20261201-113214, -113412 (69/69 each: 59 generated + 10 catalog; every ledger label ok); reruns 20261201-113545, -113659, -113816, -113930, -114049 (6/6 each, compare 25/25 ok) | 3c54b28c14 | label changes, no status change: 27, 225; every other Runic Power label of the class rerun on this build (37, 84, 91, 157, 161, 249, 272, 359) |
 
 Claims 45.1 and 61 are status 2 by ruling, without a label. Every compare reports 0 results refused as another build;
 flips 0 in every pair and 0 against the record. The server changes after A's head reach only 705413 (Reaper ADR 0028)
 and 300979 (Reaper ADR 0027), both settled in D, and the Runic Power gains of Soulrend, Doomrend, Requiem, Withering
 Touch and Tormented Souls (Reaper ADRs 0030 and 0031), settled in F, and the Reap and spender amounts of ADR 0032
-(`AscensionReaperRunicPowerGains.cpp`, 359504), settled in G. The [class report](report.md) gives the
+(`AscensionReaperRunicPowerGains.cpp`, 359504), settled in G, the Backswing reach of ADR 0033, settled in H, and
+Reap's return to 355461 (ADR 0034), settled in I, whose pair reruns every Runic Power label of the class on a clean
+build of the final server source. The [class report](report.md) gives the
 per-label origin, the coverage by status, the server fixes with their evidence, the owner rulings, the tool gaps and
 what could not be verified.
 

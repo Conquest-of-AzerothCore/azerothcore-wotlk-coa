@@ -1,6 +1,6 @@
 # 0012. Darkrend Scythe stacks without refreshing
 
-- Status: proposed (mentor batch M-r5-7, 2026-11-30)
+- Status: accepted (mentor batch M-r5-7, 2026-11-30)
 - Date: 2026-11-30
 
 ## Context

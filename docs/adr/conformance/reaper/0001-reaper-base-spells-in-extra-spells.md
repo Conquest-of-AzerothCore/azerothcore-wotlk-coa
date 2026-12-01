@@ -1,6 +1,6 @@
 # 0001. Reaper base spells in extra_spells
 
-- Status: proposed
+- Status: accepted
 - Date: 2026-11-30
 - Amended: 2026-11-30 (Dominion, mentor ruling M-r1-13)
 

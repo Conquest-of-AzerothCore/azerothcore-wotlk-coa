@@ -1,6 +1,6 @@
 # 0010. Deathstalker applies Anxiety only to Humanoids
 
-- Status: proposed (mentor batch M-r4-2, conditional GO, 2026-11-30)
+- Status: superseded by [ADR 0020](0020-deathstalker-applies-anxiety-to-every-creature-type.md) (was proposed: mentor batch M-r4-2, conditional GO, 2026-11-30)
 - Date: 2026-11-30
 - Superseded by: [0020](0020-deathstalker-applies-anxiety-to-every-creature-type.md) (owner ruling Q-r7-2)
 

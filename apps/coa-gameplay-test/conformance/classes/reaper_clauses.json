@@ -383,7 +383,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "fixrp2/cmp-20261201-093028",
+    "source_prove": "reapdbc/cmp-20261201-113214",
     "note": "Controller fold (M-r6-10, M-r11-10): 573303 hit_mean ok in both runs of lot D hits-15 (compare-1/-2, verify_all 20261130-152409 and -152548): 308.90 / 310.35 against 310.72 (308.18-313.25). Compare, not prove: counts from the class-end pair (G-16)."
   },
   {
@@ -3239,7 +3239,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "backswing/cmp-20261201-101919"
+    "source_prove": "reapdbc/cmp-20261201-113214"
   },
   {
     "spell": 706792,

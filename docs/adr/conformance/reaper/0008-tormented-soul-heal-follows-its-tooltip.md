@@ -1,6 +1,6 @@
 # 0008. Tormented Soul heal follows its tooltip
 
-- Status: proposed (mentor batch M-r4-3, 2026-11-30)
+- Status: accepted (mentor batch M-r4-3, 2026-11-30)
 - Date: 2026-11-30
 
 ## Context

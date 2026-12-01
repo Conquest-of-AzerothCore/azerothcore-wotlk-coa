@@ -1,6 +1,6 @@
 # 0006. Painmail keeps only the hit handler
 
-- Status: proposed (mentor batch M-r3-4, 2026-11-30)
+- Status: accepted (mentor batch M-r3-4, 2026-11-30)
 - Date: 2026-11-30
 
 ## Context
