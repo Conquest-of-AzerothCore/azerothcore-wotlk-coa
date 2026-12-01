@@ -88,6 +88,46 @@ class PushbackReductionTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.conditioned(caster_auras=[[48263, 0]])
 
+    def placed(self, **changes):
+        entry = next(entry for entry in load_fixture_class_file(23)['behaviours']
+                     if entry['kind'] == 'pushback_reduction')
+        single = {**entry, 'repeats': 1, 'windows': [[2440, 2560], [2930, 3050], [2680, 2800]], **changes}
+        return behaviour_scenario(load_fixture_class_file(23), single)
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+    def test_target_auras_are_set_on_the_dummy_before_every_cast(self):
+        scenario, [expectation] = self.placed(target_auras=[[48263, 2]])
+        run.validate(scenario)
+        steps = scenario['steps']
+        casts = cast_indices(steps, 501978)
+        self.assertEqual(len(casts), 3)
+        for index in casts:
+            self.assertEqual(steps[index - 2], {'action': 'set_aura', 'actor': 'caster', 'target': 'dummy',
+                                                'spell': 48263, 'stacks': 2})
+        self.assertEqual(sum(step['action'] == 'set_aura' for step in steps), 3)
+        self.assertIn('Target auras on the dummy', scenario['contract'])
+        _, [plain] = self.built()
+        self.assertEqual(expectation.model, plain.model)
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+    def test_dummy_distance_places_the_dummy_and_nothing_else_changes(self):
+        plain, [plain_expectation] = self.built()
+        placed, [placed_expectation] = self.placed(dummy_distance=20)
+        run.validate(placed)
+        self.assertEqual(plain['creatures'][0]['distance'], 3)
+        self.assertEqual(placed['creatures'][0]['distance'], 20.0)
+        self.assertEqual(placed['creatures'][1:], plain['creatures'][1:])
+        self.assertEqual(placed['steps'], plain['steps'])
+        self.assertIn('The dummy stands 20 yd from the caster.', placed['contract'])
+        self.assertNotIn('yd from the caster', plain['contract'])
+        self.assertEqual(placed_expectation.model, plain_expectation.model)
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+    def test_a_target_aura_below_one_stack_or_a_dummy_out_of_reach_is_refused(self):
+        for changes in ({'target_auras': [[48263, 0]]}, {'dummy_distance': 0}, {'dummy_distance': 101}):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                self.placed(**changes)
+
     @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
     def test_strikes_at_different_offsets_are_invalid(self):
         self.assertEqual(self.judged({'unhit': 2495, 'hit': 2983, 'reduced': 2739},
