@@ -4,6 +4,8 @@
 
 #include "CoAFishingEvents.h"
 #include "Chat.h"
+#include "ChatCommand.h"
+#include "CommandScript.h"
 #include "Config.h"
 #include "CreatureAI.h"
 #include "DBCStores.h"
@@ -30,6 +32,7 @@
 #include <unordered_map>
 #include <vector>
 
+using namespace Acore::ChatCommands;
 using CoAFishingEventsPolicy::EventRow;
 using CoAFishingEventsPolicy::EventType;
 
@@ -239,6 +242,78 @@ namespace
             ForgetPlayer(player->GetGUID());
         }
     };
+
+    std::optional<EventType> ParseEventType(std::string_view name)
+    {
+        if (name == "giant")
+            return EventType::GiantFish;
+        if (name == "hostile")
+            return EventType::HostilePull;
+        if (name == "pool")
+            return EventType::RarePool;
+        return std::nullopt;
+    }
+
+    bool TemplateExists(EventType type, uint32 entry)
+    {
+        switch (type)
+        {
+            case EventType::GiantFish:
+                return sObjectMgr->GetItemTemplate(entry) != nullptr;
+            case EventType::HostilePull:
+                return sObjectMgr->GetCreatureTemplate(entry) != nullptr;
+            case EventType::RarePool:
+                return sObjectMgr->GetGameObjectTemplate(entry) != nullptr;
+        }
+        return false;
+    }
+
+    class CoAFishingEventsCommands final : public CommandScript
+    {
+    public:
+        CoAFishingEventsCommands() : CommandScript("CoAFishingEventsCommands") { }
+
+        ChatCommandTable GetCommands() const override
+        {
+            static ChatCommandTable fishingEventCommands =
+            {
+                { "force", HandleForce, SEC_GAMEMASTER, Console::No }
+            };
+            static ChatCommandTable commands =
+            {
+                { "fishingevent", fishingEventCommands }
+            };
+            return commands;
+        }
+
+        static bool HandleForce(ChatHandler* handler, std::string_view typeName, uint32 entry,
+            Optional<uint32> durationSeconds)
+        {
+            std::optional<EventType> const type = ParseEventType(typeName);
+            if (!type)
+            {
+                handler->SendErrorMessage("Event type must be giant, hostile or pool.", false);
+                return false;
+            }
+
+            uint32 const duration = durationSeconds.value_or(0);
+            if (*type != EventType::GiantFish && !duration)
+            {
+                handler->SendErrorMessage("Hostile and pool events need a duration in seconds.", false);
+                return false;
+            }
+
+            if (!TemplateExists(*type, entry))
+            {
+                handler->SendErrorMessage("No template exists for entry {}.", entry);
+                return false;
+            }
+
+            CoAFishingEvents::Arm(handler->GetPlayer()->GetGUID(), EventRow{ *type, entry, 1, duration });
+            handler->SendSysMessage("Fishing event armed for your next catch.");
+            return true;
+        }
+    };
 }
 
 void CoAFishingEvents::Load()
@@ -308,8 +383,15 @@ void CoAFishingEvents::OnOpenWaterCatch(Player* player, GameObject* bobber, int3
         RecordEvent(player->GetGUID(), now);
 }
 
+void CoAFishingEvents::Arm(ObjectGuid player, EventRow row)
+{
+    std::lock_guard lock(PlayerStateLock);
+    ArmedEvents[player] = row;
+}
+
 void AddSC_CoAFishingEvents()
 {
     new CoAFishingEventsWorldScript();
     new CoAFishingEventsPlayerScript();
+    new CoAFishingEventsCommands();
 }

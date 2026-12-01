@@ -5,6 +5,7 @@
 
 #include "CoAFishingEventsPolicy.h"
 #include "Define.h"
+#include "ObjectGuid.h"
 
 class GameObject;
 class Player;
@@ -14,6 +15,7 @@ namespace CoAFishingEvents
 void Load();
 [[nodiscard]] bool IsGiantFishAllowed(uint32 areaId, uint32 zoneId, uint32 itemId);
 void OnOpenWaterCatch(Player* player, GameObject* bobber, int32 zoneSkill);
+void Arm(ObjectGuid player, CoAFishingEventsPolicy::EventRow row);
 }
 
 #endif

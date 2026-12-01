@@ -443,6 +443,7 @@ ACTIONS = {
                                               'target_gameobject', 'destination', 'destination_unit'}),
     'use_gameobject': ({'actor', 'entry'}, {'actor', 'entry', 'owner'}),
     'summon_gameobject': ({'actor', 'entry'}, {'actor', 'entry', 'distance', 'duration_s'}),
+    'hook_fish': ({'actor'}, {'actor', 'distance'}),
     'loot_gameobject': ({'actor', 'entry'}, {'actor', 'entry'}),
     'mapless_loot_hook': ({'actor', 'store'}, {'actor', 'store'}),
     'set_skill': ({'actor', 'skill', 'value', 'maximum'}, {'actor', 'skill', 'value', 'maximum', 'refresh_stats'}),
@@ -1210,6 +1211,9 @@ def validate(scenario, clock=REAL_CLOCK):
             number(step['entry'], f'{where}.entry', 1, 2**32 - 1, True)
             number(step.get('distance', 2), f'{where}.distance', 0, 20)
             number(step.get('duration_s', 300), f'{where}.duration_s', 0, 86400, True)
+        if action == 'hook_fish':
+            require(step['actor'] in player_ids, f'{where}: hook_fish needs a player')
+            number(step.get('distance', 3), f'{where}.distance', 0, 20)
         if action == 'discover_taxi_node':
             number(step['entry'], f'{where}.entry', 1, 2**31 - 1, True)
         if action == 'client_packet':

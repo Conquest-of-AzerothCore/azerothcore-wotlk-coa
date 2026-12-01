@@ -9908,6 +9908,20 @@ private:
                 0.0f, step.get<uint32>("duration_s", 300));
             Require(object != nullptr, "Gameobject summon failed");
         }
+        else if (action == "hook_fish")
+        {
+            uint32 constexpr FishingBobber = 35591;
+            Require(OwnedGameObjects(player, FishingBobber).empty(), "The player already owns a fishing bobber");
+            float const distance = step.get<float>("distance", 3.0f);
+            float const angle = player->GetOrientation();
+            GameObject* bobber = player->SummonGameObject(FishingBobber,
+                player->GetPositionX() + distance * std::cos(angle), player->GetPositionY() + distance * std::sin(angle),
+                player->GetPositionZ(), angle, 0.0f, 0.0f, 0.0f, 0.0f, 30);
+            Require(bobber != nullptr && bobber->GetGoType() == GAMEOBJECT_TYPE_FISHINGNODE,
+                "Fishing bobber summon failed");
+            bobber->SetLootState(GO_READY);
+            record.put("result", "bobber ready; use_gameobject 35591 runs the catch");
+        }
         else if (action == "loot_gameobject")
         {
             std::list<GameObject*> objects = OwnedGameObjects(player, step.get<uint32>("entry"));
