@@ -1822,7 +1822,20 @@
       "630868 behaviour_metric_delta duration_remaining"
     ],
     "kind": "claim",
-    "reason": "C-token-2: the activation has a 1000 ms cast time and lasts 7200000 ms, above the 3600000 ms accelerated cap, so the remaining duration of the applied aura is read after a real cast (data class, as 805731 duration_remaining)."
+    "reason": "C-token-2: the activation has a 1000 ms cast time and lasts 7200000 ms, above the 3600000 ms accelerated cap, so the remaining duration of the applied aura is read after a real cast (data class, as 805731 duration_remaining).",
+    "no_behaviour_route": {
+      "reason": "Rejuvenating Venom lasts $d = DurationIndex 367 = 7200000 ms (SpellDuration.dbc). An expiry pair needs more than 7200000 ms of simulated time, above hits.MAX_ACCELERATED_SCENARIO_MS (3600000 ms): generate refuses it (hits.py timed: 'waits 7275500 ms; split its casts over several scenarios'). The duration_remaining entry reads the applied aura's remaining duration after a real cast (7195000 to 7200000 ms), which is data evidence.",
+      "attempts": [
+        {
+          "agent": "B1",
+          "report": ".agents/plans/venomancer-conformance/verdicts/B1/prove-final/fragment.json"
+        },
+        {
+          "agent": "c5-R0A1",
+          "report": ".agents/plans/c5-R0A1/notes.md"
+        }
+      ]
+    }
   },
   {
     "spell": 630868,
@@ -4184,7 +4197,11 @@
       },
       {
         "claim": "$?s560282[ and reducing healing received by $800868s1% for $800868d, stacking $800868u times][]",
-        "labels": []
+        "labels": [
+          "573334 effect_value 800868e0 #1",
+          "573334 spell_duration 800868 #2",
+          "573334 max_stacks 800868 #3"
+        ]
       }
     ],
     "kind": "claim"
@@ -5018,7 +5035,10 @@
   {
     "spell": 572038,
     "clause": "$?s705959[\r\n\r\nConsumes $/1000;803202s2 sec of Venomtip Poison's duration to cause $803202s1 Nature damage to nearby enemies.][]",
-    "labels": [],
+    "labels": [
+      "572038 effect_value 803202e1 #1",
+      "572038 effect_value 803202e0 #2"
+    ],
     "kind": "claim"
   },
   {
@@ -6567,7 +6587,20 @@
       "805731 behaviour_metric_delta duration_remaining"
     ],
     "kind": "claim",
-    "reason": "B1: the activation has a 1000 ms cast time, so the aura_duration_ms check is unmodelled; the remaining duration of the applied aura is read after a real cast (data class: its 7200000 ms expiry pair exceeds the 3600000 ms accelerated scenario cap, hits.MAX_ACCELERATED_SCENARIO_MS)."
+    "reason": "B1: the activation has a 1000 ms cast time, so the aura_duration_ms check is unmodelled; the remaining duration of the applied aura is read after a real cast (data class: its 7200000 ms expiry pair exceeds the 3600000 ms accelerated scenario cap, hits.MAX_ACCELERATED_SCENARIO_MS).",
+    "no_behaviour_route": {
+      "reason": "Debilitating Venom lasts $d = DurationIndex 367 = 7200000 ms (SpellDuration.dbc). An expiry pair needs more than 7200000 ms of simulated time, above hits.MAX_ACCELERATED_SCENARIO_MS (3600000 ms): generate refuses it (hits.py timed: 'waits 7275500 ms; split its casts over several scenarios'). The duration_remaining entry reads the applied aura's remaining duration after a real cast (7195000 to 7200000 ms), which is data evidence.",
+      "attempts": [
+        {
+          "agent": "B1",
+          "report": ".agents/plans/venomancer-conformance/verdicts/B1/prove-final/fragment.json"
+        },
+        {
+          "agent": "c5-R0A1",
+          "report": ".agents/plans/c5-R0A1/notes.md"
+        }
+      ]
+    }
   },
   {
     "spell": 805731,
@@ -6613,7 +6646,20 @@
       "805775 behaviour_metric_delta duration_remaining"
     ],
     "kind": "claim",
-    "reason": "B1: the activation has a 1000 ms cast time, so the aura_duration_ms check is unmodelled; the remaining duration of the applied aura is read after a real cast (data class: its 7200000 ms expiry pair exceeds the 3600000 ms accelerated scenario cap, hits.MAX_ACCELERATED_SCENARIO_MS)."
+    "reason": "B1: the activation has a 1000 ms cast time, so the aura_duration_ms check is unmodelled; the remaining duration of the applied aura is read after a real cast (data class: its 7200000 ms expiry pair exceeds the 3600000 ms accelerated scenario cap, hits.MAX_ACCELERATED_SCENARIO_MS).",
+    "no_behaviour_route": {
+      "reason": "Adrenal Venom lasts $d = DurationIndex 367 = 7200000 ms (SpellDuration.dbc). An expiry pair needs more than 7200000 ms of simulated time, above hits.MAX_ACCELERATED_SCENARIO_MS (3600000 ms): generate refuses it (hits.py timed: 'waits 7275500 ms; split its casts over several scenarios'). The duration_remaining entry reads the applied aura's remaining duration after a real cast (7195000 to 7200000 ms), which is data evidence.",
+      "attempts": [
+        {
+          "agent": "B1",
+          "report": ".agents/plans/venomancer-conformance/verdicts/B1/prove-final/fragment.json"
+        },
+        {
+          "agent": "c5-R0A1",
+          "report": ".agents/plans/c5-R0A1/notes.md"
+        }
+      ]
+    }
   },
   {
     "spell": 805775,
@@ -6665,7 +6711,20 @@
       "805776 behaviour_metric_delta duration_remaining"
     ],
     "kind": "claim",
-    "reason": "B1: the activation has a 1000 ms cast time, so the aura_duration_ms check is unmodelled; the remaining duration of the applied aura is read after a real cast (data class: its 7200000 ms expiry pair exceeds the 3600000 ms accelerated scenario cap, hits.MAX_ACCELERATED_SCENARIO_MS)."
+    "reason": "B1: the activation has a 1000 ms cast time, so the aura_duration_ms check is unmodelled; the remaining duration of the applied aura is read after a real cast (data class: its 7200000 ms expiry pair exceeds the 3600000 ms accelerated scenario cap, hits.MAX_ACCELERATED_SCENARIO_MS).",
+    "no_behaviour_route": {
+      "reason": "Blight Venom lasts $d = DurationIndex 367 = 7200000 ms (SpellDuration.dbc). An expiry pair needs more than 7200000 ms of simulated time, above hits.MAX_ACCELERATED_SCENARIO_MS (3600000 ms): generate refuses it (hits.py timed: 'waits 7275500 ms; split its casts over several scenarios'). The duration_remaining entry reads the applied aura's remaining duration after a real cast (7195000 to 7200000 ms), which is data evidence.",
+      "attempts": [
+        {
+          "agent": "B1",
+          "report": ".agents/plans/venomancer-conformance/verdicts/B1/prove-final/fragment.json"
+        },
+        {
+          "agent": "c5-R0A1",
+          "report": ".agents/plans/c5-R0A1/notes.md"
+        }
+      ]
+    }
   },
   {
     "spell": 805776,
@@ -6709,7 +6768,20 @@
       "805777 behaviour_metric_delta duration_remaining"
     ],
     "kind": "claim",
-    "reason": "B1: the activation has a 1000 ms cast time, so the aura_duration_ms check is unmodelled; the remaining duration of the applied aura is read after a real cast (data class: its 7200000 ms expiry pair exceeds the 3600000 ms accelerated scenario cap, hits.MAX_ACCELERATED_SCENARIO_MS)."
+    "reason": "B1: the activation has a 1000 ms cast time, so the aura_duration_ms check is unmodelled; the remaining duration of the applied aura is read after a real cast (data class: its 7200000 ms expiry pair exceeds the 3600000 ms accelerated scenario cap, hits.MAX_ACCELERATED_SCENARIO_MS).",
+    "no_behaviour_route": {
+      "reason": "Nullifying Venom lasts $d = DurationIndex 367 = 7200000 ms (SpellDuration.dbc). An expiry pair needs more than 7200000 ms of simulated time, above hits.MAX_ACCELERATED_SCENARIO_MS (3600000 ms): generate refuses it (hits.py timed: 'waits 7275500 ms; split its casts over several scenarios'). The duration_remaining entry reads the applied aura's remaining duration after a real cast (7195000 to 7200000 ms), which is data evidence.",
+      "attempts": [
+        {
+          "agent": "B1",
+          "report": ".agents/plans/venomancer-conformance/verdicts/B1/prove-final/fragment.json"
+        },
+        {
+          "agent": "c5-R0A1",
+          "report": ".agents/plans/c5-R0A1/notes.md"
+        }
+      ]
+    }
   },
   {
     "spell": 805777,
@@ -6753,7 +6825,20 @@
       "805778 behaviour_metric_delta duration_remaining"
     ],
     "kind": "claim",
-    "reason": "B1: the activation has a 1000 ms cast time, so the aura_duration_ms check is unmodelled; the remaining duration of the applied aura is read after a real cast (data class: its 7200000 ms expiry pair exceeds the 3600000 ms accelerated scenario cap, hits.MAX_ACCELERATED_SCENARIO_MS)."
+    "reason": "B1: the activation has a 1000 ms cast time, so the aura_duration_ms check is unmodelled; the remaining duration of the applied aura is read after a real cast (data class: its 7200000 ms expiry pair exceeds the 3600000 ms accelerated scenario cap, hits.MAX_ACCELERATED_SCENARIO_MS).",
+    "no_behaviour_route": {
+      "reason": "Weakening Venom lasts $d = DurationIndex 367 = 7200000 ms (SpellDuration.dbc). An expiry pair needs more than 7200000 ms of simulated time, above hits.MAX_ACCELERATED_SCENARIO_MS (3600000 ms): generate refuses it (hits.py timed: 'waits 7275500 ms; split its casts over several scenarios'). The duration_remaining entry reads the applied aura's remaining duration after a real cast (7195000 to 7200000 ms), which is data evidence.",
+      "attempts": [
+        {
+          "agent": "B1",
+          "report": ".agents/plans/venomancer-conformance/verdicts/B1/prove-final/fragment.json"
+        },
+        {
+          "agent": "c5-R0A1",
+          "report": ".agents/plans/c5-R0A1/notes.md"
+        }
+      ]
+    }
   },
   {
     "spell": 805778,
