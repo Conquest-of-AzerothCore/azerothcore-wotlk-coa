@@ -3416,7 +3416,8 @@
         "claim": "to increase the healing of your next Shadra's Prayer by $504211s1%",
         "labels": [
           "706035 behaviour_metric_delta heal_pct"
-        ]
+        ],
+        "evidence": "behaviour"
       }
     ],
     "kind": "claim"
