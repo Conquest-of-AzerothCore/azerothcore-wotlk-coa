@@ -113,18 +113,21 @@ def confirmation(before: list[Verdict], after: list[Verdict], labels: Collection
         return UNJUDGED
     pairs = {(verdict.label, verdict.check) for verdict in (*before, *after) if verdict.label in labels}
     old, new = paired(before, pairs, 'before'), paired(after, pairs, 'after')
+    unjudged = False
     for pair in sorted(pairs):
         first, second = old.get(pair), new.get(pair)
         if first is None or second is None or first.status != second.status:
             return CONFIRMED
         if pair[1] == HIT_RATIO_CHECK:
-            if shifted(first, second) is not False:
+            moved = shifted(first, second)
+            if moved is True:
                 return CONFIRMED
+            unjudged |= moved is None
         else:
             moved, judged, _ = significance(first, second)
             if moved or not judged:
                 return CONFIRMED
-    return NOT_CONFIRMED
+    return UNJUDGED if unjudged else NOT_CONFIRMED
 
 
 def category(family: FamilyScreen) -> str:

@@ -30,6 +30,7 @@ PHASES = ('generate', 'verify', 'build', 'gameplay', 'verify_overhead', 'compare
 REPOSITORY = Path(__file__).resolve().parents[3]
 RERUN_ROOT = Path('.cache/conformance/rerun')
 SHORT_DIR = 'short'
+SHORT_MARKER = '.short-rerun'
 CONFIRM_DIR = 'confirm'
 MANIFEST_FILE = 'manifest.json'
 CONFIRM_PHASES = ('verify', 'build', 'gameplay', 'verify_overhead', 'compare')
@@ -37,6 +38,7 @@ COMPARE_ERROR = 'compare error'
 JUDGEMENT_ERROR = 'short judgement error'
 CONFIRM_PARTS = 'confirmation parts failed or missing'
 CONFIRM_STOPPED = 'confirmation stopped'
+CONFIRM_SHIFT = 'confirmation shift could not be measured'
 NO_FAMILY_VERDICT = 'no verdict of the family in the confirmation run'
 
 
@@ -105,10 +107,10 @@ def check_records(records: Mapping[str, Path]) -> dict[str, Path]:
     if lacking:
         raise ValueError(f'record directories without {VERDICTS_FILE}: {", ".join(lacking)}')
     screens = sorted(f'{key} ({directory})' for key, directory in records.items()
-                     if (Path(directory) / SCREEN_FILE).exists())
+                     if any((Path(directory) / marker).exists() for marker in (SHORT_MARKER, SCREEN_FILE)))
     if screens:
-        raise ValueError(f'record directories holding {SCREEN_FILE}, the compare output of a short rerun, which is '
-                         f'never a count of record: {", ".join(screens)}')
+        raise ValueError(f'record directories holding {SHORT_MARKER} or {SCREEN_FILE}, the compare output of a short '
+                         f'rerun, which is never a count of record: {", ".join(screens)}')
     confirmations = sorted(f'{key} ({directory})' for key, directory in records.items()
                            if Path(directory).parent.name == 'compare'
                            and Path(directory).parent.parent.name == CONFIRM_DIR)
@@ -217,7 +219,7 @@ def verify_command(options: RerunOptions, out: Path) -> list[str]:
     return command + [f'@{out / SCENARIO_LIST}']
 
 
-def gameplay_run(document: dict, log: Path, out: Path) -> dict:
+def gameplay_run(document: dict, log: Path, out: Path) -> tuple[dict, str | None]:
     phases = document['phases']
     try:
         status, report = cycle.verify_report(log)
@@ -230,12 +232,13 @@ def gameplay_run(document: dict, log: Path, out: Path) -> dict:
     document['machine'] = data.get('machine')
     stages = data.get('stages') or {}
     phases['build'] = (stages.get('build') or {}).get('seconds')
-    phases['gameplay'] = (stages.get('gameplay') or {}).get('seconds')
+    gameplay_stage = stages.get('gameplay') or {}
+    phases['gameplay'] = gameplay_stage.get('seconds')
     if data.get('seconds') is not None:
         phases['verify_overhead'] = round(phases['verify'] - data['seconds'], 3)
-    summary = (stages.get('gameplay') or {}).get('summary') or {}
+    summary = gameplay_stage.get('summary') or {}
     if 'returncode' not in summary:
-        raise RerunStop(f"VERIFY ALL: {status}: the gameplay stage is {(stages.get('gameplay') or {}).get('status')} "
+        raise RerunStop(f"VERIFY ALL: {status}: the gameplay stage is {gameplay_stage.get('status')} "
                         f"without a gameplay run ({summary.get('reason')}) ({log})")
     try:
         played = json.loads((out / 'verify-all' / 'gameplay' / 'gameplay.json').read_text(encoding='utf-8'))
@@ -246,7 +249,12 @@ def gameplay_run(document: dict, log: Path, out: Path) -> dict:
                                 cpu_affinity=[server.get('cpu_affinity') for server in played.get('servers') or []])
     if not played.get('binary_sha256'):
         raise RerunStop(f'{out / "verify-all"}/gameplay/gameplay.json names no binary_sha256 to judge')
-    return summary
+    issue = None
+    if summary.get('batch_failures'):
+        issue = f'gameplay batch failures ({log})'
+    elif status != 'PASSED' or gameplay_stage.get('status') != 'passed':
+        issue = f"VERIFY ALL: {status}, gameplay stage {gameplay_stage.get('status')} ({log})"
+    return summary, issue
 
 
 def diff_counts(changes: list) -> dict:
@@ -367,12 +375,14 @@ def judge(entry: RerunEntry, manifest: dict, record: Path | None, failed: set, c
     return result
 
 
-def run_status(entries: list[dict]) -> tuple[str, str | None]:
+def run_status(entries: list[dict], gameplay_issue: str | None) -> tuple[str, str | None]:
     errors = [f"{entry['class_name']}-{entry['generation']}" for entry in entries if entry['state'] == ERROR]
     if errors:
         return FAILED, f'error in {", ".join(errors)}'
     others = [f"{entry['class_name']}-{entry['generation']} {entry['state']}" for entry in entries
               if entry['state'] != CLEAN]
+    if gameplay_issue:
+        others.append(gameplay_issue)
     if others:
         return REVIEW, ', '.join(others)
     return CLEAN, None
@@ -396,8 +406,11 @@ def confirmation_verdicts(families: list[dict], manifest: dict, paths: tuple[Pat
         verdicts = {}
         for family in families:
             problems = family_problems(manifest, family['label'], problem_keys)
-            verdicts[family['label']] = (confirmation(before, after, family_labels(manifest, family['label']),
-                                                      problems), CONFIRM_PARTS if problems else NO_FAMILY_VERDICT)
+            labels = family_labels(manifest, family['label'])
+            result = confirmation(before, after, labels, problems)
+            why = (CONFIRM_PARTS if problems else CONFIRM_SHIFT if any(verdict.label in labels for verdict in after)
+                   else NO_FAMILY_VERDICT)
+            verdicts[family['label']] = result, why
         return verdicts
     except ValueError:
         return {family['label']: (UNJUDGED, COMPARE_ERROR) for family in families}
@@ -413,7 +426,8 @@ def judge_confirmation(families: list[dict], not_judged: dict, manifest: dict, c
             not_judged[family['label']] = why
 
 
-def confirm(document: dict, entries: list[RerunEntry], manifests: dict, records: dict, context: dict) -> None:
+def confirm(document: dict, entries: list[RerunEntry], manifests: dict, records: dict,
+            context: dict) -> tuple[str | None, set[str]]:
     out, options, runner, clock = context['out'], context['options'], context['runner'], context['clock']
     screens = {entry.name: result['screen'] for entry, result in zip(entries, document['entries'])
                if result['state'] != ERROR}
@@ -421,7 +435,11 @@ def confirm(document: dict, entries: list[RerunEntry], manifests: dict, records:
                for name, screen in screens.items()}
     chosen = [entry for entry in entries if flagged.get(entry.name)]
     if not chosen:
-        return
+        return None, set()
+
+    def write_confirmation_screen(name: str) -> None:
+        write_screen([FamilyScreen(**family) for family in screens[name]['families']], out / 'compare' / name)
+
     root = out / CONFIRM_DIR
     sub = {'cases': 0, 'seconds': None, 'phases': dict.fromkeys(CONFIRM_PHASES), 'verify': None, 'gameplay': None,
            'machine': None}
@@ -441,7 +459,7 @@ def confirm(document: dict, entries: list[RerunEntry], manifests: dict, records:
         with timed(sub['phases'], 'verify', clock):
             code = runner(verify_command(options, root), options.worktree, log)
         sub['verify'] = {'exit': code, 'status': None, 'report': None}
-        summary = gameplay_run(sub, log, root)
+        summary, issue = gameplay_run(sub, log, root)
         if sub['gameplay']['binary_sha256'] != context['build']:
             raise RerunStop(f"the confirmation ran worldserver {sub['gameplay']['binary_sha256']}, not "
                             f"{context['build']} of the short run ({log})")
@@ -455,13 +473,19 @@ def confirm(document: dict, entries: list[RerunEntry], manifests: dict, records:
             judge_confirmation(flagged[entry.name], screens[entry.name]['not_judged'], manifests[entry.name], code,
                                (confirming[entry.name], root / 'verify-all', records[entry.record_key],
                                 root / 'compare' / entry.name), failed)
+            write_confirmation_screen(entry.name)
+        if issue and (not failed or summary.get('batch_failures')):
+            return issue, {entry.name for entry in chosen}
+        return issue, set()
     finally:
         sub['seconds'] = round(clock() - started, 3)
-        for name, families in flagged.items():
-            for family in families:
-                if family['confirmation'] is None:
-                    family['confirmation'] = UNJUDGED
-                    screens[name]['not_judged'][family['label']] = CONFIRM_STOPPED
+        for entry in chosen:
+            pending = [family for family in flagged[entry.name] if family['confirmation'] is None]
+            for family in pending:
+                family['confirmation'] = UNJUDGED
+                screens[entry.name]['not_judged'][family['label']] = CONFIRM_STOPPED
+            if pending:
+                write_confirmation_screen(entry.name)
 
 
 def short_counts(entries: list[dict]) -> dict:
@@ -504,11 +528,16 @@ def execute(document: dict, entries: list[RerunEntry], records: dict, context: d
     with timed(phases, 'verify', clock):
         code = runner(verify_command(options, out), options.worktree, log)
     document['verify'] = {'exit': code, 'status': None, 'report': None}
-    summary = gameplay_run(document, log, out)
+    summary, gameplay_issue = gameplay_run(document, log, out)
     if phases['gameplay'] and files:
         document['minutes_per_1000_cases'] = round(phases['gameplay'] / 60 / len(files) * 1000, 2)
     failed = set(summary.get('failed_cases') or [])
     context['build'] = document['gameplay']['binary_sha256']
+    if options.short:
+        for entry in entries:
+            compare_out = out / 'compare' / entry.name
+            compare_out.mkdir(parents=True, exist_ok=True)
+            (compare_out / SHORT_MARKER).touch()
     units = [compare_unit(entry, context, out / SHORT_DIR / entry.name / MANIFEST_FILE if options.short else None)
              for entry in entries]
     with timed(phases, 'compare', clock):
@@ -516,17 +545,23 @@ def execute(document: dict, entries: list[RerunEntry], records: dict, context: d
     for entry, result in zip(entries, compared):
         document['entries'].append(judge(entry, judged[entry.name], records.get(entry.record_key), failed,
                                          context, result))
+    confirm_issue, affected = None, set()
     if options.short:
         document['short'] = {'budget': SHORT_BUDGET, 'confirm': None}
         try:
-            confirm(document, entries, manifests, records, context)
+            confirm_issue, affected = confirm(document, entries, manifests, records, context)
         finally:
             for result in document['entries']:
                 if result['state'] != ERROR:
                     result['state'] = entry_state(result)
             document['short'] = {'budget': SHORT_BUDGET, **short_counts(document['entries']),
                                  'confirm': document['short']['confirm']}
-    document['status'], document['reason'] = run_status(document['entries'])
+    batch_issue = gameplay_issue if not failed or summary.get('batch_failures') else None
+    for entry, result in zip(entries, document['entries']):
+        issue = batch_issue or (confirm_issue if entry.name in affected else None)
+        if result['state'] == CLEAN and issue:
+            result.update(state=INCOMPLETE, reason=issue)
+    document['status'], document['reason'] = run_status(document['entries'], gameplay_issue or confirm_issue)
 
 
 def rerun(options: RerunOptions, runner=cycle.run_logged, clock=time.monotonic) -> dict:

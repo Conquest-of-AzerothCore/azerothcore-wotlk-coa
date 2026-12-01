@@ -10,11 +10,11 @@ import unittest
 from unittest import mock
 
 import conformance
-from compare import Verdict, write_verdicts
+from compare import VERDICTS_FILE, Verdict, write_verdicts
 from diff import IMPACT_FILE
 import rerun as rerun_module
 from rerun import (CLEAN, ERROR, INCOMPLETE, INTERRUPTED, NO_RECORD, PHASES, RERUN_EXITS, RERUN_FILE, REVIEW,
-                   SCENARIO_LIST, RerunOptions, default_tool_jobs, load_records, rerun, rerun_entries)
+                   SCENARIO_LIST, SHORT_MARKER, RerunOptions, default_tool_jobs, load_records, rerun, rerun_entries)
 from screen import SCREEN_FILE
 from short import SHORT_KEY
 from snapshots import FINISHED_CLASSES
@@ -77,15 +77,16 @@ class FakeRunner:
     def __init__(self, root: Path, gameplay_stage: dict | None = None, failing: str | None = None,
                  verify_line: bool = True):
         self.root, self.failing, self.verify_line = root, failing, verify_line
-        self.gameplay_stage = gameplay_stage or {'status': 'unavailable', 'seconds': GAMEPLAY_SECONDS,
-                                                 'summary': {'returncode': 3, 'failed_cases': []}}
-        self.verify, self.verify_exit = 'INCOMPLETE', 3
+        self.gameplay_stage = gameplay_stage or {'status': 'passed', 'seconds': GAMEPLAY_SECONDS,
+                                                 'summary': {'returncode': 0, 'failed_cases': []}}
+        self.verify, self.verify_exit = 'PASSED', 0
         self.statuses = {}
         self.missing = set()
         self.rate = {}
         self.rate_statuses = {}
         self.short_missing = set()
         self.confirm_build = BUILD
+        self.confirm_stage = None
         self.confirm_compare_exit = 0
         self.shared_keys = False
         self.interrupt = None
@@ -147,9 +148,10 @@ class FakeRunner:
                               for slot, cpus in enumerate(PINNED)]}
         (output / 'gameplay' / 'gameplay.json').write_text(json.dumps(played), encoding='utf-8')
         report = output / 'report.json'
+        stage = (self.confirm_stage if confirming else None) or self.gameplay_stage
         report.write_text(json.dumps({'seconds': REPORT_SECONDS, 'machine': MACHINE,
                                       'stages': {'build': {'status': 'passed', 'seconds': BUILD_SECONDS},
-                                                 'gameplay': self.gameplay_stage}}), encoding='utf-8')
+                                                 'gameplay': stage}}), encoding='utf-8')
         if self.verify_line:
             log.write_text(f'VERIFY ALL: {self.verify} {report}\n', encoding='utf-8')
         return self.verify_exit
@@ -161,7 +163,7 @@ class FakeRunner:
             return self.confirm_compare_exit
         manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
         out = Path(argument(command, '--out'))
-        out.mkdir(parents=True)
+        out.mkdir(parents=True, exist_ok=True)
         name = manifest_path.parent.name
         verdicts = [verdict(manifest['scenarios'][0]['key'], self.statuses.get(name, 'ok'))]
         keys = [scenario['key'] for scenario in manifest['scenarios']
@@ -389,6 +391,20 @@ class JudgementTest(RerunCase):
         self.assertEqual((entries['templar-all']['state'], entries['templar-all']['missing']), (INCOMPLETE, 1))
         self.assertEqual(entries['templar-stack']['state'], CLEAN)
 
+    def test_run_level_failures_make_an_otherwise_clean_run_incomplete(self):
+        cases = [('INCOMPLETE', 'unavailable', []), ('FAILED', 'passed', []),
+                 ('PASSED', 'failed', []), ('PASSED', 'passed', ['server stopped'])]
+        for index, (verify, stage, failures) in enumerate(cases):
+            with self.subTest(verify=verify, stage=stage, failures=failures):
+                self.runner = FakeRunner(self.root, gameplay_stage={
+                    'status': stage, 'seconds': GAMEPLAY_SECONDS,
+                    'summary': {'returncode': 0, 'failed_cases': [], 'batch_failures': failures}})
+                self.runner.verify = verify
+                document = self.run_rerun((23,), out=self.root / str(index), records=self.records())
+                entry = self.entries(document)[NECRO]
+                self.assertEqual((document['status'], entry['state'], entry['failed_cases']), (REVIEW, INCOMPLETE, 0))
+                self.assertIn('batch failures' if failures else verify, document['reason'])
+
     def test_a_broken_record_is_an_error_for_that_generation_only(self):
         records = self.records()
         records['templar/all'] = self.record('templar-all', class_id=23)
@@ -477,7 +493,7 @@ class RecordTest(RerunCase):
         self.assertIsInstance(document['head'], str)
         self.assertGreater(document['seconds'], 0)
         self.assertEqual(document['schema'], 1)
-        self.assertEqual(document['verify']['status'], 'INCOMPLETE')
+        self.assertEqual(document['verify']['status'], 'PASSED')
         for entry in document['entries']:
             self.assertGreater(entry['compare_seconds'], 0)
             self.assertEqual(entry['diff'], {'changes': 0, 'listed': 0, 'unintended': 0, 'significant': 0,
@@ -638,6 +654,12 @@ class ShortRerunTest(RerunCase):
     def listed(self, path):
         return path.read_text(encoding='utf-8').splitlines()
 
+    def assert_screen_confirmation(self, document):
+        family = self.family(document)
+        rows = self.listed(self.out / 'compare' / NECRO / SCREEN_FILE)
+        row, = [row for row in rows if row.startswith(f"| {family['label']} |")]
+        self.assertEqual(row.split('|')[-2].strip(), family['confirmation'])
+
     def test_a_short_rerun_runs_the_kept_parts_and_judges_the_short_manifest(self):
         document = self.short_run({NECRO: 4})
         generated = self.out / 'generated' / NECRO / 'scenarios'
@@ -695,6 +717,7 @@ class ShortRerunTest(RerunCase):
         self.assertEqual(set(document['short']['confirm']), {'cases', 'seconds', 'phases', 'verify', 'gameplay',
                                                              'machine'})
         self.assertEqual(self.family(document)['reason'], 'alert')
+        self.assert_screen_confirmation(document)
 
     def test_a_confirmed_family_needs_review_and_a_not_confirmed_one_is_clean(self):
         self.runner.rate_statuses.update({(NECRO, 'short'): 'alert', (NECRO, 'confirm'): 'alert'})
@@ -751,6 +774,18 @@ class ShortRerunTest(RerunCase):
         self.assertIn(f'note: {NECRO} {RATE_LABEL}: could not be judged (no verdict of the family in the '
                       f'confirmation run)', printed.splitlines())
 
+    def test_confirmation_batch_failure_makes_only_affected_clean_entries_incomplete(self):
+        self.runner.rate_statuses[(NECRO, 'short')] = 'alert'
+        self.runner.confirm_stage = {'status': 'failed', 'seconds': GAMEPLAY_SECONDS,
+                                     'summary': {'returncode': 1, 'failed_cases': [],
+                                                 'batch_failures': ['server stopped']}}
+        document = self.short_run({NECRO: 4}, (19, 23))
+        entries = self.entries(document)
+        self.assertEqual((document['status'], entries[NECRO]['state'], entries['templar-all']['state']),
+                         (REVIEW, INCOMPLETE, CLEAN))
+        self.assertIn('batch failures', document['reason'])
+        self.assert_screen_confirmation(document)
+
     def test_a_confirmation_of_another_build_stops_the_run(self):
         self.runner.rate_statuses[(NECRO, 'short')] = 'alert'
         self.runner.confirm_build = CONFIRM_BUILD
@@ -758,6 +793,7 @@ class ShortRerunTest(RerunCase):
         document = self.written()
         self.assertEqual((code, document['status']), (2, 'failed'))
         self.assertIn(CONFIRM_BUILD, document['reason'])
+        self.assert_screen_confirmation(document)
         self.assertEqual((self.family(document)['confirmation'], document['short']['not_judged']), ('not_judged', 1))
         self.assertIn(f'note: {NECRO} {RATE_LABEL}: could not be judged (confirmation stopped)', printed.splitlines())
         self.assertEqual(len(self.runner.of_kind(COMPARE)), 1)
@@ -877,10 +913,20 @@ class ShortRerunTest(RerunCase):
     def test_a_short_compare_output_is_refused_as_a_record(self):
         self.short_run({NECRO: 4})
         compared = self.out / 'compare' / NECRO
+        (compared / SHORT_MARKER).unlink()
         for short in (False, True):
             with self.subTest(short=short), self.assertRaisesRegex(ValueError, f'{SCREEN_FILE}.*{compared}'):
                 self.run_rerun((23,), out=self.root / 'again', records={'necromancer/all': compared}, short=short)
         self.assertFalse((self.root / 'again').exists())
+
+    def test_a_short_compare_output_is_refused_when_screening_raises(self):
+        with mock.patch.object(rerun_module, 'screen_record', side_effect=ValueError('could not screen')):
+            self.short_run({NECRO: 4})
+        compared = self.out / 'compare' / NECRO
+        self.assertTrue((compared / VERDICTS_FILE).is_file())
+        self.assertFalse((compared / SCREEN_FILE).exists())
+        with self.assertRaisesRegex(ValueError, SHORT_MARKER):
+            self.run_rerun((23,), out=self.root / 'again', records={'necromancer/all': compared})
 
     def test_a_confirmation_compare_output_is_refused_as_a_record(self):
         self.runner.rate_statuses[(NECRO, 'short')] = 'alert'

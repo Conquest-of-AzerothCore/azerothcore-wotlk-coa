@@ -922,6 +922,8 @@ def validate_scenario_files(files, clock, jobs):
         return {}
     resolved, values = list(files), list(files.values())
     workers = min(jobs, len(files))
+    if sys.platform == 'win32':
+        workers = min(workers, 61)
     if workers < 2 or len(files) < PARALLEL_VALIDATION_MINIMUM:
         outcomes = map(scenario_digest, values, resolved, itertools.repeat(clock))
         return collect_digests(resolved, outcomes)
@@ -1231,10 +1233,14 @@ def interrupted_records(context, records, current, printed):
 
 
 def worldserver_count(proc=Path('/proc')):
-    if not proc.is_dir():
+    try:
+        if not proc.is_dir():
+            return None
+        entries = list(proc.iterdir())
+    except OSError:
         return None
     count = 0
-    for entry in proc.iterdir():
+    for entry in entries:
         if not entry.name.isdigit():
             continue
         try:

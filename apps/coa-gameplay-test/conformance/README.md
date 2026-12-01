@@ -89,9 +89,11 @@ run's worldserver sha256 and diffs it against the record (no intended spells). O
 Each generation ends in one state, the first that applies: `error` (compare failed, scenario drift, or a record the
 diff refuses), `incomplete` (failed or missing cases), `no_record` (no entry in the map), `review` (unintended listed
 changes against the record), `clean`. The run ends `failed` (exit 2) on a generate or verify stop, an `error`
-generation or an interrupt; `review` (exit 1) when a generation is not `clean`; else `clean` (exit 0). A
-`verify_all.py` run without a gameplay result stops before `compare`. `rerun.json` is written even on a stop or an
-interrupt; a refusal before generation (bad selection, records or `--out`) exits 2 without it.
+generation or an interrupt; `review` (exit 1) when a generation is not `clean`, verification did not pass, or
+the gameplay batch reports failures; else `clean` (exit 0). Batch failures or a verification failure without
+identified failed cases make otherwise clean generations incomplete. This includes exploratory runs reported as
+`INCOMPLETE` by `verify_all.py`. A run without a gameplay result stops before `compare`. `rerun.json` is written
+even on a stop or an interrupt; a refusal before generation (bad selection, records or `--out`) exits 2 without it.
 
 ## Short rerun
 
@@ -115,9 +117,9 @@ that have one with --class`.
 
 `--generated DIR` (only with `--short`) runs the scenarios of `DIR/<class_name>-<generation>/manifest.json`, for
 example the `generated/` folder of an earlier rerun, instead of generating; a selected generation without its manifest
-there is refused before anything runs. A record directory holding `screen.md` is the compare output of a short rerun,
-and a directory under `confirm/compare/` the compare output of its confirmation run: both are refused as records, with
-or without `--short`.
+there is refused before anything runs. Short compare directories receive a `.short-rerun` marker before compares
+start. Directories with that marker or the older `screen.md` marker, and directories under `confirm/compare/`,
+are refused as records, with or without `--short`.
 
 - **Rate family**: the entries with a scenario file that carry one rate label (`proc_rate`, or `behaviour_hit_ratio`
   with a model `rate`), in manifest order. One part's trials are `part_attempts` x `procs.attempt_trials` (strikers of
@@ -162,11 +164,12 @@ or without `--short`.
   (`screen.shifted`: a hit ratio always, against the hypot of the two `detail.bonus.half` half-widths; a proc only
   when its record is outside the quiet set, through `diff.significance`); otherwise `quiet`. Other labels are diffed
   as in the long rerun; a linked label referencing a screened label is compared on its own status.
-  `screen.write_screen` writes `screen.md`.
+  `screen.write_screen` writes `screen.md`, which is updated with the final confirmation results.
 - **Confirmation**: a flagged family's long form runs once from fresh data. `screen.confirmation` returns
   `not_judged` when a part failed or is missing, `confirmed` when one of the family's labels is on one side only,
   changes status or moved (`shifted` for a hit ratio, `diff.significance` otherwise), else `not_confirmed`. A
-  confirmation without a verdict of the family's labels is `not_judged`, never `not_confirmed`. Each family falls in
+  confirmation with an unmeasurable hit ratio shift is `not_judged` unless another pair confirms the change.
+  A confirmation without a verdict of the family's labels is also `not_judged`. Each family falls in
   one category (`screen.category`): `nothing_flagged` or its confirmation; nothing reads as cleared.
 
 The command generates (unless `--generated`), writes each short manifest, runs `verify_all.py` once on every
@@ -193,8 +196,9 @@ screened (long form run instead)`. A generation's state, first match: `error`; `
 outside the screened families, a family flagged for `cases` whatever its confirmation, or a family that could not be
 judged); `review` (an unintended listed change of another label, or a confirmed family); `clean`. Its
 `failed_cases` and `missing` count keys outside the screened families. Exits are the long rerun's: 0 `CLEAN` when
-every generation is clean, statistical flags and void checks not confirmed included; 1 `REVIEW`; 2 `FAILED` on an
-`error` generation or a stop. Printed, in this order, each on one console line (wrapped here). Measured, run W
+every generation is clean and verification passes without batch failures (including confirmation if run);
+1 `REVIEW`; 2 `FAILED` on an `error` generation or a stop. Printed, in this order, each on one console line
+(wrapped here). Measured, run W
 (Necromancer, unchanged code, `--class 23 --short`, 2026-12-01), copied from its console log, the output directory
 shortened to `<out>`:
 
@@ -224,8 +228,8 @@ generation incomplete`, `void check not reproduced in the long form`, or `could 
 of `confirmation parts failed or missing`, `confirmation stopped`, `compare error` (a compare exited non-zero or its
 confirmation verdicts could not be paired), `short judgement error` (the short compare exited 0 but its verdicts could
 not be judged: another class in the record, two verdicts for one pair, scenario drift), `no verdict of the family in the
-confirmation run`. An `error` generation's line ends `; N screened families could not be judged (<why>); L not screened`
-instead of the flag counts. The `SHORT:` line ends with `confirmation <n> cases`, or `no confirmation run` when nothing
+confirmation run`, or `confirmation shift could not be measured`. An `error` generation's line ends
+`; N screened families could not be judged (<why>); L not screened` instead of the flag counts. The `SHORT:` line ends with `confirmation <n> cases`, or `no confirmation run` when nothing
 was flagged. `rerun.json` keeps schema 1 and its keys and adds `short` (`budget`, `families`, `nothing_flagged`,
 `confirmed`, `not_confirmed`, `case_failures_not_reproduced`, `void_checks_not_reproduced`, `not_judged`,
 `not_screened`, and `confirm`: `null` or the confirmation run's `cases`, `seconds`, `phases`, `verify`, `gameplay`,

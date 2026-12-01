@@ -910,6 +910,17 @@ class GameplayTests(WorkspaceTest):
         self.assertEqual(parallel, sequential)
         self.assertTrue(sequential.startswith(f'Invalid scenario file {files[10]}: '), sequential)
 
+    def test_validation_pool_respects_the_windows_worker_limit(self):
+        for platform, jobs, count, expected in [('win32', 128, 80, 61), ('win32', 8, 80, 8),
+                                                ('linux', 128, 80, 80)]:
+            with self.subTest(platform=platform, jobs=jobs):
+                files = {Path(str(index)): str(index) for index in range(count)}
+                with patch.object(verify_all.sys, 'platform', platform), \
+                        patch.object(verify_all, 'validation_pool') as pool:
+                    pool.return_value.map.return_value = [('digest', None)] * count
+                    self.assertEqual(len(verify_all.validate_scenario_files(files, 'sim', jobs)), count)
+                    pool.assert_called_once_with(expected)
+
     def test_unknown_values_after_an_invalid_file_still_report_the_file_first(self):
         workspace = self.workspace()
         files = self.probes(workspace, 3, {1: '{"schema": 1}'})
@@ -1244,6 +1255,11 @@ class ReportTests(WorkspaceTest):
         (proc / '104' / 'comm').write_bytes(b'\xff\xfe\n')
         self.assertEqual(verify_all.worldserver_count(proc), 2)
         self.assertIsNone(verify_all.worldserver_count(proc / 'missing'))
+
+    def test_worldserver_count_tolerates_proc_access_errors(self):
+        for method in ('is_dir', 'iterdir'):
+            with self.subTest(method=method), patch.object(Path, method, side_effect=PermissionError):
+                self.assertIsNone(verify_all.machine_state()['worldservers'])
 
     def test_skipped_stages_do_not_affect_the_result(self):
         workspace = self.workspace()

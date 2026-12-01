@@ -195,6 +195,16 @@ class ConfirmationTests(unittest.TestCase):
         self.assertEqual(confirmation([record], [near], {CRIT_LABEL}, 0), NOT_CONFIRMED)
         self.assertEqual(confirmation([record], [crit_verdict('ok', 46.0, 1.01)], {CRIT_LABEL}, 0), CONFIRMED)
 
+    def test_an_unjudged_hit_ratio_does_not_confirm_or_hide_a_later_shift(self):
+        record = crit_verdict('ok', 50.46, 1.01)
+        unjudged = crit_verdict('ok', 46.0, None)
+        self.assertEqual(confirmation([record], [unjudged], {CRIT_LABEL}, 0), UNJUDGED)
+
+        later = '999999 critical rate'
+        before = [record, verdict(later, HIT_RATIO_CHECK, 'ok', 50.46, half=1.01)]
+        after = [unjudged, verdict(later, HIT_RATIO_CHECK, 'ok', 46.0, half=1.01)]
+        self.assertEqual(confirmation(before, after, {CRIT_LABEL, later}, 0), CONFIRMED)
+
     def test_a_proc_confirmation_is_the_long_listing_of_the_family_labels(self):
         record = [proc_verdict('ok'), verdict(ENERGIZE_LABEL, PROC_ENERGIZE_CHECK, 'ok', 12.0, 12.0, 12.0),
                   verdict(OTHER_LABEL, 'effect_value', 'ok', 50.0, 49.5, 50.5)]
