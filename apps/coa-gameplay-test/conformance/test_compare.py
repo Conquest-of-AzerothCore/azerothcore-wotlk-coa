@@ -20,7 +20,7 @@ from compare import (ALERT_COLUMNS, CONFORMANT, DATA_ONLY, EFFECT_VALUE_SCOPE, E
                      observation_lines, owner_fallback, question_detail, read_verdicts, resolve_linked_statuses,
                      apply_value_links, resolve_base_roll_links, SUPERSEDED_BY, judge_expectation, resolve_superseded,
                      write_outputs)
-from behaviours import BEHAVIOUR_METRIC_DELTA
+from behaviours import BEHAVIOUR_HIT_RATIO, BEHAVIOUR_METRIC_DELTA
 from bonus_data import BonusRow, BonusTable
 from hits import HitModel, Modifier
 from profile import DBC_DIR, FIXTURE_CLASSES_DIR, load_class_file, load_fixture_class_file
@@ -3062,6 +3062,38 @@ class BetweenPartHitRatioTests(unittest.TestCase):
         verdict = behaviour_hit_ratio_verdict(base, spread, model)
         self.assertNotIn('between-part variance', verdict.explanation)
         self.assertIn('per-cast interval', verdict.explanation)
+
+    def short_verdict(self, parts_run: int) -> Verdict:
+        from short import SHORT_KEY
+        workspace = Workspace()
+        self.addCleanup(workspace.close)
+        model = {**self.model(), 'parts': 4}
+        label = 'x critical rate'
+        keys = [f'conformance-test-behaviour-x-part-{part}' for part in range(1, 5)]
+        values = self.part(model, {'control': 0.05, 'treatment': 0.25}).values
+        for index, key in enumerate(keys):
+            steps = [assert_step(name, f'{value:g}') for name, value in values.items()] if index < parts_run else None
+            workspace.scenario(key, 'behaviour', [expectation(label, BEHAVIOUR_HIT_RATIO, '', 'rule', model=model)],
+                               steps=steps)
+        manifest, results = workspace.manifest()
+        document = json.loads(manifest.read_text(encoding='utf-8'))
+        document['scenarios'] = document['scenarios'][:2]
+        document[SHORT_KEY] = {'budget': 40, 'families': {label: {'check': BEHAVIOUR_HIT_RATIO, 'parts': 4, 'kept': 2,
+                                                                  'part_trials': self.CASTS, 'keys': keys[:2]}},
+                               'unchanged': {}}
+        manifest.write_text(json.dumps(document), encoding='utf-8')
+        return next(verdict for verdict in compare(manifest, results, tooltips=constant_reader())
+                    if verdict.label == label)
+
+    def test_a_short_pooled_family_is_judged_on_its_kept_parts(self):
+        verdict = self.short_verdict(2)
+        self.assertNotEqual(verdict.status, 'unmeasured')
+        self.assertIn('2 parts pooled', verdict.explanation)
+
+    def test_a_short_pooled_family_missing_a_kept_part_stays_unmeasured(self):
+        verdict = self.short_verdict(1)
+        self.assertEqual(verdict.status, 'unmeasured')
+        self.assertIn('1 of 2 pooled parts ran', verdict.explanation)
 
 
 class PerLevelTokenQuestionTests(unittest.TestCase):

@@ -15,6 +15,8 @@ from diff import IMPACT_FILE
 import rerun as rerun_module
 from rerun import (CLEAN, ERROR, INCOMPLETE, INTERRUPTED, NO_RECORD, PHASES, RERUN_EXITS, RERUN_FILE, REVIEW,
                    SCENARIO_LIST, RerunOptions, default_tool_jobs, load_records, rerun, rerun_entries)
+from screen import SCREEN_FILE
+from short import SHORT_KEY
 from snapshots import FINISHED_CLASSES
 
 REPOSITORY = Path(__file__).resolve().parents[3]
@@ -35,6 +37,9 @@ GENERATE, COMPARE = 'conformance.py generate', 'conformance.py compare'
 WAIT_SECONDS = 10
 OVERLAP_SECONDS = 0.2
 RECORD_KEYS = {entry.name: entry.record_key for entry in rerun_entries()}
+RATE_LABEL = '2002 behaviour_hit_ratio crit_rate'
+RATE_CHECK = 'behaviour_hit_ratio'
+CONFIRM_BUILD = 'c' * 64
 
 
 def argument(command, flag):
@@ -52,6 +57,22 @@ def verdict(key, status='ok'):
                    check='effect_value')
 
 
+def rate_keys(name, parts):
+    return [scenario_key(name, 10 + part) for part in range(parts)]
+
+
+def rate_verdict(keys, status='ok'):
+    return Verdict(RATE_LABEL, status, 20.0, 20.0, 19.0, 21.0, 'read pooled', scenario=' + '.join(keys),
+                   spell_id=2002, rank_id=2002, check=RATE_CHECK, detail={'bonus': {'measured': 20.0, 'half': 1.0}})
+
+
+def scenario_file(out: Path, key: str, expectations: list) -> dict:
+    path = out / 'scenarios' / f'{key}.json'
+    path.write_text(json.dumps({'name': key, 'generation': out.name}) + '\n', encoding='utf-8')
+    return {'key': key, 'file': f'scenarios/{key}.json', 'sha256': hashlib.sha256(path.read_bytes()).hexdigest(),
+            'expectations': expectations}
+
+
 class FakeRunner:
     def __init__(self, root: Path, gameplay_stage: dict | None = None, failing: str | None = None,
                  verify_line: bool = True):
@@ -61,6 +82,11 @@ class FakeRunner:
         self.verify, self.verify_exit = 'INCOMPLETE', 3
         self.statuses = {}
         self.missing = set()
+        self.rate = {}
+        self.rate_statuses = {}
+        self.short_missing = set()
+        self.confirm_build = BUILD
+        self.confirm_compare_exit = 0
         self.shared_keys = False
         self.interrupt = None
         self.commands = []
@@ -84,18 +110,18 @@ class FakeRunner:
         elif kind == 'verify':
             return self.verify_run(command, log)
         elif kind == 'conformance.py compare':
-            self.compare(command)
+            return self.compare(command)
         return 0
 
     def generate(self, class_id: int, out: Path):
-        scenarios = []
         (out / 'scenarios').mkdir(parents=True)
-        for number in (0, 1):
-            key = scenario_key(out.name, number, self.shared_keys)
-            path = out / 'scenarios' / f'{key}.json'
-            path.write_text(json.dumps({'name': key, 'generation': out.name}) + '\n', encoding='utf-8')
-            scenarios.append({'key': key, 'file': f'scenarios/{key}.json',
-                              'sha256': hashlib.sha256(path.read_bytes()).hexdigest()})
+        scenarios = [scenario_file(out, scenario_key(out.name, number, self.shared_keys),
+                                   [{'label': LABEL, 'check': 'effect_value'}]) for number in (0, 1)]
+        parts = self.rate.get(out.name, 0)
+        model = {'kind': 'hit_ratio', 'rate': 'critical', 'trials': 1000, 'parts': parts, 'minimum_hits': 1,
+                 'expected_delta': 20.0}
+        scenarios += [scenario_file(out, key, [{'label': RATE_LABEL, 'check': RATE_CHECK, 'model': model}])
+                      for key in rate_keys(out.name, parts)]
         manifest = {'schema': 1, 'class_id': class_id, 'class_name': FINISHED_CLASSES[class_id], 'level': LEVEL,
                     'scenarios': scenarios}
         (out / 'manifest.json').write_text(json.dumps(manifest), encoding='utf-8')
@@ -103,8 +129,9 @@ class FakeRunner:
     def verify_run(self, command, log):
         output = Path(argument(command, '--output'))
         listed = Path(command[-1][1:]).read_text(encoding='utf-8').splitlines()
+        confirming = 'confirm' in output.parts
         for file in map(Path, listed[1:]):
-            if file.stem in self.missing:
+            if file.stem in self.missing or (file.stem in self.short_missing and not confirming):
                 continue
             directory = output / 'gameplay' / 'exploratory' / file.stem
             directory.mkdir(parents=True)
@@ -114,7 +141,8 @@ class FakeRunner:
                             'binary_sha256': BUILD}), encoding='utf-8')
         (output / 'gameplay').mkdir(parents=True, exist_ok=True)
         spread = '--gameplay-cpu-spread' in command
-        played = {**GAMEPLAY, 'simulation': {'cpu_spread': spread},
+        played = {**GAMEPLAY, 'binary_sha256': self.confirm_build if confirming else BUILD,
+                  'simulation': {'cpu_spread': spread},
                   'servers': [{'slot': slot, 'cpu_affinity': cpus if spread else None}
                               for slot, cpus in enumerate(PINNED)]}
         (output / 'gameplay' / 'gameplay.json').write_text(json.dumps(played), encoding='utf-8')
@@ -128,12 +156,21 @@ class FakeRunner:
 
     def compare(self, command):
         manifest_path = Path(argument(command, '--manifest'))
+        confirming = 'confirm' in manifest_path.parts
+        if confirming and self.confirm_compare_exit:
+            return self.confirm_compare_exit
         manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
         out = Path(argument(command, '--out'))
         out.mkdir(parents=True)
         name = manifest_path.parent.name
         verdicts = [verdict(manifest['scenarios'][0]['key'], self.statuses.get(name, 'ok'))]
+        keys = [scenario['key'] for scenario in manifest['scenarios']
+                if any(expectation['label'] == RATE_LABEL for expectation in scenario['expectations'])]
+        status = self.rate_statuses.get((name, 'confirm' if confirming else 'short'), 'ok')
+        if keys and status is not None:
+            verdicts += [rate_verdict(keys, each) for each in (status if isinstance(status, tuple) else (status,))]
         write_verdicts(manifest, manifest_path, Path(argument(command, '--results')), verdicts, out)
+        return 0
 
     def of_kind(self, kind):
         return [command for command in self.commands if self.kind(command) == kind]
@@ -208,13 +245,15 @@ class RerunCase(unittest.TestCase):
     def run_rerun(self, class_ids=(19, 23), **fields):
         return rerun(self.options(class_ids, **fields), runner=self.runner)
 
-    def record(self, name, status='ok', class_id=None):
+    def record(self, name, status='ok', class_id=None, rate=None):
         class_id = class_id or next(entry.class_id for entry in rerun_entries() if entry.name == name)
         directory = self.root / 'records' / name
         directory.mkdir(parents=True, exist_ok=True)
         manifest = {'class_id': class_id, 'class_name': FINISHED_CLASSES[class_id], 'level': LEVEL}
-        write_verdicts(manifest, self.root / 'record-manifest.json', self.root, [verdict(scenario_key(name), status)],
-                       directory)
+        verdicts = [verdict(scenario_key(name), status)]
+        if rate is not None:
+            verdicts.append(rate_verdict(rate_keys(name, self.runner.rate.get(name, 0)), rate))
+        write_verdicts(manifest, self.root / 'record-manifest.json', self.root, verdicts, directory)
         return directory
 
     def records(self, names=SELECTED):
@@ -562,6 +601,366 @@ class ToolJobsTest(RerunCase):
         self.assertIn('--tool-jobs must be at least 1', errors.getvalue())
         self.assertEqual(self.runner.commands, [])
         self.assertFalse(self.out.exists())
+
+
+NECRO = 'necromancer-all'
+REFUSAL = ('rerun: --short needs a count of record for every selected generation; none for necromancer/all, '
+           'templar/stack: add each to the --records map as a compare/<generation> directory of a long rerun (rerun '
+           'without --short), or select only generations that have one with --class')
+LONG_KEYS = {'schema', 'status', 'reason', 'head', 'started_utc', 'seconds', 'finished_classes', 'selected', 'cases',
+             'minutes_per_1000_cases', 'phases', 'gameplay', 'machine', 'verify', 'entries'}
+ENTRY_KEYS = {'class_id', 'class_name', 'generation', 'scenarios', 'failed_cases', 'missing', 'state', 'reason',
+              'record', 'compare', 'compare_exit', 'compare_seconds', 'verdicts', 'diff'}
+
+
+class ShortRerunTest(RerunCase):
+    def short_records(self, names, rates):
+        return {RECORD_KEYS[name]: self.record(name, rate='ok' if name in rates else None) for name in names}
+
+    def short_run(self, rates, class_ids=(23,), **fields):
+        self.runner.rate.update(rates)
+        names = [entry.name for entry in rerun_entries(class_ids)]
+        return self.run_rerun(class_ids, records=self.short_records(names, rates), short=True, **fields)
+
+    def short_command(self, rates, class_ids=(23,)):
+        self.runner.rate.update(rates)
+        names = [entry.name for entry in rerun_entries(class_ids)]
+        path = self.root / 'records.json'
+        path.write_text(json.dumps({key: str(directory.relative_to(self.root))
+                                    for key, directory in self.short_records(names, rates).items()}),
+                        encoding='utf-8')
+        selection = [part for class_id in class_ids for part in ('--class', str(class_id))]
+        return self.command(*selection, '--records', str(path), '--short')
+
+    def family(self, document, name=NECRO):
+        return self.entries(document)[name]['screen']['families'][0]
+
+    def listed(self, path):
+        return path.read_text(encoding='utf-8').splitlines()
+
+    def test_a_short_rerun_runs_the_kept_parts_and_judges_the_short_manifest(self):
+        document = self.short_run({NECRO: 4})
+        generated = self.out / 'generated' / NECRO / 'scenarios'
+        self.assertEqual(self.listed(self.out / SCENARIO_LIST),
+                         ['--scenario', *(str(generated / f'{key}.json')
+                                          for key in [scenario_key(NECRO), scenario_key(NECRO, 1),
+                                                      *rate_keys(NECRO, 2)])])
+        short = json.loads((self.out / 'short' / NECRO / 'manifest.json').read_text(encoding='utf-8'))
+        self.assertEqual(short[SHORT_KEY]['families'][RATE_LABEL],
+                         {'check': RATE_CHECK, 'parts': 4, 'kept': 2, 'part_trials': 1000, 'target': 1500,
+                          'target_reason': None, 'scaled_target': None, 'power_at_budget': None,
+                          'power_at_scaled': None, 'kept_trials': 2000, 'keys': rate_keys(NECRO, 2)})
+        self.assertEqual([argument(command, '--manifest') for command in self.runner.of_kind(COMPARE)],
+                         [str(self.out / 'short' / NECRO / 'manifest.json')])
+        entry = self.entries(document)[NECRO]
+        self.assertEqual((entry['state'], entry['scenarios'], entry['missing'], entry['failed_cases']),
+                         (CLEAN, 4, 0, 0))
+        self.assertEqual(entry['diff']['changes'], 0)
+        self.assertEqual(entry['screen']['families'],
+                         [{'label': RATE_LABEL, 'check': RATE_CHECK, 'kept': 2, 'parts': 4, 'state': 'quiet',
+                           'reason': None, 'status_before': 'ok', 'status_after': 'ok', 'confirmation': None,
+                           'kept_trials': 2000, 'target': 1500}])
+        self.assertEqual((entry['screen']['screened'], entry['screen']['not_screened']), (1, 0))
+        self.assertTrue((self.out / 'compare' / NECRO / SCREEN_FILE).is_file())
+        self.assertEqual(document['short']['budget'], 1500)
+
+    def test_a_quiet_short_rerun_is_clean_without_a_confirmation_run(self):
+        code, _ = self.short_command({NECRO: 4})
+        document = self.written()
+        self.assertEqual(len(self.runner.of_kind('verify')), 1)
+        self.assertIsNone(document['short']['confirm'])
+        self.assertEqual((document['short']['nothing_flagged'], document['status'], code), (1, CLEAN, 0))
+        self.assertFalse((self.out / 'confirm').exists())
+
+    def test_a_flagged_family_reruns_its_long_form_in_one_confirmation_run(self):
+        self.runner.rate_statuses[(NECRO, 'short')] = 'alert'
+        document = self.short_run({NECRO: 4})
+        verify = self.runner.of_kind('verify')
+        self.assertEqual(len(verify), 2)
+        confirm = self.out / 'confirm'
+        self.assertEqual(argument(verify[1], '--output'), str(confirm / 'verify-all'))
+        self.assertEqual(verify[1][-1], f'@{confirm / SCENARIO_LIST}')
+        self.assertEqual(self.listed(confirm / SCENARIO_LIST),
+                         ['--scenario', *(str(self.out / 'generated' / NECRO / 'scenarios' / f'{key}.json')
+                                          for key in rate_keys(NECRO, 4))])
+        manifest = json.loads((confirm / NECRO / 'manifest.json').read_text(encoding='utf-8'))
+        self.assertEqual([scenario['key'] for scenario in manifest['scenarios']], rate_keys(NECRO, 4))
+        self.assertNotIn(SHORT_KEY, manifest)
+        compare = self.runner.of_kind(COMPARE)[-1]
+        self.assertEqual((argument(compare, '--manifest'), argument(compare, '--results'), argument(compare, '--out')),
+                         (str(confirm / NECRO / 'manifest.json'), str(confirm / 'verify-all'),
+                          str(confirm / 'compare' / NECRO)))
+        self.assertEqual(document['short']['confirm']['cases'], 4)
+        self.assertEqual(document['short']['confirm']['gameplay']['binary_sha256'], BUILD)
+        self.assertEqual(set(document['short']['confirm']), {'cases', 'seconds', 'phases', 'verify', 'gameplay',
+                                                             'machine'})
+        self.assertEqual(self.family(document)['reason'], 'alert')
+
+    def test_a_confirmed_family_needs_review_and_a_not_confirmed_one_is_clean(self):
+        self.runner.rate_statuses.update({(NECRO, 'short'): 'alert', (NECRO, 'confirm'): 'alert'})
+        code, _ = self.short_command({NECRO: 4})
+        document = self.written()
+        self.assertEqual((code, document['status'], self.entries(document)[NECRO]['state']), (1, REVIEW, REVIEW))
+        self.assertEqual((self.family(document)['confirmation'], document['short']['confirmed']), ('confirmed', 1))
+        self.out, self.runner = self.root / 'second', FakeRunner(self.root)
+        self.runner.rate_statuses[(NECRO, 'short')] = 'alert'
+        code, _ = self.short_command({NECRO: 4})
+        document = self.written()
+        self.assertEqual((code, document['status'], self.entries(document)[NECRO]['state']), (0, CLEAN, CLEAN))
+        self.assertEqual((self.family(document)['confirmation'], document['short']['not_confirmed']),
+                         ('not_confirmed', 1))
+
+    def test_a_case_failure_not_reproduced_keeps_the_generation_incomplete_and_is_named(self):
+        self.runner.short_missing.add(rate_keys(NECRO, 1)[0])
+        code, printed = self.short_command({NECRO: 4})
+        document = self.written()
+        entry = self.entries(document)[NECRO]
+        self.assertEqual((code, entry['state'], entry['missing']), (1, INCOMPLETE, 0))
+        self.assertEqual((self.family(document)['reason'], self.family(document)['confirmation']),
+                         ('cases', 'not_confirmed'))
+        self.assertEqual(document['short']['case_failures_not_reproduced'], 1)
+        self.assertIn(f'note: {NECRO} {RATE_LABEL}: case failure not reproduced in the long form, generation '
+                      f'incomplete', printed.splitlines())
+
+    def test_a_void_check_not_reproduced_is_clean_and_named_on_a_note_line(self):
+        self.runner.rate_statuses[(NECRO, 'short')] = 'unmeasured'
+        code, printed = self.short_command({NECRO: 4})
+        document = self.written()
+        self.assertEqual((code, self.entries(document)[NECRO]['state']), (0, CLEAN))
+        self.assertEqual((self.family(document)['reason'], self.family(document)['confirmation']),
+                         ('void', 'not_confirmed'))
+        self.assertEqual(document['short']['void_checks_not_reproduced'], 1)
+        self.assertIn(f'note: {NECRO} {RATE_LABEL}: void check not reproduced in the long form', printed.splitlines())
+
+    def test_a_confirmation_with_failed_parts_could_not_be_judged(self):
+        self.runner.rate_statuses[(NECRO, 'short')] = 'alert'
+        self.runner.missing.add(rate_keys(NECRO, 4)[3])
+        code, printed = self.short_command({NECRO: 4})
+        document = self.written()
+        self.assertEqual((code, self.entries(document)[NECRO]['state']), (1, INCOMPLETE))
+        self.assertEqual((self.family(document)['confirmation'], document['short']['not_judged']), ('not_judged', 1))
+        self.assertIn(f'note: {NECRO} {RATE_LABEL}: could not be judged (confirmation parts failed or missing)',
+                      printed.splitlines())
+
+    def test_a_confirmation_without_the_family_verdict_could_not_be_judged(self):
+        self.runner.rate_statuses.update({(NECRO, 'short'): 'alert', (NECRO, 'confirm'): None})
+        code, printed = self.short_command({NECRO: 4})
+        document = self.written()
+        self.assertEqual((code, self.entries(document)[NECRO]['state']), (1, INCOMPLETE))
+        self.assertEqual((self.family(document)['confirmation'], document['short']['not_confirmed']), ('not_judged', 0))
+        self.assertIn(f'note: {NECRO} {RATE_LABEL}: could not be judged (no verdict of the family in the '
+                      f'confirmation run)', printed.splitlines())
+
+    def test_a_confirmation_of_another_build_stops_the_run(self):
+        self.runner.rate_statuses[(NECRO, 'short')] = 'alert'
+        self.runner.confirm_build = CONFIRM_BUILD
+        code, printed = self.short_command({NECRO: 4})
+        document = self.written()
+        self.assertEqual((code, document['status']), (2, 'failed'))
+        self.assertIn(CONFIRM_BUILD, document['reason'])
+        self.assertEqual((self.family(document)['confirmation'], document['short']['not_judged']), ('not_judged', 1))
+        self.assertIn(f'note: {NECRO} {RATE_LABEL}: could not be judged (confirmation stopped)', printed.splitlines())
+        self.assertEqual(len(self.runner.of_kind(COMPARE)), 1)
+
+    def test_a_short_compare_error_counts_its_families_as_not_judged(self):
+        self.runner.failing = COMPARE
+        code, printed = self.short_command({NECRO: 4})
+        document = self.written()
+        self.assertEqual((code, self.entries(document)[NECRO]['state']), (2, ERROR))
+        self.assertEqual((document['short']['not_judged'], document['short']['families']), (1, 1))
+        self.assertIsNone(document['short']['confirm'])
+        self.assertEqual(printed.splitlines()[:2],
+                         [f'{NECRO}: error (4 scenarios, 0 unintended, 0 missing; 1 screened families could not be '
+                          f'judged (compare error); 0 not screened)',
+                          f'note: {NECRO} {RATE_LABEL}: could not be judged (compare error)'])
+
+    def test_a_short_judgement_error_names_its_families_as_not_judged(self):
+        self.runner.rate[NECRO] = 4
+        records = {RECORD_KEYS[NECRO]: self.record(NECRO, class_id=19, rate='ok')}
+        document = self.run_rerun((23,), records=records, short=True)
+        entry = self.entries(document)[NECRO]
+        self.assertEqual((entry['state'], entry['compare_exit'], document['status']), (ERROR, 0, 'failed'))
+        self.assertIn('class 19 before, class 23 after', entry['reason'])
+        self.assertEqual(entry['screen']['not_judged'], {RATE_LABEL: 'short judgement error'})
+        self.assertEqual(rerun_module.note_lines(document['entries']),
+                         [f'note: {NECRO} {RATE_LABEL}: could not be judged (short judgement error)'])
+
+    def failed_cases(self, keys):
+        self.runner.gameplay_stage = {'status': 'failed', 'seconds': GAMEPLAY_SECONDS,
+                                      'summary': {'returncode': 1, 'failed_cases': list(keys)}}
+        self.runner.verify, self.runner.verify_exit = 'FAILED', 1
+
+    def test_a_failed_kept_part_flags_its_family_and_never_reads_clean(self):
+        self.failed_cases([rate_keys(NECRO, 1)[0]])
+        code, printed = self.short_command({NECRO: 4})
+        document = self.written()
+        entry = self.entries(document)[NECRO]
+        self.assertEqual((code, document['status'], entry['state'], entry['failed_cases']), (1, REVIEW, INCOMPLETE, 0))
+        self.assertEqual((self.family(document)['state'], self.family(document)['reason']), ('flagged', 'cases'))
+        self.assertTrue(printed.splitlines()[0].startswith(f'{NECRO}: incomplete ('))
+        self.assertIn(f'note: {NECRO} {RATE_LABEL}: could not be judged (confirmation parts failed or missing)',
+                      printed.splitlines())
+        self.assertNotIn('RERUN: CLEAN', printed)
+
+    def test_a_failed_part_of_the_confirmation_leaves_its_family_not_judged(self):
+        self.runner.rate_statuses[(NECRO, 'short')] = 'alert'
+        self.failed_cases([rate_keys(NECRO, 4)[3]])
+        code, printed = self.short_command({NECRO: 4})
+        document = self.written()
+        entry = self.entries(document)[NECRO]
+        self.assertEqual((code, document['status'], entry['state'], entry['failed_cases']), (1, REVIEW, INCOMPLETE, 0))
+        self.assertEqual((self.family(document)['reason'], self.family(document)['confirmation']),
+                         ('alert', 'not_judged'))
+        self.assertEqual((document['short']['not_judged'], document['short']['not_confirmed']), (1, 0))
+        self.assertIn(f'note: {NECRO} {RATE_LABEL}: could not be judged (confirmation parts failed or missing)',
+                      printed.splitlines())
+        self.assertNotIn('RERUN: CLEAN', printed)
+
+    def test_a_confirmation_compare_error_leaves_its_family_not_judged(self):
+        for failure in ('exit', 'duplicate'):
+            with self.subTest(failure=failure):
+                self.out, self.runner = self.root / failure, FakeRunner(self.root)
+                self.runner.rate_statuses[(NECRO, 'short')] = 'alert'
+                if failure == 'exit':
+                    self.runner.confirm_compare_exit = 1
+                else:
+                    self.runner.rate_statuses[(NECRO, 'confirm')] = ('alert', 'alert')
+                code, printed = self.short_command({NECRO: 4})
+                document = self.written()
+                self.assertEqual((code, self.entries(document)[NECRO]['state']), (1, INCOMPLETE))
+                self.assertEqual((self.family(document)['confirmation'], document['short']['not_judged']),
+                                 ('not_judged', 1))
+                self.assertEqual(len(self.runner.of_kind(COMPARE)), 2)
+                self.assertIn(f'note: {NECRO} {RATE_LABEL}: could not be judged (compare error)',
+                              printed.splitlines())
+
+    def test_each_rate_family_is_counted_in_exactly_one_category(self):
+        rates = dict.fromkeys(['witch_doctor-all', 'witch_hunter-all', NECRO, 'cultist-all', 'sun_cleric-all',
+                               'primalist-all'], 4)
+        self.runner.rate_statuses.update({(NECRO, 'short'): 'alert', (NECRO, 'confirm'): 'alert',
+                                          ('cultist-all', 'short'): 'alert', ('sun_cleric-all', 'short'): 'unmeasured',
+                                          ('primalist-all', 'short'): 'alert'})
+        self.runner.short_missing.add(rate_keys('witch_hunter-all', 1)[0])
+        self.runner.missing.add(rate_keys('primalist-all', 4)[3])
+        document = self.short_run({**rates, 'felsworn-all': 1}, (13, 14, 15, 23, 25, 27, 31))
+        short = document['short']
+        categories = ('nothing_flagged', 'confirmed', 'not_confirmed', 'not_judged', 'not_screened')
+        self.assertEqual({key: short[key] for key in ('families', *categories)},
+                         {'families': 7, 'nothing_flagged': 1, 'confirmed': 1, 'not_confirmed': 3, 'not_judged': 1,
+                          'not_screened': 1})
+        self.assertEqual(sum(short[key] for key in categories), short['families'])
+        self.assertEqual((short['case_failures_not_reproduced'], short['void_checks_not_reproduced']), (1, 1))
+        self.assertEqual(short['confirm']['cases'], 20)
+        screens = {name: entry['screen'] for name, entry in self.entries(document).items()}
+        self.assertEqual({name: [family['confirmation'] for family in screens[name]['families']] for name in rates},
+                         {'witch_doctor-all': [None], 'witch_hunter-all': ['not_confirmed'], NECRO: ['confirmed'],
+                          'cultist-all': ['not_confirmed'], 'sun_cleric-all': ['not_confirmed'],
+                          'primalist-all': ['not_judged']})
+        self.assertEqual(screens['felsworn-all']['not_screened'], 1)
+
+    def test_a_short_rerun_refuses_generations_without_a_record(self):
+        with self.assertRaises(ValueError) as caught:
+            self.run_rerun((19, 23), records=self.records(('templar-all',)), short=True)
+        self.assertEqual(f'rerun: {caught.exception}', REFUSAL)
+        self.assertEqual(self.runner.commands, [])
+        self.assertFalse(self.out.exists())
+
+    def test_a_generation_without_a_record_is_named_on_stderr_and_exits_2(self):
+        errors = io.StringIO()
+        with contextlib.redirect_stderr(errors):
+            code, printed = self.command('--class', '19', '--class', '23', '--records',
+                                         str(self.records_file(('templar-all',))), '--short')
+        self.assertEqual((code, errors.getvalue(), printed), (2, REFUSAL + '\n', ''))
+        self.assertFalse((self.out / RERUN_FILE).exists())
+        self.assertEqual(self.runner.commands, [])
+
+    def test_a_short_compare_output_is_refused_as_a_record(self):
+        self.short_run({NECRO: 4})
+        compared = self.out / 'compare' / NECRO
+        for short in (False, True):
+            with self.subTest(short=short), self.assertRaisesRegex(ValueError, f'{SCREEN_FILE}.*{compared}'):
+                self.run_rerun((23,), out=self.root / 'again', records={'necromancer/all': compared}, short=short)
+        self.assertFalse((self.root / 'again').exists())
+
+    def test_a_confirmation_compare_output_is_refused_as_a_record(self):
+        self.runner.rate_statuses[(NECRO, 'short')] = 'alert'
+        self.short_run({NECRO: 4})
+        confirmed = self.out / 'confirm' / 'compare' / NECRO
+        self.assertTrue((confirmed / 'verdicts.json').is_file())
+        for short in (False, True):
+            with self.subTest(short=short), self.assertRaisesRegex(ValueError, f'confirm/compare.*{confirmed}'):
+                self.run_rerun((23,), out=self.root / 'again', records={'necromancer/all': confirmed}, short=short)
+        self.assertFalse((self.root / 'again').exists())
+
+    def test_generated_manifests_replace_generation(self):
+        generated = self.root / 'kept'
+        self.runner.rate[NECRO] = 4
+        self.runner.generate(23, generated / NECRO)
+        document = self.short_run({NECRO: 4}, generated=generated)
+        self.assertEqual(self.runner.of_kind(GENERATE), [])
+        self.assertIsNone(document['phases']['generate'])
+        self.assertEqual(self.listed(self.out / SCENARIO_LIST)[1:],
+                         [str(generated / NECRO / 'scenarios' / f'{key}.json')
+                          for key in [scenario_key(NECRO), scenario_key(NECRO, 1), *rate_keys(NECRO, 2)]])
+        self.assertEqual(self.entries(document)[NECRO]['state'], CLEAN)
+        commands = len(self.runner.commands)
+        missing = str(generated / 'templar-all' / 'manifest.json')
+        with self.assertRaisesRegex(ValueError, missing):
+            self.run_rerun((19, 23), out=self.root / 'again', records=self.short_records(SELECTED, {}), short=True,
+                           generated=generated)
+        with self.assertRaisesRegex(ValueError, '--generated needs --short'):
+            self.run_rerun((23,), out=self.root / 'again', records=self.short_records([NECRO], {}),
+                           generated=generated)
+        self.assertEqual(len(self.runner.commands), commands)
+        self.assertFalse((self.root / 'again').exists())
+
+    def test_a_long_rerun_json_keeps_its_keys(self):
+        self.runner.rate[NECRO] = 4
+        document = self.run_rerun(records=self.records())
+        self.assertEqual(set(document), LONG_KEYS)
+        self.assertEqual(set(self.written()), LONG_KEYS)
+        for entry in document['entries']:
+            self.assertEqual(set(entry), ENTRY_KEYS)
+        self.assertEqual(self.entries(document)[NECRO]['scenarios'], 6)
+        self.assertEqual(argument(self.runner.of_kind(COMPARE)[-1], '--manifest'),
+                         str(self.out / 'generated' / NECRO / 'manifest.json'))
+        self.assertFalse((self.out / 'short').exists())
+
+    def test_command_line_reaches_the_short_options(self):
+        document = {'status': CLEAN, 'reason': None, 'entries': [], 'seconds': 0.0, 'cases': 0,
+                    'minutes_per_1000_cases': None}
+        generated = self.root / 'kept'
+        with mock.patch.object(rerun_module, 'rerun', return_value=document) as patched, \
+                contextlib.redirect_stdout(io.StringIO()):
+            conformance.main(['rerun', '--class', '23', '--short', '--generated', str(generated), '--out',
+                              str(self.out)])
+            conformance.main(['rerun', '--class', '23', '--out', str(self.out)])
+        self.assertEqual([(call.args[0].short, call.args[0].generated) for call in patched.call_args_list],
+                         [(True, generated), (False, None)])
+
+    def test_short_lines_are_printed(self):
+        self.runner.rate_statuses[(NECRO, 'short')] = 'unmeasured'
+        code, printed = self.short_command({NECRO: 4})
+        lines = printed.splitlines()
+        expected = [f'{NECRO}: clean (4 scenarios, 0 unintended, 0 missing; 1 screened, 1 flagged: 0 confirmed, 1 not '
+                    f'confirmed, 0 could not be judged; 0 not screened)',
+                    f'note: {NECRO} {RATE_LABEL}: void check not reproduced in the long form',
+                    'SHORT: 1 rate families: 0 nothing flagged, 0 flagged and confirmed, 1 flagged and not confirmed '
+                    '(0 case failures, 1 void checks), 0 could not be judged, 0 not screened (long form run instead); '
+                    'confirmation 4 cases']
+        self.assertEqual(lines[:3], expected)
+        self.assertTrue(lines[3].startswith(f'RERUN: CLEAN {self.out / RERUN_FILE}'))
+        self.assertEqual((code, len(lines)), (0, 4))
+        self.out, self.runner = self.root / 'second', FakeRunner(self.root)
+        code, printed = self.short_command({NECRO: 4, 'felsworn-all': 1}, (14, 23))
+        self.assertEqual(printed.splitlines()[:3],
+                         ['felsworn-all: clean (3 scenarios, 0 unintended, 0 missing; 0 screened, 0 flagged: 0 '
+                          'confirmed, 0 not confirmed, 0 could not be judged; 1 not screened)',
+                          f'{NECRO}: clean (4 scenarios, 0 unintended, 0 missing; 1 screened, 0 flagged: 0 confirmed, '
+                          f'0 not confirmed, 0 could not be judged; 0 not screened)',
+                          'SHORT: 2 rate families: 1 nothing flagged, 0 flagged and confirmed, 0 flagged and not '
+                          'confirmed (0 case failures, 0 void checks), 0 could not be judged, 1 not screened (long '
+                          'form run instead); no confirmation run'])
 
 
 if __name__ == '__main__':
