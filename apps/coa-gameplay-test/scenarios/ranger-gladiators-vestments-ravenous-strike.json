@@ -10,8 +10,10 @@
     "520568 (dummy and SPELL_AURA_MOD_STUN, AuraInterruptFlags with TAKE_DAMAGE) are DmgClass melee and deal no damage.",
     "Without a spell type filter the proc cast Ravenous Strike at their target: the Ranger itself for Instinct, which",
     "removed Elude 801345, and the sapped wolf for Blackjack, which removed the sap. Expected: neither cast triggers",
-    "Ravenous Strike, Elude and the sap stay; a melee auto attack that lands still triggers it once, and further hits",
-    "within 10 sec do not."
+    "Ravenous Strike, Elude and the sap stay; a melee auto attack that lands still triggers it once, further hits",
+    "until 8.5 sec after that proc do not, and a hit after the 10 sec cooldown triggers it again. The checks are",
+    "anchored to the first proc: its assertion returns as soon as the proc lands, and the 1.5 sec and 6 sec margins",
+    "cover world steps and the dagger's swing timer."
   ],
   "timeout_ms": 90000,
   "location": {"map": 0, "x": -8917.41, "y": -115.853, "z": 82.3711, "o": 0},
@@ -65,9 +67,12 @@
     {"action": "assert", "label": "CONTRACT: a landed melee attack still triggers Ravenous Strike",
      "actor": "ranger", "metric": "spell_damage_count", "spell": 954153, "target": "wolf", "min": 1,
      "within_ms": 6000},
-    {"action": "wait", "label": "More swings inside the 10 sec cooldown", "ms": 5000},
-    {"action": "assert", "label": "CONTRACT: Ravenous Strike triggers at most once in 10 sec", "actor": "ranger",
-     "metric": "spell_damage_count", "spell": 954153, "target": "wolf", "equals": 1},
+    {"action": "wait", "label": "Swing until 8.5 sec after the first proc, inside the 10 sec cooldown", "ms": 8500},
+    {"action": "assert", "label": "CONTRACT: Ravenous Strike stays suppressed near the end of the 10 sec cooldown",
+     "actor": "ranger", "metric": "spell_damage_count", "spell": 954153, "target": "wolf", "equals": 1},
+    {"action": "assert", "label": "CONTRACT: once the 10 sec cooldown expires, the next landed swing triggers it again",
+     "actor": "ranger", "metric": "spell_damage_count", "spell": 954153, "target": "wolf", "min": 2,
+     "within_ms": 6000},
     {"action": "stop_attack", "actor": "ranger"}
   ]
 }

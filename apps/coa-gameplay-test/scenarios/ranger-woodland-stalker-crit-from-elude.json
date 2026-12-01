@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "ranger-woodland-stalker-crit-from-elude",
-  "contract": "Woodland Stalker 705034 reads 'While in Elude, your critical strike chance is now increased by $s1%.' ($s1 = 20) and adds to effect 1 of Elude SLS3 524969, an Ascension crit-chance aura linked to Elude 801345. Every Ranger attack breaks stealth: Spell::prepare removes Elude, and SLS3 with it, before the launch-phase crit roll, so the bonus never reached a strike. Expected: Skullpiercer fired from Elude crits at the base chance plus 20 points. 120 shots outside Elude (base about 4%) give at most 14 crits; 120 shots each cast from a fresh Elude give at least 14 (expected about 29; before the fix about 6). Each bound fails by chance in about 0.05% of runs.",
+  "contract": "Woodland Stalker 705034 reads 'While in Elude, your critical strike chance is now increased by $s1%.' ($s1 = 20) and adds to effect 1 of Elude SLS3 524969, an Ascension crit-chance aura linked to Elude 801345. Every Ranger attack breaks stealth: Spell::prepare removes Elude, and SLS3 with it, before the launch-phase crit roll, so the bonus never reached a strike. Expected: Skullpiercer fired from Elude removes Elude and SLS3 and still crits at the base chance plus 20 points. The crit chance in Elude reads 24.32, so the base is 4.32%. 120 shots outside Elude give at most 13 crits (expected about 5); 120 shots each cast from a fresh Elude give 14 to 45 (expected about 29; before the fix about 5; a doubled bonus about 53). The ranges do not overlap, so the Elude count always exceeds the outside count. Each bound fails by chance in under 0.1% of runs; the upper bound rejects a doubled bonus in about 92% of runs.",
   "timeout_ms": 600000,
   "players": [
     {
@@ -2785,14 +2785,14 @@
     },
     {
       "action": "assert",
-      "label": "SETUP: outside Elude Skullpiercer crits rarely (about 5 of 120)",
+      "label": "SETUP: outside Elude Skullpiercer crits rarely (about 5 of 120, at most 13)",
       "actor": "ranger",
       "metric": "spell_damage_count",
       "spell": 802036,
       "target": "dummy",
       "critical": true,
       "relative_to": "out_crit",
-      "max": 14
+      "max": 13
     },
     {
       "action": "snapshot",
@@ -2838,6 +2838,22 @@
     {
       "action": "wait",
       "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Skullpiercer removes Elude, so the crit comes from the stored bonus",
+      "actor": "ranger",
+      "metric": "aura",
+      "spell": 801345,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Skullpiercer removes Elude SLS3 with Elude",
+      "actor": "ranger",
+      "metric": "aura",
+      "spell": 524969,
+      "equals": 0
     },
     {
       "action": "set_aura",
@@ -6184,14 +6200,15 @@
     },
     {
       "action": "assert",
-      "label": "From Elude, Woodland Stalker's +20% crit applies to the strike (about 29 of 120)",
+      "label": "From Elude, Woodland Stalker's +20% crit applies to the strike (about 29 of 120, 14 to 45)",
       "actor": "ranger",
       "metric": "spell_damage_count",
       "spell": 802036,
       "target": "dummy",
       "critical": true,
       "relative_to": "in_crit",
-      "min": 14
+      "min": 14,
+      "max": 45
     }
   ]
 }
