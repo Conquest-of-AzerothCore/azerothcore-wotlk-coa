@@ -1,0 +1,86 @@
+#include "../../../src/server/coa/CoADungeonTuningPolicy.h"
+#include <cassert>
+#include <cmath>
+#include <cstdint>
+#include <limits>
+
+namespace
+{
+bool Near(float a, float b)
+{
+    return std::fabs(a - b) < 1e-4f;
+}
+}
+
+int main()
+{
+    using namespace DungeonTuning;
+
+    assert(ClampPercent(4.0f) == 5.0f && ClampPercent(1101.0f) == 1100.0f && ClampPercent(150.0f) == 150.0f);
+
+    float const nan = std::numeric_limits<float>::quiet_NaN();
+    float const infinity = std::numeric_limits<float>::infinity();
+    assert(!IsFinitePercent(nan) && !IsFinitePercent(infinity) && !IsFinitePercent(-infinity));
+    assert(IsFinitePercent(0.0f) && IsFinitePercent(100.0f) && IsFinitePercent(-5.0f));
+
+    MapPercentages parsed = ParseMapPercentages("34:150 36:120");
+    assert(parsed.rejected.empty() && parsed.entries.size() == 2);
+    assert(parsed.entries.at(34) == 150.0f && parsed.entries.at(36) == 120.0f);
+    assert(FormatMapPercentages(parsed.entries) == "34:150 36:120");
+
+    parsed = ParseMapPercentages("");
+    assert(parsed.entries.empty() && parsed.rejected.empty());
+    assert(FormatMapPercentages({}).empty());
+    parsed = ParseMapPercentages("   ");
+    assert(parsed.entries.empty() && parsed.rejected.empty());
+
+    parsed = ParseMapPercentages("34: 150 ; 36 : 12.5 ; ");
+    assert(parsed.rejected.empty() && parsed.entries.size() == 2);
+    assert(parsed.entries.at(34) == 150.0f && Near(parsed.entries.at(36), 12.5f));
+
+    parsed = ParseMapPercentages("1:4 2:1101 3:0.5 4:99999999999999999999 5:5 6:1100");
+    assert(parsed.rejected.empty() && parsed.entries.size() == 6);
+    assert(parsed.entries.at(1) == 5.0f && parsed.entries.at(2) == 1100.0f && parsed.entries.at(3) == 5.0f);
+    assert(parsed.entries.at(4) == 1100.0f && parsed.entries.at(5) == 5.0f && parsed.entries.at(6) == 1100.0f);
+
+    parsed = ParseMapPercentages("34:150 34:200");
+    assert(parsed.entries.size() == 1 && parsed.entries.at(34) == 200.0f);
+
+    for (char const* bad : { "34", "34:", ":150", "x:150", "34:x", "34:150x", "34:-5", "34:+5", "34:0", "34:0.0",
+        "34:1e2", "34:1.5.5", "34:.5", "34:5.", "34:inf", "34:nan", "34:0x10", "-34:150", "3.4:150", "34::150",
+        "34:150:1", "34:1,5", "4294967296:150", "99999999999:150" })
+    {
+        parsed = ParseMapPercentages(bad);
+        assert(parsed.entries.empty());
+        assert(parsed.rejected.size() == 1 && parsed.rejected[0] == bad);
+    }
+
+    parsed = ParseMapPercentages("bad 34:150 36:0 37:abc 38:200");
+    assert(parsed.entries.size() == 2 && parsed.entries.at(34) == 150.0f && parsed.entries.at(38) == 200.0f);
+    assert(parsed.rejected.size() == 3 && parsed.rejected[0] == "bad" && parsed.rejected[1] == "36:0"
+        && parsed.rejected[2] == "37:abc");
+
+    parsed = ParseMapPercentages("34:150; 36:abc ;37:200");
+    assert(parsed.entries.size() == 2 && parsed.rejected.size() == 1 && parsed.rejected[0] == "36:abc");
+
+    for (char const* mixed : { "34:150 36:120;", "34:150;36:120", " 34:150 ; 36:120 ", "34 : 150\t36 : 120",
+        "34: 150; 36 : 120", "34:150;\n36:120" })
+    {
+        parsed = ParseMapPercentages(mixed);
+        assert(parsed.rejected.empty() && parsed.entries.size() == 2);
+        assert(parsed.entries.at(34) == 150.0f && parsed.entries.at(36) == 120.0f);
+    }
+
+    parsed = ParseMapPercentages("34:150; 36:120 33:110");
+    assert(parsed.rejected.empty() && parsed.entries.size() == 3);
+    assert(parsed.entries.at(34) == 150.0f && parsed.entries.at(36) == 120.0f && parsed.entries.at(33) == 110.0f);
+
+    parsed = ParseMapPercentages("34:;150 36 :; 120");
+    assert(parsed.entries.empty() && parsed.rejected.size() == 4);
+
+    parsed = ParseMapPercentages("4294967295:100");
+    assert(parsed.entries.size() == 1 && parsed.entries.count(std::numeric_limits<std::uint32_t>::max()) == 1);
+
+    assert(ParseMapPercentages(FormatMapPercentages(ParseMapPercentages("36:12.5 34:150").entries)).entries
+        == ParseMapPercentages("34:150 36:12.5").entries);
+}

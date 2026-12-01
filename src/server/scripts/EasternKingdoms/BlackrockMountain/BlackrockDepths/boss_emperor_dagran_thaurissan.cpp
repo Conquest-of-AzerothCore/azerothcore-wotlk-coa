@@ -74,7 +74,8 @@ struct boss_emperor_dagran_thaurissan : public BossAI
 
     void JustDied(Unit* /*killer*/) override
     {
-        if (Creature* Moira = ObjectAccessor::GetCreature(*me, instance->GetGuidData(DATA_MOIRA)))
+        Creature* Moira = ObjectAccessor::GetCreature(*me, instance->GetGuidData(DATA_MOIRA));
+        if (Moira && Moira->IsAlive())
         {
             Moira->AI()->EnterEvadeMode();
             Moira->AI()->Talk(0);

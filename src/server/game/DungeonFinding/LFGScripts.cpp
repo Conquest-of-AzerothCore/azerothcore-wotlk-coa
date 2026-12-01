@@ -271,8 +271,6 @@ namespace lfg
                 }
             }
         }
-
-        sLFGMgr->TeleportLastMemberOutOfFinishedDungeon(group);
     }
 
     void LFGGroupScript::OnDisband(Group* group)
