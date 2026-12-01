@@ -375,7 +375,9 @@
     "labels": [
       "573303 effect_value e0 #0",
       "573303 effect_value e1 #1",
-      "573303 hit_mean"
+      "573303 hit_mean",
+      "573303 behaviour_metric_delta rp_low",
+      "706790 behaviour_metric_delta bound_high"
     ],
     "kind": "claim",
     "evidence": "behaviour",
@@ -496,12 +498,16 @@
     "spell": 500483,
     "clause": "Create $?s561100[2][1] Tormented Soul$?s561100[s][] and generate Runic Power for each Reaped Soul active.",
     "labels": [
-      "500483 behaviour_metric_delta souls"
+      "500483 behaviour_metric_delta souls",
+      "500483 behaviour_metric_delta rp_three_souls",
+      "500483 behaviour_metric_delta rp_one_soul",
+      "500483 behaviour_metric_delta rp_amount_one_soul",
+      "500483 behaviour_metric_delta rp_amount_three_souls"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-04"
+    "source_prove": "fixex/cmp-20261201-084757"
   },
   {
     "spell": 500483,
@@ -1243,7 +1249,9 @@
     "labels": [
       "524735 effect_value 505170e0 #0",
       "524735 behaviour_hit_ratio thresh_per_cast",
-      "524735 behaviour_hit_ratio thresh_per_cast mean_ratio"
+      "524735 behaviour_hit_ratio thresh_per_cast mean_ratio",
+      "524735 behaviour_metric_delta thresh_rp_low",
+      "524735 behaviour_metric_delta thresh_rp_high"
     ],
     "kind": "claim",
     "evidence": "behaviour",
@@ -1278,7 +1286,9 @@
     "clause": "Strike enemies in front of you, dealing ${$m1+0+$AP*.2} Shadow damage and generating Runic Power.",
     "labels": [
       "524735 effect_value 505326e0 #1",
-      "524735 behaviour_hit_ratio bloodshatter_ap"
+      "524735 behaviour_hit_ratio bloodshatter_ap",
+      "524735 behaviour_metric_delta bloodshatter_rp_low",
+      "524735 behaviour_metric_delta bloodshatter_rp_high"
     ],
     "kind": "claim",
     "evidence": "behaviour",
@@ -2157,7 +2167,11 @@
     "clause": "and increasing their Magic damage taken by $573076s1% for $d, and generates Runic Power.",
     "labels": [
       "573071 behaviour_hit_ratio magic_taken",
-      "573071 effect_value 573076e0 #1"
+      "573071 effect_value 573076e0 #1",
+      "573071 behaviour_metric_delta runic_power",
+      "573071 behaviour_metric_delta rp_count",
+      "573071 behaviour_metric_delta rp_low",
+      "573071 behaviour_metric_delta rp_high"
     ],
     "kind": "claim",
     "text_source": {
@@ -2172,7 +2186,7 @@
     },
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-06"
+    "source_prove": "fixex/cmp-20261201-084757"
   },
   {
     "spell": 572342,
@@ -2247,7 +2261,11 @@
     "labels": [
       "572342 behaviour_hit_ratio ignore_armor",
       "572342 effect_value 573320e0 #1",
-      "572342 spell_duration 573320 #2"
+      "572342 spell_duration 573320 #2",
+      "572342 behaviour_metric_delta runic_power",
+      "572342 behaviour_metric_delta rp_count",
+      "572342 behaviour_metric_delta rp_low",
+      "572342 behaviour_metric_delta rp_high"
     ],
     "kind": "claim",
     "text_source": {
@@ -2262,7 +2280,7 @@
     },
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-06"
+    "source_prove": "fixex/cmp-20261201-084757"
   },
   {
     "spell": 573425,
@@ -3550,7 +3568,11 @@
       "567532 effect_value e2 #2",
       "567532 spell_duration 560361 #3",
       "567532 behaviour_metric_delta heal_absorb",
-      "567532 behaviour_metric_delta heal_absorbed"
+      "567532 behaviour_metric_delta heal_absorbed",
+      "567532 behaviour_metric_delta runic_power",
+      "567532 behaviour_metric_delta rp_count",
+      "567532 behaviour_metric_delta rp_low",
+      "567532 behaviour_metric_delta rp_high"
     ],
     "kind": "claim",
     "text_source": {
@@ -3565,7 +3587,7 @@
     },
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "close3/prove-01"
+    "source_prove": "fixex/cmp-20261201-084757"
   },
   {
     "spell": 502994,
@@ -3861,7 +3883,9 @@
       "803839 behaviour_hit_ratio dirge_mixed",
       "803839 behaviour_hit_ratio dirge_mixed mean_ratio",
       "803839 behaviour_hit_ratio dirge_mixed_reversed",
-      "803839 behaviour_hit_ratio dirge_mixed_reversed mean_ratio"
+      "803839 behaviour_hit_ratio dirge_mixed_reversed mean_ratio",
+      "803839 behaviour_metric_delta rp_low",
+      "803839 behaviour_metric_delta rp_high"
     ],
     "kind": "claim",
     "evidence": "behaviour",
@@ -5105,7 +5129,10 @@
       "806844 behaviour_metric_delta ranged_slow",
       "806844 behaviour_metric_delta slow_held",
       "806844 behaviour_metric_delta slow_gone",
-      "806844 behaviour_metric_delta runic_power"
+      "806844 behaviour_metric_delta runic_power",
+      "806844 behaviour_metric_delta rp_count",
+      "806844 behaviour_metric_delta rp_low",
+      "806844 behaviour_metric_delta rp_high"
     ],
     "kind": "claim",
     "text_source": {
@@ -5120,7 +5147,7 @@
     },
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-40"
+    "source_prove": "fixex/cmp-20261201-084757"
   },
   {
     "spell": 805718,
@@ -5420,7 +5447,9 @@
       "807735 behaviour_metric_delta threat_mult_shadow",
       "807735 behaviour_metric_delta threat_mult_frost",
       "807735 behaviour_metric_delta threat_physical_control",
-      "807735 behaviour_metric_delta threat_physical_stance"
+      "807735 behaviour_metric_delta threat_physical_stance",
+      "807735 effect_value e0 #0",
+      "807735 aura_amount e0 #0"
     ],
     "kind": "claim",
     "reason": "New clause (mentor M-r1-13, Dominion in scope; Reaper ADR 0001): Spell.dbc 807735 Description (DBC set 4e4ed9), not produced by the first ledger. Proven by lot C prove-07 (flow/lot-c/progress.md; threat_slope stance arms, M-r4-5 option B).",
