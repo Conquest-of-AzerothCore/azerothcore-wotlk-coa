@@ -15580,7 +15580,10 @@
       ],
       "expected_pct": 70,
       "repeats": 4,
-      "observe_source": "Weaver Form 804980 applies the helper 804981 while the form is held (AscensionVenomancer.cpp:382 SetHelper); 804981 Effect[1] aura 149 SPELL_AURA_REDUCE_PUSHBACK, BasePoints 69 + 1 = 70 ($804981s2; Spell.dbc). The Witch Doctor Serene Idol 504759 design (ADR 0543): Mycosis 804986 (CastingTimeIndex 19 = 2500 ms, cast_power 1500) is cast at the dummy unhit, hit once by the passive striker's Light of the Naaru 41394 1000 ms into the cast (+500 ms of stock pushback), and the same after a real cast of Weaver Form 804980 (reducer_wait_ms 1600): the reduction 1 - (reduced end - unhit end) / (hit end - unhit end) is judged against 70 in the G-19 band (66.5 to 73.5); the unhit and hit casts without the form are the control. Reference search 2026-12-01 (coa-history spell 706940: 0 events in 186 logs, passive or talent-named; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+      "observe_source": "Weaver Form 804980 applies the helper 804981 while the form is held (AscensionVenomancer.cpp:382 SetHelper); 804981 Effect[1] aura 149 SPELL_AURA_REDUCE_PUSHBACK, BasePoints 69 + 1 = 70 ($804981s2; Spell.dbc). The Witch Doctor Serene Idol 504759 design (ADR 0543): Mycosis 804986 (CastingTimeIndex 19 = 2500 ms, cast_power 1500) is cast at the dummy unhit, hit once by the passive striker's Light of the Naaru 41394 1000 ms into the cast (+500 ms of stock pushback), and the same after a real cast of Weaver Form 804980 (reducer_wait_ms 1600): the reduction 1 - (reduced end - unhit end) / (hit end - unhit end) is judged against 70 in the G-19 band (66.5 to 73.5); the unhit and hit casts without the form are the control. The talent Weaver Form 706940 is co-learned with Mycosis before the first cast (co_learn, ADR 1409): the Venomancer refresh unlearns 804980 unless 706940 is known (AscensionVenomancer.cpp:409-415), so without it the form was gone before the reduced casts (c5 item 2, 0% read). Reference search 2026-12-01 (coa-history spell 706940: 0 events in 186 logs, passive or talent-named; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "co_learn": [
+        706940
+      ]
     },
     {
       "spell": 681056,
@@ -16085,21 +16088,21 @@
       "before_expected": 0,
       "expected": 1,
       "after_expiry_expected": 0,
-      "wait_ms": 11500,
+      "wait_ms": 13500,
       "expiry_wait_ms": 900,
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "game_time": {
         "after": [
-          11400,
-          11900
+          13400,
+          13900
         ],
         "expired": [
-          12300,
-          12800
+          14300,
+          14800
         ]
       },
-      "observe_source": "Miasma 570208 is cast directly at the dummy (it is a spell with a unit target, TARGET_DEST_TARGET_ENEMY), so the cloud's own properties are read independently of how Serpent Lord creates it (the creation is the miasma_created entry of 805104). Miasma 570208 (PERSISTENT_AREA_AURA, Effect[0] aura 3 PERIODIC_DAMAGE, EffectAmplitude 2000, DurationIndex 29 = 12000 ms, radius index 14 = 8 yd, MaxAffectedTargets 8) is cast by AscensionVenomancerAuras.cpp:54-55 at the target's position when Withering Venom is applied to a Spider Form caster that has Serpent Lord 805104. The Miasma aura from the caster on the dummy standing in the cloud: present when read 11400 to 11900 ms after the real Miasma cast at the dummy (game time; 10800 is 10% under 12000) and gone when read 12300 to 12800 ms after it (13200 is 10% over); the before phase withholds the cast (control: 0). Reference search 2026-12-01: coa-history spell 570208 (186 logs): 0 events (no cast in the logs); ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust) Serpent Lord 29-77-2-9 (no duration in the older text); the installed /srv/coa/server-data/dbc Spell.dbc governs. Miasma costs 10% of the base mana (ManaCostPercentage 10), so the harness mana is set to 1500 before the cast. Probes of the same cast (wait 13000/1500, 13700/500, 14400/500, 15500/3000, one run each, run 20261201 probe sets): present at 13007 and 13709 ms, gone at 14218, 14516 and 14918 ms after the cast: the aura lasts about 14000 ms, not 12000 (alert, cause not found)."
+      "observe_source": "Miasma 570208 is cast directly at the dummy (TARGET_DEST_TARGET_ENEMY needs a unit target), so the cloud's own duration is read independently of how Serpent Lord creates it (the creation is the miasma_created entry of 805104). 570208: PERSISTENT_AREA_AURA, Effect[0] aura 3 PERIODIC_DAMAGE, EffectAmplitude 2000, DurationIndex 29 = 12000 ms ($d, SpellDuration), CastingTimeIndex 5 = 2000 ms (SpellCastTimes), radius index 14 = 8 yd, MaxAffectedTargets 8. The cloud and its aura on the dummy start at the cast end, 2000 ms after the cast command the game-time windows count from, so both windows sit 2000 ms later than the duration: the aura is present when read 13400 to 13900 ms after the cast command (11400 to 11900 ms after the cast end; a 10% shorter cloud, 10800 ms, has ended) and gone when read 14300 to 14800 ms after it (12300 to 12800 ms after the cast end; a 10% longer cloud, 13200 ms, would still hold); the before phase withholds the cast (control: 0). The B4 probes read the aura present at 13007 and 13709 ms and gone at 14218 ms after the cast command, which is the 2000 ms cast plus 12000 ms (c5 item 5b: the earlier windows counted from the cast command, not the cast end). Reference search 2026-12-01: coa-history spell 570208 (186 logs): 0 events (no cast in the logs); ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust) Serpent Lord 29-77-2-9 (no duration in the older text); the installed /srv/coa/server-data/dbc Spell.dbc governs. Miasma costs 10% of the base mana (ManaCostPercentage 10), so the harness mana is set to 1500 before the cast."
     },
     {
       "spell": 570208,

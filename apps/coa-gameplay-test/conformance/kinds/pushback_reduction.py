@@ -40,6 +40,7 @@ class PushbackReductionSpec:
     reducer_learn: bool = False
     repeats: int = 1
     caster_auras: tuple[tuple[int, int], ...] = ()
+    co_learn: tuple[int, ...] = ()
 
 
 def pushback_phases(spec: PushbackReductionSpec) -> tuple[str, ...]:
@@ -114,7 +115,7 @@ def pushback_reduction_scenario(class_file: dict, spec: PushbackReductionSpec) -
 
     if spec.repeats < 1:
         raise ValueError(f'{spec.spell} pushback_reduction repeats each cast at least once')
-    learned = (spec.cast_spell,) if spec.reducer_learn else (spec.cast_spell, spec.reducer_spell)
+    learned = ((spec.cast_spell,) if spec.reducer_learn else (spec.cast_spell, spec.reducer_spell)) + spec.co_learn
     reducer = ([{'action': 'learn', 'actor': CASTER, 'spell': spec.reducer_spell}] if spec.reducer_learn
                else hit_ratio_cast(records, spec.reducer_spell, CASTER, CASTER))
     steps = (base_steps(class_file)
@@ -144,6 +145,9 @@ def pushback_reduction_scenario(class_file: dict, spec: PushbackReductionSpec) -
              'band': bonus_band(spec.expected_pct),
              'phases': ({name: pushback_phase_model(spec, name, name, polls) for name in phases}
                         if spec.repeats == 1 else {})}
+    if spec.co_learn:
+        scenario['contract'] += (f' Learned with {spec.cast_spell} before the first cast, so every phase holds '
+                                 f'them: {", ".join(str(spell) for spell in spec.co_learn)}.')
     if spec.caster_auras:
         held = ', '.join(f'{aura} at {stacks}' for aura, stacks in spec.caster_auras)
         scenario['contract'] += (f' Condition auras on the caster, the same in every phase: right before each cast '
@@ -174,7 +178,8 @@ def pushback_reduction_spec(entry: dict) -> PushbackReductionSpec:
                                  tuple((int(low), int(high)) for low, high in entry['windows']),
                                  float(entry['expected_pct']), entry.get('label_suffix', ''),
                                  bool(entry.get('reducer_learn', False)), int(entry.get('repeats', 1)),
-                                 tuple((int(spell), int(stacks)) for spell, stacks in entry.get('caster_auras', ())))
+                                 tuple((int(spell), int(stacks)) for spell, stacks in entry.get('caster_auras', ())),
+                                 tuple(int(spell) for spell in entry.get('co_learn', ())))
 
 
 def pushback_end_bracket(run: Run, phase: dict) -> tuple[float, float] | str:

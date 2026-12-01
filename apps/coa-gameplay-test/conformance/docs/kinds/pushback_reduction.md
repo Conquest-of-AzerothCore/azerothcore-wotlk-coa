@@ -25,3 +25,6 @@ pushback suffered from taking damage") is promised the casting state the kind re
 `caster_auras` (`[[spell, stacks]]`, ADR 1278) hold a condition on the caster in every phase: right before each cast
 every aura is removed and set again (harness `set_aura`), so the cast starts under a fresh application and the contrast
 stays the reducer. Unphased 803645 ("while Inner Demon is active"): Inner Demon 804216 held, the talent learned.
+`co_learn` (`[spell, ...]`, ADR 1409) learns more spells with `cast_spell` before the first cast, so every phase holds
+them; without it the scenario is unchanged. For a reducer that only stays known while its talent is known: Weaver Form
+804980 is unlearned by the Venomancer refresh unless the talent 706940 is known, so its entry co-learns 706940.
