@@ -20326,10 +20326,11 @@
       "refill_power_after_setup_casts": {
         "power": 1
       },
-      "observe_source": "Drown In Poison 504407 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, BasePoints 29 + 1 = +30 ($s1), EffectSpellClassMask word 2 0x800000 = SpellFamilyFlags[2] 8388608 of Venomtip Poison 503160. One real Venomtip Poison cast at the dummy per phase at 20000 spell power, the passive learned between the phases (the before phase is the control): the hit before any partial resist (spell_damage_with_resist_total, crits removed by 984954) reads 2305 (81..82 + 0.11 x 20000 + 0.1 x 238) before and about 2996 after, ratio 1.30 within 0.005 (no effect reads 1.00, a double application 1.60). Beetle Form 803183 (CasterAuraSpell) is cast for real before the treatment cast and the Rage refilled after it (refill_power_after_setup_casts): the harness's own form fixture set after the power resets the Rage to 0 (SPELL_FAILED_NO_POWER 85, measured in cycle 1). Reference search 2026-12-01 (coa-history spell 504407, 503160: 504407: 0 events (passive); 503160: 21745 SPELL_DAMAGE in 72 logs; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "observe_source": "Drown In Poison 504407 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, BasePoints 29 + 1 = +30 ($s1), EffectSpellClassMask word 2 0x800000 = SpellFamilyFlags[2] 8388608 of Venomtip Poison 503160. One real Venomtip Poison cast at the dummy per phase at 20000 spell power, the passive learned between the phases (the before phase is the control): the hit before any partial resist (spell_damage_with_resist_total, crits removed by 984954) reads 2305 (81..82 + 0.11 x 20000 + 0.1 x 238) before and about 2996 after, ratio 1.30 within 0.005 (no effect reads 1.00, a double application 1.60). Each phase is read from its own trigger cast (phase_since): the actor's damage events are summed from the scenario start (CoAGameplayTest.cpp spell_damage_with_resist_total), so the cumulative after read was 5301 = 2305 (before hit) + 2996 (after hit), the x2.30 of c5-B7, not a second hit. Beetle Form 803183 (CasterAuraSpell) is cast for real before the treatment cast and the Rage refilled after it (refill_power_after_setup_casts): the harness's own form fixture set after the power resets the Rage to 0 (SPELL_FAILED_NO_POWER 85, measured in cycle 1). Reference search 2026-12-01 (coa-history spell 504407, 503160: 504407: 0 events (passive); 503160: 21745 SPELL_DAMAGE in 72 logs; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
       "kind": "metric_delta",
       "expire_ms": 500,
-      "void_on_cast_failure": true
+      "void_on_cast_failure": true,
+      "phase_since": true
     },
     {
       "spell": 560266,
@@ -20415,10 +20416,11 @@
       "refill_power_after_setup_casts": {
         "power": 1
       },
-      "observe_source": "Companion read of venomtip_damage: one real Venomtip Poison 503160 cast (Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE, one enemy in the area) deals one hit on the dummy before the learn (1) and is expected to deal one after it; the passive 504407 is a pure SPELLMOD_DAMAGE +30% on SpellFamilyFlags[2] 0x800000 and adds no hit. Measured on this build: 1 before, 2 after (damage events of 503160 on the dummy), which makes the total x2.30 against the tooltip's +30% (see venomtip_damage). Beetle Form 803183 (CasterAuraSpell) is cast for real before the treatment cast and the Rage refilled after it (refill_power_after_setup_casts): the harness's own form fixture set after the power resets the Rage to 0 (SPELL_FAILED_NO_POWER 85, measured in cycle 1). Reference search 2026-12-01 (coa-history spell 504407, 503160: 504407: 0 events (passive); 503160: 21745 SPELL_DAMAGE in 72 logs; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "observe_source": "Companion read of venomtip_damage: one real Venomtip Poison 503160 cast (Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE, one enemy in the area) deals one hit on the dummy before the learn (1) and is expected to deal one after it; the passive 504407 is a pure SPELLMOD_DAMAGE +30% on SpellFamilyFlags[2] 0x800000 and adds no hit. Each phase is read from its own trigger cast (phase_since): the damage event count is summed from the scenario start, so the earlier cumulative reading 1 before, 2 after was the before hit plus the after hit, not two hits from one cast (rootcause c6 item 1). Beetle Form 803183 (CasterAuraSpell) is cast for real before the treatment cast and the Rage refilled after it (refill_power_after_setup_casts): the harness's own form fixture set after the power resets the Rage to 0 (SPELL_FAILED_NO_POWER 85, measured in cycle 1). Reference search 2026-12-01 (coa-history spell 504407, 503160: 504407: 0 events (passive); 503160: 21745 SPELL_DAMAGE in 72 logs; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
       "kind": "metric_delta",
       "expire_ms": 500,
-      "void_on_cast_failure": true
+      "void_on_cast_failure": true,
+      "phase_since": true
     },
     {
       "spell": 803196,
@@ -23459,7 +23461,10 @@
       "wait_ms": 3000,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Chitin Rush 803570 Effect[1] 149 SPELL_EFFECT_CHARGE_DEST, EffectRadiusIndex 9 = SpellRadius 20 yd (Spell.dbc); Empowered Exoskeleton 804993 Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, MiscValue 5 (SPELLMOD_RADIUS, set by AscensionVenomancerContracts.cpp:113-115), BasePoints 4 + 1 = 5 ($s2). Beetle Form is a real setup cast, Rage 500 units after it (Chitin Rush costs 150, free with the passive). The caster casts Chitin Rush at nothing before and after the real learn and the position is read 3000 ms after (the first run read 22.4 yd after 1500 ms): position_x moves 20 yd forward, then 25 (band 24 to 26). Reference search 2026-12-01: coa-history spell 804993: 0 events in 186 logs (a passive leaves no event); ~/CoaServer/reference bindmysoul snapshot grep by name: nothing beyond the tooltip for the value; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+      "observe_source": "Chitin Rush 803570 Effect[1] 149 SPELL_EFFECT_CHARGE_DEST, EffectRadiusIndex 9 = SpellRadius 20 yd (Spell.dbc); Empowered Exoskeleton 804993 Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, MiscValue 5 (SPELLMOD_RADIUS, set by AscensionVenomancerContracts.cpp:113-115), BasePoints 4 + 1 = 5 ($s2). Beetle Form is a real setup cast, Rage 500 units after it (Chitin Rush costs 150, free with the passive). The caster casts Chitin Rush at nothing before and after the real learn and the position is read 3000 ms after (the first run read 22.4 yd after 1500 ms): position_x moves 20 yd forward, then 25 (band 24 to 26). Right before each Chitin Rush cast the caster moves 20 yd back along x (relocate_before_trigger), so the after rush starts from open ground and not where the before rush ended; without it the after rush stopped at the Northshire terrain boundary 42.37 yd from spawn and read 22.37 (c5-B9, MovePositionToFirstCollision, rootcause c6 item 4). Reference search 2026-12-01: coa-history spell 804993: 0 events in 186 logs (a passive leaves no event); ~/CoaServer/reference bindmysoul snapshot grep by name: nothing beyond the tooltip for the value; the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "relocate_before_trigger": {
+        "dx": -20
+      }
     },
     {
       "spell": 805093,
