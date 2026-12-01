@@ -22517,7 +22517,48 @@
       "wait_ms": 1500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "$s2 = 50 (800914 Effect[1] aura 72 SPELL_AURA_MOD_POWER_COST_SCHOOL_PCT, MiscValue 127, BasePoints -51 + 1 = -50; Spell.dbc). SpellInfo::CalcPowerCost applies the percent modifier to the cost: Green Salve 502981 costs ManaCostPercentage 15 of the base mana 1520 (player_class_stats class 29 level 60 BaseMana, in-RAM test MySQL) = 228; with the Amulet it costs 114. The cost is read (spell_power_cost, the engine's own CalcPowerCost for the caster) before the cast (control) and after one real cast of the Amulet. Reference search 2026-12-01 (coa-history spell 800914, 186 logs): 800914: 47 SPELL_AURA_APPLIED in 1 log; installed /srv/coa/server-data/dbc Spell.dbc governs."
+      "observe_source": "$s2 = 50 (800914 Effect[1] aura 72 SPELL_AURA_MOD_POWER_COST_SCHOOL_PCT, MiscValue 127, BasePoints -51 + 1 = -50; Spell.dbc). SpellInfo::CalcPowerCost applies the percent modifier to the cost: Green Salve 502981 costs ManaCostPercentage 15 of the base mana 1520 (player_class_stats class 29 level 60 BaseMana, in-RAM test MySQL) = 228; with the Amulet it costs 114. The cost is read (spell_power_cost, the engine's own CalcPowerCost for the caster) before the cast (control) and after one real cast of the Amulet. Reference search 2026-12-01 (coa-history spell 800914, 186 logs): 800914: 47 SPELL_AURA_APPLIED in 1 log; installed /srv/coa/server-data/dbc Spell.dbc governs. Use-time contrast (ADR 1194): the arms mana_cost (gain -114) and mana_cost_expired (gain 0, the cost read 16.2 s after the cast, past the 15 s aura) judge the clause together.",
+      "use_time_contrast": [
+        "mana_cost",
+        "mana_cost_expired"
+      ],
+      "expected_gain": -114
+    },
+    {
+      "spell": 800914,
+      "name": "Serpent Lord's Amulet (mana costs back to 228 once the 15 sec aura is gone: control arm)",
+      "kind": "metric_delta",
+      "variant": "mana_cost_expired",
+      "label_suffix": "mana_cost_expired",
+      "quote": "and reduces your mana costs by $s2%",
+      "trigger_spell": 800914,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_power_cost",
+      "fields": {
+        "spell": 502981
+      },
+      "before_expected": 228,
+      "expected": 228,
+      "tolerance": 0,
+      "wait_ms": 16200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Zero arm of the use-time contrast (ADR 1194) of the mana_cost entry: the Amulet 800914 lasts 15000 ms ($d, DurationIndex 8), so the Green Salve 502981 cost (spell_power_cost, 228 from ManaCostPercentage 15 of base mana 1520) is read 16200 ms after the cast (game time window 16075 to 16375 ms, 7.5% past the end) and must be back at 228: a cost cut that outlives its aura fails.",
+      "use_time_contrast": [
+        "mana_cost",
+        "mana_cost_expired"
+      ],
+      "expected_gain": 0,
+      "game_time": {
+        "after": [
+          16075,
+          16375
+        ]
+      },
+      "cast_power": 1500,
+      "disable_regeneration": true
     },
     {
       "spell": 800914,
@@ -22556,6 +22597,20 @@
         ]
       },
       "observe_source": "Serpent Lord's Amulet 800914 DurationIndex 8 = 15000 ms ($d, SpellDuration.dbc), instant cast. Arm: the Amulet is cast for real at the caster (control: before the cast the aura is absent, 0); its aura from the caster is read 13875 ms after the cast (game time window 13825 to 14125 ms, 7.5% before the end) and again 2250 ms later (game time window 16075 to 16375 ms, 7.5% after the end), so an aura 10% shorter (13500 ms) or 10% longer (16500 ms) fails. Reference search 2026-12-01 (coa-history spell 800914, 186 logs): 800914: 47 applications in 1 log; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 707574,
+      "name": "Venomcult Scrolls (Green Salve cooldown, behaviour)",
+      "kind": "cost_gate",
+      "variant": "cd",
+      "label_suffix": "cd",
+      "quote": "Reduces the cooldown of Green Salve by $/1000;s2 sec",
+      "gated_spell": 502981,
+      "resource": "cooldown",
+      "reduction": 2000,
+      "target": "caster",
+      "observe_source": "$s2 = -2000 ms (707574 Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, MiscValue 11 (SPELLMOD_COOLDOWN), BasePoints -2001 + 1, class mask word 0 = 1 on Green Salve 502981). Green Salve has a 10000 ms cooldown (the generated scenario attempts it at 10000 less 2000 ms after a cast; the cooldown_cut entry reads cooldown_ms 8294 before and 6294 after 1700 ms), so the reduced cooldown is 8000 ms. Arms timed from a priming cast with margin_ms 150: an attempt 8150 ms later without the talent (refused), with it (goes through) and 7850 ms later with it (refused). A cut 10% off (1800 ms: cooldown 8200; 2200 ms: cooldown 7800) refuses the with arm at 8150 or lets the beyond arm through at 7850, so both fail.",
+      "margin_ms": 150
     },
     {
       "spell": 707574,

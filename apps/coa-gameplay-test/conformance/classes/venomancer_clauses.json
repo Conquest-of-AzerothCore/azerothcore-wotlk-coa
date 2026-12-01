@@ -3857,7 +3857,10 @@
     "spell": 707574,
     "clause": "Reduces the cooldown of Green Salve by $/1000;s2 sec",
     "labels": [
-      "707574 behaviour_metric_delta cooldown_cut"
+      "707574 behaviour_metric_delta cooldown_cut",
+      "707574 cost_gate 502981 cd without",
+      "707574 cost_gate 502981 cd with",
+      "707574 cost_gate 502981 cd beyond"
     ],
     "kind": "claim"
   },
@@ -4871,7 +4874,8 @@
       {
         "claim": "and reduces your mana costs by $s2%",
         "labels": [
-          "800914 behaviour_metric_delta mana_cost"
+          "800914 behaviour_metric_delta mana_cost",
+          "800914 behaviour_metric_delta mana_cost_expired"
         ]
       },
       {
