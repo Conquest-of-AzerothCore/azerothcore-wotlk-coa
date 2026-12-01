@@ -34,7 +34,10 @@ HOURS_PER_DAY = 24
 NATIVE_QUEST_LOG_SIZE = 25
 MAX_QUEST_LOG_SIZE = 64
 DUNGEON_DIFFICULTY_PERCENT = (5, 1100)
-DUNGEON_DIFFICULTY_FIELDS = {'health', 'physical_damage', 'magic_damage'}
+DUNGEON_DIFFICULTY_FIELDS = {
+    'health', 'physical_damage', 'magic_damage',
+    'boss_health', 'boss_physical_damage', 'boss_magic_damage',
+}
 MINUTES_PER_HOUR = 60
 MINUTES_PER_DAY = HOURS_PER_DAY * MINUTES_PER_HOUR
 TIMELINE_METRICS = {'timeline_count', 'timeline_first_ms', 'timeline_interval_min_ms', 'timeline_interval_max_ms',

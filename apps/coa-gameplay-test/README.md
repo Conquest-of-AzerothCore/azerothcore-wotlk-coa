@@ -392,12 +392,12 @@ jumps ahead to it, and the real clock runs the case in single mode with a fixed 
 `realm_local_start`. Optional `creature_scaling: true` enables CoA creature scaling with its built-in multipliers
 for that case, whatever the module config says, and restores the configured state when the case ends; the batch
 runs such a case exclusively because the setting is process-global. Optional
-`dungeon_difficulty: {"heroic": {"health": 150, "physical_damage": 200, "magic_damage": 50, "trash_spell_cap": 460}, "mythic": {"health": 150, "apply_to_mythic_plus": true}}` replaces the
-`CoA.DungeonDifficulty.{Heroic,Mythic}.*` percentages and `TrashSpellCap` (`0` = off) for that case (omitted
+`dungeon_difficulty: {"heroic": {"health": 150, "physical_damage": 200, "magic_damage": 50, "boss_health": 200, "boss_physical_damage": 150, "boss_magic_damage": 125, "trash_spell_cap": 460}, "mythic": {"health": 150, "apply_to_mythic_plus": true}}` replaces the
+`CoA.DungeonDifficulty.{Heroic,Mythic}.*` percentages (`Health`, `PhysicalDamage`, `MagicDamage`, `BossHealth`, `BossPhysicalDamage`, `BossMagicDamage`) and `TrashSpellCap` (`0` = off) for that case (omitted
 percentage fields default to `100`, each `5-1100`, `apply_to_mythic_plus` defaults to `true`) and is likewise run
-exclusively. `"maps": {"34": {"health": 150, "physical_damage": 200, "magic_damage": 50}}` inside `heroic` or `mythic`
-replaces the corresponding `CoA.DungeonDifficulty.{Heroic,Mythic}.Map*` overrides, one object per map id with each
-field optional (an omitted one falls back to that tier's global value). A creature summoned by a player is never scaled,
+exclusively. `"maps": {"34": {"health": 150, "physical_damage": 200, "magic_damage": 50, "boss_health": 125, "boss_physical_damage": 300, "boss_magic_damage": 25}}` inside `heroic` or `mythic`
+replaces the corresponding `CoA.DungeonDifficulty.{Heroic,Mythic}.Map*` and `MapBoss*` overrides, one object per map id with each
+field optional (an omitted one falls back to that tier's global value; boss multipliers multiply on top of the effective base value for dungeon bosses only). A creature summoned by a player is never scaled,
 so summon a measured creature with `unowned`, or bind an existing database spawn with `bind_nearby`.
 Optional
 `vanity_ownership: {"unlock_all": false, "starter_items": [98457]}` replaces `CoA.UnlockAllVanity` and

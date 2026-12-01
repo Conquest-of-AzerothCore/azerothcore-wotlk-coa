@@ -31,6 +31,8 @@ struct TierSettings
 {
     TierPercentages global;
     std::map<std::uint32_t, TierMapPercentages> maps;
+    TierPercentages boss;
+    std::map<std::uint32_t, TierMapPercentages> bossMaps;
 };
 
 struct DifficultyOverrides

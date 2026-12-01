@@ -808,8 +808,9 @@ class RunnerTests(unittest.TestCase):
                 run.validate(scenario)
 
     def test_dungeon_difficulty_accepts_heroic_and_mythic_percentages_in_range(self):
-        for value in ({'heroic': {}}, {'mythic': {}}, {'heroic': {'health': 150}},
-                      {'mythic': {'health': 5, 'physical_damage': 1100, 'magic_damage': 50.5}},
+        for value in ({'heroic': {}}, {'mythic': {}}, {'heroic': {'health': 150, 'boss_health': 200}},
+                      {'mythic': {'health': 5, 'physical_damage': 1100, 'magic_damage': 50.5,
+                                  'boss_health': 125, 'boss_physical_damage': 150, 'boss_magic_damage': 50}},
                       {'heroic': {'trash_spell_cap': 0}, 'mythic': {'trash_spell_cap': 600,
                                                                     'apply_to_mythic_plus': False}}):
             scenario = copy.deepcopy(self.scenario)
@@ -823,8 +824,11 @@ class RunnerTests(unittest.TestCase):
                              ({'heroic': {'trash_spell_cap': -1}}, 'heroic.trash_spell_cap: value is too small'),
                              ({'mythic': {'trash_spell_cap': True}}, 'mythic.trash_spell_cap: expected a finite'),
                              ({'heroic': {'health': 4}}, 'dungeon_difficulty.heroic.health: value is too small'),
+                             ({'heroic': {'boss_health': 4}}, 'heroic.boss_health: value is too small'),
                              ({'mythic': {'magic_damage': 1101}}, 'mythic.magic_damage: value is too large'),
+                             ({'mythic': {'boss_physical_damage': 1101}}, 'boss_physical_damage: value is too large'),
                              ({'heroic': {'physical_damage': '200'}}, 'physical_damage: expected a finite number'),
+                             ({'heroic': {'boss_magic_damage': True}}, 'boss_magic_damage: expected a finite number'),
                              ({'mythic': {'health': True}}, 'health: expected a finite number')):
             scenario = copy.deepcopy(self.scenario)
             scenario['dungeon_difficulty'] = value
@@ -834,9 +838,11 @@ class RunnerTests(unittest.TestCase):
     def test_dungeon_difficulty_accepts_per_map_overrides(self):
         for value in ({'heroic': {'maps': {}}}, {'mythic': {'maps': {'34': {}}}},
                       {'heroic': {'health': 120, 'maps': {'34': {'health': 150, 'physical_damage': 200,
-                                                                  'magic_damage': 50.5},
+                                                                  'magic_damage': 50.5, 'boss_health': 125,
+                                                                  'boss_physical_damage': 300,
+                                                                  'boss_magic_damage': 25},
                                                           '4294967295': {'health': 5}}},
-                       'mythic': {'maps': {'36': {'physical_damage': 400}}}}):
+                       'mythic': {'maps': {'36': {'physical_damage': 400, 'boss_physical_damage': 200}}}}):
             scenario = copy.deepcopy(self.scenario)
             scenario['dungeon_difficulty'] = value
             self.assertIs(run.validate(scenario), scenario)
@@ -848,7 +854,13 @@ class RunnerTests(unittest.TestCase):
                              ({'mythic': {'maps': {'34': 150}}}, 'mythic.maps.34: expected an object'),
                              ({'heroic': {'maps': {'34': {'armor': 100}}}}, 'heroic.maps.34: unknown fields'),
                              ({'mythic': {'maps': {'34': {'health': 4}}}}, 'maps.34.health: value is too small'),
+                             ({'heroic': {'maps': {'34': {'boss_health': 4}}}},
+                              'maps.34.boss_health: value is too small'),
                              ({'heroic': {'maps': {'34': {'magic_damage': 1101}}}}, 'maps.34.magic_damage: value is'),
+                             ({'mythic': {'maps': {'34': {'boss_physical_damage': 1101}}}},
+                              'maps.34.boss_physical_damage: value is too large'),
+                             ({'heroic': {'maps': {'34': {'boss_magic_damage': '50'}}}},
+                              'maps.34.boss_magic_damage: expected a finite'),
                              ({'mythic': {'maps': {'34': {'health': '150'}}}}, 'maps.34.health: expected a finite')):
             scenario = copy.deepcopy(self.scenario)
             scenario['dungeon_difficulty'] = value

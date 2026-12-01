@@ -24,6 +24,8 @@ public:
     TestOverride(TestOverride const&) = delete;
     TestOverride& operator=(TestOverride const&) = delete;
 };
+
+bool IsDungeonBossEntry(std::uint32_t entry);
 }
 
 #endif

@@ -1245,6 +1245,22 @@ CoA.DungeonDifficulty.Heroic.PhysicalDamage = 100
 CoA.DungeonDifficulty.Heroic.MagicDamage = 100
 
 #
+#    CoA.DungeonDifficulty.Heroic.BossHealth
+#    CoA.DungeonDifficulty.Heroic.BossPhysicalDamage
+#    CoA.DungeonDifficulty.Heroic.BossMagicDamage
+#        Description: Additional multiplier applied on top of the Heroic settings above (and `.mythic`
+#                     test tuning) for dungeon bosses only (`IsDungeonBoss()`, rank 3 /
+#                     CREATURE_ELITE_WORLDBOSS, or entries in `coa_dungeon_bosses`), in percent
+#                     (100 = unchanged, range 5-1100). Non-boss trash and summoned adds keep the
+#                     general Heroic settings. Damage follows a `.reload config` at once; health
+#                     applies to creatures spawned afterward.
+#        Default:     100, 100, 100
+
+CoA.DungeonDifficulty.Heroic.BossHealth = 100
+CoA.DungeonDifficulty.Heroic.BossPhysicalDamage = 100
+CoA.DungeonDifficulty.Heroic.BossMagicDamage = 100
+
+#
 #    CoA.DungeonDifficulty.Heroic.TrashSpellCap
 #        Description: Soft cap on spell damage cast by non-boss, non-summoned trash in Heroic
 #                     5-man dungeons, before the Heroic damage multipliers above (excess above the
@@ -1289,6 +1305,20 @@ CoA.DungeonDifficulty.Heroic.MapPhysicalDamage = ""
 CoA.DungeonDifficulty.Heroic.MapMagicDamage = ""
 
 #
+#    CoA.DungeonDifficulty.Heroic.MapBossHealth
+#    CoA.DungeonDifficulty.Heroic.MapBossPhysicalDamage
+#    CoA.DungeonDifficulty.Heroic.MapBossMagicDamage
+#        Description: Per-dungeon values for the three Heroic boss settings above, in the same
+#                     "mapId:percent" format and range 5-1100 as `Map*`. An entry replaces the
+#                     global `Heroic.Boss*` value for that map and multiplies on top of the map's
+#                     effective Heroic value above. Empty = no overrides.
+#        Default:     "" (none)
+
+CoA.DungeonDifficulty.Heroic.MapBossHealth = ""
+CoA.DungeonDifficulty.Heroic.MapBossPhysicalDamage = ""
+CoA.DungeonDifficulty.Heroic.MapBossMagicDamage = ""
+
+#
 #    CoA.DungeonDifficulty.Mythic.Health
 #    CoA.DungeonDifficulty.Mythic.PhysicalDamage
 #    CoA.DungeonDifficulty.Mythic.MagicDamage
@@ -1307,6 +1337,23 @@ CoA.DungeonDifficulty.Mythic.Health = 100
 CoA.DungeonDifficulty.Mythic.PhysicalDamage = 100
 CoA.DungeonDifficulty.Mythic.MagicDamage = 100
 CoA.DungeonDifficulty.Mythic.ApplyToMythicPlus = 1
+
+#
+#    CoA.DungeonDifficulty.Mythic.BossHealth
+#    CoA.DungeonDifficulty.Mythic.BossPhysicalDamage
+#    CoA.DungeonDifficulty.Mythic.BossMagicDamage
+#        Description: Additional multiplier applied on top of the Mythic settings above (and `.mythic`
+#                     test tuning) for dungeon bosses only (`IsDungeonBoss()`, rank 3 /
+#                     CREATURE_ELITE_WORLDBOSS, or entries in `coa_dungeon_bosses`), in percent
+#                     (100 = unchanged, range 5-1100). Non-boss trash and summoned adds keep the
+#                     general Mythic settings, and `ApplyToMythicPlus = 0` excludes Mythic+ runs
+#                     from these boss settings too. Damage follows a `.reload config` at once;
+#                     health applies to creatures spawned afterward.
+#        Default:     100, 100, 100
+
+CoA.DungeonDifficulty.Mythic.BossHealth = 100
+CoA.DungeonDifficulty.Mythic.BossPhysicalDamage = 100
+CoA.DungeonDifficulty.Mythic.BossMagicDamage = 100
 
 #
 #    CoA.DungeonDifficulty.Mythic.TrashSpellCap
@@ -1331,6 +1378,20 @@ CoA.DungeonDifficulty.Mythic.TrashSpellCap = 600
 CoA.DungeonDifficulty.Mythic.MapHealth = ""
 CoA.DungeonDifficulty.Mythic.MapPhysicalDamage = ""
 CoA.DungeonDifficulty.Mythic.MapMagicDamage = ""
+
+#
+#    CoA.DungeonDifficulty.Mythic.MapBossHealth
+#    CoA.DungeonDifficulty.Mythic.MapBossPhysicalDamage
+#    CoA.DungeonDifficulty.Mythic.MapBossMagicDamage
+#        Description: Per-dungeon values for the three Mythic boss settings above, in the same
+#                     "mapId:percent" format and range 5-1100 as `Map*` (see the 55-map list above).
+#                     An entry replaces the global `Mythic.Boss*` value for that map and multiplies
+#                     on top of the map's effective Mythic value above. Empty = no overrides.
+#        Default:     "" (none)
+
+CoA.DungeonDifficulty.Mythic.MapBossHealth = ""
+CoA.DungeonDifficulty.Mythic.MapBossPhysicalDamage = ""
+CoA.DungeonDifficulty.Mythic.MapBossMagicDamage = ""
 
 #
 #    CoA.DungeonNormal.Enable

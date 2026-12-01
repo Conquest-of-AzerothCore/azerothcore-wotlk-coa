@@ -2600,18 +2600,40 @@ public:
                 out.global.health = child->get<float>("health", out.global.health);
                 out.global.physicalDamage = child->get<float>("physical_damage", out.global.physicalDamage);
                 out.global.magicDamage = child->get<float>("magic_damage", out.global.magicDamage);
+                out.boss.health = child->get<float>("boss_health", out.boss.health);
+                out.boss.physicalDamage = child->get<float>("boss_physical_damage", out.boss.physicalDamage);
+                out.boss.magicDamage = child->get<float>("boss_magic_damage", out.boss.magicDamage);
                 if (auto cap = child->get_optional<int32>("trash_spell_cap"))
                     trashCap = *cap;
                 if (auto maps = child->get_child_optional("maps"))
                     for (auto const& [mapKey, node] : *maps)
                     {
-                        DungeonTuning::TierMapPercentages& percentages = out.maps[uint32(std::stoul(mapKey))];
-                        if (auto value = node.get_optional<float>("health"))
-                            percentages.health = *value;
-                        if (auto value = node.get_optional<float>("physical_damage"))
-                            percentages.physicalDamage = *value;
-                        if (auto value = node.get_optional<float>("magic_damage"))
-                            percentages.magicDamage = *value;
+                        uint32 const mapId = uint32(std::stoul(mapKey));
+                        auto parseScopeMap = [&node, mapId](char const* healthKey, char const* physKey,
+                            char const* magicKey, std::map<uint32, DungeonTuning::TierMapPercentages>& target)
+                        {
+                            DungeonTuning::TierMapPercentages entry;
+                            bool any = false;
+                            if (auto value = node.get_optional<float>(healthKey))
+                            {
+                                entry.health = *value;
+                                any = true;
+                            }
+                            if (auto value = node.get_optional<float>(physKey))
+                            {
+                                entry.physicalDamage = *value;
+                                any = true;
+                            }
+                            if (auto value = node.get_optional<float>(magicKey))
+                            {
+                                entry.magicDamage = *value;
+                                any = true;
+                            }
+                            if (any)
+                                target[mapId] = entry;
+                        };
+                        parseScopeMap("health", "physical_damage", "magic_damage", out.maps);
+                        parseScopeMap("boss_health", "boss_physical_damage", "boss_magic_damage", out.bossMaps);
                     }
             };
             DungeonTuning::DifficultyOverrides overrides;

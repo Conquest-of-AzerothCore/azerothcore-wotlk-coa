@@ -4,6 +4,7 @@
 
 #include "CoADungeonTuning.h"
 #include "CoADungeonTuningPolicy.h"
+#include "CoADungeonSpellDamage.h"
 #include "AllCreatureScript.h"
 #include "AllMapScript.h"
 #include "Chat.h"
@@ -58,13 +59,26 @@ namespace
 
     constexpr size_t TuningKinds = 3;
 
+    enum class TuningScope : size_t
+    {
+        All,
+        Boss
+    };
+
+    constexpr size_t TuningScopes = 2;
+
     using TierFactors = std::array<float, TuningKinds>;
     using TierMapFactors = std::array<std::optional<float>, TuningKinds>;
 
-    struct CompiledTierSettings
+    struct CompiledScopeSettings
     {
         TierFactors global = { 1.0f, 1.0f, 1.0f };
         std::unordered_map<uint32, TierMapFactors> maps;
+    };
+
+    struct CompiledTierSettings
+    {
+        std::array<CompiledScopeSettings, TuningScopes> scopes;
     };
 
     struct CompiledDifficultySettings
@@ -78,14 +92,25 @@ namespace
     std::unordered_map<uint32, Tuning> Tunings;
     CompiledDifficultySettings Configured;
     std::optional<CompiledDifficultySettings> Override;
-    std::array<std::unordered_map<uint32, TierMapFactors>, DifficultyTiers> ActiveMaps;
-    std::array<std::array<std::atomic<float>, TuningKinds>, DifficultyTiers> GlobalFactors = { {
-        { { { 1.0f }, { 1.0f }, { 1.0f } } },
-        { { { 1.0f }, { 1.0f }, { 1.0f } } }
+    std::array<std::array<std::unordered_map<uint32, TierMapFactors>, TuningScopes>, DifficultyTiers> ActiveMaps;
+    std::array<std::array<std::array<std::atomic<float>, TuningKinds>, TuningScopes>, DifficultyTiers> GlobalFactors = { {
+        { {
+            { { { 1.0f }, { 1.0f }, { 1.0f } } },
+            { { { 1.0f }, { 1.0f }, { 1.0f } } }
+        } },
+        { {
+            { { { 1.0f }, { 1.0f }, { 1.0f } } },
+            { { { 1.0f }, { 1.0f }, { 1.0f } } }
+        } }
     } };
-    std::array<std::atomic<bool>, DifficultyTiers> HasMaps = { { { false }, { false } } };
+    std::array<std::array<std::atomic<bool>, TuningScopes>, DifficultyTiers> HasMaps = { {
+        { { { false }, { false } } },
+        { { { false }, { false } } }
+    } };
+    std::array<std::atomic<bool>, DifficultyTiers> HasBossTuning = { { { false }, { false } } };
     std::atomic<bool> ApplyToMythicPlusActive{ true };
     std::atomic<bool> HasMythicPlusInstances{ false };
+    std::atomic<bool> HasMythicPreConfigHealth{ false };
     std::unordered_set<uint32> MythicPlusInstances;
     std::unordered_map<uint32, std::unordered_map<ObjectGuid, uint32>> MythicPreConfigHealth;
 
@@ -99,20 +124,26 @@ namespace
         return size_t(kind);
     }
 
+    size_t ScopeIndex(TuningScope scope)
+    {
+        return size_t(scope);
+    }
+
     float FactorOf(float percent)
     {
         return DungeonTuning::ClampPercent(percent) / 100.0f;
     }
 
-    CompiledTierSettings CompileTier(DungeonTuning::TierSettings const& tier)
+    CompiledScopeSettings CompileScope(DungeonTuning::TierPercentages const& global,
+        std::map<uint32, DungeonTuning::TierMapPercentages> const& maps)
     {
-        CompiledTierSettings compiled;
+        CompiledScopeSettings compiled;
         compiled.global = {
-            FactorOf(tier.global.health),
-            FactorOf(tier.global.physicalDamage),
-            FactorOf(tier.global.magicDamage)
+            FactorOf(global.health),
+            FactorOf(global.physicalDamage),
+            FactorOf(global.magicDamage)
         };
-        for (auto const& [mapId, percent] : tier.maps)
+        for (auto const& [mapId, percent] : maps)
         {
             TierMapFactors& factors = compiled.maps[mapId];
             if (percent.health)
@@ -122,6 +153,14 @@ namespace
             if (percent.magicDamage)
                 factors[KindIndex(TuningKind::Magic)] = FactorOf(*percent.magicDamage);
         }
+        return compiled;
+    }
+
+    CompiledTierSettings CompileTier(DungeonTuning::TierSettings const& tier)
+    {
+        CompiledTierSettings compiled;
+        compiled.scopes[ScopeIndex(TuningScope::All)] = CompileScope(tier.global, tier.maps);
+        compiled.scopes[ScopeIndex(TuningScope::Boss)] = CompileScope(tier.boss, tier.bossMaps);
         return compiled;
     }
 
@@ -139,10 +178,19 @@ namespace
         CompiledDifficultySettings const& settings = Override ? *Override : Configured;
         for (size_t tier = 0; tier < DifficultyTiers; ++tier)
         {
-            for (size_t kind = 0; kind < TuningKinds; ++kind)
-                GlobalFactors[tier][kind] = settings.tiers[tier].global[kind];
-            ActiveMaps[tier] = settings.tiers[tier].maps;
-            HasMaps[tier] = !ActiveMaps[tier].empty();
+            for (size_t scope = 0; scope < TuningScopes; ++scope)
+            {
+                for (size_t kind = 0; kind < TuningKinds; ++kind)
+                    GlobalFactors[tier][scope][kind] = settings.tiers[tier].scopes[scope].global[kind];
+                ActiveMaps[tier][scope] = settings.tiers[tier].scopes[scope].maps;
+                HasMaps[tier][scope] = !ActiveMaps[tier][scope].empty();
+            }
+            size_t const bossScope = ScopeIndex(TuningScope::Boss);
+            bool hasBoss = HasMaps[tier][bossScope].load();
+            for (size_t kind = 0; kind < TuningKinds && !hasBoss; ++kind)
+                if (settings.tiers[tier].scopes[bossScope].global[kind] != 1.0f)
+                    hasBoss = true;
+            HasBossTuning[tier] = hasBoss;
         }
         ApplyToMythicPlusActive = settings.applyToMythicPlus;
     }
@@ -167,7 +215,31 @@ namespace
         return MythicPlusInstances.count(map->GetInstanceId()) != 0;
     }
 
-    float DifficultyFactor(Map const* map, TuningKind kind)
+    bool IsBoss(Creature const* creature)
+    {
+        if (!creature)
+            return false;
+        if (creature->IsDungeonBoss())
+            return true;
+        CreatureTemplate const* info = creature->GetCreatureTemplate();
+        if (info && info->rank == CREATURE_ELITE_WORLDBOSS)
+            return true;
+        return DungeonSpellDamage::IsDungeonBossEntry(creature->GetEntry());
+    }
+
+    float ScopeFactor(size_t tier, size_t scope, uint32 mapId, size_t kind)
+    {
+        if (HasMaps[tier][scope].load())
+        {
+            std::lock_guard<std::mutex> guard(Lock);
+            auto itr = ActiveMaps[tier][scope].find(mapId);
+            if (itr != ActiveMaps[tier][scope].end() && itr->second[kind])
+                return *itr->second[kind];
+        }
+        return GlobalFactors[tier][scope][kind].load();
+    }
+
+    float DifficultyFactor(Map const* map, TuningKind kind, Creature const* creature)
     {
         std::optional<DifficultyTier> const tier = TierFor(map);
         if (!tier)
@@ -176,14 +248,11 @@ namespace
             return 1.0f;
         size_t const t = TierIndex(*tier);
         size_t const k = KindIndex(kind);
-        if (HasMaps[t].load())
-        {
-            std::lock_guard<std::mutex> guard(Lock);
-            auto itr = ActiveMaps[t].find(map->GetId());
-            if (itr != ActiveMaps[t].end() && itr->second[k])
-                return *itr->second[k];
-        }
-        return GlobalFactors[t][k].load();
+        uint32 const mapId = map->GetId();
+        float factor = ScopeFactor(t, ScopeIndex(TuningScope::All), mapId, k);
+        if (HasBossTuning[t].load() && IsBoss(creature))
+            factor *= ScopeFactor(t, ScopeIndex(TuningScope::Boss), mapId, k);
+        return factor;
     }
 
     float ReadDifficultyPercent(char const* key, float fallback)
@@ -210,35 +279,78 @@ namespace
         return entries.empty() ? "none" : DungeonTuning::FormatMapPercentages(entries);
     }
 
-    struct LoadedTier
+    struct LoadedScope
     {
-        CompiledTierSettings settings;
+        CompiledScopeSettings settings;
         std::map<uint32, float> healthMaps;
         std::map<uint32, float> physicalMaps;
         std::map<uint32, float> magicMaps;
     };
 
+    struct LoadedTier
+    {
+        CompiledTierSettings settings;
+        LoadedScope all;
+        LoadedScope boss;
+    };
+
+    LoadedScope LoadScope(std::string const& base, char const* keyPrefix, char const* mapPrefix)
+    {
+        std::string const globalBase = base + "." + keyPrefix;
+        std::string const mapBase = base + "." + mapPrefix;
+        DungeonTuning::TierPercentages global;
+        global.health = ReadDifficultyPercent((globalBase + "Health").c_str(), global.health);
+        global.physicalDamage = ReadDifficultyPercent((globalBase + "PhysicalDamage").c_str(),
+            global.physicalDamage);
+        global.magicDamage = ReadDifficultyPercent((globalBase + "MagicDamage").c_str(),
+            global.magicDamage);
+        LoadedScope loaded;
+        loaded.healthMaps = ReadMapPercentages((mapBase + "Health").c_str());
+        loaded.physicalMaps = ReadMapPercentages((mapBase + "PhysicalDamage").c_str());
+        loaded.magicMaps = ReadMapPercentages((mapBase + "MagicDamage").c_str());
+        std::map<uint32, DungeonTuning::TierMapPercentages> maps;
+        for (auto const& [mapId, percent] : loaded.healthMaps)
+            maps[mapId].health = percent;
+        for (auto const& [mapId, percent] : loaded.physicalMaps)
+            maps[mapId].physicalDamage = percent;
+        for (auto const& [mapId, percent] : loaded.magicMaps)
+            maps[mapId].magicDamage = percent;
+        loaded.settings = CompileScope(global, maps);
+        return loaded;
+    }
+
     LoadedTier LoadTier(char const* prefix)
     {
         std::string const base(prefix);
-        DungeonTuning::TierSettings tier;
-        tier.global.health = ReadDifficultyPercent((base + ".Health").c_str(), tier.global.health);
-        tier.global.physicalDamage = ReadDifficultyPercent((base + ".PhysicalDamage").c_str(),
-            tier.global.physicalDamage);
-        tier.global.magicDamage = ReadDifficultyPercent((base + ".MagicDamage").c_str(),
-            tier.global.magicDamage);
         LoadedTier loaded;
-        loaded.healthMaps = ReadMapPercentages((base + ".MapHealth").c_str());
-        loaded.physicalMaps = ReadMapPercentages((base + ".MapPhysicalDamage").c_str());
-        loaded.magicMaps = ReadMapPercentages((base + ".MapMagicDamage").c_str());
-        for (auto const& [mapId, percent] : loaded.healthMaps)
-            tier.maps[mapId].health = percent;
-        for (auto const& [mapId, percent] : loaded.physicalMaps)
-            tier.maps[mapId].physicalDamage = percent;
-        for (auto const& [mapId, percent] : loaded.magicMaps)
-            tier.maps[mapId].magicDamage = percent;
-        loaded.settings = CompileTier(tier);
+        loaded.all = LoadScope(base, "", "Map");
+        loaded.boss = LoadScope(base, "Boss", "MapBoss");
+        loaded.settings.scopes[ScopeIndex(TuningScope::All)] = loaded.all.settings;
+        loaded.settings.scopes[ScopeIndex(TuningScope::Boss)] = loaded.boss.settings;
         return loaded;
+    }
+
+    void LogTierSummary(char const* tierName, LoadedScope const& all, LoadedScope const& boss, char const* suffix = "")
+    {
+        LOG_INFO("server.loading",
+            ">> CoA {} dungeon difficulty: health {}%, physical damage {}%, magic damage {}%;"
+            " bosses: health {}%, physical damage {}%, magic damage {}%;"
+            " per map: health {}, physical damage {}, magic damage {};"
+            " per map bosses: health {}, physical damage {}, magic damage {}{}",
+            tierName,
+            all.settings.global[KindIndex(TuningKind::Health)] * 100.0f,
+            all.settings.global[KindIndex(TuningKind::Physical)] * 100.0f,
+            all.settings.global[KindIndex(TuningKind::Magic)] * 100.0f,
+            boss.settings.global[KindIndex(TuningKind::Health)] * 100.0f,
+            boss.settings.global[KindIndex(TuningKind::Physical)] * 100.0f,
+            boss.settings.global[KindIndex(TuningKind::Magic)] * 100.0f,
+            DescribeMapPercentages(all.healthMaps),
+            DescribeMapPercentages(all.physicalMaps),
+            DescribeMapPercentages(all.magicMaps),
+            DescribeMapPercentages(boss.healthMaps),
+            DescribeMapPercentages(boss.physicalMaps),
+            DescribeMapPercentages(boss.magicMaps),
+            suffix);
     }
 
     bool Tuned(Map const* map, Tuning& out)
@@ -305,14 +417,14 @@ namespace
     float DamageFactor(Unit const* attacker, bool physical)
     {
         Creature const* creature = attacker ? attacker->ToCreature() : nullptr;
-        if (!creature)
+        if (!IsTunable(creature))
             return 1.0f;
         Map const* map = creature->GetMap();
-        float factor = DifficultyFactor(map, physical ? TuningKind::Physical : TuningKind::Magic);
+        float factor = DifficultyFactor(map, physical ? TuningKind::Physical : TuningKind::Magic, creature);
         Tuning tuning;
         if (Tuned(map, tuning))
             factor *= Percent(physical ? tuning.physical : tuning.magic);
-        return factor != 1.0f && IsTunable(creature) ? factor : 1.0f;
+        return factor;
     }
 
     bool IsPhysical(SpellInfo const* spellInfo)
@@ -352,8 +464,6 @@ public:
         LoadedTier mythic = LoadTier("CoA.DungeonDifficulty.Mythic");
         bool const applyToMythicPlus = sConfigMgr->GetOption<bool>(
             "CoA.DungeonDifficulty.Mythic.ApplyToMythicPlus", true);
-        TierFactors const heroicFactors = heroic.settings.global;
-        TierFactors const mythicFactors = mythic.settings.global;
         {
             std::lock_guard<std::mutex> guard(Lock);
             Configured.tiers[TierIndex(DifficultyTier::Heroic)] = std::move(heroic.settings);
@@ -361,25 +471,9 @@ public:
             Configured.applyToMythicPlus = applyToMythicPlus;
             PublishDifficulty();
         }
-        LOG_INFO("server.loading",
-            ">> CoA Heroic dungeon difficulty: health {}%, physical damage {}%, magic damage {}%; per map: health {},"
-            " physical damage {}, magic damage {}",
-            heroicFactors[KindIndex(TuningKind::Health)] * 100.0f,
-            heroicFactors[KindIndex(TuningKind::Physical)] * 100.0f,
-            heroicFactors[KindIndex(TuningKind::Magic)] * 100.0f,
-            DescribeMapPercentages(heroic.healthMaps),
-            DescribeMapPercentages(heroic.physicalMaps),
-            DescribeMapPercentages(heroic.magicMaps));
-        LOG_INFO("server.loading",
-            ">> CoA Mythic dungeon difficulty: health {}%, physical damage {}%, magic damage {}%; per map: health {},"
-            " physical damage {}, magic damage {} (apply to Mythic+: {})",
-            mythicFactors[KindIndex(TuningKind::Health)] * 100.0f,
-            mythicFactors[KindIndex(TuningKind::Physical)] * 100.0f,
-            mythicFactors[KindIndex(TuningKind::Magic)] * 100.0f,
-            DescribeMapPercentages(mythic.healthMaps),
-            DescribeMapPercentages(mythic.physicalMaps),
-            DescribeMapPercentages(mythic.magicMaps),
-            applyToMythicPlus ? "yes" : "no");
+        LogTierSummary("Heroic", heroic.all, heroic.boss);
+        LogTierSummary("Mythic", mythic.all, mythic.boss,
+            applyToMythicPlus ? " (apply to Mythic+: yes)" : " (apply to Mythic+: no)");
     }
 };
 
@@ -418,15 +512,33 @@ public:
     void OnCreatureSelectLevel(CreatureTemplate const*, Creature* creature) override
     {
         Map const* map = creature->FindMap();
-        float const difficultyFactor = DifficultyFactor(map, TuningKind::Health);
+        bool const tunable = IsTunable(creature);
+        float const difficultyFactor = tunable ? DifficultyFactor(map, TuningKind::Health, creature) : 1.0f;
         Tuning tuning;
         float const tuningFactor = Tuned(map, tuning) ? Percent(tuning.health) : 1.0f;
-        if (difficultyFactor != 1.0f && IsTunable(creature) && TierFor(map) == DifficultyTier::Mythic)
+        if (tunable && TierFor(map) == DifficultyTier::Mythic)
         {
-            std::lock_guard<std::mutex> guard(Lock);
             uint32 const instanceId = map->GetInstanceId();
-            if (!MythicPlusInstances.count(instanceId))
-                MythicPreConfigHealth[instanceId][creature->GetGUID()] = creature->GetCreateHealth();
+            if (difficultyFactor != 1.0f)
+            {
+                std::lock_guard<std::mutex> guard(Lock);
+                if (!MythicPlusInstances.count(instanceId))
+                {
+                    MythicPreConfigHealth[instanceId][creature->GetGUID()] = creature->GetCreateHealth();
+                    HasMythicPreConfigHealth = true;
+                }
+            }
+            else if (HasMythicPreConfigHealth.load())
+            {
+                std::lock_guard<std::mutex> guard(Lock);
+                if (auto instItr = MythicPreConfigHealth.find(instanceId); instItr != MythicPreConfigHealth.end())
+                {
+                    instItr->second.erase(creature->GetGUID());
+                    if (instItr->second.empty())
+                        MythicPreConfigHealth.erase(instItr);
+                    HasMythicPreConfigHealth = !MythicPreConfigHealth.empty();
+                }
+            }
         }
         ScaleHealth(creature, difficultyFactor * tuningFactor);
     }
@@ -445,6 +557,7 @@ public:
         MythicPlusInstances.erase(instanceId);
         MythicPreConfigHealth.erase(instanceId);
         HasMythicPlusInstances = !MythicPlusInstances.empty();
+        HasMythicPreConfigHealth = !MythicPreConfigHealth.empty();
     }
 };
 
@@ -596,6 +709,7 @@ void DungeonTuning::OnMythicPlusStart(Map* map)
                         tuningFactor = Percent(tItr->second.health);
             }
             MythicPreConfigHealth.erase(preItr);
+            HasMythicPreConfigHealth = !MythicPreConfigHealth.empty();
         }
     }
 

@@ -226,6 +226,11 @@ DungeonSpellDamage::TestOverride::~TestOverride()
     PublishTrashCaps();
 }
 
+bool DungeonSpellDamage::IsDungeonBossEntry(std::uint32_t entry)
+{
+    return Bosses.count(entry) != 0;
+}
+
 void AddSC_CoADungeonSpellDamage()
 {
     new CoADungeonSpellDamageWorld();

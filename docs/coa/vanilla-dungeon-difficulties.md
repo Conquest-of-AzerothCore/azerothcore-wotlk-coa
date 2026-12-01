@@ -142,12 +142,13 @@ on `.reload config`).
 
 Because Mythic and Mythic+ share dungeon difficulty 2 (`DUNGEON_DIFFICULTY_EPIC`),
 `CoA.DungeonDifficulty.Mythic.ApplyToMythicPlus` controls whether Mythic+ keystone runs inherit the Mythic settings:
-`1` (default) lets Mythic+ multiply on top of the Mythic percentages, while `0` restricts them to Mythic 0 and restores
-the pre-config spawn health of already-present creatures when a keystone run starts (`OnMythicPlusStart`).
+`1` (default) lets Mythic+ multiply on top of the Mythic percentages (including the Mythic boss percentages below),
+while `0` restricts them to Mythic 0 and restores the pre-config spawn health of already-present creatures when a
+keystone run starts (`OnMythicPlusStart`).
 
-The `heroic-difficulty-*` and `mythic-difficulty-*` gameplay scenarios check defaults, configured realms, per-map
-overrides, `TrashSpellCap`, `IsHealthShare` exclusion and both `apply_to_mythic_plus` modes (`dungeon_difficulty`
-scenario key).
+The `heroic-difficulty-*` and `mythic-difficulty-*` gameplay scenarios (including `*-difficulty-boss-overrides`) check
+defaults, configured realms, per-map overrides, boss multipliers, `TrashSpellCap`, `IsHealthShare` exclusion and both
+`apply_to_mythic_plus` modes (`dungeon_difficulty` scenario key).
 
 `CoA.DungeonDifficulty.Heroic.MapHealth`, `.MapPhysicalDamage`, `.MapMagicDamage` and
 `CoA.DungeonDifficulty.Mythic.MapHealth`, `.MapPhysicalDamage`, `.MapMagicDamage` set a value per dungeon, as
@@ -157,6 +158,16 @@ kind without an entry keeps the tier's global value. They default to empty and s
 numbers count: a malformed entry, or one that is not above 0, is logged as an error at load and ignored. A
 `.reload config` replaces the overrides like the global values: damage at once, health for creatures spawned afterwards.
 While no override is configured for a tier, a hit takes no lock and does no lookup.
+
+`CoA.DungeonDifficulty.Heroic.BossHealth`, `.BossPhysicalDamage`, `.BossMagicDamage` and
+`CoA.DungeonDifficulty.Mythic.BossHealth`, `.BossPhysicalDamage`, `.BossMagicDamage` (default 100, range 5-1100)
+add a boss-only multiplier on top of the tier's effective base percentages (and `.mythic` test tuning). Their matching
+`MapBossHealth`, `MapBossPhysicalDamage` and `MapBossMagicDamage` keys (default empty, same `mapId:percent` format)
+replace the global `Boss*` value for the listed maps and stack on top of the map's effective base value. A creature
+counts as a boss when it has `IsDungeonBoss()` (from `instance_encounters`), rank 3 (`CREATURE_ELITE_WORLDBOSS`), or an
+entry listed in `coa_dungeon_bosses`; non-boss trash and summoned adds keep the base settings. When no boss percentage or
+map boss override is set for a tier, the hit/spawn path keeps the lock-free fast path without checking boss identity.
+Damage boss settings take effect immediately on `.reload config`, and health boss settings apply on subsequent spawns.
 
 These 55 non-raid instance maps of `Map.dbc` have both Heroic and Mythic rows in the server's `MapDifficulty.dbc` and
 `LFGDungeons.dbc` (data set `/srv/coa/server-data/dbc`, read 2026-12-01; identical 55-map set for both tiers):
