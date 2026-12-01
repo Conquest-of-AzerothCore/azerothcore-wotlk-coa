@@ -12390,6 +12390,1216 @@
       "read_ms": 1500,
       "cast_power": 100,
       "observe_source": "Brood Trap 803525 Effect[0] SPELL_EFFECT_SUMMON 52121 (Brood Egg) at TARGET_DEST_CASTER_FRONT, radius index 7 = 2 yd: the eggs lie 2 yd in front of the caster, 1 yd from the dummy 3 yd away. The egg's 200 ms pulse (AscensionVenomancerSummons.cpp:217-233) finds an enemy within 3 yd, roots and damages it (803724, 807611) and calls Summon(player, enemy, 807611): Spiderlings 999298 at the enemy with their command set to it (:54-95, count 2 for 807611). 'Spiderlings' (plural, no number in the tooltip): 807611 Effect[1] SPELL_EFFECT_SUMMON 999298, BasePoints 1, DieSides 5 = 2 to 6 creatures (Spell.dbc; the server clears that effect, Contracts.cpp:329-334, and summons them in code), so copies [2, 6]; 'attacked by' = each live Spiderling's victim is the dummy. Control: no cast (the trigger itself summons): no 999298. Treatment: one Brood Trap at the caster, out of combat: 2 to 6 999298 summoned, alive 1500 ms later and all attacking the dummy. Reference search 2026-11-30 (coa-history, 186 logs): 803525 SPELL_SUMMON 115 events in 22 logs; 807611 SPELL_DAMAGE 93 events by minions in 14 logs; ~/CoaServer/reference snapshots (advancement.tsv, bindmysoul, sidekick) carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 804975,
+      "name": "Boding Dread 804975 (Widow's Kiss Shadow damage +3%)",
+      "kind": "hit_ratio",
+      "variant": "shadow_damage",
+      "label_suffix": "shadow_damage",
+      "quote": "Increases your Shadow damage dealt",
+      "expected": 1.03,
+      "observe_spell": 504705,
+      "cast_power": 100,
+      "critical": false,
+      "trials": 40,
+      "control": {
+        "auras": [
+          [
+            807600,
+            1
+          ],
+          [
+            807244,
+            2
+          ],
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            807600,
+            1
+          ],
+          [
+            807244,
+            2
+          ],
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          804975
+        ]
+      },
+      "void_on_cast_failure": true,
+      "expected_source": "804975 Effect[0] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, MiscValue 32 (Shadow), BasePoints 2 + DieSides 1 = +3% ($s1 = 3; Spell.dbc). The expected mean ratio of non-critical Widow's Kiss 504705 hits (Shadow, DmgClass 1) with 804975 learned over without is 1.03 (band: the larger of 5% of 3 and 2 points).",
+      "observe_source": "Widow's Kiss 504705 is cast at the dummy with 807600, two stacks of the counter 807244 (Widow's Kiss is refused below them, AscensionVenomancerAbilities.cpp:73) and the no-resist aura 823764 set in both arms (precondition fixtures, as the 807600 scales entry), the passive learned in the treatment arm only. Non-critical hits only (critical false). Reference search 2026-12-01: coa-history spell 804975, 504705: 0 events in 186 logs (passive or helper spell); bindmysoul talents.normalized.json (fetched 2026-07-22, older state, lowest trust): Boding Dread: Increases your Shadow damage dealt and your critical strike chance with Shadow spells by 3%.; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 807920,
+      "name": "Boding Dread 807920 (Widow's Kiss Shadow damage +6%)",
+      "kind": "hit_ratio",
+      "variant": "shadow_damage",
+      "label_suffix": "shadow_damage",
+      "quote": "Increases your Shadow damage dealt",
+      "expected": 1.06,
+      "observe_spell": 504705,
+      "cast_power": 100,
+      "critical": false,
+      "trials": 40,
+      "control": {
+        "auras": [
+          [
+            807600,
+            1
+          ],
+          [
+            807244,
+            2
+          ],
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            807600,
+            1
+          ],
+          [
+            807244,
+            2
+          ],
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          807920
+        ]
+      },
+      "void_on_cast_failure": true,
+      "expected_source": "807920 Effect[0] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, MiscValue 32 (Shadow), BasePoints 5 + DieSides 1 = +6% ($s1 = 6; Spell.dbc). The expected mean ratio of non-critical Widow's Kiss 504705 hits (Shadow, DmgClass 1) with 807920 learned over without is 1.06 (band: the larger of 5% of 6 and 2 points).",
+      "observe_source": "Widow's Kiss 504705 is cast at the dummy with 807600, two stacks of the counter 807244 (Widow's Kiss is refused below them, AscensionVenomancerAbilities.cpp:73) and the no-resist aura 823764 set in both arms (precondition fixtures, as the 807600 scales entry), the passive learned in the treatment arm only. Non-critical hits only (critical false). Reference search 2026-12-01: coa-history spell 807920, 504705: 0 events in 186 logs (passive or helper spell); bindmysoul talents.normalized.json (fetched 2026-07-22, older state, lowest trust): Boding Dread (a higher rank in the same tree node): Shadow damage and Shadow crit chance, rank values per tooltip; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 706033,
+      "name": "Glory To Shadra! (Venom Fang 502903 critical strike chance +10)",
+      "kind": "metric_delta",
+      "variant": "crit_venom_fang",
+      "label_suffix": "crit_venom_fang",
+      "quote": "Increases the critical strike chance of Venom Fang and Nerubian Sting by $s1%.",
+      "trigger_spell": 60229,
+      "gate_spell": 706033,
+      "target": "caster",
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 502903,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "expected_gain": 10,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "$s1 = 10 (706033 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, MiscValue 7 SPELLMOD_CRIT_CHANCE, BasePoints 9 + DieSides 1, class mask on Venom Fang 502903 and Nerubian Sting 502911; Spell.dbc). Unit::SpellDoneCritChance of Venom Fang 502903 is read live before (control) and after a real learn of the passive: expected gain +10.0 points (tol 0.01 excludes 0 and 20). Trigger 60229 (+300 Strength) is cast in both phases and does not move spell crit. Reference search 2026-12-01: coa-history spell 706033: 0 events in 186 logs (passive or helper spell); bindmysoul talents.normalized.json (fetched 2026-07-22, older state, lowest trust): Glory To Shadra!: Increases the critical strike chance of Venom Fang and Nerubian Sting by 10%.; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 706033,
+      "name": "Glory To Shadra! (Nerubian Sting 502911 critical strike chance +10)",
+      "kind": "metric_delta",
+      "variant": "crit_nerubian_sting",
+      "label_suffix": "crit_nerubian_sting",
+      "quote": "Increases the critical strike chance of Venom Fang and Nerubian Sting by $s1%.",
+      "trigger_spell": 60229,
+      "gate_spell": 706033,
+      "target": "caster",
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 502911,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "expected_gain": 10,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "$s1 = 10 (706033 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, MiscValue 7 SPELLMOD_CRIT_CHANCE, BasePoints 9 + DieSides 1, class mask on Venom Fang 502903 and Nerubian Sting 502911; Spell.dbc). Unit::SpellDoneCritChance of Nerubian Sting 502911 is read live before (control) and after a real learn of the passive: expected gain +10.0 points (tol 0.01 excludes 0 and 20). Trigger 60229 (+300 Strength) is cast in both phases and does not move spell crit. Reference search 2026-12-01: coa-history spell 706033: 0 events in 186 logs (passive or helper spell); bindmysoul talents.normalized.json (fetched 2026-07-22, older state, lowest trust): Glory To Shadra!: Increases the critical strike chance of Venom Fang and Nerubian Sting by 10%.; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 503852,
+      "name": "Lethality (Widow's Kiss critical strike chance +30 on a Diseased target)",
+      "kind": "metric_delta",
+      "variant": "with_disease",
+      "label_suffix": "with_disease",
+      "quote": "Increases the critical strike chance of Widow's Kiss on Diseased targets by $s1%.",
+      "trigger_spell": 502903,
+      "gate_spell": 503852,
+      "target": "dummy",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          55095,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "metric": "spell_done_crit_chance_scripted",
+      "fields": {
+        "spell": 504705,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 30,
+      "expected_gain": 30,
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 30 (503852 Effect[0] aura 112, BasePoints 29 + DieSides 1; Spell.dbc). AscensionVenomancerAbilities.cpp:138-141 (OnSpellCritChance) adds Amount(503852) to the crit chance of Widow's Kiss 504705 when the target holds an aura whose Dispel type is Disease (HasDispel, AscensionVenomancer.cpp:165). Reads Unit::SpellDoneCritChance plus the CoA crit hook (spell_done_crit_chance_scripted) of 504705 at the dummy before (control) and after a real learn of 503852 with Frost Fever 55095 (Dispel 3, Disease) set on the dummy by the harness in both phases (precondition fixture: the subject is the crit chance): expected gain +30.0 points (tol 0.05). Partnered with without_disease. Spider Form 800841 is set on the caster (Venom Fang needs it). Reference search 2026-12-01: coa-history spell 503852, 504705: 0 events in 186 logs (passive or helper spell); bindmysoul talents.normalized.json (fetched 2026-07-22, older state, lowest trust): Lethality: Increases the critical strike chance of Widow's Kiss on Diseased targets by 30%.; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 503852,
+      "name": "Lethality (no bonus on a target without a Disease)",
+      "kind": "metric_delta",
+      "variant": "without_disease",
+      "label_suffix": "without_disease",
+      "quote": "Increases the critical strike chance of Widow's Kiss on Diseased targets by $s1%.",
+      "trigger_spell": 502903,
+      "gate_spell": 503852,
+      "target": "dummy",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_done_crit_chance_scripted",
+      "fields": {
+        "spell": 504705,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "expected_gain": 0,
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 30 (503852 Effect[0] aura 112, BasePoints 29 + DieSides 1; Spell.dbc). AscensionVenomancerAbilities.cpp:138-141 (OnSpellCritChance) adds Amount(503852) to the crit chance of Widow's Kiss 504705 when the target holds an aura whose Dispel type is Disease (HasDispel, AscensionVenomancer.cpp:165). Reads Unit::SpellDoneCritChance plus the CoA crit hook (spell_done_crit_chance_scripted) of 504705 at the dummy before (control) and after a real learn of 503852 with no Disease on the dummy: expected gain 0.0 (tol 0.05), the negative partner of with_disease. Spider Form 800841 is set on the caster (Venom Fang needs it). Reference search 2026-12-01: coa-history spell 503852, 504705: 0 events in 186 logs (passive or helper spell); bindmysoul talents.normalized.json (fetched 2026-07-22, older state, lowest trust): Lethality: Increases the critical strike chance of Widow's Kiss on Diseased targets by 30%.; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 804342,
+      "name": "Prowler (spell power at Intellect 93)",
+      "kind": "metric_delta",
+      "variant": "sp_base",
+      "label_suffix": "sp_base",
+      "quote": "Increases your spell damage by $s1% of your Intellect",
+      "trigger_spell": 60229,
+      "gate_spell": 804342,
+      "target": "caster",
+      "metric": "spell_power",
+      "fields": {
+        "school": 5
+      },
+      "before_expected": 0,
+      "expected": 23,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "expected_gain": 23,
+      "observe_source": "$s1 = 25 (804342 Effect[0] aura 174 SPELL_AURA_MOD_SPELL_DAMAGE_OF_STAT_PERCENT, MiscValue 126 (all magic schools), MiscValueB 3 (Intellect), BasePoints 24 + DieSides 1; Spell.dbc). With Greatness 60229 (+300 Strength (Intellect stays 93, the reference stat)) cast in both phases, Shadow spell power reads 0 before the learn (control) and int32(93 x 0.25) = 23 after a real learn (the engine truncates the percent of the stat; tol 0.5 excludes 0 and the doubled value). Reference search 2026-12-01: coa-history spell 804342: 0 events in 186 logs (passive or helper spell); bindmysoul talents.normalized.json (fetched 2026-07-22, older state, lowest trust): Prowler: Level 20 Passive Increases your spell damage by 25% of your Intellect and your hit rating by 3% of your Intellect.; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 804342,
+      "name": "Prowler (spell power at Intellect 393)",
+      "kind": "metric_delta",
+      "variant": "sp_int",
+      "label_suffix": "sp_int",
+      "quote": "Increases your spell damage by $s1% of your Intellect",
+      "trigger_spell": 60234,
+      "gate_spell": 804342,
+      "target": "caster",
+      "metric": "spell_power",
+      "fields": {
+        "school": 5
+      },
+      "before_expected": 0,
+      "expected": 98,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "expected_gain": 98,
+      "observe_source": "$s1 = 25 (804342 Effect[0] aura 174 SPELL_AURA_MOD_SPELL_DAMAGE_OF_STAT_PERCENT, MiscValue 126 (all magic schools), MiscValueB 3 (Intellect), BasePoints 24 + DieSides 1; Spell.dbc). With Greatness 60234 (+300 Intellect (Intellect 393)) cast in both phases, Shadow spell power reads 0 before the learn (control) and int32(393 x 0.25) = 98 after a real learn (the engine truncates the percent of the stat; tol 0.5 excludes 0 and the doubled value). Reference search 2026-12-01: coa-history spell 804342: 0 events in 186 logs (passive or helper spell); bindmysoul talents.normalized.json (fetched 2026-07-22, older state, lowest trust): Prowler: Level 20 Passive Increases your spell damage by 25% of your Intellect and your hit rating by 3% of your Intellect.; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 804342,
+      "name": "Prowler (rating at Intellect 93)",
+      "kind": "metric_delta",
+      "variant": "hit_base",
+      "label_suffix": "hit_base",
+      "quote": "and your hit rating by $s3% of your Intellect.",
+      "trigger_spell": 60229,
+      "gate_spell": 804342,
+      "target": "caster",
+      "metric": "combat_rating",
+      "fields": {
+        "rating": 7
+      },
+      "before_expected": 10000,
+      "expected": 10002.79,
+      "tolerance": 0.8,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "$s3 = 3 (804342 Effect[2] aura 220 SPELL_AURA_MOD_RATING_FROM_STAT, MiscValue 224 (melee, ranged and spell hit rating), MiscValueB 3 (Intellect), BasePoints 2 + DieSides 1; Spell.dbc). With Greatness 60229 (+300 Strength (Intellect stays 93, the reference stat)) cast in both phases, the spell hit rating (combat rating 7) reads 10000 before the learn (control; the class file spell_hit_rating fixture) and 10000 + 3% of 93 = 10002.79 after a real learn, the engine adding the integer part (tol 0.8 excludes +0 and the doubled gain). Reference search 2026-12-01: coa-history spell 804342: 0 events in 186 logs (passive or helper spell); bindmysoul talents.normalized.json (fetched 2026-07-22, older state, lowest trust): Prowler: Level 20 Passive Increases your spell damage by 25% of your Intellect and your hit rating by 3% of your Intellect.; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 804342,
+      "name": "Prowler (rating at Intellect 393)",
+      "kind": "metric_delta",
+      "variant": "hit_int",
+      "label_suffix": "hit_int",
+      "quote": "and your hit rating by $s3% of your Intellect.",
+      "trigger_spell": 60234,
+      "gate_spell": 804342,
+      "target": "caster",
+      "metric": "combat_rating",
+      "fields": {
+        "rating": 7
+      },
+      "before_expected": 10000,
+      "expected": 10011.79,
+      "tolerance": 0.8,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "$s3 = 3 (804342 Effect[2] aura 220 SPELL_AURA_MOD_RATING_FROM_STAT, MiscValue 224 (melee, ranged and spell hit rating), MiscValueB 3 (Intellect), BasePoints 2 + DieSides 1; Spell.dbc). With Greatness 60234 (+300 Intellect (Intellect 393)) cast in both phases, the spell hit rating (combat rating 7) reads 10000 before the learn (control; the class file spell_hit_rating fixture) and 10000 + 3% of 393 = 10011.79 after a real learn, the engine adding the integer part (tol 0.8 excludes +0 and the doubled gain). Reference search 2026-12-01: coa-history spell 804342: 0 events in 186 logs (passive or helper spell); bindmysoul talents.normalized.json (fetched 2026-07-22, older state, lowest trust): Prowler: Level 20 Passive Increases your spell damage by 25% of your Intellect and your hit rating by 3% of your Intellect.; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 807600,
+      "name": "Widow's Kiss (the haste aura lasts 4 s: held at 3.6 s and gone by 4.4 s)",
+      "kind": "metric_delta",
+      "variant": "haste_duration",
+      "label_suffix": "haste_duration",
+      "quote": "and granting you increased haste.",
+      "trigger_spell": 504705,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "cast_power": 100,
+      "setup_casts": [
+        502903,
+        502903
+      ],
+      "setup_wait_ms": 1600,
+      "metric": "aura",
+      "fields": {
+        "spell": 804118
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 3650,
+      "expire_ms": 500,
+      "observe_source": "Widow's Kiss 804118 (the aura granted by 504705) DurationIndex 35 = 4000 ms ($804118d, SpellDuration.dbc), Effect[1] aura 138 SPELL_AURA_MOD_MELEE_HASTE. One real Widow's Kiss after two Venom Fangs (807600 counter): the aura is on the caster when read 3600 to 3950 ms after the cast (game time; 3600 ms is 10% under) and gone when read 4050 to 4390 ms after it (4400 ms is 10% over, so a 10% longer aura is still present); the before phase withholds the cast (control: absent). Energy is refilled after the setup casts (refill_power_after_setup_casts). Reference search 2026-12-01: coa-history spell 804118, 807600: 0 events in 186 logs (passive or helper spell); bindmysoul talents.normalized.json (fetched 2026-07-22, older state, lowest trust): Widow's Kiss (29-77-4-1): Every 3rd Venom Fang becomes Widow's Kiss; the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "refill_power_after_setup_casts": {
+        "power": 3
+      },
+      "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_expiry_expected": 0,
+      "expiry_wait_ms": 600,
+      "game_time": {
+        "after": [
+          3600,
+          3950
+        ],
+        "expired": [
+          4050,
+          4390
+        ]
+      }
+    },
+    {
+      "spell": 504322,
+      "name": "Black Widow (Venom Fang costs 20% less Energy while Widow's Kiss is active)",
+      "kind": "cost_gate",
+      "variant": "fang_cost",
+      "label_suffix": "fang_cost",
+      "quote": "Your Venom Fang now costs $s1% less Energy when while Widow's Kiss is active.",
+      "gated_spell": 502903,
+      "resource": "power",
+      "reduction": 7,
+      "target": "dummy",
+      "setup_casts": [
+        [
+          504705,
+          "dummy"
+        ]
+      ],
+      "cast_auras": [
+        {
+          "spell": 502903,
+          "auras": [
+            800841
+          ],
+          "reason": "Venom Fang 502903 needs Spider Form 800841 on the caster (CasterAuraSpell); precondition fixture set before every cast, the subject is the cost effect of 504322"
+        },
+        {
+          "spell": 504705,
+          "auras": [
+            800841,
+            807600
+          ],
+          "reason": "Widow's Kiss 504705 is refused without Spider Form 800841 and 807600 (AscensionVenomancerAbilities.cpp:73); precondition fixtures set before every cast, the subject is the cost effect of 504322"
+        },
+        {
+          "spell": 504705,
+          "auras": [
+            807244
+          ],
+          "stacks": 2,
+          "reason": "Widow's Kiss 504705 is refused below two stacks of the counter 807244 (AscensionVenomancerAbilities.cpp:73); precondition fixture set before every cast, the subject is the cost effect of 504322"
+        }
+      ],
+      "observe_source": "504322 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, MiscValue 23 (SPELLMOD_EFFECT3), BasePoints -21 + 1 = -20 ($s1 = 20) on Widow's Kiss 804118 (the 4000 ms haste aura of Widow's Kiss 504705): its Effect[2] is aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 14 (SPELLMOD_COST) with 0 points, which the passive makes -20 (batch verdict \"504322 e0 spell_effect_value 804118\" delta -20). Venom Fang 502903 costs 35 Energy (Spell.dbc PowerType 3, ManaCost 35), so 28 with it. A real Widow's Kiss 504705 is cast before every arm (setup_casts, with its fixtures 800841, 807600 and two stacks of 807244 set by cast_auras), then Venom Fang is attempted with 28 Energy: refused with SPELL_FAILED_NO_POWER (85) without 504322 (control), cast with it, refused again with 27 Energy (beyond). Reference search 2026-12-01: coa-history spell 504322, 804118: 0 events in 186 logs (passive or helper spell); bindmysoul talents.normalized.json (fetched 2026-07-22, older state, lowest trust): no entry under the name Black Widow 504322 (a different node named Black Widow, 805933, is the Noxious Empowerment cooldown talent); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 807610,
+      "name": "Caustic (Noxious Empowerment cooldown 180 s shortened by 60 s)",
+      "kind": "cost_gate",
+      "variant": "cooldown_cut",
+      "label_suffix": "cooldown_cut",
+      "quote": "Reduces the cooldown of Noxious Empowerment by $/1000;s1 sec.",
+      "gated_spell": 804964,
+      "resource": "cooldown",
+      "reduction": 60000,
+      "target": "caster",
+      "cast_auras": [
+        {
+          "spell": 804964,
+          "auras": [
+            800841
+          ],
+          "reason": "Noxious Empowerment 804964 needs Spider Form 800841 on the caster (CasterAuraSpell); precondition fixture set before every cast, the subject is the cooldown of 807610"
+        }
+      ],
+      "observe_source": "$/1000;s1 = 60 (807610 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, MiscValue 11 (SPELLMOD_COOLDOWN), BasePoints -60001 + 1 = -60000, class mask 0x40000000 = SpellFamilyFlags[0] of Noxious Empowerment 804964, RecoveryTime 180000; Spell.dbc). Arms: Noxious Empowerment cast, then attempted 120500 ms later (60000 less than the cooldown plus the 500 ms margin) refused without 807610 (control) and cast with it, and attempted 119500 ms after the cast refused with it (beyond). Reference search 2026-12-01: coa-history spell 807610, 804964: 0 events in 186 logs (passive or helper spell); bindmysoul talents.normalized.json (fetched 2026-07-22, older state, lowest trust): Caustic: Reduces the cooldown of Noxious Empowerment by -60 sec.; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 807605,
+      "name": "Rotfang (a cast consumes the Brood Marks)",
+      "kind": "metric_delta",
+      "variant": "consumes",
+      "label_suffix": "consumes",
+      "quote": "Consumes Brood Marks",
+      "trigger_spell": 807605,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804972,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804972
+      },
+      "before_expected": 3,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionVenomancerAbilities.cpp:109-115 (OnSpellBeforeEffects: a Brood Mark spender, AscensionVenomancer.cpp:152 lists 804961, 800871 and 804977 whose rank 807605 is level 60, takes min(stacks, 5) and calls Resource(player, Brood, -marks)). Rotfang 807605 has CasterAuraSpell 804972 (Brood Mark, Spell.dbc). The caster holds 3 stacks of Brood Mark 804972 as a precondition fixture (set_aura, the aura is not the subject) with Spider Form 800841: the read before the cast (control, no cast) is 3 and the read after a real cast of 807605 at the dummy is 0. Reference search 2026-12-01: coa-history spell 807605, 807608: 0 events in 186 logs (no rank cast in the logs); bindmysoul talents.normalized.json (fetched 2026-07-22, older state, lowest trust) Rotfang 29-77-6-4 \"1 Mark: 240 + 220% SP Plague damage\" (the older state differs from the installed tooltip, which states 8 ticks of 79 x 1.25 = 790 at 0 spell power); the installed /srv/coa/server-data/dbc Spell.dbc and tooltip govern."
+    },
+    {
+      "spell": 807605,
+      "name": "Rotfang (the poison lasts 24 s: held at 21.6 s and gone by 26.4 s)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "dealing Plague damage over $d.",
+      "trigger_spell": 807605,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "cast_power": 100,
+      "measure_actor": "dummy",
+      "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804972,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 807605,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 22000,
+      "expiry_wait_ms": 3000,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          21600,
+          23900
+        ],
+        "expired": [
+          24100,
+          26390
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Rotfang 807605 DurationIndex 106 = 24000 ms ($d, SpellDuration.dbc), Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectAmplitude 3000. One real cast at the dummy with one Brood Mark (precondition fixture) and Spider Form: the aura is on the dummy when read 21600 to 23900 ms after the cast (game time; 21600 ms is 10% under) and gone when read 24100 to 26390 ms after it (26400 ms is 10% over, so a 10% longer aura is still present); the before phase withholds the cast (control: absent). Reference search 2026-12-01: coa-history spell 807605, 807608: 0 events in 186 logs (no rank cast in the logs); bindmysoul talents.normalized.json (fetched 2026-07-22, older state, lowest trust) Rotfang 29-77-6-4 \"1 Mark: 240 + 220% SP Plague damage\" (the older state differs from the installed tooltip, which states 8 ticks of 79 x 1.25 = 790 at 0 spell power); the installed /srv/coa/server-data/dbc Spell.dbc and tooltip govern."
+    },
+    {
+      "spell": 807605,
+      "name": "Rotfang (1 Brood Mark: 8 ticks of 79 x 1.25)",
+      "kind": "metric_delta",
+      "variant": "marks_1",
+      "label_suffix": "marks_1",
+      "quote": "1 Mark: ${(($d*1000/$T1)*(79+0+$SP*.22))*1.25} Plague damage.",
+      "trigger_spell": 807605,
+      "cast_in_before": false,
+      "target": "dummy",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804972,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 807605,
+        "target": "dummy",
+        "periodic": true
+      },
+      "before_expected": 0,
+      "expected": 810.0,
+      "after_at_least": 796.0,
+      "after_at_most": 824.1,
+      "tolerance": 0,
+      "wait_ms": 24600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "The tooltip states (($d*1000/$T1) x (79 + 0 + SP x .22)) x 1.25 with $d = 24 s and $T1 = 3 s (Spell.dbc DurationIndex 106 and EffectAmplitude 3000): 8 ticks of 79 at the reference 0 spell power = 790. AscensionVenomancer.cpp:244-248 (BroodMultiplier: 1 + (multiplier - 1) x (1 + effectiveness / 100), multipliers 1, 1.25, 1.60, 2.05, 2.60, 3.50 for 0 to 5 marks, no 804969 effectiveness) is applied to the periodic effect at AscensionVenomancerAbilities.cpp:390-392. The Effect[0] base is 79 + a die of 3 (Spell.dbc BasePoints 79, DieSides 3: 80 to 82 per tick before the multiplier, +1.3% to +3.8% over the tooltip literal 79). Spell.dbc coefficient 0.22 per spell power (AscensionVenomancerData.h:249). 1 Brood Mark (precondition fixture), Spider Form, no crit (984954) and no resist (823764); one real cast, the periodic damage of 807605 read 24600 ms later. Judged band: 8 ticks of the rolled 80 to 82 times 1.25, 800 to 820, widened by 0.5% for the per-tick truncation: [796, 824.1]; it excludes the tooltip total minus 2% and a multiplier off by 2%, the neighbouring mark counts (+28% to +34% apart), no marks scaling and a doubled hit. The tooltip literal 79 is the stored BasePoints without the die roll: the rolled base is 1.3% to 3.8% above it (a tooltip-versus-DBC difference of the same size on every rank, noted, not a defect of the multiplier). Reference search 2026-12-01: coa-history spell 807605, 807608: 0 events in 186 logs (no rank cast in the logs); bindmysoul talents.normalized.json (fetched 2026-07-22, older state, lowest trust) Rotfang 29-77-6-4 \"1 Mark: 240 + 220% SP Plague damage\" (the older state differs from the installed tooltip, which states 8 ticks of 79 x 1.25 = 790 at 0 spell power); the installed /srv/coa/server-data/dbc Spell.dbc and tooltip govern."
+    },
+    {
+      "spell": 807605,
+      "name": "Rotfang (2 Brood Marks: 8 ticks of 79 x 1.6)",
+      "kind": "metric_delta",
+      "variant": "marks_2",
+      "label_suffix": "marks_2",
+      "quote": "2 Marks: ${(($d*1000/$T1)*(79+0+$SP*.22))*1.60} Plague damage.",
+      "trigger_spell": 807605,
+      "cast_in_before": false,
+      "target": "dummy",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804972,
+          2,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 807605,
+        "target": "dummy",
+        "periodic": true
+      },
+      "before_expected": 0,
+      "expected": 1036.8,
+      "after_at_least": 1018.88,
+      "after_at_most": 1054.85,
+      "tolerance": 0,
+      "wait_ms": 24600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "The tooltip states (($d*1000/$T1) x (79 + 0 + SP x .22)) x 1.60 with $d = 24 s and $T1 = 3 s (Spell.dbc DurationIndex 106 and EffectAmplitude 3000): 8 ticks of 79 at the reference 0 spell power = 1011.2. AscensionVenomancer.cpp:244-248 (BroodMultiplier: 1 + (multiplier - 1) x (1 + effectiveness / 100), multipliers 1, 1.25, 1.60, 2.05, 2.60, 3.50 for 0 to 5 marks, no 804969 effectiveness) is applied to the periodic effect at AscensionVenomancerAbilities.cpp:390-392. The Effect[0] base is 79 + a die of 3 (Spell.dbc BasePoints 79, DieSides 3: 80 to 82 per tick before the multiplier, +1.3% to +3.8% over the tooltip literal 79). Spell.dbc coefficient 0.22 per spell power (AscensionVenomancerData.h:249). 2 Brood Marks (precondition fixture), Spider Form, no crit (984954) and no resist (823764); one real cast, the periodic damage of 807605 read 24600 ms later. Judged band: 8 ticks of the rolled 80 to 82 times 1.6, 1024 to 1049.6, widened by 0.5% for the per-tick truncation: [1018.88, 1054.85]; it excludes the tooltip total minus 2% and a multiplier off by 2%, the neighbouring mark counts (+28% to +34% apart), no marks scaling and a doubled hit. The tooltip literal 79 is the stored BasePoints without the die roll: the rolled base is 1.3% to 3.8% above it (a tooltip-versus-DBC difference of the same size on every rank, noted, not a defect of the multiplier). Reference search 2026-12-01: coa-history spell 807605, 807608: 0 events in 186 logs (no rank cast in the logs); bindmysoul talents.normalized.json (fetched 2026-07-22, older state, lowest trust) Rotfang 29-77-6-4 \"1 Mark: 240 + 220% SP Plague damage\" (the older state differs from the installed tooltip, which states 8 ticks of 79 x 1.25 = 790 at 0 spell power); the installed /srv/coa/server-data/dbc Spell.dbc and tooltip govern."
+    },
+    {
+      "spell": 807605,
+      "name": "Rotfang (3 Brood Marks: 8 ticks of 79 x 2.05)",
+      "kind": "metric_delta",
+      "variant": "marks_3",
+      "label_suffix": "marks_3",
+      "quote": "3 Marks: ${(($d*1000/$T1)*(79+0+$SP*.22))*2.05} Plague damage.",
+      "trigger_spell": 807605,
+      "cast_in_before": false,
+      "target": "dummy",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804972,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 807605,
+        "target": "dummy",
+        "periodic": true
+      },
+      "before_expected": 0,
+      "expected": 1328.4,
+      "after_at_least": 1305.44,
+      "after_at_most": 1351.52,
+      "tolerance": 0,
+      "wait_ms": 24600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "The tooltip states (($d*1000/$T1) x (79 + 0 + SP x .22)) x 2.05 with $d = 24 s and $T1 = 3 s (Spell.dbc DurationIndex 106 and EffectAmplitude 3000): 8 ticks of 79 at the reference 0 spell power = 1295.6. AscensionVenomancer.cpp:244-248 (BroodMultiplier: 1 + (multiplier - 1) x (1 + effectiveness / 100), multipliers 1, 1.25, 1.60, 2.05, 2.60, 3.50 for 0 to 5 marks, no 804969 effectiveness) is applied to the periodic effect at AscensionVenomancerAbilities.cpp:390-392. The Effect[0] base is 79 + a die of 3 (Spell.dbc BasePoints 79, DieSides 3: 80 to 82 per tick before the multiplier, +1.3% to +3.8% over the tooltip literal 79). Spell.dbc coefficient 0.22 per spell power (AscensionVenomancerData.h:249). 3 Brood Marks (precondition fixture), Spider Form, no crit (984954) and no resist (823764); one real cast, the periodic damage of 807605 read 24600 ms later. Judged band: 8 ticks of the rolled 80 to 82 times 2.05, 1312 to 1344.8, widened by 0.5% for the per-tick truncation: [1305.44, 1351.52]; it excludes the tooltip total minus 2% and a multiplier off by 2%, the neighbouring mark counts (+28% to +34% apart), no marks scaling and a doubled hit. The tooltip literal 79 is the stored BasePoints without the die roll: the rolled base is 1.3% to 3.8% above it (a tooltip-versus-DBC difference of the same size on every rank, noted, not a defect of the multiplier). Reference search 2026-12-01: coa-history spell 807605, 807608: 0 events in 186 logs (no rank cast in the logs); bindmysoul talents.normalized.json (fetched 2026-07-22, older state, lowest trust) Rotfang 29-77-6-4 \"1 Mark: 240 + 220% SP Plague damage\" (the older state differs from the installed tooltip, which states 8 ticks of 79 x 1.25 = 790 at 0 spell power); the installed /srv/coa/server-data/dbc Spell.dbc and tooltip govern."
+    },
+    {
+      "spell": 807605,
+      "name": "Rotfang (4 Brood Marks: 8 ticks of 79 x 2.6)",
+      "kind": "metric_delta",
+      "variant": "marks_4",
+      "label_suffix": "marks_4",
+      "quote": "4 Marks: ${(($d*1000/$T1)*(79+0+$SP*.22))*2.60} Plague damage.",
+      "trigger_spell": 807605,
+      "cast_in_before": false,
+      "target": "dummy",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804972,
+          4,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 807605,
+        "target": "dummy",
+        "periodic": true
+      },
+      "before_expected": 0,
+      "expected": 1684.8,
+      "after_at_least": 1655.68,
+      "after_at_most": 1714.13,
+      "tolerance": 0,
+      "wait_ms": 24600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "The tooltip states (($d*1000/$T1) x (79 + 0 + SP x .22)) x 2.60 with $d = 24 s and $T1 = 3 s (Spell.dbc DurationIndex 106 and EffectAmplitude 3000): 8 ticks of 79 at the reference 0 spell power = 1643.2. AscensionVenomancer.cpp:244-248 (BroodMultiplier: 1 + (multiplier - 1) x (1 + effectiveness / 100), multipliers 1, 1.25, 1.60, 2.05, 2.60, 3.50 for 0 to 5 marks, no 804969 effectiveness) is applied to the periodic effect at AscensionVenomancerAbilities.cpp:390-392. The Effect[0] base is 79 + a die of 3 (Spell.dbc BasePoints 79, DieSides 3: 80 to 82 per tick before the multiplier, +1.3% to +3.8% over the tooltip literal 79). Spell.dbc coefficient 0.22 per spell power (AscensionVenomancerData.h:249). 4 Brood Marks (precondition fixture), Spider Form, no crit (984954) and no resist (823764); one real cast, the periodic damage of 807605 read 24600 ms later. Judged band: 8 ticks of the rolled 80 to 82 times 2.6, 1664 to 1705.6, widened by 0.5% for the per-tick truncation: [1655.68, 1714.13]; it excludes the tooltip total minus 2% and a multiplier off by 2%, the neighbouring mark counts (+28% to +34% apart), no marks scaling and a doubled hit. The tooltip literal 79 is the stored BasePoints without the die roll: the rolled base is 1.3% to 3.8% above it (a tooltip-versus-DBC difference of the same size on every rank, noted, not a defect of the multiplier). Reference search 2026-12-01: coa-history spell 807605, 807608: 0 events in 186 logs (no rank cast in the logs); bindmysoul talents.normalized.json (fetched 2026-07-22, older state, lowest trust) Rotfang 29-77-6-4 \"1 Mark: 240 + 220% SP Plague damage\" (the older state differs from the installed tooltip, which states 8 ticks of 79 x 1.25 = 790 at 0 spell power); the installed /srv/coa/server-data/dbc Spell.dbc and tooltip govern."
+    },
+    {
+      "spell": 807605,
+      "name": "Rotfang (5 Brood Marks: 8 ticks of 79 x 3.5)",
+      "kind": "metric_delta",
+      "variant": "marks_5",
+      "label_suffix": "marks_5",
+      "quote": "5 Marks: ${(($d*1000/$T1)*(79+0+$SP*.22))*3.50} Plague damage.",
+      "trigger_spell": 807605,
+      "cast_in_before": false,
+      "target": "dummy",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804972,
+          5,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 807605,
+        "target": "dummy",
+        "periodic": true
+      },
+      "before_expected": 0,
+      "expected": 2268.0,
+      "after_at_least": 2228.8,
+      "after_at_most": 2307.48,
+      "tolerance": 0,
+      "wait_ms": 24600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "The tooltip states (($d*1000/$T1) x (79 + 0 + SP x .22)) x 3.50 with $d = 24 s and $T1 = 3 s (Spell.dbc DurationIndex 106 and EffectAmplitude 3000): 8 ticks of 79 at the reference 0 spell power = 2212. AscensionVenomancer.cpp:244-248 (BroodMultiplier: 1 + (multiplier - 1) x (1 + effectiveness / 100), multipliers 1, 1.25, 1.60, 2.05, 2.60, 3.50 for 0 to 5 marks, no 804969 effectiveness) is applied to the periodic effect at AscensionVenomancerAbilities.cpp:390-392. The Effect[0] base is 79 + a die of 3 (Spell.dbc BasePoints 79, DieSides 3: 80 to 82 per tick before the multiplier, +1.3% to +3.8% over the tooltip literal 79). Spell.dbc coefficient 0.22 per spell power (AscensionVenomancerData.h:249). 5 Brood Marks (precondition fixture), Spider Form, no crit (984954) and no resist (823764); one real cast, the periodic damage of 807605 read 24600 ms later. Judged band: 8 ticks of the rolled 80 to 82 times 3.5, 2240 to 2296, widened by 0.5% for the per-tick truncation: [2228.8, 2307.48]; it excludes the tooltip total minus 2% and a multiplier off by 2%, the neighbouring mark counts (+28% to +34% apart), no marks scaling and a doubled hit. The tooltip literal 79 is the stored BasePoints without the die roll: the rolled base is 1.3% to 3.8% above it (a tooltip-versus-DBC difference of the same size on every rank, noted, not a defect of the multiplier). Reference search 2026-12-01: coa-history spell 807605, 807608: 0 events in 186 logs (no rank cast in the logs); bindmysoul talents.normalized.json (fetched 2026-07-22, older state, lowest trust) Rotfang 29-77-6-4 \"1 Mark: 240 + 220% SP Plague damage\" (the older state differs from the installed tooltip, which states 8 ticks of 79 x 1.25 = 790 at 0 spell power); the installed /srv/coa/server-data/dbc Spell.dbc and tooltip govern."
+    },
+    {
+      "spell": 707668,
+      "kind": "metric_delta",
+      "trigger_spell": 807605,
+      "gate_spell": 707668,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804972,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "name": "Brood Lord (a Brood Mark spender webs its target)",
+      "variant": "webs",
+      "label_suffix": "webs",
+      "quote": "Augments Spider Form into a Brood Lord, causing your Brood Mark spenders to launch webs at the target",
+      "metric": "aura",
+      "fields": {
+        "spell": 712455,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "observe_source": "AscensionVenomancerAbilities.cpp:254-255 (OnSpellHitResult: a Brood Mark spender hit of a player with 707668 casts Brood Web 712455 at the target, which holds the 10000 ms slow aura 712456 through its trigger effect, Spell.dbc DurationIndex 1). Rotfang 807605 (a spender) is cast at the dummy with one Brood Mark (precondition fixture) and Spider Form: the dummy holds Brood Web 712455 from the caster after the cast with 707668 learned and not before it (control: the first cast before the learn leaves none; the cast runs in both phases). Reference search 2026-12-01: coa-history spell 707668, 712455, 712456, 807702: 0 events in 186 logs (passive or helper spell); bindmysoul talents.normalized.json (fetched 2026-07-22, older state, lowest trust): Brood Lord 29-77-4-9: Augments Spider Form into a Brood Lord, causing your Brood Mark spenders to launch webs at the target, sticking to them for 10 seconds. Each webbed target has their movement speed slowed by -25%.; the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "cast_in_before": true
+    },
+    {
+      "spell": 707668,
+      "kind": "metric_delta",
+      "trigger_spell": 807605,
+      "gate_spell": 707668,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804972,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 9400,
+      "expire_ms": 500,
+      "name": "Brood Lord (the web lasts 10 s: held at 9.4 s and gone by 10.5 s)",
+      "variant": "web_duration",
+      "label_suffix": "web_duration",
+      "quote": "sticking to them for $712455d.",
+      "trigger_only_after": true,
+      "gate_timing": "start",
+      "metric": "aura",
+      "fields": {
+        "spell": 712455,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "expiry_wait_ms": 1000,
+      "game_time": {
+        "after": [
+          9300,
+          9700
+        ],
+        "expired": [
+          10100,
+          10950
+        ]
+      },
+      "observe_source": "AscensionVenomancerAbilities.cpp:254-255 (OnSpellHitResult: a Brood Mark spender hit of a player with 707668 casts Brood Web 712455 at the target, which holds the 10000 ms slow aura 712456 through its trigger effect, Spell.dbc DurationIndex 1). Brood Web 712455 DurationIndex 1 = 10000 ms ($712455d, SpellDuration.dbc). One real Rotfang cast after the learn: the web is on the dummy when read 9300 to 9700 ms after the cast (9000 ms is 10% under) and gone when read 10100 to 10950 ms after it (11000 ms is 10% over, so a 10% longer web is still present); the before phase withholds the cast (control: absent). Reference search 2026-12-01: coa-history spell 707668, 712455, 712456, 807702: 0 events in 186 logs (passive or helper spell); bindmysoul talents.normalized.json (fetched 2026-07-22, older state, lowest trust): Brood Lord 29-77-4-9: Augments Spider Form into a Brood Lord, causing your Brood Mark spenders to launch webs at the target, sticking to them for 10 seconds. Each webbed target has their movement speed slowed by -25%.; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 707668,
+      "kind": "metric_delta",
+      "trigger_spell": 807605,
+      "gate_spell": 707668,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804972,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "name": "Brood Lord (the webbed dummy runs at 75% speed)",
+      "variant": "web_slow",
+      "label_suffix": "web_slow",
+      "quote": "Each webbed target has their movement speed slowed by $712456s1%.",
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.1428571429,
+      "expected": 0.8571428572,
+      "tolerance": 0.001,
+      "cast_in_before": false,
+      "observe_source": "Brood Web slow 712456 Effect[0] aura 33 SPELL_AURA_MOD_DECREASE_SPEED, BasePoints -26 + 1 = -25 ($712456s1 = 25, Spell.dbc). AscensionVenomancerAbilities.cpp:254-255 (OnSpellHitResult: a Brood Mark spender hit of a player with 707668 casts Brood Web 712455 at the target, which holds the 10000 ms slow aura 712456 through its trigger effect, Spell.dbc DurationIndex 1). The dummy run_speed_rate reads 8/7 = 1.1428571429 before any cast (control: no cast in the before phase) and 1.1428571429 x 0.75 = 0.8571428572 after one real Rotfang cast with 707668 learned (tol 0.001 excludes 0% and -50%). Reference search 2026-12-01: coa-history spell 707668, 712455, 712456, 807702: 0 events in 186 logs (passive or helper spell); bindmysoul talents.normalized.json (fetched 2026-07-22, older state, lowest trust): Brood Lord 29-77-4-9: Augments Spider Form into a Brood Lord, causing your Brood Mark spenders to launch webs at the target, sticking to them for 10 seconds. Each webbed target has their movement speed slowed by -25%.; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 707668,
+      "kind": "metric_delta",
+      "trigger_spell": 502903,
+      "gate_spell": 707668,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          712455,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "name": "Brood Lord (a critical strike on a webbed enemy summons 1 to 2 Spiderlings)",
+      "variant": "summons",
+      "label_suffix": "summons",
+      "quote": "Critically striking an enemy who is webbed summons $807702s1 Spiderlings to aid you in combat",
+      "force_crit": "spell",
+      "cast_in_before": true,
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 999298
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_at_least": 1,
+      "after_at_most": 2,
+      "tolerance": 0,
+      "observe_source": "AscensionVenomancerEvents.cpp:110-113 (Check: a critical damage event of a Spider Form player on a target that holds the player's Brood Web 712455, not from the Spiderling venom source) and :284 (Summon(player, target, 807702)); AscensionVenomancerSummons.cpp:67 (count max(1, Amount(807702)): Spell.dbc 807702 Effect[0] SUMMON, MiscValue 999298, BasePoints 0, DieSides 2, so the rolled count is 1 to 2 and the tooltip token $807702s1 is a range the reader leaves unreadable). Venom Fang 502903 is cast at the dummy with spell crit forced (force_crit spell), Spider Form and no-resist 823764 set, and Brood Web 712455 set on the dummy by the caster as a precondition fixture (the webs launched by a spender are the entry webs; the subject here is the crit summon). The control is the cast before the learn: no Spiderling 999298; after the learn 1 to 2 are alive. Reference search 2026-12-01: coa-history spell 707668, 712455, 712456, 807702: 0 events in 186 logs (passive or helper spell); bindmysoul talents.normalized.json (fetched 2026-07-22, older state, lowest trust): Brood Lord 29-77-4-9: Augments Spider Form into a Brood Lord, causing your Brood Mark spenders to launch webs at the target, sticking to them for 10 seconds. Each webbed target has their movement speed slowed by -25%.; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 707668,
+      "kind": "metric_delta",
+      "trigger_spell": 502903,
+      "gate_spell": 707668,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          712455,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "wait_ms": 7300,
+      "expire_ms": 500,
+      "name": "Brood Lord (the Spiderlings last 8 s: held at 7.2 s and gone by 8.8 s)",
+      "variant": "summon_duration",
+      "label_suffix": "summon_duration",
+      "quote": "for $807702d.",
+      "force_crit": "spell",
+      "cast_in_before": false,
+      "trigger_only_after": true,
+      "gate_timing": "start",
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 999298
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_at_least": 1,
+      "after_at_most": 2,
+      "after_expiry_expected": 0,
+      "expiry_wait_ms": 1000,
+      "game_time": {
+        "after": [
+          7200,
+          7900
+        ],
+        "expired": [
+          8100,
+          8750
+        ]
+      },
+      "observe_source": "Spiderlings 999298 summoned by 807702 (DurationIndex 31 = 8000 ms, $807702d, SpellDuration.dbc). One critical Venom Fang on the webbed dummy after the learn (spell crit forced): 1 to 2 Spiderlings alive when read 7200 to 7900 ms after the cast (7200 ms is 10% under) and none when read 8100 to 8750 ms after it (8800 ms is 10% over, so a 10% longer summon is still alive); the before phase withholds the cast. Reference search 2026-12-01: coa-history spell 707668, 712455, 712456, 807702: 0 events in 186 logs (passive or helper spell); bindmysoul talents.normalized.json (fetched 2026-07-22, older state, lowest trust): Brood Lord 29-77-4-9: Augments Spider Form into a Brood Lord, causing your Brood Mark spenders to launch webs at the target, sticking to them for 10 seconds. Each webbed target has their movement speed slowed by -25%.; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 574354,
+      "kind": "metric_delta",
+      "trigger_spell": 502903,
+      "gate_spell": 574354,
+      "target": "dummy",
+      "force_crit": "spell",
+      "cast_power": 100,
+      "measure_actor": "dummy",
+      "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 572056,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Vulnerability (a critical Venom Fang applies Vulnerable to the target)",
+      "variant": "vulnerable_applies",
+      "label_suffix": "vulnerable_applies",
+      "quote": "In addition, your offensive critical strikes now increase the target's spell damage taken by $572056s1%",
+      "cast_in_before": true,
+      "observe_source": "AscensionVenomancerEvents.cpp:86 (Check: a critical damage event passes) and :199-200 (Proc: a critical hit casts Vulnerable 572056 at the target, Effect[0] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN, MiscValue 126, BasePoints 9 + 1 = 10, DurationIndex 8 = 15000 ms; Spell.dbc). Venom Fang 502903 (instant, direct damage) is cast at the dummy with spell crit forced (force_crit spell), Spider Form 800841 and the no-resist aura 823764 set (preconditions): Vulnerable is on the dummy from the caster after the learn and not after the same forced crit before it (control). Reference search 2026-12-01: coa-history spell 574354, 572056: 574354: 0 events in 186 logs (passive); 572056 Vulnerable: 2 SPELL_AURA_APPLIED, 3 SPELL_AURA_REFRESH, 1 SPELL_AURA_REMOVED by players in 2 logs; bindmysoul talents.normalized.json (fetched 2026-07-22, older state, lowest trust): Vulnerability 29-77-10-6: While Blight Venom is active, your auto attacks now have a 10% chance to apply it. In addition, your offensive critical strikes now increase the target's spell damage taken by 10% for 15 seconds.; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 574354,
+      "kind": "metric_delta",
+      "trigger_spell": 502903,
+      "gate_spell": 574354,
+      "target": "dummy",
+      "force_crit": "spell",
+      "cast_power": 100,
+      "measure_actor": "dummy",
+      "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 572056,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 13600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Vulnerability (Vulnerable lasts 15 s: held at 13.6 s and gone by 16.5 s)",
+      "variant": "vulnerable_duration",
+      "label_suffix": "vulnerable_duration",
+      "quote": "for $572056d.",
+      "cast_in_before": false,
+      "trigger_only_after": true,
+      "gate_timing": "start",
+      "after_expiry_expected": 0,
+      "expiry_wait_ms": 2000,
+      "game_time": {
+        "after": [
+          13500,
+          14900
+        ],
+        "expired": [
+          15100,
+          16450
+        ]
+      },
+      "observe_source": "AscensionVenomancerEvents.cpp:86 (Check: a critical damage event passes) and :199-200 (Proc: a critical hit casts Vulnerable 572056 at the target, Effect[0] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN, MiscValue 126, BasePoints 9 + 1 = 10, DurationIndex 8 = 15000 ms; Spell.dbc). One forced critical Venom Fang after the learn: Vulnerable is on the dummy when read 13500 to 14900 ms after the cast (13500 ms is 10% under) and gone when read 15100 to 16450 ms after it (16500 ms is 10% over, so a 10% longer aura is still present); the before phase withholds the cast (control: absent). Reference search 2026-12-01: coa-history spell 574354, 572056: 574354: 0 events in 186 logs (passive); 572056 Vulnerable: 2 SPELL_AURA_APPLIED, 3 SPELL_AURA_REFRESH, 1 SPELL_AURA_REMOVED by players in 2 logs; bindmysoul talents.normalized.json (fetched 2026-07-22, older state, lowest trust): Vulnerability 29-77-10-6: While Blight Venom is active, your auto attacks now have a 10% chance to apply it. In addition, your offensive critical strikes now increase the target's spell damage taken by 10% for 15 seconds.; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 574354,
+      "name": "Vulnerability (Venom Fang crits on a Vulnerable target deal 10% more)",
+      "kind": "hit_ratio",
+      "variant": "vulnerable_damage",
+      "label_suffix": "vulnerable_damage",
+      "quote": "In addition, your offensive critical strikes now increase the target's spell damage taken by $572056s1%",
+      "expected": 1.1,
+      "observe_spell": 502903,
+      "cast_power": 100,
+      "force_crit": "spell",
+      "critical": true,
+      "trials": 20,
+      "warmup": [
+        502903
+      ],
+      "control": {
+        "auras": [
+          [
+            800841,
+            1
+          ],
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            800841,
+            1
+          ],
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          574354
+        ]
+      },
+      "void_on_cast_failure": true,
+      "expected_source": "Vulnerable 572056 Effect[0] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN, MiscValue 126, BasePoints 9 + 1 = +10% ($572056s1); the expected mean ratio of critical Venom Fang hits on the dummy with 574354 learned over without is 1.10 (band: the larger of 5% of 10 and 2 points).",
+      "observe_source": "AscensionVenomancerEvents.cpp:86 (Check: a critical damage event passes) and :199-200 (Proc: a critical hit casts Vulnerable 572056 at the target, Effect[0] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN, MiscValue 126, BasePoints 9 + 1 = 10, DurationIndex 8 = 15000 ms; Spell.dbc). Spell crit is forced, so every Venom Fang 502903 hit is critical and each hit refreshes Vulnerable (aura 15000 ms): after the warmup crit (cast at the start of each arm) every observed hit meets an applied Vulnerable in the treatment arm, and none in the control arm (574354 unknown). Spider Form and 823764 set in both arms. Reference search 2026-12-01: coa-history spell 574354, 572056: 574354: 0 events in 186 logs (passive); 572056 Vulnerable: 2 SPELL_AURA_APPLIED, 3 SPELL_AURA_REFRESH, 1 SPELL_AURA_REMOVED by players in 2 logs; bindmysoul talents.normalized.json (fetched 2026-07-22, older state, lowest trust): Vulnerability 29-77-10-6: While Blight Venom is active, your auto attacks now have a 10% chance to apply it. In addition, your offensive critical strikes now increase the target's spell damage taken by 10% for 15 seconds.; the installed /srv/coa/server-data/dbc Spell.dbc governs."
     }
   ],
   "player_observations": [],

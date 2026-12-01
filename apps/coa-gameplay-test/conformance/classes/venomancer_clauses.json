@@ -485,7 +485,8 @@
     "spell": 503852,
     "clause": "Increases the critical strike chance of Widow's Kiss on Diseased targets by $s1%.",
     "labels": [
-      "503852 effect_value e0 #0"
+      "503852 behaviour_metric_delta with_disease",
+      "503852 behaviour_metric_delta without_disease"
     ],
     "kind": "claim"
   },
@@ -729,7 +730,9 @@
     "spell": 504322,
     "clause": "Your Venom Fang now costs $s1% less Energy when while Widow's Kiss is active.",
     "labels": [
-      "504322 effect_value e0 #0"
+      "504322 cost_gate 502903 fang_cost without",
+      "504322 cost_gate 502903 fang_cost with",
+      "504322 cost_gate 502903 fang_cost beyond"
     ],
     "kind": "claim"
   },
@@ -1784,13 +1787,14 @@
       {
         "claim": "In addition, your offensive critical strikes now increase the target's spell damage taken by $572056s1%",
         "labels": [
-          "574354 effect_value 572056e0 #1"
+          "574354 behaviour_metric_delta vulnerable_applies",
+          "574354 behaviour_hit_ratio vulnerable_damage"
         ]
       },
       {
         "claim": "for $572056d",
         "labels": [
-          "574354 spell_duration 572056 #2"
+          "574354 behaviour_metric_delta vulnerable_duration"
         ]
       }
     ],
@@ -3209,9 +3213,8 @@
     "spell": 706033,
     "clause": "Increases the critical strike chance of Venom Fang and Nerubian Sting by $s1%.",
     "labels": [
-      "706033 effect_value e0 #0",
-      "706033 e0 spell_done_crit_chance 502903",
-      "706033 e0 spell_done_crit_chance 502911"
+      "706033 behaviour_metric_delta crit_venom_fang",
+      "706033 behaviour_metric_delta crit_nerubian_sting"
     ],
     "kind": "claim"
   },
@@ -3876,12 +3879,14 @@
       {
         "claim": "sticking to them for $712455d.",
         "labels": [
-          "707668 spell_duration 712455 #0"
+          "707668 behaviour_metric_delta web_duration"
         ]
       },
       {
         "claim": "Augments Spider Form into a Brood Lord, causing your Brood Mark spenders to launch webs at the target",
-        "labels": []
+        "labels": [
+          "707668 behaviour_metric_delta webs"
+        ]
       }
     ],
     "kind": "claim"
@@ -3890,7 +3895,7 @@
     "spell": 707668,
     "clause": "Each webbed target has their movement speed slowed by $712456s1%.",
     "labels": [
-      "707668 effect_value 712456e0 #1"
+      "707668 behaviour_metric_delta web_slow"
     ],
     "kind": "claim"
   },
@@ -3901,13 +3906,13 @@
       {
         "claim": "for $807702d.",
         "labels": [
-          "707668 spell_duration 807702 #2"
+          "707668 behaviour_metric_delta summon_duration"
         ]
       },
       {
         "claim": "Critically striking an enemy who is webbed summons $807702s1 Spiderlings to aid you in combat",
         "labels": [
-          "707668 effect_value #3"
+          "707668 behaviour_metric_delta summons"
         ]
       }
     ],
@@ -5460,7 +5465,8 @@
     "spell": 804342,
     "clause": "Increases your spell damage by $s1% of your Intellect",
     "labels": [
-      "804342 effect_value e0 #0"
+      "804342 behaviour_metric_delta sp_base",
+      "804342 behaviour_metric_delta sp_int"
     ],
     "kind": "claim"
   },
@@ -5468,7 +5474,8 @@
     "spell": 804342,
     "clause": "and your hit rating by $s3% of your Intellect.",
     "labels": [
-      "804342 effect_value e2 #1"
+      "804342 behaviour_metric_delta hit_base",
+      "804342 behaviour_metric_delta hit_int"
     ],
     "kind": "claim"
   },
@@ -5778,7 +5785,7 @@
       {
         "claim": "Increases your Shadow damage dealt by $s1%.",
         "labels": [
-          "804975 effect_value e0 #0"
+          "804975 behaviour_hit_ratio shadow_damage"
         ]
       },
       {
@@ -5799,7 +5806,9 @@
   {
     "spell": 807605,
     "clause": "Consumes Brood Marks",
-    "labels": [],
+    "labels": [
+      "807605 behaviour_metric_delta consumes"
+    ],
     "kind": "claim"
   },
   {
@@ -5809,12 +5818,14 @@
       {
         "claim": "over $d.",
         "labels": [
-          "807605 aura_duration_ms #0"
+          "807605 behaviour_metric_delta duration"
         ]
       },
       {
         "claim": "Inject venom into an enemy that rots them from the inside out, dealing Plague damage",
-        "labels": []
+        "labels": [
+          "807605 behaviour_metric_delta marks_1"
+        ]
       }
     ],
     "kind": "claim"
@@ -5823,7 +5834,7 @@
     "spell": 807605,
     "clause": "1 Mark: ${(($d*1000/$T1)*(79+0+$SP*.22))*1.25} Plague damage.",
     "labels": [
-      "807605 effect_value #1"
+      "807605 behaviour_metric_delta marks_1"
     ],
     "kind": "claim"
   },
@@ -5831,7 +5842,7 @@
     "spell": 807605,
     "clause": "2 Marks: ${(($d*1000/$T1)*(79+0+$SP*.22))*1.60} Plague damage.",
     "labels": [
-      "807605 effect_value #2"
+      "807605 behaviour_metric_delta marks_2"
     ],
     "kind": "claim"
   },
@@ -5839,7 +5850,7 @@
     "spell": 807605,
     "clause": "3 Marks: ${(($d*1000/$T1)*(79+0+$SP*.22))*2.05} Plague damage.",
     "labels": [
-      "807605 effect_value #3"
+      "807605 behaviour_metric_delta marks_3"
     ],
     "kind": "claim"
   },
@@ -5847,7 +5858,7 @@
     "spell": 807605,
     "clause": "4 Marks: ${(($d*1000/$T1)*(79+0+$SP*.22))*2.60} Plague damage.",
     "labels": [
-      "807605 effect_value #4"
+      "807605 behaviour_metric_delta marks_4"
     ],
     "kind": "claim"
   },
@@ -5855,7 +5866,7 @@
     "spell": 807605,
     "clause": "5 Marks: ${(($d*1000/$T1)*(79+0+$SP*.22))*3.50} Plague damage.",
     "labels": [
-      "807605 effect_value #5"
+      "807605 behaviour_metric_delta marks_5"
     ],
     "kind": "claim"
   },
@@ -7148,13 +7159,13 @@
       {
         "claim": "increasing your haste by $804118s2%",
         "labels": [
-          "807600 effect_value 804118e1 #1"
+          "807600 behaviour_metric_delta haste"
         ]
       },
       {
         "claim": "for $804118d.",
         "labels": [
-          "807600 spell_duration 804118 #2"
+          "807600 behaviour_metric_delta haste_duration"
         ]
       }
     ],
@@ -7191,7 +7202,9 @@
     "spell": 807610,
     "clause": "Reduces the cooldown of Noxious Empowerment by $/1000;s1 sec.",
     "labels": [
-      "807610 effect_value e0 #0"
+      "807610 cost_gate 804964 cooldown_cut without",
+      "807610 cost_gate 804964 cooldown_cut with",
+      "807610 cost_gate 804964 cooldown_cut beyond"
     ],
     "kind": "claim"
   },
@@ -7227,7 +7240,7 @@
       {
         "claim": "Increases your Shadow damage dealt by $s1%.",
         "labels": [
-          "807920 effect_value e0 #0"
+          "807920 behaviour_hit_ratio shadow_damage"
         ]
       },
       {
