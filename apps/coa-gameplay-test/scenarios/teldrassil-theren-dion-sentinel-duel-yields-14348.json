@@ -1,0 +1,488 @@
+{
+  "schema": 1,
+  "name": "Theren-Dion Sentinels duel the challenger, yield at 1% health and refuse a new challenge for 60 s (#14348)",
+  "contract": [
+    "The Aid of Theren-Dion 1660072 needs 5 credits of [KC] Theren-Dion Sentinel defeated 162924. While it is taken, a Theren-Dion Sentinel (162856, 162870-162873, faction 80, gossip menu 932010) offers 'I challenge you to a duel, Sentinel.' The challenge plays like a player duel (rev_20261123_74): a duel flag (21680) drops between them and a 3 s duel countdown (SMSG_DUEL_COUNTDOWN 3000) runs while she stays friendly; then she turns hostile and attacks. A blow that would kill her leaves her alive at 1% health instead: she yields, the challenger gets the credit, she turns friendly, leaves combat and the flag goes away. For 60 s after she is back at her post she offers no gossip, so no new challenge can start; then the challenge is offered again and works the same way.",
+    "Damage is dealt as two direct 60% blows through Unit::DealDamage (attack_nearby damage_pct), so the second blow exceeds her remaining 40% without depending on hit, crit or weapon rolls. The fixture's health is set to 1000 so 1% is a whole 10 health. The fixture does not regenerate health, so it is set back to 1000 before the second duel."
+  ],
+  "timeout_ms": 150000,
+  "location": {
+    "map": 1,
+    "x": 10117.1,
+    "y": 876.6,
+    "z": 1415.5,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 4,
+      "class": 1,
+      "level": 10
+    }
+  ],
+  "creatures": [
+    {
+      "id": "sentinel",
+      "owner": "p",
+      "entry": 162856,
+      "distance": 3,
+      "faction": 80,
+      "level": 7,
+      "health": 1000,
+      "reaction": 2
+    }
+  ],
+  "steps": [
+    {
+      "action": "prepare_quest",
+      "label": "Take The Aid of Theren-Dion",
+      "actor": "p",
+      "quest": 1660072,
+      "complete": false
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the quest is open",
+      "actor": "p",
+      "metric": "quest_status",
+      "quest": 1660072,
+      "equals": 3
+    },
+    {
+      "action": "wait",
+      "label": "Let the Sentinel settle",
+      "ms": 1000
+    },
+    {
+      "action": "gossip_hello",
+      "label": "Talk to the Sentinel (1)",
+      "actor": "p",
+      "target": "sentinel"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the challenge is offered (1)",
+      "actor": "p",
+      "metric": "gossip_options",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the option is the duel challenge (1)",
+      "actor": "p",
+      "metric": "gossip_option_text",
+      "index": 0,
+      "text": "I challenge you to a duel, Sentinel.",
+      "equals": 1
+    },
+    {
+      "action": "gossip_select",
+      "label": "Challenge her (1)",
+      "actor": "p",
+      "option": 0
+    },
+    {
+      "action": "assert",
+      "label": "a 3 s duel countdown is sent (1)",
+      "actor": "p",
+      "metric": "server_packets",
+      "opcode": 695,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "the countdown is 3000 ms (1)",
+      "actor": "p",
+      "metric": "server_packet_u32",
+      "opcode": 695,
+      "index": 0,
+      "equals": 3000
+    },
+    {
+      "action": "assert",
+      "label": "a duel flag drops between them (1)",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 21680,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "during the countdown she is still friendly (1)",
+      "actor": "sentinel",
+      "metric": "faction",
+      "equals": 80
+    },
+    {
+      "action": "assert",
+      "label": "and cannot be attacked yet (1)",
+      "actor": "p",
+      "metric": "can_attack",
+      "target": "sentinel",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "when the countdown ends she turns hostile (1)",
+      "actor": "sentinel",
+      "metric": "faction",
+      "equals": 14,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "and attacks the challenger (1)",
+      "actor": "sentinel",
+      "metric": "victim",
+      "target": "p",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "who can now hit her (1)",
+      "actor": "p",
+      "metric": "can_attack",
+      "target": "sentinel",
+      "equals": 1
+    },
+    {
+      "action": "attack_nearby",
+      "label": "A blow worth 60% of her health (1)",
+      "actor": "p",
+      "entry": 162856,
+      "damage_pct": 60
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the first blow is not capped (1)",
+      "actor": "sentinel",
+      "metric": "health_pct",
+      "min": 39,
+      "max": 41
+    },
+    {
+      "action": "attack_nearby",
+      "label": "A second 60% blow, more than the 40% she has left (1)",
+      "actor": "p",
+      "entry": 162856,
+      "damage_pct": 60
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: she survives the killing blow (1)",
+      "actor": "sentinel",
+      "metric": "alive",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "and the yield counts for the quest (1)",
+      "actor": "p",
+      "metric": "quest_objective_count",
+      "quest": 1660072,
+      "index": 0,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "she is friendly again (1)",
+      "actor": "sentinel",
+      "metric": "faction",
+      "equals": 80,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "and cannot be attacked (1)",
+      "actor": "p",
+      "metric": "can_attack",
+      "target": "sentinel",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "she leaves combat (1)",
+      "actor": "sentinel",
+      "metric": "combat",
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "the duel flag is taken away (1)",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 21680,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "the challenger is alive (1)",
+      "actor": "p",
+      "metric": "alive",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "the client is told she no longer offers gossip",
+      "actor": "p",
+      "metric": "nearby_creature_sent_gossip",
+      "entry": 162856,
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "gossip_hello",
+      "label": "Talk to her again at once",
+      "actor": "p",
+      "target": "sentinel"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: right after the duel she refuses a new challenge",
+      "actor": "p",
+      "metric": "gossip_options",
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "no new countdown has started",
+      "actor": "p",
+      "metric": "server_packets",
+      "opcode": 695,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "and she stays friendly",
+      "actor": "sentinel",
+      "metric": "faction",
+      "equals": 80
+    },
+    {
+      "action": "wait",
+      "label": "About 30 s after the duel",
+      "ms": 25000
+    },
+    {
+      "action": "gossip_hello",
+      "label": "Talk to her half way through her rest",
+      "actor": "p",
+      "target": "sentinel"
+    },
+    {
+      "action": "assert",
+      "label": "she still refuses half way through the 60 s",
+      "actor": "p",
+      "metric": "gossip_options",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "and the client still shows no gossip",
+      "actor": "p",
+      "metric": "nearby_creature_sent_gossip",
+      "entry": 162856,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: about 60 s after the duel she offers gossip again",
+      "actor": "p",
+      "metric": "nearby_creature_sent_gossip",
+      "entry": 162856,
+      "equals": 1,
+      "within_ms": 35000
+    },
+    {
+      "action": "set_health",
+      "label": "SETUP: the fixture does not regenerate, so she starts the second duel at full health",
+      "actor": "sentinel",
+      "value": 1000
+    },
+    {
+      "action": "gossip_hello",
+      "label": "Talk to the Sentinel (2)",
+      "actor": "p",
+      "target": "sentinel"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the challenge is offered (2)",
+      "actor": "p",
+      "metric": "gossip_options",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the option is the duel challenge (2)",
+      "actor": "p",
+      "metric": "gossip_option_text",
+      "index": 0,
+      "text": "I challenge you to a duel, Sentinel.",
+      "equals": 1
+    },
+    {
+      "action": "gossip_select",
+      "label": "Challenge her (2)",
+      "actor": "p",
+      "option": 0
+    },
+    {
+      "action": "assert",
+      "label": "a 3 s duel countdown is sent (2)",
+      "actor": "p",
+      "metric": "server_packets",
+      "opcode": 695,
+      "equals": 2,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "the countdown is 3000 ms (2)",
+      "actor": "p",
+      "metric": "server_packet_u32",
+      "opcode": 695,
+      "index": 0,
+      "equals": 3000
+    },
+    {
+      "action": "assert",
+      "label": "a duel flag drops between them (2)",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 21680,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "during the countdown she is still friendly (2)",
+      "actor": "sentinel",
+      "metric": "faction",
+      "equals": 80
+    },
+    {
+      "action": "assert",
+      "label": "and cannot be attacked yet (2)",
+      "actor": "p",
+      "metric": "can_attack",
+      "target": "sentinel",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "when the countdown ends she turns hostile (2)",
+      "actor": "sentinel",
+      "metric": "faction",
+      "equals": 14,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "and attacks the challenger (2)",
+      "actor": "sentinel",
+      "metric": "victim",
+      "target": "p",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "who can now hit her (2)",
+      "actor": "p",
+      "metric": "can_attack",
+      "target": "sentinel",
+      "equals": 1
+    },
+    {
+      "action": "attack_nearby",
+      "label": "A blow worth 60% of her health (2)",
+      "actor": "p",
+      "entry": 162856,
+      "damage_pct": 60
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the first blow is not capped (2)",
+      "actor": "sentinel",
+      "metric": "health_pct",
+      "min": 39,
+      "max": 41
+    },
+    {
+      "action": "attack_nearby",
+      "label": "A second 60% blow, more than the 40% she has left (2)",
+      "actor": "p",
+      "entry": 162856,
+      "damage_pct": 60
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: she survives the killing blow (2)",
+      "actor": "sentinel",
+      "metric": "alive",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "and the yield counts for the quest (2)",
+      "actor": "p",
+      "metric": "quest_objective_count",
+      "quest": 1660072,
+      "index": 0,
+      "equals": 2,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "she is friendly again (2)",
+      "actor": "sentinel",
+      "metric": "faction",
+      "equals": 80,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "and cannot be attacked (2)",
+      "actor": "p",
+      "metric": "can_attack",
+      "target": "sentinel",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "she leaves combat (2)",
+      "actor": "sentinel",
+      "metric": "combat",
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "the duel flag is taken away (2)",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 21680,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "the challenger is alive (2)",
+      "actor": "p",
+      "metric": "alive",
+      "equals": 1
+    }
+  ]
+}

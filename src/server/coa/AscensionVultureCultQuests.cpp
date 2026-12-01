@@ -1,14 +1,18 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 #include "CreatureAI.h"
 #include "GameObject.h"
+#include "GameTime.h"
 #include "Map.h"
 #include "MotionMaster.h"
 #include "ObjectAccessor.h"
 #include "Player.h"
 #include "ScriptMgr.h"
+#include "ScriptedCreature.h"
+#include "ScriptedGossip.h"
 #include "SmartAI.h"
 #include "SpellScript.h"
 #include "TemporarySummon.h"
+#include "WorldPacket.h"
 #include <list>
 
 namespace
@@ -251,10 +255,174 @@ public:
         return new go_coa_tiki_maskAI(go);
     }
 };
+constexpr uint32 GossipMenuSentinelDuel = 932010;
+constexpr uint32 GossipOptionChallenge = 0;
+constexpr uint32 NpcSentinelDefeated = 162924;
+constexpr uint32 GameObjectDuelFlag = 21680;
+constexpr uint32 FactionHostileDuel = 14;
+constexpr uint32 DuelCountdownMs = 3000;
+constexpr Milliseconds DuelRestDuration = 60s;
+constexpr uint32 FlagLifetimeSeconds = 300;
+constexpr float YieldHealthPct = 1.0f;
+
+enum SentinelDuelEvents : uint32
+{
+    EVENT_DUEL_BEGINS = 1
+};
+
+enum class DuelState : uint8
+{
+    Idle,
+    Countdown,
+    Fighting,
+    Yielded
+};
+
+struct npc_coa_theren_dion_sentinel : public ScriptedAI
+{
+    explicit npc_coa_theren_dion_sentinel(Creature* creature) : ScriptedAI(creature) { }
+
+    void Reset() override
+    {
+        _events.Reset();
+        DespawnFlag();
+        me->RestoreFaction();
+        me->RemoveUnitFlag(UNIT_FLAG_IMMUNE_TO_PC);
+        if (_state != DuelState::Yielded)
+            _challenger.Clear();
+        _state = _state == DuelState::Yielded ? DuelState::Yielded : DuelState::Idle;
+    }
+
+    void JustReachedHome() override
+    {
+        if (_state != DuelState::Yielded)
+            return;
+
+        me->RemoveNpcFlag(UNIT_NPC_FLAG_GOSSIP);
+        _restUntil = GameTime::GetGameTimeMS() + DuelRestDuration;
+        _challenger.Clear();
+        _state = DuelState::Idle;
+    }
+
+    void sGossipSelect(Player* player, uint32 menuId, uint32 optionId) override
+    {
+        if (menuId != GossipMenuSentinelDuel || optionId != GossipOptionChallenge)
+            return;
+
+        CloseGossipMenuFor(player);
+        if (_state != DuelState::Idle || me->IsInCombat() || IsResting())
+            return;
+
+        _challenger = player->GetGUID();
+        _state = DuelState::Countdown;
+        me->SetFacingToObject(player);
+        DropFlag(player);
+
+        WorldPacket countdown(SMSG_DUEL_COUNTDOWN, 4);
+        countdown << DuelCountdownMs;
+        player->SendDirectMessage(&countdown);
+
+        _events.ScheduleEvent(EVENT_DUEL_BEGINS, Milliseconds(DuelCountdownMs));
+    }
+
+    void DamageTaken(Unit*, uint32& damage, DamageEffectType, SpellSchoolMask) override
+    {
+        if (_state == DuelState::Yielded)
+        {
+            damage = 0;
+            return;
+        }
+
+        if (_state != DuelState::Fighting)
+            return;
+
+        uint32 const floor = std::max<uint32>(1, me->CountPctFromMaxHealth(YieldHealthPct));
+        if (me->GetHealth() > damage + floor)
+            return;
+
+        damage = me->GetHealth() > floor ? me->GetHealth() - floor : 0;
+        LoseDuel();
+    }
+
+    void UpdateAI(uint32 diff) override
+    {
+        if (_restUntil != 0ms && !IsResting())
+        {
+            _restUntil = 0ms;
+            me->SetNpcFlag(UNIT_NPC_FLAG_GOSSIP);
+        }
+
+        _events.Update(diff);
+        if (_events.ExecuteEvent() == EVENT_DUEL_BEGINS)
+            BeginDuel();
+
+        if (_state == DuelState::Fighting && UpdateVictim())
+            DoMeleeAttackIfReady();
+    }
+
+private:
+    bool IsResting() const
+    {
+        return GameTime::GetGameTimeMS() < _restUntil;
+    }
+
+    void DropFlag(Player* player)
+    {
+        float x = (me->GetPositionX() + player->GetPositionX()) / 2.0f;
+        float y = (me->GetPositionY() + player->GetPositionY()) / 2.0f;
+        float z = std::max(me->GetPositionZ(), player->GetPositionZ());
+        me->UpdateGroundPositionZ(x, y, z);
+        if (GameObject* flag = me->SummonGameObject(GameObjectDuelFlag, x, y, z, me->GetOrientation(), 0.0f, 0.0f, 0.0f,
+            0.0f, FlagLifetimeSeconds))
+            _flag = flag->GetGUID();
+    }
+
+    void DespawnFlag()
+    {
+        if (GameObject* flag = ObjectAccessor::GetGameObject(*me, _flag))
+            flag->DespawnOrUnsummon();
+        _flag.Clear();
+    }
+
+    void BeginDuel()
+    {
+        Player* challenger = ObjectAccessor::GetPlayer(*me, _challenger);
+        if (!challenger || !challenger->IsAlive() || challenger->GetDistance(me) > 40.0f)
+        {
+            _state = DuelState::Idle;
+            DespawnFlag();
+            _challenger.Clear();
+            return;
+        }
+
+        _state = DuelState::Fighting;
+        me->SetFaction(FactionHostileDuel);
+        AttackStart(challenger);
+    }
+
+    void LoseDuel()
+    {
+        _state = DuelState::Yielded;
+        me->SetUnitFlag(UNIT_FLAG_IMMUNE_TO_PC);
+        if (Player* challenger = ObjectAccessor::GetPlayer(*me, _challenger))
+            challenger->KilledMonsterCredit(NpcSentinelDefeated);
+
+        me->RestoreFaction();
+        me->CombatStop(true);
+        EnterEvadeMode();
+    }
+
+    EventMap _events;
+    ObjectGuid _challenger;
+    ObjectGuid _flag;
+    DuelState _state = DuelState::Idle;
+    Milliseconds _restUntil = 0ms;
+};
 }
 
 void AddSC_AscensionVultureCultQuests()
 {
+    RegisterCreatureAI(npc_coa_theren_dion_sentinel);
     RegisterSpellScript(spell_coa_channeling_blessing_of_the_moon);
     RegisterSpellScript(spell_coa_rescuing_a_newborn);
     new go_coa_tiki_mask();

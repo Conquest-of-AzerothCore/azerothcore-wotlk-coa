@@ -183,7 +183,7 @@ METRICS = TIMELINE_METRICS | EVENT_TIME_METRICS | SPELL_DAMAGE_METRICS | SPELL_H
     'nearby_creature_count', 'nearest_creature_distance', 'nearby_creature_orientation', 'nearby_creature_facing_offset', 'nearby_creature_height',
     'map_creature_count',
     'map_creatures_below_floor',
-    'nearby_gameobject_at_client',
+    'nearby_gameobject_at_client', 'nearby_gameobject_client_activate',
     'voidportal_group',
     'carried_money', 'equipped_durability',
     'channel_object_entry',

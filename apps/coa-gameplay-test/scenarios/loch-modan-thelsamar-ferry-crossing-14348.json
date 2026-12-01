@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "name": "Thelsamar ferry: Brinna Steelrow sends a player across the loch and sets them down on the east pier (#14348)",
+  "contract": [
+    "Brinna Steelrow (483936, spawn 12142400) on the Thelsamar pier offers 'I'd like passage across the loch.' while a moored Thelsamar Ferry 255397 is within 30 yd. The option makes the player cast Ride Ferry 355631 (SPELL_AURA_CONTROL_VEHICLE on the nearby ferry), which seats the player on the rowboat (vehicle 548, seat 0, which a passenger may leave at will). One second later the ferry rows path 25539700 across the loch at 8 yd/s. The rider is level 80 to keep the loch's crocolisks and threshadons (levels 14-22) from engaging on the way.",
+    "At the end of the path (about 657 yd, some 82 s) the rider is put off the boat and Leave Ferry 355658 jumps them to the nearer landing, the east-shore pier at (-5461.0, -3694.5, 300.3) beside Thurdan Steelrow; the boat then despawns and returns to its mooring. The case joins world phase 1 because the ferryman's gossip script belongs to her world spawn."
+  ],
+  "timeout_ms": 240000,
+  "location": {
+    "map": 0,
+    "x": -5164.0,
+    "y": -3164.0,
+    "z": 303.3,
+    "o": 4.712
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 3,
+      "class": 1,
+      "level": 80
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "label": "Join world phase 1, where the pier, Brinna and the ferry are spawned",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "label": "Let the pier grid activate",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Thelsamar ferry is moored at the pier",
+      "actor": "p",
+      "metric": "nearest_creature_distance",
+      "entry": 255397,
+      "min": 0,
+      "max": 30,
+      "within_ms": 20000
+    },
+    {
+      "action": "gossip_hello",
+      "label": "Talk to Brinna Steelrow",
+      "actor": "p",
+      "entry": 483936
+    },
+    {
+      "action": "assert",
+      "label": "she offers passage while the ferry is moored",
+      "actor": "p",
+      "metric": "gossip_options",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "the option reads as on the realm",
+      "actor": "p",
+      "metric": "gossip_option_text",
+      "index": 0,
+      "text": "I'd like passage across the loch.",
+      "equals": 1
+    },
+    {
+      "action": "gossip_select",
+      "label": "Ask for passage",
+      "actor": "p",
+      "option": 0
+    },
+    {
+      "action": "assert",
+      "label": "p is seated on the Thelsamar ferry",
+      "actor": "p",
+      "metric": "vehicle_base_entry",
+      "equals": 255397,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "the ferry casts off and carries p away from the pier",
+      "actor": "p",
+      "metric": "point_distance_2d",
+      "min": 25,
+      "x": -5160.0,
+      "y": -3176.0,
+      "within_ms": 20000
+    },
+    {
+      "action": "assert",
+      "label": "p is still aboard once under way",
+      "actor": "p",
+      "metric": "vehicle_base_entry",
+      "equals": 255397
+    },
+    {
+      "action": "wait",
+      "label": "Row on for 30 s",
+      "ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "half way across p is still a passenger",
+      "actor": "p",
+      "metric": "vehicle_base_entry",
+      "equals": 255397
+    },
+    {
+      "action": "assert",
+      "label": "the ferry sets p down at the end of the crossing",
+      "actor": "p",
+      "metric": "vehicle_base_entry",
+      "equals": 0,
+      "within_ms": 150000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: p lands on the east-shore pier",
+      "actor": "p",
+      "metric": "point_distance_2d",
+      "max": 3,
+      "x": -5461.0,
+      "y": -3694.5,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "p is alive after the landing",
+      "actor": "p",
+      "metric": "alive",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "p is on Eastern Kingdoms",
+      "actor": "p",
+      "metric": "map_id",
+      "equals": 0
+    }
+  ]
+}

@@ -1,0 +1,502 @@
+{
+  "schema": 1,
+  "name": "Nests and Feathers: every Nest stops being usable at 5/5 Nests while the Gryphon Feathers stay usable, and the client is told so (#14348)",
+  "contract": [
+    "Nests and Feathers 175065 asks for 5 cleaned Nests (object 2300669, a goober opened with Opening 3365, lock 57) and 7 Gryphon Feathers 559891 from the Gryphon Feather chests 2300670 (lock 57). The Nest and the feather each stay quest-active (sparkling and clickable; template flags 4 keep the client from using them otherwise) only while their own objective is short, so at 5/5 Nests every Nest goes dark for that character while the feathers still sparkle, and at 7/7 feathers the feathers go dark while the Nests are unfinished (realm footage 9elvxh9Fct0 00:44:39, named in rev_20261123_15). The reported fault was the Nests sparkling after 5/5 until the whole quest was done.",
+    "Opening on a Nest inside Daumor Peak (area 10248) needs the quest taken, no living Daumor Gryphon 164080/164188 within 3 yards and fewer than 5 Nests cleaned (conditions on spell 3365, error 173). The case stays in the fixture phase, where the roosting gryphons of the world spawns are absent, and uses summoned objects of the same templates: p opens its own Nests and Feather, h holds an untouched second Nest 9 yards away. Each cleaned Nest is consumed after its 15 s use time.",
+    "Player::KillCreditGO now resends the quest objects in view when a gameobject objective completes while the quest stays open; without it the untouched Nest kept the activate flag the client last received. nearby_gameobject_client_activate reads that flag from the values updates the session received."
+  ],
+  "timeout_ms": 240000,
+  "location": {
+    "map": 0,
+    "x": -7240.0,
+    "y": 433.0,
+    "z": 468.3,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 25
+    },
+    {
+      "id": "h",
+      "race": 1,
+      "class": 1,
+      "level": 25
+    }
+  ],
+  "steps": [
+    {
+      "action": "prepare_quest",
+      "label": "Take Nests and Feathers",
+      "actor": "p",
+      "quest": 175065,
+      "complete": false
+    },
+    {
+      "action": "destroy_item",
+      "label": "Drop the seven Gryphon Feathers the quest fixture hands out",
+      "actor": "p",
+      "item": 559891
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the quest is open",
+      "actor": "p",
+      "metric": "quest_status",
+      "quest": 175065,
+      "equals": 3
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: no Gryphon Feather is carried",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 559891,
+      "equals": 0
+    },
+    {
+      "action": "summon_gameobject",
+      "label": "A second Nest that p never touches, out of opening range",
+      "actor": "h",
+      "entry": 2300669,
+      "distance": 9,
+      "duration_s": 900
+    },
+    {
+      "action": "summon_gameobject",
+      "label": "A Gryphon Feather within opening range of p",
+      "actor": "p",
+      "entry": 2300670,
+      "distance": 3.5,
+      "duration_s": 900
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the untouched Nest is active for p while no Nest is cleaned",
+      "actor": "p",
+      "metric": "nearby_gameobject_quest_active",
+      "entry": 2300669,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Gryphon Feather is active for p while no feather is carried",
+      "actor": "p",
+      "metric": "nearby_gameobject_quest_active",
+      "entry": 2300670,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "add_item",
+      "label": "Carry all seven Gryphon Feathers",
+      "actor": "p",
+      "item": 559891,
+      "count": 7
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Gryphon Feather goes dark at 7/7 while the Nests are unfinished",
+      "actor": "p",
+      "metric": "nearby_gameobject_quest_active",
+      "entry": 2300670,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "and the Nest stays active, its own objective is still short",
+      "actor": "p",
+      "metric": "nearby_gameobject_quest_active",
+      "entry": 2300669,
+      "equals": 1
+    },
+    {
+      "action": "destroy_item",
+      "label": "Drop the feathers again",
+      "actor": "p",
+      "item": 559891
+    },
+    {
+      "action": "assert",
+      "label": "the Gryphon Feather is active again once feathers are short",
+      "actor": "p",
+      "metric": "nearby_gameobject_quest_active",
+      "entry": 2300670,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: p's client was told the untouched Nest is usable",
+      "actor": "p",
+      "metric": "nearby_gameobject_client_activate",
+      "entry": 2300669,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: and that the Gryphon Feather is usable",
+      "actor": "p",
+      "metric": "nearby_gameobject_client_activate",
+      "entry": 2300670,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "summon_gameobject",
+      "label": "Nest 1 in front of p",
+      "actor": "p",
+      "entry": 2300669,
+      "distance": 2,
+      "duration_s": 900
+    },
+    {
+      "action": "cast",
+      "label": "Open Nest 1",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 2300669
+    },
+    {
+      "action": "assert",
+      "label": "Nest 1 counts",
+      "actor": "p",
+      "metric": "quest_objective_count",
+      "quest": 175065,
+      "index": 0,
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "Nest 1 opens",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Nest 1 is used up",
+      "actor": "p",
+      "metric": "owned_gameobject_count",
+      "entry": 2300669,
+      "equals": 0,
+      "within_ms": 20000
+    },
+    {
+      "action": "summon_gameobject",
+      "label": "Nest 2 in front of p",
+      "actor": "p",
+      "entry": 2300669,
+      "distance": 2,
+      "duration_s": 900
+    },
+    {
+      "action": "cast",
+      "label": "Open Nest 2",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 2300669
+    },
+    {
+      "action": "assert",
+      "label": "Nest 2 counts",
+      "actor": "p",
+      "metric": "quest_objective_count",
+      "quest": 175065,
+      "index": 0,
+      "equals": 2,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "Nest 2 opens",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Nest 2 is used up",
+      "actor": "p",
+      "metric": "owned_gameobject_count",
+      "entry": 2300669,
+      "equals": 0,
+      "within_ms": 20000
+    },
+    {
+      "action": "summon_gameobject",
+      "label": "Nest 3 in front of p",
+      "actor": "p",
+      "entry": 2300669,
+      "distance": 2,
+      "duration_s": 900
+    },
+    {
+      "action": "cast",
+      "label": "Open Nest 3",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 2300669
+    },
+    {
+      "action": "assert",
+      "label": "Nest 3 counts",
+      "actor": "p",
+      "metric": "quest_objective_count",
+      "quest": 175065,
+      "index": 0,
+      "equals": 3,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "Nest 3 opens",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Nest 3 is used up",
+      "actor": "p",
+      "metric": "owned_gameobject_count",
+      "entry": 2300669,
+      "equals": 0,
+      "within_ms": 20000
+    },
+    {
+      "action": "summon_gameobject",
+      "label": "Nest 4 in front of p",
+      "actor": "p",
+      "entry": 2300669,
+      "distance": 2,
+      "duration_s": 900
+    },
+    {
+      "action": "cast",
+      "label": "Open Nest 4",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 2300669
+    },
+    {
+      "action": "assert",
+      "label": "Nest 4 counts",
+      "actor": "p",
+      "metric": "quest_objective_count",
+      "quest": 175065,
+      "index": 0,
+      "equals": 4,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "Nest 4 opens",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Nest 4 is used up",
+      "actor": "p",
+      "metric": "owned_gameobject_count",
+      "entry": 2300669,
+      "equals": 0,
+      "within_ms": 20000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: at 4/5 the untouched Nest is still active for p",
+      "actor": "p",
+      "metric": "nearby_gameobject_quest_active",
+      "entry": 2300669,
+      "equals": 1
+    },
+    {
+      "action": "summon_gameobject",
+      "label": "Nest 5 in front of p",
+      "actor": "p",
+      "entry": 2300669,
+      "distance": 2,
+      "duration_s": 900
+    },
+    {
+      "action": "cast",
+      "label": "Open Nest 5",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 2300669
+    },
+    {
+      "action": "assert",
+      "label": "Nest 5 counts",
+      "actor": "p",
+      "metric": "quest_objective_count",
+      "quest": 175065,
+      "index": 0,
+      "equals": 5,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "Nest 5 opens",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the quest stays open at 5/5 Nests with no feathers, the case the fix covers",
+      "actor": "p",
+      "metric": "quest_status",
+      "quest": 175065,
+      "equals": 3
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: both Nests are still in place",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 2300669,
+      "equals": 2
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: at 5/5 neither Nest is active for p, including the untouched one",
+      "actor": "p",
+      "metric": "nearby_gameobject_quest_active",
+      "entry": 2300669,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "while the Gryphon Feather still is",
+      "actor": "p",
+      "metric": "nearby_gameobject_quest_active",
+      "entry": 2300670,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Nest 5 is used up",
+      "actor": "p",
+      "metric": "owned_gameobject_count",
+      "entry": 2300669,
+      "equals": 0,
+      "within_ms": 20000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the untouched Nest is the only Nest left within 20 yards",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 2300669,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: p's client was told the untouched Nest is no longer usable",
+      "actor": "p",
+      "metric": "nearby_gameobject_client_activate",
+      "entry": 2300669,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "and was never told the Gryphon Feather stopped being usable",
+      "actor": "p",
+      "metric": "nearby_gameobject_client_activate",
+      "entry": 2300670,
+      "equals": 1
+    },
+    {
+      "action": "summon_gameobject",
+      "label": "A sixth Nest in front of p",
+      "actor": "p",
+      "entry": 2300669,
+      "distance": 2,
+      "duration_s": 900
+    },
+    {
+      "action": "cast",
+      "label": "Try to open the sixth Nest",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 2300669
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Opening is refused on a Nest at 5/5",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 173,
+      "within_ms": 2000
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "and no sixth Nest is counted",
+      "actor": "p",
+      "metric": "quest_objective_count",
+      "quest": 175065,
+      "index": 0,
+      "equals": 5
+    },
+    {
+      "action": "cast",
+      "label": "Open the Gryphon Feather",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 2300670
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Gryphon Feather still opens at 5/5 Nests",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "label": "Take the feather",
+      "actor": "p",
+      "item": 559891
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "label": "p carries one Gryphon Feather",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 559891,
+      "equals": 1
+    }
+  ]
+}
