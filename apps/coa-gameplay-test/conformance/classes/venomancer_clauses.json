@@ -1798,7 +1798,9 @@
       {
         "claim": "Dispelling this effect increases the dispeller's resource costs by $801013s1%",
         "labels": [
-          "573307 effect_value 801013e0 #3"
+          "573307 behaviour_metric_delta dispel_lethargic",
+          "573307 behaviour_metric_delta dispel_cost",
+          "573307 behaviour_metric_delta dispel_cost_control"
         ]
       },
       {
@@ -2622,7 +2624,8 @@
       {
         "claim": "to $803202i enemies",
         "labels": [
-          "705959 effect_value #2"
+          "705959 slime_cap behaviour_fixed_count",
+          "705959 slime_cap_control behaviour_fixed_count"
         ]
       },
       {
@@ -3316,7 +3319,9 @@
     "spell": 706027,
     "clause": "Reduces the cost of all spells and abilities by $s1%.",
     "labels": [
-      "706027 effect_value e0 #0"
+      "706027 behaviour_metric_delta cost_mana",
+      "706027 behaviour_metric_delta cost_energy",
+      "706027 behaviour_metric_delta cost_rage"
     ],
     "kind": "claim"
   },
@@ -5522,7 +5527,9 @@
     "spell": 803525,
     "clause": "Damage caused may interrupt the effect.",
     "labels": [
-      "803525 behaviour_metric_delta root_broken"
+      "803525 behaviour_metric_delta root_broken",
+      "803525 behaviour_metric_delta root_kept",
+      "803525 behaviour_metric_delta root_kept_sp"
     ],
     "kind": "claim"
   },

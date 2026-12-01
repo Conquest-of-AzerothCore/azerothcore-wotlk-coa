@@ -29762,7 +29762,7 @@
     },
     {
       "spell": 803525,
-      "name": "Brood Trap (damage taken ends the root)",
+      "name": "Brood Trap (a Venom Fang of 1480 damage ends the root)",
       "kind": "metric_delta",
       "variant": "root_broken",
       "label_suffix": "root_broken",
@@ -29774,10 +29774,15 @@
       "dummy_distance": 3,
       "measure_actor": "dummy",
       "cast_power": 100,
+      "learn": [
+        502903
+      ],
+      "player_spell_power": 3000,
       "after_trigger_casts": [
         {
           "spell": 502903,
-          "delay_ms": 1200
+          "delay_ms": 1200,
+          "target": "dummy"
         }
       ],
       "phase_auras": [
@@ -29804,7 +29809,7 @@
       "wait_ms": 3000,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Brood Trap 803525 Effect[0] SPELL_EFFECT_SUMMON 52121 (Brood Egg) at TARGET_DEST_CASTER_FRONT, radius index 7 = 2 yd, DurationIndex 5 = 300000 ms ($d, SpellDuration.dbc), instant, 50 Energy, CasterAuraSpell 800841 (Spider Form, set by the harness), SPELL_ATTR0_NOT_IN_COMBAT_ONLY_PEACEFUL and SPELL_ATTR1_ALLOW_WHILE_STEALTHED. Brood Trap 803724 has AuraInterruptFlags 4718592 (CHANGE_MAP and TELEPORTED only, no AURA_INTERRUPT_FLAG_TAKE_DAMAGE) and no class code adds it (the Venomancer contract only retargets 803724, AscensionVenomancerContracts.cpp:323-328). Live logs: 803724 SPELL_AURA_BROKEN_SPELL 23 events by players in 6 logs and 4 by minions in 2 logs, SPELL_AURA_BROKEN 7 events in 3 logs: the root breaks on damage. After the egg roots the dummy, a real Venom Fang 502903 (1200 ms after the cast) hits it; the root of the caster must be gone (0) 3000 ms after the cast. Reference search 2026-12-01 (coa-history spell, 186 logs): 803525: 115 casts and summons in 22 logs, 307 failed casts; 803724: 61 applications; 807611: 93 damage events by minions in 14 logs; ~/CoaServer/reference snapshots (advancement.tsv, bindmysoul, sidekick) carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+      "observe_source": "Brood Trap 803525 Effect[0] SPELL_EFFECT_SUMMON 52121 (Brood Egg) at TARGET_DEST_CASTER_FRONT, radius index 7 = 2 yd, instant, 50 Energy, CasterAuraSpell 800841 (Spider Form, set by the harness), SPELL_ATTR0_NOT_IN_COMBAT_ONLY_PEACEFUL. The egg roots the dummy 1 yd from it with Brood Trap 803724 (aura 26 SPELL_AURA_MOD_ROOT, ProcFlags 0xA22A8, ProcChance 100). The root is a breakable crowd control: SpellAuraEffects.cpp:546-560 sets its amount to BaseHealth / 4.75 at the caster's level, int(4979 / 4.75) = 1048 at level 60 (creature_classlevelstats 60/1 basehp1 4979), and HandleBreakableCCAuraProc ends it only once the damage taken exceeds that amount (rootcause c7 2b, mentor D-21). Venom Fang 502903 (the level-60 rank of 800880, AscensionSpellProgressionData.h:2216, learned first: an unlearned cast is dropped silently by HandleCastSpellOpcode, the c8 cause of the old 0 damage) is cast at the dummy 1200 ms after the trap with spell power 3000: ${$m1+0+$spn*.4} = 280 to 307 + 0.40 x 3000 (AscensionVenomancerData.h:31) = 1480 to 1507, above 1048; 502903 is DmgClass 1 (magic), so the 984954 fixture (spell crit -1000) keeps it from critting. 3000 ms after the trap the root of the caster is gone (0). Controls: root_kept (the same Venom Fang without spell power, 280 to 307 under 1048: root held) and root_kept_sp (spell power 3000 without Venom Fang: root held, so the egg and the Spiderlings alone do not end it). Live logs: 803724 SPELL_AURA_BROKEN_SPELL 23 events by players in 6 logs, 4 by minions in 2 logs, SPELL_AURA_BROKEN 7 events in 3 logs. Reference search 2026-12-01 (coa-history spell, 186 logs): 803525: 115 casts and summons in 22 logs; 803724: 61 applications; ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
     },
     {
       "spell": 803525,
@@ -33979,6 +33984,318 @@
         "ally": 2
       },
       "dummy_distance": 34
+    },
+    {
+      "spell": 573307,
+      "name": "Lethargy (an enemy player who dispels Lethargy gains Lethargic 801013)",
+      "kind": "metric_delta",
+      "variant": "dispel_lethargic",
+      "label_suffix": "dispel_lethargic",
+      "quote": "Damage dealt by your Wilt now applies Lethargy to affected enemies.@s:804979:0@",
+      "trigger_spell": 804982,
+      "target": "enemy",
+      "measure_actor": "enemy",
+      "enemy_player_race": 2,
+      "enemy_casts": [
+        528
+      ],
+      "enemy_cast_wait_ms": 500,
+      "metric": "aura",
+      "fields": {
+        "spell": 801013,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 3600,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            528,
+            86
+          ]
+        ]
+      },
+      "observe_source": "Lethargy 804979 (Dispel 3 Disease; 573307 makes Wilt 804982 apply it, entry enemy_applies): 'Dispelling this effect increases the dispeller's resource costs by $801013s1% for $801013d.' Lethargic 801013: Effect[0] aura 72 SPELL_AURA_MOD_POWER_COST_SCHOOL_PCT, MiscValue 127, BasePoints 99 + DieSides 1 = 100, Effect[1] aura 216, DurationIndex 28 = 5000 ms, TargetA 6 (enemy). A real Wilt at the enemy player (race 2) applies Lethargy; 3600 ms later the enemy casts Cure Disease 528 (Effect[0] SPELL_EFFECT_DISPEL MiscValue 3, TargetA 21) at itself, its only disease (Wilt 804982 is Dispel 4, Poison); 500 ms later the read on the enemy: Lethargic 801013 from the caster. Before the learn of 573307 no Lethargy is on it, so the Cure Disease is refused with SPELL_FAILED_NOTHING_TO_DISPEL (86), the one tolerated refusal; after the learn the cast is accepted (no refusal), which needs a dispellable disease. FX7 measurement before the fix (reflinked class-head worldserver 0dd4cfc2, prove measure3, both runs): the dispel was accepted and 801013 read 0, Cure Disease cost 182 before and after: no code cast 801013 (no reference in src/server or data/sql, rootcause c8 item 3). The class AuraScript aura_ascension_venomancer_lethargy (AfterDispel, bound to 804979 by spell_script_names, Venomancer ADR 0024) casts 801013 from the Venomancer at the dispeller when it is a valid attack target. Reference search 2026-12-01: coa-history spell 801013 (186 logs): 0 events; 804979: 147 SPELL_AURA_APPLIED, 510 SPELL_AURA_REFRESH, 142 SPELL_AURA_REMOVED by players in 4-5 logs; the only two logged Lethargy dispels (Sanctify 524968 on a self-applied Lethargy) are friendly, where 801013 (enemy target) cannot land; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 573307,
+      "name": "Lethargy (dispelling Lethargy doubles the dispeller's Cure Disease cost: 182 -> 364)",
+      "kind": "metric_delta",
+      "variant": "dispel_cost",
+      "label_suffix": "dispel_cost",
+      "quote": "Damage dealt by your Wilt now applies Lethargy to affected enemies.@s:804979:0@",
+      "trigger_spell": 804982,
+      "target": "enemy",
+      "measure_actor": "enemy",
+      "enemy_player_race": 2,
+      "enemy_casts": [
+        528
+      ],
+      "enemy_cast_wait_ms": 500,
+      "metric": "spell_power_cost",
+      "fields": {
+        "spell": 528
+      },
+      "before_expected": 182,
+      "expected": 364,
+      "expected_gain": 182,
+      "tolerance": 0,
+      "wait_ms": 3600,
+      "expire_ms": 500,
+      "use_time_contrast": [
+        "dispel_cost",
+        "dispel_cost_control"
+      ],
+      "void_on_cast_failure": {
+        "except": [
+          [
+            528,
+            86
+          ]
+        ]
+      },
+      "observe_source": "The route of dispel_lethargic: a real Wilt applies Lethargy 804979 to the enemy player, which dispels it with Cure Disease 528 at itself; 500 ms later the enemy's own cost of Cure Disease (SpellInfo::CalcPowerCost on the enemy, ManaCostPercentage 12 of its base mana) is read. Lethargic 801013 Effect[0] aura 72, MiscValue 127, amount +100 ($801013s1%): AuraEffect::HandleModPowerCostPCT adds 1.0f to UNIT_FIELD_POWER_COST_MULTIPLIER of every school, so int32(182 x 2.0f) = 364 after, 182 before (FX7 measurement, both runs of prove measure3: 182 before and after without the class handler). Gain +182, tolerance 0; it excludes no effect (182) and an effect applied twice (546). The zero arm is dispel_cost_control (Lethargy kept, no dispel: no increase), as the sentence ties the increase to the dispel (ADR 1194). Reference search 2026-12-01: coa-history spell 801013 (186 logs): 0 events; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 573307,
+      "name": "Lethargy (control: an enemy who keeps Lethargy pays the same Cure Disease cost)",
+      "kind": "metric_delta",
+      "variant": "dispel_cost_control",
+      "label_suffix": "dispel_cost_control",
+      "quote": "Damage dealt by your Wilt now applies Lethargy to affected enemies.@s:804979:0@",
+      "trigger_spell": 804982,
+      "target": "enemy",
+      "measure_actor": "enemy",
+      "enemy_player_race": 2,
+      "metric": "spell_power_cost",
+      "fields": {
+        "spell": 528
+      },
+      "before_expected": 182,
+      "expected": 182,
+      "expected_gain": 0,
+      "tolerance": 0,
+      "wait_ms": 4100,
+      "expire_ms": 500,
+      "use_time_contrast": [
+        "dispel_cost",
+        "dispel_cost_control"
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Zero arm of dispel_cost: the same real Wilt applies Lethargy 804979 to the enemy player, which does not dispel it; 4100 ms after the Wilt (the read time of dispel_cost) the enemy's cost of Cure Disease 528 stays 182 before and after the learn of 573307 (gain 0, tolerance 0): Lethargy alone does not raise the cost, only its dispel does (Lethargic 801013). Reference search 2026-12-01: coa-history spell 801013 (186 logs): 0 events; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 705959,
+      "name": "Toxic Expulsion (the slime strikes its target and 4 of 9 more enemies, 5 in all, on every cast)",
+      "kind": "fixed_count",
+      "variant": "slime_cap",
+      "label_suffix": "slime_cap",
+      "quote": "to $803202i enemies",
+      "expected": 4,
+      "headroom": 5,
+      "far_dummy": false,
+      "primary_distance_reads": true,
+      "cluster_yd": 2.5,
+      "radius": 5.0,
+      "cast_spell": 803202,
+      "target_rank": 803202,
+      "cast_target": "dummy",
+      "repeats": 10,
+      "settle_ms": 1100,
+      "radius_reason": "Toxic Expulsion 705959 casts its slime 803202 at the target unit (AscensionVenomancerEvents.cpp:226, Venomancer ADR 0017). 803202 MaxAffectedTargets 5 ($803202i), Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE on TARGET_UNIT_TARGET_ENEMY with TARGET_UNIT_DEST_AREA_ENEMY, EffectRadiusIndex 8 (5 yd); Effect[1] is zeroed by the contract (AscensionVenomancerContracts.cpp:246-250). The engine strikes the explicit target by TargetA and caps the area list at 5 at random after the script hook (Spell::SelectImplicitAreaTargets, RandomResize), so the target was struck on top of 5 others whenever the random cap left it out: 6 enemies (c5-B7 notes: 5 and 4 extras between runs). The class SpellScript spell_ascension_venomancer_target_cap (bound to 803202 by spell_script_names, Venomancer ADR 0023) takes the target out of the area list and caps the rest at 4, so the target and 4 others are struck: 5 in all. Ten dummies, the primary at 3 yd and nine more within 2.5 yd of it on the summon line, each read under 2.5 yd from the primary before the casts (half the 5 yd radius plus the 1.275 yd combat reach the area adds); the helper is learned and cast at the primary ten times, 1600 ms apart (500 ms margin and 1100 ms settle, past the global cooldown that refused every second cast with SPELL_FAILED_NOT_READY at 1000 ms); every cast that strikes the primary must strike exactly 4 of the nine others (per dummy, from the damage logs it receives; the widest cast is judged, so any cast of 5 extras alerts). With the old union a run of ten casts reads 4 only if the cap keeps the primary every time: (5/10)^10, about 0.1%. 803202 is DmgClass 2 (melee); the class ratings (melee hit and expertise 10000) remove misses, dodges and parries. Reference search 2026-12-01: coa-history spell 803202 and 'Toxic Expulsion' (186 logs): 0 events; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 705959,
+      "name": "Toxic Expulsion (control: below the cap the slime strikes its target and both others)",
+      "kind": "fixed_count",
+      "variant": "slime_cap_control",
+      "label_suffix": "slime_cap_control",
+      "quote": "to $803202i enemies",
+      "expected": 2,
+      "uncapped": true,
+      "primary_distance_reads": true,
+      "cluster_yd": 2.5,
+      "radius": 5.0,
+      "cast_spell": 803202,
+      "target_rank": 803202,
+      "cast_target": "dummy",
+      "repeats": 5,
+      "settle_ms": 1100,
+      "radius_reason": "Control of slime_cap: three dummies, the primary at 3 yd and two more within 2.5 yd of it (read under 2.5 yd from the primary), and one dummy beyond the 5 yd radius that must stay unhit; under the 5-target cap of 803202 every one of the five casts strikes the primary and both others (3 in all), so the class target cap (Venomancer ADR 0023) drops no enemy below the cap. Reference search 2026-12-01: coa-history spell 803202 (186 logs): 0 events; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 803525,
+      "name": "Brood Trap (control: a Venom Fang of 280 to 307 damage leaves the root)",
+      "kind": "metric_delta",
+      "variant": "root_kept",
+      "label_suffix": "root_kept",
+      "quote": "Damage caused may interrupt the effect.",
+      "trigger_spell": 803525,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "dummy_distance": 3,
+      "measure_actor": "dummy",
+      "cast_power": 100,
+      "learn": [
+        502903
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 502903,
+          "delay_ms": 1200,
+          "target": "dummy"
+        }
+      ],
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 803724,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Control of root_broken: the same trap and the same learned Venom Fang 502903 at the dummy 1200 ms later, without spell power: 280 to 307 Nature damage (no crit: DmgClass 1 under the 984954 spell crit -1000 fixture), under the 1048 damage the root 803724 absorbs before it breaks (BaseHealth 4979 / 4.75 at level 60, SpellAuraEffects.cpp:546-560, HandleBreakableCCAuraProc; rootcause c7 2b). The root of the caster is still on the dummy 3000 ms after the trap (1); no trap before (0). This is the reading the old root_broken entry took with an unlearned Venom Fang (no damage at all); here the hit lands and stays under the threshold. Reference search 2026-12-01: as root_broken; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 803525,
+      "name": "Brood Trap (control: spell power 3000 without a Venom Fang leaves the root)",
+      "kind": "metric_delta",
+      "variant": "root_kept_sp",
+      "label_suffix": "root_kept_sp",
+      "quote": "Damage caused may interrupt the effect.",
+      "trigger_spell": 803525,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "dummy_distance": 3,
+      "measure_actor": "dummy",
+      "cast_power": 100,
+      "player_spell_power": 3000,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 803724,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Control of root_broken: the same trap with spell power 3000 and no Venom Fang. The egg's damage 807611 (${$807611m1*$<scalingbp>+$spn*1.5}) lands before the missile root (rootcause c7 2a) and the Spiderlings strike after it; the root of the caster must still hold 3000 ms after the trap (1), so the break in root_broken comes from the Venom Fang above 1048 damage, not from the spell power on the egg or the Spiderlings. No trap before (0). Reference search 2026-12-01: as root_broken; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 706027,
+      "name": "Venomancy Expert (Serpent's Fang mana cost 304 -> 288)",
+      "kind": "metric_delta",
+      "variant": "cost_mana",
+      "label_suffix": "cost_mana",
+      "quote": "Reduces the cost of all spells and abilities by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 706027,
+      "target": "caster",
+      "metric": "spell_power_cost",
+      "fields": {
+        "spell": 552783
+      },
+      "before_expected": 304,
+      "expected": 288,
+      "expected_gain": -16,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "use_time_contrast": [
+        "cost_mana",
+        "cost_energy",
+        "cost_rage"
+      ],
+      "observe_source": "Venomancy Expert 706027 Effect[0] aura 72 SPELL_AURA_MOD_POWER_COST_SCHOOL_PCT, MiscValue 127 (every school), BasePoints -6 + 1 = -5 ($s1). AuraEffect::HandleModPowerCostPCT adds CalculatePct(1.0f, -5) = -0.05f to UNIT_FIELD_POWER_COST_MULTIPLIER of each school; SpellInfo::CalcPowerCost applies that multiplier to every power type and truncates int32(cost x (1 + multiplier)). Mana arm: Serpent's Fang 552783 (PowerType 0, ManaCostPercentage 20 of the base mana) costs 304 before the learn (FX7 diagnostic read of this scenario, run 20261201-101703) and int32(304 x 0.95f) = int32(288.8) = 288 after: gain -16, tolerance 0. It excludes no effect (304) and the reduction applied twice (int32(304 x 0.9f) = 273). The read calls the engine's own CalcPowerCost (ADR 1194). The sentence names all spells and abilities, so it has no honest zero arm; the arms sample the three power types the class spends (mana, Energy, Rage) under the Venomancer class key use_time_plain_cost (ADR 1421 provisional, mentor D-22). Reference search 2026-12-01: coa-history spell 706027 (186 logs): 0 events (passive); its proc 707393 Venomancy Expert: 200 SPELL_ENERGIZE of 15 in 36 logs; ~/CoaServer/reference ascension-data advancement.tsv lists 706027 as a Venomancer talent (no cost figure); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 706027,
+      "name": "Venomancy Expert (Venom Fang Energy cost 35 -> 33)",
+      "kind": "metric_delta",
+      "variant": "cost_energy",
+      "label_suffix": "cost_energy",
+      "quote": "Reduces the cost of all spells and abilities by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 706027,
+      "target": "caster",
+      "metric": "spell_power_cost",
+      "fields": {
+        "spell": 502903
+      },
+      "before_expected": 35,
+      "expected": 33,
+      "expected_gain": -2,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "use_time_contrast": [
+        "cost_mana",
+        "cost_energy",
+        "cost_rage"
+      ],
+      "observe_source": "Venomancy Expert 706027 Effect[0] aura 72 SPELL_AURA_MOD_POWER_COST_SCHOOL_PCT, MiscValue 127, BasePoints -6 + 1 = -5 ($s1): -0.05f on UNIT_FIELD_POWER_COST_MULTIPLIER of every school (AuraEffect::HandleModPowerCostPCT), applied by SpellInfo::CalcPowerCost to every power type with int32 truncation. Energy arm: Venom Fang 502903 (PowerType 3, ManaCost 35) costs 35 before the learn and int32(35 x 0.95f) = int32(33.25) = 33 after: gain -2, tolerance 0. It excludes no effect (35) and the reduction applied twice (int32(35 x 0.9f) = 31). Reference search 2026-12-01: coa-history spell 706027: 0 events (passive); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 706027,
+      "name": "Venomancy Expert (Chitin Rush Rage cost 150 -> 142)",
+      "kind": "metric_delta",
+      "variant": "cost_rage",
+      "label_suffix": "cost_rage",
+      "quote": "Reduces the cost of all spells and abilities by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 706027,
+      "target": "caster",
+      "metric": "spell_power_cost",
+      "fields": {
+        "spell": 803570
+      },
+      "before_expected": 150,
+      "expected": 142,
+      "expected_gain": -8,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "use_time_contrast": [
+        "cost_mana",
+        "cost_energy",
+        "cost_rage"
+      ],
+      "observe_source": "Venomancy Expert 706027 Effect[0] aura 72 SPELL_AURA_MOD_POWER_COST_SCHOOL_PCT, MiscValue 127, BasePoints -6 + 1 = -5 ($s1): -0.05f on UNIT_FIELD_POWER_COST_MULTIPLIER of every school (AuraEffect::HandleModPowerCostPCT), applied by SpellInfo::CalcPowerCost to every power type with int32 truncation. Rage arm: Chitin Rush 803570 (PowerType 1, ManaCost 150 = 15 Rage) costs 150 before the learn (the 707874 cost_control entry reads the same 150) and int32(150 x 0.95f) = int32(142.5) = 142 after: gain -8, tolerance 0. It excludes no effect (150) and the reduction applied twice (int32(150 x 0.9f) = 135). Reference search 2026-12-01: coa-history spell 706027: 0 events (passive); the installed /srv/coa/server-data/dbc Spell.dbc governs."
     }
   ],
   "player_observations": [],
@@ -34413,5 +34730,6 @@
     800841,
     803183,
     804980
-  ]
+  ],
+  "use_time_plain_cost": true
 }

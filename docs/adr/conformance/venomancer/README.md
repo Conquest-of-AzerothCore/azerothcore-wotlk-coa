@@ -29,3 +29,5 @@ never renumbered once published. Decisions that bind every class stay in `docs/a
 | [0020](0020-venomancer-avatar-of-shadra-copies-a-self-heal-once.md) | Avatar of Shadra copies a self heal once | accepted |
 | [0021](0021-venomancer-chrysalis-releases-twelve-heals.md) | Chrysalis releases twelve heals | accepted |
 | [0022](0022-venomancer-weakening-and-blight-venom-scale-with-spell-power.md) | Weakening Venom and Blight Venom scale with spell power | accepted |
+| [0023](0023-venomancer-toxic-expulsion-strikes-five-enemies-in-all.md) | Toxic Expulsion strikes five enemies in all | accepted |
+| [0024](0024-venomancer-dispelling-lethargy-makes-the-dispeller-lethargic.md) | Dispelling Lethargy makes the dispeller Lethargic | accepted |

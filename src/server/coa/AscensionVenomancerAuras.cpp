@@ -398,9 +398,26 @@ class aura_ascension_venomancer_target_cap : public AuraScript
         DoCheckAreaTarget += AuraCheckAreaTargetFn(aura_ascension_venomancer_target_cap::Check);
     }
 };
+uint32 constexpr Lethargic = 801013;
+class aura_ascension_venomancer_lethargy : public AuraScript
+{
+    PrepareAuraScript(aura_ascension_venomancer_lethargy);
+    void Dispel(DispelInfo* dispel)
+    {
+        Player* player = Owner(GetCaster());
+        Unit* dispeller = dispel->GetDispeller();
+        if (player && dispeller && player->IsValidAttackTarget(dispeller))
+            Cast(player,dispeller,Lethargic);
+    }
+    void Register() override
+    {
+        AfterDispel += AuraDispelFn(aura_ascension_venomancer_lethargy::Dispel);
+    }
+};
 }
 void AddSC_AscensionVenomancerAuras()
 {
     RegisterSpellScript(aura_ascension_venomancer_lifecycle);
     RegisterSpellScript(aura_ascension_venomancer_target_cap);
+    RegisterSpellScript(aura_ascension_venomancer_lethargy);
 }
