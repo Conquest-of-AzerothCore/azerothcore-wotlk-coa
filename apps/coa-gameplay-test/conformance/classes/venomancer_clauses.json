@@ -84,7 +84,7 @@
       {
         "claim": "stacking $804972u times.",
         "labels": [
-          "92143 max_stacks 804972 #0"
+          "92143 behaviour_metric_delta stacks_cap"
         ]
       },
       {
@@ -194,7 +194,7 @@
     "spell": 300678,
     "clause": "Facemelter now ticks $s2% faster",
     "labels": [
-      "300678 effect_value e1 #0"
+      "300678 behaviour_metric_delta tick_faster"
     ],
     "kind": "claim"
   },
@@ -202,7 +202,7 @@
     "spell": 300678,
     "clause": "and the duration is increased by $/1000;s1 sec.",
     "labels": [
-      "300678 effect_value e0 #1"
+      "300678 behaviour_metric_delta duration_extended"
     ],
     "kind": "claim"
   },
@@ -445,7 +445,7 @@
     "spell": 503851,
     "clause": "For $d,",
     "labels": [
-      "503851 aura_duration_ms #0"
+      "503851 behaviour_metric_delta duration_expiry"
     ],
     "kind": "claim"
   },
@@ -456,7 +456,7 @@
       {
         "claim": "all periodic damage dealt now has a $h% chance to burst",
         "labels": [
-          "503851 effect_value #1"
+          "503851 behaviour_metric_delta burst_rate"
         ]
       },
       {
@@ -1886,7 +1886,7 @@
     "spell": 630900,
     "clause": "Increases the amount of times Brood Marks can stack by $s1.",
     "labels": [
-      "630900 effect_value e0 #0"
+      "630900 behaviour_metric_delta stacks_seven"
     ],
     "kind": "claim"
   },
@@ -1941,7 +1941,7 @@
       {
         "claim": "for $d",
         "labels": [
-          "630932 spell_duration 504706 #0"
+          "504706 behaviour_metric_delta root_duration"
         ]
       },
       {
@@ -1958,7 +1958,8 @@
     "spell": 630932,
     "clause": "and inflicting ${$m1+0+$spn*0.65} Nature damage.",
     "labels": [
-      "630932 effect_value 504706e0 #1"
+      "504706 behaviour_metric_delta damage_base",
+      "504706 behaviour_metric_delta damage_sp"
     ],
     "kind": "claim"
   },
@@ -1969,7 +1970,7 @@
       {
         "claim": "within $631226d",
         "labels": [
-          "630934 spell_duration 631226 #0"
+          "630934 behaviour_metric_delta window_duration"
         ]
       },
       {
@@ -3346,7 +3347,7 @@
       {
         "claim": "within $706272d",
         "labels": [
-          "706271 spell_duration 706272 #1"
+          "706271 behaviour_metric_delta window_duration"
         ]
       }
     ],
@@ -3592,13 +3593,13 @@
       {
         "claim": "every $t1 sec",
         "labels": [
-          "707090 aura_amplitude_ms #1"
+          "707090 behaviour_metric_delta tick_period"
         ]
       },
       {
         "claim": "for $d.",
         "labels": [
-          "707090 aura_duration_ms #2"
+          "707090 behaviour_metric_delta duration_expiry"
         ]
       }
     ],
@@ -4348,7 +4349,8 @@
     "spell": 502911,
     "clause": "Sting an enemy, dealing ${$m2+0+$sps*0.25} Shadow damage",
     "labels": [
-      "502911 effect_value e1 #0"
+      "502911 behaviour_metric_delta direct_base",
+      "502911 behaviour_metric_delta direct_sp"
     ],
     "kind": "claim"
   },
@@ -4365,7 +4367,7 @@
       {
         "claim": "over $d,",
         "labels": [
-          "502911 aura_duration_ms #2"
+          "502911 behaviour_metric_delta dot_duration"
         ]
       }
     ],
@@ -4376,7 +4378,7 @@
     "spell": 502911,
     "clause": "stacking up to $u times.",
     "labels": [
-      "502911 max_stacks 502911 #3"
+      "502911 behaviour_metric_delta stacks_cap"
     ],
     "kind": "claim"
   },
@@ -5664,7 +5666,7 @@
     "spell": 804964,
     "clause": "Enrage for $d,",
     "labels": [
-      "804964 aura_duration_ms #0"
+      "804964 behaviour_metric_delta duration"
     ],
     "kind": "claim"
   },
@@ -5681,8 +5683,7 @@
     "spell": 804964,
     "clause": "your Energy regeneration by $s3%,",
     "labels": [
-      "804964 effect_value e2 #2",
-      "804964 aura_amount e2 #2"
+      "804964 behaviour_metric_delta energy_regen"
     ],
     "kind": "claim"
   },
@@ -5693,14 +5694,13 @@
       {
         "claim": "and increasing your damage dealt by $s2%",
         "labels": [
-          "804964 effect_value e1 #3",
-          "804964 aura_amount e1 #3"
+          "804964 behaviour_hit_ratio enrage_damage"
         ]
       },
       {
         "claim": "for $d.",
         "labels": [
-          "804964 aura_duration_ms #4"
+          "804964 behaviour_metric_delta duration"
         ]
       }
     ],
@@ -6294,7 +6294,8 @@
     "spell": 805104,
     "clause": "and $800293s1 yds of increased range.",
     "labels": [
-      "805104 effect_value 800293e0 #0"
+      "805104 behaviour_metric_delta range_extended",
+      "805104 behaviour_metric_delta range_capped"
     ],
     "kind": "claim"
   },
@@ -6305,7 +6306,8 @@
       {
         "claim": "Damage is increased by $s1%",
         "labels": [
-          "805104 effect_value e0 #1"
+          "805104 behaviour_hit_ratio far_damage",
+          "805104 behaviour_hit_ratio near_damage"
         ]
       },
       {
@@ -6321,7 +6323,7 @@
     "spell": 805104,
     "clause": "and spell pushback from enemy attacks is reduced by $800293s2%.",
     "labels": [
-      "805104 effect_value 800293e1 #2"
+      "805104 behaviour_metric_delta pushback_game_time"
     ],
     "kind": "claim"
   },
@@ -6332,12 +6334,14 @@
       {
         "claim": "Increases the damage of Withering Venom by $s3%",
         "labels": [
-          "805104 effect_value e2 #3"
+          "805104 behaviour_metric_delta wv_damage"
         ]
       },
       {
         "claim": "and causes it to create a Miasma.",
-        "labels": []
+        "labels": [
+          "805104 behaviour_metric_delta miasma_created"
+        ]
       }
     ],
     "kind": "claim"
@@ -6349,13 +6353,13 @@
       {
         "claim": "for $d,",
         "labels": [
-          "805104 spell_duration 570208 #5"
+          "570208 behaviour_metric_delta cloud_duration"
         ]
       },
       {
         "claim": "Create an $a yd cloud of poison at a location",
         "labels": [
-          "805104 effect_radius 570208e0 #4"
+          "570208 behaviour_metric_delta cloud_radius"
         ]
       }
     ],
@@ -6368,13 +6372,13 @@
       {
         "claim": "to $i enemies within it",
         "labels": [
-          "805104 effect_value #6"
+          "570208 cloud_targets behaviour_fixed_count"
         ]
       },
       {
         "claim": "every $t1 sec",
         "labels": [
-          "805104 aura_amplitude_ms #7"
+          "570208 behaviour_metric_delta tick_period"
         ]
       },
       {
@@ -7054,7 +7058,7 @@
       {
         "claim": "within $d",
         "labels": [
-          "806603 spell_duration 806602 #2"
+          "806602 behaviour_metric_delta window_duration"
         ]
       },
       {
@@ -7086,7 +7090,7 @@
     "spell": 806603,
     "clause": "stacking $u times.",
     "labels": [
-      "806603 max_stacks 806602 #5"
+      "806602 behaviour_metric_delta stacks_cap"
     ],
     "kind": "claim"
   },
