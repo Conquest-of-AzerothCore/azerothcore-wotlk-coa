@@ -53,7 +53,9 @@
  *     of 2026-08-02 and 2026-08-24 it only casts Seeking Shadow Bolts (2118556,
  *     4s, interruptible) over and over, while every 4s each player takes a
  *     Seeking Shadow Bolt (2118551 by difficulty) until the shade dies; an
- *     interrupted cast does not stop them.
+ *     interrupted cast does not stop them. Its cast aims at a cursed player,
+ *     otherwise at a random player, never at a pet or guardian (tester,
+ *     round 13).
  */
 
 #include "CreatureScript.h"
@@ -628,7 +630,7 @@ namespace
             }).Schedule(0ms, [this](TaskContext bar)
             {
                 if (!me->HasUnitState(UNIT_STATE_CASTING))
-                    if (Unit* target = me->GetVictim() ? me->GetVictim() : SelectTarget(SelectTargetMethod::Random, 0))
+                    if (Unit* target = BarTarget())
                         me->CastSpell(target, SPELL_SEEKING_SHADOW_BOLTS_BAR, TRIGGERED_IGNORE_AURA_INTERRUPT_FLAGS);
                 bar.Repeat(500ms);
             }).Schedule(1s, [this](TaskContext aggro)
@@ -650,6 +652,13 @@ namespace
         }
 
     private:
+        Unit* BarTarget()
+        {
+            if (Unit* cursed = SelectTarget(SelectTargetMethod::Random, 0, 0.0f, true, true, SPELL_DELUSIONS_VISION))
+                return cursed;
+            return SelectTarget(SelectTargetMethod::Random, 0, 0.0f, true);
+        }
+
         TaskScheduler _scheduler;
     };
 
