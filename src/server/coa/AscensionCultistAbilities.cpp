@@ -84,6 +84,8 @@ public:
             result = SPELL_FAILED_NO_POWER;
         if (info->Id == 520345 && spell->m_targets.GetUnitTarget() == player)
             result = SPELL_FAILED_BAD_TARGETS;
+        if (info->HasEffect(SPELL_EFFECT_CHARGE_DEST) && spell->GetCaster()->HasUnitState(UNIT_STATE_ROOT))
+            result = SPELL_FAILED_ROOTED;
     }
     void OnSpellBeforeEffects(Spell* spell, Unit* caster, SpellInfo const* info) override
     {

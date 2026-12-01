@@ -618,10 +618,39 @@ class spell_coa_summon_hearty_heart : public SpellScript
     }
 };
 
-class spell_coa_petrifying_gaze : public SpellScript
+class ConeCastPoseRelease : public BasicEvent
 {
-    PrepareSpellScript(spell_coa_petrifying_gaze);
+public:
+    explicit ConeCastPoseRelease(Creature* caster) : _caster(caster) { }
 
+    bool Execute(uint64, uint32) override
+    {
+        _caster->ClearUnitState(UNIT_STATE_ROTATING);
+        if (!_caster->IsAlive())
+            return true;
+
+        _caster->SetControlled(false, UNIT_STATE_ROOT);
+        if (Unit* victim = _caster->GetVictim())
+        {
+            _caster->SetGuidValue(UNIT_FIELD_TARGET, victim->GetGUID());
+            _caster->SetInFront(victim);
+        }
+        return true;
+    }
+
+private:
+    Creature* _caster;
+};
+
+class spell_coa_cone_locked_at_cast_start : public SpellScript
+{
+    PrepareSpellScript(spell_coa_cone_locked_at_cast_start);
+
+public:
+    explicit spell_coa_cone_locked_at_cast_start(uint32 holdAfterCastMs) : _holdAfterCastMs(holdAfterCastMs) { }
+
+private:
+    uint32 _holdAfterCastMs;
     float _facing = 0.0f;
     bool _locked = false;
 
@@ -632,6 +661,8 @@ class spell_coa_petrifying_gaze : public SpellScript
             {
                 _facing = caster->GetOrientation();
                 _locked = true;
+                if (Creature* creature = caster->ToCreature())
+                    creature->FocusTarget(GetSpell(), creature);
             }
         return SPELL_CAST_OK;
     }
@@ -642,7 +673,9 @@ class spell_coa_petrifying_gaze : public SpellScript
         if (!_locked || !caster)
             return;
 
-        float const halfAngle = float(M_PI) * 24.0f / 360.0f;
+        SpellCone const* cone = sSpellMgr->GetSpellCone(GetSpellInfo()->Id);
+        float const coneDegrees = cone ? static_cast<float>(cone->cone_degrees) : 24.0f;
+        float const halfAngle = float(M_PI) * coneDegrees / 360.0f;
         float const facing = _facing;
         targets.remove_if([caster, facing, halfAngle](WorldObject* target)
         {
@@ -653,17 +686,31 @@ class spell_coa_petrifying_gaze : public SpellScript
         });
     }
 
+    void HoldPose()
+    {
+        Creature* caster = GetCaster() ? GetCaster()->ToCreature() : nullptr;
+        if (!_holdAfterCastMs || !caster || !caster->IsAlive())
+            return;
+
+        caster->SetGuidValue(UNIT_FIELD_TARGET, ObjectGuid::Empty);
+        caster->AddUnitState(UNIT_STATE_ROTATING);
+        caster->SetControlled(true, UNIT_STATE_ROOT);
+        caster->m_Events.AddEventAtOffset(new ConeCastPoseRelease(caster), Milliseconds(_holdAfterCastMs));
+    }
+
     void Register() override
     {
-        OnCheckCast += SpellCheckCastFn(spell_coa_petrifying_gaze::LockFacing);
-        OnObjectAreaTargetSelect += SpellObjectAreaTargetSelectFn(spell_coa_petrifying_gaze::FilterCone, EFFECT_0,
-            TARGET_UNIT_CONE_ENEMY_24);
+        OnCheckCast += SpellCheckCastFn(spell_coa_cone_locked_at_cast_start::LockFacing);
+        OnObjectAreaTargetSelect += SpellObjectAreaTargetSelectFn(spell_coa_cone_locked_at_cast_start::FilterCone,
+            EFFECT_ALL, TARGET_UNIT_CONE_ENEMY_24);
+        AfterCast += SpellCastFn(spell_coa_cone_locked_at_cast_start::HoldPose);
     }
 };
 
 void AddSC_CoADungeonBossSpells()
 {
-    RegisterSpellScript(spell_coa_petrifying_gaze);
+    RegisterSpellScriptWithArgs(spell_coa_cone_locked_at_cast_start, "spell_coa_petrifying_gaze", 1200u);
+    RegisterSpellScriptWithArgs(spell_coa_cone_locked_at_cast_start, "spell_coa_elydna_wind", 1200u);
     RegisterSpellScript(spell_coa_summon_hearty_heart);
     RegisterSpellScript(spell_coa_krastinov_ghoulish_potion);
     RegisterSpellScript(spell_coa_massive_fire_nova);

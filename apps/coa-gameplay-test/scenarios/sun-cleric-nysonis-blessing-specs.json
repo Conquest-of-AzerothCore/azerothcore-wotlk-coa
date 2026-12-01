@@ -1,0 +1,375 @@
+{
+  "schema": 1,
+  "name": "Sun Cleric: Nysoni's Blessing rewards Piety, Blessings and Valkyrie on Dawn",
+  "contract": [
+    "Nysoni's Blessing 520639 gave a Piety, Blessings or Valkyrie Sun Cleric nothing when Dawn activated: it checked",
+    "500207, 500209 and 680627, which no specialization grants. ChrSpecs 46, 98 and 47 grant the identity spells 92135,",
+    "92136 and 707072 through their CharacterAdvancement entries 4046, 4047 and 9901. Dawn 807440 must give Piety Pious",
+    "Flames 520644, Blessings Holy Blessing 520645 and Valkyrie Power of the Val'kyr 520646, only its own reward, and",
+    "nothing without the talent. Seraphim is covered by sun-cleric-nysonis-blessing-seraphim-11431."
+  ],
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "piety",
+      "race": 1,
+      "class": 27,
+      "level": 60
+    },
+    {
+      "id": "blessings",
+      "race": 1,
+      "class": 27,
+      "level": 60
+    },
+    {
+      "id": "valkyrie",
+      "race": 1,
+      "class": 27,
+      "level": 60
+    },
+    {
+      "id": "control",
+      "race": 1,
+      "class": 27,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login and class synchronisation settle",
+      "ms": 3000
+    },
+    {
+      "action": "specialization",
+      "label": "piety takes specialization 46",
+      "actor": "piety",
+      "id": 46
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: piety knows the identity spell",
+      "actor": "piety",
+      "metric": "knows_spell",
+      "spell": 92135,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "learn",
+      "actor": "piety",
+      "spell": 520639
+    },
+    {
+      "action": "learn",
+      "actor": "piety",
+      "spell": 804584
+    },
+    {
+      "action": "set_aura",
+      "actor": "piety",
+      "spell": 500149,
+      "stacks": 20
+    },
+    {
+      "action": "set_aura",
+      "actor": "piety",
+      "spell": 704396,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "piety",
+      "spell": 804584
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Dawn is active for piety",
+      "actor": "piety",
+      "metric": "aura",
+      "spell": 807440,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "piety gets no other specialization's reward (520641)",
+      "actor": "piety",
+      "metric": "aura",
+      "spell": 520641,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "FIX: Dawn grants Pious Flames",
+      "actor": "piety",
+      "metric": "aura",
+      "spell": 520644,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "piety gets no other specialization's reward (520645)",
+      "actor": "piety",
+      "metric": "aura",
+      "spell": 520645,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "piety gets no other specialization's reward (520646)",
+      "actor": "piety",
+      "metric": "aura",
+      "spell": 520646,
+      "equals": 0
+    },
+    {
+      "action": "specialization",
+      "label": "blessings takes specialization 98",
+      "actor": "blessings",
+      "id": 98
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: blessings knows the identity spell",
+      "actor": "blessings",
+      "metric": "knows_spell",
+      "spell": 92136,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "learn",
+      "actor": "blessings",
+      "spell": 520639
+    },
+    {
+      "action": "learn",
+      "actor": "blessings",
+      "spell": 804584
+    },
+    {
+      "action": "set_aura",
+      "actor": "blessings",
+      "spell": 500149,
+      "stacks": 20
+    },
+    {
+      "action": "set_aura",
+      "actor": "blessings",
+      "spell": 704396,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "blessings",
+      "spell": 804584
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Dawn is active for blessings",
+      "actor": "blessings",
+      "metric": "aura",
+      "spell": 807440,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "blessings gets no other specialization's reward (520641)",
+      "actor": "blessings",
+      "metric": "aura",
+      "spell": 520641,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "blessings gets no other specialization's reward (520644)",
+      "actor": "blessings",
+      "metric": "aura",
+      "spell": 520644,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "FIX: Dawn grants Holy Blessing",
+      "actor": "blessings",
+      "metric": "aura",
+      "spell": 520645,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "blessings gets no other specialization's reward (520646)",
+      "actor": "blessings",
+      "metric": "aura",
+      "spell": 520646,
+      "equals": 0
+    },
+    {
+      "action": "specialization",
+      "label": "valkyrie takes specialization 47",
+      "actor": "valkyrie",
+      "id": 47
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: valkyrie knows the identity spell",
+      "actor": "valkyrie",
+      "metric": "knows_spell",
+      "spell": 707072,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "learn",
+      "actor": "valkyrie",
+      "spell": 520639
+    },
+    {
+      "action": "learn",
+      "actor": "valkyrie",
+      "spell": 804584
+    },
+    {
+      "action": "set_aura",
+      "actor": "valkyrie",
+      "spell": 500149,
+      "stacks": 20
+    },
+    {
+      "action": "set_aura",
+      "actor": "valkyrie",
+      "spell": 704396,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "valkyrie",
+      "spell": 804584
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Dawn is active for valkyrie",
+      "actor": "valkyrie",
+      "metric": "aura",
+      "spell": 807440,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "valkyrie gets no other specialization's reward (520641)",
+      "actor": "valkyrie",
+      "metric": "aura",
+      "spell": 520641,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "valkyrie gets no other specialization's reward (520644)",
+      "actor": "valkyrie",
+      "metric": "aura",
+      "spell": 520644,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "valkyrie gets no other specialization's reward (520645)",
+      "actor": "valkyrie",
+      "metric": "aura",
+      "spell": 520645,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "FIX: Dawn grants Power of the Val'kyr",
+      "actor": "valkyrie",
+      "metric": "aura",
+      "spell": 520646,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "specialization",
+      "label": "control takes specialization 46",
+      "actor": "control",
+      "id": 46
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: control knows the identity spell",
+      "actor": "control",
+      "metric": "knows_spell",
+      "spell": 92135,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "learn",
+      "actor": "control",
+      "spell": 804584
+    },
+    {
+      "action": "set_aura",
+      "actor": "control",
+      "spell": 500149,
+      "stacks": 20
+    },
+    {
+      "action": "set_aura",
+      "actor": "control",
+      "spell": 704396,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 804584
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Dawn is active for control",
+      "actor": "control",
+      "metric": "aura",
+      "spell": 807440,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "control gets no other specialization's reward (520641)",
+      "actor": "control",
+      "metric": "aura",
+      "spell": 520641,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "control gets no other specialization's reward (520644)",
+      "actor": "control",
+      "metric": "aura",
+      "spell": 520644,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "control gets no other specialization's reward (520645)",
+      "actor": "control",
+      "metric": "aura",
+      "spell": 520645,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "control gets no other specialization's reward (520646)",
+      "actor": "control",
+      "metric": "aura",
+      "spell": 520646,
+      "equals": 0
+    }
+  ]
+}

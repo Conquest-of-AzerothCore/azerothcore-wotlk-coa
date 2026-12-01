@@ -1,4 +1,5 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
+#include "AscensionBattlegroundCombat.h"
 #include "AscensionSunCleric.h"
 #include "AscensionSunClericData.h"
 #include "AscensionSunClericDevotion.h"
@@ -28,7 +29,8 @@ public:
             if (row.spell == info->Id && row.effect == index)
             {
                 float const bonusPercent = Amount(SUN_CLERIC_GRACE, dawnsear ? 0 : 1) / 100.0f;
-                int32 const spellPower = std::max(0, player->SpellBaseDamageBonusDone(info->GetSchoolMask()));
+                int32 const spellPower = std::max(0,
+                    AscensionBattlegroundCombat::StatTermReader(player, info, index).SpellPower(info->GetSchoolMask()));
                 if (dawnsear && row.sp != 0.0f)
                     value += row.sp * spellPower * bonusPercent;
                 else if (!dawnsear && sunflare)

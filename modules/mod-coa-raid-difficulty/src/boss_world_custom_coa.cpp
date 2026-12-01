@@ -2259,6 +2259,143 @@ namespace
         ObjectGuid _target;
     };
 
+    // ----------------------------------------------------- Kaldros Depthbreaker
+    enum KaldrosSpells
+    {
+        SPELL_TIDAL_CRASH       = 700137,
+        SPELL_CARAPACE_CRUSHER  = 700139,
+        SPELL_TIDAL_RUPTURE     = 700120,
+        SPELL_DROWN             = 700130,
+        SPELL_WATERLOGGED       = 700121,
+        SPELL_ROCKFALL          = 700126,
+        SPELL_CRUSHING_ROCKS    = 700128,
+        SPELL_SEISMIC_SMASH     = 700129,
+        SPELL_SWELLING_ANGER    = 700136,
+
+        NPC_KALDROS_CRAB        = 978083,
+    };
+
+    constexpr uint32 KALDROS_CRAB_PCT = 85;
+
+    enum KaldrosEvents
+    {
+        EK2_CRASH = 1, EK2_RUPTURE, EK2_DROWN, EK2_WATERLOGGED, EK2_ROCKFALL, EK2_CRUSH, EK2_SMASH
+    };
+
+    struct boss_kaldros_coa : public custom_world_boss_coa
+    {
+        explicit boss_kaldros_coa(Creature* creature) : custom_world_boss_coa(creature), _summons(creature) { }
+
+        void Reset() override
+        {
+            custom_world_boss_coa::Reset();
+            _angry = false;
+            _crab = false;
+            _summons.DespawnAll();
+            ApplyFlexHealth(me);
+        }
+
+        void JustEngagedWith(Unit* who) override
+        {
+            ApplyFlexHealth(me);
+            custom_world_boss_coa::JustEngagedWith(who);
+        }
+
+        void JustDied(Unit* /*killer*/) override { _summons.DespawnAll(); }
+
+        void JustSummoned(Creature* summon) override
+        {
+            _summons.Summon(summon);
+            if (Unit* t = SelectTarget(SelectTargetMethod::Random, 0, 100.0f, true))
+                summon->AI()->AttackStart(t);
+        }
+
+        void SummonedCreatureDespawn(Creature* summon) override { _summons.Despawn(summon); }
+
+        void Schedule() override
+        {
+            events.ScheduleEvent(EK2_CRASH, 8s);
+            events.ScheduleEvent(EK2_RUPTURE, 12s);
+            events.ScheduleEvent(EK2_WATERLOGGED, 18s);
+            events.ScheduleEvent(EK2_DROWN, 25s);
+            events.ScheduleEvent(EK2_ROCKFALL, 30s);
+            events.ScheduleEvent(EK2_CRUSH, 38s);
+            events.ScheduleEvent(EK2_SMASH, 20s);
+        }
+
+        void Execute(uint32 eventId) override
+        {
+            switch (eventId)
+            {
+                case EK2_CRASH:
+                    if (Unit* t = RandomPlayer())
+                        DoCast(t, SPELL_TIDAL_CRASH);
+                    events.Repeat(15s);
+                    break;
+                case EK2_RUPTURE: DoCastAOE(SPELL_TIDAL_RUPTURE); events.Repeat(20s); break;
+                case EK2_WATERLOGGED:
+                    if (Unit* t = RandomPlayer())
+                        DoCast(t, SPELL_WATERLOGGED);
+                    events.Repeat(25s);
+                    break;
+                case EK2_DROWN: DoCastAOE(SPELL_DROWN); events.Repeat(30s); break;
+                case EK2_ROCKFALL:
+                    if (Unit* t = RandomPlayer(false))
+                        CastAt(t->GetPosition(), SPELL_ROCKFALL);
+                    events.Repeat(30s);
+                    break;
+                case EK2_CRUSH: DoCastAOE(SPELL_CRUSHING_ROCKS); events.Repeat(35s); break;
+                case EK2_SMASH: DoCastAOE(SPELL_SEISMIC_SMASH); events.Repeat(35s); break;
+            }
+        }
+
+        void DamageTaken(Unit* attacker, uint32& damage, DamageEffectType type, SpellSchoolMask school) override
+        {
+            custom_world_boss_coa::DamageTaken(attacker, damage, type, school);
+            if (!_crab && me->HealthBelowPctDamaged(KALDROS_CRAB_PCT, damage))
+            {
+                _crab = true;
+                me->SummonCreature(NPC_KALDROS_CRAB, me->GetNearPosition(6.0f, frand(0.0f, 2 * float(M_PI))),
+                    TEMPSUMMON_CORPSE_TIMED_DESPAWN, 10000);
+            }
+            if (!_angry && me->HealthBelowPctDamaged(30, damage))
+            {
+                _angry = true;
+                DoCastSelf(SPELL_SWELLING_ANGER, true);
+            }
+        }
+
+    private:
+        bool _angry = false;
+        bool _crab = false;
+        SummonList _summons;
+    };
+
+    struct npc_kaldros_crab_coa : public custom_world_boss_coa
+    {
+        explicit npc_kaldros_crab_coa(Creature* creature) : custom_world_boss_coa(creature) { }
+
+        void Reset() override
+        {
+            custom_world_boss_coa::Reset();
+            ApplyFlexHealth(me);
+        }
+
+        void JustEngagedWith(Unit* who) override
+        {
+            ApplyFlexHealth(me);
+            custom_world_boss_coa::JustEngagedWith(who);
+        }
+
+        void Schedule() override { events.ScheduleEvent(1, 5s); }
+
+        void Execute(uint32 /*eventId*/) override
+        {
+            DoCastVictim(SPELL_CARAPACE_CRUSHER);
+            events.Repeat(8s);
+        }
+    };
+
     // ------------------------------------------------------------ Trut-K'hahn
     enum TrutSpells
     {
@@ -2486,4 +2623,8 @@ void AddCoaCustomWorldBossScripts()
     new custom_script<npc_custom_add_coa>("npc_custom_add_coa");
     new custom_script<boss_trut_khahn_coa>("boss_trut_khahn_coa");
     new custom_script<npc_feather_storm_coa>("npc_feather_storm_coa");
+    new custom_script<boss_kaldros_coa>("boss_kaldros_coa");
+    new custom_script<npc_kaldros_crab_coa>("npc_kaldros_crab_coa");
+    void AddCoaKaldrosInstanceScripts();
+    AddCoaKaldrosInstanceScripts();
 }

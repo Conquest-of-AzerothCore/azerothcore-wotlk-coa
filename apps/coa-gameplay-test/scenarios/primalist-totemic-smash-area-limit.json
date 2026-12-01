@@ -1,0 +1,191 @@
+{
+  "schema": 1,
+  "name": "Primalist Totemic Smash area strikes at most 5 enemies, its target among them",
+  "contract": [
+    "Tooltip 800178: the area damage reaches up to $500945i enemies, which 500945 sets to 5; the smashed target is",
+    "one of them, so four more enemies are struck, the nearest to the target first. Eight more enemies stand within",
+    "4 yards of the target. CONTROL: the target takes the strike."
+  ],
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "prim",
+      "race": 1,
+      "class": 31,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "t",
+      "owner": "prim",
+      "entry": 28168,
+      "level": 60,
+      "health": 500000,
+      "distance": 3
+    },
+    {
+      "id": "m1",
+      "owner": "prim",
+      "entry": 28168,
+      "level": 60,
+      "health": 500000,
+      "distance": 3.5
+    },
+    {
+      "id": "m2",
+      "owner": "prim",
+      "entry": 28168,
+      "level": 60,
+      "health": 500000,
+      "distance": 4.0
+    },
+    {
+      "id": "m3",
+      "owner": "prim",
+      "entry": 28168,
+      "level": 60,
+      "health": 500000,
+      "distance": 4.5
+    },
+    {
+      "id": "m4",
+      "owner": "prim",
+      "entry": 28168,
+      "level": 60,
+      "health": 500000,
+      "distance": 5.0
+    },
+    {
+      "id": "m5",
+      "owner": "prim",
+      "entry": 28168,
+      "level": 60,
+      "health": 500000,
+      "distance": 5.5
+    },
+    {
+      "id": "m6",
+      "owner": "prim",
+      "entry": 28168,
+      "level": 60,
+      "health": 500000,
+      "distance": 6.0
+    },
+    {
+      "id": "m7",
+      "owner": "prim",
+      "entry": 28168,
+      "level": 60,
+      "health": 500000,
+      "distance": 6.5
+    },
+    {
+      "id": "m8",
+      "owner": "prim",
+      "entry": 28168,
+      "level": 60,
+      "health": 500000,
+      "distance": 7.0
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "learn",
+      "actor": "prim",
+      "spell": 196
+    },
+    {
+      "action": "add_item",
+      "actor": "prim",
+      "item": 37
+    },
+    {
+      "action": "equip",
+      "actor": "prim",
+      "item": 37,
+      "slot": 15
+    },
+    {
+      "action": "learn",
+      "actor": "prim",
+      "spell": 802557
+    },
+    {
+      "action": "set_power",
+      "actor": "prim",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "prim",
+      "spell": 802557,
+      "target": "t"
+    },
+    {
+      "action": "wait",
+      "ms": 800
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the target takes Totemic Smash",
+      "actor": "prim",
+      "metric": "spell_damage_count",
+      "spell": 802557,
+      "target": "t",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Five enemies take Totemic Smash in all",
+      "actor": "prim",
+      "metric": "spell_damage_count",
+      "spell": 802557,
+      "equals": 5
+    },
+    {
+      "action": "assert",
+      "label": "The nearest other enemy is struck",
+      "actor": "prim",
+      "metric": "spell_damage_count",
+      "spell": 802557,
+      "target": "m1",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The fourth nearest other enemy is struck",
+      "actor": "prim",
+      "metric": "spell_damage_count",
+      "spell": 802557,
+      "target": "m4",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The fifth nearest other enemy is spared",
+      "actor": "prim",
+      "metric": "spell_damage_count",
+      "spell": 802557,
+      "target": "m5",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "The farthest enemy is spared",
+      "actor": "prim",
+      "metric": "spell_damage_count",
+      "spell": 802557,
+      "target": "m8",
+      "equals": 0
+    }
+  ]
+}

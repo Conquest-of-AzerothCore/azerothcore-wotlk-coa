@@ -57,6 +57,7 @@ from tooltip_readings import player_tooltip_readings, reading_band, reading_for
 from passives import PASSIVE_DELTA, VERSUS_AURA_STATE, cleaned_tooltip, family_spells, literal_token
 from proc_avoided import attack_imbalance
 from proc_critical import control_verdict as critical_control_verdict
+from proc_target_state import missing as target_state_missing
 from proc_stacks import (STACK_EVENTS, baseline_held as stack_baseline_held, capped as stack_capped,
                          part_offset as stack_part_offset)
 from procs import (AMBIGUOUS_TOOLTIP, CAST, CHANCE_KIND, DELTA_CHECK, DELTA_SANITY_FACTOR, PER_TRIGGER, PERCENT_KIND,
@@ -65,6 +66,7 @@ from profile import (DBC_DIR, WEAPON_REQUIREMENT_FIELDS, armed, caster_stats_fro
                      require_server_sha, server_requirement)
 from questions import (DATA_ISSUE, READINGS_QUESTION, SERVER_BEHAVIOUR, TEXT_QUESTION, TOOLTIP_VALUE, asked, cleaned,
                        questions, spell_name, write_questions)
+from short import scaled_manifest
 from stack import (ADDS, MEASURED, MELEE_SOURCE, MINIMUM_PASSES, MULTIPLIES, STACK_CHECKS, STACK_DPS, STACK_SOURCE,
                    TALENT_DELTA, TWO_SIDED_99, levers, mean_interval, ratio_interval, student_t_quantile)
 from tooltip import (PERMANENT_DURATION_MS, CasterStats, Displayed, ForcedPoints, Readout, Records, Tooltip,
@@ -152,7 +154,7 @@ CALC_VALUE_STATUS = 'calc_value_status'
 PERCENT_POINT_METRICS = frozenset({'melee_crit_chance', 'melee_crit_chance_refreshed', 'spell_crit_chance',
                                    'melee_hit_chance', 'spell_hit_chance', 'parry_chance', 'dodge_chance',
                                    'spell_done_crit_chance'})
-FRACTIONAL_METRICS = PERCENT_POINT_METRICS | {'weapon_damage_min'}
+FRACTIONAL_METRICS = PERCENT_POINT_METRICS | {'weapon_damage_min', 'weapon_damage_max'}
 FRACTIONAL_FLOOR = 0.01
 RATE_METRICS = frozenset({'run_speed_rate'})
 PERCENT_POINTS_PER_RATE = 100.0
@@ -1704,7 +1706,7 @@ def judge_proc(manifest: dict, parts: list[ProcPart], tooltips: TooltipSource) -
     totals = dict.fromkeys(wanted[1:], 0.0)
     events = 0.0
     counted, without_aura, unmeasured, reasons, ungranted, spoiled = [], [], [], [], [], []
-    imbalanced = []
+    imbalanced, stateless = [], []
     granted = 0
     per_part: list[tuple[dict[str, float], float]] = []
     baseline_trials = baseline_events = None
@@ -1736,6 +1738,8 @@ def judge_proc(manifest: dict, parts: list[ProcPart], tooltips: TooltipSource) -
                               f'so a capped gain was not read)')
         elif heal_guards and heal_spoiled(heal_guards, run):
             spoiled.append(f'{run.key} ({heal_spoiled(heal_guards, run)})')
+        elif target_state_missing(part.model, run.values):
+            stateless.append(f'{run.key} ({target_state_missing(part.model, run.values)})')
         elif balance and attack_imbalance(balance, run.values):
             imbalanced.append(f'{run.key} ({attack_imbalance(balance, run.values)})')
         elif values[0] <= 0:
@@ -1776,6 +1780,10 @@ def judge_proc(manifest: dict, parts: list[ProcPart], tooltips: TooltipSource) -
                        explanation=f'not every heal of the trigger was an effective heal on the ally in '
                                    f'{", ".join(spoiled)}: the trials would hold heals that never roll, so the proc '
                                    f'rate is not judged')
+    if stateless:
+        return replace(base, status='unmeasured', expected=0.0,
+                       explanation=f'the dummy did not hold the trigger\'s health state through the trials in '
+                                   f'{", ".join(stateless)}: refused or ungated casts, so the proc rate is not judged')
     if trigger_hits:
         return replace(base, status='alert', expected=0.0,
                        explanation=f'the trigger {trigger} landed hits of its own in {", ".join(trigger_hits)}, '
@@ -3770,6 +3778,10 @@ def behaviour_leech_ratio_verdict(base: Verdict, run: Run, model: dict) -> Verdi
                        explanation=f'{model["damage_label"]} measured {damage:g}; a ratio needs a positive damage '
                                    f'amount')
     actual_heal = heal - baseline
+    if model.get('periodic_damage') and actual_heal <= 0:
+        return replace(base, status='unmeasured', measured=actual_heal,
+                       explanation=f'{model["heal_label"]} measured {heal:g} ({baseline:g} in the control): no '
+                                   f'periodic tick landed, so the periodic/hit ratio is not shown')
     ratio = actual_heal / damage
     expected_ratio = float(model['expected'])
     delta = actual_heal - damage
@@ -4611,6 +4623,19 @@ def behaviour_charge_recharge_verdict(base: Verdict, run: Run, model: dict) -> V
     missing = next((label for label, value in values.items() if value is None), None)
     if missing:
         return replace(base, explanation=missing_measurement(run, missing))
+    for label in (*model.get('setup_aura_labels', ()), *model.get('cancel_aura_labels', ())):
+        if run.values.get(label) is None:
+            return replace(base, explanation=missing_measurement(run, label))
+    for label in model.get('setup_aura_labels', ()):
+        if float(run.values[label]) <= 0:
+            return replace(base, status='unmeasured', expected=1.0,
+                           explanation=f'{label} {float(run.values[label]):g}: the setup cast left no aura on the '
+                                       f'caster, so the charges were not spent in the stated state')
+    for label in model.get('cancel_aura_labels', ()):
+        if float(run.values[label]) > 0:
+            return replace(base, status='unmeasured', expected=1.0,
+                           explanation=f'{label} {float(run.values[label]):g}: the cancel left the aura on the caster, '
+                                       f'so a refused cast does not show a spent charge')
     max_charges = int(model['max_charges'])
     initial = values[model['initial_label']]
     attempts = [values[label] for label in model['attempt_labels']]
@@ -4700,6 +4725,13 @@ def behaviour_threat_slope_verdict(base: Verdict, run: Run, model: dict) -> Verd
         return replace(base, explanation=missing_measurement(run, missing))
     cast, before, after, threat = (float(run.values[label]) for label in labels)
     expected = float(model['expected'])
+    for label in model.get('setup_aura_labels', ()):
+        if run.values.get(label) is None:
+            return replace(base, explanation=missing_measurement(run, label))
+        if float(run.values[label]) <= 0:
+            return replace(base, status='unmeasured', expected=expected,
+                           explanation=f'{label} {float(run.values[label]):g}: the setup cast left no aura on the '
+                                       f'caster, so the trial is void')
     for label in model.get('unlanded_labels', ()):
         if run.values.get(label) is None:
             return replace(base, explanation=missing_measurement(run, label))
@@ -6469,7 +6501,7 @@ def pooled_parts(check: str, model: dict | None) -> bool:
 
 def evaluate(manifest_path: Path, results_dir: Path, *, tooltips: TooltipSource | None = None,
              hit_model: HitModelSource | None = None, build: str | None = None) -> Comparison:
-    manifest = json.loads(Path(manifest_path).read_text(encoding='utf-8'))
+    manifest = scaled_manifest(json.loads(Path(manifest_path).read_text(encoding='utf-8')))
     if 'spell_dbc_sha256' in manifest:
         require_server_sha(manifest['spell_dbc_sha256'], str(manifest_path))
     runs, missing = load_runs(manifest, Path(results_dir))

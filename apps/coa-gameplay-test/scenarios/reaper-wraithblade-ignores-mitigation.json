@@ -1,0 +1,3557 @@
+{
+  "schema": 1,
+  "name": "Reaper Wraithblade ignores resistances, absorption and invulnerability (806823)",
+  "contract": "Reaper ADR 0026 regression (Wraithblade 806823, claim 348): the tooltip says the strike deals its damage \"ignoring resistances, absorption, and invulnerability effects\". The Reaper contract sets AscensionIgnoreAbsorbAndResistance on every rank of the chain of 805258, so Unit::CalcAbsorbResist leaves the hit whole; the DBC already marks every rank SPELL_ATTR0_NO_IMMUNITIES and SPELL_ATTR2_NO_SCHOOL_IMMUNITIES. Control: Soul Strike 500646, a Shadow weapon strike of the same class without the contract or those attributes. Six level-60 Reapers (Heavy Spear 15811, hit and expertise ratings 10000), each with its own level-60 dummy 36 in front and no target resistance fixture (823764 is not used): the dummy resists Shadow (spell_resist_chance school 5 above 0). Resistance arms, 30 casts each: wb records 0 resisted hits and 0 resisted damage over 30 hits; ss records at least one partly resisted hit. Absorption arms, 10 casts each: Staffguard 706583 (aura 69, every school) is set on the dummy before each cast with its amount fixed at 100000; after each Wraithblade the shield still reads 100000 and spell_absorb_total is 0, while Soul Strike reports absorbed damage. Invulnerability arms, 5 casts each: Divine Shield 642 (aura 39 school immunity, every school) is set on the dummy before each cast; all 5 Wraithblades deal damage, no Soul Strike does. Live (coa-history, 186 logs): Wraithblade 578 hits with 0 resisted and 0 absorbed; Soul Strike 500646 partly resisted on 2 of 14 hits in the same logs.",
+  "timeout_ms": 600000,
+  "players": [
+    {
+      "id": "wb",
+      "race": 1,
+      "class": 30,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "ss",
+      "race": 1,
+      "class": 30,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "wb_shield",
+      "race": 1,
+      "class": 30,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "ss_shield",
+      "race": 1,
+      "class": 30,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "wb_immune",
+      "race": 1,
+      "class": 30,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "ss_immune",
+      "race": 1,
+      "class": 30,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy_wb",
+      "owner": "wb",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "dx": 3.0,
+      "dy": -1.25,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "dummy_ss",
+      "owner": "ss",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "dx": 3.0,
+      "dy": -0.75,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "dummy_wb_shield",
+      "owner": "wb_shield",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "dx": 3.0,
+      "dy": -0.25,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "dummy_ss_shield",
+      "owner": "ss_shield",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "dx": 3.0,
+      "dy": 0.25,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "dummy_wb_immune",
+      "owner": "wb_immune",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "dx": 3.0,
+      "dy": 0.75,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "dummy_ss_immune",
+      "owner": "ss_immune",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "dx": 3.0,
+      "dy": 1.25,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "settle",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "wb",
+      "item": 15811
+    },
+    {
+      "action": "equip",
+      "actor": "wb",
+      "item": 15811,
+      "slot": 15
+    },
+    {
+      "action": "set_skill",
+      "actor": "wb",
+      "skill": 106,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "wb",
+      "skill": 107,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "wb",
+      "skill": 108,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "wb",
+      "skill": 229,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "wb",
+      "spell": 806823
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "wb equipped_item 15",
+      "actor": "wb",
+      "metric": "equipped_item",
+      "slot": 15,
+      "equals": 15811
+    },
+    {
+      "action": "assert",
+      "label": "wb knows_spell 806823",
+      "actor": "wb",
+      "metric": "knows_spell",
+      "spell": 806823,
+      "equals": 1
+    },
+    {
+      "action": "add_item",
+      "actor": "ss",
+      "item": 15811
+    },
+    {
+      "action": "equip",
+      "actor": "ss",
+      "item": 15811,
+      "slot": 15
+    },
+    {
+      "action": "set_skill",
+      "actor": "ss",
+      "skill": 106,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "ss",
+      "skill": 107,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "ss",
+      "skill": 108,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "ss",
+      "skill": 229,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "ss",
+      "spell": 500646
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "ss equipped_item 15",
+      "actor": "ss",
+      "metric": "equipped_item",
+      "slot": 15,
+      "equals": 15811
+    },
+    {
+      "action": "assert",
+      "label": "ss knows_spell 500646",
+      "actor": "ss",
+      "metric": "knows_spell",
+      "spell": 500646,
+      "equals": 1
+    },
+    {
+      "action": "add_item",
+      "actor": "wb_shield",
+      "item": 15811
+    },
+    {
+      "action": "equip",
+      "actor": "wb_shield",
+      "item": 15811,
+      "slot": 15
+    },
+    {
+      "action": "set_skill",
+      "actor": "wb_shield",
+      "skill": 106,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "wb_shield",
+      "skill": 107,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "wb_shield",
+      "skill": 108,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "wb_shield",
+      "skill": 229,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "wb_shield",
+      "spell": 806823
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "wb_shield equipped_item 15",
+      "actor": "wb_shield",
+      "metric": "equipped_item",
+      "slot": 15,
+      "equals": 15811
+    },
+    {
+      "action": "assert",
+      "label": "wb_shield knows_spell 806823",
+      "actor": "wb_shield",
+      "metric": "knows_spell",
+      "spell": 806823,
+      "equals": 1
+    },
+    {
+      "action": "add_item",
+      "actor": "ss_shield",
+      "item": 15811
+    },
+    {
+      "action": "equip",
+      "actor": "ss_shield",
+      "item": 15811,
+      "slot": 15
+    },
+    {
+      "action": "set_skill",
+      "actor": "ss_shield",
+      "skill": 106,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "ss_shield",
+      "skill": 107,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "ss_shield",
+      "skill": 108,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "ss_shield",
+      "skill": 229,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "ss_shield",
+      "spell": 500646
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "ss_shield equipped_item 15",
+      "actor": "ss_shield",
+      "metric": "equipped_item",
+      "slot": 15,
+      "equals": 15811
+    },
+    {
+      "action": "assert",
+      "label": "ss_shield knows_spell 500646",
+      "actor": "ss_shield",
+      "metric": "knows_spell",
+      "spell": 500646,
+      "equals": 1
+    },
+    {
+      "action": "add_item",
+      "actor": "wb_immune",
+      "item": 15811
+    },
+    {
+      "action": "equip",
+      "actor": "wb_immune",
+      "item": 15811,
+      "slot": 15
+    },
+    {
+      "action": "set_skill",
+      "actor": "wb_immune",
+      "skill": 106,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "wb_immune",
+      "skill": 107,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "wb_immune",
+      "skill": 108,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "wb_immune",
+      "skill": 229,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "wb_immune",
+      "spell": 806823
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "wb_immune equipped_item 15",
+      "actor": "wb_immune",
+      "metric": "equipped_item",
+      "slot": 15,
+      "equals": 15811
+    },
+    {
+      "action": "assert",
+      "label": "wb_immune knows_spell 806823",
+      "actor": "wb_immune",
+      "metric": "knows_spell",
+      "spell": 806823,
+      "equals": 1
+    },
+    {
+      "action": "add_item",
+      "actor": "ss_immune",
+      "item": 15811
+    },
+    {
+      "action": "equip",
+      "actor": "ss_immune",
+      "item": 15811,
+      "slot": 15
+    },
+    {
+      "action": "set_skill",
+      "actor": "ss_immune",
+      "skill": 106,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "ss_immune",
+      "skill": 107,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "ss_immune",
+      "skill": 108,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "ss_immune",
+      "skill": 229,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "ss_immune",
+      "spell": 500646
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "ss_immune equipped_item 15",
+      "actor": "ss_immune",
+      "metric": "equipped_item",
+      "slot": 15,
+      "equals": 15811
+    },
+    {
+      "action": "assert",
+      "label": "ss_immune knows_spell 500646",
+      "actor": "ss_immune",
+      "metric": "knows_spell",
+      "spell": 500646,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "wb first_rank_spell 806823",
+      "actor": "wb",
+      "metric": "first_rank_spell",
+      "spell": 806823,
+      "equals": 805258
+    },
+    {
+      "action": "assert",
+      "label": "wb dummy resists Shadow",
+      "actor": "wb",
+      "metric": "spell_resist_chance",
+      "school": 5,
+      "target": "dummy_wb",
+      "min": 0.01,
+      "max": 100
+    },
+    {
+      "action": "assert",
+      "label": "ss dummy resists Shadow",
+      "actor": "ss",
+      "metric": "spell_resist_chance",
+      "school": 5,
+      "target": "dummy_ss",
+      "min": 0.01,
+      "max": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wb",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "wb",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wb",
+      "spell": 806823,
+      "target": "dummy_wb"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ss",
+      "spell": 500646
+    },
+    {
+      "action": "set_power",
+      "actor": "ss",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ss",
+      "spell": 500646,
+      "target": "dummy_ss"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "actor": "wb_shield",
+      "target": "dummy_wb_shield",
+      "spell": 706583,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "wb_shield",
+      "target": "dummy_wb_shield",
+      "spell": 706583,
+      "stacks": 1,
+      "amount": 100000
+    },
+    {
+      "action": "assert",
+      "label": "wb_shield shield set #0",
+      "actor": "dummy_wb_shield",
+      "metric": "aura_amount",
+      "spell": 706583,
+      "effect": 0,
+      "equals": 100000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wb_shield",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "wb_shield",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wb_shield",
+      "spell": 806823,
+      "target": "dummy_wb_shield"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "wb_shield shield unchanged #0",
+      "actor": "dummy_wb_shield",
+      "metric": "aura_amount",
+      "spell": 706583,
+      "effect": 0,
+      "equals": 100000
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss_shield",
+      "target": "dummy_ss_shield",
+      "spell": 706583,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss_shield",
+      "target": "dummy_ss_shield",
+      "spell": 706583,
+      "stacks": 1,
+      "amount": 100000
+    },
+    {
+      "action": "assert",
+      "label": "ss_shield shield set #0",
+      "actor": "dummy_ss_shield",
+      "metric": "aura_amount",
+      "spell": 706583,
+      "effect": 0,
+      "equals": 100000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ss_shield",
+      "spell": 500646
+    },
+    {
+      "action": "set_power",
+      "actor": "ss_shield",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ss_shield",
+      "spell": 500646,
+      "target": "dummy_ss_shield"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "ss_shield shield after #0",
+      "actor": "dummy_ss_shield",
+      "metric": "aura_amount",
+      "spell": 706583,
+      "effect": 0,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "wb_immune",
+      "target": "dummy_wb_immune",
+      "spell": 642,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "wb_immune",
+      "target": "dummy_wb_immune",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "wb_immune divine shield set #0",
+      "actor": "dummy_wb_immune",
+      "metric": "aura",
+      "spell": 642,
+      "equals": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wb_immune",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "wb_immune",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wb_immune",
+      "spell": 806823,
+      "target": "dummy_wb_immune"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "wb_immune divine shield held #0",
+      "actor": "dummy_wb_immune",
+      "metric": "aura",
+      "spell": 642,
+      "equals": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss_immune",
+      "target": "dummy_ss_immune",
+      "spell": 642,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss_immune",
+      "target": "dummy_ss_immune",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "ss_immune divine shield set #0",
+      "actor": "dummy_ss_immune",
+      "metric": "aura",
+      "spell": 642,
+      "equals": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ss_immune",
+      "spell": 500646
+    },
+    {
+      "action": "set_power",
+      "actor": "ss_immune",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ss_immune",
+      "spell": 500646,
+      "target": "dummy_ss_immune"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "ss_immune divine shield held #0",
+      "actor": "dummy_ss_immune",
+      "metric": "aura",
+      "spell": 642,
+      "equals": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wb",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "wb",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wb",
+      "spell": 806823,
+      "target": "dummy_wb"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ss",
+      "spell": 500646
+    },
+    {
+      "action": "set_power",
+      "actor": "ss",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ss",
+      "spell": 500646,
+      "target": "dummy_ss"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "actor": "wb_shield",
+      "target": "dummy_wb_shield",
+      "spell": 706583,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "wb_shield",
+      "target": "dummy_wb_shield",
+      "spell": 706583,
+      "stacks": 1,
+      "amount": 100000
+    },
+    {
+      "action": "assert",
+      "label": "wb_shield shield set #1",
+      "actor": "dummy_wb_shield",
+      "metric": "aura_amount",
+      "spell": 706583,
+      "effect": 0,
+      "equals": 100000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wb_shield",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "wb_shield",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wb_shield",
+      "spell": 806823,
+      "target": "dummy_wb_shield"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "wb_shield shield unchanged #1",
+      "actor": "dummy_wb_shield",
+      "metric": "aura_amount",
+      "spell": 706583,
+      "effect": 0,
+      "equals": 100000
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss_shield",
+      "target": "dummy_ss_shield",
+      "spell": 706583,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss_shield",
+      "target": "dummy_ss_shield",
+      "spell": 706583,
+      "stacks": 1,
+      "amount": 100000
+    },
+    {
+      "action": "assert",
+      "label": "ss_shield shield set #1",
+      "actor": "dummy_ss_shield",
+      "metric": "aura_amount",
+      "spell": 706583,
+      "effect": 0,
+      "equals": 100000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ss_shield",
+      "spell": 500646
+    },
+    {
+      "action": "set_power",
+      "actor": "ss_shield",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ss_shield",
+      "spell": 500646,
+      "target": "dummy_ss_shield"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "ss_shield shield after #1",
+      "actor": "dummy_ss_shield",
+      "metric": "aura_amount",
+      "spell": 706583,
+      "effect": 0,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "wb_immune",
+      "target": "dummy_wb_immune",
+      "spell": 642,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "wb_immune",
+      "target": "dummy_wb_immune",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "wb_immune divine shield set #1",
+      "actor": "dummy_wb_immune",
+      "metric": "aura",
+      "spell": 642,
+      "equals": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wb_immune",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "wb_immune",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wb_immune",
+      "spell": 806823,
+      "target": "dummy_wb_immune"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "wb_immune divine shield held #1",
+      "actor": "dummy_wb_immune",
+      "metric": "aura",
+      "spell": 642,
+      "equals": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss_immune",
+      "target": "dummy_ss_immune",
+      "spell": 642,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss_immune",
+      "target": "dummy_ss_immune",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "ss_immune divine shield set #1",
+      "actor": "dummy_ss_immune",
+      "metric": "aura",
+      "spell": 642,
+      "equals": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ss_immune",
+      "spell": 500646
+    },
+    {
+      "action": "set_power",
+      "actor": "ss_immune",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ss_immune",
+      "spell": 500646,
+      "target": "dummy_ss_immune"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "ss_immune divine shield held #1",
+      "actor": "dummy_ss_immune",
+      "metric": "aura",
+      "spell": 642,
+      "equals": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wb",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "wb",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wb",
+      "spell": 806823,
+      "target": "dummy_wb"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ss",
+      "spell": 500646
+    },
+    {
+      "action": "set_power",
+      "actor": "ss",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ss",
+      "spell": 500646,
+      "target": "dummy_ss"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "actor": "wb_shield",
+      "target": "dummy_wb_shield",
+      "spell": 706583,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "wb_shield",
+      "target": "dummy_wb_shield",
+      "spell": 706583,
+      "stacks": 1,
+      "amount": 100000
+    },
+    {
+      "action": "assert",
+      "label": "wb_shield shield set #2",
+      "actor": "dummy_wb_shield",
+      "metric": "aura_amount",
+      "spell": 706583,
+      "effect": 0,
+      "equals": 100000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wb_shield",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "wb_shield",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wb_shield",
+      "spell": 806823,
+      "target": "dummy_wb_shield"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "wb_shield shield unchanged #2",
+      "actor": "dummy_wb_shield",
+      "metric": "aura_amount",
+      "spell": 706583,
+      "effect": 0,
+      "equals": 100000
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss_shield",
+      "target": "dummy_ss_shield",
+      "spell": 706583,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss_shield",
+      "target": "dummy_ss_shield",
+      "spell": 706583,
+      "stacks": 1,
+      "amount": 100000
+    },
+    {
+      "action": "assert",
+      "label": "ss_shield shield set #2",
+      "actor": "dummy_ss_shield",
+      "metric": "aura_amount",
+      "spell": 706583,
+      "effect": 0,
+      "equals": 100000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ss_shield",
+      "spell": 500646
+    },
+    {
+      "action": "set_power",
+      "actor": "ss_shield",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ss_shield",
+      "spell": 500646,
+      "target": "dummy_ss_shield"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "ss_shield shield after #2",
+      "actor": "dummy_ss_shield",
+      "metric": "aura_amount",
+      "spell": 706583,
+      "effect": 0,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "wb_immune",
+      "target": "dummy_wb_immune",
+      "spell": 642,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "wb_immune",
+      "target": "dummy_wb_immune",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "wb_immune divine shield set #2",
+      "actor": "dummy_wb_immune",
+      "metric": "aura",
+      "spell": 642,
+      "equals": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wb_immune",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "wb_immune",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wb_immune",
+      "spell": 806823,
+      "target": "dummy_wb_immune"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "wb_immune divine shield held #2",
+      "actor": "dummy_wb_immune",
+      "metric": "aura",
+      "spell": 642,
+      "equals": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss_immune",
+      "target": "dummy_ss_immune",
+      "spell": 642,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss_immune",
+      "target": "dummy_ss_immune",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "ss_immune divine shield set #2",
+      "actor": "dummy_ss_immune",
+      "metric": "aura",
+      "spell": 642,
+      "equals": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ss_immune",
+      "spell": 500646
+    },
+    {
+      "action": "set_power",
+      "actor": "ss_immune",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ss_immune",
+      "spell": 500646,
+      "target": "dummy_ss_immune"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "ss_immune divine shield held #2",
+      "actor": "dummy_ss_immune",
+      "metric": "aura",
+      "spell": 642,
+      "equals": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wb",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "wb",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wb",
+      "spell": 806823,
+      "target": "dummy_wb"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ss",
+      "spell": 500646
+    },
+    {
+      "action": "set_power",
+      "actor": "ss",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ss",
+      "spell": 500646,
+      "target": "dummy_ss"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "actor": "wb_shield",
+      "target": "dummy_wb_shield",
+      "spell": 706583,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "wb_shield",
+      "target": "dummy_wb_shield",
+      "spell": 706583,
+      "stacks": 1,
+      "amount": 100000
+    },
+    {
+      "action": "assert",
+      "label": "wb_shield shield set #3",
+      "actor": "dummy_wb_shield",
+      "metric": "aura_amount",
+      "spell": 706583,
+      "effect": 0,
+      "equals": 100000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wb_shield",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "wb_shield",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wb_shield",
+      "spell": 806823,
+      "target": "dummy_wb_shield"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "wb_shield shield unchanged #3",
+      "actor": "dummy_wb_shield",
+      "metric": "aura_amount",
+      "spell": 706583,
+      "effect": 0,
+      "equals": 100000
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss_shield",
+      "target": "dummy_ss_shield",
+      "spell": 706583,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss_shield",
+      "target": "dummy_ss_shield",
+      "spell": 706583,
+      "stacks": 1,
+      "amount": 100000
+    },
+    {
+      "action": "assert",
+      "label": "ss_shield shield set #3",
+      "actor": "dummy_ss_shield",
+      "metric": "aura_amount",
+      "spell": 706583,
+      "effect": 0,
+      "equals": 100000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ss_shield",
+      "spell": 500646
+    },
+    {
+      "action": "set_power",
+      "actor": "ss_shield",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ss_shield",
+      "spell": 500646,
+      "target": "dummy_ss_shield"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "ss_shield shield after #3",
+      "actor": "dummy_ss_shield",
+      "metric": "aura_amount",
+      "spell": 706583,
+      "effect": 0,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "wb_immune",
+      "target": "dummy_wb_immune",
+      "spell": 642,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "wb_immune",
+      "target": "dummy_wb_immune",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "wb_immune divine shield set #3",
+      "actor": "dummy_wb_immune",
+      "metric": "aura",
+      "spell": 642,
+      "equals": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wb_immune",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "wb_immune",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wb_immune",
+      "spell": 806823,
+      "target": "dummy_wb_immune"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "wb_immune divine shield held #3",
+      "actor": "dummy_wb_immune",
+      "metric": "aura",
+      "spell": 642,
+      "equals": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss_immune",
+      "target": "dummy_ss_immune",
+      "spell": 642,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss_immune",
+      "target": "dummy_ss_immune",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "ss_immune divine shield set #3",
+      "actor": "dummy_ss_immune",
+      "metric": "aura",
+      "spell": 642,
+      "equals": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ss_immune",
+      "spell": 500646
+    },
+    {
+      "action": "set_power",
+      "actor": "ss_immune",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ss_immune",
+      "spell": 500646,
+      "target": "dummy_ss_immune"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "ss_immune divine shield held #3",
+      "actor": "dummy_ss_immune",
+      "metric": "aura",
+      "spell": 642,
+      "equals": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wb",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "wb",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wb",
+      "spell": 806823,
+      "target": "dummy_wb"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ss",
+      "spell": 500646
+    },
+    {
+      "action": "set_power",
+      "actor": "ss",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ss",
+      "spell": 500646,
+      "target": "dummy_ss"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "actor": "wb_shield",
+      "target": "dummy_wb_shield",
+      "spell": 706583,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "wb_shield",
+      "target": "dummy_wb_shield",
+      "spell": 706583,
+      "stacks": 1,
+      "amount": 100000
+    },
+    {
+      "action": "assert",
+      "label": "wb_shield shield set #4",
+      "actor": "dummy_wb_shield",
+      "metric": "aura_amount",
+      "spell": 706583,
+      "effect": 0,
+      "equals": 100000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wb_shield",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "wb_shield",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wb_shield",
+      "spell": 806823,
+      "target": "dummy_wb_shield"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "wb_shield shield unchanged #4",
+      "actor": "dummy_wb_shield",
+      "metric": "aura_amount",
+      "spell": 706583,
+      "effect": 0,
+      "equals": 100000
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss_shield",
+      "target": "dummy_ss_shield",
+      "spell": 706583,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss_shield",
+      "target": "dummy_ss_shield",
+      "spell": 706583,
+      "stacks": 1,
+      "amount": 100000
+    },
+    {
+      "action": "assert",
+      "label": "ss_shield shield set #4",
+      "actor": "dummy_ss_shield",
+      "metric": "aura_amount",
+      "spell": 706583,
+      "effect": 0,
+      "equals": 100000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ss_shield",
+      "spell": 500646
+    },
+    {
+      "action": "set_power",
+      "actor": "ss_shield",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ss_shield",
+      "spell": 500646,
+      "target": "dummy_ss_shield"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "ss_shield shield after #4",
+      "actor": "dummy_ss_shield",
+      "metric": "aura_amount",
+      "spell": 706583,
+      "effect": 0,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "wb_immune",
+      "target": "dummy_wb_immune",
+      "spell": 642,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "wb_immune",
+      "target": "dummy_wb_immune",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "wb_immune divine shield set #4",
+      "actor": "dummy_wb_immune",
+      "metric": "aura",
+      "spell": 642,
+      "equals": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wb_immune",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "wb_immune",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wb_immune",
+      "spell": 806823,
+      "target": "dummy_wb_immune"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "wb_immune divine shield held #4",
+      "actor": "dummy_wb_immune",
+      "metric": "aura",
+      "spell": 642,
+      "equals": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss_immune",
+      "target": "dummy_ss_immune",
+      "spell": 642,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss_immune",
+      "target": "dummy_ss_immune",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "ss_immune divine shield set #4",
+      "actor": "dummy_ss_immune",
+      "metric": "aura",
+      "spell": 642,
+      "equals": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ss_immune",
+      "spell": 500646
+    },
+    {
+      "action": "set_power",
+      "actor": "ss_immune",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ss_immune",
+      "spell": 500646,
+      "target": "dummy_ss_immune"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "ss_immune divine shield held #4",
+      "actor": "dummy_ss_immune",
+      "metric": "aura",
+      "spell": 642,
+      "equals": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wb",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "wb",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wb",
+      "spell": 806823,
+      "target": "dummy_wb"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ss",
+      "spell": 500646
+    },
+    {
+      "action": "set_power",
+      "actor": "ss",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ss",
+      "spell": 500646,
+      "target": "dummy_ss"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "actor": "wb_shield",
+      "target": "dummy_wb_shield",
+      "spell": 706583,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "wb_shield",
+      "target": "dummy_wb_shield",
+      "spell": 706583,
+      "stacks": 1,
+      "amount": 100000
+    },
+    {
+      "action": "assert",
+      "label": "wb_shield shield set #5",
+      "actor": "dummy_wb_shield",
+      "metric": "aura_amount",
+      "spell": 706583,
+      "effect": 0,
+      "equals": 100000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wb_shield",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "wb_shield",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wb_shield",
+      "spell": 806823,
+      "target": "dummy_wb_shield"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "wb_shield shield unchanged #5",
+      "actor": "dummy_wb_shield",
+      "metric": "aura_amount",
+      "spell": 706583,
+      "effect": 0,
+      "equals": 100000
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss_shield",
+      "target": "dummy_ss_shield",
+      "spell": 706583,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss_shield",
+      "target": "dummy_ss_shield",
+      "spell": 706583,
+      "stacks": 1,
+      "amount": 100000
+    },
+    {
+      "action": "assert",
+      "label": "ss_shield shield set #5",
+      "actor": "dummy_ss_shield",
+      "metric": "aura_amount",
+      "spell": 706583,
+      "effect": 0,
+      "equals": 100000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ss_shield",
+      "spell": 500646
+    },
+    {
+      "action": "set_power",
+      "actor": "ss_shield",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ss_shield",
+      "spell": 500646,
+      "target": "dummy_ss_shield"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "ss_shield shield after #5",
+      "actor": "dummy_ss_shield",
+      "metric": "aura_amount",
+      "spell": 706583,
+      "effect": 0,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wb",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "wb",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wb",
+      "spell": 806823,
+      "target": "dummy_wb"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ss",
+      "spell": 500646
+    },
+    {
+      "action": "set_power",
+      "actor": "ss",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ss",
+      "spell": 500646,
+      "target": "dummy_ss"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "actor": "wb_shield",
+      "target": "dummy_wb_shield",
+      "spell": 706583,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "wb_shield",
+      "target": "dummy_wb_shield",
+      "spell": 706583,
+      "stacks": 1,
+      "amount": 100000
+    },
+    {
+      "action": "assert",
+      "label": "wb_shield shield set #6",
+      "actor": "dummy_wb_shield",
+      "metric": "aura_amount",
+      "spell": 706583,
+      "effect": 0,
+      "equals": 100000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wb_shield",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "wb_shield",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wb_shield",
+      "spell": 806823,
+      "target": "dummy_wb_shield"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "wb_shield shield unchanged #6",
+      "actor": "dummy_wb_shield",
+      "metric": "aura_amount",
+      "spell": 706583,
+      "effect": 0,
+      "equals": 100000
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss_shield",
+      "target": "dummy_ss_shield",
+      "spell": 706583,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss_shield",
+      "target": "dummy_ss_shield",
+      "spell": 706583,
+      "stacks": 1,
+      "amount": 100000
+    },
+    {
+      "action": "assert",
+      "label": "ss_shield shield set #6",
+      "actor": "dummy_ss_shield",
+      "metric": "aura_amount",
+      "spell": 706583,
+      "effect": 0,
+      "equals": 100000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ss_shield",
+      "spell": 500646
+    },
+    {
+      "action": "set_power",
+      "actor": "ss_shield",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ss_shield",
+      "spell": 500646,
+      "target": "dummy_ss_shield"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "ss_shield shield after #6",
+      "actor": "dummy_ss_shield",
+      "metric": "aura_amount",
+      "spell": 706583,
+      "effect": 0,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wb",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "wb",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wb",
+      "spell": 806823,
+      "target": "dummy_wb"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ss",
+      "spell": 500646
+    },
+    {
+      "action": "set_power",
+      "actor": "ss",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ss",
+      "spell": 500646,
+      "target": "dummy_ss"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "actor": "wb_shield",
+      "target": "dummy_wb_shield",
+      "spell": 706583,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "wb_shield",
+      "target": "dummy_wb_shield",
+      "spell": 706583,
+      "stacks": 1,
+      "amount": 100000
+    },
+    {
+      "action": "assert",
+      "label": "wb_shield shield set #7",
+      "actor": "dummy_wb_shield",
+      "metric": "aura_amount",
+      "spell": 706583,
+      "effect": 0,
+      "equals": 100000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wb_shield",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "wb_shield",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wb_shield",
+      "spell": 806823,
+      "target": "dummy_wb_shield"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "wb_shield shield unchanged #7",
+      "actor": "dummy_wb_shield",
+      "metric": "aura_amount",
+      "spell": 706583,
+      "effect": 0,
+      "equals": 100000
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss_shield",
+      "target": "dummy_ss_shield",
+      "spell": 706583,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss_shield",
+      "target": "dummy_ss_shield",
+      "spell": 706583,
+      "stacks": 1,
+      "amount": 100000
+    },
+    {
+      "action": "assert",
+      "label": "ss_shield shield set #7",
+      "actor": "dummy_ss_shield",
+      "metric": "aura_amount",
+      "spell": 706583,
+      "effect": 0,
+      "equals": 100000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ss_shield",
+      "spell": 500646
+    },
+    {
+      "action": "set_power",
+      "actor": "ss_shield",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ss_shield",
+      "spell": 500646,
+      "target": "dummy_ss_shield"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "ss_shield shield after #7",
+      "actor": "dummy_ss_shield",
+      "metric": "aura_amount",
+      "spell": 706583,
+      "effect": 0,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wb",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "wb",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wb",
+      "spell": 806823,
+      "target": "dummy_wb"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ss",
+      "spell": 500646
+    },
+    {
+      "action": "set_power",
+      "actor": "ss",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ss",
+      "spell": 500646,
+      "target": "dummy_ss"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "actor": "wb_shield",
+      "target": "dummy_wb_shield",
+      "spell": 706583,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "wb_shield",
+      "target": "dummy_wb_shield",
+      "spell": 706583,
+      "stacks": 1,
+      "amount": 100000
+    },
+    {
+      "action": "assert",
+      "label": "wb_shield shield set #8",
+      "actor": "dummy_wb_shield",
+      "metric": "aura_amount",
+      "spell": 706583,
+      "effect": 0,
+      "equals": 100000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wb_shield",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "wb_shield",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wb_shield",
+      "spell": 806823,
+      "target": "dummy_wb_shield"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "wb_shield shield unchanged #8",
+      "actor": "dummy_wb_shield",
+      "metric": "aura_amount",
+      "spell": 706583,
+      "effect": 0,
+      "equals": 100000
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss_shield",
+      "target": "dummy_ss_shield",
+      "spell": 706583,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss_shield",
+      "target": "dummy_ss_shield",
+      "spell": 706583,
+      "stacks": 1,
+      "amount": 100000
+    },
+    {
+      "action": "assert",
+      "label": "ss_shield shield set #8",
+      "actor": "dummy_ss_shield",
+      "metric": "aura_amount",
+      "spell": 706583,
+      "effect": 0,
+      "equals": 100000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ss_shield",
+      "spell": 500646
+    },
+    {
+      "action": "set_power",
+      "actor": "ss_shield",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ss_shield",
+      "spell": 500646,
+      "target": "dummy_ss_shield"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "ss_shield shield after #8",
+      "actor": "dummy_ss_shield",
+      "metric": "aura_amount",
+      "spell": 706583,
+      "effect": 0,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wb",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "wb",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wb",
+      "spell": 806823,
+      "target": "dummy_wb"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ss",
+      "spell": 500646
+    },
+    {
+      "action": "set_power",
+      "actor": "ss",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ss",
+      "spell": 500646,
+      "target": "dummy_ss"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "actor": "wb_shield",
+      "target": "dummy_wb_shield",
+      "spell": 706583,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "wb_shield",
+      "target": "dummy_wb_shield",
+      "spell": 706583,
+      "stacks": 1,
+      "amount": 100000
+    },
+    {
+      "action": "assert",
+      "label": "wb_shield shield set #9",
+      "actor": "dummy_wb_shield",
+      "metric": "aura_amount",
+      "spell": 706583,
+      "effect": 0,
+      "equals": 100000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wb_shield",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "wb_shield",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wb_shield",
+      "spell": 806823,
+      "target": "dummy_wb_shield"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "wb_shield shield unchanged #9",
+      "actor": "dummy_wb_shield",
+      "metric": "aura_amount",
+      "spell": 706583,
+      "effect": 0,
+      "equals": 100000
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss_shield",
+      "target": "dummy_ss_shield",
+      "spell": 706583,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss_shield",
+      "target": "dummy_ss_shield",
+      "spell": 706583,
+      "stacks": 1,
+      "amount": 100000
+    },
+    {
+      "action": "assert",
+      "label": "ss_shield shield set #9",
+      "actor": "dummy_ss_shield",
+      "metric": "aura_amount",
+      "spell": 706583,
+      "effect": 0,
+      "equals": 100000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ss_shield",
+      "spell": 500646
+    },
+    {
+      "action": "set_power",
+      "actor": "ss_shield",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ss_shield",
+      "spell": 500646,
+      "target": "dummy_ss_shield"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "ss_shield shield after #9",
+      "actor": "dummy_ss_shield",
+      "metric": "aura_amount",
+      "spell": 706583,
+      "effect": 0,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wb",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "wb",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wb",
+      "spell": 806823,
+      "target": "dummy_wb"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ss",
+      "spell": 500646
+    },
+    {
+      "action": "set_power",
+      "actor": "ss",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ss",
+      "spell": 500646,
+      "target": "dummy_ss"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wb",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "wb",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wb",
+      "spell": 806823,
+      "target": "dummy_wb"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ss",
+      "spell": 500646
+    },
+    {
+      "action": "set_power",
+      "actor": "ss",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ss",
+      "spell": 500646,
+      "target": "dummy_ss"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wb",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "wb",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wb",
+      "spell": 806823,
+      "target": "dummy_wb"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ss",
+      "spell": 500646
+    },
+    {
+      "action": "set_power",
+      "actor": "ss",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ss",
+      "spell": 500646,
+      "target": "dummy_ss"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wb",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "wb",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wb",
+      "spell": 806823,
+      "target": "dummy_wb"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ss",
+      "spell": 500646
+    },
+    {
+      "action": "set_power",
+      "actor": "ss",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ss",
+      "spell": 500646,
+      "target": "dummy_ss"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wb",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "wb",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wb",
+      "spell": 806823,
+      "target": "dummy_wb"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ss",
+      "spell": 500646
+    },
+    {
+      "action": "set_power",
+      "actor": "ss",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ss",
+      "spell": 500646,
+      "target": "dummy_ss"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wb",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "wb",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wb",
+      "spell": 806823,
+      "target": "dummy_wb"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ss",
+      "spell": 500646
+    },
+    {
+      "action": "set_power",
+      "actor": "ss",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ss",
+      "spell": 500646,
+      "target": "dummy_ss"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wb",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "wb",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wb",
+      "spell": 806823,
+      "target": "dummy_wb"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ss",
+      "spell": 500646
+    },
+    {
+      "action": "set_power",
+      "actor": "ss",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ss",
+      "spell": 500646,
+      "target": "dummy_ss"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wb",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "wb",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wb",
+      "spell": 806823,
+      "target": "dummy_wb"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ss",
+      "spell": 500646
+    },
+    {
+      "action": "set_power",
+      "actor": "ss",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ss",
+      "spell": 500646,
+      "target": "dummy_ss"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wb",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "wb",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wb",
+      "spell": 806823,
+      "target": "dummy_wb"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ss",
+      "spell": 500646
+    },
+    {
+      "action": "set_power",
+      "actor": "ss",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ss",
+      "spell": 500646,
+      "target": "dummy_ss"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wb",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "wb",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wb",
+      "spell": 806823,
+      "target": "dummy_wb"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ss",
+      "spell": 500646
+    },
+    {
+      "action": "set_power",
+      "actor": "ss",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ss",
+      "spell": 500646,
+      "target": "dummy_ss"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wb",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "wb",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wb",
+      "spell": 806823,
+      "target": "dummy_wb"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ss",
+      "spell": 500646
+    },
+    {
+      "action": "set_power",
+      "actor": "ss",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ss",
+      "spell": 500646,
+      "target": "dummy_ss"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wb",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "wb",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wb",
+      "spell": 806823,
+      "target": "dummy_wb"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ss",
+      "spell": 500646
+    },
+    {
+      "action": "set_power",
+      "actor": "ss",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ss",
+      "spell": 500646,
+      "target": "dummy_ss"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wb",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "wb",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wb",
+      "spell": 806823,
+      "target": "dummy_wb"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ss",
+      "spell": 500646
+    },
+    {
+      "action": "set_power",
+      "actor": "ss",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ss",
+      "spell": 500646,
+      "target": "dummy_ss"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wb",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "wb",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wb",
+      "spell": 806823,
+      "target": "dummy_wb"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ss",
+      "spell": 500646
+    },
+    {
+      "action": "set_power",
+      "actor": "ss",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ss",
+      "spell": 500646,
+      "target": "dummy_ss"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wb",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "wb",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wb",
+      "spell": 806823,
+      "target": "dummy_wb"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ss",
+      "spell": 500646
+    },
+    {
+      "action": "set_power",
+      "actor": "ss",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ss",
+      "spell": 500646,
+      "target": "dummy_ss"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wb",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "wb",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wb",
+      "spell": 806823,
+      "target": "dummy_wb"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ss",
+      "spell": 500646
+    },
+    {
+      "action": "set_power",
+      "actor": "ss",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ss",
+      "spell": 500646,
+      "target": "dummy_ss"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wb",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "wb",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wb",
+      "spell": 806823,
+      "target": "dummy_wb"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ss",
+      "spell": 500646
+    },
+    {
+      "action": "set_power",
+      "actor": "ss",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ss",
+      "spell": 500646,
+      "target": "dummy_ss"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wb",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "wb",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wb",
+      "spell": 806823,
+      "target": "dummy_wb"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ss",
+      "spell": 500646
+    },
+    {
+      "action": "set_power",
+      "actor": "ss",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ss",
+      "spell": 500646,
+      "target": "dummy_ss"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wb",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "wb",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wb",
+      "spell": 806823,
+      "target": "dummy_wb"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ss",
+      "spell": 500646
+    },
+    {
+      "action": "set_power",
+      "actor": "ss",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ss",
+      "spell": 500646,
+      "target": "dummy_ss"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wb",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "wb",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wb",
+      "spell": 806823,
+      "target": "dummy_wb"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ss",
+      "spell": 500646
+    },
+    {
+      "action": "set_power",
+      "actor": "ss",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ss",
+      "spell": 500646,
+      "target": "dummy_ss"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "wait",
+      "label": "drain",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "wb 806823 cast_count",
+      "actor": "wb",
+      "metric": "spell_cast_count",
+      "spell": 806823,
+      "equals": 30
+    },
+    {
+      "action": "assert",
+      "label": "ss 500646 cast_count",
+      "actor": "ss",
+      "metric": "spell_cast_count",
+      "spell": 500646,
+      "equals": 30
+    },
+    {
+      "action": "assert",
+      "label": "wb_shield 806823 cast_count",
+      "actor": "wb_shield",
+      "metric": "spell_cast_count",
+      "spell": 806823,
+      "equals": 10
+    },
+    {
+      "action": "assert",
+      "label": "ss_shield 500646 cast_count",
+      "actor": "ss_shield",
+      "metric": "spell_cast_count",
+      "spell": 500646,
+      "equals": 10
+    },
+    {
+      "action": "assert",
+      "label": "wb_immune 806823 cast_count",
+      "actor": "wb_immune",
+      "metric": "spell_cast_count",
+      "spell": 806823,
+      "equals": 5
+    },
+    {
+      "action": "assert",
+      "label": "ss_immune 500646 cast_count",
+      "actor": "ss_immune",
+      "metric": "spell_cast_count",
+      "spell": 500646,
+      "equals": 5
+    },
+    {
+      "action": "assert",
+      "label": "wb 806823 hits",
+      "actor": "wb",
+      "metric": "spell_log_count",
+      "spell": 806823,
+      "target": "dummy_wb",
+      "equals": 30
+    },
+    {
+      "action": "assert",
+      "label": "wb 806823 resisted hits",
+      "actor": "wb",
+      "metric": "spell_damage_count",
+      "spell": 806823,
+      "target": "dummy_wb",
+      "resisted": true,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "wb 806823 resist total",
+      "actor": "wb",
+      "metric": "spell_resist_total",
+      "spell": 806823,
+      "target": "dummy_wb",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "ss 500646 resisted hits",
+      "actor": "ss",
+      "metric": "spell_damage_count",
+      "spell": 500646,
+      "target": "dummy_ss",
+      "resisted": true,
+      "min": 1,
+      "max": 30
+    },
+    {
+      "action": "assert",
+      "label": "ss 500646 resist total",
+      "actor": "ss",
+      "metric": "spell_resist_total",
+      "spell": 500646,
+      "target": "dummy_ss",
+      "min": 1,
+      "max": 1000000
+    },
+    {
+      "action": "assert",
+      "label": "wb_shield 806823 hits",
+      "actor": "wb_shield",
+      "metric": "spell_damage_count",
+      "spell": 806823,
+      "target": "dummy_wb_shield",
+      "equals": 10
+    },
+    {
+      "action": "assert",
+      "label": "wb_shield 806823 absorb total",
+      "actor": "wb_shield",
+      "metric": "spell_absorb_total",
+      "spell": 806823,
+      "target": "dummy_wb_shield",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "ss_shield 500646 absorb total",
+      "actor": "ss_shield",
+      "metric": "spell_absorb_total",
+      "spell": 500646,
+      "target": "dummy_ss_shield",
+      "min": 1,
+      "max": 1000000
+    },
+    {
+      "action": "assert",
+      "label": "wb_immune 806823 hits",
+      "actor": "wb_immune",
+      "metric": "spell_damage_count",
+      "spell": 806823,
+      "target": "dummy_wb_immune",
+      "equals": 5
+    },
+    {
+      "action": "assert",
+      "label": "ss_immune 500646 hits",
+      "actor": "ss_immune",
+      "metric": "spell_damage_count",
+      "spell": 500646,
+      "target": "dummy_ss_immune",
+      "equals": 0
+    }
+  ]
+}

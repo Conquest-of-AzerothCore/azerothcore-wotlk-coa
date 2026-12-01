@@ -19,6 +19,10 @@ seconds after a lane could first have admitted it. This worldserver writes its c
 --character-db-workers asynchronous connections at READ-COMMITTED isolation; real-clock and single-mode
 worldservers keep one worker at the MySQL server's default isolation.
 
+--cpu-spread (simulated clock, Linux) starts queue-mode worldserver k with its CPU affinity set to the CPUs of L3
+cache group k mod <number of groups>, read from /sys/devices/system/cpu and limited to the CPUs the runner may use;
+with fewer than two groups, an unreadable topology or a failed affinity call, the worldserver starts unpinned.
+
 A scenario with an "hour" runs at that realm-local hour. The simulated clock starts its realm-local time at
 10:00 and runs such a case exclusively, queued after the other cases, once it has jumped ahead to that hour; the next
 case without an hour, such as a real-pace rerun, jumps back to 10:00 first. The real clock runs it in single mode
@@ -45,6 +49,7 @@ import argparse
 from collections import deque
 from contextlib import contextmanager
 from dataclasses import dataclass, field, replace
+import hashlib
 import json
 import math
 import os
@@ -103,6 +108,9 @@ ELAPSED_TOTALS = ('game_elapsed_ms', 'real_elapsed_ms')
 STATEMENT_LIMIT = "Can't create more than max_prepared_stmt_count statements"
 SHUTDOWN_MESSAGES = ('Server shut down before the scenario completed',
                      'Server shut down before the case teardown completed')
+CPU_ROOT = Path('/sys/devices/system/cpu')
+LINUX = sys.platform.startswith('linux')
+AFFINITY_FAILURES = (OSError, ValueError)
 
 
 class Interrupted(Exception):
@@ -272,28 +280,52 @@ def clock_policy(directory=catalog.DIRECTORY):
     return exclusive
 
 
-def select_cases(values, directory=catalog.DIRECTORY, excluded=(), clock=REAL_CLOCK):
+def validation_receipt(path, clock):
+    if path is None:
+        return {}
+    receipt = run.read_json(path)
+    run.require(isinstance(receipt, dict) and set(receipt) == {'schema', 'clock', 'files'}
+                and type(receipt['schema']) is int and receipt['schema'] == 1
+                and isinstance(receipt['files'], dict)
+                and all(isinstance(digest, str) for digest in receipt['files'].values()),
+                f'Unsupported validation receipt: {path}')
+    return receipt['files'] if receipt['clock'] == clock else {}
+
+
+def receipted(scenario, data, source, receipt, where, clock):
+    expected = receipt.get(source)
+    if expected is not None and expected == hashlib.sha256(data).hexdigest():
+        return scenario
+    return validated(scenario, where, clock)
+
+
+def select_cases(values, directory=catalog.DIRECTORY, excluded=(), clock=REAL_CLOCK, receipt=None):
+    receipt = receipt or {}
     checks = catalog.bindings(directory)
     definitions = {row['id']: catalog.read_json(catalog.ROOT / row['path'])
                    for row in catalog.catalog(directory)}
     fingerprints = {}
     for key, definition in definitions.items():
         fingerprints.setdefault(json.dumps(definition, sort_keys=True), key)
-    requested, exploratory, sources = [], {}, set()
+    requested, exploratory, sources, taken = [], {}, set(), set(definitions)
     for value in values or sorted(set(definitions) - set(excluded)):
         if value in definitions:
             requested.append(value)
             continue
         path = Path(value)
         run.require(path.is_file(), f'Unknown scenario id or file: {value}')
-        scenario = run.read_json(path)
+        data = path.read_bytes()
+        scenario = run.decode_json(data)
         key = fingerprints.get(json.dumps(scenario, sort_keys=True))
         if key:
             requested.append(key)
-        elif str(path.resolve()) not in sources:
-            sources.add(str(path.resolve()))
-            name = exploratory_key(path, exploratory.keys() | definitions.keys())
-            exploratory[name] = Case(name, validated(scenario, value, clock), str(path.resolve()))
+            continue
+        source = str(path.resolve())
+        if source not in sources:
+            sources.add(source)
+            name = exploratory_key(path, taken)
+            taken.add(name)
+            exploratory[name] = Case(name, receipted(scenario, data, source, receipt, value, clock), source)
     cases = [Case(key, validated(definitions[key], key)) for key in catalog.companion_cases(requested, checks)]
     cases.extend(exploratory.values())
     run.require(cases, 'No scenarios selected')
@@ -322,7 +354,7 @@ class Server:
         self.phase = 'preparing'
         self.binary_sha256 = batch.binary_sha256
         self.summary = {'schema': 1, 'batch_id': self.batch_id, 'slot': slot, 'restarts': number - 1,
-                        'directory': str(self.directory), 'status': 'failed'}
+                        'directory': str(self.directory), 'status': 'failed', 'cpu_affinity': None}
 
     def run(self):
         started = time.monotonic()
@@ -416,7 +448,7 @@ class Server:
         working_directory = self.directory if self.batch.args.server_modules_dir else self.batch.output
         self.check_start()
         with (self.directory / 'worldserver.log').open('wb') as log:
-            process = run.start_server(command, working_directory, log, environment)
+            process = self.start_server(command, working_directory, log, environment)
             try:
                 self.phase = 'starting'
                 started = time.monotonic()
@@ -449,6 +481,27 @@ class Server:
             finally:
                 run.stop_process(process)
                 self.summary['exit_code'] = process.returncode
+
+    def start_server(self, command, directory, log, environment):
+        cpus = self.batch.cpu_group(self.slot)
+        if not cpus:
+            return run.start_server(command, directory, log, environment)
+        try:
+            previous = os.sched_getaffinity(0)
+            os.sched_setaffinity(0, cpus)
+        except AFFINITY_FAILURES as error:
+            self.summary['cpu_affinity_error'] = f'started unpinned: {error}'
+            self.batch.progress(f'SERVER {self.name} CPU AFFINITY FAILED, started unpinned: {error}')
+            return run.start_server(command, directory, log, environment)
+        try:
+            process = run.start_server(command, directory, log, environment)
+        finally:
+            try:
+                os.sched_setaffinity(0, previous)
+            except AFFINITY_FAILURES as error:
+                self.summary['cpu_affinity_error'] = f'runner thread kept CPUs {cpu_ranges(cpus)}: {error}'
+        self.summary['cpu_affinity'] = cpus
+        return process
 
     def wait(self, process, condition, deadline, timeout_message, context):
         while not condition():
@@ -728,6 +781,47 @@ def database_settings(args):
             'CharacterDatabase.TransactionIsolation': SIMULATED_CHARACTER_ISOLATION}
 
 
+def cpu_list(text):
+    cpus = set()
+    for part in text.strip().split(','):
+        first, _, last = part.partition('-')
+        cpus.update(range(int(first), int(last or first) + 1))
+    return cpus
+
+
+def cpu_ranges(cpus):
+    ranges = []
+    for cpu in sorted(cpus):
+        if ranges and ranges[-1][1] == cpu - 1:
+            ranges[-1][1] = cpu
+        else:
+            ranges.append([cpu, cpu])
+    return ','.join(str(first) if first == last else f'{first}-{last}' for first, last in ranges)
+
+
+def l3_groups(root, allowed):
+    groups = set()
+    for index in root.glob('cpu[0-9]*/cache/index[0-9]*'):
+        if (index / 'level').read_text(encoding='ascii').strip() == '3':
+            shared = cpu_list((index / 'shared_cpu_list').read_text(encoding='ascii'))
+            groups.add(frozenset(shared & set(allowed)))
+    return sorted((sorted(group) for group in groups if group), key=lambda group: group[0])
+
+
+def cpu_placement(args):
+    if not args.cpu_spread:
+        return [], None
+    if not LINUX:
+        return [], 'CPU affinity is set on Linux only'
+    try:
+        groups = l3_groups(CPU_ROOT, os.sched_getaffinity(0))
+    except AFFINITY_FAILURES as error:
+        return [], f'L3 cache topology unreadable: {error}'
+    if len(groups) < 2:
+        return [], f'{len(groups)} L3 cache group(s) among the allowed CPUs'
+    return groups, None
+
+
 class Batch:
     def __init__(self, args, output, cases, directory):
         self.args = args
@@ -748,6 +842,7 @@ class Batch:
         self.queued = len(self.queue)
         self.queue_servers = min(args.jobs, self.queued)
         self.spread = self.simulated and self.queue_servers > 1
+        self.cpu_groups, self.cpu_spread_skipped = cpu_placement(args)
         self.lock = threading.Lock()
         self.console_lock = threading.Lock()
         self.stopping = threading.Event()
@@ -795,6 +890,16 @@ class Batch:
 
     def single(self, case):
         return not self.simulated and case.hour is not None
+
+    def cpu_group(self, slot):
+        return self.cpu_groups[slot % len(self.cpu_groups)] if self.cpu_groups else None
+
+    def announce_cpu_spread(self):
+        if self.cpu_spread_skipped:
+            self.progress(f'CPU SPREAD SKIPPED: {self.cpu_spread_skipped}; worldservers start unpinned')
+        elif self.cpu_groups:
+            self.progress(f"CPU SPREAD: {len(self.cpu_groups)} L3 cache groups "
+                          f"{' '.join(cpu_ranges(group) for group in self.cpu_groups)}")
 
     def mode(self, case):
         if case.pace == REAL_CLOCK:
@@ -1090,7 +1195,9 @@ class Batch:
                 'poll_cap_ms': settings['PollCapMs'], 'start_hour': settings['StartHour'],
                 'character_db_workers': self.database_settings['CharacterDatabase.WorkerThreads'],
                 'character_db_isolation': self.database_settings['CharacterDatabase.TransactionIsolation'],
-                'exclusive': sorted(case.key for case in self.cases if case.exclusive)}
+                'exclusive': sorted(case.key for case in self.cases if case.exclusive),
+                'cpu_spread': self.args.cpu_spread, 'cpu_groups': self.cpu_groups,
+                'cpu_spread_skipped': self.cpu_spread_skipped}
 
     def elapsed_totals(self):
         records = [record for record in self.results.values() if record.get('mode') == SIMULATED_CLOCK]
@@ -1176,6 +1283,7 @@ class Batch:
                 self.staged = run.stage_modules(self.module_source, self.module_target, run.reserved_settings())
                 try:
                     self.module_hashes = {path.name: run.sha256(path) for path in self.staged}
+                    self.announce_cpu_spread()
                     self.run_threads(self.work, range(self.queue_servers))
                     if not self.interrupted():
                         self.run_singles()
@@ -1196,7 +1304,8 @@ class Batch:
 
 def run_batch(args, directory=catalog.DIRECTORY):
     started = time.monotonic()
-    cases = select_cases(args.scenario, directory, getattr(args, 'skip_scenario', []), args.clock)
+    receipt = validation_receipt(getattr(args, 'validated', None), args.clock)
+    cases = select_cases(args.scenario, directory, getattr(args, 'skip_scenario', []), args.clock, receipt)
     if args.clock == SIMULATED_CLOCK:
         exclusive = clock_policy(directory)
         for case in cases:
@@ -1211,6 +1320,9 @@ def run_batch(args, directory=catalog.DIRECTORY):
                               or 'quest_log_size' in case.scenario or 'max_player_level' in case.scenario
                               or case.scenario.get('chat_log', False)
                               or case.scenario.get('battleground_kill_xp', False)
+                              or 'battleground_rank_catch_up' in case.scenario
+                              or 'battleground_class_tuning_follow_lift' in case.scenario
+                              or 'battleground_stat_term_parity' in case.scenario
                               or case.scenario.get('economy_log', False)
                               or (not case.exploratory and case.key in exclusive) or case.hour is not None)
     output = args.output.resolve()
@@ -1239,6 +1351,7 @@ def resolve_clock(args):
                     f'--character-db-workers must be between 1 and {MAX_DATABASE_WORKERS}')
     else:
         run.require(not args.real_pace_rerun, '--real-pace-rerun requires --clock simulated')
+        run.require(not args.cpu_spread, '--cpu-spread requires --clock simulated')
         run.require(args.lanes in (None, 1), '--lanes above 1 requires --clock simulated')
         tuned = [option_name(option) for option in CLOCK_OPTIONS if getattr(args, option) is not None]
         run.require(not tuned, f"Clock tuning ({', '.join(tuned)}) requires --clock simulated")
@@ -1287,6 +1400,9 @@ def parser():
     result.add_argument('--real-pace-rerun', action='store_true',
                         help='Diagnose failed accelerated cases with slower same-server reruns '
                              '(default: off; requires --clock simulated)')
+    result.add_argument('--cpu-spread', action='store_true',
+                        help='Pin queue-mode worldserver k to the CPUs of L3 cache group k mod <groups> '
+                             '(default: off; Linux, requires --clock simulated)')
     result.add_argument('--isolated-rerun', action=argparse.BooleanOptionalAction, default=None,
                         help='Rerun failed catalog cases in single mode (default: on for the real clock only)')
     result.add_argument('--startup-timeout', type=float, default=600)
@@ -1294,6 +1410,10 @@ def parser():
     mode.add_argument('--fresh-databases', action='store_true', help='Use disposable copies without the world cache')
     mode.add_argument('--refresh-world', action='store_true', help='Replace each slot world cache on first use')
     result.add_argument('--skip-scenario', nargs='+', default=[], help='Catalog ids omitted from default selection')
+    result.add_argument('--validated', type=Path,
+                        help='JSON receipt of scenario files already validated for this clock (schema, clock, files: '
+                             'resolved path to the SHA-256 of the validated bytes); a file whose current bytes match '
+                             'its entry is not validated again, every other file is')
     result.add_argument('--world-cache-root', type=Path, default=CACHE_ROOT,
                         help='Parent directory of the per-worker world-cache slots')
     result.add_argument('--copy-workers', type=run.copy_worker_count, default=run.DEFAULT_COPY_WORKERS,

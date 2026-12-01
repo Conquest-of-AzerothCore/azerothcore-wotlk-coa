@@ -1,0 +1,149 @@
+{
+  "schema": 1,
+  "name": "Soulslam: one hit generates 20 Runic Power",
+  "contract": "Soulslam 504014: 'Generates 20 Runic Power.' Spell.dbc 504014 has no ENERGIZE effect; the class-30 native power rule in AscensionCustomResourceData.h adds 200 internal Runic Power on the first enemy hit, the shape of Soulrend, Doomrend and Requiem. Runic Power is set to 0 and regeneration is off; the no-cast phase reads 0, one Soulslam at the dummy (Soul Infusion 803031 set as its caster aura requirement) reads 200. Reaper ADR 0011.",
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 30,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "allow_regeneration": false
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "settle",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "caster",
+      "item": 15811
+    },
+    {
+      "action": "equip",
+      "actor": "caster",
+      "item": 15811,
+      "slot": 15
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster",
+      "skill": 106,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster",
+      "skill": 107,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster",
+      "skill": 108,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster",
+      "skill": 229,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 504014
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 6,
+      "value": 0
+    },
+    {
+      "action": "assert",
+      "label": "No Soulslam cast: Runic Power stays 0",
+      "actor": "caster",
+      "metric": "power",
+      "power": 6,
+      "min": 0,
+      "max": 0
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 504014
+    },
+    {
+      "action": "wait",
+      "label": "let the first effect fully expire",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 6,
+      "value": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 504014
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 803031,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504014,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "Soulslam accepted",
+      "actor": "caster",
+      "metric": "cast_failure",
+      "spell": 504014,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "One Soulslam hit generates 20 Runic Power (200 internal)",
+      "actor": "caster",
+      "metric": "power",
+      "power": 6,
+      "min": 200,
+      "max": 200
+    }
+  ]
+}

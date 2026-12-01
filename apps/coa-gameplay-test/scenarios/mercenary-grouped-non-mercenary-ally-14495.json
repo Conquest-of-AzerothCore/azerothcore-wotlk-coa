@@ -1,0 +1,173 @@
+{
+  "schema": 1,
+  "name": "Mercenary for Hire!: a Mercenary is sent its group members who are not Mercenaries as allies (#14495)",
+  "contract": [
+    "Mercenary for Hire! 9930874: 'You can only be healed or buffed by other Mercenaries while active.'",
+    "PR author's ruling and in-game report (2026-12-01): a Mercenary still saw a group member without",
+    "Mercenary for Hire! as hostile and could neither heal nor attack it, while that member saw the",
+    "Mercenary as friendly. The server treats raid members as friendly, and the tooltip only limits who",
+    "may heal the Mercenary, so the Mercenary's own heals on its group land. A Mercenary viewer was sent",
+    "such a member as 1163 (the stock cross-faction patch substitutes the viewer's own faction) with the",
+    "free-for-all PvP flag patched in for High-Risk players. A Human Mercenary priest groups a High-Risk",
+    "Human priest and a High-Risk Undead priest, neither of them Mercenaries. The Mercenary must be sent",
+    "both with the Human faction (1) and without free-for-all PvP, heal both, and attack neither. The",
+    "members keep being sent the Mercenary with their own faction (Human 1, Undead 5), and their heals on",
+    "it are still refused, as the tooltip says. Heals are counted from combat packets on hurt targets."
+  ],
+  "two_side": { "group": true },
+  "timeout_ms": 150000,
+  "location": {
+    "map": 0,
+    "x": -9617.06,
+    "y": -288.949,
+    "z": 57.3053,
+    "o": 0
+  },
+  "players": [
+    { "id": "mercenary", "race": 1, "class": 5, "level": 60 },
+    { "id": "human", "race": 1, "class": 5, "level": 60 },
+    { "id": "undead", "race": 5, "class": 5, "level": 60 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let login scripts settle", "ms": 3000 },
+    { "action": "teleport", "actor": "mercenary", "map": 0, "x": -9617.06, "y": -288.949, "z": 57.3053, "o": 0 },
+    { "action": "teleport", "actor": "human", "map": 0, "x": -9615.06, "y": -288.949, "z": 57.3053, "o": 0 },
+    { "action": "teleport", "actor": "undead", "map": 0, "x": -9617.06, "y": -286.949, "z": 57.3053, "o": 0 },
+    { "action": "set_health", "actor": "mercenary", "maximum": 100000, "value": 100000 },
+    { "action": "set_health", "actor": "human", "maximum": 100000, "value": 100000 },
+    { "action": "set_health", "actor": "undead", "maximum": 100000, "value": 100000 },
+    { "action": "set_aura", "actor": "mercenary", "spell": 9931032, "stacks": 0 },
+    { "action": "set_aura", "actor": "mercenary", "spell": 1004119, "stacks": 0 },
+    { "action": "set_aura", "actor": "mercenary", "spell": 1004019, "stacks": 1 },
+    { "action": "pvp", "actor": "mercenary", "enabled": true },
+    { "action": "set_aura", "actor": "human", "spell": 9931032, "stacks": 0 },
+    { "action": "set_aura", "actor": "human", "spell": 1004119, "stacks": 0 },
+    { "action": "set_aura", "actor": "human", "spell": 1004019, "stacks": 1 },
+    { "action": "pvp", "actor": "human", "enabled": true },
+    { "action": "set_aura", "actor": "undead", "spell": 9931032, "stacks": 0 },
+    { "action": "set_aura", "actor": "undead", "spell": 1004119, "stacks": 0 },
+    { "action": "set_aura", "actor": "undead", "spell": 1004019, "stacks": 1 },
+    { "action": "pvp", "actor": "undead", "enabled": true },
+    { "action": "learn", "actor": "mercenary", "spell": 2050 },
+    { "action": "learn", "actor": "human", "spell": 2050 },
+    { "action": "learn", "actor": "undead", "spell": 2050 },
+    { "action": "group", "actor": "mercenary", "target": "human" },
+    { "action": "group", "actor": "mercenary", "target": "undead" },
+    { "action": "cast", "actor": "mercenary", "spell": 9930874 },
+    {
+      "action": "assert",
+      "label": "SETUP: the grouped Human priest takes up Mercenary for Hire!",
+      "actor": "mercenary",
+      "metric": "aura",
+      "spell": 9930874,
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the Mercenary is sent the High-Risk Human with the Human faction",
+      "actor": "mercenary",
+      "metric": "sent_faction",
+      "target": "human",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: and the High-Risk Undead with the Human faction too",
+      "actor": "mercenary",
+      "metric": "sent_faction",
+      "target": "undead",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the Mercenary is sent the High-Risk Human without free-for-all PvP",
+      "actor": "mercenary",
+      "metric": "sent_free_for_all_pvp",
+      "target": "human",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: and the High-Risk Undead without it",
+      "actor": "mercenary",
+      "metric": "sent_free_for_all_pvp",
+      "target": "undead",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the High-Risk Human keeps being sent the Mercenary with the Human faction",
+      "actor": "human",
+      "metric": "sent_faction",
+      "target": "mercenary",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: and the High-Risk Undead with the Undead faction",
+      "actor": "undead",
+      "metric": "sent_faction",
+      "target": "mercenary",
+      "equals": 5,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Mercenary cannot attack the High-Risk Human in its group",
+      "actor": "mercenary",
+      "metric": "can_attack",
+      "target": "human",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: nor the High-Risk Undead",
+      "actor": "mercenary",
+      "metric": "can_attack",
+      "target": "undead",
+      "equals": 0
+    },
+    { "action": "set_health", "actor": "human", "maximum": 100000, "value": 50000 },
+    { "action": "cast", "actor": "mercenary", "spell": 2050, "target": "human" },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Mercenary heals the High-Risk Human in its group",
+      "actor": "mercenary",
+      "metric": "spell_heal_count",
+      "spell": 2050,
+      "target": "human",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    { "action": "set_health", "actor": "undead", "maximum": 100000, "value": 50000 },
+    { "action": "cast", "actor": "mercenary", "spell": 2050, "target": "undead" },
+    {
+      "action": "assert",
+      "label": "CONTROL: and the High-Risk Undead",
+      "actor": "mercenary",
+      "metric": "spell_heal_count",
+      "spell": 2050,
+      "target": "undead",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    { "action": "set_health", "actor": "mercenary", "maximum": 100000, "value": 50000 },
+    { "action": "cast", "actor": "human", "spell": 2050, "target": "mercenary" },
+    { "action": "wait", "label": "Give the refused heal its full cast window", "ms": 4000 },
+    {
+      "action": "assert",
+      "label": "CONTROL: the High-Risk Human still cannot heal the Mercenary, as the tooltip says",
+      "actor": "human",
+      "metric": "spell_heal_count",
+      "spell": 2050,
+      "target": "mercenary",
+      "equals": 0
+    }
+  ]
+}

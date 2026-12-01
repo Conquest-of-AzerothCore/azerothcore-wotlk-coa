@@ -222,6 +222,15 @@ yet, the step says so.
 **Trust order** (G-11): server data and owner rulings, then live captures, then official pages, then fan-written notes.
 `sources.md` gives a different, source-by-source order; for conformance work, use the order above.
 
+**Expected values when the DBC and the tooltip disagree** (G-44, proposed in the Reaper PR for the owner's review).
+The owner's rule of 2026-11-30: the expected server value comes from the live combat logs when they hold the spell,
+then from the server DBC set, then from the tooltip text. When the text diverges from the DBC, judge the claim
+against the DBC value, record it at status 2 with a "text-align" note, and leave the client text to a separate
+client-text change (lab render first). Coefficients and CoA server-side rules have no DBC field and take the tooltip
+unless the live logs contradict it; DBC silence is not a contrary value. The rule applies to every class started
+after 2026-11-30 (retroactively inside the Reaper); finished classes keep their recorded decisions, and it supersedes
+O-37 for later cases ([Reaper ADR 0029](../adr/conformance/reaper/0029-trust-order-live-logs-then-dbc-then-tooltip.md)).
+
 Further rules:
 - **Older references** (G-9). Our Spell.dbc is later than the community calculators and the videos. A disagreeing older
   reference does not override a measurement that matches our tooltip; cite it as an older state.
@@ -806,7 +815,10 @@ When the class reaches its count of record:
   that archive (`conformance.py audit --results ... --build ...`). The Templar has no such single-build set, so rule
   changes cannot be re-audited on it until its next counted pair;
 - add the class to `FINISHED_CLASSES` and `GENERATIONS` in `CONF/snapshots.py` and commit its digest file
-  (`python -B snapshots.py write --class N`) in the commit that records the count (ADR 0590).
+  (`python -B snapshots.py write --class N`) in the commit that records the count (ADR 0590);
+- record a count of record per generation in the records map of the rerun: the archived compare output above holds
+  `verdicts.json` and is accepted; which output is recorded is the owner's call (ADR 1438, owner question O-4), and
+  the PR names it ([conformance-start-a-class.md](conformance-start-a-class.md), step 13).
 
 Publication (push, PR) needs the owner's go.
 
@@ -1173,11 +1185,41 @@ in the same commit; the owner assigns the final number at merge.
   When the diff touches a file of `ENGINE_FILES` in `tools/check_source.py` (`Unit.cpp`, `Unit.h`, `StatSystem.cpp`,
   `Spell.cpp`, `Spell.h`, `SpellEffects.cpp`, `SpellInfo.cpp`, `SpellInfo.h`, `SpellInfoCorrections.cpp`,
   `SpellMgr.cpp`, `SpellMgr.h`, `SpellScript.cpp`, `SpellAuraEffects.cpp`, `SpellAuras.cpp`), the source stage prints
-  the rerun every finished class needs and keeps it in `report.json` (source summary, `conformance_reruns`). It does
-  not fail the stage: the rule is yours to apply. Per finished class and generation: `conformance.py generate` into
-  a new directory, `verify_all.py --stages build,gameplay --scenario <dir>/scenarios/*.json`, `compare`, then
-  `diff` against the class's count of record; the PR states each diff's result. Another engine file (`Player.cpp`,
-  for example) prints nothing, and the same rerun applies when it can reach a finished class's measurements.
+  the one command that reruns every finished class and keeps it in `report.json` (source summary,
+  `conformance_reruns`, key `command`). It does not fail the stage: the rule is yours to apply. The command is
+  `python -B apps/coa-gameplay-test/conformance/conformance.py rerun --records <count-of-record map>` (ADR 1437): one
+  build and one gameplay run over every finished class and generation, then `compare` and `diff` per generation
+  against its count of record. `rerun.json` in its output directory states each generation `clean`, `review`,
+  `incomplete`, `no_record` or `error`; the PR states each diff's result. Another engine file (`Player.cpp`, for
+  example) prints nothing, and the same rerun applies when it can reach a finished class's measurements.
+  The short rerun (ADR 1438) needs a count of record per generation; what a finishing session records is in
+  [conformance-start-a-class.md](conformance-start-a-class.md), step 13. `rerun --short` is a regression screen,
+  never a count of record. Until the owner switches 14.5 (ADR 1438, owner question O-1), the printed long command is
+  the one this rule asks for, and `--short` does not replace it; `--class N --short` screens one class. On unchanged
+  code `rerun --short` currently ends `RERUN: REVIEW`, exit 1, because labels outside the screen differ from the
+  record as between two long runs (measured: run W, Necromancer, 22 unintended; run S9-1, nine classes, 13 to 63 per
+  generation; ADR 1438, Measured runs). Read its `SHORT:` line, where `flagged and confirmed` is the regression
+  signal; exit 0 does not prove the absence of a regression (`CONF/README.md`, Short rerun, What the short rerun
+  cannot see).
+- **Finished-class and shared CoA files** (ADR 1439). Every `.cpp` and `.h` file under `src/server/coa/` is
+  in exactly one of three categories. A file is *owned* by a class when its name starts with that class's prefix
+  (`Ascension<Class>`, table `CLASS_FILE_PREFIXES` in `tools/check_source.py`, classes 12-32) followed by an
+  upper-case letter or `.`; *shared* files and *no-effect* files are listed in `tools/coa_file_classes.json` and win
+  over the prefixes. The `class-files` suite of the source stage fails on a file in no category or in both lists, a
+  listed path that is no file, a no-effect file named like a class file, and an owned file that names another
+  finished class (move it to `shared`). To classify a new file: a class's own file takes the class prefix; every
+  other file is shared by default; `no_effect` only with a one-line reason the reviewer checks.
+  The steps are in [conformance-start-a-class.md](conformance-start-a-class.md), steps 9 and 13.
+  When the diff touches a file owned by a finished class, the source stage prints, and keeps in `report.json`
+  (`conformance_reruns`, `class_files`), the rerun of that class only: `conformance.py rerun --records <count-of-record
+  map> --class N`, one `--class` per changed class in id order. A shared or unclassified CoA file prints the
+  all-class command; a class file changed with a shared engine file keeps the engine rule. This is advisory (`advisory`
+  true, `enforced` false): nothing fails. It becomes required for class N only when that command, run for class N
+  alone on a quiet workstation, records a total under 300 seconds in its `rerun.json`, by a new owner-approved ADR, and
+  once the weekly full run is installed. The measurement counts on the command 14.5 prints at the time: the long
+  `rerun` today, `--short` only after O-1 (the short Necromancer rerun measured 237.078 s in run W; not a decision).
+  That weekly full run (`.agents/plans/faster-test-execution/design.md:280`, gitignored, not in the repository; not
+  installed) is the net for what the path rule cannot see.
 - **Shared spells and fixtures** (ADR 0597). The class map flags, per spell, the other classes whose spell list holds
   it (`shared_with`), and lists the spell ids more than one class file uses (`shared_class_file_spells`). At
   019887b267: 81 Dodge, 107 Block, 6603 Auto Attack and 552011 Resilient Constitution in both Templar and Necromancer
@@ -1220,4 +1262,5 @@ controller included (ADR 0657). That file is the single source; do not copy it i
 - **`cooldown_gate` has no trigger-kind registry.** It still has branches in `conformance.py`'s trigger table,
   `triggers.checked_entry` and `trigger_plan`, the compare part-judge table and the coverage evidence table; a new
   trigger kind edits those shared files until a follow-up gives it a registry like the behaviour kinds.
-- **The engine rerun is printed, not enforced** (ADR 0591), and the snapshot check runs only locally (ADR 0590).
+- **The engine and class-file reruns are printed, not enforced** (ADR 0591, ADR 1439), and the snapshot check
+  runs only locally (ADR 0590).

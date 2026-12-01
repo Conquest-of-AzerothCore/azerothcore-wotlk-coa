@@ -509,6 +509,107 @@
       "args": []
     },
     {
+      "script": "check_reaper_power_coefficients.py",
+      "scenarios": [
+        "reaper-requiem-power-arms"
+      ],
+      "args": [
+        "806844"
+      ]
+    },
+    {
+      "script": "check_reaper_power_coefficients.py",
+      "scenarios": [
+        "reaper-siphon-essence-power-arms"
+      ],
+      "args": [
+        "807740"
+      ]
+    },
+    {
+      "script": "check_reaper_power_coefficients.py",
+      "scenarios": [
+        "reaper-deathchaser-power-arms"
+      ],
+      "args": [
+        "573053"
+      ]
+    },
+    {
+      "script": "check_reaper_power_coefficients.py",
+      "scenarios": [
+        "reaper-spectre-stride-power-arms"
+      ],
+      "args": [
+        "803742"
+      ]
+    },
+    {
+      "script": "check_reaper_power_coefficients.py",
+      "scenarios": [
+        "reaper-masochistic-rage-power-arms"
+      ],
+      "args": [
+        "570097"
+      ]
+    },
+    {
+      "script": "check_reaper_power_coefficients.py",
+      "scenarios": [
+        "reaper-bloodshatter-power-arms"
+      ],
+      "args": [
+        "505326"
+      ]
+    },
+    {
+      "script": "check_reaper_power_coefficients.py",
+      "scenarios": [
+        "reaper-ghastly-screech-power-arms"
+      ],
+      "args": [
+        "806147"
+      ]
+    },
+    {
+      "script": "check_reaper_power_coefficients.py",
+      "scenarios": [
+        "reaper-jailers-call-power-arms"
+      ],
+      "args": [
+        "704299"
+      ]
+    },
+    {
+      "script": "check_reaper_power_coefficients.py",
+      "scenarios": [
+        "reaper-gravesite-power-arms"
+      ],
+      "args": [
+        "300979"
+      ]
+    },
+    {
+      "script": "check_reaper_power_coefficients.py",
+      "scenarios": [
+        "reaper-wraithblade-power-arms"
+      ],
+      "args": [
+        "806823"
+      ]
+    },
+    {
+      "script": "check_reaper_power_coefficients.py",
+      "scenarios": [
+        "reaper-wraithblade-spell-power-arms"
+      ],
+      "args": [
+        "806823",
+        "--power",
+        "spell_power"
+      ]
+    },
+    {
       "script": "check_witch_hunter_shadow_rage.py",
       "scenarios": [
         "witch-hunter-shadow-rage-damage-stacks-3939"
@@ -584,6 +685,14 @@
       "scenarios": [
         "native-fixture-descendant-cleanup-producer",
         "native-fixture-descendant-cleanup-consumer"
+      ],
+      "args": []
+    },
+    {
+      "script": "check_lane_leftover_cleanup.py",
+      "scenarios": [
+        "lane-leftover-summon-cleanup-producer",
+        "lane-leftover-summon-cleanup-consumer"
       ],
       "args": []
     },

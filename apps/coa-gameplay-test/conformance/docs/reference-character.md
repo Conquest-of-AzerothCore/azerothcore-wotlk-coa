@@ -56,8 +56,13 @@ one too) say so; an unknown name, or a class file without sets, is refused (ADR
 [1366](../../../../docs/adr/1366-a-behaviour-entry-can-name-its-weapon-set.md)). A `metric_delta` or
 `effectiveness_delta` entry's `weapon_set` is the metric-delta option instead
 ([weapon_set](metric_delta_options/weapon_set.md), ADR 1343): it starts from the class file as it is, the option fits
-the set to the trigger spell, and its contract sentence replaces this one. The class file's `weapon` stays the
-default set's main hand
+the set to the trigger spell, and its contract sentence replaces this one. A behaviour entry's optional
+`refresh_stats: true` (ADR [1402](../../../../docs/adr/1402-a-behaviour-entry-can-refresh-stats-after-its-skills.md),
+provisional) sets `refresh_stats` on every base `set_skill` step of its scenario (and of its expiry scenario), so the
+server recomputes the caster's stats after the skill is set: the base steps equip the weapons before `set_skill`, and
+`Player::UpdateCritPercentage` (`StatSystem.cpp:838-850`) clamps the stored crit at the equip-time weapon skill
+otherwise. Any other value, or a scenario without such a step, is refused; absent, the scenario is unchanged. The
+class file's `weapon` stays the default set's main hand
 (`check_weapon_sets` refuses another, an unknown set name or a hand in the wrong slot). Classes without `weapon_sets`
 keep `weapon` and `alternate_weapons`. The Witch Hunter (class 15) sets, from `item_template` on 2026-11-15:
 Black Knight 2529 Zweihander (two-hand sword, 73.62-103.34, 2800 ms), Inquisition two 2027 Scimitar (one-hand sword,

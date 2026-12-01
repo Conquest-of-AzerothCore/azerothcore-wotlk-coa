@@ -454,6 +454,7 @@ METRIC_EVIDENCE = {
     **dict.fromkeys(('spell_modifier', 'spell_power_cost', 'spell_effect_value', 'spell_max_stacks',
                      'spell_cast_time_ms', 'spell_duration_ms', 'spell_effect_radius', 'spell_max_range',
                      'aura_amount', 'aura_duration_ms', 'aura_amplitude_ms', 'aura_charges', 'cooldown_ms',
+                     'spell_charges',
                      'spell_cooldown_packet_ms',
                      'spell_damage_done', 'spell_healing_done', 'spell_healing_taken', 'spell_critical_damage',
                      'spell_done_crit_chance', 'spell_taken_crit_chance', 'spell_hit_bonus_taken',
@@ -482,6 +483,7 @@ METRIC_EVIDENCE = {
                      'item_count', 'track_creature_type', 'owned_creature_stat', 'owned_creature_display',
                      'distance_2d', 'point_distance_2d', 'can_detect', 'temporary_spell_replacement',
                      'owned_creature_remaining_ms', 'block_value', 'school_prohibited', 'object_scale', 'rooted',
+                     'distracted',
                      'carried_aura_count', 'unit_scale', 'melee_crit_taken_chance', 'display_of_creature',
                      'loot_count', 'forced_forward', 'stunned'), STATE),
     'enemy_player_aura_duration_ms': READBACK,
@@ -502,7 +504,7 @@ STATE_PROMISES = {
     'attack_power': r'attack power', 'ranged_attack_power': r'ranged attack power',
     'max_health': r'maximum health', 'owned_creature_max_health': r'(?:maximum )?health', 'max_power': POWER_WORDS,
     'power': rf'{POWER_WORDS}|\bcosts?', 'unit_flag_set': r'disarm\w*',
-    'run_speed_rate': r'movement speed|run speed|slow\w*',
+    'run_speed_rate': r'movement speed|run speed|slow\w*|(?:increas\w*|reduc\w*) (?:your|their|its) speed',
     'attack_time_ms': r'haste|attack speed', 'parry_chance': r'parry', 'dodge_chance': r'dodge',
     'block_chance': r'block', 'block_value': r'block value',
     'melee_crit_chance': CRIT_WORDS, 'melee_crit_chance_refreshed': CRIT_WORDS,
@@ -528,7 +530,7 @@ STATE_PROMISES = {
     'spell_done_crit_chance': CRIT_WORDS,
     'spell_done_crit_chance_scripted': CRIT_WORDS,
     'spell_taken_crit_chance': CRIT_WORDS,
-    'spell_hit_bonus_taken': r'hit chance|chance (?:for allies )?to hit|chance to be hit',
+    'spell_hit_bonus_taken': r'hit chance|chance (?:for (?:allies|spells) )?to hit|chance to be hit',
     'critical_block_chance': r'critical block',
     'owned_creature_spell_hit_chance': r'hit chance|chance to hit',
     'alive': r'\bdie\b|death|dead', 'can_attack': r'\battack',
@@ -547,6 +549,7 @@ STATE_PROMISES = {
     'combat_rating_bonus': RATING_WORDS,
     'rooted': r'root\w*|unable to move',
     'stunned': r'stun\w*|unable to move|cannot move',
+    'distracted': r'distract\w*',
     'unit_scale': r'size|scale',
     'melee_crit_taken_chance': rf'{CRIT_WORDS}|critically strike',
     'display_of_creature': r'transform\w*|take on the form',
@@ -748,8 +751,23 @@ def metric_class(verdict: Verdict) -> str:
     return metric_evidence()[metric]
 
 
+def require_generated_metric_evidence(expectations) -> None:
+    classes, known = evidence_classes(), metric_evidence()
+    missing = sorted({(expectation.label, metric) for expectation in expectations
+                      if classes.get(expectation.check) == BY_METRIC
+                      for metric in [observed_metric(expectation.model or {})]
+                      if isinstance(metric, str) and metric not in known})
+    if missing:
+        raise EvidenceError('; '.join(f'{label}: metric {metric!r} has no evidence class in coverage.METRIC_EVIDENCE'
+                                      for label, metric in missing))
+
+
+def observed_metric(model: dict) -> str | None:
+    return model.get('evidence_metric', model.get('metric', model.get('observe_metric')))
+
+
 NO_STACK_WORDS = r'do(?:es)? not stack'
-CONDITION_WORDS = r'while|whenever|as long as'
+CONDITION_WORDS = r'while|whenever|as long as|after killing'
 PRIMARY_ATTRIBUTES_WORDS = r'primary attributes'
 PRIMARY_STAT_IDS = frozenset({0, 1, 2, 3, 4})
 

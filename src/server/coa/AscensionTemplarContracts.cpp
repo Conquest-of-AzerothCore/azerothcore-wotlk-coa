@@ -1,4 +1,5 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
+#include "AscensionBattlegroundCombat.h"
 #include "AscensionTemplar.h"
 #include "AscensionTemplarData.h"
 #include "DBCStores.h"
@@ -38,12 +39,7 @@ float StockEffectRealPointsPerLevelAmount(Unit const* caster, SpellInfo const* i
 
 void CancelStockEffectRealPointsPerLevel(Unit const* caster, SpellInfo const* info, uint8 index, float& value)
 {
-    if (!caster || !info)
-        return;
-    if (std::find(TEMPLAR_TOOLTIP_UNSCALED_BY_LEVEL_SPELLS.begin(), TEMPLAR_TOOLTIP_UNSCALED_BY_LEVEL_SPELLS.end(),
-                  info->Id) == TEMPLAR_TOOLTIP_UNSCALED_BY_LEVEL_SPELLS.end() &&
-        std::find(TEMPLAR_TOOLTIP_UNSCALED_BY_LEVEL_EFFECTS.begin(), TEMPLAR_TOOLTIP_UNSCALED_BY_LEVEL_EFFECTS.end(),
-                  std::make_pair(info->Id, index)) == TEMPLAR_TOOLTIP_UNSCALED_BY_LEVEL_EFFECTS.end())
+    if (!caster || !info || !AscensionTemplar::CancelsStockPointsPerLevel(info->Id, index))
         return;
     value -= float(int32(StockEffectRealPointsPerLevelAmount(caster, info, index)));
 }
@@ -51,6 +47,14 @@ void CancelStockEffectRealPointsPerLevel(Unit const* caster, SpellInfo const* in
 
 namespace AscensionTemplar
 {
+bool CancelsStockPointsPerLevel(uint32 spellId, uint8 effIndex)
+{
+    return std::find(TEMPLAR_TOOLTIP_UNSCALED_BY_LEVEL_SPELLS.begin(), TEMPLAR_TOOLTIP_UNSCALED_BY_LEVEL_SPELLS.end(),
+               spellId) != TEMPLAR_TOOLTIP_UNSCALED_BY_LEVEL_SPELLS.end() ||
+           std::find(TEMPLAR_TOOLTIP_UNSCALED_BY_LEVEL_EFFECTS.begin(), TEMPLAR_TOOLTIP_UNSCALED_BY_LEVEL_EFFECTS.end(),
+               std::make_pair(spellId, effIndex)) != TEMPLAR_TOOLTIP_UNSCALED_BY_LEVEL_EFFECTS.end();
+}
+
 void ApplyContracts(SpellInfo* info)
 {
     if (!info || info->SpellFamilyName != 25)
@@ -288,6 +292,7 @@ void ApplyContracts(SpellInfo* info)
 namespace
 {
 using namespace AscensionTemplar;
+thread_local SpellInfo const* DivineTrampleFrame = nullptr;
 float Mitigation(Player* player, Unit* attacker, uint32 school)
 {
     float factor = 1.0f;
@@ -373,16 +378,23 @@ class templar_scaling : public UnitScript
             return;
         CancelStockEffectRealPointsPerLevel(caster, info, index, value);
         if (info->Id == 527269 && index == 0)
+        {
+            DivineTrampleFrame = info;
             value = float(Amount(527270, 2, player));
+            DivineTrampleFrame = nullptr;
+        }
         if (info->Id == 803160 && index == 0)
             value = float(Amount(player->HasAura(803844) ? 803844 : 803159, 0, player));
         for (auto const& row : TemplarCoefficients)
             if (row.spell == info->Id && row.effect == index)
             {
-                float power = float(row.heal ? player->SpellBaseHealingBonusDone(SpellSchoolMask(row.school))
-                                             : player->SpellBaseDamageBonusDone(SpellSchoolMask(row.school)));
-                value += row.ap * player->GetTotalAttackPowerValue(BASE_ATTACK) + row.sp * std::max(0.0f, power) +
-                         row.stamina * player->GetStat(STAT_STAMINA) + row.agility * player->GetStat(STAT_AGILITY);
+                bool const trample = DivineTrampleFrame && info->Id == 527270 && index == EFFECT_2;
+                AscensionBattlegroundCombat::StatTermReader const terms(player, trample ? DivineTrampleFrame : info,
+                                                                        trample ? uint8(EFFECT_0) : index);
+                float power = float(row.heal ? terms.HealingPower(SpellSchoolMask(row.school))
+                                             : terms.SpellPower(SpellSchoolMask(row.school)));
+                value += row.ap * terms.AttackPower(BASE_ATTACK) + row.sp * std::max(0.0f, power) +
+                         row.stamina * terms.Stat(STAT_STAMINA) + row.agility * terms.Stat(STAT_AGILITY);
                 value = std::clamp(value, 0.0f, float(INT32_MAX / 2));
             }
         if (info->Id == 806352 && index == 0)

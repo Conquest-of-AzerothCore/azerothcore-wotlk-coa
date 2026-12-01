@@ -44,6 +44,8 @@ class aura_ascension_pyromancer_lifecycle : public AuraScript
             if (AuraEffect* periodic = GetEffect(EFFECT_0))
                 if (GetEffect(EFFECT_1) && GetEffect(EFFECT_1)->GetAmount() > 0)
                     periodic->SetCritChance(100);
+        if (Named(GetSpellInfo(), BlazeRoot))
+            SyncBlazeHealingReduction(player, GetTarget(), GetAura());
         if (GetTarget() != player)
             return;
         if (id == 524707 && (mode & AURA_EFFECT_HANDLE_REAPPLY))
@@ -96,6 +98,8 @@ class aura_ascension_pyromancer_lifecycle : public AuraScript
         if (!First(effect))
             return;
         Player* player = Owner(GetCaster());
+        if (Named(GetSpellInfo(), BlazeRoot))
+            GetTarget()->RemoveAurasDueToSpell(BlazeHealingReduction, player ? player->GetGUID() : GetCasterGUID());
         if (!player)
             return;
         uint32 id = GetId();

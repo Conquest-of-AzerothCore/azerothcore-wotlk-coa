@@ -1,0 +1,168 @@
+{
+  "schema": 1,
+  "name": "Deathstalker: Anxiety on a mechanical target (applied)",
+  "contract": "Deathstalker 804054: 'Stalking a Humanoid will apply Anxiety to them.' Effect[1] 64 TRIGGER_SPELL Anxiety 807776 (aura 54 -25% hit, 15 s) at the target; neither spell carries a creature-type condition (TargetCreatureType 0). Owner ruling Q-r7-2: the DBC wins over the tooltip text, so Anxiety lands on every creature type and the tooltip's 'Humanoid' is a text-align case. The caster enters Underwalk 800797 with a real cast first (Stances form 30). beeg spellpen 823764 on the caster removes the 12% binary resist of the level-60 creature (Anxiety is Nature with no damage effect), so a 0 means no application and a 1 an application. Anxiety is read on the target with the player as caster: 1 after Deathstalker on the Mechanical dummy 36. Reaper ADR 0020 (supersedes ADR 0010).",
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 30,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "settle",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "caster",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "caster",
+      "item": 2534,
+      "slot": 15
+    },
+    {
+      "action": "add_item",
+      "actor": "caster",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "caster",
+      "item": 2534,
+      "slot": 16
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster",
+      "skill": 106,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster",
+      "skill": 107,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster",
+      "skill": 108,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster",
+      "skill": 229,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster",
+      "skill": 173,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 804054
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 800797
+    },
+    {
+      "action": "assert",
+      "label": "No Anxiety before Deathstalker",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 807776,
+      "caster": "caster",
+      "min": 0,
+      "max": 0
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 804054
+    },
+    {
+      "action": "wait",
+      "label": "let the first effect fully expire",
+      "ms": 500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 804054
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 800797
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 800797,
+      "target": "caster"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 804054,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "Harvest Golem dummy 36 (Mechanical) receives Anxiety",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 807776,
+      "caster": "caster",
+      "min": 1,
+      "max": 1
+    }
+  ]
+}

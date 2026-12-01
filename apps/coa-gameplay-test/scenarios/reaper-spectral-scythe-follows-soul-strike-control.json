@@ -1,0 +1,213 @@
+{
+  "schema": 1,
+  "name": "Spectral Scythe control: without Soul Strike the Scythes stay on their enemy",
+  "contract": "Reaper ADR 0019 regression. Spectral Scythe 500484: 'Striking enemies with Soul Strike causes the Spectral Scythe to attack that enemy' (the '5 nearby enemies' part is settled by the DBC, M-r9-3). The Scythe AI kept its victim, so a Soul Strike on another enemy left the Scythes on the first one. Layout: dummy A at 3 yd, dummy B 45 yd along -x (far enough that no Scythe aggroes it on sight; at +x the ground is 2.7 yd below the fixture height and the Scythes could not settle in melee under it), the Reaper attacks A with three Scythes (three Reaped Souls), then moves next to B. Control without Soul Strike: the Scythes stay on A and never sweep B.",
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "reaper",
+      "race": 1,
+      "class": 30,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "a",
+      "owner": "reaper",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "b",
+      "owner": "reaper",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "stationary": true,
+      "min_level_armor": true,
+      "dx": -45,
+      "dy": 0
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "settle",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "reaper",
+      "item": 15811
+    },
+    {
+      "action": "equip",
+      "actor": "reaper",
+      "item": 15811,
+      "slot": 15
+    },
+    {
+      "action": "set_skill",
+      "actor": "reaper",
+      "skill": 229,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 500484
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 500646
+    },
+    {
+      "action": "attack",
+      "actor": "reaper",
+      "target": "a"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 500363,
+      "stacks": 3
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "reaper",
+      "spell": 500484
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500484,
+      "target": "a"
+    },
+    {
+      "action": "assert",
+      "label": "Spectral Scythe accepted",
+      "actor": "reaper",
+      "metric": "cast_failure",
+      "spell": 500484,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "three Scythes (one per Reaped Soul)",
+      "actor": "reaper",
+      "metric": "owned_creature_count",
+      "entry": 250305,
+      "equals": 3,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "B's ground height (B stands at the Reaper's start height)",
+      "actor": "b",
+      "metric": "ground_height",
+      "min": -1000000000,
+      "max": 1000000000
+    },
+    {
+      "action": "wait",
+      "ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "the Scythes sweep A",
+      "actor": "reaper",
+      "metric": "spell_damage_count",
+      "caster_entry": 250305,
+      "spell": 500489,
+      "target": "a",
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "no Scythe on B before the strike",
+      "actor": "reaper",
+      "metric": "spell_damage_count",
+      "caster_entry": 250305,
+      "spell": 500489,
+      "target": "b",
+      "equals": 0
+    },
+    {
+      "action": "relocate",
+      "actor": "reaper",
+      "dx": -20
+    },
+    {
+      "action": "relocate",
+      "actor": "reaper",
+      "dx": -20
+    },
+    {
+      "action": "relocate",
+      "actor": "reaper",
+      "dx": -2
+    },
+    {
+      "action": "assert",
+      "label": "Reaper next to B",
+      "actor": "reaper",
+      "metric": "distance_2d",
+      "target": "b",
+      "max": 5
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "snapshot",
+      "actor": "reaper",
+      "metric": "spell_damage_count",
+      "caster_entry": 250305,
+      "spell": 500489,
+      "target": "a",
+      "save_as": "a_at_relocation"
+    },
+    {
+      "action": "wait",
+      "ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "no Scythe on B without Soul Strike",
+      "actor": "reaper",
+      "metric": "spell_damage_count",
+      "caster_entry": 250305,
+      "spell": 500489,
+      "target": "b",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "the Scythes stay on A without Soul Strike",
+      "actor": "reaper",
+      "metric": "spell_damage_count",
+      "caster_entry": 250305,
+      "spell": 500489,
+      "target": "a",
+      "relative_to": "a_at_relocation",
+      "min": 1
+    }
+  ]
+}
