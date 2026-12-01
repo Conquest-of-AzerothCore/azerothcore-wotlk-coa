@@ -754,29 +754,99 @@
       "margin_ms": 500
     },
     {
-      "expire_ms": 3500,
-      "kind": "metric_delta",
+      "kind": "cost_gate",
       "spell": 680810,
-      "name": "Moonmancer (Starcall cooldown)",
-      "variant": "cooldown",
-      "label_suffix": "cooldown",
+      "name": "Moonmancer (Starcall cooldown -50%)",
       "quote": "Reduces the cooldown of Starcall by $s1%.",
-      "trigger_spell": 302569,
-      "gate_spell": 680810,
+      "gated_spell": 302569,
+      "resource": "cooldown",
+      "reduction": 6000,
       "target": "dummy",
-      "metric": "cooldown_ms",
-      "fields": {
-        "spell": 302569
-      },
-      "before_expected": 10500,
-      "expected": 4500,
-      "expected_gain": -6000,
-      "tolerance": 1500,
-      "wait_ms": 3500,
       "weapon_set": "Sentinel",
       "dummy_distance": 20,
-      "void_on_cast_failure": true,
-      "observe_source": "Starcall casts for 2000 ms (CastingTimeIndex 5) and the read comes 3500 ms after the cast starts, so 1500 ms into the cooldown: 12000 - 1500 = 10500 without the passive (read 10497 in prove p12), 4500 with it. 680810 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_COOLDOWN (misc 11) BasePoints -51 + 1 = -50% ($s1). Starcall 302569 CategoryRecoveryTime 12000 ms: 12000 without and 6000 with the passive, read 500 ms after a real cast, tolerance 1500 ms. cost_gate cooldown was tried (p14): the gate times the attempt from the priming cast start, Starcall's 2000 ms cast delays its cooldown start, so the with arm was refused (tool gap, see fix-notes/cost-gate-cast-time.md)."
+      "margin_ms": 500,
+      "cooldown_from_cast_end": true,
+      "observe_source": "Lot T tool proof (T-q1): Starcall 302569 CastingTimeIndex 5 = 2000 ms, CategoryRecoveryTime 12000 ms; 680810 Effect[0] SPELLMOD_COOLDOWN -50% = 6000 ms. Timed from the cast end: attempts 8500 ms after the cast start without (refused) and with (through), 7500 ms with (refused)."
+    },
+    {
+      "kind": "pushback_reduction",
+      "spell": 680801,
+      "name": "Tyrande's Vigilance (pushback reduction 75%)",
+      "variant": "pushback",
+      "label_suffix": "pushback",
+      "quote": "Reduces the pushback suffered from damaging attacks while casting ranged abilities by $s2%.",
+      "cast_spell": 803925,
+      "cast_power": 100,
+      "reducer_spell": 680801,
+      "reducer_learn": true,
+      "reducer_wait_ms": 500,
+      "strike_spell": 41394,
+      "strike_at_ms": 1000,
+      "windows": [
+        [
+          2440,
+          2480
+        ],
+        [
+          2930,
+          2970
+        ],
+        [
+          2440,
+          2480
+        ],
+        [
+          2540,
+          2600
+        ]
+      ],
+      "expected_pct": 75,
+      "repeats": 10,
+      "dummy_distance": 20,
+      "observe_source": "Lot T tool proof (T-q2): lot A's p19 entry plus dummy_distance 20 (Moon Arrow 803925 was refused with 128 at 3 yd)."
+    },
+    {
+      "kind": "pushback_reduction",
+      "spell": 680801,
+      "name": "Tyrande's Vigilance (pushback reduction 75%, Starfire Shot)",
+      "variant": "pushback_starfire",
+      "label_suffix": "pushback_starfire",
+      "quote": "Reduces the pushback suffered from damaging attacks while casting ranged abilities by $s2%.",
+      "cast_spell": 804469,
+      "cast_power": 0,
+      "reducer_spell": 680801,
+      "reducer_learn": true,
+      "reducer_wait_ms": 500,
+      "strike_spell": 41394,
+      "strike_at_ms": 1000,
+      "windows": [
+        [
+          3440,
+          3480
+        ],
+        [
+          3930,
+          3970
+        ],
+        [
+          2940,
+          2980
+        ],
+        [
+          3040,
+          3100
+        ]
+      ],
+      "expected_pct": 75,
+      "repeats": 10,
+      "dummy_distance": 20,
+      "observe_source": "Lot T tool proof (T-q2): Starfire Shot 804469 (3000 + 500 ms ranged-slot cast, 3000 ms with 680801) needs Scattered Stars 804378 on its target (AscensionStarcallerAbilities.cpp:170-171, refused 111 in p16); the dummy holds one before each cast.",
+      "target_auras": [
+        [
+          804378,
+          1
+        ]
+      ]
     },
     {
       "kind": "metric_delta",
@@ -1579,6 +1649,265 @@
       "parts": 8,
       "expected": 1.25,
       "expected_source": "Hunter's Sight 561022 casts Hunter's Sight 561046 (AscensionStarcallerEvents.cpp:195-196), the aura of the tooltip's next Huntress Shot: 561046 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectBasePoints 24 + 1 = 25% (the tooltip's 25% increased damage), EffectSpellClassMask[5] = 512, the family of Huntress Shot 680589, Effect[0] aura 107 the cost modifier of the first clause. The hits of Huntress Shot 680589 at the dummy 20 yd away, non-critical, without the aura (control) and with 561046 set by the harness in the treatment arm only: mean ratio 1.25. 823764 removes resists in both arms. Reference search 2026-12-02: coa-history spell 561046 and \"Hunter's Sight\": 0 events in 186 logs, so the DBC value is the expectation."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 680589,
+      "name": "Huntress Shot (Lunar Eclipse applies 2 additional Scattered Stars)",
+      "variant": "lunar_extra_stars",
+      "label_suffix": "lunar_extra_stars",
+      "quote": "Lunar Eclipse: Applies 2 additional Scattered Stars.",
+      "trigger_spell": 680589,
+      "measure_actor": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804378,
+        "caster": "caster"
+      },
+      "setup_casts": [
+        800386
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1500,
+      "phase_auras": [
+        [
+          802985,
+          4,
+          "caster",
+          "caster"
+        ]
+      ],
+      "gate_spell": 92134,
+      "cast_in_before": false,
+      "before_expected": 0,
+      "expected": 3,
+      "wait_ms": 4000,
+      "observe_source": "S4 fixture (lot B, P/c1/lot-b/s4-fixture.md): Lunar Phase 802985 set to 4 stacks (AscensionStarcallerAbilities.cpp:165 refuses Lunar Eclipse under 4), Lunar Eclipse 800386 cast for real on the caster 1500 ms before the shot; Snapshot (Abilities.cpp:75-83) gives the cast the script value 800386 only when Lunar() (AscensionStarcaller.cpp:45) takes the spell. Huntress Shot 680589 is Lunar only with Moon Priest 92134 on the caster, which is learned between the phases: Stars(player, target, 1) on the hit (Abilities.cpp:280-281) plus Stars(player, target, 2) with the Eclipse script value (Abilities.cpp:282-283) = 3 stars of 804378 on the dummy owned by the caster. Uncast before reads 0; the plain apply_star entry (no Eclipse) reads 1."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 500205,
+      "name": "Lo'sho Amplification (Starfire Shot applies the Lunar Eclipse burn)",
+      "variant": "starfire_lunar_burn",
+      "label_suffix": "starfire_lunar_burn",
+      "quote": "Your Starfire Shot now has a Lunar Eclipse effect.",
+      "trigger_spell": 804469,
+      "measure_actor": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 561122,
+        "caster": "caster"
+      },
+      "setup_casts": [
+        800386
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1500,
+      "phase_auras": [
+        [
+          802985,
+          4,
+          "caster",
+          "caster"
+        ],
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "gate_spell": 500205,
+      "cast_in_before": false,
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 5000,
+      "observe_source": "S4 fixture (lot B, P/c1/lot-b/s4-fixture.md): Lunar Phase 802985 set to 4 stacks (AscensionStarcallerAbilities.cpp:165 refuses Lunar Eclipse under 4), Lunar Eclipse 800386 cast for real on the caster 1500 ms before the shot; Snapshot (Abilities.cpp:75-83) gives the cast the script value 800386 only when Lunar() (AscensionStarcaller.cpp:45) takes the spell. Starfire Shot 804469 (family 801978) is Lunar only with Lo'sho Amplification 500205 (Lunar(), AscensionStarcaller.cpp:46-48), learned between the phases; it needs a Scattered Star 804378 on the target (OnSpellCheckCast, Abilities.cpp:169-171), so one star is set on the dummy as the precondition fixture. With the Eclipse script value the hit casts Starfire 561122 on the target (Abilities.cpp:284-285): the aura 561122 on the dummy owned by the caster, uncast before 0, after one real cast 1. "
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 804469,
+      "name": "Starfire Shot (Lunar Eclipse burn with Lo'sho Amplification)",
+      "variant": "lunar_burn",
+      "label_suffix": "lunar_burn",
+      "quote": "Burns the target, dealing",
+      "trigger_spell": 804469,
+      "measure_actor": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 561122,
+        "caster": "caster"
+      },
+      "setup_casts": [
+        800386
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1500,
+      "phase_auras": [
+        [
+          802985,
+          4,
+          "caster",
+          "caster"
+        ],
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "gate_spell": 500205,
+      "cast_in_before": false,
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 5000,
+      "observe_source": "S4 fixture (lot B, P/c1/lot-b/s4-fixture.md): Lunar Phase 802985 set to 4 stacks (AscensionStarcallerAbilities.cpp:165 refuses Lunar Eclipse under 4), Lunar Eclipse 800386 cast for real on the caster 1500 ms before the shot; Snapshot (Abilities.cpp:75-83) gives the cast the script value 800386 only when Lunar() (AscensionStarcaller.cpp:45) takes the spell. Starfire Shot 804469 (family 801978) is Lunar only with Lo'sho Amplification 500205 (Lunar(), AscensionStarcaller.cpp:46-48), learned between the phases; it needs a Scattered Star 804378 on the target (OnSpellCheckCast, Abilities.cpp:169-171), so one star is set on the dummy as the precondition fixture. With the Eclipse script value the hit casts Starfire 561122 on the target (Abilities.cpp:284-285): the aura 561122 on the dummy owned by the caster, uncast before 0, after one real cast 1. "
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "caster",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 500205,
+      "name": "Lo'sho Amplification (control: Stealth works without the burn)",
+      "variant": "stealth_control",
+      "label_suffix": "stealth_control",
+      "quote": "Enemies affected by your",
+      "trigger_spell": 1784,
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 1784
+      },
+      "gate_spell": 500205,
+      "cast_in_before": false,
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1500,
+      "observe_source": "561122 Effects 1 and 2 are SPELL_AURA_DISPEL_IMMUNITY with misc 5 and 6 (stealth and invisibility dispel types, Spell.dbc 561122); Unit::IsImmunedToSpell refuses a spell whose Dispel type is in the unit's dispel immunities (Unit.cpp:11451-11456) and Stealth 1784 has Dispel 5. The affected unit is the caster here: the harness sets the aura 561122 on it (precondition fixture; the real application on an enemy by a Lunar Starfire Shot is the starfire_lunar_burn entry) and casts Stealth 1784 on it. Control: without 561122 the cast of Stealth gives the aura 1784 (uncast before 0, after 1)."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "caster",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 500205,
+      "name": "Lo'sho Amplification (enemies affected by Starfire cannot stealth)",
+      "variant": "no_stealth",
+      "label_suffix": "no_stealth",
+      "quote": "Enemies affected by your",
+      "trigger_spell": 1784,
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 1784
+      },
+      "gate_spell": 500205,
+      "phase_auras": [
+        [
+          561122,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 1500,
+      "observe_source": "561122 Effects 1 and 2 are SPELL_AURA_DISPEL_IMMUNITY with misc 5 and 6 (stealth and invisibility dispel types, Spell.dbc 561122); Unit::IsImmunedToSpell refuses a spell whose Dispel type is in the unit's dispel immunities (Unit.cpp:11451-11456) and Stealth 1784 has Dispel 5. The affected unit is the caster here: the harness sets the aura 561122 on it (precondition fixture; the real application on an enemy by a Lunar Starfire Shot is the starfire_lunar_burn entry) and casts Stealth 1784 on it. With 561122 on the unit the cast of Stealth leaves no aura 1784 (0, against 1 in the control)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 680589,
+      "name": "Huntress Shot (Arcane damage with maximum mana and spell power)",
+      "variant": "power1_total",
+      "label_suffix": "power1_total",
+      "quote": "increased further based on your maximum mana",
+      "trigger_spell": 60229,
+      "gate_spell": 680589,
+      "target": "caster",
+      "metric": "spell_effect_value",
+      "fields": {
+        "spell": 680589,
+        "effect": 0
+      },
+      "before_expected": 100.714,
+      "expected": 100.714,
+      "expected_gain": 0,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "The generated value label 680589 effect_value e1 #2 reads effect 1 (NORMALIZED_WEAPON_DMG, BasePoints 0 + die 1 = 1, the token $m2) and so reads 1 against the formula total 99.714; the server puts the Arcane damage on effect 0 (SCHOOL_DAMAGE, BasePoints 1 + die 1 = 2) and adds the coefficients of StarcallerCoefficients {680589, effect 0, spell power 0.25, maximum mana 0.0385} in starcaller_scaling::ModifySpellEffectBaseValue (AscensionStarcallerData.h:78, AscensionStarcallerContracts.cpp:318-335). Reference character maximum mana 2564 (max_power read in the value scenario of the same spell, prove pw1). Expected 2 + 0.0385 x 2564 = 100.714 at spell power 0, read from effect 0 of 680589 (the tooltip's own formula gives 1 + 98.714 = 99.714: $m2 is the weapon-damage effect's 1 where the Arcane effect holds 2, within the tolerance of 1)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804469,
+      "name": "Starfire Shot (Arcane damage with maximum mana)",
+      "variant": "power1_total",
+      "label_suffix": "power1_total",
+      "quote": "scaling further based on your maximum mana",
+      "trigger_spell": 60229,
+      "gate_spell": 804469,
+      "target": "caster",
+      "metric": "spell_effect_value",
+      "fields": {
+        "spell": 804469,
+        "effect": 0
+      },
+      "before_expected": 358.76,
+      "expected": 358.76,
+      "expected_gain": 0,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "The generated value label 804469 effect_value 801977e0 #1 reads spell 801977 effect 0 alone (128) against the formula total 358.76; the server sets effect 0 of the Starfire Shot family to 801977 effect 0 (Amount(801977, EFFECT_0), AscensionStarcallerContracts.cpp:323-324) and the maximum-mana coefficient 0.09 is added on top of it. Reference character maximum mana 2564 (max_power read in the value scenario of the same spell, prove pw1). Expected 128 + 0.09 x 2564 = 358.76 (the tooltip's total, 801977 effect 0 read at level 60 = 128 in prove pw1), read from effect 0 of 804469."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 520739,
+      "name": "Trueshot (Ranged Weapon Damage plus maximum mana and spell power)",
+      "variant": "power1_total",
+      "label_suffix": "power1_total",
+      "quote": "dealing Ranged Weapon Damage plus",
+      "trigger_spell": 60229,
+      "gate_spell": 520739,
+      "target": "caster",
+      "metric": "spell_effect_value",
+      "fields": {
+        "spell": 562322,
+        "effect": 1
+      },
+      "before_expected": 173.92,
+      "expected": 173.92,
+      "expected_gain": 0,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "The tooltip $562322m2 is the base value 95 of effect 1 (NORMALIZED_WEAPON_DMG of 562322, BasePoints 94 + die 1) and has no per-level term; the server value also takes the DBC per-level points (EffectRealPointsPerLevel 0.3, BaseLevel 26, SpellLevel 26, MaxLevel 34: level 60 clamps to 34, 8 levels x 0.3 = 2.4, truncated to 2, SpellInfo.cpp:487-499), so the effect is 97 before the coefficients (StarcallerCoefficients, maximum mana 0.03). Reference character maximum mana 2564 (max_power read in the value scenario of the same spell, prove pw1). Expected 97 + 0.03 x 2564 = 173.92 at spell power 0 (the tooltip formula alone gives 171.92). Status 2 text-align by G-44 (DBC before tooltip text): the server follows the DBC."
     }
   ],
   "player_observations": [],
