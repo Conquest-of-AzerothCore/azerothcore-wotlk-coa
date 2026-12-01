@@ -14,6 +14,10 @@ KIND = 'spawn_fuse'
 ORDER = 28
 FUSE_CASTERS = ('creature', 'owner')
 ANCHOR_EVENTS = ('aura_applied', 'cast')
+CONTROL_UNIT = 'fuse_control'
+BYSTANDER_UNIT = 'fuse_bystander'
+CONTROL_OFFSET_YD = 12.0
+BYSTANDER_OFFSET_YD = 0.5
 
 
 @dataclass(frozen=True)
@@ -33,6 +37,7 @@ class SpawnFuseSpec:
     label_suffix: str = 'fuse'
     fuse_caster: str = FUSE_CASTERS[0]
     anchor: tuple[str, int] | None = None
+    kill: bool = False
 
 
 def anchor_of(entry: dict) -> tuple[str, int] | None:
@@ -60,10 +65,20 @@ def spawn_fuse_spec(entry: dict) -> SpawnFuseSpec:
                          int(entry['fuse_spell']) if 'fuse_spell' in entry else None,
                          int(entry['expected_ms']), int(entry['casts']), int(entry['control_casts']),
                          int(entry['settle_ms']), entry.get('cast_power'), entry.get('label_suffix', 'fuse'),
-                         fuse_caster, anchor)
+                         fuse_caster, anchor, kill_of(entry))
     if spec.casts < 1 or spec.control_casts < 1 or spec.settle_ms <= spec.expected_ms:
         raise ValueError(f'{spec.spell} {KIND} needs control and treatment casts and a settle past the stated fuse')
+    if spec.kill and (spec.talent is None or spec.casts != 1 or spec.control_casts != 1):
+        raise ValueError(f'{spec.spell} {KIND} kill arms need the talent the kill triggers and one killing cast per '
+                         f'arm')
     return spec
+
+
+def kill_of(entry: dict) -> bool:
+    raw = entry.get('kill', False)
+    if type(raw) is not bool:
+        raise ValueError(f'{entry["spell"]} {KIND} kill is true or false, not {raw!r}')
+    return raw
 
 
 def fuse_mark(spec: SpawnFuseSpec, mark: str) -> str:
@@ -90,21 +105,28 @@ def spawn_fuse_scenario(class_file: dict, spec: SpawnFuseSpec) -> tuple[dict, li
     control_anchors = ([measurement(fuse_mark(spec, 'control anchors'), CASTER, 'timeline_count', **fuses)]
                        if spec.anchor is not None else [])
 
-    def casts(count: int) -> list[dict]:
+    def casts(count: int, unit: str = TARGET) -> list[dict]:
         powered = [{'action': 'set_power', 'actor': CASTER, 'power': facts.power_type, 'value': power}] if power else []
+        killed = [{'action': 'set_health', 'actor': unit, 'value': 1}] if spec.kill else []
         return [step for _ in range(count) for step in (
             *powered,
             {'action': 'reset_cooldown', 'actor': CASTER, 'spell': spec.trigger_spell},
-            {'action': 'cast', 'actor': CASTER, 'spell': spec.trigger_spell, 'target': TARGET},
+            *killed,
+            {'action': 'cast', 'actor': CASTER, 'spell': spec.trigger_spell, 'target': unit},
             {'action': 'wait', 'label': 'cast', 'ms': GCD_WAIT_MS})]
 
+    def alive(arm: str, unit: str) -> list[dict]:
+        return [measurement(fuse_mark(spec, f'{arm} alive'), unit, 'alive')] if spec.kill else []
+
+    control_unit = CONTROL_UNIT if spec.kill else TARGET
     steps = (base_steps(class_file)
              + learn_trigger
              + [{'action': 'encounter_start', 'actor': CASTER, 'boss_entry': DUMMY_ENTRY}]
              + forced
-             + casts(spec.control_casts)
+             + casts(spec.control_casts, control_unit)
              + [{'action': 'wait', 'label': 'control settle', 'ms': spec.settle_ms},
                 measurement(fuse_mark(spec, 'control spawns'), CASTER, 'timeline_count', **spawns)]
+             + alive('control', control_unit)
              + control_anchors
              + [{'action': 'learn', 'actor': CASTER, 'spell': spec.talent if talented else spec.trigger_spell}]
              + casts(spec.casts)
@@ -112,20 +134,28 @@ def spawn_fuse_scenario(class_file: dict, spec: SpawnFuseSpec) -> tuple[dict, li
                 measurement(fuse_mark(spec, 'spawns'), CASTER, 'timeline_count', **spawns),
                 measurement(fuse_mark(spec, 'first spawn'), CASTER, 'timeline_first_ms', **spawns),
                 measurement(fuse_mark(spec, 'first fuse'), CASTER, 'timeline_first_ms', **fuses)]
+             + alive('treatment', TARGET)
              + released
              + [measurement(fuse_mark(spec, 'released'), CASTER, 'spell_mod_mutants')])
+    dummy = creature_fixture(class_file)
+    creatures = [dummy]
+    if spec.kill:
+        placed = {key: value for key, value in dummy.items() if key != 'distance'}
+        creatures += [{**placed, 'id': CONTROL_UNIT, 'dx': dummy['distance'], 'dy': CONTROL_OFFSET_YD},
+                      {**placed, 'id': BYSTANDER_UNIT, 'dx': dummy['distance'] + BYSTANDER_OFFSET_YD, 'dy': 0.0}]
     scenario = {
         'schema': 1,
         'name': f'Conformance {class_file["name"]} {spec.name} {spec.spell} behaviour spawn fuse {spec.label_suffix}',
         'contract': contract(spec),
         'players': [player_fixture(class_file)],
-        'creatures': [creature_fixture(class_file)],
+        'creatures': creatures,
         'steps': steps}
     model = {'kind': KIND, 'metric': 'timeline_first_ms', 'quote': entry.quote, 'expected_ms': spec.expected_ms,
              'band': bonus_band(float(spec.expected_ms)),
              'reads': {mark: fuse_mark(spec, mark)
                        for mark in ('control spawns', 'spawns', 'first spawn', 'first fuse', 'released',
-                                    *(('control anchors',) if spec.anchor is not None else ()))},
+                                    *(('control anchors',) if spec.anchor is not None else ()),
+                                    *(('control alive', 'treatment alive') if spec.kill else ()))},
              **({'anchor': list(spec.anchor)} if spec.anchor is not None else {})}
     expectation = Expectation(fuse_mark(spec, '').rstrip(), BEHAVIOUR_METRIC_DELTA, spec.spell, spec.trigger_spell,
                               None, str(spec.expected_ms), prose_rule(entry.quote, spec.spell), model)
@@ -148,7 +178,11 @@ def contract(spec: SpawnFuseSpec) -> str:
         source = f'a creature {spec.entry}' if spec.fuse_caster == FUSE_CASTERS[0] else 'its owner (the caster)'
         closing = (f'the first {spec.fuse_spell} cast by {source} must follow the first spawn of {spec.entry} by '
                    f'{spec.expected_ms} ms within the G-19 band.')
-    return f'An encounter timeline records every spawn and cast on the map from the start. {opening}{closing}'
+    killed = (f' Kill arms: the control casts at its own creature {CONTROL_UNIT} ({CONTROL_OFFSET_YD:g} yd aside of '
+              f'the dummy) and the treatment at the dummy, each set to 1 health right before the cast, which must kill '
+              f'it (alive read 0, else not judged); a bystander {BYSTANDER_UNIT} stands {BYSTANDER_OFFSET_YD:g} yd '
+              f'behind the dummy, an enemy in range of the detonation.' if spec.kill else '')
+    return f'An encounter timeline records every spawn and cast on the map from the start. {opening}{closing}{killed}'
 
 
 def spawn_fuse_verdict(base: Verdict, run: Run, model: dict) -> Verdict:
@@ -158,6 +192,11 @@ def spawn_fuse_verdict(base: Verdict, run: Run, model: dict) -> Verdict:
     for mark in contrasts:
         if values[mark] is None:
             return replace(base, explanation=missing_measurement(run, reads[mark]))
+    survivors = [mark for mark in ('control alive', 'treatment alive') if mark in reads and values[mark] != 0]
+    if survivors:
+        return replace(base, status='unmeasured', explanation=f'the killing cast left {", ".join(survivors)} '
+                                                              f'({", ".join(f"{values[mark]}" for mark in survivors)})'
+                                                              f', so no kill was made')
     if values['control spawns'] != 0 or values['released'] != 0 or values.get('control anchors', 0) != 0:
         anchors = (f' and {values["control anchors"]:g} {model["anchor"][0]} events of {model["anchor"][1]}'
                    if 'anchor' in model else '')

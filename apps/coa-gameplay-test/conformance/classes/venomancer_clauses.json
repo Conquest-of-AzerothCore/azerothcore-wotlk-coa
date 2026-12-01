@@ -1310,7 +1310,9 @@
       },
       {
         "claim": "that explodes after 2 sec",
-        "labels": []
+        "labels": [
+          "504543 behaviour_metric_delta kill_fuse"
+        ]
       }
     ],
     "kind": "claim"
@@ -3784,7 +3786,8 @@
       {
         "claim": "increasing its damage by $805431s1%",
         "labels": [
-          "707224 effect_value 805431e0 #1"
+          "707224 effect_value 805431e0 #1",
+          "707224 behaviour_hit_ratio fungarian_damage_bonus"
         ]
       },
       {
@@ -3795,7 +3798,9 @@
       },
       {
         "claim": "and attack speed by $805431s1%",
-        "labels": []
+        "labels": [
+          "707224 behaviour_metric_delta attack_speed"
+        ]
       }
     ],
     "kind": "claim",
@@ -5042,7 +5047,8 @@
       {
         "claim": "becoming immune to all damage",
         "labels": [
-          "800921 behaviour_metric_delta immune_damage"
+          "800921 behaviour_metric_delta immune_damage",
+          "800921 behaviour_metric_delta immune_probe"
         ]
       },
       {
@@ -5119,7 +5125,8 @@
     "clause": "This ability goes on cooldown upon exiting your target.",
     "labels": [
       "800921 behaviour_metric_delta cooldown_held",
-      "800921 behaviour_metric_delta cooldown_on_exit"
+      "800921 behaviour_metric_delta cooldown_on_exit",
+      "800921 behaviour_metric_delta cooldown_refused"
     ],
     "kind": "claim"
   },
@@ -5226,9 +5233,13 @@
     "spell": 803183,
     "clause": "and your maximum health by $803216q2% of your Intellect and Agility.",
     "labels": [
+      "803183 behaviour_metric_delta max_health_stats"
+    ],
+    "kind": "claim",
+    "dropped_labels": [
       "803183 effect_value #1"
     ],
-    "kind": "claim"
+    "reason": "T1: 803183 effect_value #1 is dropped: $803216q2 is EffectMiscValue[1] (500), which ADR 1396 reads as misc_value and a value scenario cannot compare (unmodelled); the claim is proven by max_health_stats, maximum health over Intellect plus Agility gaining 5 on a real cast."
   },
   {
     "spell": 803183,
@@ -5367,7 +5378,9 @@
       },
       {
         "claim": "and dealing Nature damage, scaling based on how long the stinger was left in them.",
-        "labels": []
+        "labels": [
+          "803196 behaviour_metric_delta rip_scaling"
+        ]
       }
     ],
     "kind": "claim"
@@ -6013,7 +6026,9 @@
       },
       {
         "claim": "and pushback from casting spells by $s2%",
-        "labels": []
+        "labels": [
+          "804963 behaviour_metric_delta pushback_game_time"
+        ]
       },
       {
         "claim": "and causing all damage taken to cast Rejuvenating Venom.",
@@ -6728,11 +6743,16 @@
       {
         "claim": "when attacking an enemy past $b yds",
         "labels": [
-          "805104 effect_value #8"
+          "805104 behaviour_hit_ratio edge_far",
+          "805104 behaviour_hit_ratio edge_near"
         ]
       }
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "dropped_labels": [
+      "805104 effect_value #8"
+    ],
+    "reason": "T1: 805104 effect_value #8 is dropped: $b (EffectPointsPerComboPoint[0] = 10.0) is unreadable as a value (ADR 1396 leaves $b unread); the 10 yd threshold is proven by the edge_far and edge_near hit ratios at 10.725 and 9.325 yd body to body."
   },
   {
     "spell": 805104,

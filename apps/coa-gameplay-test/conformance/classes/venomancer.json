@@ -34464,6 +34464,395 @@
         "cost_rage"
       ],
       "observe_source": "Venomancy Expert 706027 Effect[0] aura 72 SPELL_AURA_MOD_POWER_COST_SCHOOL_PCT, MiscValue 127, BasePoints -6 + 1 = -5 ($s1): -0.05f on UNIT_FIELD_POWER_COST_MULTIPLIER of every school (AuraEffect::HandleModPowerCostPCT), applied by SpellInfo::CalcPowerCost to every power type with int32 truncation. Rage arm: Chitin Rush 803570 (PowerType 1, ManaCost 150 = 15 Rage) costs 150 before the learn (the 707874 cost_control entry reads the same 150) and int32(150 x 0.95f) = int32(142.5) = 142 after: gain -8, tolerance 0. It excludes no effect (150) and the reduction applied twice (int32(150 x 0.9f) = 135). Reference search 2026-12-01: coa-history spell 706027: 0 events (passive); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 800921,
+      "kind": "metric_delta",
+      "trigger_spell": 800921,
+      "target": "ally",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 10
+      },
+      "setup_casts": [
+        800843
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1500,
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "expire_ms": 10000,
+      "name": "Parasite (a damage probe on the embedded caster deals nothing)",
+      "variant": "immune_probe",
+      "label_suffix": "immune_probe",
+      "quote": "becoming immune to all damage",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 589,
+        "caster": "dummy",
+        "target": "caster"
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "expected_gain": 0,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "probe_auras": {
+        "auras": [
+          [
+            589,
+            1,
+            "caster",
+            "dummy"
+          ]
+        ],
+        "wait_ms": 6500
+      },
+      "observe_source": "Parasite 800921 Effect[0] is made a SPELL_AURA_SCHOOL_IMMUNITY of every school (SPELL_SCHOOL_MASK_ALL, AscensionVenomancerContracts.cpp:270-274). Parasite 800921 needs Skulk 800843 (CasterAuraSpell set in AscensionVenomancerContracts.cpp:270-274, ONLY_STEALTHED), a player target and no combat (AscensionVenomancerAbilities.cpp:79-80); the caster is rooted on the host (AscensionVenomancerAuras.cpp:59-68). The grouped ally stands 10 yd away. Probe (ADR 1424): Shadow Word: Pain 589 (Effect[0] aura 3 PERIODIC_DAMAGE, Shadow, EffectAmplitude 3000 ms, Spell.dbc) set on the caster by the dummy (a refusable harness set_aura) at the trigger point of each phase, 6500 ms (two ticks), removed right after each reading; an aura needs no target selection, which a Skulking caster refuses. The probe comes from the hostile dummy because the engine ignores a school immunity against a friendly caster (Unit::IgnoresSchoolImmunityFromFriendlyCaster, Unit.cpp:11257-11267): a self-cast probe read 8 then 16 in an exploratory run. Control (before phase, no Skulk, no Parasite): the probe damage on the caster reads at least 1 (10 in the exploratory run). The 10000 ms expiry wait lets the control combat end: the treatment Parasite cast was accepted (void_on_cast_failure). Treatment: Skulk, Parasite at the ally, then the probe: Unit::IsImmunedToDamage against the hostile dummy refuses the aura or sends a tick immune (SpellAuraEffects.cpp:6591-6593), so the cumulative damage gains 0 (tolerance 0.5). Reference search 2026-12-01: coa-history spell 800921: 11 SPELL_CAST_FAILED in 4 logs (no cast landed in the logs); ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 800921,
+      "kind": "metric_delta",
+      "trigger_spell": 800921,
+      "target": "ally",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 10
+      },
+      "setup_casts": [
+        800843
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1500,
+      "cast_power": 100,
+      "expire_ms": 500,
+      "name": "Parasite (a recast after the exit is refused by the cooldown)",
+      "variant": "cooldown_refused",
+      "label_suffix": "cooldown_refused",
+      "quote": "This ability goes on cooldown upon exiting your target.",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 800921
+      },
+      "before_expected": 0,
+      "expected": 67,
+      "wait_ms": 500,
+      "after_trigger_casts": [
+        {
+          "spell": 803537,
+          "target": "caster",
+          "delay_ms": 5000
+        },
+        {
+          "spell": 800921,
+          "target": "ally",
+          "delay_ms": 2000,
+          "reset_cooldown": false
+        }
+      ],
+      "observe_source": "ExitParasite (AscensionVenomancerSummons.cpp:96-123) adds a cooldown of max(RecoveryTime 10000, CategoryRecoveryTime) to 800921 when the caster exits; Parasite carries SPELL_ATTR0_COOLDOWN_ON_EVENT (Attributes 304218112), so the cast itself starts none. Parasite 800921 needs Skulk 800843 (CasterAuraSpell set in AscensionVenomancerContracts.cpp:270-274, ONLY_STEALTHED), a player target and no combat (AscensionVenomancerAbilities.cpp:79-80); the caster is rooted on the host (AscensionVenomancerAuras.cpp:59-68). The grouped ally stands 10 yd away. Treatment: Skulk, Parasite at the ally, Parasite: Unburrow 803537 5000 ms later (the exit), then 2000 ms later (past the 1500 ms global cooldown, inside the 10000 ms cooldown) a real recast of 800921 at the ally with its cooldown left running (ADR 1424 ally target): Spell::CheckCast refuses it with SPELL_FAILED_NOT_READY 67 (Spell.cpp:5850-5857, HasSpellCooldown; the class check at AscensionVenomancerAbilities.cpp:79-80 passes for a player target out of combat). Control (before phase): no Parasite, no refusal of 800921 (cast_failure 0). Any other reason (12 BAD_TARGETS, 173 while embedded) alerts. Reference search 2026-12-01: ~/CoaServer/reference snapshots carry the tooltip text only; coa-history (186 logs) as cited; the installed /srv/coa/server-data/dbc Spell.dbc governs. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 803183,
+      "kind": "metric_delta",
+      "variant": "max_health_stats",
+      "label_suffix": "max_health_stats",
+      "name": "Beetle Form (maximum health +500% of Intellect plus Agility)",
+      "quote": "and your maximum health by $803216q2% of your Intellect and Agility.",
+      "trigger_spell": 803183,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1500,
+      "metric": "max_health",
+      "fields": {},
+      "ratio_to_metric": {
+        "metric": "stat",
+        "fields": {
+          "stat": 3
+        },
+        "sum_fields": {
+          "stat": 1
+        }
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "expected_gain": 5,
+      "tolerance": 0.01,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$803216q2 = 803216 EffectMiscValue[1] = 500 (Spell.dbc; ADR 1396 misc_value read): 500% of Intellect and Agility. A real Beetle Form 803183 cast makes Refresh (AscensionVenomancer.cpp:379, 389) hold the helper 803216, whose Effect[1] (aura made SPELL_AURA_230 MOD_INCREASE_HEALTH_2, AscensionVenomancerContracts.cpp:121-122) amounts to int32(5 x (GetStat(INTELLECT) + GetStat(AGILITY))) (AscensionVenomancerAuras.cpp:146-147). The judged reading is max_health divided by stat 3 (Intellect) plus stat 1 (Agility) of the caster, read right after it (ADR 1425 sum_fields): it gains 5 from the reading before the cast (control) to the reading 1500 ms after it (Refresh runs every 500 ms). Tolerance 0.01: the engine truncates 5 x (I + A) to an integer, less than 1 / 146 = 0.007 at the reference Intellect 93 and Agility 53; 0 (no effect), 10 (applied twice), 10 x Agility (3.63), 10 x Intellect (6.37) and 5 x (Agility + Spirit) (5.34) all fall outside. Reference search 2026-12-01: ~/CoaServer/reference snapshots carry the tooltip text only; coa-history (186 logs) as cited; the installed /srv/coa/server-data/dbc Spell.dbc governs. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 803196,
+      "name": "Barbed Stinger (the rip damage rises with the time the stinger was left in)",
+      "kind": "metric_delta",
+      "variant": "rip_scaling",
+      "label_suffix": "rip_scaling",
+      "quote": "and dealing Nature damage, scaling based on how long the stinger was left in them.",
+      "trigger_spell": 803196,
+      "target": "dummy",
+      "dummy_distance": 15,
+      "setup_casts": [
+        803196
+      ],
+      "setup_target": "dummy",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "trigger_reset_after_setup": true,
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 803208,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 1500,
+      "expire_ms": 31000,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          34640,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          34640,
+          0,
+          -100000
+        ],
+        [
+          34640,
+          1,
+          -100000
+        ]
+      ],
+      "monotone": {
+        "waits": [
+          4000,
+          7000
+        ],
+        "cumulative": true
+      },
+      "observe_source": "AscensionVenomancerAbilities.cpp:296-315: a Barbed Stinger cast on a target that holds the caster's stinger 803206 casts 803208 (the rip) and removes it, then embeds a new stinger; the stinger's Effect[1] is a periodic dummy (AscensionVenomancerContracts.cpp:97-101) that casts 680854 at every tick (AscensionVenomancerAuras.cpp:264-268), removed with the rip. The tooltip states no figure: the claim is judged for its direction only (mentor ruling D-165, monotone time form, ADR 1423). Control (before phase): one cast without a stinger, no rip: 0 damage of 803208. Treatment: a stinger embedded by a setup cast and ripped by the recast after 1600 ms, then again after 4000 and 7000 ms (each phase after an 11000 ms wait that outlasts the 10000 ms stinger the rip re-embeds): the rip damage of each phase must rise strictly (c5-B7 measured 112, 219 and 418 at 1.7, 4 and 9 s). Wilting Touch 34640 set in every phase with Effect[0] and Effect[1] (melee and spell crit chance) at -100000 removes critical rips, and the no-resist aura 823764 partial resists, so neither a crit nor a resist can reorder the phases; the aura's 8000 ms outlasts the longest phase (7000 ms + the casts). The dummy stands 15 yd away (SpellRange 5 = 40 yd). Reference search 2026-11-30: coa-history 803196: 4917 casts in 67 logs, 803208: 1962 hits in 64 logs; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 805104,
+      "name": "Serpent Lord (Facemelter ticks just past 10 yd: +30%)",
+      "kind": "hit_ratio",
+      "variant": "edge_far",
+      "label_suffix": "edge_far",
+      "quote": "Damage is increased when attacking an enemy past $b yds by $s1%",
+      "metric": "spell_damage_total",
+      "expected": 1.3,
+      "observe_spell": 800871,
+      "cast_power": 100,
+      "cast_wait_ms": 3300,
+      "dummy_distance": 13.5,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            800841,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            800841,
+            1
+          ]
+        ],
+        "learn": [
+          805104
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "parts": 4,
+      "void_on_cast_failure": true,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "expected_source": "$b = 805104 EffectPointsPerComboPoint[0] = 10.0 (the client reads effect 1 for a letter without a digit); the server tests Unit::GetDistance > 10 (AscensionVenomancerContracts.cpp:441-442). Serpent Lord 805104 Effect[0] BasePoints 29 + 1 = +30% ($s1): the expected mean ratio of Facemelter's first tick with Serpent Lord over without is 1.3 at 10.7 yd body to body (band: the larger of 5% of it and 2 points).",
+      "observe_source": "Non-critical first ticks (wait 3300 ms after the cast) of Facemelter 800871 at the dummy 13.5 yd from the caster by centre; Unit::GetDistance subtracts both combat reaches (Human player 1.5, Harvest Golem 36 display 367 CombatReach 1.275, creature_model_info), so the body distance is 10.725 yd, past $b = 10 and inside 11 (10% over). Spider Form 800841 and the no-resist aura 823764 set in both arms, Serpent Lord learned in the treatment arm only; Facemelter reaches 20 yd. Spell power 20000 in both arms (truncation of a ~3000 tick below 0.1%). With edge_near (12.1 yd by centre, 9.325 yd body, no bonus) the threshold lies in (9.325, 10.725], which excludes 9 and 11 (10% off $b). Reference search 2026-12-01: coa-history spell 805104 (186 logs): 0 events; ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust) Serpent Lord \"past 10 yds by 30%\"; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 805104,
+      "name": "Serpent Lord (Facemelter ticks just inside 10 yd: no bonus)",
+      "kind": "hit_ratio",
+      "variant": "edge_near",
+      "label_suffix": "edge_near",
+      "quote": "Damage is increased when attacking an enemy past $b yds by $s1%",
+      "metric": "spell_damage_total",
+      "expected": 1.0,
+      "observe_spell": 800871,
+      "cast_power": 100,
+      "cast_wait_ms": 3300,
+      "dummy_distance": 12.1,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            800841,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            800841,
+            1
+          ]
+        ],
+        "learn": [
+          805104
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "parts": 4,
+      "void_on_cast_failure": true,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "expected_source": "$b = 805104 EffectPointsPerComboPoint[0] = 10.0; the server tests Unit::GetDistance > 10 (AscensionVenomancerContracts.cpp:441-442): at 9.325 yd body to body no bonus, expected mean ratio 1.0 (band: the larger of 5% of it and 2 points).",
+      "observe_source": "Non-critical first ticks (wait 3300 ms after the cast) of Facemelter 800871 at the dummy 12.1 yd from the caster by centre, 9.325 yd body to body (combat reaches 1.5 + 1.275), inside $b = 10 and past 9 (10% under). Spider Form 800841 and the no-resist aura 823764 set in both arms, Serpent Lord learned in the treatment arm only; spell power 20000 in both arms. Reference search 2026-12-01: coa-history spell 805104 (186 logs): 0 events; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 804963,
+      "name": "Lifeblood (spell pushback reduced by 20%, game time)",
+      "kind": "pushback_reduction",
+      "label_suffix": "pushback_game_time",
+      "quote": "and pushback from casting spells by $s2%",
+      "cast_spell": 804986,
+      "cast_power": 1500,
+      "reducer_spell": 804963,
+      "reducer_wait_ms": 500,
+      "strike_spell": 41394,
+      "strike_at_ms": 1000,
+      "windows": [
+        [
+          2440,
+          2480
+        ],
+        [
+          2930,
+          2970
+        ],
+        [
+          2820,
+          2900
+        ]
+      ],
+      "expected_pct": 20,
+      "repeats": 10,
+      "reducer_each": true,
+      "observe_source": "Lifeblood 804963 Effect[2] aura 149 SPELL_AURA_REDUCE_PUSHBACK BasePoints 19 + 1 = 20; the tooltip's $s2 (Effect[1] aura 87, BasePoints -21 + 1, printed as 20) states the same 20% for damage taken and pushback (Spell.dbc). DurationIndex 1 = 10000 ms, RecoveryTime 90000. The game-time design of ADR 0543 (Weaver Form 804980 precedent): Mycosis 804986 (CastingTimeIndex 19 = 2500 ms, mana 1500) cast at the dummy unhit, hit once by the passive striker's Light of the Naaru 41394 1000 ms into the cast (+500 ms of stock pushback), and the same after a real cast of Lifeblood; the reduction 1 - (reduced end - unhit end) / (hit end - unhit end) is judged against 20 in the G-19 band (18 to 22). Every cast repeated 10 times (ADR 0546); Lifeblood is cast for real (cooldown reset) before every reduced cast (reducer_each, ADR 1426), since its 10 s aura is gone after the first reduced casts (c5-B17 read 4.0% and 4.5% with one cast). The strike also casts Rejuvenating Venom 630869 (triggered, AscensionVenomancerEvents.cpp:292-294), which does not stop the player's cast. Polled windows after the cast start: unhit 2440-2480, hit 2930-2970 (the Weaver Form entry's measured ends), reduced 2820-2900 around the unhit end plus 500 x 0.8 = 400 ms (2860). Reference search 2026-12-01: ~/CoaServer/reference snapshots carry the tooltip text only; coa-history (186 logs) as cited; the installed /srv/coa/server-data/dbc Spell.dbc governs. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 707224,
+      "name": "Venoxis Rage (a Mycosis enrage raises the Fungarian strike by 30%)",
+      "kind": "hit_ratio",
+      "variant": "fungarian_damage_bonus",
+      "label_suffix": "fungarian_damage_bonus",
+      "quote": "increasing its damage and attack speed by $805431s1%",
+      "metric": "spell_damage_total",
+      "expected": 1.3,
+      "observe_spell": 503929,
+      "caster_entry": 45896,
+      "cast_spell": 804986,
+      "cast_power": 1500,
+      "cast_wait_ms": 1000,
+      "warmup": [
+        504344,
+        804986
+      ],
+      "warmup_power": 1500,
+      "learn": [
+        504344
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          707224
+        ]
+      },
+      "critical": false,
+      "trials": 2,
+      "parts": 4,
+      "void_on_cast_failure": true,
+      "expected_source": "Venoxis Rage 805431 Effect[0] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE MiscValue 127 (all schools) BasePoints 29 + 1 = +30% ($805431s1, Spell.dbc): the mean non-critical Fungarian strike 503929 with the enrage over without is 1.3 (band: the larger of 5% of it and 2 points, 1.28 to 1.32).",
+      "observe_source": "Venoxis Rage 707224 (AscensionVenomancerEvents.cpp:106: a damage event of the owner from Mycosis 804986 casts 805431 on every owned Fungarian 45896). Each arm: a real Fungal Assailant 504344 (summons one Fungarian 45896 at the dummy, 20000 ms) and a real Mycosis 804986 (2500 ms cast) as warmup, then per trial a real Mycosis and 1000 ms: Mycosis ends every 5100 ms, so a treatment strike always falls inside the 6000 ms enrage of the previous Mycosis (805431 DurationIndex 32), drain included (4100 + 1000 + 3000 = 8100 < 2500 + 6000). The control arm casts the same Mycosis without 707224 (no enrage); the treatment arm learns 707224. Spell hit rating 10000 (class ratings) makes every Mycosis land. The read is the mean non-critical 503929 strike of the caster's owned creature 45896 at the dummy; the Fungarian of the control dies before the treatment's first read (20000 ms), and extra trials past its life add no strike. The no-resist aura 823764 on the caster in both arms. No harness aura touches the Fungarian (the subject 805431 comes from the real Mycosis). Reference search 2026-12-01: coa-history spell 805431: 8 aura applications in 3 logs; 503929: 6 SPELL_DAMAGE events in 3 logs; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 504543,
+      "name": "Mushroom (the From Life Comes Death kill Mushroom explodes 2 s after it spawns)",
+      "kind": "spawn_fuse",
+      "variant": "kill_fuse",
+      "label_suffix": "kill_fuse",
+      "quote": "that explodes after 2 sec",
+      "talent": 504855,
+      "trigger_spell": 800946,
+      "entry": 506018,
+      "fuse_spell": 504543,
+      "fuse_caster": "owner",
+      "expected_ms": 2000,
+      "casts": 1,
+      "control_casts": 1,
+      "settle_ms": 4000,
+      "cast_power": 1500,
+      "kill": true,
+      "observe_source": "From Life Comes Death 504855 pulls the Mushroom text @s:504543:0@ (\"Drop a Mushroom near the target that explodes after 2 sec,\"), so the entry quotes 504543. 504855 (AscensionVenomancerSummons.cpp:261-270 venomancer_kills: a kill of a creature for which Player::isHonorOrXPTarget holds, with Chance(504855, 1000), ProcChance 100) calls Mushroom(player, *killed). The Mushroom 506018 schedules Detonate at 2000 ms on spawn (Summons.cpp:161-162) and at that event the owner casts 504543 at every valid enemy within the 504543 radius (SpellRadius 8 = 5 yd, Summons.cpp:197-205), then despawns. Kill arms (ADR 1427): the control kills its own Harvest Golem 36 (12 yd aside of the dummy, level 60) with a real Serpent's Fang 800946 at 1 health before 504855 is learned (no Mushroom); the treatment kills the dummy the same way with it learned; each creature reads dead after the cast. A bystander Harvest Golem stands 0.5 yd behind the dummy, inside the 4 yd placement (680764 radius 26) plus the 5 yd detonation, so the fuse has an enemy. The fuse read is the first 504543 cast of any source (fuse_caster owner) minus the first spawn of 506018 on the encounter timeline: 2000 +- 100 ms (G-19, 5%) excludes no explosion, an explosion at the spawn and a fuse 10% off (1800, 2200). Reference search 2026-12-01 (coa-history spell 504543: 5616 SPELL_DAMAGE by players in 6 logs); the installed /srv/coa/server-data/dbc Spell.dbc governs."
     }
   ],
   "player_observations": [],

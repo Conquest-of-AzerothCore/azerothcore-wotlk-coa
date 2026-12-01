@@ -1324,6 +1324,15 @@ class ContrastProofTest(unittest.TestCase):
         self.assertEqual(self.evidence(crit, 'ranged_taken_crit_chance', contrast=CONDITION_CONTRAST), [DATA])
         self.assertEqual(self.evidence(crit, 'ranged_taken_crit_chance'), [DATA])
 
+    def test_a_refreshed_melee_crit_read_proves_an_unable_to_critically_strike_claim(self):
+        refused = 'Unable to critically strike.'
+        self.assertEqual(self.evidence(refused, 'melee_crit_chance_refreshed', contrast=LEARNED_CONTRAST),
+                         [BEHAVIOUR])
+        self.assertEqual(self.evidence(refused, 'melee_crit_chance_refreshed', contrast=CONDITION_CONTRAST), [DATA])
+        self.assertEqual(self.evidence('Movement speed slowed by $s1%.', 'melee_crit_chance_refreshed',
+                                       contrast=LEARNED_CONTRAST), [DATA])
+        self.assertEqual(self.evidence(refused, 'melee_crit_chance', contrast=LEARNED_CONTRAST), [DATA])
+
     def test_a_ranged_crit_read_does_not_prove_a_claim_that_does_not_promise_crit(self):
         damage = 'Increases the damage of Auto Shot by 25%.'
         self.assertEqual(self.evidence(damage, 'ranged_taken_crit_chance', contrast=LEARNED_CONTRAST), [DATA])
