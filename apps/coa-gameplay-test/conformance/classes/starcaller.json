@@ -531,6 +531,60 @@
       "margin_ms": 1600,
       "cast_power": 2000,
       "observe_source": "AscensionStarcallerAbilities.cpp:415-416: with Last Prayer 707637 held, a cast of Stellar Convergence 572784 calls Reduce(player, 801987, INT32_MAX). Prayer of Elune 801987 (RecoveryTime 30000, CategoryRecoveryTime 30000) is cast as the priming cast, Stellar Convergence 2000 ms later in both arms, Prayer of Elune is attempted 500 ms after that: refused without the passive (control), through with it. Reaper 561102 is the same shape."
+    },
+    {
+      "spell": 560539,
+      "name": "Flow of Waters (group stack cap with Chilling Presence)",
+      "kind": "group_stack_cap",
+      "quote": "Does not stack with similar effects.",
+      "effect": 0,
+      "partner": 300958,
+      "partner_effect": 0,
+      "relation": "additive",
+      "tolerance": 0.0001,
+      "metric": "melee_crit_chance_refreshed",
+      "fields": {},
+      "observe_source": "spell_group 2000181 (stack rule 3 SPELL_GROUP_STACK_RULE_EXCLUSIVE_SAME_EFFECT, pending_db_world/rev_20260908_05_guardian_completion.sql:308-331) lists Flow of Waters 560539 and Chilling Presence 300958; both Effect[0] aura 290 SPELL_AURA_MOD_CRIT_PCT BasePoints 2 (+3%). Reaper Soulsight 300565 is the same shape: the crit chance reads the baseline plus 3 points, not 6."
+    },
+    {
+      "spell": 504786,
+      "name": "Moon Gazing (a critical hit gives a Lunar Phase stack)",
+      "kind": "metric_delta",
+      "variant": "crit_stack",
+      "label_suffix": "crit_stack",
+      "quote": "Your critical strikes now generate a stack of Lunar Phase.",
+      "trigger_spell": 680589,
+      "gate_spell": 504786,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "weapon_set": "Sentinel",
+      "force_crit": "ranged",
+      "phase_auras": [
+        [
+          524781,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          524781,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 2000,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 802985
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionStarcallerEvents.cpp:87 (case 504786: crit and Chance 1000, an outgoing damage or effective heal) gives GainPhase, which needs the Lunar Phase driver 524781 (set by phase_auras, periodic trigger every 4000 ms, so the read at 3000 ms precedes its first tick). A forced ranged crit on Huntress Shot 680589 (Sentinel weapon set) at the dummy: Lunar Phase 802985 reads 0 stacks without the passive (before) and 1 with it. The driver is removed and set again at the start of each phase so its 4000 ms tick of the before phase cannot fall into the after phase (a first read gave 2 stacks: 1 tick + 1 crit). Spell.dbc 504786 ProcChance 100."
     }
   ],
   "player_observations": [],
