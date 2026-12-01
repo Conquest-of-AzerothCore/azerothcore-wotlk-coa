@@ -302,7 +302,24 @@ void ExtendOwned(Player* player, Unit* target, uint32 root, uint32 milliseconds,
             aura->GetEffect(EFFECT_1)->SetAmount(used + extra);
         aura->SetMaxDuration(int32(std::min<int64>(INT32_MAX, int64(aura->GetMaxDuration()) + extra)));
         aura->SetDuration(int32(std::min<int64>(INT32_MAX, int64(aura->GetDuration()) + extra)));
+        if (Named(aura->GetSpellInfo(), BlazeRoot))
+            SyncBlazeHealingReduction(player, target, aura);
     }
+}
+void SyncBlazeHealingReduction(Player* player, Unit* target, Aura const* blaze)
+{
+    if (!player || !target || !blaze || target == player)
+        return;
+    Aura* reduction = target->GetAura(BlazeHealingReduction, player->GetGUID());
+    if (!reduction)
+    {
+        Cast(player, target, BlazeHealingReduction);
+        reduction = target->GetAura(BlazeHealingReduction, player->GetGUID());
+    }
+    if (!reduction)
+        return;
+    reduction->SetMaxDuration(blaze->GetMaxDuration());
+    reduction->SetDuration(blaze->GetDuration());
 }
 void Spread(Player* player, Unit* source, std::initializer_list<uint32> roots, uint32 count, float radius)
 {
@@ -324,6 +341,8 @@ void Spread(Player* player, Unit* source, std::initializer_list<uint32> roots, u
                     copy->SetStackAmount(aura->GetStackAmount());
                     copy->SetMaxDuration(aura->GetMaxDuration());
                     copy->SetDuration(aura->GetDuration());
+                    if (Named(copy->GetSpellInfo(), BlazeRoot))
+                        SyncBlazeHealingReduction(player, target, copy);
                     for (uint32 key : {704856u, aura->GetId(), aura->GetId() + 1})
                         copy->SetScriptValue(key, aura->GetScriptValue(key));
                     for (uint8 i = 0; i < MAX_SPELL_EFFECTS; ++i)

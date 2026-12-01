@@ -1,0 +1,511 @@
+{
+  "schema": 1,
+  "name": "Glimpse of Madness applies Madness to every target the Beam strikes (#14436)",
+  "contract": [
+    "#14436: Glimpse of Madness 500719/500767 reads 'it now applies Madness to all targets struck' by",
+    "Obliteration Beam. The talent procs on each Beam damage hit 805573 (spell_proc, 100%,",
+    "AscensionCultistEvents) and casts Madness 804369 (+3% damage taken from the Cultist per stack, StackAmount",
+    "5, DurationIndex 18 = 20 s). 804369 carried no SPELL_ATTR3_ALWAYS_HIT, so each struck target rolled a",
+    "second, independent magic hit and resist for Madness and sometimes kept none. A level-80 Cultist with no",
+    "spell hit rating beams ten level-83 dummies (17% base spell miss each) five times; afterwards every dummy's",
+    "Madness stack count divided by the Beam hits it took must be exactly 1 (five casts stay within the five-",
+    "stack cap). Before the fix each of about 50 Madness rolls fails 17% of the time, so all of them landing has",
+    "a chance near 0.83^50 = 9e-5. A dummy the Beam misses five times in a row (0.17^5, about 0.14% over ten",
+    "dummies) has no hits to divide by and fails the run, which is the accepted residual flake. A hit-capped",
+    "second Cultist beams one level-80 dummy to pin Madness to the struck target with its full 20 s duration (the",
+    "report saw 15 s)."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "tester",
+      "race": 1,
+      "class": 25,
+      "level": 80
+    },
+    {
+      "id": "probe",
+      "race": 1,
+      "class": 25,
+      "level": 80,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "d00",
+      "owner": "tester",
+      "entry": 36,
+      "level": 83,
+      "health": 1000000,
+      "dx": 12,
+      "dy": 0,
+      "stationary": true
+    },
+    {
+      "id": "d01",
+      "owner": "tester",
+      "entry": 36,
+      "level": 83,
+      "health": 1000000,
+      "dx": 13.5,
+      "dy": 0,
+      "stationary": true
+    },
+    {
+      "id": "d02",
+      "owner": "tester",
+      "entry": 36,
+      "level": 83,
+      "health": 1000000,
+      "dx": 10.5,
+      "dy": 0,
+      "stationary": true
+    },
+    {
+      "id": "d03",
+      "owner": "tester",
+      "entry": 36,
+      "level": 83,
+      "health": 1000000,
+      "dx": 12,
+      "dy": 1.5,
+      "stationary": true
+    },
+    {
+      "id": "d04",
+      "owner": "tester",
+      "entry": 36,
+      "level": 83,
+      "health": 1000000,
+      "dx": 12,
+      "dy": -1.5,
+      "stationary": true
+    },
+    {
+      "id": "d05",
+      "owner": "tester",
+      "entry": 36,
+      "level": 83,
+      "health": 1000000,
+      "dx": 13.5,
+      "dy": 1.5,
+      "stationary": true
+    },
+    {
+      "id": "d06",
+      "owner": "tester",
+      "entry": 36,
+      "level": 83,
+      "health": 1000000,
+      "dx": 13.5,
+      "dy": -1.5,
+      "stationary": true
+    },
+    {
+      "id": "d07",
+      "owner": "tester",
+      "entry": 36,
+      "level": 83,
+      "health": 1000000,
+      "dx": 10.5,
+      "dy": 1.5,
+      "stationary": true
+    },
+    {
+      "id": "d08",
+      "owner": "tester",
+      "entry": 36,
+      "level": 83,
+      "health": 1000000,
+      "dx": 10.5,
+      "dy": -1.5,
+      "stationary": true
+    },
+    {
+      "id": "d09",
+      "owner": "tester",
+      "entry": 36,
+      "level": 83,
+      "health": 1000000,
+      "dx": 15,
+      "dy": 0,
+      "stationary": true
+    },
+    {
+      "id": "probe_dummy",
+      "owner": "probe",
+      "entry": 36,
+      "level": 80,
+      "health": 1000000,
+      "dx": 6,
+      "dy": 22,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "tester",
+      "spell": 806897
+    },
+    {
+      "action": "learn",
+      "actor": "tester",
+      "spell": 500767
+    },
+    {
+      "action": "learn",
+      "actor": "probe",
+      "spell": 806897
+    },
+    {
+      "action": "learn",
+      "actor": "probe",
+      "spell": 500767
+    },
+    {
+      "action": "cast",
+      "actor": "probe",
+      "spell": 806897,
+      "target": "probe_dummy"
+    },
+    {
+      "action": "assert",
+      "label": "The hit-capped Beam strikes its dummy",
+      "actor": "probe",
+      "metric": "spell_damage_count",
+      "spell": 805573,
+      "target": "probe_dummy",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Madness lands on the struck dummy",
+      "actor": "probe_dummy",
+      "metric": "aura_stacks",
+      "spell": 804369,
+      "caster": "probe",
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "Madness lasts its full 20 s",
+      "actor": "probe_dummy",
+      "metric": "aura_duration_ms",
+      "spell": 804369,
+      "min": 19000,
+      "max": 20000
+    },
+    {
+      "action": "cast",
+      "actor": "tester",
+      "spell": 806897,
+      "target": "d00"
+    },
+    {
+      "action": "wait",
+      "label": "Let the Beam and its Madness procs land",
+      "ms": 1200
+    },
+    {
+      "action": "wait",
+      "label": "Clear the global cooldown",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "tester",
+      "spell": 806897
+    },
+    {
+      "action": "cast",
+      "actor": "tester",
+      "spell": 806897,
+      "target": "d00"
+    },
+    {
+      "action": "wait",
+      "label": "Let the Beam and its Madness procs land",
+      "ms": 1200
+    },
+    {
+      "action": "wait",
+      "label": "Clear the global cooldown",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "tester",
+      "spell": 806897
+    },
+    {
+      "action": "cast",
+      "actor": "tester",
+      "spell": 806897,
+      "target": "d00"
+    },
+    {
+      "action": "wait",
+      "label": "Let the Beam and its Madness procs land",
+      "ms": 1200
+    },
+    {
+      "action": "wait",
+      "label": "Clear the global cooldown",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "tester",
+      "spell": 806897
+    },
+    {
+      "action": "cast",
+      "actor": "tester",
+      "spell": 806897,
+      "target": "d00"
+    },
+    {
+      "action": "wait",
+      "label": "Let the Beam and its Madness procs land",
+      "ms": 1200
+    },
+    {
+      "action": "wait",
+      "label": "Clear the global cooldown",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "tester",
+      "spell": 806897
+    },
+    {
+      "action": "cast",
+      "actor": "tester",
+      "spell": 806897,
+      "target": "d00"
+    },
+    {
+      "action": "wait",
+      "label": "Let the Beam and its Madness procs land",
+      "ms": 1200
+    },
+    {
+      "action": "assert",
+      "label": "The Beams struck most of the fifty targets",
+      "actor": "tester",
+      "metric": "spell_damage_count",
+      "spell": 805573,
+      "min": 30
+    },
+    {
+      "action": "snapshot",
+      "label": "Beam hits on d00",
+      "actor": "tester",
+      "metric": "spell_damage_count",
+      "spell": 805573,
+      "target": "d00",
+      "save_as": "hits_d00"
+    },
+    {
+      "action": "assert",
+      "label": "Every Beam hit on d00 left one Madness stack",
+      "actor": "d00",
+      "metric": "aura_stacks",
+      "spell": 804369,
+      "caster": "tester",
+      "ratio_to": "hits_d00",
+      "min": 1,
+      "max": 1
+    },
+    {
+      "action": "snapshot",
+      "label": "Beam hits on d01",
+      "actor": "tester",
+      "metric": "spell_damage_count",
+      "spell": 805573,
+      "target": "d01",
+      "save_as": "hits_d01"
+    },
+    {
+      "action": "assert",
+      "label": "Every Beam hit on d01 left one Madness stack",
+      "actor": "d01",
+      "metric": "aura_stacks",
+      "spell": 804369,
+      "caster": "tester",
+      "ratio_to": "hits_d01",
+      "min": 1,
+      "max": 1
+    },
+    {
+      "action": "snapshot",
+      "label": "Beam hits on d02",
+      "actor": "tester",
+      "metric": "spell_damage_count",
+      "spell": 805573,
+      "target": "d02",
+      "save_as": "hits_d02"
+    },
+    {
+      "action": "assert",
+      "label": "Every Beam hit on d02 left one Madness stack",
+      "actor": "d02",
+      "metric": "aura_stacks",
+      "spell": 804369,
+      "caster": "tester",
+      "ratio_to": "hits_d02",
+      "min": 1,
+      "max": 1
+    },
+    {
+      "action": "snapshot",
+      "label": "Beam hits on d03",
+      "actor": "tester",
+      "metric": "spell_damage_count",
+      "spell": 805573,
+      "target": "d03",
+      "save_as": "hits_d03"
+    },
+    {
+      "action": "assert",
+      "label": "Every Beam hit on d03 left one Madness stack",
+      "actor": "d03",
+      "metric": "aura_stacks",
+      "spell": 804369,
+      "caster": "tester",
+      "ratio_to": "hits_d03",
+      "min": 1,
+      "max": 1
+    },
+    {
+      "action": "snapshot",
+      "label": "Beam hits on d04",
+      "actor": "tester",
+      "metric": "spell_damage_count",
+      "spell": 805573,
+      "target": "d04",
+      "save_as": "hits_d04"
+    },
+    {
+      "action": "assert",
+      "label": "Every Beam hit on d04 left one Madness stack",
+      "actor": "d04",
+      "metric": "aura_stacks",
+      "spell": 804369,
+      "caster": "tester",
+      "ratio_to": "hits_d04",
+      "min": 1,
+      "max": 1
+    },
+    {
+      "action": "snapshot",
+      "label": "Beam hits on d05",
+      "actor": "tester",
+      "metric": "spell_damage_count",
+      "spell": 805573,
+      "target": "d05",
+      "save_as": "hits_d05"
+    },
+    {
+      "action": "assert",
+      "label": "Every Beam hit on d05 left one Madness stack",
+      "actor": "d05",
+      "metric": "aura_stacks",
+      "spell": 804369,
+      "caster": "tester",
+      "ratio_to": "hits_d05",
+      "min": 1,
+      "max": 1
+    },
+    {
+      "action": "snapshot",
+      "label": "Beam hits on d06",
+      "actor": "tester",
+      "metric": "spell_damage_count",
+      "spell": 805573,
+      "target": "d06",
+      "save_as": "hits_d06"
+    },
+    {
+      "action": "assert",
+      "label": "Every Beam hit on d06 left one Madness stack",
+      "actor": "d06",
+      "metric": "aura_stacks",
+      "spell": 804369,
+      "caster": "tester",
+      "ratio_to": "hits_d06",
+      "min": 1,
+      "max": 1
+    },
+    {
+      "action": "snapshot",
+      "label": "Beam hits on d07",
+      "actor": "tester",
+      "metric": "spell_damage_count",
+      "spell": 805573,
+      "target": "d07",
+      "save_as": "hits_d07"
+    },
+    {
+      "action": "assert",
+      "label": "Every Beam hit on d07 left one Madness stack",
+      "actor": "d07",
+      "metric": "aura_stacks",
+      "spell": 804369,
+      "caster": "tester",
+      "ratio_to": "hits_d07",
+      "min": 1,
+      "max": 1
+    },
+    {
+      "action": "snapshot",
+      "label": "Beam hits on d08",
+      "actor": "tester",
+      "metric": "spell_damage_count",
+      "spell": 805573,
+      "target": "d08",
+      "save_as": "hits_d08"
+    },
+    {
+      "action": "assert",
+      "label": "Every Beam hit on d08 left one Madness stack",
+      "actor": "d08",
+      "metric": "aura_stacks",
+      "spell": 804369,
+      "caster": "tester",
+      "ratio_to": "hits_d08",
+      "min": 1,
+      "max": 1
+    },
+    {
+      "action": "snapshot",
+      "label": "Beam hits on d09",
+      "actor": "tester",
+      "metric": "spell_damage_count",
+      "spell": 805573,
+      "target": "d09",
+      "save_as": "hits_d09"
+    },
+    {
+      "action": "assert",
+      "label": "Every Beam hit on d09 left one Madness stack",
+      "actor": "d09",
+      "metric": "aura_stacks",
+      "spell": 804369,
+      "caster": "tester",
+      "ratio_to": "hits_d09",
+      "min": 1,
+      "max": 1
+    }
+  ]
+}

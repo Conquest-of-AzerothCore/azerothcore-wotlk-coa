@@ -37,6 +37,7 @@ enum ChronomancerTalentSpells : uint32
     SPELL_TIMEGUARD = 804441,
     SPELL_MARK_OF_ORDER_ADD_STACK = 806270,
     SPELL_IDEAL_TIME_BUFF = 807210,
+    SPELL_CONVERGE_THE_INFINITE_BUFF = 520840,
     SPELL_NOZDORMUS_GAZE = 807691,
     SPELL_DESTABILIZE_TIME_SLOW = 570761,
     SPELL_THE_VAST_INFINITE = 706083,
@@ -522,7 +523,7 @@ void ApplyAscensionChronomancerTalentContracts(SpellInfo* info)
     {
         info->Effects[EFFECT_0].MiscValue = SPELLMOD_EFFECT2;
     }
-    if (info->Id == SPELL_IDEAL_TIME_BUFF)
+    if (info->Id == SPELL_IDEAL_TIME_BUFF || info->Id == SPELL_CONVERGE_THE_INFINITE_BUFF)
     {
         info->ProcCharges = 1;
     }

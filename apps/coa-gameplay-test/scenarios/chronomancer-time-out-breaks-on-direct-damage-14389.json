@@ -1,0 +1,447 @@
+{
+  "schema": 1,
+  "name": "Time Out! can end on direct damage unless Titan's Gaze is talented (#14389)",
+  "contract": [
+    "#14389: every Time Out! rank (802229 / 803896 / 803897) reads 'While active, your damage taken is reduced by",
+    "$s1% but any direct damage taken may end the effect.' The ranks carry ProcChance 70, the DBC's value for",
+    "that 'may', and Titan's Gaze 804462 reads 'Your Time Out! no longer breaks on damage', so breaking is the",
+    "baseline. Nothing ended Time Out! on damage: no interrupt flag, spell_proc row or script. spell_proc rows",
+    "now give each rank a 70% proc on taken direct damage (melee and ranged auto attacks, melee, ranged and magic",
+    "damage-class spells and negative no-class spells; periodic damage excluded), and",
+    "aura_ascension_time_out_break removes the rank, whose linked-spell row then removes the stasis 802228. A",
+    "level-80 attacker hits each of two Chronomancers in stasis with Ice Lance 30455 (instant, magic, direct)",
+    "eight times inside the 6 s stasis. Without Titan's Gaze Time Out! must end before its natural expiry; the",
+    "chance it survives eight 70% rolls is 0.3^8, about 7e-5. With Titan's Gaze it must survive the same hits. A",
+    "third Chronomancer takes eight hits of 36842 'Dmg Scalable' (SPELL_DAMAGE_CLASS_NONE, fire), which proc",
+    "through PROC_FLAG_TAKEN_SPELL_NONE_DMG_CLASS_NEG 0x2000; Time Out! must end for it too (all eight surviving",
+    "is 0.3^8, about 7e-5)."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "breaker",
+      "race": 1,
+      "class": 22,
+      "level": 80
+    },
+    {
+      "id": "gazer",
+      "race": 1,
+      "class": 22,
+      "level": 80
+    },
+    {
+      "id": "noclass",
+      "race": 1,
+      "class": 22,
+      "level": 80
+    }
+  ],
+  "creatures": [
+    {
+      "id": "attacker",
+      "owner": "breaker",
+      "entry": 1501,
+      "level": 80,
+      "health": 1000000,
+      "distance": 15,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "breaker",
+      "spell": 803897
+    },
+    {
+      "action": "learn",
+      "actor": "gazer",
+      "spell": 803897
+    },
+    {
+      "action": "learn",
+      "actor": "gazer",
+      "spell": 804462
+    },
+    {
+      "action": "cast",
+      "actor": "breaker",
+      "spell": 803897
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: breaker is in stasis",
+      "actor": "breaker",
+      "metric": "aura",
+      "spell": 802228,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "gazer",
+      "spell": 803897
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: gazer is in stasis",
+      "actor": "gazer",
+      "metric": "aura",
+      "spell": 802228,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "snapshot",
+      "label": "breaker health before the hits",
+      "actor": "breaker",
+      "metric": "health",
+      "save_as": "breaker_health"
+    },
+    {
+      "action": "snapshot",
+      "label": "gazer health before the hits",
+      "actor": "gazer",
+      "metric": "health",
+      "save_as": "gazer_health"
+    },
+    {
+      "action": "cast",
+      "label": "Direct hit 1 on breaker",
+      "actor": "attacker",
+      "spell": 30455,
+      "target": "breaker"
+    },
+    {
+      "action": "cast",
+      "label": "Direct hit 1 on gazer",
+      "actor": "attacker",
+      "spell": 30455,
+      "target": "gazer"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "cast",
+      "label": "Direct hit 2 on breaker",
+      "actor": "attacker",
+      "spell": 30455,
+      "target": "breaker"
+    },
+    {
+      "action": "cast",
+      "label": "Direct hit 2 on gazer",
+      "actor": "attacker",
+      "spell": 30455,
+      "target": "gazer"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "cast",
+      "label": "Direct hit 3 on breaker",
+      "actor": "attacker",
+      "spell": 30455,
+      "target": "breaker"
+    },
+    {
+      "action": "cast",
+      "label": "Direct hit 3 on gazer",
+      "actor": "attacker",
+      "spell": 30455,
+      "target": "gazer"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "cast",
+      "label": "Direct hit 4 on breaker",
+      "actor": "attacker",
+      "spell": 30455,
+      "target": "breaker"
+    },
+    {
+      "action": "cast",
+      "label": "Direct hit 4 on gazer",
+      "actor": "attacker",
+      "spell": 30455,
+      "target": "gazer"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "cast",
+      "label": "Direct hit 5 on breaker",
+      "actor": "attacker",
+      "spell": 30455,
+      "target": "breaker"
+    },
+    {
+      "action": "cast",
+      "label": "Direct hit 5 on gazer",
+      "actor": "attacker",
+      "spell": 30455,
+      "target": "gazer"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "cast",
+      "label": "Direct hit 6 on breaker",
+      "actor": "attacker",
+      "spell": 30455,
+      "target": "breaker"
+    },
+    {
+      "action": "cast",
+      "label": "Direct hit 6 on gazer",
+      "actor": "attacker",
+      "spell": 30455,
+      "target": "gazer"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "cast",
+      "label": "Direct hit 7 on breaker",
+      "actor": "attacker",
+      "spell": 30455,
+      "target": "breaker"
+    },
+    {
+      "action": "cast",
+      "label": "Direct hit 7 on gazer",
+      "actor": "attacker",
+      "spell": 30455,
+      "target": "gazer"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "cast",
+      "label": "Direct hit 8 on breaker",
+      "actor": "attacker",
+      "spell": 30455,
+      "target": "breaker"
+    },
+    {
+      "action": "cast",
+      "label": "Direct hit 8 on gazer",
+      "actor": "attacker",
+      "spell": 30455,
+      "target": "gazer"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the direct hits damaged breaker",
+      "actor": "breaker",
+      "metric": "health",
+      "relative_to": "breaker_health",
+      "max": -1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the direct hits damaged gazer",
+      "actor": "gazer",
+      "metric": "health",
+      "relative_to": "gazer_health",
+      "max": -1
+    },
+    {
+      "action": "assert",
+      "label": "Direct damage ended Time Out! before its 6 s expiry",
+      "actor": "breaker",
+      "metric": "aura",
+      "spell": 803897,
+      "equals": 0,
+      "within_ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "The stasis ended with it",
+      "actor": "breaker",
+      "metric": "aura",
+      "spell": 802228,
+      "equals": 0,
+      "within_ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "The broken Chronomancer can act again",
+      "actor": "breaker",
+      "metric": "stunned",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Titan's Gaze keeps Time Out! through the same hits",
+      "actor": "gazer",
+      "metric": "aura",
+      "spell": 803897,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Titan's Gaze keeps the stasis",
+      "actor": "gazer",
+      "metric": "aura",
+      "spell": 802228,
+      "equals": 1
+    },
+    {
+      "action": "learn",
+      "actor": "noclass",
+      "spell": 803897
+    },
+    {
+      "action": "cast",
+      "actor": "noclass",
+      "spell": 803897
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: noclass is in stasis",
+      "actor": "noclass",
+      "metric": "aura",
+      "spell": 802228,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "snapshot",
+      "label": "noclass health before the no-class hits",
+      "actor": "noclass",
+      "metric": "health",
+      "save_as": "noclass_health"
+    },
+    {
+      "action": "cast",
+      "label": "No-class direct hit 1 on noclass",
+      "actor": "attacker",
+      "spell": 36842,
+      "target": "noclass"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "cast",
+      "label": "No-class direct hit 2 on noclass",
+      "actor": "attacker",
+      "spell": 36842,
+      "target": "noclass"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "cast",
+      "label": "No-class direct hit 3 on noclass",
+      "actor": "attacker",
+      "spell": 36842,
+      "target": "noclass"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "cast",
+      "label": "No-class direct hit 4 on noclass",
+      "actor": "attacker",
+      "spell": 36842,
+      "target": "noclass"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "cast",
+      "label": "No-class direct hit 5 on noclass",
+      "actor": "attacker",
+      "spell": 36842,
+      "target": "noclass"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "cast",
+      "label": "No-class direct hit 6 on noclass",
+      "actor": "attacker",
+      "spell": 36842,
+      "target": "noclass"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "cast",
+      "label": "No-class direct hit 7 on noclass",
+      "actor": "attacker",
+      "spell": 36842,
+      "target": "noclass"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "cast",
+      "label": "No-class direct hit 8 on noclass",
+      "actor": "attacker",
+      "spell": 36842,
+      "target": "noclass"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the no-class hits damaged noclass",
+      "actor": "noclass",
+      "metric": "health",
+      "relative_to": "noclass_health",
+      "max": -1
+    },
+    {
+      "action": "assert",
+      "label": "A negative no-class direct hit also ends Time Out!",
+      "actor": "noclass",
+      "metric": "aura",
+      "spell": 803897,
+      "equals": 0,
+      "within_ms": 500
+    }
+  ]
+}

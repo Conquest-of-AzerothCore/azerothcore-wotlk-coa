@@ -1,0 +1,124 @@
+{
+  "schema": 1,
+  "name": "Dreadfall is blocked while rooted and keeps its cooldown (#14378)",
+  "contract": [
+    "#14378: Dreadfall 806175 ('charge towards an enemy, dealing ${$AP*0.5} Shadow damage to enemies you pass",
+    "through') is effect 0 SPELL_EFFECT_CHARGE_DEST. Spell::CheckCast tests UNIT_STATE_ROOT only for",
+    "SPELL_EFFECT_CHARGE and the jump effects, not CHARGE_DEST, so a rooted Cultist's Dreadfall passed the check,",
+    "spent its 25 s cooldown and left a MoveCharge that only ran once the root expired: the report's net in",
+    "Stratholme. Ruling by the PR author: Cultist only, the same way as Whirling Advance (#5148). cultist_spells",
+    "now fails a Cultist's CHARGE_DEST cast with SPELL_FAILED_ROOTED (103) while rooted. Rooted by Frostbite",
+    "12494, Dreadfall must fail with 103, keep its cooldown unspent and not hit the dummy; once the root is gone",
+    "the same cast succeeds and damages the dummy."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "c",
+      "race": 1,
+      "class": 25,
+      "level": 60,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "e",
+      "owner": "c",
+      "entry": 36,
+      "level": 60,
+      "health": 500000,
+      "distance": 15
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI settle",
+      "ms": 3000
+    },
+    {
+      "action": "learn",
+      "actor": "c",
+      "spell": 806175
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 12494,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "Fixture: the Cultist is rooted",
+      "actor": "c",
+      "metric": "rooted",
+      "equals": 1
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 806175,
+      "target": "e"
+    },
+    {
+      "action": "assert",
+      "label": "Dreadfall fails with SPELL_FAILED_ROOTED while rooted",
+      "actor": "c",
+      "metric": "cast_failure",
+      "spell": 806175,
+      "equals": 103
+    },
+    {
+      "action": "assert",
+      "label": "The failed Dreadfall does not spend its cooldown",
+      "actor": "c",
+      "metric": "cooldown_ms",
+      "spell": 806175,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Dreadfall did not land while rooted",
+      "actor": "e",
+      "metric": "health",
+      "equals": 500000,
+      "within_ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "c",
+      "spell": 12494,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "Fixture: the root is gone",
+      "actor": "c",
+      "metric": "rooted",
+      "equals": 0
+    },
+    {
+      "action": "cast",
+      "actor": "c",
+      "spell": 806175,
+      "target": "e"
+    },
+    {
+      "action": "assert",
+      "label": "Dreadfall is not blocked once the root is gone",
+      "actor": "c",
+      "metric": "cast_failure",
+      "spell": 806175,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Dreadfall lands once unrooted",
+      "actor": "e",
+      "metric": "health",
+      "max": 499999,
+      "within_ms": 3000
+    }
+  ]
+}
