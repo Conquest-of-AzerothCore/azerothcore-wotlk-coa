@@ -1,10 +1,13 @@
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor, wait
 from contextlib import contextmanager
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 import json
+import os
 from pathlib import Path
 import sys
+import threading
 import time
 from typing import Mapping, Sequence
 
@@ -50,6 +53,7 @@ class RerunOptions:
     gameplay_jobs: int = RERUN_GAMEPLAY_JOBS
     gameplay_db_workers: int | None = None
     settings: Path | None = None
+    tool_jobs: int | None = None
 
 
 class RerunStop(Exception):
@@ -87,6 +91,45 @@ def check_records(records: Mapping[str, Path]) -> dict[str, Path]:
     if lacking:
         raise ValueError(f'record directories without {VERDICTS_FILE}: {", ".join(lacking)}')
     return {key: Path(directory) for key, directory in records.items()}
+
+
+def default_tool_jobs(units: int) -> int:
+    return max(1, min(units, (os.cpu_count() or 1) // 2))
+
+
+def check_tool_jobs(tool_jobs: int | None) -> None:
+    if tool_jobs is not None and tool_jobs < 1:
+        raise ValueError(f'--tool-jobs must be at least 1, not {tool_jobs}')
+
+
+def concurrently(units: Sequence, jobs: int, stops=lambda result: False) -> list:
+    stopping = threading.Event()
+
+    def attempt(unit):
+        if stopping.is_set():
+            return None
+        try:
+            result = unit()
+        except BaseException:
+            stopping.set()
+            raise
+        if stops(result):
+            stopping.set()
+        return result
+
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
+        futures = [pool.submit(attempt, unit) for unit in units]
+        try:
+            wait(futures)
+        except BaseException:
+            stopping.set()
+            raise
+    results = []
+    for future in futures:
+        results.append(future.result())
+        if stops(results[-1]):
+            break
+    return results
 
 
 def check_output(out: Path) -> None:
@@ -184,24 +227,42 @@ def entry_state(result: dict) -> str:
     return CLEAN
 
 
-def judge(entry: RerunEntry, manifest: dict, record: Path | None, failed: set, context: dict) -> dict:
+def tool_log(out: Path, step: str, entry: RerunEntry) -> Path:
+    return out / 'logs' / f'{step}-{entry.name}.log'
+
+
+def generate_unit(entry: RerunEntry, context: dict):
+    out, options, runner = context['out'], context['options'], context['runner']
+    return lambda: runner([*cycle.tool(options.worktree), 'generate', '--class', str(entry.class_id),
+                           *entry.arguments, '--out', str(out / 'generated' / entry.name)],
+                          options.worktree / cycle.CONFORMANCE, tool_log(out, 'generate', entry))
+
+
+def compare_unit(entry: RerunEntry, context: dict):
     out, options, runner, clock = context['out'], context['options'], context['runner'], context['clock']
-    phases = context['phases']
-    manifest_path = out / 'generated' / entry.name / 'manifest.json'
+
+    def unit() -> tuple[int, float]:
+        started = clock()
+        code = runner([*cycle.tool(options.worktree), 'compare', '--manifest',
+                       str(out / 'generated' / entry.name / 'manifest.json'), '--results', str(out / 'verify-all'),
+                       '--out', str(out / 'compare' / entry.name), '--build', context['build']],
+                      options.worktree / cycle.CONFORMANCE, tool_log(out, 'compare', entry))
+        return code, round(clock() - started, 3)
+    return unit
+
+
+def judge(entry: RerunEntry, manifest: dict, record: Path | None, failed: set, context: dict,
+          compared: tuple[int, float]) -> dict:
+    out, clock, phases = context['out'], context['clock'], context['phases']
     compare_out = out / 'compare' / entry.name
     results = out / 'verify-all'
-    log = out / 'logs' / f'compare-{entry.name}.log'
+    log = tool_log(out, 'compare', entry)
     keys = {scenario['key'] for scenario in manifest['scenarios'] if scenario.get('file')}
     result = {'class_id': entry.class_id, 'class_name': entry.class_name, 'generation': entry.generation,
               'scenarios': len(keys), 'failed_cases': len(keys & failed), 'missing': 0, 'state': None,
               'reason': None, 'record': None if record is None else str(record), 'compare': str(compare_out),
               'compare_exit': None, 'compare_seconds': None, 'verdicts': {}, 'diff': None}
-    started = clock()
-    with timed(phases, 'compare', clock):
-        code = runner([*cycle.tool(options.worktree), 'compare', '--manifest', str(manifest_path), '--results',
-                       str(results), '--out', str(compare_out), '--build', context['build']],
-                      options.worktree / cycle.CONFORMANCE, log)
-    result['compare_seconds'] = round(clock() - started, 3)
+    code, result['compare_seconds'] = compared
     result['compare_exit'] = code
     if code != 0:
         result.update(state=ERROR, reason=f'compare exited {code} ({log})')
@@ -238,15 +299,13 @@ def run_status(entries: list[dict]) -> tuple[str, str | None]:
 def execute(document: dict, entries: list[RerunEntry], records: dict, context: dict) -> None:
     out, options, runner, clock = context['out'], context['options'], context['runner'], context['clock']
     phases = document['phases']
-    conformance_dir = options.worktree / cycle.CONFORMANCE
     generated = out / 'generated'
+    jobs = options.tool_jobs or default_tool_jobs(len(entries))
     with timed(phases, 'generate', clock):
-        for entry in entries:
-            log = out / 'logs' / f'generate-{entry.name}.log'
-            code = runner([*cycle.tool(options.worktree), 'generate', '--class', str(entry.class_id),
-                           *entry.arguments, '--out', str(generated / entry.name)], conformance_dir, log)
-            if code != 0:
-                raise RerunStop(f'generate {entry.name} exited {code} ({log})')
+        codes = concurrently([generate_unit(entry, context) for entry in entries], jobs, stops=lambda code: code != 0)
+        for entry, code in zip(entries, codes):
+            if code not in (0, None):
+                raise RerunStop(f'generate {entry.name} exited {code} ({tool_log(out, "generate", entry)})')
     manifests = {entry.name: json.loads((generated / entry.name / 'manifest.json').read_text(encoding='utf-8'))
                  for entry in entries}
     files = scenario_files(entries, manifests, generated)
@@ -261,9 +320,11 @@ def execute(document: dict, entries: list[RerunEntry], records: dict, context: d
         document['minutes_per_1000_cases'] = round(phases['gameplay'] / 60 / len(files) * 1000, 2)
     failed = set(summary.get('failed_cases') or [])
     context['build'] = document['gameplay']['binary_sha256']
-    for entry in entries:
+    with timed(phases, 'compare', clock):
+        compared = concurrently([compare_unit(entry, context) for entry in entries], jobs)
+    for entry, result in zip(entries, compared):
         document['entries'].append(judge(entry, manifests[entry.name], records.get(entry.record_key), failed,
-                                         context))
+                                         context, result))
     document['status'], document['reason'] = run_status(document['entries'])
 
 
@@ -271,6 +332,7 @@ def rerun(options: RerunOptions, runner=cycle.run_logged, clock=time.monotonic) 
     from snapshots import FINISHED_CLASSES
     entries = rerun_entries(options.class_ids)
     records = check_records(options.records)
+    check_tool_jobs(options.tool_jobs)
     out = Path(options.out).absolute()
     check_output(out)
     started = clock()
@@ -319,6 +381,9 @@ def add_rerun_command(commands):
     rerunning.add_argument('--gameplay-db-workers', dest='gameplay_db_workers', type=int,
                            help='passed to the verify_all run')
     rerunning.add_argument('--settings', type=Path, help='the verify_all settings file')
+    rerunning.add_argument('--tool-jobs', dest='tool_jobs', type=int,
+                           help='concurrent generate and compare commands (default: the number of generations, at '
+                                'most half the CPU count; 1 runs them one after the other)')
     return {'rerun': rerun_command}
 
 
@@ -326,7 +391,7 @@ def rerun_command(args) -> int:
     try:
         records = load_records(args.records) if args.records else {}
         options = RerunOptions(args.out or default_output(REPOSITORY), REPOSITORY, tuple(args.class_ids or ()),
-                               records, args.gameplay_jobs, args.gameplay_db_workers, args.settings)
+                               records, args.gameplay_jobs, args.gameplay_db_workers, args.settings, args.tool_jobs)
         document = rerun(options)
     except (OSError, ValueError) as error:
         print(f'rerun: {error}', file=sys.stderr)

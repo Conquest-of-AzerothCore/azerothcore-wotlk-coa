@@ -536,19 +536,23 @@ servers evict each other's data. `--gameplay-cpu-spread` (`batch.py --cpu-spread
 from `/sys/devices/system/cpu/cpu*/cache/index*/` (the `level` 3 entry's `shared_cpu_list`), keeps the CPUs the
 runner may run on (`os.sched_getaffinity(0)`), orders the groups by their lowest CPU and starts the server of slot
 `k` with its CPU affinity set to group `k` mod the number of groups; the server's threads inherit it. The runner
-sets the affinity on the thread that starts the server just before the start and restores it right after, so no
-other process is pinned; single-mode reruns start unpinned. Nothing is pinned on a host other than Linux, with
+sets the affinity on the thread that starts the server just before the start and restores it right after; if the
+restore fails, the runner thread keeps the group mask (recorded as `cpu_affinity_error`) and the processes it starts
+later for that slot inherit it. Single-mode reruns start unpinned. Nothing is pinned on a host other than Linux, with
 fewer than two groups or when the topology cannot be read; a failed affinity call starts that server unpinned.
 Neither fails the run: `gameplay.json` records each server's `cpu_affinity` (the CPU list, or null) with a
 `cpu_affinity_error` when a call failed, and `simulation` records `cpu_spread` (asked or not), `cpu_groups` and
 `cpu_spread_skipped` (why nothing was pinned). The gameplay log prints a `CPU SPREAD` line.
 
-Measured on a Ryzen 9 5950X (two 8-core chiplets with one 32 MiB L3 each) on 2026-11-30, Necromancer cases: without
-pinning, the kernel kept every world thread on one chiplet, and 4 servers were only 1.15x and 1.19x faster than 2 in
-full reruns. On a 934-case subset with the 4 servers pinned two per chiplet from outside the runner (`taskset`), the
-case span fell from 119.4 to 74.5 s, 1.85x faster than 2 servers instead of 1.15x; derived for a full Necromancer
-rerun, about 368 s of gameplay instead of 529 s. With two L3 groups, a fifth server puts three world threads on one
-L3 again. On a CPU with one L3 the option pins nothing.
+Measured on a Ryzen 9 5950X (two 8-core chiplets with one 32 MiB L3 each) on 2026-11-30, Necromancer, 3,734 cases
+(`.agents/plans/faster-test-execution/scaling/results.md`, `diagnosis.md`, `measurements/baseline-results.md`):
+gameplay took 609.6 and 627.6 s with 2 servers, 537.9 and 521.0 s with 4 unpinned servers (1.15x and 1.19x faster than
+the mean of the two 2-server runs, 618.6 s; derived) and 360.8 s with 4 servers spread by `--gameplay-cpu-spread`
+(one run, 1.71x faster than 2 servers; derived). In the diagnosis, the kernel kept 96-100% of the world-thread samples
+on one chiplet with 4 unpinned servers. On a 934-case subset measured live, instructions per cycle were 1.33 at 2
+servers, 0.745 at 4 unpinned and 1.24 at 4 pinned two per chiplet with `taskset`; the subset's per-tick slowdown at 4
+unpinned servers was 1.80x (1.708x over the full reruns). With two L3 groups, a fifth server puts three world threads
+on one L3 again. On a CPU with one L3 the option pins nothing.
 
 Every server costs memory and MySQL resources. Measured on one workstation on 2026-10-25 with the vanilla dungeon
 set and the default 16 character database workers (measurements, not guarantees): about 7,700 prepared statements

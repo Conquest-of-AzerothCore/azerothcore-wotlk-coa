@@ -5,6 +5,7 @@ import io
 import json
 from pathlib import Path
 import tempfile
+import threading
 import unittest
 from unittest import mock
 
@@ -13,7 +14,7 @@ from compare import Verdict, write_verdicts
 from diff import IMPACT_FILE
 import rerun as rerun_module
 from rerun import (CLEAN, ERROR, INCOMPLETE, INTERRUPTED, NO_RECORD, PHASES, RERUN_EXITS, RERUN_FILE, REVIEW,
-                   SCENARIO_LIST, RerunOptions, load_records, rerun, rerun_entries)
+                   SCENARIO_LIST, RerunOptions, default_tool_jobs, load_records, rerun, rerun_entries)
 from snapshots import FINISHED_CLASSES
 
 REPOSITORY = Path(__file__).resolve().parents[3]
@@ -30,6 +31,9 @@ GAMEPLAY = {'jobs': 2, 'lanes': 2, 'clock': 'simulated', 'binary_sha256': BUILD,
 PINNED = [[0, 1, 4, 5], [2, 3, 6, 7]]
 SELECTED = ('templar-all', 'templar-stack', 'necromancer-all')
 ALL_NAMES = [entry.name for entry in rerun_entries()]
+GENERATE, COMPARE = 'conformance.py generate', 'conformance.py compare'
+WAIT_SECONDS = 10
+OVERLAP_SECONDS = 0.2
 RECORD_KEYS = {entry.name: entry.record_key for entry in rerun_entries()}
 
 
@@ -138,10 +142,52 @@ class FakeRunner:
 class FakeClock:
     def __init__(self):
         self.now = 0.0
+        self.lock = threading.Lock()
 
     def __call__(self):
-        self.now += 10.0
+        with self.lock:
+            self.now += 10.0
+            return self.now
+
+
+class StillClock:
+    def __init__(self):
+        self.now = 0.0
+
+    def __call__(self):
         return self.now
+
+
+class GatedRunner(FakeRunner):
+    def __init__(self, root: Path, gate=None):
+        super().__init__(root)
+        self.gate = gate or (lambda kind, name: None)
+        self.failing_units = set()
+        self.lock = threading.Lock()
+        self.active = self.peak = 0
+        self.entered, self.finished = [], []
+        self.done = {(kind, name): threading.Event() for kind in (GENERATE, COMPARE) for name in ALL_NAMES}
+
+    def __call__(self, command, cwd, log):
+        kind, name = self.kind([str(part) for part in command]), Path(log).stem.split('-', 1)[-1]
+        with self.lock:
+            self.active += 1
+            self.peak = max(self.peak, self.active)
+            self.entered.append((kind, name))
+        try:
+            self.gate(kind, name)
+            if (kind, name) in self.failing_units:
+                return 1
+            return super().__call__(command, cwd, log)
+        finally:
+            with self.lock:
+                self.active -= 1
+                self.finished.append((kind, name))
+            if (kind, name) in self.done:
+                self.done[(kind, name)].set()
+
+    def names(self, kind, units):
+        return [name for unit_kind, name in units if unit_kind == kind]
 
 
 class RerunCase(unittest.TestCase):
@@ -397,6 +443,125 @@ class RecordTest(RerunCase):
             self.assertGreater(entry['compare_seconds'], 0)
             self.assertEqual(entry['diff'], {'changes': 0, 'listed': 0, 'unintended': 0, 'significant': 0,
                                              'added': 0, 'removed': 0})
+
+
+class ToolJobsTest(RerunCase):
+    def test_one_tool_job_runs_every_generate_and_compare_one_after_the_other(self):
+        second_entered = {kind: threading.Event() for kind in (GENERATE, COMPARE)}
+
+        def gate(kind, name):
+            if kind not in second_entered:
+                return
+            if name == SELECTED[0]:
+                second_entered[kind].wait(OVERLAP_SECONDS)
+            else:
+                second_entered[kind].set()
+        self.runner = GatedRunner(self.root, gate)
+        document = self.run_rerun(records=self.records(), tool_jobs=1)
+        self.assertEqual(document['status'], CLEAN)
+        self.assertEqual(self.runner.peak, 1)
+        self.assertEqual(self.runner.entered, [*((GENERATE, name) for name in SELECTED), ('verify', 'verify'),
+                                               *((COMPARE, name) for name in SELECTED)])
+        self.assertEqual(self.runner.entered, self.runner.finished)
+
+    def test_more_tool_jobs_enter_the_runner_together_and_phases_are_wall_time(self):
+        clock = StillClock()
+
+        def advance():
+            clock.now += 10.0
+        barriers = {kind: threading.Barrier(len(SELECTED), action=advance, timeout=WAIT_SECONDS)
+                    for kind in (GENERATE, COMPARE)}
+        self.runner = GatedRunner(self.root, lambda kind, name: kind in barriers and barriers[kind].wait())
+        document = rerun(self.options(records=self.records(), tool_jobs=len(SELECTED)), runner=self.runner,
+                         clock=clock)
+        self.assertEqual(document['status'], CLEAN)
+        self.assertEqual(self.runner.peak, len(SELECTED))
+        self.assertEqual((document['phases']['generate'], document['phases']['compare']), (10.0, 10.0))
+        self.assertEqual([entry['compare_seconds'] for entry in document['entries']], [10.0] * len(SELECTED))
+
+    def test_entries_keep_their_order_when_completion_order_differs(self):
+        def gate(kind, name):
+            if kind in (GENERATE, COMPARE) and name == SELECTED[0]:
+                self.runner.done[(kind, SELECTED[-1])].wait(WAIT_SECONDS)
+        self.runner = GatedRunner(self.root, gate)
+        document = self.run_rerun(records=self.records(), tool_jobs=len(SELECTED))
+        for kind in (GENERATE, COMPARE):
+            finished = self.runner.names(kind, self.runner.finished)
+            self.assertLess(finished.index(SELECTED[-1]), finished.index(SELECTED[0]))
+        self.assertEqual([f"{entry['class_name']}-{entry['generation']}" for entry in document['entries']],
+                         list(SELECTED))
+        self.assertEqual(document['selected'], list(SELECTED))
+        expected = [str(self.out / 'generated' / name / 'scenarios' / f'{scenario_key(name, number)}.json')
+                    for name in SELECTED for number in (0, 1)]
+        self.assertEqual((self.out / SCENARIO_LIST).read_text(encoding='utf-8').splitlines(),
+                         ['--scenario', *expected])
+        for kind in (GENERATE, COMPARE):
+            self.assertCountEqual(self.runner.names(kind, self.runner.entered), SELECTED)
+
+    def test_a_failing_generate_names_the_first_failing_entry_and_lets_running_ones_finish(self):
+        first, later = SELECTED[1], SELECTED[2]
+        started = threading.Barrier(len(SELECTED), timeout=WAIT_SECONDS)
+
+        def gate(kind, name):
+            if kind == GENERATE:
+                started.wait()
+            if kind == GENERATE and name == first:
+                self.runner.done[(GENERATE, later)].wait(WAIT_SECONDS)
+        self.runner = GatedRunner(self.root, gate)
+        self.runner.failing_units = {(GENERATE, first), (GENERATE, later)}
+        document = self.run_rerun(tool_jobs=len(SELECTED))
+        finished = self.runner.names(GENERATE, self.runner.finished)
+        self.assertLess(finished.index(later), finished.index(first))
+        self.assertEqual(document['reason'],
+                         f"generate {first} exited 1 ({self.out / 'logs' / f'generate-{first}.log'})")
+        self.assertEqual(self.written()['status'], 'failed')
+        self.assertTrue((self.out / 'generated' / SELECTED[0] / 'manifest.json').is_file())
+        self.assertEqual(self.runner.of_kind('verify'), [])
+
+    def test_a_failure_before_an_exception_of_a_later_entry_is_the_one_reported(self):
+        first, later = SELECTED[0], SELECTED[1]
+        started = threading.Barrier(len(SELECTED), timeout=WAIT_SECONDS)
+
+        def gate(kind, name):
+            if kind == GENERATE:
+                started.wait()
+            if kind == GENERATE and name == later:
+                raise OSError('log unavailable')
+        self.runner = GatedRunner(self.root, gate)
+        self.runner.failing_units = {(GENERATE, first)}
+        document = self.run_rerun(tool_jobs=len(SELECTED))
+        self.assertEqual(document['reason'],
+                         f"generate {first} exited 1 ({self.out / 'logs' / f'generate-{first}.log'})")
+        self.assertEqual(self.runner.of_kind('verify'), [])
+
+    def test_after_a_failing_generate_no_new_generate_starts(self):
+        self.runner = GatedRunner(self.root)
+        self.runner.failing_units = {(GENERATE, SELECTED[0])}
+        document = self.run_rerun(tool_jobs=1)
+        self.assertEqual(self.runner.entered, [(GENERATE, SELECTED[0])])
+        self.assertIn(f'generate {SELECTED[0]} exited 1', document['reason'])
+
+    def test_default_tool_jobs_is_the_generation_count_capped_at_half_the_cpus(self):
+        for cpus, units, jobs in ((32, 10, 10), (16, 10, 8), (8, 3, 3), (1, 10, 1), (None, 10, 1), (32, 0, 1)):
+            with self.subTest(cpus=cpus, units=units), mock.patch.object(rerun_module.os, 'cpu_count',
+                                                                         return_value=cpus):
+                self.assertEqual(default_tool_jobs(units), jobs)
+
+    def test_tool_jobs_reach_the_options_and_must_be_positive(self):
+        document = {'status': CLEAN, 'reason': None, 'entries': [], 'seconds': 0.0, 'cases': 0,
+                    'minutes_per_1000_cases': None}
+        with mock.patch.object(rerun_module, 'rerun', return_value=document) as patched, \
+                contextlib.redirect_stdout(io.StringIO()):
+            conformance.main(['rerun', '--class', '23', '--tool-jobs', '3', '--out', str(self.out)])
+            conformance.main(['rerun', '--class', '23', '--out', str(self.out)])
+        self.assertEqual([call.args[0].tool_jobs for call in patched.call_args_list], [3, None])
+        errors = io.StringIO()
+        with contextlib.redirect_stderr(errors):
+            code, _ = self.command('--class', '23', '--tool-jobs', '0')
+        self.assertEqual(code, RERUN_EXITS['failed'])
+        self.assertIn('--tool-jobs must be at least 1', errors.getvalue())
+        self.assertEqual(self.runner.commands, [])
+        self.assertFalse(self.out.exists())
 
 
 if __name__ == '__main__':
