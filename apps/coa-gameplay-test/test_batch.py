@@ -1853,6 +1853,26 @@ class BatchTests(unittest.TestCase):
         self.assertIn('CPU SPREAD: 2 L3 cache groups 0-7,16-23 8-15,24-31', self.stdout.getvalue())
         self.assertTrue(all(self.summary(key)['status'] == 'passed' for key in SLOW))
 
+    def test_cpu_spread_starts_each_server_under_its_group_and_restores_its_thread(self):
+        lock, masks, started = threading.Lock(), {}, []
+        start_server = run.start_server
+
+        def setter(pid, cpus):
+            with lock:
+                masks.setdefault(threading.get_ident(), []).append(sorted(cpus))
+
+        def recorded(*arguments, **options):
+            with lock:
+                started.append(masks.get(threading.get_ident(), [None])[-1])
+            return start_server(*arguments, **options)
+
+        with patch.object(run, 'start_server', recorded):
+            code, result, get, set_ = self.spread('--cpu-spread', '--jobs', '2', '--lanes', '2', '--scenario', *SLOW,
+                                                  setter=setter)
+        self.assertEqual(code, 0, self.stderr.getvalue())
+        self.assertEqual({tuple(cpus) for cpus in started}, {tuple(FIRST_CCD), tuple(SECOND_CCD)})
+        self.assertTrue(all(calls[-1] == list(range(32)) for calls in masks.values()), masks)
+
     def test_without_cpu_spread_no_affinity_call_is_made(self):
         code, result, get, set_ = self.spread('--jobs', '2', '--lanes', '2', '--scenario', *SLOW)
         self.assertEqual(code, 0, self.stderr.getvalue())
