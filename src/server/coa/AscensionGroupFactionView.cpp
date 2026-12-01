@@ -20,7 +20,7 @@ void ResendMemberReactionFields(Player* player)
 
     ResendReactionFields(player);
     for (Unit* controlled : player->m_Controlled)
-        if (controlled->GetOwnerGUID() == player->GetGUID())
+        if (controlled->GetCharmerOrOwnerPlayerOrPlayerItself() == player)
             ResendReactionFields(controlled);
 }
 
