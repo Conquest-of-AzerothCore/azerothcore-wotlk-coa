@@ -41,6 +41,7 @@ class PushbackReductionSpec:
     repeats: int = 1
     caster_auras: tuple[tuple[int, int], ...] = ()
     co_learn: tuple[int, ...] = ()
+    reducer_each_repeat: bool = False
 
 
 def pushback_phases(spec: PushbackReductionSpec) -> tuple[str, ...]:
@@ -115,14 +116,23 @@ def pushback_reduction_scenario(class_file: dict, spec: PushbackReductionSpec) -
 
     if spec.repeats < 1:
         raise ValueError(f'{spec.spell} pushback_reduction repeats each cast at least once')
+    if spec.reducer_each_repeat and (spec.reducer_learn or spec.repeats < 2):
+        raise ValueError(f'{spec.spell} pushback_reduction reducer_each_repeat recasts a cast reducer before each of '
+                         f'two or more repeats, not a learned one')
     learned = ((spec.cast_spell,) if spec.reducer_learn else (spec.cast_spell, spec.reducer_spell)) + spec.co_learn
     reducer = ([{'action': 'learn', 'actor': CASTER, 'spell': spec.reducer_spell}] if spec.reducer_learn
                else hit_ratio_cast(records, spec.reducer_spell, CASTER, CASTER))
+    reducer_wait = [{'action': 'wait', 'label': 'reducer', 'ms': spec.reducer_wait_ms}]
+    if spec.reducer_each_repeat:
+        reduced = [step for sample in range(1, spec.repeats + 1)
+                   for step in (hit_ratio_cast(records, spec.reducer_spell, CASTER, CASTER) + reducer_wait
+                                + phase('reduced', sample))]
+    else:
+        reduced = reducer + reducer_wait + (repeated('reduced_unhit') if spec.reducer_learn else []) \
+            + repeated('reduced')
     steps = (base_steps(class_file)
              + [{'action': 'learn', 'actor': CASTER, 'spell': spell} for spell in learned]
-             + repeated('unhit') + repeated('hit') + reducer
-             + [{'action': 'wait', 'label': 'reducer', 'ms': spec.reducer_wait_ms}]
-             + (repeated('reduced_unhit') if spec.reducer_learn else []) + repeated('reduced'))
+             + repeated('unhit') + repeated('hit') + reduced)
     striker = {'id': STRIKER, 'owner': CASTER, 'entry': TAKEN_HIT_STRIKER_ENTRY, 'level': class_file['level'],
                'health': STRIKER_HEALTH, 'distance': STRIKER_DISTANCE, 'stationary': True}
     scenario = {
@@ -158,6 +168,10 @@ def pushback_reduction_scenario(class_file: dict, spec: PushbackReductionSpec) -
                                    for sample in range(1, spec.repeats + 1)] for kind in phases}
         scenario['contract'] += (f' Each of the casts is repeated {spec.repeats} times; the judge takes the mean '
                                  f'bracket middle of each kind of cast and its 99% interval.')
+    if spec.reducer_each_repeat:
+        scenario['contract'] += (f' {spec.reducer_spell} is cast for real again before every reduced cast '
+                                 f'(cooldown reset, {spec.reducer_wait_ms} ms later), so each reduced cast starts '
+                                 f'under a fresh reducer.')
     expectation = Expectation(pushback_label(spec), BEHAVIOUR_METRIC_DELTA, spec.spell, spec.cast_spell, None,
                               str(spec.expected_pct), prose_rule(entry.quote, spec.spell), model)
     return timed(scenario, waited_ms(steps)), [expectation]
@@ -179,7 +193,8 @@ def pushback_reduction_spec(entry: dict) -> PushbackReductionSpec:
                                  float(entry['expected_pct']), entry.get('label_suffix', ''),
                                  bool(entry.get('reducer_learn', False)), int(entry.get('repeats', 1)),
                                  tuple((int(spell), int(stacks)) for spell, stacks in entry.get('caster_auras', ())),
-                                 tuple(int(spell) for spell in entry.get('co_learn', ())))
+                                 tuple(int(spell) for spell in entry.get('co_learn', ())),
+                                 bool(entry.get('reducer_each_repeat', False)))
 
 
 def pushback_end_bracket(run: Run, phase: dict) -> tuple[float, float] | str:

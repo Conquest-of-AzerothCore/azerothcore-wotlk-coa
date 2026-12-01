@@ -38,3 +38,11 @@ Fields: `spell`, `name`, `quote`, `trigger_spell`, `entry`, `copies`, `dummy_dis
 `variant`, `label_suffix` (`placement`), `trigger_target` (`dummy`), `talent`, `learn`, `radius_spell`,
 `radius_effect` (0), `victim`, `kill`, `no_xp_entry`, `cast_power`, `weapon_set`, `observe_source`. An unknown field
 is refused.
+
+## Caster-centred placement (ADR 1429, provisional)
+
+`centre: "caster"` (default `"dummy"`), with a `radius_spell` and no `kill` or `victim`: the treatment reads the
+caster's `position_x` / `_y` instead of the dummy's, and every copy must lie within the radius of the caster. The
+trigger may be cast at the caster. The dummy must still stand beyond the radius plus 3 yd (`caster distance`), so a
+spawn at the dummy alerts. Venomancer: Mycelial Ring 681056 `ring_mushrooms` (12 Mushrooms 506018 within the 4 yd
+of 680764 effect 0 around the caster).

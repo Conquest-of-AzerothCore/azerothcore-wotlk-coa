@@ -149,6 +149,39 @@ class PushbackReductionTests(unittest.TestCase):
         self.assertFalse(promised_state(stamped, 'Increases your Intellect by 5%'))
 
 
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+    def test_a_reducer_each_repeat_is_cast_again_right_before_every_reduced_cast(self):
+        scenario, [expectation] = self.conditioned(caster_auras=[], repeats=3, reducer_each_repeat=True)
+        run.validate(scenario)
+        steps = scenario['steps']
+        reducer = next(entry for entry in load_fixture_class_file(23)['behaviours']
+                       if entry['kind'] == 'pushback_reduction')['reducer_spell']
+        reducer_casts = cast_indices(steps, reducer)
+        starts = [index for index, step in enumerate(steps)
+                  if step.get('label', '').endswith(' start') and ' reduced ' in step.get('label', '')]
+        self.assertEqual(len(reducer_casts), 3)
+        self.assertEqual(len(starts), 3)
+        for cast, start in zip(reducer_casts, starts):
+            self.assertLess(cast, start)
+        self.assertTrue(all(earlier < later for earlier, later in zip(starts, reducer_casts[1:])))
+        self.assertIn('cast for real again before every reduced cast', scenario['contract'])
+        self.assertEqual(len(expectation.model['samples']['reduced']), 3)
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+    def test_a_reducer_each_repeat_needs_repeats_and_a_cast_reducer(self):
+        for changes in ({'repeats': 1}, {'repeats': 3, 'reducer_learn': True,
+                                         'windows': [[2440, 2560], [2930, 3050], [2440, 2560], [2680, 2800]]}):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                self.conditioned(caster_auras=[], reducer_each_repeat=True, **changes)
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+    def test_without_reducer_each_repeat_the_repeated_scenario_is_unchanged(self):
+        plain, _ = self.conditioned(caster_auras=[], repeats=3)
+        explicit, _ = self.conditioned(caster_auras=[], repeats=3, reducer_each_repeat=False)
+        self.assertEqual(plain, explicit)
+        self.assertNotIn('cast for real again', plain['contract'])
+
+
 class PushbackLearnedReducerTests(unittest.TestCase):
     @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
     def test_a_learned_reducer_adds_its_own_unhit_cast_after_the_learn(self):

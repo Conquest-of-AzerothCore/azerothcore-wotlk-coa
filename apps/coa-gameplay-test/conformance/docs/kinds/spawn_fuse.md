@@ -26,3 +26,10 @@ Necromancer: Muck Summoner 806086, Rotlings 50133 casting 500585 after $807640t2
 
 Venomancer: Sporelord 804989 (Mushroom 504543 text, `sporelord_fuse`), Decay 800910 `mushroom_fuse`, Spore 572869
 `spore_fuse` and `spore_delay`.
+
+## Kill arms (ADR 1432, provisional)
+
+`kill: true` (with `talent`, `casts` and `control_casts` of 1, and a `fuse_spell`): two creatures like the dummy
+stand 2 yd to either side of it (`fuse_control`, `fuse_victim`); each arm sets its own to 1 health and kills it with
+its single `trigger_spell` cast, and reads it dead (else `unmeasured`). The dummy stays alive in reach of the corpse,
+for a detonation the owner casts at enemies near the creature. Venomancer: From Life Comes Death 504855 `kill_fuse`.

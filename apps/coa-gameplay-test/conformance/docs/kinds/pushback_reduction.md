@@ -28,3 +28,7 @@ stays the reducer. Unphased 803645 ("while Inner Demon is active"): Inner Demon 
 `co_learn` (`[spell, ...]`, ADR 1409) learns more spells with `cast_spell` before the first cast, so every phase holds
 them; without it the scenario is unchanged. For a reducer that only stays known while its talent is known: Weaver Form
 804980 is unlearned by the Venomancer refresh unless the talent 706940 is known, so its entry co-learns 706940.
+`reducer_each_repeat: true` (ADR 1430, provisional; needs `repeats` of 2 or more and a cast reducer, not
+`reducer_learn`) casts `reducer_spell` for real again (cooldown and power reset) `reducer_wait_ms` before every reduced
+repeat instead of once before them all, for a reducer aura shorter than the repeated casts (Lifeblood 804963: a
+10 s aura against 10 reduced casts). Absent, the scenario is unchanged.
