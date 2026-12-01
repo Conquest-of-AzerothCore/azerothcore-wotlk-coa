@@ -169,8 +169,7 @@ are refused as records, with or without `--short`.
 - **Confirmation**: a flagged family's long form runs once from fresh data. `screen.confirmation` returns
   `not_judged` when a part failed or is missing, `confirmed` when one of the family's labels is on one side only,
   changes status or moved (`shifted` for a hit ratio, `diff.significance` otherwise), else `not_confirmed`. A
-  confirmation with an unmeasurable hit ratio shift is `not_judged` unless another pair confirms the change.
-  A confirmation without a verdict of the family's labels is also `not_judged`. Each family falls in
+  confirmation without a verdict of the family's labels is `not_judged`, never `not_confirmed`. Each family falls in
   one category (`screen.category`): `nothing_flagged` or its confirmation; nothing reads as cleared.
 
 The command generates (unless `--generated`), writes each short manifest, runs `verify_all.py` once on every
@@ -228,8 +227,8 @@ generation incomplete`, `void check not reproduced in the long form`, or `could 
 of `confirmation parts failed or missing`, `confirmation stopped`, `compare error` (a compare exited non-zero or its
 confirmation verdicts could not be paired), `short judgement error` (the short compare exited 0 but its verdicts could
 not be judged: another class in the record, two verdicts for one pair, scenario drift), `no verdict of the family in the
-confirmation run`, or `confirmation shift could not be measured`. An `error` generation's line ends
-`; N screened families could not be judged (<why>); L not screened` instead of the flag counts. The `SHORT:` line ends with `confirmation <n> cases`, or `no confirmation run` when nothing
+confirmation run`. An `error` generation's line ends `; N screened families could not be judged (<why>); L not screened`
+instead of the flag counts. The `SHORT:` line ends with `confirmation <n> cases`, or `no confirmation run` when nothing
 was flagged. `rerun.json` keeps schema 1 and its keys and adds `short` (`budget`, `families`, `nothing_flagged`,
 `confirmed`, `not_confirmed`, `case_failures_not_reproduced`, `void_checks_not_reproduced`, `not_judged`,
 `not_screened`, and `confirm`: `null` or the confirmation run's `cases`, `seconds`, `phases`, `verify`, `gameplay`,

@@ -38,7 +38,6 @@ COMPARE_ERROR = 'compare error'
 JUDGEMENT_ERROR = 'short judgement error'
 CONFIRM_PARTS = 'confirmation parts failed or missing'
 CONFIRM_STOPPED = 'confirmation stopped'
-CONFIRM_SHIFT = 'confirmation shift could not be measured'
 NO_FAMILY_VERDICT = 'no verdict of the family in the confirmation run'
 
 
@@ -402,11 +401,8 @@ def confirmation_verdicts(families: list[dict], manifest: dict, paths: tuple[Pat
         verdicts = {}
         for family in families:
             problems = family_problems(manifest, family['label'], problem_keys)
-            labels = family_labels(manifest, family['label'])
-            result = confirmation(before, after, labels, problems)
-            why = (CONFIRM_PARTS if problems else CONFIRM_SHIFT if any(verdict.label in labels for verdict in after)
-                   else NO_FAMILY_VERDICT)
-            verdicts[family['label']] = result, why
+            verdicts[family['label']] = (confirmation(before, after, family_labels(manifest, family['label']),
+                                                      problems), CONFIRM_PARTS if problems else NO_FAMILY_VERDICT)
         return verdicts
     except ValueError:
         return {family['label']: (UNJUDGED, COMPARE_ERROR) for family in families}
