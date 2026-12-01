@@ -23,6 +23,8 @@ constexpr uint32 AdvantageSilenceDuration = 704337;
 constexpr uint32 Skydiver = 800684;
 constexpr uint32 Backstep = 800685;
 constexpr uint32 WoodlandStalker = 705034;
+constexpr uint32 Elude = 801345;
+constexpr uint32 EludeCriticalStrike = 524969;
 constexpr uint32 SkullpiercerChain = 802036;
 constexpr uint32 DustToss = 807820;
 constexpr int32 GuaranteedMeleeMiss = 10001;
@@ -327,6 +329,33 @@ public:
     }
 };
 
+class ranger_woodland_stalker_strikes : public AllSpellScript
+{
+public:
+    ranger_woodland_stalker_strikes() : AllSpellScript("ranger_woodland_stalker_strikes",
+        {ALLSPELLHOOK_CAN_PREPARE, ALLSPELLHOOK_ON_CRIT_CHANCE}) { }
+
+    bool CanPrepare(Spell* spell, SpellCastTargets const*, AuraEffect const*) override
+    {
+        Player* player = spell->GetCaster() ? spell->GetCaster()->ToPlayer() : nullptr;
+        if (!player || player->getClass() != CLASS_RANGER || spell->IsTriggered() ||
+            !spell->GetSpellInfo()->IsBreakingStealth() || !player->HasAura(WoodlandStalker) ||
+            !player->HasAura(Elude))
+            return true;
+        if (AuraEffect const* eludeCritical = player->GetAuraEffect(EludeCriticalStrike, EFFECT_1))
+            if (eludeCritical->GetAmount() > 0)
+                spell->SetScriptValue(WoodlandStalker, uint64(eludeCritical->GetAmount()));
+        return true;
+    }
+
+    void OnSpellCritChance(Spell* spell, Unit*, float& chance) override
+    {
+        uint64 const fromElude = spell->GetScriptValue(WoodlandStalker);
+        if (fromElude && spell->GetCaster() && !spell->GetCaster()->HasAura(EludeCriticalStrike))
+            chance += float(fromElude);
+    }
+};
+
 class spell_ascension_ranger_polearm_gate : public SpellScript
 {
     PrepareSpellScript(spell_ascension_ranger_polearm_gate);
@@ -352,6 +381,7 @@ void AddSC_AscensionRangerSecondary()
     new ranger_secondary_hits();
     new ranger_secondary_contracts();
     new ranger_dust_toss_miss();
+    new ranger_woodland_stalker_strikes();
     RegisterSpellScript(spell_ascension_ranger_area_extra_targets);
     RegisterSpellScript(aura_ascension_ranger_freedom_recipients);
     RegisterSpellScript(spell_ascension_ranger_polearm_gate);
