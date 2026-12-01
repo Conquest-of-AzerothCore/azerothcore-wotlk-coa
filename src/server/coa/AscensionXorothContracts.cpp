@@ -1,4 +1,5 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
+#include "AscensionBattlegroundCombat.h"
 #include "AscensionClientSpellPatches.h"
 #include "AscensionXoroth.h"
 #include "AscensionXorothData.h"
@@ -563,10 +564,11 @@ class xoroth_scaling : public UnitScript
         for (auto const& row : XorothCoefficients)
             if (row.spell == info->Id && row.effect == index)
             {
-                float sp = float(std::max(0, player->SpellBaseDamageBonusDone(SpellSchoolMask(row.school))));
-                float bonus = row.sp * sp + row.ap * player->GetTotalAttackPowerValue(BASE_ATTACK) +
-                              row.strength * player->GetStat(STAT_STRENGTH) +
-                              row.stamina * player->GetStat(STAT_STAMINA);
+                AscensionBattlegroundCombat::StatTermReader const terms(player, info, index);
+                float sp = float(std::max(0, terms.SpellPower(SpellSchoolMask(row.school))));
+                float bonus = row.sp * sp + row.ap * terms.AttackPower(BASE_ATTACK) +
+                              row.strength * terms.Stat(STAT_STRENGTH) +
+                              row.stamina * terms.Stat(STAT_STAMINA);
                 if (Named(info, 805671) && player->HasAura(704988))
                     bonus *= 1.25f;
                 value += bonus;

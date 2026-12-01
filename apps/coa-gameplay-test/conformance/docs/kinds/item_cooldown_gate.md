@@ -13,3 +13,13 @@ An `item_cooldown_gate` entry's `label_suffix` (ADR 0534) keeps several entries 
 `shared_item` past the cooldown while still in combat, the caster kills the dummy (set to 1 health) with that spell,
 and `shared_item` is refused right after the combat end, still refused just before the cooldown from the combat end
 and accepted just after it.
+
+`user: "caster"` with `talent` and `base_cooldown_ms` (ADR 1383, provisional) gates an item cooldown a talent of the
+caster shortens ("Reduces the cooldown of Bushcraft Glider by 30 sec."): the caster holds the item (no ally, no
+group) and uses it through the real item-use handler. Control, before `talent` is learned: accepted, then refused
+`cooldown_ms + margin_ms` after the first use (the base cooldown still runs). `base_cooldown_ms + margin_ms` after the
+first use `talent` is learned (a real learn), then the plain gate runs with the shortened `cooldown_ms`: accepted,
+refused `cooldown_ms - margin_ms` later, accepted `cooldown_ms + margin_ms` after that use. Labels add the arms
+`control_first` and `control_reduced` (`cast_failure` and `spell_go_count`, judged exactly: 0/1, 67/1, then 0/2,
+67/2, 0/3). A talent needs the caster as the user and no shared item or combat; a caster user needs a talent. Ranger:
+To The Skies! 301365 (item 835211, 803648, 60000 to 30000 ms).

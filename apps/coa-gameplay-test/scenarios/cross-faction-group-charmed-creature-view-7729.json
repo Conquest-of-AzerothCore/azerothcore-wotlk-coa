@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "name": "Group changes resend the faction of a creature a group member charms (#7729)",
+  "contract": [
+    "With AllowTwoSide.Interaction.Group, Unit::PatchValuesUpdate sends a player-controlled unit to an",
+    "opposite-faction raid member with the viewer's faction. A charmed creature counts through its charmer",
+    "(Unit::IsInRaidWith). Joining or leaving a group must resend that creature's faction too, or a viewer",
+    "keeps the old one. A charmed creature has a charmer but no owner GUID, so a resend limited to owned",
+    "units skipped it. A Human Felsworn (level 21) and an Orc warrior group, and the Felsworn enslaves a",
+    "Dust Devil (832) with Enslave Elemental 954534, as in duel-controlled-creature-nonlethal-306. The Orc",
+    "must be sent the creature with the Orc faction (2) while grouped, with the charmer's faction (1) after",
+    "it leaves the group, and with 2 again once it rejoins."
+  ],
+  "two_side": { "group": true },
+  "timeout_ms": 90000,
+  "location": { "map": 0, "x": -9451.3, "y": 62.8, "z": 55.9, "o": 0 },
+  "players": [
+    {
+      "id": "felsworn",
+      "race": 1,
+      "class": 14,
+      "level": 21,
+      "spell_hit_rating": 10000,
+      "allow_regeneration": false
+    },
+    { "id": "orc", "race": 2, "class": 1, "level": 21, "allow_regeneration": false }
+  ],
+  "creatures": [
+    { "id": "elemental", "owner": "felsworn", "entry": 832, "level": 19, "health": 100000, "distance": 4 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let login scripts settle", "ms": 3000 },
+    { "action": "teleport", "actor": "orc", "map": 0, "x": -9449.3, "y": 62.8, "z": 55.9, "o": 3.14159 },
+    { "action": "group", "actor": "felsworn", "target": "orc" },
+    { "action": "learn", "actor": "felsworn", "spell": 954534 },
+    { "action": "cast", "actor": "felsworn", "spell": 954534, "target": "elemental" },
+    {
+      "action": "assert",
+      "label": "SETUP: the Felsworn charms the Dust Devil",
+      "actor": "felsworn",
+      "metric": "charm_entry",
+      "equals": 832,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: while grouped, the Orc is sent the charmed creature with the Orc faction",
+      "actor": "orc",
+      "metric": "sent_faction",
+      "target": "elemental",
+      "equals": 2,
+      "within_ms": 3000
+    },
+    { "action": "leave_group", "actor": "orc" },
+    {
+      "action": "assert",
+      "label": "CONTRACT: after leaving, the Orc is sent the charmed creature with the charmer's faction",
+      "actor": "orc",
+      "metric": "sent_faction",
+      "target": "elemental",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the creature is still charmed",
+      "actor": "felsworn",
+      "metric": "charm_entry",
+      "equals": 832
+    },
+    { "action": "group", "actor": "felsworn", "target": "orc" },
+    {
+      "action": "assert",
+      "label": "CONTRACT: after rejoining, the Orc is sent the charmed creature with the Orc faction again",
+      "actor": "orc",
+      "metric": "sent_faction",
+      "target": "elemental",
+      "equals": 2,
+      "within_ms": 3000
+    }
+  ]
+}

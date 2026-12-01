@@ -89,6 +89,36 @@ class UseTimeContrastTests(unittest.TestCase):
         self.assertEqual(verdict.detail['metric'], 'spell_cast_time_ms')
         self.assertEqual(verdict.detail['contrast'], 'learned')
 
+    def test_spell_power_cost_promise_matches_plural_costs_and_rejects_unrelated_text(self):
+        from coverage import BEHAVIOUR, DATA, clause_coverage, state_promises
+        words = state_promises()['spell_power_cost']
+        for text in ('costs 75% less', 'cost 50% less', 'reduced mana cost', 'is free'):
+            with self.subTest(text=text):
+                self.assertRegex(text, rf'(?i)\b(?:{words})\b')
+        for text in ('Increases damage by 10%.', 'Stuns the target for 2 sec.'):
+            with self.subTest(text=text):
+                self.assertNotRegex(text, rf'(?i)\b(?:{words})\b')
+        arms = ['cooldown', 'consumed']
+        cost_entry = cast_time_entry(metric='spell_power_cost', before_expected=200, expected=50,
+                                     expected_gain=-150, tolerance=1, use_time_contrast=arms)
+        zero_entry = cast_time_entry(label_suffix='consumed', metric='spell_power_cost', before_expected=200,
+                                     expected=200, expected_gain=0, tolerance=1, use_time_contrast=arms)
+        _, [exp_cost] = behaviour_scenario(load_fixture_class_file(19), cost_entry)
+        _, [exp_zero] = behaviour_scenario(load_fixture_class_file(19), zero_entry)
+        v_cost = replace(judge_behaviour(base_verdict(exp_cost), FakeRun({exp_cost.model['before_label']: 200.0,
+                                                                          exp_cost.model['after_label']: 50.0}),
+                                         exp_cost), spell_id=cost_entry['spell'], build=BUILD)
+        v_zero = replace(judge_behaviour(base_verdict(exp_zero), FakeRun({exp_zero.model['before_label']: 200.0,
+                                                                          exp_zero.model['after_label']: 200.0}),
+                                         exp_zero), spell_id=cost_entry['spell'], build=BUILD)
+        labels = [v_cost.label, v_zero.label]
+        self.assertEqual(clause_coverage([{'spell': cost_entry['spell'], 'clause': 'Your next spell costs $s3% less.',
+                                           'kind': 'claim', 'labels': labels}],
+                                         [v_cost, v_zero], BUILD).evidence[0][1], BEHAVIOUR)
+        self.assertEqual(clause_coverage([{'spell': cost_entry['spell'], 'clause': 'Increases damage by 10%.',
+                                           'kind': 'claim', 'labels': labels}],
+                                         [v_cost, v_zero], BUILD).evidence[0][1], DATA)
+
 
 if __name__ == '__main__':
     unittest.main()

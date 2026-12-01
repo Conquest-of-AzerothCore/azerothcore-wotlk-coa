@@ -26,6 +26,8 @@ COPY_ARM = {'actors': ['ally'], 'metric': 'health', 'before_expected': 5000, 'ex
 PRIMARY_ARM = {'actors': ['ally2'], 'metric': 'health', 'before_expected': 5000, 'expected': 6000, 'tolerance': 1000,
                'source': 'a seeded primary heal'}
 REACH = 'a seeded Allies() filter by IsInRaidWith'
+TEN_CAP_ARM = {'metric': 'aura', 'fields': {'spell': SPELL}, 'before_expected': 0, 'expected': 10, 'tolerance': 0,
+               'source': 'a seeded raid aura capped at ten recipients', 'reach_source': REACH}
 RATIO = {'numerator': 0, 'denominator': 1, 'expected': 0.75, 'tolerance': 0.01, 'source': 'a seeded 75% copy'}
 ENERGIZE_ARM = {'actors': ['caster'], 'metric': 'spell_energize_total', 'count_metric': 'spell_energize_count',
                 'fields': {'spell': SPELL}, 'source': 'a seeded 5% mana return per strike'}
@@ -230,7 +232,7 @@ class AllyArmScenarioTests(unittest.TestCase):
 
     def test_a_malformed_option_or_an_arm_without_its_stated_expectation_is_refused(self):
         readback = next(metric for metric, kind in metric_evidence().items() if kind == READBACK)
-        options = [True, {}, {'allies': 0}, {'allies': 10}, {'control_wait': False}, {'ally_health': [0, 10]},
+        options = [True, {}, {'allies': 0}, {'allies': 17}, {'control_wait': False}, {'ally_health': [0, 10]},
                    {'ally_health': [11, 10]}, {'ally_casts': ['x']}, {'surplus': 1}]
         options += [{'arms': [{key: value for key, value in HEALTH_ARM.items() if key != missing}]}
                     for missing in ('actors', 'metric', 'before_expected', 'expected', 'tolerance', 'source')]
@@ -315,6 +317,30 @@ class AllyArmScenarioTests(unittest.TestCase):
         scenario, _ = self.scenario(steed_entry(ally_arm={'allies': 9}))
         with self.assertRaisesRegex(Exception, 'Expected 1..8 players'):
             run.validate({**scenario, 'schema': 1})
+
+    def test_eleven_allies_are_grouped_players_on_scenario_schema_two(self):
+        allies = ['ally', 'ally2', 'ally3', 'ally4', 'ally5', 'ally6', 'ally7', 'ally8', 'ally9', 'ally10', 'ally11']
+        aura = {**TEN_CAP_ARM, 'actors': ['caster', *allies]}
+        scenario, [expectation] = self.scenario(steed_entry(ally_arm={'allies': 11, 'arms': [aura]}))
+        run.validate(scenario)
+        self.assertEqual(scenario['schema'], 2)
+        self.assertEqual([player['id'] for player in scenario['players']], ['caster', *allies])
+        self.assertEqual([step['target'] for step in scenario['steps'] if step['action'] == 'group'], allies)
+        self.assertEqual(expectation.model['ally_arm']['allies'], allies)
+        self.assertIn('With 12 players the scenario takes schema 2', scenario['contract'])
+        self.assertIn(f'Arm 0 reaches raid subgroups 2 and 3 ({REACH}).', scenario['contract'])
+        reads = [step['actor'] for step in scenario['steps']
+                 if step.get('label') in expectation.model['ally_arm']['arms'][0]['after']]
+        self.assertEqual(reads, ['caster', *allies])
+
+    def test_allies_ten_and_eleven_stand_in_raid_subgroup_three(self):
+        for actors, text in ((['ally10'], 'raid subgroup 3, outside'), (['ally11'], 'raid subgroup 3, outside'),
+                             (['ally9', 'ally10'], 'raid subgroups 2 and 3, outside')):
+            arm = {**HEALTH_ARM, 'actors': actors}
+            with self.subTest(actors=actors), self.assertRaisesRegex(ValueError, text):
+                self.scenario(steed_entry(ally_arm={'allies': 11, 'arms': [arm]}))
+        scenario, _ = self.scenario(steed_entry(measure_actor='ally11', ally_arm={'allies': 11, 'reach_source': REACH}))
+        self.assertIn(f'The main reading reaches raid subgroup 3 ({REACH}).', scenario['contract'])
 
     def test_allies_eight_and_nine_stand_in_raid_subgroup_two(self):
         for unit in ('ally8', 'ally9'):
@@ -550,6 +576,15 @@ class AllyArmVerdictTests(unittest.TestCase):
     def test_arms_held_keep_the_main_status(self):
         self.assertEqual(self.judged(ally_entry(), self.held()).status, 'ok')
         self.assertEqual(self.judged(ally_entry(), self.held(), main=(1.0, 1.0)).status, 'alert')
+
+    def test_mutant_twelve_recipients_of_an_aura_capped_at_ten_alert(self):
+        allies = ['ally', 'ally2', 'ally3', 'ally4', 'ally5', 'ally6', 'ally7', 'ally8', 'ally9', 'ally10', 'ally11']
+        entry = steed_entry(ally_arm={'allies': 11, 'arms': [{**TEN_CAP_ARM, 'actors': ['caster', *allies]}]})
+        self.assertEqual(self.judged(entry, {(0, 'before'): 0, (0, 'after'): 10}).status, 'ok')
+        verdict = self.judged(entry, {(0, 'before'): 0, (0, 'after'): 12})
+        self.assertEqual(verdict.status, 'alert')
+        self.assertIn('ally arm 0 aura: 0 before (expected 0) and 12 after (expected 10), within 0: off',
+                      verdict.explanation)
 
     def test_mutant_an_ally_read_off_its_expectation_alerts(self):
         mutant = {**self.held(), (1, 'after'): 1}
@@ -943,6 +978,142 @@ class AllyArmAttackSwingsAndPerAllyHealthTests(unittest.TestCase):
             with self.subTest(unit=bad_unit), self.assertRaises(ValueError):
                 behaviour_scenario(templar(), steed_entry(ally_arm={
                     'allies': 2, 'ally_auras': [[527023, 1, 'ally', bad_unit]]}))
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class RaidCapAndAllyActionTests(unittest.TestCase):
+    def test_sixteen_raid_allies_and_sum_all_players_validate_and_judge(self):
+        entry = steed_entry(
+            metric='aura', fields={'spell': SPELL}, before_expected=0, expected=12, tolerance=0,
+            ally_arm={'allies': 13, 'reach_source': REACH, 'sum_all_players': True},
+        )
+        scenario, [expectation] = behaviour_scenario(templar(), entry)
+        run.validate(scenario)
+        self.assertEqual(scenario['schema'], 2)
+        self.assertEqual(len(scenario['players']), 14)
+        self.assertEqual(scenario['players'][-1]['id'], 'ally13')
+        model = expectation.model
+        ally_model = model['ally_arm']
+        self.assertIn('sum_parts', ally_model)
+        before_parts = ally_model['sum_parts'][model['before_label']]
+        after_parts = ally_model['sum_parts'][model['after_label']]
+        self.assertEqual(len(before_parts), 13)
+        self.assertEqual(len(after_parts), 13)
+        ok_values = {model['before_label']: 0.0, model['after_label']: 1.0,
+                     **{label: 0.0 for label in before_parts},
+                     **{label: 1.0 if idx < 11 else 0.0 for idx, label in enumerate(after_parts)}}
+        verdict = judge_behaviour(base_verdict(expectation), FakeRun(ok_values), expectation)
+        self.assertEqual((verdict.status, verdict.measured), ('ok', 12.0))
+        mutant_all_14 = {**ok_values, **{label: 1.0 for label in after_parts}}
+        self.assertEqual(judge_behaviour(base_verdict(expectation), FakeRun(mutant_all_14), expectation).status,
+                         'alert')
+        missing_one = {key: value for key, value in ok_values.items() if key != after_parts[-1]}
+        self.assertEqual(judge_behaviour(replace(base_verdict(expectation), status='unmeasured'),
+                                         FakeRun(missing_one), expectation).status,
+                         'unmeasured')
+        s16, _ = behaviour_scenario(templar(), steed_entry(ally_arm={'allies': 16}))
+        run.validate(s16)
+        self.assertEqual(len(s16['players']), 17)
+        self.assertEqual(s16['players'][-1]['id'], 'ally16')
+
+    def test_sum_all_players_refusals(self):
+        with self.assertRaisesRegex(ValueError, 'reach_source'):
+            behaviour_scenario(templar(), steed_entry(
+                metric='aura', fields={'spell': SPELL}, before_expected=0, expected=12,
+                ally_arm={'allies': 13, 'sum_all_players': True}))
+        for bad in ({'allies': 0, 'sum_all_players': True, 'arms': [HEALTH_ARM]},
+                    {'allies': 1, 'sum_all_players': False}):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                parse(bad)
+        with self.assertRaisesRegex(ValueError, "measure_actor 'caster'"):
+            behaviour_scenario(templar(), steed_entry(
+                measure_actor='ally', ally_arm={'allies': 1, 'sum_all_players': True}))
+
+    def test_ally_swings_runs_attack_in_both_phases_and_validates(self):
+        entry = steed_entry(
+            target='dummy', measure_actor='ally', metric='melee_attack_count', fields={},
+            before_expected=1, expected=1, expected_gain=0, tolerance=0, wait_ms=200,
+            ally_arm={'allies': 1, 'ally_swings': {'ms': 2500, 'delay_ms': 100, 'source': 'pacify swing check'}},
+        )
+        scenario, [expectation] = behaviour_scenario(templar(), entry)
+        run.validate(scenario)
+        steps = scenario['steps']
+        attacks = [i for i, step in enumerate(steps) if step['action'] == 'attack' and step['actor'] == 'ally']
+        stops = [i for i, step in enumerate(steps) if step['action'] == 'stop_attack' and step['actor'] == 'ally']
+        self.assertEqual((len(attacks), len(stops)), (2, 2))
+        self.assertEqual(steps[attacks[0]]['target'], 'dummy')
+        start_label, end_label = expectation.model['ally_arm']['swing_witness']
+        start_idx = next(i for i, step in enumerate(steps) if step.get('label') == start_label)
+        end_idx = next(i for i, step in enumerate(steps) if step.get('label') == end_label)
+        self.assertTrue(start_idx < attacks[0] < stops[0] < end_idx < attacks[1])
+        self.assertIn('attacks the dummy for 2500 ms', scenario['contract'])
+        self.assertIn('control melee_attack_count must grow by at least 1', scenario['contract'])
+        ok_values = {expectation.model['before_label']: 3.0, expectation.model['after_label']: 3.0,
+                     start_label: 0.0, end_label: 3.0}
+        self.assertEqual(judge_behaviour(base_verdict(expectation), FakeRun(ok_values), expectation).status, 'ok')
+        mutant_swung = {**ok_values, expectation.model['after_label']: 6.0}
+        self.assertEqual(judge_behaviour(base_verdict(expectation), FakeRun(mutant_swung), expectation).status,
+                         'alert')
+        for bad in (
+            {expectation.model['before_label']: 0.0, expectation.model['after_label']: 0.0,
+             start_label: 0.0, end_label: 0.0},
+            {**ok_values, start_label: 3.0, end_label: 3.0},
+            {key: value for key, value in ok_values.items() if key != start_label},
+            {key: value for key, value in ok_values.items() if key != end_label},
+        ):
+            with self.subTest(bad=bad):
+                self.assertEqual(judge_behaviour(base_verdict(expectation), FakeRun(bad), expectation).status,
+                                 'unmeasured')
+
+    def test_ally_refusable_casts_learns_witnesses_and_voids_on_control_failure(self):
+        entry = steed_entry(
+            measure_actor='ally', metric='cast_failure', fields={'spell': SPELL},
+            before_expected=0, expected=1, after_at_least=1, wait_ms=200,
+            ally_arm={
+                'allies': 1,
+                'ally_refusable_casts': {'spells': [SPELL], 'power': 500, 'delay_ms': 100,
+                                         'settle_ms': 200, 'target': 'ally', 'source': 'silence refusal check'},
+            },
+        )
+        scenario, [expectation] = behaviour_scenario(templar(), entry)
+        run.validate(scenario)
+        learns = [step for step in scenario['steps'] if step['action'] == 'learn' and step['actor'] == 'ally']
+        casts = [step for step in scenario['steps'] if step['action'] == 'cast' and step['actor'] == 'ally']
+        self.assertEqual([step['spell'] for step in learns], [SPELL])
+        self.assertEqual(len(casts), 2)
+        witness = expectation.model['ally_arm']['refusable_casts'][0]
+        ok_values = {expectation.model['before_label']: 0.0, expectation.model['after_label']: 53.0,
+                     witness['before_failure']: 0.0, witness['after_failure']: 53.0,
+                     witness['before_go']: 1.0, witness['after_go']: 1.0}
+        self.assertEqual(judge_behaviour(base_verdict(expectation), FakeRun(ok_values), expectation).status, 'ok')
+        bad_ctrl_fail = {**ok_values, witness['before_failure']: 17.0}
+        self.assertEqual(judge_behaviour(base_verdict(expectation), FakeRun(bad_ctrl_fail), expectation).status,
+                         'unmeasured')
+        bad_ctrl_go = {**ok_values, witness['before_go']: 0.0}
+        self.assertEqual(judge_behaviour(base_verdict(expectation), FakeRun(bad_ctrl_go), expectation).status,
+                         'unmeasured')
+        mutant_allowed = {**ok_values, expectation.model['after_label']: 0.0}
+        self.assertEqual(judge_behaviour(base_verdict(expectation), FakeRun(mutant_allowed), expectation).status,
+                         'alert')
+
+    def test_ally_swings_and_ally_refusable_casts_refusals(self):
+        for bad in (
+            {'allies': 0, 'ally_swings': {'ms': 1000, 'source': 'x'}, 'arms': [HEALTH_ARM]},
+            {'allies': 1, 'ally_swings': {'ms': 50, 'source': 'x'}},
+            {'allies': 1, 'ally_swings': {'ms': 1000, 'source': ' '}},
+            {'allies': 0, 'ally_refusable_casts': {'spells': [SPELL], 'power': 0, 'delay_ms': 0, 'source': 'x'},
+             'arms': [HEALTH_ARM]},
+            {'allies': 1, 'ally_refusable_casts': {'spells': [], 'power': 0, 'delay_ms': 0, 'source': 'x'}},
+            {'allies': 1, 'ally_refusable_casts': {'spells': [SPELL, SPELL], 'power': 0, 'delay_ms': 0, 'source': 'x'}},
+            {'allies': 1, 'ally_refusable_casts': {'spells': [SPELL], 'power': -1, 'delay_ms': 0, 'source': 'x'}},
+            {'allies': 1, 'ally_refusable_casts': {'spells': [SPELL], 'power': 0, 'delay_ms': 0,
+                                                   'target': 'enemy', 'source': 'x'}},
+        ):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                parse(bad)
+        with self.assertRaisesRegex(ValueError, 'dummy'):
+            behaviour_scenario(templar(), steed_entry(
+                ally_arm={'allies': 1, 'ally_swings': {'ms': 1000, 'source': 'no dummy'}}))
 
 
 @unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')

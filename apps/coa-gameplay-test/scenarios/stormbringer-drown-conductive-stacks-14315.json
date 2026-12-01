@@ -1,0 +1,287 @@
+{
+  "schema": 1,
+  "name": "Conductive generated anywhere stacks Drowning on the Drown target, up to 8 (#14315)",
+  "contract": [
+    "#14315: every Drown rank (806407 chain) reads 'Each time you generate a stack of Conductive you increase",
+    "their damage taken from this effect, stacking up to $806406u times.' 806406 Drowning is",
+    "SPELL_AURA_MOD_DAMAGE_FROM_CASTER +80% per stack (BasePoints 79), class-masked to Drown's final hit 806408,",
+    "StackAmount 8; 806408 removes it when Drown ends at 7.9 s. Nothing ever applied 806406, so the final hit",
+    "never grew. Ruling by the PR author: the cap is 8 (Drowning's own StackAmount and Drown's description) and",
+    "any Conductive the Stormbringer generates counts, also from hits on other enemies. The server now remembers",
+    "each Stormbringer's last Drown target and adds one Drowning stack there for every Conductive generated while",
+    "that Drown lasts. Two Shocks on a second enemy give the drowned enemy two stacks and the second enemy none;",
+    "seeded to the cap, a third Shock keeps it at 8 (effect amount 8 x 80 = 640), and the final hit clears the",
+    "stacks. Three 1.5 s Shocks fit inside Drown's 7.9 s. A second Drown with no Conductive gives a zero-stack",
+    "final hit: eight stacks make the first hit 7.4x the second, so their sum over the first is 1 + 1/7.4 =",
+    "1.135, bounded at 1.05-1.30 for a crit on either hit; equal hits would give 1.5-3."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "storm",
+      "race": 1,
+      "class": 16,
+      "level": 60,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "drowned",
+      "owner": "storm",
+      "entry": 36,
+      "level": 60,
+      "health": 5000000,
+      "distance": 8,
+      "stationary": true
+    },
+    {
+      "id": "other",
+      "owner": "storm",
+      "entry": 36,
+      "level": 60,
+      "health": 5000000,
+      "dx": 6,
+      "dy": 6,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "storm",
+      "spell": 92098
+    },
+    {
+      "action": "learn",
+      "actor": "storm",
+      "spell": 804020
+    },
+    {
+      "action": "learn",
+      "actor": "storm",
+      "spell": 806407
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Conductive passive is active",
+      "actor": "storm",
+      "metric": "aura",
+      "spell": 92098,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "set_power",
+      "actor": "storm",
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "storm",
+      "spell": 806407,
+      "target": "drowned"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the drowned enemy carries Drown",
+      "actor": "drowned",
+      "metric": "aura",
+      "spell": 806407,
+      "caster": "storm",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "set_power",
+      "actor": "storm",
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "storm",
+      "spell": 804020,
+      "target": "other",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the first Shock generates Conductive",
+      "actor": "storm",
+      "metric": "aura_stacks",
+      "spell": 567559,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "set_power",
+      "actor": "storm",
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "storm",
+      "spell": 804020,
+      "target": "other",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the second Shock generates Conductive",
+      "actor": "storm",
+      "metric": "aura_stacks",
+      "spell": 567559,
+      "equals": 2,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Conductive generated on another enemy stacks Drowning on the drowned enemy",
+      "actor": "drowned",
+      "metric": "aura_stacks",
+      "spell": 806406,
+      "caster": "storm",
+      "equals": 2
+    },
+    {
+      "action": "assert",
+      "label": "The Shocked enemy without Drown gets no Drowning",
+      "actor": "other",
+      "metric": "aura",
+      "spell": 806406,
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Seed the drowned enemy to the cap of eight stacks",
+      "actor": "storm",
+      "target": "drowned",
+      "spell": 806406,
+      "stacks": 8
+    },
+    {
+      "action": "set_power",
+      "actor": "storm",
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "storm",
+      "spell": 804020,
+      "target": "other",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the third Shock generates Conductive",
+      "actor": "storm",
+      "metric": "aura_stacks",
+      "spell": 567559,
+      "equals": 3,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Drowning stays at its cap of eight",
+      "actor": "drowned",
+      "metric": "aura_stacks",
+      "spell": 806406,
+      "caster": "storm",
+      "equals": 8
+    },
+    {
+      "action": "assert",
+      "label": "Eight stacks raise Drown's final hit by 640%",
+      "actor": "drowned",
+      "metric": "aura_amount",
+      "spell": 806406,
+      "caster": "storm",
+      "effect": 0,
+      "equals": 640
+    },
+    {
+      "action": "assert",
+      "label": "Drown's final hit lands",
+      "actor": "storm",
+      "metric": "spell_damage_count",
+      "spell": 806408,
+      "min": 1,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "The final hit consumes the Drowning stacks",
+      "actor": "drowned",
+      "metric": "aura",
+      "spell": 806406,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "snapshot",
+      "label": "Damage of the eight-stack final hit",
+      "actor": "storm",
+      "metric": "spell_damage_total",
+      "spell": 806408,
+      "save_as": "eight_stack_hit"
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "storm",
+      "spell": 806407
+    },
+    {
+      "action": "set_power",
+      "actor": "storm",
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "storm",
+      "spell": 806407,
+      "target": "drowned"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: a second Drown lands with no Conductive generated",
+      "actor": "drowned",
+      "metric": "aura",
+      "spell": 806407,
+      "caster": "storm",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "BASELINE: the second Drown carries no Drowning stacks",
+      "actor": "drowned",
+      "metric": "aura",
+      "spell": 806406,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the zero-stack final hit lands",
+      "actor": "storm",
+      "metric": "spell_damage_count",
+      "spell": 806408,
+      "min": 2,
+      "within_ms": 9000
+    },
+    {
+      "action": "assert",
+      "label": "The eight-stack hit is about 7.4 times the zero-stack hit (sum over the eight-stack hit 1.05-1.30)",
+      "actor": "storm",
+      "metric": "spell_damage_total",
+      "spell": 806408,
+      "ratio_to": "eight_stack_hit",
+      "min": 1.05,
+      "max": 1.3
+    }
+  ]
+}

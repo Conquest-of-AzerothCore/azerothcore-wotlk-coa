@@ -103,6 +103,11 @@ struct Retaliation final : DataMap::Base
     std::unordered_set<ObjectGuid> Mercenaries;
 };
 
+bool GroupedWithMercenaryViewer(Player const* player, Player const* viewer)
+{
+    return player && viewer && player != viewer && ActiveMercenary(viewer) && player->IsInRaidWith(viewer);
+}
+
 bool ShowsHostileTo(Player const* player, Player const* viewer)
 {
     if (!player || !viewer || player == viewer || ActiveMercenary(player) || !IsPvPRuleset(player) ||
@@ -137,7 +142,7 @@ bool ShowsFreeForAllTo(Player const* player, Player const* viewer)
     if (!player || !viewer || player->HasAura(SPELL_MERCENARY) || !IsPvPRuleset(player) ||
         player->pvpInfo.IsInNoPvPArea || player->IsGameMaster() || InTeamBattle(player))
         return false;
-    return viewer == player || ActiveMercenary(viewer);
+    return ActiveMercenary(viewer);
 }
 
 void RefreshRulesetPlayersFor(Player* mercenary)
@@ -341,18 +346,28 @@ public:
 
     void OnPatchValuesUpdate(Unit const* unit, ByteBuffer& data, BuildValuesCachePosPointers& pos, Player* target) override
     {
-        if (pos.UnitFieldFactionTemplatePos >= 0 && unit && target)
+        if (!unit || !target)
+            return;
+
+        Player const* owner = unit->GetCharmerOrOwnerPlayerOrPlayerItself();
+        bool const allied = GroupedWithMercenaryViewer(owner, target);
+        if (pos.UnitFieldFactionTemplatePos >= 0)
         {
-            Player const* owner = unit->GetCharmerOrOwnerPlayerOrPlayerItself();
-            if (owner && ActiveMercenary(owner) && (owner == target || !InMercenaryWar(target)))
+            if (allied)
+                data.put(pos.UnitFieldFactionTemplatePos, RaceFaction(target));
+            else if (owner && ActiveMercenary(owner) && (owner == target || !InMercenaryWar(target)))
                 data.put(pos.UnitFieldFactionTemplatePos, RaceFaction(owner));
             else if (ShowsHostileTo(owner, target))
                 data.put(pos.UnitFieldFactionTemplatePos, MERCENARY_FACTION_TEMPLATE);
         }
-        if (pos.UnitFieldBytes2Pos < 0 || !unit || !ShowsFreeForAllTo(unit->ToPlayer(), target))
+        if (pos.UnitFieldBytes2Pos < 0)
             return;
         uint32 const bytes = data.read<uint32>(pos.UnitFieldBytes2Pos);
-        data.put(pos.UnitFieldBytes2Pos, bytes | (uint32(UNIT_BYTE2_FLAG_FFA_PVP) << 8));
+        uint32 const freeForAll = uint32(UNIT_BYTE2_FLAG_FFA_PVP) << 8;
+        if (allied)
+            data.put(pos.UnitFieldBytes2Pos, bytes & ~freeForAll);
+        else if (ShowsFreeForAllTo(unit->ToPlayer(), target))
+            data.put(pos.UnitFieldBytes2Pos, bytes | freeForAll);
     }
 };
 

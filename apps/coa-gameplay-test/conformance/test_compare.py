@@ -463,6 +463,38 @@ class CompareTest(unittest.TestCase):
         self.assertEqual(verdict.status, NOT_MEASURED)
         self.assertIn('rev_x.sql: REPLACE', verdict.explanation)
 
+    def fixed_bonus_verdict(self, row, read=600.0, effect=2):
+        text = '${$m1+0+$AP*.25}'
+        label = '1001 effect_value e0 #0'
+        reader = BonusTooltips(lambda caster, forced: [Displayed(text, 600 + caster.ap * 0.25, 0, 'flat')],
+                               {(RANK, 0): (599, 1)},
+                               {(RANK, 'Effect[0]'): effect, (RANK, 'SchoolMask'): 1, (RANK, 'SpellLevel'): 0,
+                                (RANK, 'MaxLevel'): 80, (RANK, 'DmgClass'): 2})
+        item = expectation(label, 'effect_value', text, 'read flat', 0)
+        with mock.patch('compare.bonus_table', return_value=BonusTable({RANK: row} if row else {})):
+            verdict = self.value_run([item], [text], [assert_step(label, str(read))], reader)[label]
+        self.fresh()
+        return verdict
+
+    def test_a_fixed_read_plus_the_bonus_data_terms_is_ok(self):
+        verdict = self.fixed_bonus_verdict(BonusRow(RANK, 0.0, 0.0, 0.25, 0.0, 'rev_fixed.sql'))
+        self.assertEqual(verdict.status, 'ok')
+        self.assertEqual(verdict.measured, 600.0)
+        self.assertIn('spell_bonus_data 1001 (rev_fixed.sql)', verdict.explanation)
+        self.assertEqual(verdict.detail['bonus_data']['ap_term'], 78.0)
+
+    def test_a_fixed_read_without_a_row_or_with_a_lowered_read_alerts(self):
+        row = BonusRow(RANK, 0.0, 0.0, 0.25, 0.0, 'rev_fixed.sql')
+        self.assertEqual(self.fixed_bonus_verdict(None).status, 'alert')
+        self.assertEqual(self.fixed_bonus_verdict(BonusRow(RANK, 0.0, 0.0, 0.0, 0.0, 'mutant.sql')).status, 'alert')
+        self.assertEqual(self.fixed_bonus_verdict(row, read=590.0).status, 'tolerated')
+        self.assertEqual(self.fixed_bonus_verdict(row, read=520.0).status, 'alert')
+
+    def test_a_fixed_read_with_a_row_on_a_heal_effect_is_not_measured(self):
+        verdict = self.fixed_bonus_verdict(BonusRow(RANK, 0.0, 0.0, 0.25, 0.0, 'rev_fixed.sql'), effect=10)
+        self.assertEqual(verdict.status, NOT_MEASURED)
+        self.assertIn('not a direct damage effect', verdict.explanation)
+
     def test_reads_of_a_rolled_effect_follow_the_hit_mean_rule(self):
         values, needed = rolled_reads_needed()
         self.assertEqual(needed, math.ceil((2.576 * pstdev(values) / (0.01 * fmean(values))) ** 2))
@@ -849,6 +881,37 @@ class CompareTest(unittest.TestCase):
         for verdict in self.carrier_verdicts(aura=226):
             self.assertEqual(verdict.status, 'alert')
             self.assertNotIn('trigger_with_value', verdict.detail or {})
+
+    DOT_TEXT = '${$m1+0+$RAP*.25}'
+
+    def dot_amount(self, measured, aura=3, school=1, tuning='1'):
+        label = '1001 aura_amount e0 #0'
+        reader = FakeTooltips([Displayed(self.DOT_TEXT, 196.0, 0, 'flat')],
+                              fields={(RANK, 'EffectApplyAuraName[0]'): aura, (RANK, 'SchoolMask'): school})
+        self.workspace.scenario(VALUE_KEY, 'value', [expectation(label, 'aura_amount', self.DOT_TEXT, 'read flat', 0)],
+                                [self.DOT_TEXT], [assert_step(label, measured)])
+        verdicts = {verdict.label: verdict for verdict in self.verdicts(reader, **{'known_aura 887007': tuning})}
+        return verdicts[label]
+
+    def test_a_periodic_damage_amount_carries_the_known_damage_modifiers(self):
+        verdict = self.dot_amount('156')
+        self.assertEqual(verdict.status, 'ok', verdict.explanation)
+        self.assertAlmostEqual(verdict.expected, 196 * 0.8)
+        self.assertEqual(verdict.detail['done_damage_fold'],
+                         {'factor': 0.8, 'modifiers': ['known aura 887007 effect 0 aura 341']})
+        self.assertIn('SpellAuraEffects.cpp:613-616', verdict.explanation)
+        self.fresh()
+        self.assertEqual(self.dot_amount('196').status, 'alert')
+        self.fresh()
+        self.assertEqual(self.dot_amount('156', aura=53).status, 'ok')
+
+    def test_an_absent_tuning_aura_another_aura_or_school_keeps_the_plain_token(self):
+        for changes in ({'tuning': '0'}, {'aura': 4}, {'school': 0}):
+            with self.subTest(changes=changes):
+                self.fresh()
+                verdict = self.dot_amount('196', **changes)
+                self.assertEqual((verdict.status, verdict.expected), ('ok', 196.0))
+                self.assertNotIn('done_damage_fold', verdict.detail or {})
 
     def test_an_aura_227_carrier_without_a_power_term_keeps_its_plain_judgement(self):
         for verdict in self.carrier_verdicts(term=0.0):
@@ -2752,6 +2815,16 @@ class ApplyValueLinksTest(unittest.TestCase):
     def test_an_ambiguous_sign_value_label_follows_its_link(self):
         self.assertEqual(self.linked('ok', 'ambiguous_tooltip').status, 'closed')
         self.assertEqual(self.linked('alert', 'ambiguous_tooltip').status, 'alert')
+
+    def test_an_unreadable_value_label_follows_its_link(self):
+        self.assertEqual(self.linked('ok', 'unreadable').status, 'closed')
+        self.assertEqual(self.linked('alert', 'unreadable').status, 'alert')
+        self.assertEqual(self.linked('unmeasured', 'unreadable').status, 'unreadable')
+
+    def test_an_unlinked_unreadable_value_label_keeps_its_status(self):
+        verdicts = [replace(value_verdict('unreadable'), label='2 effect_value #1'),
+                    verdict('1 behaviour_metric_delta rate', 'ok')]
+        self.assertEqual(resolve_linked_statuses(apply_value_links(verdicts, VALUE_LINKS))[0].status, 'unreadable')
 
     def test_an_unlinked_ambiguous_value_label_keeps_its_status(self):
         verdicts = [replace(value_verdict('ambiguous_tooltip'), label='2 effect_value #1'),

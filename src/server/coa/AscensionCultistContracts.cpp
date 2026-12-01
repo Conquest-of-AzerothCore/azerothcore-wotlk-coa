@@ -1,4 +1,5 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
+#include "AscensionBattlegroundCombat.h"
 #include "AscensionCultist.h"
 #include "AscensionCultistData.h"
 #include "DBCStores.h"
@@ -104,6 +105,8 @@ void ApplyContracts(SpellInfo* info)
     }
     if (id == Madness)
         info->Effects[1].Effect = 0;
+    if (id == 804369)
+        info->AttributesEx3 |= SPELL_ATTR3_ALWAYS_HIT;
     if (id == 801157)
         info->Effects[1].Effect = SPELL_EFFECT_DUMMY;
     if (id == 807877)
@@ -338,10 +341,11 @@ public:
                     value *= 1 + Amount(681088) / 100.0f;
                 if (Named(info, 500720) && player->HasAura(803339))
                     sp = .3f;
-                value += sp * std::max(0, player->SpellBaseDamageBonusDone(SPELL_SCHOOL_MASK_SHADOW)) +
-                         row.ap * player->GetTotalAttackPowerValue(BASE_ATTACK) +
-                         healing * std::max(0, player->SpellBaseHealingBonusDone(info->GetSchoolMask())) +
-                         row.stamina * player->GetStat(STAT_STAMINA) + row.intellect * player->GetStat(STAT_INTELLECT);
+                AscensionBattlegroundCombat::StatTermReader const terms(player, info, index);
+                value += sp * std::max(0, terms.SpellPower(SPELL_SCHOOL_MASK_SHADOW)) +
+                         row.ap * terms.AttackPower(BASE_ATTACK) +
+                         healing * std::max(0, terms.HealingPower(info->GetSchoolMask())) +
+                         row.stamina * terms.Stat(STAT_STAMINA) + row.intellect * terms.Stat(STAT_INTELLECT);
             }
         bool tentacle = caster->GetEntry() == CthunTentacle || caster->GetEntry() == 501464 || caster->GetEntry() == 500465 ||
                         caster->GetEntry() == 50096 || caster->GetEntry() == 500464;

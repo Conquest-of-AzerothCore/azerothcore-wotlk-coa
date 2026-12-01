@@ -22,6 +22,7 @@ void AddAscensionCompatScripts();
 void AddAscensionTravelPermitScripts();
 void AddSC_AscensionRulesets();
 void AddSC_AscensionTrainerProficiency();
+void AddSC_AscensionGroupFactionView();
 void AddSC_AscensionMercenary();
 void AddSC_AscensionMercenaryCriminal();
 void AddSC_AscensionHighRisk();
@@ -885,6 +886,7 @@ void AddCoAScripts()
     AddSC_AscensionResourceTalents();
     AddSC_AscensionRulesets();
     AddSC_AscensionTrainerProficiency();
+    AddSC_AscensionGroupFactionView();
     AddSC_AscensionMercenary();
     AddSC_AscensionMercenaryCriminal();
     AddSC_AscensionHighRisk();

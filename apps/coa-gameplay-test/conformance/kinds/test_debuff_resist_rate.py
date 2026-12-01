@@ -1,9 +1,9 @@
 import unittest
 
 from behaviours import STRIKER, behaviour_scenario
-from kinds.debuff_resist_rate import (CASTER_HEALTH, PAIR_RUNS, RATE_ARMS, boosted, debuff_resist_rate_spec,
-                                      debuff_resist_rate_verdict, exact_false_fail, primed_share, rate_chances,
-                                      rate_trials, read_label)
+from kinds.debuff_resist_rate import (ADDED_ARMS, CASTER_HEALTH, PAIR_RUNS, RATE_ARMS, boosted,
+                                      debuff_resist_rate_spec, debuff_resist_rate_verdict, exact_false_fail, label,
+                                      primed_share, rate_chances, rate_trials, read_label)
 from profile import CASTER, DBC_DIR, load_class_file
 import run
 from test_behaviours import FakeRun, base_verdict
@@ -19,6 +19,10 @@ LOCKOUT_ENTRY = {
     'base_chance_pct': 20, 'striker_level': 56, 'clear_auras': [706818], 'lockout_aura': 706818,
     'lockout_ms': 10000, 'locked_gap_ms': 300, 'locked_trials': 460, 'expiry_trials': 10,
     'expiry_margin_ms': 500, 'parts': 10}
+ADDED_ENTRY = {
+    'spell': 705044, 'kind': 'debuff_resist_rate', 'variant': 'root_resist', 'label_suffix': 'root_resist',
+    'name': 'Dirty Fighter', 'quote': 'and increases your chance to resist root effects by $s2%.', 'mode': 'added',
+    'strike_spell': 993738, 'base_chance_pct': 3.99, 'added_chance_pct': 25, 'parts': 16}
 
 
 def scenario_of(entry: dict):
@@ -189,6 +193,66 @@ class DebuffResistRateTests(unittest.TestCase):
             debuff_resist_rate_spec({**LOCKOUT_ENTRY, 'expiry_margin_ms': 10000})
         with self.assertRaises(ValueError):
             debuff_resist_rate_spec({**RATE_ENTRY, 'mode': 'other'})
+
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class DebuffResistRateAddedTests(unittest.TestCase):
+    def scenario(self):
+        return behaviour_scenario(load_class_file(21), ADDED_ENTRY)
+
+    def verdict(self, rates: dict):
+        _, [expectation] = self.scenario()
+        model = expectation.model
+        runs = []
+        for _ in range(ADDED_ENTRY['parts']):
+            values = {}
+            for arm, rate in rates.items():
+                trials = model['trials'][arm]
+                values.update(applied_reads(model['prefix'], arm, trials, round(rate * trials)))
+            runs.append(FakeRun(values))
+        return debuff_resist_rate_verdict(base_verdict(expectation), runs, model)
+
+    def test_a_control_then_a_treatment_after_the_real_learn_and_no_low_health_arm(self):
+        scenario, expectations = self.scenario()
+        steps = run.validate(scenario)['steps']
+        self.assertEqual([expectation.label for expectation in expectations],
+                         ['705044 behaviour_metric_delta root_resist'])
+        self.assertEqual(label(ADDED_ENTRY), ['705044 behaviour_metric_delta root_resist'])
+        model = expectations[0].model
+        self.assertEqual(model['trials'], {'control': 272, 'treatment': 1253})
+        self.assertEqual(model['arms'], list(ADDED_ARMS))
+        self.assertAlmostEqual(model['treatment'], 0.2899)
+        learn = next(index for index, step in enumerate(steps)
+                     if step['action'] == 'learn' and step.get('spell') == 705044)
+        strikes = [index for index, step in enumerate(steps) if step['action'] == 'cast' and step['actor'] == STRIKER]
+        self.assertEqual(len(strikes), 272 + 1253)
+        self.assertEqual(sum(index < learn for index in strikes), 272)
+        self.assertTrue(all(step['spell'] == 993738 for step in steps if step['action'] == 'cast'))
+        healths = {step['value'] for step in steps if step['action'] == 'set_health' and step['actor'] == CASTER}
+        self.assertEqual(healths, {CASTER_HEALTH})
+        self.assertIn('the stock chance plus 0.2500, added to the same roll', scenario['contract'])
+        self.assertIn('9.6e-04 for the 2 arms over a pair of 2 runs', scenario['contract'])
+
+    def test_the_added_chance_passes_and_the_mutants_alert(self):
+        conformant = {'control': 0.0399, 'treatment': 0.2899}
+        self.assertEqual(self.verdict(conformant).status, 'ok')
+        self.assertEqual(self.verdict({**conformant, 'treatment': 0.0399}).status, 'alert')
+        self.assertEqual(self.verdict({**conformant, 'treatment': 0.25}).status, 'alert')
+        self.assertEqual(self.verdict({**conformant, 'treatment': boosted(0.0399)}).status, 'alert')
+        self.assertEqual(self.verdict({**conformant, 'control': 0.0}).status, 'alert')
+
+    def test_the_rate_entries_keep_their_model(self):
+        _, expectations = scenario_of(RATE_ENTRY)
+        self.assertNotIn('treatment', expectations[0].model)
+        self.assertEqual(expectations[0].model['arms'], ['control', 'treatment'])
+
+    def test_an_incomplete_added_entry_is_refused(self):
+        for changes in ({'added_chance_pct': 0}, {'low_health_pct': 90}, {'added_chance_pct': 97}):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                debuff_resist_rate_spec({**ADDED_ENTRY, **changes})
+        with self.assertRaises(ValueError):
+            debuff_resist_rate_spec({**RATE_ENTRY, 'added_chance_pct': 25})
 
 
 if __name__ == '__main__':

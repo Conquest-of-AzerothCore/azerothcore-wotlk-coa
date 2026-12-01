@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "name": "Sun Cleric: Paragon reaches Sun Stride through one family bit, so the client shows its 6 sec cooldown",
+  "contract": [
+    "Requires CoA.SendDisplayPatches=1. Paragon (680639) reduces Sun Stride's (680700) cooldown by 75 percent: 24 sec",
+    "becomes 6 sec. Paragon's cooldown effect named the class mask (0x4000000, 0, 0x800000), and Sun Stride carries",
+    "both family bits 26 and 87. The client adds a spell modifier once per matching bit and clamps the total at 0, so",
+    "the two modifiers totalled -150 percent and the client showed no cooldown while the server enforced 6 sec. On the",
+    "server the modifier already reached Sun Stride alone. SMSG_SET_PCT_SPELL_MODIFIER (615) must name bit 26 with",
+    "operation 11 and -75 (first word 0xB50B1A00 in the Ascension layout) and never bit 87 (0xB50B5700). The server",
+    "cooldowns stay 24 sec and 6 sec. The login stream checks (Sun Stride's row with Attributes 16, no",
+    "cooldown-on-event flag, see sun-cleric-sun-stride-client-cooldown-13645) are controls. This verifies server state",
+    "and emitted client data; the rendered button is outside the native harness."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    { "id": "cleric", "race": 1, "class": 27, "level": 60, "ascension_client": true }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let the login patch stream settle", "ms": 7000 },
+    {
+      "action": "assert", "label": "CONTROL: the login spell patch stream reaches this session", "actor": "cleric",
+      "metric": "server_packets", "opcode": 2346, "row": 500639, "min": 1, "within_ms": 5000
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: Sun Stride's row is streamed to the client", "actor": "cleric",
+      "metric": "server_packets", "opcode": 2346, "row": 680700, "min": 1, "within_ms": 5000
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: the streamed row has no cooldown-on-event flag", "actor": "cleric",
+      "metric": "server_packet_u32", "opcode": 2346, "row": 680700, "index": 4, "equals": 16
+    },
+
+    { "action": "learn", "actor": "cleric", "spell": 680700 },
+    { "action": "learn", "actor": "cleric", "spell": 680639 },
+    { "action": "set_power", "actor": "cleric", "power": 0, "value": 1000 },
+    { "action": "cast", "label": "Sun Stride without Paragon", "actor": "cleric", "spell": 680700 },
+    {
+      "action": "assert", "label": "CONTROL: the cast starts the full 24 sec cooldown", "actor": "cleric",
+      "metric": "cooldown_ms", "spell": 680700, "min": 23000, "max": 24000
+    },
+    { "action": "wait", "label": "Let the cooldown elapse", "ms": 24500 },
+    {
+      "action": "assert", "label": "Sun Stride is ready again", "actor": "cleric",
+      "metric": "cooldown_ms", "spell": 680700, "equals": 0
+    },
+
+    {
+      "action": "assert", "label": "SETUP: no Paragon modifier before Paragon", "actor": "cleric",
+      "metric": "server_packets", "opcode": 615, "row": 3037403648, "equals": 0
+    },
+    { "action": "set_aura", "label": "Fixture: Paragon's Dawn prerequisite", "actor": "cleric", "spell": 807440, "stacks": 1 },
+    { "action": "wait", "ms": 1600 },
+    { "action": "set_power", "actor": "cleric", "power": 0, "value": 1000 },
+    { "action": "cast", "label": "Paragon", "actor": "cleric", "spell": 680639 },
+    {
+      "action": "assert", "label": "SETUP: Paragon is active", "actor": "cleric",
+      "metric": "aura", "spell": 680639, "equals": 1, "within_ms": 1000
+    },
+    {
+      "action": "assert", "label": "CONTROL: the client gets Paragon's -75% for Sun Stride's own bit", "actor": "cleric",
+      "metric": "server_packets", "opcode": 615, "row": 3037403648, "equals": 1, "within_ms": 1000
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: the client does not get it a second time for Sun Stride's other bit",
+      "actor": "cleric", "metric": "server_packets", "opcode": 615, "row": 3037419264, "equals": 0
+    },
+    { "action": "set_power", "actor": "cleric", "power": 0, "value": 1000 },
+    { "action": "cast", "label": "Sun Stride during Paragon", "actor": "cleric", "spell": 680700 },
+    {
+      "action": "assert", "label": "CONTRACT: Sun Stride's cooldown during Paragon is 6 sec", "actor": "cleric",
+      "metric": "cooldown_ms", "spell": 680700, "min": 5000, "max": 6000
+    },
+    {
+      "action": "assert", "label": "CONTROL: Paragon keeps its own cooldown", "actor": "cleric",
+      "metric": "cooldown_ms", "spell": 680639, "min": 290000, "max": 300000
+    }
+  ]
+}

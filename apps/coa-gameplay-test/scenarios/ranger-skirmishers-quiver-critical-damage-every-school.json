@@ -1,0 +1,556 @@
+{
+  "schema": 1,
+  "name": "Ranger Skirmisher's Quiver raises critical damage of every school (801069)",
+  "contract": "Ranger ADR 0021 regression (owner ruling Q-inv9-1 all_schools). Skirmisher's Quiver 801069 reads \"Increases your Physical damage and your critical damage by $s2%.\" ($s1 = $s2 = 10: Effect[0] aura 79 MiscValue 1, Effect[1] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, BasePoints 9). Effect[1] was authored with MiscValue 8 (Nature only); ApplySkirmishersQuiverCriticalDamageSchools sets it to 127 (every school). Two level-60 Rangers with bow 3027, 10000 ranged attack power and 100000 ranged critical strike rating (every shot crits) fire 10 Quick Shots 572732 each at their own dummy; the second casts the quiver first (aura amount of Effect[1] 10). Native critical damage from a fixed base of 1000 (spell_critical_damage): Quick Shot (Physical) and Falconstrike 806345 (Nature) read 1.10 [1.099, 1.101] times the control. Real forced critical Quick Shots: total 1.21 [1.19, 1.23] times the control (+10% Physical damage and the whole critical hit +10%, owner ruling Q-rg-9 whole_crit). Before the fix (modelled, not run; inv9 prove-01 read +10.11 / +10.09%) the Quick Shot critical reads 1.00 and the real total 1.10; the Nature read is 1.10 either way.",
+  "timeout_ms": 180000,
+  "players": [
+    {
+      "id": "control",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "ranged_hit_rating": 10000,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "ranged_attack_power": 10000,
+      "ranged_crit_rating": 100000
+    },
+    {
+      "id": "quiver",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "ranged_hit_rating": 10000,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "ranged_attack_power": 10000,
+      "ranged_crit_rating": 100000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "d_control",
+      "owner": "control",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "dx": 15.0,
+      "dy": 10.0,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "d_quiver",
+      "owner": "quiver",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "dx": 15.0,
+      "dy": -10.0,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "settle",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "control",
+      "item": 3027
+    },
+    {
+      "action": "equip",
+      "actor": "control",
+      "item": 3027,
+      "slot": 17
+    },
+    {
+      "action": "wait",
+      "label": "Let the equipment settle",
+      "ms": 1500
+    },
+    {
+      "action": "learn",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "d_control"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "d_control"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "d_control"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "d_control"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "d_control"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "d_control"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "d_control"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "d_control"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "d_control"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "d_control"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: every Quick Shot landed (control)",
+      "actor": "control",
+      "metric": "spell_damage_count",
+      "spell": 572732,
+      "target": "d_control",
+      "equals": 10,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: every Quick Shot was a forced critical hit (control)",
+      "actor": "control",
+      "metric": "spell_damage_count",
+      "spell": 572732,
+      "target": "d_control",
+      "critical": true,
+      "equals": 10
+    },
+    {
+      "action": "snapshot",
+      "actor": "control",
+      "metric": "spell_damage_total",
+      "spell": 572732,
+      "target": "d_control",
+      "save_as": "control_crits"
+    },
+    {
+      "action": "snapshot",
+      "actor": "control",
+      "metric": "spell_critical_damage",
+      "spell": 572732,
+      "target": "d_control",
+      "save_as": "control_physical_crit"
+    },
+    {
+      "action": "snapshot",
+      "actor": "control",
+      "metric": "spell_critical_damage",
+      "spell": 806345,
+      "target": "d_control",
+      "save_as": "control_nature_crit"
+    },
+    {
+      "action": "add_item",
+      "actor": "quiver",
+      "item": 3027
+    },
+    {
+      "action": "equip",
+      "actor": "quiver",
+      "item": 3027,
+      "slot": 17
+    },
+    {
+      "action": "wait",
+      "label": "Let the equipment settle",
+      "ms": 1500
+    },
+    {
+      "action": "learn",
+      "actor": "quiver",
+      "spell": 572732
+    },
+    {
+      "action": "learn",
+      "label": "Skirmisher's Quiver",
+      "actor": "quiver",
+      "spell": 801069
+    },
+    {
+      "action": "cast",
+      "label": "Cast Skirmisher's Quiver",
+      "actor": "quiver",
+      "spell": 801069
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Skirmisher's Quiver is active",
+      "actor": "quiver",
+      "metric": "aura",
+      "spell": 801069,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the critical damage effect holds $s2 = 10 (801069 Effect[1])",
+      "actor": "quiver",
+      "metric": "aura_amount",
+      "spell": 801069,
+      "effect": 1,
+      "equals": 10
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "d_quiver"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "d_quiver"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "d_quiver"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "d_quiver"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "d_quiver"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "d_quiver"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "d_quiver"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "d_quiver"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "d_quiver"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "quiver",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "quiver",
+      "spell": 572732,
+      "target": "d_quiver"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: every Quick Shot landed (quiver)",
+      "actor": "quiver",
+      "metric": "spell_damage_count",
+      "spell": 572732,
+      "target": "d_quiver",
+      "equals": 10,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: every Quick Shot was a forced critical hit (quiver)",
+      "actor": "quiver",
+      "metric": "spell_damage_count",
+      "spell": 572732,
+      "target": "d_quiver",
+      "critical": true,
+      "equals": 10
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the quiver raises a Physical critical hit (Quick Shot 572732) by 10% (Ranger ADR 0021)",
+      "actor": "quiver",
+      "metric": "spell_critical_damage",
+      "spell": 572732,
+      "target": "d_quiver",
+      "ratio_to": "control_physical_crit",
+      "min": 1.099,
+      "max": 1.101
+    },
+    {
+      "action": "assert",
+      "label": "The quiver still raises a Nature critical hit (Falconstrike 806345) by 10%",
+      "actor": "quiver",
+      "metric": "spell_critical_damage",
+      "spell": 806345,
+      "target": "d_quiver",
+      "ratio_to": "control_nature_crit",
+      "min": 1.099,
+      "max": 1.101
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: forced critical Quick Shots deal 1.10 x 1.10 = 1.21 times the control (Physical +10% and critical damage +10%)",
+      "actor": "quiver",
+      "metric": "spell_damage_total",
+      "spell": 572732,
+      "target": "d_quiver",
+      "ratio_to": "control_crits",
+      "min": 1.19,
+      "max": 1.23
+    }
+  ]
+}

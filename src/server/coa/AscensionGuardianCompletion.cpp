@@ -1,5 +1,6 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
+#include "AscensionBattlegroundCombat.h"
 #include "AscensionGuardianCompletion.h"
 #include "AscensionClientSpellPatches.h"
 #include "GridNotifiers.h"
@@ -98,7 +99,8 @@ public:
         else if (!index && id == 573212)
             value += player->GetUInt32Value(PLAYER_FIELD_COMBAT_RATING_1 + CR_DEFENSE_SKILL) * 0.2f;
         else if (!index && id == 803131)
-            value += player->GetStat(STAT_STAMINA) * 0.0375f;
+            value += AscensionBattlegroundCombat::StatTermReader(const_cast<Player*>(player), info, index)
+                .Stat(STAT_STAMINA) * 0.0375f;
         else if (!index && id == 707140)
             value += player->GetStat(STAT_STAMINA) * 0.1f + player->GetTotalAttackPowerValue(BASE_ATTACK) * 0.11f;
         else if (!index && id == 520651)

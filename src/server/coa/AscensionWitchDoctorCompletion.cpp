@@ -1,5 +1,6 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
+#include "AscensionBattlegroundCombat.h"
 #include "AscensionWitchDoctorCompletion.h"
 #include "AscensionWitchDoctorCoefficients.h"
 #include "CellImpl.h"
@@ -660,17 +661,17 @@ class witch_doctor_scaling : public UnitScript
         for (DoctorCoefficient const& c : DoctorCoefficients)
             if (c.id == info->Id && c.effect == index)
             {
-                float sp = float(c.healing        ? player->SpellBaseHealingBonusDone(SpellSchoolMask(c.school))
-                                 : c.school == 12 ? std::max(player->SpellBaseDamageBonusDone(SPELL_SCHOOL_MASK_FIRE),
-                                                             player->SpellBaseDamageBonusDone(SPELL_SCHOOL_MASK_NATURE))
-                                                  : player->SpellBaseDamageBonusDone(SpellSchoolMask(c.school)));
+                AscensionBattlegroundCombat::StatTermReader const terms(player, info, index);
+                float sp = float(c.healing        ? terms.HealingPower(SpellSchoolMask(c.school))
+                                 : c.school == 12 ? std::max(terms.SpellPower(SPELL_SCHOOL_MASK_FIRE),
+                                                             terms.SpellPower(SPELL_SCHOOL_MASK_NATURE))
+                                                  : terms.SpellPower(SpellSchoolMask(c.school)));
                 float coefficient = c.sp;
                 if (AuraEffect const* juju = player->GetAuraEffect(OverflowingJuju, EFFECT_0))
                     if (juju->IsAffectedOnSpell(info))
                         coefficient *= 1.0f + float(juju->GetAmount()) / 100.0f;
-                value += std::max(0.0f, sp) * coefficient + player->GetStat(STAT_SPIRIT) * c.spirit +
-                         player->GetTotalAttackPowerValue(RANGED_ATTACK) * c.rap +
-                         player->GetTotalAttackPowerValue(BASE_ATTACK) * c.ap;
+                value += std::max(0.0f, sp) * coefficient + terms.Stat(STAT_SPIRIT) * c.spirit +
+                         terms.AttackPower(RANGED_ATTACK) * c.rap + terms.AttackPower(BASE_ATTACK) * c.ap;
             }
     }
 };

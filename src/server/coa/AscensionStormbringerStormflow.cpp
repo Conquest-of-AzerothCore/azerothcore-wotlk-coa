@@ -1,4 +1,5 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
+#include "AscensionStormbringer.h"
 #include "Player.h"
 #include "ScriptMgr.h"
 #include "Spell.h"
@@ -161,7 +162,10 @@ public:
             return;
 
         if (IsElectrocute(info) && player->HasAura(SPELL_STORM_SYNERGY) && StormflowChannel(player))
+        {
             player->CastSpell(player, SPELL_CONDUCTIVE, true);
+            AscensionStormbringer::AddDrowningStack(player);
+        }
 
         if (critical && player->HasAura(SPELL_UNSTABLE))
             player->CastSpell(player, SPELL_UNSTABLE_PERIOD, true);

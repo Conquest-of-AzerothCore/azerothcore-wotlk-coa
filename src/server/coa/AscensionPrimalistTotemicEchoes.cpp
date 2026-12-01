@@ -1,7 +1,9 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
+#include "AscensionPrimalistEmpoweredBoons.h"
 #include "Player.h"
 #include "ScriptMgr.h"
+#include "Spell.h"
 #include "SpellAuraEffects.h"
 #include "SpellInfo.h"
 #include "SpellMgr.h"
@@ -12,7 +14,25 @@ namespace
 enum TotemicEchoesSpells : uint32
 {
     TotemicEchoes = 500937,
-    TotemicSmash = 800178
+    TotemicSmash = 800178,
+    EmpoweredBoons = 706340
+};
+
+class aura_ascension_totemic_echoes_mark : public AuraScript
+{
+    PrepareAuraScript(aura_ascension_totemic_echoes_mark);
+
+    bool Check(ProcEventInfo& event)
+    {
+        Spell const* smash = event.GetProcSpell();
+        return smash && event.GetActionTarget() &&
+            smash->m_targets.GetUnitTargetGUID() == event.GetActionTarget()->GetGUID();
+    }
+
+    void Register() override
+    {
+        DoCheckProc += AuraCheckProcFn(aura_ascension_totemic_echoes_mark::Check);
+    }
 };
 
 class aura_ascension_totemic_echoes : public AuraScript
@@ -34,8 +54,9 @@ class aura_ascension_totemic_echoes : public AuraScript
         for (uint32 rank = TotemicSmash; rank; rank = sSpellMgr->GetNextSpellInChain(rank))
             if (caster->HasSpell(rank))
                 highest = rank;
-        if (highest)
-            caster->CastSpell(target, highest, TRIGGERED_FULL_MASK);
+        if (highest && caster->CastSpell(target, highest, TRIGGERED_FULL_MASK) == SPELL_CAST_OK &&
+            caster->HasAura(EmpoweredBoons, caster->GetGUID()))
+            ApplyAscensionPrimalistEmpoweredBoon(caster);
     }
 
     void Register() override
@@ -51,4 +72,5 @@ class aura_ascension_totemic_echoes : public AuraScript
 void AddSC_AscensionPrimalistTotemicEchoes()
 {
     RegisterSpellScript(aura_ascension_totemic_echoes);
+    RegisterSpellScript(aura_ascension_totemic_echoes_mark);
 }

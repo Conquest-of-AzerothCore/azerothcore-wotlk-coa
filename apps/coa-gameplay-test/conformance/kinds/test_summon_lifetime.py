@@ -206,3 +206,135 @@ class SummonLifetimeBaselineTests(unittest.TestCase):
             behaviour_scenario(load_fixture_class_file(23), {**entry, 'roll_source': 'Example.cpp:1'})
         _, [plain] = behaviour_scenario(load_fixture_class_file(23), entry)
         self.assertNotIn('baseline', plain.model)
+
+
+class SummonLifetimeSpawnAtCastTests(unittest.TestCase):
+    def entry(self, **changes) -> dict:
+        entry = next(entry for entry in load_fixture_class_file(23)['behaviours']
+                     if entry['kind'] == 'summon_lifetime' and entry['spell'] == 705747)
+        return {**entry, 'spawn_window': [1, 300], 'end_window': [14000, 16000], **changes}
+
+    def judged(self, spawn_at_cast: bool, pre: float = 0.0, gone_ms: float = 15001.0, end_low: int = 14000) -> str:
+        _, [expectation] = behaviour_scenario(load_fixture_class_file(23),
+                                              self.entry(spawn_at_cast=spawn_at_cast, end_window=[end_low, 16000]))
+        model = expectation.model
+        values = {model['control']: 0.0, model['released']: 0.0, model['starts']['control']: 0.0,
+                  model['starts']['treatment']: 100000.0}
+        spawn = model['polls']['spawn']
+        if spawn_at_cast:
+            self.assertEqual(spawn[0][0], model['starts']['treatment'])
+            values[spawn[0][1]] = pre
+            spawn = spawn[1:]
+        for window, low, marks in (('spawn', 1, spawn), ('end', end_low, model['polls']['end'])):
+            for index, (at, count) in enumerate(marks):
+                offset = low + index * 25.0
+                values[at], values[count] = 100000.0 + offset, 1.0 if offset < gone_ms else 0.0
+        return judge_behaviour(base_verdict(expectation), FakeRun(values), expectation).status
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+    def test_spawn_at_cast_reads_the_count_before_the_cast_and_changes_nothing_else(self):
+        plain, [plain_expectation] = behaviour_scenario(load_fixture_class_file(23), self.entry())
+        at_cast, [expectation] = behaviour_scenario(load_fixture_class_file(23), self.entry(spawn_at_cast=True))
+        run.validate(at_cast)
+        pre = expectation.model['polls']['spawn'][0][1]
+        steps = at_cast['steps']
+        labels = [step.get('label') for step in steps]
+        self.assertEqual([step for step in steps if step.get('label') != pre], plain['steps'])
+        self.assertLess(labels.index(pre), labels.index(expectation.model['starts']['treatment']))
+        self.assertEqual(expectation.model['polls']['spawn'][1:], plain_expectation.model['polls']['spawn'])
+        self.assertTrue(at_cast['contract'].startswith(plain['contract']))
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+    def test_a_creature_present_from_the_first_poll_is_judged_only_with_the_read_before_the_cast(self):
+        self.assertEqual(self.judged(True), 'ok')
+        self.assertEqual(self.judged(False), 'unmeasured')
+        self.assertEqual(self.judged(True, pre=1.0), 'unmeasured')
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+    def test_a_creature_gone_well_before_the_stated_lifetime_alerts_with_the_read_before_the_cast(self):
+        self.assertEqual(self.judged(True, gone_ms=13000.0, end_low=12000), 'alert')
+        self.assertEqual(self.judged(True, gone_ms=15001.0, end_low=12000), 'ok')
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+    def test_spawn_at_cast_is_a_boolean(self):
+        with self.assertRaises(ValueError):
+            behaviour_scenario(load_fixture_class_file(23), self.entry(spawn_at_cast='yes'))
+
+
+QUICK_SHOT = 572732
+ADVANTAGE = 804329
+
+
+class SummonLifetimeSetupTests(unittest.TestCase):
+    def entry(self, **changes) -> dict:
+        entry = next(entry for entry in load_fixture_class_file(23)['behaviours']
+                     if entry['kind'] == 'summon_lifetime' and entry['spell'] == 705747)
+        return {**entry, 'spawn_window': [1, 300], 'end_window': [14000, 16000], 'setup_casts': [QUICK_SHOT],
+                'setup_auras': [[ADVANTAGE, 5]], 'dummy_distance': 10, **changes}
+
+    def judged(self, pre: float = 0.0, gone_ms: float = 15001.0, end_low: int = 14000) -> str:
+        _, [expectation] = behaviour_scenario(load_fixture_class_file(23), self.entry(end_window=[end_low, 16000]))
+        model = expectation.model
+        values = {model['control']: 0.0, model['released']: 0.0, model['starts']['control']: 0.0,
+                  model['starts']['treatment']: 100000.0}
+        spawn = model['polls']['spawn']
+        self.assertEqual(spawn[0][0], model['starts']['treatment'])
+        values[spawn[0][1]] = pre
+        for low, marks in ((1, spawn[1:]), (end_low, model['polls']['end'])):
+            for index, (at, count) in enumerate(marks):
+                offset = low + index * 25.0
+                values[at], values[count] = 100000.0 + offset, 1.0 if offset < gone_ms else 0.0
+        return judge_behaviour(base_verdict(expectation), FakeRun(values), expectation).status
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+    def test_the_setup_precedes_the_start_stamp_of_each_arm_and_the_treatment_reads_the_count_after_it(self):
+        scenario, [expectation] = behaviour_scenario(load_fixture_class_file(23), self.entry())
+        run.validate(scenario)
+        steps = scenario['steps']
+        trigger = cast_indices(steps, 500968)
+        setup = cast_indices(steps, QUICK_SHOT)
+        self.assertEqual((len(trigger), len(setup)), (2, 2))
+        advantage = [index for index, step in enumerate(steps)
+                     if step['action'] == 'set_aura' and step['spell'] == ADVANTAGE]
+        self.assertEqual([steps[index]['stacks'] for index in advantage], [5, 5, 0])
+        pre = next(index for index, step in enumerate(steps)
+                   if step.get('label') == expectation.model['polls']['spawn'][0][1])
+        for arm, (first, second) in enumerate(zip(setup, trigger)):
+            self.assertLess(first, advantage[arm])
+            self.assertLess(advantage[arm], second)
+        self.assertLess(advantage[1], pre)
+        self.assertLess(pre, trigger[1])
+        self.assertIn({'action': 'learn', 'actor': 'caster', 'spell': QUICK_SHOT}, steps)
+        self.assertEqual(scenario['creatures'][0]['distance'], 10.0)
+        for words in ('Setup before each trigger cast', f'{ADVANTAGE} is set on the caster with 5 stack(s)',
+                      'not the subject of any check', 'The dummy stands 10 yd from the caster.'):
+            self.assertIn(words, scenario['contract'])
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+    def test_without_the_fields_nothing_is_set_up_and_the_dummy_stays_at_three_yards(self):
+        scenario, [expectation] = behaviour_scenario(load_fixture_class_file(23), {
+            key: value for key, value in self.entry().items()
+            if key not in ('setup_casts', 'setup_auras', 'dummy_distance')})
+        self.assertEqual(cast_indices(scenario['steps'], QUICK_SHOT), [])
+        self.assertFalse([step for step in scenario['steps'] if step.get('spell') == ADVANTAGE])
+        self.assertNotIn('Setup before', scenario['contract'])
+        self.assertEqual(scenario['creatures'][0]['distance'], 3)
+        self.assertNotIn('pre count', ' '.join(label for pair in expectation.model['polls']['spawn'] for label in pair))
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+    def test_a_creature_already_present_after_the_setup_is_unmeasured(self):
+        self.assertEqual(self.judged(), 'ok')
+        self.assertEqual(self.judged(pre=1.0), 'unmeasured')
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+    def test_a_creature_gone_before_the_band_after_the_setup_alerts(self):
+        self.assertEqual(self.judged(gone_ms=15001.0, end_low=12000), 'ok')
+        self.assertEqual(self.judged(gone_ms=13000.0, end_low=12000), 'alert')
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+    def test_malformed_setup_fields_are_refused(self):
+        for changes in ({'setup_casts': QUICK_SHOT}, {'setup_casts': [0]}, {'setup_casts': ['572732']},
+                        {'setup_auras': [ADVANTAGE]}, {'setup_auras': [[ADVANTAGE, 0]]},
+                        {'setup_auras': [[ADVANTAGE, 5, 1]]}, {'dummy_distance': 0}):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                behaviour_scenario(load_fixture_class_file(23), self.entry(**changes))

@@ -10,7 +10,8 @@ enum MountainSpells : uint32
 {
     EarthsRage = 806068,
     CallOfTheMountain = 680406,
-    MountainBuff = 680472
+    MountainBuff = 680472,
+    StonefacedStacks = 573215
 };
 
 class aura_ascension_blessed_by_earth : public AuraScript
@@ -89,6 +90,9 @@ public:
     {
         if (info->Id == EarthsRage && info->SpellFamilyName == 37)
             info->Effects[EFFECT_2].Effect = 0;
+        if (info->Id == StonefacedStacks && info->SpellFamilyName == 37 &&
+            info->Effects[EFFECT_1].TriggerSpell == MountainBuff)
+            info->Effects[EFFECT_1].Effect = 0;
     }
 };
 }

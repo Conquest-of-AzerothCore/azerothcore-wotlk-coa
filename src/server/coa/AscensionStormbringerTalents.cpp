@@ -1,4 +1,5 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
+#include "AscensionStormbringer.h"
 #include "AscensionCustomResourceData.h"
 #include "CellImpl.h"
 #include "GridNotifiers.h"
@@ -303,7 +304,10 @@ public:
         if (damage && !spell->IsTriggered() &&
             ((info->SpellFamilyFlags[0] & SHOCK_FAMILY_FLAG_ZERO) || (info->SpellFamilyFlags[1] & BRINE_FAMILY_FLAG_ONE)) &&
             player->HasAura(SPELL_CONDUCTIVE_PASSIVE))
-            player->CastSpell(player, SPELL_CONDUCTIVE, true);
+            {
+                player->CastSpell(player, SPELL_CONDUCTIVE, true);
+                AscensionStormbringer::AddDrowningStack(player);
+            }
 
         bool repeat =info->Id == SPELL_PERPETUAL_SHOCK;
         if (!repeat && (spell->IsTriggered() || sSpellMgr->GetFirstSpellInChain(info->Id) != SPELL_SHOCK))

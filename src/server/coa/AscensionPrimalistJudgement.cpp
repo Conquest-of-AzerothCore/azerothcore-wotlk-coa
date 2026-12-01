@@ -44,6 +44,8 @@ public:
 
     void OnLoadSpellCustomAttr(SpellInfo* info) override
     {
+        if (info->Id == JudgementDamage && info->SpellFamilyName == 37)
+            info->Effects[EFFECT_0].RealPointsPerLevel = 0.0f;
         if (info->Id == JudgementDamage && info->SpellFamilyName == 37 &&
             info->Effects[EFFECT_1].IsAura(SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN))
         {

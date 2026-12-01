@@ -1,0 +1,452 @@
+{
+  "schema": 1,
+  "name": "Ranger Marked for Death needs a dagger in either hand (806973 -> 806974)",
+  "contract": "Ranger ADR 0037 regression (mentor decision M-r33). Marked for Death 806973 reads 'While you have daggers equipped, direct critical strikes on enemies below 35% health now have a chance to allow the use of abilities as if you were in Elude for $806974d.' Its spell_proc row had no weapon test: the only dagger gate is 806974's own item record, which Player::HasItemFitToSpellRequirements bypasses for a non-passive aura with aura effects when no dagger is worn at all, so a critical Quick Shot at 30% health granted 806974 on the Polearm set. aura_ascension_ranger_marked_for_death refuses the proc without a dagger in either hand (owner Q-r1-3). Three Rangers with ranged critical strike rating 100000 (every shot critical, asserted) and 806973 learned each fire one Quick Shot 572732 at their own dummy 10 yd away held at 30% health (50000000 health): Polearm (15811, off hand empty, bow 3027) leaves 806974 absent; Mixed (sword 886 main hand, dagger 2534 off hand, bow 3027) grants it, the only test of the off-hand path; Daggers (2534 in both hands, bow 3027) grants it, the control.",
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "pol",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "ranged_hit_rating": 10000,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "ranged_crit_rating": 100000
+    },
+    {
+      "id": "mix",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "ranged_hit_rating": 10000,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "ranged_crit_rating": 100000
+    },
+    {
+      "id": "dag",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "ranged_hit_rating": 10000,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "ranged_crit_rating": 100000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "d_pol",
+      "owner": "pol",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 10.0,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "d_mix",
+      "owner": "mix",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 10.0,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "d_dag",
+      "owner": "dag",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 10.0,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "settle",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "pol",
+      "item": 15811
+    },
+    {
+      "action": "equip",
+      "actor": "pol",
+      "item": 15811,
+      "slot": 15
+    },
+    {
+      "action": "add_item",
+      "actor": "pol",
+      "item": 3027
+    },
+    {
+      "action": "equip",
+      "actor": "pol",
+      "item": 3027,
+      "slot": 17
+    },
+    {
+      "action": "learn",
+      "actor": "pol",
+      "spell": 572732
+    },
+    {
+      "action": "learn",
+      "actor": "pol",
+      "spell": 806973
+    },
+    {
+      "action": "add_item",
+      "actor": "mix",
+      "item": 886
+    },
+    {
+      "action": "equip",
+      "actor": "mix",
+      "item": 886,
+      "slot": 15
+    },
+    {
+      "action": "add_item",
+      "actor": "mix",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "mix",
+      "item": 2534,
+      "slot": 16
+    },
+    {
+      "action": "add_item",
+      "actor": "mix",
+      "item": 3027
+    },
+    {
+      "action": "equip",
+      "actor": "mix",
+      "item": 3027,
+      "slot": 17
+    },
+    {
+      "action": "learn",
+      "actor": "mix",
+      "spell": 572732
+    },
+    {
+      "action": "learn",
+      "actor": "mix",
+      "spell": 806973
+    },
+    {
+      "action": "add_item",
+      "actor": "dag",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "dag",
+      "item": 2534,
+      "slot": 15
+    },
+    {
+      "action": "add_item",
+      "actor": "dag",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "dag",
+      "item": 2534,
+      "slot": 16
+    },
+    {
+      "action": "add_item",
+      "actor": "dag",
+      "item": 3027
+    },
+    {
+      "action": "equip",
+      "actor": "dag",
+      "item": 3027,
+      "slot": 17
+    },
+    {
+      "action": "learn",
+      "actor": "dag",
+      "spell": 572732
+    },
+    {
+      "action": "learn",
+      "actor": "dag",
+      "spell": 806973
+    },
+    {
+      "action": "wait",
+      "label": "Let the equipment settle",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: pol main hand",
+      "actor": "pol",
+      "metric": "equipped_item",
+      "slot": 15,
+      "equals": 15811
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: pol off hand",
+      "actor": "pol",
+      "metric": "equipped_item",
+      "slot": 16,
+      "equals": 0
+    },
+    {
+      "action": "set_health_pct",
+      "label": "SETUP: the pol dummy at 30% health",
+      "actor": "pol",
+      "target": "d_pol",
+      "pct": 30
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the pol dummy reads 30% before the shot",
+      "actor": "d_pol",
+      "metric": "health_pct",
+      "min": 29.5,
+      "max": 30.5
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: no Marked for Death on pol before the shot",
+      "actor": "pol",
+      "metric": "aura",
+      "spell": 806974,
+      "equals": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "pol",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "label": "One forced critical Quick Shot",
+      "actor": "pol",
+      "spell": 572732,
+      "target": "d_pol"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Quick Shot is accepted (pol)",
+      "actor": "pol",
+      "metric": "cast_failure",
+      "spell": 572732,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Quick Shot struck critically (pol)",
+      "actor": "pol",
+      "metric": "spell_damage_count",
+      "spell": 572732,
+      "target": "d_pol",
+      "critical": true,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "A critical Quick Shot at 30% health with Polearm (two-hand 15811, off hand empty) grants no Marked for Death",
+      "actor": "pol",
+      "metric": "aura",
+      "spell": 806974,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: mix main hand",
+      "actor": "mix",
+      "metric": "equipped_item",
+      "slot": 15,
+      "equals": 886
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: mix off hand",
+      "actor": "mix",
+      "metric": "equipped_item",
+      "slot": 16,
+      "equals": 2534
+    },
+    {
+      "action": "set_health_pct",
+      "label": "SETUP: the mix dummy at 30% health",
+      "actor": "mix",
+      "target": "d_mix",
+      "pct": 30
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the mix dummy reads 30% before the shot",
+      "actor": "d_mix",
+      "metric": "health_pct",
+      "min": 29.5,
+      "max": 30.5
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: no Marked for Death on mix before the shot",
+      "actor": "mix",
+      "metric": "aura",
+      "spell": 806974,
+      "equals": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "mix",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "label": "One forced critical Quick Shot",
+      "actor": "mix",
+      "spell": 572732,
+      "target": "d_mix"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Quick Shot is accepted (mix)",
+      "actor": "mix",
+      "metric": "cast_failure",
+      "spell": 572732,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Quick Shot struck critically (mix)",
+      "actor": "mix",
+      "metric": "spell_damage_count",
+      "spell": 572732,
+      "target": "d_mix",
+      "critical": true,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "A critical Quick Shot at 30% health with Mixed (sword 886 main hand, dagger 2534 off hand) grants Marked for Death",
+      "actor": "mix",
+      "metric": "aura",
+      "spell": 806974,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: dag main hand",
+      "actor": "dag",
+      "metric": "equipped_item",
+      "slot": 15,
+      "equals": 2534
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: dag off hand",
+      "actor": "dag",
+      "metric": "equipped_item",
+      "slot": 16,
+      "equals": 2534
+    },
+    {
+      "action": "set_health_pct",
+      "label": "SETUP: the dag dummy at 30% health",
+      "actor": "dag",
+      "target": "d_dag",
+      "pct": 30
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the dag dummy reads 30% before the shot",
+      "actor": "d_dag",
+      "metric": "health_pct",
+      "min": 29.5,
+      "max": 30.5
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: no Marked for Death on dag before the shot",
+      "actor": "dag",
+      "metric": "aura",
+      "spell": 806974,
+      "equals": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "dag",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "label": "One forced critical Quick Shot",
+      "actor": "dag",
+      "spell": 572732,
+      "target": "d_dag"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Quick Shot is accepted (dag)",
+      "actor": "dag",
+      "metric": "cast_failure",
+      "spell": 572732,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Quick Shot struck critically (dag)",
+      "actor": "dag",
+      "metric": "spell_damage_count",
+      "spell": 572732,
+      "target": "d_dag",
+      "critical": true,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "A critical Quick Shot at 30% health with Daggers (2534 in both hands) grants Marked for Death",
+      "actor": "dag",
+      "metric": "aura",
+      "spell": 806974,
+      "equals": 1
+    }
+  ]
+}

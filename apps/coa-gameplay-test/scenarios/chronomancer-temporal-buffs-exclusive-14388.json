@@ -1,0 +1,176 @@
+{
+  "schema": 1,
+  "name": "Chronomancer Temporal self buffs replace each other instead of stacking (#14388)",
+  "contract": [
+    "#14388: Temporal Resilience (680389, ranks 536258-536263), Temporal Swiftness 680390 and Temporal",
+    "Restoration 680456 are the Chronomancer's armor-style self buffs. Ruling by the PR author: like mage armors,",
+    "only one of them is active at a time per caster. spell_group 1155 with stack rule 2",
+    "(SPELL_GROUP_STACK_RULE_EXCLUSIVE_FROM_SAME_CASTER) holds the three first ranks; LoadSpellGroups adds the",
+    "other Temporal Resilience ranks. Each cast must remove the caster's previous Temporal buff, including the top",
+    "Temporal Resilience rank 536263, and the newest buff must stay. A second Chronomancer's buff on the same",
+    "target is not affected by this per-caster rule and is not tested here."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "chrono",
+      "race": 1,
+      "class": 22,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login settle",
+      "ms": 3000
+    },
+    {
+      "action": "learn",
+      "actor": "chrono",
+      "spell": 680389
+    },
+    {
+      "action": "learn",
+      "actor": "chrono",
+      "spell": 536263
+    },
+    {
+      "action": "learn",
+      "actor": "chrono",
+      "spell": 680390
+    },
+    {
+      "action": "learn",
+      "actor": "chrono",
+      "spell": 680456
+    },
+    {
+      "action": "cast",
+      "actor": "chrono",
+      "spell": 680390,
+      "target": "chrono"
+    },
+    {
+      "action": "assert",
+      "label": "Temporal Swiftness is active",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 680390,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "wait",
+      "label": "Clear the global cooldown",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "actor": "chrono",
+      "spell": 680456,
+      "target": "chrono"
+    },
+    {
+      "action": "assert",
+      "label": "Temporal Restoration is active",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 680456,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Temporal Restoration replaced Temporal Swiftness",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 680390,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "label": "Clear the global cooldown",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "actor": "chrono",
+      "spell": 680389,
+      "target": "chrono"
+    },
+    {
+      "action": "assert",
+      "label": "Temporal Resilience is active",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 680389,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Temporal Resilience replaced Temporal Restoration",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 680456,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "label": "Clear the global cooldown",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "actor": "chrono",
+      "spell": 680390,
+      "target": "chrono"
+    },
+    {
+      "action": "assert",
+      "label": "Temporal Swiftness is active again",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 680390,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Temporal Swiftness replaced Temporal Resilience",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 680389,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "label": "Clear the global cooldown",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "actor": "chrono",
+      "spell": 536263,
+      "target": "chrono"
+    },
+    {
+      "action": "assert",
+      "label": "The top Temporal Resilience rank is active",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 536263,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "The top Temporal Resilience rank also replaced Temporal Swiftness",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 680390,
+      "equals": 0
+    }
+  ]
+}

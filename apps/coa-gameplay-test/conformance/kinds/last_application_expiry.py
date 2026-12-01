@@ -2,13 +2,14 @@ import math
 from dataclasses import dataclass, replace
 from pathlib import Path
 
-from behaviours import BEHAVIOUR_METRIC_DELTA, behaviour_entry, cleaned_tooltip, prose_rule, waited_ms
+from behaviours import BEHAVIOUR_METRIC_DELTA, behaviour_entry, cleaned_tooltip, prose_rule, reagent_steps, waited_ms
 from bonus import bonus_band
-from hits import MAX_ACCELERATED_SCENARIO_MS, creature_fixture, timed
+from hits import MAIN_HAND, MAX_ACCELERATED_SCENARIO_MS, creature_fixture, timed
+from procs import swing_interval
 from profile import CASTER, DBC_DIR, base_steps, measurement, player_fixture
 from tooltip import Records
-from values import (DUMMY_ENTRY, Expectation, FORCE_CRIT_RATINGS, FORCED_CRIT_RATING, GCD_WAIT_MS, TARGET, dataset,
-                    facts_of)
+from values import (CAST_MARGIN_MS, DUMMY_ENTRY, Expectation, FORCE_CRIT_RATINGS, FORCED_CRIT_RATING, GCD_WAIT_MS,
+                    TARGET, dataset, facts_of, pay_power_steps, required_aura_steps)
 
 KIND = 'last_application_expiry'
 ORDER = 22
@@ -27,7 +28,7 @@ class LastApplicationSpec:
     name: str
     quote: str
     gate_spell: int
-    trigger_spell: int
+    trigger_spell: int | None
     aura: int
     expected_ms: int
     control_window_ms: int
@@ -51,6 +52,9 @@ class LastApplicationSpec:
     control_expected_ms: int | None = None
     base_learn: tuple[int, ...] = ()
     base_casts: tuple[int, ...] = ()
+    attack_swings: int = 0
+    cast_self_buff: bool = False
+    cast_self_buff_power: int | None = None
 
 
 AURA_HOLDERS = {False: TARGET, True: CASTER}
@@ -74,8 +78,31 @@ def last_application_spec(entry: dict) -> LastApplicationSpec:
                                           or not isinstance(raw_ctrl_expected, int) or raw_ctrl_expected <= 0):
         raise ValueError(f'{spell} last_application_expiry control_expected_ms must be a positive int, '
                          f'not {raw_ctrl_expected!r}')
+    raw_swings = entry.get('attack_swings', 0)
+    if isinstance(raw_swings, bool) or not isinstance(raw_swings, int) or raw_swings < 0:
+        raise ValueError(f'{spell} last_application_expiry attack_swings must be a non-negative int, '
+                         f'not {raw_swings!r}')
+    raw_self_buff = entry.get('cast_self_buff', False)
+    if type(raw_self_buff) is not bool:
+        raise ValueError(f'{spell} last_application_expiry cast_self_buff must be boolean, not {raw_self_buff!r}')
+    raw_self_buff_power = entry.get('cast_self_buff_power')
+    if raw_self_buff_power is not None and (isinstance(raw_self_buff_power, bool)
+                                            or not isinstance(raw_self_buff_power, int) or raw_self_buff_power < 0):
+        raise ValueError(f'{spell} last_application_expiry cast_self_buff_power must be a non-negative int, '
+                         f'not {raw_self_buff_power!r}')
+    if raw_self_buff_power is not None and not raw_self_buff:
+        raise ValueError(f'{spell} last_application_expiry cast_self_buff_power requires cast_self_buff: true')
+    raw_trigger = entry.get('trigger_spell')
+    if raw_swings > 0:
+        if raw_trigger is not None:
+            raise ValueError(f'{spell} last_application_expiry attack_swings forbids trigger_spell')
+        trigger_spell = None
+    else:
+        if raw_trigger is None or isinstance(raw_trigger, bool) or not isinstance(raw_trigger, int) or raw_trigger <= 0:
+            raise ValueError(f'{spell} last_application_expiry needs a positive trigger_spell, not {raw_trigger!r}')
+        trigger_spell = raw_trigger
     spec = LastApplicationSpec(spell, entry['name'], entry['quote'], int(entry['gate_spell']),
-                               int(entry['trigger_spell']), int(entry['aura']), int(entry['expected_ms']),
+                               trigger_spell, int(entry['aura']), int(entry['expected_ms']),
                                int(entry['control_window_ms']), int(entry['window_ms']),
                                int(entry['trigger_power']) if entry.get('trigger_power') is not None else None,
                                int(entry.get('poll_ms', 50)), entry.get('label_suffix', 'last_application_expiry'),
@@ -89,19 +116,27 @@ def last_application_spec(entry: dict) -> LastApplicationSpec:
                                entry.get('same_stamp_applies', False),
                                raw_ctrl_expected,
                                spell_list_of(spell, entry.get('base_learn'), 'base_learn'),
-                               spell_list_of(spell, entry.get('base_casts'), 'base_casts'))
+                               spell_list_of(spell, entry.get('base_casts'), 'base_casts'),
+                               raw_swings, raw_self_buff, raw_self_buff_power)
     if spec.trigger_target not in (TARGET, CASTER):
         raise ValueError(f'{spec.spell} last_application_expiry casts its trigger at {TARGET} or {CASTER}')
     if not all(isinstance(flag, bool) for flag in (spec.caster, spec.no_refresh, spec.poll_before_cast,
                                                    spec.same_stamp_applies)):
         raise ValueError(f'{spec.spell} last_application_expiry caster, no_refresh, poll_before_cast and '
                          f'same_stamp_applies are true or false')
+    if spec.attack_swings > 0 and (spec.feed_every_ms is not None or spec.repeat is not None or spec.no_refresh
+                                   or spec.trigger_power is not None or spec.trigger_target != TARGET
+                                   or spec.control_expected_ms is not None or spec.same_stamp_applies
+                                   or spec.base_learn or spec.base_casts):
+        raise ValueError(f'{spec.spell} last_application_expiry attack_swings forbids feed, repeat, no_refresh, '
+                         f'trigger_power, non-dummy trigger_target, control_expected_ms, base_learn and base_casts')
     if spec.same_stamp_applies and spec.feed_every_ms is None:
         raise ValueError(f'{spec.spell} last_application_expiry accepts same-stamp applies only on a stamped feed')
     if spec.no_refresh and spec.repeat is None:
         raise ValueError(f'{spec.spell} last_application_expiry judges no refresh only over repeated trigger casts')
-    if spec.forced_roll is not None and spec.repeat is None:
-        raise ValueError(f'{spec.spell} last_application_expiry forces the roll only over repeated trigger casts')
+    if spec.forced_roll is not None and spec.repeat is None and not spec.attack_swings:
+        raise ValueError(f'{spec.spell} last_application_expiry forces the roll only over repeated trigger casts or '
+                         f'attack_swings')
     if spec.force_crit is not None and spec.force_crit not in FORCE_CRIT_RATINGS:
         raise ValueError(f'{spec.spell} last_application_expiry force_crit is one of {sorted(FORCE_CRIT_RATINGS)}, '
                          f'not {spec.force_crit!r}')
@@ -207,8 +242,15 @@ def last_application_scenario(class_file: dict, spec: LastApplicationSpec) -> tu
                              f'{spec.spell} tooltip does not embed')
         quoted = spec.quote_spell
     entry = behaviour_entry(records, quoted, spec.name, KIND, spec.quote, float(spec.expected_ms))
-    facts = facts_of(records, spec.trigger_spell)
+    facts = facts_of(records, spec.trigger_spell) if spec.trigger_spell is not None else None
+    gate_facts = facts_of(records, spec.gate_spell) if spec.cast_self_buff else None
+    if gate_facts is not None and gate_facts.passive:
+        raise ValueError(f'{spec.spell} last_application_expiry cast_self_buff requires an active gate_spell, not '
+                         f'passive {spec.gate_spell}')
     reads = {}
+    attacking = spec.attack_swings > 0
+    swing_ms = swing_interval(class_file) if attacking else 0
+    attack_hit_reads = {}
     feeding = spec.feed_every_ms is not None
     two_duration = spec.control_expected_ms is not None
     max_casts = feed_casts(records, spec) if feeding else 0
@@ -217,16 +259,9 @@ def last_application_scenario(class_file: dict, spec: LastApplicationSpec) -> tu
     shared_start = {}
 
     def arm(name: str, window_ms: int) -> list[dict]:
-        power = spec.trigger_power if spec.trigger_power is not None else facts.mana_cost
-        cast = {'action': 'cast', 'actor': CASTER, 'spell': spec.trigger_spell, 'target': spec.trigger_target}
-        steps = [{'action': 'wait', 'label': f'{name} before the cast', 'ms': GCD_WAIT_MS},
-                 {'action': 'set_power', 'actor': CASTER, 'power': facts.power_type, 'value': power},
-                 {'action': 'reset_cooldown', 'actor': CASTER, 'spell': spec.trigger_spell},
-                 {'action': 'select', 'actor': CASTER, 'target': TARGET}]
         rows, elapsed = [], 0
         holder = AURA_HOLDERS[spec.caster]
         reads_of = ('time', 'applied', 'aura', 'stacks') if spec.no_refresh else ('time', 'applied', 'aura')
-        recasts = [every * index for count, every in [spec.repeat or (0, 0)] for index in range(1, count)]
 
         def poll() -> list[dict]:
             row = [last_application_label(spec, f'{name} {len(rows)} {read}') for read in reads_of]
@@ -235,6 +270,38 @@ def last_application_scenario(class_file: dict, spec: LastApplicationSpec) -> tu
                      measurement(row[1], holder, 'aura_apply_count', spell=spec.aura),
                      measurement(row[2], holder, 'aura', spell=spec.aura)]
             return reads + ([measurement(row[3], holder, 'aura_stacks', spell=spec.aura)] if spec.no_refresh else [])
+
+        if attacking:
+            hit_before = last_application_label(spec, f'{name} melee before')
+            hit_after = last_application_label(spec, f'{name} melee after')
+            attack_hit_reads[name] = [hit_before, hit_after]
+            pre_wait = max(GCD_WAIT_MS, swing_ms) if name == ARMS[1] else GCD_WAIT_MS
+            stop_at = (spec.attack_swings - 1) * swing_ms + min(swing_ms // 2, max(spec.poll_ms * 2, 100))
+            steps = [{'action': 'wait', 'label': f'{name} before swings', 'ms': pre_wait},
+                     {'action': 'select', 'actor': CASTER, 'target': TARGET},
+                     measurement(hit_before, CASTER, 'melee_damage_count', hand=MAIN_HAND)]
+            steps += poll()
+            steps.append({'action': 'attack', 'actor': CASTER, 'target': TARGET})
+            stopped = False
+            while elapsed <= window_ms:
+                if not stopped and elapsed >= stop_at:
+                    steps.append({'action': 'stop_attack', 'actor': CASTER})
+                    stopped = True
+                steps += poll() + [{'action': 'wait', 'label': f'{name} poll', 'ms': spec.poll_ms}]
+                elapsed += spec.poll_ms + LAST_APPLICATION_STEP_OVERHEAD_MS
+            if not stopped:
+                steps.append({'action': 'stop_attack', 'actor': CASTER})
+            steps.append(measurement(hit_after, CASTER, 'melee_damage_count', hand=MAIN_HAND))
+            reads[name] = rows
+            return steps
+
+        power = spec.trigger_power if spec.trigger_power is not None else facts.mana_cost
+        cast = {'action': 'cast', 'actor': CASTER, 'spell': spec.trigger_spell, 'target': spec.trigger_target}
+        steps = [{'action': 'wait', 'label': f'{name} before the cast', 'ms': GCD_WAIT_MS},
+                 {'action': 'set_power', 'actor': CASTER, 'power': facts.power_type, 'value': power},
+                 {'action': 'reset_cooldown', 'actor': CASTER, 'spell': spec.trigger_spell},
+                 {'action': 'select', 'actor': CASTER, 'target': TARGET}]
+        recasts = [every * index for count, every in [spec.repeat or (0, 0)] for index in range(1, count)]
 
         stamped = feeding and (two_duration or name == ARMS[1])
         opens_timeline = feeding and (name == ARMS[0] if two_duration else name == ARMS[1])
@@ -306,13 +373,34 @@ def last_application_scenario(class_file: dict, spec: LastApplicationSpec) -> tu
     else:
         cleared = [{'action': 'cancel_aura', 'actor': CASTER, 'spell': aura}
                    for aura in dict.fromkeys((stop_aura, spec.aura)) if feeding and (aura == stop_aura or spec.caster)]
+    between_learn = ([{'action': 'learn', 'actor': CASTER, 'spell': spec.gate_spell}] if attacking
+                     else [{'action': 'learn', 'actor': CASTER, 'spell': spell}
+                           for spell in dict.fromkeys((spec.gate_spell, spec.trigger_spell))])
+    self_buff_label = None
+    self_buff_steps = []
+    if spec.cast_self_buff:
+        self_buff_label = last_application_label(spec, 'self buff active')
+        start_recovery = records.field('Spell', spec.gate_spell, 'StartRecoveryTime')
+        buff_wait = max(gate_facts.cast_time_ms, start_recovery) + CAST_MARGIN_MS
+        if spec.cast_self_buff_power is not None:
+            buff_power = [{'action': 'set_power', 'actor': CASTER, 'power': gate_facts.power_type,
+                           'value': spec.cast_self_buff_power}]
+        elif gate_facts.mana_cost > 0 and not gate_facts.mana_cost_percentage and not gate_facts.mana_cost_per_level:
+            buff_power = pay_power_steps(gate_facts.power_type, gate_facts.mana_cost)
+        else:
+            buff_power = []
+        self_buff_steps = ([{'action': 'reset_cooldown', 'actor': CASTER, 'spell': spec.gate_spell}]
+                           + buff_power + required_aura_steps(gate_facts) + reagent_steps(records, spec.gate_spell)
+                           + [{'action': 'cast', 'actor': CASTER, 'spell': spec.gate_spell, 'target': CASTER},
+                              {'action': 'wait', 'label': f'cast self buff {spec.gate_spell}', 'ms': buff_wait},
+                              measurement(self_buff_label, CASTER, 'aura', spell=spec.gate_spell)])
     steps = (base_steps(class_file)
              + setup_base
              + ([{'action': 'learn', 'actor': CASTER, 'spell': spec.trigger_spell}] if feeding else [])
              + arm(ARMS[0], spec.control_window_ms)
              + pre_learn_clear
-             + [{'action': 'learn', 'actor': CASTER, 'spell': spell}
-                for spell in dict.fromkeys((spec.gate_spell, spec.trigger_spell))]
+             + between_learn
+             + self_buff_steps
              + cleared
              + arm(ARMS[1], spec.window_ms))
     scenario = {
@@ -394,8 +482,23 @@ def last_application_scenario(class_file: dict, spec: LastApplicationSpec) -> tu
         scenario['contract'] += (' Its stack count is read at every poll, and one poll precedes the first cast: no '
                                  'refresh means one counted application while the stacks still rise, the duration '
                                  'timed from that first application.')
+    if attacking:
+        scenario['contract'] = (
+            f'Auto-attacks ({spec.attack_swings} swing(s)) at the dummy before {spec.gate_spell} is '
+            f'{"cast" if spec.cast_self_buff else "learned"} (control: no {spec.aura}) and after it; every '
+            f'{spec.poll_ms} ms the game time, the {AURA_HOLDERS[spec.caster]}\'s {spec.aura} application count and '
+            f'its presence are read (one poll precedes attack start). Each arm verifies at least one landed main-hand '
+            f'melee hit. From the last application the aura must be gone after {spec.expected_ms} ms, the stamped '
+            f'bracket inside the G-19 band.')
+    if spec.cast_self_buff:
+        scenario['contract'] += (f' Between arms, active self-buff {spec.gate_spell} is cast on the caster and '
+                                 f'verified present before treatment.')
     model = {'kind': KIND, 'metric': 'aura_apply_count', 'quote': entry.quote, 'reads': reads,
              'expected': spec.expected_ms}
+    if attacking:
+        model['attack_swings'] = {'swings': spec.attack_swings, 'hits': attack_hit_reads}
+    if spec.cast_self_buff:
+        model['self_buff'] = {'spell': spec.gate_spell, 'aura_label': self_buff_label}
     if two_duration:
         model['control_expected'] = spec.control_expected_ms
     if spec.no_refresh:
@@ -562,12 +665,29 @@ def two_duration_reading(base, run, model: dict, rows: dict):
 def last_application_reading(base, run, model: dict):
     from compare import missing_measurement
     feed = model.get('feed')
+    attack = model.get('attack_swings')
+    self_buff = model.get('self_buff')
     labels = [label for rows in model['reads'].values() for row in rows for label in row]
     labels += [label for reads in feed['reads'].values() for key, label in reads.items() if key != 'stamps'] \
         if feed else []
+    if attack:
+        labels += [label for pair in attack['hits'].values() for label in pair]
+    if self_buff:
+        labels.append(self_buff['aura_label'])
     missing = next((label for label in labels if run.values.get(label) is None), None)
     if missing is not None:
         return replace(base, explanation=missing_measurement(run, missing))
+    if self_buff and run.values[self_buff['aura_label']] != 1:
+        return replace(base, status='unmeasured',
+                       explanation=f'self-buff {self_buff["spell"]} was not active before treatment '
+                                   f'({self_buff["aura_label"]}={run.values[self_buff["aura_label"]]:g})')
+    if attack:
+        for arm_name in ARMS:
+            before_hits, after_hits = (run.values[label] for label in attack['hits'][arm_name])
+            if after_hits - before_hits < 1:
+                return replace(base, status='unmeasured',
+                               explanation=f'{arm_name}: no main-hand melee hit landed '
+                                           f'({before_hits:g}->{after_hits:g})')
     rows = {name: [tuple(run.values[label] for label in row) for row in model['reads'][name]] for name in ARMS}
     if 'control_expected' in model:
         return two_duration_reading(base, run, model, rows)

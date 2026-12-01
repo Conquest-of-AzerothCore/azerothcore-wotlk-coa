@@ -3,6 +3,8 @@
 #include "AscensionStockScriptShapes.h"
 #include "DBCStores.h"
 #include "SpellInfo.h"
+#include <algorithm>
+#include <array>
 #include <unordered_map>
 #include <vector>
 
@@ -34,7 +36,7 @@ static_assert(TARGET_UNIT_CASTER == ::TARGET_UNIT_CASTER && TARGET_UNIT_TARGET_E
 namespace
 {
 constexpr uint32 SPELL_SUPPRESSION_AURA = 22247;
-constexpr uint32 SPELL_SUMMON_LORD_VALTHALAK = 27202;
+constexpr std::array<uint32, 2> BRAZIER_OF_BECKONING_SUMMONS = { 27184, 27202 };
 constexpr uint32 DURATION_TEN_MINUTES = 6;
 constexpr uint32 DURATION_PERMANENT = 21;
 constexpr uint32 DURATION_SIX_SECONDS = 32;
@@ -102,6 +104,7 @@ void ApplyAscensionStockScriptShapes(SpellInfo* spellInfo)
             spellInfo->DurationEntry = sSpellDurationStore.LookupEntry(DURATION_SIX_SECONDS);
         spellInfo->AttributesEx3 &= ~SPELL_ATTR3_DOT_STACKING_RULE;
     }
-    if (spellInfo->Id == SPELL_SUMMON_LORD_VALTHALAK && !spellInfo->DurationEntry)
+    if (!spellInfo->DurationEntry && std::ranges::find(BRAZIER_OF_BECKONING_SUMMONS, spellInfo->Id) !=
+        BRAZIER_OF_BECKONING_SUMMONS.end())
         spellInfo->DurationEntry = sSpellDurationStore.LookupEntry(DURATION_TEN_MINUTES);
 }

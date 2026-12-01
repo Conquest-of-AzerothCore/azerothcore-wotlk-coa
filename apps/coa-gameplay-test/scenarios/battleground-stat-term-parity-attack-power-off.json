@@ -1,0 +1,2391 @@
+{
+  "schema": 1,
+  "name": "Battleground stat term parity off keeps a lifted player's attack power term at the own level",
+  "contract": "The key CoA.Battleground.WideBrackets.SpellParity.MatchStatTermsToTop is off (battleground_stat_term_parity false), so every value is today's. Rule (AscensionBattlegroundCombat::StatTermScope, opened by Spell::HandleEffects around each handled effect, and StatTermReader in the class hook): while a lifted player (battleground lift level above the own level, output ratio R above 1) resolves a SCHOOL_DAMAGE, HEAL or weapon effect against a player of the same non-arena battleground whose output ratio R applies to that effect, the attack power, spell power, healing power and primary stat reads of the class coefficient hook for that spell and effect are multiplied by F = G / R, where G is the growth of the stat term table (AscensionBattlegroundBracketsPolicy::StatTermBudget, anchors 10/15/20/29/45/59, linear between them) from the own level to the lift level, so the term times R equals the table term at the lift level; an int32 spell power read is rounded. The stored stats and every read outside the effect (spell_effect_value, the stat reads) are never scaled. Lever 1 is off (battleground_rank_catch_up with both members false), so base points are the own-rank values. Warsong Gulch of the 10-29 bracket (lift level 29), harness default configuration. Three Alliance Human Witch Hunters (class 15) w10 (level 10), w20 (level 20) and w29 (level 29, the bracket top), each with fixture attack_power 200, equip Light Crossbow 15807 (Burrow Bolt needs a ranged weapon) and cast Burrow Bolt 802269 ten times each at enemy, a level-29 Undead Witch Hunter, with filler1 and filler2 completing the teams. Burrow Bolt tooltip: \"Shoot a bolt with a rope attached to it at an enemy dealing ${$m1+0+$AP*.25} Physical damage and pulling them to you.\" Effect 0 is SCHOOL_DAMAGE (DBC bp 5, die 1, 2 per level, levels 10/10/0, so the base is 6 + 2 x (level - 10) with no roll); its attack power term is the Witch Hunter hook row (AscensionWitchHunterCoefficients.h, 0.25 x melee attack power), read at AscensionWitchHunterCompletion.cpp in ModifySpellEffectBaseValue; spell_bonus_data is 0 for 802269. Attack power is 2 x level + Strength + Agility - 20 (StatSystem.cpp:549, player_class_stats, Human race stats 0) plus the fixture 200, asserted before the match. The pull trigger 802270 can fail with reason 27; only the damage of 802269 is asserted. w10: attack power 260 (Strength 24, Agility 36), base 6; R = 2.7791 (bare health 717 at level 29 over 258 at level 10), G = 250 / 75, F = 1.1994, so the attack power read is 260 off and 311.85 on; effect 0 is 70-71 in this state (off 70, on 83), each non-critical hit 81-83 (off 81-83, on 98-98). w20: attack power 299 (Strength 29, Agility 50), base 26; R = 1.5724 (bare health 717 at level 29 over 456 at level 20), G = 250 / 168.5, F = 0.9436, so the attack power read is 299 off and 282.14 on; effect 0 is 100-100 in this state (off 100, on 96), each non-critical hit 66-68 (off 66-68, on 64-64). w29: attack power 335 (Strength 33, Agility 64), base 44; not lifted, ratio 1, F does not apply; effect 0 is 127-127 in this state (off 127, on 127), each non-critical hit 54-54 (off 54-54, on 54-54). Hit chain: damage done trunc(value x 0.9) (class tuning aura 887103 effect 0, damage done to players -10 percent; its effect 1, damage taken, is 0 on enemy); the output ratio scales the damage first (ModifySpellDamageTaken, rounded, R = 1 for w29), then armor: enemy armor 143 (asserted) under ClassicPlus.CombatRules at the attacker level 29 removes 143 / (143 + 85 x 29 + 400) and the result is rounded up (Unit::CalcArmorReducedDamage); Resilient Constitution 552011 on enemy halves it, truncated. w10 is raised (F above 1), w20 lowered (F below 1). Stored state: for every caster the attack power, ranged attack power, spell power, maximum health and the five primary stats read after the ten casts equal the reads taken before them, and the spell_effect_value read outside a cast stays the own-level value in both states. Windows: every truncation, rounding or ceiling of the chain also admits the neighbouring integer when its product is within 1e-4 of an integer, as a float multiplier may land on either side. Each burst asserts that all ten casts landed (the count without the critical filter reaches exactly 10, waited for up to 5000 ms before the burst is averaged, as the last cast can still be in flight). No probabilistic assertion: rolls are covered by the per-roll minimum and maximum; crits are removed by the critical false filter and the average is asserted only when at least one non-critical hit landed, the sole failure being all ten casts critting, at most (20 / 100)^10 = 1.0e-07 with the critical chance on the target asserted at most 20 percent; misses are excluded by 10000 hit rating; the resist chance is asserted 0 and the resisted false filter keeps count and total on the same hits; enemy health is set to 100000 before every burst, regeneration is off, mana is refilled and the cooldown reset before every cast.",
+  "timeout_ms": 300000,
+  "location": {
+    "map": 0,
+    "x": -8914,
+    "y": -133,
+    "z": 80.6
+  },
+  "battleground_rank_catch_up": {
+    "raise_below_top": false,
+    "lower_above_top": false
+  },
+  "battleground_stat_term_parity": false,
+  "players": [
+    {
+      "id": "w10",
+      "race": 1,
+      "class": 15,
+      "level": 10,
+      "allow_regeneration": false,
+      "spell_hit_rating": 10000,
+      "ranged_hit_rating": 10000,
+      "attack_power": 200
+    },
+    {
+      "id": "w20",
+      "race": 1,
+      "class": 15,
+      "level": 20,
+      "allow_regeneration": false,
+      "spell_hit_rating": 10000,
+      "ranged_hit_rating": 10000,
+      "attack_power": 200
+    },
+    {
+      "id": "w29",
+      "race": 1,
+      "class": 15,
+      "level": 29,
+      "allow_regeneration": false,
+      "spell_hit_rating": 10000,
+      "ranged_hit_rating": 10000,
+      "attack_power": 200
+    },
+    {
+      "id": "enemy",
+      "race": 5,
+      "class": 15,
+      "level": 29,
+      "allow_regeneration": false
+    },
+    {
+      "id": "filler1",
+      "race": 5,
+      "class": 15,
+      "level": 29,
+      "allow_regeneration": false
+    },
+    {
+      "id": "filler2",
+      "race": 5,
+      "class": 15,
+      "level": 29,
+      "allow_regeneration": false
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "learn",
+      "label": "w10 learns Crossbows, as in witch-hunter-burrow-bolt-pull.json",
+      "actor": "w10",
+      "spell": 5011
+    },
+    {
+      "action": "add_item",
+      "actor": "w10",
+      "item": 15807
+    },
+    {
+      "action": "equip",
+      "label": "w10 equips Light Crossbow 15807 for the ranged weapon requirement",
+      "actor": "w10",
+      "item": 15807,
+      "slot": 17
+    },
+    {
+      "action": "learn",
+      "label": "w20 learns Crossbows, as in witch-hunter-burrow-bolt-pull.json",
+      "actor": "w20",
+      "spell": 5011
+    },
+    {
+      "action": "add_item",
+      "actor": "w20",
+      "item": 15807
+    },
+    {
+      "action": "equip",
+      "label": "w20 equips Light Crossbow 15807 for the ranged weapon requirement",
+      "actor": "w20",
+      "item": 15807,
+      "slot": 17
+    },
+    {
+      "action": "learn",
+      "label": "w29 learns Crossbows, as in witch-hunter-burrow-bolt-pull.json",
+      "actor": "w29",
+      "spell": 5011
+    },
+    {
+      "action": "add_item",
+      "actor": "w29",
+      "item": 15807
+    },
+    {
+      "action": "equip",
+      "label": "w29 equips Light Crossbow 15807 for the ranged weapon requirement",
+      "actor": "w29",
+      "item": 15807,
+      "slot": 17
+    },
+    {
+      "action": "wait",
+      "label": "Let the weapon swap cooldown expire",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground w10 (level 10) has output ratio 1",
+      "actor": "w10",
+      "metric": "battleground_output_ratio",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground w10 (level 10) attack power is 260 (2 x level + Strength + Agility - 20 + fixture 200)",
+      "actor": "w10",
+      "metric": "attack_power",
+      "equals": 260
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground w10 (level 10) has no Shadow spell power",
+      "actor": "w10",
+      "metric": "spell_power",
+      "school": 6,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground w10 (level 10) Burrow Bolt 802269 effect 0 is the own-level 70-71",
+      "actor": "w10",
+      "metric": "spell_effect_value",
+      "spell": 802269,
+      "effect": 0,
+      "min": 70,
+      "max": 71
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground w20 (level 20) has output ratio 1",
+      "actor": "w20",
+      "metric": "battleground_output_ratio",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground w20 (level 20) attack power is 299 (2 x level + Strength + Agility - 20 + fixture 200)",
+      "actor": "w20",
+      "metric": "attack_power",
+      "equals": 299
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground w20 (level 20) has no Shadow spell power",
+      "actor": "w20",
+      "metric": "spell_power",
+      "school": 6,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground w20 (level 20) Burrow Bolt 802269 effect 0 is the own-level 100-100",
+      "actor": "w20",
+      "metric": "spell_effect_value",
+      "spell": 802269,
+      "effect": 0,
+      "min": 100,
+      "max": 100
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground w29 (level 29) has output ratio 1",
+      "actor": "w29",
+      "metric": "battleground_output_ratio",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground w29 (level 29) attack power is 335 (2 x level + Strength + Agility - 20 + fixture 200)",
+      "actor": "w29",
+      "metric": "attack_power",
+      "equals": 335
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground w29 (level 29) has no Shadow spell power",
+      "actor": "w29",
+      "metric": "spell_power",
+      "school": 6,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground w29 (level 29) Burrow Bolt 802269 effect 0 is the own-level 127-127",
+      "actor": "w29",
+      "metric": "spell_effect_value",
+      "spell": 802269,
+      "effect": 0,
+      "min": 127,
+      "max": 127
+    },
+    {
+      "action": "client_packet",
+      "actor": "w10",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "enemy",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "w20",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "filler1",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "w29",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "filler2",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "w10 is invited to the 10-29 bracket",
+      "actor": "w10",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "enemy is invited to the 10-29 bracket",
+      "actor": "enemy",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "w20 is invited to the 10-29 bracket",
+      "actor": "w20",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "filler1 is invited to the 10-29 bracket",
+      "actor": "filler1",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "w29 is invited to the 10-29 bracket",
+      "actor": "w29",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "filler2 is invited to the 10-29 bracket",
+      "actor": "filler2",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "w10",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "w10"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "w10 enters Warsong Gulch",
+      "actor": "w10",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "enemy",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "enemy"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "enemy enters Warsong Gulch",
+      "actor": "enemy",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "w20",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "w20"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "w20 enters Warsong Gulch",
+      "actor": "w20",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "filler1",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "filler1"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "filler1 enters Warsong Gulch",
+      "actor": "filler1",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "w29",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "w29"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "w29 enters Warsong Gulch",
+      "actor": "w29",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "filler2",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "filler2"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "filler2 enters Warsong Gulch",
+      "actor": "filler2",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "teleport",
+      "label": "w10 meets the others outdoors",
+      "actor": "w10",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "enemy meets the others outdoors",
+      "actor": "enemy",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "w20 meets the others outdoors",
+      "actor": "w20",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "filler1 meets the others outdoors",
+      "actor": "filler1",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "w29 meets the others outdoors",
+      "actor": "w29",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "filler2 meets the others outdoors",
+      "actor": "filler2",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "w10 fights for the expected side",
+      "actor": "w10",
+      "metric": "battleground_team",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "enemy fights for the expected side",
+      "actor": "enemy",
+      "metric": "battleground_team",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "w20 fights for the expected side",
+      "actor": "w20",
+      "metric": "battleground_team",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "filler1 fights for the expected side",
+      "actor": "filler1",
+      "metric": "battleground_team",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "w29 fights for the expected side",
+      "actor": "w29",
+      "metric": "battleground_team",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "filler2 fights for the expected side",
+      "actor": "filler2",
+      "metric": "battleground_team",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "Warsong Gulch is in progress",
+      "actor": "w10",
+      "metric": "battleground_status",
+      "equals": 3,
+      "within_ms": 180000
+    },
+    {
+      "action": "teleport",
+      "label": "w10 meets the others again once the match starts",
+      "actor": "w10",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "enemy meets the others again once the match starts",
+      "actor": "enemy",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "w20 meets the others again once the match starts",
+      "actor": "w20",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "filler1 meets the others again once the match starts",
+      "actor": "filler1",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "w29 meets the others again once the match starts",
+      "actor": "w29",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "filler2 meets the others again once the match starts",
+      "actor": "filler2",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "label": "w10 loses the entry Honorless Target",
+      "actor": "w10",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "enemy loses the entry Honorless Target",
+      "actor": "enemy",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "w20 loses the entry Honorless Target",
+      "actor": "w20",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "filler1 loses the entry Honorless Target",
+      "actor": "filler1",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "w29 loses the entry Honorless Target",
+      "actor": "w29",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "filler2 loses the entry Honorless Target",
+      "actor": "filler2",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "enemy carries Resilient Constitution 552011",
+      "actor": "enemy",
+      "metric": "aura",
+      "spell": 552011,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "enemy Witch Hunter class tuning aura 887103 effect 1 (damage taken from players) is 0 percent",
+      "actor": "enemy",
+      "metric": "aura_amount",
+      "spell": 887103,
+      "effect": 1,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "enemy armor is 143",
+      "actor": "enemy",
+      "metric": "armor",
+      "equals": 143
+    },
+    {
+      "action": "assert",
+      "label": "w10 class tuning aura 887103 effect 0 (damage done) is -10 percent",
+      "actor": "w10",
+      "metric": "aura_amount",
+      "spell": 887103,
+      "effect": 0,
+      "equals": -10
+    },
+    {
+      "action": "assert",
+      "label": "w20 class tuning aura 887103 effect 0 (damage done) is -10 percent",
+      "actor": "w20",
+      "metric": "aura_amount",
+      "spell": 887103,
+      "effect": 0,
+      "equals": -10
+    },
+    {
+      "action": "assert",
+      "label": "w29 class tuning aura 887103 effect 0 (damage done) is -10 percent",
+      "actor": "w29",
+      "metric": "aura_amount",
+      "spell": 887103,
+      "effect": 0,
+      "equals": -10
+    },
+    {
+      "action": "assert",
+      "label": "w10 has the Witch Hunter output ratio 2.7791",
+      "actor": "w10",
+      "metric": "battleground_output_ratio",
+      "min": 2.779,
+      "max": 2.7792
+    },
+    {
+      "action": "assert",
+      "label": "w10 Burrow Bolt 802269 effect 0 read outside any cast is the own-level 70-71 in both states",
+      "actor": "w10",
+      "metric": "spell_effect_value",
+      "spell": 802269,
+      "effect": 0,
+      "min": 70,
+      "max": 71
+    },
+    {
+      "action": "assert",
+      "label": "w10 Physical resist chance on the enemy is 0",
+      "actor": "w10",
+      "metric": "spell_resist_chance",
+      "school": 1,
+      "target": "enemy",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "w10 Burrow Bolt critical chance on the enemy is at most 20 percent",
+      "actor": "w10",
+      "metric": "spell_taken_crit_chance",
+      "spell": 802269,
+      "target": "enemy",
+      "max": 20
+    },
+    {
+      "action": "assert",
+      "label": "w10 scaled_output of 1000 from Burrow Bolt at the enemy is 2779",
+      "actor": "w10",
+      "metric": "scaled_output",
+      "target": "enemy",
+      "amount": 1000,
+      "spell": 802269,
+      "healing": false,
+      "equals": 2779
+    },
+    {
+      "action": "assert",
+      "label": "w20 has the Witch Hunter output ratio 1.5724",
+      "actor": "w20",
+      "metric": "battleground_output_ratio",
+      "min": 1.5723,
+      "max": 1.5725
+    },
+    {
+      "action": "assert",
+      "label": "w20 Burrow Bolt 802269 effect 0 read outside any cast is the own-level 100-100 in both states",
+      "actor": "w20",
+      "metric": "spell_effect_value",
+      "spell": 802269,
+      "effect": 0,
+      "min": 100,
+      "max": 100
+    },
+    {
+      "action": "assert",
+      "label": "w20 Physical resist chance on the enemy is 0",
+      "actor": "w20",
+      "metric": "spell_resist_chance",
+      "school": 1,
+      "target": "enemy",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "w20 Burrow Bolt critical chance on the enemy is at most 20 percent",
+      "actor": "w20",
+      "metric": "spell_taken_crit_chance",
+      "spell": 802269,
+      "target": "enemy",
+      "max": 20
+    },
+    {
+      "action": "assert",
+      "label": "w20 scaled_output of 1000 from Burrow Bolt at the enemy is 1572",
+      "actor": "w20",
+      "metric": "scaled_output",
+      "target": "enemy",
+      "amount": 1000,
+      "spell": 802269,
+      "healing": false,
+      "equals": 1572
+    },
+    {
+      "action": "assert",
+      "label": "w29 at the bracket top has output ratio 1",
+      "actor": "w29",
+      "metric": "battleground_output_ratio",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "w29 Burrow Bolt 802269 effect 0 read outside any cast is the own-level 127-127 in both states",
+      "actor": "w29",
+      "metric": "spell_effect_value",
+      "spell": 802269,
+      "effect": 0,
+      "min": 127,
+      "max": 127
+    },
+    {
+      "action": "assert",
+      "label": "w29 Physical resist chance on the enemy is 0",
+      "actor": "w29",
+      "metric": "spell_resist_chance",
+      "school": 1,
+      "target": "enemy",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "w29 Burrow Bolt critical chance on the enemy is at most 20 percent",
+      "actor": "w29",
+      "metric": "spell_taken_crit_chance",
+      "spell": 802269,
+      "target": "enemy",
+      "max": 20
+    },
+    {
+      "action": "assert",
+      "label": "w29 scaled_output of 1000 from Burrow Bolt at the enemy is 1000",
+      "actor": "w29",
+      "metric": "scaled_output",
+      "target": "enemy",
+      "amount": 1000,
+      "spell": 802269,
+      "healing": false,
+      "equals": 1000
+    },
+    {
+      "action": "snapshot",
+      "label": "w10 attack_power before the casts",
+      "actor": "w10",
+      "metric": "attack_power",
+      "save_as": "w10_attack_power"
+    },
+    {
+      "action": "snapshot",
+      "label": "w10 ranged_attack_power before the casts",
+      "actor": "w10",
+      "metric": "ranged_attack_power",
+      "save_as": "w10_ranged_attack_power"
+    },
+    {
+      "action": "snapshot",
+      "label": "w10 spell_power before the casts",
+      "actor": "w10",
+      "metric": "spell_power",
+      "save_as": "w10_spell_power_6",
+      "school": 6
+    },
+    {
+      "action": "snapshot",
+      "label": "w10 max_health before the casts",
+      "actor": "w10",
+      "metric": "max_health",
+      "save_as": "w10_max_health"
+    },
+    {
+      "action": "snapshot",
+      "label": "w10 stat before the casts",
+      "actor": "w10",
+      "metric": "stat",
+      "save_as": "w10_stat_0",
+      "stat": 0
+    },
+    {
+      "action": "snapshot",
+      "label": "w10 stat before the casts",
+      "actor": "w10",
+      "metric": "stat",
+      "save_as": "w10_stat_1",
+      "stat": 1
+    },
+    {
+      "action": "snapshot",
+      "label": "w10 stat before the casts",
+      "actor": "w10",
+      "metric": "stat",
+      "save_as": "w10_stat_2",
+      "stat": 2
+    },
+    {
+      "action": "snapshot",
+      "label": "w10 stat before the casts",
+      "actor": "w10",
+      "metric": "stat",
+      "save_as": "w10_stat_3",
+      "stat": 3
+    },
+    {
+      "action": "snapshot",
+      "label": "w10 stat before the casts",
+      "actor": "w10",
+      "metric": "stat",
+      "save_as": "w10_stat_4",
+      "stat": 4
+    },
+    {
+      "action": "snapshot",
+      "label": "w20 attack_power before the casts",
+      "actor": "w20",
+      "metric": "attack_power",
+      "save_as": "w20_attack_power"
+    },
+    {
+      "action": "snapshot",
+      "label": "w20 ranged_attack_power before the casts",
+      "actor": "w20",
+      "metric": "ranged_attack_power",
+      "save_as": "w20_ranged_attack_power"
+    },
+    {
+      "action": "snapshot",
+      "label": "w20 spell_power before the casts",
+      "actor": "w20",
+      "metric": "spell_power",
+      "save_as": "w20_spell_power_6",
+      "school": 6
+    },
+    {
+      "action": "snapshot",
+      "label": "w20 max_health before the casts",
+      "actor": "w20",
+      "metric": "max_health",
+      "save_as": "w20_max_health"
+    },
+    {
+      "action": "snapshot",
+      "label": "w20 stat before the casts",
+      "actor": "w20",
+      "metric": "stat",
+      "save_as": "w20_stat_0",
+      "stat": 0
+    },
+    {
+      "action": "snapshot",
+      "label": "w20 stat before the casts",
+      "actor": "w20",
+      "metric": "stat",
+      "save_as": "w20_stat_1",
+      "stat": 1
+    },
+    {
+      "action": "snapshot",
+      "label": "w20 stat before the casts",
+      "actor": "w20",
+      "metric": "stat",
+      "save_as": "w20_stat_2",
+      "stat": 2
+    },
+    {
+      "action": "snapshot",
+      "label": "w20 stat before the casts",
+      "actor": "w20",
+      "metric": "stat",
+      "save_as": "w20_stat_3",
+      "stat": 3
+    },
+    {
+      "action": "snapshot",
+      "label": "w20 stat before the casts",
+      "actor": "w20",
+      "metric": "stat",
+      "save_as": "w20_stat_4",
+      "stat": 4
+    },
+    {
+      "action": "snapshot",
+      "label": "w29 attack_power before the casts",
+      "actor": "w29",
+      "metric": "attack_power",
+      "save_as": "w29_attack_power"
+    },
+    {
+      "action": "snapshot",
+      "label": "w29 ranged_attack_power before the casts",
+      "actor": "w29",
+      "metric": "ranged_attack_power",
+      "save_as": "w29_ranged_attack_power"
+    },
+    {
+      "action": "snapshot",
+      "label": "w29 spell_power before the casts",
+      "actor": "w29",
+      "metric": "spell_power",
+      "save_as": "w29_spell_power_6",
+      "school": 6
+    },
+    {
+      "action": "snapshot",
+      "label": "w29 max_health before the casts",
+      "actor": "w29",
+      "metric": "max_health",
+      "save_as": "w29_max_health"
+    },
+    {
+      "action": "snapshot",
+      "label": "w29 stat before the casts",
+      "actor": "w29",
+      "metric": "stat",
+      "save_as": "w29_stat_0",
+      "stat": 0
+    },
+    {
+      "action": "snapshot",
+      "label": "w29 stat before the casts",
+      "actor": "w29",
+      "metric": "stat",
+      "save_as": "w29_stat_1",
+      "stat": 1
+    },
+    {
+      "action": "snapshot",
+      "label": "w29 stat before the casts",
+      "actor": "w29",
+      "metric": "stat",
+      "save_as": "w29_stat_2",
+      "stat": 2
+    },
+    {
+      "action": "snapshot",
+      "label": "w29 stat before the casts",
+      "actor": "w29",
+      "metric": "stat",
+      "save_as": "w29_stat_3",
+      "stat": 3
+    },
+    {
+      "action": "snapshot",
+      "label": "w29 stat before the casts",
+      "actor": "w29",
+      "metric": "stat",
+      "save_as": "w29_stat_4",
+      "stat": 4
+    },
+    {
+      "action": "learn",
+      "actor": "w10",
+      "spell": 802269
+    },
+    {
+      "action": "learn",
+      "actor": "w20",
+      "spell": 802269
+    },
+    {
+      "action": "learn",
+      "actor": "w29",
+      "spell": 802269
+    },
+    {
+      "action": "set_health",
+      "label": "enemy survives ten w10 Burrow Bolt casts",
+      "actor": "enemy",
+      "value": 100000,
+      "maximum": 100000
+    },
+    {
+      "action": "set_power",
+      "actor": "w10",
+      "power": 0,
+      "value": 206
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "w10",
+      "spell": 802269
+    },
+    {
+      "action": "cast",
+      "label": "w10 casts Burrow Bolt 802269 at the enemy (1)",
+      "actor": "w10",
+      "spell": 802269,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "w10",
+      "power": 0,
+      "value": 206
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "w10",
+      "spell": 802269
+    },
+    {
+      "action": "cast",
+      "label": "w10 casts Burrow Bolt 802269 at the enemy (2)",
+      "actor": "w10",
+      "spell": 802269,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "w10",
+      "power": 0,
+      "value": 206
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "w10",
+      "spell": 802269
+    },
+    {
+      "action": "cast",
+      "label": "w10 casts Burrow Bolt 802269 at the enemy (3)",
+      "actor": "w10",
+      "spell": 802269,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "w10",
+      "power": 0,
+      "value": 206
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "w10",
+      "spell": 802269
+    },
+    {
+      "action": "cast",
+      "label": "w10 casts Burrow Bolt 802269 at the enemy (4)",
+      "actor": "w10",
+      "spell": 802269,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "w10",
+      "power": 0,
+      "value": 206
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "w10",
+      "spell": 802269
+    },
+    {
+      "action": "cast",
+      "label": "w10 casts Burrow Bolt 802269 at the enemy (5)",
+      "actor": "w10",
+      "spell": 802269,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "w10",
+      "power": 0,
+      "value": 206
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "w10",
+      "spell": 802269
+    },
+    {
+      "action": "cast",
+      "label": "w10 casts Burrow Bolt 802269 at the enemy (6)",
+      "actor": "w10",
+      "spell": 802269,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "w10",
+      "power": 0,
+      "value": 206
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "w10",
+      "spell": 802269
+    },
+    {
+      "action": "cast",
+      "label": "w10 casts Burrow Bolt 802269 at the enemy (7)",
+      "actor": "w10",
+      "spell": 802269,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "w10",
+      "power": 0,
+      "value": 206
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "w10",
+      "spell": 802269
+    },
+    {
+      "action": "cast",
+      "label": "w10 casts Burrow Bolt 802269 at the enemy (8)",
+      "actor": "w10",
+      "spell": 802269,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "w10",
+      "power": 0,
+      "value": 206
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "w10",
+      "spell": 802269
+    },
+    {
+      "action": "cast",
+      "label": "w10 casts Burrow Bolt 802269 at the enemy (9)",
+      "actor": "w10",
+      "spell": 802269,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "w10",
+      "power": 0,
+      "value": 206
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "w10",
+      "spell": 802269
+    },
+    {
+      "action": "cast",
+      "label": "w10 casts Burrow Bolt 802269 at the enemy (10)",
+      "actor": "w10",
+      "spell": 802269,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "All ten w10 casts of 802269 landed as hits, critical or not",
+      "actor": "w10",
+      "metric": "spell_damage_count",
+      "spell": 802269,
+      "target": "enemy",
+      "equals": 10,
+      "within_ms": 5000
+    },
+    {
+      "action": "snapshot",
+      "actor": "w10",
+      "metric": "spell_damage_count",
+      "save_as": "w10_802269_hits",
+      "spell": 802269,
+      "target": "enemy",
+      "critical": false,
+      "resisted": false
+    },
+    {
+      "action": "assert",
+      "label": "At least one non-critical unresisted w10 Burrow Bolt hit landed on the enemy",
+      "actor": "w10",
+      "metric": "spell_damage_count",
+      "min": 1,
+      "spell": 802269,
+      "target": "enemy",
+      "critical": false,
+      "resisted": false
+    },
+    {
+      "action": "assert",
+      "label": "Each non-critical w10 Burrow Bolt 802269 hit averages 81-83",
+      "actor": "w10",
+      "metric": "spell_damage_total",
+      "ratio_to": "w10_802269_hits",
+      "min": 81,
+      "max": 83,
+      "spell": 802269,
+      "target": "enemy",
+      "critical": false,
+      "resisted": false
+    },
+    {
+      "action": "set_health",
+      "label": "enemy survives ten w20 Burrow Bolt casts",
+      "actor": "enemy",
+      "value": 100000,
+      "maximum": 100000
+    },
+    {
+      "action": "set_power",
+      "actor": "w20",
+      "power": 0,
+      "value": 451
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "w20",
+      "spell": 802269
+    },
+    {
+      "action": "cast",
+      "label": "w20 casts Burrow Bolt 802269 at the enemy (1)",
+      "actor": "w20",
+      "spell": 802269,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "w20",
+      "power": 0,
+      "value": 451
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "w20",
+      "spell": 802269
+    },
+    {
+      "action": "cast",
+      "label": "w20 casts Burrow Bolt 802269 at the enemy (2)",
+      "actor": "w20",
+      "spell": 802269,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "w20",
+      "power": 0,
+      "value": 451
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "w20",
+      "spell": 802269
+    },
+    {
+      "action": "cast",
+      "label": "w20 casts Burrow Bolt 802269 at the enemy (3)",
+      "actor": "w20",
+      "spell": 802269,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "w20",
+      "power": 0,
+      "value": 451
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "w20",
+      "spell": 802269
+    },
+    {
+      "action": "cast",
+      "label": "w20 casts Burrow Bolt 802269 at the enemy (4)",
+      "actor": "w20",
+      "spell": 802269,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "w20",
+      "power": 0,
+      "value": 451
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "w20",
+      "spell": 802269
+    },
+    {
+      "action": "cast",
+      "label": "w20 casts Burrow Bolt 802269 at the enemy (5)",
+      "actor": "w20",
+      "spell": 802269,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "w20",
+      "power": 0,
+      "value": 451
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "w20",
+      "spell": 802269
+    },
+    {
+      "action": "cast",
+      "label": "w20 casts Burrow Bolt 802269 at the enemy (6)",
+      "actor": "w20",
+      "spell": 802269,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "w20",
+      "power": 0,
+      "value": 451
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "w20",
+      "spell": 802269
+    },
+    {
+      "action": "cast",
+      "label": "w20 casts Burrow Bolt 802269 at the enemy (7)",
+      "actor": "w20",
+      "spell": 802269,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "w20",
+      "power": 0,
+      "value": 451
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "w20",
+      "spell": 802269
+    },
+    {
+      "action": "cast",
+      "label": "w20 casts Burrow Bolt 802269 at the enemy (8)",
+      "actor": "w20",
+      "spell": 802269,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "w20",
+      "power": 0,
+      "value": 451
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "w20",
+      "spell": 802269
+    },
+    {
+      "action": "cast",
+      "label": "w20 casts Burrow Bolt 802269 at the enemy (9)",
+      "actor": "w20",
+      "spell": 802269,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "w20",
+      "power": 0,
+      "value": 451
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "w20",
+      "spell": 802269
+    },
+    {
+      "action": "cast",
+      "label": "w20 casts Burrow Bolt 802269 at the enemy (10)",
+      "actor": "w20",
+      "spell": 802269,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "All ten w20 casts of 802269 landed as hits, critical or not",
+      "actor": "w20",
+      "metric": "spell_damage_count",
+      "spell": 802269,
+      "target": "enemy",
+      "equals": 10,
+      "within_ms": 5000
+    },
+    {
+      "action": "snapshot",
+      "actor": "w20",
+      "metric": "spell_damage_count",
+      "save_as": "w20_802269_hits",
+      "spell": 802269,
+      "target": "enemy",
+      "critical": false,
+      "resisted": false
+    },
+    {
+      "action": "assert",
+      "label": "At least one non-critical unresisted w20 Burrow Bolt hit landed on the enemy",
+      "actor": "w20",
+      "metric": "spell_damage_count",
+      "min": 1,
+      "spell": 802269,
+      "target": "enemy",
+      "critical": false,
+      "resisted": false
+    },
+    {
+      "action": "assert",
+      "label": "Each non-critical w20 Burrow Bolt 802269 hit averages 66-68",
+      "actor": "w20",
+      "metric": "spell_damage_total",
+      "ratio_to": "w20_802269_hits",
+      "min": 66,
+      "max": 68,
+      "spell": 802269,
+      "target": "enemy",
+      "critical": false,
+      "resisted": false
+    },
+    {
+      "action": "set_health",
+      "label": "enemy survives ten w29 Burrow Bolt casts",
+      "actor": "enemy",
+      "value": 100000,
+      "maximum": 100000
+    },
+    {
+      "action": "set_power",
+      "actor": "w29",
+      "power": 0,
+      "value": 745
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "w29",
+      "spell": 802269
+    },
+    {
+      "action": "cast",
+      "label": "w29 casts Burrow Bolt 802269 at the enemy (1)",
+      "actor": "w29",
+      "spell": 802269,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "w29",
+      "power": 0,
+      "value": 745
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "w29",
+      "spell": 802269
+    },
+    {
+      "action": "cast",
+      "label": "w29 casts Burrow Bolt 802269 at the enemy (2)",
+      "actor": "w29",
+      "spell": 802269,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "w29",
+      "power": 0,
+      "value": 745
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "w29",
+      "spell": 802269
+    },
+    {
+      "action": "cast",
+      "label": "w29 casts Burrow Bolt 802269 at the enemy (3)",
+      "actor": "w29",
+      "spell": 802269,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "w29",
+      "power": 0,
+      "value": 745
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "w29",
+      "spell": 802269
+    },
+    {
+      "action": "cast",
+      "label": "w29 casts Burrow Bolt 802269 at the enemy (4)",
+      "actor": "w29",
+      "spell": 802269,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "w29",
+      "power": 0,
+      "value": 745
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "w29",
+      "spell": 802269
+    },
+    {
+      "action": "cast",
+      "label": "w29 casts Burrow Bolt 802269 at the enemy (5)",
+      "actor": "w29",
+      "spell": 802269,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "w29",
+      "power": 0,
+      "value": 745
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "w29",
+      "spell": 802269
+    },
+    {
+      "action": "cast",
+      "label": "w29 casts Burrow Bolt 802269 at the enemy (6)",
+      "actor": "w29",
+      "spell": 802269,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "w29",
+      "power": 0,
+      "value": 745
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "w29",
+      "spell": 802269
+    },
+    {
+      "action": "cast",
+      "label": "w29 casts Burrow Bolt 802269 at the enemy (7)",
+      "actor": "w29",
+      "spell": 802269,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "w29",
+      "power": 0,
+      "value": 745
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "w29",
+      "spell": 802269
+    },
+    {
+      "action": "cast",
+      "label": "w29 casts Burrow Bolt 802269 at the enemy (8)",
+      "actor": "w29",
+      "spell": 802269,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "w29",
+      "power": 0,
+      "value": 745
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "w29",
+      "spell": 802269
+    },
+    {
+      "action": "cast",
+      "label": "w29 casts Burrow Bolt 802269 at the enemy (9)",
+      "actor": "w29",
+      "spell": 802269,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "w29",
+      "power": 0,
+      "value": 745
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "w29",
+      "spell": 802269
+    },
+    {
+      "action": "cast",
+      "label": "w29 casts Burrow Bolt 802269 at the enemy (10)",
+      "actor": "w29",
+      "spell": 802269,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "All ten w29 casts of 802269 landed as hits, critical or not",
+      "actor": "w29",
+      "metric": "spell_damage_count",
+      "spell": 802269,
+      "target": "enemy",
+      "equals": 10,
+      "within_ms": 5000
+    },
+    {
+      "action": "snapshot",
+      "actor": "w29",
+      "metric": "spell_damage_count",
+      "save_as": "w29_802269_hits",
+      "spell": 802269,
+      "target": "enemy",
+      "critical": false,
+      "resisted": false
+    },
+    {
+      "action": "assert",
+      "label": "At least one non-critical unresisted w29 Burrow Bolt hit landed on the enemy",
+      "actor": "w29",
+      "metric": "spell_damage_count",
+      "min": 1,
+      "spell": 802269,
+      "target": "enemy",
+      "critical": false,
+      "resisted": false
+    },
+    {
+      "action": "assert",
+      "label": "Each non-critical w29 Burrow Bolt 802269 hit averages 54-54",
+      "actor": "w29",
+      "metric": "spell_damage_total",
+      "ratio_to": "w29_802269_hits",
+      "min": 54,
+      "max": 54,
+      "spell": 802269,
+      "target": "enemy",
+      "critical": false,
+      "resisted": false
+    },
+    {
+      "action": "assert",
+      "label": "w10 attack power after the casts equals the read before them",
+      "actor": "w10",
+      "metric": "attack_power",
+      "relative_to": "w10_attack_power",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "w10 ranged attack power after the casts equals the read before them",
+      "actor": "w10",
+      "metric": "ranged_attack_power",
+      "relative_to": "w10_ranged_attack_power",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "w10 spell power after the casts equals the read before them",
+      "actor": "w10",
+      "metric": "spell_power",
+      "relative_to": "w10_spell_power_6",
+      "equals": 0,
+      "school": 6
+    },
+    {
+      "action": "assert",
+      "label": "w10 maximum health after the casts equals the read before them",
+      "actor": "w10",
+      "metric": "max_health",
+      "relative_to": "w10_max_health",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "w10 Strength after the casts equals the read before them",
+      "actor": "w10",
+      "metric": "stat",
+      "relative_to": "w10_stat_0",
+      "equals": 0,
+      "stat": 0
+    },
+    {
+      "action": "assert",
+      "label": "w10 Agility after the casts equals the read before them",
+      "actor": "w10",
+      "metric": "stat",
+      "relative_to": "w10_stat_1",
+      "equals": 0,
+      "stat": 1
+    },
+    {
+      "action": "assert",
+      "label": "w10 Stamina after the casts equals the read before them",
+      "actor": "w10",
+      "metric": "stat",
+      "relative_to": "w10_stat_2",
+      "equals": 0,
+      "stat": 2
+    },
+    {
+      "action": "assert",
+      "label": "w10 Intellect after the casts equals the read before them",
+      "actor": "w10",
+      "metric": "stat",
+      "relative_to": "w10_stat_3",
+      "equals": 0,
+      "stat": 3
+    },
+    {
+      "action": "assert",
+      "label": "w10 Spirit after the casts equals the read before them",
+      "actor": "w10",
+      "metric": "stat",
+      "relative_to": "w10_stat_4",
+      "equals": 0,
+      "stat": 4
+    },
+    {
+      "action": "assert",
+      "label": "w20 attack power after the casts equals the read before them",
+      "actor": "w20",
+      "metric": "attack_power",
+      "relative_to": "w20_attack_power",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "w20 ranged attack power after the casts equals the read before them",
+      "actor": "w20",
+      "metric": "ranged_attack_power",
+      "relative_to": "w20_ranged_attack_power",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "w20 spell power after the casts equals the read before them",
+      "actor": "w20",
+      "metric": "spell_power",
+      "relative_to": "w20_spell_power_6",
+      "equals": 0,
+      "school": 6
+    },
+    {
+      "action": "assert",
+      "label": "w20 maximum health after the casts equals the read before them",
+      "actor": "w20",
+      "metric": "max_health",
+      "relative_to": "w20_max_health",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "w20 Strength after the casts equals the read before them",
+      "actor": "w20",
+      "metric": "stat",
+      "relative_to": "w20_stat_0",
+      "equals": 0,
+      "stat": 0
+    },
+    {
+      "action": "assert",
+      "label": "w20 Agility after the casts equals the read before them",
+      "actor": "w20",
+      "metric": "stat",
+      "relative_to": "w20_stat_1",
+      "equals": 0,
+      "stat": 1
+    },
+    {
+      "action": "assert",
+      "label": "w20 Stamina after the casts equals the read before them",
+      "actor": "w20",
+      "metric": "stat",
+      "relative_to": "w20_stat_2",
+      "equals": 0,
+      "stat": 2
+    },
+    {
+      "action": "assert",
+      "label": "w20 Intellect after the casts equals the read before them",
+      "actor": "w20",
+      "metric": "stat",
+      "relative_to": "w20_stat_3",
+      "equals": 0,
+      "stat": 3
+    },
+    {
+      "action": "assert",
+      "label": "w20 Spirit after the casts equals the read before them",
+      "actor": "w20",
+      "metric": "stat",
+      "relative_to": "w20_stat_4",
+      "equals": 0,
+      "stat": 4
+    },
+    {
+      "action": "assert",
+      "label": "w29 attack power after the casts equals the read before them",
+      "actor": "w29",
+      "metric": "attack_power",
+      "relative_to": "w29_attack_power",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "w29 ranged attack power after the casts equals the read before them",
+      "actor": "w29",
+      "metric": "ranged_attack_power",
+      "relative_to": "w29_ranged_attack_power",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "w29 spell power after the casts equals the read before them",
+      "actor": "w29",
+      "metric": "spell_power",
+      "relative_to": "w29_spell_power_6",
+      "equals": 0,
+      "school": 6
+    },
+    {
+      "action": "assert",
+      "label": "w29 maximum health after the casts equals the read before them",
+      "actor": "w29",
+      "metric": "max_health",
+      "relative_to": "w29_max_health",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "w29 Strength after the casts equals the read before them",
+      "actor": "w29",
+      "metric": "stat",
+      "relative_to": "w29_stat_0",
+      "equals": 0,
+      "stat": 0
+    },
+    {
+      "action": "assert",
+      "label": "w29 Agility after the casts equals the read before them",
+      "actor": "w29",
+      "metric": "stat",
+      "relative_to": "w29_stat_1",
+      "equals": 0,
+      "stat": 1
+    },
+    {
+      "action": "assert",
+      "label": "w29 Stamina after the casts equals the read before them",
+      "actor": "w29",
+      "metric": "stat",
+      "relative_to": "w29_stat_2",
+      "equals": 0,
+      "stat": 2
+    },
+    {
+      "action": "assert",
+      "label": "w29 Intellect after the casts equals the read before them",
+      "actor": "w29",
+      "metric": "stat",
+      "relative_to": "w29_stat_3",
+      "equals": 0,
+      "stat": 3
+    },
+    {
+      "action": "assert",
+      "label": "w29 Spirit after the casts equals the read before them",
+      "actor": "w29",
+      "metric": "stat",
+      "relative_to": "w29_stat_4",
+      "equals": 0,
+      "stat": 4
+    },
+    {
+      "action": "teleport",
+      "label": "w10 leaves Warsong Gulch by teleport, as combat blocks the leave packet",
+      "actor": "w10",
+      "ignore_access": true,
+      "map": 0,
+      "x": -8914,
+      "y": -133,
+      "z": 80.6
+    },
+    {
+      "action": "assert",
+      "label": "w10 leaves Warsong Gulch",
+      "actor": "w10",
+      "metric": "map_id",
+      "equals": 0,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "w10 output ratio is 1 after leaving",
+      "actor": "w10",
+      "metric": "battleground_output_ratio",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "After leaving, w10 Burrow Bolt 802269 effect 0 is the own-level 70-71",
+      "actor": "w10",
+      "metric": "spell_effect_value",
+      "spell": 802269,
+      "effect": 0,
+      "min": 70,
+      "max": 71
+    },
+    {
+      "action": "teleport",
+      "label": "w20 leaves Warsong Gulch by teleport, as combat blocks the leave packet",
+      "actor": "w20",
+      "ignore_access": true,
+      "map": 0,
+      "x": -8914,
+      "y": -133,
+      "z": 80.6
+    },
+    {
+      "action": "assert",
+      "label": "w20 leaves Warsong Gulch",
+      "actor": "w20",
+      "metric": "map_id",
+      "equals": 0,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "w20 output ratio is 1 after leaving",
+      "actor": "w20",
+      "metric": "battleground_output_ratio",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "After leaving, w20 Burrow Bolt 802269 effect 0 is the own-level 100-100",
+      "actor": "w20",
+      "metric": "spell_effect_value",
+      "spell": 802269,
+      "effect": 0,
+      "min": 100,
+      "max": 100
+    }
+  ]
+}

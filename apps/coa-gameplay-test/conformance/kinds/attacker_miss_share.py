@@ -5,7 +5,7 @@ from pathlib import Path
 from behaviours import (BEHAVIOUR_METRIC_DELTA, STRIKER_DISTANCE, STRIKER_HEALTH, TAKEN_OUTCOME_ATTACKERS,
                         TAKEN_OUTCOME_ENGAGE_MS, TAKEN_OUTCOME_HEALTH, TAKEN_OUTCOME_SWING_MARGIN_MS,
                         behaviour_entry, cleaned_tooltip, hit_ratio_cast, prose_rule, waited_ms)
-from bonus import Bonus, bonus_detail, bonus_status
+from bonus import Bonus, bonus_band, bonus_detail, bonus_status
 from hits import MAX_ACCELERATED_SCENARIO_MS, Z_99, base_mana_steps, timed
 from procs import swing_interval
 from profile import CASTER, DBC_DIR, base_steps, measurement, player_fixture
@@ -18,6 +18,10 @@ ORDER = 46
 ATTACKER_MISS_METRIC = 'melee_attacks_taken'
 MISS_VICTIM_STATE = 0
 MOD_HIT_CHANCE_AURA = 54
+ASCENSION_MOD_HIT_CHANCE_ALL_AURA = 333
+HIT_CHANCE_AURAS = {MOD_HIT_CHANCE_AURA: 'SPELL_AURA_MOD_HIT_CHANCE',
+                    ASCENSION_MOD_HIT_CHANCE_ALL_AURA: 'SPELL_AURA_ASCENSION_MOD_HIT_CHANCE_ALL_PCT'}
+FULL_REDUCTION = 100.0
 MELEE_MISS_CLAMP = (0.0, 60.0)
 MINIMUM_SWINGS = 100
 MAX_STEPS = 10000
@@ -45,6 +49,11 @@ class AttackerMissShareSpec:
     quote_spell: int | None = None
     pre_cast: tuple[int, ...] = ()
     relocate_dx: float | None = None
+    caster_auras: tuple[int, ...] = ()
+
+    @property
+    def full_reduction(self) -> bool:
+        return self.expected == FULL_REDUCTION
 
 
 def attacker_miss_share_spec(entry: dict) -> AttackerMissShareSpec:
@@ -57,7 +66,8 @@ def attacker_miss_share_spec(entry: dict) -> AttackerMissShareSpec:
                                  entry.get('label_suffix', 'attacker_miss'),
                                  int(entry['quote_spell']) if 'quote_spell' in entry else None,
                                  tuple(int(spell) for spell in entry.get('pre_cast', [])),
-                                 float(entry['relocate_dx']) if 'relocate_dx' in entry else None)
+                                 float(entry['relocate_dx']) if 'relocate_dx' in entry else None,
+                                 caster_auras(entry))
     if spec.relocate_dx is not None and (not math.isfinite(spec.relocate_dx) or spec.relocate_dx == 0
                                          or abs(spec.relocate_dx) >= STRIKER_DISTANCE):
         raise ValueError(f'{spec.spell} attacker_miss_share relocate_dx is nonzero and under {STRIKER_DISTANCE:g} yd, '
@@ -68,18 +78,44 @@ def attacker_miss_share_spec(entry: dict) -> AttackerMissShareSpec:
         raise ValueError(f'{spec.spell} attacker_miss_share needs arms of whole, positive cast cycles')
     if spec.expected == 0:
         raise ValueError(f'{spec.spell} attacker_miss_share needs a stated, nonzero change of the miss share')
+    if spec.full_reduction and f'{FULL_REDUCTION:g}%' not in spec.quote:
+        raise ValueError(f'{spec.spell} attacker_miss_share states a full reduction of {FULL_REDUCTION:g} points, '
+                         f'which its quote must state as "{FULL_REDUCTION:g}%"')
     return spec
+
+
+def caster_auras(entry: dict) -> tuple[int, ...]:
+    raw = entry.get('caster_auras', [])
+    if not isinstance(raw, list) or any(type(aura) is not int or aura < 1 for aura in raw) \
+            or len(set(raw)) != len(raw):
+        raise ValueError(f'{entry["spell"]} attacker_miss_share caster_auras is a list of distinct spell ids, '
+                         f'not {raw!r}')
+    return tuple(raw)
 
 
 def stated_points(records: Records, spec: AttackerMissShareSpec) -> float:
     effect = spec.aura_effect
     aura_name = int(records.field('Spell', spec.aura, f'EffectApplyAuraName[{effect}]'))
-    if aura_name != MOD_HIT_CHANCE_AURA:
+    if aura_name not in HIT_CHANCE_AURAS:
+        accepted = ', '.join(f'{name} {number}' for number, name in HIT_CHANCE_AURAS.items())
         raise ValueError(f'{spec.spell} attacker_miss_share reads aura {spec.aura} effect {effect}, aura '
-                         f'{aura_name}, not SPELL_AURA_MOD_HIT_CHANCE {MOD_HIT_CHANCE_AURA}')
+                         f'{aura_name}, not {accepted}')
     amount = (int(records.field('Spell', spec.aura, f'EffectBasePoints[{effect}]'))
               + int(records.field('Spell', spec.aura, f'EffectDieSides[{effect}]')))
     return float(-amount)
+
+
+def judged_points(records: Records, spec: AttackerMissShareSpec) -> float:
+    points = stated_points(records, spec)
+    if spec.full_reduction:
+        if points < FULL_REDUCTION:
+            raise ValueError(f'{spec.spell} attacker_miss_share states a full reduction of {FULL_REDUCTION:g} points '
+                             f'but aura {spec.aura} effect {spec.aura_effect} lowers the hit chance by {points:g}')
+        return FULL_REDUCTION
+    if abs(points - spec.expected) > 1e-9:
+        raise ValueError(f'{spec.spell} attacker_miss_share states {spec.expected:g} points but aura {spec.aura} '
+                         f'effect {spec.aura_effect} changes the attackers\' miss share by {points:g} points')
+    return points
 
 
 def quoted_spell(records: Records, spec: AttackerMissShareSpec) -> int:
@@ -121,10 +157,7 @@ def aura_reads(spec: AttackerMissShareSpec, arm: str, moment: str) -> list[dict]
 
 def attacker_miss_share_scenario(class_file: dict, spec: AttackerMissShareSpec) -> tuple[dict, list[Expectation]]:
     records = Records(dataset(Path(class_file.get('dbc_dir', DBC_DIR))))
-    expected = stated_points(records, spec)
-    if abs(expected - spec.expected) > 1e-9:
-        raise ValueError(f'{spec.spell} attacker_miss_share states {spec.expected:g} points but aura {spec.aura} '
-                         f'effect {spec.aura_effect} changes the attackers\' miss share by {expected:g} points')
+    expected = judged_points(records, spec)
     duration = aura_duration_ms(records, spec.aura)
     if duration <= 0 or spec.cycle_ms >= duration:
         raise ValueError(f'{spec.spell} attacker_miss_share casts every {spec.cycle_ms} ms; the cycle must stay '
@@ -135,6 +168,11 @@ def attacker_miss_share_scenario(class_file: dict, spec: AttackerMissShareSpec) 
     if spec.settle_ms < sequence_ms:
         raise ValueError(f'{spec.spell} attacker_miss_share settles {spec.settle_ms} ms, under the '
                          f'{sequence_ms} ms of the casts of {(*spec.pre_cast, spec.cast_spell)}')
+    global_ms = int(records.field('Spell', spec.cast_spell, 'StartRecoveryTime'))
+    if min(spec.settle_ms, spec.cycle_ms) < global_ms:
+        raise ValueError(f'{spec.spell} attacker_miss_share settles {spec.settle_ms} ms and recasts every '
+                         f'{spec.cycle_ms} ms, under the {global_ms} ms global cooldown (StartRecoveryTime) of '
+                         f'{spec.cast_spell} that reset_cooldown leaves running')
     if pre_facts and spec.cycle_ms < sequence_ms:
         raise ValueError(f'{spec.spell} attacker_miss_share recasts every {spec.cycle_ms} ms, under the '
                          f'{sequence_ms} ms of its pre_cast sequence')
@@ -154,8 +192,10 @@ def attacker_miss_share_scenario(class_file: dict, spec: AttackerMissShareSpec) 
         pre += (pre_power + [step for step in hit_ratio_cast(records, spell, CASTER, attackers[0])
                              if step['action'] != 'wait']
                 + [{'action': 'wait', 'label': f'pre cast {spell}', 'ms': pre_fact.cast_time_ms + CAST_MARGIN_MS}])
-    cast = pre + power + [step for step in hit_ratio_cast(records, spec.cast_spell, CASTER, attackers[0])
-                          if step['action'] != 'wait']
+    aura_on = [{'action': 'set_aura', 'actor': CASTER, 'spell': aura, 'stacks': 1} for aura in spec.caster_auras]
+    aura_off = [{'action': 'cancel_aura', 'actor': CASTER, 'spell': aura} for aura in spec.caster_auras]
+    cast = pre + power + aura_on + [step for step in hit_ratio_cast(records, spec.cast_spell, CASTER, attackers[0])
+                                    if step['action'] != 'wait'] + aura_off
     swing_ms = swing_interval(class_file) + TAKEN_OUTCOME_SWING_MARGIN_MS
     steps = [{'action': 'learn', 'actor': CASTER, 'spell': spell}
              for spell in dict.fromkeys((*spec.learn, spec.cast_spell))] + [health]
@@ -194,6 +234,22 @@ def attacker_miss_share_scenario(class_file: dict, spec: AttackerMissShareSpec) 
     if spec.pre_cast:
         fixture += (f'; reset_cooldown of {", ".join(str(spell) for spell in spec.pre_cast)} before every pre cast, '
                     f'the same named fixture')
+    if spec.caster_auras:
+        fixture += (f'; caster aura {", ".join(str(aura) for aura in spec.caster_auras)} set right before every '
+                    f'cast of {spec.cast_spell} and cancelled right after it, a named precondition fixture of the '
+                    f'cast (G-21 point 6) that never lasts into the counted swings')
+    if spec.full_reduction:
+        judging = (f'The stated {expected:g} points cover the attackers\' whole chance to hit, so every swing of the '
+                   f'treatment arm is expected to miss: its miss share is judged against 100% with the taken-outcome '
+                   f'99% interval and the band of {bonus_band(expected):g} points; a lapsed treatment aura, a '
+                   f'control aura or a control share within that band of 100% is unmeasured. The '
+                   f'{MELEE_MISS_CLAMP[0]:g} to {MELEE_MISS_CLAMP[1]:g}% miss clamp of Unit::MeleeSpellMissChance is '
+                   f'not part of the expectation.')
+    else:
+        judging = (f'The miss shares of the two arms are compared against the stated {expected:+g} points with the '
+                   f'taken-outcome 99% interval; a lapsed treatment aura, a control aura or a control share within '
+                   f'{abs(expected):g} points of the {MELEE_MISS_CLAMP[0]:g} to {MELEE_MISS_CLAMP[1]:g}% miss clamp '
+                   f'is unmeasured.')
     scenario = {
         'schema': 1,
         'name': f'Conformance {class_file["name"]} {spec.name} {spec.spell} behaviour attacker miss share',
@@ -205,11 +261,7 @@ def attacker_miss_share_scenario(class_file: dict, spec: AttackerMissShareSpec) 
                      f'{spec.cast_spell} at {attackers[0]}{pre_text} every {spec.cycle_ms} ms ({fixture}); counting '
                      f'starts {spec.settle_ms} ms after the first cast, once aura {spec.aura} from the caster is read '
                      f'on '
-                     f'every attacker, and the aura is read again on every attacker at each cycle end. The miss '
-                     f'shares of the two arms are compared against the stated {expected:+g} points with the '
-                     f'taken-outcome 99% interval; a lapsed treatment aura, a control aura or a control share '
-                     f'within {abs(expected):g} points of the {MELEE_MISS_CLAMP[0]:g} to {MELEE_MISS_CLAMP[1]:g}% '
-                     f'miss clamp is unmeasured.'
+                     f'every attacker, and the aura is read again on every attacker at each cycle end. {judging}'
                      + (f' Before the first read the caster is moved {spec.relocate_dx:+g} yd along x (the harness '
                         f'relocate step) so that every attacker, which settles on a {STRIKER_DISTANCE:g} yd circle around '
                         f'the caster, stays inside the 180 degree front arc of the caster, which faces +x, that the '
@@ -224,6 +276,8 @@ def attacker_miss_share_scenario(class_file: dict, spec: AttackerMissShareSpec) 
     model = {'kind': KIND, 'metric': ATTACKER_MISS_METRIC, 'quote': entry.quote, 'expected': expected,
              'victim_state': MISS_VICTIM_STATE, 'reads': {arm: read_labels(spec, arm) for arm in ARMS},
              'auras': auras, 'clamp': list(MELEE_MISS_CLAMP), 'fixture': fixture}
+    if spec.full_reduction:
+        model['full_reduction'] = True
     expectation = Expectation(share_label(spec), BEHAVIOUR_METRIC_DELTA, spec.spell, spec.aura, None, f'{expected:g}',
                               prose_rule(entry.quote, spec.spell), model)
     return timed(scenario, waited_ms(steps), MAX_ACCELERATED_SCENARIO_MS), [expectation]
@@ -282,6 +336,8 @@ def share_judgement(base, runs: list, model: dict, note: str = ''):
     (control, control_swings, control_misses), (treated, treated_swings, treated_misses) = \
         shares['control'], shares['treatment']
     expected = float(model['expected'])
+    if model.get('full_reduction'):
+        return full_reduction_judgement(base, shares, model, parts, note)
     low_clamp, high_clamp = model['clamp']
     if not low_clamp + abs(expected) <= control * 100 <= high_clamp - abs(expected):
         return replace(base, status='unmeasured',
@@ -302,6 +358,29 @@ def share_judgement(base, runs: list, model: dict, note: str = ''):
                                f'{bonus.low:+.4g} to {bonus.high:+.4g}) against the stated {expected:+g} points, '
                                f'band +-{bonus.band:.3g}; excludes below {low:+.4g} or above {high:+.4g} points; '
                                f'{reason}; {model["fixture"]}{note}')
+
+
+def full_reduction_judgement(base, shares: dict, model: dict, parts: int, note: str):
+    (control, control_swings, control_misses), (treated, treated_swings, treated_misses) = \
+        shares['control'], shares['treatment']
+    full = FULL_REDUCTION
+    band = bonus_band(full)
+    if control * 100 > full - band:
+        return replace(base, status='unmeasured',
+                       explanation=f'control miss share {control:.2%} lies within the {band:g} point band of 100%, '
+                                   f'so a full reduction cannot be told apart')
+    bonus = Bonus(treated * 100, Z_99 * math.sqrt(treated * (1 - treated) / treated_swings) * 100, full,
+                  int(treated_swings))
+    status, reason, needed = bonus_status(bonus)
+    return replace(base, status=status, measured=bonus.measured, expected=full, low=full - band, high=full + band,
+                   detail={'bonus': bonus_detail(bonus), 'swings_needed': needed, 'parts': parts,
+                           'fixture': model['fixture'], 'full_reduction': True,
+                           'control_share': control},
+                   explanation=f'{control_misses:g} misses of {control_swings:g} swings taken in the control arm '
+                               f'({control:.2%}), {treated_misses:g} of {treated_swings:g} with the aura held '
+                               f'({treated:.2%}, 99% interval {bonus.low:.4g} to {bonus.high:.4g}%) against every '
+                               f'swing missing (100%: a reduction of {full:g} points covers the whole chance to hit), '
+                               f'band +-{band:g}; {reason}; {model["fixture"]}{note}')
 
 
 SPELL_VARIANT = 'spell_clamp'

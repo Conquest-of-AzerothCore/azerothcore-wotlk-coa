@@ -17,6 +17,7 @@
 
 #include "Spell.h"
 #include "ArenaSpectator.h"
+#include "AscensionBattlegroundCombat.h"
 #include "AscensionPooledVitality.h"
 #include "BattlefieldMgr.h"
 #include "Battleground.h"
@@ -5801,6 +5802,8 @@ void Spell::HandleEffects(Unit* pUnitTarget, Item* pItemTarget, GameObject* pGOT
 
     LOG_DEBUG("spells.aura", "Spell: {} Effect : {}", m_spellInfo->Id, eff);
 
+    AscensionBattlegroundCombat::StatTermScope const statTerms(m_caster, m_originalCaster, unitTarget, m_spellInfo,
+        uint8(i));
     // we do not need DamageMultiplier here.
     damage = CalculateSpellDamage(i, nullptr);
 
