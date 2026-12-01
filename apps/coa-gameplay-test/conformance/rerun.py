@@ -383,6 +383,11 @@ def run_status(entries: list[dict], gameplay_issue: str | None) -> tuple[str, st
     return CLEAN, None
 
 
+def mark_short(directory: Path) -> None:
+    directory.mkdir(parents=True, exist_ok=True)
+    (directory / SHORT_MARKER).touch()
+
+
 def write_manifest(manifest: dict, path: Path) -> Path:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')
@@ -456,6 +461,8 @@ def confirm(document: dict, entries: list[RerunEntry], manifests: dict, records:
             raise RerunStop(f"the confirmation ran worldserver {sub['gameplay']['binary_sha256']}, not "
                             f"{context['build']} of the short run ({log})")
         failed = set(summary.get('failed_cases') or [])
+        for entry in chosen:
+            mark_short(root / 'compare' / entry.name)
         units = [compare_unit(entry, context, root / entry.name / MANIFEST_FILE, root / 'compare' / entry.name,
                               root / 'verify-all', out / 'logs' / f'compare-confirm-{entry.name}.log')
                  for entry in chosen]
@@ -525,9 +532,7 @@ def execute(document: dict, entries: list[RerunEntry], records: dict, context: d
     context['build'] = document['gameplay']['binary_sha256']
     if options.short:
         for entry in entries:
-            compare_out = out / 'compare' / entry.name
-            compare_out.mkdir(parents=True, exist_ok=True)
-            (compare_out / SHORT_MARKER).touch()
+            mark_short(out / 'compare' / entry.name)
     units = [compare_unit(entry, context, out / SHORT_DIR / entry.name / MANIFEST_FILE if options.short else None)
              for entry in entries]
     with timed(phases, 'compare', clock):

@@ -4,6 +4,7 @@ import hashlib
 import io
 import json
 from pathlib import Path
+import shutil
 import tempfile
 import threading
 import unittest
@@ -937,9 +938,12 @@ class ShortRerunTest(RerunCase):
         self.short_run({NECRO: 4})
         confirmed = self.out / 'confirm' / 'compare' / NECRO
         self.assertTrue((confirmed / 'verdicts.json').is_file())
-        for short in (False, True):
-            with self.subTest(short=short), self.assertRaisesRegex(ValueError, f'confirm/compare.*{confirmed}'):
-                self.run_rerun((23,), out=self.root / 'again', records={'necromancer/all': confirmed}, short=short)
+        moved = shutil.copytree(confirmed, self.root / 'moved-confirmation')
+        (confirmed / SHORT_MARKER).unlink()
+        for record, refusal in ((confirmed, f'confirm/compare.*{confirmed}'), (moved, f'{SHORT_MARKER}.*{moved}')):
+            for short in (False, True):
+                with self.subTest(record=record, short=short), self.assertRaisesRegex(ValueError, refusal):
+                    self.run_rerun((23,), out=self.root / 'again', records={'necromancer/all': record}, short=short)
         self.assertFalse((self.root / 'again').exists())
 
     def test_generated_manifests_replace_generation(self):

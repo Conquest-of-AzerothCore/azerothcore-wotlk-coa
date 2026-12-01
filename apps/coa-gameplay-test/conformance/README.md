@@ -118,9 +118,9 @@ that have one with --class`.
 
 `--generated DIR` (only with `--short`) runs the scenarios of `DIR/<class_name>-<generation>/manifest.json`, for
 example the `generated/` folder of an earlier rerun, instead of generating; a selected generation without its manifest
-there is refused before anything runs. Short compare directories receive a `.short-rerun` marker before compares
-start. Directories with that marker or the older `screen.md` marker, and directories under `confirm/compare/`,
-are refused as records, with or without `--short`.
+there is refused before anything runs. Every compare directory of a short rerun and of its confirmation receives a
+`.short-rerun` marker before its compare starts. A record directory holding that marker or `screen.md` (written by
+short reruns before the marker), or under `confirm/compare/`, is refused as a record, with or without `--short`.
 
 - **Rate family**: the entries with a scenario file that carry one rate label (`proc_rate`, or `behaviour_hit_ratio`
   with a model `rate`), in manifest order. One part's trials are `part_attempts` x `procs.attempt_trials` (strikers of

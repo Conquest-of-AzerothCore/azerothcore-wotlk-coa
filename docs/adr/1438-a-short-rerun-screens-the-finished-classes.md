@@ -134,9 +134,10 @@ flags a 20% drop no more often (`no_power_gain`), 16 because their short judge p
   as cleared: a `not_confirmed` family keeps the reason it was flagged for, and case failures (`cases`) and void
   checks (`void`, `one_side`) are told apart from the statistical flags.
 - `rerun --short` (`rerun.py`) needs a count of record for every selected generation: otherwise it refuses before
-  anything runs, with one `rerun:` line on stderr naming the generations, exit 2 and no `rerun.json`. A record
-  directory holding `screen.md`, the compare output of a short rerun, or under `confirm/compare/`, the compare output
-  of its confirmation run, is refused as a record, with or without `--short`. It generates (or, with
+  anything runs, with one `rerun:` line on stderr naming the generations, exit 2 and no `rerun.json`. Every compare
+  directory of a short rerun and of its confirmation run gets a `.short-rerun` marker before its compare starts, so a
+  stop before `screen.md` is written still marks it. A record directory holding that marker or `screen.md`, or under
+  `confirm/compare/`, is refused as a record, with or without `--short`. It generates (or, with
   `--generated DIR`, takes `DIR/<generation>/manifest.json` and its scenario files), writes
   `short/<generation>/manifest.json`, runs `verify_all.py` once on all short scenarios, compares each
   generation on its short manifest and screens it against its record. Failed and missing keys of a screened family
