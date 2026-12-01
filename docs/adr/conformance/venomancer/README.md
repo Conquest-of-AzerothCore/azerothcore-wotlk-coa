@@ -31,3 +31,4 @@ never renumbered once published. Decisions that bind every class stay in `docs/a
 | [0022](0022-venomancer-weakening-and-blight-venom-scale-with-spell-power.md) | Weakening Venom and Blight Venom scale with spell power | accepted |
 | [0023](0023-venomancer-toxic-expulsion-strikes-five-enemies-in-all.md) | Toxic Expulsion strikes five enemies in all | accepted |
 | [0024](0024-venomancer-dispelling-lethargy-makes-the-dispeller-lethargic.md) | Dispelling Lethargy makes the dispeller Lethargic | accepted |
+| [0025](0025-venomancer-a-fang-or-widows-kiss-ends-skulk.md) | A Venom Fang or Widow's Kiss ends Skulk | accepted |

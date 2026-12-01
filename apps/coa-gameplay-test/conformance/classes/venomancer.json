@@ -2480,6 +2480,92 @@
       "observe_source": ""
     },
     {
+      "spell": 800843,
+      "name": "Skulk (a Venom Fang cast ends Skulk)",
+      "kind": "metric_delta",
+      "variant": "fang_ends",
+      "label_suffix": "fang_ends",
+      "quote": "While Skulking, your next Venom Fang",
+      "trigger_spell": 502903,
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          800843,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 800843
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 100,
+      "observe_source": "Venom Fang 502903 carries SPELL_ATTR1_ALLOW_WHILE_STEALTHED (AttributesEx 544), so the stock cast path keeps Skulk 800843 (Spell.cpp:3758-3773); the Venomancer cast hook (AscensionVenomancerAbilities.cpp, OnSpellCast) removes Skulk after a non-triggered Venom Fang or Widow's Kiss, so only the next Fang is free. Skulk and its CasterAuraSpell Spider Form 800841 are set by the harness as fixtures: 800843 is on the caster in the uncast before phase (1) and gone 600 ms after a real Fang at the dummy (0). Control: Skitter 800848 skulk_kept (an ALLOW_WHILE_STEALTHED spell keeps Skulk: 1, then 1). Reference search 2026-12-01 (coa-history spell 800843, 186 logs): 44 casts, 40 applications, 45 removals in 24-29 logs; live data/logs/2026-06-06-03.39.47 WoWCombatLog.txt:170-174: Venom Fang 502899 SPELL_CAST_SUCCESS at 03:40:51.021 and Skulk SPELL_AURA_REMOVED at 03:40:51.022 (one occurrence); owner ruling O-9 (Q-v-3): the Fang or Widow's Kiss ends Skulk; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 800843,
+      "name": "Skulk (a Widow's Kiss cast ends Skulk)",
+      "kind": "metric_delta",
+      "variant": "kiss_ends",
+      "label_suffix": "kiss_ends",
+      "quote": "or Widow's Kiss",
+      "trigger_spell": 504705,
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          800843,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807600,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          807244,
+          2,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 800843
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 100,
+      "observe_source": "Widow's Kiss 504705 (no SPELL_ATTR1_ALLOW_WHILE_STEALTHED) is accepted only with 807600 and two stacks of 807244 (AscensionVenomancerAbilities.cpp, OnSpellCheckCast), both set by the harness as precondition fixtures with Skulk 800843 and Spider Form 800841 (its CasterAuraSpell). Widow's Kiss has no ALLOW_WHILE_STEALTHED, so the stock Spell::prepare path already ends Skulk when its cast starts (Spell.cpp:3758-3777), and the Venomancer cast hook also removes Skulk after a non-triggered Widow's Kiss (Venomancer ADR 0025): 800843 reads 1 in the uncast before phase and 0 600 ms after a real cast at the dummy. Reference search 2026-12-01 (coa-history spell 800843, 186 logs): 44 casts, 40 applications, 45 removals in 24-29 logs; live data/logs/2026-06-06-03.39.47 WoWCombatLog.txt:170-174: Venom Fang 502899 SPELL_CAST_SUCCESS at 03:40:51.021 and Skulk SPELL_AURA_REMOVED at 03:40:51.022 (one occurrence); owner ruling O-9 (Q-v-3): the Fang or Widow's Kiss ends Skulk; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
       "spell": 800848,
       "name": "Skitter (charges forward)",
       "kind": "metric_delta",
