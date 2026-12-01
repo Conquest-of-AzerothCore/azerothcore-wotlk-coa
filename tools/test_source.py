@@ -79,10 +79,13 @@ class SourceSelectionTests(unittest.TestCase):
         self.assertFalse(any('snapshots.py' in part for command in documentation for part in command))
 
     def test_shared_engine_files_print_the_rerun_of_every_finished_class(self):
-        self.assertIsNone(check_source.conformance_reruns(['src/server/coa/AscensionTemplar.cpp', 'README.md']))
+        self.assertIsNone(check_source.conformance_reruns(['src/server/coa/CoAChatLog.cpp', 'README.md']))
         reruns = check_source.conformance_reruns(['src/server/game/Spells/SpellEffects.cpp', 'README.md'])
         self.assertEqual(reruns['engine_files'], ['src/server/game/Spells/SpellEffects.cpp'])
         self.assertFalse(reruns['enforced'])
+        self.assertFalse(reruns['advisory'])
+        self.assertEqual(reruns['class_files'], [])
+        self.assertEqual(reruns['shared_class_files'], [])
         self.assertEqual(reruns['command'], 'python -B apps/coa-gameplay-test/conformance/conformance.py rerun '
                                             '--records <count-of-record map>')
         self.assertTrue({(19, 'all'), (19, 'stack'), (23, 'all')}
@@ -91,6 +94,67 @@ class SourceSelectionTests(unittest.TestCase):
         text = check_source.rerun_text(reruns)
         self.assertIn(reruns['command'], text)
         self.assertIn('necromancer (23) all', text)
+        self.assertEqual(len(text.splitlines()), 4)
+
+    def test_a_finished_class_file_prints_the_advisory_rerun_of_that_class_only(self):
+        path = 'src/server/coa/AscensionTemplarAuras.cpp'
+        reruns = check_source.conformance_reruns([path])
+        self.assertEqual(reruns['engine_files'], [])
+        self.assertEqual(reruns['class_files'], [{'path': path, 'class_id': 19}])
+        self.assertTrue(reruns['advisory'])
+        self.assertFalse(reruns['enforced'])
+        self.assertEqual(reruns['command'], check_source.rerun_invocation([19]))
+        self.assertEqual({(entry['class_id'], entry['generation']) for entry in reruns['classes']},
+                         {(19, 'all'), (19, 'stack')})
+        text = check_source.rerun_text(reruns)
+        for expected in ['advisory, not required', 'under 5 minutes', '(templar 19)', reruns['command']]:
+            self.assertIn(expected, text)
+
+    def test_class_files_of_two_classes_select_both_in_id_order(self):
+        reruns = check_source.conformance_reruns(['src/server/coa/AscensionWitchDoctorAuras.cpp',
+                                                  'src/server/coa/AscensionNecromancer.h'])
+        self.assertTrue(reruns['command'].endswith(' --class 13 --class 23'))
+
+    def test_a_shared_file_prints_the_advisory_rerun_of_every_finished_class(self):
+        path = 'src/server/coa/AscensionCompat.cpp'
+        reruns = check_source.conformance_reruns([path])
+        self.assertEqual(reruns['command'], check_source.rerun_invocation())
+        finished = {entry['class_id'] for entry in check_source.finished_classes()}
+        self.assertEqual({entry['class_id'] for entry in reruns['classes']}, finished)
+        self.assertTrue(reruns['advisory'])
+        self.assertEqual(reruns['shared_class_files'], [path])
+
+    def test_shared_and_class_files_print_both_headers_in_order(self):
+        reruns = check_source.conformance_reruns(['src/server/coa/AscensionTemplarAuras.cpp',
+                                                  'src/server/coa/AscensionCompat.cpp'])
+        lines = check_source.rerun_text(reruns).splitlines()
+        self.assertTrue(lines[0].startswith('Shared class files changed:'))
+        self.assertTrue(lines[1].startswith('Finished-class files changed:'))
+        self.assertEqual(reruns['rule'], check_source.SHARED_CLASS_FILE_RULE)
+        self.assertEqual(reruns['command'], check_source.rerun_invocation())
+        self.assertTrue(reruns['advisory'])
+
+    def test_an_engine_file_keeps_the_full_rule_over_class_and_shared_files(self):
+        reruns = check_source.conformance_reruns(['src/server/game/Entities/Unit/Unit.cpp',
+                                                  'src/server/coa/AscensionTemplarAuras.cpp',
+                                                  'src/server/coa/AscensionCompat.cpp'])
+        self.assertFalse(reruns['advisory'])
+        self.assertEqual(reruns['rule'], check_source.ENGINE_FILE_RULE)
+        self.assertEqual(reruns['command'], check_source.rerun_invocation())
+        lines = check_source.rerun_text(reruns).splitlines()
+        self.assertEqual([line.split(' changed:')[0] for line in lines[:3]],
+                         ['Shared engine files', 'Shared class files', 'Finished-class files'])
+
+    def test_an_unclassified_coa_source_prints_as_shared(self):
+        path = 'src/server/coa/AscensionBrandNew.cpp'
+        reruns = check_source.conformance_reruns([path])
+        self.assertEqual(reruns['shared_class_files'], [path])
+        self.assertEqual(reruns['command'], check_source.rerun_invocation())
+
+    def test_unfinished_class_and_no_effect_files_print_nothing(self):
+        self.assertIsNone(check_source.conformance_reruns([
+            'src/server/coa/AscensionVenomancerWasp.cpp', 'src/server/coa/AscensionAccountInfo.cpp',
+            'data/sql/updates/pending_db_world/x.sql']))
 
     def test_rerun_invocation_names_selected_classes(self):
         self.assertTrue(check_source.rerun_invocation([23, 19]).endswith(' --class 23 --class 19'))
@@ -108,6 +172,19 @@ class SourceSelectionTests(unittest.TestCase):
         result = json.loads(output.getvalue())
         self.assertEqual(result['conformance_reruns']['engine_files'], ['src/server/game/Entities/Unit/Unit.cpp'])
         self.assertIn('Shared engine files changed', errors.getvalue())
+
+    def test_the_advisory_listing_reaches_the_json_result_without_failing_it(self):
+        output = io.StringIO()
+        errors = io.StringIO()
+        with patch.object(check_source, 'changed_paths', return_value=['src/server/coa/AscensionTemplarAuras.cpp']), \
+                patch.object(check_source, 'reviewed_sources', return_value=set()), \
+                patch.object(check_source, 'execute', return_value=[
+                    {'command': ['tools/check_comments.py'], 'status': 'passed'}]), redirect_stdout(output), \
+                patch('sys.stderr', errors):
+            status = check_source.main([])
+        self.assertEqual(status, 0)
+        self.assertTrue(json.loads(output.getvalue())['conformance_reruns']['advisory'])
+        self.assertIn('Finished-class files changed', errors.getvalue())
 
     def test_new_or_deleted_module_sources_require_registration_check(self):
         for path in ['src/server/coa/AscensionExample.cpp',

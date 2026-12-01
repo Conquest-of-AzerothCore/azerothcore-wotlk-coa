@@ -1188,6 +1188,14 @@ in the same commit; the owner assigns the final number at merge.
   listed path that is no file, a no-effect file named like a class file, and an owned file that names another
   finished class (move it to `shared`). To classify a new file: a class's own file takes the class prefix; every
   other file is shared by default; `no_effect` only with a one-line reason the reviewer checks.
+  When the diff touches a file owned by a finished class, the source stage prints, and keeps in `report.json`
+  (`conformance_reruns`, `class_files`), the rerun of that class only: `conformance.py rerun --records <count-of-record
+  map> --class N`, one `--class` per changed class in id order. A shared or unclassified CoA file prints the
+  all-class command; a class file changed with a shared engine file keeps the engine rule. This is advisory (`advisory`
+  true, `enforced` false): nothing fails. It becomes required for class N only when that command, run for class N
+  alone on a quiet workstation, records a total under 300 seconds in its `rerun.json`, by a new owner-approved ADR, and
+  once the weekly full run is installed. That weekly full run (`design.md:280`, not installed) is the net for what the
+  path rule cannot see.
 - **Shared spells and fixtures** (ADR 0597). The class map flags, per spell, the other classes whose spell list holds
   it (`shared_with`), and lists the spell ids more than one class file uses (`shared_class_file_spells`). At
   019887b267: 81 Dodge, 107 Block, 6603 Auto Attack and 552011 Resilient Constitution in both Templar and Necromancer
@@ -1230,4 +1238,4 @@ controller included (ADR 0657). That file is the single source; do not copy it i
 - **`cooldown_gate` has no trigger-kind registry.** It still has branches in `conformance.py`'s trigger table,
   `triggers.checked_entry` and `trigger_plan`, the compare part-judge table and the coverage evidence table; a new
   trigger kind edits those shared files until a follow-up gives it a registry like the behaviour kinds.
-- **The engine rerun is printed, not enforced** (ADR 0591), and the snapshot check runs only locally (ADR 0590).
+- **The engine and class-file reruns are printed, not enforced** (ADR 0591, ADR 1397), and the snapshot check runs only locally (ADR 0590).

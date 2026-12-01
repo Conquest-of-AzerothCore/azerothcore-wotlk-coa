@@ -44,16 +44,41 @@ Part 1: classification.
   snapshot files, fails on a file in no category or in both lists, a listed path that is not a file, a `no_effect`
   file whose name matches a class prefix, and an owned file that names another finished class (an include of its
   header, its namespace or its class constant). The last case moves the file to `shared`.
-- The same suite is where the selection of part 2 will be tested.
+
+Part 2: the printed rerun.
+
+- Categories and precedence: an `ENGINE_FILES` file prints today's rule for every finished class and generation; a
+  shared entry, or an unclassified direct child `.cpp`/`.h` of `src/server/coa/`, prints the all-class command as
+  advisory; a file owned by a finished class prints the command for that class only (`--class N`, ids ascending when
+  several classes changed); files owned by an unfinished class, `no_effect` entries and every other path print
+  nothing. Precedence is engine over shared over class: with an engine file the result is not advisory and the
+  command is the all-class one, and the shared and class files changed alongside are still listed.
+- Printed text, in this header order, each line only when its list is non-empty: `Shared engine files changed:`,
+  `Shared class files changed:`, `Finished-class files changed: <path> (<class_name> <id>)`, then the rule line (the
+  engine rule, `SHARED_CLASS_FILE_RULE` or `CLASS_FILE_RULE`), the command and the `classes:` line. An engine-only
+  change prints today's four lines. `report.json` keeps the same data under `conformance_reruns`
+  (`engine_files`, `shared_class_files`, `class_files`, `advisory`, `enforced`, `rule`, `command`, `classes`).
+- Advisory: nothing is enforced or blocked; `enforced` stays false and the stage status never depends on the rerun
+  (ADR 0591).
+- Condition for required, not implemented: the class rule becomes required for class N when the command printed by
+  14.5, run for class N alone on a quiet workstation, records a total `seconds` under 300 in its `rerun.json`; the
+  switch is a new owner-approved ADR that supersedes the advisory clause of this one, and needs the weekly full run
+  installed first. No switch, set or flag for it exists in the tooling.
 
 ## Consequences
 
 - Tests: `tools/test_class_files.py` (7 tests, among them the seeded
-  `test_classification_errors_find_each_defect` and the prefix-boundary table) and the updated expectation in
-  `tools/test_source.py`.
+  `test_classification_errors_find_each_defect` and the prefix-boundary table) and the selection and printing tests
+  in `tools/test_source.py` (one class file, two classes, a shared file, shared plus class, engine over both, an
+  unclassified file, nothing printed, the JSON result without a failing status).
 - A new CoA file needs an entry in the data file or a class prefix before the source stage passes.
 - Contributor-editable data (14.1) holds the lists; the prefix table and the code stay in owner-owned
   `check_source.py`.
 - False negatives, outside the path rule on purpose: class SQL under `pending_db_*`; class JSON files (snapshot check
   only); engine files outside `ENGINE_FILES` that name finished classes (`Player.cpp`, `Pet.cpp`,
   `CreatureAISelector.cpp`); modules (`mod-spellbook`, `mod-item-recovery`).
+- The path rule cannot see a class's rerun needed after a change in a file classified `no_effect` by mistake, or after
+  a shared change that only some classes reach (all finished classes are printed). The weekly full run (not
+  installed) is the net for what the path rule cannot see.
+- Residual risks: the printed rerun is advisory, so a contributor can skip it; the `no_effect` reasons rest on the
+  reviewer's check.

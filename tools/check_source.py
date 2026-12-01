@@ -165,6 +165,20 @@ CLIENT_COMPAT_PATHS = [COA_TESTS + 'client_compat/*', COA_TESTS + 'core_integrat
                        'src/common/DataStores/*', 'src/common/Define.h', 'src/common/Common.h']
 
 
+ENGINE_FILE_RULE = (
+    'a shared engine file changed: run the command below (one build and one gameplay run over every finished class, '
+    "then compare and diff per class) and record each class's diff against its count of record before a PR "
+    '(docs/coa/class-conformance.md)')
+SHARED_CLASS_FILE_RULE = (
+    'advisory, not required: a shared CoA file changed; it runs for every finished class, so the command below '
+    'reruns all of them (docs/coa/class-conformance.md 14.5)')
+CLASS_FILE_RULE = (
+    "advisory, not required: a finished class's own files changed; run the command below (one build and one "
+    'gameplay run of those classes only, then compare and diff per class) when the change can move their '
+    'measurements; it becomes required per class only after a measured per-class rerun takes under 5 minutes '
+    '(docs/coa/class-conformance.md 14.5)')
+
+
 def matches(paths, patterns):
     return any(fnmatchcase(path, pattern) for path in paths for pattern in patterns)
 
@@ -262,22 +276,46 @@ def rerun_invocation(class_ids=()):
 
 def conformance_reruns(paths, root=ROOT):
     engine = sorted(set(paths) & set(ENGINE_FILES))
-    if not engine:
+    classes_data = coa_file_classes(root)
+    finished = finished_classes(root)
+    finished_ids = {entry['class_id'] for entry in finished}
+    shared, owned = [], []
+    for path in sorted(set(paths)):
+        if not (path.startswith(COA) and '/' not in path[len(COA):] and path.endswith(('.cpp', '.h'))):
+            continue
+        if path in classes_data['no_effect']:
+            continue
+        owner = class_file_owner(path, classes_data)
+        if owner is None:
+            shared.append(path)
+        elif owner in finished_ids:
+            owned.append({'path': path, 'class_id': owner})
+    if not (engine or shared or owned):
         return None
+    everything = bool(engine or shared)
+    selected = sorted(finished_ids if everything else {entry['class_id'] for entry in owned})
     classes = [{'class_id': entry['class_id'], 'class_name': entry['class_name'], 'generation': name}
-               for entry in finished_classes(root) for name in entry['generations']]
-    return {'engine_files': engine, 'enforced': False,
-            'rule': 'a shared engine file changed: run the command below (one build and one gameplay run over every '
-                    "finished class, then compare and diff per class) and record each class's diff against its "
-                    'count of record before a PR (docs/coa/class-conformance.md)',
-            'command': rerun_invocation(), 'classes': classes}
+               for entry in finished if entry['class_id'] in selected for name in entry['generations']]
+    rule = ENGINE_FILE_RULE if engine else SHARED_CLASS_FILE_RULE if shared else CLASS_FILE_RULE
+    return {'engine_files': engine, 'shared_class_files': shared, 'class_files': owned,
+            'advisory': not engine, 'enforced': False, 'rule': rule,
+            'command': rerun_invocation() if everything else rerun_invocation(selected), 'classes': classes}
 
 
 def rerun_text(reruns):
+    names = {entry['class_id']: entry['class_name'] for entry in reruns['classes']}
     listing = ', '.join(f"{entry['class_name']} ({entry['class_id']}) {entry['generation']}"
                         for entry in reruns['classes'])
-    return '\n'.join(['Shared engine files changed: ' + ', '.join(reruns['engine_files']), reruns['rule'] + ':',
-                      '  ' + reruns['command'], '  classes: ' + listing]) + '\n'
+    lines = []
+    if reruns['engine_files']:
+        lines.append('Shared engine files changed: ' + ', '.join(reruns['engine_files']))
+    if reruns['shared_class_files']:
+        lines.append('Shared class files changed: ' + ', '.join(reruns['shared_class_files']))
+    if reruns['class_files']:
+        lines.append('Finished-class files changed: ' + ', '.join(
+            f"{entry['path']} ({names[entry['class_id']]} {entry['class_id']})" for entry in reruns['class_files']))
+    lines += [reruns['rule'] + ':', '  ' + reruns['command'], '  classes: ' + listing]
+    return '\n'.join(lines) + '\n'
 
 
 def commands_for(selection, base, all_checks=False, allow_historical_sql=False):
