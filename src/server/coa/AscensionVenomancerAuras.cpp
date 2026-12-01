@@ -31,6 +31,8 @@ class aura_ascension_venomancer_lifecycle : public AuraScript
         uint32 id = GetId();
         Unit* target = GetTarget();
         GetAura()->SetScriptValue(Brood,++State(player).sequence);
+        if (id == 803724 && target->IsPlayer())
+            GetAura()->SetDuration(std::min(6000,GetAura()->GetDuration()));
         if (id == Weaver || id == 800912)
             target->ApplySpellImmune(id,IMMUNITY_MECHANIC,MECHANIC_POLYMORPH,true);
         if (id == 504737 || id == 505203 || id == 808083 || id == 504341)

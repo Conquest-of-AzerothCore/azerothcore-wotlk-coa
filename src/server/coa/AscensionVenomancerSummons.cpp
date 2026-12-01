@@ -221,9 +221,6 @@ struct npc_ascension_venomancer_summon : public ScriptedAI
                     {
                         activated = true;
                         Cast(player,enemy,803724);
-                        if (enemy->IsPlayer())
-                            if (Aura* root = enemy->GetAura(803724,owner))
-                                root->SetDuration(std::min(6000,root->GetDuration()));
                         Cast(player,enemy,807611);
                         Summon(player,enemy,807611);
                         me->DespawnOrUnsummon();

@@ -119,7 +119,7 @@ class aura_ascension_venomancer_event : public AuraScript
                 (periodic && Chance(player,id)));
             case 806604: return damage && critical && info && (info->SchoolMask & SPELL_SCHOOL_MASK_NATURE) &&
                 !player->HasAura(806603) && Chance(player,id);
-            case 504792: return (damage || healing) && !periodic &&
+            case 504792: return (damage || healing) && !periodic && !(event.GetTypeMask() & TAKEN_HIT_PROC_FLAG_MASK) &&
                 (Any(info,{800946,800880,504705,803198}) || (info && info->Id == 560202)) &&
                 (target->HasAura(504377,player->GetGUID()) || target->HasAura(504802,player->GetGUID()));
             case 706021: return healing && periodic && critical;
@@ -320,7 +320,10 @@ class aura_ascension_venomancer_event : public AuraScript
             case 808083:
                 Copy(player,GetTarget(),808084,uint32(std::max(0,GetAura()->GetEffect(EFFECT_0)->GetAmount())));
                 if (GetAura()->GetCharges() > 1)
+                {
                     GetAura()->SetCharges(GetAura()->GetCharges()-1);
+                    GetAura()->SetUsingCharges(false);
+                }
                 else
                     GetAura()->Remove();
                 break;
