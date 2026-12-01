@@ -13,7 +13,10 @@
     "A separate ordinary Doomrend 800172 cast must generate positive Runic Power, and native maximum power",
     "must permit generation. These controls distinguish Withering Touch from unavailable resource capacity",
     "without assigning it an undocumented generation amount.",
-    "Cap spell and melee hit and expertise for ordinary cast controls, including the separate weapon-strike Doomrend."
+    "Cap spell and melee hit and expertise for ordinary cast controls, including the separate weapon-strike Doomrend.",
+    "The permanent resist fixture 823764 (target resistance -9999) makes each of the three Withering Touch casts",
+    "land; without it a binary resist (about 12% per cast on the dummy) left the recast unrefreshed in run",
+    "20261201-093028."
   ],
   "timeout_ms": 150000,
   "players": [
@@ -47,6 +50,13 @@
       "action": "learn",
       "actor": "reaper",
       "spell": 573071
+    },
+    {
+      "action": "set_aura",
+      "label": "Resist fixture: 823764 removes the binary resist of every Withering Touch cast on the dummy",
+      "actor": "reaper",
+      "spell": 823764,
+      "stacks": 1
     },
     {
       "action": "set_aura",
