@@ -97,6 +97,11 @@
     {
       "action": "assert", "label": "DISCRIMINATING: the back tentacles never silence with Thoughtseize",
       "actor": "cultist", "metric": "spell_damage_count", "spell": 806596, "target": "golem", "equals": 0
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: no tentacle cast Thoughtseize either",
+      "actor": "cultist", "metric": "spell_damage_count", "spell": 806596, "caster_entry": 500464,
+      "target": "golem", "equals": 0
     }
   ]
 }
