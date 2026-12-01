@@ -85,7 +85,7 @@ UPDATE `item_template` SET `Flags` = `Flags` | 2048 WHERE `entry` IN (
 -- Only `gameobject` spawns of these entries on instance maps change; creatures and open-world spawns are untouched.
 UPDATE `gameobject` `g`
 JOIN `instance_template` `i` ON `i`.`map` = `g`.`map`
-SET `g`.`spawntimesecs` = 604800
+SET `g`.`spawntimesecs` = 86400
 WHERE `g`.`spawntimesecs` BETWEEN 0 AND 3599
   AND `g`.`id` IN (
        2040, -- Mithril Deposit
