@@ -7,7 +7,8 @@
     "<area>!'. The icon is 9930872 Criminal Intent's Achievement_Boss_EdwinVancleef. The PR author's rulings",
     "(2026-12-01): only kills that give the 8 minute Criminal, the killer always red and the victim always",
     "blue, plain orange [Criminal Intent], both factions and everyone in that zone, the killer and victim too.",
-    "The colours d97d1a, f04129 and 15a6ca were measured from the PR author's screenshot of original Ascension.",
+    "d97d1a and 15a6ca were measured from the PR author's screenshot of original Ascension; the deeper red",
+    "b5170c is the PR author's ruling (2026-12-01).",
     "A War Mode Human attacks a High-Risk Human Mercenary at Jerod's Landing (area 797 of Elwynn Forest by",
     "map 0005032 and AreaTable.dbc), which kills it in self-defence: no line. The Mercenary then strikes and",
     "kills a second War Mode Human: a witness there, the killer and the victim get the line. A player left in",
@@ -367,7 +368,7 @@
       "label": "DISCRIMINATING: then the icon again and the red killer",
       "actor": "witness",
       "metric": "system_message_contains",
-      "text": "|cffd97d1a[Criminal Intent]|r |TInterface\\Icons\\Achievement_Boss_EdwinVancleef:0|t |cfff04129",
+      "text": "|cffd97d1a[Criminal Intent]|r |TInterface\\Icons\\Achievement_Boss_EdwinVancleef:0|t |cffb5170c",
       "equals": 1,
       "within_ms": 2000
     },
@@ -394,7 +395,7 @@
       "label": "DISCRIMINATING: the killer hears it too",
       "actor": "mercenary",
       "metric": "system_message_contains",
-      "text": "|cffd97d1a[Criminal Intent]|r |TInterface\\Icons\\Achievement_Boss_EdwinVancleef:0|t |cfff04129",
+      "text": "|cffd97d1a[Criminal Intent]|r |TInterface\\Icons\\Achievement_Boss_EdwinVancleef:0|t |cffb5170c",
       "equals": 1,
       "within_ms": 2000
     },
@@ -403,7 +404,7 @@
       "label": "DISCRIMINATING: the victim hears it too",
       "actor": "innocent",
       "metric": "system_message_contains",
-      "text": "|cffd97d1a[Criminal Intent]|r |TInterface\\Icons\\Achievement_Boss_EdwinVancleef:0|t |cfff04129",
+      "text": "|cffd97d1a[Criminal Intent]|r |TInterface\\Icons\\Achievement_Boss_EdwinVancleef:0|t |cffb5170c",
       "equals": 1,
       "within_ms": 2000
     },

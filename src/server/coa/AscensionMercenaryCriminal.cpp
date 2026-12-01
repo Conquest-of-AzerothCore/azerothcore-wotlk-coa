@@ -99,7 +99,7 @@ void AnnounceCriminalKill(Player* criminal, Player* victim)
         return;
 
     std::string const line = Acore::StringFormat(
-        "{0} |cffd97d1a[Criminal Intent]|r {0} |cfff04129{1}|r has slain |cff15a6ca{2}|r near you at {3}!",
+        "{0} |cffd97d1a[Criminal Intent]|r {0} |cffb5170c{1}|r has slain |cff15a6ca{2}|r near you at {3}!",
         CriminalIntentIcon, criminal->GetName(), victim->GetName(), place->area_name[LOCALE_enUS]);
     uint32 const zone = victim->GetZoneId();
     for (MapReference const& reference : map->GetPlayers())
