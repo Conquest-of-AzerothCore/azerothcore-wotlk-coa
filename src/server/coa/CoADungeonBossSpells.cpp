@@ -642,7 +642,9 @@ class spell_coa_petrifying_gaze : public SpellScript
         if (!_locked || !caster)
             return;
 
-        float const halfAngle = float(M_PI) * 24.0f / 360.0f;
+        SpellCone const* cone = sSpellMgr->GetSpellCone(GetSpellInfo()->Id);
+        float const coneDegrees = cone ? static_cast<float>(cone->cone_degrees) : 24.0f;
+        float const halfAngle = float(M_PI) * coneDegrees / 360.0f;
         float const facing = _facing;
         targets.remove_if([caster, facing, halfAngle](WorldObject* target)
         {

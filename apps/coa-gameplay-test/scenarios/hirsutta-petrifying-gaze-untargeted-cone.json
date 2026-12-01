@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "name": "Zeb'goro: Hirsutta the Witch casts Petrifying Gaze without a target, so it stays on the cone she faced",
+  "contract": "Hirsutta the Witch (161790) cast Petrifying Gaze (256779, 2 s cast, cone stun) at her victim. spell_coa_petrifying_gaze already limits its hits to the cone she faced when the cast began, but the cast still named the victim, so SMSG_SPELL_START carried a unit target and the client turned the gaze onto a player who had stepped behind her. rev_20261201_20 makes her cast it on herself (SmartAI event 9, victim within 10 yd), like Elydna Wingstroke's Wind, and matches the hit to its cast effect: a 60 degree, 10 yd cone. The tank is her victim and stands in front of her: her gaze start must name no unit target (spell_start_unit_target 0), and the cone must petrify the victim and a player near its inside edge while sparing players outside its angle or range.",
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "tank",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "inside_edge",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "off_cone",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "out_of_range",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "creatures": [
+    {
+      "id": "hirsutta",
+      "owner": "tank",
+      "entry": 161790,
+      "level": 60,
+      "health": 1000000,
+      "distance": 3,
+      "face_caster": true,
+      "spell_hit_bonus": 100
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let the fixture settle",
+      "ms": 2000
+    },
+    {
+      "action": "relocate",
+      "label": "Place the inside edge player about 26 degrees from the centerline",
+      "actor": "inside_edge",
+      "dx": -2,
+      "dy": 2.4
+    },
+    {
+      "action": "relocate",
+      "label": "Place the off cone player about 40 degrees from the centerline but within range",
+      "actor": "off_cone",
+      "dx": -2,
+      "dy": 4.2
+    },
+    {
+      "action": "relocate",
+      "label": "Place the out of range player on the centerline beyond 10 yards",
+      "actor": "out_of_range",
+      "dx": -14
+    },
+    {
+      "action": "attack",
+      "actor": "tank",
+      "target": "hirsutta"
+    },
+    {
+      "action": "creature_attack",
+      "label": "Hirsutta fights the tank, who becomes her victim",
+      "actor": "hirsutta",
+      "target": "tank"
+    },
+    {
+      "action": "assert",
+      "label": "Hirsutta starts Petrifying Gaze while the tank is in front of her",
+      "actor": "tank",
+      "metric": "spell_start_unit_target",
+      "spell": 256779,
+      "min": 0,
+      "within_ms": 20000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the gaze is cast without a unit target",
+      "actor": "tank",
+      "metric": "spell_start_unit_target",
+      "spell": 256779,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "the cone still petrifies the player in front of her",
+      "actor": "tank",
+      "metric": "aura",
+      "spell": 256779,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "the cone petrifies the player near its inside edge",
+      "actor": "inside_edge",
+      "metric": "aura",
+      "spell": 256779,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "the gaze spares the player outside the cone angle",
+      "actor": "off_cone",
+      "metric": "aura",
+      "spell": 256779,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "the gaze spares the player in front but out of range",
+      "actor": "out_of_range",
+      "metric": "aura",
+      "spell": 256779,
+      "equals": 0
+    }
+  ]
+}
