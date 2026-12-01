@@ -1,0 +1,4116 @@
+[
+  {
+    "spell": 92132,
+    "clause": "Level 10 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 92132,
+    "clause": "You now gain Intellect equal to your Strength and your maximum health now additionally scales with 10% of your maximum mana.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 92133,
+    "clause": "Level 10 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 92133,
+    "clause": "Increases your haste rating by 8% of your Intellect.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 92134,
+    "clause": "Level 10 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 92134,
+    "clause": "Your Huntress Shot now has a Lunar Eclipse effect.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 92134,
+    "clause": "Huntress Shot: Applies 2 additional Scattered Stars.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 300237,
+    "clause": "Hand of Elune and Touch of Moonlight now heal for an additional ${($524703d*1000/$524703t1)*($m1)}% of their value over $524703d.",
+    "labels": [
+      "300237 effect_value e0 #0",
+      "300237 spell_duration 524703 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300249,
+    "clause": "Lunar Phase now increases your ranged haste by $s1% per stack.",
+    "labels": [
+      "300249 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300250,
+    "clause": "Increases your parry chance by $s1%",
+    "labels": [
+      "300250 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300250,
+    "clause": "and block value by $s2%.",
+    "labels": [
+      "300250 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300251,
+    "clause": "Increases your maximum mana by $s1%.",
+    "labels": [
+      "300251 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300252,
+    "clause": "Every 10th Scattered Star consumed now launches a comet at an enemy dealing ${$520422m1+$520422ppl1+$spa*0.3} Arcane damage to $520422i enemies within $520422a3 yds.",
+    "labels": [
+      "300252 effect_value 520422e0 #0",
+      "300252 effect_value #1",
+      "300252 effect_radius 520422e2 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 301225,
+    "clause": "Enhance an ally with a blessing from Elune, increasing their Intellect by $s1 for $d.",
+    "labels": [
+      "301225 effect_value e0 #0",
+      "301225 aura_amount e0 #0",
+      "301225 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300256,
+    "clause": "Increases your movement speed by $301328s1% at night.",
+    "labels": [
+      "300256 effect_value 301328e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300258,
+    "clause": "Increases your Armor by $s1% of your Intellect",
+    "labels": [
+      "300258 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300258,
+    "clause": "and reduces the duration of stuns and disarms against you by $s3%.",
+    "labels": [
+      "300258 effect_value e2 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300259,
+    "clause": "Reduces all Magic damage taken by $s1%.",
+    "labels": [
+      "300259 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300262,
+    "clause": "Your Aspect of the Cosmos now stacks 1 additional time.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 300772,
+    "clause": "Aspect of the Cosmos no longer slows enemy movement speed.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 300772,
+    "clause": "Instead, your melee and ranged attacks now grant you $300773s1% increased movement speed for $300773d,",
+    "labels": [
+      "300772 effect_value 300773e0 #0",
+      "300772 spell_duration 300773 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300772,
+    "clause": "stacking $300773u times.",
+    "labels": [
+      "300772 max_stacks 300773 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300876,
+    "clause": "Increases party and raid member's melee and ranged haste by $s1%.",
+    "labels": [
+      "300876 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300876,
+    "clause": "Does not stack with similar effects.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 300989,
+    "clause": "Increases the damage of Lunar Lance by $s1%.",
+    "labels": [
+      "300989 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300992,
+    "clause": "Blocking enemy attacks now applies Scattered Stars to the attacker.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 300994,
+    "clause": "Reduces the Energy cost of Celestial Strike and Moon Arrow by $s1.",
+    "labels": [
+      "300994 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300995,
+    "clause": "Increases the bonus healing scaling of Moonwell Splash and Silverstream and the healing done through Aspect of the Goddess by $s1%.",
+    "labels": [
+      "300995 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 301236,
+    "clause": "Increases the movement slowing effect of Aspect of the Cosmos by $s1% per stack.",
+    "labels": [
+      "301236 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 500205,
+    "clause": "Your Starfire Shot now has a Lunar Eclipse effect.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 500205,
+    "clause": "Starfire Shot: Burns the target, dealing $561122o1 Spellfire damage over $561122d.",
+    "labels": [
+      "500205 effect_value #0",
+      "500205 spell_duration 561122 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 500205,
+    "clause": "Enemies affected by your Starfire cannot stealth.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 500206,
+    "clause": "Every $800393d, you cycle between Full Moon and New Moon.",
+    "labels": [
+      "500206 spell_duration 800393 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 500206,
+    "clause": "Increases your critical strike chance by $s2%.",
+    "labels": [
+      "500206 effect_value 800393e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 500206,
+    "clause": "Damage dealt has a $h% chance to apply Scattered Stars.",
+    "labels": [
+      "500206 effect_value #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 500582,
+    "clause": "Increases the effectiveness of Aspect of the Goddess by $s1%.",
+    "labels": [
+      "500582 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 500608,
+    "clause": "Reduces the cooldown of your Aspects by $/1000;s1 sec.",
+    "labels": [
+      "500608 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 503583,
+    "clause": "Reduces the mana cost of your Aegis spells by $s2%.",
+    "labels": [
+      "503583 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 503584,
+    "clause": "Astral Flares called down by Aspect of the Stars now increase your haste by $503585s1% for $503585d,",
+    "labels": [
+      "503584 effect_value 503585e0 #0",
+      "503584 spell_duration 503585 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 503584,
+    "clause": "stacking $503585u times.",
+    "labels": [
+      "503584 max_stacks 503585 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 503637,
+    "clause": "Reduces the cooldown of Blanket of Stars by $/1000;s1 sec.",
+    "labels": [
+      "503637 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 503639,
+    "clause": "Increases the duration of Blanket of Stars by $/1000;s1 sec.",
+    "labels": [
+      "503639 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 503779,
+    "clause": "Moon Arrow now reduces the cast time of the next Hand of Elune within $503780d by $503780s%,",
+    "labels": [
+      "503779 spell_duration 503780 #0",
+      "503779 effect_value #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 503779,
+    "clause": "stacking $503780u times.",
+    "labels": [
+      "503779 max_stacks 503780 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504001,
+    "clause": "Critical heals with Hand of Elune now increase the target's armor by $504027s1% for $504027d.",
+    "labels": [
+      "504001 effect_value 504027e0 #0",
+      "504001 spell_duration 504027 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504001,
+    "clause": "In addition, Moonwell Splash now always heals you when you cast it on an ally.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 504003,
+    "clause": "Increases the critical healing of Hand of Elune and Moonflow by $s1%.",
+    "labels": [
+      "504003 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504004,
+    "clause": "Moon Arrow deals $s2% more damage",
+    "labels": [
+      "504004 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504004,
+    "clause": "and increases the target's spell damage taken by $504005s1% for $504005d.",
+    "labels": [
+      "504004 effect_value 504005e0 #1",
+      "504004 spell_duration 504005 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504006,
+    "clause": "Starfire Shot now increases the damage the enemy takes from your Huntress Shot by $680811s1% for $680811d,",
+    "labels": [
+      "504006 effect_value 680811e0 #0",
+      "504006 spell_duration 680811 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504006,
+    "clause": "stacking $680811u times.",
+    "labels": [
+      "504006 max_stacks 680811 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504628,
+    "clause": "Dealing damage grants you Cosmic Harmony, increasing the healing of your next ability within $504630d by $504630s1%.",
+    "labels": [
+      "504628 spell_duration 504630 #0",
+      "504628 effect_value 504630e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504628,
+    "clause": "Effective healing grants you Cosmic Wrath, increasing the damage of your next ability within $504631d by $504631s1%.",
+    "labels": [
+      "504628 spell_duration 504631 #2",
+      "504628 effect_value 504631e0 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504628,
+    "clause": "@ext:These effects cannot occur more than once per sec.:ext@",
+    "labels": [
+      "504628 effect_value #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504694,
+    "clause": "Increases the critical strike chance and critical damage of consumed Scattered Stars by $s1%.",
+    "labels": [
+      "504694 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504786,
+    "clause": "Level 40 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 504786,
+    "clause": "Your critical strikes now generate a stack of Lunar Phase.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 504786,
+    "clause": "Can only occur once per sec.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 504786,
+    "clause": "In addition, gaining mana no longer generates threat.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 520481,
+    "clause": "Your Huntress Shots now strike ${$m1-1} additional enemies",
+    "labels": [
+      "520481 effect_value e0 #0",
+      "520481 aura_amount e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520481,
+    "clause": "and explode with astral energy for $d,",
+    "labels": [
+      "520481 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520481,
+    "clause": "dealing ${$805548m1*$<scalingbp>+$spa*0.081429+$RAP*0.03} Arcane damage.",
+    "labels": [
+      "520481 effect_value 805548e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520481,
+    "clause": "Damage dealt by Starcall reduces the cooldown of this ability by $/1000;524640s1 sec.",
+    "labels": [
+      "520481 effect_value 524640e0 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520482,
+    "clause": "Your Lunar Lances now strikes an additional nearby enemy.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 520739,
+    "clause": "Drains $521450s1% Maximum Mana",
+    "labels": [
+      "520739 effect_value 521450e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520739,
+    "clause": "2 Charges,",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 520739,
+    "clause": "18 sec recharge",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 520739,
+    "clause": "Consumes Scattered Stars",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 520739,
+    "clause": "Fire at your target and enemies near them, dealing Ranged Weapon Damage plus ${$POWER1*0.03+$spa*0.185+$562322m2} Arcane damage, scaling with maximum mana.",
+    "labels": [
+      "520739 effect_value #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520739,
+    "clause": "Deals ${$804995m1+$SP*0.182183} Arcane Damage",
+    "labels": [
+      "520739 effect_value 804995e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520739,
+    "clause": "and restores $804994s2% maximum mana for each Scattered Star.",
+    "labels": [
+      "520739 effect_value 804994e1 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520869,
+    "clause": "Call down Elune's cleansing waters on an ally, removing $s1 poison and disease effect from them.",
+    "labels": [
+      "520869 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 524638,
+    "clause": "Moon Arrow restores an additional $s1% of your maximum mana.",
+    "labels": [
+      "524638 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 524638,
+    "clause": "In addition, the cast time of Moon Arrow and Huntress Shot is reduced by $s2%.",
+    "labels": [
+      "524638 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 524642,
+    "clause": "Damage dealt by Scattered Stars now has a $h% chance to refresh a charge of Trueshot.",
+    "labels": [
+      "524642 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 524643,
+    "clause": "Mount a Huntress Saber for $704772d,",
+    "labels": [
+      "524643 spell_duration 704772 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 524643,
+    "clause": "increasing your movement speed by $704772s2%, making you immune to movement slowing effects.",
+    "labels": [
+      "524643 effect_value 704772e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 524643,
+    "clause": "While on the saber, casting does not dismount you and you may cast offensive spells while moving.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 536216,
+    "clause": "Critical strikes with Starsunder or Starsweep now guarantee you to parry the next attack against you.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 536216,
+    "clause": "In addition, reduces the mana cost of Starsunder by $s2%.",
+    "labels": [
+      "536216 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560319,
+    "clause": "Increases your chance to dodge by $s1%.",
+    "labels": [
+      "560319 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560440,
+    "clause": "Critical strikes now increase the target's spell damage taken by $572181s1% for $572181d.",
+    "labels": [
+      "560440 effect_value 572181e0 #0",
+      "560440 spell_duration 572181 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560501,
+    "clause": "Avoiding melee attacks will call down a Moonflare at the attacker, dealing ${$560500m1*$<scalingbp>} Arcane damage.",
+    "labels": [
+      "560501 effect_value 560500e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560501,
+    "clause": "Can occur only once per second.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 560539,
+    "clause": "Increases critical strike chance of all party and raid members by $s1%.",
+    "labels": [
+      "560539 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560539,
+    "clause": "Does not stack with similar effects.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 560539,
+    "clause": "In addition, critical strikes with Moon Arrow increase the maximum mana, Rage, Energy, Focus, and Runic Power of a nearby ally by $560634s1% for $560634d.",
+    "labels": [
+      "560539 effect_value 560634e0 #1",
+      "560539 spell_duration 560634 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560662,
+    "clause": "Your Lunar Lance now Burns the target for additional Spellfire damage over $/1000;s1 sec.",
+    "labels": [
+      "560662 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560721,
+    "clause": "Increases the damage dealt by consuming Scattered Stars by $s1%.",
+    "labels": [
+      "560721 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560896,
+    "clause": "Healing through Aspect of the Goddess now increases the target's healing taken from you by $s1% for $/1000;s3 sec,",
+    "labels": [
+      "560896 effect_value e0 #0",
+      "560896 effect_value e2 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560896,
+    "clause": "stacking up to ${$m2+1} times.",
+    "labels": [
+      "560896 effect_value e1 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560951,
+    "clause": "Casting Vial of Moonwell Water now additionally heals you equal to 25% of your current mana.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 560956,
+    "clause": "Damage dealt by Scattered Stars now increases your healing by $680465s1%",
+    "labels": [
+      "560956 effect_value 680465e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560956,
+    "clause": "and critical strike chance by $680465s2% for $680465d,",
+    "labels": [
+      "560956 effect_value 680465e1 #1",
+      "560956 spell_duration 680465 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560956,
+    "clause": "stacking $680465u times.",
+    "labels": [
+      "560956 max_stacks 680465 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 561022,
+    "clause": "Aspect of the Huntress now increases your chance to hit by $s2%.",
+    "labels": [
+      "561022 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 561022,
+    "clause": "In addition, Arcane damage dealt now has a $h% chance to cause your next Huntress Shot to consume no mana",
+    "labels": [
+      "561022 effect_value #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 561022,
+    "clause": "and deal 25% increased damage.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 561062,
+    "clause": "Your Lunar Lance is now guaranteed to critically strike for $s2% increased damage on Burning targets.",
+    "labels": [
+      "561062 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 561206,
+    "clause": "Increases the critical strike chance of Lunar Lance and Starfire Shot by $s1%.",
+    "labels": [
+      "561206 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 561222,
+    "clause": "Increases your Arcane damage by $s1%",
+    "labels": [
+      "561222 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 561222,
+    "clause": "and your hit chance by $s2%.",
+    "labels": [
+      "561222 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 561344,
+    "clause": "Increases the critical strike chance of Lunar Lance and Starfire Shot by $s1%.",
+    "labels": [
+      "561344 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 563725,
+    "clause": "Fire a star-infused arrow hitting enemies in a line, dealing $s3% Ranged Weapon Damage plus ${$POWER1*.45} Arcane damage, scaling with maximum mana and applying Scattered Stars to them.",
+    "labels": [
+      "563725 effect_value e2 #0",
+      "563725 effect_value #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 563725,
+    "clause": "Can be consumed by spells to deal additional Arcane Damage.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 563725,
+    "clause": "$?s704797[ and increases your Arcane Damage dealt by $704797s1%.][] Lasts $d,",
+    "labels": [
+      "563725 spell_duration 804378 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 563725,
+    "clause": "stacking $u times.",
+    "labels": [
+      "563725 max_stacks 804378 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 570124,
+    "clause": "Grant the grace of the moon to nearby allies, allowing them to walk on water.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 570124,
+    "clause": "Lasts for $d.",
+    "labels": [
+      "570124 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 570124,
+    "clause": "Damage taken will cancel this effect.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 570221,
+    "clause": "Drains $570243S1% Maximum Mana",
+    "labels": [
+      "570221 effect_value 570243e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 570221,
+    "clause": "Shrouds the area in lunar shadow, reducing enemy attack power by $s1 for $d as their fury wanes beneath the darkened sky.",
+    "labels": [
+      "570221 effect_value e0 #1",
+      "570221 aura_amount e0 #1",
+      "570221 aura_duration_ms #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 570231,
+    "clause": "Reverse the next spell cast on you within $d, reflecting it back to its caster.",
+    "labels": [
+      "570231 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 570231,
+    "clause": "Reversing a spell in this way drains ${$806233m1+$806233ppl1+$SP*.2} of the attacker's mana.",
+    "labels": [
+      "570231 effect_value 806233e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 572221,
+    "clause": "Reduces the mana cost of Huntress Shot and Trueshot and increases their damage dealt by $s1%.",
+    "labels": [
+      "572221 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 572416,
+    "clause": "Increases the effectiveness of your Aspects by $s1%",
+    "labels": [
+      "572416 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 572416,
+    "clause": "and their chance to trigger by $s3%.",
+    "labels": [
+      "572416 effect_value e2 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 572784,
+    "clause": "Applies Eclipsing Arrows to all party and raid members within $a1 yds for $574154d.",
+    "labels": [
+      "572784 effect_radius e0 #0",
+      "572784 spell_duration 574154 #1"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261020_99_starcaller_stellar_convergence_tooltip.sql",
+      "commit": "7d04fef4b0",
+      "pr": "#8354",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 572784,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 572784,
+    "clause": "Casting Huntress Shot heals marked allies for ${($704232m1+$704232ppl1+$SP*.3)*((100+$887014ppl3)/100)}.",
+    "labels": [
+      "572784 effect_value 704232e0 #2"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261020_99_starcaller_stellar_convergence_tooltip.sql",
+      "commit": "7d04fef4b0",
+      "pr": "#8354",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 572784,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 573345,
+    "clause": "Increases the target's resistance to Arcane spells by $s1 for $d.",
+    "labels": [
+      "573345 effect_value e0 #0",
+      "573345 aura_amount e0 #0",
+      "573345 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 573348,
+    "clause": "Increases the target's party and raid members resistance to Arcane spells by $s1 for $d.",
+    "labels": [
+      "573348 effect_value e0 #0",
+      "573348 aura_amount e0 #0",
+      "573348 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 573711,
+    "clause": "Matches auto shot range to their abilities.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 574328,
+    "clause": "Drains $574329s1% Maximum Mana",
+    "labels": [
+      "574328 effect_value 574329e0 #0"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261017_01_starcaller_touch_of_moonlight_lunar_tooltip.sql",
+      "commit": "2604b7d3e8",
+      "pr": "#7951",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 574328,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 574328,
+    "clause": "Quickly heal an ally with Elune's touch$?s574329[ for ${($m1+$POWER1*0.08+$SP*0.2+$RAP*.1)*((100+$887014ppl3)/100)}][], scaling with maximum mana.",
+    "labels": [],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261017_01_starcaller_touch_of_moonlight_lunar_tooltip.sql",
+      "commit": "2604b7d3e8",
+      "pr": "#7951",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 574328,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 574328,
+    "clause": "$?s800386[\r\n\r\nLunar Eclipse: This spell is instant and refunds its mana cost and 1 stack of Lunar Phase.][]",
+    "labels": [],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261017_01_starcaller_touch_of_moonlight_lunar_tooltip.sql",
+      "commit": "2604b7d3e8",
+      "pr": "#7951",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 574328,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 574348,
+    "clause": "Level 40 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 574348,
+    "clause": "Increases the effectiveness of consuming Scattered Stars by $s2%.",
+    "labels": [
+      "574348 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 574349,
+    "clause": "Level 20 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 574349,
+    "clause": "You now gain Asteroid Belt.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 574349,
+    "clause": "In addition, your hit rating is increased by $s2% of your Intellect",
+    "labels": [
+      "574349 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 574349,
+    "clause": "and your expertise is increased by $s3.",
+    "labels": [
+      "574349 effect_value e2 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 574349,
+    "clause": "Block rating, parry rating, and block value increased based on your current mana.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 574350,
+    "clause": "Increases your hit and critical strike chance by $s2%.",
+    "labels": [
+      "574350 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 574351,
+    "clause": "Level 50 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 574351,
+    "clause": "You are protected by the Light of Elune.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 574351,
+    "clause": "You absorb and convert $s3% of the damage to mana from attacks that deal more than $s2% of your maximum health.",
+    "labels": [
+      "574351 effect_value e2 #0",
+      "574351 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 574360,
+    "clause": "While active, doubles the damage dealt and mana gained from consuming Scattered Stars.",
+    "labels": [],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261020_98_starcaller_aspect_buff_tooltip_wrap.sql",
+      "commit": "7d04fef4b0",
+      "pr": "#8354",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 574360,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 574360,
+    "clause": "Deals ${$804995m1+$SP*0.182183} Arcane Damage",
+    "labels": [
+      "574360 effect_value 804995e0 #0"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261020_98_starcaller_aspect_buff_tooltip_wrap.sql",
+      "commit": "7d04fef4b0",
+      "pr": "#8354",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 574360,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 574360,
+    "clause": "and restores $804994s2% maximum mana for each Scattered Star.",
+    "labels": [
+      "574360 effect_value 804994e1 #1"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261020_98_starcaller_aspect_buff_tooltip_wrap.sql",
+      "commit": "7d04fef4b0",
+      "pr": "#8354",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 574360,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 574360,
+    "clause": "@ext:Shares a cooldown with other Aspects.:ext@",
+    "labels": [
+      "574360 effect_value #2"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261020_98_starcaller_aspect_buff_tooltip_wrap.sql",
+      "commit": "7d04fef4b0",
+      "pr": "#8354",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 574360,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 575038,
+    "clause": "Send forth moonwell waters to all nearby party and raid members, healing them for ${$m1+0+$BH*0.696)*((100+$887014ppl3)/100)}.",
+    "labels": [
+      "575038 effect_value #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 575038,
+    "clause": "Lunar Eclipse: Triggers with no cooldown and consumes Scattered Stars from enemies you are in combat with within $680803a1 yds.",
+    "labels": [
+      "575038 effect_radius 680803e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 575038,
+    "clause": "Deals ${$804995m1+$SP*0.182183} Arcane Damage",
+    "labels": [
+      "575038 effect_value 804995e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 575038,
+    "clause": "and restores $804994s2% maximum mana for each Scattered Star.",
+    "labels": [
+      "575038 effect_value 804994e1 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 575051,
+    "clause": "Unleash a stream of moonwell water on an ally that bounces to nearby allies, healing for ${$m1+$BH*.87} with each bounce reduced by ${($f1-1)*100* -1}%.",
+    "labels": [
+      "575051 effect_value #0",
+      "575051 effect_value #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 575051,
+    "clause": "Heals $x1 total targets.",
+    "labels": [
+      "575051 effect_value #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 575051,
+    "clause": "Lunar Eclipse: Doubles the healing and mana cost and makes it instant cast.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 680212,
+    "clause": "Your Warden's Blade now launches an additional 2 blades at the target,",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 680212,
+    "clause": "dealing ${$680214m1+$680214ppl1+$SP*0.245} Spellstrike Damage.",
+    "labels": [
+      "680212 effect_value 680214e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680215,
+    "clause": "After using Shooting Star, your next Celestial Strike, Starsunder or auto attack ends the effect to deal ${$805006m1*$<scalingbp>+$SP*0.2875+$AP*0.05} Arcane damage, increased based on distance travelled.",
+    "labels": [
+      "680215 effect_value 805006e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680589,
+    "clause": "Drains $805553s1% Maximum Mana",
+    "labels": [
+      "680589 effect_value 805553e0 #0"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261018_35_starcaller_huntress_shot_eclipse_tooltip.sql",
+      "commit": "665526cdcd",
+      "pr": "#8105",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 680589,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 680589,
+    "clause": "Applies 1 Scattered Star",
+    "labels": [],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261018_35_starcaller_huntress_shot_eclipse_tooltip.sql",
+      "commit": "665526cdcd",
+      "pr": "#8105",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 680589,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 680589,
+    "clause": "Fire an enchanted arrow, dealing $s3% Ranged Weapon Damage plus ${$m2+$POWER1*0.0385+$spa*0.25} as Arcane damage, increased further based on your maximum mana.",
+    "labels": [
+      "680589 effect_value e2 #1",
+      "680589 effect_value #4"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261018_35_starcaller_huntress_shot_eclipse_tooltip.sql",
+      "commit": "665526cdcd",
+      "pr": "#8105",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 680589,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 680589,
+    "clause": "$?s92134[\r\n\r\nLunar Eclipse: Applies 2 additional Scattered Stars.][]",
+    "labels": [],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261018_35_starcaller_huntress_shot_eclipse_tooltip.sql",
+      "commit": "665526cdcd",
+      "pr": "#8105",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 680589,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 680589,
+    "clause": "Can be consumed by spells to deal additional Arcane Damage.",
+    "labels": [],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261018_35_starcaller_huntress_shot_eclipse_tooltip.sql",
+      "commit": "665526cdcd",
+      "pr": "#8105",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 680589,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 680589,
+    "clause": "$?s704797[ and increases your Arcane Damage dealt by $704797s1%.][] Lasts $d,",
+    "labels": [
+      "680589 spell_duration 804378 #2"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261018_35_starcaller_huntress_shot_eclipse_tooltip.sql",
+      "commit": "665526cdcd",
+      "pr": "#8105",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 680589,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 680589,
+    "clause": "stacking $u times.",
+    "labels": [
+      "680589 max_stacks 804378 #3"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261018_35_starcaller_huntress_shot_eclipse_tooltip.sql",
+      "commit": "665526cdcd",
+      "pr": "#8105",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 680589,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 680223,
+    "clause": "Reduces the mana cost of Huntress Shot and Trueshot and increases their damage dealt by $s1%.",
+    "labels": [
+      "680223 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680233,
+    "clause": "Level 20 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 680233,
+    "clause": "Increases your critical strike rating by $s1% of your Intellect",
+    "labels": [
+      "680233 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680233,
+    "clause": "and your expertise by $s2% of your Intellect.",
+    "labels": [
+      "680233 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680301,
+    "clause": "Empowers your allies with galactic vigor, increasing their Intellect by $s1 for $d.",
+    "labels": [
+      "680301 effect_value e0 #0",
+      "680301 aura_amount e0 #0",
+      "680301 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 681545,
+    "clause": "$?s680708[Applies 2 Scattered Star Per Hit][Applies 1 Scattered Star Per Hit]",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 681545,
+    "clause": "Unleash hidden blades upon nearby enemies, dealing ${$m1+0+$POWER1*0.03+$SP*0.3} Arcane damage scaling with maximum mana.",
+    "labels": [
+      "681545 effect_value #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 681545,
+    "clause": "Consuming a Scattered Star reduces the remaining cooldown of Fan of Knives by $/1000;504024s2 sec.",
+    "labels": [
+      "681545 effect_value 504024e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 681545,
+    "clause": "Can be consumed by spells to deal additional Arcane Damage.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 681545,
+    "clause": "$?s704797[ and increases your Arcane Damage dealt by $704797s1%.][] Lasts $d,",
+    "labels": [
+      "681545 spell_duration 804378 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 681545,
+    "clause": "stacking $u times.",
+    "labels": [
+      "681545 max_stacks 804378 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 681565,
+    "clause": "Consumes Scattered Stars",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 681565,
+    "clause": "Slash an enemy, dealing ${$m1+0+$spa*0.635+$AP*0.22} Arcane damage to them and nearby enemies.",
+    "labels": [
+      "681565 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 681565,
+    "clause": "Each additional enemy beyond the first takes ${($f1-1)*100* -1}% less damage.",
+    "labels": [
+      "681565 effect_value #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680705,
+    "clause": "Send forth bonds of justice to an enemy, tethering them to you for $d.",
+    "labels": [
+      "680705 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680705,
+    "clause": "If the tether is broken through expiration or the target runs at least 10 yds from you, they are gripped back towards you, taking ${$680707m1+$680707ppl1+$spa*1.2} Arcane damage.",
+    "labels": [
+      "680705 effect_value 680707e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680708,
+    "clause": "Your Fan of Knives now applies an additional stack of Scattered Stars to each enemy struck.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 680709,
+    "clause": "Increases critical strike chance of all party and raid members by $s1%.",
+    "labels": [
+      "680709 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680709,
+    "clause": "Does not stack with similar effects.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 680711,
+    "clause": "Fan of Knives now marks enemies with Vengeance for $680710d.",
+    "labels": [
+      "680711 spell_duration 680710 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680711,
+    "clause": "Successfully marking an enemy increases the range of your next Astral Blade by $680713s1 yards.",
+    "labels": [
+      "680711 effect_value 680713e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680711,
+    "clause": "Casting Astral Blade on a marked enemy causes it to deal $680710s1% more damage.",
+    "labels": [
+      "680711 effect_value 680710e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680725,
+    "clause": "Level 10 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 680725,
+    "clause": "Critically striking with Starsunder now applies an additional stack of Scattered Stars.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 680725,
+    "clause": "Can be consumed by spells to deal additional Arcane Damage.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 680725,
+    "clause": "$?s704797[ and increases your Arcane Damage dealt by $704797s1%.][] Lasts $d,",
+    "labels": [
+      "680725 spell_duration 804378 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680725,
+    "clause": "stacking $u times.",
+    "labels": [
+      "680725 max_stacks 804378 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680737,
+    "clause": "Increases the range of Warden's Blade by $s1 yds.",
+    "labels": [
+      "680737 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680738,
+    "clause": "Reduces the cooldown of Warden's Blade by $/1000;s1 sec.",
+    "labels": [
+      "680738 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680742,
+    "clause": "Each time you spend a cumulative $572063u% of your maximum mana,",
+    "labels": [
+      "680742 max_stacks 572063 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680742,
+    "clause": "you heal for $572033s1% of your maximum health.",
+    "labels": [
+      "680742 effect_value 572033e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680748,
+    "clause": "Level 30 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 680748,
+    "clause": "Increases your Stamina by $s3%",
+    "labels": [
+      "680748 effect_value e2 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680748,
+    "clause": "and increases your spell damage by $s2% of your attack power.",
+    "labels": [
+      "680748 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680755,
+    "clause": "Become the chosen of the moon, reducing all Physical damage taken by $s1%",
+    "labels": [
+      "680755 effect_value e0 #0",
+      "680755 aura_amount e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680755,
+    "clause": "and taunting all enemies within $680756a yds for $d.",
+    "labels": [
+      "680755 aura_duration_ms #1",
+      "680755 effect_value #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680757,
+    "clause": "Increases your parry chance by $s1%",
+    "labels": [
+      "680757 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680757,
+    "clause": "and block value by $s2%.",
+    "labels": [
+      "680757 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680758,
+    "clause": "Increases your Intellect and Strength by $s1%.",
+    "labels": [
+      "680758 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680770,
+    "clause": "Reduces the cooldown of Fan of Knives by $/1000;s1 sec.",
+    "labels": [
+      "680770 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680771,
+    "clause": "Reduces the cooldown of Shadowsong's Mandate by $s1%",
+    "labels": [
+      "680771 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680771,
+    "clause": "and increases the chance to trigger Warden's Blade by $s2%.",
+    "labels": [
+      "680771 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680773,
+    "clause": "Increases the damage dealt by consuming Scattered Stars by $s1%.",
+    "labels": [
+      "680773 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680774,
+    "clause": "Gain the blessing of a goddess, granting all party or raid members within $a yds $s1% temporary maximum health for $d.",
+    "labels": [
+      "680774 effect_value e0 #0",
+      "680774 aura_amount e0 #0",
+      "680774 aura_duration_ms #1",
+      "680774 effect_value #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680775,
+    "clause": "Increases your Arcane critical damage dealt by $s1%.",
+    "labels": [
+      "680775 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680777,
+    "clause": "Increases the damage of Aspect of the Warden by ${$POWER1*0.01}, scaling with maximum mana.",
+    "labels": [
+      "680777 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680779,
+    "clause": "Increases the damage of Starsunder and Moonflare by $s1%.",
+    "labels": [
+      "680779 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680784,
+    "clause": "Increases your attack speed by $s2% and causes critical strikes with melee attacks to apply a Scattered Star.",
+    "labels": [
+      "680784 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680786,
+    "clause": "Reduces your damage taken by an amount equal to 1.5% of your maximum mana.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 680788,
+    "clause": "Damage dealt by Aspect of the Stars now strikes $s1 additional nearby enemies.",
+    "labels": [
+      "680788 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680789,
+    "clause": "While below 35% health,",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 680789,
+    "clause": "your damage taken is reduced by $680790s1%.",
+    "labels": [
+      "680789 effect_value 680790e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680791,
+    "clause": "Increases the damage of your Moonblade and Starsweep by $s1%",
+    "labels": [
+      "680791 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680791,
+    "clause": "and their chance to critically strike by $s2%.",
+    "labels": [
+      "680791 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680801,
+    "clause": "Reduces the cast time of Starfire Shot by $/1000;S1 sec.",
+    "labels": [
+      "680801 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680801,
+    "clause": "Reduces the pushback suffered from damaging attacks while casting ranged abilities by $s2%.",
+    "labels": [
+      "680801 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680805,
+    "clause": "Prayer of Elune gains an additional $s1% of your bonus healing effects.",
+    "labels": [
+      "680805 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680809,
+    "clause": "Level 30 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 680809,
+    "clause": "The Lunar Eclipse effect of Moonwell Splash now causes it to affect $s1 targets.",
+    "labels": [
+      "680809 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680810,
+    "clause": "Reduces the cooldown of Starcall by $s1%.",
+    "labels": [
+      "680810 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680812,
+    "clause": "Cosmic Shift now dispels all harmful effects from the target and its cooldown is reduced by $/1000;s1 sec.",
+    "labels": [
+      "680812 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680813,
+    "clause": "Increases the damage of Trueshot by $s1%.",
+    "labels": [
+      "680813 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680820,
+    "clause": "Reduces the cast time of Moonwell Splash by $/1000;S1 sec.",
+    "labels": [
+      "680820 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680822,
+    "clause": "Transform into an Avatar of Vengeance, teleporting to your target and increasing your Intellect by $s2% for $d.",
+    "labels": [
+      "680822 effect_value e1 #0",
+      "680822 aura_amount e1 #0",
+      "680822 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680822,
+    "clause": "For the duration, the range of Astral Blade is increased by $680847s2 yards and will teleport you to your target.",
+    "labels": [
+      "680822 effect_value 680847e1 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680822,
+    "clause": "If your target is an enemy, you strike them dealing ${$531757m2+$531757ppl2+$INT*.22+$spa*.065} Arcane damage per $531757t2 sec for $531757d, scaling with Intellect.",
+    "labels": [
+      "680822 effect_value 531757e1 #3",
+      "680822 aura_amplitude_ms #4",
+      "680822 spell_duration 531757 #5"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 681330,
+    "clause": "Level 20 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 681330,
+    "clause": "Increases your ranged critical strike rating by $s1% of your Intellect.",
+    "labels": [
+      "681330 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 681330,
+    "clause": "In addition, gaining mana no longer generates threat.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 681407,
+    "clause": "Level 50 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 681407,
+    "clause": "Your Hand of Elune now gains an additional $s1% of your bonus healing.",
+    "labels": [
+      "681407 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 681521,
+    "clause": "Increases the critical strike chance of Moon Arrow, Moonflow, and Silverstream by $s1%.",
+    "labels": [
+      "681521 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704343,
+    "clause": "Hand of Elune gains the following Full Moon and New Moon effects.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 704343,
+    "clause": "Full Moon: Healing increased by $s1%.",
+    "labels": [
+      "704343 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704343,
+    "clause": "New Moon: Cost reduced by $s3%.",
+    "labels": [
+      "704343 effect_value e2 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704389,
+    "clause": "Increases the effectiveness of your Aspects by $s1%",
+    "labels": [
+      "704389 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704389,
+    "clause": "and their chance to trigger by $s3%.",
+    "labels": [
+      "704389 effect_value e2 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704603,
+    "clause": "Increases the damage of Astral Blade, Starsunder, and Warden's Blade by $s1%.",
+    "labels": [
+      "704603 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704604,
+    "clause": "Increases your Intellect and Strength by $s1%.",
+    "labels": [
+      "704604 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704605,
+    "clause": "Increases the damage of Astral Blade, Starsunder, and Warden's Blade by $s1%.",
+    "labels": [
+      "704605 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704725,
+    "clause": "Critical strikes with Moonflow and Prayer of Elune now apply Eclipsing Arrows to the target for $574154d.",
+    "labels": [
+      "704725 spell_duration 574154 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704725,
+    "clause": "Casting Huntress Shot heals marked allies for ${$704232m1+$704232ppl1+$SP*.3}.",
+    "labels": [
+      "704725 effect_value 704232e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704732,
+    "clause": "Reduces the cooldown of Stellar Convergence by $/1000;s1 sec.",
+    "labels": [
+      "704732 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704739,
+    "clause": "Every 3rd Starfire Shot transforms your next Starfire Shot into Starfire Barrage.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 704739,
+    "clause": "Fire an enchanted arrow, dealing $s2% Ranged Weapon Damage plus ${$803264m1+$spa*0.4} Arcane damage on impact,",
+    "labels": [
+      "704739 effect_value 802682e1 #0",
+      "704739 effect_value 803264e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704739,
+    "clause": "and an additional ${$803264m1+$spa*.075} Arcane damage that applies a Scattered Star every $803264T1 sec for $803264d.",
+    "labels": [
+      "704739 effect_value 803264e0 #2",
+      "704739 aura_amplitude_ms #3",
+      "704739 spell_duration 803264 #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704739,
+    "clause": "Scales with modifiers to Starfire Shot.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 704739,
+    "clause": "Usable while moving.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 704740,
+    "clause": "Starfire Shot now has a $h% chance to fire a free Huntress Shot at the target.",
+    "labels": [
+      "704740 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704741,
+    "clause": "Your ranged damage dealt now has a $h% chance to unleash a Scattered Star.",
+    "labels": [
+      "704741 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704741,
+    "clause": "In addition, casting Silverstream now applies Scattered Stars on up to $807301i enemies around each target healed.",
+    "labels": [
+      "704741 effect_value #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704745,
+    "clause": "Your Prayer of Elune now dispels $s1 additional effect.",
+    "labels": [
+      "704745 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704755,
+    "clause": "Increases the healing of Touch of Moonlight by $s1%",
+    "labels": [
+      "704755 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704755,
+    "clause": "and reduces spell pushback suffered from damaging attacks by $s2%.",
+    "labels": [
+      "704755 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704756,
+    "clause": "Increases your healing done by $s1%,",
+    "labels": [
+      "704756 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704756,
+    "clause": "plus an additional $s2% on Poisoned or Diseased targets.",
+    "labels": [
+      "704756 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704757,
+    "clause": "Increases your healing done by $s1%,",
+    "labels": [
+      "704757 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704757,
+    "clause": "plus an additional $s2% on Poisoned or Diseased targets.",
+    "labels": [
+      "704757 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704759,
+    "clause": "Increases the healing of Hand of Elune, Moonflow, and Silverstream by $s1%.",
+    "labels": [
+      "704759 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704764,
+    "clause": "Casting Moon Arrow now reduces the cooldown of Prayer of Elune by $/1000;804072s1 sec",
+    "labels": [
+      "704764 effect_value 804072e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704764,
+    "clause": "and Moonflow and Celestial Form by $/1000;804072s2 sec.",
+    "labels": [
+      "704764 effect_value 804072e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704765,
+    "clause": "Every 8th Scattered Star you consume increases the damage of your next Starcall by $707425s1%.",
+    "labels": [
+      "704765 effect_value 707425e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704766,
+    "clause": "Increases the damage dealt by consuming Scattered Stars by $s1%.",
+    "labels": [
+      "704766 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704769,
+    "clause": "Increases your damage dealt by $s2% on enemies further than 30 yds.",
+    "labels": [
+      "704769 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704770,
+    "clause": "Increases your damage dealt by $s2% on enemies further than 30 yds.",
+    "labels": [
+      "704770 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704771,
+    "clause": "Increases the range of Starshatter by $s1 yds.",
+    "labels": [
+      "704771 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704774,
+    "clause": "Reduces Arcane damage taken by $s1%.",
+    "labels": [
+      "704774 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704775,
+    "clause": "Increases the movement speed granted by Shooting Star by $s1%.",
+    "labels": [
+      "704775 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704776,
+    "clause": "Increases effectiveness of Celestial Mind by $s1%.",
+    "labels": [
+      "704776 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704777,
+    "clause": "Drains $807032s1% Maximum Mana",
+    "labels": [
+      "704777 effect_value 807032e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704777,
+    "clause": "Instantly counterattack any enemy that strikes you from the front in melee for Arcane damage, lasting $d.",
+    "labels": [
+      "704777 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704777,
+    "clause": "Can only occur once per sec per enemy.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 704777,
+    "clause": "@ext:Shares a cooldown with other Aegis spells.:ext@",
+    "labels": [
+      "704777 effect_value #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704778,
+    "clause": "Increases your haste by $s1%.",
+    "labels": [
+      "704778 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704783,
+    "clause": "Increases your critical strike chance by $s1%.",
+    "labels": [
+      "704783 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704784,
+    "clause": "Sentinel Glaive now restores $805543s2% of your maximum mana and applies a Scattered Star to the enemy.",
+    "labels": [
+      "704784 effect_value 805543e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704785,
+    "clause": "Reduces damage taken by all party and raid members by $s1%.",
+    "labels": [
+      "704785 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704785,
+    "clause": "In addition, you delay $s3% of direct magical damage taken,",
+    "labels": [
+      "704785 effect_value e2 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704785,
+    "clause": "instead taking it over $954791d.",
+    "labels": [
+      "704785 spell_duration 954791 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704785,
+    "clause": "Does not stack with similar effects.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 704786,
+    "clause": "Reduces the cooldown of Sentinel Glaive by $/1000;s1 sec.",
+    "labels": [
+      "704786 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704787,
+    "clause": "Increases your healing done and received by $s1%,",
+    "labels": [
+      "704787 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704787,
+    "clause": "doubled while below 50% health.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 704788,
+    "clause": "Increases the critical strike chance of your Starburst by $s1%.",
+    "labels": [
+      "704788 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704789,
+    "clause": "Increases the duration of Astral Blade by $/1000;s1 sec.",
+    "labels": [
+      "704789 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704790,
+    "clause": "Reduces the cooldown of Warden's Blade by $s1%.",
+    "labels": [
+      "704790 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704792,
+    "clause": "Increases your Energy regeneration by $s1%.",
+    "labels": [
+      "704792 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704793,
+    "clause": "Increases the effectiveness of Eclipse of Fury  by $s1%.",
+    "labels": [
+      "704793 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704794,
+    "clause": "Increases the damage of Celestial Cleave by $s2%",
+    "labels": [
+      "704794 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704794,
+    "clause": "and allows it to affect $s1 additional enemies.",
+    "labels": [
+      "704794 effect_value e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704795,
+    "clause": "Your successful blocks now have a $s1% chance to critically block for twice the normal amount.",
+    "labels": [
+      "704795 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704798,
+    "clause": "Increases your melee haste by $s3%",
+    "labels": [
+      "704798 effect_value e2 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704798,
+    "clause": "and movement speed by $s2%.",
+    "labels": [
+      "704798 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704798,
+    "clause": "Movement speed granted by this talent stacks with Moonwalk.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 706229,
+    "clause": "Increases your haste by $s1%.",
+    "labels": [
+      "706229 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706230,
+    "clause": "Dealing damage with Scattered Stars has a $h% chance to launch a Wisp at your target,",
+    "labels": [
+      "706230 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706230,
+    "clause": "dealing ${$504002m1*$<scalingbp>+$spa*0.135} Arcane damage to nearby enemies.",
+    "labels": [
+      "706230 effect_value 504002e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706232,
+    "clause": "Increases the effectiveness of Aspects by $s1%.",
+    "labels": [
+      "706232 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706235,
+    "clause": "Increases your Arcane damage by $s1%",
+    "labels": [
+      "706235 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706235,
+    "clause": "and your hit chance by $s2%.",
+    "labels": [
+      "706235 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706572,
+    "clause": "Increases the critical damage dealt by Starfire Shot and Lunar Lance by $s1%.",
+    "labels": [
+      "706572 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706574,
+    "clause": "Lunar Lance and Umbral Blade increase the enemy damage taken from Scattered Stars by $805566s1% for $805566d.",
+    "labels": [
+      "706574 effect_value 805566e0 #0",
+      "706574 spell_duration 805566 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706575,
+    "clause": "Your damaging critical strikes now grant you a stack of Star Pupil.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 706575,
+    "clause": "Reduces the cast time of Moonwell Splash by $s1% for $680821d,",
+    "labels": [
+      "706575 effect_value 680821e0 #0",
+      "706575 spell_duration 680821 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706575,
+    "clause": "stacking $680821u times.",
+    "labels": [
+      "706575 max_stacks 680821 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706575,
+    "clause": "While this is active, Moonwell Splash is castable while moving.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 706575,
+    "clause": "@ext:Stacks are not removed while Lunar Eclipse is active.:ext@",
+    "labels": [
+      "706575 effect_value #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707554,
+    "clause": "Increases the healing of Hand of Elune, Moonflow, and Silverstream by $s1%.",
+    "labels": [
+      "707554 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707635,
+    "clause": "Critical strikes with Astral Blade now strike 2 additional times,",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 707635,
+    "clause": "one for $s1% of the damage dealt",
+    "labels": [
+      "707635 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707635,
+    "clause": "and the other for $s2% of the damage dealt.",
+    "labels": [
+      "707635 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707636,
+    "clause": "Reduces the cooldown of Astral Blade by $/1000;s1 sec.",
+    "labels": [
+      "707636 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707637,
+    "clause": "Casting Stellar Convergence now resets the cooldown of Prayer of Elune.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 707638,
+    "clause": "Level 20 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 707638,
+    "clause": "You now passively gain 1 stack of Lunar Phase 1 sec faster.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 707639,
+    "clause": "Casting Starfire Shot now has a $h% chance to grant you Drawstring of Elune for $/1000;807673s1 sec.",
+    "labels": [
+      "707639 effect_value #0",
+      "707639 effect_value 807673e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707639,
+    "clause": "Huntress Shot and Starcall apply an additional stack of Scattered Stars and your ranged ability attack range is increased to 50 yds.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 707751,
+    "clause": "Level 50 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 707751,
+    "clause": "Increases the critical strike chance and critical damage of Starfire Shot and Trueshot by $s1% against Burning targets.",
+    "labels": [
+      "707751 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707893,
+    "clause": "Increases the healing of Touch of Moonlight by $s1%",
+    "labels": [
+      "707893 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707893,
+    "clause": "and reduces spell pushback suffered from damaging attacks by $s2%.",
+    "labels": [
+      "707893 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707894,
+    "clause": "Increases the damage of Celestial Cleave by $s2%",
+    "labels": [
+      "707894 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707894,
+    "clause": "and allows it to affect $s1 additional enemies.",
+    "labels": [
+      "707894 effect_value e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800292,
+    "clause": "Increases your swimming speed by $s2% and allows you to breathe underwater at all times.",
+    "labels": [
+      "800292 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 503027,
+    "clause": "Envelop an ally in moonwell waters, healing them for ${($m1+0+$SP*0.9)*((100+$887014ppl3)/100)}.",
+    "labels": [
+      "503027 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 503027,
+    "clause": "Lunar Eclipse: This spell is instant and heals the ally for an additional $800398s2% of their maximum health.",
+    "labels": [
+      "503027 effect_value 800398e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800386,
+    "clause": "Activate this to cause your next Lunar Phase spell to trigger its Lunar effect.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 800386,
+    "clause": "Can be used while casting or channeling another spell.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 800474,
+    "clause": "Level 30 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 800474,
+    "clause": "Increases your ranged attack power by $s1% of your Intellect",
+    "labels": [
+      "800474 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800474,
+    "clause": "and your hit rating by $s2% of your Intellect.",
+    "labels": [
+      "800474 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 502292,
+    "clause": "Strike an enemy for $s1% Weapon Damage plus ${($m2+0)/($m1/100)}",
+    "labels": [
+      "502292 effect_value e0 #0",
+      "502292 effect_value #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 502292,
+    "clause": "and regenerate $562714s1% of your maximum mana plus $562714m2.",
+    "labels": [
+      "502292 effect_value 562714e0 #2",
+      "502292 effect_value 562714e1 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 302569,
+    "clause": "Blast the target enemy and all enemies near them with lunar fire that deals ${$m1+0+$spa*0.33} Arcane damage, applying Scattered Stars.",
+    "labels": [
+      "302569 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 302569,
+    "clause": "Consuming a Scattered Star reduces the remaining cooldown by $/1000;504024S1 sec.",
+    "labels": [
+      "302569 effect_value 504024e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 302569,
+    "clause": "Can be consumed by spells to deal additional Arcane Damage.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 302569,
+    "clause": "$?s704797[ and increases your Arcane Damage dealt by $704797s1%.][] Lasts $d,",
+    "labels": [
+      "302569 spell_duration 804378 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 302569,
+    "clause": "stacking $u times.",
+    "labels": [
+      "302569 max_stacks 804378 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800501,
+    "clause": "Seize the tide of the cosmos, slowing the movement speed of all nearby enemies by $802773s1% for $d.",
+    "labels": [
+      "800501 effect_value 802773e0 #0",
+      "800501 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800501,
+    "clause": "After $d, you knock back all nearby enemies a great distance.",
+    "labels": [
+      "800501 aura_duration_ms #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800504,
+    "clause": "Healing done by Hand of Elune or Touch of Moonlight now marks allies for $574154d.",
+    "labels": [
+      "800504 spell_duration 574154 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800504,
+    "clause": "Casting Huntress Shot now heals marked allies for ${($704232m1+$704232ppl1+$SP*.3)*((100+$887014ppl3)/100)}.",
+    "labels": [
+      "800504 effect_value 704232e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 502297,
+    "clause": "Sprint forward with astral magic at your feet, increasing your movement speed by $s1% for $d.",
+    "labels": [
+      "502297 effect_value e0 #0",
+      "502297 aura_amount e0 #0",
+      "502297 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 502297,
+    "clause": "While active, you cannot be slowed and cannot stop moving.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 800506,
+    "clause": "Throw a sentinel glaive at an enemy, dealing Weapon Damage plus ${$m2+0} as Arcane damage,",
+    "labels": [
+      "800506 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800506,
+    "clause": "increased further based on your maximum mana, and increasing their resource costs by $800559s1% for $800559d.",
+    "labels": [
+      "800506 effect_value 800559e0 #1",
+      "800506 spell_duration 800559 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800508,
+    "clause": "Your Scattered Stars can now stack $s1 additional times.",
+    "labels": [
+      "800508 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803888,
+    "clause": "Melee and ranged auto attacks now have a $h% chance to apply Scattered Stars",
+    "labels": [
+      "803888 effect_value #0"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261020_98_starcaller_aspect_buff_tooltip_wrap.sql",
+      "commit": "7d04fef4b0",
+      "pr": "#8354",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 803888,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 803888,
+    "clause": "and deal ${$m2+0+0.1*$spa+0.07*$AP} Arcane damage.",
+    "labels": [
+      "803888 effect_value e1 #1",
+      "803888 aura_amount e1 #1"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261020_98_starcaller_aspect_buff_tooltip_wrap.sql",
+      "commit": "7d04fef4b0",
+      "pr": "#8354",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 803888,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 803888,
+    "clause": "Can be consumed by spells to deal additional Arcane Damage.",
+    "labels": [],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261020_98_starcaller_aspect_buff_tooltip_wrap.sql",
+      "commit": "7d04fef4b0",
+      "pr": "#8354",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 803888,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 803888,
+    "clause": "$?s704797[ and increases your Arcane Damage dealt by $704797s1%.][] Lasts $d,",
+    "labels": [
+      "803888 spell_duration 804378 #2"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261020_98_starcaller_aspect_buff_tooltip_wrap.sql",
+      "commit": "7d04fef4b0",
+      "pr": "#8354",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 803888,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 803888,
+    "clause": "stacking $u times.",
+    "labels": [
+      "803888 max_stacks 804378 #3"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261020_98_starcaller_aspect_buff_tooltip_wrap.sql",
+      "commit": "7d04fef4b0",
+      "pr": "#8354",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 803888,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 803888,
+    "clause": "@ext:Shares a cooldown with other Aspects.:ext@",
+    "labels": [
+      "803888 effect_value #4"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261020_98_starcaller_aspect_buff_tooltip_wrap.sql",
+      "commit": "7d04fef4b0",
+      "pr": "#8354",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 803888,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 801123,
+    "clause": "Melee and ranged damage dealt has a $h% chance to slow enemy movement speed by $801124s2% for $801124d,",
+    "labels": [
+      "801123 effect_value #0",
+      "801123 effect_value 801124e1 #1",
+      "801123 spell_duration 801124 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801123,
+    "clause": "stacking $801124u times and apply Scattered Stars.",
+    "labels": [
+      "801123 max_stacks 801124 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801123,
+    "clause": "Can be consumed by spells to deal additional Arcane Damage.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 801123,
+    "clause": "$?s704797[ and increases your Arcane Damage dealt by $704797s1%.][] Lasts $d,",
+    "labels": [
+      "801123 spell_duration 804378 #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801123,
+    "clause": "stacking $u times.",
+    "labels": [
+      "801123 max_stacks 804378 #5"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801123,
+    "clause": "@ext:Shares a cooldown with other Aspects.:ext@",
+    "labels": [
+      "801123 effect_value #6"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801126,
+    "clause": "Drains $807032s1% Maximum Mana",
+    "labels": [
+      "801126 effect_value 807032e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801126,
+    "clause": "Envelop yourself with celestial magic, reducing your damage taken by $s1% for $d.",
+    "labels": [
+      "801126 effect_value e0 #1",
+      "801126 aura_amount e0 #1",
+      "801126 aura_duration_ms #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801126,
+    "clause": "@ext:Shares a cooldown with other Aegis spells.:ext@",
+    "labels": [
+      "801126 effect_value #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 802473,
+    "clause": "Drains $805673s1% Maximum Mana",
+    "labels": [
+      "802473 effect_value 805673e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 802473,
+    "clause": "Applies 1 Scattered Star",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 802473,
+    "clause": "Strike an enemy for $s3% Weapon Damage plus ${$m2+$POWER1*0.042+$spa*0.3} Arcane Damage, increased further based on your maximum mana.",
+    "labels": [
+      "802473 effect_value e2 #1",
+      "802473 effect_value #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 802473,
+    "clause": "Can be consumed by spells to deal additional Arcane Damage.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 802473,
+    "clause": "$?s704797[ and increases your Arcane Damage dealt by $704797s1%.][] Lasts $d,",
+    "labels": [
+      "802473 spell_duration 804378 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 802473,
+    "clause": "stacking $u times.",
+    "labels": [
+      "802473 max_stacks 804378 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801128,
+    "clause": "Melee and ranged auto attacks have a $h% chance to strike 3 additional times for $s1% of the damage as Arcane damage and apply Scattered Stars.",
+    "labels": [
+      "801128 effect_value #0",
+      "801128 effect_value e0 #1",
+      "801128 aura_amount e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801128,
+    "clause": "Can be consumed by spells to deal additional Arcane Damage.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 801128,
+    "clause": "$?s704797[ and increases your Arcane Damage dealt by $704797s1%.][] Lasts $d,",
+    "labels": [
+      "801128 spell_duration 804378 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801128,
+    "clause": "stacking $u times.",
+    "labels": [
+      "801128 max_stacks 804378 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801128,
+    "clause": "@ext:Shares a cooldown with other Aspects.\r\n\r\nThis damage cannot critically strike.:ext@",
+    "labels": [
+      "801128 effect_value #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 502339,
+    "clause": "Consumes Scattered Stars",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 502339,
+    "clause": "Unleash a lunar lance on an enemy, dealing ${$m1+0.35*$spa+0.21*$AP} Spellfire damage$?s560662[ plus Burning them for ${$m2+0.1*$spa+0.05*$AP} every $t2 seconds for $d][].",
+    "labels": [
+      "502339 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 502339,
+    "clause": "Deals ${$804995m1+$SP*0.182183} Arcane Damage",
+    "labels": [
+      "502339 effect_value 804995e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 502339,
+    "clause": "and restores $804994s2% maximum mana for each Scattered Star.",
+    "labels": [
+      "502339 effect_value 804994e1 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801134,
+    "clause": "Shift the target ally out of the physical plane, granting improved stealth for $d.",
+    "labels": [
+      "801134 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801134,
+    "clause": "Does not break on damage taken.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 801135,
+    "clause": "Call down the power of the stars, sending forth Elune’s astral light in a line outward from you, stunning enemies struck for $712461d and applying a Scattered Star.",
+    "labels": [
+      "801135 spell_duration 712461 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801143,
+    "clause": "Dealing damage with Scattered Stars now has a $h% chance to reset the cooldown of Astral Blade and make your next Astral Blade free of cost.",
+    "labels": [
+      "801143 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801145,
+    "clause": "Level 40 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 801145,
+    "clause": "Damaging critical strikes now reduce the cooldown of Warden's Blade by $/1000;680778s1 sec.",
+    "labels": [
+      "801145 effect_value 680778e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801145,
+    "clause": "In addition, gaining mana no longer generates threat.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 801146,
+    "clause": "Reduces the cooldown of Huntress Saber by $/1000;s1 sec.",
+    "labels": [
+      "801146 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801155,
+    "clause": "Surround yourself with lunar light, causing $s1% of damage taken to be converted into mana for $d.",
+    "labels": [
+      "801155 effect_value e0 #0",
+      "801155 aura_amount e0 #0",
+      "801155 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 802437,
+    "clause": "Cleave up to $i nearby enemies in front of you for $s1% Weapon Damage as Arcane Damage.",
+    "labels": [
+      "802437 effect_value #0",
+      "802437 effect_value e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 802437,
+    "clause": "Regenerates $805989s2% maximum mana for each enemy struck.",
+    "labels": [
+      "802437 effect_value 805989e1 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801226,
+    "clause": "Allows Lunar Phase to stack $s1 additional times.",
+    "labels": [
+      "801226 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801231,
+    "clause": "Ascend into a celestial form for $d,",
+    "labels": [
+      "801231 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801231,
+    "clause": "increasing your critical strike chance by $s1%.",
+    "labels": [
+      "801231 effect_value e0 #1",
+      "801231 aura_amount e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801231,
+    "clause": "While active, critical strikes now reduce the remaining cooldown of all healing spells by 10%",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 801231,
+    "clause": "and apply a Scattered Star to your target and up to 4 enemies within 5 yds of them.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 803635,
+    "clause": "Instantly brings a dead ally back to life with $s1 health",
+    "labels": [
+      "803635 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803635,
+    "clause": "and $q1 mana.",
+    "labels": [
+      "803635 effect_value #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803635,
+    "clause": "This spell is usable in combat.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 803617,
+    "clause": "Brings a dead ally back to life with $s1 Health",
+    "labels": [
+      "803617 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803617,
+    "clause": "and $q1 Mana.",
+    "labels": [
+      "803617 effect_value #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803617,
+    "clause": "The target gains $s2% increased Mana regeneration for $d.",
+    "labels": [
+      "803617 effect_value e1 #1",
+      "803617 aura_amount e1 #1",
+      "803617 aura_duration_ms #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803617,
+    "clause": "Cannot be cast when in combat.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 803925,
+    "clause": "Fire an enchanted arrow, dealing ${$m1+0+$SP*0.33+$RAP*0.48+$INT*0.15} Physical damage",
+    "labels": [
+      "803925 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803925,
+    "clause": "and restoring $s2% of your maximum mana plus $s3.",
+    "labels": [
+      "803925 effect_value e1 #1",
+      "803925 effect_value e2 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803925,
+    "clause": "@ext:Scales with ranged attack power, spell power and Intellect.:ext@",
+    "labels": [
+      "803925 effect_value #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801975,
+    "clause": "Huntress Shot and Starcall now apply an additional stack of Scattered Stars and your ranged ability attack range is increased to 50 yds for $d.",
+    "labels": [
+      "801975 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801976,
+    "clause": "Reduces the duration of harmful magic effects on you by $s1%.",
+    "labels": [
+      "801976 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804469,
+    "clause": "Consumes Scattered Stars",
+    "labels": [],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261105_90_starcaller_starfire_shot_lunar_eclipse_tooltip_11102.sql",
+      "commit": "32b9ee8324",
+      "pr": "#11283",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 804469,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 804469,
+    "clause": "Fire an enchanted arrow, dealing $s2% Ranged Weapon Damage plus ${$801977m1+$801977ppl1+$POWER1*.09} Arcane damage, scaling further based on your maximum mana.",
+    "labels": [
+      "804469 effect_value e1 #0",
+      "804469 effect_value #3"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261105_90_starcaller_starfire_shot_lunar_eclipse_tooltip_11102.sql",
+      "commit": "32b9ee8324",
+      "pr": "#11283",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 804469,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 804469,
+    "clause": "$?s500205[\r\n\r\nLunar Eclipse: Burns the target, dealing $561122o1 Spellfire damage over $561122d. Enemies affected by your Starfire cannot stealth.][]",
+    "labels": [],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261105_90_starcaller_starfire_shot_lunar_eclipse_tooltip_11102.sql",
+      "commit": "32b9ee8324",
+      "pr": "#11283",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 804469,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 804469,
+    "clause": "Deals ${$804995m1+$SP*0.182183} Arcane Damage",
+    "labels": [
+      "804469 effect_value 804995e0 #1"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261105_90_starcaller_starfire_shot_lunar_eclipse_tooltip_11102.sql",
+      "commit": "32b9ee8324",
+      "pr": "#11283",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 804469,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 804469,
+    "clause": "and restores $804994s2% maximum mana for each Scattered Star.",
+    "labels": [
+      "804469 effect_value 804994e1 #2"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261105_90_starcaller_starfire_shot_lunar_eclipse_tooltip_11102.sql",
+      "commit": "32b9ee8324",
+      "pr": "#11283",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 804469,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 575334,
+    "clause": "Say a prayer to Elune, healing up to $i allies within $a1 yds for ${($m1+0+$bh*0.275697)*((100+$887014ppl3)/100)},",
+    "labels": [
+      "575334 effect_value #0",
+      "575334 effect_radius e0 #1",
+      "575334 effect_value #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 575334,
+    "clause": "and dispel $s2 harmful magic effect from them.",
+    "labels": [
+      "575334 effect_value e1 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801989,
+    "clause": "Increases your healing done to allies below 20% health by $s1%.",
+    "labels": [
+      "801989 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801990,
+    "clause": "Drains $704518s1% Maximum Mana",
+    "labels": [
+      "801990 effect_value 704518e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801990,
+    "clause": "Envelop an ally in Elune's grace, healing them$?s704518[ for ${($m1*$<scalingbp>+$POWER1*0.15+$SP*0.476)*((100+$887014ppl3)/100)}][], scaling with maximum mana.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 801990,
+    "clause": "Usable while moving.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 801996,
+    "clause": "Applies 1 Scattered Star Per Hit",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 801996,
+    "clause": "Smash up to $i enemies,",
+    "labels": [
+      "801996 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801996,
+    "clause": "dealing ${$m1+$spa*0.3+$AP*0.15+0} Arcane damage,",
+    "labels": [
+      "801996 effect_value e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801996,
+    "clause": "scaling with block value and maximum mana and reducing their attack speed by $704796s1% for $704796d.",
+    "labels": [
+      "801996 effect_value 704796e0 #2",
+      "801996 spell_duration 704796 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801996,
+    "clause": "Consuming a Scattered Star reduces the remaining cooldown of Starburst by $/1000;804994s3 sec.",
+    "labels": [
+      "801996 effect_value 804994e2 #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 802203,
+    "clause": "While active, your healing done is increased by $s1% and your spells and abilities will not be able to miss.",
+    "labels": [
+      "802203 effect_value e0 #0",
+      "802203 aura_amount e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 802203,
+    "clause": "In addition, consuming Scattered Stars now heals up to $801401i allies around the target for ${($801401m1+$801401ppl1+$bh*0.149749)*((100+$887014ppl3)/100)}.",
+    "labels": [
+      "802203 effect_value #1",
+      "802203 effect_value #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 802203,
+    "clause": "@ext:Shares a cooldown with other Aspects.:ext@",
+    "labels": [
+      "802203 effect_value #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 802680,
+    "clause": "Consuming Scattered Stars now has a $h% chance to transform Celestial Strike into Moonblade for $802681d.",
+    "labels": [
+      "802680 effect_value #0",
+      "802680 spell_duration 802681 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 802680,
+    "clause": "Devastate an enemy, dealing $s2% Weapon Damage plus ${$m1+0+$INT*1} Arcane damage",
+    "labels": [
+      "802680 effect_value 801125e1 #2",
+      "802680 effect_value 801125e0 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 802680,
+    "clause": "and regenerating 15% missing mana.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 802797,
+    "clause": "Call one of Elune's watchers down to an area for $d, revealing stealthed and invisible enemies.",
+    "labels": [
+      "802797 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804381,
+    "clause": "Cover your shield in a blanket of stars for $d,",
+    "labels": [
+      "804381 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804381,
+    "clause": "increasing your block chance and block value by $s1%.",
+    "labels": [
+      "804381 effect_value e0 #1",
+      "804381 aura_amount e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804385,
+    "clause": "Increases the duration of Aegis spells by $/1000;s1 sec.",
+    "labels": [
+      "804385 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804386,
+    "clause": "Taunt an enemy to attack you for $d.",
+    "labels": [
+      "804386 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804386,
+    "clause": "If the target is a player, they are unable to stop moving for $805575d.",
+    "labels": [
+      "804386 spell_duration 805575 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804652,
+    "clause": "Drink from your enchanted moonwell vial, instantly removing all crowd control effects and making you immune to them for $d.",
+    "labels": [
+      "804652 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804652,
+    "clause": "Usable while stunned, feared, or polymorphed.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 804733,
+    "clause": "Your healing effects now apply Moonwater to the target, stacking $804735u times.",
+    "labels": [
+      "804733 max_stacks 804735 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804733,
+    "clause": "Dealing damage will consume a stack to heal you.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 804739,
+    "clause": "Creates a zone blessed by moonwell waters for $d at the target location.",
+    "labels": [
+      "804739 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804739,
+    "clause": "All allied players standing within the well receive $s1% more healing,",
+    "labels": [
+      "804739 effect_value e0 #1",
+      "804739 aura_amount e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804739,
+    "clause": "and their mana regeneration is increased by $s3%.",
+    "labels": [
+      "804739 effect_value e2 #2",
+      "804739 aura_amount e2 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804739,
+    "clause": "$?s500206[\r\n\r\nFull Moon: This is instant.\r\n\r\nNew Moon: Triggers a $/1000;800385s1 sec reduced cooldown.][]",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 805356,
+    "clause": "Melee and ranged auto attacks now have a $h% chance to drain the target's mana equal to $s1% of the damage dealt",
+    "labels": [
+      "805356 effect_value #0",
+      "805356 effect_value e0 #1",
+      "805356 aura_amount e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805356,
+    "clause": "and apply Scattered Stars, but your damage is reduced by $s3% while this is active.",
+    "labels": [
+      "805356 effect_value e2 #2",
+      "805356 aura_amount e2 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805356,
+    "clause": "Can be consumed by spells to deal additional Arcane Damage.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 805356,
+    "clause": "$?s704797[ and increases your Arcane Damage dealt by $704797s1%.][] Lasts $d,",
+    "labels": [
+      "805356 spell_duration 804378 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805356,
+    "clause": "stacking $u times.",
+    "labels": [
+      "805356 max_stacks 804378 #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805356,
+    "clause": "@ext:Shares a cooldown with other Aspects.:ext@",
+    "labels": [
+      "805356 effect_value #5"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805433,
+    "clause": "Grants you a shield for an amount equal to your maximum mana for $d.",
+    "labels": [
+      "805433 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805433,
+    "clause": "Usable while stunned.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 805437,
+    "clause": "Casting Warden's Blade now grants you Pulverizing Blade.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 805437,
+    "clause": "Next 5 Starsunders within $d deal increasing damage,",
+    "labels": [
+      "805437 spell_duration 704171 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805437,
+    "clause": "scaling with 10% of Intellect,",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 805437,
+    "clause": "with each subsequent use, stacking $805436u times.",
+    "labels": [
+      "805437 max_stacks 805436 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805439,
+    "clause": "Increases your critical strike chance by $s1%$?s680772[ and movement speed by $s2%][] for $d.",
+    "labels": [
+      "805439 effect_value e0 #0",
+      "805439 aura_amount e0 #0",
+      "805439 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805439,
+    "clause": "While active, your damaging critical strikes have a $h% chance to trigger Warden's Blade.",
+    "labels": [
+      "805439 effect_value #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805503,
+    "clause": "Increases the damage of Lunar Lance by $s1%.",
+    "labels": [
+      "805503 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805505,
+    "clause": "Blocking or parrying an attack now increases your damage dealt by $807660s1% for $807660d.",
+    "labels": [
+      "805505 effect_value 807660e0 #0",
+      "805505 spell_duration 807660 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806816,
+    "clause": "Attack with celestial fervor, dealing $s2% Weapon Damage and triggering a unique effect based on your active Aspect.",
+    "labels": [
+      "806816 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806816,
+    "clause": "Regenerates $s1% of your maximum mana.",
+    "labels": [
+      "806816 effect_value 805512e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806816,
+    "clause": "Reduces healing done to the enemy by $s2% for $d.",
+    "labels": [
+      "806816 effect_value 805511e1 #2",
+      "806816 spell_duration 805511 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806816,
+    "clause": "Increases the damage of your Lunar Lance by $s1%.",
+    "labels": [
+      "806816 effect_value 805510e0 #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806816,
+    "clause": "Throw a magic net trap at an enemy, rooting them for $d (8 sec vs players).",
+    "labels": [
+      "806816 spell_duration 807195 #5"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806816,
+    "clause": "Damage dealt may end the effect.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 806816,
+    "clause": "Drains 10% maximum mana from the target.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 806816,
+    "clause": "Creates an area of rejuvenating stars around the enemy for $d,",
+    "labels": [
+      "806816 spell_duration 807992 #6"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806816,
+    "clause": "healing up to $i allies within $a1 yds for ${$m1*$<scalingbp>+$BH*0.08} every $t1 sec.",
+    "labels": [
+      "806816 effect_value #7",
+      "806816 effect_radius 807992e0 #8",
+      "806816 aura_amplitude_ms #9",
+      "806816 effect_value #10"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805524,
+    "clause": "Level 30 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 805524,
+    "clause": "Your Scattered Stars can now stack $s2 additional times",
+    "labels": [
+      "805524 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805524,
+    "clause": "and the effectiveness of consuming Scattered Stars is increased by $s1%.",
+    "labels": [
+      "805524 effect_value e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805527,
+    "clause": "Gives Celestial Strike a chance to proc Scattered Stars.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 805546,
+    "clause": "Put an enemy to sleep for $d (6 sec vs players).",
+    "labels": [
+      "805546 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805546,
+    "clause": "Damage dealt will end the effect.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 805546,
+    "clause": "While sleeping, you drain ${$805547m1+$805547ppl1} mana from them every $805547t1 sec.",
+    "labels": [
+      "805546 effect_value 805547e0 #1",
+      "805546 aura_amplitude_ms #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806811,
+    "clause": "Consumes Scattered Stars",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 806811,
+    "clause": "Sweep an enemy and all nearby enemies with your astral blade, dealing ${$m1+0+$AP*0.3+$SP*0.35)} Arcane damage.",
+    "labels": [
+      "806811 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806811,
+    "clause": "Every Scattered Star consumed reduces the cooldown of this spell by $/1000;706573s3 sec.",
+    "labels": [
+      "806811 effect_value 706573e2 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806811,
+    "clause": "Deals ${$804995m1+$SP*0.182183} Arcane Damage",
+    "labels": [
+      "806811 effect_value 804995e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806811,
+    "clause": "and restores $804994s2% maximum mana for each Scattered Star.",
+    "labels": [
+      "806811 effect_value 804994e1 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805563,
+    "clause": "Drains $805564s1% Maximum Mana",
+    "labels": [
+      "805563 effect_value 805564e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805563,
+    "clause": "Strike an enemy with precision, dealing ${($m1+$POWER1*0.1)+$SP*1+$AP*1} Arcane damage, increased further based on your maximum mana.",
+    "labels": [
+      "805563 effect_value #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805563,
+    "clause": "Increases your dealt to the enemy by $s2% for $d.",
+    "labels": [
+      "805563 effect_value e1 #1",
+      "805563 aura_amount e1 #1",
+      "805563 aura_duration_ms #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805828,
+    "clause": "Level 50 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 805828,
+    "clause": "Elune's Grace flows through every strike.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 805828,
+    "clause": "You gain Intellect equal to $s1% of your Strength and your weapon damage is increased by your Spell Power.",
+    "labels": [
+      "805828 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806155,
+    "clause": "Drains $807032s1% Maximum Mana",
+    "labels": [
+      "806155 effect_value 807032e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806155,
+    "clause": "For $d,",
+    "labels": [
+      "806155 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806155,
+    "clause": "direct Magic damage taken will silence the attacker for $806453d",
+    "labels": [
+      "806155 spell_duration 806453 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806155,
+    "clause": "and deal ${$806156m1*$<scalingbp>+$spa*.18} Arcane damage to them.",
+    "labels": [
+      "806155 effect_value 806156e0 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806155,
+    "clause": "@ext:Shares a cooldown with other Aegis spells.:ext@",
+    "labels": [
+      "806155 effect_value #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806738,
+    "clause": "Your Warden's Blade now increases the chance to trigger Aspect of the Warden by $806739s1% for $806739d.",
+    "labels": [
+      "806738 effect_value 806739e0 #0",
+      "806738 spell_duration 806739 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807160,
+    "clause": "Your Astral Blade now has a $h% chance to reset its own cooldown and refund its maximum mana cost.",
+    "labels": [
+      "807160 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807659,
+    "clause": "Level 40 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 807659,
+    "clause": "Parrying an attack now regenerates $805506s2 of your Energy",
+    "labels": [
+      "807659 effect_value 805506e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807659,
+    "clause": "and deals $805506s1% Weapon Damage to the attacker.",
+    "labels": [
+      "807659 effect_value 805506e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807659,
+    "clause": "Can only occur once per sec.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 807659,
+    "clause": "In addition, increases the effectiveness of consuming Scattered Stars by $s1%.",
+    "labels": [
+      "807659 effect_value e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807731,
+    "clause": "Your presence intimidates enemies, increasing your threat generated by $s1%, doubled for Arcane spells and abilities.",
+    "labels": [
+      "807731 effect_value e0 #0",
+      "807731 aura_amount e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807741,
+    "clause": "Teleport to a target location, silencing all enemies around you for $807722d.",
+    "labels": [
+      "807741 spell_duration 807722 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807936,
+    "clause": "Increases the duration of Aegis spells by $/1000;s1 sec.",
+    "labels": [
+      "807936 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  }
+]
