@@ -263,6 +263,14 @@ struct npc_ascension_cultist_summon : public ScriptedAI
     {
         ClearThoughtseize();
     }
+    Unit* OwnerTarget(Player* player)
+    {
+        for (Unit* unit : { player->GetVictim(), player->GetSelectedUnit() })
+            if (unit && unit->IsAlive() && player->IsValidAttackTarget(unit) && player->IsInCombatWith(unit) &&
+                me->IsWithinDistInMap(unit, 40.0f) && me->IsWithinLOSInMap(unit))
+                return unit;
+        return nullptr;
+    }
     Unit* Target(Player* player, float keepRange = 40.0f, float searchRange = 30.0f)
     {
         auto valid = [this, player, keepRange](Unit* unit, bool commanded = false)
@@ -401,7 +409,9 @@ struct npc_ascension_cultist_summon : public ScriptedAI
             ApplyThoughtseize(player);
             return;
         }
-        Unit* target = Target(player);
+        Unit* target = presence ? OwnerTarget(player) : nullptr;
+        if (!target)
+            target = Target(player);
         if (!target)
             return;
         Face(target);
