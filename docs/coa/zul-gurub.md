@@ -356,6 +356,9 @@ to it in the log.
       damage effect in any source either.
     - Kept on a decision: Jin'do's Delusions curse stays on a random player, tanks and healers included, as in the
       live logs.
+    - Decided with the arena circle: Mandokir's Berserker Charge and Threatening Gaze pick only players inside it,
+      and his Sentence leap skips a player outside it, so his own 100 yard abilities cannot carry him out and reset
+      the fight. A player outside the circle draws a Whirlwind in the charge's slot instead.
     - Uncertain expectation, the tester is asked: Bloodvine 19726 drops at 15 % from the 19 pooled herbs per
       instance only while the herbalist carries Blood Scythe 19727, as in vanilla; no data removes the herbs. The
       Flask of Supreme Power 13512/17628 keeps through death (AttributesEx3 0x100000 in every source, no override,
