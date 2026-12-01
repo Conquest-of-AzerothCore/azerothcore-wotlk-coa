@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Zeb'goro: Hirsutta the Witch casts Petrifying Gaze without a target, so it stays on the cone she faced",
-  "contract": "Hirsutta the Witch (161790) cast Petrifying Gaze (256779, 2 s cast, 15 yd cone stun) at her victim. spell_coa_petrifying_gaze already limits its hits to the cone she faced when the cast began, but the cast still named the victim, so SMSG_SPELL_START carried a unit target and the client turned the gaze onto a player who had stepped behind her. rev_20261201_20 makes her cast it on herself (SmartAI event 9, victim within 15 yd), like Elydna Wingstroke's Wind. The tank is her victim and stands in front of her: her gaze start must name no unit target (spell_start_unit_target 0), and the cone must still petrify the victim.",
+  "contract": "Hirsutta the Witch (161790) cast Petrifying Gaze (256779, 2 s cast, cone stun) at her victim. spell_coa_petrifying_gaze already limits its hits to the cone she faced when the cast began, but the cast still named the victim, so SMSG_SPELL_START carried a unit target and the client turned the gaze onto a player who had stepped behind her. rev_20261201_20 makes her cast it on herself (SmartAI event 9, victim within 10 yd), like Elydna Wingstroke's Wind, and matches the hit to its cast effect: a 60 degree, 10 yd cone. The tank is her victim and stands in front of her: her gaze start must name no unit target (spell_start_unit_target 0), and the cone must still petrify the victim.",
   "timeout_ms": 90000,
   "players": [
     {
