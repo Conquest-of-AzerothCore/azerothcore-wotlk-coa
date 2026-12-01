@@ -35434,6 +35434,811 @@
         "source": "Hivebreak 572038 is cast at each stream's own dummy; the Scarab 999299 is a summon of the caster counted by owned_creature_summon_count, and the streams are ungrouped players standing apart."
       },
       "source": "$h = 40 (Spell.dbc 704264 ProcChance 40, read with apps/coa-dbc inspect_dbc.py). AscensionVenomancerAbilities.cpp:216: after a cast of Hivebreak or Carapace Crash with Beetle Form 803183, Chance(player, 704264) rolls the passive's proc chance and Summon(..., 560989) creates a Scarab 999299 (AscensionVenomancerSummons.cpp:64). Each trial is one real Hivebreak 572038 cast at the stream's dummy (1000 raw Rage and the form set before it, 1700 ms apart), each event a Scarab summon, over 8 parts of 8 streams x 373 casts = 23872 trials (the flip-proof minimum for 40% is 23777); Spider Lord is learned in the treatment arm only, the control arm (2 casts per stream) must see no Scarab. The band is the G-19 band of 40% (0.38 to 0.42), which excludes 0 (no effect), 0.64 (rolled twice) and the 10% errors 0.36 and 0.44. Reference search 2026-12-01: the repository's own regression scenario (spider-lord scarab, 'Spider Lord 704264 supplies its original 40 percent summon chance'); coa-history spell 704264 (186 logs): 0 events (a passive); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 503960,
+      "name": "Enduring Exoskeleton (a strike 950 ms after a proc is refused: procs on strikes 1, 3 and 5 only)",
+      "kind": "metric_delta",
+      "variant": "icd_closed",
+      "label_suffix": "icd_closed",
+      "quote": "Can only occur once per sec.",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "forced_roll": 503960,
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 5,
+        "wait_ms": 950
+      },
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 503953
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "observe_source": "Enduring Exoskeleton 503960 (ProcChance 30, spell_proc Chance 0) takes non-periodic direct damage the caster takes through AscensionVenomancerEvents.cpp:52 `Chance(player, id, 1000)`, which refuses while State(player).timers holds the id and schedules a 1000 ms timer after each success (AscensionVenomancer.cpp:220-231), and casts 503953 on the owner (:180). A striker (creature 36) casts Light of the Naaru 41394 (SCHOOL_DAMAGE, instant) at the caster 5 times 950 ms apart after a Greatness 60235 self cast as the trigger step; the caster is held at 100000 health. The forcing fixture (owner ruling O-12, Venomancer ADR 0026: Chance applies SPELLMOD_CHANCE_OF_SUCCESS) makes the roll certain and is removed and read gone at the end, so only the gate decides. Control: the same strikes before the talent is learned give no 503953 cast (0). Strikes land at 0, 950, 1900, 2850 and 3800 ms: the first, third and fifth are past the 1000 ms gate of the previous proc and the second and fourth are 950 ms after it, so 3 casts of 503953. A gate 10% shorter (900 ms) would answer every strike (5). Paired with icd_open (strikes 1050 ms apart all proc, excluding a gate 10% longer). Reference search 2026-12-01: coa-history spell 503953 (186 logs) 24272 SPELL_ENERGIZE events in 45 logs; the installed /srv/coa/server-data/dbc Spell.dbc governs the 1 sec."
+    },
+    {
+      "spell": 503960,
+      "name": "Enduring Exoskeleton (a strike 1050 ms after a proc is answered: procs on all 5 strikes)",
+      "kind": "metric_delta",
+      "variant": "icd_open",
+      "label_suffix": "icd_open",
+      "quote": "Can only occur once per sec.",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "forced_roll": 503960,
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 5,
+        "wait_ms": 1050
+      },
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 503953
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "observe_source": "Enduring Exoskeleton 503960 (ProcChance 30, spell_proc Chance 0) takes non-periodic direct damage the caster takes through AscensionVenomancerEvents.cpp:52 `Chance(player, id, 1000)`, which refuses while State(player).timers holds the id and schedules a 1000 ms timer after each success (AscensionVenomancer.cpp:220-231), and casts 503953 on the owner (:180). A striker (creature 36) casts Light of the Naaru 41394 (SCHOOL_DAMAGE, instant) at the caster 5 times 1050 ms apart after a Greatness 60235 self cast as the trigger step; the caster is held at 100000 health. The forcing fixture (owner ruling O-12, Venomancer ADR 0026: Chance applies SPELLMOD_CHANCE_OF_SUCCESS) makes the roll certain and is removed and read gone at the end, so only the gate decides. Control: the same strikes before the talent is learned give no 503953 cast (0). Strikes land at 0, 1050, 2100, 3150 and 4200 ms, each past the 1000 ms gate of the previous proc, so 5 casts of 503953. A gate 10% longer (1100 ms) would refuse every second strike (3). Paired with icd_closed (strikes 950 ms apart: 3 procs, excluding a gate 10% shorter). The same gate is the 1000 ms Chance timer for every strike spacing between 950 and 1050 ms."
+    },
+    {
+      "spell": 705998,
+      "name": "Slimy (a strike 2850 ms after a pool is refused: pools on strikes 1, 3 and 5 only)",
+      "kind": "metric_delta",
+      "variant": "icd_closed",
+      "label_suffix": "icd_closed",
+      "quote": "Can only occur once every 3 sec.",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "forced_roll": 705998,
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 5,
+        "wait_ms": 2850,
+        "reaction": 0
+      },
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 704347
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "observe_source": "Slimy 705998 (ProcChance 20) takes non-periodic direct damage the caster takes through AscensionVenomancerEvents.cpp:53 `Chance(player, id, 3000)`, which refuses while State(player).timers holds the id and schedules a 3000 ms timer after each success (AscensionVenomancer.cpp:220-231), and casts Beetle Slime 704347 at the attacker (:242). A striker (creature 36) casts Light of the Naaru 41394 (SCHOOL_DAMAGE, instant) at the caster 5 times 2850 ms apart after a Greatness 60235 self cast as the trigger step; the caster is held at 100000 health. The forcing fixture (owner ruling O-12, Venomancer ADR 0026: Chance applies SPELLMOD_CHANCE_OF_SUCCESS) makes the roll certain and is removed and read gone at the end, so only the gate decides. Control: the same strikes before the talent is learned give no 704347 cast (0). Strikes land at 0, 2850, 5700, 8550 and 11400 ms: the first, third and fifth are past the 3000 ms gate of the previous pool and the second and fourth are 2850 ms after it, so 3 casts of 704347. A gate 10% shorter (2700 ms) would answer every strike (5). Paired with icd_open. Reference search 2026-12-01: coa-history spell 704347: 90718 SPELL_PERIODIC_DAMAGE events in 83 logs (the amplitude entry); the installed /srv/coa/server-data/dbc Spell.dbc governs the 3 sec. The striker is passive (reaction 0) so that the pools do not provoke melee swings that would roll the talent again."
+    },
+    {
+      "spell": 705998,
+      "name": "Slimy (a strike 3150 ms after a pool is answered: pools on all 5 strikes)",
+      "kind": "metric_delta",
+      "variant": "icd_open",
+      "label_suffix": "icd_open",
+      "quote": "Can only occur once every 3 sec.",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "forced_roll": 705998,
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 5,
+        "wait_ms": 3150,
+        "reaction": 0
+      },
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 704347
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "observe_source": "Slimy 705998 (ProcChance 20) takes non-periodic direct damage the caster takes through AscensionVenomancerEvents.cpp:53 `Chance(player, id, 3000)`, which refuses while State(player).timers holds the id and schedules a 3000 ms timer after each success (AscensionVenomancer.cpp:220-231), and casts Beetle Slime 704347 at the attacker (:242). A striker (creature 36) casts Light of the Naaru 41394 (SCHOOL_DAMAGE, instant) at the caster 5 times 3150 ms apart after a Greatness 60235 self cast as the trigger step; the caster is held at 100000 health. The forcing fixture (owner ruling O-12, Venomancer ADR 0026: Chance applies SPELLMOD_CHANCE_OF_SUCCESS) makes the roll certain and is removed and read gone at the end, so only the gate decides. Control: the same strikes before the talent is learned give no 704347 cast (0). Strikes land at 0, 3150, 6300, 9450 and 12600 ms, each past the 3000 ms gate of the previous pool, so 5 casts of 704347. A gate 10% longer (3300 ms) would refuse every second strike (3). Paired with icd_closed. The striker is passive (reaction 0) so that the pools do not provoke melee swings that would roll the talent again."
+    },
+    {
+      "spell": 706035,
+      "name": "Surprise Strategy (a forced critical makes the next Shadra's Prayer instant: the cast heals inside 300 ms)",
+      "kind": "metric_delta",
+      "variant": "instant",
+      "label_suffix": "instant",
+      "quote": "and make it instant cast",
+      "trigger_spell": 800870,
+      "gate_spell": 706035,
+      "target": "caster",
+      "select_dummy": true,
+      "measure_actor": "caster",
+      "cast_power": 1500,
+      "caster_health": [
+        1000,
+        100000
+      ],
+      "setup_casts": [
+        800946
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 1700,
+      "force_crit": "spell",
+      "forced_roll": 706035,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 800870,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 2600,
+      "void_on_cast_failure": true,
+      "observe_source": "Surprise Strategy 706035 casts 504211 on the caster after a critical hit (AscensionVenomancerEvents.cpp:102, :266); 504211 Effect[2] aura 108 ADD_PCT_MODIFIER misc 10 SPELLMOD_CASTING_TIME base -101 (-100%) on the class mask of Shadra's Prayer 800870 (SpellFamilyFlags[1] 134217728, cast time 2000 ms, SpellCastTimes.dbc id 5). A real Serpent's Fang 800946 (a direct Nature hit usable out of any form, 1500 ms global cooldown) at the dummy with the spell critical rating forced is the critical hit. Control phase (talent not yet learned): the Venom Fang crits without a proc, Shadra's Prayer takes its 2000 ms, so 0 heal events 300 ms after the cast; after the control phase the talent is learned, the cast finishes during the 2600 ms expire wait (1 heal event), and in the treatment phase the forced proc makes the same cast instant: 2 heal events 300 ms after it (the control's one plus the instant one). The forcing fixture (owner ruling O-12, Venomancer ADR 0026: Chance applies SPELLMOD_CHANCE_OF_SUCCESS) makes the roll certain; it is removed and read gone at the end. The reading proves the effect and the gate, not the stated percentage, which stays with the rate entries. Reference search 2026-12-01 (coa-history, 186 logs; ~/CoaServer/reference snapshots carry tooltip text only): coa-history spell 504211 SPELL_AURA_APPLIED 114 events in 3 logs. The installed /srv/coa/server-data/dbc Spell.dbc governs. The Serpent's Fang's 1500 ms global cooldown ends before the Shadra's Prayer cast, 1700 ms after it; Venom Fang is not used because its Spider Form requirement leaves the caster shapeshifted, which Shadra's Prayer refuses (SPELL_FAILED_NOT_SHAPESHIFTED)."
+    },
+    {
+      "spell": 706035,
+      "name": "Surprise Strategy (a forced critical raises the next Shadra's Prayer direct heal by 20%: totals 1 then 2.2)",
+      "kind": "metric_delta",
+      "variant": "heal_pct",
+      "label_suffix": "heal_pct",
+      "quote": "to increase the healing of your next Shadra's Prayer by $504211s1%",
+      "trigger_spell": 800870,
+      "gate_spell": 706035,
+      "target": "caster",
+      "select_dummy": true,
+      "measure_actor": "caster",
+      "cast_power": 1500,
+      "caster_health": [
+        1000,
+        100000
+      ],
+      "setup_casts": [
+        800946
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 1700,
+      "force_crit": "spell",
+      "forced_roll": 706035,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 800870,
+        "target": "caster"
+      },
+      "before_expected": 1000,
+      "expected": 2200,
+      "expected_ratio": 2.2,
+      "tolerance": 0.005,
+      "wait_ms": 2600,
+      "expire_ms": 2600,
+      "void_on_cast_failure": true,
+      "observe_source": "Surprise Strategy 706035 casts 504211 on the caster after a critical hit (AscensionVenomancerEvents.cpp:102, :266); 504211 Effect[0] aura 108 ADD_PCT_MODIFIER misc 0 SPELLMOD_DAMAGE BasePoints 19 + 1 = 20 ($504211s1) on the class mask of Shadra's Prayer 800870 (SpellFamilyFlags[1] 134217728), whose direct heal is Effect[1] SPELL_EFFECT_HEAL (BasePoints 31, no die sides). A real Serpent's Fang 800946 (a direct Nature hit usable out of any form, 1500 ms global cooldown) with the spell critical rating forced is the critical hit; the same forced rating makes both phases' heals critical, so the direct heals of 800870 on the caster (a running total of its heal events, periodic ticks excluded) read H after the control phase and H + 1.2 H after the treatment phase: the after reading over the before reading is 2.2 (2.0 without the modifier). Spell power 20000 makes each heal about 5000, so rounding is below 0.1%. Control phase: no proc; treatment: the proc is forced. Expected ratio 2.2 +- 0.005 (a 22% or 18% modifier reads 2.22 or 2.18). The forcing fixture (owner ruling O-12, Venomancer ADR 0026: Chance applies SPELLMOD_CHANCE_OF_SUCCESS) makes the roll certain; it is removed and read gone at the end. The reading proves the effect and the gate, not the stated percentage, which stays with the rate entries. Reference search 2026-12-01 (coa-history, 186 logs; ~/CoaServer/reference snapshots carry tooltip text only): coa-history spell 504211 SPELL_AURA_APPLIED 114 events in 3 logs. The installed /srv/coa/server-data/dbc Spell.dbc governs. The Serpent's Fang's 1500 ms global cooldown ends before the Shadra's Prayer cast, 1700 ms after it; Venom Fang is not used because its Spider Form requirement leaves the caster shapeshifted, which Shadra's Prayer refuses (SPELL_FAILED_NOT_SHAPESHIFTED).",
+      "player_spell_power": 20000
+    },
+    {
+      "spell": 706018,
+      "name": "Serpent Lord's Ritual (a forced heal grants the Amulet for 5 sec: present at 4.6 s, gone at 5.4 s after the heal lands)",
+      "kind": "metric_delta",
+      "variant": "grant_five",
+      "label_suffix": "grant_five",
+      "quote": "to grant you 5 sec of Serpent Lord's Amulet.",
+      "trigger_spell": 800926,
+      "gate_spell": 706018,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1500,
+      "caster_health_pct": 10,
+      "forced_roll": {
+        "talent": 706018,
+        "forced_percent": 2000
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 800914
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 7100,
+      "expiry_wait_ms": 600,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          7100,
+          7300
+        ],
+        "expired": [
+          7700,
+          7900
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Serpent Lord's Ritual 706018 (ProcChance 5) takes an effective non-periodic heal of the caster through AscensionVenomancerEvents.cpp:99 `Chance(player, id)` and grants Serpent Lord's Amulet 800914 (AscensionVenomancerEvents.cpp:247-258): none active, 5000 ms (`min(5000, MaxDuration)`, 800914 DurationIndex 8 = 15000 ms); active, `min(MaxDuration, remaining + 5000)`. The trigger heal is Emerald Veil 800926 (SPELL_EFFECT_HEAL, 2500 ms cast) on the caster held at low health so the heal is effective. The Emerald Veil heal lands 2500 ms after the cast starts, so the Amulet is granted at about 2500 ms and ends at about 7500 ms; it is read present at 7100-7300 ms after the cast (4.6-4.8 s old: a grant 10% shorter, 4.5 s, would be gone) and gone at 7700-7900 ms (5.2-5.4 s old: a grant 10% longer, 5.5 s, would still be present). The control read before the cast finds no Amulet. The forcing fixture (owner ruling O-12, Venomancer ADR 0026: Chance applies SPELLMOD_CHANCE_OF_SUCCESS) makes the roll certain; it is removed and read gone at the end. The reading proves the effect and the gate, not the stated percentage, which stays with the rate entries. Reference search 2026-12-01 (coa-history, 186 logs; ~/CoaServer/reference snapshots carry tooltip text only): coa-history spell 800914 SPELL_AURA_APPLIED 47 events in 1 log. The installed /srv/coa/server-data/dbc Spell.dbc governs. ProcChance 5 is below the 9.1% that +1000% needs to reach 100%, so the fixture is {talent 706018, forced_percent 2000} (5% x 21 = 105%, clamped to 100%), once for the engine roll and once for Chance()."
+    },
+    {
+      "spell": 706018,
+      "name": "Serpent Lord's Ritual (six forced heals extend the Amulet 5 s each and cap it at 15 s: present 16.6 s and gone 17.6 s after the sixth cast)",
+      "kind": "metric_delta",
+      "variant": "extend_cap",
+      "label_suffix": "extend_cap",
+      "quote": "This cannot extend it past its maximum duration.",
+      "trigger_spell": 800926,
+      "gate_spell": 706018,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 2600,
+      "caster_health_pct": 10,
+      "after_trigger_casts": [
+        {
+          "spell": 800926,
+          "target": "caster",
+          "delay_ms": 2600
+        },
+        {
+          "spell": 800926,
+          "target": "caster",
+          "delay_ms": 2600
+        },
+        {
+          "spell": 800926,
+          "target": "caster",
+          "delay_ms": 2600
+        },
+        {
+          "spell": 800926,
+          "target": "caster",
+          "delay_ms": 2600
+        },
+        {
+          "spell": 800926,
+          "target": "caster",
+          "delay_ms": 2600
+        }
+      ],
+      "forced_roll": {
+        "talent": 706018,
+        "forced_percent": 2000
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 800914
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 16550,
+      "expiry_wait_ms": 1000,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          16500,
+          16900
+        ],
+        "expired": [
+          17500,
+          17900
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Serpent Lord's Ritual 706018 (ProcChance 5) takes an effective non-periodic heal of the caster through AscensionVenomancerEvents.cpp:99 `Chance(player, id)` and grants Serpent Lord's Amulet 800914 (AscensionVenomancerEvents.cpp:247-258): none active, 5000 ms (`min(5000, MaxDuration)`, 800914 DurationIndex 8 = 15000 ms); active, `min(MaxDuration, remaining + 5000)`. The trigger heal is Emerald Veil 800926 (SPELL_EFFECT_HEAL, 2500 ms cast) on the caster held at low health so the heal is effective. Six Emerald Veil casts (the first, then five issued 2600 ms apart) land at 2500 ms and then 2083 ms after each issue (the Amulet's own +20% spell haste, 2500 / 1.2), at about 4683, 7283, 9883, 12483 and 15083 ms; the Amulet also halves their mana cost (Effect[1] aura 72 base -51), so the pool fixture of 2600 covers them. Each lands as a grant or an extension: the Amulet ends at 7500 (first grant), 12500, 17500, 22500, about 27500 and, once remaining + 5000 passes 15000 ms (the sixth: 12400 + 5000 = 17400), at the capped 15000 ms after the last landing: about 30083 ms (an uncapped extension would end at about 32483). The Amulet is read present at 16500-16900 ms after the sixth cast (13000 ms after the first, so 29500-29900 ms) and gone at 17500-17900 ms (30500-30900 ms), so a cap 10% lower (13.5 s, end about 28583) is gone at the first read and one 10% higher (16.5 s, end about 31583) is still present at the second. The forcing fixture (owner ruling O-12, Venomancer ADR 0026: Chance applies SPELLMOD_CHANCE_OF_SUCCESS) makes the roll certain; it is removed and read gone at the end. The reading proves the effect and the gate, not the stated percentage, which stays with the rate entries. Reference search 2026-12-01: coa-history spell 800914 SPELL_AURA_APPLIED 47 events in 1 log; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 706030,
+      "name": "Infestation (a forced Wilt tick cuts 20% of the remaining Fungal Assailant cooldown)",
+      "kind": "metric_delta",
+      "variant": "cut_assailant",
+      "label_suffix": "cut_assailant",
+      "quote": "and Fungal Assailant by 20% of the remaining cooldown.",
+      "trigger_spell": 804982,
+      "gate_spell": 706030,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1500,
+      "setup_casts": [
+        504344
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 1600,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "forced_roll": 706030,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 504344
+      },
+      "before_expected": 84900,
+      "expected": 67800,
+      "tolerance": 600,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Infestation 706030 (ProcChance 10) takes a periodic damage tick of the caster through AscensionVenomancerEvents.cpp:101 `Chance(player, id)` and runs ReducePercent(800946, 20) and ReducePercent(504344, 20) (:262-265): ModifySpellCooldown by -20% of the remaining cooldown at the tick (AscensionVenomancer.cpp:284-290). Fungal Assailant 504344 has a 90000 ms cooldown (Spell.dbc RecoveryTime). A real Fungal Assailant cast at the dummy starts it; 1600 ms later Wilt 804982 (EffectAmplitude 3000 ms, Nature, resists removed by the spell penetration fixture 823764) is cast, its first tick lands 3000 ms after it, and the cooldown is read 3500 ms after the Wilt cast. Control phase (talent not learned): 90000 - 1600 - 3500 = 84900 ms left. Treatment (roll forced): at the tick (4600 ms after the Fungal cast) 85400 ms remain, the cut is 20% = 17080 ms and the cooldown reads 0.8 * 85400 - 500 = 67820 ms, so 67800 +- 600 ms; a cut of 18% or 22% reads 1700 ms away. The read after the tick is only 5 ms away per 25 ms of tick lateness (0.2 per ms). The forcing fixture (owner ruling O-12, Venomancer ADR 0026: Chance applies SPELLMOD_CHANCE_OF_SUCCESS) makes the roll certain; it is removed and read gone at the end. The reading proves the effect and the gate, not the stated percentage, which stays with the rate entries. Reference search 2026-12-01: coa-history spells 706030 0 events (a passive) and 504344 SPELL_AURA_APPLIED 9 events in 3 logs; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 504406,
+      "name": "Chitinous Spikes (a forced strike returns 5% of the damage taken)",
+      "kind": "metric_delta",
+      "variant": "retaliate",
+      "label_suffix": "retaliate",
+      "quote": "to retaliate for $s1% of the damage taken.",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "forced_roll": 504406,
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 3,
+        "wait_ms": 1200,
+        "reaction": 0
+      },
+      "metric": "spell_damage_with_resist_total",
+      "fields": {
+        "spell": 503793,
+        "caster": "caster",
+        "target": "striker"
+      },
+      "before_expected": 0,
+      "expected": 0.05,
+      "tolerance": 0.002,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "observe_source": "Chitinous Spikes 504406 (ProcChance 20, BasePoints 4 + 1 = 5 = $s1%) takes non-periodic direct damage the caster takes through AscensionVenomancerEvents.cpp:55 `Chance(player, id)` and casts Chitinous Spikes 503793 at the attacker for CalculatePct(damage, 5) (:303; 503793 ignores damage-taken modifiers, SPELL_ATTR4_IGNORE_DAMAGE_TAKEN_MODIFIERS). A striker (creature 36, passive) casts Light of the Naaru 41394 (SCHOOL_DAMAGE, 1100 Holy before mitigation) at the caster three times 1200 ms apart, the caster held at 100000 health; every strike procs under the forcing fixture. The reading is the damage of the 503793 hits divided by the damage of the 41394 strikes on the caster in the same phase (spell logs with the resisted part added back, ratio_to_metric increments: 503793 is partially resisted by the creature, measured 46-52 of 55 per hit, which CalculatePct of the strike does not include), 0.05 +- 0.002 (the floor of each hit leaves at most 3 / the strikes' total below it; a 6% or 4% return reads 0.06 or 0.04), so partial resists and critical strikes of the striker cancel. Control: the same strikes before the talent is learned give no 503793 hit (0). The forcing fixture (owner ruling O-12, Venomancer ADR 0026: Chance applies SPELLMOD_CHANCE_OF_SUCCESS) makes the roll certain; it is removed and read gone at the end. The reading proves the effect and the gate, not the stated percentage, which stays with the rate entries. Reference search 2026-12-01: coa-history spell 503793 SPELL_DAMAGE 17146 events in 75 logs (min 1, max 437, mean 18.0); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "ratio_to_metric": {
+        "metric": "spell_damage_with_resist_total",
+        "fields": {
+          "spell": 41394,
+          "caster": "striker",
+          "target": "caster"
+        },
+        "increments": true
+      },
+      "measure_actor": "caster"
+    },
+    {
+      "spell": 704264,
+      "kind": "metric_delta",
+      "trigger_spell": 803193,
+      "gate_spell": 704264,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "setup_casts": [
+        803183
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 1
+      },
+      "forced_roll": 704264,
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 999299
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Spider Lord (a forced Hivebreak in Beetle Form summons one Scarab)",
+      "variant": "scarab_summon",
+      "label_suffix": "scarab_summon",
+      "quote": "to summon 1 Scarab to aid you in combat",
+      "wait_ms": 1000,
+      "observe_source": "Spider Lord 704264 (ProcChance 40) augments Beetle Form: a non-triggered Hivebreak 803193 or Carapace Crash 803199 in Beetle Form 803183 calls `Chance(player, 704264)` and summons Scarab 560989 (Effect[0] SPELL_EFFECT_SUMMON creature 999299, DurationIndex 29 = 12000 ms) in AscensionVenomancerAbilities.cpp:216-217. The auto-attack route of the same talent rolls `roll_chance_i(560988 ProcChance)` directly (AscensionVenomancerEvents.cpp:90-91) and cannot be forced, so it stays unproven. A real Beetle Form cast 1600 ms before Hivebreak puts the caster in the form (Rage refilled after it, refill_power_after_setup_casts) and Hivebreak is cast at the dummy. The Scarab count of the caster (entry 999299) reads 0 before the cast (no cast in the control read) and 1 after it. The forcing fixture (owner ruling O-12, Venomancer ADR 0026: Chance applies SPELLMOD_CHANCE_OF_SUCCESS) makes the roll certain; it is removed and read gone at the end. The reading proves the effect and the gate, not the stated percentage, which stays with the rate entries. Reference search 2026-12-01: coa-history spell 560989 SPELL_SUMMON 12834 events in 72 logs; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 704264,
+      "kind": "metric_delta",
+      "trigger_spell": 803193,
+      "gate_spell": 704264,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "setup_casts": [
+        803183
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 1
+      },
+      "forced_roll": 704264,
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 999299
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Spider Lord (the Scarab lasts 12 s: present at 11.4 s, gone at 12.6 s)",
+      "variant": "scarab_lasts",
+      "label_suffix": "scarab_lasts",
+      "quote": "for $560989d.",
+      "wait_ms": 11400,
+      "after_expiry_expected": 0,
+      "expiry_wait_ms": 1200,
+      "game_time": {
+        "after": [
+          11300,
+          11700
+        ],
+        "expired": [
+          12500,
+          12900
+        ]
+      },
+      "observe_source": "Spider Lord 704264 (ProcChance 40) augments Beetle Form: a non-triggered Hivebreak 803193 or Carapace Crash 803199 in Beetle Form 803183 calls `Chance(player, 704264)` and summons Scarab 560989 (Effect[0] SPELL_EFFECT_SUMMON creature 999299, DurationIndex 29 = 12000 ms) in AscensionVenomancerAbilities.cpp:216-217. The auto-attack route of the same talent rolls `roll_chance_i(560988 ProcChance)` directly (AscensionVenomancerEvents.cpp:90-91) and cannot be forced, so it stays unproven. A real Beetle Form cast 1600 ms before Hivebreak puts the caster in the form (Rage refilled after it, refill_power_after_setup_casts) and Hivebreak is cast at the dummy. The Scarab is read present at 11300-11700 ms after the Hivebreak cast and gone at 12500-12900 ms, so a lifetime 10% shorter (10.8 s) is gone at the first read and one 10% longer (13.2 s) is still present at the second. The forcing fixture (owner ruling O-12, Venomancer ADR 0026: Chance applies SPELLMOD_CHANCE_OF_SUCCESS) makes the roll certain; it is removed and read gone at the end. The reading proves the effect and the gate, not the stated percentage, which stays with the rate entries. Reference search 2026-12-01: coa-history spell 560989 SPELL_SUMMON 12834 events in 72 logs; the installed /srv/coa/server-data/dbc Spell.dbc governs the 12 s."
+    },
+    {
+      "spell": 706035,
+      "name": "Surprise Strategy (a critical Venom Fang 4750 ms after a proc is refused: one cast of 504211)",
+      "kind": "metric_delta",
+      "variant": "icd_closed",
+      "label_suffix": "icd_closed",
+      "quote": "Can only occur once per 5 sec.",
+      "trigger_spell": 502903,
+      "gate_spell": 706035,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 100,
+      "force_crit": "spell",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 502903,
+          "target": "dummy",
+          "delay_ms": 4750
+        }
+      ],
+      "forced_roll": 706035,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 504211
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Surprise Strategy 706035 (ProcChance 15) takes a critical damage or heal of the caster through AscensionVenomancerEvents.cpp:102 `Chance(player, id, 5000)` and casts 504211 on the caster (:266): Chance() refuses while State(player).timers holds the id and schedules a 5000 ms timer after each success (AscensionVenomancer.cpp:220-231). The forcing fixture (owner ruling O-12, Venomancer ADR 0026) makes the 15% roll certain and the spell critical strike rating is forced, so every Venom Fang 502903 (instant, 1000 ms global cooldown) is a critical direct hit; the spell penetration fixture 823764 removes resists. The talent is learned from the start, a first Venom Fang at the dummy procs (504211 cast count 1) and a second one is cast 4750 ms after it. Inside the 5000 ms gate the second critical is refused, so 1 cast; a gate 10% shorter (4500 ms) would answer it (2). Paired with icd_open. The forcing fixture (owner ruling O-12, Venomancer ADR 0026: Chance applies SPELLMOD_CHANCE_OF_SUCCESS) makes the roll certain; it is removed and read gone at the end. The reading proves the effect and the gate, not the stated percentage, which stays with the rate entries. Reference search 2026-12-01: coa-history spell 504211 SPELL_AURA_APPLIED 114 events in 3 logs; the installed /srv/coa/server-data/dbc Spell.dbc governs the 5 sec."
+    },
+    {
+      "spell": 706035,
+      "name": "Surprise Strategy (a critical Venom Fang 5250 ms after a proc is answered: two casts of 504211)",
+      "kind": "metric_delta",
+      "variant": "icd_open",
+      "label_suffix": "icd_open",
+      "quote": "Can only occur once per 5 sec.",
+      "trigger_spell": 502903,
+      "gate_spell": 706035,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 100,
+      "force_crit": "spell",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 502903,
+          "target": "dummy",
+          "delay_ms": 5250
+        }
+      ],
+      "forced_roll": 706035,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 504211
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Surprise Strategy 706035 (ProcChance 15) takes a critical damage or heal of the caster through AscensionVenomancerEvents.cpp:102 `Chance(player, id, 5000)` and casts 504211 on the caster (:266): Chance() refuses while State(player).timers holds the id and schedules a 5000 ms timer after each success (AscensionVenomancer.cpp:220-231). The forcing fixture (owner ruling O-12, Venomancer ADR 0026) makes the 15% roll certain and the spell critical strike rating is forced, so every Venom Fang 502903 (instant, 1000 ms global cooldown) is a critical direct hit; the spell penetration fixture 823764 removes resists. The talent is learned from the start, a first Venom Fang at the dummy procs (504211 cast count 1) and a second one is cast 5250 ms after it. Past the 5000 ms gate the second critical procs again, so 2 casts; a gate 10% longer (5500 ms) would refuse it (1). Paired with icd_closed. The forcing fixture (owner ruling O-12, Venomancer ADR 0026: Chance applies SPELLMOD_CHANCE_OF_SUCCESS) makes the roll certain; it is removed and read gone at the end. The reading proves the effect and the gate, not the stated percentage, which stays with the rate entries. Reference search 2026-12-01: coa-history spell 504211 SPELL_AURA_APPLIED 114 events in 3 logs; the installed /srv/coa/server-data/dbc Spell.dbc governs the 5 sec."
+    },
+    {
+      "spell": 706271,
+      "name": "Death Spray (a tick 1900 ms after a proc is refused: one cast of 706272 by 5500 ms)",
+      "kind": "metric_delta",
+      "variant": "icd_closed",
+      "label_suffix": "icd_closed",
+      "quote": "Can occur only once every 2 sec.",
+      "trigger_spell": 804982,
+      "gate_spell": 706271,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1500,
+      "learn": [
+        502911
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 502911,
+          "target": "dummy",
+          "delay_ms": 1900
+        }
+      ],
+      "forced_roll": {
+        "talent": 706271,
+        "forced_percent": 2000
+      },
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 706272
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 3600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Death Spray 706271 (ProcChance 5) takes a periodic damage tick of the caster through AscensionVenomancerEvents.cpp:103 `Chance(player, id, 2000)` and casts 706272 on the caster (:267): Chance() refuses while State(player).timers holds the id and schedules a 2000 ms timer after each success (AscensionVenomancer.cpp:220-231). Two periodic sources with 3000 ms ticks are laid on the dummy: Wilt 804982 (EffectAmplitude 3000, cast at 0, ticks at 3000, 6000) and Nerubian Sting 502911 (EffectAmplitude 3000, instant, cast 1900 ms later, first tick 4900 ms after the Wilt cast); resists are removed by the spell penetration fixture 823764. The talent is learned from the start and nothing is cast in the control read (0 casts of 706272); after the casts the 706272 cast count is read at 5500 ms after the Wilt cast, between the Sting's first tick and the Wilt's second (6000 ms). The Wilt tick at 3000 ms procs (1 cast); the Sting tick at 4900 ms is 1900 ms after it, inside the 2000 ms gate, and is refused, so 1 cast. A gate 10% shorter (1800 ms) would answer it (2). Paired with icd_open (a tick 2100 ms after a proc is answered, excluding a gate 10% longer). The forcing fixture (owner ruling O-12, Venomancer ADR 0026: Chance applies SPELLMOD_CHANCE_OF_SUCCESS) makes the roll certain; it is removed and read gone at the end. The reading proves the effect and the gate, not the stated percentage, which stays with the rate entries. Reference search 2026-12-01: coa-history spell 706272 and 706271: 0 events in 186 logs (a passive and its proc); the installed /srv/coa/server-data/dbc Spell.dbc governs the 2 sec. ProcChance 5 is below the 9.1% that +1000% needs to reach 100%, so the fixture is {talent 706271, forced_percent 2000} (5% x 21 = 105%)."
+    },
+    {
+      "spell": 706271,
+      "name": "Death Spray (a tick 2100 ms after a proc is answered: two casts of 706272 by 5500 ms)",
+      "kind": "metric_delta",
+      "variant": "icd_open",
+      "label_suffix": "icd_open",
+      "quote": "Can occur only once every 2 sec.",
+      "trigger_spell": 804982,
+      "gate_spell": 706271,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1500,
+      "learn": [
+        502911
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 502911,
+          "target": "dummy",
+          "delay_ms": 2100
+        }
+      ],
+      "forced_roll": {
+        "talent": 706271,
+        "forced_percent": 2000
+      },
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 706272
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 3400,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Death Spray 706271 (ProcChance 5) takes a periodic damage tick of the caster through AscensionVenomancerEvents.cpp:103 `Chance(player, id, 2000)` and casts 706272 on the caster (:267): Chance() refuses while State(player).timers holds the id and schedules a 2000 ms timer after each success (AscensionVenomancer.cpp:220-231). Two periodic sources with 3000 ms ticks are laid on the dummy: Wilt 804982 (EffectAmplitude 3000, cast at 0, ticks at 3000, 6000) and Nerubian Sting 502911 (EffectAmplitude 3000, instant, cast 2100 ms later, first tick 5100 ms after the Wilt cast); resists are removed by the spell penetration fixture 823764. The talent is learned from the start and nothing is cast in the control read (0 casts of 706272); after the casts the 706272 cast count is read at 5500 ms after the Wilt cast, between the Sting's first tick and the Wilt's second (6000 ms). The Wilt tick at 3000 ms procs; the Sting tick at 5100 ms is 2100 ms after it, past the 2000 ms gate, and procs again, so 2 casts. A gate 10% longer (2200 ms) would refuse it (1). Paired with icd_closed. The forcing fixture (owner ruling O-12, Venomancer ADR 0026: Chance applies SPELLMOD_CHANCE_OF_SUCCESS) makes the roll certain; it is removed and read gone at the end. The reading proves the effect and the gate, not the stated percentage, which stays with the rate entries. Reference search 2026-12-01: coa-history spell 706272 and 706271: 0 events in 186 logs (a passive and its proc); the installed /srv/coa/server-data/dbc Spell.dbc governs the 2 sec. ProcChance 5 is below the 9.1% that +1000% needs to reach 100%, so the fixture is {talent 706271, forced_percent 2000} (5% x 21 = 105%)."
+    },
+    {
+      "spell": 707233,
+      "name": "Suffocating Coils (a forced Wilt tick launches the Suffocating Coil web on the target)",
+      "kind": "metric_delta",
+      "variant": "web_launch",
+      "label_suffix": "web_launch",
+      "quote": "to cause you to launch webs at your target, wrapping",
+      "trigger_spell": 804982,
+      "gate_spell": 707233,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 1500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "forced_roll": {
+        "talent": 707233,
+        "forced_percent": 1200
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 707234,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 3600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Suffocating Coils 707233 (ProcChance 8) takes a periodic damage tick of the caster other than its own web 707234 through AscensionVenomancerEvents.cpp:107 `Chance(player, id)` and casts Suffocating Coil 707234 at the target (:274). Wilt 804982 (EffectAmplitude 3000 ms) is cast at the dummy with the spell penetration fixture 823764; its first tick lands 3000 ms later and the dummy is read 3600 ms after the cast. The control read before the cast finds no 707234 of the caster on the dummy (0); after the cast and the forced tick it holds one (1). The forcing fixture (owner ruling O-12, Venomancer ADR 0026: Chance applies SPELLMOD_CHANCE_OF_SUCCESS) makes the roll certain; it is removed and read gone at the end. The reading proves the effect, not the stated percentage, which stays with the rate entries. Reference search 2026-12-01: coa-history spell 707234 SPELL_AURA_APPLIED 22 and SPELL_PERIODIC_DAMAGE 107 events in 1 log; the installed /srv/coa/server-data/dbc Spell.dbc governs. ProcChance 8 needs more than +1000%, so the fixture is {talent 707233, forced_percent 1200} (8% x 13 = 104%)."
+    },
+    {
+      "spell": 804980,
+      "name": "Weaver Form (a forced periodic tick restores 5% of base mana: 76 of the 1520 level 60 base)",
+      "kind": "metric_delta",
+      "variant": "mana_restore",
+      "label_suffix": "mana_restore",
+      "quote": "to restore $681289s1% of your base mana.",
+      "trigger_spell": 804982,
+      "learn": [
+        706940
+      ],
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1500,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          804980,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_power": [
+        0,
+        1500,
+        1500
+      ],
+      "phase_power_in_uncast_before": true,
+      "forced_roll": 804981,
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 1500,
+      "expected": 1440,
+      "tolerance": 2,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Weaver Form 804980 holds the helper Weaver Form 804981 (AscensionVenomancer.cpp:385, refreshed every 500 ms while 804980 is on the caster; the form is set with set_aura so the pool of this read is not spent by a form cast). 804981 (ProcChance 15) takes a periodic damage tick of the caster through AscensionVenomancerEvents.cpp:114 `Chance(player, id)` and restores CalculatePct(GetCreateMana(), Amount(681318)) mana (:295): Amount(681318) is Energize Base 5% BasePoints 4 + 1 = 5 (= $681289s1, Energize Missing 5% 681289 BasePoints 4 + 1), and the level 60 Venomancer base mana is BaseMana 1520 in player_class_stats (class 29, level 60; read from the test world database), so 76. Wilt 804982 (EffectAmplitude 3000 ms, 9% of base mana to cast: floor(0.09 * 1520) = 136) is the periodic source, its first tick 3000 ms after the cast, with resists removed by the spell penetration fixture 823764. The mana pool is set to 1500 and regeneration is disabled, so the read 3500 ms after the cast is 1500 - 136 + 76 = 1440 (1439 if the cost rounds up) after the forced tick, against 1500 in the uncast control read and 1364 without the restore. The forcing fixture (owner ruling O-12, Venomancer ADR 0026: Chance applies SPELLMOD_CHANCE_OF_SUCCESS) makes the roll certain; it is removed and read gone at the end. The reading proves the effect, not the stated percentage, which stays with the rate entries. Reference search 2026-12-01: coa-history spell 681318 SPELL_ENERGIZE 567 events in 6 logs (min 68, max 91, mean 78.0), 804981 0 events (a helper aura); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 504855,
+      "name": "From Life Comes Death (a kill 950 ms after a Mushroom is refused: one Mushroom)",
+      "kind": "metric_delta",
+      "variant": "icd_closed",
+      "label_suffix": "icd_closed",
+      "quote": "Can only occur once per sec.",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "setup_casts": [
+        92559
+      ],
+      "setup_target": "corpse",
+      "setup_only_after": true,
+      "setup_wait_ms": 950,
+      "corpse": {
+        "entry": 6,
+        "health": 100,
+        "distance": 5
+      },
+      "extra_corpses": [
+        {
+          "entry": 6,
+          "health": 100,
+          "distance": 6
+        }
+      ],
+      "metric": "owned_creature_summon_count",
+      "fields": {
+        "entry": 506018
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "From Life Comes Death 504855 (ProcChance 100, so no roll to force) spawns a Mushroom 506018 through AscensionVenomancerSummons.cpp:261-265 OnPlayerCreatureKill: a kill of a creature for which Player::isHonorOrXPTarget holds and `Chance(player, 504855, 1000)`, which refuses while State(player).timers holds the id and schedules a 1000 ms timer after each success (AscensionVenomancer.cpp:220-231), calls Mushroom() (a direct creature summon: no spell cast to count, so the cumulative owned_creature_summon_count of entry 506018 is read). The talent is learned from the start; the control read before any kill finds none (0). The treatment kills two Kobold Vermin 6 (level 60, the creature type the reaper corpse entries use, a Humanoid that yields experience) with Void Zone 92559 (999 + 1 Physical damage, no global cooldown), the second 950 ms after the first. Inside the 1000 ms gate the second kill is refused, so 1 Mushroom; a gate 10% shorter (900 ms) would answer it (2). Paired with icd_open. Reference search 2026-12-01: coa-history spell 680764 (the Mushroom spell) SPELL_AURA_APPLIED 2897 events in 6 logs, 504855 0 events (a passive); the installed /srv/coa/server-data/dbc Spell.dbc governs the 1 sec."
+    },
+    {
+      "spell": 504855,
+      "name": "From Life Comes Death (a kill 1050 ms after a Mushroom is answered: two Mushrooms)",
+      "kind": "metric_delta",
+      "variant": "icd_open",
+      "label_suffix": "icd_open",
+      "quote": "Can only occur once per sec.",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "setup_casts": [
+        92559
+      ],
+      "setup_target": "corpse",
+      "setup_only_after": true,
+      "setup_wait_ms": 1050,
+      "corpse": {
+        "entry": 6,
+        "health": 100,
+        "distance": 5
+      },
+      "extra_corpses": [
+        {
+          "entry": 6,
+          "health": 100,
+          "distance": 6
+        }
+      ],
+      "metric": "owned_creature_summon_count",
+      "fields": {
+        "entry": 506018
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "From Life Comes Death 504855 (ProcChance 100, so no roll to force) spawns a Mushroom 506018 through AscensionVenomancerSummons.cpp:261-265 OnPlayerCreatureKill: a kill of a creature for which Player::isHonorOrXPTarget holds and `Chance(player, 504855, 1000)`, which refuses while State(player).timers holds the id and schedules a 1000 ms timer after each success (AscensionVenomancer.cpp:220-231), calls Mushroom() (a direct creature summon: no spell cast to count, so the cumulative owned_creature_summon_count of entry 506018 is read). The talent is learned from the start; the control read before any kill finds none (0). The treatment kills two Kobold Vermin 6 (level 60, the creature type the reaper corpse entries use, a Humanoid that yields experience) with Void Zone 92559 (999 + 1 Physical damage, no global cooldown), the second 1050 ms after the first. Past the 1000 ms gate the second kill spawns again, so 2 Mushrooms; a gate 10% longer (1100 ms) would refuse it (1). Paired with icd_closed. Reference search 2026-12-01: coa-history spell 680764 (the Mushroom spell) SPELL_AURA_APPLIED 2897 events in 6 logs, 504855 0 events (a passive); the installed /srv/coa/server-data/dbc Spell.dbc governs the 1 sec."
     }
   ],
   "player_observations": [],
