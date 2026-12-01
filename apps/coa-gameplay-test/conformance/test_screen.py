@@ -6,8 +6,8 @@ from compare import LINKED_FROM, Verdict
 from diff import diff, significance
 from procs import PROC_CHECK, PROC_ENERGIZE_CHECK
 from screen import (ALERT, CASES, CONFIRMED, FLAGGED, NOT_CONFIRMED, NOTHING_FLAGGED, ONE_SIDE, QUIET, SCREEN_FILE,
-                    SHIFT, SHIFT_NOT_JUDGED, UNJUDGED, VOID, FamilyScreen, category, confirmation, screen_family,
-                    screen_verdicts, shifted, write_screen)
+                    SHIFT, SHIFT_NOT_JUDGED, UNJUDGED, VOID, FamilyScreen, category, confirmation, drop_detection,
+                    screen_family, screen_verdicts, shifted, write_screen)
 from short import HIT_RATIO_CHECK, SHORT_KEY
 
 PROC_LABEL = '704681 proc_rate'
@@ -15,8 +15,10 @@ CRIT_LABEL = '300958 critical rate'
 ENERGIZE_LABEL = '704681 proc_energize_amount'
 OTHER_LABEL = '1001 effect_value e0 #0'
 LINKED_LABEL = '300313 effect_value e0 #0'
-PROC_FAMILY = {'check': PROC_CHECK, 'parts': 10, 'kept': 6, 'part_trials': 231, 'keys': []}
-CRIT_FAMILY = {'check': HIT_RATIO_CHECK, 'parts': 260, 'kept': 20, 'part_trials': 74, 'keys': []}
+PROC_FAMILY = {'check': PROC_CHECK, 'parts': 10, 'kept': 6, 'part_trials': 231, 'target': 1500, 'kept_trials': 1386,
+               'keys': []}
+CRIT_FAMILY = {'check': HIT_RATIO_CHECK, 'parts': 260, 'kept': 20, 'part_trials': 74, 'target': 1500,
+               'kept_trials': 1480, 'keys': []}
 
 
 def verdict(label, check, status, measured=0.2, low=0.18, high=0.22, scenario='s', half=None, detail=None):
@@ -55,6 +57,7 @@ class ScreenFamilyTests(unittest.TestCase):
         self.assertEqual((result.state, result.reason), (FLAGGED, ALERT))
         self.assertEqual((result.status_before, result.status_after), ('ok', 'alert'))
         self.assertEqual((result.label, result.check, result.kept, result.parts), (PROC_LABEL, PROC_CHECK, 6, 10))
+        self.assertEqual((result.kept_trials, result.target), (1386, 1500))
         self.assertIsNone(result.confirmation)
 
     def test_measured_and_insufficient_trials_are_the_short_vocabulary(self):
@@ -236,17 +239,43 @@ class OutputTests(unittest.TestCase):
     def test_screen_md_lists_every_family(self):
         families = [family_screen(QUIET),
                     FamilyScreen(CRIT_LABEL, HIT_RATIO_CHECK, 20, 260, FLAGGED, SHIFT, 'ok', 'insufficient_trials',
-                                 NOT_CONFIRMED),
+                                 NOT_CONFIRMED, 1480, 1500),
                     FamilyScreen(ENERGIZE_LABEL, PROC_CHECK, 3, 9, FLAGGED, ONE_SIDE, None, 'ok')]
         with tempfile.TemporaryDirectory() as directory:
             path = write_screen(families, Path(directory) / 'compare')
             self.assertEqual(path, Path(directory) / 'compare' / SCREEN_FILE)
             lines = path.read_text(encoding='utf-8').splitlines()
-        self.assertIn('| label | check | kept | record | short | state | reason | confirmation |', lines)
-        self.assertIn(f'| {PROC_LABEL} | {PROC_CHECK} | 6 of 10 | ok | ok | quiet | - | - |', lines)
-        self.assertIn(f'| {CRIT_LABEL} | {HIT_RATIO_CHECK} | 20 of 260 | ok | insufficient_trials | flagged | shift '
-                      f'| not_confirmed |', lines)
-        self.assertIn(f'| {ENERGIZE_LABEL} | {PROC_CHECK} | 3 of 9 | - | ok | flagged | one_side | - |', lines)
+        self.assertIn('| label | check | kept | trials of target | record | short | state | reason | confirmation |',
+                      lines)
+        self.assertIn(f'| {PROC_LABEL} | {PROC_CHECK} | 6 of 10 | - | ok | ok | quiet | - | - |', lines)
+        self.assertIn(f'| {CRIT_LABEL} | {HIT_RATIO_CHECK} | 20 of 260 | 1480 of 1500 | ok | insufficient_trials | '
+                      f'flagged | shift | not_confirmed |', lines)
+        self.assertIn(f'| {ENERGIZE_LABEL} | {PROC_CHECK} | 3 of 9 | - | - | ok | flagged | one_side | - |', lines)
+
+
+def percent(value):
+    return round(value * 100, 1)
+
+
+class DetectionPowerTests(unittest.TestCase):
+    def test_a_twenty_percent_drop_at_1500_trials_is_seen_less_often_at_lower_chances(self):
+        for banded in (False, True):
+            with self.subTest(banded=banded):
+                self.assertEqual([percent(drop_detection(chance, 1500, banded=banded))
+                                  for chance in (0.15, 0.10, 0.08, 0.05)], [77.6, 52.4, 36.1, 19.7])
+
+    def test_the_chance_targets_restore_the_power_of_fifteen_percent(self):
+        self.assertEqual([percent(drop_detection(chance, trials))
+                          for chance, trials in ((0.10, 2383), (0.08, 3045), (0.05, 5030))], [77.3, 78.5, 77.2])
+
+    def test_a_band_holding_the_drop_reads_it_as_conformant(self):
+        self.assertEqual(percent(drop_detection(0.05, 5030, banded=True)), 8.8)
+        self.assertEqual(percent(drop_detection(0.05, 1500, drop=0.5, banded=True)), 99.4)
+
+    def test_a_healthy_rate_flags_about_one_family_in_a_hundred(self):
+        self.assertEqual(percent(drop_detection(0.15, 1500, drop=0.0)), 1.0)
+        with self.assertRaises(ValueError):
+            drop_detection(0.05, 1500, drop=1.0)
 
 
 if __name__ == '__main__':

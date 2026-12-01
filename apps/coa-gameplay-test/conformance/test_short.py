@@ -2,9 +2,10 @@ import unittest
 
 from proc_avoided import AVOIDED
 from procs import DELTA_CHECK, PROC_CHECK, PROC_ENERGIZE_CHECK, entry_proc_label
-from short import (AMBIGUOUS_TRIALS, HIT_RATIO_CHECK, MISS_EXCLUSION, MISSING_PARTS, NO_PROC_ENTRY, SHARED_ENTRIES,
-                   SHORT_BUDGET, SHORT_KEY, SMALL_DELTA, WITHIN_BUDGET, confirm_manifest, family_labels, kept_parts,
-                   rate_families, scaled_manifest, short_manifest)
+from short import (AMBIGUOUS_TRIALS, CHANCE_BUDGET, DROP_INSIDE_BAND, HIT_RATIO_CHECK, MISS_EXCLUSION, MISSING_PARTS,
+                   NO_PROC_ENTRY, SCALED_BY_CHANCE, SHARED_ENTRIES, SHORT_BUDGET, SHORT_KEY, SMALL_DELTA, WITHIN_BUDGET,
+                   chance_target, confirm_manifest, family_labels, kept_parts, rate_families, scaled_manifest,
+                   short_manifest)
 
 AURA = 704681
 OTHER_AURA = 705534
@@ -21,7 +22,7 @@ def proc(aura=AURA, parts=10, attempts=231, trigger=None, entries=None, riders=(
     return {'class': [dict(entry) for _ in range(class_entries)], 'entry': entry, 'label': label,
             'check': PROC_CHECK, 'name': name or str(aura), 'entries': parts if entries is None else entries,
             'riders': riders, 'model': {'part': 0, 'parts': parts, 'part_attempts': attempts,
-                                        'minimum_trials': 1699, **model}}
+                                        'minimum_trials': 1699, 'chance_pct': 20.0, **model}}
 
 
 def hit_ratio(spell=HIT_SPELL, parts=260, trials=74, riders=(), **model):
@@ -85,6 +86,7 @@ class RateFamilyTests(unittest.TestCase):
     def test_a_hit_ratio_rate_family_counts_casts_per_arm(self):
         family = only(manifest(hit_ratio(parts=260, trials=74)))
         self.assertEqual((family.check, family.part_trials, family.kept), (HIT_RATIO_CHECK, 74, 20))
+        self.assertEqual((family.target, family.target_reason, family.kept_trials), (SHORT_BUDGET, None, 1480))
         self.assertTrue(family.reduced)
 
     def test_a_pooled_family_keeps_at_least_two_parts(self):
@@ -135,6 +137,65 @@ class RateFamilyTests(unittest.TestCase):
                 self.assertTrue(only(manifest(hit_ratio(expected_delta=delta))).reduced)
 
 
+class ChanceBudgetTests(unittest.TestCase):
+    def test_the_target_scales_with_the_odds_against_the_stated_chance(self):
+        self.assertEqual([chance_target(chance) for chance in (40.0, 15.0, 12.0, 10.0, 8.0, 5.0)],
+                         [1500, 1500, 1942, 2383, 3045, 5030])
+        with self.assertRaises(ValueError):
+            chance_target(0.0)
+
+    def test_a_family_stating_fifteen_percent_or_more_keeps_its_parts(self):
+        for chance in (15.0, 40.0):
+            for band in (None, 0.02):
+                with self.subTest(chance=chance, band=band):
+                    family = only(manifest(proc(parts=10, attempts=231, chance_pct=chance, band=band)))
+                    self.assertEqual((family.kept, family.target, family.target_reason, family.reason),
+                                     (kept_parts(10, 231, SHORT_BUDGET, False), SHORT_BUDGET, None, None))
+                    self.assertEqual(family.kept, 6)
+
+    def test_kept_parts_are_the_fewest_whole_parts_that_reach_the_target(self):
+        for chance, attempts, parts, target, kept in ((10.0, 231, 20, 2383, 11), (5.0, 600, 10, 5030, 9)):
+            with self.subTest(chance=chance):
+                family = only(manifest(proc(parts=parts, attempts=attempts, chance_pct=chance)))
+                self.assertEqual((family.target, family.target_reason, family.kept), (target, SCALED_BY_CHANCE, kept))
+                self.assertTrue(family.reduced)
+                self.assertGreaterEqual(family.kept_trials, target)
+                self.assertLess((family.kept - 1) * attempts, target)
+
+    def test_a_target_reaching_the_long_count_keeps_the_family_long(self):
+        for attempts in (500, 503):
+            with self.subTest(attempts=attempts):
+                long = manifest(proc(parts=10, attempts=attempts, chance_pct=5.0))
+                family = only(long)
+                self.assertEqual((family.reason, family.kept, family.target), (CHANCE_BUDGET, 10, 5030))
+                self.assertFalse(family.reduced)
+                short = short_manifest(long)
+                self.assertEqual(short[SHORT_KEY]['unchanged'], {f'{AURA} proc_rate': CHANCE_BUDGET})
+                self.assertEqual(short['scenarios'], long['scenarios'])
+
+    def test_a_banded_drop_inside_the_band_keeps_the_budget(self):
+        for chance in (10.0, 8.0, 5.0):
+            with self.subTest(chance=chance):
+                family = only(manifest(proc(parts=10, attempts=231, chance_pct=chance, band=0.02)))
+                self.assertEqual((family.target, family.target_reason, family.kept),
+                                 (SHORT_BUDGET, DROP_INSIDE_BAND, 6))
+                self.assertTrue(family.reduced)
+
+    def test_a_banded_drop_outside_the_band_gets_the_scaled_target(self):
+        family = only(manifest(proc(parts=10, attempts=231, chance_pct=12.0, band=0.02)))
+        self.assertEqual((family.target, family.target_reason, family.kept, family.kept_trials),
+                         (1942, SCALED_BY_CHANCE, 9, 2079))
+
+    def test_the_block_carries_the_target_and_the_kept_trials(self):
+        long = manifest(proc(parts=20, attempts=231, chance_pct=10.0),
+                        proc(aura=OTHER_AURA, parts=10, attempts=231, chance_pct=10.0, band=0.02))
+        families = short_manifest(long)[SHORT_KEY]['families']
+        self.assertEqual({label: (family['kept'], family['target'], family['target_reason'], family['kept_trials'])
+                          for label, family in families.items()},
+                         {f'{AURA} proc_rate': (11, 2383, SCALED_BY_CHANCE, 2541),
+                          f'{OTHER_AURA} proc_rate': (6, SHORT_BUDGET, DROP_INSIDE_BAND, 1386)})
+
+
 class ShortManifestTests(unittest.TestCase):
     def test_part_one_is_always_kept(self):
         long = manifest(proc(parts=10, attempts=231))
@@ -159,7 +220,8 @@ class ShortManifestTests(unittest.TestCase):
         self.assertEqual(set(block), {'budget', 'families', 'unchanged'})
         self.assertEqual(block['budget'], SHORT_BUDGET)
         self.assertEqual(block['families'][f'{AURA} proc_rate'],
-                         {'check': PROC_CHECK, 'parts': 10, 'kept': 6, 'part_trials': 231,
+                         {'check': PROC_CHECK, 'parts': 10, 'kept': 6, 'part_trials': 231, 'target': SHORT_BUDGET,
+                          'target_reason': None, 'kept_trials': 1386,
                           'keys': [entry['key'] for entry in long['scenarios'][:6]]})
         self.assertEqual(block['unchanged'], {'300960 critical rate': WITHIN_BUDGET})
         self.assertNotIn(SHORT_KEY, long)

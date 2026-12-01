@@ -297,7 +297,8 @@ def compare_unit(entry: RerunEntry, context: dict, manifest: Path | None = None,
 
 def unjudged_screen(block: dict, why: str) -> dict:
     families = [FamilyScreen(label, family['check'], family['kept'], family['parts'], UNJUDGED, None, None, None,
-                             UNJUDGED) for label, family in block['families'].items()]
+                             UNJUDGED, family['kept_trials'], family['target'])
+                for label, family in block['families'].items()]
     return {'screened': len(block['families']), 'not_screened': len(block['unchanged']),
             'families': [asdict(family) for family in families],
             'not_judged': {family.label: why for family in families}}

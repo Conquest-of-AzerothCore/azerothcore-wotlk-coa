@@ -3,10 +3,10 @@ import math
 from pathlib import Path
 from typing import Collection, Mapping
 
-from compare import FLOAT_EPSILON, LINKED_FROM, Verdict, linked_references, own_status
+from compare import FLOAT_EPSILON, LINKED_FROM, Verdict, banded_rate, linked_references, own_status, rate_judgement
 from diff import Change, diff, significance
 from procs import PROC_CHECK
-from short import HIT_RATIO_CHECK, SHORT_KEY
+from short import HIT_RATIO_CHECK, SCREENED_DROP, SHORT_KEY
 
 SCREEN_FILE = 'screen.md'
 QUIET, FLAGGED = 'quiet', 'flagged'
@@ -33,6 +33,27 @@ class FamilyScreen:
     status_before: str | None
     status_after: str | None
     confirmation: str | None = None
+    kept_trials: int | None = None
+    target: int | None = None
+
+
+def binomial_probability(events: int, trials: int, rate: float) -> float:
+    if not 0 < rate < 1:
+        raise ValueError(f'A rate of {rate} has no binomial spread')
+    return math.exp(math.lgamma(trials + 1) - math.lgamma(events + 1) - math.lgamma(trials - events + 1)
+                    + events * math.log(rate) + (trials - events) * math.log1p(-rate))
+
+
+def drop_detection(chance: float, trials: int, drop: float = float(SCREENED_DROP), banded: bool = False) -> float:
+    rate = chance * (1 - drop)
+    detected = 0.0
+    for events in range(trials + 1):
+        status, low, high, why = rate_judgement(events, trials, 0, chance)
+        if banded and low is not None:
+            status, *_ = banded_rate(status, low, high, chance, why)
+        if status == ALERT_STATUS:
+            detected += binomial_probability(events, trials, rate)
+    return detected
 
 
 def shifted(before: Verdict, after: Verdict) -> bool | None:
@@ -53,7 +74,8 @@ def screen_family(family: Mapping, label: str, before: Verdict | None, after: Ve
 
     def screen(state: str, reason: str | None = None) -> FamilyScreen:
         return FamilyScreen(label, check, family['kept'], family['parts'], state, reason,
-                            before.status if before else None, after.status if after else None)
+                            before.status if before else None, after.status if after else None,
+                            kept_trials=family['kept_trials'], target=family['target'])
 
     if problems > 0:
         return screen(FLAGGED, CASES)
@@ -134,12 +156,19 @@ def cell(value: str | None) -> str:
     return value or '-'
 
 
+def trials_cell(family: FamilyScreen) -> str:
+    if family.kept_trials is None or family.target is None:
+        return '-'
+    return f'{family.kept_trials} of {family.target}'
+
+
 def screen_lines(families: list[FamilyScreen]) -> list[str]:
     lines = ['# Short rerun screen', '',
-             '| label | check | kept | record | short | state | reason | confirmation |',
-             '|---|---|---|---|---|---|---|---|']
-    lines += [f'| {family.label} | {family.check} | {family.kept} of {family.parts} | {cell(family.status_before)} | '
-              f'{cell(family.status_after)} | {family.state} | {cell(family.reason)} | {cell(family.confirmation)} |'
+             '| label | check | kept | trials of target | record | short | state | reason | confirmation |',
+             '|---|---|---|---|---|---|---|---|---|']
+    lines += [f'| {family.label} | {family.check} | {family.kept} of {family.parts} | {trials_cell(family)} | '
+              f'{cell(family.status_before)} | {cell(family.status_after)} | {family.state} | {cell(family.reason)} | '
+              f'{cell(family.confirmation)} |'
               for family in families]
     return lines + ['']
 

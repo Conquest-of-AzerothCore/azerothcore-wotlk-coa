@@ -1,10 +1,12 @@
 import copy
 from dataclasses import dataclass
+from fractions import Fraction
 import math
 from typing import Collection
 
 from bonus import POINT_BAND
-from procs import DELTA_CHECK, PROC_CHECK, PROC_ENERGIZE_CHECK, attempt_trials, entry_proc_label, proc_entries
+from procs import (DELTA_CHECK, PROC_CHECK, PROC_ENERGIZE_CHECK, attempt_trials, entry_proc_label, proc_entries,
+                   rate_band)
 
 SHORT_BUDGET = 1500
 SHORT_KEY = 'short_rerun'
@@ -17,6 +19,11 @@ SHARED_ENTRIES = 'shared_entries'
 MISS_EXCLUSION = 'miss_exclusion'
 SMALL_DELTA = 'small_delta'
 WITHIN_BUDGET = 'within_budget'
+CHANCE_BUDGET = 'chance_budget'
+SCALED_BY_CHANCE = 'scaled_by_chance'
+DROP_INSIDE_BAND = 'drop_inside_band'
+REFERENCE_CHANCE = Fraction(15, 100)
+SCREENED_DROP = Fraction(1, 5)
 
 
 @dataclass(frozen=True)
@@ -28,10 +35,16 @@ class RateFamily:
     keys: tuple[str, ...]
     kept: int
     reason: str | None = None
+    target: int | None = None
+    target_reason: str | None = None
 
     @property
     def reduced(self) -> bool:
         return self.reason is None
+
+    @property
+    def kept_trials(self) -> int:
+        return self.kept * self.part_trials
 
 
 def rate_expectation(entry: dict) -> dict | None:
@@ -41,9 +54,36 @@ def rate_expectation(entry: dict) -> dict | None:
                 None)
 
 
-def kept_parts(parts: int, part_trials: int, budget: int, pooled: bool) -> int:
-    wanted = math.floor(budget / part_trials + 0.5)
+def kept_parts(parts: int, part_trials: int, budget: int, pooled: bool, round_up: bool = False) -> int:
+    wanted = math.ceil(budget / part_trials) if round_up else math.floor(budget / part_trials + 0.5)
     return min(parts, max(2 if pooled and parts > 1 else 1, wanted))
+
+
+def exact(value: float) -> Fraction:
+    return Fraction(str(value))
+
+
+def chance_target(chance_pct: float, budget: int = SHORT_BUDGET) -> int:
+    chance = exact(chance_pct) / 100
+    if chance <= 0:
+        raise ValueError(f'A stated chance of {chance_pct}% has no trial budget')
+    if chance >= REFERENCE_CHANCE:
+        return budget
+    return math.ceil(budget * (1 - chance) / chance / ((1 - REFERENCE_CHANCE) / REFERENCE_CHANCE))
+
+
+def drop_inside_band(model: dict) -> bool:
+    chance = exact(model['chance_pct']) / 100
+    return bool(model.get('band')) and SCREENED_DROP * chance <= exact(rate_band(float(chance)))
+
+
+def family_target(check: str, model: dict, budget: int) -> tuple[int, str | None]:
+    target = chance_target(model['chance_pct'], budget) if check == PROC_CHECK else budget
+    if target == budget:
+        return budget, None
+    if drop_inside_band(model):
+        return budget, DROP_INSIDE_BAND
+    return target, SCALED_BY_CHANCE
 
 
 def family_entries(manifest: dict) -> dict[str, list[dict]]:
@@ -67,8 +107,8 @@ def rate_family(manifest: dict, label: str, entries: list[dict], budget: int) ->
     parts = model.get('parts', 1)
     keys = tuple(entry['key'] for entry in entries)
 
-    def long(reason: str, part_trials: int = 0) -> RateFamily:
-        return RateFamily(label, check, parts, part_trials, keys, parts, reason)
+    def long(reason: str, part_trials: int = 0, target: int | None = None) -> RateFamily:
+        return RateFamily(label, check, parts, part_trials, keys, parts, reason, target)
 
     if check == PROC_CHECK:
         matches = class_file_entries(manifest['class_file'], label)
@@ -88,10 +128,13 @@ def rate_family(manifest: dict, label: str, entries: list[dict], budget: int) ->
         return long(MISS_EXCLUSION, part_trials)
     if check == HIT_RATIO_CHECK and 0 < abs(model.get('expected_delta') or 0) <= POINT_BAND:
         return long(SMALL_DELTA, part_trials)
-    kept = kept_parts(parts, part_trials, budget, check == HIT_RATIO_CHECK)
+    target, why = family_target(check, model, budget)
+    if why == SCALED_BY_CHANCE and target >= parts * part_trials:
+        return long(CHANCE_BUDGET, part_trials, target)
+    kept = kept_parts(parts, part_trials, target, check == HIT_RATIO_CHECK, why == SCALED_BY_CHANCE)
     if kept == parts:
-        return long(WITHIN_BUDGET, part_trials)
-    return RateFamily(label, check, parts, part_trials, keys, kept)
+        return long(WITHIN_BUDGET, part_trials, target)
+    return RateFamily(label, check, parts, part_trials, keys, kept, None, target, why)
 
 
 def rate_families(manifest: dict, budget: int = SHORT_BUDGET) -> list[RateFamily]:
@@ -105,7 +148,9 @@ def short_manifest(manifest: dict, budget: int = SHORT_BUDGET) -> dict:
     dropped = {key for family in families if family.reduced for key in family.keys[family.kept:]}
     block = {'budget': budget,
              'families': {family.label: {'check': family.check, 'parts': family.parts, 'kept': family.kept,
-                                         'part_trials': family.part_trials, 'keys': list(family.keys[:family.kept])}
+                                         'part_trials': family.part_trials, 'target': family.target,
+                                         'target_reason': family.target_reason, 'kept_trials': family.kept_trials,
+                                         'keys': list(family.keys[:family.kept])}
                           for family in families if family.reduced},
              'unchanged': {family.label: family.reason for family in families if not family.reduced}}
     return {**manifest, 'scenarios': [entry for entry in manifest['scenarios'] if entry['key'] not in dropped],

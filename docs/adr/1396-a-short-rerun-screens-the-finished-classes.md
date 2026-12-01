@@ -3,8 +3,8 @@
 - Status: accepted (provisional number, renumbered at merge)
 - Date: 2026-12-01
 - Decided by: the owner (budget of 1,500 trials per rate family and the go to build the screen as tooling only,
-  2026-12-01) and the mentor of this work (design and plan rulings, and this record); the 14.5 switch, owner question
-  O-1, stays with the owner
+  2026-12-01; more trials for low-chance proc families, 2026-12-01) and the mentor of this work (design and plan
+  rulings, and this record); the 14.5 switch, owner question O-1, stays with the owner
 
 ## Context
 
@@ -50,8 +50,10 @@ The experiment (`low-n-screen/results.md`, Necromancer, one binary, nine runs, e
 
 The short rerun, `conformance.py rerun --short [--generated DIR]` (design sections 2-8, revised after
 `counter-review-neon-short-rerun.md`). At this tree (derived, read-only scan of the generated manifests of a full
-rerun of this tree, `C1` in the plan): 167 rate families, 138 screened, 29 not (24 `within_budget`, 3 `small_delta`,
-2 `miss_exclusion`); a short pass runs 19,381 of 29,113 cases.
+rerun of this tree, `C1` in the plan): 167 rate families, 138 screened, 29 not (20 `within_budget`, 4
+`chance_budget`, 3 `small_delta`, 2 `miss_exclusion`); a short pass runs 19,381 of 29,113 cases. The budget by chance
+changes no count there: the 31 screened proc families stating less than 15% are all banded with a chance of at most
+10%, so all keep 1,500 (`drop_inside_band`), and the 4 `chance_budget` families were `within_budget` before.
 
 - `procs.attempt_trials(entry)` gives the trials of one attempt of a class-file proc entry: the strikers of an avoided
   proc, else `trials_per_attempt` (1 by default). `proc_plan` calls it; the generated scenarios do not change.
@@ -63,17 +65,26 @@ rerun of this tree, `C1` in the plan): 167 rate families, 138 screened, 29 not (
   - Kept parts: round-half-up(`SHORT_BUDGET` 1500 / part trials), at least 1, at least 2 for a pooled hit ratio with
     two parts or more, at most the family's parts. Whole parts only, part 1 first: it holds the baseline and control
     arms.
+  - Budget by chance (owner, 2026-12-01): at 1,500 trials a 20% relative drop of a 15% chance is flagged by one short
+    run in 77.6% of runs but a 5% one in 19.7%. A proc family stating p < 0.15 (`chance_pct` / 100, the rate the
+    judge compares against) therefore targets `chance_target` = ceil(1500 x ((1 - p) / p) / (0.85 / 0.15)) trials
+    and keeps the fewest whole parts reaching it, ceil(target / part trials). A banded model whose 20% drop lies
+    inside its band (0.2 x p <= `procs.rate_band(p)`) keeps 1,500 with `target_reason` `drop_inside_band`: the
+    conformance rule tolerates that drop in the long form too. A target reaching the long trial count keeps the
+    family long (`chance_budget`). Families at 15% or more and rate hit ratios keep 1,500 and the rounding above.
   - A family stays long, first match: `no_proc_entry`, `ambiguous_trials` (no or several class-file entries carry the
     label), `missing_parts` (fewer entries than `parts`), `shared_entries` (an entry holds a check other than the
     rate's and `proc_energize_amount`, which rides along), `miss_exclusion` (the proc model's miss exclusion would
     alert on a healthy server with one part), `small_delta` (a hit ratio stating a bonus of at most `bonus.POINT_BAND`
     2.0 points, which a short run cannot tell from a total breakage; owner question, long by default),
-    `within_budget` (the kept parts are all the parts).
+    `chance_budget` (the chance target reaches the long trial count), `within_budget` (the kept parts are all the
+    parts).
   - `short_manifest` drops the parts after the kept ones and adds a top-level `short_rerun` block: `budget`, per
-    screened family `check`, `parts`, `kept`, `part_trials`, `keys` of the kept parts, and `unchanged` (label to
-    reason). Kept entries are the long ones, so their `sha256` stays valid; a short manifest is never shortened
-    again. `confirm_manifest` keeps every part of the named families and nothing else; `family_labels` names the
-    labels a family's entries hold.
+    screened family `check`, `parts`, `kept`, `part_trials`, `target`, `target_reason`, `kept_trials`, `keys` of the
+    kept parts, and `unchanged` (label to reason); `screen.md` and `rerun.json` show the target and kept trials from
+    it without recomputing them. Kept entries are the long ones, so their `sha256` stays valid; a short manifest is
+    never shortened again. `confirm_manifest` keeps every part of the named families and nothing else;
+    `family_labels` names the labels a family's entries hold.
 - The judge scales its own minimums: `compare.evaluate` passes the manifest through `short.scaled_manifest`, which
   returns the manifest itself when it has no `short_rerun` block. Otherwise, in an in-memory copy, every model of a
   screened family's entries reads `parts` = kept, the family's proc model reads `minimum_trials` =
@@ -138,11 +149,28 @@ rerun of this tree, `C1` in the plan): 167 rate families, 138 screened, 29 not (
 
 Limits, in plain terms (design 10); the weekly long pass is the net for all of them:
 
-1. Small rate shifts: one short run catches "15% to 12%" in about 3 runs of 4, "30% to 27%" in about 1 of 2, "40% to
-   35%" in about 9 of 10 (review-derived 77.6%, 49.0%, 92.4%). A shift inside the tolerated band is missed by both
-   forms.
-2. A family stating +3.0 or +5.0 crit or hit points that breaks completely is caught by one short run in 66% to 99%
-   of runs (review-derived); families stating +2.0 or less are not screened.
+1. Small rate shifts. Chance that one short run flags a 20% relative drop of a proc chance (derived by
+   `screen.drop_detection`: exact binomial through `compare.rate_judgement` and `compare.banded_rate`, Wilson 99%, a
+   record reading `ok`; a family keeping 10 parts or more is judged by the between-part t interval instead):
+
+   | stated chance | 1,500 trials (before) | after the budget by chance, no band | after, banded model |
+   |---|---|---|---|
+   | 15% | 77.6% | 77.6% (1,500) | 77.6% (1,500) |
+   | 10% | 52.4% | 77.3% (2,383) | 52.4% (1,500, drop inside the band) |
+   | 8% | 36.1% | 78.5% (3,045) | 36.1% (1,500, drop inside the band) |
+   | 5% | 19.7% | 77.2% (5,030) | 19.7% (1,500, drop inside the band) |
+   | 5% halved to 2.5%, banded | 99.4% | | 99.4% (1,500) |
+
+   The T2 review's 50.2% at 10% and 34.7% at 8% were not reproduced; the figures above come from
+   `compare.rate_judgement` itself. "30% to 27%" is flagged in 49.0% and "40% to 35%" in 92.4% of runs at 1,500
+   trials, a healthy family in about 1.0% (derived). A drift that stays inside the tolerance band is not a regression
+   for the short rerun or for the long form: a banded model reads `ok` when its 99% interval lies inside the band, so
+   a 20% drop of a banded chance up to 10% is tolerated by both, which is why those families keep 1,500. In `C1`, 31
+   of the 108 screened proc families state 10% or less, all banded. The weekly long pass is what catches small drifts
+   that one short run misses.
+2. Rate hit ratios keep the 1,500 budget: a family stating +3.0 or +5.0 crit or hit points that breaks completely is
+   caught by one short run in 66% to 99% of runs, a halved +3.0 bonus in only about 16% to 23% (review-derived,
+   normal approximation); families stating +2.0 or less are not screened.
 3. Anything after the kept parts: late power exhaustion, stack or charge wraparound, rare failures in later parts.
 4. A proc record at the edge of its band: a conformant record is compared with the tooltip, not with itself, so a
    move from one edge of the band to the other is not flagged.
@@ -153,7 +181,8 @@ Limits, in plain terms (design 10); the weekly long pass is the net for all of t
 7. Void checks and case failures that do not repeat read `not confirmed` and are named; a case failure still leaves
    its generation `incomplete` (exit 1).
 8. No generation without a record can be screened: refused, exit 2.
-9. Families not screened (`flat_chance_rate`, `cooldown_reset_rate` and the 29 above) cost their full time.
+9. Families not screened (`flat_chance_rate`, `cooldown_reset_rate` and the 29 above) cost their full time; the budget
+   by chance adds none at this tree (the same 29, 4 of them now named `chance_budget`).
 10. It is never a count of record; its compare outputs are refused as records.
 11. A linked derivative label is compared on its own status; its flip that only mirrors a rate label reading
     `measured` is not listed; the rate label itself is screened.
@@ -173,7 +202,8 @@ Further consequences:
   waits]; O-5 [none, T6 waits].
 - Not verified (design 13): whether the true false-flag rate per screened family is nearer 1.0% or 1.9%; that
   streamed families' per-part isolation checks behave the same with fewer parts; the nine-class short time; whether
-  `C3` ran on a quiet machine (start load 9.32); the review-derived power figures and miss-exclusion alert shares;
+  `C3` ran on a quiet machine (start load 9.32); the review-derived hit-ratio power figures and miss-exclusion alert
+  shares;
   that `bonus.expected` equals the manifest's `expected_delta` for every rate hit ratio.
 - Measured runs (plan T4 Necromancer smoke and mutant runs, T5 one quiet nine-class pass against `C3`, R_total <=
   0.80, flag caps 3 / 2 / 7) are recorded here when done; none is measured yet.

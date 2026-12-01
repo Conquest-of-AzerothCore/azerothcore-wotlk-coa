@@ -642,7 +642,8 @@ class ShortRerunTest(RerunCase):
                                                       *rate_keys(NECRO, 2)])])
         short = json.loads((self.out / 'short' / NECRO / 'manifest.json').read_text(encoding='utf-8'))
         self.assertEqual(short[SHORT_KEY]['families'][RATE_LABEL],
-                         {'check': RATE_CHECK, 'parts': 4, 'kept': 2, 'part_trials': 1000, 'keys': rate_keys(NECRO, 2)})
+                         {'check': RATE_CHECK, 'parts': 4, 'kept': 2, 'part_trials': 1000, 'target': 1500,
+                          'target_reason': None, 'kept_trials': 2000, 'keys': rate_keys(NECRO, 2)})
         self.assertEqual([argument(command, '--manifest') for command in self.runner.of_kind(COMPARE)],
                          [str(self.out / 'short' / NECRO / 'manifest.json')])
         entry = self.entries(document)[NECRO]
@@ -651,7 +652,8 @@ class ShortRerunTest(RerunCase):
         self.assertEqual(entry['diff']['changes'], 0)
         self.assertEqual(entry['screen']['families'],
                          [{'label': RATE_LABEL, 'check': RATE_CHECK, 'kept': 2, 'parts': 4, 'state': 'quiet',
-                           'reason': None, 'status_before': 'ok', 'status_after': 'ok', 'confirmation': None}])
+                           'reason': None, 'status_before': 'ok', 'status_after': 'ok', 'confirmation': None,
+                           'kept_trials': 2000, 'target': 1500}])
         self.assertEqual((entry['screen']['screened'], entry['screen']['not_screened']), (1, 0))
         self.assertTrue((self.out / 'compare' / NECRO / SCREEN_FILE).is_file())
         self.assertEqual(document['short']['budget'], 1500)
