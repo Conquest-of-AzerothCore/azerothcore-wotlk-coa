@@ -92,6 +92,31 @@ generation or an interrupt; `review` (exit 1) when a generation is not `clean`; 
 `verify_all.py` run without a gameplay result stops before `compare`. `rerun.json` is written even on a stop or an
 interrupt; a refusal before generation (bad selection, records or `--out`) exits 2 without it.
 
+## Short rerun
+
+A short rerun runs the same generated scenarios with about 1,500 trials per screened rate family instead of the
+long form's thousands (ADR 1396). It is a regression screen, never a count of record. `short.py` plans it from a
+generated manifest; the option of `rerun` that runs it comes in a later change.
+
+- **Rate family**: the entries with a scenario file that carry one rate label (`proc_rate`, or `behaviour_hit_ratio`
+  with a model `rate`), in manifest order. One part's trials are `part_attempts` x `procs.attempt_trials` (strikers of
+  an avoided proc, else `trials_per_attempt`) for a proc, or `trials` (casts per arm) for a hit ratio. A proc family
+  finds its class-file entry by label: the one non-delta, non-status entry whose `procs.entry_proc_label` equals the
+  family's label.
+- **Budget** `SHORT_BUDGET` = 1500: kept parts = round-half-up(1500 / part trials), at least 1, at least 2 for a pooled
+  hit ratio with two parts or more, at most the parts. Whole parts, the first ones: part 1 holds the baseline and
+  control arms.
+- **Families that stay long**, first match: `no_proc_entry` and `ambiguous_trials` (no or several class-file entries
+  carry the label), `missing_parts` (fewer entries than `parts`), `shared_entries` (an entry holds a check other than
+  the rate's and `proc_energize_amount`), `miss_exclusion` (proc model with `miss_exclusion`), `small_delta` (hit
+  ratio with 0 < |`expected_delta`| <= 2.0), `within_budget` (the kept parts are all the parts).
+- **Block**: `short.short_manifest` drops the later parts of the screened families and adds `short_rerun` =
+  {`budget`, `families` (label: `check`, `parts`, `kept`, `part_trials`, `keys` of the kept parts), `unchanged`
+  (label: reason)}; the kept entries are unchanged. `short.confirm_manifest` keeps every part of named families.
+- **Judge**: `compare` passes the manifest through `short.scaled_manifest`. Without the block it is judged as before;
+  with it, a screened family's models read `parts` = kept and its proc `minimum_trials` = max(1, minimum x kept //
+  parts), without the `residual` key (banded 99% intervals, not the long form's residual z).
+
 ## Method rule
 
 No server change whose only evidence is our own check: a server fix cites the tooltip text, the Ascension logs or an

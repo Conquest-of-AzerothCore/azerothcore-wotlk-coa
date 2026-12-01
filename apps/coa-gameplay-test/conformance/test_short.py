@@ -1,0 +1,218 @@
+import unittest
+
+from proc_avoided import AVOIDED
+from procs import DELTA_CHECK, PROC_CHECK, PROC_ENERGIZE_CHECK, entry_proc_label
+from short import (AMBIGUOUS_TRIALS, HIT_RATIO_CHECK, MISS_EXCLUSION, MISSING_PARTS, NO_PROC_ENTRY, SHARED_ENTRIES,
+                   SHORT_BUDGET, SHORT_KEY, SMALL_DELTA, WITHIN_BUDGET, confirm_manifest, family_labels, kept_parts,
+                   rate_families, scaled_manifest, short_manifest)
+
+AURA = 704681
+OTHER_AURA = 705534
+HIT_SPELL = 300958
+CAST_SPELL = 801832
+TRIGGER_COUNT = 'trigger_count'
+MUTANTS = [{'name': 'halved', 'spell': AURA}]
+
+
+def proc(aura=AURA, parts=10, attempts=231, trigger=None, entries=None, riders=(), class_entries=1, label=None,
+         name=None, entry_fields=None, **model):
+    entry = {'aura': aura, 'proc_spell': aura + 1, 'trigger': trigger or {'action': 'cast', 'spell': CAST_SPELL},
+             **(entry_fields or {})}
+    return {'class': [dict(entry) for _ in range(class_entries)], 'entry': entry, 'label': label,
+            'check': PROC_CHECK, 'name': name or str(aura), 'entries': parts if entries is None else entries,
+            'riders': riders, 'model': {'part': 0, 'parts': parts, 'part_attempts': attempts,
+                                        'minimum_trials': 1699, **model}}
+
+
+def hit_ratio(spell=HIT_SPELL, parts=260, trials=74, riders=(), **model):
+    return {'class': [], 'entry': None, 'label': f'{spell} critical rate', 'check': HIT_RATIO_CHECK,
+            'name': str(spell), 'entries': parts, 'riders': riders,
+            'model': {'kind': 'hit_ratio', 'rate': 'critical', 'trials': trials, 'parts': parts, **model}}
+
+
+def label_of(class_file, family):
+    return family['label'] or entry_proc_label(class_file, family['entry'])
+
+
+def manifest(*families, extra=()):
+    class_file = {'name': 'Test', 'procs': [entry for family in families for entry in family['class']]}
+    scenarios = []
+    for family in families:
+        label = label_of(class_file, family)
+        for part in range(1, family['entries'] + 1):
+            expectations = [{'label': label, 'check': family['check'], 'model': {**family['model'], 'part': part - 1}}]
+            expectations += [{'label': rider, 'check': check, 'model': model} for rider, check, model
+                             in family['riders']]
+            scenarios.append({'key': f'conformance-test-proc-{family["name"]}-part-{part}',
+                              'file': f'scenarios/conformance-test-proc-{family["name"]}-part-{part}.json',
+                              'kind': 'proc', 'expectations': expectations})
+    return {'schema': 1, 'class_file': class_file, 'scenarios': scenarios + list(extra), 'mutants': MUTANTS}
+
+
+def only(document):
+    families = rate_families(document)
+    assert len(families) == 1, families
+    return families[0]
+
+
+def models_of(document, label):
+    return [expectation['model'] for entry in document['scenarios'] for expectation in entry['expectations']
+            if expectation['label'] == label]
+
+
+class RateFamilyTests(unittest.TestCase):
+    def test_a_proc_family_keeps_whole_parts_up_to_the_budget(self):
+        family = only(manifest(proc(parts=10, attempts=231)))
+        self.assertTrue(family.reduced)
+        self.assertEqual((family.parts, family.part_trials, family.kept), (10, 231, 6))
+
+    def test_trials_per_attempt_count_toward_the_budget(self):
+        self.assertEqual(kept_parts(30, 80, SHORT_BUDGET, False), 19)
+        family = only(manifest(proc(parts=30, attempts=40, entry_fields={'trials_per_attempt': 2})))
+        self.assertEqual((family.part_trials, family.kept), (80, 19))
+
+    def test_proc_entries_are_matched_by_label_not_by_aura(self):
+        cast = proc(parts=10, attempts=150, name=f'{AURA}-cast')
+        avoided = proc(parts=10, attempts=150, trigger={'action': AVOIDED, 'strikers': 10}, name=f'{AURA}-avoided')
+        families = {family.label: family for family in rate_families(manifest(cast, avoided))}
+        self.assertEqual(set(families), {f'{AURA} proc_rate', f'{AURA} proc_rate {AVOIDED}'})
+        cast_family = families[f'{AURA} proc_rate']
+        self.assertEqual((cast_family.part_trials, cast_family.kept, cast_family.reason), (150, 10, WITHIN_BUDGET))
+        avoided_family = families[f'{AURA} proc_rate {AVOIDED}']
+        self.assertEqual((avoided_family.part_trials, avoided_family.kept), (1500, 1))
+        self.assertTrue(avoided_family.reduced)
+
+    def test_a_hit_ratio_rate_family_counts_casts_per_arm(self):
+        family = only(manifest(hit_ratio(parts=260, trials=74)))
+        self.assertEqual((family.check, family.part_trials, family.kept), (HIT_RATIO_CHECK, 74, 20))
+        self.assertTrue(family.reduced)
+
+    def test_a_pooled_family_keeps_at_least_two_parts(self):
+        self.assertEqual(kept_parts(5, 2000, SHORT_BUDGET, True), 2)
+        self.assertEqual(kept_parts(5, 2000, SHORT_BUDGET, False), 1)
+        self.assertEqual(kept_parts(1, 20, SHORT_BUDGET, True), 1)
+        self.assertEqual(only(manifest(hit_ratio(parts=5, trials=2000))).kept, 2)
+
+    def test_a_family_within_the_budget_keeps_every_part(self):
+        family = only(manifest(hit_ratio(parts=48, trials=24)))
+        self.assertEqual((family.kept, family.reason), (48, WITHIN_BUDGET))
+        self.assertFalse(family.reduced)
+
+    def test_non_rate_labels_are_not_families(self):
+        def entry(label, check, model):
+            return {'key': f'conformance-test-{label}', 'file': f'scenarios/{label}.json', 'kind': 'behaviour',
+                    'expectations': [{'label': label, 'check': check, 'model': model}]}
+        document = manifest(extra=[entry('no-rate', HIT_RATIO_CHECK, {'kind': 'hit_ratio', 'trials': 20, 'parts': 4}),
+                                   entry('delta', DELTA_CHECK, {'parts': 2}),
+                                   entry('value', 'effect_value', None)])
+        self.assertEqual(rate_families(document), [])
+
+    def test_a_family_sharing_its_entries_with_another_judged_label_stays_long(self):
+        shared = only(manifest(proc(riders=[('704682 trigger_count', TRIGGER_COUNT, {'parts': 10})])))
+        self.assertEqual((shared.reason, shared.kept), (SHARED_ENTRIES, 10))
+        riding = only(manifest(proc(riders=[('704682 energize', PROC_ENERGIZE_CHECK, {'parts': 10})])))
+        self.assertTrue(riding.reduced)
+
+    def test_a_label_with_no_or_several_class_file_entries_stays_long(self):
+        missing = only(manifest(proc(class_entries=0, label=f'{AURA} proc_rate')))
+        self.assertEqual((missing.reason, missing.kept), (NO_PROC_ENTRY, 10))
+        self.assertEqual(only(manifest(proc(class_entries=2))).reason, AMBIGUOUS_TRIALS)
+
+    def test_a_family_missing_parts_in_the_manifest_stays_long(self):
+        family = only(manifest(proc(parts=4, entries=3)))
+        self.assertEqual((family.reason, family.kept), (MISSING_PARTS, 4))
+
+    def test_a_miss_exclusion_family_stays_long(self):
+        family = only(manifest(proc(miss_exclusion={'alternative': 0.1901})))
+        self.assertEqual(family.reason, MISS_EXCLUSION)
+
+    def test_a_hit_ratio_with_a_stated_bonus_of_two_points_or_less_stays_long(self):
+        for delta in (2.0, -2.0):
+            with self.subTest(delta=delta):
+                self.assertEqual(only(manifest(hit_ratio(expected_delta=delta))).reason, SMALL_DELTA)
+        for delta in (0.0, 3.0):
+            with self.subTest(delta=delta):
+                self.assertTrue(only(manifest(hit_ratio(expected_delta=delta))).reduced)
+
+
+class ShortManifestTests(unittest.TestCase):
+    def test_part_one_is_always_kept(self):
+        long = manifest(proc(parts=10, attempts=231))
+        family = only(long)
+        keys = [entry['key'] for entry in long['scenarios']]
+        self.assertEqual(family.keys, tuple(keys))
+        short = short_manifest(long)
+        self.assertEqual([entry['key'] for entry in short['scenarios']], keys[:6])
+        self.assertEqual(short[SHORT_KEY]['families'][family.label]['keys'], keys[:6])
+
+    def test_a_short_manifest_keeps_the_kept_entries_and_top_level_keys(self):
+        within = hit_ratio(spell=300960, parts=48, trials=24)
+        long = manifest(proc(parts=10, attempts=231), within)
+        short = short_manifest(long)
+        self.assertEqual(set(short), set(long) | {SHORT_KEY})
+        self.assertEqual(short['mutants'], MUTANTS)
+        self.assertEqual(short['class_file'], long['class_file'])
+        kept = [entry for entry in long['scenarios'] if entry['key'] in {e['key'] for e in short['scenarios']}]
+        self.assertEqual(short['scenarios'], kept)
+        self.assertEqual(len(short['scenarios']), 6 + 48)
+        block = short[SHORT_KEY]
+        self.assertEqual(set(block), {'budget', 'families', 'unchanged'})
+        self.assertEqual(block['budget'], SHORT_BUDGET)
+        self.assertEqual(block['families'][f'{AURA} proc_rate'],
+                         {'check': PROC_CHECK, 'parts': 10, 'kept': 6, 'part_trials': 231,
+                          'keys': [entry['key'] for entry in long['scenarios'][:6]]})
+        self.assertEqual(block['unchanged'], {'300960 critical rate': WITHIN_BUDGET})
+        self.assertNotIn(SHORT_KEY, long)
+        self.assertEqual(len(long['scenarios']), 10 + 48)
+
+    def test_a_short_manifest_is_never_shortened_again(self):
+        with self.assertRaises(ValueError):
+            short_manifest(short_manifest(manifest(proc())))
+
+    def test_the_confirmation_manifest_holds_every_part_of_the_named_families(self):
+        energize = ('704682 energize', PROC_ENERGIZE_CHECK, {'parts': 10})
+        long = manifest(proc(riders=[energize]), proc(aura=OTHER_AURA), hit_ratio())
+        label = f'{AURA} proc_rate'
+        confirmed = confirm_manifest(long, {label})
+        self.assertEqual(confirmed['scenarios'], long['scenarios'][:10])
+        self.assertEqual({key: value for key, value in confirmed.items() if key != 'scenarios'},
+                         {key: value for key, value in long.items() if key != 'scenarios'})
+        self.assertEqual(family_labels(long, label), {label, energize[0]})
+
+
+class ScaledManifestTests(unittest.TestCase):
+    def test_a_manifest_without_the_short_block_is_judged_unchanged(self):
+        long = manifest(proc())
+        self.assertIs(scaled_manifest(long), long)
+
+    def test_scaled_models_keep_the_long_ratio_of_minimum_to_scheduled_trials(self):
+        short = short_manifest(manifest(proc(parts=10, attempts=750, minimum_trials=3152)))
+        self.assertEqual(short[SHORT_KEY]['families'][f'{AURA} proc_rate']['kept'], 2)
+        scaled = scaled_manifest(short)
+        self.assertNotIn(SHORT_KEY, scaled)
+        scaled_models = models_of(scaled, f'{AURA} proc_rate')
+        self.assertEqual([(model['parts'], model['minimum_trials']) for model in scaled_models], [(2, 630), (2, 630)])
+
+    def test_only_reduced_families_are_scaled(self):
+        energize = ('704682 energize', PROC_ENERGIZE_CHECK, {'parts': 10})
+        within = hit_ratio(spell=300960, parts=48, trials=24)
+        no_model = ('704682 note', PROC_ENERGIZE_CHECK, None)
+        short = short_manifest(manifest(proc(riders=[energize, no_model]), within))
+        scaled = scaled_manifest(short)
+        self.assertEqual({model['parts'] for model in models_of(scaled, f'{AURA} proc_rate')}, {6})
+        self.assertEqual({model['minimum_trials'] for model in models_of(scaled, f'{AURA} proc_rate')}, {1019})
+        self.assertEqual([model['parts'] for model in models_of(scaled, energize[0])], [6] * 6)
+        self.assertEqual(models_of(scaled, no_model[0]), [None] * 6)
+        self.assertEqual(models_of(scaled, '300960 critical rate'), models_of(short, '300960 critical rate'))
+        self.assertEqual({model['parts'] for model in models_of(short, f'{AURA} proc_rate')}, {10})
+
+    def test_a_screened_proc_family_loses_its_residual_z(self):
+        residual = {'z': 3.481, 'trials': 6000}
+        short = short_manifest(manifest(proc(residual=residual)))
+        scaled = scaled_manifest(short)
+        self.assertTrue(all('residual' not in model for model in models_of(scaled, f'{AURA} proc_rate')))
+        self.assertTrue(all(model['residual'] == residual for model in models_of(short, f'{AURA} proc_rate')))
+
+
+if __name__ == '__main__':
+    unittest.main()

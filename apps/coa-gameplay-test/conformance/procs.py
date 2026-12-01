@@ -678,6 +678,14 @@ def sized_attempts(entry: dict, default: int) -> int:
     return sized
 
 
+def attempt_trials(entry: dict) -> int:
+    from proc_avoided import is_avoided, strikers
+    per_attempt = strikers(entry) if is_avoided(entry) else entry.get('trials_per_attempt', 1)
+    if not isinstance(per_attempt, int) or per_attempt < 1:
+        raise ValueError(f'Proc {entry["aura"]} needs a positive integer trials_per_attempt')
+    return per_attempt
+
+
 def proc_plan(class_file: dict, entry: dict, attempts: int | None = None) -> ProcPlan:
     if entry.get('status'):
         raise ValueError(f'Proc {entry["aura"]} is {entry["status"]}: {entry.get("reason", "")}')
@@ -698,13 +706,11 @@ def proc_plan(class_file: dict, entry: dict, attempts: int | None = None) -> Pro
     counts_effective_heals(entry)
     chance = proc_chance(class_file, entry)
     needed = band_trials_needed(chance / 100) if entry.get('band') else trials_needed(chance / 100)
-    from proc_avoided import is_avoided, strikers
+    from proc_avoided import is_avoided
     avoided = is_avoided(entry)
     if avoided:
         attempt_interval(class_file, entry)
-    per_attempt = strikers(entry) if avoided else entry.get('trials_per_attempt', 1)
-    if not isinstance(per_attempt, int) or per_attempt < 1:
-        raise ValueError(f'Proc {entry["aura"]} needs a positive integer trials_per_attempt')
+    per_attempt = attempt_trials(entry)
     scheduled = math.ceil(needed * EXCLUDED_OUTCOME_MARGIN / per_attempt) if attempts is None else attempts
     if attempts is None and SIZED_ATTEMPTS in entry:
         scheduled = sized_attempts(entry, scheduled)
