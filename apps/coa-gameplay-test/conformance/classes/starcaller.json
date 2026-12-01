@@ -220,7 +220,44 @@
       "reason": "Shared stock passive granted to every class (ClassSpells L1, LiveBaseline, trainer_spell L1 on all 21 custom classes); no SkillLineAbility row, class-neutral tooltip, no Starcaller kit listing and no Starcaller code or SQL override; Necromancer owner ruling Q-n1 covers Necromancer only; excluded as Reaper (mentor ruling M-r1-14) and the other classes did"
     }
   ],
-  "disabled_foreign_effects": [],
+  "disabled_foreign_effects": [
+    {
+      "spell": 520422,
+      "effect": 2,
+      "reason": "AscensionStarcallerContracts.cpp:284-287 copies the radius of effect 2 of Second Moon 520422 to effect 0 and sets info->Effects[2].Effect = 0 at load time; the value scenario of 300252 failed reading its radius (Spell effect does not exist)"
+    },
+    {
+      "spell": 801129,
+      "effect": 1,
+      "reason": "AscensionStarcallerContracts.cpp:114-115 sets info->Effects[1].Effect = 0 for Aspect of the Warden 801129 at load time; the passive scenario of Moon Runner 301236 failed reading it (Spell effect does not exist)"
+    },
+    {
+      "spell": 804736,
+      "effect": 1,
+      "reason": "AscensionStarcallerContracts.cpp:114-115 sets info->Effects[1].Effect = 0 for Moonwater 804736 at load time"
+    },
+    {
+      "spell": 804995,
+      "effect": 1,
+      "reason": "AscensionStarcallerContracts.cpp:112-113 sets info->Effects[1].Effect = 0 for Scattered Star 804995 at load time; the passive scenario of 805524 failed reading it (Spell effect does not exist)"
+    },
+    {
+      "spell": 804995,
+      "effect": 2,
+      "reason": "AscensionStarcallerContracts.cpp:112-113 sets info->Effects[2].Effect = 0 for Scattered Star 804995 at load time"
+    }
+  ],
+  "tooltip_readers": [
+    {
+      "token": "BH",
+      "school": 6,
+      "reason": "$BH/$bh read the Arcane healing power (harness healing_power, school 6): the Starcaller coefficient rows add row.healing * HealingPower(SPELL_SCHOOL_MASK_ARCANE) in ModifySpellEffectBaseValue (AscensionStarcallerContracts.cpp:329), inside CalcValue; no client source names the school the client uses for $BH (Q-T-1, C-7)"
+    },
+    {
+      "token": "f",
+      "reason": "$fN reads EffectDamageMultiplier[N-1] (m_effectChainAmplitude, DBCStructure.h:1775): Umbral Blade 680704 holds 0.8 and the community snapshots render its sentence as 20% less damage (Q-T-1, C-7)"
+    }
+  ],
   "foreign_aura_grants": [],
   "effect_overrides": [],
   "item_armor_subclass_effects": [],

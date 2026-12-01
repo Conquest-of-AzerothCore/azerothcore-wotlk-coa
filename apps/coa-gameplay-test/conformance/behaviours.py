@@ -22,7 +22,7 @@ from metric_delta_options import (checked_options, forbids_expected, option_afte
                                   parsed_options)
 from procs import cast_interval, swing_interval
 from profile import (CASTER, DBC_DIR, DISPEL_TYPE_NAMES, base_steps, measurement, off_hand_steps, off_hand_weapon,
-                     one_hand_main, player_fixture)
+                     USES_RANGED_SLOT_ATTRIBUTE, one_hand_main, player_fixture)
 from tooltip import COLOR_CODE, SKILL_PER_LEVEL, CasterStats, Records, Tooltip, Unreadable
 from values import (ALLY, CAST_MARGIN_MS, CHARGE_OFFSET_YD, DUMMY_DISTANCE, DUMMY_ENTRY, DUMMY_HEALTH,
                     FORCE_CRIT_RATINGS, RANGED_FORCE_CRIT,
@@ -4508,9 +4508,11 @@ class CostGateSpec:
     rooted_dummy: bool = False
     target_auras: tuple[tuple[int, int], ...] = ()
     location: dict | None = None
+    cooldown_from_cast_end: bool = False
 
 
 COST_GATE_DUMMY_ROOT = 42716
+RANGED_SLOT_CAST_MS = 500
 
 
 @dataclass(frozen=True)
@@ -4674,6 +4676,20 @@ def cost_gate_arms(spec: CostGateSpec, base: float) -> list[CostGateArm]:
     return arms
 
 
+def cost_gate_cast_end_lead_ms(records: Records, spec: CostGateSpec, facts) -> int:
+    if not spec.cooldown_from_cast_end:
+        return 0
+    if (spec.resource != 'cooldown' or spec.resets or spec.after_casts or spec.strike is not None
+            or spec.charges is not None or cost_gate_aura_removal(records, spec, facts)):
+        raise ValueError(f'{spec.spell} cost_gate cooldown_from_cast_end times a plain cooldown gate from the end of '
+                         f'the priming cast, with no resets, after_casts, strike, charges or aura-removal start')
+    if not facts.cast_time_ms:
+        raise ValueError(f'{spec.spell} cost_gate cooldown_from_cast_end needs a gated spell with a cast time; '
+                         f'{spec.gated_spell} is instant, so its cooldown already starts at the cast')
+    ranged = records.field('Spell', spec.gated_spell, 'Attributes') & USES_RANGED_SLOT_ATTRIBUTE
+    return facts.cast_time_ms + (RANGED_SLOT_CAST_MS if ranged else 0)
+
+
 def cost_gate_aura_removal(records: Records, spec: CostGateSpec, facts) -> list[dict]:
     if spec.resource != 'cooldown' or not cooldown_starts_on_aura_removal(records, spec.gated_spell, facts):
         return []
@@ -4691,6 +4707,7 @@ def cost_gate_scenario(class_file: dict, spec: CostGateSpec) -> tuple[dict, list
     distance = dummy_placement(records, spec.spell, spec.dummy_distance,
                                spec.gated_spell if spec.target == TARGET else None)
     base = cost_gate_base(spec, facts)
+    cast_end_lead = cost_gate_cast_end_lead_ms(records, spec, facts)
     if spec.after_casts and not spec.resets and (spec.resource != 'cooldown'
                                                  or not 0 <= spec.after_wait_ms < cost_gate_levels(spec, base)[1]):
         raise ValueError(f'{spec.spell} after_casts needs a cooldown gate and an after_wait_ms below the beyond wait')
@@ -4785,8 +4802,8 @@ def cost_gate_scenario(class_file: dict, spec: CostGateSpec) -> tuple[dict, list
     def cooldown_wait(arm: CostGateArm) -> int:
         if spec.strike is not None:
             return int(arm.level) - spec.after_wait_ms - spec.strike.wait_ms * spec.strike.count
-        return int(arm.level) - (spec.after_wait_ms + spec.after_cast_gap_ms * len(after_casts(arm))
-                                 if after_casts(arm) else 0)
+        return int(arm.level) + cast_end_lead - (spec.after_wait_ms + spec.after_cast_gap_ms * len(after_casts(arm))
+                                                 if after_casts(arm) else 0)
 
     steps = base_steps(class_file) + [{'action': 'learn', 'actor': CASTER, 'spell': spec.gated_spell}]
     if spec.rooted_dummy:
@@ -4833,7 +4850,7 @@ def cost_gate_scenario(class_file: dict, spec: CostGateSpec) -> tuple[dict, list
             learned = True
         label = cost_gate_label(spec, arm.name)
         steps.append({'action': 'wait', 'label': f'{arm.name} global cooldown',
-                      'ms': SINGLE_TARGET_GCD_WAIT_MS + spec.arm_wait_ms})
+                      'ms': SINGLE_TARGET_GCD_WAIT_MS + spec.arm_wait_ms + cast_end_lead})
         if arm.setup or next_power_arm_on_cooldown(spec, arm, facts):
             steps.append({'action': 'reset_cooldown', 'actor': CASTER, 'spell': spec.gated_spell})
         opening = setup() if arm.setup and not arm.skip_setup else []
@@ -4987,6 +5004,10 @@ def cost_gate_scenario(class_file: dict, spec: CostGateSpec) -> tuple[dict, list
     if spec.location is not None:
         from metric_delta_options import location
         location.fixtures(class_file, spec, spec.location, scenario)
+    if cast_end_lead:
+        scenario['contract'] += (f' {spec.gated_spell} casts for {cast_end_lead} ms and its cooldown starts when the '
+                                 f'cast ends, so every attempt waits that much longer after its priming cast, and '
+                                 f'every arm starts that much later so the previous arm\'s cast has ended.')
     if spec.area_dummies:
         from metric_delta_options import area_dummies
         area_dummies.fixtures(class_file, spec, spec.area_dummies, scenario)
@@ -5020,7 +5041,15 @@ def cost_gate_spec(entry: dict) -> CostGateSpec:
                         cost_gate_extra_reads(entry), entry.get('only_arm'), cost_gate_priming_reads(entry),
                         cost_gate_area_dummies(entry), cost_gate_priming_arm_states(entry),
                         cost_gate_relocate_before_attempt(entry), cost_gate_rooted_dummy(entry),
-                        cost_gate_target_auras(entry), cost_gate_location(entry))
+                        cost_gate_target_auras(entry), cost_gate_location(entry),
+                        cost_gate_cooldown_from_cast_end(entry))
+
+
+def cost_gate_cooldown_from_cast_end(entry: dict) -> bool:
+    raw = entry.get('cooldown_from_cast_end', False)
+    if type(raw) is not bool:
+        raise ValueError(f'{entry["spell"]} cost_gate cooldown_from_cast_end is a boolean, not {raw!r}')
+    return raw
 
 
 def cost_gate_location(entry: dict) -> dict | None:
