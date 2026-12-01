@@ -4413,7 +4413,9 @@
         "labels": [
           "573334 effect_value 800868e0 #1",
           "573334 spell_duration 800868 #2",
-          "573334 max_stacks 800868 #3"
+          "573334 max_stacks 800868 #3",
+          "573334 behaviour_metric_delta blightcaps",
+          "573334 behaviour_metric_delta blightcaps_cap"
         ]
       }
     ],
@@ -5081,7 +5083,9 @@
   {
     "spell": 800921,
     "clause": "$?a520890[][]Requires Skulking",
-    "labels": [],
+    "labels": [
+      "800921 behaviour_metric_delta requires_skulking"
+    ],
     "kind": "claim"
   },
   {
@@ -6902,7 +6906,9 @@
       },
       {
         "claim": "$?s573307[ and applying Lethargy to them][]",
-        "labels": []
+        "labels": [
+          "570208 behaviour_metric_delta lethargy"
+        ]
       }
     ],
     "kind": "claim"

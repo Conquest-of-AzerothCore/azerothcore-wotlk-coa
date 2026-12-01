@@ -71,7 +71,8 @@ class aura_ascension_venomancer_event : public AuraScript
             case 503851: return damage && periodic && Chance(player,id);
             case 503854: return damage && Any(info,{800880,504705});
             case 503856: return (damage || healing) && Chance(player,id);
-            case 503919: case 573307: return damage && Named(info,804982);
+            case 503919: return damage && Named(info,804982);
+            case 573307: return damage && Any(info,{804982,570208});
             case 503976: return damage && critical && Any(info,{800869,803193,800880,504705});
             case 504355: return damage && Named(info,804983);
             case 504361: return damage && critical;

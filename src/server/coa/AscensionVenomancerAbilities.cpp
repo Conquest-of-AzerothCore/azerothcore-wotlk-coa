@@ -254,6 +254,8 @@ public:
             return;
         if (Named(info,804961) && damage)
             Cast(player,target,800884);
+        if (Named(info,800869) && player->HasAura(560282))
+            Cast(player,target,800868);
         if (Spender(info) && player->HasAura(707668))
             Cast(player,target,712455);
         if (Named(info,804961) && spell->GetScriptValue(631226) && !spell->GetScriptValue(631227))
