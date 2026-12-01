@@ -522,7 +522,7 @@
     "spell": 520739,
     "clause": "Fire at your target and enemies near them, dealing Ranged Weapon Damage plus ${$POWER1*0.03+$spa*0.185+$562322m2} Arcane damage, scaling with maximum mana.",
     "labels": [
-      "520739 effect_value #3"
+      "520739 effect_value 562322e1 #1"
     ],
     "kind": "claim"
   },
@@ -530,7 +530,7 @@
     "spell": 520739,
     "clause": "Deals ${$804995m1+$SP*0.182183} Arcane Damage",
     "labels": [
-      "520739 effect_value 804995e0 #1"
+      "520739 effect_value 804995e0 #2"
     ],
     "kind": "claim"
   },
@@ -538,7 +538,7 @@
     "spell": 520739,
     "clause": "and restores $804994s2% maximum mana for each Scattered Star.",
     "labels": [
-      "520739 effect_value 804994e1 #2"
+      "520739 effect_value 804994e1 #3"
     ],
     "kind": "claim"
   },
@@ -795,7 +795,7 @@
     "clause": "Fire a star-infused arrow hitting enemies in a line, dealing $s3% Ranged Weapon Damage plus ${$POWER1*.45} Arcane damage, scaling with maximum mana and applying Scattered Stars to them.",
     "labels": [
       "563725 effect_value e2 #0",
-      "563725 effect_value #3"
+      "563725 effect_value #1"
     ],
     "kind": "claim"
   },
@@ -809,7 +809,7 @@
     "spell": 563725,
     "clause": "$?s704797[ and increases your Arcane Damage dealt by $704797s1%.][] Lasts $d,",
     "labels": [
-      "563725 spell_duration 804378 #1"
+      "563725 spell_duration 804378 #2"
     ],
     "kind": "claim"
   },
@@ -817,7 +817,7 @@
     "spell": 563725,
     "clause": "stacking $u times.",
     "labels": [
-      "563725 max_stacks 804378 #2"
+      "563725 max_stacks 804378 #3"
     ],
     "kind": "claim"
   },
@@ -1198,7 +1198,7 @@
     "spell": 575051,
     "clause": "Unleash a stream of moonwell water on an ally that bounces to nearby allies, healing for ${$m1+$BH*.87} with each bounce reduced by ${($f1-1)*100* -1}%.",
     "labels": [
-      "575051 effect_value #0",
+      "575051 effect_value e0 #0",
       "575051 effect_value #1"
     ],
     "kind": "claim"
@@ -1278,7 +1278,7 @@
     "clause": "Fire an enchanted arrow, dealing $s3% Ranged Weapon Damage plus ${$m2+$POWER1*0.0385+$spa*0.25} as Arcane damage, increased further based on your maximum mana.",
     "labels": [
       "680589 effect_value e2 #1",
-      "680589 effect_value #4"
+      "680589 effect_value e1 #2"
     ],
     "kind": "claim",
     "text_source": {
@@ -1328,7 +1328,7 @@
     "spell": 680589,
     "clause": "$?s704797[ and increases your Arcane Damage dealt by $704797s1%.][] Lasts $d,",
     "labels": [
-      "680589 spell_duration 804378 #2"
+      "680589 spell_duration 804378 #3"
     ],
     "kind": "claim",
     "text_source": {
@@ -1346,7 +1346,7 @@
     "spell": 680589,
     "clause": "stacking $u times.",
     "labels": [
-      "680589 max_stacks 804378 #3"
+      "680589 max_stacks 804378 #4"
     ],
     "kind": "claim",
     "text_source": {
@@ -1411,7 +1411,7 @@
     "spell": 681545,
     "clause": "Unleash hidden blades upon nearby enemies, dealing ${$m1+0+$POWER1*0.03+$SP*0.3} Arcane damage scaling with maximum mana.",
     "labels": [
-      "681545 effect_value #3"
+      "681545 effect_value e0 #0"
     ],
     "kind": "claim"
   },
@@ -1419,7 +1419,7 @@
     "spell": 681545,
     "clause": "Consuming a Scattered Star reduces the remaining cooldown of Fan of Knives by $/1000;504024s2 sec.",
     "labels": [
-      "681545 effect_value 504024e1 #0"
+      "681545 effect_value 504024e1 #1"
     ],
     "kind": "claim"
   },
@@ -1433,7 +1433,7 @@
     "spell": 681545,
     "clause": "$?s704797[ and increases your Arcane Damage dealt by $704797s1%.][] Lasts $d,",
     "labels": [
-      "681545 spell_duration 804378 #1"
+      "681545 spell_duration 804378 #2"
     ],
     "kind": "claim"
   },
@@ -1441,7 +1441,7 @@
     "spell": 681545,
     "clause": "stacking $u times.",
     "labels": [
-      "681545 max_stacks 804378 #2"
+      "681545 max_stacks 804378 #3"
     ],
     "kind": "claim"
   },
@@ -3014,7 +3014,7 @@
     "clause": "Strike an enemy for $s3% Weapon Damage plus ${$m2+$POWER1*0.042+$spa*0.3} Arcane Damage, increased further based on your maximum mana.",
     "labels": [
       "802473 effect_value e2 #1",
-      "802473 effect_value #4"
+      "802473 effect_value e1 #2"
     ],
     "kind": "claim"
   },
@@ -3028,7 +3028,7 @@
     "spell": 802473,
     "clause": "$?s704797[ and increases your Arcane Damage dealt by $704797s1%.][] Lasts $d,",
     "labels": [
-      "802473 spell_duration 804378 #2"
+      "802473 spell_duration 804378 #3"
     ],
     "kind": "claim"
   },
@@ -3036,7 +3036,7 @@
     "spell": 802473,
     "clause": "stacking $u times.",
     "labels": [
-      "802473 max_stacks 804378 #3"
+      "802473 max_stacks 804378 #4"
     ],
     "kind": "claim"
   },
@@ -3349,7 +3349,7 @@
     "clause": "Fire an enchanted arrow, dealing $s2% Ranged Weapon Damage plus ${$801977m1+$801977ppl1+$POWER1*.09} Arcane damage, scaling further based on your maximum mana.",
     "labels": [
       "804469 effect_value e1 #0",
-      "804469 effect_value #3"
+      "804469 effect_value 801977e0 #1"
     ],
     "kind": "claim",
     "text_source": {
@@ -3383,7 +3383,7 @@
     "spell": 804469,
     "clause": "Deals ${$804995m1+$SP*0.182183} Arcane Damage",
     "labels": [
-      "804469 effect_value 804995e0 #1"
+      "804469 effect_value 804995e0 #2"
     ],
     "kind": "claim",
     "text_source": {
@@ -3401,7 +3401,7 @@
     "spell": 804469,
     "clause": "and restores $804994s2% maximum mana for each Scattered Star.",
     "labels": [
-      "804469 effect_value 804994e1 #2"
+      "804469 effect_value 804994e1 #3"
     ],
     "kind": "claim",
     "text_source": {
@@ -3421,7 +3421,7 @@
     "labels": [
       "575334 effect_value #0",
       "575334 effect_radius e0 #1",
-      "575334 effect_value #3"
+      "575334 effect_value e0 #2"
     ],
     "kind": "claim"
   },
@@ -3429,7 +3429,7 @@
     "spell": 575334,
     "clause": "and dispel $s2 harmful magic effect from them.",
     "labels": [
-      "575334 effect_value e1 #2"
+      "575334 effect_value e1 #3"
     ],
     "kind": "claim"
   },
@@ -3514,7 +3514,7 @@
     "clause": "In addition, consuming Scattered Stars now heals up to $801401i allies around the target for ${($801401m1+$801401ppl1+$bh*0.149749)*((100+$887014ppl3)/100)}.",
     "labels": [
       "802203 effect_value #1",
-      "802203 effect_value #2"
+      "802203 effect_value 801401e0 #2"
     ],
     "kind": "claim"
   },
@@ -3852,8 +3852,8 @@
     "labels": [
       "806816 effect_value #7",
       "806816 effect_radius 807992e0 #8",
-      "806816 aura_amplitude_ms #9",
-      "806816 effect_value #10"
+      "806816 aura_amplitude_ms #10",
+      "806816 effect_value 807992e0 #9"
     ],
     "kind": "claim"
   },
@@ -3959,7 +3959,7 @@
     "spell": 805563,
     "clause": "Strike an enemy with precision, dealing ${($m1+$POWER1*0.1)+$SP*1+$AP*1} Arcane damage, increased further based on your maximum mana.",
     "labels": [
-      "805563 effect_value #3"
+      "805563 effect_value e0 #1"
     ],
     "kind": "claim"
   },
@@ -3967,9 +3967,9 @@
     "spell": 805563,
     "clause": "Increases your dealt to the enemy by $s2% for $d.",
     "labels": [
-      "805563 effect_value e1 #1",
-      "805563 aura_amount e1 #1",
-      "805563 aura_duration_ms #2"
+      "805563 effect_value e1 #2",
+      "805563 aura_amount e1 #2",
+      "805563 aura_duration_ms #3"
     ],
     "kind": "claim"
   },

@@ -12,7 +12,8 @@ from stack import class_mask, family_flags
 from tooltip import COLOR_CODE, Displayed, Records, Unreadable, read_tooltip
 from triggers import (COOLDOWN_DELTA_KIND, DURATION_DELTA_KIND, cooldown_label, duration_label,
                       shares_cooldown_aura, trigger_label)
-from values import EFFECT_KINDS, EFFECTS, TARGET, Expectation, armed_for, dataset, facts_of, structure_stats
+from values import (EFFECT_KINDS, EFFECTS, TARGET, Expectation, armed_for, dataset, disabled_foreign_effects,
+                    facts_of, structure_stats)
 
 UNMODELLED = 'unmodelled: '
 CLOSED = 'closed: '
@@ -869,9 +870,13 @@ def plan_probes(class_file: dict, records: Records, effect: PassiveEffect, plan:
         return [probe(None)]
     if effect.targets:
         probes = []
+        disabled = disabled_foreign_effects(class_file)
         for target in effect.targets:
             reason = ''
-            if plan.metric == 'spell_effect_value' and not records.field(
+            if plan.metric == 'spell_effect_value' and (target.spell_id, plan.fields['effect']) in disabled:
+                reason = UNMODELLED + (f'effect {plan.fields["effect"]} of target {target.spell_id} is disabled by a '
+                                       'server correction (class file disabled_foreign_effects)')
+            elif plan.metric == 'spell_effect_value' and not records.field(
                     'Spell', target.spell_id, f'Effect[{plan.fields["effect"]}]'):
                 reason = UNMODELLED + f'target {target.spell_id} has no effect {plan.fields["effect"]}'
             elif plan.metric == 'spell_power_cost':

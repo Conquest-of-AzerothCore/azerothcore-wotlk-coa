@@ -1212,5 +1212,34 @@ class RangedHasteModelTest(unittest.TestCase):
         self.assertIsNone(self.model(self.HEARTSEEKING_BOLT, armed={}))
 
 
+class DisabledForeignEffectProbeTest(unittest.TestCase):
+    TARGET_SPELL = 43
+
+    class EveryEffectExists:
+        def field(self, table_name, identity, name):
+            return 64
+
+    def probes(self, disabled, effect=1):
+        from passives import PassiveEffect, plan_probes
+        passive = PassiveEffect(spell_id=42, effect=0, aura=108, misc=0, misc_b=0, family='P1', token=None, plans=(),
+                                targets=(PassiveTarget(self.TARGET_SPELL, 'Target', True, True),), reason='')
+        class_file = {'disabled_foreign_effects': [{'spell': spell, 'effect': index, 'reason': 'seeded'}
+                                                   for spell, index in disabled]}
+        return plan_probes(class_file, self.EveryEffectExists(), passive,
+                           MetricPlan('spell_effect_value', {'effect': effect}, 'add'))
+
+    def test_a_listed_target_effect_is_not_read(self):
+        (probe,) = self.probes({(self.TARGET_SPELL, 1)})
+        self.assertEqual(probe.reason, f'unmodelled: effect 1 of target {self.TARGET_SPELL} is disabled by a server '
+                                       'correction (class file disabled_foreign_effects)')
+
+    def test_without_the_entry_the_target_effect_is_read(self):
+        for disabled in (set(), {(self.TARGET_SPELL, 2)}, {(self.TARGET_SPELL + 1, 1)}):
+            with self.subTest(disabled=disabled):
+                (probe,) = self.probes(disabled)
+                self.assertEqual(probe.reason, '')
+                self.assertEqual(probe.fields, {'effect': 1, 'spell': self.TARGET_SPELL})
+
+
 if __name__ == '__main__':
     unittest.main()
