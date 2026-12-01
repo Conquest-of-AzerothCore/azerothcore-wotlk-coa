@@ -25,3 +25,7 @@ never renumbered once published. Decisions that bind every class stay in `docs/a
 | [0016](0016-venomancer-rotfang-pierces-resistances.md) | Rotfang pierces resistances | accepted |
 | [0017](0017-venomancer-toxic-expulsion-casts-its-slime-at-the-target.md) | Toxic Expulsion casts its slime at the target | accepted |
 | [0018](0018-venomancer-beetle-slime-strikes-at-most-ten-enemies.md) | Beetle Slime strikes at most ten enemies | accepted |
+| [0019](0019-venomancer-brood-trap-roots-players-for-six-seconds.md) | Brood Trap roots players for six seconds | accepted |
+| [0020](0020-venomancer-avatar-of-shadra-copies-a-self-heal-once.md) | Avatar of Shadra copies a self heal once | accepted |
+| [0021](0021-venomancer-chrysalis-releases-twelve-heals.md) | Chrysalis releases twelve heals | accepted |
+| [0022](0022-venomancer-weakening-and-blight-venom-scale-with-spell-power.md) | Weakening Venom and Blight Venom scale with spell power | accepted |

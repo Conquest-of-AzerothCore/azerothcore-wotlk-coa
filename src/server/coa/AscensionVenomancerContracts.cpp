@@ -382,7 +382,7 @@ public:
     void ModifySpellEffectBaseValue(Unit const* caster, SpellInfo const* info, uint8 index, float& value) override
     {
         if (index == EFFECT_0)
-            ScaleRejuvenatingVenomBaseValue(caster, info, value);
+            ScaleVenomPeriodicBaseValue(caster, info, value);
         Player* player = Owner(caster);
         if (!player && caster && info && info->Id == EnvenomedJet && std::isfinite(value))
         {
