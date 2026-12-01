@@ -29329,6 +29329,73 @@
       "observe_source": "Beetle Pheromones 803655 Effect[0] aura 22 and Effect[1] aura 29 on TARGET_UNIT_TARGET_ALLY, DurationIndex 30 = 1800000 ms ($d, SpellDuration.dbc, below the 3600000 ms accelerated cap), instant, Range 40 yd. One real cast at a grouped ally: the aura of the caster is on the ally when read 1691900 to 1692400 ms after the cast (game time; 1620000 ms is 10% under) and gone when read 1871900 to 1872400 ms after it (1980000 ms is 10% over). Control (before): no cast, absent. Reference search 2026-12-01 (coa-history spell, 186 logs): 803655: 10 casts, 10 aura applications and 7 removals in 5 logs; ~/CoaServer/reference snapshots (advancement.tsv, bindmysoul, sidekick) carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
     },
     {
+      "spell": 803655,
+      "name": "Beetle Pheromones (does not stack with Greater Beetle Pheromones 803657)",
+      "kind": "metric_delta",
+      "variant": "no_stack",
+      "label_suffix": "no_stack",
+      "quote": "Does not stack with other similar effects.",
+      "trigger_spell": 803655,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1
+      },
+      "setup_casts": [
+        803657
+      ],
+      "setup_in_before": true,
+      "setup_wait_ms": 1600,
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 309,
+      "expected": 309,
+      "expected_gain": 0,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "data/sql/updates/pending_db_world/rev_20260922_01_venomancer_pheromones.sql: spell_group 1138 lists Beetle Pheromones 803651 (first rank of its chain, 803655 is the level 60 rank, AscensionSpellProgressionData.h:2312; the SQL comment says rank chains resolve through spell_ranks) and Greater Beetle Pheromones 803657; rev_20261009_50_coa_class_buff_categories.sql: spell_group 2110004 (stack_rule 1 SPELL_GROUP_STACK_RULE_EXCLUSIVE, armor and all attributes) lists 803651, 803657 and the other classes' equivalent buffs. 803655 and 803657 grant the same armor 285 (Effect[0] aura 22, BasePoints 284 + 1) and 12 to every primary stat (Effect[1] aura 29, BasePoints 11 + 1): armor 309 on the ally with the 24 from Agility (Player::UpdateArmor adds GetStat(STAT_AGILITY) * 2). Both phases cast Greater Beetle Pheromones 803657 first (setup cast, the ally is grouped and reads armor 309 before the trigger); the after phase then casts Beetle Pheromones 803655 at the ally: the armor must stay 309 (gain 0), not 618. The armor entry of the same spell proves the cast alone gives 309, so a cast that does nothing is told apart. Reference search 2026-12-01: coa-history spell 803655: see notes.md; the installed /srv/coa/server-data/dbc Spell.dbc and the pending SQL govern."
+    },
+    {
+      "spell": 803655,
+      "name": "Beetle Pheromones (does not stack with Greater Beetle Pheromones 803657: melee damage read)",
+      "kind": "hit_ratio",
+      "variant": "no_stack_damage",
+      "label_suffix": "no_stack_damage",
+      "quote": "Does not stack with other similar effects.",
+      "expected": 1.0,
+      "metric": "melee_damage_total",
+      "swing_hand": 0,
+      "refresh": true,
+      "critical": false,
+      "trials": 79,
+      "parts": 24,
+      "control": {
+        "auras": [
+          [
+            803657,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            803657,
+            1
+          ],
+          [
+            803655,
+            1
+          ]
+        ]
+      },
+      "expected_source": "Beetle Pheromones 803655 and Greater Beetle Pheromones 803657 each give +285 armor (Effect[0] aura 22) and +12 to every primary stat (Effect[1] aura 29) and share spell_group 1138 (rev_20260922_01_venomancer_pheromones.sql, one Pheromone per recipient) and spell_group 2110004 (rev_20261009_50_coa_class_buff_categories.sql, SPELL_GROUP_STACK_RULE_EXCLUSIVE). At the reference stats attack power is level x 2 + Strength + Agility - 20 = 238 (reference_stats attack_power 238, StatSystem.cpp Player::UpdateAttackPowerAndDamage), so +12 Strength and +12 Agility add 24 attack power and a plain main-hand dagger swing (28.46 to 45.46, 1600 ms, mean 36.96 + 238 / 14 x 1.6 = 64.16) gains 24 / 14 x 1.6 = 2.74, +4.3%. Plain main-hand white hits at the dummy with Greater Beetle Pheromones alone (control) and with Beetle Pheromones too (treatment): the clause says it does not stack, so the mean ratio is 1.0 (bonus 0 within the 2 point band); a stacked reading would be about +4.3%. The dummy's armor and the class tuning aura cancel in the ratio.",
+      "min_trials": 79
+    },
+    {
       "spell": 803657,
       "name": "Greater Beetle Pheromones (the aura lasts 30 minutes: held at 28.2 minutes and gone by 31.2 minutes)",
       "kind": "metric_delta",
@@ -29366,6 +29433,73 @@
         "allies": 1
       },
       "observe_source": "Greater Beetle Pheromones 803657 Effect[0] aura 22 and Effect[1] aura 29 on TARGET_UNIT_CASTER_AREA_RAID (radius index 23 = 40 yd), DurationIndex 30 = 1800000 ms ($d, SpellDuration.dbc, below the 3600000 ms accelerated cap), instant. One real cast with a grouped ally in range: the aura of the caster is on the ally when read 1691900 to 1692400 ms after the cast (game time; 1620000 ms is 10% under) and gone when read 1871900 to 1872400 ms after it (1980000 ms is 10% over). Control (before): no cast, absent. Reference search 2026-12-01 (coa-history spell, 186 logs): 803657: 179 casts, 1033 aura applications and 875 removals in 51-57 logs; ~/CoaServer/reference snapshots (advancement.tsv, bindmysoul, sidekick) carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 803657,
+      "name": "Greater Beetle Pheromones (does not stack with Beetle Pheromones 803655)",
+      "kind": "metric_delta",
+      "variant": "no_stack",
+      "label_suffix": "no_stack",
+      "quote": "Does not stack with other similar effects.",
+      "trigger_spell": 803657,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1
+      },
+      "setup_casts": [
+        803655
+      ],
+      "setup_in_before": true,
+      "setup_wait_ms": 1600,
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 309,
+      "expected": 309,
+      "expected_gain": 0,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "data/sql/updates/pending_db_world/rev_20260922_01_venomancer_pheromones.sql: spell_group 1138 lists Beetle Pheromones 803651 (first rank of its chain, 803655 is the level 60 rank, AscensionSpellProgressionData.h:2312; the SQL comment says rank chains resolve through spell_ranks) and Greater Beetle Pheromones 803657; rev_20261009_50_coa_class_buff_categories.sql: spell_group 2110004 (stack_rule 1 SPELL_GROUP_STACK_RULE_EXCLUSIVE, armor and all attributes) lists 803651, 803657 and the other classes' equivalent buffs. 803655 and 803657 grant the same armor 285 (Effect[0] aura 22, BasePoints 284 + 1) and 12 to every primary stat (Effect[1] aura 29, BasePoints 11 + 1): armor 309 on the ally with the 24 from Agility (Player::UpdateArmor adds GetStat(STAT_AGILITY) * 2). Both phases cast Beetle Pheromones 803655 first (setup cast, the ally is grouped and reads armor 309 before the trigger); the after phase then casts Greater Beetle Pheromones 803657 at the ally: the armor must stay 309 (gain 0), not 618. The armor entry of the same spell proves the cast alone gives 309, so a cast that does nothing is told apart. Reference search 2026-12-01: coa-history spell 803657: see notes.md; the installed /srv/coa/server-data/dbc Spell.dbc and the pending SQL govern."
+    },
+    {
+      "spell": 803657,
+      "name": "Greater Beetle Pheromones (does not stack with Beetle Pheromones 803655: melee damage read)",
+      "kind": "hit_ratio",
+      "variant": "no_stack_damage",
+      "label_suffix": "no_stack_damage",
+      "quote": "Does not stack with other similar effects.",
+      "expected": 1.0,
+      "metric": "melee_damage_total",
+      "swing_hand": 0,
+      "refresh": true,
+      "critical": false,
+      "trials": 79,
+      "parts": 24,
+      "control": {
+        "auras": [
+          [
+            803655,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            803655,
+            1
+          ],
+          [
+            803657,
+            1
+          ]
+        ]
+      },
+      "expected_source": "Greater Beetle Pheromones 803657 and Beetle Pheromones 803655 each give +285 armor (Effect[0] aura 22) and +12 to every primary stat (Effect[1] aura 29) and share spell_group 1138 (rev_20260922_01_venomancer_pheromones.sql, one Pheromone per recipient) and spell_group 2110004 (rev_20261009_50_coa_class_buff_categories.sql, SPELL_GROUP_STACK_RULE_EXCLUSIVE). At the reference stats attack power is level x 2 + Strength + Agility - 20 = 238 (reference_stats attack_power 238, StatSystem.cpp Player::UpdateAttackPowerAndDamage), so +12 Strength and +12 Agility add 24 attack power and a plain main-hand dagger swing (28.46 to 45.46, 1600 ms, mean 36.96 + 238 / 14 x 1.6 = 64.16) gains 24 / 14 x 1.6 = 2.74, +4.3%. Plain main-hand white hits at the dummy with Beetle Pheromones alone (control) and with Greater Beetle Pheromones too (treatment): the clause says it does not stack, so the mean ratio is 1.0 (bonus 0 within the 2 point band); a stacked reading would be about +4.3%. The dummy's armor and the class tuning aura cancel in the ratio.",
+      "min_trials": 79
     },
     {
       "spell": 807759,
