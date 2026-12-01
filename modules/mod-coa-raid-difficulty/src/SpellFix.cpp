@@ -113,6 +113,19 @@ namespace
                 info->AttributesEx3 |= SPELL_ATTR3_ALWAYS_HIT;
         }
     };
+
+    class coa_kaldros_dispellable_debuff : public GlobalScript
+    {
+    public:
+        coa_kaldros_dispellable_debuff() : GlobalScript("coa_kaldros_dispellable_debuff",
+            {GLOBALHOOK_ON_LOAD_SPELL_CUSTOM_ATTR}) { }
+
+        void OnLoadSpellCustomAttr(SpellInfo* info) override
+        {
+            if (info->Id == 700145)
+                info->Dispel = DISPEL_MAGIC;
+        }
+    };
 }
 
 void AddCoaSpellFixScripts()
@@ -121,4 +134,5 @@ void AddCoaSpellFixScripts()
     new coa_dragon_sleep_mechanic();
     new coa_spectral_bomb_interrupt();
     new coa_mandokir_unavoidable_strikes();
+    new coa_kaldros_dispellable_debuff();
 }
