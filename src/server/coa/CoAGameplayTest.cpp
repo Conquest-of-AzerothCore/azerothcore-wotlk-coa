@@ -1434,6 +1434,7 @@ struct Actor
     std::map<uint32, uint32> clientCastTimeMs;
     std::map<uint32, uint32> clientAttributes;
     std::map<uint32, uint32> clientSpellTargets;
+    std::map<uint32, int32> spellStartUnitTarget;
     std::map<uint32, uint32> questQueryFlags;
     std::map<uint32, uint32> questQueryFirstChoiceItem;
     std::map<uint32, std::string> questQueryResponse;
@@ -1512,8 +1513,32 @@ bool ClientCooldownReady(Actor const& actor, uint32 spell, uint64 now)
     return true;
 }
 
+void ObserveSpellStartTarget(Actor& actor, WorldPacket const& packet)
+{
+    WorldPacket start(packet);
+    ObjectGuid itemOrCaster;
+    ObjectGuid caster;
+    uint32 spell;
+    uint32 targetMask;
+    start >> itemOrCaster.ReadAsPacked() >> caster.ReadAsPacked();
+    start.read_skip<uint8>();
+    start >> spell;
+    start.read_skip<uint32>();
+    start.read_skip<int32>();
+    start >> targetMask;
+    ObjectGuid target;
+    if (targetMask & TARGET_FLAG_UNIT)
+        start >> target.ReadAsPacked();
+    actor.spellStartUnitTarget[spell] = target ? 1 : 0;
+}
+
 void ObserveSpellCasts(Actor& actor, WorldPacket const& packet)
 {
+    if (packet.GetOpcode() == SMSG_SPELL_START)
+    {
+        ObserveSpellStartTarget(actor, packet);
+        return;
+    }
     if (packet.GetOpcode() != SMSG_SPELL_GO)
         return;
     WorldPacket response(packet);
@@ -4416,6 +4441,12 @@ private:
             Actor& actor = _actors.at(step.get<std::string>("actor"));
             auto itr = actor.clientCastTimeMs.find(step.get<uint32>("spell"));
             return itr == actor.clientCastTimeMs.end() ? -1 : int64(itr->second);
+        }
+        if (metric == "spell_start_unit_target")
+        {
+            Actor& actor = _actors.at(step.get<std::string>("actor"));
+            auto itr = actor.spellStartUnitTarget.find(step.get<uint32>("spell"));
+            return itr == actor.spellStartUnitTarget.end() ? -1 : itr->second;
         }
         if (metric == "client_spell_targets")
         {
