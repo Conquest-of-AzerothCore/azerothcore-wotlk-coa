@@ -1826,7 +1826,9 @@
   {
     "spell": 574354,
     "clause": "While Blight Venom is active, your auto attacks now have a $h% chance to apply it.",
-    "labels": [],
+    "labels": [
+      "574354 proc_rate"
+    ],
     "kind": "claim",
     "reason": "needs new kind: attempt_auras refused on an attack proc"
   },
@@ -4868,7 +4870,7 @@
       {
         "claim": "to up to $i enemies at target location",
         "labels": [
-          "800910 effect_value #0"
+          "800910 behaviour_metric_delta decay_cap"
         ]
       },
       {
@@ -4898,7 +4900,9 @@
       },
       {
         "claim": "that will explode after 2 sec,",
-        "labels": []
+        "labels": [
+          "800910 behaviour_metric_delta mushroom_fuse"
+        ]
       }
     ],
     "kind": "claim"
@@ -5404,7 +5408,9 @@
       },
       {
         "claim": "Lay a clutch of eggs in front of you",
-        "labels": []
+        "labels": [
+          "803525 behaviour_metric_delta eggs_front"
+        ]
       }
     ],
     "kind": "claim"
@@ -5850,8 +5856,7 @@
     "spell": 804964,
     "clause": "increasing your chance to trigger Venoms by $s1%,",
     "labels": [
-      "804964 effect_value e0 #1",
-      "804964 aura_amount e0 #1"
+      "805776 proc_rate with 804964"
     ],
     "kind": "claim"
   },
@@ -6132,7 +6137,7 @@
     "spell": 572869,
     "clause": "After $807153t1 sec,",
     "labels": [
-      "572869 aura_amplitude_ms #2"
+      "572869 behaviour_metric_delta spore_delay"
     ],
     "kind": "claim"
   },
@@ -6148,7 +6153,9 @@
       },
       {
         "claim": "that explodes after 2 sec,",
-        "labels": []
+        "labels": [
+          "572869 behaviour_metric_delta spore_fuse"
+        ]
       }
     ],
     "kind": "claim"
@@ -6271,7 +6278,9 @@
       },
       {
         "claim": "that explodes after 2 sec,",
-        "labels": []
+        "labels": [
+          "504543 behaviour_metric_delta sporelord_fuse"
+        ]
       }
     ],
     "kind": "claim"

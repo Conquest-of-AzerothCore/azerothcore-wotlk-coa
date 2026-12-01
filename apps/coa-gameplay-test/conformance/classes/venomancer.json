@@ -1123,6 +1123,123 @@
           "$s1"
         ]
       ]
+    },
+    {
+      "aura": 574354,
+      "name": "Vulnerability (auto attacks apply Blight Venom)",
+      "tooltip": "|cFF66DDFFLevel 40 Passive|r\r\nWhile |cffffffffBlight Venom|r is active, your auto attacks now have a $h% chance to apply it.\r\n\r\nIn addition, your offensive critical strikes now increase the target's spell damage taken by $572056s1% for $572056d.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "trigger": {
+        "action": "attack",
+        "spell": 0
+      },
+      "trial_hand": "both",
+      "residual_target": 0.001,
+      "min_detectable": 5,
+      "min_parts": 2,
+      "trigger_text": "your auto attacks",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 805896,
+      "events_per_proc": 1,
+      "proc_spell_source": "574354 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL EffectTriggerSpell 805896 (Blight Venom periodic damage helper, aura 3, 6000 ms); AscensionVenomancerEvents.cpp:195-196 casts 805896 at the target on an auto-attack proc event while Blight Venom 805776 is active; Spell.dbc.",
+      "handler": "spell_proc row rev_20260910_14_venomancer_completion.sql (574354: ProcFlags 1048575, SpellTypeMask 7, SpellPhaseMask 2 HIT, HitMask 32767, AttributesMask 2) with Chance 100 after rev_20261003_10_coa_script_rolled_proc_chance.sql, so the script roll is the only one; aura_ascension_venomancer_event CheckProc AscensionVenomancerEvents.cpp:85-86 accepts a damaging auto attack (main or off hand) while 805776 is held and Chance(player, 574354) rolls roll_chance_i(ProcChance 10) (AscensionVenomancer.cpp:220-229), or any damaging critical strike without the roll. Both daggers of the Stalking set (2534, 1600 ms each) swing, so every landed swing of either hand is a trial. Reference search 2026-12-01 (coa-history spell, 186 logs): 574354: 0 events (passive); 572056 Vulnerable: 2 applications and 3 refreshes in 2 logs; ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "dbc": {
+        "574354": {
+          "ProcChance": 10,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "574354": {
+          "SchoolMask": 0,
+          "SpellFamilyName": 0,
+          "SpellFamilyMask0": 0,
+          "SpellFamilyMask1": 0,
+          "SpellFamilyMask2": 0,
+          "ProcFlags": 1048575,
+          "SpellTypeMask": 7,
+          "SpellPhaseMask": 2,
+          "HitMask": 32767,
+          "AttributesMask": 2,
+          "DisableEffectsMask": 0,
+          "Chance": 100,
+          "Cooldown": 0
+        }
+      },
+      "internal_cooldown_ms": 0,
+      "held_casts": [
+        {
+          "spell": 805776,
+          "power": 1000,
+          "source": "the condition the tooltip names (\"While Blight Venom is active\"), not the subject: Blight Venom 805776 (DurationIndex 367 = 7200000 ms) is cast for real before the baseline swings, so the baseline (passive unlearned) and the treatment both hold it"
+        }
+      ],
+      "uncritical_swings": {
+        "source": "AscensionVenomancerEvents.cpp:85-86 accepts any damaging critical strike without the 10% roll and :195-196 then casts 805896 for a critical auto attack, so a critical swing would add an unrolled event"
+      }
+    },
+    {
+      "aura": 805776,
+      "name": "Blight Venom (with Noxious Empowerment)",
+      "tooltip": "Activate |cffffffffBlight Venom|r for $d, giving your harmful spells and abilities a $h% chance to poison an enemy dealing ${($805896d*1000/$805896T1)*($805896m1*$<scalingbp>+$SP*.18)} Shadow Damage over $805896d.\r\n\r\nYou can have a maximum of 2 unique |cffffffffVenoms|r active at a time.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "cast_self_buff": true,
+      "cast_self_buff_power": 1000,
+      "trigger": {
+        "action": "cast",
+        "spell": 502903
+      },
+      "trial_casts": true,
+      "residual_target": 0.001,
+      "min_detectable": 10,
+      "min_parts": 10,
+      "trigger_text": "your casts",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 805896,
+      "events_per_proc": 1,
+      "proc_spell_source": "805776 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL EffectTriggerSpell 805896 (Blight Venom helper 805896 (periodic damage aura 3)); Spell.dbc.",
+      "handler": "spell_proc row rev_20260916_50_venomancer_venom_activation_procs.sql (805776: ProcFlags 87312, SpellTypeMask 7, SpellPhaseMask 1 CAST, Chance 0 after rev_20260919_20_coa_proc_chance_parity.sql so the DBC ProcChance 30 governs) with aura_ascension_venomancer_venom_proc (AscensionVenomancerVenomProcs.cpp:CheckCast, Trigger: a non-triggered cast of the owner at cast phase casts the helper 805896; the roll is the core ProcChance roll, so a completed trigger cast is one trial whether it hits or not). The trigger is Venom Fang 502903 (instant, 35 Energy, hostile). The activation is cast for real before the trials (cast_self_buff, 2 h duration). Reference search 2026-11-30 (coa-history spell, 186 logs): 805776: 52 cast starts and 51 applications in 32 logs; 805896: 193196 periodic damage events in 88 logs; installed /srv/coa/server-data/dbc Spell.dbc governs. Noxious Empowerment 804964 raises that core roll by a flat SPELLMOD_CHANCE_OF_SUCCESS (Effect[0] aura 107, MiscValue 18, BasePoints 49 + 1 = 50 = $s1, class mask word 2 268435456 = SpellFamilyFlags[2] of 805776), so the chance is 30 + 50 = 80; coa-history: 804964 0 events in 186 logs.",
+      "dbc": {
+        "805776": {
+          "ProcChance": 30,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "805776": {
+          "SchoolMask": 0,
+          "SpellFamilyName": 0,
+          "SpellFamilyMask0": 0,
+          "SpellFamilyMask1": 0,
+          "SpellFamilyMask2": 0,
+          "ProcFlags": 87312,
+          "SpellTypeMask": 7,
+          "SpellPhaseMask": 1,
+          "HitMask": 0,
+          "AttributesMask": 0,
+          "DisableEffectsMask": 0,
+          "Chance": 0,
+          "Cooldown": 0
+        }
+      },
+      "internal_cooldown_ms": 0,
+      "chance_modifiers": [
+        [
+          804964,
+          "$s1"
+        ]
+      ],
+      "modifier_casts": {
+        "spell": 804964,
+        "power": 2000,
+        "source": "Noxious Empowerment 804964 is an active 12000 ms Enrage (DurationIndex 29, RecoveryTime 180000 ms, CasterAuraSpell 800841 Spider Form set as its cast condition, 20% of base mana): its Effect[0] aura 107 MiscValue 18 SPELLMOD_CHANCE_OF_SUCCESS BasePoints 49 + 1 = 50 ($s1) with class mask word 2 = 268435456 = SpellFamilyFlags[2] of Blight Venom 805776 (SpellFamilyName 35), raising the core ProcChance roll of the Venom (30 + 50 = 80); a harness set_aura of 804964 would be the subject itself (guide 3.4), so it is cast for real"
+      }
     }
   ],
   "triggers": [],
@@ -31076,6 +31193,132 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "Serpent's Fang 552783 casts the heal 560202 at the target's position (AscensionVenomancerSerpentFang.cpp OnSpellHitResult, TRIGGERED_FULL_MASK; Effect[0] SPELL_EFFECT_HEAL, TargetA changed to TARGET_DEST_DEST, EffectRadiusIndex 18, MaxAffectedTargets 5). The tooltip ${$560202m1+$560202ppl1+$bh*0.42} adds $560202m1 = 44 + [1..3] (45..47) and $560202ppl1 = 1.89 x (60 - 4) = 105.84 per-level points, so [150.84, 152.84] at healing power 0 (value verdict 552783 560202e0 #2: 151.84 expected, 57.5 measured). The stock CalcValue clamps the level to the rank MaxLevel 10: int(1.89 x 6) = 11, so the engine rolls 44 + 11 + [1..3] = [56, 58]. A grouped ally (health 500 to 200000, so it can be healed) stands near the target; the caster reads the 560202 heals on it 3500 ms after the cast; control: 0 before the cast. Precondition 984954 prevents critical hits. Reference search 2026-12-01 (coa-history spell 552783: 98 SPELL_DAMAGE events in 7 logs, min 11, max 4137, mean 1443 (aggregates, no spell power contrast)); ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 504543,
+      "name": "Mushroom (the Sporelord Mushrooms explode 2 s after they spawn)",
+      "kind": "spawn_fuse",
+      "variant": "sporelord_fuse",
+      "label_suffix": "sporelord_fuse",
+      "quote": "that explodes after 2 sec,",
+      "talent": 804989,
+      "trigger_spell": 504344,
+      "entry": 506018,
+      "fuse_spell": 504543,
+      "fuse_caster": "owner",
+      "expected_ms": 2000,
+      "casts": 1,
+      "control_casts": 1,
+      "settle_ms": 4000,
+      "cast_power": 1500,
+      "observe_source": "Sporelord 804989 pulls the Mushroom text @s:504543:0@ (\"Drop a Mushroom near the target that explodes after 2 sec,\"), so the entry quotes 504543. Fungal Assailant 504344 is cast at the dummy once without Sporelord (control: a Fungarian, no Mushroom) and once with it: AscensionVenomancerAbilities.cpp:379 spawns three Mushrooms below the target. The Mushroom 506018 (AscensionVenomancerSummons.cpp:36-53, a 10000 ms timed summon of the caster) schedules Detonate at 2000 ms on spawn (Summons.cpp:161-162) and at that event the OWNER (the player) casts 504543 at every valid enemy within the 504543 radius (Summons.cpp:197-205), then despawns; so the fuse read is the first 504543 cast of any source (fuse_caster owner), against the first spawn of 506018 on the encounter timeline. Band 2000 +- 100 ms (G-19, 5%) excludes no explosion, an explosion at the spawn (0 ms) and a fuse 10% off (1800, 2200). Reference search 2026-12-01 (coa-history spell 504543: 5616 SPELL_DAMAGE by players in 6 logs, the Mushroom damage is logged under the player, consistent with the owner cast; 807153: 391 applications in 7 logs; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 800910,
+      "name": "Decay (the dropped Mushroom explodes 2 s after it spawns)",
+      "kind": "spawn_fuse",
+      "variant": "mushroom_fuse",
+      "label_suffix": "mushroom_fuse",
+      "quote": "that will explode after 2 sec,",
+      "trigger_spell": 800910,
+      "entry": 506018,
+      "fuse_spell": 504543,
+      "fuse_caster": "owner",
+      "expected_ms": 2000,
+      "casts": 1,
+      "control_casts": 1,
+      "settle_ms": 4500,
+      "cast_power": 1500,
+      "observe_source": "Decay 800910 (CastingTimeIndex 19 = 2500 ms) drops the Mushroom itself (Effect[1] TRIGGER_SPELL 680764, AscensionVenomancerAbilities.cpp:351), so there is no talent: the control cast comes before Decay is learned and is refused (no spawn, no 504543), the treatment cast after the learn. The Mushroom 506018 (AscensionVenomancerSummons.cpp:36-53, a 10000 ms timed summon of the caster) schedules Detonate at 2000 ms on spawn (Summons.cpp:161-162) and at that event the OWNER (the player) casts 504543 at every valid enemy within the 504543 radius (Summons.cpp:197-205), then despawns; so the fuse read is the first 504543 cast of any source (fuse_caster owner), against the first spawn of 506018 on the encounter timeline. Band 2000 +- 100 ms (G-19, 5%) excludes no explosion, an explosion at the spawn (0 ms) and a fuse 10% off (1800, 2200). Reference search 2026-12-01 (coa-history spell 504543: 5616 SPELL_DAMAGE by players in 6 logs, the Mushroom damage is logged under the player, consistent with the owner cast; 807153: 391 applications in 7 logs; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 572869,
+      "name": "Spore (the Mushroom explodes 2 s after it spawns)",
+      "kind": "spawn_fuse",
+      "variant": "spore_fuse",
+      "label_suffix": "spore_fuse",
+      "quote": "drop a Mushroom below the target that explodes after 2 sec,",
+      "trigger_spell": 572869,
+      "entry": 506018,
+      "fuse_spell": 504543,
+      "fuse_caster": "owner",
+      "expected_ms": 2000,
+      "casts": 1,
+      "control_casts": 1,
+      "settle_ms": 14000,
+      "cast_power": 2000,
+      "observe_source": "Spore 572869 applies Spore 807153 (aura 23, EffectAmplitude 10000 ms) whose first tick drops one Mushroom below the target (AscensionVenomancerAuras.cpp:281-288, Mushroom(player, *target) once), so there is no talent: the control cast comes before Spore is learned and is refused, the treatment cast after the learn; the settle covers the 1500 ms cast, the 10000 ms delay and the fuse. The Mushroom 506018 (AscensionVenomancerSummons.cpp:36-53, a 10000 ms timed summon of the caster) schedules Detonate at 2000 ms on spawn (Summons.cpp:161-162) and at that event the OWNER (the player) casts 504543 at every valid enemy within the 504543 radius (Summons.cpp:197-205), then despawns; so the fuse read is the first 504543 cast of any source (fuse_caster owner), against the first spawn of 506018 on the encounter timeline. Band 2000 +- 100 ms (G-19, 5%) excludes no explosion, an explosion at the spawn (0 ms) and a fuse 10% off (1800, 2200). Reference search 2026-12-01 (coa-history spell 504543: 5616 SPELL_DAMAGE by players in 6 logs, the Mushroom damage is logged under the player, consistent with the owner cast; 807153: 391 applications in 7 logs; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 572869,
+      "name": "Spore (the Mushroom drops 10 s after Spore lands)",
+      "kind": "spawn_fuse",
+      "variant": "spore_delay",
+      "label_suffix": "spore_delay",
+      "quote": "After $807153t1 sec,",
+      "trigger_spell": 572869,
+      "entry": 506018,
+      "anchor": {
+        "event": "aura_applied",
+        "spell": 572869
+      },
+      "expected_ms": 10000,
+      "casts": 1,
+      "control_casts": 1,
+      "settle_ms": 12500,
+      "cast_power": 2000,
+      "observe_source": "$807153t1 = 807153 Effect[0] EffectAmplitude 10000 ms (Spell.dbc). The server does not apply 807153: the Spore aura 572869 itself carries the delay, its Effect[2] made a periodic dummy with Amplitude 10000 for every spell named like 804983 (AscensionVenomancerContracts.cpp:101-106), and its first tick drops one Mushroom 506018 below the target and marks the effect so it never drops another (AscensionVenomancerAuras.cpp:281-288). The judged value is the first spawn of 506018 minus the first aura_applied event of 572869 on the encounter timeline (anchor), against 10000 ms +- 500 (G-19, 5%), which excludes a drop at the application (0 ms), a missing drop and a delay 10% off (9000, 11000). Control: the cast before Spore is learned is refused, so neither the Spore aura nor a Mushroom appears. Reference search 2026-12-01 (coa-history spell 504543: 5616 SPELL_DAMAGE by players in 6 logs, the Mushroom damage is logged under the player, consistent with the owner cast; 807153: 391 applications in 7 logs; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 800910,
+      "name": "Decay (applies Wilt to 5 of 12 enemies at the target location)",
+      "kind": "metric_delta",
+      "variant": "decay_cap",
+      "label_suffix": "decay_cap",
+      "quote": "to up to $i enemies at target location",
+      "trigger_spell": 800910,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 1500,
+      "area_dummies": [
+        3.5,
+        4,
+        4.5,
+        5,
+        5.5,
+        6,
+        6.5,
+        7,
+        7.5,
+        8,
+        8.5
+      ],
+      "area_sum": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 804982,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "wait_ms": 3000,
+      "void_on_cast_failure": true,
+      "observe_source": "Decay 800910 MaxAffectedTargets 5 ($i, Spell.dbc): each Effect is TRIGGER_SPELL at TARGET_UNIT_DEST_AREA_ENEMY (TargetA 16, SpellRadius 13 = 10 yd) and the class code sends the Wilt 804982 and Spore 804983 of Decay to at most MaxAffectedTargets enemies (plus Prophetic Speaker 706956 Amount, not learned here) around the target location (AscensionVenomancerAbilities.cpp:336-352). Twelve creatures stand within 8.5 yd of the caster on the line of the primary dummy (area_dummies, area_sum). The before phase does not cast (cast_in_before false: Decay itself is the cause; the before read is 0 creatures holding Wilt from the caster); Decay is learned and cast for real at the primary and the creatures holding Wilt 804982 from the caster are summed 3000 ms after the cast start (the 2500 ms cast done): exactly 5 (0: no effect; 12: no cap; 10: the talent cap). Same layout measured 5 before the Prophetic Speaker learn in its decay_targets entry. Reference search 2026-12-01 (coa-history spell 800910 and 804982; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "cast_in_before": false
+    },
+    {
+      "spell": 803525,
+      "name": "Brood Trap (the eggs are laid in front of the caster)",
+      "kind": "spawn_front",
+      "variant": "eggs_front",
+      "label_suffix": "eggs_front",
+      "quote": "Lay a clutch of eggs in front of you",
+      "trigger_spell": 803525,
+      "entry": 52121,
+      "min_distance": 1.0,
+      "read_ms": 1500,
+      "cast_power": 100,
+      "observe_source": "Brood Trap 803525 summons the egg creature 52121 (BroodTrapEntry) through Summon(player, nullptr, 803525) at player->GetNearPosition(2, 0) when no target or position is given (AscensionVenomancerSummons.cpp:54-72, 65), a summoner-only TempSummon (no owner GUID, so the owned-creature reads refuse it: wave c5-B14). The kind reads the caster position_x/_y and facing position_o before the cast, exactly one live 52121 within 60 yd after it (nearby_creature_count, 0 before), then moves the caster onto it (relocate_to_creature) and reads the position again: \"in front of you\" is judged as a bearing under 90 degrees from the facing at 1 yd or more (an egg at the caster's feet or behind it alerts). Reference search 2026-12-01 (coa-history spell 803525: 115 SPELL_CAST_SUCCESS and 115 SPELL_SUMMON in 22 logs, no positions logged; 52121: 0 events; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs."
     }
   ],
   "player_observations": [],
