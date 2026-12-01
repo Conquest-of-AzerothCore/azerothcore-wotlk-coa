@@ -391,7 +391,7 @@
     "spell": 503799,
     "clause": "Casting spells that consume Brood Marks now has a $s1% chance to refund their Brood Mark cost.",
     "labels": [
-      "503799 effect_value e0 #0"
+      "503799 behaviour_metric_delta refund"
     ],
     "kind": "claim"
   },

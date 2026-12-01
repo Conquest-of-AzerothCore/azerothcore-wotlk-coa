@@ -13600,6 +13600,68 @@
       "void_on_cast_failure": true,
       "expected_source": "Vulnerable 572056 Effect[0] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN, MiscValue 126, BasePoints 9 + 1 = +10% ($572056s1); the expected mean ratio of critical Venom Fang hits on the dummy with 574354 learned over without is 1.10 (band: the larger of 5% of 10 and 2 points).",
       "observe_source": "AscensionVenomancerEvents.cpp:86 (Check: a critical damage event passes) and :199-200 (Proc: a critical hit casts Vulnerable 572056 at the target, Effect[0] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN, MiscValue 126, BasePoints 9 + 1 = 10, DurationIndex 8 = 15000 ms; Spell.dbc). Spell crit is forced, so every Venom Fang 502903 hit is critical and each hit refreshes Vulnerable (aura 15000 ms): after the warmup crit (cast at the start of each arm) every observed hit meets an applied Vulnerable in the treatment arm, and none in the control arm (574354 unknown). Spider Form and 823764 set in both arms. Reference search 2026-12-01: coa-history spell 574354, 572056: 574354: 0 events in 186 logs (passive); 572056 Vulnerable: 2 SPELL_AURA_APPLIED, 3 SPELL_AURA_REFRESH, 1 SPELL_AURA_REMOVED by players in 2 logs; bindmysoul talents.normalized.json (fetched 2026-07-22, older state, lowest trust): Vulnerability 29-77-10-6: While Blight Venom is active, your auto attacks now have a 10% chance to apply it. In addition, your offensive critical strikes now increase the target's spell damage taken by 10% for 15 seconds.; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 503799,
+      "name": "One Man's Poison... (a Rotfang cast that consumed a Brood Mark leaves one for a Widowmaker 25% of the time)",
+      "kind": "flat_chance_rate",
+      "variant": "refund",
+      "label_suffix": "refund",
+      "quote": "Casting spells that consume Brood Marks now has a $s1% chance to refund their Brood Mark cost.",
+      "chance_pct": 25,
+      "learn": [
+        804961
+      ],
+      "trigger_spell": 807605,
+      "trigger_target": "dummy",
+      "cast_power": 100,
+      "attempt_auras": [
+        {
+          "spell": 804972,
+          "stacks": 1,
+          "source": "precondition fixture: exactly one Brood Mark 804972 before every Rotfang 807605, so the cast consumes one mark (AscensionVenomancerAbilities.cpp:112-115) and a refund is the only way a second spender finds a mark (AscensionVenomancerAbilities.cpp:71)"
+        },
+        {
+          "spell": 800841,
+          "stacks": 1,
+          "source": "precondition fixture: Spider Form 800841, the form Rotfang requires (as the marks_N entries)"
+        }
+      ],
+      "setup": {
+        "spell": 804961,
+        "target": "dummy",
+        "power": 100,
+        "every": 1
+      },
+      "layout": [
+        {
+          "do": "trigger",
+          "wait_ms": 1200
+        },
+        {
+          "do": "setup",
+          "wait_ms": 1200
+        }
+      ],
+      "trial": {
+        "metric": "spell_cast_count",
+        "spell": 807605
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 804961
+      },
+      "cycles": 100,
+      "unlearned_cycles": 8,
+      "trials_per_cycle": 1,
+      "parts": 25,
+      "streams": 8,
+      "isolation": {
+        "reach_yd": 0,
+        "source": "Rotfang 807605 and Widowmaker 804961 are single-target casts at each stream's own dummy (no AoE, no chain, no summon); the 8 streams stand 100/7 = 14.3 yd apart (> 0 + 2*2 yd) and are ungrouped."
+      },
+      "expected_source": "503799 Effect[0] aura (Spell.dbc) BasePoints -26 + DieSides 1 = -25, so $s1 = 25 (the code takes std::abs(Amount(503799)), AscensionVenomancerAbilities.cpp:210): each Brood Mark spender cast that consumed marks refunds them with a 25% chance. Rate of refunds per spender cast: 25% (band: 5% of 25 or 2 points).",
+      "observe_source": "Trial: a completed Rotfang 807605 cast (instant, 25 Energy, Spider Form 800841 and exactly one Brood Mark 804972 set before it by the harness). Event: a completed Widowmaker 804961 cast 1200 ms later (instant, 20 Energy; another Brood Mark spender, AscensionVenomancer.cpp:152-155), which AscensionVenomancerAbilities.cpp:71 refuses while the caster has no Brood Mark, so it completes only when the Rotfang cast refunded its mark (AscensionVenomancerAbilities.cpp:209-211: roll_chance_i, which cannot be forced, so the trials are sized by arm_trials_needed: 25 parts x 100 cycles x 8 streams = 20000 per arm). A lower Rotfang rank cannot be the second cast: it is inactive while 807605 is known (first attempt, 864 setup casts all spell_active false). Global cooldown 1000 ms, casts 1200 ms apart; the unlearned control arm (8 cycles x 8 streams) must show no event. Reference search 2026-12-01: coa-history spell 503799, 804961, 807605: 0 events in 186 logs (passive or helper spell); bindmysoul talents.normalized.json (fetched 2026-07-22, older state, lowest trust): One Man's Poison...: no entry in the tree with a refund clause; the installed /srv/coa/server-data/dbc Spell.dbc governs."
     }
   ],
   "player_observations": [],
