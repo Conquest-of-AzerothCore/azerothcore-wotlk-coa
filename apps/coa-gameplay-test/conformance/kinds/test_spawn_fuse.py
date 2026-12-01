@@ -123,7 +123,7 @@ class SpawnFuseFormTests(unittest.TestCase):
             self.generated({**SPORE, 'anchor': {'event': 'spawn', 'spell': 572869}})
 
 
-KILL = {'spell': 504855, 'name': 'From Life Comes Death (kill Mushroom fuse)', 'kind': 'spawn_fuse',
+KILL = {'spell': 504543, 'name': 'Mushroom (From Life Comes Death kill fuse)', 'kind': 'spawn_fuse',
         'label_suffix': 'kill_fuse', 'quote': 'that explodes after 2 sec', 'talent': 504855, 'trigger_spell': 500237,
         'entry': 506018, 'fuse_spell': 504543, 'fuse_caster': 'owner', 'expected_ms': 2000, 'casts': 1,
         'control_casts': 1, 'settle_ms': 4000, 'kill': True}
