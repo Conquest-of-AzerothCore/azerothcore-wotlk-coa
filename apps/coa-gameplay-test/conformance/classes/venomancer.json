@@ -22432,6 +22432,532 @@
       "void_on_cast_failure": true,
       "expected_source": "The tooltip says the damage pierces resistances: the mean per tick of Rotfang 807605 (Plague: Nature and Shadow, SchoolMask 40) against the dummy with its own level-based magic resistance (treatment arm, no 823764) equals the mean against the dummy whose resistance the no-resist aura 823764 removes (control arm): ratio 1.00 (band: 2 points around 0).",
       "observe_source": "Rotfang 807605 is cast at the dummy 20 times per arm with one Brood Mark and Spider Form set (precondition fixtures), spell crit removed (984954) and 100000 spell power so the per tick amount dominates its die; the control arm adds 823764 (SPELL_AURA_MOD_TARGET_RESISTANCE -9999 on the magic schools), the treatment arm leaves the dummy's partial resist roll in place unless the spell is marked unresistable (Unit::CalcAbsorbResist skips it for SPELL_ATTR4_NO_CAST_LOG). The class contract sets that attribute on every rank of the Rotfang chain (Named 804977, Venomancer ADR 0016). Before the fix the c5-B6 attempt read ratio 0.8923 (99% interval -13.79% to -7.75%) and 0.8962 in its two runs. Reference search 2026-12-01: coa-history spell 807605: 0 events in 186 logs (passive or helper spell); bindmysoul talents.normalized.json (fetched 2026-07-22, older state, lowest trust): Rotfang 29-77-6-4 \"pierces absorption effects and resistances\" (older text); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 705967,
+      "name": "Charm of Warding (the 15 stacks of a Molt heal 15% of maximum health)",
+      "kind": "metric_delta",
+      "variant": "stack_heal",
+      "label_suffix": "stack_heal",
+      "quote": "When a stack of Exposed Flesh is applied you are now healed for $s1% of your maximum health.",
+      "trigger_spell": 805102,
+      "gate_spell": 705967,
+      "target": "caster",
+      "phase_auras": [
+        [
+          805095,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "caster_health": [
+        50000,
+        100000
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 806606,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 15000,
+      "after_at_least": 15000,
+      "after_at_most": 15000,
+      "wait_ms": 1500,
+      "expire_ms": 1000,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionVenomancer.cpp:249-271 (Expose): when stacks of Exposed Flesh 805095 are applied and the caster holds Charm of Warding 705967 it heals the caster by CountPctFromMaxHealth(applied stacks x Amount(705967)) logged as Exposed Flesh 806606; AscensionResourceTalents.cpp:61-64 sets Amount(705967) to 1 ($s1 = 1, batch-1 verdict effect_value e0 measured 1). The proc that applies one stack (805098, 50%) is rolled in class code (roll_chance_i) and cannot be forced, so the stacks are applied for real by Molt 805102 (AscensionVenomancerAbilities.cpp:316 Expose(player, 15, true): 15 stacks, 'instantly applying 15 stacks of Exposed Flesh'), with 805095 removed before each phase and the caster held at 50000 of 100000 health: the heals of 806606 total 0 without the passive (control) and 15 x 1% x 100000 = 15000 after a real learn. The two Molt casts are 1500 ms apart or more (the first run of this entry read SPELL_FAILED_NOT_READY on the second cast at 1000 ms, the global cooldown). Reference search 2026-12-01: coa-history spell 705967 (186 logs): 0 events (passive); 806606: 32058 SPELL_HEAL events in 83 logs, min 0, max 332; bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Charm of Warding: 'When a stack of Exposed Flesh is applied you are now healed for 1% of your maximum health.'; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 705982,
+      "name": "Wicked Poison (a critical Chitin Rush applies Wicked Poison)",
+      "kind": "metric_delta",
+      "variant": "applies_rush",
+      "label_suffix": "applies_rush",
+      "quote": "Critical strikes with Chitin Rush, Carapace Crash, and Hivebreak now apply Wicked Poison.",
+      "trigger_spell": 803644,
+      "gate_spell": 705982,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "force_crit": "melee",
+      "cast_power": 150,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "setup_casts": [
+        630872
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "metric": "aura",
+      "fields": {
+        "spell": 705985,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 3000,
+      "expire_ms": 3500,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 803644,
+              "target": "dummy",
+              "critical": true
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Chitin Rush 803644 lands one critical hit on the dummy in each phase (cumulative 1 then 2) under the forced melee crit rating, so the Wicked Poison proc is offered a critical Chitin Rush strike."
+          }
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionVenomancerEvents.cpp:94 passes a critical damage hit of Chitin Rush 803570 (803644 is its rank 5, spell_ranks) for 705982 and :190 casts Wicked Poison 705985 at the target. A real Chitin Rush 803644 cast at the dummy under the forced melee crit rating fixture (DmgClass 2 as Hivebreak) after a real learn of 705982: the arm reads one critical Chitin Rush hit (0 before, 1 after) and the dummy holds 705985 3000 ms after the cast (the rush travels before it strikes, the aura lasts 6000 ms). The cast is made only after the learn (cast_in_before false): the rush carries the caster past the dummy, so a second rush at the same dummy (the first drafts cast one in the before phase) finds it behind the caster and lands nothing. The no_crit entry (a Hivebreak that cannot critically strike applies nothing) is the control of the critical gate. 823764 prevents the full resist (harness precondition); the Rage is set to 150 after the Beetle Form fixture by Remove Venoms 630872, a precondition fixture. Reference search 2026-12-01: coa-history spell 705982 (186 logs): 0 events (passive); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Wicked Poison: 'Critical strikes with Chitin Rush, Carapace Crash, and Hivebreak now apply Wicked Poison. Wicked Poison deals 60 + 5.67% shadow SP + 3.2% AP Shadow Damage every 2 sec for 6 seconds.'; coa-history spell 705985 (Wicked Poison tick): 54022 SPELL_PERIODIC_DAMAGE events in 74 logs, mean 225; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 705985,
+      "name": "Wicked Poison (the first tick of Wicked Poison deals 60 plus 7.6)",
+      "kind": "metric_delta",
+      "variant": "tick_damage",
+      "label_suffix": "tick_damage",
+      "quote": "Deals ${$m1*$<scalingbp>+$sps*0.0566667+$AP*0.032} Shadow Damage every $t1 sec for $d.",
+      "trigger_spell": 803193,
+      "gate_spell": 705982,
+      "target": "dummy",
+      "force_crit": "melee",
+      "cast_in_before": false,
+      "setup_casts": [
+        630872
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "metric": "spell_damage_with_resist_total",
+      "fields": {
+        "spell": 705985,
+        "target": "dummy",
+        "periodic": true
+      },
+      "before_expected": 0,
+      "expected": 67.36,
+      "after_at_least": 66,
+      "after_at_most": 68,
+      "wait_ms": 2200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Wicked Poison 705985 Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, BasePoints 59 + DieSides 1 (m1 rolls 60..61), EffectAmplitude 1500 ms; $<scalingbp> is 0.9874 at level 60 (batch-1 verdict effect_value 705985e0 expected 66.86 to 67.85, uniform mean 67.356, at attack power 238 x 0.032 = 7.616 and shadow spell power 0 x 0.0566667). A real Hivebreak 803193 under the forced melee crit rating applies 705985; the first tick lands about 1500 ms later and the second at 3000 ms, so one read 2200 ms after the cast holds exactly the first tick. spell_damage_with_resist_total counts the resisted share too, and its `periodic` field is true: the first run read it without the field, which selects the direct hits only (0). The before phase makes no cast (control: 0). Reference search 2026-12-01: coa-history spell 705982 (186 logs): 0 events (passive); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Wicked Poison: 'Critical strikes with Chitin Rush, Carapace Crash, and Hivebreak now apply Wicked Poison. Wicked Poison deals 60 + 5.67% shadow SP + 3.2% AP Shadow Damage every 2 sec for 6 seconds.'; coa-history spell 705985 (Wicked Poison tick): 54022 SPELL_PERIODIC_DAMAGE events in 74 logs, mean 225; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 503812,
+      "name": "Shadra's Gift (a Barbed Stinger rip applies Shadra's Gift 570153 to the target)",
+      "kind": "metric_delta",
+      "variant": "applies",
+      "label_suffix": "applies",
+      "quote": "Dealing damage with Barbed Stinger now increases the target's Nature damage taken by $570153s1%",
+      "trigger_spell": 803196,
+      "gate_spell": 503812,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "setup_casts": [
+        803196
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 1700,
+      "trigger_reset_after_setup": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 570153,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1500,
+      "expire_ms": 12500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionVenomancerEvents.cpp:70 passes a damage event of Barbed Stinger 803196 or 803208 for 503812 and :159 casts Shadra's Gift 570153 at the target; the first Barbed Stinger cast embeds the stinger 803206 and the damage is Barbed Stinger 803208, cast by the recast that rips the stinger out (AscensionVenomancerAbilities.cpp:296-315; the first run of this entry cast once and read no aura). 570153 Effect[0] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN, MiscValue 8 (Nature), BasePoints 4 + 1 = +5% ($570153s1 = 5, batch-1 verdict effect_value 570153e0 measured 5), DurationIndex 29 = 12000 ms. In both phases a setup cast embeds the stinger and the trigger cast rips it: 570153 is absent on the dummy before the learn (control, a rip with no talent) and held 1500 ms after the rip with 503812 learned; the first phase's aura (12000 ms) ends during the 12500 ms expire wait. Reference search 2026-12-01: coa-history spell 503812 (186 logs): 0 events (passive); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Shadra's Gift (Fortitude): 'Dealing damage with Barbed Stinger now increases the target's Nature damage taken by 5% for 12 seconds.'; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 150,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "setup_wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "spell": 503812,
+      "name": "Shadra's Gift (Nature damage taken +5%: Chitin Rush 303 after a Barbed Stinger rip)",
+      "kind": "metric_delta",
+      "variant": "nature_taken",
+      "label_suffix": "nature_taken",
+      "quote": "Dealing damage with Barbed Stinger now increases the target's Nature damage taken by $570153s1%",
+      "trigger_spell": 803644,
+      "gate_spell": 503812,
+      "setup_casts": [
+        630872,
+        803196,
+        803196
+      ],
+      "setup_cast_targets": [
+        "caster",
+        "dummy",
+        "dummy"
+      ],
+      "wait_ms": 1500,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 803644,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 302.9,
+      "after_at_least": 297,
+      "after_at_most": 309,
+      "observe_source": "Shadra's Gift 570153 raises the Nature damage the dummy takes by 5% for 12 s. Two real Barbed Stinger 803196 casts at the dummy (setup casts: the first embeds the stinger, the second rips it, the damage that applies 570153) are followed by one Chitin Rush 803644 (Nature): without the passive the hit reads 287.47 to 289.47 (the damage_base entry of 803644), with Shadra's Gift 503812 learned 1.05 times that, 301.8 to 304.0; the band 297..309 (the larger of 5% of 5 and 2 points around 302.9) excludes 288 (does nothing) and 317 (+10%, applies twice). Chitin Rush needs Beetle Form 803183 and 150 Rage: the form zeroes the Rage, so the setup casts (Remove Venoms 630872 first) run after it and the Rage 150 is paid again before the cast, a precondition fixture. 823764 and 16255 at -100% are harness preconditions (no resist, no crit). The before phase makes no cast (control: 0). Reference search 2026-12-01: coa-history spell 503812 (186 logs): 0 events (passive); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Shadra's Gift (Fortitude): 'Dealing damage with Barbed Stinger now increases the target's Nature damage taken by 5% for 12 seconds.'; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 503812,
+      "name": "Shadra's Gift (lasts 12 s: held at 11.7 s and gone by 12.6 s)",
+      "kind": "metric_delta",
+      "variant": "gift_duration",
+      "label_suffix": "gift_duration",
+      "quote": "for $570153d",
+      "trigger_spell": 803196,
+      "gate_spell": 503812,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "trigger_only_after": true,
+      "gate_timing": "start",
+      "setup_casts": [
+        803196
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 1700,
+      "trigger_reset_after_setup": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 570153,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "expiry_wait_ms": 900,
+      "wait_ms": 11400,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          11300,
+          11800
+        ],
+        "expired": [
+          12250,
+          13000
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Shadra's Gift 570153 DurationIndex 29 = 12000 ms ($570153d, SpellDuration.dbc). A setup cast embeds the stinger and one real Barbed Stinger 803196 after it rips it: the dummy holds 570153 when read 11300 to 11800 ms after the rip (a duration 10% short, 10800 ms, is gone by then) and has lost it when read 12250 to 13000 ms after it (a duration 10% long, 13200 ms, is still present); the before phase makes no cast (control: absent). Reference search 2026-12-01: coa-history spell 503812 (186 logs): 0 events (passive); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Shadra's Gift (Fortitude): 'Dealing damage with Barbed Stinger now increases the target's Nature damage taken by 5% for 12 seconds.'; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 705969,
+      "name": "Agitation (a dodged melee strike generates 3 Rage: 90 raw units for 3 strikes)",
+      "kind": "metric_delta",
+      "variant": "rage_dodge",
+      "label_suffix": "rage_dodge",
+      "quote": "Dodging an attack now generates $/10;572909s1 Rage.",
+      "trigger_spell": 60235,
+      "gate_spell": 705969,
+      "target": "caster",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          803183,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "strike": {
+        "spell": 11976,
+        "health": 10000,
+        "max_health": 10000,
+        "count": 3,
+        "wait_ms": 300,
+        "after_trigger_ms": 200,
+        "reaction": 0
+      },
+      "caster_avoidance": {
+        "dodge": 100,
+        "parry": 0
+      },
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 572909,
+        "power": 1
+      },
+      "before_expected": 0,
+      "expected": 90,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "observe_source": "Agitation 705969 spell_proc ProcFlags 1048575, HitMask 32767; AscensionVenomancerEvents.cpp:62-63 passes a dodged hit taken by the owner (PROC_HIT_DODGE) and :239 casts Agitation 572909 at the caster: Effect[0] 30 SPELL_EFFECT_ENERGIZE, MiscValue 1 (Rage), BasePoints 29 + DieSides 1 = 30 raw units (3 Rage, $/10;572909s1). The energize needs a Rage power type on the player (Spell::EffectEnergize, CanReceivePowerFromSpell), so Beetle Form 803183 is on the caster in both phases (set_aura). A passive melee strike 11976 (reaction 0) is cast three times at the caster, 300 ms apart, with the caster's dodge at 100 and parry at 0 (caster_avoidance, as Primalist Mountain Mover 805643): the 572909 energize total reads 0 before the learn (control, the same three dodges) and 90 raw units after (3 x 30), exactly: no energize (0) and a doubled one (180) both fail. Reference search 2026-12-01: coa-history spell 705969 (186 logs): 0 events (passive); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Agitation: 'Dodging an attack now generates 3 Rage.'; coa-history spell 572909 (Agitation energize): 23397 SPELL_ENERGIZE events of 3 in 89 logs; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 706001,
+      "name": "Slimy Stingers (a Carapace Crash makes a Beetle Slime pool under each enemy struck)",
+      "kind": "metric_delta",
+      "variant": "pool_struck",
+      "label_suffix": "pool_struck",
+      "quote": "Carapace Crash now creates a pool of Beetle Slime under each enemy struck.",
+      "trigger_spell": 803199,
+      "gate_spell": 706001,
+      "target": "dummy",
+      "area_dummies": {
+        "placed": [
+          {
+            "dx": 10.0,
+            "dy": 0.0,
+            "before_expected": 0,
+            "expected": 1
+          },
+          {
+            "dx": 14.5,
+            "dy": 0.0,
+            "before_expected": 0,
+            "expected": 1
+          },
+          {
+            "dx": -9.0,
+            "dy": 0.0,
+            "before_expected": 0,
+            "expected": 0
+          }
+        ]
+      },
+      "cast_power": 250,
+      "setup_casts": [
+        630872
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 1
+      },
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 704347,
+        "target": "dummy",
+        "periodic": true
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 2600,
+      "expire_ms": 8500,
+      "void_on_cast_failure": true,
+      "observe_source": "Slimy Stingers 706001 Effect[0] aura 42 PROC_TRIGGER_SPELL, EffectTriggerSpell 704347 Beetle Slime; AscensionVenomancerEvents.cpp:96 passes a damage event of Hivebreak 803193 or Carapace Crash 803199 for 706001 and :243-244 casts 704347 at each target struck (player->CastSpell(target,704347,true)). Carapace Crash 803199 Effect[0] TARGET_UNIT_DEST_AREA_ENEMY (16), EffectRadiusIndex 14 (8.0 yd, SpellRadius.dbc), cast at the dummy, so its area is centred on the dummy (the first run, with the other dummies placed around the caster, read area2 untouched). Beetle Slime 704347 Effect[0] PERSISTENT_AREA_AURA, EffectRadiusIndex 8 (5.0 yd), EffectAmplitude 2000 ms: one read 2600 ms after the cast holds exactly the first tick (2000 ms). Layout (yd along x from the caster; the primary dummy is struck at 3.0): B at 10.0 is 7.0 from the primary (inside the 8.0 + 1.275 yd Carapace Crash edge, outside the 5.0 + 1.275 yd pool edge of the primary's pool), so it is struck and takes a tick only from its own pool; U at 14.5 is 4.5 from B (inside B's pool) and 11.5 from the primary (outside the Carapace Crash area, so unstruck, and outside the primary's pool): it takes a tick only if B's pool exists under B; V at -9.0 is 12.0 from the primary, unstruck and in no pool: control, 0. Every dummy reads 0 ticks of 704347 in the before phase (the same cast without Slimy Stingers learned). Remove Venoms 630872 is cast at the dummy after the Beetle Form fixture and the Rage is set to 250 afterwards (refill_power_after_setup_casts), a precondition fixture: the form zeroes the Rage. Reference search 2026-12-01: coa-history spell 706001 (186 logs): 0 events (passive); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Slimy Stingers: 'Carapace Crash now creates a pool of Beetle Slime under each enemy struck. Beetle Slime deals 49 Nature Damage to up to 10 enemies within 5 yds every 2 sec for 8 seconds.'; coa-history spell 704347 (Beetle Slime): 90718 SPELL_PERIODIC_DAMAGE events in 83 logs; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 704347,
+      "name": "Slimy Stingers (a Hivebreak pool deals 49 to 50 Nature damage per tick)",
+      "kind": "metric_delta",
+      "variant": "tick_damage",
+      "label_suffix": "tick_damage",
+      "quote": "Deals ${$m1+0} Nature Damage",
+      "trigger_spell": 803193,
+      "gate_spell": 706001,
+      "target": "dummy",
+      "cast_power": 250,
+      "setup_casts": [
+        630872
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 1
+      },
+      "metric": "spell_damage_with_resist_total",
+      "fields": {
+        "spell": 704347,
+        "target": "dummy",
+        "periodic": true
+      },
+      "before_expected": 0,
+      "expected": 49.5,
+      "after_at_least": 49,
+      "after_at_most": 50,
+      "wait_ms": 2300,
+      "expire_ms": 8500,
+      "void_on_cast_failure": true,
+      "observe_source": "$m1 = BasePoints 48 + DieSides 2 rolls 49 or 50, no spell power or attack power term (the tooltip adds +0). Slimy Stingers 706001 casts Beetle Slime 704347 at the target of a Hivebreak 803193 or Carapace Crash 803199 damage event (AscensionVenomancerEvents.cpp:96, :243-244); Beetle Slime 704347 Effect[0] PERSISTENT_AREA_AURA aura 3 PERIODIC_DAMAGE, BasePoints 48 + DieSides 2, EffectRadiusIndex 8 (5.0 yd), EffectAmplitude 2000 ms, DurationIndex 31 (8000 ms), MaxAffectedTargets 10 (Spell.dbc, SpellRadius.dbc, SpellDuration.dbc). A real Hivebreak 803193 at the dummy; one read 2300 ms after the cast holds exactly the first tick (2000 ms) and spell_damage_with_resist_total counts the resisted share (periodic true). The band 49..50 excludes 0 (does nothing) and 98 to 100 (applies twice); the before phase (Slimy Stingers not learned) reads 0. Remove Venoms 630872 is cast at the dummy after the Beetle Form fixture and the Rage is set again afterwards, a precondition fixture (the form zeroes the Rage). Reference search 2026-12-01: coa-history spell 706001 (186 logs): 0 events (passive); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Slimy Stingers: 'Carapace Crash now creates a pool of Beetle Slime under each enemy struck. Beetle Slime deals 49 Nature Damage to up to 10 enemies within 5 yds every 2 sec for 8 seconds.'; coa-history spell 704347 (Beetle Slime): 90718 SPELL_PERIODIC_DAMAGE events in 83 logs; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 704347,
+      "name": "Slimy Stingers (the pool holds 10 of 11 enemies within 5 yd)",
+      "kind": "metric_delta",
+      "variant": "cap",
+      "label_suffix": "cap",
+      "quote": "to up to $i enemies",
+      "trigger_spell": 803193,
+      "gate_spell": 706001,
+      "target": "dummy",
+      "cast_power": 250,
+      "setup_casts": [
+        630872
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 1
+      },
+      "area_dummies": [
+        3.4,
+        3.8,
+        4.2,
+        4.6,
+        5.0,
+        5.4,
+        5.8,
+        6.2,
+        6.6,
+        7.0
+      ],
+      "area_sum": true,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 704347,
+        "target": "dummy",
+        "periodic": true
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "after_at_least": 10,
+      "after_at_most": 10,
+      "wait_ms": 2300,
+      "expire_ms": 8500,
+      "void_on_cast_failure": true,
+      "observe_source": "Slimy Stingers 706001 casts Beetle Slime 704347 at the target of a Hivebreak 803193 or Carapace Crash 803199 damage event (AscensionVenomancerEvents.cpp:96, :243-244); Beetle Slime 704347 Effect[0] PERSISTENT_AREA_AURA aura 3 PERIODIC_DAMAGE, BasePoints 48 + DieSides 2, EffectRadiusIndex 8 (5.0 yd), EffectAmplitude 2000 ms, DurationIndex 31 (8000 ms), MaxAffectedTargets 10 (Spell.dbc, SpellRadius.dbc, SpellDuration.dbc). MaxAffectedTargets 10 is the tooltip's $i. A real Hivebreak 803193 strikes the primary dummy only, so exactly one pool stands under it; the primary and ten more dummies (3.4 to 7.0 yd from the caster, 0.4 to 4.0 yd from the primary: all inside the 5.0 + 1.275 yd pool edge, area_sum over the 11) stand in it, one more than the cap. One read 2300 ms after the cast holds exactly the first tick: the sum of the 11 dummies' tick counts is 10 when the cap holds (an aura has one tick per target, so 11 is every dummy hit). The before phase (Slimy Stingers not learned) reads 0. Measured 11 in both runs: DynObjAura::FillTargetMap (SpellAuras.cpp:3028-3098) applies the aura to every unit in the radius and never reads MaxAffectedTargets, which only the target selection of a cast applies (alert, server behaviour not changed here). Remove Venoms 630872 is cast at the dummy after the Beetle Form fixture and the Rage is set again afterwards, a precondition fixture. Reference search 2026-12-01: coa-history spell 706001 (186 logs): 0 events (passive); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Slimy Stingers: 'Carapace Crash now creates a pool of Beetle Slime under each enemy struck. Beetle Slime deals 49 Nature Damage to up to 10 enemies within 5 yds every 2 sec for 8 seconds.'; coa-history spell 704347 (Beetle Slime): 90718 SPELL_PERIODIC_DAMAGE events in 83 logs; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 704347,
+      "name": "Slimy Stingers (the pool reaches 5.95 yd from the enemy struck and not 6.6 yd)",
+      "kind": "metric_delta",
+      "variant": "radius",
+      "label_suffix": "radius",
+      "quote": "within $a1 yds",
+      "trigger_spell": 803193,
+      "gate_spell": 706001,
+      "target": "dummy",
+      "cast_power": 250,
+      "setup_casts": [
+        630872
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 1
+      },
+      "area_dummies": {
+        "placed": [
+          {
+            "dx": 8.95,
+            "dy": 0.0,
+            "before_expected": 0,
+            "expected": 1
+          },
+          {
+            "dx": 9.6,
+            "dy": 0.0,
+            "before_expected": 0,
+            "expected": 0
+          }
+        ]
+      },
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 704347,
+        "target": "dummy",
+        "periodic": true
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 2600,
+      "expire_ms": 8500,
+      "void_on_cast_failure": true,
+      "observe_source": "Slimy Stingers 706001 casts Beetle Slime 704347 at the target of a Hivebreak 803193 or Carapace Crash 803199 damage event (AscensionVenomancerEvents.cpp:96, :243-244); Beetle Slime 704347 Effect[0] PERSISTENT_AREA_AURA aura 3 PERIODIC_DAMAGE, BasePoints 48 + DieSides 2, EffectRadiusIndex 8 (5.0 yd), EffectAmplitude 2000 ms, DurationIndex 31 (8000 ms), MaxAffectedTargets 10 (Spell.dbc, SpellRadius.dbc, SpellDuration.dbc). The pool stands under the primary dummy (struck by a real Hivebreak 803193 at 3.0 yd). The area search of a persistent area aura adds the target's object size to the radius (GridNotifiers.h:1132 IsWithinDistInMap(u, i_range, true, false, true)), 1.275 yd for the dummy entry 36 (the combat reach quoted by Sun Cleric Hope 680637), an edge of 6.275 yd from the pool centre: a dummy 5.95 yd from the primary (dx 8.95) takes a tick and one 6.6 yd from it (dx 9.6) takes none; a radius 10% longer (6.775) or shorter (5.775) would flip one of the two. The first runs placed them at 4.5 (tick) and 6.9 (none), then 5.5 (tick), which located the edge between 5.5 and 6.9 yd. One read 2600 ms after the cast holds exactly the first tick. The before phase (Slimy Stingers not learned) reads 0 on every dummy. Remove Venoms 630872 is cast at the dummy after the Beetle Form fixture and the Rage is set again afterwards, a precondition fixture. Reference search 2026-12-01: coa-history spell 706001 (186 logs): 0 events (passive); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Slimy Stingers: 'Carapace Crash now creates a pool of Beetle Slime under each enemy struck. Beetle Slime deals 49 Nature Damage to up to 10 enemies within 5 yds every 2 sec for 8 seconds.'; coa-history spell 704347 (Beetle Slime): 90718 SPELL_PERIODIC_DAMAGE events in 83 logs; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 704347,
+      "name": "Slimy Stingers (the pool lasts 8 s: held at 7.6 s and gone by 8.5 s)",
+      "kind": "metric_delta",
+      "variant": "pool_duration",
+      "label_suffix": "pool_duration",
+      "quote": "for $d.",
+      "trigger_spell": 803193,
+      "gate_spell": 706001,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "trigger_only_after": true,
+      "gate_timing": "start",
+      "setup_casts": [
+        630872
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "metric": "aura",
+      "fields": {
+        "spell": 704347,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "expiry_wait_ms": 800,
+      "wait_ms": 7500,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          7400,
+          7850
+        ],
+        "expired": [
+          8300,
+          8750
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Slimy Stingers 706001 casts Beetle Slime 704347 at the target of a Hivebreak 803193 or Carapace Crash 803199 damage event (AscensionVenomancerEvents.cpp:96, :243-244); Beetle Slime 704347 Effect[0] PERSISTENT_AREA_AURA aura 3 PERIODIC_DAMAGE, BasePoints 48 + DieSides 2, EffectRadiusIndex 8 (5.0 yd), EffectAmplitude 2000 ms, DurationIndex 31 (8000 ms), MaxAffectedTargets 10 (Spell.dbc, SpellRadius.dbc, SpellDuration.dbc). One real Hivebreak 803193 after the learn: the dummy holds 704347 when read 7400 to 7850 ms after the cast (a duration 10% short, 7200 ms, is gone by then) and has lost it when read 8300 to 8750 ms after it (a duration 10% long, 8800 ms, is still present); the before phase makes no cast (control: absent). Remove Venoms 630872 (no cost, no effect) is cast after the Beetle Form fixture so that the Rage the form zeroed is paid again before the cast. Reference search 2026-12-01: coa-history spell 706001 (186 logs): 0 events (passive); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Slimy Stingers: 'Carapace Crash now creates a pool of Beetle Slime under each enemy struck. Beetle Slime deals 49 Nature Damage to up to 10 enemies within 5 yds every 2 sec for 8 seconds.'; coa-history spell 704347 (Beetle Slime): 90718 SPELL_PERIODIC_DAMAGE events in 83 logs; the installed /srv/coa/server-data/dbc Spell.dbc governs."
     }
   ],
   "player_observations": [],
