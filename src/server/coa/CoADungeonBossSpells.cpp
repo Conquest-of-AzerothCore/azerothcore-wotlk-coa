@@ -711,6 +711,7 @@ void AddSC_CoADungeonBossSpells()
 {
     RegisterSpellScriptWithArgs(spell_coa_cone_locked_at_cast_start, "spell_coa_petrifying_gaze", 1200u);
     RegisterSpellScriptWithArgs(spell_coa_cone_locked_at_cast_start, "spell_coa_elydna_wind", 1200u);
+    RegisterSpellScriptWithArgs(spell_coa_cone_locked_at_cast_start, "spell_coa_polkelt_corrosive_acid", 2000u);
     RegisterSpellScript(spell_coa_summon_hearty_heart);
     RegisterSpellScript(spell_coa_krastinov_ghoulish_potion);
     RegisterSpellScript(spell_coa_massive_fire_nova);
