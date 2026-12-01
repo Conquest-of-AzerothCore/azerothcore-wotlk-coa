@@ -221,7 +221,8 @@ disable the others, so pair it with `--stages`; a filter for a stage that is not
   only) and `--gameplay-db-workers N` (1-32, default `gameplay_db_workers`, simulated only): see
   [Gameplay queue mode](#gameplay-queue-mode) and [Character database](#character-database).
 - `--gameplay-cpu-spread` (default off, simulated only, Linux): starts simulated worldserver `k` pinned to the CPUs
-  of L3 cache group `k` mod the number of groups; see [Several simulated servers](#several-simulated-servers).
+  of L3 cache group `k` mod the number of groups when the runner's CPUs span at least two readable groups, and pins
+  nothing otherwise; see [Several simulated servers](#several-simulated-servers).
 
 Companion scenarios required by a registered numerical check are added to any gameplay selection. All selected
 definitions are validated before a server starts: `verify_all.py` refuses an invalid scenario file before any stage

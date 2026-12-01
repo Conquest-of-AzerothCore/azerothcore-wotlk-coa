@@ -86,7 +86,9 @@ At this tree `snapshots.py` lists 9 finished classes (Ranger included) and 10 ge
   `k` with the affinity of group `k` mod the group count. `verify_all.py --gameplay-cpu-spread` passes it on the
   simulated clock and is refused with the real clock; `rerun` always passes it, and `rerun.json` records
   `cpu_spread` and each server's `cpu_affinity`. Fewer than two groups, another platform, an unreadable topology or a
-  failed affinity call pin nothing and never fail the run. Only the test runner's own servers are placed: the game
+  failed call to set the mask pin nothing. A failed restore of the runner thread's mask leaves that server pinned and
+  the thread on the group, so later servers it starts for that slot inherit the mask (`cpu_affinity_error`). Neither
+  failure fails the run. Only the test runner's own servers are placed: the game
   server's code, configuration and binary do not change.
 
 ## Consequences

@@ -173,7 +173,8 @@ is the `SHORT:` line: `flagged and confirmed` is the screen's regression signal;
 with their `note:` lines, and `impact.md` set against the long-vs-long noise. Exit 0 does not prove the absence of a
 regression (limits below, item 1).
 
-Limits, in plain terms (design 10); the weekly long pass is the net for all of them:
+Limits, in plain terms (design 10); the planned weekly long pass would be the net for all of them, and it is not
+installed (`docs/coa/class-conformance.md`, rule 14.5):
 
 1. Small rate shifts. Chance that one short run flags a 20% relative drop of a proc chance (derived by
    `short.drop_detection`: exact binomial through `compare.rate_judgement` and `compare.banded_rate`, Wilson 99%, a
@@ -208,7 +209,8 @@ Limits, in plain terms (design 10); the weekly long pass is the net for all of t
    65.3% (where computed). At 5% and 6% the band absorbs most of the drop in the long form too (4.0% to 31.9% where
    computed); a short flag that the long form does not repeat reads `flagged and not confirmed`. The 16
    `power_not_modelled` families (3 keep 10 parts or more at 1,500, 13 would at the scaled target) keep 1,500 until
-   the between-part path is modelled. The weekly long pass is what catches the drifts one short run misses.
+   the between-part path is modelled. Only a long rerun catches the drifts one short run misses; the weekly one is not
+   installed.
 2. Rate hit ratios keep the 1,500 budget: a family stating +3.0 or +5.0 crit or hit points that breaks completely is
    caught by one short run in 66% to 99% of runs, a halved +3.0 bonus in only about 16% to 23% (review-derived,
    normal approximation); families stating +2.0 or less are not screened.

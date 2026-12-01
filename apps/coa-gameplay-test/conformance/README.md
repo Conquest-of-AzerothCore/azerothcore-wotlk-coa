@@ -234,7 +234,8 @@ was flagged. `rerun.json` keeps schema 1 and its keys and adds `short` (`budget`
 `not_screened`, and `confirm`: `null` or the confirmation run's `cases`, `seconds`, `phases`, `verify`, `gameplay`,
 `machine`) and, per generation, `screen` (`screened`, `not_screened`, `families`, and `not_judged`: label to why).
 
-What the short rerun cannot see (the weekly long rerun is the net for all of them):
+What the short rerun cannot see (a weekly long rerun is planned as the net for all of them; it is not installed, so
+today nothing catches them):
 
 1. Small rate shifts. Chance that one short run flags a 20% relative drop of a proc chance (derived:
    `short.drop_detection`, exact binomial through `compare.rate_judgement` and `compare.banded_rate`, Wilson 99%, a
@@ -272,7 +273,8 @@ What the short rerun cannot see (the weekly long rerun is the net for all of the
    65.3% (where computed). At 5% and 6% the band absorbs most of the drop in the long form too (4.0% to 31.9% where
    computed), and a short flag the long form does not repeat reads `flagged and not confirmed`. The 16
    `power_not_modelled` families (3 keep 10 parts or more at 1,500, 13 would at the scaled target) keep 1,500 until
-   the between-part path is modelled. The weekly long pass is what catches the drifts one short run misses.
+   the between-part path is modelled. Only a long rerun catches the drifts one short run misses; the weekly one is not
+   installed.
 2. Rate hit ratios keep the 1,500 budget. A family stating +3.0 or +5.0 crit or hit points that breaks completely is
    caught by one short run in 66% to 99% of runs, a halved +3.0 bonus in only about 16% to 23% (review-derived,
    normal approximation); families stating +2.0 or less are not screened.
