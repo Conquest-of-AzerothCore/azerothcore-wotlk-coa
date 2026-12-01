@@ -1012,6 +1012,61 @@
       },
       "spell_proc": {},
       "internal_cooldown_ms": 3000
+    },
+    {
+      "aura": 630868,
+      "name": "Rejuvenating Venom (with Spirit of the Jungle)",
+      "tooltip": "Activate |cffffffffRejuvenating Venom|r for $d, giving your casts a $h% chance to heal a random ally within $630869a1 yds of your target for ${$630869m1*$<scalingbp>+$bh*0.092} over $630869d.\r\n\r\nYou can have a maximum of 2 unique |cffffffffVenoms|r active at a time.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "cast_self_buff": true,
+      "cast_self_buff_power": 1000,
+      "trigger": {
+        "action": "cast",
+        "spell": 502903
+      },
+      "trial_casts": true,
+      "residual_target": 0.001,
+      "min_detectable": 5,
+      "min_parts": 10,
+      "trigger_text": "your casts",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 630869,
+      "events_per_proc": 1,
+      "proc_spell_source": "630868 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL EffectTriggerSpell 630869 (Rejuvenating Venom helper 630869, a periodic heal on TARGET_UNIT_DEST_AREA_ALLY, 6000 ms, 2000 ms ticks); Spell.dbc.",
+      "handler": "spell_proc row rev_20260916_50_venomancer_venom_activation_procs.sql (630868: ProcFlags 87312, SpellTypeMask 7, SpellPhaseMask 1 CAST, Chance 0 after rev_20260919_20_coa_proc_chance_parity.sql so the DBC ProcChance 20 governs) with aura_ascension_venomancer_venom_proc (AscensionVenomancerVenomProcs.cpp:CheckCast, Trigger: a non-triggered cast of the owner at cast phase casts the helper 630869 at the target's position; the roll is the core ProcChance roll of the activation aura, which Spirit of the Jungle 681048 raises by a flat SPELLMOD_CHANCE_OF_SUCCESS (Effect[0] aura 107, MiscValue 18, BasePoints 9 + 1 = 10 = $s1, class mask word 1 = 1024 = SpellFamilyFlags[1] of 630868), so a completed trigger cast is one trial and the chance is 20 + 10 = 30). The trigger is Venom Fang 502903 (instant, 35 Energy, hostile). The activation is cast for real before the trials (cast_self_buff, 2 h duration). Reference search 2026-12-01 (coa-history spell 630868, 681048, 186 logs): 681048: 0 events (passive); 630868: 5 casts and 5 aura applications in 4 logs; installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "dbc": {
+        "630868": {
+          "ProcChance": 20,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "630868": {
+          "SchoolMask": 0,
+          "SpellFamilyName": 0,
+          "SpellFamilyMask0": 0,
+          "SpellFamilyMask1": 0,
+          "SpellFamilyMask2": 0,
+          "ProcFlags": 87312,
+          "SpellTypeMask": 7,
+          "SpellPhaseMask": 1,
+          "HitMask": 0,
+          "AttributesMask": 0,
+          "DisableEffectsMask": 0,
+          "Chance": 0,
+          "Cooldown": 0
+        }
+      },
+      "internal_cooldown_ms": 0,
+      "chance_modifiers": [
+        [
+          681048,
+          "$s1"
+        ]
+      ]
     }
   ],
   "triggers": [],
@@ -22306,6 +22361,656 @@
       "expire_ms": 1500,
       "void_on_cast_failure": true,
       "observe_source": "AscensionVenomancerAuras.cpp:268-278: each 1000 ms tick of Carapace Regeneration 805931 Effect[1] drains max(0, Amount(805931, 2) + Amount(705999)) x stacks raw Rage, 100 (BasePoints 99 + 1, $/10;s3 = 10 Rage) less 30 with Reconstructive Carapace 705999 (Effect[0] BasePoints -31 + 1 = -30, $/10;s1 = 3 Rage, batch-1 verdict effect_value e0 measured -30), and removes the aura when the Rage is below the cost. The Beetle Form fixture zeroes the Rage, so the setup cast Exposed Flesh 805100 (SPELL_EFFECT_ENERGIZE 100 raw Rage, Effect[0] BasePoints 99 + 1) is cast after the form and gives the caster exactly 100 Rage (a precondition fixture). One real Carapace Regeneration cast: after its first tick (1500 ms) the Rage reads 0 without the passive (100 - 100, control) and 30 after a real learn (100 - 70); the second tick (2000 ms) removes the aura in both phases because the pool is below the cost, which the 1500 ms expire wait covers. Reference search 2026-12-01: coa-history spell 705999 (186 logs): 0 events (passive); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Reconstructive Carapace: 'Reduces the amount of Rage drained by Carapace Regeneration by -3.' (snapshot sign convention); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 503918,
+      "name": "Ritualistic (Green Salve refunds 20% of base mana: 304 of 1520)",
+      "kind": "metric_delta",
+      "variant": "refund_mana",
+      "label_suffix": "refund_mana",
+      "quote": "Casting Green Salve now also refunds you $504797s1% of your base mana.",
+      "trigger_spell": 502981,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1500,
+      "disable_regeneration": true,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 681318,
+        "power": 0
+      },
+      "before_expected": 0,
+      "expected": 304,
+      "tolerance": 0,
+      "wait_ms": 700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Ritualistic 503918 (passive, Effect[0] aura 42 triggers 504797): 504797 Effect[0] 166 SPELL_EFFECT_ASCENSION_RESTORE_BASE_MANA_PCT, BasePoints 19 + 1 = 20 ($504797s1). AscensionVenomancerAbilities.cpp:190-192: a cast of Green Salve (Named 800902, the level 60 rank 502981) with 503918 known runs Mana(player, CalculatePct(player->GetCreateMana(), Amount(504797))), which energizes the owner by 681318 (AscensionVenomancer.cpp:215-218). Base mana (GetCreateMana) of class 29 level 60 is player_class_stats BaseMana 1520 (read in the in-RAM test MySQL world database; CoA.ClassLevelSixtyStats.Enable default 0, ascension_class_stats would say 1824), so 20% = 304. One real Green Salve 502981 at the caster (mana set to 1500, 15% base mana = 228 paid, regeneration off) reads the caster's mana energizes of 681318 before the passive is learned (control: 0) and after (exactly 304: 0 would be no refund, 608 a double refund). Green Salve is the caster's own cast, so its OnSpellCast runs (player == caster). Reference search 2026-12-01 (coa-history spell 503918, 504797, 681318, 186 logs): 503918: 0 events (passive); 504797: 323 SPELL_ENERGIZE in 14 logs (min 101 max 263 mean 141, lower-level players, older state); 681318: 567 events in 6 logs; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 503970,
+      "name": "Fang Blessing 503970 (critical strike chance +3%)",
+      "kind": "metric_delta",
+      "variant": "crit_chance",
+      "label_suffix": "crit_chance",
+      "quote": "Increases your critical strike chance by $s1%.",
+      "trigger_spell": 60229,
+      "gate_spell": 503970,
+      "target": "caster",
+      "metric": "spell_crit_chance",
+      "fields": {
+        "school": 3
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "expected_gain": 3,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Fang Blessing 503970 (passive) Effect[0] aura 290 SPELL_AURA_MOD_CRIT_PCT, BasePoints 2 + 1 = 3 ($s1; Spell.dbc). Player::UpdateSpellCritChance (StatSystem.cpp:1014) adds SPELL_AURA_MOD_CRIT_PCT to every spell school's critical chance. The caster's Nature spell critical chance (school 3) is read before (control) and after a real learn of the passive: the gain is 3 points (tolerance 0.01 excludes 0 and a doubled amount). Trigger 60229 (+300 Strength) is cast in both phases and does not move spell crit (Intellect is the crit stat). Reference search 2026-12-01 (coa-history spell 503970, 186 logs): 503970: 0 events (passive); installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 504898,
+      "name": "Fang Blessing 504898 (critical strike chance +6%)",
+      "kind": "metric_delta",
+      "variant": "crit_chance",
+      "label_suffix": "crit_chance",
+      "quote": "Increases your critical strike chance by $s1%.",
+      "trigger_spell": 60229,
+      "gate_spell": 504898,
+      "target": "caster",
+      "metric": "spell_crit_chance",
+      "fields": {
+        "school": 3
+      },
+      "before_expected": 0,
+      "expected": 6,
+      "expected_gain": 6,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Fang Blessing 504898 (passive) Effect[0] aura 290 SPELL_AURA_MOD_CRIT_PCT, BasePoints 5 + 1 = 6 ($s1; Spell.dbc). Player::UpdateSpellCritChance (StatSystem.cpp:1014) adds SPELL_AURA_MOD_CRIT_PCT to every spell school's critical chance. The caster's Nature spell critical chance (school 3) is read before (control) and after a real learn of the passive: the gain is 6 points (tolerance 0.01 excludes 0 and a doubled amount). Trigger 60229 (+300 Strength) is cast in both phases and does not move spell crit (Intellect is the crit stat). Reference search 2026-12-01 (coa-history spell 504898, 186 logs): 504898: 0 events (passive); installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 706211,
+      "name": "Spiritual Healing (healing power gains 20% of Intellect 93: 18)",
+      "kind": "metric_delta",
+      "variant": "healing_int",
+      "label_suffix": "healing_int",
+      "quote": "and your healing power by $s2% of your Intellect.",
+      "trigger_spell": 60229,
+      "gate_spell": 706211,
+      "target": "caster",
+      "metric": "healing_power",
+      "fields": {
+        "school": 3
+      },
+      "before_expected": 0,
+      "expected": 18,
+      "expected_gain": 18,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "$s2 = 20 (706211 Effect[1] aura 175 SPELL_AURA_MOD_HEALING_OF_STAT_PERCENT, MiscValue 127, MiscValueB 3 (Intellect), BasePoints 19 + 1; Spell.dbc). Unit::SpellBaseHealingBonusDone (Unit.cpp:11216-11226) adds int32(CalculatePct(Intellect, 20)) per such aura: 20% of the reference Intellect 93 = 18.6, truncated 18. Nature healing power (school 3) is read before (control) and after a real learn of the passive: the gain is 18 (tolerance 0.5 excludes 0 and the doubled 36). Greatness 60229 (+300 Strength) is cast in both phases and leaves Intellect at 93. Reference search 2026-12-01 (coa-history spell 706211, 186 logs): 706211: 0 events (passive); installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 706211,
+      "name": "Spiritual Healing (spell critical strike rating gains 20% of Intellect 93: 18)",
+      "kind": "metric_delta",
+      "variant": "crit_rating_int",
+      "label_suffix": "crit_rating_int",
+      "quote": "Increases your spell critical strike rating",
+      "trigger_spell": 60229,
+      "gate_spell": 706211,
+      "target": "caster",
+      "metric": "combat_rating",
+      "fields": {
+        "rating": 10
+      },
+      "before_expected": 0,
+      "expected": 18,
+      "expected_gain": 18,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "$s2 = 20 (706211 Effect[0] aura 220 SPELL_AURA_MOD_RATING_FROM_STAT, MiscValue 1024 (rating 10, spell critical strike), MiscValueB 3 (Intellect), BasePoints 19 + 1; Spell.dbc). Player::UpdateRating (PlayerUpdates.cpp:665-672) adds int32(CalculatePct(Intellect, 20)) = int(18.6) = 18 to combat rating 10. The rating is read before (control: 0) and after a real learn of the passive; the gain is 18 within 1 (excludes 0 and the doubled 36). Greatness 60229 (+300 Strength) is cast in both phases and leaves Intellect at 93. Reference search 2026-12-01 (coa-history spell 706211, 186 logs): 706211: 0 events (passive); installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 800914,
+      "name": "Serpent Lord's Amulet (spell haste +20%: cast speed multiplier 1/1.2)",
+      "kind": "metric_delta",
+      "variant": "haste",
+      "label_suffix": "haste",
+      "quote": "Draw power from the Serpent Lord's Amulet, increasing your spell haste by $s1%",
+      "trigger_spell": 800914,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 0.833333,
+      "tolerance": 0.0001,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 20 (800914 Effect[0] aura 216 SPELL_AURA_HASTE_SPELLS, BasePoints 19 + 1; Spell.dbc). The aura makes the caster's cast time multiplier 100 / (100 + 20) = 0.833333 (the same engine arithmetic gives 1 / 1.03 = 0.970874 for a 3% haste in the 300959 no_stack entry). cast_speed_multiplier is read before the cast (control: 1) and after one real cast of the Amulet at the caster. Reference search 2026-12-01 (coa-history spell 800914, 186 logs): 800914: 47 SPELL_AURA_APPLIED, 47 SPELL_AURA_REMOVED and 14 SPELL_AURA_REFRESH in 1 log; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 800914,
+      "name": "Serpent Lord's Amulet (mana costs -50%: Green Salve 228 to 114)",
+      "kind": "metric_delta",
+      "variant": "mana_cost",
+      "label_suffix": "mana_cost",
+      "quote": "and reduces your mana costs by $s2%",
+      "trigger_spell": 800914,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_power_cost",
+      "fields": {
+        "spell": 502981
+      },
+      "before_expected": 228,
+      "expected": 114,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s2 = 50 (800914 Effect[1] aura 72 SPELL_AURA_MOD_POWER_COST_SCHOOL_PCT, MiscValue 127, BasePoints -51 + 1 = -50; Spell.dbc). SpellInfo::CalcPowerCost applies the percent modifier to the cost: Green Salve 502981 costs ManaCostPercentage 15 of the base mana 1520 (player_class_stats class 29 level 60 BaseMana, in-RAM test MySQL) = 228; with the Amulet it costs 114. The cost is read (spell_power_cost, the engine's own CalcPowerCost for the caster) before the cast (control) and after one real cast of the Amulet. Reference search 2026-12-01 (coa-history spell 800914, 186 logs): 800914: 47 SPELL_AURA_APPLIED in 1 log; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 800914,
+      "name": "Serpent Lord's Amulet (the aura lasts 15 sec: held at 13.9 s, gone at 16.1 s)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "for $d.",
+      "trigger_spell": 800914,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 1500,
+      "disable_regeneration": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 800914,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 13875,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "expiry_wait_ms": 2250,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          13825,
+          14125
+        ],
+        "expired": [
+          16075,
+          16375
+        ]
+      },
+      "observe_source": "Serpent Lord's Amulet 800914 DurationIndex 8 = 15000 ms ($d, SpellDuration.dbc), instant cast. Arm: the Amulet is cast for real at the caster (control: before the cast the aura is absent, 0); its aura from the caster is read 13875 ms after the cast (game time window 13825 to 14125 ms, 7.5% before the end) and again 2250 ms later (game time window 16075 to 16375 ms, 7.5% after the end), so an aura 10% shorter (13500 ms) or 10% longer (16500 ms) fails. Reference search 2026-12-01 (coa-history spell 800914, 186 logs): 800914: 47 applications in 1 log; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 707574,
+      "name": "Venomcult Scrolls (Green Salve cooldown 2 sec shorter)",
+      "kind": "metric_delta",
+      "variant": "cooldown_cut",
+      "label_suffix": "cooldown_cut",
+      "quote": "Reduces the cooldown of Green Salve by $/1000;s2 sec",
+      "trigger_spell": 502981,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1500,
+      "disable_regeneration": true,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 502981
+      },
+      "before_expected": 8000,
+      "expected": 6000,
+      "expected_gain": -2000,
+      "tolerance": 60,
+      "wait_ms": 1700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s2 = -2000 ms (707574 Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, MiscValue 11 (SPELLMOD_COOLDOWN), BasePoints -2001 + 1, class mask word 0 = 1 = SpellFamilyFlags[0] of Green Salve 502981; Spell.dbc). Green Salve has CategoryRecoveryTime 10000 ms. One real Green Salve cast at the caster; its remaining cooldown (cooldown_ms, read 1700 ms after the cast, past the 1500 ms global cooldown so the second cast is accepted) is read before the passive is learned (control: at least 8000) and after it: the difference is -2000 within 60 ms. Reference search 2026-12-01 (coa-history spell 707574, 186 logs): 707574: 0 events (passive); installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 707574,
+      "name": "Venomcult Scrolls (the seeking heal at the end of the duration is 1.5 times larger)",
+      "kind": "metric_delta",
+      "variant": "seek_heal",
+      "label_suffix": "seek_heal",
+      "quote": "and increases the healing done at the end of the duration by $s1%.",
+      "trigger_spell": 502981,
+      "target": "ally",
+      "measure_actor": "caster",
+      "cast_power": 1500,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 2,
+        "ally_health": {
+          "ally": [
+            500,
+            200000
+          ],
+          "ally2": [
+            300,
+            200000
+          ]
+        }
+      },
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 803529,
+        "target": "ally2"
+      },
+      "wait_ms": 6700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 50 (707574 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 0 (SPELLMOD_DAMAGE), BasePoints 49 + 1, class mask word 0 = 512; Spell.dbc). The seeking heal 803529 (Green Salve, the heal at the end of the duration; SpellFamilyFlags[0] 513) carries bit 512; the periodic ticks (flag 1) do not. Green Salve 502981 is cast at the grouped ally with ally2 at the lowest health, so the seek heal lands on ally2 at 5999 ms (the amount is the Green Salve Effect[1] amount passed as base points, AscensionVenomancerAuras.cpp:324-325, 188 at 0 healing power: the stored amount differs from the tooltip's $803529m1 = 13, an observation left to the seek_base entry of 502981; the ratio below does not depend on it). phase_since reads each phase's own heal total: the control phase (passive not learned) and the treatment phase (learned) heal ally2 once each; the treatment over the control is 1.5 within 0.02 (excludes 1.0 for no effect and 2.0 for a doubled bonus; integer truncation moves it by under 0.01). Precondition 984954 prevents critical heals. Reference search 2026-12-01 (coa-history spell 707574, 803529, 186 logs): 707574: 0 events (passive); 803529: 713 SPELL_HEAL in 17 logs; installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "phase_since": true,
+      "expected_ratio": 1.5,
+      "before_expected": 150,
+      "expected": 225,
+      "tolerance": 0.02
+    },
+    {
+      "spell": 504352,
+      "name": "Shadra's Aid (all damage taken -20%)",
+      "kind": "taken_hit",
+      "variant": "reduction",
+      "label_suffix": "reduction",
+      "judge": "damage_ratio",
+      "expected": 0.8,
+      "quote": "reducing all damage taken by $s1%",
+      "strike_spell": 92559,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 10,
+      "strikes": 1,
+      "settle_ms": 500,
+      "cast_power": 1500,
+      "arms": [
+        {
+          "name": "control"
+        },
+        {
+          "name": "treatment",
+          "casts": [
+            [
+              504352,
+              "caster"
+            ]
+          ]
+        }
+      ],
+      "observe_source": "Shadra's Aid 504352 (instant, 19% base mana, RecoveryTime 180000 ms, DurationIndex 8 = 15000 ms, TARGET_UNIT_TARGET_ALLY: a cast at the caster stands for the ally) Effect[0] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN, MiscValue 127, BasePoints -21 + 1 = -20% ($s1); Effect[1] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL 504351 (Effect[0] SPELL_EFFECT_HEAL_PCT BasePoints 2 + 1 = 3% of maximum health, $504351s1), run by aura_ascension_venomancer_event (AscensionVenomancerEvents.cpp:22 Caster, :49 case 504352 passes a non-periodic damage event the aura holder receives, :182 casts 504351 at the holder). Void Zone 92559 (1000 Physical, DmgClass 0, neither misses nor crits) strikes the caster once per trial; the control arm has no aura (ratio base), the treatment arm casts Shadra's Aid at the caster (a real cast, cooldown reset, mana set to 1500) before every strike and reads the logged damage: ratio 0.8 inside the larger of 5% and 2 points (excludes 1.0 for no effect and 0.6 for a doubled reduction). The 3% restore happens after the strike and does not enter the logged damage. Reference search 2026-12-01 (coa-history spell 504352, 504351, 186 logs): 504352: 0 events (active spell never logged); 504351: 0 events; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 504352,
+      "name": "Shadra's Aid (direct damage taken restores 3% maximum health: 3000 of 100000)",
+      "kind": "metric_delta",
+      "variant": "restore",
+      "label_suffix": "restore",
+      "quote": "causing direct damage taken to restore $504351s1% maximum health",
+      "trigger_spell": 504352,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1500,
+      "disable_regeneration": true,
+      "strike": {
+        "spell": 41394,
+        "health": 50000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 500,
+        "after_trigger_ms": 500
+      },
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 504351,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 3000,
+      "tolerance": 0,
+      "wait_ms": 700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Shadra's Aid 504352 (instant, 19% base mana, RecoveryTime 180000 ms, DurationIndex 8 = 15000 ms, TARGET_UNIT_TARGET_ALLY: a cast at the caster stands for the ally) Effect[0] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN, MiscValue 127, BasePoints -21 + 1 = -20% ($s1); Effect[1] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL 504351 (Effect[0] SPELL_EFFECT_HEAL_PCT BasePoints 2 + 1 = 3% of maximum health, $504351s1), run by aura_ascension_venomancer_event (AscensionVenomancerEvents.cpp:22 Caster, :49 case 504352 passes a non-periodic damage event the aura holder receives, :182 casts 504351 at the holder). The caster is held at 50000 of 100000 health. Control phase: Light of the Naaru 41394 (1100 Holy, a direct hit) strikes the caster without the aura: no 504351 heal (0). Treatment phase: Shadra's Aid is cast at the caster, then the same strike lands 500 ms later: the heal of 504351 on the caster reads exactly 3% of the 100000 maximum, 3000 (0 would be no restore, 6000 a double one). Reference search 2026-12-01 (coa-history spell 504352, 504351, 186 logs): 504352: 0 events; 504351: 0 events; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 504352,
+      "name": "Shadra's Aid (periodic damage taken restores nothing)",
+      "kind": "metric_delta",
+      "variant": "restore_periodic",
+      "label_suffix": "restore_periodic",
+      "quote": "causing direct damage taken to restore $504351s1% maximum health",
+      "trigger_spell": 504352,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1500,
+      "disable_regeneration": true,
+      "strike": {
+        "spell": 42395,
+        "health": 50000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 500,
+        "after_trigger_ms": 500
+      },
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 504351,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 5000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Shadra's Aid 504352 (instant, 19% base mana, RecoveryTime 180000 ms, DurationIndex 8 = 15000 ms, TARGET_UNIT_TARGET_ALLY: a cast at the caster stands for the ally) Effect[0] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN, MiscValue 127, BasePoints -21 + 1 = -20% ($s1); Effect[1] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL 504351 (Effect[0] SPELL_EFFECT_HEAL_PCT BasePoints 2 + 1 = 3% of maximum health, $504351s1), run by aura_ascension_venomancer_event (AscensionVenomancerEvents.cpp:22 Caster, :49 case 504352 passes a non-periodic damage event the aura holder receives, :182 casts 504351 at the holder). Control arm of the restore entry: Lacerating Slash 42395 (a periodic strike, 1735 Physical every 2 s) lands on the caster under Shadra's Aid; AscensionVenomancerEvents.cpp:49 passes only non-periodic damage, so no 504351 heal is logged over 5000 ms (three ticks). The same strike class without the aura also reads 0 (before phase). Reference search 2026-12-01 (coa-history spell 504352, 504351, 186 logs): 504352: 0 events; 504351: 0 events; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 504352,
+      "name": "Shadra's Aid (the aura lasts 15 sec: held at 13.9 s, gone at 16.1 s)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "for $d",
+      "trigger_spell": 504352,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 1500,
+      "disable_regeneration": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 504352,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 13875,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "expiry_wait_ms": 2250,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          13825,
+          14125
+        ],
+        "expired": [
+          16075,
+          16375
+        ]
+      },
+      "observe_source": "Shadra's Aid 504352 DurationIndex 8 = 15000 ms ($d, SpellDuration.dbc), instant cast. Arm: Shadra's Aid is cast for real at the caster (control: before the cast the aura is absent, 0); its aura from the caster is read 13875 ms after the cast (game time window 13825 to 14125 ms, 7.5% before the end) and again 2250 ms later (game time window 16075 to 16375 ms, 7.5% after the end), so an aura 10% shorter (13500 ms) or 10% longer (16500 ms) fails. Reference search 2026-12-01 (coa-history spell 504352, 186 logs): 504352: 0 events; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 681047,
+      "name": "Ritual Healing (a tick restores 1% of the ally's maximum mana)",
+      "kind": "metric_delta",
+      "variant": "restore_mana",
+      "label_suffix": "restore_mana",
+      "quote": "your Shadra's Prayer will now restore $800874s1% of the target's maximum mana,",
+      "trigger_spell": 502947,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_power": 1500,
+      "disable_regeneration": true,
+      "cast_in_before": false,
+      "ally_player": {
+        "class": 29,
+        "power": 0
+      },
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 0,
+      "expected": 0.01,
+      "tolerance": 0.0003,
+      "wait_ms": 11800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Ritual Healing 681047 (passive, Effect[0] aura 4 dummy, mask on Shadra's Prayer; Description names 800874 and 567591): AscensionVenomancerAuras.cpp:290-310, a tick of Shadra's Prayer slot 2 (EffectAmplitude 8999 ms, $502946t3 = 9 sec) with 681047 known energizes the target with 800874 per power it has and 567591 for Runic Power. 800874 Effect[0] SPELL_EFFECT_ENERGIZE_PCT (Mana, BasePoints 0 + 1 = 1%, $800874s1), Effect[1] ENERGIZE MiscValue 3 (Energy, BasePoints 7 + 1 = 8, $800874s2; Focus takes the same amount), Effect[2] ENERGIZE MiscValue 1 (Rage, BasePoints 39 + 1 = 40 internal = 4 Rage, $/10;800874s3); 567591 Effect[0] ENERGIZE MiscValue 6 (Runic Power, BasePoints 39 + 1 = 40 internal = 4 Runic Power, $/10;567591s1). Mana: the grouped ally is a Venomancer (maximum mana 2635, the 503923 entry), 1% of it is CalculatePct(2635, 1) = 26, a share of 0.00987 read against the ally's maximum mana (ratio within 0.0003 excludes 0, 0.005 and 0.02). Shadra's Prayer 502947 (the level 60 rank, cast time 2000 ms, DurationIndex 106 = 24000 ms) is cast at the grouped ally; its first tick lands 8999 ms after the cast ends (about 11000 ms after the cast start) and the read is taken 11800 ms after the cast start so one tick is read (the second falls at about 20000 ms). The ally's power is set to 0 at the start of each phase (precondition fixture): the control phase makes no cast (0), the treatment phase casts after a real learn and reads the tick; the control of the mechanism itself is the 681047 tick_period_control entry (same cast without the talent: no 800874 energize). Reference search 2026-12-01 (coa-history spell 681047, 800874, 567591, 186 logs): 681047: 0 events (passive); 800874: 123 SPELL_ENERGIZE in 2 logs (min 4 max 68); 567591: 120 SPELL_ENERGIZE in 2 logs (min 4 max 8); installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "ratio_to_metric": {
+        "metric": "max_power",
+        "fields": {
+          "power": 0
+        }
+      }
+    },
+    {
+      "spell": 681047,
+      "name": "Ritual Healing (a Rogue ally regains 8 Energy)",
+      "kind": "metric_delta",
+      "variant": "restore_energy",
+      "label_suffix": "restore_energy",
+      "quote": "$800874s2 Energy or Focus,",
+      "trigger_spell": 502947,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_power": 1500,
+      "disable_regeneration": true,
+      "cast_in_before": false,
+      "ally_player": {
+        "class": 4,
+        "power": 3
+      },
+      "metric": "power",
+      "fields": {
+        "power": 3
+      },
+      "before_expected": 0,
+      "expected": 8,
+      "tolerance": 0,
+      "wait_ms": 11800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Ritual Healing 681047 (passive, Effect[0] aura 4 dummy, mask on Shadra's Prayer; Description names 800874 and 567591): AscensionVenomancerAuras.cpp:290-310, a tick of Shadra's Prayer slot 2 (EffectAmplitude 8999 ms, $502946t3 = 9 sec) with 681047 known energizes the target with 800874 per power it has and 567591 for Runic Power. 800874 Effect[0] SPELL_EFFECT_ENERGIZE_PCT (Mana, BasePoints 0 + 1 = 1%, $800874s1), Effect[1] ENERGIZE MiscValue 3 (Energy, BasePoints 7 + 1 = 8, $800874s2; Focus takes the same amount), Effect[2] ENERGIZE MiscValue 1 (Rage, BasePoints 39 + 1 = 40 internal = 4 Rage, $/10;800874s3); 567591 Effect[0] ENERGIZE MiscValue 6 (Runic Power, BasePoints 39 + 1 = 40 internal = 4 Runic Power, $/10;567591s1). Energy: a Rogue ally (class 4, Energy) regains 8. Shadra's Prayer 502947 (the level 60 rank, cast time 2000 ms, DurationIndex 106 = 24000 ms) is cast at the grouped ally; its first tick lands 8999 ms after the cast ends (about 11000 ms after the cast start) and the read is taken 11800 ms after the cast start so one tick is read (the second falls at about 20000 ms). The ally's power is set to 0 at the start of each phase (precondition fixture): the control phase makes no cast (0), the treatment phase casts after a real learn and reads the tick; the control of the mechanism itself is the 681047 tick_period_control entry (same cast without the talent: no 800874 energize). Reference search 2026-12-01 (coa-history spell 681047, 800874, 567591, 186 logs): 681047: 0 events (passive); 800874: 123 SPELL_ENERGIZE in 2 logs (min 4 max 68); 567591: 120 SPELL_ENERGIZE in 2 logs (min 4 max 8); installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 681047,
+      "name": "Ritual Healing (a Ranger ally regains 8 Focus)",
+      "kind": "metric_delta",
+      "variant": "restore_focus",
+      "label_suffix": "restore_focus",
+      "quote": "$800874s2 Energy or Focus,",
+      "trigger_spell": 502947,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_power": 1500,
+      "disable_regeneration": true,
+      "cast_in_before": false,
+      "ally_player": {
+        "class": 21,
+        "power": 2
+      },
+      "metric": "power",
+      "fields": {
+        "power": 2
+      },
+      "before_expected": 0,
+      "expected": 8,
+      "tolerance": 0,
+      "wait_ms": 11800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Ritual Healing 681047 (passive, Effect[0] aura 4 dummy, mask on Shadra's Prayer; Description names 800874 and 567591): AscensionVenomancerAuras.cpp:290-310, a tick of Shadra's Prayer slot 2 (EffectAmplitude 8999 ms, $502946t3 = 9 sec) with 681047 known energizes the target with 800874 per power it has and 567591 for Runic Power. 800874 Effect[0] SPELL_EFFECT_ENERGIZE_PCT (Mana, BasePoints 0 + 1 = 1%, $800874s1), Effect[1] ENERGIZE MiscValue 3 (Energy, BasePoints 7 + 1 = 8, $800874s2; Focus takes the same amount), Effect[2] ENERGIZE MiscValue 1 (Rage, BasePoints 39 + 1 = 40 internal = 4 Rage, $/10;800874s3); 567591 Effect[0] ENERGIZE MiscValue 6 (Runic Power, BasePoints 39 + 1 = 40 internal = 4 Runic Power, $/10;567591s1). Focus: a Ranger ally (class 21, Focus) regains 8. Shadra's Prayer 502947 (the level 60 rank, cast time 2000 ms, DurationIndex 106 = 24000 ms) is cast at the grouped ally; its first tick lands 8999 ms after the cast ends (about 11000 ms after the cast start) and the read is taken 11800 ms after the cast start so one tick is read (the second falls at about 20000 ms). The ally's power is set to 0 at the start of each phase (precondition fixture): the control phase makes no cast (0), the treatment phase casts after a real learn and reads the tick; the control of the mechanism itself is the 681047 tick_period_control entry (same cast without the talent: no 800874 energize). Reference search 2026-12-01 (coa-history spell 681047, 800874, 567591, 186 logs): 681047: 0 events (passive); 800874: 123 SPELL_ENERGIZE in 2 logs (min 4 max 68); 567591: 120 SPELL_ENERGIZE in 2 logs (min 4 max 8); installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 681047,
+      "name": "Ritual Healing (a Warrior ally regains 4 Rage: 40 internal)",
+      "kind": "metric_delta",
+      "variant": "restore_rage",
+      "label_suffix": "restore_rage",
+      "quote": "$/10;800874s3 Rage",
+      "trigger_spell": 502947,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_power": 1500,
+      "disable_regeneration": true,
+      "cast_in_before": false,
+      "ally_player": {
+        "class": 1,
+        "power": 1
+      },
+      "metric": "power",
+      "fields": {
+        "power": 1
+      },
+      "before_expected": 0,
+      "expected": 40,
+      "tolerance": 0,
+      "wait_ms": 11800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Ritual Healing 681047 (passive, Effect[0] aura 4 dummy, mask on Shadra's Prayer; Description names 800874 and 567591): AscensionVenomancerAuras.cpp:290-310, a tick of Shadra's Prayer slot 2 (EffectAmplitude 8999 ms, $502946t3 = 9 sec) with 681047 known energizes the target with 800874 per power it has and 567591 for Runic Power. 800874 Effect[0] SPELL_EFFECT_ENERGIZE_PCT (Mana, BasePoints 0 + 1 = 1%, $800874s1), Effect[1] ENERGIZE MiscValue 3 (Energy, BasePoints 7 + 1 = 8, $800874s2; Focus takes the same amount), Effect[2] ENERGIZE MiscValue 1 (Rage, BasePoints 39 + 1 = 40 internal = 4 Rage, $/10;800874s3); 567591 Effect[0] ENERGIZE MiscValue 6 (Runic Power, BasePoints 39 + 1 = 40 internal = 4 Runic Power, $/10;567591s1). Rage: a Warrior ally (class 1, Rage) regains 40 internal Rage = 4 Rage on the display. Shadra's Prayer 502947 (the level 60 rank, cast time 2000 ms, DurationIndex 106 = 24000 ms) is cast at the grouped ally; its first tick lands 8999 ms after the cast ends (about 11000 ms after the cast start) and the read is taken 11800 ms after the cast start so one tick is read (the second falls at about 20000 ms). The ally's power is set to 0 at the start of each phase (precondition fixture): the control phase makes no cast (0), the treatment phase casts after a real learn and reads the tick; the control of the mechanism itself is the 681047 tick_period_control entry (same cast without the talent: no 800874 energize). Reference search 2026-12-01 (coa-history spell 681047, 800874, 567591, 186 logs): 681047: 0 events (passive); 800874: 123 SPELL_ENERGIZE in 2 logs (min 4 max 68); 567591: 120 SPELL_ENERGIZE in 2 logs (min 4 max 8); installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 681047,
+      "name": "Ritual Healing (a Necromancer ally regains 4 Runic Power: 40 internal)",
+      "kind": "metric_delta",
+      "variant": "restore_runic",
+      "label_suffix": "restore_runic",
+      "quote": "and $/10;567591s1 Runic Power.",
+      "trigger_spell": 502947,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_power": 1500,
+      "disable_regeneration": true,
+      "cast_in_before": false,
+      "ally_player": {
+        "class": 23,
+        "power": 6
+      },
+      "metric": "power",
+      "fields": {
+        "power": 6
+      },
+      "before_expected": 0,
+      "expected": 40,
+      "tolerance": 0,
+      "wait_ms": 11800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Ritual Healing 681047 (passive, Effect[0] aura 4 dummy, mask on Shadra's Prayer; Description names 800874 and 567591): AscensionVenomancerAuras.cpp:290-310, a tick of Shadra's Prayer slot 2 (EffectAmplitude 8999 ms, $502946t3 = 9 sec) with 681047 known energizes the target with 800874 per power it has and 567591 for Runic Power. 800874 Effect[0] SPELL_EFFECT_ENERGIZE_PCT (Mana, BasePoints 0 + 1 = 1%, $800874s1), Effect[1] ENERGIZE MiscValue 3 (Energy, BasePoints 7 + 1 = 8, $800874s2; Focus takes the same amount), Effect[2] ENERGIZE MiscValue 1 (Rage, BasePoints 39 + 1 = 40 internal = 4 Rage, $/10;800874s3); 567591 Effect[0] ENERGIZE MiscValue 6 (Runic Power, BasePoints 39 + 1 = 40 internal = 4 Runic Power, $/10;567591s1). Runic Power: a Necromancer ally (class 23, Runic Power) regains 40 internal Runic Power = 4 on the display. Shadra's Prayer 502947 (the level 60 rank, cast time 2000 ms, DurationIndex 106 = 24000 ms) is cast at the grouped ally; its first tick lands 8999 ms after the cast ends (about 11000 ms after the cast start) and the read is taken 11800 ms after the cast start so one tick is read (the second falls at about 20000 ms). The ally's power is set to 0 at the start of each phase (precondition fixture): the control phase makes no cast (0), the treatment phase casts after a real learn and reads the tick; the control of the mechanism itself is the 681047 tick_period_control entry (same cast without the talent: no 800874 energize). Reference search 2026-12-01 (coa-history spell 681047, 800874, 567591, 186 logs): 681047: 0 events (passive); 800874: 123 SPELL_ENERGIZE in 2 logs (min 4 max 68); 567591: 120 SPELL_ENERGIZE in 2 logs (min 4 max 8); installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 706014,
+      "name": "Widow's Watch (a Balm ally resists poison 20 points more often)",
+      "kind": "taken_hit",
+      "variant": "poison_resist",
+      "label_suffix": "poison_resist",
+      "judge": "resist_rate",
+      "expected_points": 20,
+      "quote": "Allies affected by Shadra's Balm now have a $800903s1% increased chance to resist poison and curse effects.",
+      "strike_spell": 25809,
+      "trials": 700,
+      "parts": 25,
+      "learn": [
+        706014
+      ],
+      "arms": [
+        {
+          "name": "control"
+        },
+        {
+          "name": "treatment",
+          "auras": [
+            [
+              502973,
+              1
+            ]
+          ],
+          "refresh": true
+        }
+      ],
+      "observe_source": "Widow's Watch 706014 (passive; AscensionVenomancerContracts.cpp:320-322 makes every effect a dummy) and the Shadra's Balm 502973 (rank of 800901) auras: AscensionVenomancerAuras.cpp:139-140 and :248-250 set the amounts of Balm Effect[1] and Effect[2] to Amount(800903) = 20 when the caster knows 706014 and to 0 otherwise. 800903 Effect[0] aura 178 SPELL_AURA_MOD_DEBUFF_RESISTANCE MiscValue 4 (poison), Effect[1] MiscValue 2 (curse), BasePoints 19 + 1 = 20 ($800903s1; Spell.dbc). Unit::MagicSpellHitResult (Unit.cpp:4156) adds GetMaxPositiveAuraModifierByMiscValue(SPELL_AURA_MOD_DEBUFF_RESISTANCE, Dispel) * 100 to the resist roll of a negative magic-class spell of that Dispel type, so the resisted share of the strike rises by 20 points (the stock level 60 share of the creature 36 striker is about 4%, the Ranger Dirty Fighter 705044 derivation). Shadra's Balm 502973 is set on the caster before every trial in both arms (a precondition fixture: the claim's subject is the talent's amount on it; the aura is removed and set again each trial so it is fresh) in the treatment arm only; 706014 is really learned up front for both arms (the resist_rate path runs no per-arm learn), so the two arms differ by the condition the tooltip names, allies affected by Shadra's Balm. Each trial the striker (creature 36) casts the strike at the caster; its aura is read 300 ms later and removed. Poison: Crippling Poison 25809 (Dispel 4 poison, DmgClass 1 magic, instant, Nature, aura 33). 25 parts x 700 trials = 17500 per arm (control about 0.04, treatment about 0.24: the 99% half-width of the difference is 0.92 points, under the 1 point half band the 20 point difference excludes 0 by far). Reference search 2026-12-01 (coa-history spell 706014, 800903, 186 logs): 706014: 0 events (passive); 800903: 0 events; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 706014,
+      "name": "Widow's Watch (a Balm ally resists curses 20 points more often)",
+      "kind": "taken_hit",
+      "variant": "curse_resist",
+      "label_suffix": "curse_resist",
+      "judge": "resist_rate",
+      "expected_points": 20,
+      "quote": "Allies affected by Shadra's Balm now have a $800903s1% increased chance to resist poison and curse effects.",
+      "strike_spell": 1714,
+      "trials": 700,
+      "parts": 25,
+      "learn": [
+        706014
+      ],
+      "arms": [
+        {
+          "name": "control"
+        },
+        {
+          "name": "treatment",
+          "auras": [
+            [
+              502973,
+              1
+            ]
+          ],
+          "refresh": true
+        }
+      ],
+      "observe_source": "Widow's Watch 706014 (passive; AscensionVenomancerContracts.cpp:320-322 makes every effect a dummy) and the Shadra's Balm 502973 (rank of 800901) auras: AscensionVenomancerAuras.cpp:139-140 and :248-250 set the amounts of Balm Effect[1] and Effect[2] to Amount(800903) = 20 when the caster knows 706014 and to 0 otherwise. 800903 Effect[0] aura 178 SPELL_AURA_MOD_DEBUFF_RESISTANCE MiscValue 4 (poison), Effect[1] MiscValue 2 (curse), BasePoints 19 + 1 = 20 ($800903s1; Spell.dbc). Unit::MagicSpellHitResult (Unit.cpp:4156) adds GetMaxPositiveAuraModifierByMiscValue(SPELL_AURA_MOD_DEBUFF_RESISTANCE, Dispel) * 100 to the resist roll of a negative magic-class spell of that Dispel type, so the resisted share of the strike rises by 20 points (the stock level 60 share of the creature 36 striker is about 4%, the Ranger Dirty Fighter 705044 derivation). Shadra's Balm 502973 is set on the caster before every trial in both arms (a precondition fixture: the claim's subject is the talent's amount on it; the aura is removed and set again each trial so it is fresh) in the treatment arm only; 706014 is really learned up front for both arms (the resist_rate path runs no per-arm learn), so the two arms differ by the condition the tooltip names, allies affected by Shadra's Balm. Each trial the striker (creature 36) casts the strike at the caster; its aura is read 300 ms later and removed. Curse: Curse of Tongues 1714 (Dispel 2 curse, DmgClass 1 magic, instant; the Bloodmage 560074 and Felsworn 804764 strike). 25 parts x 700 trials = 17500 per arm. Reference search 2026-12-01 (coa-history spell 706014, 800903, 186 logs): 706014: 0 events (passive); 800903: 0 events; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 706014,
+      "name": "Widow's Watch (control: without the talent a Balm ally resists no more often)",
+      "kind": "taken_hit",
+      "variant": "poison_resist_no_talent",
+      "label_suffix": "poison_resist_no_talent",
+      "judge": "resist_rate",
+      "expected_points": 0,
+      "quote": "Allies affected by Shadra's Balm now have a $800903s1% increased chance to resist poison and curse effects.",
+      "strike_spell": 25809,
+      "trials": 700,
+      "parts": 25,
+      "arms": [
+        {
+          "name": "control"
+        },
+        {
+          "name": "treatment",
+          "auras": [
+            [
+              502973,
+              1
+            ]
+          ],
+          "refresh": true
+        }
+      ],
+      "observe_source": "Control of poison_resist: the same arms with 706014 not learned. The Balm aura 502973 is set but its Effect[1] amount stays 0 (AscensionVenomancerAuras.cpp:139-140), so the resisted shares of the two arms agree within the 2 point band (about 4% both). nts, under the 1 point half band the 20 point difference excludes 0 by far). Reference search 2026-12-01 (coa-history spell 706014, 800903, 186 logs): 706014: 0 events (passive); 800903: 0 events; installed /srv/coa/server-data/dbc Spell.dbc governs."
     }
   ],
   "player_observations": [],
