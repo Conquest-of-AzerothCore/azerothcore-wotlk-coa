@@ -1,0 +1,206 @@
+{
+  "schema": 1,
+  "name": "Mercenary for Hire!: grouped Mercenaries are sent each other as allies (#14495)",
+  "contract": [
+    "Mercenary for Hire! 9930874: 'You can only be healed or buffed by other Mercenaries while active.'",
+    "PR author's ruling (2026-12-01): Mercenaries in the same group are allies. The server already treats",
+    "raid members as friendly (Unit::GetReactionTo), so heals land and attacks are refused both ways.",
+    "Mercenaries carry faction template 1163, which is hostile to itself, and each Mercenary's client sees",
+    "itself with its race faction. A grouped Mercenary was therefore sent its Mercenary partner as 1163",
+    "(hostile) or, depending on the order of grouping, with a stale friendly faction. A Human priest and",
+    "an Undead priest, both High-Risk, take Mercenary for Hire! once after grouping and once before. In",
+    "the group, each must be sent the other with its own race faction (Human 1, Undead 5) and without the",
+    "free-for-all PvP flag. Out of the group, each must be sent the other as 1163 with that flag."
+  ],
+  "two_side": { "group": true },
+  "timeout_ms": 150000,
+  "location": {
+    "map": 0,
+    "x": -9617.06,
+    "y": -288.949,
+    "z": 57.3053,
+    "o": 0
+  },
+  "players": [
+    { "id": "human", "race": 1, "class": 5, "level": 60 },
+    { "id": "undead", "race": 5, "class": 5, "level": 60 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let login scripts settle", "ms": 3000 },
+    { "action": "teleport", "actor": "human", "map": 0, "x": -9617.06, "y": -288.949, "z": 57.3053, "o": 0 },
+    { "action": "teleport", "actor": "undead", "map": 0, "x": -9615.06, "y": -288.949, "z": 57.3053, "o": 0 },
+    { "action": "set_health", "actor": "human", "maximum": 100000, "value": 100000 },
+    { "action": "set_health", "actor": "undead", "maximum": 100000, "value": 100000 },
+    { "action": "set_aura", "actor": "human", "spell": 9931032, "stacks": 0 },
+    { "action": "set_aura", "actor": "human", "spell": 1004119, "stacks": 0 },
+    { "action": "set_aura", "actor": "human", "spell": 1004019, "stacks": 1 },
+    { "action": "pvp", "actor": "human", "enabled": true },
+    { "action": "set_aura", "actor": "undead", "spell": 9931032, "stacks": 0 },
+    { "action": "set_aura", "actor": "undead", "spell": 1004119, "stacks": 0 },
+    { "action": "set_aura", "actor": "undead", "spell": 1004019, "stacks": 1 },
+    { "action": "pvp", "actor": "undead", "enabled": true },
+    { "action": "learn", "actor": "human", "spell": 2050 },
+    { "action": "learn", "actor": "undead", "spell": 2050 },
+    { "action": "cast", "actor": "undead", "spell": 9930874 },
+    {
+      "action": "assert",
+      "label": "SETUP: the Undead takes up Mercenary for Hire!",
+      "actor": "undead",
+      "metric": "aura",
+      "spell": 9930874,
+      "equals": 1,
+      "within_ms": 15000
+    },
+    { "action": "group", "actor": "undead", "target": "human" },
+    { "action": "cast", "actor": "human", "spell": 9930874 },
+    {
+      "action": "assert",
+      "label": "SETUP: the Human takes up Mercenary for Hire! after grouping",
+      "actor": "human",
+      "metric": "aura",
+      "spell": 9930874,
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the grouped Human Mercenary is sent the Undead Mercenary with the Human faction",
+      "actor": "human",
+      "metric": "sent_faction",
+      "target": "undead",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: and the Undead Mercenary is sent the Human Mercenary with the Undead faction",
+      "actor": "undead",
+      "metric": "sent_faction",
+      "target": "human",
+      "equals": 5,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the Human is sent the Undead without the free-for-all PvP flag",
+      "actor": "human",
+      "metric": "sent_free_for_all_pvp",
+      "target": "undead",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: and the Undead is sent the Human without it",
+      "actor": "undead",
+      "metric": "sent_free_for_all_pvp",
+      "target": "human",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: grouped Mercenaries cannot attack each other",
+      "actor": "human",
+      "metric": "can_attack",
+      "target": "undead",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: in either direction",
+      "actor": "undead",
+      "metric": "can_attack",
+      "target": "human",
+      "equals": 0
+    },
+    { "action": "set_health", "actor": "undead", "maximum": 100000, "value": 50000 },
+    { "action": "cast", "actor": "human", "spell": 2050, "target": "undead" },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Human Mercenary heals its Undead Mercenary partner",
+      "actor": "human",
+      "metric": "spell_heal_count",
+      "spell": 2050,
+      "target": "undead",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    { "action": "set_health", "actor": "human", "maximum": 100000, "value": 50000 },
+    { "action": "cast", "actor": "undead", "spell": 2050, "target": "human" },
+    {
+      "action": "assert",
+      "label": "CONTROL: and the Undead Mercenary heals the Human",
+      "actor": "undead",
+      "metric": "spell_heal_count",
+      "spell": 2050,
+      "target": "human",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    { "action": "leave_group", "actor": "human" },
+    {
+      "action": "assert",
+      "label": "CONTRACT: out of the group, the Human is sent the Undead Mercenary as 1163",
+      "actor": "human",
+      "metric": "sent_faction",
+      "target": "undead",
+      "equals": 1163,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: and the Undead is sent the Human Mercenary as 1163",
+      "actor": "undead",
+      "metric": "sent_faction",
+      "target": "human",
+      "equals": 1163,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: out of the group, the Human is sent the Undead with free-for-all PvP",
+      "actor": "human",
+      "metric": "sent_free_for_all_pvp",
+      "target": "undead",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: ungrouped Mercenaries can attack each other",
+      "actor": "human",
+      "metric": "can_attack",
+      "target": "undead",
+      "equals": 1
+    },
+    { "action": "group", "actor": "human", "target": "undead" },
+    {
+      "action": "assert",
+      "label": "CONTRACT: grouping two Mercenaries sends the Undead to the Human with the Human faction",
+      "actor": "human",
+      "metric": "sent_faction",
+      "target": "undead",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: and the Human to the Undead with the Undead faction",
+      "actor": "undead",
+      "metric": "sent_faction",
+      "target": "human",
+      "equals": 5,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: and the Undead is sent the Human without the free-for-all PvP flag",
+      "actor": "undead",
+      "metric": "sent_free_for_all_pvp",
+      "target": "human",
+      "equals": 0,
+      "within_ms": 3000
+    }
+  ]
+}
