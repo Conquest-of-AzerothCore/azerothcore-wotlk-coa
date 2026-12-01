@@ -12390,6 +12390,1018 @@
       "read_ms": 1500,
       "cast_power": 100,
       "observe_source": "Brood Trap 803525 Effect[0] SPELL_EFFECT_SUMMON 52121 (Brood Egg) at TARGET_DEST_CASTER_FRONT, radius index 7 = 2 yd: the eggs lie 2 yd in front of the caster, 1 yd from the dummy 3 yd away. The egg's 200 ms pulse (AscensionVenomancerSummons.cpp:217-233) finds an enemy within 3 yd, roots and damages it (803724, 807611) and calls Summon(player, enemy, 807611): Spiderlings 999298 at the enemy with their command set to it (:54-95, count 2 for 807611). 'Spiderlings' (plural, no number in the tooltip): 807611 Effect[1] SPELL_EFFECT_SUMMON 999298, BasePoints 1, DieSides 5 = 2 to 6 creatures (Spell.dbc; the server clears that effect, Contracts.cpp:329-334, and summons them in code), so copies [2, 6]; 'attacked by' = each live Spiderling's victim is the dummy. Control: no cast (the trigger itself summons): no 999298. Treatment: one Brood Trap at the caster, out of combat: 2 to 6 999298 summoned, alive 1500 ms later and all attacking the dummy. Reference search 2026-11-30 (coa-history, 186 logs): 803525 SPELL_SUMMON 115 events in 22 logs; 807611 SPELL_DAMAGE 93 events by minions in 14 logs; ~/CoaServer/reference snapshots (advancement.tsv, bindmysoul, sidekick) carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 805900,
+      "name": "Envenom (Venom Bolt cast time 2000 ms -> 1700 ms)",
+      "kind": "metric_delta",
+      "variant": "venom_bolt_cast",
+      "label_suffix": "venom_bolt_cast",
+      "quote": "Reduces the cast time of Venom Bolt by $/1000;S1 sec.",
+      "trigger_spell": 60235,
+      "gate_spell": 805900,
+      "target": "caster",
+      "metric": "spell_cast_time_ms",
+      "fields": {
+        "spell": 800869
+      },
+      "before_expected": 2000,
+      "expected": 1700,
+      "expected_gain": -300,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "use_time_contrast": [
+        "venom_bolt_cast",
+        "mycosis_control"
+      ],
+      "observe_source": "Envenom 805900 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 10 (SPELLMOD_CASTING_TIME), BasePoints -301 + DieSides 1 = -300 ms ($/1000;S1 = 0.3 sec), class mask on Venom Bolt 800869 (SpellFamilyFlags[1] 128; CastingTimeIndex 5 = 2000 ms); Mycosis 572156 (SpellFamilyFlags[1] 32, CastingTimeIndex 14 = 3000 ms) is outside the mask. The live spell_cast_time_ms (the use-time cast time) is read before and after a real learn of 805900. Reference search 2026-12-01 (coa-history spell, 186 logs): 805900: 0 events (passive); installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 805900,
+      "name": "Envenom (control: Mycosis cast time unchanged at 3000 ms)",
+      "kind": "metric_delta",
+      "variant": "mycosis_control",
+      "label_suffix": "mycosis_control",
+      "quote": "Reduces the cast time of Venom Bolt by $/1000;S1 sec.",
+      "trigger_spell": 60235,
+      "gate_spell": 805900,
+      "target": "caster",
+      "metric": "spell_cast_time_ms",
+      "fields": {
+        "spell": 572156
+      },
+      "before_expected": 3000,
+      "expected": 3000,
+      "expected_gain": 0,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "use_time_contrast": [
+        "venom_bolt_cast",
+        "mycosis_control"
+      ],
+      "observe_source": "Envenom 805900 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 10 (SPELLMOD_CASTING_TIME), BasePoints -301 + DieSides 1 = -300 ms ($/1000;S1 = 0.3 sec), class mask on Venom Bolt 800869 (SpellFamilyFlags[1] 128; CastingTimeIndex 5 = 2000 ms); Mycosis 572156 (SpellFamilyFlags[1] 32, CastingTimeIndex 14 = 3000 ms) is outside the mask. The live spell_cast_time_ms (the use-time cast time) is read before and after a real learn of 805900. Reference search 2026-12-01 (coa-history spell, 186 logs): 805900: 0 events (passive); installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 503919,
+      "name": "Necessary Preparations (Wilt damage +20%)",
+      "kind": "hit_ratio",
+      "variant": "wilt_damage",
+      "label_suffix": "wilt_damage",
+      "quote": "Increases the damage of Wilt by $s2%",
+      "expected": 1.1785714285714286,
+      "metric": "spell_damage_total",
+      "observe_spell": 804982,
+      "critical": false,
+      "trials": 20,
+      "cast_power": 1500,
+      "cast_wait_ms": 3600,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          503919
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$s2 = 20 (503919 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 22 (SPELLMOD_DOT), BasePoints 19 + DieSides 1, class mask on Wilt 804982 (SpellFamilyFlags[0] 64)). Wilt (Effect[0] aura 3 periodic damage, amplitude 3000, non-critical, no partial resist via 823764) is cast at the dummy before (control) and after a real learn of 503919; each trial reads the first tick (3600 ms). A Wilt tick is 28 (BasePoints 22 + 0.714 per level up to MaxLevel 18, +1 die): the modifier is applied to the int32 amount by float and truncated (28 x 1.20 = 33.6 -> 33, Spell mod pct path of AuraEffect::CalculateAmount), so the expected ratio is the engine one, 33 / 28 = 1.1786 (+17.86%, band the larger of 5% of it and 2 points: +15.86% to +19.86%; +16% truncates to 32 and +22% to 34, outside it). Reference search 2026-12-01 (coa-history spell, 186 logs): 503919: 0 events (passive); installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "expected_source": ""
+    },
+    {
+      "spell": 503919,
+      "name": "Necessary Preparations (572059 raises the chance to hit the target by 3%)",
+      "kind": "metric_delta",
+      "variant": "hit_taken",
+      "label_suffix": "hit_taken",
+      "quote": "and it now increases the chance to hit the target with spells by $572059s1% for $572059d.",
+      "trigger_spell": 804982,
+      "gate_spell": 503919,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 1500,
+      "phase_auras": [
+        [
+          572059,
+          0,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "metric": "spell_hit_bonus_taken",
+      "fields": {
+        "spell": 800869
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "expected_gain": 3,
+      "tolerance": 0,
+      "wait_ms": 3600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "dummy"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 572059
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Necessary Preparations 572059 is absent on the dummy before the learn and present after Wilt 804982 ticks with 503919 learned"
+          }
+        ]
+      },
+      "observe_source": "$572059s1 = 3 (572059 Effect[0] aura 186 SPELL_AURA_MOD_ATTACKER_SPELL_HIT_CHANCE, BasePoints 2 + DieSides 1, MiscValue 126 magic schools; Spell.dbc). AscensionVenomancerEvents.cpp:74 and :179: a damage tick of Wilt 804982 with 503919 held casts 572059 on the target. Wilt at the dummy (first tick 3000 ms, read at 3600 ms), without the learn (before, control) and after a real learn of 503919: the dummy's live spell_hit_bonus_taken (Unit::GetTotalAuraModifierByMiscMask, read by Unit::MagicSpellHitResult) for the Nature Venom Bolt 800869 reads 0 before and +3 after; the aura is confirmed absent then present by the ally_arm read. Reference search 2026-12-01 (coa-history spell, 186 logs): 503919: 0 events (passive); 572059: 0 events; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 503919,
+      "name": "Necessary Preparations (572059 lasts 20000 ms from its last application)",
+      "kind": "last_application_expiry",
+      "variant": "debuff_duration",
+      "label_suffix": "debuff_duration",
+      "quote": "for $572059d",
+      "gate_spell": 503919,
+      "trigger_spell": 804982,
+      "trigger_power": 1500,
+      "aura": 572059,
+      "expected_ms": 20000,
+      "control_window_ms": 3600,
+      "window_ms": 40500,
+      "poll_ms": 100,
+      "poll_before_cast": true,
+      "observe_source": "$572059d = 20000 ms (Spell.dbc 572059 DurationIndex 18). Wilt 804982 (18000 ms, a tick every 3000 ms) re-casts 572059 on the dummy at every tick with 503919 learned (AscensionVenomancerEvents.cpp:74 and :179), so the duration is timed from the last application (last_application_expiry): no application in the control window (3600 ms, before the learn), the last application and the removal polled every 100 ms over 40500 ms inside the G-19 band of 5% (19000 to 21000 ms, excludes 10% off). Reference search 2026-12-01 (coa-history spell, 186 logs): 503919: 0 events (passive); 572059: 0 events; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 503930,
+      "name": "Captivation (Mycosis damage per Fungal Growth stack 20% -> 25%, 10 stacks)",
+      "kind": "hit_ratio",
+      "variant": "stack_bonus",
+      "label_suffix": "stack_bonus",
+      "quote": "Increases Mycosis's damage through Fungal Growth stacks by $s1%.",
+      "expected": 1.1666666666666667,
+      "metric": "spell_damage_total",
+      "observe_spell": 572156,
+      "critical": false,
+      "trials": 11,
+      "parts": 2,
+      "cast_power": 1500,
+      "fixture": {
+        "spell_power": 100000
+      },
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 804971,
+            "target": "dummy"
+          },
+          {
+            "spell": 804971,
+            "target": "dummy"
+          },
+          {
+            "spell": 804971,
+            "target": "dummy"
+          },
+          {
+            "spell": 804971,
+            "target": "dummy"
+          },
+          {
+            "spell": 804971,
+            "target": "dummy"
+          },
+          {
+            "spell": 804971,
+            "target": "dummy"
+          },
+          {
+            "spell": 804971,
+            "target": "dummy"
+          },
+          {
+            "spell": 804971,
+            "target": "dummy"
+          },
+          {
+            "spell": 804971,
+            "target": "dummy"
+          },
+          {
+            "spell": 804971,
+            "target": "dummy"
+          },
+          {
+            "spell": 804971,
+            "target": "dummy"
+          },
+          {
+            "spell": 804971,
+            "target": "dummy"
+          }
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 804971,
+            "target": "dummy"
+          },
+          {
+            "spell": 804971,
+            "target": "dummy"
+          },
+          {
+            "spell": 804971,
+            "target": "dummy"
+          },
+          {
+            "spell": 804971,
+            "target": "dummy"
+          },
+          {
+            "spell": 804971,
+            "target": "dummy"
+          },
+          {
+            "spell": 804971,
+            "target": "dummy"
+          },
+          {
+            "spell": 804971,
+            "target": "dummy"
+          },
+          {
+            "spell": 804971,
+            "target": "dummy"
+          },
+          {
+            "spell": 804971,
+            "target": "dummy"
+          },
+          {
+            "spell": 804971,
+            "target": "dummy"
+          },
+          {
+            "spell": 804971,
+            "target": "dummy"
+          },
+          {
+            "spell": 804971,
+            "target": "dummy"
+          }
+        ],
+        "learn": [
+          503930
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 5 (503930 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 12 (SPELLMOD_EFFECT2), BasePoints 4 + DieSides 1, class mask on Fungal Growth 804971 (SpellFamilyFlags[2] 2147483648)). Fungal Growth Effect[1] aura 271 is the +20% per stack read by Mycosis 572156 ($804971s2); its effect 2 gains 5 points, so at the 10 stack cap Mycosis deals 1 + 10 x 0.25 = 3.5 against 1 + 10 x 0.20 = 3.0 without the passive: expected mean ratio 3.5 / 3.0 = 1.1667 (a bonus of +16.67%, band the larger of 5% of it and 2 points; a multiplicative 5% would read 1.05, no effect 1.0, a doubled one 4.0 / 3.0). Both arms cast Fungal Growth 12 times at the dummy before every trial (the cap holds in both); 100000 spell power makes the .65 coefficient term dominate the die, so trial-to-trial variance and the int32 truncation are negligible. Reference search 2026-12-01 (coa-history spell, 186 logs): 503930: 0 events (passive); installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "expected_source": ""
+    },
+    {
+      "spell": 706025,
+      "name": "Acid Bolt 706025 (Venom Bolt damage +10%)",
+      "kind": "hit_ratio",
+      "variant": "damage",
+      "label_suffix": "damage",
+      "quote": "Increases the damage of Venom Bolt by $s1%",
+      "expected": 1.1,
+      "metric": "spell_damage_total",
+      "observe_spell": 800869,
+      "critical": false,
+      "trials": 20,
+      "cast_power": 2000,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          706025
+        ]
+      },
+      "fixture": {
+        "spell_power": 100000
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 10 (706025 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 0 (SPELLMOD_DAMAGE), BasePoints 9 + DieSides 1, class mask on Venom Bolt 800869 SpellFamilyFlags[1] 128). Venom Bolt at the dummy at 100000 spell power (the .814 coefficient term dominates the 28 to 31 point die, so the int32 truncation of the modified amount is under 0.01%), non-critical, no partial resist (823764), before (control) and after a real learn of 706025: expected mean ratio 1.1 (band the larger of 5% of the 10 point bonus and 2 points). Reference search 2026-12-01 (coa-history spell, 186 logs): 706025: 0 events (passive); installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "expected_source": ""
+    },
+    {
+      "spell": 706025,
+      "name": "Acid Bolt 706025 (Venom Bolt critical strike chance +2%)",
+      "kind": "metric_delta",
+      "variant": "crit_chance",
+      "label_suffix": "crit_chance",
+      "quote": "and its critical strike chance by $s2%.",
+      "trigger_spell": 60229,
+      "gate_spell": 706025,
+      "target": "caster",
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 800869,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "expected_gain": 2,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "$s2 = 2 (706025 Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 7 (SPELLMOD_CRITICAL_CHANCE), BasePoints 1 + DieSides 1, class mask on Venom Bolt 800869). Unit::SpellDoneCritChance of Venom Bolt 800869 is read live before (control) and after a real learn of 706025: expected gain +2.0 points (tolerance 0.01 excludes 0 and the other ranks' values). Trigger 60229 (+300 Strength) is cast in both phases and does not move spell crit. Reference search 2026-12-01 (coa-history spell, 186 logs): 706025: 0 events (passive); installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 707870,
+      "name": "Acid Bolt 707870 (Venom Bolt damage +20%)",
+      "kind": "hit_ratio",
+      "variant": "damage",
+      "label_suffix": "damage",
+      "quote": "Increases the damage of Venom Bolt by $s1%",
+      "expected": 1.2,
+      "metric": "spell_damage_total",
+      "observe_spell": 800869,
+      "critical": false,
+      "trials": 20,
+      "cast_power": 2000,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          707870
+        ]
+      },
+      "fixture": {
+        "spell_power": 100000
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 20 (707870 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 0 (SPELLMOD_DAMAGE), BasePoints 19 + DieSides 1, class mask on Venom Bolt 800869 SpellFamilyFlags[1] 128). Venom Bolt at the dummy at 100000 spell power (the .814 coefficient term dominates the 28 to 31 point die, so the int32 truncation of the modified amount is under 0.01%), non-critical, no partial resist (823764), before (control) and after a real learn of 707870: expected mean ratio 1.2 (band the larger of 5% of the 20 point bonus and 2 points). Reference search 2026-12-01 (coa-history spell, 186 logs): 707870: 0 events (passive); installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "expected_source": ""
+    },
+    {
+      "spell": 707870,
+      "name": "Acid Bolt 707870 (Venom Bolt critical strike chance +4%)",
+      "kind": "metric_delta",
+      "variant": "crit_chance",
+      "label_suffix": "crit_chance",
+      "quote": "and its critical strike chance by $s2%.",
+      "trigger_spell": 60229,
+      "gate_spell": 707870,
+      "target": "caster",
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 800869,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 4,
+      "expected_gain": 4,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "$s2 = 4 (707870 Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 7 (SPELLMOD_CRITICAL_CHANCE), BasePoints 3 + DieSides 1, class mask on Venom Bolt 800869). Unit::SpellDoneCritChance of Venom Bolt 800869 is read live before (control) and after a real learn of 707870: expected gain +4.0 points (tolerance 0.01 excludes 0 and the other ranks' values). Trigger 60229 (+300 Strength) is cast in both phases and does not move spell crit. Reference search 2026-12-01 (coa-history spell, 186 logs): 707870: 0 events (passive); installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 712480,
+      "name": "Acid Bolt 712480 (Venom Bolt damage +30%)",
+      "kind": "hit_ratio",
+      "variant": "damage",
+      "label_suffix": "damage",
+      "quote": "Increases the damage of Venom Bolt by $s1%",
+      "expected": 1.3,
+      "metric": "spell_damage_total",
+      "observe_spell": 800869,
+      "critical": false,
+      "trials": 20,
+      "cast_power": 2000,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          712480
+        ]
+      },
+      "fixture": {
+        "spell_power": 100000
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 30 (712480 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 0 (SPELLMOD_DAMAGE), BasePoints 29 + DieSides 1, class mask on Venom Bolt 800869 SpellFamilyFlags[1] 128). Venom Bolt at the dummy at 100000 spell power (the .814 coefficient term dominates the 28 to 31 point die, so the int32 truncation of the modified amount is under 0.01%), non-critical, no partial resist (823764), before (control) and after a real learn of 712480: expected mean ratio 1.3 (band the larger of 5% of the 30 point bonus and 2 points). Reference search 2026-12-01 (coa-history spell, 186 logs): 712480: 0 events (passive); installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "expected_source": ""
+    },
+    {
+      "spell": 712480,
+      "name": "Acid Bolt 712480 (Venom Bolt critical strike chance +6%)",
+      "kind": "metric_delta",
+      "variant": "crit_chance",
+      "label_suffix": "crit_chance",
+      "quote": "and its critical strike chance by $s2%.",
+      "trigger_spell": 60229,
+      "gate_spell": 712480,
+      "target": "caster",
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 800869,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 6,
+      "expected_gain": 6,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "$s2 = 6 (712480 Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 7 (SPELLMOD_CRITICAL_CHANCE), BasePoints 5 + DieSides 1, class mask on Venom Bolt 800869). Unit::SpellDoneCritChance of Venom Bolt 800869 is read live before (control) and after a real learn of 712480: expected gain +6.0 points (tolerance 0.01 excludes 0 and the other ranks' values). Trigger 60229 (+300 Strength) is cast in both phases and does not move spell crit. Reference search 2026-12-01 (coa-history spell, 186 logs): 712480: 0 events (passive); installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 706209,
+      "name": "Rotpriest (spell critical damage +100%)",
+      "kind": "hit_ratio",
+      "variant": "crit_damage",
+      "label_suffix": "crit_damage",
+      "quote": "Increases your spell critical damage by $s2%.",
+      "expected": 2.0,
+      "metric": "spell_damage_total",
+      "observe_spell": 800869,
+      "critical": true,
+      "force_crit": "spell",
+      "trials": 40,
+      "cast_power": 2000,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          706209
+        ]
+      },
+      "fixture": {
+        "spell_power": 100000
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$s2 = 100 (706209 Effect[1] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, BasePoints 99 + DieSides 1, MiscValue 126 magic schools). Unit::SpellCriticalDamageBonus (Unit.cpp:10748): a magic-class critical hit is damage x 1.5, and AddPct(crit_bonus, 100) makes it x 3.0, so the critical hit reads 2.0 times the critical hit without the passive. Venom Bolt 800869 (Nature, magic class) with forced spell crits, only critical hits compared, before (control) and after a real learn of 706209: expected mean ratio 2.0 (band the larger of 5% of the 100 point bonus, 5 points). Effect[0] (aura 216 haste, BasePoints -1) carries no value. Reference search 2026-12-01 (coa-history spell, 186 logs): 706209: 0 events (passive); installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "expected_source": ""
+    },
+    {
+      "spell": 300959,
+      "name": "Fungal Link (party/raid spell haste +3%)",
+      "kind": "party_stat_ratio",
+      "variant": "party_haste",
+      "label_suffix": "party_haste",
+      "raid": true,
+      "quote": "Increases the spell haste of all party and raid members by $s1%.",
+      "expected": 0.9708737864,
+      "metric": "cast_speed_multiplier",
+      "radius_reason": "300959 Effect[0] 65 SPELL_EFFECT_APPLY_AREA_AURA_RAID, aura 216 SPELL_AURA_HASTE_SPELLS, BasePoints 2 + 1 = 3 ($s1), RadiusIndex 287 (100 yd; no distance token in tooltip; Spell.dbc). Grouped ally and raid member outside the caster subgroup read cast_speed_multiplier before (1.0) and after a real learn of 300959 (1 / 1.03 = 0.970874). Reference search 2026-12-01: coa-history 300959: 0 events in 186 logs (passive); installed server Spell.dbc governs."
+    },
+    {
+      "spell": 300959,
+      "name": "Fungal Link (raid haste does not stack with Fiery Passion 560525)",
+      "kind": "metric_delta",
+      "variant": "no_stack",
+      "label_suffix": "no_stack",
+      "quote": "Does not stack with similar effects.",
+      "trigger_spell": 60235,
+      "gate_spell": 300959,
+      "learn": [
+        560525
+      ],
+      "target": "caster",
+      "measure_actor": "ally",
+      "grouped_ally": {
+        "dy": 5,
+        "grouped": true
+      },
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 0.970874,
+      "expected": 0.970874,
+      "tolerance": 0.0001,
+      "wait_ms": 1500,
+      "expire_ms": 1500,
+      "observe_source": "300959 Effect[0] (65 APPLY_AREA_AURA_RAID, aura 216 +3%) and partner Fiery Passion 560525 Effect[0] (65 APPLY_AREA_AURA_RAID, aura 216 +3%) are both in spell_group 2000182 (stack_rule 3 SPELL_GROUP_STACK_RULE_EXCLUSIVE_SAME_EFFECT; data/sql/updates/pending_db_world/rev_20260908_05_guardian_completion.sql:342,344). Measured on a grouped ally at dy=5 yd (which receives only Effect[0], never the caster's personal effects): partner 560525 learned up front gives 1 / 1.03 = 0.970874 in control (proving the partner applies, excluding 1.0); after a real learn of 300959 the ally cast_speed_multiplier stays 0.970874 (tol 0.0001, excluding stacked 1/(1.03*1.03)=0.942596). Paired with no_stack_aura proving 300959 reached the ally. Reference search 2026-12-01 (coa-history spell, 186 logs): 300959: 0 events (passive); installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 300959,
+      "name": "Fungal Link (aura present on grouped ally alongside Fiery Passion 560525)",
+      "kind": "metric_delta",
+      "variant": "no_stack_aura",
+      "label_suffix": "no_stack_aura",
+      "quote": "Does not stack with similar effects.",
+      "trigger_spell": 60235,
+      "gate_spell": 300959,
+      "learn": [
+        560525
+      ],
+      "target": "caster",
+      "measure_actor": "ally",
+      "grouped_ally": {
+        "dy": 5,
+        "grouped": true
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 300959
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1500,
+      "expire_ms": 1500,
+      "observe_source": "Companion to 300959 no_stack: with Fiery Passion 560525 already learned, the 300959 aura on the grouped ally (dy=5) reads 0 before learning 300959 and 1 after, proving both raid haste auras coexist on the ally while cast_speed_multiplier stays capped at 0.970874. Reference search 2026-12-01 (coa-history spell, 186 logs): 300959: 0 events (passive); installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 300959,
+      "name": "Fungal Link (Wilt beyond its base range)",
+      "kind": "metric_delta",
+      "variant": "range_extended",
+      "label_suffix": "range_extended",
+      "quote": "In addition, the range of your Rot spells is increased by $s2%",
+      "expected": 0,
+      "before_expected": 97,
+      "trigger_spell": 804982,
+      "target": "dummy",
+      "dummy_distance": 35,
+      "metric": "cast_failure",
+      "cast_power": 1500,
+      "fields": {
+        "spell": 804982
+      },
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "observe_source": "$s2 = 20 (300959 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 5 (SPELLMOD_RANGE), BasePoints 19 + DieSides 1, class mask [8256, 16777384, 8] which Wilt 804982 (SpellFamilyFlags[0] 64, instant, RangeIndex 4 = 30 yd) carries): 36 yd with the passive. Wilt cast at the dummy placed by dummy_distance (ADR 0539); Spell::CheckRange adds both units' combat reach to the maximum range, so the distances are those of the Necromancer Touch of Death entries (30 yd plus 6). Before: 300959 unknown; after: learned; the cast's own cast_failure is read 2000 ms after it. This entry: the dummy 35 yd away, past 30 yd plus the combat reaches: refused out of range without the passive (97 SPELL_FAILED_OUT_OF_RANGE), cast with it (0). Reference search 2026-12-01 (coa-history spell, 186 logs): 300959: 0 events (passive); installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 300959,
+      "name": "Fungal Link (Wilt beyond the extended range)",
+      "kind": "metric_delta",
+      "variant": "range_capped",
+      "label_suffix": "range_capped",
+      "quote": "In addition, the range of your Rot spells is increased by $s2%",
+      "expected": 97,
+      "before_expected": 97,
+      "trigger_spell": 804982,
+      "target": "dummy",
+      "dummy_distance": 41,
+      "metric": "cast_failure",
+      "cast_power": 1500,
+      "fields": {
+        "spell": 804982
+      },
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "observe_source": "$s2 = 20 (300959 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 5 (SPELLMOD_RANGE), BasePoints 19 + DieSides 1, class mask [8256, 16777384, 8] which Wilt 804982 (SpellFamilyFlags[0] 64, instant, RangeIndex 4 = 30 yd) carries): 36 yd with the passive. Wilt cast at the dummy placed by dummy_distance (ADR 0539); Spell::CheckRange adds both units' combat reach to the maximum range, so the distances are those of the Necromancer Touch of Death entries (30 yd plus 6). Before: 300959 unknown; after: learned; the cast's own cast_failure is read 2000 ms after it. This entry: the dummy 41 yd away, past 36 yd plus the combat reaches: refused in both phases (97), so the passive adds 20%, not more. Reference search 2026-12-01 (coa-history spell, 186 logs): 300959: 0 events (passive); installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 300959,
+      "name": "Fungal Link (Mycosis threat without the passive)",
+      "kind": "threat_slope",
+      "variant": "threat_control",
+      "label_suffix": "threat_control",
+      "quote": "and the threat they generate is reduced by $s3%.",
+      "hit_spell": 572156,
+      "expected_slope": 1.0,
+      "flat": 58,
+      "settle_ms": 500,
+      "observe_source": "$s3 = 20 (300959 Effect[2] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 2 (SPELLMOD_THREAT), BasePoints -21 + DieSides 1 = -20, class mask [8256, 16777384, 8] which Mycosis 572156 (SpellFamilyFlags[1] 32) carries). Mycosis (Nature, SpellLevel 58, 3000 ms cast) at a fresh dummy: Spell.cpp:5745-5771 adds SpellLevel 58 initial threat with ignoreModifiers, so (threat - 58) / health lost must equal 1.0 without the passive and 0.80 with it. Reference search 2026-12-01 (coa-history spell, 186 logs): 300959: 0 events (passive); installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 300959,
+      "name": "Fungal Link (Mycosis threat with the passive)",
+      "kind": "threat_slope",
+      "variant": "threat",
+      "label_suffix": "threat",
+      "quote": "and the threat they generate is reduced by $s3%.",
+      "hit_spell": 572156,
+      "expected_slope": 0.8,
+      "flat": 58,
+      "settle_ms": 500,
+      "observe_source": "$s3 = 20 (300959 Effect[2] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 2 (SPELLMOD_THREAT), BasePoints -21 + DieSides 1 = -20, class mask [8256, 16777384, 8] which Mycosis 572156 (SpellFamilyFlags[1] 32) carries). Mycosis (Nature, SpellLevel 58, 3000 ms cast) at a fresh dummy: Spell.cpp:5745-5771 adds SpellLevel 58 initial threat with ignoreModifiers, so (threat - 58) / health lost must equal 1.0 without the passive and 0.80 with it. Reference search 2026-12-01 (coa-history spell, 186 logs): 300959: 0 events (passive); installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "learn": [
+        300959
+      ]
+    },
+    {
+      "spell": 92142,
+      "name": "Rot Lich (Replenishment reaches a grouped ally)",
+      "kind": "metric_delta",
+      "variant": "ally_replenish",
+      "label_suffix": "ally_replenish",
+      "quote": "and allies Replenishment.",
+      "trigger_spell": 1257670,
+      "target": "caster",
+      "cast_in_before": false,
+      "measure_actor": "ally",
+      "grouped_ally": {
+        "dy": 5,
+        "grouped": true
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 1257670
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "observe_source": "AscensionVenomancerEvents.cpp:154-156 casts Replenishment 1257670 at the caster on a Rot Lich proc; 1257670 Effect[0] TargetA 56 TARGET_UNIT_CASTER_AREA_RAID (radius index 12, aura 24 SPELL_AURA_PERIODIC_ENERGIZE; Spell.dbc). The proc is rolled in class code (roll_chance_i, Q-v-6) and cannot be forced, so the effect spell is cast for real by the caster: the grouped ally (dy 5 yd) reads the aura 0 before the cast (control) and 1 after it; the outsider arm is ally_outsider. Reference search 2026-12-01 (coa-history spell, 186 logs): 92142: 0 events (passive); 1257670: SPELL_PERIODIC_ENERGIZE 90283 player events in 36 logs; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 92142,
+      "name": "Rot Lich (an ungrouped ally gets no Replenishment)",
+      "kind": "metric_delta",
+      "variant": "ally_outsider",
+      "label_suffix": "ally_outsider",
+      "quote": "and allies Replenishment.",
+      "trigger_spell": 1257670,
+      "target": "caster",
+      "cast_in_before": false,
+      "measure_actor": "ally",
+      "grouped_ally": {
+        "dy": 5,
+        "grouped": false
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 1257670
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "observe_source": "Outsider control of ally_replenish: the same cast of 1257670 with the ally not grouped with the caster (TARGET_UNIT_CASTER_AREA_RAID reaches party and raid members only): the aura on the ally stays 0. Reference search 2026-12-01 (coa-history spell, 186 logs): 92142: 0 events (passive); installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 572869,
+      "name": "Spore (direct Shadow damage, no spell power)",
+      "kind": "metric_delta",
+      "variant": "direct_sp0",
+      "label_suffix": "direct_sp0",
+      "quote": "dealing ${$m2+0+$spn*.175} Shadow damage,",
+      "trigger_spell": 572869,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 572869,
+        "target": "dummy",
+        "periodic": false
+      },
+      "before_expected": 0,
+      "expected": 235.8,
+      "after_at_least": 216,
+      "after_at_most": 255,
+      "tolerance": 0,
+      "wait_ms": 2400,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Spore 572869 Effect[1] SCHOOL_DAMAGE, BasePoints 208, DieSides 39 (roll 209..247), 1.95 per level above BaseLevel 56 (7.8 at level 60): 216.8 to 254.8 at zero spell power (the reference stats), $spn*.175 adds nothing. Non-critical (spell crit -1000% aura 984954) and no partial resist (823764): one real cast (1500 ms) at the dummy, the direct damage of 572869 read 2400 ms later (the periodic part excluded), before (control: no cast) and after. Reference search 2026-12-01 (coa-history spell, 186 logs): 572869 Spore: SPELL_DAMAGE 122 events in 2 logs (mean 397), SPELL_PERIODIC_DAMAGE 556 events in 3 logs (mean 459, mixed levels and crits); installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 572869,
+      "name": "Spore (duration 21000 ms: expiry pair after a 1500 ms cast)",
+      "kind": "metric_delta",
+      "variant": "duration_expiry",
+      "label_suffix": "duration_expiry",
+      "quote": "over $d.",
+      "trigger_spell": 572869,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 572869
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 20450,
+      "expiry_wait_ms": 4350,
+      "expire_ms": 500,
+      "cast_power": 2000,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          20300,
+          20800
+        ],
+        "expired": [
+          24500,
+          25200
+        ]
+      },
+      "observe_source": "Spore 572869 DurationIndex 86 = 21000 ms ($d, SpellDuration.dbc), CastingTimeIndex 16 = 1500 ms. The aura applies when the cast completes: present at a game time of 20300 to 20800 ms after the cast start (18800 to 19300 ms old, above 90% of $d) and absent at 24500 to 25200 ms (23000 to 23700 ms old, above 110% of $d); the before phase withholds the cast (control: 0). Reference search 2026-12-01 (coa-history spell, 186 logs): 572869 Spore: SPELL_PERIODIC_DAMAGE 556 events in 3 logs; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 572869,
+      "name": "Spore (the damage over time deals seven ticks)",
+      "kind": "metric_delta",
+      "variant": "dot_total",
+      "label_suffix": "dot_total",
+      "quote": "plus an additional $o1",
+      "trigger_spell": 572869,
+      "cast_in_before": false,
+      "target": "dummy",
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 572869,
+        "target": "dummy",
+        "periodic": true
+      },
+      "before_expected": 0,
+      "expected": 1396.5,
+      "after_at_least": 1372,
+      "after_at_most": 1421,
+      "tolerance": 0,
+      "wait_ms": 23400,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Spore 572869 Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, BasePoints 190, DieSides 8 (roll 191..198), 1.4125 per level above BaseLevel 56 (5.65 at level 60), EffectAmplitude 3000, DurationIndex 86 (21000 ms): seven ticks of 196 to 203 (CalcValue truncation of 196.65 to 203.65), 1372 to 1421 in total at zero spell power. One real cast (1500 ms) at the dummy, the periodic damage of 572869 read 23400 ms later (21000 ms after the aura), with spell crit removed (984954) and partial resists removed (823764); before: no cast (0). Reference search 2026-12-01 (coa-history spell, 186 logs): 572869 Spore: SPELL_PERIODIC_DAMAGE 556 events in 3 logs; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 572869,
+      "name": "Spore (a Mushroom drops below the target)",
+      "kind": "spawn_placement",
+      "variant": "mushroom_below",
+      "label_suffix": "mushroom_below",
+      "quote": "drop a Mushroom below the target",
+      "trigger_spell": 572869,
+      "entry": 506018,
+      "copies": 1,
+      "radius_spell": 680764,
+      "radius_effect": 0,
+      "dummy_distance": 15,
+      "read_ms": 10800,
+      "cast_power": 2000,
+      "observe_source": "Spore 572869 (1500 ms cast): AscensionVenomancerAuras.cpp:281-288 turns the periodic dummy 807153 into a one-shot that calls Mushroom(player, *target) at the target's position on its first tick, $807153t1 = 10 sec after the aura applies (807153 EffectAmplitude 10000). Mushroom 680764 (the spell that names the Mushroom, Spell.dbc) Effect[0] SPELL_EFFECT_SUMMON 506018 at TARGET_DEST_DEST, EffectRadiusIndex 26 = 4 yd (SpellRadius.dbc): 'below the target' is judged as within 4 yd (2D) of the target, read from the DBC by radius_spell 680764 effect 0; the dummy stands 15 yd away. Control: no cast; the summon count of 506018 does not move. Treatment: one Spore at the dummy: exactly one 506018 summoned, alive when read 10800 ms after the cast time and within 4 yd of the dummy. Reference search 2026-12-01 (coa-history spell, 186 logs): 572869 Spore: SPELL_DAMAGE 122 events in 2 logs; Mushroom 680764 SPELL_SUMMON 850 events in 7 logs; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 706032,
+      "name": "Rot Lich 706032 (the aura lasts 15000 ms: expiry pair)",
+      "kind": "metric_delta",
+      "variant": "rot_lich_duration",
+      "label_suffix": "rot_lich_duration",
+      "quote": "within $706032d",
+      "trigger_spell": 706032,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 706032
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 14000,
+      "expiry_wait_ms": 2700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          13800,
+          14500
+        ],
+        "expired": [
+          16600,
+          17300
+        ]
+      },
+      "observe_source": "Rot Lich 706032 DurationIndex 8 = 15000 ms ($706032d, SpellDuration.dbc), instant cast. The proc that grants it is class-code rolled (Q-v-6), so the aura is cast for real: present at a game time of 13800 to 14500 ms after the cast (above 90% of $d, below 100%) and absent at 16600 to 17300 ms (above 110% of $d); the before phase withholds the cast (control: 0). Reference search 2026-12-01 (coa-history spell, 186 logs): 92142: 0 events (passive); 706032: SPELL_AURA_APPLIED 108 events in 7 logs; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 1257670,
+      "name": "Replenishment (granted by Rot Lich 92142, lasts 15000 ms: expiry pair)",
+      "kind": "metric_delta",
+      "variant": "replenish_duration",
+      "label_suffix": "replenish_duration",
+      "quote": "for $1257669d",
+      "trigger_spell": 1257670,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 1257670
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 14000,
+      "expiry_wait_ms": 2700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          13800,
+          14500
+        ],
+        "expired": [
+          16600,
+          17300
+        ]
+      },
+      "observe_source": "The tooltip names 1257669 ($1257669d, DurationIndex 8 = 15000 ms) beside the spell the script casts, Replenishment 1257670 (DurationIndex 8 = 15000 ms; AscensionVenomancerEvents.cpp:156); 1257669 is never cast by class code (0 events in 186 logs), so the duration read is that of 1257670, the granted aura: present at 13800 to 14500 ms after a real cast (above 90%), absent at 16600 to 17300 ms (above 110%); the before phase withholds the cast (control: 0). Reference search 2026-12-01 (coa-history spell, 186 logs): 92142: 0 events (passive); 1257670: SPELL_PERIODIC_ENERGIZE 90283 player events in 36 logs; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 1257670,
+      "name": "Replenishment (granted by Rot Lich 92142, each tick restores 5% of maximum mana)",
+      "kind": "metric_delta",
+      "variant": "replenish_share",
+      "label_suffix": "replenish_share",
+      "quote": "Replenishes $s1% of maximum mana",
+      "trigger_spell": 1257670,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 1257670
+      },
+      "ratio_to_metric": {
+        "metric": "max_power",
+        "fields": {
+          "power": 0
+        }
+      },
+      "before_expected": 0,
+      "expected": 0.05,
+      "tolerance": 0.0006,
+      "wait_ms": 5250,
+      "expire_ms": 500,
+      "observe_source": "1257670 Effect[0] aura 24 SPELL_AURA_PERIODIC_ENERGIZE, EffectBasePoints 4 + 1 = 5 ($s1), EffectAmplitude 5000 ms (Spell.dbc). The aura is cast for real (the proc is class-code rolled, Q-v-6) and the mana energized by 1257670 at the first tick (5000 ms, read at 5250 ms) is divided by the caster's maximum mana read right after: the share is 0.05, independent of the character's stats (tolerance 0.0006 excludes 4.5% and 5.5%); the before phase makes no cast (0). Reference search 2026-12-01 (coa-history spell, 186 logs): 92142: 0 events (passive); 1257670: SPELL_PERIODIC_ENERGIZE 90283 player events in 36 logs; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 504361,
+      "name": "Septic Trauma (Wilt present 18300 ms after a critical Serpent's Fang)",
+      "kind": "metric_delta",
+      "variant": "wilt_extend_held",
+      "label_suffix": "wilt_extend_held",
+      "quote": "Harmful critical strikes now increase the duration of Wilt by $/1000;504360s1 sec.",
+      "trigger_spell": 800946,
+      "gate_spell": 504361,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 804982
+      },
+      "setup_casts": [
+        804982
+      ],
+      "setup_wait_ms": 1600,
+      "force_crit": "spell",
+      "cast_power": 2000,
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 18300,
+      "expire_ms": 1600,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          18290,
+          18335
+        ]
+      },
+      "observe_source": "$/1000;504360s1 = 2 sec (504360 Effect[0] SPELL_EFFECT_ASCENSION_MODIFY_AURA_DURATION MiscValue 804982, BasePoints 1999 + DieSides 1 = 2000 ms). AscensionVenomancerEvents.cpp:77 and :184: a critical damage hit of the owner with 504361 held extends the owner's Wilt 804982 on the target by 2000 ms (ExtendOwned). Wilt (DurationIndex 85 = 18000 ms) is cast for real at the dummy at the start of each phase (expire_ms 1600 lets the previous phase's global cooldown end), then a Serpent's Fang 800946 (instant, forced spell crit, cooldown cleared by the harness) 1600 ms later. The Wilt cast to Fang cast gap reads 1609 ms in game time (a measured aura_duration_ms of 15891 at 500 ms after the Fang with no extension), so Wilt ends 18391 ms after the Fang cast with +2000 ms and 16391 ms without. Pair of reads on the aura: present at 18290 to 18335 ms (19899 to 19944 ms old: an extension under 1900 ms would have ended it) and absent at 18510 to 18555 ms (20119 to 20164 ms old: an extension over 2119 ms would still hold it), so the extension lies between 1899 and 2164 ms against the stated 2000 ms, excluding a value 10% off (1800 and 2200). Control: the same sequence before the learn reads the aura absent in both entries. Reference search 2026-12-01 (coa-history spell, 186 logs): 504361: 0 events (passive); 504360: 0 events; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 504361,
+      "name": "Septic Trauma (Wilt absent 18520 ms after a critical Serpent's Fang)",
+      "kind": "metric_delta",
+      "variant": "wilt_extend_gone",
+      "label_suffix": "wilt_extend_gone",
+      "quote": "Harmful critical strikes now increase the duration of Wilt by $/1000;504360s1 sec.",
+      "trigger_spell": 800946,
+      "gate_spell": 504361,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 804982
+      },
+      "setup_casts": [
+        804982
+      ],
+      "setup_wait_ms": 1600,
+      "force_crit": "spell",
+      "cast_power": 2000,
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 18520,
+      "expire_ms": 1600,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          18510,
+          18555
+        ]
+      },
+      "observe_source": "$/1000;504360s1 = 2 sec (504360 Effect[0] SPELL_EFFECT_ASCENSION_MODIFY_AURA_DURATION MiscValue 804982, BasePoints 1999 + DieSides 1 = 2000 ms). AscensionVenomancerEvents.cpp:77 and :184: a critical damage hit of the owner with 504361 held extends the owner's Wilt 804982 on the target by 2000 ms (ExtendOwned). Wilt (DurationIndex 85 = 18000 ms) is cast for real at the dummy at the start of each phase (expire_ms 1600 lets the previous phase's global cooldown end), then a Serpent's Fang 800946 (instant, forced spell crit, cooldown cleared by the harness) 1600 ms later. The Wilt cast to Fang cast gap reads 1609 ms in game time (a measured aura_duration_ms of 15891 at 500 ms after the Fang with no extension), so Wilt ends 18391 ms after the Fang cast with +2000 ms and 16391 ms without. Pair of reads on the aura: present at 18290 to 18335 ms (19899 to 19944 ms old: an extension under 1900 ms would have ended it) and absent at 18510 to 18555 ms (20119 to 20164 ms old: an extension over 2119 ms would still hold it), so the extension lies between 1899 and 2164 ms against the stated 2000 ms, excluding a value 10% off (1800 and 2200). Control: the same sequence before the learn reads the aura absent in both entries. Reference search 2026-12-01 (coa-history spell, 186 logs): 504361: 0 events (passive); 504360: 0 events; installed /srv/coa/server-data/dbc Spell.dbc governs."
     }
   ],
   "player_observations": [],
