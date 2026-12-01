@@ -407,8 +407,18 @@ case (an omitted field is disabled) and is likewise run exclusively. Its optiona
 value when omitted. A summoned auctioneer has no spawn row, so an auction listing at one needs `auction: true`. Optional `chat_log: true`
 turns `CoA.ChatLog.Enable` on for that case and back to the configured state when it ends, and is likewise run
 exclusively; with it, `chat_log_max_pending` (1-1000000) sets `CoA.ChatLog.MaxPendingRows` for the case. Optional `battleground_kill_xp: true` turns `Battleground.GiveXPForKills` on for that case in the same
-way, and is likewise run exclusively. Optional `max_player_level` (1-255) sets `MaxPlayerLevel` for that case and restores it when the case ends, and is likewise run exclusively. Optional `economy_log: true` turns on `CoA.EconomyLog.Enable` for that case and is
-likewise run exclusively. Optional
+way, and is likewise run exclusively.
+Optional `battleground_rank_catch_up: {"raise_below_top": true, "lower_above_top": false}` sets
+`CoA.Battleground.WideBrackets.SpellParity.RaiseSpellsBelowTop` and
+`CoA.Battleground.WideBrackets.SpellParity.LowerSpellsAboveTop` for that case (an omitted field is disabled, so `{}`
+turns both off), restores both when the case ends, and is likewise run exclusively. Optional
+`battleground_class_tuning_follow_lift: true` (or `false`) sets
+`CoA.Battleground.WideBrackets.ClassTuning.FollowLiftLevel` for that case, restores it when the case ends, and is
+likewise run exclusively. Optional `battleground_stat_term_parity: true` (or `false`) sets
+`CoA.Battleground.WideBrackets.SpellParity.MatchStatTermsToTop` for that case, restores it when the case ends, and is
+likewise run exclusively. Optional `max_player_level` (1-255) sets `MaxPlayerLevel` for that case and restores
+it when the case ends, and is likewise run exclusively. Optional `economy_log: true` turns on `CoA.EconomyLog.Enable`
+for that case and is likewise run exclusively. Optional
 `ptr_character_copy: true` makes this realm both the source and the target of `.ptr copy` for that case, with no
 cooldown, and is likewise run exclusively. Queued copies load and report within a 5-second poll, so wait after
 the command before asserting. With it, `ptr_character_copy_interruption: "before_load"` or `"after_load"` stops
@@ -854,6 +864,9 @@ with a direct log's resisted amount; this filter reads every periodic tick as un
 tick's resisted amount (`spell_resist_total` with `periodic: true` reads it). `periodic` keeps only the periodic aura
 ticks (true) or only the direct hits (false) of the spell. Values accumulate
 throughout the scenario; use snapshots and `relative_to` around a cast.
+`spell_damage_min` and `spell_damage_max` read the smallest and largest hit in the same filtered sample.
+The four spell damage and healing extrema take no `relative_to` or `ratio_to`.
+A named `target` filters by its recorded GUID, so the hit can still be counted after the target despawns.
 `caster_entry` (in place of `entry`, `pet` and `caster`) counts every caster of that creature entry from the recorded
 events, as the `owned_creature_*` metrics resolve it, without a live creature (a creature another unit summoned, alive
 or not): it reads 0 when none has cast, so a control arm without the summon is observable. The `spell_heal_*` metrics
@@ -876,6 +889,9 @@ penetration modifiers. It applies no damage.
 periodic healing logs, counting positive heals, summing healing including overhealing, or summing effective
 healing. They accept the same caster/critical filters; `target_pet: true` selects the current pet of a player
 `target`. Absorbed healing is excluded. These metrics avoid confusing normal regeneration with spell healing.
+`spell_heal_min` and `spell_heal_max` read the smallest and largest heal including overhealing with the same
+filters. The damage and heal extrema return zero when no events match; assert the count separately when the
+sample must be nonempty.
 `spell_heal_absorb_total` sums the absorbed amount that native direct and periodic healing logs of `spell` report
 (the third field of `SMSG_SPELLHEALLOG` and of a periodic heal `SMSG_PERIODICAURALOG`), including a heal that a
 heal absorb (aura 301) took whole and that the other healing metrics therefore do not see. Unlike

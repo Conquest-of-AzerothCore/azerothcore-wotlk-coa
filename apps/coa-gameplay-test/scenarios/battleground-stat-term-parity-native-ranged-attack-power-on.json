@@ -1,0 +1,1537 @@
+{
+  "schema": 1,
+  "name": "Battleground stat term parity counts a lifted player's native ranged attack power damage term at the bracket top level",
+  "contract": "The key CoA.Battleground.WideBrackets.SpellParity.MatchStatTermsToTop is on (battleground_stat_term_parity true). Rule: while a lifted player (battleground lift level above the own level, output ratio R above 1) resolves a SCHOOL_DAMAGE, HEAL or weapon effect on a player of the same non-arena battleground whose output ratio R applies to that effect (AscensionBattlegroundCombat::StatTermScope, opened by Spell::HandleEffects), the native stat reads of the server bonus calculation are multiplied by F = G / R; this scenario covers the ranged attack power read (StatTermAttackPower, RANGED_ATTACK, the RangedAttackPower table kind) of Unit::SpellDamageBonusDone. G is the growth of the stat term table (AscensionBattlegroundBracketsPolicy::StatTermBudget, anchors 10/15/20/29/45/59, linear between them: spell and healing power 19/45.5/67.5/102.5/255/388, attack and ranged attack power 75/122.5/168.5/250/383.5/700.5) from the own level to the lift level 29, so the term times R equals the table term at the lift level; an int32 spell or healing power read is rounded. The stored stats and every read outside the effect are never scaled. Lever 1 is off (battleground_rank_catch_up with both members false), so every caster uses rank 1. Warsong Gulch of the 10-29 bracket (lift level 29), harness default configuration. Two Alliance Human Barbarians (class 12) g15 (level 15) and g29 (level 29, the bracket top), each with fixture ranged_attack_power 2000, equip Light Throwing Knife 585 (the spell needs a thrown weapon) and cast Guts Spilled 520577 ten times each at enemy, a level-29 Undead Barbarian, with filler1 completing the teams. Effect 0 is SCHOOL_DAMAGE Physical with a thrown weapon mask (IsRangedWeaponSpell) and the ranged damage class, so the native attack power read selects RANGED_ATTACK; spell_bonus_data 520577 gives ap_bonus 0.4 and no spell power term; no Barbarian class hook adds a stat term to it. Guts Spilled tooltip: \"Toss an axe at an enemy, dealing $s3% Ranged Weapon Damage plus ${$m1+0} and causing them to bleed for $o2 over $d, increased by $520576s1% for each stack of |cffffffffCarnage|r consumed.\" Chain: hit = trunc(ceil(round(trunc((1 + trunc(0.4 x RAP)) x 0.9) x R) x A) x 0.5), with base 1 (DBC bp 0, die 1), the damage done multiplier of the class tuning aura 887100 effect 0 (-10 percent, asserted), the damage taken effect on enemy 0 percent (asserted), R before armor (CalculateSpellDamageTaken calls ModifySpellDamageTaken first), A = 1 - 151 / (151 + 85 x 29 + 400) for the asserted enemy armor 151 rounded up (Unit::CalcArmorReducedDamage) and 0.5 Resilient Constitution 552011 on enemy; every truncation, rounding or ceiling also admits the neighbouring integer when its product is within 1e-4 of an integer. g15: reads ranged attack power 2050; R = 1.9220 (bare health at level 29 over level 15, player_class_stats); G_ap = 250 / 122.5, F_ap = 1.0618; each non-critical hit is 673-674 off and 714-715 on (with the factor missing 673-674, inverted 634-635, applied twice 759-759); this state asserts 714-715. g29 is at the bracket top: ratio 1, no factor, each non-critical hit 356-357 in both states. Stored state: for every caster the attack power, ranged attack power, spell power, healing power, maximum health and the five primary stats read after the ten casts equal the reads before them, and the effect value read outside a cast stays the own-level value in both states. No probabilistic assertion: each burst asserts that all ten casts landed (the count without the critical filter reaches exactly 10, waited for up to 5000 ms before the burst is averaged); rolls are covered by the per-roll minimum and maximum; crits are removed by the critical false filter and the average is asserted only when at least one non-critical event landed, the sole failure being all ten crits, at most (20 / 100)^10 = 1.0e-07 with the critical chance on the target asserted at most 20 percent; misses are excluded by 10000 hit rating; target health is reset before every burst, regeneration is off, the power is refilled and the cooldown reset before every cast.",
+  "timeout_ms": 300000,
+  "location": {
+    "map": 0,
+    "x": -8914,
+    "y": -133,
+    "z": 80.6
+  },
+  "battleground_rank_catch_up": {
+    "raise_below_top": false,
+    "lower_above_top": false
+  },
+  "battleground_stat_term_parity": true,
+  "players": [
+    {
+      "id": "g15",
+      "race": 1,
+      "class": 12,
+      "level": 15,
+      "allow_regeneration": false,
+      "spell_hit_rating": 10000,
+      "ranged_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "ranged_attack_power": 2000
+    },
+    {
+      "id": "g29",
+      "race": 1,
+      "class": 12,
+      "level": 29,
+      "allow_regeneration": false,
+      "spell_hit_rating": 10000,
+      "ranged_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "ranged_attack_power": 2000
+    },
+    {
+      "id": "enemy",
+      "race": 5,
+      "class": 12,
+      "level": 29,
+      "allow_regeneration": false
+    },
+    {
+      "id": "filler1",
+      "race": 5,
+      "class": 12,
+      "level": 29,
+      "allow_regeneration": false
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "add_item",
+      "actor": "g15",
+      "item": 585
+    },
+    {
+      "action": "equip",
+      "label": "g15 equips Light Throwing Knife 585 for the thrown weapon requirement",
+      "actor": "g15",
+      "item": 585,
+      "slot": 17
+    },
+    {
+      "action": "add_item",
+      "actor": "g29",
+      "item": 585
+    },
+    {
+      "action": "equip",
+      "label": "g29 equips Light Throwing Knife 585 for the thrown weapon requirement",
+      "actor": "g29",
+      "item": 585,
+      "slot": 17
+    },
+    {
+      "action": "wait",
+      "label": "Let the weapon swap cooldown expire",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground g15 has output ratio 1",
+      "actor": "g15",
+      "metric": "battleground_output_ratio",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground g15 ranged attack power is 2050",
+      "actor": "g15",
+      "metric": "ranged_attack_power",
+      "equals": 2050
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground g15 Guts Spilled 520577 effect 0 is the own-level 1-1",
+      "actor": "g15",
+      "metric": "spell_effect_value",
+      "spell": 520577,
+      "effect": 0,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground g29 has output ratio 1",
+      "actor": "g29",
+      "metric": "battleground_output_ratio",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground g29 ranged attack power is 2086",
+      "actor": "g29",
+      "metric": "ranged_attack_power",
+      "equals": 2086
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground g29 Guts Spilled 520577 effect 0 is the own-level 1-1",
+      "actor": "g29",
+      "metric": "spell_effect_value",
+      "spell": 520577,
+      "effect": 0,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "action": "client_packet",
+      "actor": "g15",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "enemy",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "g29",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "filler1",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "g15 is invited to the 10-29 bracket",
+      "actor": "g15",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "enemy is invited to the 10-29 bracket",
+      "actor": "enemy",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "g29 is invited to the 10-29 bracket",
+      "actor": "g29",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "filler1 is invited to the 10-29 bracket",
+      "actor": "filler1",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "g15",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "g15"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "g15 enters Warsong Gulch",
+      "actor": "g15",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "enemy",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "enemy"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "enemy enters Warsong Gulch",
+      "actor": "enemy",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "g29",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "g29"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "g29 enters Warsong Gulch",
+      "actor": "g29",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "filler1",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "filler1"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "filler1 enters Warsong Gulch",
+      "actor": "filler1",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "teleport",
+      "label": "g15 meets the others outdoors",
+      "actor": "g15",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "enemy meets the others outdoors",
+      "actor": "enemy",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "g29 meets the others outdoors",
+      "actor": "g29",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "filler1 meets the others outdoors",
+      "actor": "filler1",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "g15 fights for the expected side",
+      "actor": "g15",
+      "metric": "battleground_team",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "enemy fights for the expected side",
+      "actor": "enemy",
+      "metric": "battleground_team",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "g29 fights for the expected side",
+      "actor": "g29",
+      "metric": "battleground_team",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "filler1 fights for the expected side",
+      "actor": "filler1",
+      "metric": "battleground_team",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "Warsong Gulch is in progress",
+      "actor": "g15",
+      "metric": "battleground_status",
+      "equals": 3,
+      "within_ms": 180000
+    },
+    {
+      "action": "teleport",
+      "label": "g15 meets the others again once the match starts",
+      "actor": "g15",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "enemy meets the others again once the match starts",
+      "actor": "enemy",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "g29 meets the others again once the match starts",
+      "actor": "g29",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "filler1 meets the others again once the match starts",
+      "actor": "filler1",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "label": "g15 loses the entry Honorless Target",
+      "actor": "g15",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "enemy loses the entry Honorless Target",
+      "actor": "enemy",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "g29 loses the entry Honorless Target",
+      "actor": "g29",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "filler1 loses the entry Honorless Target",
+      "actor": "filler1",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "enemy carries Resilient Constitution 552011",
+      "actor": "enemy",
+      "metric": "aura",
+      "spell": 552011,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "enemy Barbarian class tuning aura 887100 effect 1 (damage taken from players) is 0 percent",
+      "actor": "enemy",
+      "metric": "aura_amount",
+      "spell": 887100,
+      "effect": 1,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "enemy armor is 151",
+      "actor": "enemy",
+      "metric": "armor",
+      "equals": 151
+    },
+    {
+      "action": "assert",
+      "label": "g15 class tuning aura 887100 effect 0 (damage done to players) is -10 percent",
+      "actor": "g15",
+      "metric": "aura_amount",
+      "spell": 887100,
+      "effect": 0,
+      "equals": -10
+    },
+    {
+      "action": "assert",
+      "label": "g29 class tuning aura 887100 effect 0 (damage done to players) is -10 percent",
+      "actor": "g29",
+      "metric": "aura_amount",
+      "spell": 887100,
+      "effect": 0,
+      "equals": -10
+    },
+    {
+      "action": "assert",
+      "label": "g15 has the Barbarian output ratio 1.9220",
+      "actor": "g15",
+      "metric": "battleground_output_ratio",
+      "min": 1.9219,
+      "max": 1.9221
+    },
+    {
+      "action": "assert",
+      "label": "g15 Guts Spilled critical chance on enemy is at most 20 percent",
+      "actor": "g15",
+      "metric": "spell_taken_crit_chance",
+      "spell": 520577,
+      "target": "enemy",
+      "max": 20
+    },
+    {
+      "action": "assert",
+      "label": "g29 at the bracket top has output ratio 1",
+      "actor": "g29",
+      "metric": "battleground_output_ratio",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "g29 Guts Spilled critical chance on enemy is at most 20 percent",
+      "actor": "g29",
+      "metric": "spell_taken_crit_chance",
+      "spell": 520577,
+      "target": "enemy",
+      "max": 20
+    },
+    {
+      "action": "snapshot",
+      "label": "g15 attack_power before the casts",
+      "actor": "g15",
+      "metric": "attack_power",
+      "save_as": "g15_attack_power"
+    },
+    {
+      "action": "snapshot",
+      "label": "g15 ranged_attack_power before the casts",
+      "actor": "g15",
+      "metric": "ranged_attack_power",
+      "save_as": "g15_ranged_attack_power"
+    },
+    {
+      "action": "snapshot",
+      "label": "g15 spell_power before the casts",
+      "actor": "g15",
+      "metric": "spell_power",
+      "save_as": "g15_spell_power_6",
+      "school": 6
+    },
+    {
+      "action": "snapshot",
+      "label": "g15 healing_power before the casts",
+      "actor": "g15",
+      "metric": "healing_power",
+      "save_as": "g15_healing_power_6",
+      "school": 6
+    },
+    {
+      "action": "snapshot",
+      "label": "g15 max_health before the casts",
+      "actor": "g15",
+      "metric": "max_health",
+      "save_as": "g15_max_health"
+    },
+    {
+      "action": "snapshot",
+      "label": "g15 stat before the casts",
+      "actor": "g15",
+      "metric": "stat",
+      "save_as": "g15_stat_0",
+      "stat": 0
+    },
+    {
+      "action": "snapshot",
+      "label": "g15 stat before the casts",
+      "actor": "g15",
+      "metric": "stat",
+      "save_as": "g15_stat_1",
+      "stat": 1
+    },
+    {
+      "action": "snapshot",
+      "label": "g15 stat before the casts",
+      "actor": "g15",
+      "metric": "stat",
+      "save_as": "g15_stat_2",
+      "stat": 2
+    },
+    {
+      "action": "snapshot",
+      "label": "g15 stat before the casts",
+      "actor": "g15",
+      "metric": "stat",
+      "save_as": "g15_stat_3",
+      "stat": 3
+    },
+    {
+      "action": "snapshot",
+      "label": "g15 stat before the casts",
+      "actor": "g15",
+      "metric": "stat",
+      "save_as": "g15_stat_4",
+      "stat": 4
+    },
+    {
+      "action": "snapshot",
+      "label": "g29 attack_power before the casts",
+      "actor": "g29",
+      "metric": "attack_power",
+      "save_as": "g29_attack_power"
+    },
+    {
+      "action": "snapshot",
+      "label": "g29 ranged_attack_power before the casts",
+      "actor": "g29",
+      "metric": "ranged_attack_power",
+      "save_as": "g29_ranged_attack_power"
+    },
+    {
+      "action": "snapshot",
+      "label": "g29 spell_power before the casts",
+      "actor": "g29",
+      "metric": "spell_power",
+      "save_as": "g29_spell_power_6",
+      "school": 6
+    },
+    {
+      "action": "snapshot",
+      "label": "g29 healing_power before the casts",
+      "actor": "g29",
+      "metric": "healing_power",
+      "save_as": "g29_healing_power_6",
+      "school": 6
+    },
+    {
+      "action": "snapshot",
+      "label": "g29 max_health before the casts",
+      "actor": "g29",
+      "metric": "max_health",
+      "save_as": "g29_max_health"
+    },
+    {
+      "action": "snapshot",
+      "label": "g29 stat before the casts",
+      "actor": "g29",
+      "metric": "stat",
+      "save_as": "g29_stat_0",
+      "stat": 0
+    },
+    {
+      "action": "snapshot",
+      "label": "g29 stat before the casts",
+      "actor": "g29",
+      "metric": "stat",
+      "save_as": "g29_stat_1",
+      "stat": 1
+    },
+    {
+      "action": "snapshot",
+      "label": "g29 stat before the casts",
+      "actor": "g29",
+      "metric": "stat",
+      "save_as": "g29_stat_2",
+      "stat": 2
+    },
+    {
+      "action": "snapshot",
+      "label": "g29 stat before the casts",
+      "actor": "g29",
+      "metric": "stat",
+      "save_as": "g29_stat_3",
+      "stat": 3
+    },
+    {
+      "action": "snapshot",
+      "label": "g29 stat before the casts",
+      "actor": "g29",
+      "metric": "stat",
+      "save_as": "g29_stat_4",
+      "stat": 4
+    },
+    {
+      "action": "learn",
+      "actor": "g15",
+      "spell": 520577
+    },
+    {
+      "action": "learn",
+      "actor": "g29",
+      "spell": 520577
+    },
+    {
+      "action": "set_health",
+      "label": "enemy survives ten g15 Guts Spilled casts",
+      "actor": "enemy",
+      "value": 100000,
+      "maximum": 100000
+    },
+    {
+      "action": "set_power",
+      "actor": "g15",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "g15",
+      "spell": 520577
+    },
+    {
+      "action": "cast",
+      "label": "g15 casts Guts Spilled 520577 at enemy (1)",
+      "actor": "g15",
+      "spell": 520577,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "g15",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "g15",
+      "spell": 520577
+    },
+    {
+      "action": "cast",
+      "label": "g15 casts Guts Spilled 520577 at enemy (2)",
+      "actor": "g15",
+      "spell": 520577,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "g15",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "g15",
+      "spell": 520577
+    },
+    {
+      "action": "cast",
+      "label": "g15 casts Guts Spilled 520577 at enemy (3)",
+      "actor": "g15",
+      "spell": 520577,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "g15",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "g15",
+      "spell": 520577
+    },
+    {
+      "action": "cast",
+      "label": "g15 casts Guts Spilled 520577 at enemy (4)",
+      "actor": "g15",
+      "spell": 520577,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "g15",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "g15",
+      "spell": 520577
+    },
+    {
+      "action": "cast",
+      "label": "g15 casts Guts Spilled 520577 at enemy (5)",
+      "actor": "g15",
+      "spell": 520577,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "g15",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "g15",
+      "spell": 520577
+    },
+    {
+      "action": "cast",
+      "label": "g15 casts Guts Spilled 520577 at enemy (6)",
+      "actor": "g15",
+      "spell": 520577,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "g15",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "g15",
+      "spell": 520577
+    },
+    {
+      "action": "cast",
+      "label": "g15 casts Guts Spilled 520577 at enemy (7)",
+      "actor": "g15",
+      "spell": 520577,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "g15",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "g15",
+      "spell": 520577
+    },
+    {
+      "action": "cast",
+      "label": "g15 casts Guts Spilled 520577 at enemy (8)",
+      "actor": "g15",
+      "spell": 520577,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "g15",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "g15",
+      "spell": 520577
+    },
+    {
+      "action": "cast",
+      "label": "g15 casts Guts Spilled 520577 at enemy (9)",
+      "actor": "g15",
+      "spell": 520577,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "g15",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "g15",
+      "spell": 520577
+    },
+    {
+      "action": "cast",
+      "label": "g15 casts Guts Spilled 520577 at enemy (10)",
+      "actor": "g15",
+      "spell": 520577,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "All ten g15 casts of 520577 landed, critical or not",
+      "actor": "g15",
+      "metric": "spell_damage_count",
+      "spell": 520577,
+      "target": "enemy",
+      "equals": 10,
+      "within_ms": 5000
+    },
+    {
+      "action": "snapshot",
+      "actor": "g15",
+      "metric": "spell_damage_count",
+      "save_as": "g15_520577_hits",
+      "spell": 520577,
+      "target": "enemy",
+      "critical": false,
+      "resisted": false
+    },
+    {
+      "action": "assert",
+      "label": "At least one non-critical g15 Guts Spilled landed on enemy",
+      "actor": "g15",
+      "metric": "spell_damage_count",
+      "min": 1,
+      "spell": 520577,
+      "target": "enemy",
+      "critical": false,
+      "resisted": false
+    },
+    {
+      "action": "assert",
+      "label": "Each non-critical g15 Guts Spilled 520577 hit averages 714-715",
+      "actor": "g15",
+      "metric": "spell_damage_total",
+      "ratio_to": "g15_520577_hits",
+      "min": 714,
+      "max": 715,
+      "spell": 520577,
+      "target": "enemy",
+      "critical": false,
+      "resisted": false
+    },
+    {
+      "action": "set_health",
+      "label": "enemy survives ten g29 Guts Spilled casts",
+      "actor": "enemy",
+      "value": 100000,
+      "maximum": 100000
+    },
+    {
+      "action": "set_power",
+      "actor": "g29",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "g29",
+      "spell": 520577
+    },
+    {
+      "action": "cast",
+      "label": "g29 casts Guts Spilled 520577 at enemy (1)",
+      "actor": "g29",
+      "spell": 520577,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "g29",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "g29",
+      "spell": 520577
+    },
+    {
+      "action": "cast",
+      "label": "g29 casts Guts Spilled 520577 at enemy (2)",
+      "actor": "g29",
+      "spell": 520577,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "g29",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "g29",
+      "spell": 520577
+    },
+    {
+      "action": "cast",
+      "label": "g29 casts Guts Spilled 520577 at enemy (3)",
+      "actor": "g29",
+      "spell": 520577,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "g29",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "g29",
+      "spell": 520577
+    },
+    {
+      "action": "cast",
+      "label": "g29 casts Guts Spilled 520577 at enemy (4)",
+      "actor": "g29",
+      "spell": 520577,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "g29",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "g29",
+      "spell": 520577
+    },
+    {
+      "action": "cast",
+      "label": "g29 casts Guts Spilled 520577 at enemy (5)",
+      "actor": "g29",
+      "spell": 520577,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "g29",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "g29",
+      "spell": 520577
+    },
+    {
+      "action": "cast",
+      "label": "g29 casts Guts Spilled 520577 at enemy (6)",
+      "actor": "g29",
+      "spell": 520577,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "g29",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "g29",
+      "spell": 520577
+    },
+    {
+      "action": "cast",
+      "label": "g29 casts Guts Spilled 520577 at enemy (7)",
+      "actor": "g29",
+      "spell": 520577,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "g29",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "g29",
+      "spell": 520577
+    },
+    {
+      "action": "cast",
+      "label": "g29 casts Guts Spilled 520577 at enemy (8)",
+      "actor": "g29",
+      "spell": 520577,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "g29",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "g29",
+      "spell": 520577
+    },
+    {
+      "action": "cast",
+      "label": "g29 casts Guts Spilled 520577 at enemy (9)",
+      "actor": "g29",
+      "spell": 520577,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "g29",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "g29",
+      "spell": 520577
+    },
+    {
+      "action": "cast",
+      "label": "g29 casts Guts Spilled 520577 at enemy (10)",
+      "actor": "g29",
+      "spell": 520577,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "All ten g29 casts of 520577 landed, critical or not",
+      "actor": "g29",
+      "metric": "spell_damage_count",
+      "spell": 520577,
+      "target": "enemy",
+      "equals": 10,
+      "within_ms": 5000
+    },
+    {
+      "action": "snapshot",
+      "actor": "g29",
+      "metric": "spell_damage_count",
+      "save_as": "g29_520577_hits",
+      "spell": 520577,
+      "target": "enemy",
+      "critical": false,
+      "resisted": false
+    },
+    {
+      "action": "assert",
+      "label": "At least one non-critical g29 Guts Spilled landed on enemy",
+      "actor": "g29",
+      "metric": "spell_damage_count",
+      "min": 1,
+      "spell": 520577,
+      "target": "enemy",
+      "critical": false,
+      "resisted": false
+    },
+    {
+      "action": "assert",
+      "label": "Each non-critical g29 Guts Spilled 520577 hit averages 356-357",
+      "actor": "g29",
+      "metric": "spell_damage_total",
+      "ratio_to": "g29_520577_hits",
+      "min": 356,
+      "max": 357,
+      "spell": 520577,
+      "target": "enemy",
+      "critical": false,
+      "resisted": false
+    },
+    {
+      "action": "assert",
+      "label": "g15 attack_power after the casts equals the read before them",
+      "actor": "g15",
+      "metric": "attack_power",
+      "relative_to": "g15_attack_power",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "g15 ranged_attack_power after the casts equals the read before them",
+      "actor": "g15",
+      "metric": "ranged_attack_power",
+      "relative_to": "g15_ranged_attack_power",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "g15 spell_power after the casts equals the read before them",
+      "actor": "g15",
+      "metric": "spell_power",
+      "relative_to": "g15_spell_power_6",
+      "equals": 0,
+      "school": 6
+    },
+    {
+      "action": "assert",
+      "label": "g15 healing_power after the casts equals the read before them",
+      "actor": "g15",
+      "metric": "healing_power",
+      "relative_to": "g15_healing_power_6",
+      "equals": 0,
+      "school": 6
+    },
+    {
+      "action": "assert",
+      "label": "g15 max_health after the casts equals the read before them",
+      "actor": "g15",
+      "metric": "max_health",
+      "relative_to": "g15_max_health",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "g15 stat after the casts equals the read before them",
+      "actor": "g15",
+      "metric": "stat",
+      "relative_to": "g15_stat_0",
+      "equals": 0,
+      "stat": 0
+    },
+    {
+      "action": "assert",
+      "label": "g15 stat after the casts equals the read before them",
+      "actor": "g15",
+      "metric": "stat",
+      "relative_to": "g15_stat_1",
+      "equals": 0,
+      "stat": 1
+    },
+    {
+      "action": "assert",
+      "label": "g15 stat after the casts equals the read before them",
+      "actor": "g15",
+      "metric": "stat",
+      "relative_to": "g15_stat_2",
+      "equals": 0,
+      "stat": 2
+    },
+    {
+      "action": "assert",
+      "label": "g15 stat after the casts equals the read before them",
+      "actor": "g15",
+      "metric": "stat",
+      "relative_to": "g15_stat_3",
+      "equals": 0,
+      "stat": 3
+    },
+    {
+      "action": "assert",
+      "label": "g15 stat after the casts equals the read before them",
+      "actor": "g15",
+      "metric": "stat",
+      "relative_to": "g15_stat_4",
+      "equals": 0,
+      "stat": 4
+    },
+    {
+      "action": "assert",
+      "label": "g29 attack_power after the casts equals the read before them",
+      "actor": "g29",
+      "metric": "attack_power",
+      "relative_to": "g29_attack_power",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "g29 ranged_attack_power after the casts equals the read before them",
+      "actor": "g29",
+      "metric": "ranged_attack_power",
+      "relative_to": "g29_ranged_attack_power",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "g29 spell_power after the casts equals the read before them",
+      "actor": "g29",
+      "metric": "spell_power",
+      "relative_to": "g29_spell_power_6",
+      "equals": 0,
+      "school": 6
+    },
+    {
+      "action": "assert",
+      "label": "g29 healing_power after the casts equals the read before them",
+      "actor": "g29",
+      "metric": "healing_power",
+      "relative_to": "g29_healing_power_6",
+      "equals": 0,
+      "school": 6
+    },
+    {
+      "action": "assert",
+      "label": "g29 max_health after the casts equals the read before them",
+      "actor": "g29",
+      "metric": "max_health",
+      "relative_to": "g29_max_health",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "g29 stat after the casts equals the read before them",
+      "actor": "g29",
+      "metric": "stat",
+      "relative_to": "g29_stat_0",
+      "equals": 0,
+      "stat": 0
+    },
+    {
+      "action": "assert",
+      "label": "g29 stat after the casts equals the read before them",
+      "actor": "g29",
+      "metric": "stat",
+      "relative_to": "g29_stat_1",
+      "equals": 0,
+      "stat": 1
+    },
+    {
+      "action": "assert",
+      "label": "g29 stat after the casts equals the read before them",
+      "actor": "g29",
+      "metric": "stat",
+      "relative_to": "g29_stat_2",
+      "equals": 0,
+      "stat": 2
+    },
+    {
+      "action": "assert",
+      "label": "g29 stat after the casts equals the read before them",
+      "actor": "g29",
+      "metric": "stat",
+      "relative_to": "g29_stat_3",
+      "equals": 0,
+      "stat": 3
+    },
+    {
+      "action": "assert",
+      "label": "g29 stat after the casts equals the read before them",
+      "actor": "g29",
+      "metric": "stat",
+      "relative_to": "g29_stat_4",
+      "equals": 0,
+      "stat": 4
+    },
+    {
+      "action": "assert",
+      "label": "g15 Guts Spilled 520577 effect 0 read outside any cast is the own-level 1-1 in both states",
+      "actor": "g15",
+      "metric": "spell_effect_value",
+      "spell": 520577,
+      "effect": 0,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "label": "g29 Guts Spilled 520577 effect 0 read outside any cast is the own-level 1-1 in both states",
+      "actor": "g29",
+      "metric": "spell_effect_value",
+      "spell": 520577,
+      "effect": 0,
+      "min": 1,
+      "max": 1
+    }
+  ]
+}

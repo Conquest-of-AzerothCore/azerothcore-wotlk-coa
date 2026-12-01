@@ -1,5 +1,6 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
+#include "AscensionBattlegroundCombat.h"
 #include "Player.h"
 #include "ScriptMgr.h"
 #include "Spell.h"
@@ -81,8 +82,8 @@ public:
             info->SpellFamilyName != 37 || index != EFFECT_0 || info->GetFirstRankSpell()->Id != SeismicSmash ||
             info->Effects[index].Effect != SPELL_EFFECT_SCHOOL_DAMAGE)
             return;
-        value += std::max(0.0f, caster->GetTotalAttackPowerValue(BASE_ATTACK)) * 0.22f +
-            caster->GetStat(STAT_STAMINA) * 0.5f;
+        AscensionBattlegroundCombat::StatTermReader const terms(const_cast<Player*>(caster->ToPlayer()), info, index);
+        value += std::max(0.0f, terms.AttackPower(BASE_ATTACK)) * 0.22f + terms.Stat(STAT_STAMINA) * 0.5f;
     }
 };
 }

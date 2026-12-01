@@ -362,6 +362,55 @@ SHIPPED_EXCLUSIVE = {'bloodforged-high-risk-drop', 'coa-prestige-chromie-spawns'
                      'battleground-wide-bracket-derived-scaling', 'battleground-wide-bracket-output-scaling',
                      'battleground-wide-bracket-gear-catch-up', 'battleground-templar-tuning',
                      'necromancer-life-for-power-battleground-catch-up',
+                     'battleground-rank-catch-up-necromancer-off',
+                     'battleground-rank-catch-up-necromancer-raise',
+                     'battleground-rank-catch-up-necromancer-lower',
+                     'battleground-rank-catch-up-sun-cleric-off',
+                     'battleground-rank-catch-up-sun-cleric-raise',
+                     'battleground-rank-catch-up-sun-cleric-lower',
+                     'battleground-rank-catch-up-illumination-off',
+                     'battleground-rank-catch-up-illumination-raise',
+                     'battleground-rank-catch-up-illumination-lower',
+                     'battleground-rank-catch-up-npc-off',
+                     'battleground-rank-catch-up-npc-raise',
+                     'battleground-rank-catch-up-npc-lower',
+                     'battleground-rank-catch-up-excluded-effects',
+                     'battleground-class-tuning-lift-damage-off',
+                     'battleground-class-tuning-lift-damage-on',
+                     'battleground-class-tuning-lift-healing-off',
+                     'battleground-class-tuning-lift-healing-on',
+                     'battleground-stat-term-parity-spell-power-off',
+                     'battleground-stat-term-parity-spell-power-on',
+                     'battleground-stat-term-parity-attack-power-off',
+                     'battleground-stat-term-parity-attack-power-on',
+                     'battleground-stat-term-parity-native-damage-off',
+                     'battleground-stat-term-parity-native-damage-on',
+                     'battleground-stat-term-parity-native-heal-off',
+                     'battleground-stat-term-parity-native-heal-on',
+                     'battleground-stat-term-parity-native-ranged-attack-power-off',
+                     'battleground-stat-term-parity-native-ranged-attack-power-on',
+                     'battleground-stat-term-parity-weapon-melee-off',
+                     'battleground-stat-term-parity-weapon-melee-on',
+                     'battleground-stat-term-parity-weapon-spell-power-off',
+                     'battleground-stat-term-parity-weapon-spell-power-on',
+                     'battleground-stat-term-parity-weapon-ranged-off',
+                     'battleground-stat-term-parity-weapon-ranged-on',
+                     'battleground-stat-term-parity-ranged-attacks-off',
+                     'battleground-stat-term-parity-ranged-attacks-on',
+                     'battleground-stat-term-parity-classes-off',
+                     'battleground-stat-term-parity-classes-on',
+                     'battleground-stat-term-parity-skipped-neutral-off',
+                     'battleground-stat-term-parity-skipped-neutral-on',
+                     'battleground-stat-term-parity-skipped-off',
+                     'battleground-stat-term-parity-skipped-on',
+                     'battleground-stat-term-parity-persistence-off',
+                     'battleground-stat-term-parity-persistence-on',
+                     'battleground-stat-term-parity-terms-off',
+                     'battleground-stat-term-parity-terms-on',
+                     'battleground-stat-term-parity-unfinished-classes-a-off',
+                     'battleground-stat-term-parity-unfinished-classes-a-on',
+                     'battleground-stat-term-parity-unfinished-classes-b-off',
+                     'battleground-stat-term-parity-unfinished-classes-b-on',
                      'crows-cache-mercenary-wall-12720', 'crows-cache-carrier-cannot-hide-12720',
                      'crows-cache-carrier-drops-12720'}
 UTC_EVENING = datetime(2026, 9, 24, 22, 40, tzinfo=timezone.utc)
@@ -1061,6 +1110,47 @@ class BatchTests(unittest.TestCase):
                          ('Beta', True, []))
         self.assertEqual([event['exclusive'] for event in admissions[1:]], [False] * 3)
         self.assertEqual(result['simulation']['exclusive'], ['beta'])
+
+    def test_battleground_rank_catch_up_cases_run_exclusively_without_a_policy_entry(self):
+        self.write(self.definitions / 'scenarios' / 'beta.json',
+                   {**SCENARIOS['beta'], 'battleground_rank_catch_up': {'raise_below_top': True}})
+        code, result = self.simulated('--lanes', '3', '--scenario', 'beta', *SLOW[:3])
+        self.assertEqual(code, 0, self.stderr.getvalue())
+        admissions = self.events('lanes.log')
+        self.assertEqual((admissions[0]['name'], admissions[0]['exclusive'], admissions[0]['running']),
+                         ('Beta', True, []))
+        self.assertEqual([event['exclusive'] for event in admissions[1:]], [False] * 3)
+        self.assertEqual(result['simulation']['exclusive'], ['beta'])
+
+    def test_battleground_class_tuning_follow_lift_cases_run_exclusively_without_a_policy_entry(self):
+        for value in (True, False):
+            with self.subTest(value=value):
+                self.output = self.path / f'output-{value}'
+                (self.path / 'lanes.log').unlink(missing_ok=True)
+                self.write(self.definitions / 'scenarios' / 'beta.json',
+                           {**SCENARIOS['beta'], 'battleground_class_tuning_follow_lift': value})
+                code, result = self.simulated('--lanes', '3', '--scenario', 'beta', *SLOW[:3])
+                self.assertEqual(code, 0, self.stderr.getvalue())
+                admissions = self.events('lanes.log')
+                self.assertEqual((admissions[0]['name'], admissions[0]['exclusive'], admissions[0]['running']),
+                                 ('Beta', True, []))
+                self.assertEqual([event['exclusive'] for event in admissions[1:]], [False] * 3)
+                self.assertEqual(result['simulation']['exclusive'], ['beta'])
+
+    def test_battleground_stat_term_parity_cases_run_exclusively_without_a_policy_entry(self):
+        for value in (True, False):
+            with self.subTest(value=value):
+                self.output = self.path / f'output-{value}'
+                (self.path / 'lanes.log').unlink(missing_ok=True)
+                self.write(self.definitions / 'scenarios' / 'beta.json',
+                           {**SCENARIOS['beta'], 'battleground_stat_term_parity': value})
+                code, result = self.simulated('--lanes', '3', '--scenario', 'beta', *SLOW[:3])
+                self.assertEqual(code, 0, self.stderr.getvalue())
+                admissions = self.events('lanes.log')
+                self.assertEqual((admissions[0]['name'], admissions[0]['exclusive'], admissions[0]['running']),
+                                 ('Beta', True, []))
+                self.assertEqual([event['exclusive'] for event in admissions[1:]], [False] * 3)
+                self.assertEqual(result['simulation']['exclusive'], ['beta'])
 
     def test_quest_log_size_cases_run_exclusively_without_a_policy_entry(self):
         self.write(self.definitions / 'scenarios' / 'beta.json', {**SCENARIOS['beta'], 'quest_log_size': 64})

@@ -1,0 +1,2275 @@
+{
+  "schema": 1,
+  "name": "Battleground stat term parity off keeps a lifted player's native spell power and attack power damage terms at the own level",
+  "contract": "The key CoA.Battleground.WideBrackets.SpellParity.MatchStatTermsToTop is off (battleground_stat_term_parity false), so every value is today's. Rule: while a lifted player (battleground lift level above the own level, output ratio R above 1) resolves a SCHOOL_DAMAGE, HEAL or weapon effect on a player of the same non-arena battleground whose output ratio R applies to that effect (AscensionBattlegroundCombat::StatTermScope, opened by Spell::HandleEffects), the native stat reads of the server bonus calculation are multiplied by F = G / R; this scenario covers the spell power read (StatTermSpellPower, after the school selection) and the melee attack power read (StatTermAttackPower, BASE_ATTACK) of Unit::SpellDamageBonusDone. G is the growth of the stat term table (AscensionBattlegroundBracketsPolicy::StatTermBudget, anchors 10/15/20/29/45/59, linear between them: spell and healing power 19/45.5/67.5/102.5/255/388, attack and ranged attack power 75/122.5/168.5/250/383.5/700.5) from the own level to the lift level 29, so the term times R equals the table term at the lift level; an int32 spell or healing power read is rounded. The stored stats and every read outside the effect are never scaled. Lever 1 is off (battleground_rank_catch_up with both members false), so every caster uses rank 1. Warsong Gulch of the 10-29 bracket (lift level 29), harness default configuration. Three Alliance Human Runemasters (class 32) rs15 (level 15, fixture spell_power 5000), ra15 (level 15, fixture attack_power 2000) and r29 (level 29, the bracket top, both fixtures) cast Primordial Blast 800732 ten times each at enemy, a level-29 Undead Runemaster, with filler1 and filler2 completing the teams. Effect 0 is SCHOOL_DAMAGE (DBC bp 24, die 3, 1.40576 per level, levels 2/2/6, so the roll is 30-32 at every caster level); spell_bonus_data 800732 gives direct_bonus 0.66 and ap_bonus 0.22, read natively in Unit::SpellDamageBonusDone; no class hook adds a stat term to this spell (Runemaster hooks touch other spells). Primordial Blast tooltip: \"Launch a primordial missile at an enemy, dealing ${$m1+0+$SP*.66+$AP*.22} Elemental Damage$?s500309[ and generates a |cFFFFFFFFGlyph|r][].\" Chain: hit = trunc(round(trunc((roll + trunc(SP x 0.66 x P) + trunc(0.22 x AP)) x D) x R) x 0.5), where P is Unit::CalculateLevelPenalty of rank 1 (spell level 2, max level 6: (8 / level) x (1 - 0.675), 0.1733 at level 15 and 0.0897 at level 29), D the damage done multiplier of the class tuning aura 887120 effect 0 (-11 percent at level 15, -15 percent at level 29, asserted), the damage taken effect on enemy 0 percent (asserted), R the output ratio (ModifySpellDamageTaken, rounded, 1 at the top) and 0.5 Resilient Constitution 552011 on enemy; every truncation, rounding or ceiling also admits the neighbouring integer when its product is within 1e-4 of an integer. rs15: reads attack power 67, spell power 5000; R = 1.9526 (bare health at level 29 over level 15, player_class_stats); G_sp = 102.5 / 45.5, F_sp = 1.1537; G_ap = 250 / 122.5, F_ap = 1.0452; each non-critical hit is 533-537 off and 610-613 on (with the factor missing 533-537, inverted 467-469, applied twice 700-703); this state asserts 533-537. ra15: reads attack power 2067, spell power 0; R = 1.9526 (bare health at level 29 over level 15, player_class_stats); G_sp = 102.5 / 45.5, F_sp = 1.1537; G_ap = 250 / 122.5, F_ap = 1.0452; each non-critical hit is 419-422 off and 438-440 on (with the factor missing 419-422, inverted 402-405, applied twice 456-458); this state asserts 419-422. r29 is at the bracket top: ratio 1, no factor, each non-critical hit 335-336 in both states. Stored state: for every caster the attack power, ranged attack power, spell power, healing power, maximum health and the five primary stats read after the ten casts equal the reads before them, and the effect value read outside a cast stays the own-level value in both states. No probabilistic assertion: each burst asserts that all ten casts landed (the count without the critical filter reaches exactly 10, waited for up to 5000 ms before the burst is averaged); rolls are covered by the per-roll minimum and maximum; crits are removed by the critical false filter and the average is asserted only when at least one non-critical event landed, the sole failure being all ten crits, at most (20 / 100)^10 = 1.0e-07 with the critical chance on the target asserted at most 20 percent; misses are excluded by 10000 hit rating; the resist chance is asserted 0 and the resisted false filter keeps count and total on the same hits; target health is reset before every burst, regeneration is off, the power is refilled and the cooldown reset before every cast.",
+  "timeout_ms": 300000,
+  "location": {
+    "map": 0,
+    "x": -8914,
+    "y": -133,
+    "z": 80.6
+  },
+  "battleground_rank_catch_up": {
+    "raise_below_top": false,
+    "lower_above_top": false
+  },
+  "battleground_stat_term_parity": false,
+  "players": [
+    {
+      "id": "rs15",
+      "race": 1,
+      "class": 32,
+      "level": 15,
+      "allow_regeneration": false,
+      "spell_hit_rating": 10000,
+      "ranged_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "spell_power": 5000
+    },
+    {
+      "id": "ra15",
+      "race": 1,
+      "class": 32,
+      "level": 15,
+      "allow_regeneration": false,
+      "spell_hit_rating": 10000,
+      "ranged_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "attack_power": 2000
+    },
+    {
+      "id": "r29",
+      "race": 1,
+      "class": 32,
+      "level": 29,
+      "allow_regeneration": false,
+      "spell_hit_rating": 10000,
+      "ranged_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "spell_power": 5000,
+      "attack_power": 2000
+    },
+    {
+      "id": "enemy",
+      "race": 5,
+      "class": 32,
+      "level": 29,
+      "allow_regeneration": false
+    },
+    {
+      "id": "filler1",
+      "race": 5,
+      "class": 32,
+      "level": 29,
+      "allow_regeneration": false
+    },
+    {
+      "id": "filler2",
+      "race": 5,
+      "class": 32,
+      "level": 29,
+      "allow_regeneration": false
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground rs15 has output ratio 1",
+      "actor": "rs15",
+      "metric": "battleground_output_ratio",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground rs15 attack power is 67",
+      "actor": "rs15",
+      "metric": "attack_power",
+      "equals": 67
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground rs15 spell power is 5000",
+      "actor": "rs15",
+      "metric": "spell_power",
+      "equals": 5000,
+      "school": 2
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground rs15 Primordial Blast 800732 effect 0 is the own-level 30-32",
+      "actor": "rs15",
+      "metric": "spell_effect_value",
+      "spell": 800732,
+      "effect": 0,
+      "min": 30,
+      "max": 32
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground ra15 has output ratio 1",
+      "actor": "ra15",
+      "metric": "battleground_output_ratio",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground ra15 attack power is 2067",
+      "actor": "ra15",
+      "metric": "attack_power",
+      "equals": 2067
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground ra15 spell power is 0",
+      "actor": "ra15",
+      "metric": "spell_power",
+      "equals": 0,
+      "school": 2
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground ra15 Primordial Blast 800732 effect 0 is the own-level 30-32",
+      "actor": "ra15",
+      "metric": "spell_effect_value",
+      "spell": 800732,
+      "effect": 0,
+      "min": 30,
+      "max": 32
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground r29 has output ratio 1",
+      "actor": "r29",
+      "metric": "battleground_output_ratio",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground r29 attack power is 2115",
+      "actor": "r29",
+      "metric": "attack_power",
+      "equals": 2115
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground r29 spell power is 5000",
+      "actor": "r29",
+      "metric": "spell_power",
+      "equals": 5000,
+      "school": 2
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground r29 Primordial Blast 800732 effect 0 is the own-level 30-32",
+      "actor": "r29",
+      "metric": "spell_effect_value",
+      "spell": 800732,
+      "effect": 0,
+      "min": 30,
+      "max": 32
+    },
+    {
+      "action": "client_packet",
+      "actor": "rs15",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "enemy",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "ra15",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "filler1",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "r29",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "filler2",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "rs15 is invited to the 10-29 bracket",
+      "actor": "rs15",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "enemy is invited to the 10-29 bracket",
+      "actor": "enemy",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "ra15 is invited to the 10-29 bracket",
+      "actor": "ra15",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "filler1 is invited to the 10-29 bracket",
+      "actor": "filler1",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "r29 is invited to the 10-29 bracket",
+      "actor": "r29",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "filler2 is invited to the 10-29 bracket",
+      "actor": "filler2",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "rs15",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "rs15"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "rs15 enters Warsong Gulch",
+      "actor": "rs15",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "enemy",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "enemy"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "enemy enters Warsong Gulch",
+      "actor": "enemy",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "ra15",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "ra15"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "ra15 enters Warsong Gulch",
+      "actor": "ra15",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "filler1",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "filler1"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "filler1 enters Warsong Gulch",
+      "actor": "filler1",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "r29",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "r29"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "r29 enters Warsong Gulch",
+      "actor": "r29",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "filler2",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "filler2"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "filler2 enters Warsong Gulch",
+      "actor": "filler2",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "teleport",
+      "label": "rs15 meets the others outdoors",
+      "actor": "rs15",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "enemy meets the others outdoors",
+      "actor": "enemy",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "ra15 meets the others outdoors",
+      "actor": "ra15",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "filler1 meets the others outdoors",
+      "actor": "filler1",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "r29 meets the others outdoors",
+      "actor": "r29",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "filler2 meets the others outdoors",
+      "actor": "filler2",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "rs15 fights for the expected side",
+      "actor": "rs15",
+      "metric": "battleground_team",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "enemy fights for the expected side",
+      "actor": "enemy",
+      "metric": "battleground_team",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "ra15 fights for the expected side",
+      "actor": "ra15",
+      "metric": "battleground_team",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "filler1 fights for the expected side",
+      "actor": "filler1",
+      "metric": "battleground_team",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "r29 fights for the expected side",
+      "actor": "r29",
+      "metric": "battleground_team",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "filler2 fights for the expected side",
+      "actor": "filler2",
+      "metric": "battleground_team",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "Warsong Gulch is in progress",
+      "actor": "rs15",
+      "metric": "battleground_status",
+      "equals": 3,
+      "within_ms": 180000
+    },
+    {
+      "action": "teleport",
+      "label": "rs15 meets the others again once the match starts",
+      "actor": "rs15",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "enemy meets the others again once the match starts",
+      "actor": "enemy",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "ra15 meets the others again once the match starts",
+      "actor": "ra15",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "filler1 meets the others again once the match starts",
+      "actor": "filler1",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "r29 meets the others again once the match starts",
+      "actor": "r29",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "filler2 meets the others again once the match starts",
+      "actor": "filler2",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "label": "rs15 loses the entry Honorless Target",
+      "actor": "rs15",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "enemy loses the entry Honorless Target",
+      "actor": "enemy",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "ra15 loses the entry Honorless Target",
+      "actor": "ra15",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "filler1 loses the entry Honorless Target",
+      "actor": "filler1",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "r29 loses the entry Honorless Target",
+      "actor": "r29",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "filler2 loses the entry Honorless Target",
+      "actor": "filler2",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "enemy carries Resilient Constitution 552011",
+      "actor": "enemy",
+      "metric": "aura",
+      "spell": 552011,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "enemy Runemaster class tuning aura 887120 effect 1 (damage taken from players) is 0 percent",
+      "actor": "enemy",
+      "metric": "aura_amount",
+      "spell": 887120,
+      "effect": 1,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "rs15 class tuning aura 887120 effect 0 (damage done to players) is -11 percent",
+      "actor": "rs15",
+      "metric": "aura_amount",
+      "spell": 887120,
+      "effect": 0,
+      "equals": -11
+    },
+    {
+      "action": "assert",
+      "label": "ra15 class tuning aura 887120 effect 0 (damage done to players) is -11 percent",
+      "actor": "ra15",
+      "metric": "aura_amount",
+      "spell": 887120,
+      "effect": 0,
+      "equals": -11
+    },
+    {
+      "action": "assert",
+      "label": "r29 class tuning aura 887120 effect 0 (damage done to players) is -15 percent",
+      "actor": "r29",
+      "metric": "aura_amount",
+      "spell": 887120,
+      "effect": 0,
+      "equals": -15
+    },
+    {
+      "action": "assert",
+      "label": "rs15 has the Runemaster output ratio 1.9526",
+      "actor": "rs15",
+      "metric": "battleground_output_ratio",
+      "min": 1.9525,
+      "max": 1.9527
+    },
+    {
+      "action": "assert",
+      "label": "rs15 Runemaster resist chance on the enemy is 0",
+      "actor": "rs15",
+      "metric": "spell_resist_chance",
+      "school": 2,
+      "target": "enemy",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "rs15 Primordial Blast critical chance on enemy is at most 20 percent",
+      "actor": "rs15",
+      "metric": "spell_taken_crit_chance",
+      "spell": 800732,
+      "target": "enemy",
+      "max": 20
+    },
+    {
+      "action": "assert",
+      "label": "ra15 has the Runemaster output ratio 1.9526",
+      "actor": "ra15",
+      "metric": "battleground_output_ratio",
+      "min": 1.9525,
+      "max": 1.9527
+    },
+    {
+      "action": "assert",
+      "label": "ra15 Runemaster resist chance on the enemy is 0",
+      "actor": "ra15",
+      "metric": "spell_resist_chance",
+      "school": 2,
+      "target": "enemy",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "ra15 Primordial Blast critical chance on enemy is at most 20 percent",
+      "actor": "ra15",
+      "metric": "spell_taken_crit_chance",
+      "spell": 800732,
+      "target": "enemy",
+      "max": 20
+    },
+    {
+      "action": "assert",
+      "label": "r29 at the bracket top has output ratio 1",
+      "actor": "r29",
+      "metric": "battleground_output_ratio",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "r29 Runemaster resist chance on the enemy is 0",
+      "actor": "r29",
+      "metric": "spell_resist_chance",
+      "school": 2,
+      "target": "enemy",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "r29 Primordial Blast critical chance on enemy is at most 20 percent",
+      "actor": "r29",
+      "metric": "spell_taken_crit_chance",
+      "spell": 800732,
+      "target": "enemy",
+      "max": 20
+    },
+    {
+      "action": "snapshot",
+      "label": "rs15 attack_power before the casts",
+      "actor": "rs15",
+      "metric": "attack_power",
+      "save_as": "rs15_attack_power"
+    },
+    {
+      "action": "snapshot",
+      "label": "rs15 ranged_attack_power before the casts",
+      "actor": "rs15",
+      "metric": "ranged_attack_power",
+      "save_as": "rs15_ranged_attack_power"
+    },
+    {
+      "action": "snapshot",
+      "label": "rs15 spell_power before the casts",
+      "actor": "rs15",
+      "metric": "spell_power",
+      "save_as": "rs15_spell_power_2",
+      "school": 2
+    },
+    {
+      "action": "snapshot",
+      "label": "rs15 healing_power before the casts",
+      "actor": "rs15",
+      "metric": "healing_power",
+      "save_as": "rs15_healing_power_2",
+      "school": 2
+    },
+    {
+      "action": "snapshot",
+      "label": "rs15 max_health before the casts",
+      "actor": "rs15",
+      "metric": "max_health",
+      "save_as": "rs15_max_health"
+    },
+    {
+      "action": "snapshot",
+      "label": "rs15 stat before the casts",
+      "actor": "rs15",
+      "metric": "stat",
+      "save_as": "rs15_stat_0",
+      "stat": 0
+    },
+    {
+      "action": "snapshot",
+      "label": "rs15 stat before the casts",
+      "actor": "rs15",
+      "metric": "stat",
+      "save_as": "rs15_stat_1",
+      "stat": 1
+    },
+    {
+      "action": "snapshot",
+      "label": "rs15 stat before the casts",
+      "actor": "rs15",
+      "metric": "stat",
+      "save_as": "rs15_stat_2",
+      "stat": 2
+    },
+    {
+      "action": "snapshot",
+      "label": "rs15 stat before the casts",
+      "actor": "rs15",
+      "metric": "stat",
+      "save_as": "rs15_stat_3",
+      "stat": 3
+    },
+    {
+      "action": "snapshot",
+      "label": "rs15 stat before the casts",
+      "actor": "rs15",
+      "metric": "stat",
+      "save_as": "rs15_stat_4",
+      "stat": 4
+    },
+    {
+      "action": "snapshot",
+      "label": "ra15 attack_power before the casts",
+      "actor": "ra15",
+      "metric": "attack_power",
+      "save_as": "ra15_attack_power"
+    },
+    {
+      "action": "snapshot",
+      "label": "ra15 ranged_attack_power before the casts",
+      "actor": "ra15",
+      "metric": "ranged_attack_power",
+      "save_as": "ra15_ranged_attack_power"
+    },
+    {
+      "action": "snapshot",
+      "label": "ra15 spell_power before the casts",
+      "actor": "ra15",
+      "metric": "spell_power",
+      "save_as": "ra15_spell_power_2",
+      "school": 2
+    },
+    {
+      "action": "snapshot",
+      "label": "ra15 healing_power before the casts",
+      "actor": "ra15",
+      "metric": "healing_power",
+      "save_as": "ra15_healing_power_2",
+      "school": 2
+    },
+    {
+      "action": "snapshot",
+      "label": "ra15 max_health before the casts",
+      "actor": "ra15",
+      "metric": "max_health",
+      "save_as": "ra15_max_health"
+    },
+    {
+      "action": "snapshot",
+      "label": "ra15 stat before the casts",
+      "actor": "ra15",
+      "metric": "stat",
+      "save_as": "ra15_stat_0",
+      "stat": 0
+    },
+    {
+      "action": "snapshot",
+      "label": "ra15 stat before the casts",
+      "actor": "ra15",
+      "metric": "stat",
+      "save_as": "ra15_stat_1",
+      "stat": 1
+    },
+    {
+      "action": "snapshot",
+      "label": "ra15 stat before the casts",
+      "actor": "ra15",
+      "metric": "stat",
+      "save_as": "ra15_stat_2",
+      "stat": 2
+    },
+    {
+      "action": "snapshot",
+      "label": "ra15 stat before the casts",
+      "actor": "ra15",
+      "metric": "stat",
+      "save_as": "ra15_stat_3",
+      "stat": 3
+    },
+    {
+      "action": "snapshot",
+      "label": "ra15 stat before the casts",
+      "actor": "ra15",
+      "metric": "stat",
+      "save_as": "ra15_stat_4",
+      "stat": 4
+    },
+    {
+      "action": "snapshot",
+      "label": "r29 attack_power before the casts",
+      "actor": "r29",
+      "metric": "attack_power",
+      "save_as": "r29_attack_power"
+    },
+    {
+      "action": "snapshot",
+      "label": "r29 ranged_attack_power before the casts",
+      "actor": "r29",
+      "metric": "ranged_attack_power",
+      "save_as": "r29_ranged_attack_power"
+    },
+    {
+      "action": "snapshot",
+      "label": "r29 spell_power before the casts",
+      "actor": "r29",
+      "metric": "spell_power",
+      "save_as": "r29_spell_power_2",
+      "school": 2
+    },
+    {
+      "action": "snapshot",
+      "label": "r29 healing_power before the casts",
+      "actor": "r29",
+      "metric": "healing_power",
+      "save_as": "r29_healing_power_2",
+      "school": 2
+    },
+    {
+      "action": "snapshot",
+      "label": "r29 max_health before the casts",
+      "actor": "r29",
+      "metric": "max_health",
+      "save_as": "r29_max_health"
+    },
+    {
+      "action": "snapshot",
+      "label": "r29 stat before the casts",
+      "actor": "r29",
+      "metric": "stat",
+      "save_as": "r29_stat_0",
+      "stat": 0
+    },
+    {
+      "action": "snapshot",
+      "label": "r29 stat before the casts",
+      "actor": "r29",
+      "metric": "stat",
+      "save_as": "r29_stat_1",
+      "stat": 1
+    },
+    {
+      "action": "snapshot",
+      "label": "r29 stat before the casts",
+      "actor": "r29",
+      "metric": "stat",
+      "save_as": "r29_stat_2",
+      "stat": 2
+    },
+    {
+      "action": "snapshot",
+      "label": "r29 stat before the casts",
+      "actor": "r29",
+      "metric": "stat",
+      "save_as": "r29_stat_3",
+      "stat": 3
+    },
+    {
+      "action": "snapshot",
+      "label": "r29 stat before the casts",
+      "actor": "r29",
+      "metric": "stat",
+      "save_as": "r29_stat_4",
+      "stat": 4
+    },
+    {
+      "action": "learn",
+      "actor": "rs15",
+      "spell": 800732
+    },
+    {
+      "action": "learn",
+      "actor": "ra15",
+      "spell": 800732
+    },
+    {
+      "action": "learn",
+      "actor": "r29",
+      "spell": 800732
+    },
+    {
+      "action": "set_health",
+      "label": "enemy survives ten rs15 Primordial Blast casts",
+      "actor": "enemy",
+      "value": 100000,
+      "maximum": 100000
+    },
+    {
+      "action": "set_power",
+      "actor": "rs15",
+      "power": 0,
+      "value": 220
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "rs15",
+      "spell": 800732
+    },
+    {
+      "action": "cast",
+      "label": "rs15 casts Primordial Blast 800732 at enemy (1)",
+      "actor": "rs15",
+      "spell": 800732,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "rs15",
+      "power": 0,
+      "value": 220
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "rs15",
+      "spell": 800732
+    },
+    {
+      "action": "cast",
+      "label": "rs15 casts Primordial Blast 800732 at enemy (2)",
+      "actor": "rs15",
+      "spell": 800732,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "rs15",
+      "power": 0,
+      "value": 220
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "rs15",
+      "spell": 800732
+    },
+    {
+      "action": "cast",
+      "label": "rs15 casts Primordial Blast 800732 at enemy (3)",
+      "actor": "rs15",
+      "spell": 800732,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "rs15",
+      "power": 0,
+      "value": 220
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "rs15",
+      "spell": 800732
+    },
+    {
+      "action": "cast",
+      "label": "rs15 casts Primordial Blast 800732 at enemy (4)",
+      "actor": "rs15",
+      "spell": 800732,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "rs15",
+      "power": 0,
+      "value": 220
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "rs15",
+      "spell": 800732
+    },
+    {
+      "action": "cast",
+      "label": "rs15 casts Primordial Blast 800732 at enemy (5)",
+      "actor": "rs15",
+      "spell": 800732,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "rs15",
+      "power": 0,
+      "value": 220
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "rs15",
+      "spell": 800732
+    },
+    {
+      "action": "cast",
+      "label": "rs15 casts Primordial Blast 800732 at enemy (6)",
+      "actor": "rs15",
+      "spell": 800732,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "rs15",
+      "power": 0,
+      "value": 220
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "rs15",
+      "spell": 800732
+    },
+    {
+      "action": "cast",
+      "label": "rs15 casts Primordial Blast 800732 at enemy (7)",
+      "actor": "rs15",
+      "spell": 800732,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "rs15",
+      "power": 0,
+      "value": 220
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "rs15",
+      "spell": 800732
+    },
+    {
+      "action": "cast",
+      "label": "rs15 casts Primordial Blast 800732 at enemy (8)",
+      "actor": "rs15",
+      "spell": 800732,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "rs15",
+      "power": 0,
+      "value": 220
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "rs15",
+      "spell": 800732
+    },
+    {
+      "action": "cast",
+      "label": "rs15 casts Primordial Blast 800732 at enemy (9)",
+      "actor": "rs15",
+      "spell": 800732,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "rs15",
+      "power": 0,
+      "value": 220
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "rs15",
+      "spell": 800732
+    },
+    {
+      "action": "cast",
+      "label": "rs15 casts Primordial Blast 800732 at enemy (10)",
+      "actor": "rs15",
+      "spell": 800732,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "All ten rs15 casts of 800732 landed, critical or not",
+      "actor": "rs15",
+      "metric": "spell_damage_count",
+      "spell": 800732,
+      "target": "enemy",
+      "equals": 10,
+      "within_ms": 5000
+    },
+    {
+      "action": "snapshot",
+      "actor": "rs15",
+      "metric": "spell_damage_count",
+      "save_as": "rs15_800732_hits",
+      "spell": 800732,
+      "target": "enemy",
+      "critical": false,
+      "resisted": false
+    },
+    {
+      "action": "assert",
+      "label": "At least one non-critical rs15 Primordial Blast landed on enemy",
+      "actor": "rs15",
+      "metric": "spell_damage_count",
+      "min": 1,
+      "spell": 800732,
+      "target": "enemy",
+      "critical": false,
+      "resisted": false
+    },
+    {
+      "action": "assert",
+      "label": "Each non-critical rs15 Primordial Blast 800732 hit averages 533-537",
+      "actor": "rs15",
+      "metric": "spell_damage_total",
+      "ratio_to": "rs15_800732_hits",
+      "min": 533,
+      "max": 537,
+      "spell": 800732,
+      "target": "enemy",
+      "critical": false,
+      "resisted": false
+    },
+    {
+      "action": "set_health",
+      "label": "enemy survives ten ra15 Primordial Blast casts",
+      "actor": "enemy",
+      "value": 100000,
+      "maximum": 100000
+    },
+    {
+      "action": "set_power",
+      "actor": "ra15",
+      "power": 0,
+      "value": 220
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ra15",
+      "spell": 800732
+    },
+    {
+      "action": "cast",
+      "label": "ra15 casts Primordial Blast 800732 at enemy (1)",
+      "actor": "ra15",
+      "spell": 800732,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "ra15",
+      "power": 0,
+      "value": 220
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ra15",
+      "spell": 800732
+    },
+    {
+      "action": "cast",
+      "label": "ra15 casts Primordial Blast 800732 at enemy (2)",
+      "actor": "ra15",
+      "spell": 800732,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "ra15",
+      "power": 0,
+      "value": 220
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ra15",
+      "spell": 800732
+    },
+    {
+      "action": "cast",
+      "label": "ra15 casts Primordial Blast 800732 at enemy (3)",
+      "actor": "ra15",
+      "spell": 800732,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "ra15",
+      "power": 0,
+      "value": 220
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ra15",
+      "spell": 800732
+    },
+    {
+      "action": "cast",
+      "label": "ra15 casts Primordial Blast 800732 at enemy (4)",
+      "actor": "ra15",
+      "spell": 800732,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "ra15",
+      "power": 0,
+      "value": 220
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ra15",
+      "spell": 800732
+    },
+    {
+      "action": "cast",
+      "label": "ra15 casts Primordial Blast 800732 at enemy (5)",
+      "actor": "ra15",
+      "spell": 800732,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "ra15",
+      "power": 0,
+      "value": 220
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ra15",
+      "spell": 800732
+    },
+    {
+      "action": "cast",
+      "label": "ra15 casts Primordial Blast 800732 at enemy (6)",
+      "actor": "ra15",
+      "spell": 800732,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "ra15",
+      "power": 0,
+      "value": 220
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ra15",
+      "spell": 800732
+    },
+    {
+      "action": "cast",
+      "label": "ra15 casts Primordial Blast 800732 at enemy (7)",
+      "actor": "ra15",
+      "spell": 800732,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "ra15",
+      "power": 0,
+      "value": 220
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ra15",
+      "spell": 800732
+    },
+    {
+      "action": "cast",
+      "label": "ra15 casts Primordial Blast 800732 at enemy (8)",
+      "actor": "ra15",
+      "spell": 800732,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "ra15",
+      "power": 0,
+      "value": 220
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ra15",
+      "spell": 800732
+    },
+    {
+      "action": "cast",
+      "label": "ra15 casts Primordial Blast 800732 at enemy (9)",
+      "actor": "ra15",
+      "spell": 800732,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "ra15",
+      "power": 0,
+      "value": 220
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ra15",
+      "spell": 800732
+    },
+    {
+      "action": "cast",
+      "label": "ra15 casts Primordial Blast 800732 at enemy (10)",
+      "actor": "ra15",
+      "spell": 800732,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "All ten ra15 casts of 800732 landed, critical or not",
+      "actor": "ra15",
+      "metric": "spell_damage_count",
+      "spell": 800732,
+      "target": "enemy",
+      "equals": 10,
+      "within_ms": 5000
+    },
+    {
+      "action": "snapshot",
+      "actor": "ra15",
+      "metric": "spell_damage_count",
+      "save_as": "ra15_800732_hits",
+      "spell": 800732,
+      "target": "enemy",
+      "critical": false,
+      "resisted": false
+    },
+    {
+      "action": "assert",
+      "label": "At least one non-critical ra15 Primordial Blast landed on enemy",
+      "actor": "ra15",
+      "metric": "spell_damage_count",
+      "min": 1,
+      "spell": 800732,
+      "target": "enemy",
+      "critical": false,
+      "resisted": false
+    },
+    {
+      "action": "assert",
+      "label": "Each non-critical ra15 Primordial Blast 800732 hit averages 419-422",
+      "actor": "ra15",
+      "metric": "spell_damage_total",
+      "ratio_to": "ra15_800732_hits",
+      "min": 419,
+      "max": 422,
+      "spell": 800732,
+      "target": "enemy",
+      "critical": false,
+      "resisted": false
+    },
+    {
+      "action": "set_health",
+      "label": "enemy survives ten r29 Primordial Blast casts",
+      "actor": "enemy",
+      "value": 100000,
+      "maximum": 100000
+    },
+    {
+      "action": "set_power",
+      "actor": "r29",
+      "power": 0,
+      "value": 591
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "r29",
+      "spell": 800732
+    },
+    {
+      "action": "cast",
+      "label": "r29 casts Primordial Blast 800732 at enemy (1)",
+      "actor": "r29",
+      "spell": 800732,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "r29",
+      "power": 0,
+      "value": 591
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "r29",
+      "spell": 800732
+    },
+    {
+      "action": "cast",
+      "label": "r29 casts Primordial Blast 800732 at enemy (2)",
+      "actor": "r29",
+      "spell": 800732,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "r29",
+      "power": 0,
+      "value": 591
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "r29",
+      "spell": 800732
+    },
+    {
+      "action": "cast",
+      "label": "r29 casts Primordial Blast 800732 at enemy (3)",
+      "actor": "r29",
+      "spell": 800732,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "r29",
+      "power": 0,
+      "value": 591
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "r29",
+      "spell": 800732
+    },
+    {
+      "action": "cast",
+      "label": "r29 casts Primordial Blast 800732 at enemy (4)",
+      "actor": "r29",
+      "spell": 800732,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "r29",
+      "power": 0,
+      "value": 591
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "r29",
+      "spell": 800732
+    },
+    {
+      "action": "cast",
+      "label": "r29 casts Primordial Blast 800732 at enemy (5)",
+      "actor": "r29",
+      "spell": 800732,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "r29",
+      "power": 0,
+      "value": 591
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "r29",
+      "spell": 800732
+    },
+    {
+      "action": "cast",
+      "label": "r29 casts Primordial Blast 800732 at enemy (6)",
+      "actor": "r29",
+      "spell": 800732,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "r29",
+      "power": 0,
+      "value": 591
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "r29",
+      "spell": 800732
+    },
+    {
+      "action": "cast",
+      "label": "r29 casts Primordial Blast 800732 at enemy (7)",
+      "actor": "r29",
+      "spell": 800732,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "r29",
+      "power": 0,
+      "value": 591
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "r29",
+      "spell": 800732
+    },
+    {
+      "action": "cast",
+      "label": "r29 casts Primordial Blast 800732 at enemy (8)",
+      "actor": "r29",
+      "spell": 800732,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "r29",
+      "power": 0,
+      "value": 591
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "r29",
+      "spell": 800732
+    },
+    {
+      "action": "cast",
+      "label": "r29 casts Primordial Blast 800732 at enemy (9)",
+      "actor": "r29",
+      "spell": 800732,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "r29",
+      "power": 0,
+      "value": 591
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "r29",
+      "spell": 800732
+    },
+    {
+      "action": "cast",
+      "label": "r29 casts Primordial Blast 800732 at enemy (10)",
+      "actor": "r29",
+      "spell": 800732,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "All ten r29 casts of 800732 landed, critical or not",
+      "actor": "r29",
+      "metric": "spell_damage_count",
+      "spell": 800732,
+      "target": "enemy",
+      "equals": 10,
+      "within_ms": 5000
+    },
+    {
+      "action": "snapshot",
+      "actor": "r29",
+      "metric": "spell_damage_count",
+      "save_as": "r29_800732_hits",
+      "spell": 800732,
+      "target": "enemy",
+      "critical": false,
+      "resisted": false
+    },
+    {
+      "action": "assert",
+      "label": "At least one non-critical r29 Primordial Blast landed on enemy",
+      "actor": "r29",
+      "metric": "spell_damage_count",
+      "min": 1,
+      "spell": 800732,
+      "target": "enemy",
+      "critical": false,
+      "resisted": false
+    },
+    {
+      "action": "assert",
+      "label": "Each non-critical r29 Primordial Blast 800732 hit averages 335-336",
+      "actor": "r29",
+      "metric": "spell_damage_total",
+      "ratio_to": "r29_800732_hits",
+      "min": 335,
+      "max": 336,
+      "spell": 800732,
+      "target": "enemy",
+      "critical": false,
+      "resisted": false
+    },
+    {
+      "action": "assert",
+      "label": "rs15 attack_power after the casts equals the read before them",
+      "actor": "rs15",
+      "metric": "attack_power",
+      "relative_to": "rs15_attack_power",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "rs15 ranged_attack_power after the casts equals the read before them",
+      "actor": "rs15",
+      "metric": "ranged_attack_power",
+      "relative_to": "rs15_ranged_attack_power",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "rs15 spell_power after the casts equals the read before them",
+      "actor": "rs15",
+      "metric": "spell_power",
+      "relative_to": "rs15_spell_power_2",
+      "equals": 0,
+      "school": 2
+    },
+    {
+      "action": "assert",
+      "label": "rs15 healing_power after the casts equals the read before them",
+      "actor": "rs15",
+      "metric": "healing_power",
+      "relative_to": "rs15_healing_power_2",
+      "equals": 0,
+      "school": 2
+    },
+    {
+      "action": "assert",
+      "label": "rs15 max_health after the casts equals the read before them",
+      "actor": "rs15",
+      "metric": "max_health",
+      "relative_to": "rs15_max_health",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "rs15 stat after the casts equals the read before them",
+      "actor": "rs15",
+      "metric": "stat",
+      "relative_to": "rs15_stat_0",
+      "equals": 0,
+      "stat": 0
+    },
+    {
+      "action": "assert",
+      "label": "rs15 stat after the casts equals the read before them",
+      "actor": "rs15",
+      "metric": "stat",
+      "relative_to": "rs15_stat_1",
+      "equals": 0,
+      "stat": 1
+    },
+    {
+      "action": "assert",
+      "label": "rs15 stat after the casts equals the read before them",
+      "actor": "rs15",
+      "metric": "stat",
+      "relative_to": "rs15_stat_2",
+      "equals": 0,
+      "stat": 2
+    },
+    {
+      "action": "assert",
+      "label": "rs15 stat after the casts equals the read before them",
+      "actor": "rs15",
+      "metric": "stat",
+      "relative_to": "rs15_stat_3",
+      "equals": 0,
+      "stat": 3
+    },
+    {
+      "action": "assert",
+      "label": "rs15 stat after the casts equals the read before them",
+      "actor": "rs15",
+      "metric": "stat",
+      "relative_to": "rs15_stat_4",
+      "equals": 0,
+      "stat": 4
+    },
+    {
+      "action": "assert",
+      "label": "ra15 attack_power after the casts equals the read before them",
+      "actor": "ra15",
+      "metric": "attack_power",
+      "relative_to": "ra15_attack_power",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "ra15 ranged_attack_power after the casts equals the read before them",
+      "actor": "ra15",
+      "metric": "ranged_attack_power",
+      "relative_to": "ra15_ranged_attack_power",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "ra15 spell_power after the casts equals the read before them",
+      "actor": "ra15",
+      "metric": "spell_power",
+      "relative_to": "ra15_spell_power_2",
+      "equals": 0,
+      "school": 2
+    },
+    {
+      "action": "assert",
+      "label": "ra15 healing_power after the casts equals the read before them",
+      "actor": "ra15",
+      "metric": "healing_power",
+      "relative_to": "ra15_healing_power_2",
+      "equals": 0,
+      "school": 2
+    },
+    {
+      "action": "assert",
+      "label": "ra15 max_health after the casts equals the read before them",
+      "actor": "ra15",
+      "metric": "max_health",
+      "relative_to": "ra15_max_health",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "ra15 stat after the casts equals the read before them",
+      "actor": "ra15",
+      "metric": "stat",
+      "relative_to": "ra15_stat_0",
+      "equals": 0,
+      "stat": 0
+    },
+    {
+      "action": "assert",
+      "label": "ra15 stat after the casts equals the read before them",
+      "actor": "ra15",
+      "metric": "stat",
+      "relative_to": "ra15_stat_1",
+      "equals": 0,
+      "stat": 1
+    },
+    {
+      "action": "assert",
+      "label": "ra15 stat after the casts equals the read before them",
+      "actor": "ra15",
+      "metric": "stat",
+      "relative_to": "ra15_stat_2",
+      "equals": 0,
+      "stat": 2
+    },
+    {
+      "action": "assert",
+      "label": "ra15 stat after the casts equals the read before them",
+      "actor": "ra15",
+      "metric": "stat",
+      "relative_to": "ra15_stat_3",
+      "equals": 0,
+      "stat": 3
+    },
+    {
+      "action": "assert",
+      "label": "ra15 stat after the casts equals the read before them",
+      "actor": "ra15",
+      "metric": "stat",
+      "relative_to": "ra15_stat_4",
+      "equals": 0,
+      "stat": 4
+    },
+    {
+      "action": "assert",
+      "label": "r29 attack_power after the casts equals the read before them",
+      "actor": "r29",
+      "metric": "attack_power",
+      "relative_to": "r29_attack_power",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "r29 ranged_attack_power after the casts equals the read before them",
+      "actor": "r29",
+      "metric": "ranged_attack_power",
+      "relative_to": "r29_ranged_attack_power",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "r29 spell_power after the casts equals the read before them",
+      "actor": "r29",
+      "metric": "spell_power",
+      "relative_to": "r29_spell_power_2",
+      "equals": 0,
+      "school": 2
+    },
+    {
+      "action": "assert",
+      "label": "r29 healing_power after the casts equals the read before them",
+      "actor": "r29",
+      "metric": "healing_power",
+      "relative_to": "r29_healing_power_2",
+      "equals": 0,
+      "school": 2
+    },
+    {
+      "action": "assert",
+      "label": "r29 max_health after the casts equals the read before them",
+      "actor": "r29",
+      "metric": "max_health",
+      "relative_to": "r29_max_health",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "r29 stat after the casts equals the read before them",
+      "actor": "r29",
+      "metric": "stat",
+      "relative_to": "r29_stat_0",
+      "equals": 0,
+      "stat": 0
+    },
+    {
+      "action": "assert",
+      "label": "r29 stat after the casts equals the read before them",
+      "actor": "r29",
+      "metric": "stat",
+      "relative_to": "r29_stat_1",
+      "equals": 0,
+      "stat": 1
+    },
+    {
+      "action": "assert",
+      "label": "r29 stat after the casts equals the read before them",
+      "actor": "r29",
+      "metric": "stat",
+      "relative_to": "r29_stat_2",
+      "equals": 0,
+      "stat": 2
+    },
+    {
+      "action": "assert",
+      "label": "r29 stat after the casts equals the read before them",
+      "actor": "r29",
+      "metric": "stat",
+      "relative_to": "r29_stat_3",
+      "equals": 0,
+      "stat": 3
+    },
+    {
+      "action": "assert",
+      "label": "r29 stat after the casts equals the read before them",
+      "actor": "r29",
+      "metric": "stat",
+      "relative_to": "r29_stat_4",
+      "equals": 0,
+      "stat": 4
+    },
+    {
+      "action": "assert",
+      "label": "rs15 Primordial Blast 800732 effect 0 read outside any cast is the own-level 30-32 in both states",
+      "actor": "rs15",
+      "metric": "spell_effect_value",
+      "spell": 800732,
+      "effect": 0,
+      "min": 30,
+      "max": 32
+    },
+    {
+      "action": "assert",
+      "label": "ra15 Primordial Blast 800732 effect 0 read outside any cast is the own-level 30-32 in both states",
+      "actor": "ra15",
+      "metric": "spell_effect_value",
+      "spell": 800732,
+      "effect": 0,
+      "min": 30,
+      "max": 32
+    },
+    {
+      "action": "assert",
+      "label": "r29 Primordial Blast 800732 effect 0 read outside any cast is the own-level 30-32 in both states",
+      "actor": "r29",
+      "metric": "spell_effect_value",
+      "spell": 800732,
+      "effect": 0,
+      "min": 30,
+      "max": 32
+    }
+  ]
+}

@@ -1,0 +1,1141 @@
+{
+  "schema": 1,
+  "name": "Battleground class tuning lift off: lifted damage done to and taken from players keep the own level",
+  "contract": "The key is off (battleground_class_tuning_follow_lift false): every lifted amount keeps its own level, as before the lever. Alliance mk15 and mk29 (Human Primalist, class 31, levels 15 and 29, specialization 60 Mountain King) and Horde ty15 and ty29 (Orc Felsworn, class 14, levels 15 and 29, specialization 9 Tyrant) enter a Warsong Gulch of the 10-29 bracket (lift level 29, harness default brackets). Amounts from the server DBC (base points + int(effective level x per level) + 1, levels 10/10/60 so effective level = level - 10): Primalist Class [Passive PVP] 887119 effect 0 (aura 322, -11, -0.40 per level) -12 at 15, -14 at 20, -17 at 29; Primalist - Mountain King [PVP] 887185 effect 0 (aura 322, -3, -0.56) -4 / -7 / -12 and effect 1 (aura 87 MiscValueB 1, 9, +0.50) 12 / 15 / 19; Primalist - Mountain King 887085 effect 0 (aura 341, -7, +0.14) -6 / -5 / -4; Felsworn - Tyrant [PVP] 887129 effect 0 (aura 322, -21, -0.56) -22 at 15, -30 at 29 and effect 1 (aura 87 MiscValueB 1, 9, +0.50) 12 / 19; Felsworn - Tyrant 887029 effect 0 (aura 341, -11, -0.20) -11 / -13; flat class twins Felsworn Class [PVP] 887102 effect 0 -20 and effect 1 +10, Primalist Class [PVP] 887119 effect 1 0. Rule (CoA.Battleground.WideBrackets.ClassTuning.FollowLiftLevel, AscensionBattlegroundCatchUp AdjustClassTuningBaseValue): while a non-Templar player is lifted inside a non-arena battleground and the key was on at their last refresh point (entry, map change, level change), an effect of one of their own class's tuning auras (AscensionClassTuning::Entries and the PvP twins 100 ids above) follows the lift when it is an aura with a nonzero per-level term of type 322 (damage done to players), 87 with MiscValueB other than 2 (damage taken) or 136 (healing done); its amount is own + LevelScaledPointsDelta(own level, lift level, BaseLevel, SpellLevel, MaxLevel, RealPointsPerLevel), the value SpellEffectInfo::CalcValue gives a character of the lift level. Aura 341 (damage done to creatures) and flat effects keep the own-level amount. With the key off, inside mk15 keeps -12, -4, 12, -6 and ty15 keeps -22, 12, -11; the tops are unchanged. Pipeline reads (Shadow Bolt 686, ratio inside over outside, each player at its top-level enemy: mk15 and mk29 at ty29, ty15 and ty29 at mk29) are 1.000 for every player, damage done and taken (window 0.9995-1.0005: the reads are integers from 560 to 1309, so a one-point change moves the ratio by at least 0.00076). Leaving by teleport keeps the level-15 amounts and output ratio 1. No random term: every tuning effect has die sides 1 (a fixed +1), and the spell_damage_done, spell_damage_taken and spell_healing_done reads are native bonus calculations on a fixed base of 1000 with no hit, critical or resist roll (README). No probabilistic assertion exists. ",
+  "timeout_ms": 300000,
+  "location": {
+    "map": 0,
+    "x": -8914,
+    "y": -133,
+    "z": 80.6
+  },
+  "battleground_class_tuning_follow_lift": false,
+  "players": [
+    {
+      "id": "mk15",
+      "race": 1,
+      "class": 31,
+      "level": 15,
+      "allow_regeneration": false
+    },
+    {
+      "id": "mk29",
+      "race": 1,
+      "class": 31,
+      "level": 29,
+      "allow_regeneration": false
+    },
+    {
+      "id": "ty15",
+      "race": 2,
+      "class": 14,
+      "level": 15,
+      "allow_regeneration": false
+    },
+    {
+      "id": "ty29",
+      "race": 2,
+      "class": 14,
+      "level": 29,
+      "allow_regeneration": false
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "specialization",
+      "actor": "mk15",
+      "id": 60
+    },
+    {
+      "action": "assert",
+      "label": "mk15 holds Primalist - Mountain King tuning aura 887085",
+      "actor": "mk15",
+      "metric": "aura",
+      "spell": 887085,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "mk15 holds Primalist - Mountain King tuning aura 887185",
+      "actor": "mk15",
+      "metric": "aura",
+      "spell": 887185,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "specialization",
+      "actor": "mk29",
+      "id": 60
+    },
+    {
+      "action": "assert",
+      "label": "mk29 holds Primalist - Mountain King tuning aura 887085",
+      "actor": "mk29",
+      "metric": "aura",
+      "spell": 887085,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "mk29 holds Primalist - Mountain King tuning aura 887185",
+      "actor": "mk29",
+      "metric": "aura",
+      "spell": 887185,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "specialization",
+      "actor": "ty15",
+      "id": 9
+    },
+    {
+      "action": "assert",
+      "label": "ty15 holds Felsworn - Tyrant tuning aura 887029",
+      "actor": "ty15",
+      "metric": "aura",
+      "spell": 887029,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "ty15 holds Felsworn - Tyrant tuning aura 887129",
+      "actor": "ty15",
+      "metric": "aura",
+      "spell": 887129,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "specialization",
+      "actor": "ty29",
+      "id": 9
+    },
+    {
+      "action": "assert",
+      "label": "ty29 holds Felsworn - Tyrant tuning aura 887029",
+      "actor": "ty29",
+      "metric": "aura",
+      "spell": 887029,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "ty29 holds Felsworn - Tyrant tuning aura 887129",
+      "actor": "ty29",
+      "metric": "aura",
+      "spell": 887129,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground mk15 Primalist Class [Passive PVP] 887119 effect 0 (damage done to players) is the level-15 -12",
+      "actor": "mk15",
+      "metric": "aura_amount",
+      "spell": 887119,
+      "effect": 0,
+      "equals": -12,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground mk29 Primalist Class [Passive PVP] 887119 effect 0 (damage done to players) is the level-29 -17",
+      "actor": "mk29",
+      "metric": "aura_amount",
+      "spell": 887119,
+      "effect": 0,
+      "equals": -17,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground mk15 Primalist - Mountain King [PVP] 887185 effect 0 (damage done to players) is the level-15 -4",
+      "actor": "mk15",
+      "metric": "aura_amount",
+      "spell": 887185,
+      "effect": 0,
+      "equals": -4,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground mk29 Primalist - Mountain King [PVP] 887185 effect 0 (damage done to players) is the level-29 -12",
+      "actor": "mk29",
+      "metric": "aura_amount",
+      "spell": 887185,
+      "effect": 0,
+      "equals": -12,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground mk15 Primalist - Mountain King [PVP] 887185 effect 1 (damage taken from players) is the level-15 12",
+      "actor": "mk15",
+      "metric": "aura_amount",
+      "spell": 887185,
+      "effect": 1,
+      "equals": 12,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground mk29 Primalist - Mountain King [PVP] 887185 effect 1 (damage taken from players) is the level-29 19",
+      "actor": "mk29",
+      "metric": "aura_amount",
+      "spell": 887185,
+      "effect": 1,
+      "equals": 19,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground mk15 Primalist - Mountain King 887085 effect 0 (damage done to creatures) is the level-15 -6",
+      "actor": "mk15",
+      "metric": "aura_amount",
+      "spell": 887085,
+      "effect": 0,
+      "equals": -6,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground mk29 Primalist - Mountain King 887085 effect 0 (damage done to creatures) is the level-29 -4",
+      "actor": "mk29",
+      "metric": "aura_amount",
+      "spell": 887085,
+      "effect": 0,
+      "equals": -4,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground mk15 has output ratio 1",
+      "actor": "mk15",
+      "metric": "battleground_output_ratio",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground ty15 Felsworn - Tyrant [PVP] 887129 effect 0 (damage done to players) is the level-15 -22",
+      "actor": "ty15",
+      "metric": "aura_amount",
+      "spell": 887129,
+      "effect": 0,
+      "equals": -22,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground ty29 Felsworn - Tyrant [PVP] 887129 effect 0 (damage done to players) is the level-29 -30",
+      "actor": "ty29",
+      "metric": "aura_amount",
+      "spell": 887129,
+      "effect": 0,
+      "equals": -30,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground ty15 Felsworn - Tyrant [PVP] 887129 effect 1 (damage taken from players) is the level-15 12",
+      "actor": "ty15",
+      "metric": "aura_amount",
+      "spell": 887129,
+      "effect": 1,
+      "equals": 12,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground ty29 Felsworn - Tyrant [PVP] 887129 effect 1 (damage taken from players) is the level-29 19",
+      "actor": "ty29",
+      "metric": "aura_amount",
+      "spell": 887129,
+      "effect": 1,
+      "equals": 19,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground ty15 Felsworn - Tyrant 887029 effect 0 (damage done to creatures) is the level-15 -11",
+      "actor": "ty15",
+      "metric": "aura_amount",
+      "spell": 887029,
+      "effect": 0,
+      "equals": -11,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground ty29 Felsworn - Tyrant 887029 effect 0 (damage done to creatures) is the level-29 -13",
+      "actor": "ty29",
+      "metric": "aura_amount",
+      "spell": 887029,
+      "effect": 0,
+      "equals": -13,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground ty15 has output ratio 1",
+      "actor": "ty15",
+      "metric": "battleground_output_ratio",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "mk15",
+      "metric": "spell_damage_done",
+      "spell": 686,
+      "target": "ty29",
+      "save_as": "mk15_done_out"
+    },
+    {
+      "action": "snapshot",
+      "actor": "mk15",
+      "metric": "spell_damage_taken",
+      "spell": 686,
+      "target": "ty29",
+      "save_as": "mk15_taken_out"
+    },
+    {
+      "action": "snapshot",
+      "actor": "mk29",
+      "metric": "spell_damage_done",
+      "spell": 686,
+      "target": "ty29",
+      "save_as": "mk29_done_out"
+    },
+    {
+      "action": "snapshot",
+      "actor": "mk29",
+      "metric": "spell_damage_taken",
+      "spell": 686,
+      "target": "ty29",
+      "save_as": "mk29_taken_out"
+    },
+    {
+      "action": "snapshot",
+      "actor": "ty15",
+      "metric": "spell_damage_done",
+      "spell": 686,
+      "target": "mk29",
+      "save_as": "ty15_done_out"
+    },
+    {
+      "action": "snapshot",
+      "actor": "ty15",
+      "metric": "spell_damage_taken",
+      "spell": 686,
+      "target": "mk29",
+      "save_as": "ty15_taken_out"
+    },
+    {
+      "action": "snapshot",
+      "actor": "ty29",
+      "metric": "spell_damage_done",
+      "spell": 686,
+      "target": "mk29",
+      "save_as": "ty29_done_out"
+    },
+    {
+      "action": "snapshot",
+      "actor": "ty29",
+      "metric": "spell_damage_taken",
+      "spell": 686,
+      "target": "mk29",
+      "save_as": "ty29_taken_out"
+    },
+    {
+      "action": "client_packet",
+      "actor": "mk15",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "ty15",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "mk29",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "ty29",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "mk15 is invited to the 10-29 bracket",
+      "actor": "mk15",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "ty15 is invited to the 10-29 bracket",
+      "actor": "ty15",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "mk29 is invited to the 10-29 bracket",
+      "actor": "mk29",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "ty29 is invited to the 10-29 bracket",
+      "actor": "ty29",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "mk15",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "mk15"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "mk15 enters Warsong Gulch",
+      "actor": "mk15",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "ty15",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "ty15"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "ty15 enters Warsong Gulch",
+      "actor": "ty15",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "mk29",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "mk29"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "mk29 enters Warsong Gulch",
+      "actor": "mk29",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "ty29",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "ty29"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "ty29 enters Warsong Gulch",
+      "actor": "ty29",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "teleport",
+      "label": "mk15 meets the others outdoors",
+      "actor": "mk15",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "ty15 meets the others outdoors",
+      "actor": "ty15",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "mk29 meets the others outdoors",
+      "actor": "mk29",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "ty29 meets the others outdoors",
+      "actor": "ty29",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "mk15 fights for the expected side",
+      "actor": "mk15",
+      "metric": "battleground_team",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "ty15 fights for the expected side",
+      "actor": "ty15",
+      "metric": "battleground_team",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "mk29 fights for the expected side",
+      "actor": "mk29",
+      "metric": "battleground_team",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "ty29 fights for the expected side",
+      "actor": "ty29",
+      "metric": "battleground_team",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "Warsong Gulch is in progress",
+      "actor": "mk15",
+      "metric": "battleground_status",
+      "equals": 3,
+      "within_ms": 180000
+    },
+    {
+      "action": "teleport",
+      "label": "mk15 meets the others again once the match starts",
+      "actor": "mk15",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "ty15 meets the others again once the match starts",
+      "actor": "ty15",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "mk29 meets the others again once the match starts",
+      "actor": "mk29",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "ty29 meets the others again once the match starts",
+      "actor": "ty29",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "label": "mk15 loses the entry Honorless Target",
+      "actor": "mk15",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "ty15 loses the entry Honorless Target",
+      "actor": "ty15",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "mk29 loses the entry Honorless Target",
+      "actor": "mk29",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "ty29 loses the entry Honorless Target",
+      "actor": "ty29",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "mk15 is lifted inside the battleground (output ratio above 1)",
+      "actor": "mk15",
+      "metric": "battleground_output_ratio",
+      "min": 1.01
+    },
+    {
+      "action": "assert",
+      "label": "ty15 is lifted inside the battleground (output ratio above 1)",
+      "actor": "ty15",
+      "metric": "battleground_output_ratio",
+      "min": 1.01
+    },
+    {
+      "action": "assert",
+      "label": "mk29 at the bracket top has output ratio 1",
+      "actor": "mk29",
+      "metric": "battleground_output_ratio",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "ty29 at the bracket top has output ratio 1",
+      "actor": "ty29",
+      "metric": "battleground_output_ratio",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Inside the battleground lifted mk15 Primalist Class [Passive PVP] 887119 effect 0 (damage done to players) keeps the level-15 -12",
+      "actor": "mk15",
+      "metric": "aura_amount",
+      "spell": 887119,
+      "effect": 0,
+      "equals": -12,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Inside the battleground mk29 Primalist Class [Passive PVP] 887119 effect 0 (damage done to players) stays the level-29 -17",
+      "actor": "mk29",
+      "metric": "aura_amount",
+      "spell": 887119,
+      "effect": 0,
+      "equals": -17,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Inside the battleground lifted mk15 Primalist - Mountain King [PVP] 887185 effect 0 (damage done to players) keeps the level-15 -4",
+      "actor": "mk15",
+      "metric": "aura_amount",
+      "spell": 887185,
+      "effect": 0,
+      "equals": -4,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Inside the battleground mk29 Primalist - Mountain King [PVP] 887185 effect 0 (damage done to players) stays the level-29 -12",
+      "actor": "mk29",
+      "metric": "aura_amount",
+      "spell": 887185,
+      "effect": 0,
+      "equals": -12,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Inside the battleground lifted mk15 Primalist - Mountain King [PVP] 887185 effect 1 (damage taken from players) keeps the level-15 12",
+      "actor": "mk15",
+      "metric": "aura_amount",
+      "spell": 887185,
+      "effect": 1,
+      "equals": 12,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Inside the battleground mk29 Primalist - Mountain King [PVP] 887185 effect 1 (damage taken from players) stays the level-29 19",
+      "actor": "mk29",
+      "metric": "aura_amount",
+      "spell": 887185,
+      "effect": 1,
+      "equals": 19,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Inside the battleground lifted mk15 Primalist - Mountain King 887085 effect 0 (damage done to creatures) keeps the level-15 -6",
+      "actor": "mk15",
+      "metric": "aura_amount",
+      "spell": 887085,
+      "effect": 0,
+      "equals": -6,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Inside the battleground mk29 Primalist - Mountain King 887085 effect 0 (damage done to creatures) stays the level-29 -4",
+      "actor": "mk29",
+      "metric": "aura_amount",
+      "spell": 887085,
+      "effect": 0,
+      "equals": -4,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Inside the battleground lifted ty15 Felsworn - Tyrant [PVP] 887129 effect 0 (damage done to players) keeps the level-15 -22",
+      "actor": "ty15",
+      "metric": "aura_amount",
+      "spell": 887129,
+      "effect": 0,
+      "equals": -22,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Inside the battleground ty29 Felsworn - Tyrant [PVP] 887129 effect 0 (damage done to players) stays the level-29 -30",
+      "actor": "ty29",
+      "metric": "aura_amount",
+      "spell": 887129,
+      "effect": 0,
+      "equals": -30,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Inside the battleground lifted ty15 Felsworn - Tyrant [PVP] 887129 effect 1 (damage taken from players) keeps the level-15 12",
+      "actor": "ty15",
+      "metric": "aura_amount",
+      "spell": 887129,
+      "effect": 1,
+      "equals": 12,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Inside the battleground ty29 Felsworn - Tyrant [PVP] 887129 effect 1 (damage taken from players) stays the level-29 19",
+      "actor": "ty29",
+      "metric": "aura_amount",
+      "spell": 887129,
+      "effect": 1,
+      "equals": 19,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Inside the battleground lifted ty15 Felsworn - Tyrant 887029 effect 0 (damage done to creatures) keeps the level-15 -11",
+      "actor": "ty15",
+      "metric": "aura_amount",
+      "spell": 887029,
+      "effect": 0,
+      "equals": -11,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Inside the battleground ty29 Felsworn - Tyrant 887029 effect 0 (damage done to creatures) stays the level-29 -13",
+      "actor": "ty29",
+      "metric": "aura_amount",
+      "spell": 887029,
+      "effect": 0,
+      "equals": -13,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "mk15 spell damage done to ty29 inside over outside is 1.000",
+      "actor": "mk15",
+      "metric": "spell_damage_done",
+      "spell": 686,
+      "target": "ty29",
+      "ratio_to": "mk15_done_out",
+      "min": 0.9995,
+      "max": 1.0005
+    },
+    {
+      "action": "assert",
+      "label": "mk15 spell damage taken from ty29 inside over outside is 1.000",
+      "actor": "mk15",
+      "metric": "spell_damage_taken",
+      "spell": 686,
+      "target": "ty29",
+      "ratio_to": "mk15_taken_out",
+      "min": 0.9995,
+      "max": 1.0005
+    },
+    {
+      "action": "assert",
+      "label": "mk29 spell damage done to ty29 inside over outside is 1.000",
+      "actor": "mk29",
+      "metric": "spell_damage_done",
+      "spell": 686,
+      "target": "ty29",
+      "ratio_to": "mk29_done_out",
+      "min": 0.9995,
+      "max": 1.0005
+    },
+    {
+      "action": "assert",
+      "label": "mk29 spell damage taken from ty29 inside over outside is 1.000",
+      "actor": "mk29",
+      "metric": "spell_damage_taken",
+      "spell": 686,
+      "target": "ty29",
+      "ratio_to": "mk29_taken_out",
+      "min": 0.9995,
+      "max": 1.0005
+    },
+    {
+      "action": "assert",
+      "label": "ty15 spell damage done to mk29 inside over outside is 1.000",
+      "actor": "ty15",
+      "metric": "spell_damage_done",
+      "spell": 686,
+      "target": "mk29",
+      "ratio_to": "ty15_done_out",
+      "min": 0.9995,
+      "max": 1.0005
+    },
+    {
+      "action": "assert",
+      "label": "ty15 spell damage taken from mk29 inside over outside is 1.000",
+      "actor": "ty15",
+      "metric": "spell_damage_taken",
+      "spell": 686,
+      "target": "mk29",
+      "ratio_to": "ty15_taken_out",
+      "min": 0.9995,
+      "max": 1.0005
+    },
+    {
+      "action": "assert",
+      "label": "ty29 spell damage done to mk29 inside over outside is 1.000",
+      "actor": "ty29",
+      "metric": "spell_damage_done",
+      "spell": 686,
+      "target": "mk29",
+      "ratio_to": "ty29_done_out",
+      "min": 0.9995,
+      "max": 1.0005
+    },
+    {
+      "action": "assert",
+      "label": "ty29 spell damage taken from mk29 inside over outside is 1.000",
+      "actor": "ty29",
+      "metric": "spell_damage_taken",
+      "spell": 686,
+      "target": "mk29",
+      "ratio_to": "ty29_taken_out",
+      "min": 0.9995,
+      "max": 1.0005
+    },
+    {
+      "action": "teleport",
+      "label": "mk15 leaves Warsong Gulch",
+      "actor": "mk15",
+      "ignore_access": true,
+      "map": 0,
+      "x": -8914,
+      "y": -133,
+      "z": 80.6
+    },
+    {
+      "action": "assert",
+      "label": "mk15 is back in Elwynn Forest",
+      "actor": "mk15",
+      "metric": "map_id",
+      "equals": 0,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "mk15 output ratio is 1 after leaving",
+      "actor": "mk15",
+      "metric": "battleground_output_ratio",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "teleport",
+      "label": "ty15 leaves Warsong Gulch",
+      "actor": "ty15",
+      "ignore_access": true,
+      "map": 0,
+      "x": -8914,
+      "y": -133,
+      "z": 80.6
+    },
+    {
+      "action": "assert",
+      "label": "ty15 is back in Elwynn Forest",
+      "actor": "ty15",
+      "metric": "map_id",
+      "equals": 0,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "ty15 output ratio is 1 after leaving",
+      "actor": "ty15",
+      "metric": "battleground_output_ratio",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "After leaving, mk15 Primalist Class [Passive PVP] 887119 effect 0 (damage done to players) is its own level-15 -12 again",
+      "actor": "mk15",
+      "metric": "aura_amount",
+      "spell": 887119,
+      "effect": 0,
+      "equals": -12,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "After leaving, mk15 Primalist - Mountain King [PVP] 887185 effect 0 (damage done to players) is its own level-15 -4 again",
+      "actor": "mk15",
+      "metric": "aura_amount",
+      "spell": 887185,
+      "effect": 0,
+      "equals": -4,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "After leaving, mk15 Primalist - Mountain King [PVP] 887185 effect 1 (damage taken from players) is its own level-15 12 again",
+      "actor": "mk15",
+      "metric": "aura_amount",
+      "spell": 887185,
+      "effect": 1,
+      "equals": 12,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "After leaving, mk15 Primalist - Mountain King 887085 effect 0 (damage done to creatures) is its own level-15 -6 again",
+      "actor": "mk15",
+      "metric": "aura_amount",
+      "spell": 887085,
+      "effect": 0,
+      "equals": -6,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "After leaving, ty15 Felsworn - Tyrant [PVP] 887129 effect 0 (damage done to players) is its own level-15 -22 again",
+      "actor": "ty15",
+      "metric": "aura_amount",
+      "spell": 887129,
+      "effect": 0,
+      "equals": -22,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "After leaving, ty15 Felsworn - Tyrant [PVP] 887129 effect 1 (damage taken from players) is its own level-15 12 again",
+      "actor": "ty15",
+      "metric": "aura_amount",
+      "spell": 887129,
+      "effect": 1,
+      "equals": 12,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "After leaving, ty15 Felsworn - Tyrant 887029 effect 0 (damage done to creatures) is its own level-15 -11 again",
+      "actor": "ty15",
+      "metric": "aura_amount",
+      "spell": 887029,
+      "effect": 0,
+      "equals": -11,
+      "within_ms": 5000
+    }
+  ]
+}
