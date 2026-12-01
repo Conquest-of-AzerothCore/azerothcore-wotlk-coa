@@ -358,7 +358,8 @@ to it in the log.
       live logs.
     - Decided with the arena circle: Mandokir's Berserker Charge and Threatening Gaze pick only players inside it,
       and his Sentence leap skips a player outside it, so his own 100 yard abilities cannot carry him out and reset
-      the fight. A player outside the circle draws a Whirlwind in the charge's slot instead.
+      the fight. If no eligible player is inside the circle, he uses Whirlwind in the charge's slot. He can still
+      charge an eligible player inside the circle when another player is outside it.
     - Uncertain expectation, the tester is asked: Bloodvine 19726 drops at 15 % from the 19 pooled herbs per
       instance only while the herbalist carries Blood Scythe 19727, as in vanilla; no data removes the herbs. The
       Flask of Supreme Power 13512/17628 keeps through death (AttributesEx3 0x100000 in every source, no override,

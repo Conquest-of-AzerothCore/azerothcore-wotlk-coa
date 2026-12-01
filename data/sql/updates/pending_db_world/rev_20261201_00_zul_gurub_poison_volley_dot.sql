@@ -2,7 +2,7 @@
 
 -- Razzashi Venombrood's Poison Volley (2118914) is a dummy carrier: each target it hits now takes its poison (2118915),
 -- as in the live combat logs.
-DELETE FROM `spell_linked_spell` WHERE `spell_trigger` = 2118914 AND `spell_effect` = 2118915;
+DELETE FROM `spell_linked_spell` WHERE `spell_trigger` = 2118914 AND `spell_effect` = 2118915 AND `type` = 1;
 INSERT INTO `spell_linked_spell` (`spell_trigger`, `spell_effect`, `type`, `comment`)
 VALUES (2118914, 2118915, 1, 'Poison Volley - apply its poison on each target hit');
 
