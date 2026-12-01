@@ -1380,6 +1380,350 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "704343 Effect[2] aura 107 ADD_FLAT_MODIFIER MiscValue 12 (SPELLMOD_EFFECT2) -10 (BasePoints -11 + 1, $s3) on class mask (4194304, 0, 0) = New Moon 800394 (SpellFamilyFlags[0] 4194304); the server rewrites 800394 Effect[1] to SPELLMOD_COST on mask (0, 0x40000, 0) = Hand of Elune (AscensionStarcallerContracts.cpp:153-156). New Moon 800394 set on the caster in both phases, 704343 learned between them: the caster's SPELLMOD_COST on a base of 1000 for Hand of Elune reads 1000 without 704343 and 900 with it."
+    },
+    {
+      "spell": 575038,
+      "name": "Moonflow (Scattered Star damage in Lunar Eclipse)",
+      "kind": "metric_delta",
+      "variant": "star_damage",
+      "label_suffix": "star_damage",
+      "quote": "@s:804716:0@",
+      "trigger_spell": 575038,
+      "target": "caster",
+      "measure_actor": "caster",
+      "select_dummy": true,
+      "dummy_distance": 20,
+      "phase_auras": [
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          802985,
+          4,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "setup_casts": [
+        41394,
+        800386
+      ],
+      "setup_cast_targets": [
+        "dummy",
+        "caster"
+      ],
+      "setup_wait_ms": 1500,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 804995,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 73.5,
+      "tolerance": 1.0,
+      "wait_ms": 5000,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "observe_source": "Moonflow 575038 (rank of 575030) cast inside Lunar Eclipse: Lunar Eclipse 800386 cast for real on the caster (S4 fixture, Lunar Phase 802985 set to 4 stacks because AscensionStarcallerAbilities.cpp:165 refuses it under 4), the spell script value 800386 makes the cast consume the Scattered Star of every enemy in combat within 30 yd (Abilities.cpp:396-405 StartConsume, AscensionStarcallerAuras.cpp:155-157 ticks Consume 804716 which calls Consume() AscensionStarcaller.cpp:221-233). Light of the Naaru 41394 cast at the dummy first puts the dummy in combat with the caster (claim 54 recipe). One Scattered Star 804378 on the dummy owned by the caster (set_aura); 823764 removes resists and Thundering Strikes 16255 is held at -100 percent crit so the hit is never critical (Ranger 524600 shape). Scattered Star 804995 Effect[0] SCHOOL_DAMAGE EffectBasePoints 6, EffectDieSides 2, EffectRealPointsPerLevel 1.13283, BaseLevel 1, SpellLevel 1, MaxLevel 0 (SpellEffectInfo::CalcValue, SpellInfo.cpp:478-518): 6 + int(59 x 1.13283) = 72 at level 60, plus the roll of 1 or 2, so 73 or 74 (mean 73.5); the tooltip's $804995m1 reads 7.5 without the per-level points. Mentor ruling M-2 (G-44): judged against the DBC value, status 2 text-align; the client text is aligned in a separate change. Coefficient 0.182183 (spell_bonus_data and AscensionStarcallerData.h:122 agree with the tooltip, G-44 exception): CalculateLevelPenalty is 1.0 (SpellLevel 1 >= MaxLevel 0), reference spell power 0, so no spell power term. Live check (coa-history spell 804995, 2026-12-01, lot A): 4031 player SPELL_DAMAGE events, min 20, max 521, no level or spell power per event, so no slope fit is possible and none contradicts the DBC value. "
+    },
+    {
+      "spell": 574360,
+      "name": "Aspect of the Moonwell (Scattered Star damage without the Aspect cast, the embedded consume line)",
+      "kind": "metric_delta",
+      "variant": "star_damage",
+      "label_suffix": "star_damage",
+      "quote": "@s:804716:0@",
+      "trigger_spell": 575038,
+      "target": "caster",
+      "measure_actor": "caster",
+      "select_dummy": true,
+      "dummy_distance": 20,
+      "phase_auras": [
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          802985,
+          4,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "setup_casts": [
+        41394,
+        800386
+      ],
+      "setup_cast_targets": [
+        "dummy",
+        "caster"
+      ],
+      "setup_wait_ms": 1500,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 804995,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 73.5,
+      "tolerance": 1.0,
+      "wait_ms": 5000,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "observe_source": "Moonflow 575038 (rank of 575030) cast inside Lunar Eclipse: Lunar Eclipse 800386 cast for real on the caster (S4 fixture, Lunar Phase 802985 set to 4 stacks because AscensionStarcallerAbilities.cpp:165 refuses it under 4), the spell script value 800386 makes the cast consume the Scattered Star of every enemy in combat within 30 yd (Abilities.cpp:396-405 StartConsume, AscensionStarcallerAuras.cpp:155-157 ticks Consume 804716 which calls Consume() AscensionStarcaller.cpp:221-233). Light of the Naaru 41394 cast at the dummy first puts the dummy in combat with the caster (claim 54 recipe). One Scattered Star 804378 on the dummy owned by the caster (set_aura); 823764 removes resists and Thundering Strikes 16255 is held at -100 percent crit so the hit is never critical (Ranger 524600 shape). Scattered Star 804995 Effect[0] SCHOOL_DAMAGE EffectBasePoints 6, EffectDieSides 2, EffectRealPointsPerLevel 1.13283, BaseLevel 1, SpellLevel 1, MaxLevel 0 (SpellEffectInfo::CalcValue, SpellInfo.cpp:478-518): 6 + int(59 x 1.13283) = 72 at level 60, plus the roll of 1 or 2, so 73 or 74 (mean 73.5); the tooltip's $804995m1 reads 7.5 without the per-level points. Mentor ruling M-2 (G-44): judged against the DBC value, status 2 text-align; the client text is aligned in a separate change. Coefficient 0.182183 (spell_bonus_data and AscensionStarcallerData.h:122 agree with the tooltip, G-44 exception): CalculateLevelPenalty is 1.0 (SpellLevel 1 >= MaxLevel 0), reference spell power 0, so no spell power term. Live check (coa-history spell 804995, 2026-12-01, lot A): 4031 player SPELL_DAMAGE events, min 20, max 521, no level or spell power per event, so no slope fit is possible and none contradicts the DBC value. Control arm of the Aspect entries: 574360 is not cast, so the hit is the base value (the clause of 574360 embeds the consume line of 804716)."
+    },
+    {
+      "spell": 574360,
+      "name": "Aspect of the Moonwell (doubles the Scattered Star damage)",
+      "kind": "metric_delta",
+      "variant": "aspect_damage",
+      "label_suffix": "aspect_damage",
+      "quote": "@s:804716:0@",
+      "trigger_spell": 575038,
+      "target": "caster",
+      "measure_actor": "caster",
+      "select_dummy": true,
+      "dummy_distance": 20,
+      "phase_auras": [
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          802985,
+          4,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "setup_casts": [
+        41394,
+        574360,
+        800386
+      ],
+      "setup_cast_targets": [
+        "dummy",
+        "caster",
+        "caster"
+      ],
+      "setup_wait_ms": 1500,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 804995,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 147.0,
+      "tolerance": 1.5,
+      "wait_ms": 5000,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "observe_source": "Moonflow 575038 (rank of 575030) cast inside Lunar Eclipse: Lunar Eclipse 800386 cast for real on the caster (S4 fixture, Lunar Phase 802985 set to 4 stacks because AscensionStarcallerAbilities.cpp:165 refuses it under 4), the spell script value 800386 makes the cast consume the Scattered Star of every enemy in combat within 30 yd (Abilities.cpp:396-405 StartConsume, AscensionStarcallerAuras.cpp:155-157 ticks Consume 804716 which calls Consume() AscensionStarcaller.cpp:221-233). Light of the Naaru 41394 cast at the dummy first puts the dummy in combat with the caster (claim 54 recipe). One Scattered Star 804378 on the dummy owned by the caster (set_aura); 823764 removes resists and Thundering Strikes 16255 is held at -100 percent crit so the hit is never critical (Ranger 524600 shape). Scattered Star 804995 Effect[0] SCHOOL_DAMAGE EffectBasePoints 6, EffectDieSides 2, EffectRealPointsPerLevel 1.13283, BaseLevel 1, SpellLevel 1, MaxLevel 0 (SpellEffectInfo::CalcValue, SpellInfo.cpp:478-518): 6 + int(59 x 1.13283) = 72 at level 60, plus the roll of 1 or 2, so 73 or 74 (mean 73.5); the tooltip's $804995m1 reads 7.5 without the per-level points. Mentor ruling M-2 (G-44): judged against the DBC value, status 2 text-align; the client text is aligned in a separate change. Coefficient 0.182183 (spell_bonus_data and AscensionStarcallerData.h:122 agree with the tooltip, G-44 exception): CalculateLevelPenalty is 1.0 (SpellLevel 1 >= MaxLevel 0), reference spell power 0, so no spell power term. Live check (coa-history spell 804995, 2026-12-01, lot A): 4031 player SPELL_DAMAGE events, min 20, max 521, no level or spell power per event, so no slope fit is possible and none contradicts the DBC value. Aspect of the Moonwell 574360 cast for real on the caster before Lunar Eclipse: Abilities.cpp:236-237 multiplies the 804995 hit by 2 while 574360 is active, so 146 or 148 (mean 147)."
+    },
+    {
+      "spell": 574360,
+      "name": "Aspect of the Moonwell (mana per Scattered Star without the Aspect, control)",
+      "kind": "metric_delta",
+      "variant": "base_mana",
+      "label_suffix": "base_mana",
+      "quote": "@s:804716:0@",
+      "trigger_spell": 575038,
+      "target": "caster",
+      "measure_actor": "caster",
+      "select_dummy": true,
+      "dummy_distance": 20,
+      "phase_auras": [
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          802985,
+          4,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "setup_casts": [
+        41394,
+        800386
+      ],
+      "setup_cast_targets": [
+        "dummy",
+        "caster"
+      ],
+      "setup_wait_ms": 1500,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 804994,
+        "power": 0
+      },
+      "before_expected": 0,
+      "expected": 205,
+      "tolerance": 0,
+      "wait_ms": 5000,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "observe_source": "Moonflow 575038 (rank of 575030) cast inside Lunar Eclipse: Lunar Eclipse 800386 cast for real on the caster (S4 fixture, Lunar Phase 802985 set to 4 stacks because AscensionStarcallerAbilities.cpp:165 refuses it under 4), the spell script value 800386 makes the cast consume the Scattered Star of every enemy in combat within 30 yd (Abilities.cpp:396-405 StartConsume, AscensionStarcallerAuras.cpp:155-157 ticks Consume 804716 which calls Consume() AscensionStarcaller.cpp:221-233). Light of the Naaru 41394 cast at the dummy first puts the dummy in combat with the caster (claim 54 recipe). One Scattered Star 804378 on the dummy owned by the caster (set_aura); 823764 removes resists and Thundering Strikes 16255 is held at -100 percent crit so the hit is never critical (Ranger 524600 shape). Consume() energizes uint32(max mana x .08f) under 804994 per star (AscensionStarcaller.cpp:233): the reference character's maximum mana is 2564 (max_power read in the lot A S1 fixture and the claim 54 arm), floor(2564 x 0.08f) = 205."
+    },
+    {
+      "spell": 574360,
+      "name": "Aspect of the Moonwell (doubles the mana gained per Scattered Star)",
+      "kind": "metric_delta",
+      "variant": "aspect_mana",
+      "label_suffix": "aspect_mana",
+      "quote": "@s:804716:0@",
+      "trigger_spell": 575038,
+      "target": "caster",
+      "measure_actor": "caster",
+      "select_dummy": true,
+      "dummy_distance": 20,
+      "phase_auras": [
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          802985,
+          4,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "setup_casts": [
+        41394,
+        574360,
+        800386
+      ],
+      "setup_cast_targets": [
+        "dummy",
+        "caster",
+        "caster"
+      ],
+      "setup_wait_ms": 1500,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 804994,
+        "power": 0
+      },
+      "before_expected": 0,
+      "expected": 410,
+      "tolerance": 0,
+      "wait_ms": 5000,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "observe_source": "Moonflow 575038 (rank of 575030) cast inside Lunar Eclipse: Lunar Eclipse 800386 cast for real on the caster (S4 fixture, Lunar Phase 802985 set to 4 stacks because AscensionStarcallerAbilities.cpp:165 refuses it under 4), the spell script value 800386 makes the cast consume the Scattered Star of every enemy in combat within 30 yd (Abilities.cpp:396-405 StartConsume, AscensionStarcallerAuras.cpp:155-157 ticks Consume 804716 which calls Consume() AscensionStarcaller.cpp:221-233). Light of the Naaru 41394 cast at the dummy first puts the dummy in combat with the caster (claim 54 recipe). One Scattered Star 804378 on the dummy owned by the caster (set_aura); 823764 removes resists and Thundering Strikes 16255 is held at -100 percent crit so the hit is never critical (Ranger 524600 shape). AscensionStarcaller.cpp:233 multiplies by 2 while 574360 is active: uint32(2564 x .08f x 2) = 410."
     }
   ],
   "player_observations": [],
