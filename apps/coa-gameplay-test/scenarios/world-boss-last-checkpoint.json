@@ -4,7 +4,8 @@
   "contract": [
     "In The Will of Soggoth's map (883) the server turns Ascension's checkpoints on (SMSG 0x767, u8 1), and the",
     "Last Checkpoint request (CMSG 0x774, u8 1) brings a dead player's body back to the map's graveyard",
-    "(WorldSafeLocs 6083, 4410.54, 269.28), still dead, ready to release."
+    "(WorldSafeLocs 6083, 4410.54, 269.28), still dead, ready to release. The same holds in Lord Kazzak's map (882),",
+    "whose graveyard is WorldSafeLocs 6082 (-12569.7, -2373.38)."
   ],
   "timeout_ms": 120000,
   "location": {
@@ -16,6 +17,12 @@
   "players": [
     {
       "id": "raider",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "kazzak_raider",
       "race": 1,
       "class": 1,
       "level": 60
@@ -76,6 +83,77 @@
       "action": "assert",
       "label": "and still dead, ready to release",
       "actor": "raider",
+      "metric": "alive",
+      "equals": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "kazzak_raider",
+      "map": 0,
+      "x": -8913.2,
+      "y": 554.6,
+      "z": 93.8
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: checkpoints are off outside the boss maps",
+      "actor": "kazzak_raider",
+      "metric": "server_packet_u8",
+      "opcode": 1895,
+      "offset": 0,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "teleport",
+      "actor": "kazzak_raider",
+      "map": 882,
+      "x": -12540.0,
+      "y": -2373.3,
+      "z": 53.6
+    },
+    {
+      "action": "assert",
+      "label": "Checkpoints are on in Kazzak's map",
+      "actor": "kazzak_raider",
+      "metric": "server_packet_u8",
+      "opcode": 1895,
+      "offset": 0,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "die",
+      "actor": "kazzak_raider"
+    },
+    {
+      "action": "client_packet",
+      "label": "Last Checkpoint in Kazzak's map",
+      "actor": "kazzak_raider",
+      "opcode": 1908,
+      "fields": [
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "The body is back at Kazzak's graveyard",
+      "actor": "kazzak_raider",
+      "metric": "position_x",
+      "min": -12575,
+      "max": -12564,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "and still dead, ready to release",
+      "actor": "kazzak_raider",
       "metric": "alive",
       "equals": 0
     }
