@@ -292,7 +292,9 @@ local source stage is mandatory before a PR. When the diff touches a shared engi
 `conformance_reruns`, the one command that reruns every finished class: `conformance.py rerun --records <count-of-record
 map>` (ADR 1392). It does not fail the stage (ADR 0591); `rerun.json` states each generation `clean`, `review`,
 `incomplete`, `no_record` or `error`, and the rerun is still
-required ([class conformance guide](class-conformance.md#145-guards-for-finished-classes)).
+required ([class conformance guide](class-conformance.md#145-guards-for-finished-classes)). A changed file of a
+finished class, or a shared CoA file, prints an advisory rerun the same way, for that class only or for every finished
+class (ADR 1397).
 
 ## Results and exit codes
 
