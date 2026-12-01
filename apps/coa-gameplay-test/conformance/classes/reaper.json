@@ -11369,7 +11369,7 @@
           "caster"
         ]
       ],
-      "observe_source": "Soul Generator 520056: HandleAscensionClassMechanics26To32Hit (AscensionClassMechanics26To32.cpp:91-98) adds REAPER_SOUL_GENERATOR_RUNIC_POWER 100 raw (10 Runic Power) per critical damaging hit of the Dirge strike 801311 when the caster has 520056; the DBC proc 520056 Effect[1] -> 359019 never fires (CheckProc returns false for 520056, AscensionReaperTalentProcs.cpp:124-125). Dirge 803839 lands two strikes 801311 (Effect[0] and Effect[1] 142, one per hand, Soul set daggers), DmgClass 2, forced to crit with the melee crit rating; class file ratings carry melee hit and expertise 10000 (no miss, dodge or parry) and the caster stands behind the passive dummy. Dirge's own Runic Power: 355461 Energize Runic Power (AscensionClassContracts26To32Data.h:47, once per cast on FirstSuccessfulHostileTarget), EffectBasePoints 69 + DieSides 61 = 70..130 raw. Runic Power set to 0 before each phase's cast (phase_power), regeneration off. Before (520056 not learned): 70..130 (100 +- 30). After: the same roll plus 2 x 100 = 270..330. Reference search 2026-11-30: coa-history Soul Generator: 0 events in 186 logs."
+      "observe_source": "Soul Generator 520056: HandleAscensionClassMechanics26To32Hit (AscensionClassMechanics26To32.cpp:91-98) adds REAPER_SOUL_GENERATOR_RUNIC_POWER 100 raw (10 Runic Power) per critical damaging hit of the Dirge strike 801311 when the caster has 520056; the DBC proc 520056 Effect[1] -> 359019 never fires (CheckProc returns false for 520056, AscensionReaperTalentProcs.cpp:124-125). Dirge 803839 lands two strikes 801311 (Effect[0] and Effect[1] 142, one per hand, Soul set daggers), DmgClass 2, forced to crit with the melee crit rating; class file ratings carry melee hit and expertise 10000 (no miss, dodge or parry) and the caster stands behind the passive dummy. Dirge's own Runic Power: 355461 Energize Runic Power (AscensionReaperRunicPowerGains.cpp, one EnergizeBySpell per cast on the first successful hostile target, Reaper ADR 0033), EffectBasePoints 69 + DieSides 61 = 70..130 raw. Runic Power set to 0 before each phase's cast (phase_power), regeneration off. Before (520056 not learned): 70..130 (100 +- 30). After: the same roll plus 2 x 100 = 270..330. Reference search 2026-11-30: coa-history Soul Generator: 0 events in 186 logs."
     },
     {
       "spell": 520046,
@@ -18364,35 +18364,35 @@
     },
     {
       "spell": 573303,
-      "name": "Reap (Runic Power at least 200 per cast)",
+      "name": "Reap (Runic Power at least 70 per cast)",
       "kind": "energize_range",
       "variant": "rp_low",
       "label_suffix": "rp_low",
       "quote": "Strike an enemy $?s800479[with both weapons each dealing ][for ]$s1% Weapon Damage plus ${$m2+0}, and generates Runic Power.",
       "cast_spell": 573303,
-      "energize_spell": 359504,
+      "energize_spell": 355461,
       "bound": "low",
-      "low": 200,
+      "low": 70,
       "casts": 20,
       "minimum_events": 10,
       "polls_per_cast": 6,
-      "observe_source": "Reap 573303 has no ENERGIZE effect of its own. Owner decision 2026-12-01 (Reaper ADR 0032, supersedes the 355461 amount of ADR 0030; evidence level: player recollection, the donors are DO_NOT_LOG so the 186 combat logs hold no SPELL_ENERGIZE line of any Reaper Runic Power spell): Reap 573303 grants the fixed 200 of Energize Runic Power +20 359504 (Effect[0] 30 ENERGIZE MiscValue 6, EffectBasePoints 199 + EffectDieSides 1 = 200 raw, 20 Runic Power) once per cast on the first successful hostile target: AscensionReaperRunicPowerGains.cpp sends EnergizeBySpell 359504 with the DBC value plus Backswing 706790 Effect[0] when known; Ghastly Advance (805192/807885, 359504 class mask, Spectre Stride only) does not apply. Runic Power 0 before each cast, Backswing not known; every single 359504 event after 20 real Reap casts must be at least 200; with rp_high (at most 200) every gain is exactly 200. 6 polls of 250 ms per cast (past the 1250 ms GCD), at least 10 events; the opposite bound is the paired entry. Expected written before the run."
+      "observe_source": "Owner ruling 2026-12-01 (Reaper ADR 0034, supersedes the Reap part of ADR 0032): Reap returns to the DBC. Spell.dbc: Energize Runic Power 355461 has Rank \"Reap\", Description \"Gain 10 Runic Power $s1\", ToolTip \"Gain 10 Runic Power\" (Effect[0] 30 ENERGIZE MiscValue 6, EffectBasePoints 69 + EffectDieSides 61: 70..130 raw, 7..13 Runic Power); Reap 354319 Description ends \"Generates 1 Soul Fragment and $/10;355461s1 Runic Power\"; Energize Runic Power +20 359504 has Rank \"Spectre Stride\". Reap 573303 has no ENERGIZE effect of its own: AscensionReaperRunicPowerGains.cpp sends one EnergizeBySpell 355461 per cast on the first successful hostile target with the caster-free 355461 Effect[0] roll plus the Backswing 706790 Effect[0] amount (+50) when known, the Dirge path of ADR 0033. The energize is DO_NOT_LOG: the 186 combat logs hold no SPELL_ENERGIZE line of any Reaper Runic Power spell. Runic Power 0 before each cast, Backswing not known; every single 355461 event after 20 real Reap casts must be at least 70, the bottom of the DBC roll. 6 polls of 250 ms per cast (past the 1250 ms GCD), at least 10 events; the opposite bound is the paired entry. Expected written before the run from the DBC."
     },
     {
       "spell": 573303,
-      "name": "Reap (Runic Power at most 200 per cast)",
+      "name": "Reap (Runic Power at most 130 per cast)",
       "kind": "energize_range",
       "variant": "rp_high",
       "label_suffix": "rp_high",
       "quote": "Strike an enemy $?s800479[with both weapons each dealing ][for ]$s1% Weapon Damage plus ${$m2+0}, and generates Runic Power.",
       "cast_spell": 573303,
-      "energize_spell": 359504,
+      "energize_spell": 355461,
       "bound": "high",
       "casts": 20,
       "minimum_events": 10,
       "polls_per_cast": 6,
-      "observe_source": "Reap 573303 has no ENERGIZE effect of its own. Owner decision 2026-12-01 (Reaper ADR 0032, supersedes the 355461 amount of ADR 0030; evidence level: player recollection, the donors are DO_NOT_LOG so the 186 combat logs hold no SPELL_ENERGIZE line of any Reaper Runic Power spell): Reap 573303 grants the fixed 200 of Energize Runic Power +20 359504 (Effect[0] 30 ENERGIZE MiscValue 6, EffectBasePoints 199 + EffectDieSides 1 = 200 raw, 20 Runic Power) once per cast on the first successful hostile target: AscensionReaperRunicPowerGains.cpp sends EnergizeBySpell 359504 with the DBC value plus Backswing 706790 Effect[0] when known; Ghastly Advance (805192/807885, 359504 class mask, Spectre Stride only) does not apply. Runic Power 0 before each cast, Backswing not known; every single 359504 event after 20 real Reap casts must be at most 200; with rp_low (at least 200) every gain is exactly 200; the former 355461 roll (70..130) and a stray +50/+100 Ghastly Advance both fall outside. 6 polls of 250 ms per cast (past the 1250 ms GCD), at least 10 events; the opposite bound is the paired entry. Expected written before the run.",
-      "high": 200
+      "observe_source": "Owner ruling 2026-12-01 (Reaper ADR 0034, supersedes the Reap part of ADR 0032): Reap returns to the DBC. Spell.dbc: Energize Runic Power 355461 has Rank \"Reap\", Description \"Gain 10 Runic Power $s1\", ToolTip \"Gain 10 Runic Power\" (Effect[0] 30 ENERGIZE MiscValue 6, EffectBasePoints 69 + EffectDieSides 61: 70..130 raw, 7..13 Runic Power); Reap 354319 Description ends \"Generates 1 Soul Fragment and $/10;355461s1 Runic Power\"; Energize Runic Power +20 359504 has Rank \"Spectre Stride\". Reap 573303 has no ENERGIZE effect of its own: AscensionReaperRunicPowerGains.cpp sends one EnergizeBySpell 355461 per cast on the first successful hostile target with the caster-free 355461 Effect[0] roll plus the Backswing 706790 Effect[0] amount (+50) when known, the Dirge path of ADR 0033. The energize is DO_NOT_LOG: the 186 combat logs hold no SPELL_ENERGIZE line of any Reaper Runic Power spell. Runic Power 0 before each cast, Backswing not known; every single 355461 event after 20 real Reap casts must be at most 130, the top of the DBC roll. 6 polls of 250 ms per cast (past the 1250 ms GCD), at least 10 events; the opposite bound is the paired entry. Expected written before the run from the DBC.",
+      "high": 130
     },
     {
       "spell": 805185,
@@ -21838,32 +21838,32 @@
     },
     {
       "spell": 706790,
-      "name": "Backswing (Reap Runic Power at least 250 with the talent)",
+      "name": "Backswing (Reap Runic Power at least 120 with the talent)",
       "kind": "energize_range",
       "variant": "bound_low",
       "label_suffix": "bound_low",
       "quote": "Increases the Runic Power generated by Reap$?s801328[ and Dirge][] by $/10;s1.",
       "cast_spell": 573303,
-      "energize_spell": 359504,
+      "energize_spell": 355461,
       "learn": [
         706790
       ],
       "bound": "low",
-      "low": 250,
+      "low": 120,
       "casts": 20,
       "minimum_events": 10,
       "polls_per_cast": 6,
-      "observe_source": "Backswing 706790 tooltip: \"Increases the Runic Power generated by Reap$?s801328[ and Dirge][] by $/10;s1.\" Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 3 (SPELLMOD_EFFECT1) BasePoints 49 + 1 = 50 ($/10;s1 = 5); its class mask [2] 8 matches 355461 but not 359504 (SpellFamilyFlags[0] 0x2000000); Reaper ADR 0033 keeps the modifier off 355461, so both the Reap and the Dirge arms are Reaper code. Owner decision 2026-12-01 (Reaper ADR 0032, supersedes the 355461 amount of ADR 0030; evidence level: player recollection, the donors are DO_NOT_LOG so the 186 combat logs hold no SPELL_ENERGIZE line of any Reaper Runic Power spell): Reap 573303 grants the fixed 200 of Energize Runic Power +20 359504 (Effect[0] 30 ENERGIZE MiscValue 6, EffectBasePoints 199 + EffectDieSides 1 = 200 raw, 20 Runic Power) once per cast on the first successful hostile target: AscensionReaperRunicPowerGains.cpp sends EnergizeBySpell 359504 with the DBC value plus Backswing 706790 Effect[0] when known; Ghastly Advance (805192/807885, 359504 class mask, Spectre Stride only) does not apply. With Backswing learned every single 359504 event after 20 real Reap 573303 casts (Runic Power 0 before each) must be at least 250 (200 + 50); talent_high caps it at 250, bound_high is the control without the talent (at most 200). Dirge 801328 not known here; the Dirge arm is the dirge_bound_low / dirge_talent_high pair (Reaper ADR 0033). 6 polls of 250 ms per cast (past the 1250 ms GCD), at least 10 events; the opposite bound is the paired entry. Expected written before the run."
+      "observe_source": "Backswing 706790 tooltip: \"Increases the Runic Power generated by Reap$?s801328[ and Dirge][] by $/10;s1.\" Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 3 (SPELLMOD_EFFECT1) BasePoints 49 + 1 = 50 ($/10;s1 = 5); its class mask [2] 8 matches 355461; Reaper ADR 0033 keeps the modifier off 355461, so the Reap and Dirge arms are Reaper code. Owner ruling 2026-12-01 (Reaper ADR 0034, supersedes the Reap part of ADR 0032): Reap returns to the DBC. Spell.dbc: Energize Runic Power 355461 has Rank \"Reap\", Description \"Gain 10 Runic Power $s1\", ToolTip \"Gain 10 Runic Power\" (Effect[0] 30 ENERGIZE MiscValue 6, EffectBasePoints 69 + EffectDieSides 61: 70..130 raw, 7..13 Runic Power); Reap 354319 Description ends \"Generates 1 Soul Fragment and $/10;355461s1 Runic Power\"; Energize Runic Power +20 359504 has Rank \"Spectre Stride\". Reap 573303 has no ENERGIZE effect of its own: AscensionReaperRunicPowerGains.cpp sends one EnergizeBySpell 355461 per cast on the first successful hostile target with the caster-free 355461 Effect[0] roll plus the Backswing 706790 Effect[0] amount (+50) when known, the Dirge path of ADR 0033. The energize is DO_NOT_LOG: the 186 combat logs hold no SPELL_ENERGIZE line of any Reaper Runic Power spell. With Backswing learned every single 355461 event after 20 real Reap 573303 casts (Runic Power 0 before each) must be at least 120 (70 + 50); talent_high caps it at 180, bound_high is the control without the talent (at most 130). Dirge 801328 not known here; the Dirge arm is the dirge_bound_low / dirge_talent_high pair. A +50 shift meets the 130 cap (or an unshifted roll the 120 floor) on 11 of 61 values: false pass at most (11/61)^10 < 4e-8 per run. 6 polls of 250 ms per cast (past the 1250 ms GCD), at least 10 events; the opposite bound is the paired entry. Expected written before the run from the DBC."
     },
     {
       "spell": 706790,
-      "name": "Backswing (Reap Runic Power at most 250 with the talent)",
+      "name": "Backswing (Reap Runic Power at most 180 with the talent)",
       "kind": "energize_range",
       "variant": "talent_high",
       "label_suffix": "talent_high",
       "quote": "Increases the Runic Power generated by Reap$?s801328[ and Dirge][] by $/10;s1.",
       "cast_spell": 573303,
-      "energize_spell": 359504,
+      "energize_spell": 355461,
       "learn": [
         706790
       ],
@@ -21871,24 +21871,24 @@
       "casts": 20,
       "minimum_events": 10,
       "polls_per_cast": 6,
-      "observe_source": "Backswing 706790 tooltip: \"Increases the Runic Power generated by Reap$?s801328[ and Dirge][] by $/10;s1.\" Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 3 (SPELLMOD_EFFECT1) BasePoints 49 + 1 = 50 ($/10;s1 = 5); its class mask [2] 8 matches 355461 but not 359504 (SpellFamilyFlags[0] 0x2000000); Reaper ADR 0033 keeps the modifier off 355461, so both the Reap and the Dirge arms are Reaper code. Owner decision 2026-12-01 (Reaper ADR 0032, supersedes the 355461 amount of ADR 0030; evidence level: player recollection, the donors are DO_NOT_LOG so the 186 combat logs hold no SPELL_ENERGIZE line of any Reaper Runic Power spell): Reap 573303 grants the fixed 200 of Energize Runic Power +20 359504 (Effect[0] 30 ENERGIZE MiscValue 6, EffectBasePoints 199 + EffectDieSides 1 = 200 raw, 20 Runic Power) once per cast on the first successful hostile target: AscensionReaperRunicPowerGains.cpp sends EnergizeBySpell 359504 with the DBC value plus Backswing 706790 Effect[0] when known; Ghastly Advance (805192/807885, 359504 class mask, Spectre Stride only) does not apply. With Backswing learned every single 359504 event after 20 real Reap 573303 casts (Runic Power 0 before each) must be at most 250; with bound_low (at least 250) every gain is exactly 200 + 50 = 250. 6 polls of 250 ms per cast (past the 1250 ms GCD), at least 10 events; the opposite bound is the paired entry. Expected written before the run.",
-      "high": 250
+      "observe_source": "Backswing 706790 tooltip: \"Increases the Runic Power generated by Reap$?s801328[ and Dirge][] by $/10;s1.\" Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 3 (SPELLMOD_EFFECT1) BasePoints 49 + 1 = 50 ($/10;s1 = 5); its class mask [2] 8 matches 355461; Reaper ADR 0033 keeps the modifier off 355461, so the Reap and Dirge arms are Reaper code. Owner ruling 2026-12-01 (Reaper ADR 0034, supersedes the Reap part of ADR 0032): Reap returns to the DBC. Spell.dbc: Energize Runic Power 355461 has Rank \"Reap\", Description \"Gain 10 Runic Power $s1\", ToolTip \"Gain 10 Runic Power\" (Effect[0] 30 ENERGIZE MiscValue 6, EffectBasePoints 69 + EffectDieSides 61: 70..130 raw, 7..13 Runic Power); Reap 354319 Description ends \"Generates 1 Soul Fragment and $/10;355461s1 Runic Power\"; Energize Runic Power +20 359504 has Rank \"Spectre Stride\". Reap 573303 has no ENERGIZE effect of its own: AscensionReaperRunicPowerGains.cpp sends one EnergizeBySpell 355461 per cast on the first successful hostile target with the caster-free 355461 Effect[0] roll plus the Backswing 706790 Effect[0] amount (+50) when known, the Dirge path of ADR 0033. The energize is DO_NOT_LOG: the 186 combat logs hold no SPELL_ENERGIZE line of any Reaper Runic Power spell. With Backswing learned every single 355461 event after 20 real Reap 573303 casts (Runic Power 0 before each) must be at most 180 (130 + 50); bound_low is the floor 120. 6 polls of 250 ms per cast (past the 1250 ms GCD), at least 10 events; the opposite bound is the paired entry. Expected written before the run from the DBC.",
+      "high": 180
     },
     {
       "spell": 706790,
-      "name": "Backswing (Reap Runic Power at most 200 without the talent, control)",
+      "name": "Backswing (Reap Runic Power at most 130 without the talent, control)",
       "kind": "energize_range",
       "variant": "bound_high",
       "label_suffix": "bound_high",
       "quote": "Increases the Runic Power generated by Reap$?s801328[ and Dirge][] by $/10;s1.",
       "cast_spell": 573303,
-      "energize_spell": 359504,
+      "energize_spell": 355461,
       "bound": "high",
-      "high": 200,
+      "high": 130,
       "casts": 20,
       "minimum_events": 10,
       "polls_per_cast": 6,
-      "observe_source": "Control of bound_low: the same 20 Reap 573303 casts without Backswing 706790; every 359504 event must be at most 200 (359504 BasePoints 199 + DieSides 1), so a +50 applied without the talent alerts here. Backswing 706790 tooltip: \"Increases the Runic Power generated by Reap$?s801328[ and Dirge][] by $/10;s1.\" Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 3 (SPELLMOD_EFFECT1) BasePoints 49 + 1 = 50 ($/10;s1 = 5); its class mask [2] 8 matches 355461 but not 359504 (SpellFamilyFlags[0] 0x2000000); Reaper ADR 0033 keeps the modifier off 355461, so both the Reap and the Dirge arms are Reaper code. Owner decision 2026-12-01 (Reaper ADR 0032, supersedes the 355461 amount of ADR 0030; evidence level: player recollection, the donors are DO_NOT_LOG so the 186 combat logs hold no SPELL_ENERGIZE line of any Reaper Runic Power spell): Reap 573303 grants the fixed 200 of Energize Runic Power +20 359504 (Effect[0] 30 ENERGIZE MiscValue 6, EffectBasePoints 199 + EffectDieSides 1 = 200 raw, 20 Runic Power) once per cast on the first successful hostile target: AscensionReaperRunicPowerGains.cpp sends EnergizeBySpell 359504 with the DBC value plus Backswing 706790 Effect[0] when known; Ghastly Advance (805192/807885, 359504 class mask, Spectre Stride only) does not apply. 6 polls of 250 ms per cast (past the 1250 ms GCD), at least 10 events; the opposite bound is the paired entry. Expected written before the run."
+      "observe_source": "Control of bound_low: the same 20 Reap 573303 casts without Backswing 706790; every 355461 event must be at most 130 (355461 BasePoints 69 + DieSides 61), so a +50 applied without the talent alerts here. Backswing 706790 tooltip: \"Increases the Runic Power generated by Reap$?s801328[ and Dirge][] by $/10;s1.\" Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 3 (SPELLMOD_EFFECT1) BasePoints 49 + 1 = 50 ($/10;s1 = 5); its class mask [2] 8 matches 355461; Reaper ADR 0033 keeps the modifier off 355461, so the Reap and Dirge arms are Reaper code. Owner ruling 2026-12-01 (Reaper ADR 0034, supersedes the Reap part of ADR 0032): Reap returns to the DBC. Spell.dbc: Energize Runic Power 355461 has Rank \"Reap\", Description \"Gain 10 Runic Power $s1\", ToolTip \"Gain 10 Runic Power\" (Effect[0] 30 ENERGIZE MiscValue 6, EffectBasePoints 69 + EffectDieSides 61: 70..130 raw, 7..13 Runic Power); Reap 354319 Description ends \"Generates 1 Soul Fragment and $/10;355461s1 Runic Power\"; Energize Runic Power +20 359504 has Rank \"Spectre Stride\". Reap 573303 has no ENERGIZE effect of its own: AscensionReaperRunicPowerGains.cpp sends one EnergizeBySpell 355461 per cast on the first successful hostile target with the caster-free 355461 Effect[0] roll plus the Backswing 706790 Effect[0] amount (+50) when known, the Dirge path of ADR 0033. The energize is DO_NOT_LOG: the 186 combat logs hold no SPELL_ENERGIZE line of any Reaper Runic Power spell. A +50 shift meets the 130 cap (or an unshifted roll the 120 floor) on 11 of 61 values: false pass at most (11/61)^10 < 4e-8 per run. 6 polls of 250 ms per cast (past the 1250 ms GCD), at least 10 events; the opposite bound is the paired entry. Expected written before the run from the DBC."
     },
     {
       "spell": 706790,
