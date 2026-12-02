@@ -1335,6 +1335,76 @@
       "expected": 512,
       "wait_ms": 2500,
       "observe_source": "AscensionStarcallerAbilities.cpp:309-310 Mana(player, maxMana / 5, 805543) when Sentinel Glaive (800506) hits while 704784 is on the caster. Reference maximum mana 2564 (reference character, prove p05 of lot A): 2564 / 5 = 512. Energize of 805543 total read after a Sentinel Glaive cast without (0) and with the passive."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 681545,
+      "name": "Fan of Knives (the star it applies can be consumed for damage)",
+      "variant": "consumable",
+      "label_suffix": "consumable",
+      "quote": "@s:804378:0@",
+      "trigger_spell": 681565,
+      "gate_spell": 681565,
+      "setup_casts": [
+        681545
+      ],
+      "setup_wait_ms": 1500,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "learn": [
+        681545
+      ],
+      "weapon_set": "Warden",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 804995,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 2000,
+      "observe_source": "Umbral Blade 681565 starts Consume Scattered Stars 804716, whose ticks cast the Scattered Star hit 804995 on the target for each star (AscensionStarcallerAuras.cpp:155-157). A real Fan of Knives 681545 cast at the dummy applies one star (apply_star entry); the Umbral Blade cast afterwards consumes it: one damage event of 804995 on the dummy. The before phase casts nothing (Umbral Blade is refused without a star, SPELL_FAILED_TARGET_AURASTATE 111): 0 events."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 802473,
+      "name": "Starsunder (the star it applies can be consumed for damage)",
+      "variant": "consumable",
+      "label_suffix": "consumable",
+      "quote": "@s:804378:0@",
+      "trigger_spell": 681565,
+      "gate_spell": 681565,
+      "setup_casts": [
+        802473
+      ],
+      "setup_wait_ms": 1500,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "learn": [
+        802473
+      ],
+      "weapon_set": "Warden",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 804995,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 2000,
+      "observe_source": "Umbral Blade 681565 starts Consume Scattered Stars 804716, whose ticks cast the Scattered Star hit 804995 on the target for each star (AscensionStarcallerAuras.cpp:155-157). A real Starsunder 802473 cast at the dummy applies one star (apply_star entry); the Umbral Blade cast afterwards consumes it: one damage event of 804995 on the dummy. The before phase casts nothing (Umbral Blade is refused without a star, SPELL_FAILED_TARGET_AURASTATE 111): 0 events."
     }
   ],
   "player_observations": [],
