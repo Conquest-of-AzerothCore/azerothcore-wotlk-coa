@@ -4,8 +4,11 @@ NAME = 'enemy_shooter'
 ORDER = 28
 MODES = ('ranged', 'ability')
 KEYS = {'mode', 'class', 'weapons', 'skills', 'learn', 'spell', 'power', 'relocate', 'window_ms', 'distance_yd',
-        'native_refusals', 'source', 'attack_time_ms'}
-OPTIONAL_KEYS = {'power', 'relocate', 'native_refusals', 'attack_time_ms'}
+        'native_refusals', 'source', 'attack_time_ms', 'trigger_on', 'applied_on', 'caster_relocate',
+        'relocated_yd'}
+OPTIONAL_KEYS = {'power', 'relocate', 'native_refusals', 'attack_time_ms', 'trigger_on', 'applied_on',
+                 'caster_relocate', 'relocated_yd'}
+UNITS = ('enemy', 'caster')
 WEAPON_KEYS = {'item', 'slot'}
 ATTACK_TIME_KEYS = {'hand', 'value', 'tolerance'}
 MAX_HAND = 2
@@ -32,6 +35,10 @@ class EnemyShooter:
     native_refusals: tuple[tuple[int, int], ...]
     source: str
     attack_time: tuple[int, float, float] | None = None
+    trigger_on: str = UNITS[0]
+    applied_on: str = UNITS[0]
+    caster_relocate: tuple[float, float] | None = None
+    relocated_yd: tuple[float, float] | None = None
 
 
 def integer(value) -> bool:
@@ -71,12 +78,19 @@ def parse(raw) -> EnemyShooter:
             or not pair(raw['distance_yd'], number) or not 0 <= raw['distance_yd'][0] < raw['distance_yd'][1] \
             or not isinstance(refusals, list) or any(not pair(refusal, integer) for refusal in refusals) \
             or ('attack_time_ms' in raw and not attack_time_valid(raw['attack_time_ms'])) \
-            or not isinstance(raw['source'], str) or not raw['source']:
+            or not isinstance(raw['source'], str) or not raw['source'] \
+            or raw.get('trigger_on', UNITS[0]) not in UNITS or raw.get('applied_on', UNITS[0]) not in UNITS \
+            or ('caster_relocate' in raw) != ('relocated_yd' in raw) \
+            or ('caster_relocate' in raw and not pair(raw['caster_relocate'], number)) \
+            or ('relocated_yd' in raw and (not pair(raw['relocated_yd'], number)
+                                           or not 0 <= raw['relocated_yd'][0] < raw['relocated_yd'][1])):
         raise ValueError(f'enemy_shooter needs a mode of {MODES}, a CoA class {MIN_CLASS}..{MAX_CLASS}, listed '
                          f'weapons {{"item", "slot"}}, integer skills and learned spells, an integer spell, a window '
                          f'of {MIN_WINDOW_MS}..{MAX_WINDOW_MS} ms, a [least, most] distance, a source, and optional '
                          f'[type, value] power, [dx, dy] relocate, [spell, reason] native_refusals and an '
-                         f'attack_time_ms {{"hand": 0..{MAX_HAND}, "value": ms > 0, "tolerance": ms >= 0}}, not {raw!r}')
+                         f'attack_time_ms {{"hand": 0..{MAX_HAND}, "value": ms > 0, "tolerance": ms >= 0}}, a '
+                         f'trigger_on and applied_on of {UNITS}, and caster_relocate [dx, dy] with relocated_yd '
+                         f'[least, most] together, not {raw!r}')
     return EnemyShooter(raw['mode'], raw['class'], tuple((weapon['item'], weapon['slot']) for weapon in weapons),
                         tuple(raw['skills']), tuple(raw['learn']), raw['spell'],
                         tuple(raw['power']) if 'power' in raw else None,
@@ -84,7 +98,10 @@ def parse(raw) -> EnemyShooter:
                         raw['window_ms'], tuple(float(edge) for edge in raw['distance_yd']),
                         tuple((spell, reason) for spell, reason in refusals), raw['source'],
                         (raw['attack_time_ms']['hand'], float(raw['attack_time_ms']['value']),
-                         float(raw['attack_time_ms']['tolerance'])) if 'attack_time_ms' in raw else None)
+                         float(raw['attack_time_ms']['tolerance'])) if 'attack_time_ms' in raw else None,
+                        raw.get('trigger_on', UNITS[0]), raw.get('applied_on', UNITS[0]),
+                        tuple(float(edge) for edge in raw['caster_relocate']) if 'caster_relocate' in raw else None,
+                        tuple(float(edge) for edge in raw['relocated_yd']) if 'relocated_yd' in raw else None)
 
 
 def distance_label(spec) -> str:
@@ -95,14 +112,22 @@ def attack_time_label(spec) -> str:
     return f'{spec.spell} enemy_shooter attack time'
 
 
-def applied_label(spec) -> str:
-    return f'{spec.spell} enemy_shooter trigger aura on the enemy'
+def applied_label(spec, applied_on: str = UNITS[0]) -> str:
+    return f'{spec.spell} enemy_shooter trigger aura on the {applied_on}'
+
+
+def relocated_label(spec) -> str:
+    return f'{spec.spell} enemy_shooter relocated distance'
 
 
 def check(spec, value):
     if value is None:
         return
-    if not spec.enemy_player_race or spec.target != 'enemy' or spec.measure_actor != 'enemy':
+    if value.trigger_on == 'caster':
+        if not spec.enemy_player_race or spec.target != 'caster' or spec.measure_actor != 'enemy':
+            raise ValueError(f'{spec.spell} enemy_shooter trigger_on caster needs an enemy player '
+                             f'(enemy_player_race) as the measuring actor and the trigger cast at the caster')
+    elif not spec.enemy_player_race or spec.target != 'enemy' or spec.measure_actor != 'enemy':
         raise ValueError(f'{spec.spell} enemy_shooter needs an enemy player (enemy_player_race) that is both the '
                          f'trigger target and the measuring actor')
     if spec.cast_in_before or spec.attack_swings or spec.enemy_casts or spec.helper_casts:
@@ -151,8 +176,14 @@ def after_trigger_steps(spec, value: EnemyShooter, after: bool) -> list[dict]:
     from behaviours import ENEMY_PLAYER
     if not after:
         return []
-    steps = [{'action': 'wait', 'label': 'let the trigger land on the enemy', 'ms': APPLIED_READ_MS},
-             measurement(applied_label(spec), ENEMY_PLAYER, 'aura', spell=spec.trigger_spell, caster=CASTER)]
+    steps = [{'action': 'wait', 'label': 'let the trigger land on the enemy', 'ms': APPLIED_READ_MS}]
+    if value.caster_relocate:
+        steps += [{'action': 'relocate', 'actor': CASTER, 'dx': value.caster_relocate[0],
+                   'dy': value.caster_relocate[1]},
+                  measurement(relocated_label(spec), ENEMY_PLAYER, 'distance_2d', target=CASTER)]
+    applied_actor = CASTER if value.applied_on == 'caster' else ENEMY_PLAYER
+    steps.append(measurement(applied_label(spec, value.applied_on), applied_actor, 'aura', spell=spec.trigger_spell,
+                             caster=CASTER))
     return steps + (enemy_cast_steps(value) if value.mode == 'ability' else [])
 
 
@@ -178,6 +209,13 @@ def fixtures(class_file: dict, spec, value: EnemyShooter, scenario: dict):
                              + (f' The enemy\'s attack time of hand {value.attack_time[0]} is read before the control '
                                 f'window and must be {value.attack_time[1]} ms within {value.attack_time[2]} ms, '
                                 f'else the trial is void.' if value.attack_time else '')
+                             + (' The trigger is cast at the caster, not at the enemy.'
+                                if value.trigger_on == 'caster' else '')
+                             + (' The trigger aura is read on the caster instead of the enemy.'
+                                if value.applied_on == 'caster' else '')
+                             + (f' After the trigger has landed the caster moves by {list(value.caster_relocate)} yd '
+                                f'and the enemy\'s distance to it must read {list(value.relocated_yd)} yd, else the '
+                                f'trial is void.' if value.caster_relocate else '')
                              + f' {value.source}')
 
 
@@ -185,8 +223,13 @@ def model(spec, value: EnemyShooter) -> dict:
     from behaviours import metric_delta_label
     shooter = {'mode': value.mode, 'class': value.player_class, 'window_ms': value.window_ms,
                'distance_label': distance_label(spec), 'distance_yd': list(value.distance_yd),
-               'applied_label': applied_label(spec), 'before_label': metric_delta_label(spec, 'before'),
+               'applied_label': applied_label(spec, value.applied_on),
+               'before_label': metric_delta_label(spec, 'before'),
                'native_refusals': [list(refusal) for refusal in value.native_refusals]}
+    if value.applied_on != UNITS[0]:
+        shooter['applied_on'] = value.applied_on
+    if value.caster_relocate:
+        shooter['relocated'] = {'label': relocated_label(spec), 'yd': list(value.relocated_yd)}
     if value.attack_time:
         shooter['attack_time'] = {'label': attack_time_label(spec), 'hand': value.attack_time[0],
                                   'value': value.attack_time[1], 'tolerance': value.attack_time[2]}
@@ -215,8 +258,15 @@ def void_reason(run, value: dict) -> str | None:
             return (f'the enemy\'s attack time of hand {attack_time["hand"]} read {read} ms, not '
                     f'{attack_time["value"]} within {attack_time["tolerance"]}, so the shooter is not the one the '
                     f'control count assumes')
+    relocated = value.get('relocated')
+    if relocated:
+        read = run.values.get(relocated['label'])
+        least, most = relocated['yd']
+        if read is None or not least <= read <= most:
+            return f'the relocated caster stood {read} yd from the enemy, outside {relocated["yd"]}'
     if applied is None or applied < 1:
-        return f'the trigger aura read {applied} on the enemy, so the trigger never landed'
+        return (f'the trigger aura read {applied} on the {value.get("applied_on", UNITS[0])}, so the trigger never '
+                f'landed')
     return None
 
 

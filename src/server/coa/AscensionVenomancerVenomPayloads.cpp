@@ -89,29 +89,15 @@ void ScalePeriodicBaseValue(Unit const* caster, SpellInfo const* info, float& va
         double(result) <= std::numeric_limits<int32>::max())
         value = result;
 }
-
-class AscensionVenomancerVenomBaseValues : public UnitScript
-{
-public:
-    AscensionVenomancerVenomBaseValues()
-        : UnitScript("AscensionVenomancerVenomBaseValues", true, {UNITHOOK_MODIFY_SPELL_EFFECT_BASE_VALUE}) { }
-
-    void ModifySpellEffectBaseValue(Unit const* caster, SpellInfo const* info, uint8 index, float& value) override
-    {
-        if (info && info->Id == 805896 && index == EFFECT_0)
-            ScalePeriodicBaseValue(caster, info, value);
-    }
-};
 }
 
-void AscensionVenomancer::ScaleRejuvenatingVenomBaseValue(Unit const* caster, SpellInfo const* info, float& value)
+void AscensionVenomancer::ScaleVenomPeriodicBaseValue(Unit const* caster, SpellInfo const* info, float& value)
 {
-    if (info && info->Id == 630869)
+    if (info && (info->Id == 630869 || info->Id == 805896))
         ScalePeriodicBaseValue(caster, info, value);
 }
 
 void AddAscensionVenomancerVenomPayloadScripts()
 {
     new AscensionVenomancerVenomPayloadMetadata();
-    new AscensionVenomancerVenomBaseValues();
 }

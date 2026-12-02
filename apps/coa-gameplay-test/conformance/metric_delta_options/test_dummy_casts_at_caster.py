@@ -52,9 +52,24 @@ class DummyCastsAtCasterTests(unittest.TestCase):
         scenario, _ = behaviour_scenario(load_fixture_class_file(23), entry)
         self.assertEqual(dummy_casts(scenario), [])
 
+    def test_hit_forces_the_dummy_spell_hit_bonus(self):
+        raw = {'spell': 2653, 'casts': 3, 'gap_ms': 1500, 'lead_ms': 1000, 'hit': True}
+        scenario, _ = behaviour_scenario(load_fixture_class_file(23), mirror_entry(dummy_casts_at_caster=raw))
+        run.validate(scenario)
+        [dummy] = [unit for unit in scenario['creatures'] if unit['id'] == 'dummy']
+        self.assertEqual(dummy['spell_hit_bonus'], 100)
+        self.assertIn("spell_hit_bonus is forced to 100", scenario['contract'])
+
+    def test_without_hit_the_dummy_keeps_its_hit_chance(self):
+        scenario, _ = behaviour_scenario(load_fixture_class_file(23), mirror_entry())
+        self.assertTrue(all('spell_hit_bonus' not in unit for unit in scenario['creatures']))
+        self.assertNotIn('spell_hit_bonus', scenario['contract'])
+
     def test_refused_inputs(self):
         for raw in ({'spell': 2653, 'casts': 0, 'gap_ms': 1500, 'lead_ms': 0},
-                    {'spell': 2653, 'casts': 3, 'gap_ms': 500, 'lead_ms': 0}, {'spell': 2653}):
+                    {'spell': 2653, 'casts': 3, 'gap_ms': 500, 'lead_ms': 0}, {'spell': 2653},
+                    {'spell': 2653, 'casts': 3, 'gap_ms': 1500, 'lead_ms': 0, 'hit': False},
+                    {'spell': 2653, 'casts': 3, 'gap_ms': 1500, 'lead_ms': 0, 'hit': 1}):
             with self.subTest(raw=raw), self.assertRaises(ValueError):
                 behaviour_scenario(load_fixture_class_file(23), mirror_entry(dummy_casts_at_caster=raw))
         with self.assertRaises(ValueError):

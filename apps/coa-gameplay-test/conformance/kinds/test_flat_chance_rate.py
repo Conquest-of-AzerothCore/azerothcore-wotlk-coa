@@ -538,6 +538,190 @@ class FlatChanceCreatureMeleeTrialTests(unittest.TestCase):
     def test_mutant_a_proc_rolled_twice_per_creature_hit_alerts(self):
         self.assertEqual(self.pooled({'unlearned': (27, 0), 'treatment': (1404, 505)}).status, 'alert')
 
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class FlatChanceAdditiveMetricsTests(unittest.TestCase):
+    def built(self, entry, **changes):
+        return behaviour_scenario(CLASS_FILE, {**entry, **changes})
+
+    def test_an_event_can_count_energize_and_spell_charges_per_cycle(self):
+        energize, [exp_e] = self.built(TICK, event={'metric': 'spell_energize_count', 'spell': SPIRIT})
+        run.validate(energize, run.SIMULATED_CLOCK)
+        reads = [step for step in energize['steps'] if step.get('metric') == 'spell_energize_count']
+        self.assertEqual(len(reads), 4)
+        self.assertTrue(all(step['spell'] == SPIRIT for step in reads))
+        self.assertEqual(exp_e.model['event'], 'spell_energize_count')
+
+        charge_entry = {**TICK_STREAMS, 'streams': 4, 'cycles': 60, 'unlearned_cycles': 2, 'parts': 80,
+                        'learn': [504342],
+                        'setup': {'spell': 504342, 'target': 'caster', 'power': 1500, 'every': 1,
+                                  'restore_charges': True},
+                        'layout': [{'do': 'setup', 'wait_ms': 1900}, {'do': 'start'},
+                                   {'do': 'trigger', 'wait_ms': 1600}, {'do': 'end'}],
+                        'stop_trigger_aura': False,
+                        'trial': {'metric': 'spell_cast_count', 'spell': HEX},
+                        'event': {'metric': 'spell_charges', 'spell': 504342}}
+        scenario, [exp_c] = self.built(charge_entry)
+        run.validate(scenario, run.SIMULATED_CLOCK)
+        pool_reads = [step for step in scenario['steps']
+                      if step.get('metric') == 'spell_charges' and 'charge pool' in step.get('label', '')]
+        self.assertEqual(len(pool_reads), 4)
+        cycle_reads = [step for step in scenario['steps']
+                       if step.get('metric') == 'spell_charges' and 'charge pool' not in step.get('label', '')]
+        self.assertEqual(len(cycle_reads), 4 * 62 * 2)
+        restores = [step for step in scenario['steps'] if step['action'] == 'restore_charges']
+        self.assertEqual(len(restores), 4 * (1 + 62))
+        self.assertEqual(exp_c.model['event'], 'spell_charges')
+        self.assertIn('charge_pool', exp_c.model)
+        with self.assertRaisesRegex(ValueError, 'spell_charges events are read per cycle'):
+            self.built(TICK, event={'metric': 'spell_charges', 'spell': 504342})
+        for bad in ({'metric': 'server_packets', 'opcode': 2501},
+                    {'metric': 'spell_charges', 'spell': 504342, 'target': 'dummy'},
+                    {'metric': 'spell_charges', 'spell': 504342, 'entry': WARD_ENTRY},
+                    {'metric': 'spell_charges', 'spell': 504342, 'extra': 1}):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                self.built(charge_entry, event=bad)
+
+    def test_spell_charges_judge_rejects_unspent_pool_consume_and_noop(self):
+        charge_entry = {**TICK_STREAMS, 'streams': 2, 'cycles': 60, 'unlearned_cycles': 1, 'parts': 160,
+                        'learn': [504342],
+                        'setup': {'spell': 504342, 'target': 'caster', 'power': 1500, 'every': 1,
+                                  'restore_charges': True},
+                        'layout': [{'do': 'setup', 'wait_ms': 1900}, {'do': 'start'},
+                                   {'do': 'trigger', 'wait_ms': 1600}, {'do': 'end'}],
+                        'stop_trigger_aura': False,
+                        'trial': {'metric': 'spell_cast_count', 'spell': HEX},
+                        'event': {'metric': 'spell_charges', 'spell': 504342}}
+        _, [exp] = self.built(charge_entry)
+
+        def make_run(proc_count: int, start_charge: float = 1.0, consume_first: bool = False):
+            values = {label: 2.0 for label in exp.model['charge_pool']['labels']}
+            for item in exp.model.get('isolation', []):
+                values[item['label']] = (item['min'] + item['max']) / 2
+            trials = 0.0
+            for arm in exp.model['arms']:
+                procs_left = proc_count if arm['role'] == 'treatment' else 0
+                for idx, seg in enumerate(arm['segments']):
+                    values[seg['start trials']] = trials
+                    trials += 1.0
+                    values[seg['end trials']] = trials
+                    values[seg['start events']] = start_charge
+                    if consume_first and arm['role'] == 'treatment' and idx == 0:
+                        values[seg['end events']] = start_charge - 1.0
+                    elif procs_left > 0:
+                        values[seg['end events']] = start_charge + 1.0
+                        procs_left -= 1
+                    else:
+                        values[seg['end events']] = start_charge
+            return FakeRun(values)
+
+        ok_runs = [make_run(24 + (1 if i % 2 else -1)) for i in range(160)]
+        self.assertEqual(POOLED_JUDGE(base_verdict(exp), ok_runs, exp.model).status, 'ok')
+        noop_runs = [make_run(0) for _ in range(160)]
+        self.assertEqual(POOLED_JUDGE(base_verdict(exp), noop_runs, exp.model).status, 'alert')
+        full_pool = [make_run(0, start_charge=2.0)]
+        self.assertEqual(POOLED_JUDGE(base_verdict(exp), full_pool, exp.model).status, 'unmeasured')
+        consumed = [make_run(24, consume_first=True)]
+        self.assertEqual(POOLED_JUDGE(base_verdict(exp), consumed, exp.model).status, 'alert')
+
+    def test_per_cycle_aura_event_setup_auras_verify_stop_critical_and_validation(self):
+        entry = {**TICK_STREAMS, 'streams': 4, 'cycles': 60, 'unlearned_cycles': 2, 'parts': 80,
+                 'attempt_auras': [],
+                 'setup': {'spell': HEX, 'target': 'dummy', 'power': 1400, 'every': 1,
+                           'auras': [RESIST], 'stop_aura': True, 'verify_aura': True},
+                 'layout': [{'do': 'start'}, {'do': 'setup', 'wait_ms': 1600},
+                            {'do': 'trigger', 'wait_ms': 1600}, {'do': 'end'}],
+                 'stop_trigger_aura': False,
+                 'player_ratings': {'spell_crit_rating': 2800, 'spell_hit_rating': 1600},
+                 'trial': {'metric': 'spell_damage_count', 'spell': HEX, 'target': 'dummy', 'critical': True},
+                 'event': {'metric': 'aura', 'spell': HEX, 'target': 'dummy'}}
+        scenario, [expectation] = self.built(entry)
+        run.validate(scenario, run.SIMULATED_CLOCK)
+        self.assertTrue(all(p.get('spell_crit_rating') == 2800 and p.get('spell_hit_rating') == 1600
+                            for p in scenario['players']))
+        self.assertIn('before every setup cast', scenario['contract'])
+        self.assertNotIn('823764 (1 stack) set by harness set_aura before every trigger cast', scenario['contract'])
+        aura_reads = [step for step in scenario['steps'] if step.get('metric') == 'aura']
+        self.assertEqual(len(aura_reads), 4 * 62 * 3)
+        self.assertTrue(all(step['actor'] == own_dummy(step['caster']) and step['spell'] == HEX
+                            for step in aura_reads))
+        trial_reads = [step for step in scenario['steps']
+                       if step.get('metric') == 'spell_damage_count' and step.get('critical') is True]
+        self.assertEqual(len(trial_reads), 4 * 62 * 2)
+        clears = [step for step in scenario['steps']
+                  if step['action'] == 'set_aura' and step['spell'] == HEX and step['stacks'] == 0]
+        self.assertEqual(len(clears), 4 * 62)
+        self.assertEqual(expectation.model['event'], 'aura')
+        self.assertEqual(len(expectation.model['arms'][0]['setup_auras']), 8)
+        self.assertEqual(len(expectation.model['arms'][1]['setup_auras']), 240)
+        with self.assertRaisesRegex(ValueError, 'aura events are read per cycle'):
+            self.built(TICK, event={'metric': 'aura', 'spell': HEX, 'target': 'dummy'})
+        with self.assertRaisesRegex(ValueError, 'critical is a boolean filter'):
+            self.built(TICK, trial={'metric': 'spell_cast_count', 'spell': HEX, 'critical': True})
+        for bad_setup in (
+            {'spell': HEX, 'target': 'dummy', 'power': 1400, 'every': 2, 'stop_aura': True},
+            {'spell': HEX, 'target': 'dummy', 'power': 1400, 'every': 2, 'restore_charges': True},
+            {'spell': HEX, 'target': 'dummy', 'power': 1400, 'every': 2, 'verify_aura': True},
+            {'spell': HEX, 'target': 'dummy', 'power': 1400, 'every': 1, 'attempt_auras': [RESIST]},
+        ):
+            with self.subTest(bad_setup=bad_setup), self.assertRaises(ValueError):
+                self.built(entry, setup=bad_setup)
+        for bad_event in (
+            {'metric': 'aura', 'spell': HEX, 'target': 'dummy', 'entry': WARD_ENTRY},
+            {'metric': 'aura', 'spell': HEX, 'target': 'dummy', 'typo': 1},
+            {'metric': 'spell_cast_count', 'spell': SPIRIT, 'entry': WARD_ENTRY},
+        ):
+            with self.subTest(bad_event=bad_event), self.assertRaises(ValueError):
+                self.built(entry, event=bad_event)
+
+    def test_aura_event_judge_requires_start_zero_nonnegative_segment_and_setup_aura(self):
+        entry = {**TICK_STREAMS, 'streams': 2, 'cycles': 60, 'unlearned_cycles': 1, 'parts': 160,
+                 'setup': {'spell': HEX, 'target': 'dummy', 'power': 1400, 'every': 1,
+                           'auras': [RESIST], 'stop_aura': True, 'verify_aura': True},
+                 'layout': [{'do': 'start'}, {'do': 'setup', 'wait_ms': 1600},
+                            {'do': 'trigger', 'wait_ms': 1600}, {'do': 'end'}],
+                 'stop_trigger_aura': False,
+                 'trial': {'metric': 'spell_damage_count', 'spell': HEX, 'target': 'dummy', 'critical': True},
+                 'event': {'metric': 'aura', 'spell': HEX, 'target': 'dummy'}}
+        _, [exp] = self.built(entry)
+
+        def base_values():
+            values = {item['label']: (item['min'] + item['max']) / 2 for item in exp.model.get('isolation', [])}
+            trials = 0.0
+            for arm in exp.model['arms']:
+                for label in arm['setup_auras']:
+                    values[label] = 1.0
+                for seg in arm['segments']:
+                    values[seg['start trials']] = trials
+                    trials += 1.0
+                    values[seg['end trials']] = trials
+                    values[seg['start events']] = 0.0
+                    values[seg['end events']] = 0.0
+            return values
+
+        leaked = base_values()
+        seg0 = exp.model['arms'][1]['segments'][0]
+        seg1 = exp.model['arms'][1]['segments'][1]
+        leaked[seg0['start events']] = 1.0
+        leaked[seg0['end events']] = 1.0
+        self.assertEqual(flat_chance_verdict(base_verdict(exp), FakeRun(leaked), exp.model).status, 'unmeasured')
+
+        cancelled = base_values()
+        cancelled[seg0['start events']] = 1.0
+        cancelled[seg0['end events']] = 0.0
+        cancelled[seg1['start events']] = 0.0
+        cancelled[seg1['end events']] = 1.0
+        self.assertEqual(flat_chance_verdict(base_verdict(exp), FakeRun(cancelled), exp.model).status, 'unmeasured')
+
+        negative_end = base_values()
+        negative_end[seg0['end events']] = -1.0
+        self.assertEqual(flat_chance_verdict(base_verdict(exp), FakeRun(negative_end), exp.model).status, 'unmeasured')
+
+        bad_setup = base_values()
+        bad_setup[exp.model['arms'][0]['setup_auras'][0]] = 0.0
+        self.assertEqual(flat_chance_verdict(base_verdict(exp), FakeRun(bad_setup), exp.model).status, 'unmeasured')
+
+
 TRUESHOT = 520590
 STAR_GUIDED_ARROWS = {
     'spell': 524642, 'name': 'Star-Guided Arrows (Trueshot charge rate)', 'kind': 'flat_chance_rate',

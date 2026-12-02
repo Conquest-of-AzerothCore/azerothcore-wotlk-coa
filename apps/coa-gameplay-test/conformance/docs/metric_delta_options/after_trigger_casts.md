@@ -39,3 +39,7 @@ Ranger (ADR 1387): Highwayman 707744 `one_attack_left` and `two_attacks_spent` (
 Strikes 501732 from in front of the dummy after the granting strike from behind, `relocate_dx` 3.5 and focus set to
 100 before each, in both phases: the haste aura 704545 is still there after one and gone after two, inside its
 5000 ms).
+
+Ally target (ADR 1493, provisional): `target: "ally"` casts at the grouped ally, only on an entry with `ally_arm` or
+`grouped_ally` (refused otherwise). Venomancer: Parasite 800921 `cooldown_refused` (a recast at the ally 2000 ms after
+Parasite: Unburrow, its cooldown left running, is refused with SPELL_FAILED_NOT_READY 67).

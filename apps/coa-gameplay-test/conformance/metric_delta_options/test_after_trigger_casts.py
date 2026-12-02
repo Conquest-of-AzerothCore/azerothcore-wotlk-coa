@@ -60,6 +60,19 @@ class AfterTriggerCastsTests(unittest.TestCase):
             with self.subTest(raw=raw), self.assertRaises(ValueError):
                 behaviour_scenario(load_fixture_class_file(23), channel_entry(after_trigger_casts=raw))
 
+    def test_a_cast_at_the_ally_needs_an_ally_in_the_scenario(self):
+        raw = [{'spell': 801661, 'delay_ms': 1700, 'target': 'ally', 'reset_cooldown': False}]
+        scenario, _ = behaviour_scenario(load_fixture_class_file(23),
+                                         channel_entry(after_trigger_casts=raw, ally_arm={'allies': 1}))
+        run.validate(scenario)
+        steps = scenario['steps']
+        index = next(index for index, step in enumerate(steps) if step['action'] == 'cast'
+                     and step['spell'] == 801661)
+        self.assertEqual(steps[index]['target'], 'ally')
+        self.assertNotIn({'action': 'reset_cooldown', 'actor': 'caster', 'spell': 801661}, steps[index - 3:index])
+        with self.assertRaises(ValueError):
+            behaviour_scenario(load_fixture_class_file(23), channel_entry(after_trigger_casts=raw))
+
     def test_a_cast_in_both_phases_needs_a_cast_control_phase(self):
         entry = channel_entry(after_trigger_casts=[{'spell': 801661, 'delay_ms': 1700, 'in_before': True}])
         with self.assertRaises(ValueError):

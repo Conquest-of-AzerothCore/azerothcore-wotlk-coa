@@ -465,13 +465,12 @@ def attack_baseline_steps(class_file: dict, entry: dict, plan: ProcPlan) -> list
     if entry.get('extra_event_terms'):
         raise ValueError(f'Proc {entry["aura"]} attack baseline cannot combine with extra_event_terms')
     labels = baseline_labels(entry['aura'])
+    from proc_held import swing_block
     return (attempt_auras(entry)
-            + [{'action': 'attack', 'actor': CASTER, 'target': TARGET},
-               {'action': 'wait', 'label': 'baseline swings',
-                'ms': baseline_attempts(plan.chance_pct) * plan.attempt_ms},
-               {'action': 'stop_attack', 'actor': CASTER},
-               {'action': 'wait', 'label': 'baseline drain', 'ms': DRAIN_MS},
-               measurement(labels['trials'], CASTER, 'melee_damage_count', **hand_fields(entry)),
+            + swing_block(entry, 'baseline swings', baseline_attempts(plan.chance_pct) * plan.attempt_ms,
+                          hand_fields(entry), 'after the baseline swings',
+                          [{'action': 'wait', 'label': 'baseline drain', 'ms': DRAIN_MS}])
+            + [measurement(labels['trials'], CASTER, 'melee_damage_count', **hand_fields(entry)),
                {**event_steps(entry)[0], 'label': labels['events']}])
 
 
@@ -735,7 +734,9 @@ def proc_plan(class_file: dict, entry: dict, attempts: int | None = None) -> Pro
     if scheduled * per_attempt < needed:
         raise ValueError(f'{scheduled} attempts are fewer than the {needed} trials a {chance:g}% proc needs')
     interval = attempt_interval(class_file, entry)
-    attack_baseline = entry['trigger']['action'] == ATTACK and casts_self_buff(entry) and entry.get('baseline')
+    from proc_held import held_cast_ms, held_casts, modifier_cast, modifier_plan
+    attack_baseline = (entry['trigger']['action'] == ATTACK and (casts_self_buff(entry) or bool(held_casts(entry)))
+                       and entry.get('baseline'))
     held = baseline_attempts(chance) * interval + DRAIN_MS \
         if (entry['trigger']['action'] in (MINION, CAST, TAKEN_HIT) and entry.get('baseline')) or attack_baseline \
         else 0
@@ -743,8 +744,12 @@ def proc_plan(class_file: dict, entry: dict, attempts: int | None = None) -> Pro
         from proc_avoided import engage_ms
         held = engage_ms(entry) + (baseline_attempts(chance) * interval + DRAIN_MS if entry.get('baseline') else 0)
     held += control_weapon_ms(class_file, entry, chance) + self_buff_wait_ms(class_file, entry)
-    held += held_target_state_ms(class_file, entry)
-    capacity = (PART_BUDGET_MS - held) // interval
+    held += held_cast_ms(class_file, entry) + held_target_state_ms(class_file, entry)
+    budget_interval = interval
+    if modifier_cast(entry) is not None:
+        _, modifier_wait, block = modifier_plan(class_file, entry, interval)
+        budget_interval = interval + math.ceil(modifier_wait / block)
+    capacity = (PART_BUDGET_MS - held) // budget_interval
     if capacity < 1:
         raise Unmodelled(f'one attempt of {interval} ms exceeds the scenario budget of {PART_BUDGET_MS} ms')
     parts = math.ceil(scheduled / capacity)
@@ -857,11 +862,10 @@ def trials_step(entry: dict, label: str) -> dict:
 def attempt_auras(entry: dict) -> list[dict]:
     auras = entry.get('attempt_auras', [])
     from proc_avoided import AVOIDED
-    stacked_taken_hit = entry['trigger']['action'] == TAKEN_HIT and entry.get('event_metric') == 'aura_stacks'
     active_attack = entry['trigger']['action'] == ATTACK and casts_self_buff(entry)
-    if auras and entry['trigger']['action'] not in (CAST, AVOIDED) and not stacked_taken_hit and not active_attack:
-        raise ValueError(f'Proc {entry["aura"]} sets attempt_auras without a cast, an avoided trigger, an active '
-                         f'attack self-buff or a taken_hit trigger with aura_stacks events')
+    if auras and entry['trigger']['action'] not in (CAST, AVOIDED, TAKEN_HIT) and not active_attack:
+        raise ValueError(f'Proc {entry["aura"]} sets attempt_auras without a cast, an avoided, a taken_hit trigger or '
+                         f'an active attack self-buff')
     for aura in auras:
         if set(aura) - {'target'} != {'spell', 'stacks', 'source'} or not isinstance(aura['stacks'], int) \
                 or aura['stacks'] < 0:
@@ -902,7 +906,9 @@ def cast_attempts(class_file: dict, entry: dict, plan: ProcPlan) -> list[dict]:
     spell, target = trigger_spell(entry), trigger_target(entry)
     facts = facts_of(records_of(class_file), spell)
     steps = []
+    from proc_held import modifier_steps
     for attempt in range(1, plan.per_part + 1):
+        steps += modifier_steps(class_file, entry, plan.attempt_ms, attempt, False)
         steps += attempt_power_steps(class_file, entry, facts)
         steps += [aimed(step, target) for step in cast_steps(facts, spell, cast_target(entry), plan.attempt_ms, 1,
                                                              attempt_fixtures(entry))]
@@ -910,7 +916,7 @@ def cast_attempts(class_file: dict, entry: dict, plan: ProcPlan) -> list[dict]:
             steps.append(measurement(charge_label(entry['aura'], attempt), CASTER, CHARGES, spell=spell))
         if counts_stacks(entry):
             steps.append(read_step(entry, read_label(entry['aura'], attempt)))
-    return steps
+    return steps + modifier_steps(class_file, entry, plan.attempt_ms, plan.per_part, True)
 
 
 def charge_pool_steps(entry: dict) -> list[dict]:
@@ -960,12 +966,11 @@ def attempt_steps(class_file: dict, entry: dict, plan: ProcPlan, labels: dict[st
                    measurement(labels['trials'], CASTER, entry['trial_metric'], entry=creature),
                    measurement(labels['attempts'], CASTER, 'pet_melee_swings', entry=creature)])
     if entry['trigger']['action'] == ATTACK:
+        from proc_held import swing_block
         return (attempt_auras(entry)
-                + [{'action': 'attack', 'actor': CASTER, 'target': TARGET},
-                   {'action': 'wait', 'label': 'swings', 'ms': plan.per_part * plan.attempt_ms},
-                   {'action': 'stop_attack', 'actor': CASTER},
-                   {'action': 'wait', 'label': 'drain', 'ms': DRAIN_MS},
-                   measurement(labels['trials'], CASTER, 'melee_damage_count', **hand_fields(entry)),
+                + swing_block(entry, 'swings', plan.per_part * plan.attempt_ms, hand_fields(entry), 'after the swings',
+                              [{'action': 'wait', 'label': 'drain', 'ms': DRAIN_MS}])
+                + [measurement(labels['trials'], CASTER, 'melee_damage_count', **hand_fields(entry)),
                    measurement(labels['attempts'], CASTER, 'melee_attack_count', **hand_fields(entry))])
     from proc_avoided import (attempt_steps as avoided_attempts, counts_misses, guard_steps, is_avoided,
                               pause_steps, trial_steps)
@@ -1055,8 +1060,9 @@ def counts_summons(entry: dict) -> bool:
 
 
 def checked_summon_entry(entry: dict) -> None:
-    if entry['trigger']['action'] != CAST or entry.get('event_actor') or entry.get('extra_event_terms'):
-        raise ValueError(f'Proc {entry["aura"]} counts summons, which needs a cast trigger and no other event terms')
+    if entry['trigger']['action'] not in (CAST, ATTACK) or entry.get('event_actor') or entry.get('extra_event_terms'):
+        raise ValueError(f'Proc {entry["aura"]} counts summons, which needs a cast or attack trigger and no other '
+                         f'event terms')
     if not isinstance(entry.get('event_entry'), int) or entry['event_entry'] <= 0:
         raise ValueError(f'Proc {entry["aura"]} counts summons of a positive creature event_entry')
 
@@ -1237,7 +1243,8 @@ def proc_scenario(class_file: dict, entry: dict, part: int = 0, *,
     minion = entry['trigger']['action'] == MINION
     cast_baseline = entry['trigger']['action'] == CAST and part == 0 and entry.get('baseline', False)
     taken_baseline = entry['trigger']['action'] == TAKEN_HIT and part == 0 and entry.get('baseline', False)
-    attack_baseline = (entry['trigger']['action'] == ATTACK and casts_self_buff(entry)
+    from proc_held import held_cast_ms, held_cast_steps, held_casts, modifier_ms, rule as held_rule
+    attack_baseline = (entry['trigger']['action'] == ATTACK and (casts_self_buff(entry) or bool(held_casts(entry)))
                        and part == 0 and entry.get('baseline', False))
     baseline = ((minion and part == 0 and entry.get('baseline', False))
                 or cast_baseline or taken_baseline or attack_baseline)
@@ -1262,6 +1269,7 @@ def proc_scenario(class_file: dict, entry: dict, part: int = 0, *,
     target_state = held_target_state(class_file, entry)
     if target_state:
         steps = proc_target_state.start_steps(aura, target_state) + steps
+    steps = held_cast_steps(class_file, entry) + steps
     limit = per_trigger_limit(entry)
     critical = critical_rating(entry) is not None
     hit_spells = [trigger_spell(entry)] + trigger_spells(entry)[1:] if critical else []
@@ -1384,7 +1392,8 @@ def proc_scenario(class_file: dict, entry: dict, part: int = 0, *,
     if events_baseline(entry):
         rule += events_baseline_rule(entry, plan)
     elif entry.get('baseline') and (entry['trigger']['action'] in (MINION, CAST)
-                                    or (entry['trigger']['action'] == ATTACK and casts_self_buff(entry))):
+                                    or (entry['trigger']['action'] == ATTACK
+                                        and (casts_self_buff(entry) or bool(held_casts(entry))))):
         beyond = ' beyond their own completed casts' if excludes_trigger_casts(entry) else ''
         source = 'active self-buff is cast' if casts_self_buff(entry) else 'passive is learned'
         rule += (f'; no event{beyond} in the {baseline_attempts(plan.chance_pct)} baseline attempts before the {source}'
@@ -1403,6 +1412,7 @@ def proc_scenario(class_file: dict, entry: dict, part: int = 0, *,
         model[PER_TRIGGER] = limit
         model['trigger_boundaries'] = trigger_boundaries(entry, plan.per_part)
         rule = f'{rule}; {PER_TRIGGER_RULE} ({limit})'
+    rule += held_rule(entry)
     label = entry_proc_label(class_file, entry)
     expectation = Expectation(label, PROC_CHECK, aura, aura, None, entry['chance_token'],
                               f'{rule}{handler_note(entry)}', model)
@@ -1415,7 +1425,8 @@ def proc_scenario(class_file: dict, entry: dict, part: int = 0, *,
     if streams > 1:
         scenario = stream_proc_scenario(class_file, entry, scenario, model, steps)
     return (timed(scenario, SETTLE_MS + self_buff_wait_ms(class_file, entry) + baseline_ms
-                  + plan.per_part * plan.attempt_ms + DRAIN_MS),
+                  + plan.per_part * plan.attempt_ms + DRAIN_MS + held_cast_ms(class_file, entry)
+                  + modifier_ms(class_file, entry, plan.attempt_ms, plan.per_part)),
             [expectation] + energize_expectations(entry, part, plan.parts))
 
 

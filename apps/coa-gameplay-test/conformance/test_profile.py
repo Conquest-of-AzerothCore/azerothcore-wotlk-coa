@@ -8,7 +8,8 @@ from unittest import mock
 from classes import RANK_SLOTS, class_spells, class_type_ids, dataset, table_rows
 from hits import Unmodelled, records_of, reference_hit_model, weapon_note
 import profile
-from profile import (ATTACK_FIELDS, EQUIP_FIELDS, MAIN_HAND, OFF_HAND, RANGED, WEAPON_REQUIREMENT_FIELDS, armed,
+from profile import (ATTACK_FIELDS, EQUIP_FIELDS, FORM_BEFORE_POWER, MAIN_HAND, OFF_HAND, RANGED,
+                     WEAPON_REQUIREMENT_FIELDS, armed, check_form_before_power, hoisted_forms,
                      SERVER_INVENTORY_MASKS, WEAPON_SET_SPELLS, attack_hand, base_steps, check_server_inventory_masks,
                      check_weapon_set_relearns, check_weapon_set_spells, check_weapon_sets, class_file_among,
                      for_entry, load_class_file, load_fixture_class_file, server_requirement, skill_label, unfit_reason,
@@ -603,6 +604,94 @@ class OffHandGrantTests(unittest.TestCase):
         for grants in (707072, [0], ['707072'], [True]):
             with self.subTest(grants=grants), self.assertRaisesRegex(ValueError, 'grants'):
                 profile.off_hand_weapon({'off_hand_weapons': [{**self.WEAPON, 'grants': grants}]}, 30754)
+
+
+class TokenReadsTest(unittest.TestCase):
+    CLASS_FILE = {'level': 60, 'race': 1, 'class_id': 29}
+
+    def measured(self, healing):
+        values = {'attack_power': 1.0, 'ranged_attack_power': 1.0}
+        values.update({f'spell_power {school}': 0.0 for school in range(1, 7)})
+        values.update({f'stat {stat}': 0.0 for stat in range(5)})
+        values.update({f'healing_power {school}': amount for school, amount in zip(range(1, 7), healing)})
+        return values
+
+    def test_a_class_without_token_reads_keeps_every_switch_off(self):
+        caster = profile.caster_stats_from(self.measured([30.0] * 6), self.CLASS_FILE)
+        self.assertEqual(caster.token_reads, frozenset())
+        self.assertIsNone(caster.bonus_healing)
+        self.assertEqual(profile.healing_power_steps(self.CLASS_FILE), [])
+
+    def test_an_unknown_token_read_is_refused(self):
+        with self.assertRaises(ValueError):
+            profile.token_reads({**self.CLASS_FILE, 'token_reads': ['misc_value', 'guess']})
+
+    def test_bonus_healing_reads_six_equal_school_reads_or_nothing(self):
+        class_file = {**self.CLASS_FILE, 'token_reads': ['bonus_healing']}
+        steps = profile.healing_power_steps(class_file)
+        self.assertEqual([(step['label'], step['metric'], step['school']) for step in steps],
+                         [(f'healing_power {school}', 'healing_power', school) for school in range(1, 7)])
+        self.assertEqual(profile.caster_stats_from(self.measured([30.0] * 6), class_file).bonus_healing, 30.0)
+        self.assertIsNone(profile.caster_stats_from(self.measured([30.0] * 5 + [40.0]), class_file).bonus_healing)
+        self.assertIsNone(profile.caster_stats_from(self.measured([30.0] * 5), class_file).bonus_healing)
+
+
+BEETLE_FORM, SPIDER_FORM = 803183, 800841
+FORM_CLASS = {'class_id': 29, FORM_BEFORE_POWER: [BEETLE_FORM, SPIDER_FORM]}
+POWER = {'action': 'set_power', 'actor': 'caster', 'power': 1, 'value': 500}
+RESET = {'action': 'reset_cooldown', 'actor': 'caster', 'spell': 803193}
+BEETLE = {'action': 'set_aura', 'actor': 'caster', 'spell': BEETLE_FORM, 'stacks': 1}
+OTHER_AURA = {'action': 'set_aura', 'actor': 'caster', 'spell': 823764, 'stacks': 1}
+CAST = {'action': 'cast', 'actor': 'caster', 'spell': 803193, 'target': 'dummy'}
+READ = {'action': 'assert', 'actor': 'caster', 'metric': 'power', 'label': 'rage'}
+
+
+class FormBeforePowerTest(unittest.TestCase):
+    def test_a_listed_form_moves_before_the_first_power_step_of_its_fixture_run(self):
+        scenario = {'name': 's', 'steps': [POWER, RESET, BEETLE, CAST, READ]}
+        self.assertEqual(hoisted_forms(FORM_CLASS, scenario)['steps'], [BEETLE, POWER, RESET, CAST, READ])
+        self.assertEqual(scenario['steps'], [POWER, RESET, BEETLE, CAST, READ])
+
+    def test_other_auras_keep_their_place_and_hoisted_forms_keep_their_order(self):
+        spider = {**BEETLE, 'spell': SPIDER_FORM}
+        steps = [OTHER_AURA, POWER, OTHER_AURA, spider, RESET, BEETLE, CAST]
+        self.assertEqual(hoisted_forms(FORM_CLASS, {'steps': steps})['steps'],
+                         [OTHER_AURA, spider, BEETLE, POWER, OTHER_AURA, RESET, CAST])
+
+    def test_a_form_never_crosses_a_cast_a_read_or_a_wait(self):
+        for barrier in (CAST, READ, {'action': 'wait', 'ms': 100}, {**POWER, 'actor': 'dummy'}):
+            with self.subTest(barrier=barrier):
+                steps = [POWER, barrier, BEETLE, CAST]
+                scenario = {'steps': steps}
+                self.assertIs(hoisted_forms(FORM_CLASS, scenario), scenario)
+        steps = [POWER, CAST, POWER, BEETLE, READ]
+        self.assertEqual(hoisted_forms(FORM_CLASS, {'steps': steps})['steps'], [POWER, CAST, BEETLE, POWER, READ])
+
+    def test_without_the_key_or_a_power_step_the_scenario_is_returned_untouched(self):
+        scenario = {'steps': [POWER, RESET, BEETLE, CAST]}
+        self.assertIs(hoisted_forms({'class_id': 29}, scenario), scenario)
+        unpowered = {'steps': [RESET, BEETLE, CAST]}
+        self.assertIs(hoisted_forms(FORM_CLASS, unpowered), unpowered)
+        targeted = {'steps': [POWER, {**BEETLE, 'target': 'dummy'}, CAST]}
+        self.assertIs(hoisted_forms(FORM_CLASS, targeted), targeted)
+
+    def test_the_key_must_be_a_non_empty_list_of_distinct_positive_ids(self):
+        check_form_before_power({'class_id': 29})
+        check_form_before_power(FORM_CLASS)
+        for forms in ([], [BEETLE_FORM, BEETLE_FORM], [0], [True], ['803183'], BEETLE_FORM):
+            with self.subTest(forms=forms), self.assertRaisesRegex(ValueError, FORM_BEFORE_POWER):
+                check_form_before_power({FORM_BEFORE_POWER: forms})
+
+    def test_the_manifest_writer_writes_the_hoisted_scenario(self):
+        from conformance import ManifestWriter
+        with tempfile.TemporaryDirectory() as folder, \
+                mock.patch('conformance.run.validate', side_effect=lambda scenario, clock: scenario):
+            writer = ManifestWriter(FORM_CLASS, Path(folder))
+            (Path(folder) / 'scenarios').mkdir()
+            writer.add('form-seed', 'passive', None, BEETLE_FORM, [], {'steps': [POWER, RESET, BEETLE, CAST]})
+            written = json.loads((Path(folder) / 'scenarios' / 'form-seed.json').read_text(encoding='utf-8'))
+            self.assertEqual([step['action'] for step in written['steps']],
+                             ['set_aura', 'set_power', 'reset_cooldown', 'cast'])
 
 
 if __name__ == '__main__':
