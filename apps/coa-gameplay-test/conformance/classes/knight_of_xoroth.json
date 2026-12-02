@@ -1139,6 +1139,89 @@
       "cancel_auras": [
         807248
       ]
+    },
+    {
+      "spell": 706295,
+      "name": "Mounted Champion (root is gone after the Warsteed cast)",
+      "kind": "metric_delta",
+      "variant": "removes_root",
+      "label_suffix": "removes_root",
+      "quote": "Your Xorothian Warsteed is now instant cast and prevents roots and slows for 2 sec when cast,",
+      "trigger_spell": 804703,
+      "gate_spell": 706295,
+      "target": "caster",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          339,
+          1,
+          "caster",
+          "dummy"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 339
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Mounted Champion 706295 Effect[2] aura 42 triggers 706384 (the 2 s of root and slow prevention). The aura 339 is set on the caster by the dummy in both phases and the Warsteed is cast: it stays without the passive and is gone after the passive is learned."
+    },
+    {
+      "spell": 706295,
+      "name": "Mounted Champion (slow is gone after the Warsteed cast)",
+      "kind": "metric_delta",
+      "variant": "removes_slow",
+      "label_suffix": "removes_slow",
+      "quote": "Your Xorothian Warsteed is now instant cast and prevents roots and slows for 2 sec when cast,",
+      "trigger_spell": 804703,
+      "gate_spell": 706295,
+      "target": "caster",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          116,
+          1,
+          "caster",
+          "dummy"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 116
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Mounted Champion 706295 Effect[2] aura 42 triggers 706384 (the 2 s of root and slow prevention). The aura 116 is set on the caster by the dummy in both phases and the Warsteed is cast: it stays without the passive and is gone after the passive is learned."
+    },
+    {
+      "spell": 706295,
+      "name": "Mounted Champion (the Warsteed cast time reads 0)",
+      "kind": "metric_delta",
+      "variant": "cast_time",
+      "label_suffix": "cast_time",
+      "quote": "Your Xorothian Warsteed is now instant cast and prevents roots and slows for 2 sec when cast,",
+      "trigger_spell": 804703,
+      "gate_spell": 706295,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_cast_time_ms",
+      "fields": {
+        "spell": 804703
+      },
+      "before_expected": 1500,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 100,
+      "expire_ms": 500,
+      "observe_source": "Mounted Champion 706295 Effect[0] aura 108 SPELLMOD_CASTING_TIME (misc 10), BasePoints -101 + 1 = -100 percent; the cast time of the Warsteed 804703 as the caster computes it, read before and after the passive is learned."
     }
   ],
   "player_observations": [],
