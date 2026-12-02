@@ -1623,11 +1623,12 @@ is placed midway between that floor and the tight upper bound (`expiry.anchored_
 807330's 2500 ms silence is read 126 ms before and 74 ms after the end.
 Heartseeking Bolt 807284 (3000 ms cast) reads its 807316 debuff on the dummy 3200 ms after the cast starts (it
 lands at the cast end, about 2950 ms); its expiry's applied poll waits 2000 ms plus that cast time.
-A cast spell with a cast time and `SPELL_ATTR0_USES_RANGED_SLOT` takes 500 ms more (`SpellInfo::CalcCastTime`), so
-`cast_applies_aura` accepts its `read_after_ms` below the cast time plus 500 ms plus the band (ADR 1453, provisional),
-and the contract states that cast time when the read falls past the plain band. Huntress Shot 680589 (2500 ms), Moon
-Arrow 803925 (2000 ms) and Starfire Shot 804469 (3000 ms) land after their plain bound. The CoA family exceptions of
-`CalcCastTime` (Witch Hunter shots, Tinker shots, the Artificer's wand) are not modelled; the bound only fails fast.
+A cast spell with a cast time and `SPELL_ATTR0_USES_RANGED_SLOT` takes 500 ms more (`SpellInfo::CalcCastTime`).
+`ranged_slot_cast: true` (ADR 1453, provisional, opt-in) adds those 500 ms to the `read_after_ms` bound and states the
+full cast time in the contract; it is refused without a `read_after_ms` or for a cast spell without the attribute or a
+cast time. Huntress Shot 680589 (2500 ms), Moon Arrow 803925 (2000 ms) and Starfire Shot 804469 (3000 ms) land after
+their plain bound. It is opt-in because `CalcCastTime` skips the 500 ms for some CoA shots (Witch Hunter shots by rank
+chain: Heartseeking Bolt 807284 lands at about 2950 ms), which the DBC alone cannot tell.
 `target_auras` (`[[aura, stacks], ...]`, ADR 1454, provisional) has the caster set those auras on the dummy (owned by
 the caster) right before every cast of the cast spell, after the absent read, in the read and in the expiry pair; the
 cast must target the dummy. On The Hunt 504006 puts 680811 on the dummy only when Starfire Shot 804469 hits a target

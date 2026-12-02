@@ -3223,6 +3223,7 @@ class CastAppliesAuraSpec:
     read_after_ms: int | None = None
     dummy_entry: int | None = None
     target_auras: tuple[tuple[int, int], ...] = ()
+    ranged_slot_cast: bool = False
 
 
 @dataclass(frozen=True)
@@ -3340,7 +3341,7 @@ def cast_applies_aura_scenario(class_file: dict, spec: CastAppliesAuraSpec) -> t
     label = f'{spec.spell} behaviour_cast_applies_aura' + (f' {spec.label_suffix}' if spec.label_suffix else '')
     if spec.read_after_ms is not None and cast_time_ms:
         ranged_note = (f' ({RANGED_SLOT_CAST_MS} ms of it added by SpellInfo::CalcCastTime to a ranged-slot spell)'
-                       if cast_time_ms > facts_of(records, spec.cast_spell or spec.spell).cast_time_ms else '')
+                       if spec.ranged_slot_cast else '')
         scenario['contract'] += (f' The cast of {spec.cast_spell or spec.spell} takes {cast_time_ms} ms{ranged_note} '
                                  f'and '
                                  f'{spec.applied_aura} travels to the {spec.target} after it, so the second read waits '
@@ -3388,12 +3389,15 @@ def ranged_slot_cast_ms(records: Records, spell: int) -> int:
 def cast_applies_aura_read_after_bound(records: Records, spec: CastAppliesAuraSpec) -> int:
     cast_spell = spec.cast_spell or spec.spell
     cast_time_ms = facts_of(records, cast_spell).cast_time_ms
-    full_cast_ms = cast_time_ms + ranged_slot_cast_ms(records, cast_spell)
-    if spec.read_after_ms is not None and spec.read_after_ms >= full_cast_ms + CAST_MARGIN_MS:
-        raise ValueError(f'{spec.spell} cast_applies_aura read_after_ms {spec.read_after_ms} is not below the '
-                         f'{full_cast_ms} ms cast time of {cast_spell} plus the {CAST_MARGIN_MS:g} ms band')
+    if spec.ranged_slot_cast:
+        added_ms = ranged_slot_cast_ms(records, cast_spell)
+        if not added_ms or spec.read_after_ms is None:
+            raise ValueError(f'{spec.spell} cast_applies_aura ranged_slot_cast needs a read_after_ms and a cast spell '
+                             f'with a cast time and SPELL_ATTR0_USES_RANGED_SLOT, not {cast_spell}')
+        cast_time_ms += added_ms
     if spec.read_after_ms is not None and spec.read_after_ms >= cast_time_ms + CAST_MARGIN_MS:
-        return full_cast_ms
+        raise ValueError(f'{spec.spell} cast_applies_aura read_after_ms {spec.read_after_ms} is not below the '
+                         f'{cast_time_ms} ms cast time of {cast_spell} plus the {CAST_MARGIN_MS:g} ms band')
     return cast_time_ms
 
 
@@ -3435,7 +3439,14 @@ def cast_applies_aura_spec(entry: dict) -> CastAppliesAuraSpec:
                                entry.get('label_suffix', ''), extra, entry.get('cast_target_health_pct'), force_crit,
                                tuple(int(aura) for aura in entry.get('caster_auras', ())), entry.get('dummy_distance'),
                                cast_applies_aura_read_after(entry), cast_applies_aura_dummy_entry(entry),
-                               cast_applies_aura_target_auras(entry))
+                               cast_applies_aura_target_auras(entry), cast_applies_aura_ranged_slot(entry))
+
+
+def cast_applies_aura_ranged_slot(entry: dict) -> bool:
+    raw = entry.get('ranged_slot_cast', False)
+    if type(raw) is not bool:
+        raise ValueError(f'{entry["spell"]} cast_applies_aura ranged_slot_cast is true or false, not {raw!r}')
+    return raw
 
 
 DEBT_ASSERT_TIMEOUT_MS = 2000

@@ -14,14 +14,15 @@
 
 ## Decision
 
-- For a cast spell with a cast time above 0 and `SPELL_ATTR0_USES_RANGED_SLOT`, the bound is the cast time plus
-  500 ms plus the band. The CoA family exceptions are not modelled: the bound only refuses a read that is late for
-  every spell; a late read for an exception spell still alerts in the judge.
-- The contract states the 500 ms ranged-slot time only when `read_after_ms` falls past the plain band, so an entry
-  inside it keeps its text.
+- `cast_applies_aura` takes an opt-in `ranged_slot_cast: true`: the `read_after_ms` bound becomes the cast time plus
+  500 ms plus the band, and the contract states that cast time. Refused without a `read_after_ms`, for a cast spell
+  without `SPELL_ATTR0_USES_RANGED_SLOT` or without a cast time, and for a non-boolean value.
+- Opt-in rather than automatic: `CalcCastTime` skips the 500 ms for some CoA shots chosen by rank chain (Witch Hunter
+  804179 / 805754, Tinker 500549 / 500235) and the Artificer's wand ids, which the DBC alone cannot tell; Heartseeking
+  Bolt 807284 lands at about 2950 ms and keeps its plain bound (a first automatic version broke its test).
 
 ## Consequences
 
-- No harness change. Finished entries inside the plain band (Heartseeking Bolt 807284 at 3200 ms, the instant
-  Ranger shots) generate unchanged; the source stage regenerates the finished classes against their digests.
+- No harness change. Entries without the key generate unchanged; the source stage regenerates the finished classes
+  against their digests.
 - Tests: `test_cast_applies_aura_ranged_slot.CastAppliesAuraRangedSlotTests`.
