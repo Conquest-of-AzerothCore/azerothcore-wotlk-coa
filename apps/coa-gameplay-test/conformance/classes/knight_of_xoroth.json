@@ -1095,8 +1095,8 @@
       "trials": 40,
       "parts": 4,
       "void_on_cast_failure": true,
-      "expected": 1.2,
-      "expected_source": "807671 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER SPELLMOD_DAMAGE (misc 3, class mask word 1 = 64) BasePoints 19 + 1 = 20% ($s1); the script (AscensionXorothContracts.cpp:630) applies it when the target holds 804801 cast by the player. Seeking Flame non-critical hits at the dummy with 804801 set on it, without and with 807671, no Demonfire."
+      "expected": 1.4,
+      "expected_source": "807671 Effect[0] BasePoints 19 + 1 = 20% ($s1) plus 10% ($707630s1) for each Demonfire read when the damage is taken. Seeking Flame generates 2 Demonfire (524955) in its hit effects (Spell.cpp:2751) before CalculateSpellDamageTaken (Spell.cpp:2913) reads the count (AscensionXorothContracts.cpp:630-631): with 0 stacks set before the cast the count is 2, so 1 + (20 + 2 x 10)/100 = 1.40. Seeking Flame non-critical hits at the dummy with 804801 set on it, without and with 807671. Verified by the 4 and 6 stack arms (1.80)."
     },
     {
       "spell": 807671,
@@ -1151,8 +1151,8 @@
       "trials": 40,
       "parts": 4,
       "void_on_cast_failure": true,
-      "expected": 1.5,
-      "expected_source": "707630 Effect[0] BasePoints 9 + 1 = 10% per Demonfire ($707630s1); Demonfire 500906 set to 3 stacks before every cast in both arms: 20% + 3 x 10% = +50% (AscensionXorothContracts.cpp:631)."
+      "expected": 1.7,
+      "expected_source": "707630 Effect[0] BasePoints 9 + 1 = 10% per Demonfire ($707630s1). Demonfire 500906 set to 3 stacks before every cast in both arms; Seeking Flame adds 2 before the damage is taken, so the count read is 5: 1 + (20 + 5 x 10)/100 = 1.70 (AscensionXorothContracts.cpp:630-631, Spell.cpp:2751 and 2913)."
     },
     {
       "spell": 707515,
@@ -4929,6 +4929,192 @@
       },
       "expected": 1.111111,
       "expected_source": "524920 Effect[1] aura 280 SPELL_AURA_MOD_ARMOR_PENETRATION_PCT, BasePoints 29 + 1 = 30% ($s2). Engine armor penetration cap (Unit.cpp CalcArmorReducedDamage; the Bloodmage Barely Human 504254 armor_penetration entry): the penetration removes p x (armor + K) / 3 of an armor of at least (armor + K) / 3, so with Lesser Armor 673 at 5000 on the dummy (armor 5528) and K = 5500 the mean hit ratio is 1 / (1 - p / 3) = 1.1111 for p = 0.30. Sever 501505 non-critical hits at the dummy with Demonfire 0 in the control arm, and in the treatment arm a real Burning Blade 524920 (its Demonfire precondition set to 1, consumed by the cast) before every trial; the expected value comes from the DBC amount and the formula, never from a run."
+    },
+    {
+      "spell": 301357,
+      "name": "Invasion (rank 2 over rank 1, 20% Fire damage above 80% health)",
+      "kind": "hit_ratio",
+      "variant": "above80_both",
+      "label_suffix": "above80_both",
+      "quote": "All Fire damage dealt is increased by $s1% to enemies above 80% health.",
+      "observe_spell": 560668,
+      "cast_power": 200,
+      "weapon_set": "Hellfire",
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          300374,
+          301357
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 4,
+      "void_on_cast_failure": true,
+      "expected": 1.2,
+      "expected_source": "301357 Effect[0] aura 303 SPELL_AURA_MOD_DAMAGE_DONE_VERSUS_AURASTATE (misc 28 = health above 80%), BasePoints 19 + 1 = 20% ($s1). Seeking Flame 560668 (Fire) non-critical hits at the dummy at full health, without and with 300374 and 301357 both learned (the highest rank applies); 823764 removes resists in both arms."
+    },
+    {
+      "spell": 301357,
+      "name": "Invasion rank 2 (no bonus at 70% health)",
+      "kind": "hit_ratio",
+      "variant": "below80",
+      "label_suffix": "below80",
+      "quote": "All Fire damage dealt is increased by $s1% to enemies above 80% health.",
+      "observe_spell": 560668,
+      "cast_power": 200,
+      "weapon_set": "Hellfire",
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          301357
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 4,
+      "void_on_cast_failure": true,
+      "expected": 1.0,
+      "expected_source": "Scope control of the above80 entry (\"to enemies above 80% health\"): the same arms with the dummy held at 70% health: no bonus, ratio 1.0.",
+      "target_health_pct": 70
+    },
+    {
+      "spell": 807671,
+      "name": "Brimstone Flames (an additional 10% per Demonfire, 6 stacks at the cap)",
+      "kind": "hit_ratio",
+      "variant": "per_demonfire_6",
+      "label_suffix": "per_demonfire_6",
+      "quote": "Damage dealt is increased by an additional $707630s1% for each Demonfire you have active.",
+      "observe_spell": 560668,
+      "cast_power": 200,
+      "weapon_set": "Hellfire",
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            500906,
+            6
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 804801,
+            "target": "dummy"
+          }
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            500906,
+            6
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 804801,
+            "target": "dummy"
+          }
+        ],
+        "learn": [
+          807671
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 4,
+      "void_on_cast_failure": true,
+      "expected": 1.8,
+      "expected_source": "Demonfire 500906 set to 6 stacks (the cap) before every cast in both arms. Seeking Flame generates 2 Demonfire (524955) before the damage is taken (Spell.cpp:2751 hit effects, then 2913 CalculateSpellDamageTaken), but 6 is the cap, so the count read at damage time stays 6: 1 + (20 + 6 x 10)/100 = 1.80 (AscensionXorothContracts.cpp:630-631). A reading of 2.00 would mean a 40% flat term."
+    },
+    {
+      "spell": 807671,
+      "name": "Brimstone Flames (an additional 10% per Demonfire, 4 stacks plus the 2 generated)",
+      "kind": "hit_ratio",
+      "variant": "per_demonfire_4",
+      "label_suffix": "per_demonfire_4",
+      "quote": "Damage dealt is increased by an additional $707630s1% for each Demonfire you have active.",
+      "observe_spell": 560668,
+      "cast_power": 200,
+      "weapon_set": "Hellfire",
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            500906,
+            4
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 804801,
+            "target": "dummy"
+          }
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            500906,
+            4
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 804801,
+            "target": "dummy"
+          }
+        ],
+        "learn": [
+          807671
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 4,
+      "void_on_cast_failure": true,
+      "expected": 1.8,
+      "expected_source": "Demonfire 500906 set to 4 stacks before every cast in both arms. Seeking Flame generates 2 Demonfire before the damage is taken, so the count read at damage time is 4 + 2 = 6: 1 + (20 + 6 x 10)/100 = 1.80 (AscensionXorothContracts.cpp:630-631)."
     }
   ],
   "player_observations": [],
