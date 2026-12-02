@@ -21752,6 +21752,573 @@
       "dummy_distance": 15,
       "void_on_cast_failure": true,
       "observe_source": "Lunar Revelation 681521 Effect[0] aura 108 SPELLMOD_CRITICAL_CHANCE (MiscValue 7) BasePoints 9 + 1 = +10, class masks word 0 537001984 on Moon Arrow. The 490-trial crit_rate step read +12.04 points (99% +8.49..+16.34), measured: the one-hour scenario cap holds 490 casts of 3.6 s per arm. Pooled proof (Reaper 560434 shape): 100 parts of 70 Moon Arrows per arm, 7000 per arm."
+    },
+    {
+      "spell": 706572,
+      "kind": "hit_ratio",
+      "name": "Tyrande's Guidance (crit_starfire)",
+      "variant": "crit_starfire",
+      "label_suffix": "crit_starfire",
+      "quote": "Increases the critical damage dealt by Starfire Shot and Lunar Lance by $s1%.",
+      "observe_spell": 804469,
+      "cast_power": 2000,
+      "weapon_set": "Sentinel",
+      "dummy_distance": 20,
+      "cast_wait_ms": 3500,
+      "void_on_cast_failure": true,
+      "target_auras": [
+        [
+          804378,
+          1
+        ]
+      ],
+      "force_crit": "weapon",
+      "critical": true,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            706572,
+            1
+          ]
+        ]
+      },
+      "trials": 32,
+      "parts": 8,
+      "expected": 1.075,
+      "expected_source": "706572 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 15 (SPELLMOD_CRIT_DAMAGE_BONUS) BasePoints 14 + 1 = 15% ($s1), class mask words 2048 / 33554432 (Starfire Shot, Lunar Lance). Expected 1.075 = the engine reading of owner ruling Q-r1b-1 (Templar Legacy of the Silver Hand 806522, same aura 108 op 15, applied by every finished class; mentor M11-1): the modifier grows the critical bonus (crit_bonus = crit_damage - damage, Unit.cpp:1834-1838, int32 at Unit.cpp:1815) by 15%, so a x2 critical hit becomes x2.15, a ratio of 1.075 of the whole critical hit. The other reading, the whole critical hit +15% (ratio 1.15, the Ranger ruling Q-rg-9 whole_crit on Dastardly 706483, a whole-total mechanism), is not the one judged here. Lunar Lance 801132 and Starfire Shot 804469 are DmgClass 3: force_crit 'weapon' (T4-4, ADR 1456) forces the melee and ranged crit. A star on the dummy before every cast; critical hits only."
+    },
+    {
+      "spell": 706572,
+      "kind": "hit_ratio",
+      "name": "Tyrande's Guidance (crit_lance)",
+      "variant": "crit_lance",
+      "label_suffix": "crit_lance",
+      "quote": "Increases the critical damage dealt by Starfire Shot and Lunar Lance by $s1%.",
+      "observe_spell": 801132,
+      "cast_power": 2000,
+      "weapon_set": "Sentinel",
+      "dummy_distance": 20,
+      "cast_wait_ms": 3500,
+      "void_on_cast_failure": true,
+      "target_auras": [
+        [
+          804378,
+          1
+        ]
+      ],
+      "force_crit": "weapon",
+      "critical": true,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ],
+          [
+            706572,
+            1
+          ]
+        ]
+      },
+      "trials": 52,
+      "parts": 8,
+      "expected": 1.075,
+      "expected_source": "706572 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 15 (SPELLMOD_CRIT_DAMAGE_BONUS) BasePoints 14 + 1 = 15% ($s1), class mask words 2048 / 33554432 (Starfire Shot, Lunar Lance). Expected 1.075 = the engine reading of owner ruling Q-r1b-1 (Templar Legacy of the Silver Hand 806522, same aura 108 op 15, applied by every finished class; mentor M11-1): the modifier grows the critical bonus (crit_bonus = crit_damage - damage, Unit.cpp:1834-1838, int32 at Unit.cpp:1815) by 15%, so a x2 critical hit becomes x2.15, a ratio of 1.075 of the whole critical hit. The other reading, the whole critical hit +15% (ratio 1.15, the Ranger ruling Q-rg-9 whole_crit on Dastardly 706483, a whole-total mechanism), is not the one judged here. Lunar Lance 801132 and Starfire Shot 804469 are DmgClass 3: force_crit 'weapon' (T4-4, ADR 1456) forces the melee and ranged crit. A star on the dummy before every cast; critical hits only. Spell power: QA Test 10030 (aura 345, +1000 spell power, coefficient 0.35 of Effect[0], AscensionStarcallerData.h:97) in both arms lifts the Lance hit from about 75 to about 425, so the integer truncation of the critical bonus (about 37 x 0.15 = 5.55 truncated to 5, 6.67% on a 75 hit, M11-1) falls below the interval; the contract states that truncation as an accepted engine rounding."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel fixed",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "cast_power": 2000,
+      "phase_power": [
+        0,
+        2000,
+        6000
+      ],
+      "measure_actor": "caster",
+      "expire_ms": 500,
+      "metric": "spell_damage_max",
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "after_auras": [
+        [
+          10040,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 100,
+      "spell": 680589,
+      "name": "Huntress Shot (a real hit gains 0.0385 per point of maximum mana)",
+      "variant": "power1_hit",
+      "label_suffix": "power1_hit",
+      "quote": "increased further based on your maximum mana",
+      "trigger_spell": 680589,
+      "fields": {
+        "spell": 680589,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 4000,
+      "expected": 485.0,
+      "expected_gain": 385.0,
+      "tolerance": 19.25,
+      "observe_source": "Fixture weapon chosen for determinism, not the spec weapon: the Sentinel main hand and Ogre Toothpick Shooter 18482 (bow, 106.607-106.607, speed 3000), so the weapon part of every hit is one number (Unit::CalculateDamage ends in urand(min, max), Unit.cpp:3708). Thundering Strikes 16255 held at -100 percent crit and 823764 (no resist) in both phases, so each hit is a plain hit; spell_damage_max of the spell on the dummy. QA Test +10000 HP/MP 10040 (Effect[1] aura 35 MOD_INCREASE_ENERGY, mana, BasePoints 9999 + 1; Effect[0] aura 34 +10000 health) is applied in the after phase only: +10000 maximum mana and no stat. The gain of the hit is the maximum-mana coefficient of the spell times that delta; weapon, spell power and attack power parts cancel between the phases. The delivered gain reads 2.2 to 2.3 percent above coefficient x delta in every discovery run (Arrow of the Goddess 4601 against 4500, Huntress Shot 394 against 385, Trueshot 307 against 300; the maximum mana delta read back is exactly 10000), a steady offset whose cause is not established; it is judged inside the 5 percent band of G-19 (tolerance = 5 percent of the gain), and the verdict states the measured gain. Huntress Shot 680589 effect 0 (StarcallerCoefficients {680589, 0, spell power 0.25, maximum mana 0.0385}): coefficient 0.0385 of maximum mana (AscensionStarcallerData.h, row 77), so +10000 maximum mana adds 385.0."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel fixed",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "cast_power": 2000,
+      "phase_power": [
+        0,
+        2000,
+        6000
+      ],
+      "measure_actor": "caster",
+      "expire_ms": 500,
+      "metric": "spell_damage_max",
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "after_auras": [
+        [
+          10040,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 100,
+      "spell": 520739,
+      "name": "Trueshot (a real hit gains 0.03 per point of maximum mana)",
+      "variant": "power1_hit",
+      "label_suffix": "power1_hit",
+      "quote": "dealing Ranged Weapon Damage plus",
+      "trigger_spell": 520739,
+      "fields": {
+        "spell": 562322,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "wait_ms": 4000,
+      "expected": 400.0,
+      "expected_gain": 300.0,
+      "tolerance": 15.0,
+      "observe_source": "Fixture weapon chosen for determinism, not the spec weapon: the Sentinel main hand and Ogre Toothpick Shooter 18482 (bow, 106.607-106.607, speed 3000), so the weapon part of every hit is one number (Unit::CalculateDamage ends in urand(min, max), Unit.cpp:3708). Thundering Strikes 16255 held at -100 percent crit and 823764 (no resist) in both phases, so each hit is a plain hit; spell_damage_max of the spell on the dummy. QA Test +10000 HP/MP 10040 (Effect[1] aura 35 MOD_INCREASE_ENERGY, mana, BasePoints 9999 + 1; Effect[0] aura 34 +10000 health) is applied in the after phase only: +10000 maximum mana and no stat. The gain of the hit is the maximum-mana coefficient of the spell times that delta; weapon, spell power and attack power parts cancel between the phases. The delivered gain reads 2.2 to 2.3 percent above coefficient x delta in every discovery run (Arrow of the Goddess 4601 against 4500, Huntress Shot 394 against 385, Trueshot 307 against 300; the maximum mana delta read back is exactly 10000), a steady offset whose cause is not established; it is judged inside the 5 percent band of G-19 (tolerance = 5 percent of the gain), and the verdict states the measured gain. Trueshot 520739 hits as 562322 (StarcallerCoefficients {562322, effect 1, spell power 0.185, maximum mana 0.03}); a star owned by the dummy itself satisfies the star requirement: coefficient 0.03 of maximum mana (AscensionStarcallerData.h, row 53), so +10000 maximum mana adds 300.0."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel fixed",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "cast_power": 2000,
+      "phase_power": [
+        0,
+        2000,
+        6000
+      ],
+      "measure_actor": "caster",
+      "expire_ms": 500,
+      "metric": "spell_damage_max",
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "after_auras": [
+        [
+          10040,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 100,
+      "spell": 563725,
+      "name": "Arrow of the Goddess (a real hit gains 0.45 per point of maximum mana)",
+      "variant": "power1_hit",
+      "label_suffix": "power1_hit",
+      "quote": "Fire a star-infused arrow hitting enemies in a line",
+      "trigger_spell": 563725,
+      "fields": {
+        "spell": 563725,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 4000,
+      "expected": 4600.0,
+      "expected_gain": 4500.0,
+      "tolerance": 225.0,
+      "observe_source": "Fixture weapon chosen for determinism, not the spec weapon: the Sentinel main hand and Ogre Toothpick Shooter 18482 (bow, 106.607-106.607, speed 3000), so the weapon part of every hit is one number (Unit::CalculateDamage ends in urand(min, max), Unit.cpp:3708). Thundering Strikes 16255 held at -100 percent crit and 823764 (no resist) in both phases, so each hit is a plain hit; spell_damage_max of the spell on the dummy. QA Test +10000 HP/MP 10040 (Effect[1] aura 35 MOD_INCREASE_ENERGY, mana, BasePoints 9999 + 1; Effect[0] aura 34 +10000 health) is applied in the after phase only: +10000 maximum mana and no stat. The gain of the hit is the maximum-mana coefficient of the spell times that delta; weapon, spell power and attack power parts cancel between the phases. The delivered gain reads 2.2 to 2.3 percent above coefficient x delta in every discovery run (Arrow of the Goddess 4601 against 4500, Huntress Shot 394 against 385, Trueshot 307 against 300; the maximum mana delta read back is exactly 10000), a steady offset whose cause is not established; it is judged inside the 5 percent band of G-19 (tolerance = 5 percent of the gain), and the verdict states the measured gain. Arrow of the Goddess 563725 effect 0 (StarcallerCoefficients {563725, 0, maximum mana 0.45}): coefficient 0.45 of maximum mana (AscensionStarcallerData.h, row 54), so +10000 maximum mana adds 4500.0."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 520739,
+      "name": "Trueshot (the third cast is refused: 2 charges)",
+      "variant": "charges_refused",
+      "label_suffix": "charges_refused",
+      "quote": "2 Charges,",
+      "trigger_spell": 520739,
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          804378,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "setup_casts": [
+        520739,
+        520739
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 2700,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 520739
+      },
+      "before_expected": 0,
+      "expected": 67,
+      "wait_ms": 1000,
+      "observe_source": "Trueshot 520739: SpellCharges row 520739 -> category 66 (2 charges, 18000 ms recovery, SpellChargesCategory.dbc). Trueshot is refused without a Scattered Star on its target, so one star owned by the dummy itself is the precondition fixture: it satisfies the check (any caster) and is not consumed (StartConsume reads stars owned by the caster), so it stays for every cast. Two real casts 2700 ms apart spend both charges; a third cast is refused with SPELL_FAILED_NOT_READY (67) (0 for the single cast of the before phase)."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 520739,
+      "name": "Trueshot (the second cast goes through)",
+      "variant": "charges_second_cast",
+      "label_suffix": "charges_second_cast",
+      "quote": "2 Charges,",
+      "trigger_spell": 520739,
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          804378,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "setup_casts": [
+        520739
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 2700,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 520739
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 1000,
+      "observe_source": "Trueshot 520739: SpellCharges row 520739 -> category 66 (2 charges, 18000 ms recovery, SpellChargesCategory.dbc). Trueshot is refused without a Scattered Star on its target, so one star owned by the dummy itself is the precondition fixture: it satisfies the check (any caster) and is not consumed (StartConsume reads stars owned by the caster), so it stays for every cast. After one real cast a second cast goes through (no refusal), so a charge was left after the first."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 520739,
+      "name": "Trueshot (no charge back before 18 sec)",
+      "variant": "recharge_refused",
+      "label_suffix": "recharge_refused",
+      "quote": "18 sec recharge",
+      "trigger_spell": 520739,
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          804378,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "setup_casts": [
+        520739,
+        520739
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 8500,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 520739
+      },
+      "before_expected": 0,
+      "expected": 67,
+      "wait_ms": 1000,
+      "observe_source": "Trueshot 520739: SpellCharges row 520739 -> category 66 (2 charges, 18000 ms recovery, SpellChargesCategory.dbc). Trueshot is refused without a Scattered Star on its target, so one star owned by the dummy itself is the precondition fixture: it satisfies the check (any caster) and is not consumed (StartConsume reads stars owned by the caster), so it stays for every cast. Casts at 0 and 8500 ms spend both charges; a cast at 17000 ms after the first is still refused (67), before the 18000 ms of the recovery."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 520739,
+      "name": "Trueshot (a charge is back after 18 sec)",
+      "variant": "recharge_back",
+      "label_suffix": "recharge_back",
+      "quote": "18 sec recharge",
+      "trigger_spell": 520739,
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          804378,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "setup_casts": [
+        520739,
+        520739
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 11000,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 520739
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 1000,
+      "observe_source": "Trueshot 520739: SpellCharges row 520739 -> category 66 (2 charges, 18000 ms recovery, SpellChargesCategory.dbc). Trueshot is refused without a Scattered Star on its target, so one star owned by the dummy itself is the precondition fixture: it satisfies the check (any caster) and is not consumed (StartConsume reads stars owned by the caster), so it stays for every cast. Casts at 0 and 11000 ms spend both charges; the cast at 22000 ms after the first goes through (no refusal): the first charge returned after its 18000 ms (cast time 1800 ms, first charge back at about 20000 ms)."
+    },
+    {
+      "spell": 680801,
+      "kind": "cast_time_cut",
+      "name": "Tyrande's Vigilance (Starfire Shot cast time -0.5 sec)",
+      "label_suffix": "starfire_cast",
+      "quote": "Reduces the cast time of",
+      "weapon_set": "Sentinel",
+      "cast_spell": 804469,
+      "cast_target": "dummy",
+      "cast_power": 2000,
+      "dummy_distance": 20,
+      "expected_pct": 14.2857,
+      "windows": [
+        [
+          3350,
+          3650
+        ],
+        [
+          2850,
+          3150
+        ]
+      ],
+      "repeats": 3,
+      "treatment_learn": [
+        680801
+      ],
+      "target_auras": [
+        [
+          804378,
+          1
+        ]
+      ],
+      "expected_source": "680801 Effect[0] aura 107 SPELLMOD_CASTING_TIME (misc 10) BasePoints -501 + 1 = -500 ms ($/1000;S1 sec = 0.5), class mask word 0 = 2048 (Starfire Shot 804469). Starfire Shot is 3000 ms plus the 500 ms of a ranged-slot cast (lot S note: 3500 to 3000 ms): a cut of 500/3500 = 14.2857%. Starfire Shot is refused without a Scattered Star 804378 on its target, so both arms set one on the dummy before every cast (cast_time_cut target_auras, ADR 1460, provisional). Not run: windows and repeats are the taking lot's to check; if the shot reads 3000 / 2500 (no ranged-slot 500), the windows move and expected_pct becomes 16.6667.",
+      "variant": "starfire_cast"
+    },
+    {
+      "spell": 561062,
+      "kind": "crit_rate",
+      "name": "Lunar Splinters (Lunar Lance always crits on Burning targets)",
+      "label_suffix": "burning_crit",
+      "quote": "Your Lunar Lance is now guaranteed to critically strike",
+      "expected": 100,
+      "treatment_share": 100,
+      "observe_spell": 801132,
+      "cast_power": 2000,
+      "dummy_distance": 20,
+      "weapon_set": "Sentinel",
+      "target_auras": [
+        [
+          348,
+          1
+        ],
+        [
+          804378,
+          1
+        ]
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            561062,
+            1
+          ]
+        ]
+      },
+      "trials": 150,
+      "expected_source": "561062 Effect[0] aura 112 misc 20000 BasePoints 99 + 1 = 100 (crit chance), Effect[1] misc 20001 25 (crit damage, the hit_ratio half); BurningBonus() (AscensionStarcallerAbilities.cpp) returns true for Lunar Lance 801132 with 561062 when Burning(target): a harmful Fire aura with a periodic damage or leech effect. Immolate 348 (SchoolMask 4 Fire, Effect[0] aura 3 PERIODIC_DAMAGE, 15 s) is set on the dummy by the caster before every Lunar Lance of both arms (crit_rate target_auras on the observed spell, ADR 1461, provisional). treatment_share 100: every treatment hit critical; the control keeps the natural share. Not run; trials to size (a guaranteed crit needs few: the 99% Wilson lower bound of n of n reaches 95% from about 130 hits). Lunar Lance is refused without a Scattered Star on its target, so one star is set on the dummy with Immolate 348 before every cast (dummy 20 yd away: the Lance's range).",
+      "variant": "burning_crit"
+    },
+    {
+      "spell": 561062,
+      "kind": "hit_ratio",
+      "name": "Lunar Splinters (a critical Lunar Lance on a Burning target deals 25% more)",
+      "variant": "burning_crit_damage",
+      "label_suffix": "burning_crit_damage",
+      "quote": "for $s2% increased damage on Burning targets",
+      "observe_spell": 801132,
+      "cast_power": 2000,
+      "weapon_set": "Sentinel",
+      "dummy_distance": 20,
+      "cast_wait_ms": 3500,
+      "void_on_cast_failure": true,
+      "target_auras": [
+        [
+          348,
+          1
+        ],
+        [
+          804378,
+          1
+        ]
+      ],
+      "force_crit": "weapon",
+      "critical": true,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            561062,
+            1
+          ]
+        ]
+      },
+      "trials": 52,
+      "parts": 8,
+      "expected": 1.25,
+      "expected_source": "561062 Effect[1] aura 112 misc 20001 BasePoints 24 + 1 = 25 ($s2): BurningBonus() (AscensionStarcallerAbilities.cpp) is true for Lunar Lance 801132 with 561062 on a Burning target (Immolate 348, a harmful Fire periodic aura), and OnSpellCalculatedTarget multiplies the damage of a critical hit by 1.25. Both arms hold Burning and a star on the dummy before every cast and force the critical hit (force_crit 'weapon', T4-4); only the treatment has 561062. 823764 on the caster. Critical hits only: ratio 1.25 of the whole critical hit (a multiplier on the hit, not on its bonus half, so no Q-r1b-1 reading applies). Shape and sizes of the crit_lance entry of 706572."
     }
   ],
   "player_observations": [],
@@ -21845,6 +22412,31 @@
       },
       "off_hand": null,
       "ranged": null
+    },
+    "Sentinel fixed": {
+      "main_hand": {
+        "item": 2027,
+        "slot": 15,
+        "subclass": 7,
+        "min_damage": 17.25,
+        "max_damage": 28.75,
+        "speed_ms": 2300,
+        "inventory_type": 13,
+        "normalized_speed": 2.4,
+        "skill_line": 43
+      },
+      "off_hand": null,
+      "ranged": {
+        "item": 18482,
+        "slot": 17,
+        "subclass": 2,
+        "min_damage": 106.607,
+        "max_damage": 106.607,
+        "speed_ms": 3000,
+        "inventory_type": 15,
+        "normalized_speed": 2.8,
+        "skill_line": 45
+      }
     }
   },
   "default_weapon_set": "Moon Guard",
