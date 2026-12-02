@@ -95,3 +95,18 @@ proves nothing; their citation is the kit or the grant data.
   spells by name.
 - The lists are living data: a ruling that moves a spell in or out updates `extra_spells` / `excluded_extra_spells`
   and this ADR in the same step, and no spell with ledger clauses stays excluded.
+
+## Amendment 2026-12-02: Lunar Phase driver 524781 (mentor ruling M15-2)
+
+`audit-extra` lists spells that `ClassSpells`, `AscensionLiveBaseline` and the class trainer grant. The Lunar Phase driver
+`524781` is granted by code instead: `AscensionStarcaller.cpp:303-304` (`Refresh`) casts it on holders of Lunar Eclipse
+`800386` that lack the aura, so the audit cannot list it and the first decision above never covered it. A generator
+with no label is a gap in the closing check, so M15-2 requires it in the class spell set.
+
+- `classes/starcaller.json` gains one `extra_spells` entry, `524781` Lunar Phase, cited from the code grant (the
+  citation names the file and lines, the 4000 ms amplitude of the periodic effect of `706301` and the ruling).
+- `starcaller_clauses.json` gains the clause "Passively gain 1 stack of Lunar Phase every $706301t1 sec." for
+  `524781`, linked to the lot X behaviour labels `tick_before_4s`, `tick_first`, `tick_second` and `driver_granted`.
+- `conformance.py audit-extra --class 26 --strict` now reports `extra=33 excluded=1 unaccounted=0 missing_dbc=0`.
+- The spell set grows to 207 + 33 spells. The kit-citation limits of the Consequences section still hold; the new
+  entry's citation is code, not a kit listing or a log event.

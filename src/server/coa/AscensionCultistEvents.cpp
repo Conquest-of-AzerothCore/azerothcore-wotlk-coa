@@ -12,14 +12,17 @@
 #include "SpellAuras.h"
 #include "SpellMgr.h"
 #include "SpellScript.h"
+#include "TemporarySummon.h"
 #include "WorldPacket.h"
 #include "WorldSession.h"
 #include <algorithm>
 #include <cmath>
+#include <vector>
 namespace
 {
 using namespace AscensionCultist;
 constexpr uint32 NzothTentacleSummon = 500707;
+constexpr uint32 PresenceOfNzothTentacles = 2;
 constexpr uint32 YshaarjCurse = 807632;
 constexpr uint32 DespoiledGround = 805180;
 bool Infusion(uint32 id)
@@ -32,6 +35,16 @@ int32 ModifiedDuration(Player* player, uint32 id)
     int32 duration = info ? info->GetDuration() : 0;
     player->ApplySpellMod(id, SPELLMOD_DURATION, duration);
     return std::max(0, duration);
+}
+std::vector<TempSummon*> PresenceTentacles(Player* player)
+{
+    std::vector<TempSummon*> tentacles;
+    for (ObjectGuid guid : State(player).summons)
+        if (Creature* creature = ObjectAccessor::GetCreature(*player, guid); creature && creature->IsAlive() &&
+            creature->GetEntry() == 500464 && creature->GetUInt32Value(UNIT_CREATED_BY_SPELL) == PresenceOfNzoth)
+            if (TempSummon* tentacle = creature->ToTempSummon())
+                tentacles.push_back(tentacle);
+    return tentacles;
 }
 class aura_ascension_cultist_event : public AuraScript
 {
@@ -259,12 +272,22 @@ class aura_ascension_cultist_event : public AuraScript
                         ModifiedDuration(player, YshaarjCurse), target, true);
                 break;
             case 803037:
+            {
                 OverrideSpellVisual(player, NzothTentacleSummon, PresenceTentacleVisual);
-                if (Aura* tentacles = player->AddAura(NzothTentacleSummon, player))
-                    tentacles->SetDuration(ModifiedDuration(player, NzothTentacleSummon));
-                Summon(player, 500464, player->GetPosition(),
-                    ModifiedDuration(player, NzothTentacleSummon), target, id);
+                if (Aura* visual = player->AddAura(NzothTentacleSummon, player))
+                    visual->SetDuration(ModifiedDuration(player, NzothTentacleSummon));
+                uint32 lifetime = ModifiedDuration(player, NzothTentacleSummon);
+                std::vector<TempSummon*> tentacles = PresenceTentacles(player);
+                for (TempSummon* tentacle : tentacles)
+                {
+                    tentacle->SetTimer(lifetime);
+                    if (target && tentacle->AI())
+                        tentacle->AI()->SetGUID(target->GetGUID());
+                }
+                for (std::size_t count = tentacles.size(); count < PresenceOfNzothTentacles; ++count)
+                    Summon(player, 500464, player->GetPosition(), lifetime, target, id);
                 break;
+            }
             case 803082: Cast(player, target, 803083); break;
             case 803339: Cast(player, player, 803340); break;
             case 805110: Cast(player, target, 806039); break;

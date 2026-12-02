@@ -2645,8 +2645,7 @@
         "claim": "for $806596d",
         "labels": [
           "572103 behaviour_metric_delta duration",
-          "572103 behaviour_metric_delta duration_contrast",
-          "572103 behaviour_metric_delta presence_eternal_grasp_expiry"
+          "572103 behaviour_metric_delta duration_contrast"
         ]
       }
     ]
@@ -6165,8 +6164,9 @@
       {
         "claim": "Assume a dark Presence, giving damage dealt a $h% chance",
         "labels": [
-          "803037 behaviour_metric_delta proc_rate"
-        ]
+          "803339 behaviour_metric_delta proc_rate"
+        ],
+        "reason": "Presence of N'Zoth 803037 shares its proc check with Presence of C'Thun 803339 and Presence of Yogg-Saron 803082 (AscensionCultistEvents.cpp, one case: dealt, actor is the player, not Thoughtseize, Chance(player, id) on the record's ProcChance), so 803339's 20% proc_rate proves the roll. 803037's own proc_rate check was retired on 2026-12-01 (#9435, Cultist ADR 0037 addendum): a proc while its tentacles live only refreshes them, so summons no longer count procs and the proc casts nothing the tooling can count."
       },
       {
         "claim": "to summon Tentacles on your back that attack a nearby enemy",

@@ -3,7 +3,7 @@
   "name": "Cursed!: a lane stays busy while any spell of its curse is on the player",
   "contract": [
     "Issue #10788. A curse ends only when neither its parent nor a helper remains on the player. With",
-    "Whispers 901868 removed but its Visions helper 901860 still applied, the minor lane does not roll a",
+    "Whispers 901868 removed but its Visions helper 901860 still applied, the nuisance lane does not roll a",
     "forced Shortening 901844; once the helper is gone, the next forced roll is announced."
   ],
   "timeout_ms": 300000,
@@ -63,7 +63,7 @@
     },
     {
       "action": "console",
-      "command": "coa cursed reply Harnessa minor"
+      "command": "coa cursed reply Harnessa nuisance"
     },
     {
       "action": "assert",

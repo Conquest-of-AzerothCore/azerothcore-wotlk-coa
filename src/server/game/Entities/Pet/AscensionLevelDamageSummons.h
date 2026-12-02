@@ -7,10 +7,11 @@
 #include <algorithm>
 #include <array>
 
-constexpr std::array<uint32, 3> AscensionLevelDamageSummons = {
+constexpr std::array<uint32, 4> AscensionLevelDamageSummons = {
     51265,
     100481,
     250305,
+    500464,
 };
 
 inline bool IsAscensionLevelDamageSummon(uint32 entry)
