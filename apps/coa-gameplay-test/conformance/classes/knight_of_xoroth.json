@@ -2729,6 +2729,1247 @@
       ],
       "phase_power_in_uncast_before": true,
       "observe_source": "805074 ManaCost 1000 tenths (100 Rage); 805916 Effect[1] SPELLMOD_COST BasePoints -151 + 1 = -150 tenths per active Hellfire Imp ($/10;805916s2 = 15 Rage): with 2 imp(s) the cast takes 700 of the 1000 tenths the fixture sets, leaving 300."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "dummy",
+      "trigger_spell": 680944,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "spell": 680944,
+      "name": "Gore (generates 1 Demonfire)",
+      "variant": "generates_demonfire",
+      "label_suffix": "generates_demonfire",
+      "quote": "Generates 1 Demonfire",
+      "cast_in_before": false,
+      "measure_actor": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 500906,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "Gore 680944 header 'Generates 1 Demonfire' (M-2-5 W row): Demonfire 500906 (StackAmount 6) read 0 uncast and 1 after one real cast, no Demonfire set before."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "dummy",
+      "trigger_spell": 520005,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "spell": 520005,
+      "name": "Brimstone Bludgeon (generates 1 Demonfire)",
+      "variant": "generates_demonfire",
+      "label_suffix": "generates_demonfire",
+      "quote": "Generates 1 Demonfire",
+      "gate_spell": 800710,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 500906,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "Brimstone Bludgeon 520005 (the spell 800710 transforms Sever into) header 'Generates 1 Demonfire' (M-2-5 W row): Demonfire 500906 read 0 uncast and 1 after one real cast of 520005 with 800710 learned."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "caster",
+      "trigger_spell": 60235,
+      "wait_ms": 1000,
+      "expire_ms": 1000,
+      "spell": 800710,
+      "name": "Brimstone Bludgeon (transforms Sever)",
+      "variant": "transform",
+      "label_suffix": "transform",
+      "quote": "Transforms your Sever into Brimstone Bludgeon.",
+      "gate_spell": 800710,
+      "learn": [
+        501505
+      ],
+      "cast_in_before": false,
+      "measure_actor": "caster",
+      "metric": "temporary_spell_replacement",
+      "fields": {
+        "spell": 501505
+      },
+      "before_expected": 501505,
+      "expected": 520005,
+      "tolerance": 0,
+      "observe_source": "AscensionXoroth.cpp:238 (Refresh): with 800710 known, Replace(player, 500904, 520005) sets the temporary replacement of every known Sever rank to Brimstone Bludgeon 520005 (the description token @s:520005:0@). Sever rank 8 501505 learned; temporary_spell_replacement(501505) read 501505 before and 520005 after the learn of 800710."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "caster",
+      "trigger_spell": 60235,
+      "wait_ms": 1000,
+      "expire_ms": 1000,
+      "spell": 570727,
+      "name": "Warbringer (transforms Flames of Xoroth)",
+      "variant": "transform",
+      "label_suffix": "transform",
+      "quote": "Transforms your Flames of Xoroth into Warbringer.",
+      "gate_spell": 570727,
+      "learn": [
+        801059
+      ],
+      "specialization": 18,
+      "unlearn_after_specialization": [
+        570727,
+        802586
+      ],
+      "cast_in_before": false,
+      "measure_actor": "caster",
+      "metric": "temporary_spell_replacement",
+      "fields": {
+        "spell": 801059
+      },
+      "before_expected": 801059,
+      "expected": 802586,
+      "tolerance": 0,
+      "observe_source": "AscensionXoroth.cpp:239 (Refresh): with 570727 known, Replace(player, 801059, 802581) sets the temporary replacement of Flames of Xoroth 801059 to the highest known Warbringer rank (the description token @s:802581:0@; the rank at level 60 is 802586, T1 / C-10). temporary_spell_replacement(801059) read 801059 before and 802586 after the learn of 570727."
+    },
+    {
+      "spell": 680944,
+      "name": "Gore (2 charges, 8 sec recharge)",
+      "kind": "charge_recharge",
+      "quote": "2 Charges, 8 sec recharge",
+      "max_charges": 2,
+      "recharge_ms": 8000,
+      "target": "dummy",
+      "weapon_set": "War",
+      "observe_source": "SpellCharges.dbc row 680944 -> SpellChargesCategory.dbc row 46 (MaxCharges 2, RecoveryTime 8000 ms). Spends both charges casting 680944 at the dummy, confirms the third cast refused at 0 charges, and brackets the recharge at 5% (7600 ms still 0, 8400 ms back to 1)."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "dummy",
+      "trigger_spell": 501505,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "spell": 705005,
+      "name": "Fiend (Sever grants a free Infernal Strike)",
+      "variant": "free_strike",
+      "label_suffix": "free_strike",
+      "quote": "now removes the cost of your next",
+      "gate_spell": 705005,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 680197,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionXorothAbilities.cpp:618-619: a Sever cast with 705005 known casts Fiend 680197 (Effect[0] aura 107 SPELLMOD_COST -500 on Infernal Strike, DurationIndex 3) on the caster. A real Sever 501505 at the dummy after learning 705005; the stacks of 680197 are read on the caster, 0 before."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "dummy",
+      "trigger_spell": 800168,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "spell": 520008,
+      "name": "Blood Frenzy (Skulltaker at 4 Demonfire refunds 1)",
+      "variant": "refund_4",
+      "label_suffix": "refund_4",
+      "quote": "now refund 1",
+      "gate_spell": 520008,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 500906,
+        "caster": "caster"
+      },
+      "before_expected": 4,
+      "expected": 1,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionXorothAbilities.cpp:539-540: a Skulltaker 800168 cast with 4 Demonfire stacks and 520008 known gains 1 Demonfire; the cast consumes the 4 stacks (BeginResources removes 500906 at the cast). Demonfire 500906 set to 4 stacks before the cast in both phases (read 4 uncast), 1 stack after it.",
+      "phase_auras": [
+        [
+          500906,
+          4,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "dummy",
+      "trigger_spell": 800168,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "spell": 520008,
+      "name": "Blood Frenzy (Skulltaker at 3 Demonfire refunds nothing)",
+      "variant": "refund_3",
+      "label_suffix": "refund_3",
+      "quote": "now refund 1",
+      "gate_spell": 520008,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 500906,
+        "caster": "caster"
+      },
+      "before_expected": 3,
+      "expected": 0,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionXorothAbilities.cpp:539: the refund needs fire >= 4. Control arm: Demonfire 500906 at 3 stacks before the cast (read 3 uncast); the cast consumes them and nothing is refunded, 0 after.",
+      "phase_auras": [
+        [
+          500906,
+          3,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "dummy",
+      "trigger_spell": 800168,
+      "wait_ms": 300,
+      "expire_ms": 8700,
+      "spell": 706331,
+      "name": "Ripper (a Demonfire spender refreshes a Gore charge)",
+      "variant": "gore_charge",
+      "label_suffix": "gore_charge",
+      "quote": "now refresh a charge of",
+      "gate_spell": 706331,
+      "cast_in_before": false,
+      "learn": [
+        680944
+      ],
+      "setup_casts": [
+        680944
+      ],
+      "setup_in_before": true,
+      "setup_wait_ms": 1500,
+      "phase_auras": [
+        [
+          500906,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_charges",
+      "fields": {
+        "spell": 680944
+      },
+      "before_expected": 1,
+      "expected": 2,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionXorothAbilities.cpp:505-508: the first hit of a Demonfire spender with 706331 known calls RestoreSpellCharge on the highest Gore rank. Gore 680944 (2 charges, SpellChargesCategory 46, recharge 8000 ms) is cast once in both phases (one charge spent, 1 left), then Skulltaker 800168 with 3 Demonfire at the dummy: 1 charge without the passive, 2 with it (the 8 s recharge cannot have run in the 0.6 s between)."
+    },
+    {
+      "spell": 520296,
+      "name": "Knight of the Apocalypse (the first Unleash Pestilence has no cooldown)",
+      "variant": "first_use",
+      "label_suffix": "first_use",
+      "quote": "now triggers no cooldown on it's first use",
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "trigger_spell": 801002,
+      "gate_spell": 520296,
+      "target": "caster",
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 801002
+      },
+      "before_expected": 44000,
+      "expected": 0,
+      "tolerance": 2500,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionXorothAbilities.cpp:594-595: an Unleash Pestilence 801002 cast with 520296 known (ProcChance 100) removes its cooldown (RecoveryTime 45000 ms). The remaining cooldown of 801002 is read 500 ms after a real cast, before the learn (about 45000 less the harness clock, within 2500) and after it (0)."
+    },
+    {
+      "spell": 520296,
+      "name": "Knight of the Apocalypse (a second Unleash Pestilence within 30 sec keeps its cooldown)",
+      "variant": "once_per_30",
+      "label_suffix": "once_per_30",
+      "quote": "can only be reset this way once every 30 sec",
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "trigger_spell": 801002,
+      "gate_spell": 520296,
+      "target": "caster",
+      "cast_in_before": false,
+      "setup_casts": [
+        801002
+      ],
+      "setup_in_before": true,
+      "setup_wait_ms": 1500,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 801002
+      },
+      "before_expected": 44000,
+      "expected": 44000,
+      "tolerance": 2500,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionXorothAbilities.cpp:594-595 (Chance with a 30000 ms cooldown): with 520296 known a first Unleash Pestilence cast (the setup) resets the cooldown and starts the 30 s lock; a second real cast 0.3 s later (the harness clears the cooldown before it) is not reset, so about 44500 ms remain after 500 ms. Without the passive the same two casts leave the same cooldown, so the pair excludes a second reset (0)."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "dummy",
+      "trigger_spell": 501505,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "spell": 800702,
+      "name": "Hellknight (direct Physical damage above 75% health grants a stack)",
+      "variant": "stack_high",
+      "label_suffix": "stack_high",
+      "quote": "all direct Physical damage dealt will grant a stack of",
+      "gate_spell": 800702,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 800703,
+        "caster": "caster"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionXorothEvents.cpp:99-104,192-193: with 800702 known a non-periodic Physical damage event while the caster is above 75% health casts Hellknight 800703 (StackAmount 5) on the caster. One Sever 501505 (one weapon damage hit) at the dummy with the caster at full health: 1 stack."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "dummy",
+      "trigger_spell": 501505,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "spell": 800702,
+      "name": "Hellknight (no stack at or below 75% health)",
+      "variant": "stack_low",
+      "label_suffix": "stack_low",
+      "quote": "While above 75% health",
+      "gate_spell": 800702,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 800703,
+        "caster": "caster"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "caster_health_pct": 70,
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionXorothEvents.cpp:104: the proc needs GetHealthPct() > 75. Control arm: the caster is held at 70% health before the Sever, so no stack of 800703 appears (0)."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "dummy",
+      "trigger_spell": 680944,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "spell": 707390,
+      "name": "Carver (a critical Gore generates 1 additional Demonfire)",
+      "variant": "crit_gore",
+      "label_suffix": "crit_gore",
+      "quote": "now generate 1 additional",
+      "gate_spell": 707390,
+      "force_crit": "melee",
+      "cast_in_before": false,
+      "measure_actor": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 500906,
+        "caster": "caster"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500906,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "707390 (Level 30 passive of the War specialization, known from creation) Effect[0] aura 42 PROC_TRIGGER_SPELL 524912 (SPELL_EFFECT_ASCENSION_MODIFY_AURA_STACKS on Demonfire 500906, +1). A forced-critical Gore 680944 at the dummy generates 1 Demonfire (the claim of 680944) plus the additional 1: 2 stacks after one cast, Demonfire set to 0 before. Control arm crit_gore_plain: a non-critical Gore leaves 1."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "dummy",
+      "trigger_spell": 680944,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "spell": 707390,
+      "name": "Carver (without it a critical Gore generates only 1 Demonfire)",
+      "variant": "plain_gore",
+      "label_suffix": "plain_gore",
+      "quote": "now generate 1 additional",
+      "gate_spell": 60235,
+      "unlearn_before": [
+        707390
+      ],
+      "force_crit": "melee",
+      "measure_actor": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 500906,
+        "caster": "caster"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500906,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "Control arm of crit_gore: Carver 707390 is unlearned at the start of the before phase and not learned again; a forced-critical Gore 680944 at the dummy leaves 1 Demonfire in both phases (the claim of 680944), so the additional Demonfire of crit_gore comes from Carver."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "dummy",
+      "trigger_spell": 800168,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "spell": 704957,
+      "name": "Demonic Blade (a Demonfire spender grants 2 charges of the Gore bonus)",
+      "variant": "charges",
+      "label_suffix": "charges",
+      "quote": "now increase the damage and cost of your next 2",
+      "gate_spell": 704957,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "metric": "aura_charges",
+      "fields": {
+        "spell": 681184,
+        "caster": "caster"
+      },
+      "phase_auras": [
+        [
+          500906,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionXorothAbilities.cpp:510-513 and AscensionXorothAuras.cpp:75-76: the first hit of a Demonfire spender with 704957 known casts Demonic Blade 681184 on the caster, whose lifecycle script sets 2 remaining uses (the tooltip's 'next 2 Gores'). A real Skulltaker 800168 with 3 Demonfire at the dummy; the charges of 681184 are read on the caster, 0 before."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "dummy",
+      "trigger_spell": 800168,
+      "wait_ms": 300,
+      "expire_ms": 17500,
+      "spell": 704957,
+      "name": "Demonic Blade (the second Gore ends it and casts Meatsaw)",
+      "variant": "meatsaw",
+      "label_suffix": "meatsaw",
+      "quote": "you instantly cast",
+      "gate_spell": 704957,
+      "learn": [
+        680944,
+        800340
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 680944,
+          "delay_ms": 1500,
+          "in_before": true,
+          "target": "dummy",
+          "set_power": {
+            "power": 1,
+            "value": 500
+          }
+        },
+        {
+          "spell": 680944,
+          "delay_ms": 1500,
+          "in_before": true,
+          "target": "dummy",
+          "set_power": {
+            "power": 1,
+            "value": 500
+          }
+        }
+      ],
+      "measure_actor": "caster",
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 800340
+      },
+      "phase_auras": [
+        [
+          500906,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionXorothAuras.cpp:140-141: Demonic Blade 681184 removed by default (its 2 uses consumed by the Gore hits, AscensionXorothAbilities.cpp:128-139) casts the highest known Meatsaw rank at the caster. Skulltaker 800168 with 3 Demonfire, then two real Gores 1.5 s apart (the harness clears the Gore cooldown): the cast count of Meatsaw 800340 is 0 without the passive and 1 with it (Gore 680944 and Meatsaw 800340 learned in both phases)."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "dummy",
+      "trigger_spell": 524920,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "spell": 524920,
+      "name": "Burning Blade (lasts 7 attacks with 1 Demonfire consumed)",
+      "variant": "charges_df1",
+      "label_suffix": "charges_df1",
+      "quote": "Lasts for $n attacks",
+      "gate_spell": 524920,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "metric": "aura_charges",
+      "fields": {
+        "spell": 524920,
+        "caster": "caster"
+      },
+      "phase_auras": [
+        [
+          500906,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 7,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "524920 ProcCharges 6 ($n = 6, Spell.dbc) and AscensionXorothAuras.cpp:79-80 (SetRemainingUses(6 + Demonfire consumed)): a real Burning Blade cast (CasterAuraSpell Demonfire 500906) with 1 Demonfire leaves 7 charges on the caster, 0 before. Burning Swings 707632 is not learned."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "dummy",
+      "trigger_spell": 524920,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "spell": 524920,
+      "name": "Burning Blade (lasts 9 attacks with 3 Demonfire consumed)",
+      "variant": "charges_df3",
+      "label_suffix": "charges_df3",
+      "quote": "Lasts for $n attacks",
+      "gate_spell": 524920,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "metric": "aura_charges",
+      "fields": {
+        "spell": 524920,
+        "caster": "caster"
+      },
+      "phase_auras": [
+        [
+          500906,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 9,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "524920 ProcCharges 6 ($n = 6, Spell.dbc) and AscensionXorothAuras.cpp:79-80 (SetRemainingUses(6 + Demonfire consumed)): a real Burning Blade cast (CasterAuraSpell Demonfire 500906) with 3 Demonfire leaves 9 charges on the caster, 0 before. Burning Swings 707632 is not learned."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "dummy",
+      "trigger_spell": 800168,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "spell": 560633,
+      "name": "Pestilence Unbound (a spender at 6 Demonfire unleashes Pestilence of Death)",
+      "variant": "unleash_cast",
+      "label_suffix": "unleash_cast",
+      "quote": "you now unleash your active",
+      "gate_spell": 560633,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 801055
+      },
+      "phase_auras": [
+        [
+          500906,
+          6,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          801054,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionXorothAbilities.cpp:543-544: a spender cast with 6 Demonfire and 560633 known calls Unleash(player, player, 0.5), which casts the unleash spell of the active Pestilence (Pestilence of Death 801054 -> Unleash Death 801055, AscensionXoroth.cpp:285-287) at every enemy within 10 yd. Skulltaker 800168 with 6 Demonfire and Pestilence of Death set on the caster: the cast count of 801055 is 1 with the dummy in range, 0 before."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "dummy",
+      "trigger_spell": 800168,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "spell": 560633,
+      "name": "Pestilence Unbound (no unleash below 6 Demonfire)",
+      "variant": "unleash_cast_5",
+      "label_suffix": "unleash_cast_5",
+      "quote": "you now unleash your active",
+      "gate_spell": 560633,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 801055
+      },
+      "phase_auras": [
+        [
+          500906,
+          5,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          801054,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionXorothAbilities.cpp:543: the unleash needs exactly 6 Demonfire. Control arm: Skulltaker with 5 Demonfire casts no Unleash Death 801055 (0)."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "dummy",
+      "trigger_spell": 520005,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "spell": 520005,
+      "name": "Brimstone Bludgeon (unleashes the active Pestilence)",
+      "variant": "unleash_cast",
+      "label_suffix": "unleash_cast",
+      "quote": "Unleashes your active",
+      "gate_spell": 800710,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 801055
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          801054,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionXorothAbilities.cpp:581-582: a Brimstone Bludgeon 520005 cast calls Unleash(player, player) at full strength, which casts Unleash Death 801055 for the active Pestilence of Death 801054 at every enemy within 10 yd. A real Bludgeon with Pestilence of Death set on the caster: 1 cast of 801055 with the dummy in range, 0 before."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "caster",
+      "trigger_spell": 524913,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "spell": 524913,
+      "name": "Decimation (5 charges)",
+      "variant": "charges",
+      "label_suffix": "charges",
+      "quote": "Your next 5",
+      "gate_spell": 524913,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "metric": "aura_charges",
+      "fields": {
+        "spell": 524913,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "524913 ProcCharges 5 (Spell.dbc, 'next 5') and AscensionXorothAuras.cpp:77-78 (SetRemainingUses 5): a real cast of Decimation leaves 5 charges on the caster, 0 before."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "dummy",
+      "trigger_spell": 524913,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "spell": 524913,
+      "name": "Decimation (five Skulltakers: 5 critical hits)",
+      "variant": "all_crit",
+      "label_suffix": "all_crit",
+      "quote": "is guaranteed to critically strike",
+      "gate_spell": 524913,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "learn": [
+        800168
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 800168,
+          "delay_ms": 300,
+          "target": "dummy"
+        },
+        {
+          "spell": 800168,
+          "delay_ms": 1500,
+          "target": "dummy"
+        },
+        {
+          "spell": 800168,
+          "delay_ms": 1500,
+          "target": "dummy"
+        },
+        {
+          "spell": 800168,
+          "delay_ms": 1500,
+          "target": "dummy"
+        },
+        {
+          "spell": 800168,
+          "delay_ms": 1500,
+          "target": "dummy"
+        }
+      ],
+      "measure_actor": "caster",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 800168,
+        "critical": true
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 5,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionXorothAbilities.cpp:356-357,388-389: while the Decimation 524913 aura holds charges a Skulltaker 800168 hit is critical (OnSpellCritChance 100, result.crit). A real Decimation cast, then five real Skulltakers at the dummy (Demonfire set by the harness before each): 5 critical and 0 non-critical Skulltaker hits, without the cast none; spell penetration 823764 on the caster. The five Skulltakers use the five charges (AscensionXorothAbilities.cpp:128-139)."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "dummy",
+      "trigger_spell": 524913,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "spell": 524913,
+      "name": "Decimation (five Skulltakers: 0 non-critical hits)",
+      "variant": "no_plain",
+      "label_suffix": "no_plain",
+      "quote": "is guaranteed to critically strike",
+      "gate_spell": 524913,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "learn": [
+        800168
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 800168,
+          "delay_ms": 300,
+          "target": "dummy"
+        },
+        {
+          "spell": 800168,
+          "delay_ms": 1500,
+          "target": "dummy"
+        },
+        {
+          "spell": 800168,
+          "delay_ms": 1500,
+          "target": "dummy"
+        },
+        {
+          "spell": 800168,
+          "delay_ms": 1500,
+          "target": "dummy"
+        },
+        {
+          "spell": 800168,
+          "delay_ms": 1500,
+          "target": "dummy"
+        }
+      ],
+      "measure_actor": "caster",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 800168,
+        "critical": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionXorothAbilities.cpp:356-357,388-389: while the Decimation 524913 aura holds charges a Skulltaker 800168 hit is critical (OnSpellCritChance 100, result.crit). A real Decimation cast, then five real Skulltakers at the dummy (Demonfire set by the harness before each): 0 critical and 5 non-critical Skulltaker hits, without the cast none; spell penetration 823764 on the caster. The five Skulltakers use the five charges (AscensionXorothAbilities.cpp:128-139)."
+    },
+    {
+      "kind": "hit_ratio",
+      "weapon_set": "War",
+      "target": "dummy",
+      "trigger_spell": 60235,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "spell": 524913,
+      "name": "Decimation (the critical Skulltaker deals 100% more damage)",
+      "variant": "damage",
+      "label_suffix": "damage",
+      "quote": "increased damage",
+      "observe_spell": 800168,
+      "learn": [
+        800168
+      ],
+      "cast_power": 200,
+      "force_crit": "melee",
+      "critical": true,
+      "trials": 320,
+      "parts": 4,
+      "min_trials": 320,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            500906,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            500906,
+            1
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 524913,
+            "target": "caster"
+          }
+        ],
+        "casts_wait_ms": 300
+      },
+      "void_on_cast_failure": true,
+      "expected": 2.0,
+      "expected_source": "Tooltip 524913: 'guaranteed to critically strike for 100% (25% vs players) increased damage'; AscensionXorothAbilities.cpp:390-391 applies x2.0 against a non-player. Skulltaker 800168 critical hits at the dummy with 1 Demonfire in both arms (forced critical melee rating), without and with a real Decimation cast before every trial: x2.0 on a creature (the 25% player case is not measured)."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "caster",
+      "trigger_spell": 60235,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "spell": 704953,
+      "name": "Chop Shop (5 Demon's Blood: Sever critical chance +5%)",
+      "variant": "blood_stacks",
+      "label_suffix": "blood_stacks",
+      "quote": "now increases the critical strike chance of",
+      "gate_spell": 704953,
+      "metric": "spell_done_crit_chance_scripted",
+      "fields": {
+        "spell": 501505,
+        "target": "dummy"
+      },
+      "select_dummy": true,
+      "learn": [
+        501505
+      ],
+      "phase_auras": [
+        [
+          800999,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 5,
+      "expected_gain": 5,
+      "tolerance": 0.05,
+      "observe_source": "704953 Effect[1] aura 107 ADD_FLAT_MODIFIER SPELLMOD_CRITICAL_CHANCE, BasePoints 0 + 1 = 1% ($s2) per stack of Demon's Blood 800999 (M-2-6 item 1; the effect is zeroed by AscensionXorothContracts.cpp:299-312 and AscensionXoroth.cpp:218-219 sets effect 0 to the Demonfire 500906 count). Scripted spell-done crit chance of Sever 501505 against the dummy before and after the learn of 704953, with 5 stacks of Demon's Blood 800999 on the caster: +5."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "caster",
+      "trigger_spell": 60235,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "spell": 704953,
+      "name": "Chop Shop (5 Demonfire: Sever critical chance +0%)",
+      "variant": "demonfire_stacks",
+      "label_suffix": "demonfire_stacks",
+      "quote": "now increases the critical strike chance of",
+      "gate_spell": 704953,
+      "metric": "spell_done_crit_chance_scripted",
+      "fields": {
+        "spell": 501505,
+        "target": "dummy"
+      },
+      "select_dummy": true,
+      "learn": [
+        501505
+      ],
+      "phase_auras": [
+        [
+          500906,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 0,
+      "expected_gain": 0,
+      "tolerance": 0.05,
+      "observe_source": "704953 Effect[1] aura 107 ADD_FLAT_MODIFIER SPELLMOD_CRITICAL_CHANCE, BasePoints 0 + 1 = 1% ($s2) per stack of Demon's Blood 800999 (M-2-6 item 1; the effect is zeroed by AscensionXorothContracts.cpp:299-312 and AscensionXoroth.cpp:218-219 sets effect 0 to the Demonfire 500906 count). Scripted spell-done crit chance of Sever 501505 against the dummy before and after the learn of 704953, with 5 stacks of Demonfire 500906 and no Demon's Blood: the tooltip names Demon's Blood only, so +0 (a read of +5 is the defect)."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "caster",
+      "trigger_spell": 60235,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "spell": 707388,
+      "name": "Consuming Blade (Gore critical strike chance +30%)",
+      "variant": "crit_gore",
+      "label_suffix": "crit_gore",
+      "quote": "Increases the critical strike chance of",
+      "gate_spell": 707388,
+      "metric": "spell_done_crit_chance_scripted",
+      "fields": {
+        "spell": 680944,
+        "target": "dummy"
+      },
+      "select_dummy": true,
+      "learn": [
+        680944
+      ],
+      "before_expected": 0,
+      "expected": 30,
+      "expected_gain": 30,
+      "tolerance": 0.05,
+      "observe_source": "707388 Effect[0] aura 107 ADD_FLAT_MODIFIER SPELLMOD_CRITICAL_CHANCE (misc 7), BasePoints 29 + 1 = +30% ($s1; Spell.dbc, which governs over a code constant). Scripted spell-done crit chance of Gore 680944 against the dummy before and after the learn: +30 expected (the contract AscensionXorothContracts.cpp:347-355 rewrites the points to 25)."
+    },
+    {
+      "spell": 706501,
+      "name": "Absolutism (Meatsaw ignores 10% of the target's Armor)",
+      "kind": "hit_ratio",
+      "variant": "ignores_armor",
+      "label_suffix": "ignores_armor",
+      "quote": "now ignores",
+      "observe_spell": 578119,
+      "learn": [
+        578119
+      ],
+      "cast_power": 600,
+      "weapon_set": "War",
+      "target": "dummy",
+      "critical": false,
+      "trials": 150,
+      "parts": 5,
+      "control": {
+        "auras": [
+          [
+            37643,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            5000
+          ]
+        ],
+        "aura_amounts": [
+          [
+            37643,
+            0,
+            19900
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            37643,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            5000
+          ]
+        ],
+        "aura_amounts": [
+          [
+            37643,
+            0,
+            19900
+          ]
+        ],
+        "learn": [
+          706501
+        ]
+      },
+      "void_on_cast_failure": true,
+      "expected": 1.05279,
+      "expected_source": "706501 Effect[0] (rewritten by AscensionXorothContracts.cpp:381-392 to aura 338 SPELL_AURA_ASCENSION_MOD_IGNORE_ARMOR_PCT, class mask Meatsaw) BasePoints -11 + 1 = -10 in the DBC, 10% ($s1). Armor model of the Felsworn Fel Haze 803903 entry: Lesser Armor 673 set to 5000 on the dummy (armor 528 + 5000 = 5528), Increase Damage 37643 at 19900 on the caster, classic mitigation damage kept = K / (armor + K), K = 5500 at level 60 (Unit.cpp CalcArmorReducedDamage, floor of the armor after the percent): ignoring 10% leaves floor(4975.2) = 4975, so the mean hit ratio is (5528 + 5500) / (4975 + 5500) = 1.0528 (+5.28%). The expected value comes from the DBC amount and the armor formula, never from a run."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 524920,
+      "name": "Burning Blade (armor penetration +30% while active)",
+      "variant": "armor_penetration",
+      "label_suffix": "armor_penetration",
+      "quote": "increasing your Armor penetration by $s2%",
+      "observe_spell": 501505,
+      "learn": [
+        501505
+      ],
+      "cast_power": 200,
+      "weapon_set": "War",
+      "target": "dummy",
+      "critical": false,
+      "trials": 150,
+      "parts": 5,
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": [
+          [
+            37643,
+            1
+          ],
+          [
+            500906,
+            0
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            5000
+          ]
+        ],
+        "aura_amounts": [
+          [
+            37643,
+            0,
+            19900
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            37643,
+            1
+          ],
+          [
+            500906,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            5000
+          ]
+        ],
+        "aura_amounts": [
+          [
+            37643,
+            0,
+            19900
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 524920,
+            "target": "caster"
+          }
+        ],
+        "casts_wait_ms": 300
+      },
+      "expected": 1.111111,
+      "expected_source": "524920 Effect[1] aura 280 SPELL_AURA_MOD_ARMOR_PENETRATION_PCT, BasePoints 29 + 1 = 30% ($s2). Engine armor penetration cap (Unit.cpp CalcArmorReducedDamage; the Bloodmage Barely Human 504254 armor_penetration entry): the penetration removes p x (armor + K) / 3 of an armor of at least (armor + K) / 3, so with Lesser Armor 673 at 5000 on the dummy (armor 5528) and K = 5500 the mean hit ratio is 1 / (1 - p / 3) = 1.1111 for p = 0.30. Sever 501505 non-critical hits at the dummy with Demonfire 0 in the control arm, and in the treatment arm a real Burning Blade 524920 (its Demonfire precondition set to 1, consumed by the cast) before every trial; the expected value comes from the DBC amount and the formula, never from a run."
     }
   ],
   "player_observations": [],
