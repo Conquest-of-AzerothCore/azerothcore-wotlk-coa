@@ -1724,6 +1724,554 @@
       "cast_in_before": false,
       "void_on_cast_failure": true,
       "observe_source": "Moonflow 575038 (rank of 575030) cast inside Lunar Eclipse: Lunar Eclipse 800386 cast for real on the caster (S4 fixture, Lunar Phase 802985 set to 4 stacks because AscensionStarcallerAbilities.cpp:165 refuses it under 4), the spell script value 800386 makes the cast consume the Scattered Star of every enemy in combat within 30 yd (Abilities.cpp:396-405 StartConsume, AscensionStarcallerAuras.cpp:155-157 ticks Consume 804716 which calls Consume() AscensionStarcaller.cpp:221-233). Light of the Naaru 41394 cast at the dummy first puts the dummy in combat with the caster (claim 54 recipe). One Scattered Star 804378 on the dummy owned by the caster (set_aura); 823764 removes resists and Thundering Strikes 16255 is held at -100 percent crit so the hit is never critical (Ranger 524600 shape). AscensionStarcaller.cpp:233 multiplies by 2 while 574360 is active: uint32(2564 x .08f x 2) = 410."
+    },
+    {
+      "spell": 575334,
+      "name": "Prayer of Elune (heal without bonus healing)",
+      "kind": "metric_delta",
+      "variant": "heal_base",
+      "label_suffix": "heal_base",
+      "quote": "Say a prayer to Elune, healing up to $i allies within $a1 yds",
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 575334,
+      "target": "caster",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 575334,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 521.0,
+      "tolerance": 41.0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "observe_source": "Thundering Strikes 16255 is held at -100 percent crit (phase_aura_amounts) so no heal is critical (Ranger 524600 shape, lot A star_damage). Prayer of Elune 575334 Effect[0] SPELL_EFFECT_HEAL BasePoints 497, DieSides 47, RealPointsPerLevel 4.88558 over BaseLevel 60 (level 60: no level term): 498..544, mean 521 (the reader value of 575334 effect_value e0 #2 read 521.09 over 45 reads); coefficient row {575334, 0, healing 0.275697} equals the tooltip $bh*0.275697; the last factor (100+$887014ppl3)/100 reads 1 (the e0 #2 verdict matches 521). One real cast on the caster alone: one heal of the mean 521."
+    },
+    {
+      "spell": 575334,
+      "name": "Prayer of Elune (heal with +1000 bonus healing)",
+      "kind": "metric_delta",
+      "variant": "heal_bh",
+      "label_suffix": "heal_bh",
+      "quote": "Say a prayer to Elune, healing up to $i allies within $a1 yds",
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 575334,
+      "target": "caster",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          10030,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 575334,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 796.7,
+      "tolerance": 41.0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "observe_source": "Thundering Strikes 16255 is held at -100 percent crit (phase_aura_amounts) so no heal is critical (Ranger 524600 shape, lot A star_damage). QA Test +1000 SP 10030 (Effect[0] aura 345 ASCENSION_MOD_SPELL_POWER_FLAT misc 127, Effect[1] aura 135 MOD_HEALING_DONE misc 126, both 999 + 1 = 1000) adds 1000 healing power to the caster; ModifySpellEffectBaseValue adds row.healing x HealingPower(arcane) inside CalcValue (AscensionStarcallerContracts.cpp:325-336, coefficient row in AscensionStarcallerData.h). Prayer of Elune 575334 Effect[0] SPELL_EFFECT_HEAL BasePoints 497, DieSides 47, RealPointsPerLevel 4.88558 over BaseLevel 60 (level 60: no level term): 498..544, mean 521 (the reader value of 575334 effect_value e0 #2 read 521.09 over 45 reads); coefficient row {575334, 0, healing 0.275697} equals the tooltip $bh*0.275697; the last factor (100+$887014ppl3)/100 reads 1 (the e0 #2 verdict matches 521). 521 + 0.275697 x 1000 = 796.7."
+    },
+    {
+      "spell": 575038,
+      "name": "Moonflow (heal without bonus healing)",
+      "kind": "metric_delta",
+      "variant": "heal_base",
+      "label_suffix": "heal_base",
+      "quote": "Send forth moonwell waters to all nearby party and raid members, healing them for",
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 575038,
+      "target": "caster",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 575038,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 833.0,
+      "tolerance": 66.0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "observe_source": "Thundering Strikes 16255 is held at -100 percent crit (phase_aura_amounts) so no heal is critical (Ranger 524600 shape, lot A star_damage). Moonflow 575038 Effect[0] SPELL_EFFECT_HEAL BasePoints 795, DieSides 75, RealPointsPerLevel 2.436 over BaseLevel 60: 796..870, mean 833 (sigma 21.7); coefficient row {575038, 0, healing 0.696} equals the tooltip $BH*0.696. The tooltip formula has a stray ) (ADR 0994) and cannot be read by the reader, so the two terms are judged by these heals. "
+    },
+    {
+      "spell": 575038,
+      "name": "Moonflow (heal with +1000 bonus healing)",
+      "kind": "metric_delta",
+      "variant": "heal_bh",
+      "label_suffix": "heal_bh",
+      "quote": "Send forth moonwell waters to all nearby party and raid members, healing them for",
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 575038,
+      "target": "caster",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          10030,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 575038,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1529.0,
+      "tolerance": 66.0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "observe_source": "Thundering Strikes 16255 is held at -100 percent crit (phase_aura_amounts) so no heal is critical (Ranger 524600 shape, lot A star_damage). QA Test +1000 SP 10030 (Effect[0] aura 345 ASCENSION_MOD_SPELL_POWER_FLAT misc 127, Effect[1] aura 135 MOD_HEALING_DONE misc 126, both 999 + 1 = 1000) adds 1000 healing power to the caster; ModifySpellEffectBaseValue adds row.healing x HealingPower(arcane) inside CalcValue (AscensionStarcallerContracts.cpp:325-336, coefficient row in AscensionStarcallerData.h). Moonflow 575038 Effect[0] SPELL_EFFECT_HEAL BasePoints 795, DieSides 75, RealPointsPerLevel 2.436 over BaseLevel 60: 796..870, mean 833 (sigma 21.7); coefficient row {575038, 0, healing 0.696} equals the tooltip $BH*0.696. The tooltip formula has a stray ) (ADR 0994) and cannot be read by the reader, so the two terms are judged by these heals. 833 + 0.696 x 1000 = 1529."
+    },
+    {
+      "spell": 575334,
+      "name": "Prayer of Elune (heals at most 12 allies)",
+      "kind": "metric_delta",
+      "variant": "raid_cap",
+      "label_suffix": "raid_cap",
+      "quote": "Say a prayer to Elune, healing up to $i allies within $a1 yds",
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 575334,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "health",
+      "fields": {},
+      "before_expected": 15768,
+      "expected": 22020,
+      "expected_gain": 6252,
+      "tolerance": 250,
+      "caster_health": [
+        1000,
+        5000
+      ],
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 13,
+        "sum_all_players": true,
+        "ally_health": [
+          1000,
+          5000
+        ],
+        "control_wait": true,
+        "reach_source": "575334 Effect[0] TargetA 56 TARGET_UNIT_CASTER_AREA_RAID, EffectRadiusIndex 23 (40 yd, $a1): the raid area selection reaches every grouped player within 40 yd, subgroups 2..4 included, and keeps at most MaxAffectedTargets (12)"
+      },
+      "observe_source": "$i = 12 (Spell.dbc 575334 MaxAffectedTargets = 12). A 14-player schema-2 raid (caster + ally..ally13, two above the cap, the Sacred Grove 800180 raid_cap_12 shape), every player set to 1000 of 5000 health, the summed health read after the same interval with and without the cast (control_wait): the uncast control reads 15768 (14000 + the natural regeneration of 14 players, 1768, identical in both diagnostic runs), the cast phase gains 12 x 521 = 6252 (498..544 per target, never critical: Thundering Strikes 16255 held at -100 percent crit; sigma of the sum 47) on top of the same regeneration. The tolerance 250 excludes 11 targets (5731) and 13 (6773) by 521 each; a diagnostic with per-target heal counts (14 reads of spell_heal_count on the caster, one per player) read 12 healed and two not (ally5, ally12)."
+    },
+    {
+      "spell": 801990,
+      "name": "Hand of Elune (heal scales with maximum mana)",
+      "kind": "metric_delta",
+      "variant": "heal_base",
+      "label_suffix": "heal_base",
+      "quote": "Envelop an ally in Elune's grace, healing them",
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 801990,
+      "target": "caster",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 801990,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 690.1,
+      "tolerance": 15.0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "observe_source": "Thundering Strikes 16255 is held at -100 percent crit (phase_aura_amounts) so no heal is critical (Ranger 524600 shape, lot A star_damage). Hand of Elune 801990 Effect[0] SPELL_EFFECT_HEAL BasePoints 299, DieSides 12: 300..311, mean 305.5; the Starcaller coefficient row {801990, 0, mana 0.15, healing 0.476} adds 0.15 x maximum mana (2564, max_power of the reference character) = 384.6 and 0.476 x healing power (AscensionStarcallerContracts.cpp:325-336); the tooltip's $m1*$<scalingbp> reads 305.5 x scalingbp(60) (0.9873 in the tooltip tests, unverified against the client) = 301.6, 4 points under the server mean, inside the tolerance. ",
+      "learn": [
+        801990
+      ]
+    },
+    {
+      "spell": 801990,
+      "name": "Hand of Elune (heal with +1000 spell power)",
+      "kind": "metric_delta",
+      "variant": "heal_bh",
+      "label_suffix": "heal_bh",
+      "quote": "Envelop an ally in Elune's grace, healing them",
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 801990,
+      "target": "caster",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          10030,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 801990,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1166.1,
+      "tolerance": 15.0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "observe_source": "Thundering Strikes 16255 is held at -100 percent crit (phase_aura_amounts) so no heal is critical (Ranger 524600 shape, lot A star_damage). QA Test +1000 SP 10030 (Effect[0] aura 345 ASCENSION_MOD_SPELL_POWER_FLAT misc 127, Effect[1] aura 135 MOD_HEALING_DONE misc 126, both 999 + 1 = 1000) adds 1000 healing power to the caster; ModifySpellEffectBaseValue adds row.healing x HealingPower(arcane) inside CalcValue (AscensionStarcallerContracts.cpp:325-336, coefficient row in AscensionStarcallerData.h). Hand of Elune 801990 Effect[0] SPELL_EFFECT_HEAL BasePoints 299, DieSides 12: 300..311, mean 305.5; the Starcaller coefficient row {801990, 0, mana 0.15, healing 0.476} adds 0.15 x maximum mana (2564, max_power of the reference character) = 384.6 and 0.476 x healing power (AscensionStarcallerContracts.cpp:325-336); the tooltip's $m1*$<scalingbp> reads 305.5 x scalingbp(60) (0.9873 in the tooltip tests, unverified against the client) = 301.6, 4 points under the server mean, inside the tolerance. ",
+      "learn": [
+        801990
+      ]
+    },
+    {
+      "spell": 300237,
+      "name": "Elune's Favor (Hand of Elune heals 50 percent more over 10 seconds)",
+      "kind": "metric_delta",
+      "variant": "favor_hand",
+      "label_suffix": "favor_hand",
+      "quote": "Hand of Elune and Touch of Moonlight now heal for an additional",
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 801990,
+      "target": "caster",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 524703,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 345.05,
+      "tolerance": 20.0,
+      "wait_ms": 14500,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "observe_source": "Thundering Strikes 16255 is held at -100 percent crit (phase_aura_amounts) so no heal is critical (Ranger 524600 shape, lot A star_damage). Elune's Favor 300237 Effect[0] aura 354 (EffectTriggerSpell 524703) is the passive; Hand of Elune and Touch of Moonlight casts (Any(info, {801990, 574328}), AscensionStarcallerAbilities.cpp:358-361) Copy(player, target, 524703, healing / 10): the periodic heal 524703 (PERIODIC_HEAL, EffectAmplitude 2000, DurationIndex 1 = 10000 ms, so five ticks) carries healing / 10 per tick, which is 5 x 10 = 50 percent of the heal over 10 seconds, the tooltip's ($524703d*1000/$524703t1)*$m1 = (10000/2000) x 10 = 50. 524703 has no coefficient (SPELL_ATTR3_IGNORE_CASTER_MODIFIERS, SPELL_ATTR6_IGNORE_CASTER_DAMAGE_MODIFIERS). The caster is held at 1000 of 5000 health so the whole heal is effective (the copy is made from the healing of the hit result, OnSpellHitResult at AscensionStarcallerAbilities.cpp:267). Hand of Elune heals 690.1 on average (heal_base entry of 801990), five ticks of floor(heal / 10) = 69: 345.",
+      "gate_spell": 300237,
+      "learn": [
+        801990
+      ],
+      "caster_health": [
+        1000,
+        5000
+      ]
+    },
+    {
+      "spell": 300237,
+      "name": "Elune's Favor (Touch of Moonlight heals 50 percent more over 10 seconds)",
+      "kind": "metric_delta",
+      "variant": "favor_touch",
+      "label_suffix": "favor_touch",
+      "quote": "Hand of Elune and Touch of Moonlight now heal for an additional",
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 574328,
+      "target": "caster",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 524703,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 120.85,
+      "tolerance": 15.0,
+      "wait_ms": 14500,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "observe_source": "Thundering Strikes 16255 is held at -100 percent crit (phase_aura_amounts) so no heal is critical (Ranger 524600 shape, lot A star_damage). Elune's Favor 300237 Effect[0] aura 354 (EffectTriggerSpell 524703) is the passive; Hand of Elune and Touch of Moonlight casts (Any(info, {801990, 574328}), AscensionStarcallerAbilities.cpp:358-361) Copy(player, target, 524703, healing / 10): the periodic heal 524703 (PERIODIC_HEAL, EffectAmplitude 2000, DurationIndex 1 = 10000 ms, so five ticks) carries healing / 10 per tick, which is 5 x 10 = 50 percent of the heal over 10 seconds, the tooltip's ($524703d*1000/$524703t1)*$m1 = (10000/2000) x 10 = 50. 524703 has no coefficient (SPELL_ATTR3_IGNORE_CASTER_MODIFIERS, SPELL_ATTR6_IGNORE_CASTER_DAMAGE_MODIFIERS). The caster is held at 1000 of 5000 health so the whole heal is effective (the copy is made from the healing of the hit result, OnSpellHitResult at AscensionStarcallerAbilities.cpp:267). Touch of Moonlight 574328 Effect[0] BasePoints 30, DieSides 3 (31..33, mean 32) + 0.08 x 2564 maximum mana (205.1) + 0.1 x ranged attack power 46 (4.6) = 241.7 on average (coefficient row {574328, 0, rap 0.1, mana 0.08, healing 0.2}); five ticks of floor(heal / 10) = 24: 120.",
+      "gate_spell": 300237,
+      "learn": [
+        574328
+      ],
+      "caster_health": [
+        1000,
+        5000
+      ]
+    },
+    {
+      "spell": 802203,
+      "name": "Aspect of the Goddess (consuming a Scattered Star heals the allies around the target)",
+      "kind": "metric_delta",
+      "variant": "heal_base",
+      "label_suffix": "heal_base",
+      "quote": "consuming Scattered Stars now heals up to",
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 575038,
+      "target": "caster",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          802985,
+          4,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 801401,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 80.47,
+      "tolerance": 2.0,
+      "wait_ms": 5000,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "observe_source": "Thundering Strikes 16255 is held at -100 percent crit (phase_aura_amounts) so no heal is critical (Ranger 524600 shape, lot A star_damage). Aspect of the Goddess 802203 cast for real on the caster, then Lunar Eclipse 800386 (S4 fixture, Lunar Phase 802985 set to 4 stacks), then Moonflow 575038 consumes the Scattered Star set on the dummy (Light of the Naaru 41394 at the dummy first puts it in combat with the caster; claim 54 recipe); Consume() (AscensionStarcaller.cpp:221-258) then casts Aspect of the Goddess' heal 801401 on every valid ally within 15 yd of the dummy that is the player or in its raid, up to MaxAffectedTargets 5 (801401 retargeted to TARGET_UNIT_TARGET_ALLY, Contracts.cpp:126-132). The dummy stands 10 yd from the caster, so the caster itself is the one candidate. 801401 Effect[0] SPELL_EFFECT_HEAL BasePoints 30, DieSides 2 (31..32, mean 31.5), RealPointsPerLevel 0.85 over BaseLevel 11 (49 levels: 41.65): 73.15 on average, the reader's value for 802203 effect_value 801401e0 #2, times 1.1: Aspect of the Goddess 802203 Effect[0] aura 136 MOD_HEALING_DONE_PERCENT +10 (BasePoints 9 + 1, 'your healing done is increased by $s1%') applies to the heal while the Aspect is cast, so the expectation is 73.15 x 1.1 = 80.47 and (73.15 + 0.149749 x 1000) x 1.1 = 245.1 with +1000 healing. ",
+      "select_dummy": true,
+      "dummy_distance": 10,
+      "setup_casts": [
+        41394,
+        802203,
+        800386
+      ],
+      "setup_cast_targets": [
+        "dummy",
+        "caster",
+        "caster"
+      ],
+      "setup_wait_ms": 1500
+    },
+    {
+      "spell": 802203,
+      "name": "Aspect of the Goddess (the consume heal with +1000 spell power)",
+      "kind": "metric_delta",
+      "variant": "heal_bh",
+      "label_suffix": "heal_bh",
+      "quote": "consuming Scattered Stars now heals up to",
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 575038,
+      "target": "caster",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          10030,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          802985,
+          4,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 801401,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 245.1,
+      "tolerance": 3.0,
+      "wait_ms": 5000,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "observe_source": "Thundering Strikes 16255 is held at -100 percent crit (phase_aura_amounts) so no heal is critical (Ranger 524600 shape, lot A star_damage). QA Test +1000 SP 10030 (Effect[0] aura 345 ASCENSION_MOD_SPELL_POWER_FLAT misc 127, Effect[1] aura 135 MOD_HEALING_DONE misc 126, both 999 + 1 = 1000) adds 1000 healing power to the caster; ModifySpellEffectBaseValue adds row.healing x HealingPower(arcane) inside CalcValue (AscensionStarcallerContracts.cpp:325-336, coefficient row in AscensionStarcallerData.h). Aspect of the Goddess 802203 cast for real on the caster, then Lunar Eclipse 800386 (S4 fixture, Lunar Phase 802985 set to 4 stacks), then Moonflow 575038 consumes the Scattered Star set on the dummy (Light of the Naaru 41394 at the dummy first puts it in combat with the caster; claim 54 recipe); Consume() (AscensionStarcaller.cpp:221-258) then casts Aspect of the Goddess' heal 801401 on every valid ally within 15 yd of the dummy that is the player or in its raid, up to MaxAffectedTargets 5 (801401 retargeted to TARGET_UNIT_TARGET_ALLY, Contracts.cpp:126-132). The dummy stands 10 yd from the caster, so the caster itself is the one candidate. 801401 Effect[0] SPELL_EFFECT_HEAL BasePoints 30, DieSides 2 (31..32, mean 31.5), RealPointsPerLevel 0.85 over BaseLevel 11 (49 levels: 41.65): 73.15 on average, the reader's value for 802203 effect_value 801401e0 #2, times 1.1: Aspect of the Goddess 802203 Effect[0] aura 136 MOD_HEALING_DONE_PERCENT +10 (BasePoints 9 + 1, 'your healing done is increased by $s1%') applies to the heal while the Aspect is cast, so the expectation is 73.15 x 1.1 = 80.47 and (73.15 + 0.149749 x 1000) x 1.1 = 245.1 with +1000 healing. ",
+      "select_dummy": true,
+      "dummy_distance": 10,
+      "setup_casts": [
+        41394,
+        802203,
+        800386
+      ],
+      "setup_cast_targets": [
+        "dummy",
+        "caster",
+        "caster"
+      ],
+      "setup_wait_ms": 1500
     }
   ],
   "player_observations": [],
