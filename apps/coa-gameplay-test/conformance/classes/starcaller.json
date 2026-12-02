@@ -4919,6 +4919,76 @@
       "attempts": 1,
       "margin_ms": 50,
       "observe_source": "300258 Effect[1] aura 232 SPELL_AURA_MECHANIC_DURATION_MOD MiscValue 3 (MECHANIC_DISARM), BasePoints -26 + 1 = -25% ($s3). Vehicle Disarm 13534 (Mechanic 3, DurationIndex 1 = 10000 ms; the Templar 705271 and Sun Cleric 807507 precedent) cast once per phase by the striker 36 at the caster: 7500 ms expected."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 300262,
+      "name": "Universal Power (Aspect of the Cosmos slow stacks 3 times)",
+      "variant": "slow_stacks",
+      "label_suffix": "slow_stacks",
+      "quote": "Your Aspect of the Cosmos now stacks 1 additional time.",
+      "trigger_spell": 801124,
+      "gate_spell": 300262,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 801124,
+        "caster": "caster"
+      },
+      "setup_casts": [
+        801124,
+        801124,
+        801124
+      ],
+      "setup_wait_ms": 1500,
+      "before_expected": 2,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 11000,
+      "void_on_cast_failure": true,
+      "observe_source": "300262 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, MiscValue 31 (SPELLMOD_MAX_AURA_STACKS), BasePoints 0 + DieSides 1 = +1, EffectSpellClassMask[2] 1073741824 matching Aspect of the Cosmos 801124 SpellFamilyFlags[2] 1073743872 (Aura::ModStackAmount reads the cap through SpellInfo::CalcMaxAuraStacks). Aspect of the Cosmos 801124 (the slow 801123 procs) has StackAmount 2, DurationIndex 1 (10000 ms). Four casts of 801124 at the dummy 1500 ms apart, then its aura_stacks from the caster: 2 without the passive (control phase), 3 with it.",
+      "cast_power": 2000,
+      "weapon_set": "Sentinel",
+      "dummy_distance": 20
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 800508,
+      "name": "Galaxy (Scattered Stars stack 6 times)",
+      "variant": "star_stacks",
+      "label_suffix": "star_stacks",
+      "quote": "Your Scattered Stars can now stack $s1 additional times.",
+      "trigger_spell": 804378,
+      "gate_spell": 800508,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804378,
+        "caster": "caster"
+      },
+      "setup_casts": [
+        804378,
+        804378,
+        804378,
+        804378,
+        804378,
+        804378,
+        804378
+      ],
+      "setup_wait_ms": 1500,
+      "before_expected": 4,
+      "expected": 6,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 31000,
+      "void_on_cast_failure": true,
+      "observe_source": "800508 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, MiscValue 31 (SPELLMOD_MAX_AURA_STACKS), BasePoints 1 + DieSides 1 = +2 ($s1 = 2 in the C0 compare), EffectSpellClassMask[1] 2048. Scattered Stars 804378 has StackAmount 4, DurationIndex 9 (30000 ms). Eight casts of 804378 at the dummy 1500 ms apart (12 s, inside the 30 s duration), then its aura_stacks from the caster: 4 without the passive, 6 with it.",
+      "cast_power": 2000,
+      "weapon_set": "Sentinel",
+      "dummy_distance": 20
     }
   ],
   "player_observations": [],
