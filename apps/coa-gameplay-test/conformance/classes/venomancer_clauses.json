@@ -1886,7 +1886,7 @@
       "574354 proc_rate"
     ],
     "kind": "claim",
-    "reason": "needs new kind: attempt_auras refused on an attack proc"
+    "reason": "H1 counted pair (20261202-092759 / 20261202-093008, 2/2 ok, 0 flips): proc_held.py now pauses auto-attack around every 34640 suppression refresh (27/27 parts passed no-crit setup in both runs), and min_detectable 4 with sized_attempts 16358 puts Wilson 0.9995 CI inside [0.0800, 0.1200] (run1: 1603/16321 = 0.0982 [0.0904, 0.1066]; run2: 1628/16304 = 0.0999 [0.0920, 0.1083]; false alert <= 9.72e-07/pair)."
   },
   {
     "spell": 574354,
@@ -3418,7 +3418,7 @@
       {
         "claim": "Critical strikes now have a $h% chance",
         "labels": [
-          "706035 effect_value #0"
+          "706035 behaviour_metric_delta crit_rate"
         ]
       },
       {
@@ -3875,7 +3875,7 @@
     "spell": 707233,
     "clause": "Periodic damage now has an $h% chance to cause you to launch webs at your target, wrapping them in a Suffocating Coil.",
     "labels": [
-      "707233 effect_value #0"
+      "707233 behaviour_metric_delta coil_rate"
     ],
     "kind": "claim"
   },
