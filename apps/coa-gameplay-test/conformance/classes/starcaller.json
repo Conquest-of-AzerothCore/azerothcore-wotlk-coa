@@ -7412,6 +7412,55 @@
       "observe_source": "561222 Effect[0] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, MiscValue 64 (Arcane), BasePoints 4 + 1 = 5% ($s1). The caster's outgoing damage of Umbral Blade 681565 (Arcane) on the dummy from the fixed base of 1000 (Unit::SpellDamageBonusDone) before and after a real learn: ratio 1.05 within 0.002 (Wrath of Sargeras 806103 shape)."
     },
     {
+      "spell": 561222,
+      "kind": "hit_ratio",
+      "name": "Moonlit Impaler rank 1 (Arcane damage +5%)",
+      "variant": "damage",
+      "label_suffix": "damage",
+      "quote": "Increases your Arcane damage by $s1%",
+      "observe_spell": 574165,
+      "cast_power": 2000,
+      "weapon_set": "Warden",
+      "void_on_cast_failure": true,
+      "critical": false,
+      "trials": 20,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          561222
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "expected": 1.05,
+      "observe_source": "Umbral Blade 681565 triggers its damage spell 574165 (SCHOOL_DAMAGE, Arcane, TargetAuraSpell 804378: a Scattered Star on the dummy before every cast, target_auras); the hits of 574165 are the observed damage. 823764 removes resists in both arms; spell power and attack power fixtures of 20000 make the stat part dominate the die (the Bloodmage precedent); non-critical hits only; the passive is learned in the treatment arm only. 561222 Effect[0] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, MiscValue 64 (Arcane), BasePoints 4 + 1 = 5% ($s1).",
+      "cast_spell": 681565,
+      "fixture": {
+        "spell_power": 20000,
+        "attack_power": 20000
+      },
+      "target_auras": [
+        [
+          804378,
+          1
+        ]
+      ],
+      "restart_auras": [
+        804378
+      ]
+    },
+    {
       "kind": "metric_delta",
       "spell": 561222,
       "name": "Moonlit Impaler 561222 (spell hit chance)",
@@ -7476,6 +7525,55 @@
       "observe_source": "706235 Effect[0] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, MiscValue 64 (Arcane), BasePoints 9 + 1 = 10% ($s1). The caster's outgoing damage of Umbral Blade 681565 (Arcane) on the dummy from the fixed base of 1000 (Unit::SpellDamageBonusDone) before and after a real learn: ratio 1.1 within 0.002 (Wrath of Sargeras 806103 shape)."
     },
     {
+      "spell": 706235,
+      "kind": "hit_ratio",
+      "name": "Moonlit Impaler rank 2 (Arcane damage +10%)",
+      "variant": "damage",
+      "label_suffix": "damage",
+      "quote": "Increases your Arcane damage by $s1%",
+      "observe_spell": 574165,
+      "cast_power": 2000,
+      "weapon_set": "Warden",
+      "void_on_cast_failure": true,
+      "critical": false,
+      "trials": 20,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          706235
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "expected": 1.1,
+      "observe_source": "Umbral Blade 681565 triggers its damage spell 574165 (SCHOOL_DAMAGE, Arcane, TargetAuraSpell 804378: a Scattered Star on the dummy before every cast, target_auras); the hits of 574165 are the observed damage. 823764 removes resists in both arms; spell power and attack power fixtures of 20000 make the stat part dominate the die (the Bloodmage precedent); non-critical hits only; the passive is learned in the treatment arm only. 706235 Effect[0] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, MiscValue 64 (Arcane), BasePoints 9 + 1 = 10% ($s1).",
+      "cast_spell": 681565,
+      "fixture": {
+        "spell_power": 20000,
+        "attack_power": 20000
+      },
+      "target_auras": [
+        [
+          804378,
+          1
+        ]
+      ],
+      "restart_auras": [
+        804378
+      ]
+    },
+    {
       "kind": "metric_delta",
       "spell": 706235,
       "name": "Moonlit Impaler 706235 (spell hit chance)",
@@ -7538,6 +7636,56 @@
       "expire_ms": 500,
       "observe_source": "680775 Effect[0] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, MiscValue 64 (Arcane), BasePoints 19 + 1 = 20% ($s1). Reads the critical damage of Umbral Blade 681565 on the dummy (Umbral Blade is SPELL_DAMAGE_CLASS_MELEE, so Unit::SpellCriticalDamageBonus doubles the fixed 1000 base, Unit.cpp:10752-10759: 2000) before and after a real learn: +20% of 2000 = +400 (Chaotic Intuition 300483 shape).",
       "weapon_set": "Warden"
+    },
+    {
+      "spell": 680775,
+      "kind": "hit_ratio",
+      "name": "Wrath of the Moon (Arcane critical damage +20%)",
+      "variant": "crit_damage",
+      "label_suffix": "crit_damage",
+      "quote": "Increases your Arcane critical damage dealt by $s1%.",
+      "observe_spell": 574165,
+      "cast_power": 2000,
+      "weapon_set": "Warden",
+      "void_on_cast_failure": true,
+      "critical": true,
+      "trials": 20,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          680775
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "expected": 1.2,
+      "observe_source": "Umbral Blade 681565 triggers its damage spell 574165 (SCHOOL_DAMAGE, Arcane, TargetAuraSpell 804378: a Scattered Star on the dummy before every cast, target_auras); the hits of 574165 are the observed damage. 823764 removes resists in both arms; spell power and attack power fixtures of 20000 make the stat part dominate the die (the Bloodmage precedent); non-critical hits only; the passive is learned in the treatment arm only. 680775 Effect[0] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, MiscValue 64 (Arcane), BasePoints 19 + 1 = 20% ($s1): the critical hit damage ratio against the control arm, forced critical strikes, critical hits only (the Templar Chivalric 705272 shape).",
+      "cast_spell": 681565,
+      "fixture": {
+        "spell_power": 20000,
+        "attack_power": 20000
+      },
+      "target_auras": [
+        [
+          804378,
+          1
+        ]
+      ],
+      "force_crit": "melee",
+      "restart_auras": [
+        804378
+      ]
     },
     {
       "kind": "metric_delta",
@@ -7728,6 +7876,46 @@
       "observe_source": "704603 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_DAMAGE (misc 0), BasePoints 14 + 1 = 15% ($s1), class mask words 1 and 2 = 67239936 (Warden's Blade 67108864 + Starsunder 131072) and 2097152 (Astral Blade). Reads the SPELLMOD_DAMAGE (op 0) modifier of 805563 from base 1000 before and after a real learn: 1150 (Spirit Culling 301986 shape)."
     },
     {
+      "spell": 704603,
+      "kind": "hit_ratio",
+      "name": "Fury of the Stars 704603 (Astral Blade damage +15%)",
+      "variant": "astral_blade",
+      "label_suffix": "astral_blade",
+      "quote": "Increases the damage of Astral Blade, Starsunder, and Warden's Blade by $s1%.",
+      "observe_spell": 805563,
+      "cast_power": 2000,
+      "weapon_set": "Warden",
+      "void_on_cast_failure": true,
+      "critical": false,
+      "trials": 20,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          704603
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "expected": 1.15,
+      "observe_source": "704603 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_DAMAGE (misc 0), BasePoints 14 + 1 = 15% ($s1), class masks word 1 = 67239936 (Warden's Blade 67108864 and Starsunder 131072) and word 2 = 2097152 (Astral Blade): a real cast of Astral Blade 805563 at the dummy, its hits against the control arm. 823764 removes resists in both arms; stat fixtures of 20000 make the stat parts dominate the dice; non-critical hits only; the passive is learned in the treatment arm only.",
+      "fixture": {
+        "spell_power": 20000,
+        "attack_power": 20000
+      },
+      "cast_wait_ms": 5600
+    },
+    {
       "kind": "metric_delta",
       "spell": 704603,
       "name": "Fury of the Stars 704603 (Starsunder damage +15%)",
@@ -7750,6 +7938,45 @@
       "expire_ms": 500,
       "weapon_set": "Warden",
       "observe_source": "704603 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_DAMAGE (misc 0), BasePoints 14 + 1 = 15% ($s1), class mask words 1 and 2 = 67239936 (Warden's Blade 67108864 + Starsunder 131072) and 2097152 (Astral Blade). Reads the SPELLMOD_DAMAGE (op 0) modifier of 802473 from base 1000 before and after a real learn: 1150 (Spirit Culling 301986 shape)."
+    },
+    {
+      "spell": 704603,
+      "kind": "hit_ratio",
+      "name": "Fury of the Stars 704603 (Starsunder damage +15%)",
+      "variant": "starsunder",
+      "label_suffix": "starsunder",
+      "quote": "Increases the damage of Astral Blade, Starsunder, and Warden's Blade by $s1%.",
+      "observe_spell": 802473,
+      "cast_power": 2000,
+      "weapon_set": "Warden",
+      "void_on_cast_failure": true,
+      "critical": false,
+      "trials": 20,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          704603
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "expected": 1.15,
+      "observe_source": "704603 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_DAMAGE (misc 0), BasePoints 14 + 1 = 15% ($s1), class masks word 1 = 67239936 (Warden's Blade 67108864 and Starsunder 131072) and word 2 = 2097152 (Astral Blade): a real cast of Starsunder 802473 at the dummy, its hits against the control arm. 823764 removes resists in both arms; stat fixtures of 20000 make the stat parts dominate the dice; non-critical hits only; the passive is learned in the treatment arm only.",
+      "fixture": {
+        "spell_power": 20000,
+        "attack_power": 20000
+      }
     },
     {
       "kind": "metric_delta",
@@ -7776,6 +8003,45 @@
       "observe_source": "704603 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_DAMAGE (misc 0), BasePoints 14 + 1 = 15% ($s1), class mask words 1 and 2 = 67239936 (Warden's Blade 67108864 + Starsunder 131072) and 2097152 (Astral Blade). Reads the SPELLMOD_DAMAGE (op 0) modifier of 805508 from base 1000 before and after a real learn: 1150 (Spirit Culling 301986 shape)."
     },
     {
+      "spell": 704603,
+      "kind": "hit_ratio",
+      "name": "Fury of the Stars 704603 (Warden's Blade damage +15%)",
+      "variant": "wardens_blade",
+      "label_suffix": "wardens_blade",
+      "quote": "Increases the damage of Astral Blade, Starsunder, and Warden's Blade by $s1%.",
+      "observe_spell": 805508,
+      "cast_power": 2000,
+      "weapon_set": "Warden",
+      "void_on_cast_failure": true,
+      "critical": false,
+      "trials": 20,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          704603
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "expected": 1.15,
+      "observe_source": "704603 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_DAMAGE (misc 0), BasePoints 14 + 1 = 15% ($s1), class masks word 1 = 67239936 (Warden's Blade 67108864 and Starsunder 131072) and word 2 = 2097152 (Astral Blade): a real cast of Warden's Blade 805508 at the dummy, its hits against the control arm. 823764 removes resists in both arms; stat fixtures of 20000 make the stat parts dominate the dice; non-critical hits only; the passive is learned in the treatment arm only.",
+      "fixture": {
+        "spell_power": 20000,
+        "attack_power": 20000
+      }
+    },
+    {
       "kind": "metric_delta",
       "spell": 704605,
       "name": "Fury of the Stars 704605 (Astral Blade damage +30%)",
@@ -7798,6 +8064,46 @@
       "expire_ms": 500,
       "weapon_set": "Warden",
       "observe_source": "704605 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_DAMAGE (misc 0), BasePoints 29 + 1 = 30% ($s1), class mask words 1 and 2 = 67239936 (Warden's Blade 67108864 + Starsunder 131072) and 2097152 (Astral Blade). Reads the SPELLMOD_DAMAGE (op 0) modifier of 805563 from base 1000 before and after a real learn: 1300 (Spirit Culling 301986 shape)."
+    },
+    {
+      "spell": 704605,
+      "kind": "hit_ratio",
+      "name": "Fury of the Stars 704605 (Astral Blade damage +30%)",
+      "variant": "astral_blade",
+      "label_suffix": "astral_blade",
+      "quote": "Increases the damage of Astral Blade, Starsunder, and Warden's Blade by $s1%.",
+      "observe_spell": 805563,
+      "cast_power": 2000,
+      "weapon_set": "Warden",
+      "void_on_cast_failure": true,
+      "critical": false,
+      "trials": 20,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          704605
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "expected": 1.3,
+      "observe_source": "704605 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_DAMAGE (misc 0), BasePoints 29 + 1 = 30% ($s1), class masks word 1 = 67239936 (Warden's Blade 67108864 and Starsunder 131072) and word 2 = 2097152 (Astral Blade): a real cast of Astral Blade 805563 at the dummy, its hits against the control arm. 823764 removes resists in both arms; stat fixtures of 20000 make the stat parts dominate the dice; non-critical hits only; the passive is learned in the treatment arm only.",
+      "fixture": {
+        "spell_power": 20000,
+        "attack_power": 20000
+      },
+      "cast_wait_ms": 5600
     },
     {
       "kind": "metric_delta",
@@ -7824,6 +8130,45 @@
       "observe_source": "704605 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_DAMAGE (misc 0), BasePoints 29 + 1 = 30% ($s1), class mask words 1 and 2 = 67239936 (Warden's Blade 67108864 + Starsunder 131072) and 2097152 (Astral Blade). Reads the SPELLMOD_DAMAGE (op 0) modifier of 802473 from base 1000 before and after a real learn: 1300 (Spirit Culling 301986 shape)."
     },
     {
+      "spell": 704605,
+      "kind": "hit_ratio",
+      "name": "Fury of the Stars 704605 (Starsunder damage +30%)",
+      "variant": "starsunder",
+      "label_suffix": "starsunder",
+      "quote": "Increases the damage of Astral Blade, Starsunder, and Warden's Blade by $s1%.",
+      "observe_spell": 802473,
+      "cast_power": 2000,
+      "weapon_set": "Warden",
+      "void_on_cast_failure": true,
+      "critical": false,
+      "trials": 20,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          704605
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "expected": 1.3,
+      "observe_source": "704605 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_DAMAGE (misc 0), BasePoints 29 + 1 = 30% ($s1), class masks word 1 = 67239936 (Warden's Blade 67108864 and Starsunder 131072) and word 2 = 2097152 (Astral Blade): a real cast of Starsunder 802473 at the dummy, its hits against the control arm. 823764 removes resists in both arms; stat fixtures of 20000 make the stat parts dominate the dice; non-critical hits only; the passive is learned in the treatment arm only.",
+      "fixture": {
+        "spell_power": 20000,
+        "attack_power": 20000
+      }
+    },
+    {
       "kind": "metric_delta",
       "spell": 704605,
       "name": "Fury of the Stars 704605 (Warden's Blade damage +30%)",
@@ -7846,6 +8191,45 @@
       "expire_ms": 500,
       "weapon_set": "Warden",
       "observe_source": "704605 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_DAMAGE (misc 0), BasePoints 29 + 1 = 30% ($s1), class mask words 1 and 2 = 67239936 (Warden's Blade 67108864 + Starsunder 131072) and 2097152 (Astral Blade). Reads the SPELLMOD_DAMAGE (op 0) modifier of 805508 from base 1000 before and after a real learn: 1300 (Spirit Culling 301986 shape)."
+    },
+    {
+      "spell": 704605,
+      "kind": "hit_ratio",
+      "name": "Fury of the Stars 704605 (Warden's Blade damage +30%)",
+      "variant": "wardens_blade",
+      "label_suffix": "wardens_blade",
+      "quote": "Increases the damage of Astral Blade, Starsunder, and Warden's Blade by $s1%.",
+      "observe_spell": 805508,
+      "cast_power": 2000,
+      "weapon_set": "Warden",
+      "void_on_cast_failure": true,
+      "critical": false,
+      "trials": 20,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          704605
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "expected": 1.3,
+      "observe_source": "704605 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_DAMAGE (misc 0), BasePoints 29 + 1 = 30% ($s1), class masks word 1 = 67239936 (Warden's Blade 67108864 and Starsunder 131072) and word 2 = 2097152 (Astral Blade): a real cast of Warden's Blade 805508 at the dummy, its hits against the control arm. 823764 removes resists in both arms; stat fixtures of 20000 make the stat parts dominate the dice; non-critical hits only; the passive is learned in the treatment arm only.",
+      "fixture": {
+        "spell_power": 20000,
+        "attack_power": 20000
+      }
     },
     {
       "kind": "metric_delta",
@@ -7872,6 +8256,55 @@
       "observe_source": "680773 Effect[0] aura 108 SPELLMOD_DAMAGE BasePoints 9 + 1 = 10% ($s1), class mask word 1 = 2048 = SpellFamilyFlags[1] of the Scattered Star damage hit 804995. Reads the SPELLMOD_DAMAGE (op 0) modifier of 804995 from base 1000 before and after a real learn: 1100 (Spirit Culling 301986 shape)."
     },
     {
+      "spell": 680773,
+      "kind": "hit_ratio",
+      "name": "Celestial Surge (consumed Scattered Star damage +10%)",
+      "variant": "star_damage",
+      "label_suffix": "star_damage",
+      "quote": "Increases the damage dealt by consuming Scattered Stars by $s1%.",
+      "observe_spell": 804995,
+      "cast_power": 2000,
+      "weapon_set": "Warden",
+      "void_on_cast_failure": true,
+      "critical": false,
+      "trials": 20,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          680773
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "expected": 1.1,
+      "observe_source": "680773 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_DAMAGE (misc 0), BasePoints 9 + 1 = 10% ($s1), class mask word 1 = 2048 (Scattered Star damage 804995). A real Umbral Blade 681565 consumes the Scattered Star set on the dummy and the star hit 804995 is the observed damage; 823764 removes resists in both arms; stat fixtures of 20000; non-critical hits only; the passive is learned in the treatment arm only.",
+      "cast_spell": 681565,
+      "fixture": {
+        "spell_power": 20000,
+        "attack_power": 20000
+      },
+      "target_auras": [
+        [
+          804378,
+          1
+        ]
+      ],
+      "restart_auras": [
+        804378
+      ]
+    },
+    {
       "kind": "metric_delta",
       "spell": 805503,
       "name": "Moonstone (Lunar Lance damage +20%)",
@@ -7894,6 +8327,53 @@
       "expire_ms": 500,
       "weapon_set": "Warden",
       "observe_source": "805503 Effect[0] aura 108 SPELLMOD_DAMAGE BasePoints 19 + 1 = 20% ($s1), class mask word 1 = 33554432 = SpellFamilyFlags[1] of Lunar Lance 502339. Reads the SPELLMOD_DAMAGE (op 0) modifier of 502339 from base 1000 before and after a real learn: 1200 (Spirit Culling 301986 shape)."
+    },
+    {
+      "spell": 805503,
+      "kind": "hit_ratio",
+      "name": "Moonstone (Lunar Lance damage +20%)",
+      "variant": "lance_damage",
+      "label_suffix": "lance_damage",
+      "quote": "Increases the damage of Lunar Lance by $s1%.",
+      "observe_spell": 801132,
+      "cast_power": 2000,
+      "weapon_set": "Sentinel",
+      "void_on_cast_failure": true,
+      "critical": false,
+      "trials": 20,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          805503
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "expected": 1.2,
+      "observe_source": "805503 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_DAMAGE, BasePoints 19 + 1 = 20% ($s1), class mask word 1 = 33554432 (Lunar Lance 801132): the hits of a real Lunar Lance against the dummy with a Scattered Star set before every cast (TargetAuraSpell 804378), control against treatment with 805503 learned. 823764 removes resists in both arms; stat fixtures of 20000; non-critical hits only.",
+      "fixture": {
+        "spell_power": 20000,
+        "attack_power": 20000
+      },
+      "target_auras": [
+        [
+          804378,
+          1
+        ]
+      ],
+      "dummy_distance": 20,
+      "cast_wait_ms": 3500
     },
     {
       "kind": "metric_delta",
@@ -8045,6 +8525,20 @@
       "void_on_cast_failure": true,
       "cast_power": 2000,
       "observe_source": "680705 DurationIndex 31 = 8000 ms ($d). The remaining duration of the tether on the dummy 100 ms after a real cast: 7900 (tolerance 300)."
+    },
+    {
+      "kind": "cast_applies_aura",
+      "spell": 680705,
+      "name": "Bonds of Justice (the tether lasts 8 sec)",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "tethering them to you for $d.",
+      "expected_ms": 8000,
+      "applied_aura": 680705,
+      "target": "dummy",
+      "cast_spell": 680705,
+      "cast_target": "dummy",
+      "observe_source": "680705 Effect[0] aura 4 SPELL_AURA_DUMMY, DurationIndex 31 = 8000 ms ($d). The aura is read on the dummy before and after the stated end timed from a real cast."
     },
     {
       "kind": "metric_delta",
@@ -8425,6 +8919,21 @@
       "before_expected": 0,
       "expected": 9700,
       "observe_source": "AscensionStarcallerAbilities.cpp:296-300 Cast(player, target, 680710) on a hit of Fan of Knives (680703 family) while 680711 is on the caster. Vengeance 680710 DurationIndex 1 = 10000 ms ($680710d). A Fan of Knives cast without the passive leaves no aura (0), with it the remaining duration 300 ms later reads 9700 (tolerance 300)."
+    },
+    {
+      "kind": "cast_applies_aura",
+      "spell": 680711,
+      "name": "Spirit of Vengeance (Fan of Knives marks Vengeance for 10 sec)",
+      "variant": "vengeance_duration",
+      "label_suffix": "vengeance_duration",
+      "quote": "Fan of Knives now marks enemies with Vengeance for $680710d.",
+      "expected_ms": 10000,
+      "applied_aura": 680710,
+      "target": "dummy",
+      "cast_spell": 681545,
+      "cast_target": "dummy",
+      "observe_source": "680710 Vengeance DurationIndex 1 = 10000 ms ($680710d), applied by a real Fan of Knives 681545 once 680711 is known.",
+      "read_after_ms": 200
     },
     {
       "kind": "metric_delta",
@@ -9033,6 +9542,21 @@
       "before_expected": 0,
       "expected": 7000,
       "observe_source": "680821 DurationIndex 31 = 8000 ms ($680821d). The remaining duration of the stack aura on the caster 1000 ms after the critical Starsunder: about 7000 (tolerance 1100 for the swing and hit timing of the crit); none without the passive."
+    },
+    {
+      "kind": "cast_applies_aura",
+      "spell": 706575,
+      "name": "Star Pupil (the crit aura lasts 8 sec)",
+      "variant": "crit_duration",
+      "label_suffix": "crit_duration",
+      "quote": "@s:680821:0@",
+      "expected_ms": 8000,
+      "applied_aura": 680821,
+      "target": "caster",
+      "cast_spell": 802473,
+      "cast_target": "dummy",
+      "observe_source": "680821 DurationIndex 31 = 8000 ms ($680821d), granted by a critical Starsunder 802473 (forced crit).",
+      "force_crit": "melee"
     },
     {
       "kind": "metric_delta",
@@ -11203,7 +11727,7 @@
       "trigger_spell": 800507,
       "gate_spell": 803888,
       "gate_cast": true,
-      "attack_swings": 1,
+      "attack_swings": 4,
       "forced_roll": 803888,
       "phase_auras": [
         [
@@ -11226,17 +11750,18 @@
           -100
         ]
       ],
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_max",
       "fields": {
         "spell": 800507,
-        "target": "dummy"
+        "target": "dummy",
+        "critical": false
       },
       "before_expected": 0,
       "name": "Aspect of the Stars (the melee strike deals the formula damage)",
       "variant": "strike_damage",
       "label_suffix": "strike_damage",
       "expected": 38.49,
-      "observe_source": "Aspect of the Stars 803888 Effect[1] aura 231 BasePoints 30, DieSides 1: $m2 = 31. AscensionStarcaller.cpp Aspect(): a successful roll casts Copy(player, target, 800507, Amount(803888, 1, player)), and starcaller_scaling adds the StarcallerCoefficients row {800507, effect 0, spell power 0.10, attack power 0.07} (AscensionStarcallerData.h). One melee swing at the dummy with the Aspect cast at the caster and the roll forced by the +1000% chance modifier of the forced_roll fixture; 823764 on the caster (no resist) and Thundering Strikes 16255 at -100% (no critical strike) in both phases. The damage of 800507 on the dummy is 0 for the swing without the Aspect and 31 + 0.10 x 0 + 0.07 x 107 = 38.49 with it (reference attack power 107, Arcane spell power 0)."
+      "observe_source": "Aspect of the Stars 803888 Effect[1] aura 231 BasePoints 30, DieSides 1: $m2 = 31. AscensionStarcaller.cpp Aspect(): a successful roll casts Copy(player, target, 800507, Amount(803888, 1, player)), and starcaller_scaling adds the StarcallerCoefficients row {800507, effect 0, spell power 0.10, attack power 0.07} (AscensionStarcallerData.h). One melee swing at the dummy with the Aspect cast at the caster and the roll forced by the +1000% chance modifier of the forced_roll fixture; 823764 on the caster (no resist) and Thundering Strikes 16255 at -100% (no critical strike) in both phases. The damage of 800507 on the dummy is 0 for the swing without the Aspect and 31 + 0.10 x 0 + 0.07 x 107 = 38.49 with it (reference attack power 107, Arcane spell power 0). The hit is read as the per-hit maximum (spell_damage_max, mentor M9-6): each strike is deterministic here (no dice after CalcBaseValue, no crit, no resist), so the value is the same whether the swing window lands one, two or three strikes (the total read 162 against 108.49 in a run that landed three). The hit is read as the per-hit maximum (spell_damage_max, mentor M9-6): each strike is deterministic here (no dice after CalcBaseValue, no crit, no resist), so the value is the same whether the swing window lands one, two or three strikes (the total read 162 against 108.49 in a run that landed three). The hit is read as the per-hit maximum of the non-critical strikes (spell_damage_max with critical false, mentor M9-6): each strike is deterministic here (no dice after CalcBaseValue, no resist), so the value is the same whether the swing window lands three, four or five strikes. The strike is an Arcane spell hit that still critically strikes about 4% of the time (spell_done_crit_chance 4.2% with Thundering Strikes at -100%, diagnostic dg4): a critical strike reads 1.5 times the value (57 and 162 in the two runs that flipped, 38.49 and 108.49 x 1.5), not an extra strike, so the critical events are excluded and four swing intervals leave at most 0.04^3 = 6e-5 of a run without a non-critical strike."
     },
     {
       "kind": "metric_delta",
@@ -11252,7 +11777,7 @@
       "trigger_spell": 800507,
       "gate_spell": 803888,
       "gate_cast": true,
-      "attack_swings": 1,
+      "attack_swings": 4,
       "forced_roll": 803888,
       "phase_auras": [
         [
@@ -11275,10 +11800,11 @@
           -100
         ]
       ],
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_max",
       "fields": {
         "spell": 800507,
-        "target": "dummy"
+        "target": "dummy",
+        "critical": false
       },
       "before_expected": 0,
       "name": "Aspect of the Stars (the strike gains 0.07 per attack power)",
@@ -11286,7 +11812,7 @@
       "label_suffix": "strike_damage_ap",
       "expected": 108.49,
       "player_attack_power": 1000,
-      "observe_source": "Aspect of the Stars 803888 Effect[1] aura 231 BasePoints 30, DieSides 1: $m2 = 31. AscensionStarcaller.cpp Aspect(): a successful roll casts Copy(player, target, 800507, Amount(803888, 1, player)), and starcaller_scaling adds the StarcallerCoefficients row {800507, effect 0, spell power 0.10, attack power 0.07} (AscensionStarcallerData.h). One melee swing at the dummy with the Aspect cast at the caster and the roll forced by the +1000% chance modifier of the forced_roll fixture; 823764 on the caster (no resist) and Thundering Strikes 16255 at -100% (no critical strike) in both phases. The damage of 800507 on the dummy is 0 for the swing without the Aspect and, with the caster holding 1000 more attack power (player_attack_power fixture), 31 + 0.07 x 1107 = 108.49 with it: 70 more than strike_damage at the reference attack power 107."
+      "observe_source": "Aspect of the Stars 803888 Effect[1] aura 231 BasePoints 30, DieSides 1: $m2 = 31. AscensionStarcaller.cpp Aspect(): a successful roll casts Copy(player, target, 800507, Amount(803888, 1, player)), and starcaller_scaling adds the StarcallerCoefficients row {800507, effect 0, spell power 0.10, attack power 0.07} (AscensionStarcallerData.h). One melee swing at the dummy with the Aspect cast at the caster and the roll forced by the +1000% chance modifier of the forced_roll fixture; 823764 on the caster (no resist) and Thundering Strikes 16255 at -100% (no critical strike) in both phases. The damage of 800507 on the dummy is 0 for the swing without the Aspect and, with the caster holding 1000 more attack power (player_attack_power fixture), 31 + 0.07 x 1107 = 108.49 with it: 70 more than strike_damage at the reference attack power 107. The hit is read as the per-hit maximum (spell_damage_max, mentor M9-6): each strike is deterministic here (no dice after CalcBaseValue, no crit, no resist), so the value is the same whether the swing window lands one, two or three strikes (the total read 162 against 108.49 in a run that landed three). The hit is read as the per-hit maximum (spell_damage_max, mentor M9-6): each strike is deterministic here (no dice after CalcBaseValue, no crit, no resist), so the value is the same whether the swing window lands one, two or three strikes (the total read 162 against 108.49 in a run that landed three). The hit is read as the per-hit maximum of the non-critical strikes (spell_damage_max with critical false, mentor M9-6): each strike is deterministic here (no dice after CalcBaseValue, no resist), so the value is the same whether the swing window lands three, four or five strikes. The strike is an Arcane spell hit that still critically strikes about 4% of the time (spell_done_crit_chance 4.2% with Thundering Strikes at -100%, diagnostic dg4): a critical strike reads 1.5 times the value (57 and 162 in the two runs that flipped, 38.49 and 108.49 x 1.5), not an extra strike, so the critical events are excluded and four swing intervals leave at most 0.04^3 = 6e-5 of a run without a non-critical strike."
     },
     {
       "kind": "metric_delta",
@@ -13227,35 +13753,6 @@
       "observe_source": "561122 Effects 1 and 2 are SPELL_AURA_DISPEL_IMMUNITY with misc 5 and 6 (stealth and invisibility dispel types, Spell.dbc 561122); Unit::IsImmunedToSpell refuses a spell whose Dispel type is in the unit's dispel immunities (Unit.cpp:11451-11456) and Stealth 1784 has Dispel 5. The affected unit is the caster here: the harness sets the aura 561122 on it (precondition fixture; the real application on an enemy by a Lunar Starfire Shot is the starfire_lunar_burn entry) and casts Stealth 1784 on it. With 561122 on the unit the cast of Stealth leaves no aura 1784 (0, against 1 in the control). The same entry on the Starfire Shot clause of the Lunar Eclipse paragraph (804469 behind $?s500205)."
     },
     {
-      "kind": "cast_applies_aura",
-      "spell": 680705,
-      "name": "Bonds of Justice (the tether lasts 8 sec)",
-      "variant": "duration",
-      "label_suffix": "duration",
-      "quote": "tethering them to you for $d.",
-      "expected_ms": 8000,
-      "applied_aura": 680705,
-      "target": "dummy",
-      "cast_spell": 680705,
-      "cast_target": "dummy",
-      "observe_source": "680705 Effect[0] aura 4 SPELL_AURA_DUMMY, DurationIndex 31 = 8000 ms ($d). The aura is read on the dummy before and after the stated end timed from a real cast."
-    },
-    {
-      "kind": "cast_applies_aura",
-      "spell": 680711,
-      "name": "Spirit of Vengeance (Fan of Knives marks Vengeance for 10 sec)",
-      "variant": "vengeance_duration",
-      "label_suffix": "vengeance_duration",
-      "quote": "Fan of Knives now marks enemies with Vengeance for $680710d.",
-      "expected_ms": 10000,
-      "applied_aura": 680710,
-      "target": "dummy",
-      "cast_spell": 681545,
-      "cast_target": "dummy",
-      "observe_source": "680710 Vengeance DurationIndex 1 = 10000 ms ($680710d), applied by a real Fan of Knives 681545 once 680711 is known.",
-      "read_after_ms": 200
-    },
-    {
       "kind": "metric_delta",
       "weapon_set": "Warden",
       "target": "dummy",
@@ -13322,21 +13819,6 @@
           "caster"
         ]
       ]
-    },
-    {
-      "kind": "cast_applies_aura",
-      "spell": 706575,
-      "name": "Star Pupil (the crit aura lasts 8 sec)",
-      "variant": "crit_duration",
-      "label_suffix": "crit_duration",
-      "quote": "@s:680821:0@",
-      "expected_ms": 8000,
-      "applied_aura": 680821,
-      "target": "caster",
-      "cast_spell": 802473,
-      "cast_target": "dummy",
-      "observe_source": "680821 DurationIndex 31 = 8000 ms ($680821d), granted by a critical Starsunder 802473 (forced crit).",
-      "force_crit": "melee"
     },
     {
       "kind": "metric_delta",
@@ -13766,486 +14248,6 @@
       "observe_source": "680771 Effect[0] aura 107/108 cooldown modifier of 805439 (SPELLMOD_COOLDOWN, misc 11); 805439 RecoveryTime 120000 ms, so the reduced cooldown is 90000 ms. Arms timed from a priming cast: an attempt 90000+500 ms later without the passive (refused), with it (goes through), 90000-500 ms later with it (refused)."
     },
     {
-      "spell": 561222,
-      "kind": "hit_ratio",
-      "name": "Moonlit Impaler rank 1 (Arcane damage +5%)",
-      "variant": "damage",
-      "label_suffix": "damage",
-      "quote": "Increases your Arcane damage by $s1%",
-      "observe_spell": 574165,
-      "cast_power": 2000,
-      "weapon_set": "Warden",
-      "void_on_cast_failure": true,
-      "critical": false,
-      "trials": 20,
-      "control": {
-        "auras": [
-          [
-            823764,
-            1
-          ]
-        ]
-      },
-      "treatment": {
-        "learn": [
-          561222
-        ],
-        "auras": [
-          [
-            823764,
-            1
-          ]
-        ]
-      },
-      "expected": 1.05,
-      "observe_source": "Umbral Blade 681565 triggers its damage spell 574165 (SCHOOL_DAMAGE, Arcane, TargetAuraSpell 804378: a Scattered Star on the dummy before every cast, target_auras); the hits of 574165 are the observed damage. 823764 removes resists in both arms; spell power and attack power fixtures of 20000 make the stat part dominate the die (the Bloodmage precedent); non-critical hits only; the passive is learned in the treatment arm only. 561222 Effect[0] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, MiscValue 64 (Arcane), BasePoints 4 + 1 = 5% ($s1).",
-      "cast_spell": 681565,
-      "fixture": {
-        "spell_power": 20000,
-        "attack_power": 20000
-      },
-      "target_auras": [
-        [
-          804378,
-          1
-        ]
-      ],
-      "restart_auras": [
-        804378
-      ]
-    },
-    {
-      "spell": 706235,
-      "kind": "hit_ratio",
-      "name": "Moonlit Impaler rank 2 (Arcane damage +10%)",
-      "variant": "damage",
-      "label_suffix": "damage",
-      "quote": "Increases your Arcane damage by $s1%",
-      "observe_spell": 574165,
-      "cast_power": 2000,
-      "weapon_set": "Warden",
-      "void_on_cast_failure": true,
-      "critical": false,
-      "trials": 20,
-      "control": {
-        "auras": [
-          [
-            823764,
-            1
-          ]
-        ]
-      },
-      "treatment": {
-        "learn": [
-          706235
-        ],
-        "auras": [
-          [
-            823764,
-            1
-          ]
-        ]
-      },
-      "expected": 1.1,
-      "observe_source": "Umbral Blade 681565 triggers its damage spell 574165 (SCHOOL_DAMAGE, Arcane, TargetAuraSpell 804378: a Scattered Star on the dummy before every cast, target_auras); the hits of 574165 are the observed damage. 823764 removes resists in both arms; spell power and attack power fixtures of 20000 make the stat part dominate the die (the Bloodmage precedent); non-critical hits only; the passive is learned in the treatment arm only. 706235 Effect[0] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, MiscValue 64 (Arcane), BasePoints 9 + 1 = 10% ($s1).",
-      "cast_spell": 681565,
-      "fixture": {
-        "spell_power": 20000,
-        "attack_power": 20000
-      },
-      "target_auras": [
-        [
-          804378,
-          1
-        ]
-      ],
-      "restart_auras": [
-        804378
-      ]
-    },
-    {
-      "spell": 680773,
-      "kind": "hit_ratio",
-      "name": "Celestial Surge (consumed Scattered Star damage +10%)",
-      "variant": "star_damage",
-      "label_suffix": "star_damage",
-      "quote": "Increases the damage dealt by consuming Scattered Stars by $s1%.",
-      "observe_spell": 804995,
-      "cast_power": 2000,
-      "weapon_set": "Warden",
-      "void_on_cast_failure": true,
-      "critical": false,
-      "trials": 20,
-      "control": {
-        "auras": [
-          [
-            823764,
-            1
-          ]
-        ]
-      },
-      "treatment": {
-        "learn": [
-          680773
-        ],
-        "auras": [
-          [
-            823764,
-            1
-          ]
-        ]
-      },
-      "expected": 1.1,
-      "observe_source": "680773 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_DAMAGE (misc 0), BasePoints 9 + 1 = 10% ($s1), class mask word 1 = 2048 (Scattered Star damage 804995). A real Umbral Blade 681565 consumes the Scattered Star set on the dummy and the star hit 804995 is the observed damage; 823764 removes resists in both arms; stat fixtures of 20000; non-critical hits only; the passive is learned in the treatment arm only.",
-      "cast_spell": 681565,
-      "fixture": {
-        "spell_power": 20000,
-        "attack_power": 20000
-      },
-      "target_auras": [
-        [
-          804378,
-          1
-        ]
-      ],
-      "restart_auras": [
-        804378
-      ]
-    },
-    {
-      "spell": 680775,
-      "kind": "hit_ratio",
-      "name": "Wrath of the Moon (Arcane critical damage +20%)",
-      "variant": "crit_damage",
-      "label_suffix": "crit_damage",
-      "quote": "Increases your Arcane critical damage dealt by $s1%.",
-      "observe_spell": 574165,
-      "cast_power": 2000,
-      "weapon_set": "Warden",
-      "void_on_cast_failure": true,
-      "critical": true,
-      "trials": 20,
-      "control": {
-        "auras": [
-          [
-            823764,
-            1
-          ]
-        ]
-      },
-      "treatment": {
-        "learn": [
-          680775
-        ],
-        "auras": [
-          [
-            823764,
-            1
-          ]
-        ]
-      },
-      "expected": 1.2,
-      "observe_source": "Umbral Blade 681565 triggers its damage spell 574165 (SCHOOL_DAMAGE, Arcane, TargetAuraSpell 804378: a Scattered Star on the dummy before every cast, target_auras); the hits of 574165 are the observed damage. 823764 removes resists in both arms; spell power and attack power fixtures of 20000 make the stat part dominate the die (the Bloodmage precedent); non-critical hits only; the passive is learned in the treatment arm only. 680775 Effect[0] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, MiscValue 64 (Arcane), BasePoints 19 + 1 = 20% ($s1): the critical hit damage ratio against the control arm, forced critical strikes, critical hits only (the Templar Chivalric 705272 shape).",
-      "cast_spell": 681565,
-      "fixture": {
-        "spell_power": 20000,
-        "attack_power": 20000
-      },
-      "target_auras": [
-        [
-          804378,
-          1
-        ]
-      ],
-      "force_crit": "melee",
-      "restart_auras": [
-        804378
-      ]
-    },
-    {
-      "spell": 704603,
-      "kind": "hit_ratio",
-      "name": "Fury of the Stars 704603 (Astral Blade damage +15%)",
-      "variant": "astral_blade",
-      "label_suffix": "astral_blade",
-      "quote": "Increases the damage of Astral Blade, Starsunder, and Warden's Blade by $s1%.",
-      "observe_spell": 805563,
-      "cast_power": 2000,
-      "weapon_set": "Warden",
-      "void_on_cast_failure": true,
-      "critical": false,
-      "trials": 20,
-      "control": {
-        "auras": [
-          [
-            823764,
-            1
-          ]
-        ]
-      },
-      "treatment": {
-        "learn": [
-          704603
-        ],
-        "auras": [
-          [
-            823764,
-            1
-          ]
-        ]
-      },
-      "expected": 1.15,
-      "observe_source": "704603 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_DAMAGE (misc 0), BasePoints 14 + 1 = 15% ($s1), class masks word 1 = 67239936 (Warden's Blade 67108864 and Starsunder 131072) and word 2 = 2097152 (Astral Blade): a real cast of Astral Blade 805563 at the dummy, its hits against the control arm. 823764 removes resists in both arms; stat fixtures of 20000 make the stat parts dominate the dice; non-critical hits only; the passive is learned in the treatment arm only.",
-      "fixture": {
-        "spell_power": 20000,
-        "attack_power": 20000
-      },
-      "cast_wait_ms": 5600
-    },
-    {
-      "spell": 704603,
-      "kind": "hit_ratio",
-      "name": "Fury of the Stars 704603 (Starsunder damage +15%)",
-      "variant": "starsunder",
-      "label_suffix": "starsunder",
-      "quote": "Increases the damage of Astral Blade, Starsunder, and Warden's Blade by $s1%.",
-      "observe_spell": 802473,
-      "cast_power": 2000,
-      "weapon_set": "Warden",
-      "void_on_cast_failure": true,
-      "critical": false,
-      "trials": 20,
-      "control": {
-        "auras": [
-          [
-            823764,
-            1
-          ]
-        ]
-      },
-      "treatment": {
-        "learn": [
-          704603
-        ],
-        "auras": [
-          [
-            823764,
-            1
-          ]
-        ]
-      },
-      "expected": 1.15,
-      "observe_source": "704603 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_DAMAGE (misc 0), BasePoints 14 + 1 = 15% ($s1), class masks word 1 = 67239936 (Warden's Blade 67108864 and Starsunder 131072) and word 2 = 2097152 (Astral Blade): a real cast of Starsunder 802473 at the dummy, its hits against the control arm. 823764 removes resists in both arms; stat fixtures of 20000 make the stat parts dominate the dice; non-critical hits only; the passive is learned in the treatment arm only.",
-      "fixture": {
-        "spell_power": 20000,
-        "attack_power": 20000
-      }
-    },
-    {
-      "spell": 704603,
-      "kind": "hit_ratio",
-      "name": "Fury of the Stars 704603 (Warden's Blade damage +15%)",
-      "variant": "wardens_blade",
-      "label_suffix": "wardens_blade",
-      "quote": "Increases the damage of Astral Blade, Starsunder, and Warden's Blade by $s1%.",
-      "observe_spell": 805508,
-      "cast_power": 2000,
-      "weapon_set": "Warden",
-      "void_on_cast_failure": true,
-      "critical": false,
-      "trials": 20,
-      "control": {
-        "auras": [
-          [
-            823764,
-            1
-          ]
-        ]
-      },
-      "treatment": {
-        "learn": [
-          704603
-        ],
-        "auras": [
-          [
-            823764,
-            1
-          ]
-        ]
-      },
-      "expected": 1.15,
-      "observe_source": "704603 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_DAMAGE (misc 0), BasePoints 14 + 1 = 15% ($s1), class masks word 1 = 67239936 (Warden's Blade 67108864 and Starsunder 131072) and word 2 = 2097152 (Astral Blade): a real cast of Warden's Blade 805508 at the dummy, its hits against the control arm. 823764 removes resists in both arms; stat fixtures of 20000 make the stat parts dominate the dice; non-critical hits only; the passive is learned in the treatment arm only.",
-      "fixture": {
-        "spell_power": 20000,
-        "attack_power": 20000
-      }
-    },
-    {
-      "spell": 704605,
-      "kind": "hit_ratio",
-      "name": "Fury of the Stars 704605 (Astral Blade damage +30%)",
-      "variant": "astral_blade",
-      "label_suffix": "astral_blade",
-      "quote": "Increases the damage of Astral Blade, Starsunder, and Warden's Blade by $s1%.",
-      "observe_spell": 805563,
-      "cast_power": 2000,
-      "weapon_set": "Warden",
-      "void_on_cast_failure": true,
-      "critical": false,
-      "trials": 20,
-      "control": {
-        "auras": [
-          [
-            823764,
-            1
-          ]
-        ]
-      },
-      "treatment": {
-        "learn": [
-          704605
-        ],
-        "auras": [
-          [
-            823764,
-            1
-          ]
-        ]
-      },
-      "expected": 1.3,
-      "observe_source": "704605 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_DAMAGE (misc 0), BasePoints 29 + 1 = 30% ($s1), class masks word 1 = 67239936 (Warden's Blade 67108864 and Starsunder 131072) and word 2 = 2097152 (Astral Blade): a real cast of Astral Blade 805563 at the dummy, its hits against the control arm. 823764 removes resists in both arms; stat fixtures of 20000 make the stat parts dominate the dice; non-critical hits only; the passive is learned in the treatment arm only.",
-      "fixture": {
-        "spell_power": 20000,
-        "attack_power": 20000
-      },
-      "cast_wait_ms": 5600
-    },
-    {
-      "spell": 704605,
-      "kind": "hit_ratio",
-      "name": "Fury of the Stars 704605 (Starsunder damage +30%)",
-      "variant": "starsunder",
-      "label_suffix": "starsunder",
-      "quote": "Increases the damage of Astral Blade, Starsunder, and Warden's Blade by $s1%.",
-      "observe_spell": 802473,
-      "cast_power": 2000,
-      "weapon_set": "Warden",
-      "void_on_cast_failure": true,
-      "critical": false,
-      "trials": 20,
-      "control": {
-        "auras": [
-          [
-            823764,
-            1
-          ]
-        ]
-      },
-      "treatment": {
-        "learn": [
-          704605
-        ],
-        "auras": [
-          [
-            823764,
-            1
-          ]
-        ]
-      },
-      "expected": 1.3,
-      "observe_source": "704605 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_DAMAGE (misc 0), BasePoints 29 + 1 = 30% ($s1), class masks word 1 = 67239936 (Warden's Blade 67108864 and Starsunder 131072) and word 2 = 2097152 (Astral Blade): a real cast of Starsunder 802473 at the dummy, its hits against the control arm. 823764 removes resists in both arms; stat fixtures of 20000 make the stat parts dominate the dice; non-critical hits only; the passive is learned in the treatment arm only.",
-      "fixture": {
-        "spell_power": 20000,
-        "attack_power": 20000
-      }
-    },
-    {
-      "spell": 704605,
-      "kind": "hit_ratio",
-      "name": "Fury of the Stars 704605 (Warden's Blade damage +30%)",
-      "variant": "wardens_blade",
-      "label_suffix": "wardens_blade",
-      "quote": "Increases the damage of Astral Blade, Starsunder, and Warden's Blade by $s1%.",
-      "observe_spell": 805508,
-      "cast_power": 2000,
-      "weapon_set": "Warden",
-      "void_on_cast_failure": true,
-      "critical": false,
-      "trials": 20,
-      "control": {
-        "auras": [
-          [
-            823764,
-            1
-          ]
-        ]
-      },
-      "treatment": {
-        "learn": [
-          704605
-        ],
-        "auras": [
-          [
-            823764,
-            1
-          ]
-        ]
-      },
-      "expected": 1.3,
-      "observe_source": "704605 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_DAMAGE (misc 0), BasePoints 29 + 1 = 30% ($s1), class masks word 1 = 67239936 (Warden's Blade 67108864 and Starsunder 131072) and word 2 = 2097152 (Astral Blade): a real cast of Warden's Blade 805508 at the dummy, its hits against the control arm. 823764 removes resists in both arms; stat fixtures of 20000 make the stat parts dominate the dice; non-critical hits only; the passive is learned in the treatment arm only.",
-      "fixture": {
-        "spell_power": 20000,
-        "attack_power": 20000
-      }
-    },
-    {
-      "spell": 805503,
-      "kind": "hit_ratio",
-      "name": "Moonstone (Lunar Lance damage +20%)",
-      "variant": "lance_damage",
-      "label_suffix": "lance_damage",
-      "quote": "Increases the damage of Lunar Lance by $s1%.",
-      "observe_spell": 801132,
-      "cast_power": 2000,
-      "weapon_set": "Sentinel",
-      "void_on_cast_failure": true,
-      "critical": false,
-      "trials": 20,
-      "control": {
-        "auras": [
-          [
-            823764,
-            1
-          ]
-        ]
-      },
-      "treatment": {
-        "learn": [
-          805503
-        ],
-        "auras": [
-          [
-            823764,
-            1
-          ]
-        ]
-      },
-      "expected": 1.2,
-      "observe_source": "805503 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_DAMAGE, BasePoints 19 + 1 = 20% ($s1), class mask word 1 = 33554432 (Lunar Lance 801132): the hits of a real Lunar Lance against the dummy with a Scattered Star set before every cast (TargetAuraSpell 804378), control against treatment with 805503 learned. 823764 removes resists in both arms; stat fixtures of 20000; non-critical hits only.",
-      "fixture": {
-        "spell_power": 20000,
-        "attack_power": 20000
-      },
-      "target_auras": [
-        [
-          804378,
-          1
-        ]
-      ],
-      "dummy_distance": 20,
-      "cast_wait_ms": 3500
-    },
-    {
       "kind": "metric_delta",
       "spell": 704789,
       "name": "Astral Blade duration +7 sec (the debuff) (present 11.4 s after the cast)",
@@ -14648,7 +14650,7 @@
       },
       "before_expected": 0,
       "expected": 1,
-      "observe_source": "The Aspect proc of one forced-roll auto swing applies a Scattered Star to the dummy (the star_duration entry); in the treatment phase a real Umbral Blade 681565 (it consumes Scattered Stars, TargetAuraSpell 804378) is cast at the dummy 600 ms after the swings and the consumed star hits for 804995: one hit of 804995 with the Aspect, none without it (no star, the cast is refused).",
+      "observe_source": "The Aspect proc of one forced-roll auto swing applies a Scattered Star to the dummy (the star_duration entry); in the treatment phase a real Umbral Blade 681565 (it consumes Scattered Stars, TargetAuraSpell 804378) is cast at the dummy 600 ms after the swings and the consumed star hits for 804995: one hit of 804995 with the Aspect, none without it (no star, the cast is refused). The consumed star is read 1500 ms after the Umbral Blade cast (post_swing_wait_ms), after the cast has completed and the star hit has landed; the earlier read came right after the cast step and flipped. The consumed star is read 1500 ms after the Umbral Blade cast (post_swing_wait_ms), after the cast has completed and the star hit has landed; the earlier read came right after the cast step and flipped. The consumed star is read 1500 ms after the Umbral Blade cast (post_swing_wait_ms), after the cast has completed and the star hit has landed; the earlier read came right after the cast step and flipped.",
       "after_at_least": 1,
       "after_at_most": 3,
       "learn": [
@@ -14661,7 +14663,8 @@
           "target": "dummy",
           "in_before": false
         }
-      ]
+      ],
+      "post_swing_wait_ms": 1500
     },
     {
       "kind": "metric_delta",
@@ -14690,7 +14693,7 @@
       },
       "before_expected": 0,
       "expected": 1,
-      "observe_source": "The Aspect proc of one forced-roll auto swing applies a Scattered Star to the dummy (the star_duration entry); in the treatment phase a real Umbral Blade 681565 (it consumes Scattered Stars, TargetAuraSpell 804378) is cast at the dummy 600 ms after the swings and the consumed star hits for 804995: one hit of 804995 with the Aspect, none without it (no star, the cast is refused).",
+      "observe_source": "The Aspect proc of one forced-roll auto swing applies a Scattered Star to the dummy (the star_duration entry); in the treatment phase a real Umbral Blade 681565 (it consumes Scattered Stars, TargetAuraSpell 804378) is cast at the dummy 600 ms after the swings and the consumed star hits for 804995: one hit of 804995 with the Aspect, none without it (no star, the cast is refused). The consumed star is read 1500 ms after the Umbral Blade cast (post_swing_wait_ms), after the cast has completed and the star hit has landed; the earlier read came right after the cast step and flipped. The consumed star is read 1500 ms after the Umbral Blade cast (post_swing_wait_ms), after the cast has completed and the star hit has landed; the earlier read came right after the cast step and flipped. The consumed star is read 1500 ms after the Umbral Blade cast (post_swing_wait_ms), after the cast has completed and the star hit has landed; the earlier read came right after the cast step and flipped.",
       "after_at_least": 1,
       "after_at_most": 3,
       "learn": [
@@ -14703,7 +14706,8 @@
           "target": "dummy",
           "in_before": false
         }
-      ]
+      ],
+      "post_swing_wait_ms": 1500
     },
     {
       "kind": "flat_chance_rate",
@@ -17601,7 +17605,7 @@
       "trigger_spell": 800507,
       "gate_spell": 803888,
       "gate_cast": true,
-      "attack_swings": 1,
+      "attack_swings": 4,
       "forced_roll": 803888,
       "phase_auras": [
         [
@@ -17624,21 +17628,19 @@
           -100
         ]
       ],
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_max",
       "fields": {
         "spell": 800507,
-        "target": "dummy"
+        "target": "dummy",
+        "critical": false
       },
       "before_expected": 0,
       "name": "Aspect of the Stars (the strike gains 0.10 per spell power)",
       "variant": "strike_damage_sp",
       "label_suffix": "strike_damage_sp",
       "expected": 2038.49,
-      "observe_source": "Aspect of the Stars 803888 Effect[1] aura 231 BasePoints 30, DieSides 1: $m2 = 31. AscensionStarcaller.cpp Aspect(): a successful roll casts Copy(player, target, 800507, Amount(803888, 1, player)), and starcaller_scaling adds the StarcallerCoefficients row {800507, effect 0, spell power 0.10, attack power 0.07} (AscensionStarcallerData.h). One melee swing at the dummy with the Aspect cast at the caster and the roll forced by the +1000% chance modifier of the forced_roll fixture; 823764 on the caster (no resist) and Thundering Strikes 16255 at -100% (no critical strike) in both phases. With the caster holding 20000 Arcane spell power (player_spell_power hit arm) the damage of 800507 on the dummy is 0 for the swing without the Aspect and 31 + 0.1 x 20000 + 0.07 x 107 = 2038.49 with it (tolerance 1%).",
-      "player_spell_power": {
-        "amount": 20000,
-        "hit_arm": true
-      }
+      "observe_source": "Aspect of the Stars 803888 Effect[1] aura 231 BasePoints 30, DieSides 1: $m2 = 31. AscensionStarcaller.cpp Aspect(): a successful roll casts Copy(player, target, 800507, Amount(803888, 1, player)), and starcaller_scaling adds the StarcallerCoefficients row {800507, effect 0, spell power 0.10, attack power 0.07} (AscensionStarcallerData.h). One melee swing at the dummy with the Aspect cast at the caster and the roll forced by the +1000% chance modifier of the forced_roll fixture; 823764 on the caster (no resist) and Thundering Strikes 16255 at -100% (no critical strike) in both phases. With the caster holding 20000 Arcane spell power (player_spell_power hit arm) the damage of 800507 on the dummy is 0 for the swing without the Aspect and 31 + 0.1 x 20000 + 0.07 x 107 = 2038.49 with it (tolerance 1%). The hit is read as the per-hit maximum (spell_damage_max, mentor M9-6): each strike is deterministic here (no dice after CalcBaseValue, no crit, no resist), so the value is the same whether the swing window lands one, two or three strikes (the total read 162 against 108.49 in a run that landed three). The hit is read as the per-hit maximum (spell_damage_max, mentor M9-6): each strike is deterministic here (no dice after CalcBaseValue, no crit, no resist), so the value is the same whether the swing window lands one, two or three strikes (the total read 162 against 108.49 in a run that landed three). The hit is read as the per-hit maximum of the non-critical strikes (spell_damage_max with critical false, mentor M9-6): each strike is deterministic here (no dice after CalcBaseValue, no resist), so the value is the same whether the swing window lands three, four or five strikes. The strike is an Arcane spell hit that still critically strikes about 4% of the time (spell_done_crit_chance 4.2% with Thundering Strikes at -100%, diagnostic dg4): a critical strike reads 1.5 times the value (57 and 162 in the two runs that flipped, 38.49 and 108.49 x 1.5), not an extra strike, so the critical events are excluded and four swing intervals leave at most 0.04^3 = 6e-5 of a run without a non-critical strike.",
+      "player_spell_power": 20000
     },
     {
       "kind": "flat_chance_rate",
@@ -22891,6 +22893,244 @@
       "parts": 8,
       "expected": 1.25,
       "expected_source": "561062 Effect[1] aura 112 misc 20001 BasePoints 24 + 1 = 25 ($s2): BurningBonus() (AscensionStarcallerAbilities.cpp) is true for Lunar Lance 801132 with 561062 on a Burning target (Immolate 348, a harmful Fire periodic aura), and OnSpellCalculatedTarget multiplies the damage of a critical hit by 1.25. Both arms hold Burning and a star on the dummy before every cast and force the critical hit (force_crit 'weapon', T4-4); only the treatment has 561062. 823764 on the caster. Critical hits only: ratio 1.25 of the whole critical hit (a multiplier on the hit, not on its bonus half, so no Q-r1b-1 reading applies). Shape and sizes of the crit_lance entry of 706572."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Warden",
+      "spell": 802797,
+      "name": "Vigil of the Moon (the area removes the stealth of an enemy)",
+      "variant": "reveals_stealth",
+      "label_suffix": "reveals_stealth",
+      "quote": "Call one of Elune's watchers down to an area for $d, revealing stealthed and invisible enemies.",
+      "trigger_spell": 802797,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          1787,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 1787
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "cast_power": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "802797 Effect[0] and Effect[1] SPELL_EFFECT_PERSISTENT_AREA_AURA aura 41 SPELL_AURA_DISPEL_IMMUNITY (misc 5 = stealth, 6 = invisibility, radius index 13) at the destination, on the enemies of the area; Vigil is a real cast at the dummy 20 yd away (range index 4). The enemy dummy holds level-60 Stealth 1787 (dispel type stealth) as a precondition fixture in both phases: the aura is present without the cast (1) and gone 1500 ms after a real Vigil cast at it (0), so the enemy is revealed."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Warden",
+      "spell": 802797,
+      "name": "Vigil of the Moon (the area removes the invisible of an enemy)",
+      "variant": "reveals_invisible",
+      "label_suffix": "reveals_invisible",
+      "quote": "Call one of Elune's watchers down to an area for $d, revealing stealthed and invisible enemies.",
+      "trigger_spell": 802797,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          32612,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 32612
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "cast_power": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "802797 Effect[0] and Effect[1] SPELL_EFFECT_PERSISTENT_AREA_AURA aura 41 SPELL_AURA_DISPEL_IMMUNITY (misc 5 = stealth, 6 = invisibility, radius index 13) at the destination, on the enemies of the area; Vigil is a real cast at the dummy 20 yd away (range index 4). The enemy dummy holds Invisibility 32612 (dispel type invisibility, the aura of the mage spell 66) as a precondition fixture in both phases: the aura is present without the cast (1) and gone 1500 ms after a real Vigil cast at it (0), so the enemy is revealed."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 572416,
+      "quote": "Increases the effectiveness of your Aspects by $s1%",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0.6,
+      "cast_power": 2000,
+      "wait_ms": 1000,
+      "trigger_spell": 800507,
+      "gate_spell": 572416,
+      "attack_swings": 4,
+      "forced_roll": 803888,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803888,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 800507,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 38.49,
+      "name": "Aspect Mastery (20% effectiveness of the Aspect of the Stars strike, DBC literal value, ruling Q-w-1 pending)",
+      "variant": "strike_effectiveness",
+      "label_suffix": "strike_effectiveness",
+      "expected": 63,
+      "observe_source": "572416 has two aura 108 SPELL_AURA_ADD_PCT_MODIFIER effects of 20%: Effect[0] SPELLMOD_ALL_EFFECTS (misc 8) on class mask word 2 = 2048 and Effect[1] SPELLMOD_DAMAGE (misc 0) on mask (128, 134217728, 0). Aspect of the Stars 803888 (flags[2] 2048) and its strike 800507 (flags (0, 134217728, 2048)) match both masks. Aspect() casts Copy(800507, Amount(803888, 1, player)) (AscensionStarcaller.cpp:292), and Amount is CalcValue(caster) with the caster's spell mods; the cast of 800507 applies ALL_EFFECTS again in its own CalcValue and SPELLMOD_DAMAGE once. By the DBC masks the value is therefore a = trunc(31 x 1.2) = 37, b = trunc((a + 7.49) x 1.2) = 53, damage = trunc(b x 1.2) = 63 (attack power term 0.07 x 107 = 7.49; read 63 and 49 in both runs of the lot W pass 2 proves r04 and r05), against 38.49 without the passive and the tooltip's 20% of that, 46.19. The expected value is the DBC literal one, kept as evidence only: the claim is not linked in the ledger until ruling Q-w-1 settles whether the tooltip or the DBC masks decide. Auto swings at the dummy with the Aspect aura on the caster in both phases and the roll forced, the passive learned between the phases; the reading is the per-hit maximum of the non-critical strikes (spell_damage_max with critical false, so neither the number of strikes nor a critical strike moves it); 823764 and Thundering Strikes 16255 at -100% as in the strike_damage entry.",
+      "learn": [
+        803888
+      ],
+      "weapon_set": "Moon Guard"
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 704389,
+      "quote": "Increases the effectiveness of your Aspects by $s1%",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0.6,
+      "cast_power": 2000,
+      "wait_ms": 1000,
+      "trigger_spell": 800507,
+      "gate_spell": 704389,
+      "attack_swings": 4,
+      "forced_roll": 803888,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803888,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 800507,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 38.49,
+      "name": "Aspect Mastery (10% effectiveness of the Aspect of the Stars strike, DBC literal value, ruling Q-w-1 pending)",
+      "variant": "strike_effectiveness",
+      "label_suffix": "strike_effectiveness",
+      "expected": 49,
+      "observe_source": "704389 has two aura 108 SPELL_AURA_ADD_PCT_MODIFIER effects of 10%: Effect[0] SPELLMOD_ALL_EFFECTS (misc 8) on class mask word 2 = 2048 and Effect[1] SPELLMOD_DAMAGE (misc 0) on mask (128, 134217728, 0). Aspect of the Stars 803888 (flags[2] 2048) and its strike 800507 (flags (0, 134217728, 2048)) match both masks. Aspect() casts Copy(800507, Amount(803888, 1, player)) (AscensionStarcaller.cpp:292), and Amount is CalcValue(caster) with the caster's spell mods; the cast of 800507 applies ALL_EFFECTS again in its own CalcValue and SPELLMOD_DAMAGE once. By the DBC masks the value is therefore a = trunc(31 x 1.1) = 34, b = trunc((a + 7.49) x 1.1) = 45, damage = trunc(b x 1.1) = 49 (attack power term 0.07 x 107 = 7.49; read 63 and 49 in both runs of the lot W pass 2 proves r04 and r05), against 38.49 without the passive and the tooltip's 10% of that, 42.34. The expected value is the DBC literal one, kept as evidence only: the claim is not linked in the ledger until ruling Q-w-1 settles whether the tooltip or the DBC masks decide. Auto swings at the dummy with the Aspect aura on the caster in both phases and the roll forced, the passive learned between the phases; the reading is the per-hit maximum of the non-critical strikes (spell_damage_max with critical false, so neither the number of strikes nor a critical strike moves it); 823764 and Thundering Strikes 16255 at -100% as in the strike_damage entry.",
+      "learn": [
+        803888
+      ],
+      "weapon_set": "Moon Guard"
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Warden",
+      "spell": 802797,
+      "name": "Vigil of the Moon (the area aura is on the enemy 14.25 s after the cast)",
+      "variant": "duration_present",
+      "label_suffix": "duration_present",
+      "quote": "Call one of Elune's watchers down to an area for $d, revealing stealthed and invisible enemies.",
+      "trigger_spell": 802797,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 802797
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 14250,
+      "expire_ms": 500,
+      "cast_power": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "802797 DurationIndex 8 = 15000 ms ($d). The persistent area aura 802797 (aura 41 on the enemies of the area) is read on the enemy dummy 20 yd away: absent without the cast, present 14250 ms after a real Vigil cast (5% before the stated end)."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Warden",
+      "spell": 802797,
+      "name": "Vigil of the Moon (the area aura is off the enemy 15.85 s after the cast)",
+      "variant": "duration_gone",
+      "label_suffix": "duration_gone",
+      "quote": "Call one of Elune's watchers down to an area for $d, revealing stealthed and invisible enemies.",
+      "trigger_spell": 802797,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 802797
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 15850,
+      "expire_ms": 500,
+      "cast_power": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "802797 DurationIndex 8 = 15000 ms ($d). The persistent area aura 802797 (aura 41 on the enemies of the area) is read on the enemy dummy 20 yd away: absent without the cast, absent 15850 ms after it (5% and 100 ms after the stated end)."
     }
   ],
   "player_observations": [],
