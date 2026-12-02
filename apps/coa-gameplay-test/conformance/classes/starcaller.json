@@ -13138,6 +13138,114 @@
         "after_trigger_ms": 500
       },
       "observe_source": "704777 Effect[0] aura 354 proc 707759 (procflags 40: melee taken), 'Can only occur once per sec per enemy'. A real Infused Aegis, then three melee strikes of 2118233 from the striker 1100 ms apart: 3 counterattack(s) 707759 land on it (a strike can miss, so the spaced read allows one fewer or more: tolerance 1, and a single counterattack per second per enemy would read 1)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804378,
+      "name": "Scattered Stars (a star is consumed by a Starsweep for additional Arcane damage)",
+      "variant": "star_consumed_sweep",
+      "label_suffix": "star_consumed_sweep",
+      "quote": "Can be consumed by spells to deal additional Arcane Damage.",
+      "trigger_spell": 806811,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "dummy_distance": 5,
+      "weapon_set": "Moon Guard",
+      "cast_power": 2000,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "wait_ms": 2000,
+      "tolerance": 0,
+      "phase_auras": [
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 804995,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "804378 tooltip 'Can be consumed by spells to deal additional Arcane Damage' (TargetAuraSpell of Starsweep 806811 and Lunar Lance 801132; AscensionStarcaller.cpp Consume casts 804995 per star). One Scattered Star is on the dummy before a real cast of Starsweep at it: one hit of the Scattered Star 804995 follows; the before phase makes no cast."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804378,
+      "name": "Scattered Stars (a star is consumed by a Lunar Lance for additional Arcane damage)",
+      "variant": "star_consumed_lance",
+      "label_suffix": "star_consumed_lance",
+      "quote": "Can be consumed by spells to deal additional Arcane Damage.",
+      "trigger_spell": 801132,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "dummy_distance": 20,
+      "weapon_set": "Sentinel",
+      "cast_power": 2000,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "wait_ms": 2000,
+      "tolerance": 0,
+      "phase_auras": [
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 804995,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "804378 tooltip 'Can be consumed by spells to deal additional Arcane Damage' (TargetAuraSpell of Starsweep 806811 and Lunar Lance 801132; AscensionStarcaller.cpp Consume casts 804995 per star). One Scattered Star is on the dummy before a real cast of Lunar Lance at it: one hit of the Scattered Star 804995 follows; the before phase makes no cast."
     }
   ],
   "player_observations": [],
