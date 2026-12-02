@@ -2513,12 +2513,13 @@
   },
   {
     "spell": 704235,
-    "clause": "and reduces attack power by ${-($m1+0)}.",
+    "clause": "and reduces attack power by ${-($706000ppl1+$706000m1)}.",
     "labels": [
       "704235 effect_value 706000e0 #3"
     ],
     "kind": "claim",
-    "reason": "Owner ruling O-7 (Q-v-1, 2026-12-01): the server value stands. The text prints the base only, 23; the server adds the per-level points (-4.4 per level), 234, as the text of Weakening Venom already says. The client text is aligned later; the difference is conformant by ruling (status 2)."
+    "reason": "Owner rulings O-7 (Q-v-1, 2026-12-01) and O-25 (2026-12-02, Venomancer ADR 0034): the server value stands and Weakening Venom 706000 (pulled by Pinch 704235 via @s:706000:0@) is streamed with ${-($706000ppl1+$706000m1)} (rev_20261202_40_venomancer_client_texts_2.sql), matching 805778 and rendering 234 in the lab client. 704235 effect_value 706000e0 #3 reads +234.2 against -234.0 (ambiguous_tooltip, same negated reduction sign as 805778 under mentor decision D-8).",
+    "dbc_clause": "and reduces attack power by ${-($m1+0)}."
   },
   {
     "spell": 704264,
@@ -3938,10 +3939,10 @@
   },
   {
     "spell": 707233,
-    "clause": "dealing ${$504543m1+$504543ppl1+$spn*.125} Nature damage to all enemies within $504543a1 yds.",
+    "clause": "dealing ${$504543m1*$<scalingbp>+$spn*.125} Nature damage to all enemies within $504543a1 yds.",
     "claims": [
       {
-        "claim": "dealing ${$504543m1+$504543ppl1+$spn*.125} Nature damage",
+        "claim": "dealing ${$504543m1*$<scalingbp>+$spn*.125} Nature damage",
         "labels": [
           "707233 effect_value 504543e0 #4"
         ]
@@ -3954,7 +3955,8 @@
       }
     ],
     "kind": "claim",
-    "reason": "Owner ruling O-11 (Q-v-5, 2026-12-01): the server keeps the CoA level curve for the Mushroom 504543 for every source (AscensionScalingBaseData.h:135): 299.19 to 343.63 at level 60 (mean 321.41, c(60) = 0.98743) against the 303 to 348 this text prints without the curve. The difference is conformant by ruling (status 2); the text is aligned later with the owner's go."
+    "reason": "Owner rulings O-11 (Q-v-5, 2026-12-01) and O-25 (2026-12-02, Venomancer ADR 0034): the server keeps the CoA level curve for Mushroom 504543 (AscensionScalingBaseData.h:135, 299.19 to 343.63, mean 321.41 at level 60) and Suffocating Coil 707234 (pulled by 707233 via @s:707234:0@, SpellDescriptionVariableID 182) is streamed with $504543m1*$<scalingbp> (rev_20261202_40_venomancer_client_texts_2.sql), rendering 299 at SP 0 and 404 at SP 840.",
+    "dbc_clause": "dealing ${$504543m1+$504543ppl1+$spn*.125} Nature damage to all enemies within $504543a1 yds."
   },
   {
     "spell": 707320,
@@ -5050,7 +5052,17 @@
         ]
       }
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261202_40_venomancer_client_texts_2.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling O-25 (O-11/Q-v-5, 2026-12-02, Venomancer ADR 0034): Decay 800910 applies the CoA level curve (SpellDescriptionVariables id 182 inlined with $pl because 800910 has SpellDescriptionVariableID 0) to Mushroom 504543 (rev_20261202_40_venomancer_client_texts_2.sql).",
+      "spell": 800910,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 800910,
@@ -5069,16 +5081,37 @@
         ]
       }
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261202_40_venomancer_client_texts_2.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling O-25 (O-11/Q-v-5, 2026-12-02, Venomancer ADR 0034): Decay 800910 applies the CoA level curve (SpellDescriptionVariables id 182 inlined with $pl because 800910 has SpellDescriptionVariableID 0) to Mushroom 504543 (rev_20261202_40_venomancer_client_texts_2.sql).",
+      "spell": 800910,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 800910,
-    "clause": "dealing ${$504543m1+$504543ppl1+$spn*.25} Nature damage to nearby enemies.",
+    "clause": "dealing ${$504543m1*(0.0267291844060354+0.0048541098014737*$pl+0.0001859597762293*$pl*$pl)+$spn*.25} Nature damage to nearby enemies.",
     "labels": [
       "800910 effect_value 504543e0 #1"
     ],
     "kind": "claim",
-    "reason": "Owner ruling O-11 (Q-v-5, 2026-12-01): the server keeps the CoA level curve for the Mushroom 504543 for every source (AscensionScalingBaseData.h:135): 299.19 to 343.63 at level 60 (mean 321.41, c(60) = 0.98743) against the 303 to 348 this text prints without the curve. The difference is conformant by ruling (status 2); the text is aligned later with the owner's go."
+    "reason": "Owner rulings O-11 (Q-v-5, 2026-12-01) and O-25 (2026-12-02, Venomancer ADR 0034): the server keeps the CoA level curve for Mushroom 504543 (AscensionScalingBaseData.h:135, 299.19 to 343.63, mean 321.41 at level 60) and Decay 800910 is streamed with SpellDescriptionVariables id 182 inlined via $pl (800910 has SpellDescriptionVariableID 0, where $<scalingbp> rendered 0 in the lab client; rev_20261202_40_venomancer_client_texts_2.sql renders 299 at SP 0 and 509 at SP 840).",
+    "dbc_clause": "dealing ${$504543m1+$504543ppl1+$spn*.25} Nature damage to nearby enemies.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261202_40_venomancer_client_texts_2.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling O-25 (O-11/Q-v-5, 2026-12-02, Venomancer ADR 0034): Decay 800910 applies the CoA level curve (SpellDescriptionVariables id 182 inlined with $pl because 800910 has SpellDescriptionVariableID 0) to Mushroom 504543 (rev_20261202_40_venomancer_client_texts_2.sql).",
+      "spell": 800910,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 800914,
@@ -7769,15 +7802,26 @@
   },
   {
     "spell": 807243,
-    "clause": "Withering Venom now deals an additional ${$807242m1*$<scalingbp>+$sps*0.725} Shadow damage at the end of its duration.",
+    "clause": "Withering Venom now deals an additional ${$807342m1*$<scalingbp>+$sps*0.725} Shadow damage at the end of its duration.",
     "labels": [
       "807243 behaviour_metric_delta end_damage",
       "807243 behaviour_metric_delta end_damage_sp"
     ],
     "kind": "claim",
-    "reason": "Owner ruling O-20 (Q-v-12, 2026-12-01): the tooltip token $807242m1 is a typo for 807342. The server keeps Corrosive Toxin 807342 (Spell.dbc base 495..514 times the level curve, plus 0.725 spell power), and end_damage/end_damage_sp expect the 807342 value. The client text alignment to $807342m1 waits for a separate go.",
+    "reason": "Owner rulings O-20 (Q-v-12, 2026-12-01) and O-25 (2026-12-02, Venomancer ADR 0034): the server keeps Corrosive Toxin 807342 (Spell.dbc base 495..514 times the level curve, plus 0.725 spell power) and Corrosive Toxin 807243 is streamed with $807342m1 in place of the typo $807242m1 (rev_20261202_40_venomancer_client_texts_2.sql), rendering 489 at SP 0 and 1098 at SP 840.",
     "evidence": "behaviour",
-    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "dbc_clause": "Withering Venom now deals an additional ${$807242m1*$<scalingbp>+$sps*0.725} Shadow damage at the end of its duration.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261202_40_venomancer_client_texts_2.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling O-25 (O-20/Q-v-12, 2026-12-02, Venomancer ADR 0034): Corrosive Toxin 807243 replaces the typo $807242m1 with $807342m1 (rev_20261202_40_venomancer_client_texts_2.sql).",
+      "spell": 807243,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 807600,
@@ -7816,12 +7860,13 @@
   },
   {
     "spell": 807600,
-    "clause": "Bite an enemy for ${$m1+0+$sps*.5+$AP*0.3} Shadow damage,",
+    "clause": "Bite an enemy for ${$m1+$ppl1+$sps*.5+$AP*0.3} Shadow damage,",
     "labels": [
       "807600 effect_value 504705e0 #0"
     ],
     "kind": "claim",
-    "reason": "Owner ruling O-7 (Q-v-1, 2026-12-01): the server value stands. The text prints the base only, 162 (91 + 0.3 x 238 attack power), because the copied spell has no SkillLineAbility row; the server adds the per-level points (5.6 per level), 442 at level 60. The client text is aligned later; the difference is conformant by ruling (status 2)."
+    "reason": "Owner rulings O-7 (Q-v-1, 2026-12-01) and O-25 (2026-12-02, Venomancer ADR 0034): the server value stands and Widow's Kiss 504705 (pulled by 807600 via @s:504705:0@) is streamed with ${$m1+$ppl1+$sps*.5+$AP*0.3} (rev_20261202_40_venomancer_client_texts_2.sql), rendering 442 at AP 238 / SP 0 and 862 at AP 238 / SP 840.",
+    "dbc_clause": "Bite an enemy for ${$m1+0+$sps*.5+$AP*0.3} Shadow damage,"
   },
   {
     "spell": 807600,
