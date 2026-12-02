@@ -11313,6 +11313,118 @@
       "expected": 108.49,
       "player_attack_power": 1000,
       "observe_source": "Aspect of the Stars 803888 Effect[1] aura 231 BasePoints 30, DieSides 1: $m2 = 31. AscensionStarcaller.cpp Aspect(): a successful roll casts Copy(player, target, 800507, Amount(803888, 1, player)), and starcaller_scaling adds the StarcallerCoefficients row {800507, effect 0, spell power 0.10, attack power 0.07} (AscensionStarcallerData.h). One melee swing at the dummy with the Aspect cast at the caster and the roll forced by the +1000% chance modifier of the forced_roll fixture; 823764 on the caster (no resist) and Thundering Strikes 16255 at -100% (no critical strike) in both phases. The damage of 800507 on the dummy is 0 for the swing without the Aspect and, with the caster holding 1000 more attack power (player_attack_power fixture), 31 + 0.07 x 1107 = 108.49 with it: 70 more than strike_damage at the reference attack power 107."
+    },
+    {
+      "kind": "cast_applies_aura",
+      "spell": 680705,
+      "name": "Bonds of Justice (the tether lasts 8 sec)",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "tethering them to you for $d.",
+      "expected_ms": 8000,
+      "applied_aura": 680705,
+      "target": "dummy",
+      "cast_spell": 680705,
+      "cast_target": "dummy",
+      "observe_source": "680705 Effect[0] aura 4 SPELL_AURA_DUMMY, DurationIndex 31 = 8000 ms ($d). The aura is read on the dummy before and after the stated end timed from a real cast."
+    },
+    {
+      "kind": "cast_applies_aura",
+      "spell": 680711,
+      "name": "Spirit of Vengeance (Fan of Knives marks Vengeance for 10 sec)",
+      "variant": "vengeance_duration",
+      "label_suffix": "vengeance_duration",
+      "quote": "Fan of Knives now marks enemies with Vengeance for $680710d.",
+      "expected_ms": 10000,
+      "applied_aura": 680710,
+      "target": "dummy",
+      "cast_spell": 681545,
+      "cast_target": "dummy",
+      "observe_source": "680710 Vengeance DurationIndex 1 = 10000 ms ($680710d), applied by a real Fan of Knives 681545 once 680711 is known.",
+      "read_after_ms": 200
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Warden",
+      "target": "dummy",
+      "void_on_cast_failure": true,
+      "expire_ms": 1600,
+      "tolerance": 0,
+      "cast_power": 2000,
+      "spell": 706574,
+      "name": "Astral Combatant (the star damage debuff is present 9.5 sec after the cast)",
+      "variant": "star_taken_present",
+      "label_suffix": "star_taken_present",
+      "quote": "for $805566d.",
+      "trigger_spell": 681565,
+      "gate_spell": 706574,
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 805566,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 9500,
+      "observe_source": "805566 DurationIndex 1 = 10000 ms ($805566d), applied by a real Umbral Blade 681565 on a star-carrying dummy (the star is set before the cast, as the star_taken entry does); read on the dummy 9500 ms after the cast (present) and 10600 ms after it (absent): the aura starts within about 100 ms of the cast, so the pair brackets the 10000 ms end by 5% on each side. ",
+      "phase_auras": [
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Warden",
+      "target": "dummy",
+      "void_on_cast_failure": true,
+      "expire_ms": 1600,
+      "tolerance": 0,
+      "cast_power": 2000,
+      "spell": 706574,
+      "name": "Astral Combatant (the star damage debuff is gone 10.6 sec after the cast)",
+      "variant": "star_taken_gone",
+      "label_suffix": "star_taken_gone",
+      "quote": "for $805566d.",
+      "trigger_spell": 681565,
+      "gate_spell": 706574,
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 805566,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 10600,
+      "observe_source": "805566 DurationIndex 1 = 10000 ms ($805566d), applied by a real Umbral Blade 681565 on a star-carrying dummy (the star is set before the cast, as the star_taken entry does); read on the dummy 9500 ms after the cast (present) and 10600 ms after it (absent): the aura starts within about 100 ms of the cast, so the pair brackets the 10000 ms end by 5% on each side. ",
+      "phase_auras": [
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "cast_applies_aura",
+      "spell": 706575,
+      "name": "Star Pupil (the crit aura lasts 8 sec)",
+      "variant": "crit_duration",
+      "label_suffix": "crit_duration",
+      "quote": "@s:680821:0@",
+      "expected_ms": 8000,
+      "applied_aura": 680821,
+      "target": "caster",
+      "cast_spell": 802473,
+      "cast_target": "dummy",
+      "observe_source": "680821 DurationIndex 31 = 8000 ms ($680821d), granted by a critical Starsunder 802473 (forced crit).",
+      "force_crit": "melee"
     }
   ],
   "player_observations": [],
