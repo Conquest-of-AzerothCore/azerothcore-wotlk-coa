@@ -30,4 +30,4 @@
 - Without the key every scenario is byte-identical; the source stage regenerates the finished classes against their
   digests.
 - A listed token changes one label per entry; the lot that takes the entry maps the old label in its ledger.
-- Tests: `test_value_read_effects.ValueReadEffectsTests`.
+- Tests: `test_value_read_effects.ValueReadEffectsTests` (registered in `test_behaviours.py`).
