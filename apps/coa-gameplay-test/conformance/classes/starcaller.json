@@ -1949,10 +1949,15 @@
         {
           "claim": "refusal",
           "quote": "Cannot be cast when in combat."
+        },
+        {
+          "claim": "aura",
+          "quote": "The target gains $s2% increased Mana regeneration for $d."
         }
       ],
       "observe_source": "Spell.dbc 803617 Celestial Awakening Rank 6 Effect[0] SPELL_EFFECT_RESURRECT_NEW (113) EffectBasePoints 819 + DieSides 1 = 820 health ($s1), EffectMiscValue 1030 mana ($q1), Attributes SPELL_ATTR0_NOT_IN_COMBAT_ONLY_PEACEFUL. peaceful_resurrect proves the unoffered control, the out-of-combat resurrect to 820 health and 1030 mana on a Starcaller ally (class 26), and the in-combat refusal with SPELL_FAILED_AFFECTING_COMBAT (1). Cultist 803599 is the same shape. combat_cast 805546 Moonlit Slumber (instant hostile Moon Priest spell) puts the caster in combat at the dummy, because the swing of the Moon Guard default weapon did not reach combat in the first run (combat_fighting 0).",
-      "combat_cast": 805546
+      "combat_cast": 805546,
+      "aura_effect": 1
     },
     {
       "spell": 803635,
@@ -16251,25 +16256,6 @@
       "observe_source": "AscensionStarcallerAbilities.cpp Warden(): the mana taken from the target (a tenth of the maximum mana 6229, 622) is given to the caster as the energize 807816, which does not depend on the target's regeneration."
     },
     {
-      "kind": "cast_applies_aura",
-      "spell": 807195,
-      "name": "Warden's Blade (Aspect of the Cosmos net trap roots for 40 sec)",
-      "variant": "trap_duration",
-      "label_suffix": "trap_duration",
-      "quote": "Throw a magic net trap at an enemy, rooting them for $d (8 sec vs players).",
-      "expected_ms": 40000,
-      "applied_aura": 807195,
-      "target": "dummy",
-      "cast_spell": 806816,
-      "cast_target": "dummy",
-      "observe_source": "807195 DurationIndex 64 = 40000 ms ($d). A real Warden's Blade at the dummy with Aspect of the Cosmos 801123 on the caster casts the trap 807195 on it (Warden(): HasAura(801123)): the aura is on the dummy just before 40000 ms and gone just after it. The 8 second duration against players is not read.",
-      "caster_auras": [
-        801123
-      ],
-      "weapon_set": "Warden",
-      "cast_power": 2000
-    },
-    {
       "kind": "metric_delta",
       "spell": 804378,
       "name": "Scattered Stars (a star is consumed by a Starsweep for additional Arcane damage)",
@@ -17424,21 +17410,6 @@
       "tolerance": 0,
       "expire_ms": 500,
       "void_on_cast_failure": true
-    },
-    {
-      "kind": "cast_applies_aura",
-      "spell": 801135,
-      "name": "Starshatter (the stun lasts 5 sec)",
-      "variant": "stun_duration",
-      "label_suffix": "stun_duration",
-      "quote": "stunning enemies struck for $712461d",
-      "expected_ms": 5000,
-      "applied_aura": 712461,
-      "target": "dummy",
-      "cast_spell": 801135,
-      "cast_target": "dummy",
-      "observe_source": "712461 DurationIndex 28 = 5000 ms ($712461d), applied to the dummy by the line of Starshatter 801135 (periodic 707724 every 250 ms along the line): read on the dummy.",
-      "read_after_ms": 450
     },
     {
       "kind": "metric_delta",
@@ -25682,6 +25653,996 @@
       "observe_source": "680771 Effect[1] aura 107 SPELLMOD_CHANCE_OF_SUCCESS (misc 18) +60 ($s2) on Shadowsong's Mandate 805439 (ProcChance 40): 40 + 60 = 100, so every damaging critical strike triggers Warden's Blade 805508 (AscensionStarcallerEvents.cpp case 805439: damage && crit && Chance(player, id), then Cast(player, target, Highest(player, 805508))). M14-2 route (row 188): natural crits (no crit rating fixture), so the Warden's Blade chain ends on its first non-critical hit; a trial is a critical hit of Sentinel Glaive 800506 or Warden's Blade 805508 at the dummy (trial critical filter + also_spells, ADR 1467 provisional), an event a cast of 805508. Certain chance judged on the pooled trials: one critical trial without its Blade alerts; the Wilson 99% lower bound must reach 0.97 (G-19 band of +60), so at least 215 critical trials with none missing. Control: both talents unlearned (no event, as the 805439 entry's control); the 805439 entry (row 434, 40%) is the arm without 680771. trials_per_cycle 0.25 is a placeholder for c/(1-c) at the natural crit chance c: run the pilot, then set trials from sizing.trials (M7-3) with at least 215 in the treatment. Lot W: the unlearned control needs critical trials of its own and a Warden without Shadowsong's Mandate has a critical chance near 0 (the +15% of 805439 is what makes the hits critical), so both arms carry melee_crit_rating 300 (player_ratings): the control then has trials and no event, the treatment is the same fixture plus the learned talents. Pilot (prove r19 / r20, 4 parts of 300 cycles): 841 and 848 critical trials, 0.70 per cycle, all with their Blade; the control 91 and 94 trials with no event; trials_per_cycle 0.6 is the conservative value of that pilot (M7-3).",
       "player_ratings": {
         "melee_crit_rating": 300
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804739,
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 804739,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "destination_unit": "caster",
+      "phase_auras": [
+        [
+          800393,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Moonwell (mana regeneration of an ally in the zone doubles)",
+      "variant": "regen_in_zone",
+      "label_suffix": "regen_in_zone",
+      "quote": "and their mana regeneration is increased by $s3%.",
+      "metric": "mana_regen",
+      "fields": {},
+      "before_expected": 4.43821,
+      "expected": 8.87642,
+      "expected_ratio": 2.0,
+      "tolerance": 0.01,
+      "wait_ms": 1500,
+      "observe_source": "Moonwell 804739 Effect[2] SPELL_EFFECT_PERSISTENT_AREA_AURA aura 110, EffectBasePoints 99 + 1, EffectRadiusIndex 45, cast at the caster's own ground position (destination_unit) with Full Moon 800393 set so that the cast is instant. Before phase: no cast; after phase: one real cast, the caster standing in the zone. metric mana_regen reads UNIT_FIELD_POWER_REGEN_FLAT_MODIFIER of the caster (Player::UpdateManaRegen multiplies the spirit based regeneration by aura 110)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804739,
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 804739,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "destination_unit": "caster",
+      "phase_auras": [
+        [
+          800393,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Moonwell (healing received in the zone rises by 25%)",
+      "variant": "heal_in_zone",
+      "label_suffix": "heal_in_zone",
+      "quote": "All allied players standing within the well receive $s1% more healing,",
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 574328,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 5302,
+      "tolerance": 40,
+      "wait_ms": 3000,
+      "after_trigger_casts": [
+        {
+          "spell": 574328,
+          "delay_ms": 1500
+        }
+      ],
+      "learn": [
+        574328
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "observe_source": "Moonwell 804739 Effect[0] SPELL_EFFECT_PERSISTENT_AREA_AURA aura 118, EffectBasePoints 24 + 1, EffectRadiusIndex 13, cast at the caster's own ground position (destination_unit) with Full Moon 800393 set so that the cast is instant. Before phase: no cast; after phase: one real cast, the caster standing in the zone. Touch of Moonlight 574328 on the caster inside the zone 1500 ms after the zone cast: 4242 outside the zone (heal_formula) x 1.25."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804739,
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 804739,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "destination_unit": "caster",
+      "quote": "Full Moon: This is instant.",
+      "name": "Moonwell (Full Moon: instant, the zone exists 600 ms after the cast starts)",
+      "variant": "full_moon_instant",
+      "label_suffix": "full_moon_instant",
+      "phase_auras": [
+        [
+          800393,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 804739,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 600,
+      "observe_source": "Moonwell 804739 CastingTimeIndex 5 = 2000 ms. The aura 804739 on the caster (standing in the zone cast at its own position, destination_unit) is read 600 ms after the cast starts. Full Moon 800393 is set on the caster: the zone is already there."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804739,
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 804739,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "destination_unit": "caster",
+      "quote": "Full Moon: This is instant.",
+      "name": "Moonwell (control without Full Moon: still casting 600 ms after the cast starts, no zone yet)",
+      "variant": "full_moon_control",
+      "label_suffix": "full_moon_control",
+      "metric": "aura",
+      "fields": {
+        "spell": 804739,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 600,
+      "observe_source": "Moonwell 804739 CastingTimeIndex 5 = 2000 ms. The aura 804739 on the caster (standing in the zone cast at its own position, destination_unit) is read 600 ms after the cast starts. No Full Moon: the cast of 2000 ms has not ended, the aura is absent (contrast of full_moon_instant)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804739,
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 804739,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "destination_unit": "caster",
+      "quote": "New Moon: Triggers a $/1000;800385s1 sec reduced cooldown.",
+      "name": "Moonwell (New Moon: the cooldown is 30 sec shorter, 90 s instead of 120 s)",
+      "variant": "new_moon_cooldown",
+      "label_suffix": "new_moon_cooldown",
+      "phase_auras": [
+        [
+          800394,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 804739
+      },
+      "before_expected": 0,
+      "expected": 89400,
+      "tolerance": 700,
+      "wait_ms": 2600,
+      "observe_source": "Moonwell 804739 RecoveryTime 120000; New Moon Hidden 800385 Effect[0] ADD_FLAT_MODIFIER SPELLMOD_COOLDOWN BasePoints -30001 + 1 = -30000 ms (mask flag[1] 0x800000 = Moonwell) = $/1000;800385s1 sec. New Moon 800394 is set on the caster, the cast takes 2000 ms (no Full Moon), the remaining cooldown is read 600 ms after the cast ends: 90000 - 600. cooldown_ms is the readback of the engine cooldown (GetSpellCooldownDelay)."
+    },
+    {
+      "kind": "metric_delta",
+      "trigger_spell": 800370,
+      "target": "caster",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          524781,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          524781,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 2000,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 802985
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "spell": 524781,
+      "gate_spell": 800386,
+      "quote": "Passively gain 1 stack of Lunar Phase every $706301t1 sec.",
+      "name": "Lunar Phase (gain 1 stack every 4 sec: none yet 3.4 s after the driver starts)",
+      "variant": "tick_before_4s",
+      "label_suffix": "tick_before_4s",
+      "wait_ms": 3400,
+      "expected": 0,
+      "phase_since": true,
+      "observe_source": "Lunar Phase 524781 Effect[0] SPELL_AURA_PERIODIC_TRIGGER_SPELL, EffectAmplitude 4000 ms (706301 'Lunar Phase Gen' amplitude 4000 ms, $706301t1), trigger 802985 (Lunar Phase), one stack per tick (AscensionStarcallerAuras.cpp Tick: GainPhase). The driver is removed and set again at the start of each phase so the first tick starts there (as the 707638 faster entry); the stacks of 802985 are read at the stated time after that start. "
+    },
+    {
+      "kind": "metric_delta",
+      "trigger_spell": 800370,
+      "target": "caster",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          524781,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          524781,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 2000,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 802985
+      },
+      "before_expected": 1,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "spell": 524781,
+      "gate_spell": 800386,
+      "quote": "Passively gain 1 stack of Lunar Phase every $706301t1 sec.",
+      "name": "Lunar Phase (gain 1 stack every 4 sec: 1 stack 4.4 s after)",
+      "variant": "tick_first",
+      "label_suffix": "tick_first",
+      "wait_ms": 4400,
+      "expected": 1,
+      "phase_since": true,
+      "observe_source": "Lunar Phase 524781 Effect[0] SPELL_AURA_PERIODIC_TRIGGER_SPELL, EffectAmplitude 4000 ms (706301 'Lunar Phase Gen' amplitude 4000 ms, $706301t1), trigger 802985 (Lunar Phase), one stack per tick (AscensionStarcallerAuras.cpp Tick: GainPhase). The driver is removed and set again at the start of each phase so the first tick starts there (as the 707638 faster entry); the stacks of 802985 are read at the stated time after that start. "
+    },
+    {
+      "kind": "metric_delta",
+      "trigger_spell": 800370,
+      "target": "caster",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          524781,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          524781,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 2000,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 802985
+      },
+      "before_expected": 2,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "spell": 524781,
+      "gate_spell": 800386,
+      "quote": "Passively gain 1 stack of Lunar Phase every $706301t1 sec.",
+      "name": "Lunar Phase (gain 1 stack every 4 sec: 2 stacks 8.4 s after)",
+      "variant": "tick_second",
+      "label_suffix": "tick_second",
+      "wait_ms": 8400,
+      "expected": 2,
+      "phase_since": true,
+      "observe_source": "Lunar Phase 524781 Effect[0] SPELL_AURA_PERIODIC_TRIGGER_SPELL, EffectAmplitude 4000 ms (706301 'Lunar Phase Gen' amplitude 4000 ms, $706301t1), trigger 802985 (Lunar Phase), one stack per tick (AscensionStarcallerAuras.cpp Tick: GainPhase). The driver is removed and set again at the start of each phase so the first tick starts there (as the 707638 faster entry); the stacks of 802985 are read at the stated time after that start. "
+    },
+    {
+      "kind": "metric_delta",
+      "trigger_spell": 800370,
+      "target": "caster",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          524781,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 2000,
+      "metric": "aura",
+      "fields": {
+        "spell": 524781,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "expire_ms": 3000,
+      "void_on_cast_failure": true,
+      "spell": 524781,
+      "gate_spell": 800386,
+      "quote": "Passively gain 1 stack of Lunar Phase every $706301t1 sec.",
+      "name": "Lunar Phase (the driver is granted by Lunar Eclipse 800386)",
+      "variant": "driver_granted",
+      "label_suffix": "driver_granted",
+      "expected": 1,
+      "wait_ms": 1500,
+      "cast_in_before": false,
+      "observe_source": "AscensionStarcaller.cpp Refresh: a caster that has spell 800386 and no 524781 casts the driver. The driver is removed at the start of each phase; 800386 is learned between the phases (gate) and the driver reads absent before, present after."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 800501,
+      "trigger_spell": 800501,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "dummy_distance": 4,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_power": 2000,
+      "weapon_set": "Sentinel",
+      "name": "Stellar Drift (slows nearby enemies by 50%)",
+      "variant": "slow_speed",
+      "label_suffix": "slow_speed",
+      "quote": "slowing the movement speed of all nearby enemies by $802773s1% for $d.",
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.14286,
+      "expected": 0.57143,
+      "expected_ratio": 0.5,
+      "tolerance": 0.001,
+      "wait_ms": 1500,
+      "observe_source": "Stellar Drift 800501 (DurationIndex 27 = 3000 ms, $d): Effect[1] triggers 802773 on the enemies in the 8 yd (SpellRadius 14) around the caster, Effect[0] a periodic trigger every 3000 ms of 800500 (knock back, same area). The creature dummy stands 4 yd from the caster; before phase: no cast; after phase: one real cast. 802773 Effect[0] aura 33 MOD_DECREASE_SPEED, BasePoints -51 + 1 = -50: the run speed rate of the dummy 1.0 -> 0.5 1500 ms after the cast."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 800501,
+      "trigger_spell": 800501,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "dummy_distance": 4,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_power": 2000,
+      "weapon_set": "Sentinel",
+      "quote": "slowing the movement speed of all nearby enemies by $802773s1% for $d.",
+      "metric": "aura",
+      "fields": {
+        "spell": 802773,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "name": "Stellar Drift (the slow lasts 3 sec: present 2.5 s after the cast)",
+      "variant": "slow_present",
+      "label_suffix": "slow_present",
+      "expected": 1,
+      "wait_ms": 2500,
+      "observe_source": "Stellar Drift 800501 (DurationIndex 27 = 3000 ms, $d): Effect[1] triggers 802773 on the enemies in the 8 yd (SpellRadius 14) around the caster, Effect[0] a periodic trigger every 3000 ms of 800500 (knock back, same area). The creature dummy stands 4 yd from the caster; before phase: no cast; after phase: one real cast. The aura 802773 on the dummy is read present just before 3000 ms and gone just after."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 800501,
+      "trigger_spell": 800501,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "dummy_distance": 4,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_power": 2000,
+      "weapon_set": "Sentinel",
+      "quote": "slowing the movement speed of all nearby enemies by $802773s1% for $d.",
+      "metric": "aura",
+      "fields": {
+        "spell": 802773,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "name": "Stellar Drift (the slow lasts 3 sec: gone 3.6 s after the cast)",
+      "variant": "slow_gone",
+      "label_suffix": "slow_gone",
+      "expected": 0,
+      "wait_ms": 3600,
+      "observe_source": "Stellar Drift 800501 (DurationIndex 27 = 3000 ms, $d): Effect[1] triggers 802773 on the enemies in the 8 yd (SpellRadius 14) around the caster, Effect[0] a periodic trigger every 3000 ms of 800500 (knock back, same area). The creature dummy stands 4 yd from the caster; before phase: no cast; after phase: one real cast. The aura 802773 on the dummy is read present just before 3000 ms and gone just after."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 800501,
+      "trigger_spell": 800501,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "dummy_distance": 4,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_power": 2000,
+      "weapon_set": "Sentinel",
+      "quote": "After $d, you knock back all nearby enemies a great distance.",
+      "metric": "distance_2d",
+      "fields": {
+        "target": "caster"
+      },
+      "name": "Stellar Drift (no knockback before the duration ends: the dummy is still 4 yd away at 2.5 s)",
+      "variant": "knock_early",
+      "label_suffix": "knock_early",
+      "before_expected": 4,
+      "expected": 4,
+      "tolerance": 0.8,
+      "wait_ms": 2500,
+      "observe_source": "Stellar Drift 800501 (DurationIndex 27 = 3000 ms, $d): Effect[1] triggers 802773 on the enemies in the 8 yd (SpellRadius 14) around the caster, Effect[0] a periodic trigger every 3000 ms of 800500 (knock back, same area). The creature dummy stands 4 yd from the caster; before phase: no cast; after phase: one real cast. distance_2d from the dummy to the caster."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 800501,
+      "trigger_spell": 800501,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "dummy_distance": 4,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_power": 2000,
+      "weapon_set": "Sentinel",
+      "quote": "After $d, you knock back all nearby enemies a great distance.",
+      "metric": "distance_2d",
+      "fields": {
+        "target": "caster"
+      },
+      "name": "Stellar Drift (knocked back a great distance after the duration: at least 8 yd away at 3.6 s)",
+      "variant": "knock_late",
+      "label_suffix": "knock_late",
+      "before_expected": 4,
+      "expected": 8,
+      "after_at_least": 8,
+      "tolerance": 0.8,
+      "wait_ms": 3600,
+      "observe_source": "Stellar Drift 800501 (DurationIndex 27 = 3000 ms, $d): Effect[1] triggers 802773 on the enemies in the 8 yd (SpellRadius 14) around the caster, Effect[0] a periodic trigger every 3000 ms of 800500 (knock back, same area). The creature dummy stands 4 yd from the caster; before phase: no cast; after phase: one real cast. No distance is stated ('a great distance'): the displacement past the 8 yd of the area counts (the dummy leaves the area), against 4 yd without the cast."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 801135,
+      "name": "Starshatter (applies 1 Scattered Star)",
+      "variant": "apply_star",
+      "label_suffix": "apply_star",
+      "quote": "and applying a Scattered Star.",
+      "trigger_spell": 801135,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "cast_power": 2000,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804378,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 2500,
+      "observe_source": "Starshatter 801135 Effect[0] periodic trigger 707724 every 250 ms (a line of the caster); the stun 712461 Effect[1] triggers 804378 (Scattered Star) on the struck enemy. 0 stars on the dummy before, 1 after one real cast."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 801135,
+      "trigger_spell": 801135,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "cast_power": 2000,
+      "metric": "aura",
+      "fields": {
+        "spell": 712461,
+        "caster": "caster"
+      },
+      "quote": "stunning enemies struck for $712461d",
+      "before_expected": 0,
+      "name": "Starshatter (the stun lasts 5 sec: present 4.3 s after the cast)",
+      "variant": "stun_present",
+      "label_suffix": "stun_present",
+      "expected": 1,
+      "wait_ms": 4300,
+      "observe_source": "712461 DurationIndex 28 = 5000 ms ($712461d), applied to the dummy by the line of Starshatter 801135 (periodic 707724 every 250 ms along the line, the dummy stands at melee distance): read on the dummy after one real cast. "
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 801135,
+      "trigger_spell": 801135,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "cast_power": 2000,
+      "metric": "aura",
+      "fields": {
+        "spell": 712461,
+        "caster": "caster"
+      },
+      "quote": "stunning enemies struck for $712461d",
+      "before_expected": 0,
+      "name": "Starshatter (the stun lasts 5 sec: gone 6 s after the cast)",
+      "variant": "stun_gone",
+      "label_suffix": "stun_gone",
+      "expected": 0,
+      "wait_ms": 6000,
+      "observe_source": "712461 DurationIndex 28 = 5000 ms ($712461d), applied to the dummy by the line of Starshatter 801135 (periodic 707724 every 250 ms along the line, the dummy stands at melee distance): read on the dummy after one real cast. "
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 807195,
+      "trigger_spell": 806816,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "weapon_set": "Warden",
+      "cast_power": 2000,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "metric": "aura",
+      "fields": {
+        "spell": 807195
+      },
+      "quote": "Throw a magic net trap at an enemy, rooting them for $d (8 sec vs players).",
+      "before_expected": 0,
+      "phase_auras": [
+        [
+          801123,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "name": "Warden's Blade (the net trap roots for 40 sec: present 38 s after the cast)",
+      "variant": "trap_present",
+      "label_suffix": "trap_present",
+      "expected": 1,
+      "wait_ms": 38000,
+      "observe_source": "807195 DurationIndex 64 = 40000 ms ($d). A real Warden's Blade 806816 at the dummy with Aspect of the Cosmos 801123 on the caster casts the trap 807195 on it (Warden(): HasAura(801123)): read on the dummy after the cast. The 8 second duration against players is not read. "
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 807195,
+      "trigger_spell": 806816,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "weapon_set": "Warden",
+      "cast_power": 2000,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "metric": "aura",
+      "fields": {
+        "spell": 807195
+      },
+      "quote": "Throw a magic net trap at an enemy, rooting them for $d (8 sec vs players).",
+      "before_expected": 0,
+      "phase_auras": [
+        [
+          801123,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "name": "Warden's Blade (the net trap roots for 40 sec: gone 42.5 s after the cast)",
+      "variant": "trap_gone",
+      "label_suffix": "trap_gone",
+      "expected": 0,
+      "wait_ms": 42500,
+      "observe_source": "807195 DurationIndex 64 = 40000 ms ($d). A real Warden's Blade 806816 at the dummy with Aspect of the Cosmos 801123 on the caster casts the trap 807195 on it (Warden(): HasAura(801123)): read on the dummy after the cast. The 8 second duration against players is not read. "
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 300252,
+      "trigger_spell": 520422,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 10,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_power": 2000,
+      "tolerance": 0,
+      "weapon_set": "Sentinel",
+      "quote": "launches a comet at an enemy dealing ${$520422m1+$520422ppl1+$spa*0.3} Arcane damage to $520422i enemies within $520422a3 yds.",
+      "metric": "spell_damage_count",
+      "before_expected": 0,
+      "wait_ms": 1500,
+      "area_dummies": [
+        14,
+        18,
+        20
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Second Moon (the comet hits the target)",
+      "variant": "comet_primary",
+      "label_suffix": "comet_primary",
+      "fields": {
+        "spell": 520422,
+        "target": "dummy"
+      },
+      "expected": 1,
+      "observe_source": "Second Moon 520422 Effect[2] SCHOOL_DAMAGE on TARGET_UNIT_DEST_AREA_ENEMY, EffectRadiusIndex 8 = 5 yd (SpellRadius.dbc, $520422a3; the M-2 text said 8, that is the index), MaxAffectedTargets 5. A real cast of the comet 520422 at the dummy 10 yd from the caster (the 10th-star launch of 300252 is not what the radius depends on); area dummies stand on the same line 4, 8 and 10 yd beyond it (a diagnostic read of the edge: hit at 6 yd, not at 7, the area test adds the target's reach). Read: the hits of 520422 on the unit named in the label. "
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 300252,
+      "trigger_spell": 520422,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 10,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_power": 2000,
+      "tolerance": 0,
+      "weapon_set": "Sentinel",
+      "quote": "launches a comet at an enemy dealing ${$520422m1+$520422ppl1+$spa*0.3} Arcane damage to $520422i enemies within $520422a3 yds.",
+      "metric": "spell_damage_count",
+      "before_expected": 0,
+      "wait_ms": 1500,
+      "area_dummies": [
+        14,
+        18,
+        20
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Second Moon (an enemy 4 yd from the target is hit: inside 5 yd)",
+      "variant": "comet_in4",
+      "label_suffix": "comet_in4",
+      "fields": {
+        "spell": 520422,
+        "target": "area1"
+      },
+      "expected": 1,
+      "observe_source": "Second Moon 520422 Effect[2] SCHOOL_DAMAGE on TARGET_UNIT_DEST_AREA_ENEMY, EffectRadiusIndex 8 = 5 yd (SpellRadius.dbc, $520422a3; the M-2 text said 8, that is the index), MaxAffectedTargets 5. A real cast of the comet 520422 at the dummy 10 yd from the caster (the 10th-star launch of 300252 is not what the radius depends on); area dummies stand on the same line 4, 8 and 10 yd beyond it (a diagnostic read of the edge: hit at 6 yd, not at 7, the area test adds the target's reach). Read: the hits of 520422 on the unit named in the label. "
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 300252,
+      "trigger_spell": 520422,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 10,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_power": 2000,
+      "tolerance": 0,
+      "weapon_set": "Sentinel",
+      "quote": "launches a comet at an enemy dealing ${$520422m1+$520422ppl1+$spa*0.3} Arcane damage to $520422i enemies within $520422a3 yds.",
+      "metric": "spell_damage_count",
+      "before_expected": 0,
+      "wait_ms": 1500,
+      "area_dummies": [
+        14,
+        18,
+        20
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Second Moon (an enemy 8 yd from the target is not hit: outside 5 yd)",
+      "variant": "comet_out8",
+      "label_suffix": "comet_out8",
+      "fields": {
+        "spell": 520422,
+        "target": "area2"
+      },
+      "expected": 0,
+      "observe_source": "Second Moon 520422 Effect[2] SCHOOL_DAMAGE on TARGET_UNIT_DEST_AREA_ENEMY, EffectRadiusIndex 8 = 5 yd (SpellRadius.dbc, $520422a3; the M-2 text said 8, that is the index), MaxAffectedTargets 5. A real cast of the comet 520422 at the dummy 10 yd from the caster (the 10th-star launch of 300252 is not what the radius depends on); area dummies stand on the same line 4, 8 and 10 yd beyond it (a diagnostic read of the edge: hit at 6 yd, not at 7, the area test adds the target's reach). Read: the hits of 520422 on the unit named in the label. "
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 300252,
+      "trigger_spell": 520422,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 10,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_power": 2000,
+      "tolerance": 0,
+      "weapon_set": "Sentinel",
+      "quote": "launches a comet at an enemy dealing ${$520422m1+$520422ppl1+$spa*0.3} Arcane damage to $520422i enemies within $520422a3 yds.",
+      "metric": "spell_damage_count",
+      "before_expected": 0,
+      "wait_ms": 1500,
+      "area_dummies": [
+        14,
+        18,
+        20
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Second Moon (an enemy 10 yd from the target is not hit: outside 5 yd)",
+      "variant": "comet_out10",
+      "label_suffix": "comet_out10",
+      "fields": {
+        "spell": 520422,
+        "target": "area3"
+      },
+      "expected": 0,
+      "observe_source": "Second Moon 520422 Effect[2] SCHOOL_DAMAGE on TARGET_UNIT_DEST_AREA_ENEMY, EffectRadiusIndex 8 = 5 yd (SpellRadius.dbc, $520422a3; the M-2 text said 8, that is the index), MaxAffectedTargets 5. A real cast of the comet 520422 at the dummy 10 yd from the caster (the 10th-star launch of 300252 is not what the radius depends on); area dummies stand on the same line 4, 8 and 10 yd beyond it (a diagnostic read of the edge: hit at 6 yd, not at 7, the area test adds the target's reach). Read: the hits of 520422 on the unit named in the label. "
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 300252,
+      "trigger_spell": 520422,
+      "target": "dummy",
+      "measure_actor": "area1",
+      "dummy_distance": 10,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_power": 2000,
+      "tolerance": 0.3,
+      "weapon_set": "Sentinel",
+      "quote": "launches a comet at an enemy dealing ${$520422m1+$520422ppl1+$spa*0.3} Arcane damage to $520422i enemies within $520422a3 yds.",
+      "metric": "distance_2d",
+      "before_expected": 4,
+      "wait_ms": 300,
+      "area_dummies": [
+        14,
+        18,
+        20
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Second Moon (precondition: area1 stands 4 yd from the target)",
+      "variant": "comet_dist4",
+      "label_suffix": "comet_dist4",
+      "fields": {
+        "target": "dummy"
+      },
+      "expected": 4,
+      "observe_source": "Precondition of the comet reads: the 2D distance from the area dummy to the target."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 300252,
+      "trigger_spell": 520422,
+      "target": "dummy",
+      "measure_actor": "area2",
+      "dummy_distance": 10,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_power": 2000,
+      "tolerance": 0.3,
+      "weapon_set": "Sentinel",
+      "quote": "launches a comet at an enemy dealing ${$520422m1+$520422ppl1+$spa*0.3} Arcane damage to $520422i enemies within $520422a3 yds.",
+      "metric": "distance_2d",
+      "before_expected": 8,
+      "wait_ms": 300,
+      "area_dummies": [
+        14,
+        18,
+        20
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Second Moon (precondition: area2 stands 8 yd from the target)",
+      "variant": "comet_dist8",
+      "label_suffix": "comet_dist8",
+      "fields": {
+        "target": "dummy"
+      },
+      "expected": 8,
+      "observe_source": "Precondition of the comet reads: the 2D distance from the area dummy to the target."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 300252,
+      "trigger_spell": 520422,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 10,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_power": 2000,
+      "weapon_set": "Sentinel",
+      "quote": "launches a comet at an enemy dealing ${$520422m1+$520422ppl1+$spa*0.3} Arcane damage",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 520422,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "wait_ms": 1500,
+      "tolerance": 3,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "observe_source": "Second Moon 520422 Effect[0] SCHOOL_DAMAGE BasePoints 499 + 1 = 500 plus 2 per level above BaseLevel 58 at level 60 = 504 (SpellEffectInfo::CalcValue; the tooltip adds $ppl1 once), plus 0.3 x spell power ($spa*0.3 of the tooltip): one real cast of 520422 at the dummy, crits off, spell penetration 823764, spell damage read on the dummy. Measured at 0 spell power 504 and at 20000 spell power 6504, slope 0.3.",
+      "name": "Second Moon (comet damage at 0 spell power)",
+      "variant": "comet_dmg_sp0",
+      "label_suffix": "comet_dmg_sp0",
+      "expected": 504
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 300252,
+      "trigger_spell": 520422,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 10,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_power": 2000,
+      "weapon_set": "Sentinel",
+      "quote": "launches a comet at an enemy dealing ${$520422m1+$520422ppl1+$spa*0.3} Arcane damage",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 520422,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "wait_ms": 1500,
+      "tolerance": 3,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "observe_source": "Second Moon 520422 Effect[0] SCHOOL_DAMAGE BasePoints 499 + 1 = 500 plus 2 per level above BaseLevel 58 at level 60 = 504 (SpellEffectInfo::CalcValue; the tooltip adds $ppl1 once), plus 0.3 x spell power ($spa*0.3 of the tooltip): one real cast of 520422 at the dummy, crits off, spell penetration 823764, spell damage read on the dummy. Measured at 0 spell power 504 and at 20000 spell power 6504, slope 0.3.",
+      "name": "Second Moon (comet damage gains 0.3 per spell power: 20000 spell power)",
+      "variant": "comet_dmg_sp",
+      "label_suffix": "comet_dmg_sp",
+      "expected": 6504,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
       }
     }
   ],
