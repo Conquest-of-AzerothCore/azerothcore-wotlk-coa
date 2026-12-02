@@ -223,11 +223,6 @@
   ],
   "disabled_foreign_effects": [
     {
-      "spell": 520422,
-      "effect": 2,
-      "reason": "AscensionStarcallerContracts.cpp:284-287 copies the radius of effect 2 of Second Moon 520422 to effect 0 and sets info->Effects[2].Effect = 0 at load time; the value scenario of 300252 failed reading its radius (Spell effect does not exist)"
-    },
-    {
       "spell": 801129,
       "effect": 1,
       "reason": "AscensionStarcallerContracts.cpp:114-115 sets info->Effects[1].Effect = 0 for Aspect of the Warden 801129 at load time; the passive scenario of Moon Runner 301236 failed reading it (Spell effect does not exist)"
@@ -24741,6 +24736,601 @@
       "label_suffix": "radius_out_distance",
       "expected": 46,
       "observe_source": "Precondition of radius_out: the 2D distance from ally2 to the caster, read in both phases (ally_offsets moves it 46 yd along x)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804739,
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 804739,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "destination_unit": "caster",
+      "quote": "Full Moon: This is instant.",
+      "name": "Moonwell (Full Moon: instant, the zone exists 600 ms after the cast starts)",
+      "variant": "full_moon_instant",
+      "label_suffix": "full_moon_instant",
+      "phase_auras": [
+        [
+          800393,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 804739,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 600,
+      "observe_source": "Moonwell 804739 CastingTimeIndex 5 = 2000 ms. The aura 804739 on the caster (standing in the zone cast at its own position, destination_unit) is read 600 ms after the cast starts. Full Moon 800393 is set on the caster: the zone is already there."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804739,
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 804739,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "destination_unit": "caster",
+      "quote": "Full Moon: This is instant.",
+      "name": "Moonwell (control without Full Moon: still casting 600 ms after the cast starts, no zone yet)",
+      "variant": "full_moon_control",
+      "label_suffix": "full_moon_control",
+      "metric": "aura",
+      "fields": {
+        "spell": 804739,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 600,
+      "observe_source": "Moonwell 804739 CastingTimeIndex 5 = 2000 ms. The aura 804739 on the caster (standing in the zone cast at its own position, destination_unit) is read 600 ms after the cast starts. No Full Moon: the cast of 2000 ms has not ended, the aura is absent (contrast of full_moon_instant)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804739,
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 804739,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "destination_unit": "caster",
+      "quote": "New Moon: Triggers a $/1000;800385s1 sec reduced cooldown.",
+      "name": "Moonwell (New Moon: the cooldown is 30 sec shorter, 90 s instead of 120 s)",
+      "variant": "new_moon_cooldown",
+      "label_suffix": "new_moon_cooldown",
+      "phase_auras": [
+        [
+          800394,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 804739
+      },
+      "before_expected": 0,
+      "expected": 89400,
+      "tolerance": 700,
+      "wait_ms": 2600,
+      "observe_source": "Moonwell 804739 RecoveryTime 120000; New Moon Hidden 800385 Effect[0] ADD_FLAT_MODIFIER SPELLMOD_COOLDOWN BasePoints -30001 + 1 = -30000 ms (mask flag[1] 0x800000 = Moonwell) = $/1000;800385s1 sec. New Moon 800394 is set on the caster, the cast takes 2000 ms (no Full Moon), the remaining cooldown is read 600 ms after the cast ends: 90000 - 600. cooldown_ms is the readback of the engine cooldown (GetSpellCooldownDelay)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 300252,
+      "trigger_spell": 520422,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 10,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_power": 2000,
+      "tolerance": 0,
+      "weapon_set": "Sentinel",
+      "quote": "launches a comet at an enemy dealing ${$520422m1+$520422ppl1+$spa*0.3} Arcane damage to $520422i enemies within $520422a3 yds.",
+      "metric": "spell_damage_count",
+      "before_expected": 0,
+      "wait_ms": 1500,
+      "area_dummies": [
+        14,
+        18,
+        20
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Second Moon (the comet hits the target)",
+      "variant": "comet_primary",
+      "label_suffix": "comet_primary",
+      "fields": {
+        "spell": 520422,
+        "target": "dummy"
+      },
+      "expected": 1,
+      "observe_source": "Second Moon 520422 Effect[2] SCHOOL_DAMAGE on TARGET_UNIT_DEST_AREA_ENEMY, EffectRadiusIndex 8 = 5 yd (SpellRadius.dbc, $520422a3; the M-2 text said 8, that is the index), MaxAffectedTargets 5. A real cast of the comet 520422 at the dummy 10 yd from the caster (the 10th-star launch of 300252 is not what the radius depends on); area dummies stand on the same line 4, 8 and 10 yd beyond it (a diagnostic read of the edge: hit at 6 yd, not at 7, the area test adds the target's reach). Read: the hits of 520422 on the unit named in the label. "
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 300252,
+      "trigger_spell": 520422,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 10,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_power": 2000,
+      "tolerance": 0,
+      "weapon_set": "Sentinel",
+      "quote": "launches a comet at an enemy dealing ${$520422m1+$520422ppl1+$spa*0.3} Arcane damage to $520422i enemies within $520422a3 yds.",
+      "metric": "spell_damage_count",
+      "before_expected": 0,
+      "wait_ms": 1500,
+      "area_dummies": [
+        14,
+        18,
+        20
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Second Moon (an enemy 4 yd from the target is hit: inside 5 yd)",
+      "variant": "comet_in4",
+      "label_suffix": "comet_in4",
+      "fields": {
+        "spell": 520422,
+        "target": "area1"
+      },
+      "expected": 1,
+      "observe_source": "Second Moon 520422 Effect[2] SCHOOL_DAMAGE on TARGET_UNIT_DEST_AREA_ENEMY, EffectRadiusIndex 8 = 5 yd (SpellRadius.dbc, $520422a3; the M-2 text said 8, that is the index), MaxAffectedTargets 5. A real cast of the comet 520422 at the dummy 10 yd from the caster (the 10th-star launch of 300252 is not what the radius depends on); area dummies stand on the same line 4, 8 and 10 yd beyond it (a diagnostic read of the edge: hit at 6 yd, not at 7, the area test adds the target's reach). Read: the hits of 520422 on the unit named in the label. "
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 300252,
+      "trigger_spell": 520422,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 10,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_power": 2000,
+      "tolerance": 0,
+      "weapon_set": "Sentinel",
+      "quote": "launches a comet at an enemy dealing ${$520422m1+$520422ppl1+$spa*0.3} Arcane damage to $520422i enemies within $520422a3 yds.",
+      "metric": "spell_damage_count",
+      "before_expected": 0,
+      "wait_ms": 1500,
+      "area_dummies": [
+        14,
+        18,
+        20
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Second Moon (an enemy 8 yd from the target is not hit: outside 5 yd)",
+      "variant": "comet_out8",
+      "label_suffix": "comet_out8",
+      "fields": {
+        "spell": 520422,
+        "target": "area2"
+      },
+      "expected": 0,
+      "observe_source": "Second Moon 520422 Effect[2] SCHOOL_DAMAGE on TARGET_UNIT_DEST_AREA_ENEMY, EffectRadiusIndex 8 = 5 yd (SpellRadius.dbc, $520422a3; the M-2 text said 8, that is the index), MaxAffectedTargets 5. A real cast of the comet 520422 at the dummy 10 yd from the caster (the 10th-star launch of 300252 is not what the radius depends on); area dummies stand on the same line 4, 8 and 10 yd beyond it (a diagnostic read of the edge: hit at 6 yd, not at 7, the area test adds the target's reach). Read: the hits of 520422 on the unit named in the label. "
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 300252,
+      "trigger_spell": 520422,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 10,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_power": 2000,
+      "tolerance": 0,
+      "weapon_set": "Sentinel",
+      "quote": "launches a comet at an enemy dealing ${$520422m1+$520422ppl1+$spa*0.3} Arcane damage to $520422i enemies within $520422a3 yds.",
+      "metric": "spell_damage_count",
+      "before_expected": 0,
+      "wait_ms": 1500,
+      "area_dummies": [
+        14,
+        18,
+        20
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Second Moon (an enemy 10 yd from the target is not hit: outside 5 yd)",
+      "variant": "comet_out10",
+      "label_suffix": "comet_out10",
+      "fields": {
+        "spell": 520422,
+        "target": "area3"
+      },
+      "expected": 0,
+      "observe_source": "Second Moon 520422 Effect[2] SCHOOL_DAMAGE on TARGET_UNIT_DEST_AREA_ENEMY, EffectRadiusIndex 8 = 5 yd (SpellRadius.dbc, $520422a3; the M-2 text said 8, that is the index), MaxAffectedTargets 5. A real cast of the comet 520422 at the dummy 10 yd from the caster (the 10th-star launch of 300252 is not what the radius depends on); area dummies stand on the same line 4, 8 and 10 yd beyond it (a diagnostic read of the edge: hit at 6 yd, not at 7, the area test adds the target's reach). Read: the hits of 520422 on the unit named in the label. "
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 300252,
+      "trigger_spell": 520422,
+      "target": "dummy",
+      "measure_actor": "area1",
+      "dummy_distance": 10,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_power": 2000,
+      "tolerance": 0.3,
+      "weapon_set": "Sentinel",
+      "quote": "launches a comet at an enemy dealing ${$520422m1+$520422ppl1+$spa*0.3} Arcane damage to $520422i enemies within $520422a3 yds.",
+      "metric": "distance_2d",
+      "before_expected": 4,
+      "wait_ms": 300,
+      "area_dummies": [
+        14,
+        18,
+        20
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Second Moon (precondition: area1 stands 4 yd from the target)",
+      "variant": "comet_dist4",
+      "label_suffix": "comet_dist4",
+      "fields": {
+        "target": "dummy"
+      },
+      "expected": 4,
+      "observe_source": "Precondition of the comet reads: the 2D distance from the area dummy to the target."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 300252,
+      "trigger_spell": 520422,
+      "target": "dummy",
+      "measure_actor": "area2",
+      "dummy_distance": 10,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_power": 2000,
+      "tolerance": 0.3,
+      "weapon_set": "Sentinel",
+      "quote": "launches a comet at an enemy dealing ${$520422m1+$520422ppl1+$spa*0.3} Arcane damage to $520422i enemies within $520422a3 yds.",
+      "metric": "distance_2d",
+      "before_expected": 8,
+      "wait_ms": 300,
+      "area_dummies": [
+        14,
+        18,
+        20
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Second Moon (precondition: area2 stands 8 yd from the target)",
+      "variant": "comet_dist8",
+      "label_suffix": "comet_dist8",
+      "fields": {
+        "target": "dummy"
+      },
+      "expected": 8,
+      "observe_source": "Precondition of the comet reads: the 2D distance from the area dummy to the target."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 300252,
+      "trigger_spell": 520422,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 10,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_power": 2000,
+      "weapon_set": "Sentinel",
+      "quote": "launches a comet at an enemy dealing ${$520422m1+$520422ppl1+$spa*0.3} Arcane damage",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 520422,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "wait_ms": 1500,
+      "tolerance": 3,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "observe_source": "Second Moon 520422 has two damage effects (DBC): Effect[0] SCHOOL_DAMAGE on the target, BasePoints 499 + 1 = 500 plus 2 per level above BaseLevel 58, plus 0.3 x spell power (AscensionStarcallerData.h coefficient row of effect 0, the tooltip $spa*0.3); Effect[2] SCHOOL_DAMAGE on the target and TARGET_UNIT_DEST_AREA_ENEMY within 5 yd (radius index 8), BasePoints 199 + 1 = 200 plus 2 per level, no spell power term. At level 60: Effect[0] 504, Effect[2] 204. The primary takes both on one damage event, every other enemy in 5 yd takes Effect[2] only (live logs: two tiers; mentor M16-3, ADR 0015). One real cast of 520422 at the dummy 10 yd away, crits off (16255 -100), spell penetration 823764. Read: the spell damage of 520422 on the dummy at 0 spell power, 504 + 204.",
+      "name": "Second Moon (comet damage on the target at 0 spell power: Effect[0] + Effect[2])",
+      "variant": "comet_dmg_sp0",
+      "label_suffix": "comet_dmg_sp0",
+      "expected": 708
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 300252,
+      "trigger_spell": 520422,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 10,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_power": 2000,
+      "weapon_set": "Sentinel",
+      "quote": "launches a comet at an enemy dealing ${$520422m1+$520422ppl1+$spa*0.3} Arcane damage",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 520422,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "wait_ms": 1500,
+      "tolerance": 3,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "observe_source": "Second Moon 520422 has two damage effects (DBC): Effect[0] SCHOOL_DAMAGE on the target, BasePoints 499 + 1 = 500 plus 2 per level above BaseLevel 58, plus 0.3 x spell power (AscensionStarcallerData.h coefficient row of effect 0, the tooltip $spa*0.3); Effect[2] SCHOOL_DAMAGE on the target and TARGET_UNIT_DEST_AREA_ENEMY within 5 yd (radius index 8), BasePoints 199 + 1 = 200 plus 2 per level, no spell power term. At level 60: Effect[0] 504, Effect[2] 204. The primary takes both on one damage event, every other enemy in 5 yd takes Effect[2] only (live logs: two tiers; mentor M16-3, ADR 0015). One real cast of 520422 at the dummy 10 yd away, crits off (16255 -100), spell penetration 823764. Read: the spell damage of 520422 on the dummy at 20000 spell power, 504 + 0.3 x 20000 + 204.",
+      "name": "Second Moon (comet damage on the target gains 0.3 per spell power: 20000 spell power)",
+      "variant": "comet_dmg_sp",
+      "label_suffix": "comet_dmg_sp",
+      "expected": 6708,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804739,
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 804739,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "destination_unit": "caster",
+      "quote": "New Moon: Triggers a $/1000;800385s1 sec reduced cooldown.",
+      "name": "Moonwell (control with Full Moon: no cooldown cut, 120 s)",
+      "variant": "full_moon_cooldown",
+      "label_suffix": "full_moon_cooldown",
+      "phase_auras": [
+        [
+          800393,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 804739
+      },
+      "before_expected": 0,
+      "expected": 117400,
+      "tolerance": 700,
+      "wait_ms": 2600,
+      "observe_source": "Moonwell 804739 RecoveryTime 120000. Full Moon 800393 is set on the caster: Full Moon Hidden 800391 makes the cast instant and New Moon Hidden 800385 is absent, so the cooldown is not cut. The remaining cooldown is read 2600 ms after the instant cast: 120000 - 2600. Control of new_moon_cooldown."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804739,
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 804739,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "destination_unit": "caster",
+      "quote": "New Moon: Triggers a $/1000;800385s1 sec reduced cooldown.",
+      "name": "Moonwell (New Moon carries New Moon Hidden 800385, the cooldown cut)",
+      "variant": "new_moon_hidden",
+      "label_suffix": "new_moon_hidden",
+      "after_auras": [
+        [
+          800394,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 800385,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 600,
+      "observe_source": "New Moon Hidden 800385 (Effect[0] ADD_FLAT_MODIFIER SPELLMOD_COOLDOWN -30000 ms on the Moonwell mask, DurationIndex 21) is applied with New Moon 800394 and removed with it by the Starcaller aura lifecycle (AscensionStarcallerAuras.cpp, as Full Moon 800393 carries Full Moon Hidden 800391; ADR 0014). Read: the aura 800385 on the caster, before New Moon (0) and with it (1)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804739,
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 804739,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "destination_unit": "caster",
+      "quote": "New Moon: Triggers a $/1000;800385s1 sec reduced cooldown.",
+      "name": "Moonwell (control: Full Moon does not carry New Moon Hidden 800385)",
+      "variant": "new_moon_hidden_full_moon",
+      "label_suffix": "new_moon_hidden_full_moon",
+      "after_auras": [
+        [
+          800393,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 800385,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 600,
+      "observe_source": "New Moon Hidden 800385 (Effect[0] ADD_FLAT_MODIFIER SPELLMOD_COOLDOWN -30000 ms on the Moonwell mask, DurationIndex 21) is applied with New Moon 800394 and removed with it by the Starcaller aura lifecycle (AscensionStarcallerAuras.cpp, as Full Moon 800393 carries Full Moon Hidden 800391; ADR 0014). Read: the aura 800385 on the caster with Full Moon 800393 instead (0)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 300252,
+      "trigger_spell": 520422,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 10,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_power": 2000,
+      "tolerance": 3,
+      "weapon_set": "Sentinel",
+      "quote": "launches a comet at an enemy dealing ${$520422m1+$520422ppl1+$spa*0.3} Arcane damage to $520422i enemies within $520422a3 yds.",
+      "metric": "spell_damage_total",
+      "before_expected": 0,
+      "wait_ms": 1500,
+      "area_dummies": [
+        14,
+        18,
+        20
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Second Moon (an enemy 4 yd from the target takes Effect[2] only, no spell power: 204 at 20000 spell power)",
+      "variant": "comet_extra_dmg",
+      "label_suffix": "comet_extra_dmg",
+      "fields": {
+        "spell": 520422,
+        "target": "area1"
+      },
+      "expected": 204,
+      "observe_source": "Second Moon 520422 has two damage effects (DBC): Effect[0] SCHOOL_DAMAGE on the target, BasePoints 499 + 1 = 500 plus 2 per level above BaseLevel 58, plus 0.3 x spell power (AscensionStarcallerData.h coefficient row of effect 0, the tooltip $spa*0.3); Effect[2] SCHOOL_DAMAGE on the target and TARGET_UNIT_DEST_AREA_ENEMY within 5 yd (radius index 8), BasePoints 199 + 1 = 200 plus 2 per level, no spell power term. At level 60: Effect[0] 504, Effect[2] 204. The primary takes both on one damage event, every other enemy in 5 yd takes Effect[2] only (live logs: two tiers; mentor M16-3, ADR 0015). One real cast of 520422 at the dummy 10 yd away, crits off (16255 -100), spell penetration 823764. Area dummies 4, 8 and 10 yd beyond the target; read: the spell damage of 520422 on area1 (4 yd from the target) at 20000 spell power, 200 + 2 x (60 - 58).",
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      }
     }
   ],
   "player_observations": [],
