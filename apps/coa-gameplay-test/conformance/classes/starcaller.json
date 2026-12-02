@@ -22891,6 +22891,1552 @@
       "parts": 8,
       "expected": 1.25,
       "expected_source": "561062 Effect[1] aura 112 misc 20001 BasePoints 24 + 1 = 25 ($s2): BurningBonus() (AscensionStarcallerAbilities.cpp) is true for Lunar Lance 801132 with 561062 on a Burning target (Immolate 348, a harmful Fire periodic aura), and OnSpellCalculatedTarget multiplies the damage of a critical hit by 1.25. Both arms hold Burning and a star on the dummy before every cast and force the critical hit (force_crit 'weapon', T4-4); only the treatment has 561062. 823764 on the caster. Critical hits only: ratio 1.25 of the whole critical hit (a multiplier on the hit, not on its bonus half, so no Q-r1b-1 reading applies). Shape and sizes of the crit_lance entry of 706572."
+    },
+    {
+      "spell": 707751,
+      "kind": "crit_rate",
+      "name": "Tyrande's Training (Starfire Shot crit chance +25% on Burning targets)",
+      "label_suffix": "burning_starfire_crit",
+      "quote": "against Burning targets.",
+      "expected": 25,
+      "observe_spell": 804469,
+      "cast_power": 2000,
+      "dummy_distance": 20,
+      "weapon_set": "Sentinel",
+      "target_auras": [
+        [
+          348,
+          0
+        ],
+        [
+          348,
+          1
+        ],
+        [
+          804378,
+          1
+        ]
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            949398,
+            1
+          ]
+        ],
+        "wait_ms": 1500
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            949398,
+            1
+          ],
+          [
+            707751,
+            1
+          ]
+        ],
+        "wait_ms": 1500
+      },
+      "trials": 250,
+      "parts": 160,
+      "expected_source": "707751 Effect[0] aura 112 misc 20000 BasePoints 24 + 1 = 25 ($s1), class mask word 0 = 3072 (Starfire Shot and Trueshot). BurningBonus() needs 707751 and a Burning target (AscensionStarcaller.cpp:54-64); OnSpellCritChance adds 25 to the chance (AscensionStarcallerAbilities.cpp:223-225). Starfire Shot 804469 also needs a Scattered Star 804378 on the target. Fixture (mentor M13-2): set_aura does not restart a running aura (SetStackAmount keeps the timer), and Immolate 348 lasts 15000 ms against a cycle of at least 6100 ms (3000 ms cast plus the waits), so every third cast launched after Immolate had expired and the +25 was missing (discovery h07 / h08 read +18.8 = 2/3 x 25 plus noise). target_auras now removes Immolate (stacks 0) and sets it again (stacks 1) before every cast, so each cast launches with a full 15 s Burning. Heroic Entrance 949398 (Effect[0] aura 52 MOD_CRIT_PERCENT, 24 + 1 = +25) is set in both arms: the unaided Sentinel has no ranged critical chance and Unit::GetUnitCriticalChance subtracts the defence difference against the dummy, so a base near 0 would be clamped and hide a difference; with +25 in both arms neither share is clamped (this replaces the clamp sentence of the parked draft: with 949398 in both arms there was no clamp, the shortfall was the fixture). Expected +25 points.",
+      "variant": "burning_starfire_crit"
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 150,
+      "spell": 502339,
+      "name": "Lunar Lance (the hit gains 0.35 per spell power)",
+      "variant": "damage_sp",
+      "label_suffix": "damage_sp",
+      "quote": "Unleash a lunar lance on an enemy, dealing ${$m1+0.35*$spa+0.21*$AP} Spellfire damage",
+      "trigger_spell": 502339,
+      "cast_power": 2000,
+      "measure_actor": "caster",
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 502339,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ],
+        [
+          10030,
+          0,
+          20000
+        ]
+      ],
+      "after_auras": [
+        [
+          10030,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 100,
+      "expected": 7100.0,
+      "expected_gain": 7000.0,
+      "wait_ms": 3000,
+      "observe_source": "Lunar Lance 502339 Effect[0] SCHOOL_DAMAGE, StarcallerCoefficients {502339, 0, spell power 0.35, attack power 0.21} (AscensionStarcallerData.h), added by ModifySpellEffectBaseValue (AscensionStarcallerContracts.cpp:318-338); a Scattered Star 804378 is set on the dummy before each cast (the Lance is refused without one). Differential read of one real hit of 502339 at the dummy: the before phase at the reference stats, the after phase with QA Test +1000 SP 10030 (Effect[0] aura 345 ASCENSION_MOD_SPELL_POWER_FLAT, all schools), its amount set to 20000 on the caster; the base value, its roll and every other term cancel between the phases, so the gain is the coefficient 0.35 x 20000 = 7000.0. 823764 on the caster removes resists and Thundering Strikes 16255 held at -100 percent crit keeps both hits plain in both phases."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 100,
+      "spell": 502339,
+      "name": "Lunar Lance (the hit gains 0.21 per attack power)",
+      "variant": "damage_ap",
+      "label_suffix": "damage_ap",
+      "quote": "Unleash a lunar lance on an enemy, dealing ${$m1+0.35*$spa+0.21*$AP} Spellfire damage",
+      "trigger_spell": 502339,
+      "cast_power": 2000,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 502339,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "player_attack_power": 20000,
+      "before_expected": 0,
+      "expected": 4680.97,
+      "wait_ms": 3000,
+      "observe_source": "Lunar Lance 502339 Effect[0] SCHOOL_DAMAGE, StarcallerCoefficients {502339, 0, spell power 0.35, attack power 0.21} (AscensionStarcallerData.h), added by ModifySpellEffectBaseValue (AscensionStarcallerContracts.cpp:318-338); a Scattered Star 804378 is set on the dummy before each cast (the Lance is refused without one). One real hit of 502339 at the dummy with the caster holding 20000 more attack power (harness fixture, in both phases); nothing is cast in the before phase (0). Expected = the mean base value + the coefficient on the whole power: see the expected-value derivation in the entry contract. 823764 on the caster removes resists and Thundering Strikes 16255 held at -100 percent crit keeps the hit plain. Expected 458.5 (BasePoints 437 + a roll 1..42, no level term at level 60) + 0.21 x 20107 = 4680.97."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0.5,
+      "spell": 803925,
+      "name": "Moon Arrow (the hit gains 0.33 per spell power)",
+      "variant": "damage_sp",
+      "label_suffix": "damage_sp",
+      "quote": "Fire an enchanted arrow, dealing ${$m1+0+$SP*0.33+$RAP*0.48+$INT*0.15} Physical damage",
+      "trigger_spell": 803925,
+      "cast_power": 100,
+      "measure_actor": "caster",
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 803925,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ],
+        [
+          10030,
+          0,
+          20000
+        ]
+      ],
+      "after_auras": [
+        [
+          10030,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 100,
+      "expected": 2851.95,
+      "expected_ratio": 28.5195,
+      "wait_ms": 5000,
+      "observe_source": "Moon Arrow 803925 Effect[0] SCHOOL_DAMAGE, StarcallerCoefficients {803925, 0, spell power 0.33, ranged attack power 0.48, Intellect 0.15} (AscensionStarcallerData.h), added by ModifySpellEffectBaseValue (energy cost 40, so the power fixture is 100). Ratio of one real hit of 803925 at the dummy after to before, the after phase with QA Test +1000 SP 10030 (Effect[0] aura 345 ASCENSION_MOD_SPELL_POWER_FLAT, all schools), its amount set to 20000 on the caster. The physical hit is reduced by the dummy's armor in both phases by the same factor, which cancels in the ratio: (base 239.83 + 0.33 x 20000) / 239.83 = 28.5195 (base = BasePoints 201 + 1 + 0.48 x 46 reference ranged attack power + 0.15 x 105 reference Intellect; DieSides 1, no level term at 60). 823764 on the caster removes resists and Thundering Strikes 16255 held at -100 percent crit keeps both hits plain in both phases."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0.06,
+      "spell": 803925,
+      "name": "Moon Arrow (the hit gains 0.48 per ranged attack power)",
+      "variant": "damage_rap",
+      "label_suffix": "damage_rap",
+      "quote": "Fire an enchanted arrow, dealing ${$m1+0+$SP*0.33+$RAP*0.48+$INT*0.15} Physical damage",
+      "trigger_spell": 803925,
+      "cast_power": 100,
+      "measure_actor": "caster",
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 803925,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "after_auras": [
+        [
+          10031,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 100,
+      "expected": 300.14,
+      "expected_ratio": 3.0014,
+      "wait_ms": 5000,
+      "observe_source": "Moon Arrow 803925 Effect[0] SCHOOL_DAMAGE, StarcallerCoefficients {803925, 0, spell power 0.33, ranged attack power 0.48, Intellect 0.15} (AscensionStarcallerData.h), added by ModifySpellEffectBaseValue (energy cost 40, so the power fixture is 100). Ratio of one real hit of 803925 at the dummy after to before, the after phase with QA Test +1000 Melee and Ranged AP 10031 (Effect[0] aura 99 melee AP BasePoints 999 + 1, Effect[1] aura 124 ranged AP BasePoints 999 + 1: +1000 each) on the caster. The physical hit is reduced by the dummy's armor in both phases by the same factor, which cancels in the ratio: (base 239.83 + 0.48 x 1000) / 239.83 = 3.0014 (base = BasePoints 201 + 1 + 0.48 x 46 reference ranged attack power + 0.15 x 105 reference Intellect; DieSides 1, no level term at 60). 823764 on the caster removes resists and Thundering Strikes 16255 held at -100 percent crit keeps both hits plain in both phases."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0.03,
+      "spell": 803925,
+      "name": "Moon Arrow (the hit gains 0.15 per Intellect)",
+      "variant": "damage_int",
+      "label_suffix": "damage_int",
+      "quote": "Fire an enchanted arrow, dealing ${$m1+0+$SP*0.33+$RAP*0.48+$INT*0.15} Physical damage",
+      "trigger_spell": 803925,
+      "cast_power": 100,
+      "measure_actor": "caster",
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 803925,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "after_auras": [
+        [
+          300103,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 100,
+      "expected": 168.8,
+      "expected_ratio": 1.688,
+      "wait_ms": 5000,
+      "observe_source": "Moon Arrow 803925 Effect[0] SCHOOL_DAMAGE, StarcallerCoefficients {803925, 0, spell power 0.33, ranged attack power 0.48, Intellect 0.15} (AscensionStarcallerData.h), added by ModifySpellEffectBaseValue (energy cost 40, so the power fixture is 100). Ratio of one real hit of 803925 at the dummy after to before, the after phase with QA Test +1000 int stat 300103 (Effect[1] aura 29 MOD_STAT misc 3 BasePoints 999 + 1 and Effect[2] misc 3 BasePoints 99 + 1: +1100 Intellect; Effect[0] +100 Strength) on the caster. The physical hit is reduced by the dummy's armor in both phases by the same factor, which cancels in the ratio: (base 239.83 + 0.15 x 1100) / 239.83 = 1.688 (base = BasePoints 201 + 1 + 0.48 x 46 reference ranged attack power + 0.15 x 105 reference Intellect; DieSides 1, no level term at 60). 823764 on the caster removes resists and Thundering Strikes 16255 held at -100 percent crit keeps both hits plain in both phases.",
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "stat_exact",
+            "fields": {
+              "stat": 3
+            },
+            "before_expected": 105,
+            "expected": 1205,
+            "tolerance": 1,
+            "source": "Intellect read back: the stat aura 300103 gives +1100 (Effect[1] +1000 and Effect[2] +100, both misc 3)."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 140,
+      "spell": 302569,
+      "name": "Starcall (the hit gains 0.33 per spell power)",
+      "variant": "damage_sp",
+      "label_suffix": "damage_sp",
+      "quote": "Blast the target enemy and all enemies near them with lunar fire that deals ${$m1+0+$spa*0.33} Arcane damage",
+      "trigger_spell": 302569,
+      "cast_power": 2000,
+      "measure_actor": "caster",
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 302569,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ],
+        [
+          10030,
+          0,
+          20000
+        ]
+      ],
+      "after_auras": [
+        [
+          10030,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 100,
+      "expected": 6700.0,
+      "expected_gain": 6600.0,
+      "wait_ms": 3000,
+      "observe_source": "Starcall 302569 Effect[0] SCHOOL_DAMAGE, StarcallerCoefficients {302569, 0, spell power 0.33} (AscensionStarcallerData.h), added by ModifySpellEffectBaseValue. Differential read of one real hit of 302569 at the dummy: the before phase at the reference stats, the after phase with QA Test +1000 SP 10030 (Effect[0] aura 345 ASCENSION_MOD_SPELL_POWER_FLAT, all schools), its amount set to 20000 on the caster; the base value, its roll and every other term cancel between the phases, so the gain is the coefficient 0.33 x 20000 = 6600.0. 823764 on the caster removes resists and Thundering Strikes 16255 held at -100 percent crit keeps both hits plain in both phases."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 805356,
+      "name": "Aspect of the Huntress (the star it applies can be consumed for damage)",
+      "variant": "consumable",
+      "label_suffix": "consumable",
+      "quote": "@s:804378:0@",
+      "trigger_spell": 502339,
+      "gate_spell": 805356,
+      "gate_cast": true,
+      "attack_swings": 6,
+      "learn": [
+        502339
+      ],
+      "forced_roll": 805356,
+      "cast_power": 2000,
+      "after_trigger_casts": [
+        {
+          "spell": 502339,
+          "target": "dummy",
+          "delay_ms": 500
+        }
+      ],
+      "measure_actor": "caster",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 804995,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_at_least": 1,
+      "after_at_most": 4,
+      "wait_ms": 500,
+      "post_swing_wait_ms": 4500,
+      "observe_source": "Scattered Stars 804378: DurationIndex 9 = 30000 ms (SpellDuration.dbc, $804378d), StackAmount 4 ($804378u), applied to the target by Stars() through a cast of 804378 (AscensionStarcaller.cpp:209-215). Aspect of the Huntress 805356 is cast for real and its roll forced (forced_roll, +1000% chance): every auto attack procs and Aspect() applies one star to the target (AscensionStarcaller.cpp:262-285). Three swing intervals at the dummy with the Aspect, then a real Lunar Lunar Lance 502339 (needs a star, TargetAuraSpell 804378): it starts Consume Scattered Stars 804716 whose tick casts the star hit 804995 at the dummy (AscensionStarcallerAuras.cpp:155-157), one event per star consumed (one to three stars from the swings). The phase without the Aspect swings and casts nothing: 0 events (Starfire Shot is refused without a star, SPELL_FAILED_TARGET_AURASTATE 111)."
+    },
+    {
+      "spell": 805356,
+      "kind": "last_application_expiry",
+      "name": "Aspect of the Huntress (the applied Scattered Stars last 30 sec)",
+      "variant": "star_duration",
+      "label_suffix": "star_duration",
+      "quote": "@s:804378:0@",
+      "gate_spell": 805356,
+      "aura": 804378,
+      "caster": false,
+      "forced_roll": 805356,
+      "attack_swings": 3,
+      "cast_self_buff": true,
+      "expected_ms": 30000,
+      "control_window_ms": 500,
+      "window_ms": 40000,
+      "poll_ms": 250,
+      "weapon_set": "Sentinel",
+      "observe_source": "Scattered Stars 804378: DurationIndex 9 = 30000 ms (SpellDuration.dbc, $804378d), StackAmount 4 ($804378u), applied to the target by Stars() through a cast of 804378 (AscensionStarcaller.cpp:209-215). Aspect of the Huntress 805356 is cast for real and its roll forced (forced_roll, +1000% chance): every auto attack procs and Aspect() applies one star to the target (AscensionStarcaller.cpp:262-285). A real cast of the Aspect, three swing intervals at the dummy: the star is polled until it is gone; its expiry from the last application is bracketed inside the G-19 band of 30000 ms ($804378d, DurationIndex 9)."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 35,
+      "void_on_cast_failure": true,
+      "expire_ms": 1000,
+      "tolerance": 0,
+      "spell": 704771,
+      "name": "Shattered Stars (a dummy 35 yd away (inside the extra explosion at 35 yd, outside the regular ones) gets a Scattered Star only with the talent)",
+      "variant": "range_extended",
+      "label_suffix": "range_extended",
+      "quote": "Increases the range of Starshatter by $s1 yds.",
+      "trigger_spell": 801135,
+      "gate_spell": 704771,
+      "measure_actor": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804378,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 8000,
+      "cast_power": 2000,
+      "observe_source": "704771 Effect[0] aura 107 ADD_FLAT_MODIFIER SPELLMOD_RANGE (misc 5) BasePoints 9 + 1 = +10 yd ($s1), class mask word 2147483648 matching Starshatter 801135 (RangeIndex 1, self). The aura script aura_ascension_starcaller_shattered_stars (AscensionStarcallerAbilities.cpp:460-497) casts one more explosion 707725 at the distance of the line (the radius 25 yd of 801135 Effect[0], SpellRadius 212) plus the talent amount, on the last tick (segments = ceil(10 / (2 x 4 yd)) = 1); 707725 is a persistent area of radius 4 yd (SpellRadius 26) whose 712461 tick stuns and applies a Scattered Star 804378 to enemies inside. The regular explosions reach 25 + 4 = 29 yd. Real casts of Starshatter without and with 704771 learned: a dummy 35 yd away (inside the extra explosion at 35 yd, outside the regular ones) gets a Scattered Star only with the talent."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 42,
+      "void_on_cast_failure": true,
+      "expire_ms": 1000,
+      "tolerance": 0,
+      "spell": 704771,
+      "name": "Shattered Stars (a dummy 42 yd away (beyond the extra explosion, 35 + 4 = 39 yd) gets no star with or without the talent)",
+      "variant": "range_capped",
+      "label_suffix": "range_capped",
+      "quote": "Increases the range of Starshatter by $s1 yds.",
+      "trigger_spell": 801135,
+      "gate_spell": 704771,
+      "measure_actor": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804378,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 8000,
+      "cast_power": 2000,
+      "observe_source": "704771 Effect[0] aura 107 ADD_FLAT_MODIFIER SPELLMOD_RANGE (misc 5) BasePoints 9 + 1 = +10 yd ($s1), class mask word 2147483648 matching Starshatter 801135 (RangeIndex 1, self). The aura script aura_ascension_starcaller_shattered_stars (AscensionStarcallerAbilities.cpp:460-497) casts one more explosion 707725 at the distance of the line (the radius 25 yd of 801135 Effect[0], SpellRadius 212) plus the talent amount, on the last tick (segments = ceil(10 / (2 x 4 yd)) = 1); 707725 is a persistent area of radius 4 yd (SpellRadius 26) whose 712461 tick stuns and applies a Scattered Star 804378 to enemies inside. The regular explosions reach 25 + 4 = 29 yd. Real casts of Starshatter without and with 704771 learned: a dummy 42 yd away (beyond the extra explosion, 35 + 4 = 39 yd) gets no star with or without the talent."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 704739,
+      "name": "Starfire Barrage (the 3rd Starfire Shot transforms the next one)",
+      "variant": "barrage_counter",
+      "label_suffix": "barrage_counter",
+      "quote": "Every 3rd Starfire Shot transforms your next Starfire Shot into Starfire Barrage.",
+      "trigger_spell": 804469,
+      "learn": [
+        302569,
+        804469
+      ],
+      "gate_spell": 704739,
+      "cast_power": 2500,
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 302569,
+          "target": "dummy",
+          "delay_ms": 4600,
+          "in_before": true
+        },
+        {
+          "spell": 804469,
+          "target": "dummy",
+          "delay_ms": 2400,
+          "in_before": true
+        },
+        {
+          "spell": 302569,
+          "target": "dummy",
+          "delay_ms": 4600,
+          "in_before": true
+        },
+        {
+          "spell": 804469,
+          "target": "dummy",
+          "delay_ms": 2400,
+          "in_before": true
+        }
+      ],
+      "metric": "temporary_spell_replacement",
+      "fields": {
+        "spell": 804469
+      },
+      "before_expected": 804469,
+      "expected": 802682,
+      "wait_ms": 5000,
+      "observe_source": "Starfire Barrage 704739 (aura 42 PROC_TRIGGER_SPELL 572318): every non-triggered Starfire Shot cast adds a stack of 572318 and the third removes them and casts 572319 on the caster (AscensionStarcallerAbilities.cpp:446-454); 572319 replaces Starfire Shot 801978 with Starfire Barrage 802682 (AscensionStarcallerAuras.cpp:72-77). Three real Starfire Shots 804469 (a star on the dummy before the first, a real Starcall 302569 before each of the next two to apply one): the temporary replacement of the learned rank 804469 reads 802682 only with 704739 learned (Replace() sets it on every learned spell named like 801978, AscensionStarcaller.cpp:179-184), 804469 itself in the control phase."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "spell": 524643,
+      "name": "Huntress Saber (a 3 s offensive cast starts while moving on the saber and does not dismount)",
+      "variant": "saber_moving_cast",
+      "label_suffix": "saber_moving_cast",
+      "quote": "While on the saber, casting does not dismount you and you may cast offensive spells while moving.",
+      "trigger_spell": 804469,
+      "gate_spell": 524643,
+      "setup_casts": [
+        524643
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 2000,
+      "measure_actor": "caster",
+      "moving_before_trigger": {
+        "flag": "forward"
+      },
+      "phase_auras": [
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 804469
+      },
+      "before_expected": 51,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 704772
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "The saber aura 704772 is still on the caster after the Starfire Shot cast: casting did not dismount it."
+          }
+        ]
+      },
+      "observe_source": "Huntress Saber 524643 triggers 704772 (aura 78 MOUNTED, 30000 ms). Spell::CheckCast refuses every cast of a mounted player with SPELL_FAILED_NOT_MOUNTED (64) unless the caster is a Starcaller with 704772 (Spell.cpp:6247-6256), and Unit.cpp:5128 lets a Starcaller with 704772 cast a non-positive spell with a cast time while moving; SPELL_FAILED_MOVING is 51 (SharedDefines.h:1101). Starfire Shot 804469 (3000 ms cast, needs a Scattered Star on the dummy) is started while the caster moves forward: SPELL_FAILED_MOVING (51) without the saber, accepted (0) after a real cast of the saber, whose aura is still present after the cast."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "spell": 524643,
+      "name": "Huntress Saber (control: an ordinary mount refuses the same cast)",
+      "variant": "saber_mount_control",
+      "label_suffix": "saber_mount_control",
+      "quote": "While on the saber, casting does not dismount you and you may cast offensive spells while moving.",
+      "trigger_spell": 502339,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 2000,
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          458,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 502339
+      },
+      "before_expected": 64,
+      "expected": 64,
+      "tolerance": 0,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "observe_source": "Huntress Saber 524643 triggers 704772 (aura 78 MOUNTED, 30000 ms). Spell::CheckCast refuses every cast of a mounted player with SPELL_FAILED_NOT_MOUNTED (64) unless the caster is a Starcaller with 704772 (Spell.cpp:6247-6256), and Unit.cpp:5128 lets a Starcaller with 704772 cast a non-positive spell with a cast time while moving; SPELL_FAILED_MOVING is 51 (SharedDefines.h:1101). Control: an ordinary mount (458, aura 78 MOUNTED) on the caster refuses an instant Lunar Lance 502339 with SPELL_FAILED_NOT_MOUNTED (64) in both phases."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "spell": 302569,
+      "name": "Starcall (a consumed Scattered Star cuts its remaining cooldown by 1.5 sec)",
+      "variant": "cooldown_cut",
+      "label_suffix": "cooldown_cut",
+      "quote": "Consuming a Scattered Star reduces the remaining cooldown by $/1000;504024S1 sec.",
+      "trigger_spell": 302569,
+      "learn": [
+        804469
+      ],
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 2500,
+      "measure_actor": "caster",
+      "after_trigger_casts": [
+        {
+          "spell": 804469,
+          "target": "dummy",
+          "delay_ms": 2600,
+          "in_before": true
+        },
+        {
+          "spell": 302569,
+          "target": "dummy",
+          "delay_ms": 10400,
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 302569
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 15000,
+      "observe_source": "Scattered Star CD Reduction 3 504024 Effect[0] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN misc 800497 BasePoints -1501 + 1 = -1500 ms; the consume path (ConsumeStar, AscensionStarcaller.cpp:225-240) applies every helper effect 165 of 804994 / 504024 / 706573 through Reduce() on the spells named like their MiscValue. Starcall 302569 (CategoryRecoveryTime 12000 ms) applies one star to the dummy; a real Starfire Shot 804469 then consumes it, so a second Starcall 13000 ms after the first cast started (cooldown left running) goes through (0): the 12000 ms cooldown starts when the 2000 ms cast ends (14000 ms), less 1500 = 12500 ms < 13000 ms."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "spell": 302569,
+      "name": "Starcall (control: no star consumed, the cooldown runs its 12 sec)",
+      "variant": "cooldown_cut_control",
+      "label_suffix": "cooldown_cut_control",
+      "quote": "Consuming a Scattered Star reduces the remaining cooldown by $/1000;504024S1 sec.",
+      "trigger_spell": 302569,
+      "learn": [
+        804469
+      ],
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 2500,
+      "measure_actor": "caster",
+      "after_trigger_casts": [
+        {
+          "spell": 302569,
+          "target": "dummy",
+          "delay_ms": 13000,
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 302569
+      },
+      "before_expected": 67,
+      "expected": 67,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 15000,
+      "observe_source": "Scattered Star CD Reduction 3 504024 Effect[0] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN misc 800497 BasePoints -1501 + 1 = -1500 ms; the consume path (ConsumeStar, AscensionStarcaller.cpp:225-240) applies every helper effect 165 of 804994 / 504024 / 706573 through Reduce() on the spells named like their MiscValue. Starcall 302569 (CategoryRecoveryTime 12000 ms) applies one star to the dummy; with no star consumed, a second Starcall 13000 ms after the first cast started is refused SPELL_FAILED_NOT_READY (67, SharedDefines.h:1117): 13000 ms < 14000 ms."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "spell": 520481,
+      "name": "Arrows In The Night (Starcall damage cuts its cooldown by 2 sec)",
+      "variant": "cooldown_cut",
+      "label_suffix": "cooldown_cut",
+      "quote": "Damage dealt by Starcall reduces the cooldown of this ability by $/1000;524640s1 sec.",
+      "trigger_spell": 520481,
+      "learn": [
+        302569
+      ],
+      "target": "dummy",
+      "cast_power": 2500,
+      "measure_actor": "caster",
+      "dummy_distance": 20,
+      "after_trigger_casts": [
+        {
+          "spell": 302569,
+          "target": "dummy",
+          "delay_ms": 1500,
+          "in_before": true
+        },
+        {
+          "spell": 520481,
+          "target": "dummy",
+          "delay_ms": 57000,
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 520481
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 61000,
+      "observe_source": "Arrows In The Night 520481 (RecoveryTime 60000 ms) puts its aura on the caster for 10 s; a Starcall hit while it is on the caster calls Reduce(player, 520481, 2000) (AscensionStarcallerAbilities.cpp:318-319, 524640 Effect[0] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN BasePoints -2001 + 1 = -2000 ms). A real Starcall at the dummy 1500 ms after it: a second Arrows In The Night 58500 ms after the first (cooldown left running) goes through (0): 60000 - 2000 = 58000 ms < 58500 ms."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "spell": 520481,
+      "name": "Arrows In The Night (control: no Starcall, the cooldown runs its 60 sec)",
+      "variant": "cooldown_cut_control",
+      "label_suffix": "cooldown_cut_control",
+      "quote": "Damage dealt by Starcall reduces the cooldown of this ability by $/1000;524640s1 sec.",
+      "trigger_spell": 520481,
+      "learn": [
+        302569
+      ],
+      "target": "dummy",
+      "cast_power": 2500,
+      "measure_actor": "caster",
+      "dummy_distance": 20,
+      "after_trigger_casts": [
+        {
+          "spell": 520481,
+          "target": "dummy",
+          "delay_ms": 58500,
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 520481
+      },
+      "before_expected": 67,
+      "expected": 67,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 61000,
+      "observe_source": "Arrows In The Night 520481 (RecoveryTime 60000 ms) puts its aura on the caster for 10 s; a Starcall hit while it is on the caster calls Reduce(player, 520481, 2000) (AscensionStarcallerAbilities.cpp:318-319, 524640 Effect[0] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN BasePoints -2001 + 1 = -2000 ms). With no Starcall, a second Arrows In The Night 58500 ms after the first is refused SPELL_FAILED_NOT_READY (67): 58500 ms < 60000 ms."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 40,
+      "spell": 520481,
+      "name": "Arrows In The Night (the explosion gains 0.081429 per spell power)",
+      "variant": "explosion_sp",
+      "label_suffix": "explosion_sp",
+      "quote": "explode with astral energy for $d, dealing ${$805548m1*$<scalingbp>+$spa*0.081429+$RAP*0.03} Arcane damage.",
+      "trigger_spell": 680589,
+      "cast_power": 2000,
+      "measure_actor": "caster",
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 805548,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          520481,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ],
+        [
+          10030,
+          0,
+          20000
+        ]
+      ],
+      "after_auras": [
+        [
+          10030,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 30,
+      "expected": 1658.58,
+      "expected_gain": 1628.58,
+      "wait_ms": 5000,
+      "observe_source": "Arrows In The Night 520481 (Effect[1] aura 42 PROC_TRIGGER_SPELL 805548): a Huntress Shot while 520481 is on the caster casts the explosion 805548 at its target (AscensionStarcallerAbilities.cpp:316-317); StarcallerCoefficients {805548, 0, spell power 0.081429, ranged attack power 0.03} (AscensionStarcallerData.h). The aura 520481 is set on the caster in both phases as a fixture. Differential read of one real hit of 805548 at the dummy: the before phase at the reference stats, the after phase with QA Test +1000 SP 10030 (Effect[0] aura 345 ASCENSION_MOD_SPELL_POWER_FLAT, all schools), its amount set to 20000 on the caster; the base value, its roll and every other term cancel between the phases, so the gain is the coefficient 0.081429 x 20000 = 1628.58. 823764 on the caster removes resists and Thundering Strikes 16255 held at -100 percent crit keeps both hits plain in both phases. The before reading is the explosion at the reference stats (31, base 30 + 1 rolled over the tooltip value m1 x scalingbp); the judge floor is 30."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 3,
+      "spell": 520481,
+      "name": "Arrows In The Night (the explosion gains 0.03 per ranged attack power)",
+      "variant": "explosion_rap",
+      "label_suffix": "explosion_rap",
+      "quote": "explode with astral energy for $d, dealing ${$805548m1*$<scalingbp>+$spa*0.081429+$RAP*0.03} Arcane damage.",
+      "trigger_spell": 680589,
+      "cast_power": 2000,
+      "measure_actor": "caster",
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 805548,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          520481,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "after_auras": [
+        [
+          10031,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 30,
+      "expected": 60.0,
+      "expected_gain": 30.0,
+      "wait_ms": 5000,
+      "observe_source": "Arrows In The Night 520481 (Effect[1] aura 42 PROC_TRIGGER_SPELL 805548): a Huntress Shot while 520481 is on the caster casts the explosion 805548 at its target (AscensionStarcallerAbilities.cpp:316-317); StarcallerCoefficients {805548, 0, spell power 0.081429, ranged attack power 0.03} (AscensionStarcallerData.h). The aura 520481 is set on the caster in both phases as a fixture. Differential read of one real hit of 805548 at the dummy: the before phase at the reference stats, the after phase with QA Test +1000 Melee and Ranged AP 10031 (Effect[0] aura 99 melee AP BasePoints 999 + 1, Effect[1] aura 124 ranged AP BasePoints 999 + 1: +1000 each) on the caster; the base value, its roll and every other term cancel between the phases, so the gain is the coefficient 0.03 x 1000 = 30.0. 823764 on the caster removes resists and Thundering Strikes 16255 held at -100 percent crit keeps both hits plain in both phases. The before reading is the explosion at the reference stats (31, base 30 + 1 rolled over the tooltip value m1 x scalingbp); the judge floor is 30."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 70,
+      "spell": 706230,
+      "name": "Unleashed Wisps (the Wisp gains 0.135 per spell power)",
+      "variant": "wisp_sp",
+      "label_suffix": "wisp_sp",
+      "quote": "dealing ${$504002m1*$<scalingbp>+$spa*0.135} Arcane damage to nearby enemies.",
+      "trigger_spell": 804469,
+      "cast_power": 2000,
+      "measure_actor": "caster",
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 504002,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ],
+        [
+          10030,
+          0,
+          20000
+        ]
+      ],
+      "after_auras": [
+        [
+          10030,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 100,
+      "expected": 2800.0,
+      "expected_gain": 2700.0,
+      "wait_ms": 5500,
+      "observe_source": "Unleashed Wisps 706230 (Effect[0] aura 42 PROC_TRIGGER_SPELL 504002): every damage event of the star hit 804995 rolls Chance(player, 706230) and a success casts the Unleashed Wisp 504002 at the target (AscensionStarcallerEvents.cpp:92, 244-246); the roll is forced (+1000% chance modifier, forced_roll); StarcallerCoefficients {504002, 0, spell power 0.135} (AscensionStarcallerData.h:47). A Scattered Star is set on the dummy and consumed by a real Starfire Shot 804469. Differential read of one real hit of 504002 at the dummy: the before phase at the reference stats, the after phase with QA Test +1000 SP 10030 (Effect[0] aura 345 ASCENSION_MOD_SPELL_POWER_FLAT, all schools), its amount set to 20000 on the caster; the base value, its roll and every other term cancel between the phases, so the gain is the coefficient 0.135 x 20000 = 2700.0. 823764 on the caster removes resists and Thundering Strikes 16255 held at -100 percent crit keeps both hits plain in both phases.",
+      "learn": [
+        706230
+      ],
+      "forced_roll": 706230
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "spell": 704765,
+      "name": "Cascade (the 8th consumed Scattered Star grants the Starcall bonus)",
+      "variant": "cascade_aura",
+      "label_suffix": "cascade_aura",
+      "quote": "Every 8th Scattered Star you consume increases the damage of your next Starcall by $707425s1%.",
+      "trigger_spell": 502339,
+      "learn": [
+        302569,
+        502339
+      ],
+      "gate_spell": 704765,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 2500,
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          804378,
+          4,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 302569,
+          "target": "dummy",
+          "delay_ms": 2600,
+          "in_before": true
+        },
+        {
+          "spell": 302569,
+          "target": "dummy",
+          "delay_ms": 2400,
+          "in_before": true
+        },
+        {
+          "spell": 302569,
+          "target": "dummy",
+          "delay_ms": 2400,
+          "in_before": true
+        },
+        {
+          "spell": 302569,
+          "target": "dummy",
+          "delay_ms": 2400,
+          "in_before": true
+        },
+        {
+          "spell": 502339,
+          "target": "dummy",
+          "delay_ms": 2600,
+          "in_before": true
+        }
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 707425
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 1000,
+      "observe_source": "Cascade 704765 (aura 42 PROC_TRIGGER_SPELL): ConsumeStar (AscensionStarcaller.cpp:225-244) counts every consumed Scattered Star and the 8th one casts Cascade 707425 on the caster (state.cascade == 8, reset to 0); 707425 (DurationIndex 8 = 15000 ms) is an ADD_PCT_MODIFIER of +50 percent ($707425s1) that applies to Starcall (AscensionStarcallerAbilities.cpp:44-45). Four Scattered Stars are set on the dummy before the trigger Lunar Lance 502339 (each star is one consume tick, 500 ms apart); further stars are applied by real Starcalls and consumed by a second Lunar Lance. Lunar Lance on 4 stars, then 4 real Starcalls (each applies one star through Stars(), AscensionStarcallerAbilities.cpp:280-281) and a second Lunar Lance: 8 stars consumed in all; the aura 707425 reads 1 on the caster (0 without 704765 learned, in the control phase)."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "spell": 704765,
+      "name": "Cascade (control: seven stars consumed grant nothing)",
+      "variant": "cascade_seven",
+      "label_suffix": "cascade_seven",
+      "quote": "Every 8th Scattered Star you consume increases the damage of your next Starcall by $707425s1%.",
+      "trigger_spell": 502339,
+      "learn": [
+        302569,
+        502339
+      ],
+      "gate_spell": 704765,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 2500,
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          804378,
+          4,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 302569,
+          "target": "dummy",
+          "delay_ms": 2600,
+          "in_before": true
+        },
+        {
+          "spell": 302569,
+          "target": "dummy",
+          "delay_ms": 2400,
+          "in_before": true
+        },
+        {
+          "spell": 302569,
+          "target": "dummy",
+          "delay_ms": 2400,
+          "in_before": true
+        },
+        {
+          "spell": 502339,
+          "target": "dummy",
+          "delay_ms": 2600,
+          "in_before": true
+        }
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 707425
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 1000,
+      "observe_source": "Cascade 704765 (aura 42 PROC_TRIGGER_SPELL): ConsumeStar (AscensionStarcaller.cpp:225-244) counts every consumed Scattered Star and the 8th one casts Cascade 707425 on the caster (state.cascade == 8, reset to 0); 707425 (DurationIndex 8 = 15000 ms) is an ADD_PCT_MODIFIER of +50 percent ($707425s1) that applies to Starcall (AscensionStarcallerAbilities.cpp:44-45). Four Scattered Stars are set on the dummy before the trigger Lunar Lance 502339 (each star is one consume tick, 500 ms apart); further stars are applied by real Starcalls and consumed by a second Lunar Lance. Lunar Lance on 4 stars, then 3 real Starcalls (each applies one star through Stars(), AscensionStarcallerAbilities.cpp:280-281) and a second Lunar Lance: 7 stars consumed in all; the aura 707425 reads 0 on the caster (0 without 704765 learned, in the control phase)."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 100,
+      "spell": 704765,
+      "name": "Cascade (the next Starcall deals 50% more)",
+      "variant": "cascade_damage",
+      "label_suffix": "cascade_damage",
+      "quote": "Every 8th Scattered Star you consume increases the damage of your next Starcall by $707425s1%.",
+      "trigger_spell": 302569,
+      "cast_power": 2000,
+      "measure_actor": "caster",
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 302569,
+        "target": "dummy"
+      },
+      "player_spell_power": 20000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "after_auras": [
+        [
+          707425,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 100,
+      "expected": 3670,
+      "expected_gain": 3570,
+      "wait_ms": 3000,
+      "observe_source": "Cascade 707425 Effect[0] aura 108 ADD_PCT_MODIFIER BasePoints 49 + 1 = +50 percent ($707425s1) on Starcall. Starcall 302569 Effect[0] has a mean of 540.5 (BasePoints 477 + int(27 x ... ) and a roll 1..71) plus 0.33 x 20000 spell power (the player_spell_power fixture, in both phases) = 7140.5 per hit; with the aura set on the caster the hit is x1.5: a gain of about 3570 (3482..3658 over the rolls of the two hits). 823764 removes resists and Thundering Strikes 16255 held at -100 percent crit keeps both hits plain in both phases."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "spell": 301236,
+      "name": "Moon Runner (the Cosmos slow stacks 25 percent each instead of 20)",
+      "variant": "cosmos_slow",
+      "label_suffix": "cosmos_slow",
+      "quote": "Increases the movement slowing effect of Aspect of the Cosmos by $s1% per stack.",
+      "trigger_spell": 801124,
+      "gate_spell": 301236,
+      "target": "dummy",
+      "void_on_cast_failure": true,
+      "attack_swings": 6,
+      "forced_roll": 801123,
+      "phase_auras": [
+        [
+          801123,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "dummy",
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 0.685714,
+      "expected": 0.571429,
+      "tolerance": 0.02,
+      "wait_ms": 500,
+      "expire_ms": 11000,
+      "observe_source": "Aspect of the Cosmos 801123 procs the slow 801124 (Effect[1] aura 33 MOD_DECREASE_SPEED BasePoints -21 + 1 = -20 percent per stack, StackAmount 2, 10 s) on every forced swing; Moon Runner 301236 Effect[0] aura 107 ADD_FLAT_MODIFIER SPELLMOD_EFFECT2 (misc 12) BasePoints -6 + 1 = -5 on 801124 (class mask word 2 = 2048): -25 percent per stack. Six forced swings at the dummy leave 2 stacks, so the dummy's run speed rate reads (1 - 2 x 0.20) = 0.60 without and (1 - 2 x 0.25) = 0.50 with 301236 times the dummy's own base run rate 1.14286 (read in discovery as 0.685716 / 0.6; it is the creature_template speed_run column default 1.14286 = 8/7, data/sql/base/db_world/creature_template.sql:40): 0.685714 and 0.571429 (10 s slow, so the second phase waits 11 s)."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 704739,
+      "name": "Starfire Barrage (the extra damage ticks 6 times in 3 sec)",
+      "variant": "barrage_dot",
+      "label_suffix": "barrage_dot",
+      "quote": "@s:802682:0@",
+      "trigger_spell": 802682,
+      "learn": [
+        802682
+      ],
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "measure_actor": "caster",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 803264,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          572319,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 6,
+      "wait_ms": 6000,
+      "observe_source": "Starfire Barrage 802682 Effect[2] TRIGGER_SPELL 803264 (aura 3 PERIODIC_DAMAGE, EffectAmplitude 500 ms, DurationIndex 27 = 3000 ms: 6 ticks); every tick casts Stars(player, target) (AscensionStarcallerMechanics.cpp:33-39). 802682 has no TargetAuraSpell and no cost; the class script allows it only while Starfire Barrage 572319 is on the caster (AscensionStarcallerAbilities.cpp:167), so 572319 is set on the caster as the precondition fixture in both phases. One real Barrage at the dummy with 823764 on the caster: 6 damage events of 803264 on the dummy (3000 ms / 500 ms), none in the phase that casts nothing."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 704739,
+      "name": "Starfire Barrage (usable while moving)",
+      "variant": "barrage_moving",
+      "label_suffix": "barrage_moving",
+      "quote": "@s:802682:0@",
+      "trigger_spell": 802682,
+      "learn": [
+        802682
+      ],
+      "cast_power": 2000,
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          572319,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "moving_before_trigger": {
+        "flag": "forward"
+      },
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 802682
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 3000,
+      "observe_source": "Starfire Barrage 802682 (cast time index 16) is started while the caster moves forward: no failure (0). Unit.cpp:5128 lets Starfire Barrage 802682 be cast while moving (info->Id == 802682). Control: the moving_control entry of Starfire Shot 804469 is refused SPELL_FAILED_MOVING (51)."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 704739,
+      "name": "Starfire Barrage (control: Starfire Shot is refused while moving)",
+      "variant": "barrage_moving_control",
+      "label_suffix": "barrage_moving_control",
+      "quote": "@s:802682:0@",
+      "trigger_spell": 804469,
+      "cast_power": 2000,
+      "measure_actor": "caster",
+      "moving_before_trigger": {
+        "flag": "forward"
+      },
+      "phase_auras": [
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 804469
+      },
+      "before_expected": 51,
+      "expected": 51,
+      "wait_ms": 3000,
+      "observe_source": "Control for barrage_moving: Starfire Shot 804469 (3000 ms cast, a star on the dummy) started while the caster moves forward is refused SPELL_FAILED_MOVING (51, SharedDefines.h:1101) in both phases."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel fixed",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 200,
+      "spell": 704739,
+      "name": "Starfire Barrage (the impact gains 0.4 per spell power)",
+      "variant": "barrage_impact_sp",
+      "label_suffix": "barrage_impact_sp",
+      "quote": "@s:802682:0@",
+      "trigger_spell": 802682,
+      "cast_power": 2000,
+      "measure_actor": "caster",
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 802682,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          572319,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ],
+        [
+          10030,
+          0,
+          20000
+        ]
+      ],
+      "after_auras": [
+        [
+          10030,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 100,
+      "expected": 8100.0,
+      "expected_gain": 8000.0,
+      "wait_ms": 5000,
+      "observe_source": "Starfire Barrage 802682 is cast while Starfire Barrage 572319 is on the caster (AscensionStarcallerAbilities.cpp:167), set as the precondition fixture in both phases and its spell learned. StarcallerCoefficients {802682, 0, spell power 0.4} (AscensionStarcallerData.h:109) on Effect[0] NORMALIZED_WEAPON_DMG; the weapon is the fixed-damage bow of the Sentinel fixed set and Effect[1] is a 100 percent weapon effect. Differential read of one real hit of 802682 at the dummy: the before phase at the reference stats, the after phase with QA Test +1000 SP 10030 (Effect[0] aura 345 ASCENSION_MOD_SPELL_POWER_FLAT, all schools), its amount set to 20000 on the caster; the base value, its roll and every other term cancel between the phases, so the gain is the coefficient 0.4 x 20000 = 8000.0. 823764 on the caster removes resists and Thundering Strikes 16255 held at -100 percent crit keeps both hits plain in both phases.",
+      "learn": [
+        802682
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 60,
+      "spell": 704739,
+      "name": "Starfire Barrage (each tick of the extra damage gains 0.075 per spell power)",
+      "variant": "barrage_dot_sp",
+      "label_suffix": "barrage_dot_sp",
+      "quote": "@s:802682:0@",
+      "trigger_spell": 802682,
+      "cast_power": 2000,
+      "measure_actor": "caster",
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 803264,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          572319,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ],
+        [
+          10030,
+          0,
+          20000
+        ]
+      ],
+      "after_auras": [
+        [
+          10030,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 100,
+      "expected": 1600.0,
+      "expected_gain": 1500.0,
+      "wait_ms": 6500,
+      "observe_source": "Starfire Barrage 802682 is cast while Starfire Barrage 572319 is on the caster (AscensionStarcallerAbilities.cpp:167), set as the precondition fixture in both phases and its spell learned. StarcallerCoefficients {803264, 0, spell power 0.075} (AscensionStarcallerData.h:110) on the periodic damage aura 803264 (500 ms ticks): the largest tick of 803264 on the dummy. Differential read of one real hit of 803264 at the dummy: the before phase at the reference stats, the after phase with QA Test +1000 SP 10030 (Effect[0] aura 345 ASCENSION_MOD_SPELL_POWER_FLAT, all schools), its amount set to 20000 on the caster; the base value, its roll and every other term cancel between the phases, so the gain is the coefficient 0.075 x 20000 = 1500.0. 823764 on the caster removes resists and Thundering Strikes 16255 held at -100 percent crit keeps both hits plain in both phases.",
+      "learn": [
+        802682
+      ]
     }
   ],
   "player_observations": [],
