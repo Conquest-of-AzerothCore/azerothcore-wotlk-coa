@@ -1022,6 +1022,87 @@
       "observe_source": "Annihilation 504581 MaxAffectedTargets 10 with eleven enemies in the cone: ten are struck, the primary and nine more.",
       "behind_yd": 3.0,
       "layout": "caster"
+    },
+    {
+      "spell": 805679,
+      "name": "Black Shield (1 Demon's Blood stack: absorbs (500 + 8 per level above 15) x (1 + 0.2 x 1) = 1032 at level 60)",
+      "kind": "taken_hit",
+      "variant": "absorb_1_stacks",
+      "label_suffix": "absorb_1_stacks",
+      "quote": "absorbs ${$805680m1+$805680ppl1} damage, increased by $800999s3% per Demon's Blood stack",
+      "judge": "absorb",
+      "strike_spell": 101350,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 6,
+      "strikes": 1,
+      "settle_ms": 500,
+      "arms": [
+        {
+          "name": "control",
+          "absorb": "none"
+        },
+        {
+          "name": "shield",
+          "auras": [
+            [
+              800999,
+              1
+            ]
+          ],
+          "casts": [
+            [
+              805679,
+              "caster"
+            ]
+          ],
+          "absorb": "formula"
+        }
+      ],
+      "observe_source": "Black Shield 805679 casts 805680: Effect[0] aura 69 SPELL_AURA_SCHOOL_ABSORB, EffectBasePoints 499 + 1 = 500 plus EffectRealPointsPerLevel 8.0 x (level 60 - BaseLevel 15) = 860 ($805680m1+$805680ppl1), scaled by 1 + 0.2 per consumed Demon's Blood stack (800999 Effect[2] 19 + 1 = 20%, AscensionXorothAuras.cpp:34-41): 1 stack(s) give 1032. Holy Nova 101350 (2000 Holy) exceeds the shield, so the absorbed amount of the strike is the shield amount. The absorb formula is the constant: its one term has coefficient 0 (the judge needs a term).",
+      "absorb_constant": 1032,
+      "absorb_terms": [
+        {
+          "coefficient": 0.0,
+          "reads": [
+            {
+              "metric": "attack_power"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "spell": 805679,
+      "name": "Black Shield (5 Demon's Blood stacks: absorb amount (500 + 8 per level above 15) x (1 + 0.2 x 5) = 1720 at level 60)",
+      "kind": "metric_delta",
+      "variant": "amount_5_stacks",
+      "label_suffix": "amount_5_stacks",
+      "quote": "absorbs ${$805680m1+$805680ppl1} damage, increased by $800999s3% per Demon's Blood stack",
+      "trigger_spell": 805679,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          800999,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 805680,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": 1720,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Black Shield 805680 Effect[0] 499 + 1 = 500 plus EffectRealPointsPerLevel 8.0 x (60 - BaseLevel 15) = 860, times 1 + 0.2 x 5 consumed Demon's Blood stacks (AscensionXorothAuras.cpp:34-41): 1720. The one-stack taken_hit variant absorbs 1032 = 860 x 1.2; the taken_hit arm cannot hold 5 stacks because the cast fixture resets 800999 to one stack."
     }
   ],
   "player_observations": [],
