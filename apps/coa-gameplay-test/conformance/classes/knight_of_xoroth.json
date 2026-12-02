@@ -1,0 +1,477 @@
+{
+  "class_id": 17,
+  "name": "Knight of Xoroth",
+  "race": 1,
+  "level": 60,
+  "weapon": {
+    "item": 2531,
+    "slot": 15,
+    "subclass": 1,
+    "min_damage": 90.86,
+    "max_damage": 127.3,
+    "speed_ms": 3600,
+    "inventory_type": 17,
+    "normalized_speed": 3.3,
+    "skill_line": 172
+  },
+  "skill_lines": [
+    64,
+    65,
+    66,
+    172,
+    526
+  ],
+  "ratings": {
+    "spell_hit_rating": 10000,
+    "melee_hit_rating": 10000,
+    "expertise_rating": 10000
+  },
+  "reference_stats": {
+    "attack_power": 416.0,
+    "ranged_attack_power": 131.0,
+    "spell_power 1": 0.0,
+    "spell_power 2": 0.0,
+    "spell_power 3": 0.0,
+    "spell_power 4": 0.0,
+    "spell_power 5": 0.0,
+    "spell_power 6": 0.0,
+    "stat 0": 128.0,
+    "stat 1": 81.0,
+    "stat 2": 116.0,
+    "stat 3": 28.0,
+    "stat 4": 38.0,
+    "skill 64": 300.0,
+    "skill 65": 300.0,
+    "skill 66": 300.0,
+    "skill 172": 300.0,
+    "skill 526": 300.0
+  },
+  "log_queries": {},
+  "alternate_weapons": [],
+  "off_hand_weapons": [],
+  "known_auras": [],
+  "probe_auras": [],
+  "extra_spells": [
+    {
+      "spell": 500020,
+      "name": "Flesh Hook",
+      "citation": "2026-05-17 10:00:35.716, spell 500020 Flesh Hook, Ascension combat log, private archive"
+    },
+    {
+      "spell": 500904,
+      "name": "Sever",
+      "citation": "2026-05-17 09:59:50.013, spell 501500 Sever, Ascension combat log, private archive"
+    },
+    {
+      "spell": 680300,
+      "name": "Greater Mark of Korth’azz",
+      "citation": "ascensionsidekick data.js coaKits Knight of Xoroth War kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 704964,
+      "name": "Bloodrider",
+      "citation": "AscensionCustomClassData.h:251 ClassSpells L50; trainer_spell L50 (rev_20260923_05_coa_class_trainer_core.sql:1051); Mounted Combat SkillLine 526 (SPELL_ATTR0_DO_NOT_LOG) (SkillLineAbility 90577; SkillRaceClassInfo 526 ClassMask 0x10000 = class 17 only; line 526 also holds CharacterAdvancement 807247 Hellbound Charge); db.exil.es export skill_line_ability.csv id 90577, line 526 (2026-09-13); mentor ruling M-1-A1"
+    },
+    {
+      "spell": 706589,
+      "name": "Mark of Korth'azz",
+      "citation": "2026-08-08 01:39:20.674, spell 706589 Mark of Korth'azz, Ascension combat log, private archive"
+    },
+    {
+      "spell": 707693,
+      "name": "Mark of Blaumeux",
+      "citation": "2026-05-25 00:48:17.588, spell 707693 Mark of Blaumeux, Ascension combat log, private archive"
+    },
+    {
+      "spell": 712460,
+      "name": "Greater Mark of Blaumeux",
+      "citation": "2026-08-11 17:52:48.958, spell 712460 Greater Mark of Blaumeux, Ascension combat log, private archive"
+    },
+    {
+      "spell": 800168,
+      "name": "Skulltaker",
+      "citation": "2026-05-17 10:02:28.766, spell 802417 Skulltaker, Ascension combat log, private archive"
+    },
+    {
+      "spell": 800169,
+      "name": "Snarl",
+      "citation": "2026-05-17 10:01:07.878, spell 800169 Snarl, Ascension combat log, private archive"
+    },
+    {
+      "spell": 800340,
+      "name": "Meatsaw",
+      "citation": "2026-05-17 09:59:56.796, spell 800340 Meatsaw, Ascension combat log, private archive"
+    },
+    {
+      "spell": 801002,
+      "name": "Unleash Pestilence",
+      "citation": "2026-05-24 23:53:52.742, spell 801002 Unleash Pestilence, Ascension combat log, private archive"
+    },
+    {
+      "spell": 801016,
+      "name": "Infernal Strike",
+      "citation": "2026-05-25 00:20:18.296, spell 501511 Infernal Strike, Ascension combat log, private archive"
+    },
+    {
+      "spell": 801042,
+      "name": "Flay Corpse",
+      "citation": "2026-05-25 00:22:24.285, spell 801042 Flay Corpse, Ascension combat log, private archive"
+    },
+    {
+      "spell": 801053,
+      "name": "Pestilence of Conquest",
+      "citation": "ascensionsidekick data.js coaKits Knight of Xoroth War kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 801059,
+      "name": "Flames of Xoroth",
+      "citation": "2026-05-17 10:00:03.192, spell 802411 Flames of Xoroth, Ascension combat log, private archive"
+    },
+    {
+      "spell": 801067,
+      "name": "Imprison",
+      "citation": "ascensionsidekick data.js coaKits Knight of Xoroth Defiance kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 802344,
+      "name": "Pestilence of Famine",
+      "citation": "2026-08-03 03:18:04.586, spell 802344 Pestilence of Famine, Ascension combat log, private archive"
+    },
+    {
+      "spell": 802345,
+      "name": "Pestilence of War",
+      "citation": "2026-07-12 18:07:39.630, spell 802345 Pestilence of War, Ascension combat log, private archive"
+    },
+    {
+      "spell": 803334,
+      "name": "Melt",
+      "citation": "2026-07-12 18:08:36.854, spell 803334 Melt, Ascension combat log, private archive"
+    },
+    {
+      "spell": 803667,
+      "name": "Mark of Rivendare",
+      "citation": "2026-07-12 18:15:39.405, spell 803668 Mark of Rivendare, Ascension combat log, private archive"
+    },
+    {
+      "spell": 803671,
+      "name": "Mark of Zeliek",
+      "citation": "2026-07-12 18:06:05.145, spell 803671 Mark of Zeliek, Ascension combat log, private archive"
+    },
+    {
+      "spell": 803730,
+      "name": "Greater Mark of Rivendare",
+      "citation": "2026-08-30 18:24:43.661, spell 803730 Greater Mark of Rivendare, Ascension combat log, private archive"
+    },
+    {
+      "spell": 803731,
+      "name": "Greater Mark of Zeliek",
+      "citation": "2026-08-11 17:50:20.080, spell 803731 Greater Mark of Zeliek, Ascension combat log, private archive"
+    },
+    {
+      "spell": 803889,
+      "name": "Hellrider",
+      "citation": "2026-05-24 23:47:31.875, spell 803889 Hellrider, Ascension combat log, private archive"
+    },
+    {
+      "spell": 804168,
+      "name": "Hellbound Leash",
+      "citation": "ascensionsidekick data.js coaKits Knight of Xoroth Defiance kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 804345,
+      "name": "Demon's Blood",
+      "citation": "ascensionsidekick data.js coaKits Knight of Xoroth Defiance kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 804683,
+      "name": "Hell's Forge",
+      "citation": "2026-05-25 00:23:24.329, spell 804683 Hell's Forge, Ascension combat log, private archive"
+    },
+    {
+      "spell": 804702,
+      "name": "Dreadrider's Stomp",
+      "citation": "AscensionCustomClassData.h:241 ClassSpells L20; trainer_spell L20 (rev_20260923_05_coa_class_trainer_core.sql:1041); Mounted Combat SkillLine 526 (SkillLineAbility 89077; SkillRaceClassInfo 526 ClassMask 0x10000 = class 17 only; line 526 also holds CharacterAdvancement 807247 Hellbound Charge); db.exil.es export skill_line_ability.csv id 89077, line 526 (2026-09-13); mentor ruling M-1-A1"
+    },
+    {
+      "spell": 804703,
+      "name": "Xorothian Warsteed",
+      "citation": "2026-05-25 00:40:33.529, spell 804703 Xorothian Warsteed, Ascension combat log, private archive"
+    },
+    {
+      "spell": 804704,
+      "name": "Hellfire Trample",
+      "citation": "AscensionCustomClassData.h:243 ClassSpells L20; trainer_spell L20 (rev_20260923_05_coa_class_trainer_core.sql:1043); Mounted Combat SkillLine 526 (SkillLineAbility 89079; SkillRaceClassInfo 526 ClassMask 0x10000 = class 17 only; line 526 also holds CharacterAdvancement 807247 Hellbound Charge); db.exil.es export skill_line_ability.csv id 89079, line 526 (2026-09-13); mentor ruling M-1-A1"
+    },
+    {
+      "spell": 804773,
+      "name": "Drag Through Hell",
+      "citation": "2026-08-11 18:04:17.087, spell 804773 Drag Through Hell, Ascension combat log, private archive"
+    },
+    {
+      "spell": 804774,
+      "name": "Dreadsteed Portal",
+      "citation": "2026-08-29 22:44:40.316, spell 804774 Dreadsteed Portal, Ascension combat log, private archive"
+    },
+    {
+      "spell": 804785,
+      "name": "Hellfire Stirrups",
+      "citation": "AscensionCustomClassData.h:257 ClassSpells L60; trainer_spell L60 (rev_20260923_05_coa_class_trainer_core.sql:1057); Mounted Combat SkillLine 526 (SkillLineAbility 89124; SkillRaceClassInfo 526 ClassMask 0x10000 = class 17 only; line 526 also holds CharacterAdvancement 807247 Hellbound Charge); db.exil.es export skill_line_ability.csv id 89124, line 526 (2026-09-13); mentor ruling M-1-A1"
+    },
+    {
+      "spell": 804788,
+      "name": "Hellfire Advance",
+      "citation": "AscensionCustomClassData.h:248 ClassSpells L40; trainer_spell L40 (rev_20260923_05_coa_class_trainer_core.sql:1048); Mounted Combat SkillLine 526 (SkillLineAbility 89126; SkillRaceClassInfo 526 ClassMask 0x10000 = class 17 only; line 526 also holds CharacterAdvancement 807247 Hellbound Charge); db.exil.es export skill_line_ability.csv id 89126, line 526 (2026-09-13); mentor ruling M-1-A1"
+    },
+    {
+      "spell": 807730,
+      "name": "Demonic Power",
+      "citation": "ascensionsidekick data.js coaKits Knight of Xoroth Defiance kit, fetched 2026-09-18"
+    }
+  ],
+  "excluded_extra_spells": [
+    {
+      "spell": 552011,
+      "name": "Resilient Constitution",
+      "reason": "Shared stock passive granted to every class (ClassSpells L1, LiveBaseline, trainer_spell L1 on all 21 custom classes); no SkillLineAbility row, class-neutral tooltip, no Knight of Xoroth kit listing, no log event and no Knight of Xoroth code or SQL override; Necromancer owner ruling Q-n1 covers Necromancer only; excluded as Reaper (mentor ruling M-r1-14), Starcaller and the other classes did"
+    }
+  ],
+  "disabled_foreign_effects": [],
+  "foreign_aura_grants": [],
+  "effect_overrides": [],
+  "item_armor_subclass_effects": [],
+  "unmodelled_effects": [],
+  "literal_tokens": [],
+  "effect_notes": [],
+  "passive_targets": [],
+  "procs": [],
+  "triggers": [],
+  "talent_modifiers": [],
+  "rotation": [],
+  "stack": [],
+  "behaviours": [],
+  "player_observations": [],
+  "player_tooltip_readings": [],
+  "hit_notes": [],
+  "conditional_spells": [],
+  "weapon_percent_before_flat": [],
+  "self_stack_bonus": [],
+  "dual_target_effects": [],
+  "target_aura_gates": [],
+  "learned_hits": [],
+  "cast_auras": [],
+  "hit_casts": [],
+  "weapon_sets": {
+    "War": {
+      "main_hand": {
+        "item": 2531,
+        "slot": 15,
+        "subclass": 1,
+        "min_damage": 90.86,
+        "max_damage": 127.3,
+        "speed_ms": 3600,
+        "inventory_type": 17,
+        "normalized_speed": 3.3,
+        "skill_line": 172
+      },
+      "off_hand": null,
+      "ranged": null
+    },
+    "Hellfire": {
+      "main_hand": {
+        "item": 2531,
+        "slot": 15,
+        "subclass": 1,
+        "min_damage": 90.86,
+        "max_damage": 127.3,
+        "speed_ms": 3600,
+        "inventory_type": 17,
+        "normalized_speed": 3.3,
+        "skill_line": 172
+      },
+      "off_hand": null,
+      "ranged": null
+    },
+    "Defiance": {
+      "main_hand": {
+        "item": 2027,
+        "slot": 15,
+        "subclass": 7,
+        "min_damage": 17.25,
+        "max_damage": 28.75,
+        "speed_ms": 2300,
+        "inventory_type": 13,
+        "normalized_speed": 2.4,
+        "skill_line": 43
+      },
+      "off_hand": {
+        "item": 2451,
+        "slot": 16,
+        "subclass": 6,
+        "min_damage": 0.0,
+        "max_damage": 0.0,
+        "speed_ms": 0,
+        "inventory_type": 14,
+        "normalized_speed": null,
+        "skill_line": 433
+      },
+      "ranged": null
+    }
+  },
+  "default_weapon_set": "War",
+  "spell_weapon_sets": {
+    "92100": "War",
+    "92101": "Hellfire",
+    "92104": "Defiance",
+    "300374": "Hellfire",
+    "300375": "Hellfire",
+    "300386": "Defiance",
+    "300388": "Defiance",
+    "300390": "Defiance",
+    "300391": "Defiance",
+    "300393": "Hellfire",
+    "300398": "Hellfire",
+    "300963": "Hellfire",
+    "301302": "Defiance",
+    "301357": "Hellfire",
+    "301358": "Hellfire",
+    "302548": "Defiance",
+    "500004": "Hellfire",
+    "500551": "Hellfire",
+    "500578": "Hellfire",
+    "520008": "War",
+    "520290": "War",
+    "520296": "War",
+    "520372": "War",
+    "524897": "Defiance",
+    "524913": "War",
+    "524920": "War",
+    "560546": "Defiance",
+    "560633": "War",
+    "560655": "Defiance",
+    "560664": "Hellfire",
+    "560665": "Hellfire",
+    "560666": "Hellfire",
+    "560667": "Hellfire",
+    "560668": "Hellfire",
+    "560828": "Defiance",
+    "570727": "War",
+    "572370": "War",
+    "573034": "Defiance",
+    "573035": "Defiance",
+    "573036": "War",
+    "573066": "Defiance",
+    "573336": "Hellfire",
+    "680199": "War",
+    "680900": "Hellfire",
+    "680939": "War",
+    "680940": "War",
+    "680941": "War",
+    "680942": "War",
+    "680943": "War",
+    "680944": "War",
+    "680991": "War",
+    "681449": "War",
+    "704186": "War",
+    "704452": "Hellfire",
+    "704951": "War",
+    "704952": "War",
+    "704953": "War",
+    "704954": "War",
+    "704957": "War",
+    "704958": "Hellfire",
+    "704959": "Hellfire",
+    "704961": "Hellfire",
+    "704971": "Defiance",
+    "704972": "Defiance",
+    "704973": "Defiance",
+    "704979": "War",
+    "704981": "War",
+    "704986": "Defiance",
+    "704988": "Hellfire",
+    "704989": "Hellfire",
+    "704992": "Hellfire",
+    "704994": "Hellfire",
+    "704997": "Hellfire",
+    "704999": "Hellfire",
+    "705000": "Hellfire",
+    "705005": "War",
+    "705008": "War",
+    "705015": "War",
+    "705016": "War",
+    "706331": "War",
+    "706501": "War",
+    "706563": "Defiance",
+    "706564": "Defiance",
+    "706565": "Defiance",
+    "706569": "Defiance",
+    "706754": "Defiance",
+    "706755": "Defiance",
+    "706756": "Defiance",
+    "706758": "Defiance",
+    "707028": "Defiance",
+    "707232": "Defiance",
+    "707388": "War",
+    "707390": "War",
+    "707515": "Hellfire",
+    "707614": "War",
+    "707631": "War",
+    "707632": "War",
+    "707745": "Hellfire",
+    "707836": "Defiance",
+    "707837": "Hellfire",
+    "707838": "Hellfire",
+    "707839": "War",
+    "707840": "War",
+    "800702": "War",
+    "800710": "War",
+    "801054": "War",
+    "801065": "Defiance",
+    "802342": "Hellfire",
+    "802602": "Hellfire",
+    "802610": "Hellfire",
+    "802615": "Hellfire",
+    "802619": "Hellfire",
+    "804013": "Defiance",
+    "804014": "Defiance",
+    "804169": "Defiance",
+    "804340": "Defiance",
+    "804353": "Defiance",
+    "804354": "Defiance",
+    "804786": "Hellfire",
+    "804879": "Defiance",
+    "804883": "Defiance",
+    "804947": "War",
+    "805074": "Defiance",
+    "805555": "War",
+    "805671": "Hellfire",
+    "805677": "Defiance",
+    "805678": "Defiance",
+    "805693": "Hellfire",
+    "805695": "War",
+    "805696": "Hellfire",
+    "805697": "Hellfire",
+    "805703": "Hellfire",
+    "805706": "Hellfire",
+    "806869": "Defiance",
+    "806870": "Defiance",
+    "806871": "Defiance",
+    "806872": "Defiance",
+    "806873": "Defiance",
+    "806874": "Defiance",
+    "806965": "Hellfire",
+    "806966": "Hellfire",
+    "806967": "Hellfire",
+    "806968": "Hellfire",
+    "806969": "Hellfire",
+    "806970": "Hellfire",
+    "807144": "Defiance",
+    "807336": "Defiance",
+    "807587": "Defiance",
+    "807669": "Hellfire",
+    "807671": "Hellfire",
+    "807898": "Defiance",
+    "807899": "Hellfire",
+    "807900": "War",
+    "807913": "War"
+  }
+}

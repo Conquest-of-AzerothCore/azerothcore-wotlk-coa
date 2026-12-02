@@ -1,0 +1,3352 @@
+[
+  {
+    "spell": 92100,
+    "clause": "Level 10 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 92100,
+    "clause": "Doubles the base Weapon Damage dealt by Infernal Strike and increases all critical damage dealt by $s2%.",
+    "labels": [
+      "92100 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 92101,
+    "clause": "Level 10 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 92101,
+    "clause": "Teaches you Summon: Greater Imp and increases your expertise by $s3.",
+    "labels": [
+      "92101 effect_value e2 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 92101,
+    "clause": "Summon a Greater Imp to aid you in combat.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 92101,
+    "clause": "Greater Imp has various combat abilities that provide excellent single target damage and control.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 92104,
+    "clause": "Level 10 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 92104,
+    "clause": "Successful blocks now have a $h% chance to summon 1 Hellfire Imp to aid you in battle for $805966d.",
+    "labels": [
+      "92104 effect_value #0",
+      "92104 spell_duration 805966 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 92104,
+    "clause": "Can only occur once every 3 sec.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 92104,
+    "clause": "In addition, increases your total health by $706935s1% for each stack of Demon's Blood.",
+    "labels": [
+      "92104 effect_value 706935e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300374,
+    "clause": "All Fire damage dealt is increased by $s1% to enemies above 80% health.",
+    "labels": [
+      "300374 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300375,
+    "clause": "Increases the damage of $?s800710[Brimstone Bludgeon][Sever] by $s1% against Burning targets",
+    "labels": [
+      "300375 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300375,
+    "clause": "and it now increases the targets chance to be critically struck by $681268s1% for $681268d.",
+    "labels": [
+      "300375 effect_value 681268e0 #1",
+      "300375 spell_duration 681268 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300376,
+    "clause": "Your critical strikes now enrage you, increasing your melee attack speed by $805799s1%.",
+    "labels": [
+      "300376 effect_value 805799e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300382,
+    "clause": "Increases your Strength and Intellect by $s1%.",
+    "labels": [
+      "300382 effect_value e0 #0"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261113_11_knight_xorothian_strength_intellect.sql",
+      "commit": "8ec4629a6d",
+      "pr": "#12298",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 300382,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 300384,
+    "clause": "Increases your maximum Rage by $/10;s1",
+    "labels": [
+      "300384 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300384,
+    "clause": "and reduces the duration of disarm effects against you by $s2%.",
+    "labels": [
+      "300384 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300385,
+    "clause": "Increases your chance to parry by $s1%.",
+    "labels": [
+      "300385 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300386,
+    "clause": "Forgefiend's Bulwark now also increases your critical strike chance by $s1%.",
+    "labels": [
+      "300386 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300387,
+    "clause": "Increases the chance of gaining a stack of Demon's Blood by $s1%.",
+    "labels": [
+      "300387 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300388,
+    "clause": "Damage dealt by Shieldgore and Meatsaw will now apply Torn Flesh, causing the target to bleed for ${($800341d*1000/$800341T1)*($800341m1+$AP*0.075)} over $800341d.",
+    "labels": [
+      "300388 effect_value 800341e0 #0",
+      "300388 spell_duration 800341 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300390,
+    "clause": "Reduces the Rage cost of $?s301302[Shieldgore][Infernal Strike], Meatsaw, and Melt by $/10;s1.",
+    "labels": [
+      "300390 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300391,
+    "clause": "Generating a stack of Demon's Blood now has a $h% chance to trigger a fiery explosion on up to $804011i nearby enemies,",
+    "labels": [
+      "300391 effect_value #0",
+      "300391 effect_value #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300391,
+    "clause": "dealing ${$804011m2+$804011ppl2} Fire damage.",
+    "labels": [
+      "300391 effect_value 804011e1 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300393,
+    "clause": "Increases the damage of the Unleash effect of Pestilence of Apocalypse by $s1%",
+    "labels": [
+      "300393 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300393,
+    "clause": "and its duration is increased by $/1000;s3 sec.",
+    "labels": [
+      "300393 effect_value e2 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300395,
+    "clause": "Casting Suffuse now increases your healing received by $300394s1% for the first $300394d of it's duration.",
+    "labels": [
+      "300395 effect_value 300394e0 #0",
+      "300395 spell_duration 300394 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300398,
+    "clause": "Level 40 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 300398,
+    "clause": "Using a Pestilence now applies a Lesser Pestilence to your pet.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 300398,
+    "clause": "You can only apply a Lesser Pestilence to your pet every 10 sec.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 300398,
+    "clause": "Increases the Imps Fire Damage dealt by $s1%",
+    "labels": [
+      "300398 effect_value 806962e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300398,
+    "clause": "and regenerates ${$m2+$ppl2} of its mana every $t2 sec.",
+    "labels": [
+      "300398 effect_value 806962e1 #1",
+      "300398 aura_amplitude_ms #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300398,
+    "clause": "Damage dealt by the Imp has a $h% chance to reduce the enemy's melee",
+    "labels": [
+      "300398 effect_value #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300398,
+    "clause": "and ranged attack speed by $520418s1% for $520418d.",
+    "labels": [
+      "300398 effect_value 520418e0 #4",
+      "300398 spell_duration 520418 #5"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300398,
+    "clause": "Damage dealt by the Imp has a $h% chance to reduce the enemy's Magic Damage dealt by $803255s1% for $803255d.",
+    "labels": [
+      "300398 effect_value #6",
+      "300398 effect_value 803255e0 #7",
+      "300398 spell_duration 803255 #8"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300398,
+    "clause": "Damage dealt by the Imp has a $h% chance to heal you for ${$803254m1+$803254ppl1+$AP*.1} health.",
+    "labels": [
+      "300398 effect_value #9",
+      "300398 effect_value 803254e0 #10"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300963,
+    "clause": "Increases the all damage dealt by party and raid members by $s1%.",
+    "labels": [
+      "300963 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300963,
+    "clause": "Does not stack with similar effects.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 301302,
+    "clause": "Transforms your Infernal Strike into Shieldgore.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 301302,
+    "clause": "Generates 2 Demonfire",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 301302,
+    "clause": "Gore the target with your spiked shield, causing ${$m2+0+$AP*.35} High Threat Fire Damage, scaling with your block value$?s300388[, and applying Torn Flesh to them][].",
+    "labels": [
+      "301302 effect_value 804353e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 301356,
+    "clause": "Increases your maximum Rage by $/10;s1",
+    "labels": [
+      "301356 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 301356,
+    "clause": "and reduces the duration of disarm effects against you by $s2%.",
+    "labels": [
+      "301356 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 301357,
+    "clause": "All Fire damage dealt is increased by $s1% to enemies above 80% health.",
+    "labels": [
+      "301357 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 301358,
+    "clause": "Increases the critical strike chance of Seeking Flame by $s1%.",
+    "labels": [
+      "301358 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 302548,
+    "clause": "Periodic damage dealt now has a $h% chance to reduce the cooldown of Curse of Xoroth by $/1000;302550s1 sec.",
+    "labels": [
+      "302548 effect_value #0",
+      "302548 effect_value 302550e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 302548,
+    "clause": "Chance to trigger is increased by $707630s3% for each stack of Demonfire active.",
+    "labels": [
+      "302548 effect_value 707630e2 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 302549,
+    "clause": "Reduces your damage taken by $s1%",
+    "labels": [
+      "302549 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 302549,
+    "clause": "and increases your Stamina by $s2%.",
+    "labels": [
+      "302549 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 302581,
+    "clause": "Each stack of Demon's Blood also increases your Armor by $s1%.",
+    "labels": [
+      "302581 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 500003,
+    "clause": "Increases your critical strike chance by $s2% plus an additional $s1% against Demons.",
+    "labels": [
+      "500003 effect_value e1 #0",
+      "500003 effect_value e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 500004,
+    "clause": "Level 20 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 500004,
+    "clause": "Increases your attack power by $s1% of your Intellect",
+    "labels": [
+      "500004 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 500004,
+    "clause": "and your spell damage by $s2% of your Strength.",
+    "labels": [
+      "500004 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 501490,
+    "clause": "Hook an enemy, pulling them to you, dealing ${$m1+0+$AP*0.37125} Physical damage",
+    "labels": [
+      "501490 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 501490,
+    "clause": "and generating $/10;800605s3 Rage.",
+    "labels": [
+      "501490 effect_value 800605e2 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 500551,
+    "clause": "Critical strikes with Skulltaker now increases the haste of your Greater Imp by $500552s1% for $500552d.",
+    "labels": [
+      "500551 effect_value 500552e0 #0",
+      "500551 spell_duration 500552 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 500578,
+    "clause": "Fire damage dealt by your Greater Imp now has a $500578h% chance to empower you, increasing your damage dealt by $500605s1% for $500605d.",
+    "labels": [
+      "500578 effect_value #0",
+      "500578 effect_value 500605e0 #1",
+      "500578 spell_duration 500605 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 501505,
+    "clause": "Strike an enemy with demonic might, dealing $s2% Weapon Damage plus ${$m1+0}",
+    "labels": [
+      "501505 effect_value e1 #0",
+      "501505 effect_value e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 501505,
+    "clause": "and generating $/10;S3 Rage.",
+    "labels": [
+      "501505 effect_value e2 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520008,
+    "clause": "Abilities that spend Demonfire now refund 1 Demonfire when used with at least 4 stacks.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 520290,
+    "clause": "Increases the base damage of abilities that spend Demonfire by $s1%.",
+    "labels": [
+      "520290 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520294,
+    "clause": "Consume all of your Demon's Blood to become a juggernaut, reducing all damage taken by $s1% for $d.",
+    "labels": [
+      "520294 effect_value e0 #0",
+      "520294 aura_amount e0 #0",
+      "520294 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520294,
+    "clause": "For the duration, you heal every $T2 sec for ${$m2+0+$AP*.1}, increased per Demon's Blood stack consumed.",
+    "labels": [
+      "520294 aura_amplitude_ms #2",
+      "520294 effect_value e1 #3",
+      "520294 aura_amount e1 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520295,
+    "clause": "Enrage, generating $/10;520752s1 Rage every $520752T1 sec",
+    "labels": [
+      "520295 effect_value 520752e0 #0",
+      "520295 aura_amplitude_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520295,
+    "clause": "and making you immune to incapacitate, banish, and polymorph effects for $d.",
+    "labels": [
+      "520295 aura_duration_ms #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520295,
+    "clause": "Usable while incapacitated, banished, or polymorphed.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 520296,
+    "clause": "Level 50 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 520296,
+    "clause": "Unleash Pestilence now triggers no cooldown on it's first use.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 520296,
+    "clause": "Unleash Pestilence can only be reset this way once every 30 sec.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 520372,
+    "clause": "Increases the critical strike chance of all party and raid members by $s1%.",
+    "labels": [
+      "520372 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520372,
+    "clause": "Does not stack with similar effects.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 520372,
+    "clause": "In addition, Physical critical strikes now increase the target's Physical damage taken by $520542s1% for $520542d.",
+    "labels": [
+      "520372 effect_value 520542e0 #1",
+      "520372 spell_duration 520542 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 524897,
+    "clause": "Explode with hellish fire, dealing ${$m2+0+$STR*0.25+$spfi*.5+$AP*.1} Fire damage to nearby enemies,",
+    "labels": [
+      "524897 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 524897,
+    "clause": "beckoning Hellfire Imps to aid you in battle for $d,",
+    "labels": [
+      "524897 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 524897,
+    "clause": "and generating $/10;s3 Rage.",
+    "labels": [
+      "524897 effect_value e2 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 524897,
+    "clause": "Deals increased damage and increases the amount of imps summoned by $704217s2 for each Demonfire consumed.",
+    "labels": [
+      "524897 effect_value 704217e1 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 524913,
+    "clause": "Your next 5 (1 vs players) Skulltaker or Warbringer is guaranteed to critically strike for 100% (25% vs players) increased damage.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 524913,
+    "clause": "Lasts $d.",
+    "labels": [
+      "524913 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 524920,
+    "clause": "Ignite your weapon, causing you to send out searing fire with each melee critical strike, dealing ${$524919m2+$524919ppl2+$AP*0.325} Fire damage in a line",
+    "labels": [
+      "524920 effect_value 524919e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 524920,
+    "clause": "and increasing your Armor penetration by $s2% while active.",
+    "labels": [
+      "524920 effect_value e1 #1",
+      "524920 aura_amount e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 524920,
+    "clause": "Lasts for $n attacks.",
+    "labels": [
+      "524920 effect_value #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 524920,
+    "clause": "Lasts for 1 additional attack per Demonfire consumed.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 524922,
+    "clause": "Generating Demon's Blood stacks now generates $/10;s1 additional Rage.",
+    "labels": [
+      "524922 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560546,
+    "clause": "Level 40 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 560546,
+    "clause": "Blocking an attack now increases your chance to parry by $560630s1% until you parry an attack.",
+    "labels": [
+      "560546 effect_value 560630e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560633,
+    "clause": "When you use an ability that consumes Demonfire with 6 stacks, you now unleash your active Pestilence at half of their effectiveness.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 560655,
+    "clause": "Increases your block value by $s1%.",
+    "labels": [
+      "560655 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560655,
+    "clause": "Additionally, you have a $/100;986051s1% increased chance to block fierce blows.",
+    "labels": [
+      "560655 effect_value 986051e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560828,
+    "clause": "Doubles the absorption of Black Shield while below 35% health.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 570100,
+    "clause": "Increases your Strength and Intellect by $s1%.",
+    "labels": [
+      "570100 effect_value e0 #0"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261113_11_knight_xorothian_strength_intellect.sql",
+      "commit": "8ec4629a6d",
+      "pr": "#12298",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 570100,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 570727,
+    "clause": "Transforms your Flames of Xoroth into Warbringer.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 570727,
+    "clause": "Slam the ground, dealing $s2% Weapon Damage plus ${$m1+0} to nearby enemies,",
+    "labels": [
+      "570727 effect_value 802581e1 #0",
+      "570727 effect_value 802581e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 570727,
+    "clause": "reducing the effectiveness of any healing by $803240s1% for $803240d.",
+    "labels": [
+      "570727 effect_value 803240e0 #2",
+      "570727 spell_duration 803240 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 570727,
+    "clause": "Deals increased damage per Demonfire consumed.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 572370,
+    "clause": "Your Skulltaker now ignores $s1% of the target's Armor.",
+    "labels": [
+      "572370 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 573034,
+    "clause": "Grants you a $h% chance to generate a stack of Demonfire when attacked.",
+    "labels": [
+      "573034 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 573035,
+    "clause": "Level 30 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 573035,
+    "clause": "Increases your Strength by 50% of your block rating",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 573035,
+    "clause": "and increases your hit rating by $s2% of your Strength.",
+    "labels": [
+      "573035 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 573036,
+    "clause": "Increases your critical strike and hit chance by $s1%.",
+    "labels": [
+      "573036 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 573066,
+    "clause": "Level 50 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 573066,
+    "clause": "Your successful blocks now have a $s1% chance to critically block for twice the normal amount.",
+    "labels": [
+      "573066 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 573066,
+    "clause": "Chance to trigger is increased by $805916s3% for each Hellfire Imp you have active.",
+    "labels": [
+      "573066 effect_value 805916e2 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680199,
+    "clause": "Gore now heals you for 50% of the damage dealt over 3 sec",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 680199,
+    "clause": "and grants a stack of Gorged for $680203d.",
+    "labels": [
+      "680199 spell_duration 680203 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680199,
+    "clause": "At 3 stacks,",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 680199,
+    "clause": "your next $?s800710[Brimstone Bludgeon][Sever] will consume the stacks to leech an additional 200% of the damage dealt by it from up to $680204i enemies within $680204a1 yds.",
+    "labels": [
+      "680199 effect_value #1",
+      "680199 effect_radius 680204e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680199,
+    "clause": "In addition, $?s800710[Brimstone Bludgeon][Sever] now strikes an additional time after 1 sec but has a $?s800710[12 sec][2] increased cooldown.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 680216,
+    "clause": "Casting Unleash Pestilence now removes all active movement impairing effects from you.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 680300,
+    "clause": "Mark nearby party and raid members with the power of Korth'azz, increasing their Strength by $s2",
+    "labels": [
+      "680300 effect_value e1 #0",
+      "680300 aura_amount e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680300,
+    "clause": "and Fire Resistance by $s1 for $d.",
+    "labels": [
+      "680300 effect_value e0 #1",
+      "680300 aura_amount e0 #1",
+      "680300 aura_duration_ms #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680723,
+    "clause": "Increases your critical damage dealt with Physical attacks by $s1%",
+    "labels": [
+      "680723 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680723,
+    "clause": "and increases the range of Flesh Hook, Chains of Malice, and Chainwhip by $s2 yds.",
+    "labels": [
+      "680723 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680900,
+    "clause": "Melt now increases the damage your target takes from Flames of Xoroth and Skulltaker by $s1%.",
+    "labels": [
+      "680900 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680991,
+    "clause": "Reduces the cooldown of Flesh Hook and Chainwhip by $/1000;s1 sec.",
+    "labels": [
+      "680991 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 681449,
+    "clause": "Critical damage taken now grants you 1 Demonfire",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 681449,
+    "clause": "and $/10;521452s1 Rage.",
+    "labels": [
+      "681449 effect_value 521452e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 681449,
+    "clause": "Can only occur once every 3 sec.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 704182,
+    "clause": "Increases the effectiveness of your Pestilences by $s1%.",
+    "labels": [
+      "704182 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704185,
+    "clause": "Reduces the cooldown of Chains of Malice$?s706935[and Chains of Xoroth,][] by $/1000;s3 sec,",
+    "labels": [
+      "704185 effect_value e2 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704185,
+    "clause": "and allows Flesh Hook and Chainwhip to strike up to $s2 additional enemies near your primary target.",
+    "labels": [
+      "704185 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704186,
+    "clause": "Increases the Weapon Damage dealt by $?s800710[Brimstone Bludgeon][Sever] by 10%,",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 704186,
+    "clause": "increased by $707630s1% for each Demonfire you have active.",
+    "labels": [
+      "704186 effect_value 707630e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704452,
+    "clause": "Casting Flames of Xoroth with 6 Demonfire now calls down a Rain of Chaos.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 704452,
+    "clause": "Molten rain burns enemies in the area causing $o1 Fire Damage over $d.",
+    "labels": [
+      "704452 spell_duration 801006 #0",
+      "704452 effect_value #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704951,
+    "clause": "Level 40 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 704951,
+    "clause": "Increases your melee haste rating by $s1% of your Strength.",
+    "labels": [
+      "704951 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704952,
+    "clause": "Damage dealt by Meatsaw now increases the damage dealt by subsequent Meatsaws by $553279s1%",
+    "labels": [
+      "704952 effect_value 553279e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704952,
+    "clause": "and reduces its global cooldown by $553279s2% for $553279d,",
+    "labels": [
+      "704952 effect_value 553279e1 #1",
+      "704952 spell_duration 553279 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704952,
+    "clause": "stacking $553279u times.",
+    "labels": [
+      "704952 max_stacks 553279 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704953,
+    "clause": "Each stack of Demon's Blood now increases the critical strike chance of $?s800710[Brimstone Bludgeon][Sever] and Meatsaw by $s2%.",
+    "labels": [
+      "704953 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704954,
+    "clause": "Increases the effectiveness of the unleash effect from Pestilence of Death by $s1%.",
+    "labels": [
+      "704954 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704956,
+    "clause": "Allows Demon's Blood to stack $s1 additional times.",
+    "labels": [
+      "704956 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704957,
+    "clause": "Damaging abilities that spend Demonfire now increase the damage and cost of your next 2 Gores by $681184s1% for $681184d.",
+    "labels": [
+      "704957 effect_value 681184e0 #0",
+      "704957 spell_duration 681184 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704957,
+    "clause": "At the end of the duration, or when all stacks are consumed, you instantly cast Meatsaw free of cost.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 704958,
+    "clause": "Seeking Flame now spreads Hellmaw and Melt from the target to up to $300397i enemies within $300397a1 yds.",
+    "labels": [
+      "704958 effect_value #0",
+      "704958 effect_radius 300397e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704959,
+    "clause": "Level 30 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 704959,
+    "clause": "Increases your critical strike rating by $s1% of your Intellect",
+    "labels": [
+      "704959 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704959,
+    "clause": "and your spell hit chance by $s2%.",
+    "labels": [
+      "704959 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704961,
+    "clause": "Level 50 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 704961,
+    "clause": "Unleashing a Pestilence now causes your Greater Imp to unleash it's Pestilence.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 704961,
+    "clause": "The Imp's unleash effect is equivalent to your own unleash effect for the equivalent Pestilence.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 704964,
+    "clause": "Reduces the chance that you will lose your Path of Hellfire stacks from taking damage by $s1%",
+    "labels": [
+      "704964 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704964,
+    "clause": "and increases the duration of Losing Momentum by $s2%.",
+    "labels": [
+      "704964 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704966,
+    "clause": "Reduces your damage taken by $s1%",
+    "labels": [
+      "704966 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704966,
+    "clause": "and increases your Stamina by $s2%.",
+    "labels": [
+      "704966 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704971,
+    "clause": "When you block an attack you now have a $h% chance to unleash your active Pestilence at half of its effectiveness.",
+    "labels": [
+      "704971 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704971,
+    "clause": "Can only occur once every 5 sec.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 704972,
+    "clause": "Increases your Fire damage dealt by $s1%",
+    "labels": [
+      "704972 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704972,
+    "clause": "and dealing Fire damage increases the enemy spell damage taken by $572860s1% for $572860d.",
+    "labels": [
+      "704972 effect_value 572860e0 #1",
+      "704972 spell_duration 572860 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704973,
+    "clause": "Your Skulltaker and Melt used with 6 Demonfire now refund 2 Demonfire.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 704973,
+    "clause": "Skulltaker used with 6 Demonfire now deals an additional $s1% Fire damage.",
+    "labels": [
+      "704973 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704975,
+    "clause": "Casting Meatsaw now has a $h% chance to refund $/10;707376s1 Rage.",
+    "labels": [
+      "704975 effect_value #0",
+      "704975 effect_value 707376e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704979,
+    "clause": "Melee critical strikes now reduce the cooldown of Burning Blade by $/1000;707379s1 sec.",
+    "labels": [
+      "704979 effect_value 707379e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704980,
+    "clause": "Increases the duration of your Mark spells by $s2%",
+    "labels": [
+      "704980 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704980,
+    "clause": "and increases your spell penetration by ${-($m3)}, scaling with level.",
+    "labels": [
+      "704980 effect_value e2 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704981,
+    "clause": "Increases the critical damage of your Pestilences by $s1%.",
+    "labels": [
+      "704981 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704986,
+    "clause": "Increases the damage dealt by Skulltaker, Flames of Xoroth, and Meatsaw by $s1%.",
+    "labels": [
+      "704986 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704987,
+    "clause": "Your Chainwhip now deals ${$806219m1*$<scalingbp>+$AP*.3} additional Physical damage,",
+    "labels": [
+      "704987 effect_value 806219e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704987,
+    "clause": "increased by $s2% on Humanoids.",
+    "labels": [
+      "704987 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704988,
+    "clause": "Increases the attack power and spell power scaling of Seeking Flame by $s1%.",
+    "labels": [
+      "704988 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704989,
+    "clause": "Increases the duration of Hellmaw by $/1000;s1 sec.",
+    "labels": [
+      "704989 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704991,
+    "clause": "Direct critical strikes now increase the duration of Hellrider on you by $/1000;680727s1 sec.",
+    "labels": [
+      "704991 effect_value 680727e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704991,
+    "clause": "@ext:Duration cannot exceed maximum duration.:ext@",
+    "labels": [
+      "704991 effect_value #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704992,
+    "clause": "Increases your melee haste by $s1%",
+    "labels": [
+      "704992 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704992,
+    "clause": "and reduces the duration of root effects against you by $s2%.",
+    "labels": [
+      "704992 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704994,
+    "clause": "Increases the attack power of all party and raid members $s1%.",
+    "labels": [
+      "704994 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704994,
+    "clause": "Does not stack with similar effects.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 704997,
+    "clause": "Your Infernal Strikes against enemies affected by your$?s704993[ Hellmaw or][] Flames of Xoroth now blasts nearby enemies for ${$801037m1*$<scalingbp>+$spfi*0.1+$AP*0.05} Fire damage.",
+    "labels": [
+      "704997 effect_value 801037e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704999,
+    "clause": "Increases your Intellect by $s1%",
+    "labels": [
+      "704999 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704999,
+    "clause": "and reduces the Rage cost of Infernal Strike by $/10;s2.",
+    "labels": [
+      "704999 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705000,
+    "clause": "Increases the critical strike chance of abilities that spend Demonfire by $s1%.",
+    "labels": [
+      "705000 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705005,
+    "clause": "Casting $?s800710[Brimstone Bludgeon][Sever] now removes the cost of your next Infernal Strike.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 705008,
+    "clause": "Casting $?s800710[Brimstone Bludgeon][Sever] now increases your attack speed by $680992s1% for $680992d.",
+    "labels": [
+      "705008 effect_value 680992e0 #0",
+      "705008 spell_duration 680992 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705008,
+    "clause": "Casting Gore extends the duration of this effect by $/1000;681313s1 sec.",
+    "labels": [
+      "705008 effect_value 681313e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705015,
+    "clause": "Damage dealt by Gore and Meatsaw now increases your target's damage taken from Skulltaker and Warbringer by $680979s1% for $680979d,",
+    "labels": [
+      "705015 effect_value 680979e0 #0",
+      "705015 spell_duration 680979 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705015,
+    "clause": "stacking $680979u times.",
+    "labels": [
+      "705015 max_stacks 680979 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705016,
+    "clause": "Increases the critical strike chance and damage of Burning Blade by $s1%.",
+    "labels": [
+      "705016 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705018,
+    "clause": "Damaging abilities that spend Demonfire now reduces the target's healing received by $705019s1% for $705019d.",
+    "labels": [
+      "705018 effect_value 705019e0 #0",
+      "705018 spell_duration 705019 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705020,
+    "clause": "Increases your Physical damage dealt by $s1%.",
+    "labels": [
+      "705020 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706295,
+    "clause": "Your Xorothian Warsteed is now instant cast and prevents roots and slows for 2 sec when cast,",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 706295,
+    "clause": "but now has a $/1000;s2 sec cooldown.",
+    "labels": [
+      "706295 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706331,
+    "clause": "Level 20 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 706331,
+    "clause": "Damaging abilities that spend Demonfire now refresh a charge of Gore.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 706501,
+    "clause": "Damage dealt by Meatsaw now ignores $s1% of the target's Armor.",
+    "labels": [
+      "706501 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706502,
+    "clause": "Damage dealt now has a $h% chance to grant a stack of Dread.",
+    "labels": [
+      "706502 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706502,
+    "clause": "At $707131u stacks,",
+    "labels": [
+      "706502 max_stacks 707131 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706502,
+    "clause": "your next Meatsaw transforms into Annihilation for $712294d.",
+    "labels": [
+      "706502 spell_duration 712294 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706502,
+    "clause": "Annihilate up to $i enemies in a frontal cone,",
+    "labels": [
+      "706502 effect_value #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706502,
+    "clause": "dealing $s3% Weapon Damage plus ${$m1} as Shadowflame Damage",
+    "labels": [
+      "706502 effect_value 504581e2 #4",
+      "706502 effect_value 504581e0 #5"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706502,
+    "clause": "and generating 4 Demonfire.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 706502,
+    "clause": "Deals $712402s1% increased damage if you are above 75% health or below 35% health.",
+    "labels": [
+      "706502 effect_value 712402e0 #6"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706502,
+    "clause": "Scales with modifiers to Infernal Strike.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 706563,
+    "clause": "Critical strikes with Shieldgore now unleash an eruption of hellfire, causing ${$804886m1*$<scalingbp>+$AP*0.2} Fire damage",
+    "labels": [
+      "706563 effect_value 804886e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706563,
+    "clause": "and generating 1 additional Demonfire.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 706564,
+    "clause": "Increases your armor value from items by $s2%",
+    "labels": [
+      "706564 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706564,
+    "clause": "and empowers your shield to further reduce damage taken by blocked attacks by $s1%.",
+    "labels": [
+      "706564 effect_value e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706565,
+    "clause": "Your Hellfire Imps now have a $h% chance on hit to launch a firebolt dealing ${$800444m1*$800444ppl1+$STR*.4} Fire damage",
+    "labels": [
+      "706565 effect_value #0",
+      "706565 effect_value 800444e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706565,
+    "clause": "and reducing enemy attack power by ${-($578318m1+$578318ppl1)} for $578318d.",
+    "labels": [
+      "706565 effect_value 578318e0 #2",
+      "706565 spell_duration 578318 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706566,
+    "clause": "Increases the duration of Suffuse by $/1000;s1 sec for each Demonfire consumed.",
+    "labels": [
+      "706566 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706569,
+    "clause": "Each Hellfire Imp active now increases your chance to block by $302546s1%.",
+    "labels": [
+      "706569 effect_value 302546e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706569,
+    "clause": "In addition, increases your chance to block by $s2% at all times.",
+    "labels": [
+      "706569 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707345,
+    "clause": "Mark an ally with the power of Korth’azz, increasing Strength by $s2",
+    "labels": [
+      "707345 effect_value e1 #0",
+      "707345 aura_amount e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707345,
+    "clause": "and Fire Resistance by $s1 for $d.",
+    "labels": [
+      "707345 effect_value e0 #1",
+      "707345 aura_amount e0 #1",
+      "707345 aura_duration_ms #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706590,
+    "clause": "Periodic damage and healing done has a $h% chance to grant a stack of Demonfire.",
+    "labels": [
+      "706590 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706754,
+    "clause": "Your Call: Hellfire Imp now summons $s1 additional imps.",
+    "labels": [
+      "706754 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706755,
+    "clause": "Transforms your Call: Hellfire Imp into Impcaller.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 706755,
+    "clause": "Your $?s301302[Shieldgore][Infernal Strike] now summons a Hellfire Imp to aid you in combat for $807699d,",
+    "labels": [
+      "706755 spell_duration 807699 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706755,
+    "clause": "but its Rage cost is increased by $/10;706755s2.",
+    "labels": [
+      "706755 effect_value #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706755,
+    "clause": "In addition, the maximum health of your imps is increased by $s1%.",
+    "labels": [
+      "706755 effect_value 707666e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706756,
+    "clause": "Create demonic chains at target location that slow enemies inside by $s2% for $d.",
+    "labels": [
+      "706756 effect_value e1 #0",
+      "706756 aura_amount e1 #0",
+      "706756 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706756,
+    "clause": "At the end of the duration, it pulls all affected enemies to it.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 706758,
+    "clause": "Sacrificial Circle now grants you a damage absorption shield equal to 15% of the total health of each destroyed imp for $/1000;s1 sec.",
+    "labels": [
+      "706758 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707028,
+    "clause": "Reduces the cooldown of Implosion by $/1000;s1 sec.",
+    "labels": [
+      "707028 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707232,
+    "clause": "Your Suffuse now increases your movement speed by $s1%.",
+    "labels": [
+      "707232 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707388,
+    "clause": "Increases the critical strike chance of Gore by $s1%",
+    "labels": [
+      "707388 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707388,
+    "clause": "and your expertise by $s2.",
+    "labels": [
+      "707388 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707390,
+    "clause": "Level 30 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 707390,
+    "clause": "Critical strikes with Gore now generate 1 additional Demonfire.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 707515,
+    "clause": "While Hellfire Form is active, your Seeking Flame now has no cooldown and deals $s2% more damage.",
+    "labels": [
+      "707515 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707614,
+    "clause": "Increases your Rage generated from damage dealt by $s1%.",
+    "labels": [
+      "707614 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707631,
+    "clause": "Generating a stack of Demon's Blood now has a $h% chance to unleash your active Pestilence at half of their effectiveness.",
+    "labels": [
+      "707631 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707632,
+    "clause": "Your Burning Blade now affects $s1 additional attacks.",
+    "labels": [
+      "707632 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707696,
+    "clause": "Mark an ally with the power of Blaumeux, increasing their spell power by $s1",
+    "labels": [
+      "707696 effect_value e0 #0",
+      "707696 aura_amount e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707696,
+    "clause": "and Shadow Resist by $s2 for $d.",
+    "labels": [
+      "707696 effect_value e1 #1",
+      "707696 aura_amount e1 #1",
+      "707696 aura_duration_ms #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707745,
+    "clause": "Increases your melee haste by $s1%",
+    "labels": [
+      "707745 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707745,
+    "clause": "and reduces the duration of root effects against you by $s2%.",
+    "labels": [
+      "707745 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707835,
+    "clause": "Reduces the cooldown of all Mounted Combat abilities by $s1%.",
+    "labels": [
+      "707835 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707836,
+    "clause": "Each Hellfire Imp active now increases your chance to block by $302546s2%.",
+    "labels": [
+      "707836 effect_value 302546e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707836,
+    "clause": "In addition, increases your chance to block by $s2% at all times.",
+    "labels": [
+      "707836 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707837,
+    "clause": "Increases your Intellect by $s1%",
+    "labels": [
+      "707837 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707837,
+    "clause": "and reduces the Rage cost of Infernal Strike by $/10;s2.",
+    "labels": [
+      "707837 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707838,
+    "clause": "Increases the duration of Hellmaw by $/1000;s1 sec.",
+    "labels": [
+      "707838 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707839,
+    "clause": "Increases the critical strike chance of Gore by $s1%",
+    "labels": [
+      "707839 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707839,
+    "clause": "and your expertise by $s2.",
+    "labels": [
+      "707839 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707840,
+    "clause": "Generating a stack of Demon's Blood now has a $h% chance to unleash your active Pestilence at half of their effectiveness.",
+    "labels": [
+      "707840 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 712460,
+    "clause": "Mark nearby party and raid members with the power of Blaumeux, increasing their spell power by $s1.",
+    "labels": [
+      "712460 effect_value e0 #0",
+      "712460 aura_amount e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 503365,
+    "clause": "Swing a chain at an enemy dealing ${$m1+0+$AP*0.45+$SP*0.25} Physical damage",
+    "labels": [
+      "503365 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 503365,
+    "clause": "and silencing them for $d, generating a large amount of threat.",
+    "labels": [
+      "503365 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 503365,
+    "clause": "If you successfully interrupt an enemy, this will refund $800835s1% of the cooldown.",
+    "labels": [
+      "503365 effect_value 800835e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803900,
+    "clause": "Slash an enemy viciously, dealing $s1% Weapon Damage plus ${$m3+0}.",
+    "labels": [
+      "803900 effect_value e0 #0",
+      "803900 effect_value e2 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803900,
+    "clause": "Deals increased damage per Demonfire consumed.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 800169,
+    "clause": "Taunts an enemy target to attack you.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 578119,
+    "clause": "Generates 2 Demonfire",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 578119,
+    "clause": "Quickly swing a massive blade at up to $i nearby enemies,",
+    "labels": [
+      "578119 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 578119,
+    "clause": "dealing $s2% Weapon Damage plus $s1$?s514169[ and applies Torn Flesh][].",
+    "labels": [
+      "578119 effect_value e1 #1",
+      "578119 effect_value #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800702,
+    "clause": "While above 75% health, all direct Physical damage dealt will grant a stack of Hellknight.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 800702,
+    "clause": "Movement speed increased and global cooldowns reduced by $s1%.",
+    "labels": [
+      "800702 effect_value 800703e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800702,
+    "clause": "Physical Damage and critical strike chance increased by $s3%,",
+    "labels": [
+      "800702 effect_value 800703e2 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800702,
+    "clause": "stacking $u times.",
+    "labels": [
+      "800702 max_stacks 800703 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800702,
+    "clause": "Lasts $d.",
+    "labels": [
+      "800702 spell_duration 800703 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800710,
+    "clause": "Transforms your Sever into Brimstone Bludgeon.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 800710,
+    "clause": "Generates 1 Demonfire",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 800710,
+    "clause": "Bludgeon an enemy and all nearby enemies, dealing $s2% Weapon Damage.",
+    "labels": [
+      "800710 effect_value 520005e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800710,
+    "clause": "Unleashes your active Pestilence to trigger a powerful effect.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 800710,
+    "clause": "Scales with modifiers to Sever.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 800997,
+    "clause": "Melee Physical damage dealt now generates a stack of Demon's Blood.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 801002,
+    "clause": "Let out a terrifying howl, unleashing your$?s704961[ and your Greater Imp's][] active Pestilence on nearby enemies to trigger a powerful effect.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 501518,
+    "clause": "Generates 2 Demonfire",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 501518,
+    "clause": "Strike an enemy for $s2% Weapon Damage plus ${$m1+0} as Fire damage.",
+    "labels": [
+      "501518 effect_value e1 #0",
+      "501518 effect_value e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801042,
+    "clause": "Consume the target corpse, generating 20 Rage",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 801042,
+    "clause": "and then healing you and your summons for $s2% maximum health every $t2 sec for $d.",
+    "labels": [
+      "801042 effect_value e1 #0",
+      "801042 aura_amount e1 #0",
+      "801042 aura_amplitude_ms #1",
+      "801042 aura_duration_ms #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801042,
+    "clause": "Once a corpse has been flayed, it cannot be flayed again.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 801042,
+    "clause": "Cannot be used in combat.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 801042,
+    "clause": "Only usable on Humanoids, Beasts, or Demons.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 801053,
+    "clause": "Emanate a pestilence, slowing the casting speed of all enemies within $801071a1 yds by $801071s1%.",
+    "labels": [
+      "801053 effect_radius 801071e0 #0",
+      "801053 effect_value 801071e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801053,
+    "clause": "$?s801002[\n\nUnleash: Interrupts all enemy casts within $802857a2 yds, preventing any spell from that school of magic from being cast for $802857d.][]",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 801054,
+    "clause": "Emanate a pestilence, increasing your critical damage by $s2%.",
+    "labels": [
+      "801054 effect_value e1 #0",
+      "801054 aura_amount e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801054,
+    "clause": "$?s801002[\n\nUnleash: Deals ${$801055m1+$801055ppl1+$AP*0.75} Shadowflame Damage to enemies within $802858a1 yds and absorbs ${$801055m2+$801055ppl2+$STR*.25+$AP*.4} healing done to them for $801055d.][]",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 573448,
+    "clause": "Burn up to $801003i enemies in front of you for ${$m1+0+$spfi*0.45+$AP*.15} Fire damage.",
+    "labels": [
+      "573448 effect_value #0",
+      "573448 effect_value e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 573448,
+    "clause": "Deals increased damage per Demonfire consumed.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 573448,
+    "clause": "@ifknown:704997:Infernal Strike blasts nearby enemies affected by this for bonus Fire damage.:ifknown@",
+    "labels": [
+      "573448 effect_value #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801061,
+    "clause": "Create a demonic sigil that protects party members within $302555a1 yds of you, causing them to deflect the next harmful spell cast against them within $302555d.",
+    "labels": [
+      "801061 effect_radius 302555e0 #0",
+      "801061 spell_duration 302555 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801063,
+    "clause": "Embrace your mortal body, restoring ${$801064m1*$<scalingbp>+$STA*0.1+$AP*0.05} health every $801064t1 sec, scaling with Stamina and defense rating.",
+    "labels": [
+      "801063 effect_value 801064e0 #0",
+      "801063 aura_amplitude_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801063,
+    "clause": "Lasts $/1000;500906s3 sec for each Demonfire consumed.",
+    "labels": [
+      "801063 effect_value 500906e2 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801063,
+    "clause": "$?s[\r\n\r\nWhile active, damage taken is reduced by $706566s1%.][]",
+    "labels": [
+      "801063 effect_value #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801065,
+    "clause": "Successful blocks, parries and dodges now have a $h% chance to Enrage you, increasing your damage dealt by $801019s1% for $801019d.",
+    "labels": [
+      "801065 effect_value #0",
+      "801065 effect_value 801019e0 #1",
+      "801065 spell_duration 801019 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801067,
+    "clause": "Imprison a Demon for $d (6 sec vs players), banishing them, preventing all action, and making them invulnerable to all spells and attacks.",
+    "labels": [
+      "801067 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801067,
+    "clause": "Can only affect 1 enemy at a time.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 802342,
+    "clause": "Create a hellstorm, dealing ${$801004m1+$spfi*0.25+$AP*0.08} Fire damage to up to $801004i nearby enemies.",
+    "labels": [
+      "802342 effect_value 801004e0 #0",
+      "802342 effect_value #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 802342,
+    "clause": "Embers then flare every $801017t1 sec for $801017d,",
+    "labels": [
+      "802342 aura_amplitude_ms #2",
+      "802342 spell_duration 801017 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 802342,
+    "clause": "dealing ${$801018m1+$spfi*0.05+$AP*0.05} Fire damage.",
+    "labels": [
+      "802342 effect_value 801018e0 #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 802342,
+    "clause": "Duration is increased by $500906s1% for each stack of Demonfire consumed.",
+    "labels": [
+      "802342 effect_value 500906e0 #5"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 802344,
+    "clause": "Emanate a pestilence reducing the movement speed by $802347s2%",
+    "labels": [
+      "802344 effect_value 802347e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 802344,
+    "clause": "and attack speed of nearby enemies by $802347s1%.",
+    "labels": [
+      "802344 effect_value 802347e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 802344,
+    "clause": "$?s801002[\n\nUnleash: Reduces enemies' movement speed within $801052a1 yds by $801052s1% for $801052d.][]",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 802345,
+    "clause": "Emanate a pestilence, causing each Demonfire spent to heal for $?s704182[1.5%][1%] of your maximum health.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 802345,
+    "clause": "$?s801002[\r\n\r\nUnleash: Leeches ${$802855m1+$802855ppl1+$SP*.2+$AP*.16} health from nearby enemies and restores $802855s3% of your maximum health.][]",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 802602,
+    "clause": "Transforms your Greater Imp into a Doomguard for $d.",
+    "labels": [
+      "802602 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 802602,
+    "clause": "While transformed, your Doomguard deals $s2% more damage,",
+    "labels": [
+      "802602 effect_value e1 #1",
+      "802602 aura_amount e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 802602,
+    "clause": "and its auto attacks ignite the target, dealing 10% of the damage dealt as Fire damage over $802608d,",
+    "labels": [
+      "802602 spell_duration 802608 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 802602,
+    "clause": "stacking $802608u times.",
+    "labels": [
+      "802602 max_stacks 802608 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 802610,
+    "clause": "Your Skulltaker used with 6 stacks of Demonfire now reduces the cooldown of Doom by $/1000;802611s1 seconds.",
+    "labels": [
+      "802610 effect_value 802611e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 802610,
+    "clause": "In addition, while Doom is active, your Doomguard will now copy your Skulltaker, dealing reduced damage.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 802615,
+    "clause": "Infernal Strike now grants you a stack of Xorothian Fury, increasing the chance for your next Skulltaker within $802617d to critically strike by $802617s1% per stack,",
+    "labels": [
+      "802615 spell_duration 802617 #0",
+      "802615 effect_value 802617e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 802615,
+    "clause": "up to 3 stacks.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 802615,
+    "clause": "Additionally, using Skulltaker with 6 stacks of Demonfire grants you Xorothian Rage,",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 802615,
+    "clause": "causing your next Infernal Strike within $802618d to be guaranteed to critically strike.",
+    "labels": [
+      "802615 spell_duration 802618 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 802619,
+    "clause": "Hellmaw causes a Hellfire Explosion at the end of its duration, dealing additional Fire damage to all nearby enemies within $802620a1 yards equal to $s1% of the periodic damage dealt over the duration.",
+    "labels": [
+      "802619 effect_radius 802620e0 #0",
+      "802619 effect_value e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803185,
+    "clause": "Lock an enemy down with magical chains, stunning them and dragging them with you for $d.",
+    "labels": [
+      "803185 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803185,
+    "clause": "Every $t1 sec,",
+    "labels": [
+      "803185 aura_amplitude_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803185,
+    "clause": "the enemy will suffer ${$m1+0} Physical damage.",
+    "labels": [
+      "803185 effect_value e0 #2",
+      "803185 aura_amount e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803185,
+    "clause": "Enemies that cannot be stunned or rooted cannot be dragged.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 803334,
+    "clause": "Incinerate an enemy with hellish flames, reducing their Armor by $704217s1% per Demonfire consumed$?s680900[ and increasing their damage taken from your Blade of Xoroth and Flames of Xoroth by $680900s1%][] for $d.",
+    "labels": [
+      "803334 effect_value 704217e0 #0",
+      "803334 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803670,
+    "clause": "Mark an ally with the guile of Rivendare increasing their Stamina by $s1",
+    "labels": [
+      "803670 effect_value e0 #0",
+      "803670 aura_amount e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803670,
+    "clause": "and Frost Resistance by $s2 for $d.",
+    "labels": [
+      "803670 effect_value e1 #1",
+      "803670 aura_amount e1 #1",
+      "803670 aura_duration_ms #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803671,
+    "clause": "Empower an ally with the mark of Zeliek, reducing their resource costs by $s2%",
+    "labels": [
+      "803671 effect_value e1 #0",
+      "803671 aura_amount e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803671,
+    "clause": "and increasing their Arcane Resistance by $s3.",
+    "labels": [
+      "803671 effect_value e2 #1",
+      "803671 aura_amount e2 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803671,
+    "clause": "Lasts $d.",
+    "labels": [
+      "803671 aura_duration_ms #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803730,
+    "clause": "Mark nearby party and raid members with the guile of Rivendare increasing their Stamina by $s1",
+    "labels": [
+      "803730 effect_value e0 #0",
+      "803730 aura_amount e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803730,
+    "clause": "and Frost Resistance by $s2 for $d.",
+    "labels": [
+      "803730 effect_value e1 #1",
+      "803730 aura_amount e1 #1",
+      "803730 aura_duration_ms #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803731,
+    "clause": "Empowers nearby party and raid members with the mark of Zeliek, reducing their resource costs by $s2%",
+    "labels": [
+      "803731 effect_value e1 #0",
+      "803731 aura_amount e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803731,
+    "clause": "and increasing their Arcane Resistance by $s3.",
+    "labels": [
+      "803731 effect_value e2 #1",
+      "803731 aura_amount e2 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803731,
+    "clause": "Lasts $d.",
+    "labels": [
+      "803731 aura_duration_ms #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803889,
+    "clause": "Increases your melee haste, movement speed, and mounted movement speed by $s1% for $d.",
+    "labels": [
+      "803889 effect_value e0 #0",
+      "803889 aura_amount e0 #0",
+      "803889 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803889,
+    "clause": "Duration and effectiveness increased by 20% per Demonfire consumed.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 803889,
+    "clause": "Usable while mounted.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 804013,
+    "clause": "Each time a Hellfire Imp dies, you reduce the cooldown of Sacrificial Circle by $/1000;804012s1 sec",
+    "labels": [
+      "804013 effect_value 804012e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804013,
+    "clause": "and Implosion by $/1000;804012s2 sec.",
+    "labels": [
+      "804013 effect_value 804012e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804014,
+    "clause": "Your Demon's Blood can now stack $s1 additional times",
+    "labels": [
+      "804014 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804014,
+    "clause": "and each stack now increases the absorption amount of Black Shield by $s2%.",
+    "labels": [
+      "804014 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804168,
+    "clause": "Bind an enemy Demon up to level ${$m1+$ppl1},",
+    "labels": [
+      "804168 effect_value e0 #0",
+      "804168 aura_amount e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804168,
+    "clause": "forcing it to do your bidding for $d (8 sec vs players).",
+    "labels": [
+      "804168 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804168,
+    "clause": "While active, $s2% of all damage it takes is redirected to you.",
+    "labels": [
+      "804168 effect_value e1 #2",
+      "804168 aura_amount e1 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804169,
+    "clause": "Curse an enemy for $d,",
+    "labels": [
+      "804169 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804169,
+    "clause": "dealing ${($d*1000/$T1)*($m1+0+$AP*0.2)} Shadowflame Damage over $d.",
+    "labels": [
+      "804169 effect_value #1",
+      "804169 aura_duration_ms #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804169,
+    "clause": "Your next Shieldgore within $680729d grants you Black Shield,",
+    "labels": [
+      "804169 spell_duration 680729 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804169,
+    "clause": "absorbing ${$805680m1+$805680ppl1+$STA*2} damage for $805680d.",
+    "labels": [
+      "804169 effect_value 805680e0 #4",
+      "804169 spell_duration 805680 #5"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804340,
+    "clause": "Level 20 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 804340,
+    "clause": "Each Hellfire Imp now reduces your damage taken by $302574s1%",
+    "labels": [
+      "804340 effect_value 302574e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804340,
+    "clause": "and increases your Strength by $302573s1%.",
+    "labels": [
+      "804340 effect_value 302573e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804345,
+    "clause": "You are a demon.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 804345,
+    "clause": "Damage taken has a $h% chance to generate $/10;521226s1 Rage",
+    "labels": [
+      "804345 effect_value #0",
+      "804345 effect_value 521226e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804345,
+    "clause": "and grant Demon's Blood for $800999d.",
+    "labels": [
+      "804345 spell_duration 800999 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804345,
+    "clause": "Embrace your inner demon, increasing healing received by $s1%$?s302581[ and Armor by $302581s1%][],",
+    "labels": [
+      "804345 effect_value 800999e0 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804345,
+    "clause": "stacking up to $u times.",
+    "labels": [
+      "804345 max_stacks 800999 #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804354,
+    "clause": "Reduces the Rage cost of Shieldgore by $/10;s2",
+    "labels": [
+      "804354 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804354,
+    "clause": "and increases its damage by $s1%.",
+    "labels": [
+      "804354 effect_value e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804683,
+    "clause": "Create a Blacksmithing Forge and an Anvil at your location for $d.",
+    "labels": [
+      "804683 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804702,
+    "clause": "Command your steed to stomp, dealing ${$m1+$AP*.55} Flamestrike Damage to nearby enemies.",
+    "labels": [
+      "804702 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804702,
+    "clause": "Damage increased by $804787s2% for each stack of Path of Hellfire you have.",
+    "labels": [
+      "804702 effect_value 804787e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804703,
+    "clause": "Mount your Xorothian Warsteed, increasing movement speed by $s1%.",
+    "labels": [
+      "804703 effect_value e0 #0",
+      "804703 aura_amount e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804703,
+    "clause": "Generate Path of Hellfire if you haven't dealt or taken damage for $t3 sec,",
+    "labels": [
+      "804703 aura_amplitude_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804703,
+    "clause": "stacking up to 2 times.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 804703,
+    "clause": "This increases to 3 times at level 30",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 804703,
+    "clause": "and 5 times at level 40.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 804703,
+    "clause": "Can be used in combat and is castable while moving.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 804703,
+    "clause": "Mounted speed increased by $s1%.",
+    "labels": [
+      "804703 effect_value 804787e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804703,
+    "clause": "When you take damage, you begin Losing Momentum, removing all stacks after a $805746d delay.",
+    "labels": [
+      "804703 spell_duration 805746 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804704,
+    "clause": "Your Warsteed surges forward $a1 yds",
+    "labels": [
+      "804704 effect_radius e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804704,
+    "clause": "and deals ${$m2+0+$AP*1+$SP*0.255} Fire damage to enemies in your path.",
+    "labels": [
+      "804704 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804704,
+    "clause": "Gains $804787s2% increased damage for every stack of Path of Hellfire you have.",
+    "labels": [
+      "804704 effect_value 804787e1 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804773,
+    "clause": "Summons a friendly party or raid member to your location from anywhere in the world.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 804774,
+    "clause": "Summon a Dreadsteed Portal for $d.",
+    "labels": [
+      "804774 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804774,
+    "clause": "Allies can interact with the portal to mount a Dreadsteed.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 804785,
+    "clause": "Increases the mount speed of Xorothian Warsteed by $s1% for $d.",
+    "labels": [
+      "804785 effect_value e0 #0",
+      "804785 aura_amount e0 #0",
+      "804785 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804785,
+    "clause": "While active, you cannot lose your Path of Hellfire stacks.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 804785,
+    "clause": "Cannot be used in combat.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 804786,
+    "clause": "Emanate the Pestilence of Apocalypse, causing nearby enemies to take $804801s3% increased Fire damage from you.",
+    "labels": [
+      "804786 effect_value 804801e2 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804786,
+    "clause": "$?s801002[\r\n\r\nUnleash: Deal ${$560817m1*$<scalingbp>+$spfi*0.24} Fire damage plus an additional ${$560817m2*$<scalingbp>+$spfi*0.0725} every $560817t2 sec to nearby enemies in a $560817a yd radius for $560817d.][]",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 804788,
+    "clause": "Your Warsteed launches forward $a1 yds.",
+    "labels": [
+      "804788 effect_radius e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804788,
+    "clause": "Distance scales with Path of Hellfire stacks.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 804788,
+    "clause": "Cannot be used in combat.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 804879,
+    "clause": "Emanate an aura to all party and raid members within $a1 yds for $d,",
+    "labels": [
+      "804879 effect_radius e0 #0",
+      "804879 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804879,
+    "clause": "increasing their damage dealt by $s1%.",
+    "labels": [
+      "804879 effect_value e0 #2",
+      "804879 aura_amount e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804879,
+    "clause": "Fire damage dealt by Hellfire Imps is increased by $s2%",
+    "labels": [
+      "804879 effect_value e1 #3",
+      "804879 aura_amount e1 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804879,
+    "clause": "and total health increased by $s3% while this effect is active on them.",
+    "labels": [
+      "804879 effect_value e2 #4",
+      "804879 aura_amount e2 #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804883,
+    "clause": "Generates 2 Demonfire",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 804883,
+    "clause": "Beckon $805966s1 Hellfire Imp$?s706754[s][] to aid you in battle for $805966d",
+    "labels": [
+      "804883 effect_value 805966e0 #0",
+      "804883 spell_duration 805966 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804883,
+    "clause": "and generate $/10;S3 Rage.",
+    "labels": [
+      "804883 effect_value e2 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804883,
+    "clause": "Threat generated by Hellfire Imps is transferred to you.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 804947,
+    "clause": "Reduces the cooldown of Unleash Pestilence by $/1000;s1 sec.",
+    "labels": [
+      "804947 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805074,
+    "clause": "Call down a Hellfire Abyssal from the sky to crash down upon the targeted $a2 yd area,",
+    "labels": [
+      "805074 effect_radius e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805074,
+    "clause": "dealing ${$m2+0+$SP*1+$AP*1} Fire damage.",
+    "labels": [
+      "805074 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805074,
+    "clause": "The abyssal remains to aid you in battle for $704247d",
+    "labels": [
+      "805074 spell_duration 704247 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805074,
+    "clause": "and emits an aura that reduces the damage taken by party and raid members within $302580a1 yds by $302580s1%.",
+    "labels": [
+      "805074 effect_radius 302580e0 #3",
+      "805074 effect_value 302580e0 #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805074,
+    "clause": "Costs $/10;805916s2 less Rage for each active Hellfire Imp.",
+    "labels": [
+      "805074 effect_value 805916e1 #5"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680944,
+    "clause": "2 Charges,",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 680944,
+    "clause": "8 sec recharge",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 680944,
+    "clause": "Generates 1 Demonfire",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 680944,
+    "clause": "Quickly gore an enemy, dealing $s2% Weapon Damage plus ${$m1+0}.",
+    "labels": [
+      "680944 effect_value e1 #0",
+      "680944 effect_value e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805669,
+    "clause": "Embrace your inner demon, instantly generating 6 stacks of Demonfire",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 805669,
+    "clause": "and $/10;s2 Rage.",
+    "labels": [
+      "805669 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560668,
+    "clause": "Generates 2 Demonfire",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 560668,
+    "clause": "Sear an enemy, dealing ${$m1+0+$spfi*0.336188+$AP*0.33} Fire damage$?s300392[, slowing their movement speed by $520309s1% for $520309d][].",
+    "labels": [
+      "560668 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805677,
+    "clause": "Sacrifice your Hellfire Imps within $a1 yds,",
+    "labels": [
+      "805677 effect_radius e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805677,
+    "clause": "healing you $s2% of your maximum health,",
+    "labels": [
+      "805677 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805677,
+    "clause": "plus an additional amount equal to 25% of each of your Hellfire Imp's maximum health.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 805677,
+    "clause": "Hellfire Imps sacrificed in this way leave behind corpses.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 805678,
+    "clause": "Grant your summons demonic grit, increasing their total health by $s1%",
+    "labels": [
+      "805678 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805678,
+    "clause": "and reducing their damage taken by by $s2%.",
+    "labels": [
+      "805678 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805679,
+    "clause": "Consume all of your Demon's Blood stacks to create a demonic shield that absorbs ${$805680m1+$805680ppl1} damage,",
+    "labels": [
+      "805679 effect_value 805680e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805679,
+    "clause": "increased by $800999s3% per Demon's Blood stack,",
+    "labels": [
+      "805679 effect_value 800999e2 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805679,
+    "clause": "for $805680d.",
+    "labels": [
+      "805679 spell_duration 805680 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805693,
+    "clause": "Casting Skulltaker with 6 Demonfire stacks now causes your next Hellmaw within $520021d to tick $520021s1% faster",
+    "labels": [
+      "805693 spell_duration 520021 #0",
+      "805693 effect_value 520021e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805693,
+    "clause": "and cost $520021s2% less Rage.",
+    "labels": [
+      "805693 effect_value 520021e1 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805695,
+    "clause": "Increases the damage of Gore, Infernal Strike, and $?s800710[Brimstone Bludgeon][Sever] by $s1%.",
+    "labels": [
+      "805695 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805696,
+    "clause": "Enter your Hellfire Form, increasing your Fire damage dealt by $s1%",
+    "labels": [
+      "805696 effect_value e0 #0",
+      "805696 aura_amount e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805696,
+    "clause": "and Fire critical strike chance by $s2% for $d.",
+    "labels": [
+      "805696 effect_value e1 #1",
+      "805696 aura_amount e1 #1",
+      "805696 aura_duration_ms #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805697,
+    "clause": "Increases your critical damage against Burning targets by $s1%.",
+    "labels": [
+      "805697 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805703,
+    "clause": "Grants Seeking Flame a $h% chance to generate 1 additional Demonfire when it deals damage.",
+    "labels": [
+      "805703 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805703,
+    "clause": "Chance to trigger is increased by $707630s2% for each Demonfire you have active.",
+    "labels": [
+      "805703 effect_value 707630e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805706,
+    "clause": "When you spend at least 4 Demonfire stacks you now refresh the duration of your Unleash Apocalypse on the target.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 805793,
+    "clause": "While Unleash Pestilence is active it now protects your movement speed from being reduced below $805792s1% of normal speed.",
+    "labels": [
+      "805793 effect_value 805792e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 573336,
+    "clause": "Burn an enemy with a fiery strike, dealing ${$m1+0+$AP*0.1+$SP*0.18)} Shadowflame Damage,",
+    "labels": [
+      "573336 effect_value e0 #0",
+      "573336 aura_amount e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 573336,
+    "clause": "plus an additional ${($d*1000/$t1)*($m1+0+$AP*0.14+$SP*0.143)} over $d.",
+    "labels": [
+      "573336 effect_value #1",
+      "573336 aura_duration_ms #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 573336,
+    "clause": "Deals $704217s3% increased damage per Demonfire consumed.",
+    "labels": [
+      "573336 effect_value 704217e2 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807144,
+    "clause": "Damage dealt by Stoke the Flames now reduces the cooldown of Sever and Juggernaut by $/1000;807165s1 sec.",
+    "labels": [
+      "807144 effect_value 807165e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807247,
+    "clause": "2 Charges,",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 807247,
+    "clause": "60 sec recharge",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 807247,
+    "clause": "Briefly jump atop your Xorothian Warsteed, increasing your movement speed by $807248s2% for $807248d.",
+    "labels": [
+      "807247 effect_value 807248e1 #0",
+      "807247 spell_duration 807248 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807247,
+    "clause": "Usable while indoors, but you cannot use your Mounted Combat abilities while riding your Warsteed in this way.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 807336,
+    "clause": "Casting Flesh Hook or Chainwhip now taunts the target for $807522d",
+    "labels": [
+      "807336 spell_duration 807522 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807336,
+    "clause": "and reduces your Physical damage taken by $808007s1% for $808007d.",
+    "labels": [
+      "807336 effect_value 808007e0 #1",
+      "807336 spell_duration 808007 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807587,
+    "clause": "Transforms your Flames of Xoroth into Hellfire Bellows.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 807587,
+    "clause": "Bellow fire on all enemies in a $a1 yd cone in front of and behind you, dealing ${$m1*$<scalingbp>+$AP*0.27625+$spfi*.4} Fire damage",
+    "labels": [
+      "807587 effect_radius 520292e0 #0",
+      "807587 effect_value 520292e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807587,
+    "clause": "and reducing the cooldown of Chains of Xoroth by $/1000;704541S1 sec per enemy hit.",
+    "labels": [
+      "807587 effect_value 704541e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807587,
+    "clause": "Cooldown is reduced by $/1000;704195s3 sec for each Demonfire consumed.",
+    "labels": [
+      "807587 effect_value 704195e2 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807669,
+    "clause": "Increases the Fire damage dealt by your Hellfire Imp by $s1% against enemies above 80% maximum health.",
+    "labels": [
+      "807669 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807671,
+    "clause": "Damage dealt by Seeking Flame is increased by $s1% on enemies affected by Pestilence of Apocalypse.",
+    "labels": [
+      "807671 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807671,
+    "clause": "Damage dealt is increased by an additional $707630s1% for each Demonfire you have active.",
+    "labels": [
+      "807671 effect_value 707630e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807730,
+    "clause": "Your inner demon radiates from within, increasing your threat generated by $s1%,",
+    "labels": [
+      "807730 effect_value e0 #0",
+      "807730 aura_amount e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807730,
+    "clause": "plus an additional ${$m3-$m1}% with Fire spells and abilities.",
+    "labels": [
+      "807730 effect_value #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807898,
+    "clause": "Grant your summons demonic grit, increasing their total health by $s1%",
+    "labels": [
+      "807898 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807898,
+    "clause": "and reducing their damage taken by by $s2%.",
+    "labels": [
+      "807898 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807899,
+    "clause": "Increases your critical damage against Burning targets by $s1%.",
+    "labels": [
+      "807899 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807900,
+    "clause": "Increases the damage of Gore, Infernal Strike, and $?s800710[Brimstone Bludgeon][Sever] by $s1%.",
+    "labels": [
+      "807900 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807913,
+    "clause": "Increases the damage of Gore, Infernal Strike, and $?s800710[Brimstone Bludgeon][Sever] by $s1%.",
+    "labels": [
+      "807913 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  }
+]
