@@ -12497,6 +12497,199 @@
       "before_expected": 4,
       "expected": 6,
       "observe_source": "805524 Effect[1] SPELL_AURA_ADD_FLAT_MODIFIER SPELLMOD_MAX_AURA_STACKS (misc 31) on Scattered Stars 804378 (StackAmount 4), BasePoints 1 + 1 = 2 ($s2): the star cap is 6 with the passive. Stars() applies min(cap, before + count) (AscensionStarcaller.cpp:205): 6 real Fan of Knives casts 681545 (each applies one star; each setup cast resets its own cooldown) and a real Starsunder 802473 (one more star) read 4 stars without the passive and 6 with it."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Warden",
+      "target": "dummy",
+      "void_on_cast_failure": true,
+      "expire_ms": 1600,
+      "tolerance": 0,
+      "cast_power": 2000,
+      "wait_ms": 1000,
+      "spell": 706575,
+      "name": "Star Pupil (the critical strike stacks cap at 4)",
+      "variant": "crit_cap",
+      "label_suffix": "crit_cap",
+      "quote": "@s:680821:0@",
+      "trigger_spell": 802473,
+      "gate_spell": 706575,
+      "measure_actor": "caster",
+      "force_crit": "melee",
+      "setup_casts": [
+        802473,
+        802473,
+        802473,
+        802473
+      ],
+      "setup_wait_ms": 1700,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 680821
+      },
+      "before_expected": 0,
+      "expected": 4,
+      "observe_source": "706575 grants Star Pupil 680821 (StackAmount 4, $680821u) from every damaging critical strike (AscensionStarcallerEvents.cpp:254). Five real Starsunders 802473 with the critical strike forced (melee_crit_rating) read 4 stacks with the passive and none without it: the cap is 4, not 5."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Moon Priest",
+      "target": "caster",
+      "expire_ms": 500,
+      "tolerance": 0,
+      "cast_power": 2000,
+      "wait_ms": 3000,
+      "spell": 706575,
+      "name": "Star Pupil (Moonwell Splash is castable while moving)",
+      "variant": "moving_cast",
+      "label_suffix": "moving_cast",
+      "quote": "@s:680821:0@",
+      "trigger_spell": 800370,
+      "gate_spell": 706575,
+      "measure_actor": "caster",
+      "after_auras": [
+        [
+          680821,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "moving_before_trigger": {
+        "flag": "forward"
+      },
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 800370
+      },
+      "before_expected": 51,
+      "expected": 0,
+      "observe_source": "680821 Effect[1] aura 313 (SPELL_AURA_ALLOW_CAST_WHILE_MOVING? mask word1 8 = Moonwell Splash). The caster holds the forward movement flag from before the cast to the read (the Hand of Elune 801990 moving_cast shape): Moonwell Splash 800370 is refused with SPELL_FAILED_MOVING (51) without a Star Pupil stack and goes through (0) with one."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Moon Priest",
+      "target": "caster",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "cast_power": 2000,
+      "wait_ms": 2500,
+      "spell": 706575,
+      "name": "Star Pupil (a Moonwell Splash cast consumes the Star Pupil stack)",
+      "variant": "stack_consumed",
+      "label_suffix": "stack_consumed",
+      "quote": "@s:680821:0@",
+      "trigger_spell": 800370,
+      "gate_spell": 706575,
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          680821,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 680821
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "AscensionStarcallerAbilities.cpp:35-36: Select(680821) is true for a Moonwell Splash (family of 800370) only while the caster has no Lunar Eclipse 800386, and a selected aura is consumed by the cast. One Star Pupil stack set before a real Moonwell Splash reads 0 without Lunar Eclipse."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Moon Priest",
+      "target": "caster",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "cast_power": 2000,
+      "wait_ms": 2500,
+      "spell": 706575,
+      "name": "Star Pupil (Lunar Eclipse keeps the Star Pupil stack)",
+      "variant": "eclipse_keeps",
+      "label_suffix": "eclipse_keeps",
+      "quote": "@s:680821:0@",
+      "trigger_spell": 800370,
+      "gate_spell": 706575,
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          680821,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          800386,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 680821
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "observe_source": "AscensionStarcallerAbilities.cpp:35-36: Select(680821) is true for a Moonwell Splash (family of 800370) only while the caster has no Lunar Eclipse 800386, and a selected aura is consumed by the cast. One Star Pupil stack set before a real Moonwell Splash reads 1 with Lunar Eclipse 800386 on the caster."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Warden",
+      "target": "dummy",
+      "void_on_cast_failure": true,
+      "expire_ms": 1600,
+      "tolerance": 0,
+      "cast_power": 2000,
+      "spell": 807741,
+      "name": "Halt (the silence is present 3.5 s after the cast)",
+      "variant": "silence_present",
+      "label_suffix": "silence_present",
+      "quote": "Teleport to a target location, silencing all enemies around you for $807722d.",
+      "trigger_spell": 807741,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 807722
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 3500,
+      "observe_source": "807722 Halt DurationIndex 35 = 4000 ms ($807722d), applied to the enemies around the destination of the teleport 807741. A real Halt at the dummy: the silence is on it 3500 ms after the cast and gone 4600 ms after it (the pair brackets 4000 ms by 12% before and 15% after because the waits of a loaded batch drift by a few hundred ms and the aura starts within a tick of the cast; the expiry pair of the generator is unmodelled at 4000 ms)."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Warden",
+      "target": "dummy",
+      "void_on_cast_failure": true,
+      "expire_ms": 1600,
+      "tolerance": 0,
+      "cast_power": 2000,
+      "spell": 807741,
+      "name": "Halt (the silence is gone 4.6 s after the cast)",
+      "variant": "silence_gone",
+      "label_suffix": "silence_gone",
+      "quote": "Teleport to a target location, silencing all enemies around you for $807722d.",
+      "trigger_spell": 807741,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 807722
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 4600,
+      "observe_source": "807722 Halt DurationIndex 35 = 4000 ms ($807722d), applied to the enemies around the destination of the teleport 807741. A real Halt at the dummy: the silence is on it 3500 ms after the cast and gone 4600 ms after it (the pair brackets 4000 ms by 12% before and 15% after because the waits of a loaded batch drift by a few hundred ms and the aura starts within a tick of the cast; the expiry pair of the generator is unmodelled at 4000 ms)."
     }
   ],
   "player_observations": [],
