@@ -13410,6 +13410,481 @@
       "expected_pct": 70,
       "repeats": 10,
       "dummy_distance": 20
+    },
+    {
+      "spell": 520869,
+      "kind": "dispel_count",
+      "name": "520869 purify",
+      "label_suffix": "purify",
+      "quote": "Call down Elune's cleansing waters on an ally, removing $s1 poison and disease effect from them.",
+      "cast_spell": 520869,
+      "debuffs": [
+        [
+          3,
+          [
+            55095,
+            55078
+          ]
+        ],
+        [
+          4,
+          [
+            2818,
+            25810
+          ]
+        ]
+      ],
+      "trials": 1,
+      "wait_ms": 1600,
+      "arms": [
+        {
+          "name": "no_cast",
+          "cast": false,
+          "expected": [
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ]
+          ]
+        },
+        {
+          "name": "cast",
+          "expected": [
+            [
+              3,
+              1
+            ],
+            [
+              4,
+              1
+            ]
+          ]
+        }
+      ],
+      "expected_source": "520869 Effect[0] 38 SPELL_EFFECT_DISPEL EffectMiscValue 3 (disease) and Effect[1] 38 EffectMiscValue 4 (poison), EffectBasePoints 0 + EffectDieSides 1 = 1 each ($s1 = 1); TARGET_UNIT_TARGET_ALLY. The ally carries two diseases (Frost Fever 55095, Blood Plague 55078) and two poisons (Deadly Poison 2818, Mind-numbing Poison 25810): one of each is removed, never both."
+    },
+    {
+      "spell": 575334,
+      "kind": "dispel_count",
+      "name": "575334 prayer_dispel",
+      "label_suffix": "prayer_dispel",
+      "quote": "and dispel $s2 harmful magic effect from them.",
+      "cast_spell": 575334,
+      "debuffs": [
+        [
+          1,
+          [
+            118,
+            853,
+            5782
+          ]
+        ]
+      ],
+      "trials": 1,
+      "wait_ms": 2600,
+      "arms": [
+        {
+          "name": "no_cast",
+          "cast": false,
+          "expected": [
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "name": "cast",
+          "expected": [
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      ],
+      "expected_source": "575334 Effect[1] 38 SPELL_EFFECT_DISPEL EffectMiscValue 1 (magic), EffectBasePoints -1 + 1... = 1 ($s2 = 1), TARGET 56 (the raid area of the caster). The ally carries three magic debuffs (Polymorph 118, Hammer of Justice 853, Fear 5782, Dispel 1): one is removed."
+    },
+    {
+      "spell": 704745,
+      "kind": "dispel_count",
+      "name": "704745 extra_dispel",
+      "label_suffix": "extra_dispel",
+      "quote": "Your Prayer of Elune now dispels $s1 additional effect.",
+      "cast_spell": 575334,
+      "debuffs": [
+        [
+          1,
+          [
+            118,
+            853,
+            5782
+          ]
+        ]
+      ],
+      "trials": 1,
+      "wait_ms": 2600,
+      "arms": [
+        {
+          "name": "no_cast",
+          "cast": false,
+          "expected": [
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "name": "without",
+          "expected": [
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "name": "learned",
+          "learns": [
+            704745
+          ],
+          "expected": [
+            [
+              1,
+              2
+            ]
+          ]
+        }
+      ],
+      "expected_source": "704745 Final Prayer Effect[1] aura 107 ADD_FLAT_MODIFIER misc 3 (SPELLMOD_EFFECT1... 3 = EFFECT1 of the spell mask (0, 4096, 524288)) +1: Prayer of Elune dispels one magic effect without it and two with it. The ally carries three magic debuffs (118, 853, 5782)."
+    },
+    {
+      "spell": 504001,
+      "name": "Elune's Grace (a critical Hand of Elune heal puts the armor aura on the target)",
+      "kind": "metric_delta",
+      "variant": "armor_crit",
+      "label_suffix": "armor_crit",
+      "quote": "Critical heals with Hand of Elune now increase the target's armor by $504027s1%",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "wait_ms": 3500,
+      "tolerance": 0,
+      "observe_source": "Elune's Grace 504001 Effect[0] aura 42 PROC_TRIGGER_SPELL 504027 (ProcChance 100): the armor aura 504027 (MOD_RESISTANCE_PCT misc 1, +10 percent, 15 s) lands on the target of a critical Hand of Elune heal. Hand of Elune is cast at the caster with every cast critical (force_crit spell): 504027 is absent without the passive and present with it.",
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 801990,
+      "gate_spell": 504001,
+      "target": "caster",
+      "measure_actor": "caster",
+      "force_crit": "spell",
+      "metric": "aura",
+      "fields": {
+        "spell": 504027
+      },
+      "before_expected": 0,
+      "expected": 1
+    },
+    {
+      "spell": 504001,
+      "name": "Elune's Grace (control: a non-critical Hand of Elune heal leaves the armor aura off)",
+      "kind": "metric_delta",
+      "variant": "armor_plain",
+      "label_suffix": "armor_plain",
+      "quote": "Critical heals with Hand of Elune now increase the target's armor by $504027s1%",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "wait_ms": 3500,
+      "tolerance": 0,
+      "observe_source": "Control of armor_crit: Thundering Strikes 16255 at -100 percent crit keeps every Hand of Elune heal from being critical, so 504027 stays absent with the passive learned.",
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 801990,
+      "gate_spell": 504001,
+      "target": "caster",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 504027
+      },
+      "before_expected": 0,
+      "expected": 0
+    },
+    {
+      "spell": 504001,
+      "name": "Elune's Grace (the armor aura lasts 15 seconds)",
+      "kind": "metric_delta",
+      "variant": "armor_duration",
+      "label_suffix": "armor_duration",
+      "quote": "Critical heals with Hand of Elune now increase the target's armor by $504027s1% for $504027d.",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "wait_ms": 16300,
+      "tolerance": 0,
+      "observe_source": "504027 DurationIndex 8 = 15000 ms: the aura of a critical Hand of Elune heal lands when the 2000 ms cast completes: present 17.3 s after the cast starts and gone 18.9 s after it.",
+      "trigger_spell": 801990,
+      "gate_spell": 504001,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 504027
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "expiry_wait_ms": 1600,
+      "game_time": {
+        "after": [
+          16150,
+          16650
+        ],
+        "expired": [
+          17700,
+          18090
+        ]
+      },
+      "weapon_set": "Moon Priest",
+      "force_crit": "spell"
+    },
+    {
+      "spell": 500206,
+      "name": "Cycle of the Moon (the passive starts in the Full Moon phase)",
+      "kind": "metric_delta",
+      "variant": "full_moon_phase",
+      "label_suffix": "full_moon_phase",
+      "quote": "Every $800393d, you cycle between Full Moon and New Moon.",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "wait_ms": 3000,
+      "tolerance": 0,
+      "observe_source": "AscensionStarcallerAuras.cpp:155-162 and 500206 Effect[0] apply: learning 500206 casts Full Moon 800393 on the caster and the 10 second periodic effect swaps it for New Moon 800394 and back. 800393 is absent without the passive and present 3 s after learning it.",
+      "trigger_spell": 60235,
+      "gate_spell": 500206,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 800393
+      },
+      "before_expected": 0,
+      "expected": 1
+    },
+    {
+      "spell": 500206,
+      "name": "Cycle of the Moon (10 seconds later the phase is New Moon)",
+      "kind": "metric_delta",
+      "variant": "new_moon_phase",
+      "label_suffix": "new_moon_phase",
+      "quote": "Every $800393d, you cycle between Full Moon and New Moon.",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "wait_ms": 13000,
+      "tolerance": 0,
+      "observe_source": "The periodic effect of 500206 (EffectAmplitude 10000 ms) removes Full Moon and casts New Moon: New Moon 800394 is absent without the passive and present 13 s after learning it, Full Moon 800393 gone.",
+      "trigger_spell": 60235,
+      "gate_spell": 500206,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 800394
+      },
+      "before_expected": 0,
+      "expected": 1
+    },
+    {
+      "spell": 500206,
+      "name": "Cycle of the Moon (Full Moon is gone 13 seconds after learning)",
+      "kind": "metric_delta",
+      "variant": "full_moon_gone",
+      "label_suffix": "full_moon_gone",
+      "quote": "Every $800393d, you cycle between Full Moon and New Moon.",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "wait_ms": 13000,
+      "tolerance": 0,
+      "observe_source": "Same timing as new_moon_phase, reading Full Moon 800393: present 3 s after the learn (full_moon_phase), absent 13 s after it.",
+      "trigger_spell": 60235,
+      "gate_spell": 500206,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 800393
+      },
+      "before_expected": 0,
+      "expected": 0
+    },
+    {
+      "spell": 560956,
+      "name": "Wellspring of Stars (a consumed Scattered Star gives a stack of the healing buff)",
+      "kind": "metric_delta",
+      "variant": "stacks",
+      "label_suffix": "stacks",
+      "quote": "Damage dealt by Scattered Stars now increases your healing by $680465s1%",
+      "trigger_spell": 575038,
+      "target": "caster",
+      "measure_actor": "caster",
+      "select_dummy": true,
+      "dummy_distance": 20,
+      "phase_auras": [
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          802985,
+          4,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "setup_casts": [
+        41394,
+        800386
+      ],
+      "setup_cast_targets": [
+        "dummy",
+        "caster"
+      ],
+      "setup_wait_ms": 1500,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 680465
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 5000,
+      "expire_ms": 500,
+      "cast_in_before": true,
+      "void_on_cast_failure": true,
+      "observe_source": "Moonflow 575038 in Lunar Eclipse consumes the Scattered Star of the dummy (the base_mana fixture of 574360): the Scattered Star hit 804995 lands and the passive 560956 gives the caster Rampaging Waters 680465, one stack per star: 0 stacks without the passive, 1 with it.",
+      "gate_spell": 560956
+    },
+    {
+      "spell": 560956,
+      "name": "Rampaging Waters (4 stacks: healing done +4%)",
+      "kind": "metric_delta",
+      "variant": "buff_heal",
+      "label_suffix": "buff_heal",
+      "quote": "Damage dealt by Scattered Stars now increases your healing by $680465s1%",
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 801990,
+      "gate_spell": 560956,
+      "target": "caster",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 801990,
+        "target": "caster"
+      },
+      "before_expected": 9000.0,
+      "expected": 9360.0,
+      "expected_ratio": 1.04,
+      "tolerance": 0.006,
+      "phase_since": true,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Thundering Strikes 16255 is held at -100 percent crit (phase_aura_amounts) so no heal is critical (Ranger 524600 shape). The caster's spell power fixture is 20000 (player_spell_power), which the server counts as 20000 healing power too (a measured read of Prayer of Elune read 6056 and 6019, the mean 521 + 0.275697 x 20000 = 6035), so the bonus terms dwarf the roll of the heal and the ratio is exact to a few per mille. Rampaging Waters 680465 Effect[0] aura 136 MOD_HEALING_DONE_PERCENT misc 127 BasePoints 0 + 1 = 1 percent per stack (C0 read 1; stacks to 10). Four stacks are set on the caster at the start of the after phase only (after_auras): Hand of Elune heals 1.04 times as much. ",
+      "player_spell_power": 20000,
+      "after_auras": [
+        [
+          680465,
+          4,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 560956,
+      "name": "Rampaging Waters (4 stacks: critical strike chance +4%)",
+      "kind": "metric_delta",
+      "variant": "buff_crit",
+      "label_suffix": "buff_crit",
+      "quote": "and critical strike chance by $680465s2% for $680465d,",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "wait_ms": 1500,
+      "tolerance": 0.01,
+      "observe_source": "Rampaging Waters 680465 Effect[1] aura 290 MOD_CRIT_PCT BasePoints 0 + 1 = 1 percent per stack; four stacks set on the caster at the start of the after phase only (after_auras): the spell crit chance (school 6) gains 4.",
+      "trigger_spell": 60235,
+      "gate_spell": 560956,
+      "target": "caster",
+      "measure_actor": "caster",
+      "after_auras": [
+        [
+          680465,
+          4,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_crit_chance",
+      "fields": {
+        "school": 6
+      },
+      "before_expected": 0.0,
+      "expected": 4.0,
+      "expected_gain": 4.0
     }
   ],
   "player_observations": [],
