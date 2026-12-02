@@ -5686,6 +5686,74 @@
           "caster"
         ]
       ]
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Defiance",
+      "target": "dummy",
+      "trigger_spell": 804353,
+      "wait_ms": 500,
+      "expire_ms": 4000,
+      "spell": 706563,
+      "gate_spell": 706563,
+      "force_crit": "melee",
+      "measure_actor": "caster",
+      "void_on_cast_failure": true,
+      "tolerance": 0,
+      "phase_auras": [
+        [
+          500906,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Demon's Breath (a critical Shieldgore generates 1 additional Demonfire)",
+      "variant": "demonfire_extra",
+      "label_suffix": "demonfire_extra",
+      "quote": "and generating 1 additional Demonfire.",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 500906,
+        "caster": "caster"
+      },
+      "before_expected": 2,
+      "expected": 3,
+      "observe_source": "AscensionXorothAbilities.cpp:468-472: a critical Shieldgore 804353 with 706563 known casts 804886 and gains 1 Demonfire; Shieldgore itself generates 2 (claim 35). Melee crit forced: 2 stacks of Demonfire 500906 without 706563, 3 with it."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Defiance",
+      "target": "dummy",
+      "trigger_spell": 804353,
+      "wait_ms": 500,
+      "expire_ms": 4000,
+      "spell": 706563,
+      "gate_spell": 706563,
+      "force_crit": "melee",
+      "measure_actor": "caster",
+      "void_on_cast_failure": true,
+      "tolerance": 0,
+      "phase_auras": [
+        [
+          500906,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Demon's Breath (a critical Shieldgore unleashes an eruption of Fire damage)",
+      "variant": "eruption",
+      "label_suffix": "eruption",
+      "quote": "Critical strikes with Shieldgore now unleash an eruption of hellfire,",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 804886,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "AscensionXorothAbilities.cpp:468-470: a critical Shieldgore 804353 with 706563 known casts 804886 (SPELL_EFFECT_SCHOOL_DAMAGE Fire, area 13). Melee crit forced: no damage event of 804886 at the dummy without 706563, one with it."
     }
   ],
   "player_observations": [],
