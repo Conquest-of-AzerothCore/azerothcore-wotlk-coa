@@ -772,9 +772,14 @@ namespace
         int32 const year = 2000 + int32(calendarWeek % 100);
         if (!week || week > 53)
             return 0;
-        int64 const january4 = DaysFromCivil(year, 1, 4);
-        int64 const firstMonday = january4 - (january4 + 3) % 7;
-        int64 const tuesday = firstMonday + int64(week - 1) * 7 + 1;
+        auto firstMonday = [](int32 isoYear)
+        {
+            int64 const january4 = DaysFromCivil(isoYear, 1, 4);
+            return january4 - (january4 + 3) % 7;
+        };
+        int64 const tuesday = firstMonday(year) + int64(week - 1) * 7 + 1;
+        if (tuesday >= firstMonday(year + 1))
+            return 0;
         return uint32((tuesday - 5) / 7);
     }
 
