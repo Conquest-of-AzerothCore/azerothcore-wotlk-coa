@@ -194,7 +194,7 @@ namespace CoAChallenges
                     return CoACurses::PickCurse(curse->tier, otherDamage, urand(0, 0xFFFF));
             }
 
-            std::optional<CoACurses::Tier> const tier = CoACurses::PickTier(level, lane, urand(0, 0xFFFF));
+            std::optional<CoACurses::Tier> const tier = CoACurses::PickTier(level, lane, urand(0, 99));
             if (!tier)
                 return nullptr;
             return CoACurses::PickCurse(*tier, otherDamage, urand(0, 0xFFFF));

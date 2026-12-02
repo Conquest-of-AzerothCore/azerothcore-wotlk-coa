@@ -96,6 +96,13 @@ TEST(CoACurses, LethalShareGrowsEveryFiveLevelsFromTwenty)
     }
 }
 
+TEST(CoACurses, MajorWeightsAreWholePercentages)
+{
+    for (uint32_t level = 10; level <= 255; ++level)
+        EXPECT_EQ(TierWeight(uint8_t(level), Tier::Control) + TierWeight(uint8_t(level), Tier::Lethal), 100u)
+            << level;
+}
+
 TEST(CoACurses, GapShrinksByLevelBand)
 {
     struct Row

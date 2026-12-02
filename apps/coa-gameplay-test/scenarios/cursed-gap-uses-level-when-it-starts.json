@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "name": "Cursed!: at level 40 the next curse is announced 15 s after the last ends",
+  "name": "Cursed!: a level-up during a curse shortens the gap that follows it",
   "contract": [
-    "The gap between a curse ending and the next announcement shrinks with level: 30 s up to level 24,",
-    "then 25, 20, 15, 10 and 5 s from levels 25, 35, 40, 45 and 50, and 0 s from 55. At level 40 the",
-    "nuisance track is still in its gap 13 s after Minor Feebleness 901808 ends and warning by 16 s."
+    "The gap is read from the level when it starts. Minor Feebleness 901808 lands at level 39 (20 s gap) and",
+    "the character reaches 40 (15 s) while it is active, so the nuisance track is still in its gap 13 s",
+    "after the curse ends and has announced the next curse by 16 s."
   ],
   "timeout_ms": 300000,
   "location": {
@@ -48,7 +48,7 @@
     {
       "action": "set_level",
       "actor": "hero",
-      "value": 40
+      "value": 39
     },
     {
       "action": "wait",
@@ -78,6 +78,11 @@
       "equals": 1,
       "label": "Minor Feebleness lands",
       "within_ms": 6000
+    },
+    {
+      "action": "set_level",
+      "actor": "hero",
+      "value": 40
     },
     {
       "action": "assert",
