@@ -10552,6 +10552,17 @@
       "observe_source": "807675 Effect[0] 113 SPELL_EFFECT_RESURRECT_NEW, EffectBasePoints[0] 819 + 1 = 820 health ($s1), EffectMiscValue[0] 1030 mana ($q1, ADR 1396 misc_value read). The dead ally first answers with no offer and stays dead; after the in-combat cast it accepts and reads alive, then its health and mana are read with regeneration off: 820 and 1030 (ADR 0537). coa-history 2026-11-30: see the in-combat entry; ~/CoaServer/reference: skill_line_ability.csv row only, coa_obtainable: no acquisition row; installed /srv/coa/server-data/dbc and pending_db_world govern."
     },
     {
+      "spell": 807675,
+      "name": "Spawn (refused inside an arena)",
+      "kind": "cast_condition",
+      "quote": "Not usable in arena.",
+      "condition": "not_in_arena",
+      "blocked_result": 151,
+      "target": "ally",
+      "dead_target": true,
+      "observe_source": "Spawn 807675 (level 60 rank of 805568) carries AttributesEx4 65536 (0x10000 SPELL_ATTR4_NOT_IN_ARENA_OR_RATED_BATTLEGROUND), RecoveryTime 600000 ms (10 min), Effect[0] 113 SPELL_EFFECT_RESURRECT_NEW, AttributesEx2 1 SPELL_ATTR2_ALLOW_DEAD_TARGET, CastingTimeIndex 5 (2000 ms). Spell::CheckCast validates the dead-ally explicit target (Spell.cpp:6061) before checking mapEntry->IsBattleArena() (Spell.cpp:6195-6199) and returning SPELL_FAILED_NOT_IN_ARENA (151, SharedDefines.h:1201). Control arm: outside an arena (in_arena 0), caster casts 807675 at dead ally (alive 0) and cast_failure reads 0; ally accepts the resurrection (opcode 348). Blocked arm: caster groups ally and enters a private Nagrand Arena War Game (map 559, level 60-64 bracket) against rival via Teri Glozilk (9990001, WarGames.cpp), ally dies in the arena (in_arena 1 on both, alive 0 on ally), and caster attempts 807675 at dead ally: cast_failure reads 151. Reference search 2026-12-02: coa-history spell 807675 (186 logs): 41 SPELL_CAST_START, 32 SPELL_RESURRECT, 16 SPELL_CAST_FAILED in 9-19 logs; ~/CoaServer/reference: skill_line_ability.csv row 49533,499,807675 and coabuildhub spells_master_index.json Spawn Rank 1 tooltip (Can be used in combat. Not usable in arena.); installed /srv/coa/server-data/dbc/Spell.dbc governs."
+    },
+    {
       "spell": 503172,
       "kind": "fixed_count",
       "name": "Claw Strike (chain targets)",
@@ -33276,6 +33287,41 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "Sea Serpent Form 803212 Effect[0] aura 58 SPELL_AURA_MOD_INCREASE_SWIM_SPEED, BasePoints 74 + 1 = +75 ($s1; Spell.dbc). The caster's swim speed rate (Unit::GetSpeedRate(MOVE_SWIM), 1.0 base) is read in open water (the point of the form entry) before and after one real cast: 1.0 and 1.75 (+/-0.01, which excludes +50% and +100%). The effect_value and aura_amount verdicts read 75 from the data. Reference search 2026-12-01: coa-history spell 803212: 4 casts in 4 logs, no speed value logged; the installed /srv/coa/server-data/dbc Spell.dbc governs. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 803212,
+      "name": "Sea Serpent Form (water breathing prevents the breath timer underwater)",
+      "kind": "metric_delta",
+      "variant": "water_breathing",
+      "label_suffix": "water_breathing",
+      "quote": "and allowing the Venomancer to breathe underwater.",
+      "trigger_spell": 803212,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1500,
+      "teleport_site": {
+        "map": 0,
+        "x": -10650,
+        "y": 2200,
+        "z": -1.75,
+        "o": 0,
+        "source": "felsworn-sunder-water-5972.json open water at (-10650, 2200), sea level z=0 and seabed below -14; at z=-1.75 delta 1.75 is above 0.75 * Human collisionHeight 2.031 (1.52325) so Sea Serpent Form is not interrupted by AURA_INTERRUPT_FLAG_NOT_UNDERWATER while staying <= 2.031 so LIQUID_MAP_UNDER_WATER is not set yet"
+      },
+      "submerge_arms": {
+        "dive_dz": -3.25,
+        "submerged_z": -5.0,
+        "wait_ms": 1500
+      },
+      "metric": "server_packets",
+      "fields": {
+        "opcode": 473
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Sea Serpent Form 803212 Effect[2] aura 82 SPELL_AURA_WATER_BREATHING (Spell.dbc; AuraInterruptFlags 131328 includes 0x100 AURA_INTERRUPT_FLAG_NOT_UNDERWATER). Unit::ProcessTerrainStatusUpdate (Unit.cpp:5340-5343) keeps 0x100 when delta > 0.75 * collisionHeight (Human native display 49, CreatureModelData.dbc 2.031 -> 1.52325), while GridTerrainData::GetLiquidData (GridTerrainData.cpp:605-608) sets LIQUID_MAP_UNDER_WATER only for delta > 2.031 and Player::ProcessTerrainStatusUpdate (PlayerUpdates.cpp:2412-2415) sets UNDERWATER_INWATER only then. Player::HandleDrowning (Player.cpp:979-986) calls getMaxTimer(BREATH_TIMER) (Player.cpp:945-946), which returns DISABLED_MIRROR_TIMER (-1) when HasWaterBreathingAura() is true, suppressing SMSG_START_MIRROR_TIMER (0x1D9 = 473, payload offset 0 = BREATH_TIMER 1, recorded at CoAGameplayTest.cpp:1859). Two identical players (control and caster) teleport to surface water (-10650, 2200, -1.75) and verify terrain_in_water 1 and 0 opcode-473 packets; only caster casts 803212 (mana 1500, void_on_cast_failure); both relocate by dz -3.25 to z -5.0 (delta 5.0 > 2.031), wait 1500 ms, and prove terrain_in_water 1 and position_z -5.0 (plus aura 803212 == 1 on caster): control reads 1 opcode-473 packet with BREATH_TIMER (1), caster reads 0. Reference search 2026-12-02: coa-history spell 803212 (186 logs): 4 SPELL_CAST_SUCCESS, 4 SPELL_AURA_APPLIED, 5 SPELL_AURA_REMOVED, 12 SPELL_CAST_FAILED; ~/CoaServer/reference: skill_line_ability.csv row 23470,499,803212; installed /srv/coa/server-data/dbc/Spell.dbc governs."
     },
     {
       "spell": 805141,

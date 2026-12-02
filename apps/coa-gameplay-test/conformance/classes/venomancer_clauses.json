@@ -5613,7 +5613,9 @@
       },
       {
         "claim": "and allowing the Venomancer to breathe underwater.",
-        "labels": []
+        "labels": [
+          "803212 behaviour_metric_delta water_breathing"
+        ]
       }
     ],
     "kind": "claim"
@@ -7136,7 +7138,10 @@
   {
     "spell": 807675,
     "clause": "Not usable in arena.",
-    "labels": [],
+    "labels": [
+      "807675 cast_condition blocked",
+      "807675 cast_condition allowed"
+    ],
     "kind": "claim"
   },
   {
