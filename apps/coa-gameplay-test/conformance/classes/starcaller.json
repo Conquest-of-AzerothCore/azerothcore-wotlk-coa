@@ -11315,6 +11315,64 @@
       "observe_source": "Aspect of the Stars 803888 Effect[1] aura 231 BasePoints 30, DieSides 1: $m2 = 31. AscensionStarcaller.cpp Aspect(): a successful roll casts Copy(player, target, 800507, Amount(803888, 1, player)), and starcaller_scaling adds the StarcallerCoefficients row {800507, effect 0, spell power 0.10, attack power 0.07} (AscensionStarcallerData.h). One melee swing at the dummy with the Aspect cast at the caster and the roll forced by the +1000% chance modifier of the forced_roll fixture; 823764 on the caster (no resist) and Thundering Strikes 16255 at -100% (no critical strike) in both phases. The damage of 800507 on the dummy is 0 for the swing without the Aspect and, with the caster holding 1000 more attack power (player_attack_power fixture), 31 + 0.07 x 1107 = 108.49 with it: 70 more than strike_damage at the reference attack power 107."
     },
     {
+      "kind": "metric_delta",
+      "spell": 704389,
+      "quote": "Increases the effectiveness of your Aspects by $s1%",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 1000,
+      "cast_power": 2000,
+      "wait_ms": 1000,
+      "trigger_spell": 800507,
+      "gate_spell": 704389,
+      "attack_swings": 1,
+      "forced_roll": 803888,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803888,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 800507,
+        "target": "dummy"
+      },
+      "before_expected": 1,
+      "name": "diag",
+      "variant": "diag_count",
+      "label_suffix": "diag_count",
+      "expected": 1,
+      "observe_source": "diagnostic",
+      "learn": [
+        803888
+      ],
+      "weapon_set": "Moon Guard"
+    },
+    {
       "kind": "cast_applies_aura",
       "spell": 680705,
       "name": "Bonds of Justice (the tether lasts 8 sec)",
@@ -12320,6 +12378,125 @@
       ],
       "dummy_distance": 20,
       "cast_wait_ms": 3500
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 704789,
+      "name": "Astral Blade duration +7 sec (the debuff) (present 11.4 s after the cast)",
+      "variant": "lasts_present",
+      "label_suffix": "lasts_present",
+      "quote": "Increases the duration of Astral Blade by $/1000;s1 sec.",
+      "trigger_spell": 805563,
+      "gate_spell": 704789,
+      "target": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 805563
+      },
+      "measure_actor": "dummy",
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 11400,
+      "expire_ms": 5500,
+      "weapon_set": "Warden",
+      "void_on_cast_failure": true,
+      "cast_power": 2000,
+      "observe_source": "805563 Astral Blade debuff DurationIndex 28 = 5000 ms; 704789 Effect[0] SPELLMOD_DURATION +7000 ms ($/1000;s1 = 7 sec): the debuff lasts 12000 ms with the passive. A real Astral Blade at the dummy before (the passive unknown: the aura is gone at the first read) and after the learn. The stated end is read on the live aura: present 11400 ms after the cast and absent 12700 ms after it, so the pair brackets the stated duration (12000 ms) by about 5% on each side (the aura starts within a tick or the flight time of the cast). "
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 704789,
+      "name": "Astral Blade duration +7 sec (the debuff) (gone 12.7 s after the cast)",
+      "variant": "lasts_gone",
+      "label_suffix": "lasts_gone",
+      "quote": "Increases the duration of Astral Blade by $/1000;s1 sec.",
+      "trigger_spell": 805563,
+      "gate_spell": 704789,
+      "target": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 805563
+      },
+      "measure_actor": "dummy",
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 12700,
+      "expire_ms": 5500,
+      "weapon_set": "Warden",
+      "void_on_cast_failure": true,
+      "cast_power": 2000,
+      "observe_source": "805563 Astral Blade debuff DurationIndex 28 = 5000 ms; 704789 Effect[0] SPELLMOD_DURATION +7000 ms ($/1000;s1 = 7 sec): the debuff lasts 12000 ms with the passive. A real Astral Blade at the dummy before (the passive unknown: the aura is gone at the first read) and after the learn. The stated end is read on the live aura: present 11400 ms after the cast and absent 12700 ms after it, so the pair brackets the stated duration (12000 ms) by about 5% on each side (the aura starts within a tick or the flight time of the cast). "
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Warden",
+      "target": "dummy",
+      "void_on_cast_failure": true,
+      "expire_ms": 1600,
+      "tolerance": 0,
+      "cast_power": 2000,
+      "wait_ms": 1500,
+      "spell": 805524,
+      "name": "Celestial Glaives (Scattered Stars stack a sixth star)",
+      "variant": "sixth_star",
+      "label_suffix": "sixth_star",
+      "quote": "Your Scattered Stars can now stack $s2 additional times",
+      "trigger_spell": 802473,
+      "gate_spell": 805524,
+      "measure_actor": "dummy",
+      "setup_casts": [
+        681545,
+        681545,
+        681545,
+        681545,
+        681545
+      ],
+      "setup_wait_ms": 1700,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804378,
+        "caster": "caster"
+      },
+      "before_expected": 4,
+      "expected": 6,
+      "observe_source": "805524 Effect[1] SPELL_AURA_ADD_FLAT_MODIFIER SPELLMOD_MAX_AURA_STACKS (misc 31) on Scattered Stars 804378 (StackAmount 4), BasePoints 1 + 1 = 2 ($s2): the star cap is 6 with the passive. Stars() applies min(cap, before + count) (AscensionStarcaller.cpp:205): 5 real Fan of Knives casts 681545 (each applies one star; each setup cast resets its own cooldown) and a real Starsunder 802473 (one more star) read 4 stars without the passive and 6 with it."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Warden",
+      "target": "dummy",
+      "void_on_cast_failure": true,
+      "expire_ms": 1600,
+      "tolerance": 0,
+      "cast_power": 2000,
+      "wait_ms": 1500,
+      "spell": 805524,
+      "name": "Celestial Glaives (Scattered Stars stack no seventh star)",
+      "variant": "no_seventh",
+      "label_suffix": "no_seventh",
+      "quote": "Your Scattered Stars can now stack $s2 additional times",
+      "trigger_spell": 802473,
+      "gate_spell": 805524,
+      "measure_actor": "dummy",
+      "setup_casts": [
+        681545,
+        681545,
+        681545,
+        681545,
+        681545,
+        681545
+      ],
+      "setup_wait_ms": 1700,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804378,
+        "caster": "caster"
+      },
+      "before_expected": 4,
+      "expected": 6,
+      "observe_source": "805524 Effect[1] SPELL_AURA_ADD_FLAT_MODIFIER SPELLMOD_MAX_AURA_STACKS (misc 31) on Scattered Stars 804378 (StackAmount 4), BasePoints 1 + 1 = 2 ($s2): the star cap is 6 with the passive. Stars() applies min(cap, before + count) (AscensionStarcaller.cpp:205): 6 real Fan of Knives casts 681545 (each applies one star; each setup cast resets its own cooldown) and a real Starsunder 802473 (one more star) read 4 stars without the passive and 6 with it."
     }
   ],
   "player_observations": [],
