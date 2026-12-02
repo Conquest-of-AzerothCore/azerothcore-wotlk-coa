@@ -7,12 +7,13 @@
     "ruling): a PvP flagged War Mode 1004119 or High-Risk 1004019 player in a capital or AREA_FLAG_TOWN subzone",
     "of their own faction's zone gets Entering Town for 5 s, refreshed by any player damage, and loses the PvP",
     "flag when it runs out; Criminal: Blood On Your Hands 9930873 (and Crow's Spite 1005000, untested here) keeps",
-    "it off until it ends; leaving re-flags both rulesets at once. Four Orcs enter Orgrimmar: War Mode and High-",
+    "it off until it ends; leaving re-flags both rulesets at once. Five Orcs enter Orgrimmar: War Mode and High-",
     "Risk get the aura, the Criminal and an unflagged PvE Orc do not. The War Mode Orc is unflagged 5 s later and",
     "a War Mode Human there can no longer attack it, while the Human's hits keep the High-Risk Orc's aura and",
-    "flag until 5 s after the Human leaves. Removing Criminal starts the aura and unflags. Stepping into Durotar",
-    "re-flags War Mode, and Razor Hill (area 362, Durotar Horde) gives the High-Risk Orc the aura and unflags it",
-    "again."
+    "flag until 5 s after the Human leaves. The Human's Rend 772 on a fifth War Mode Orc keeps that Orc's aura",
+    "and flag through every tick after the Human has left (DoT damage resets it too), and the flag goes once the",
+    "bleed ends. Removing Criminal starts the aura and unflags. Stepping into Durotar re-flags War Mode, and",
+    "Razor Hill (area 362, Durotar Horde) gives the High-Risk Orc the aura and unflags it again."
   ],
   "timeout_ms": 150000,
   "location": {
@@ -43,6 +44,12 @@
     },
     {
       "id": "pve",
+      "race": 2,
+      "class": 1,
+      "level": 80
+    },
+    {
+      "id": "dotted",
       "race": 2,
       "class": 1,
       "level": 80
@@ -153,6 +160,24 @@
       "stacks": 0
     },
     {
+      "action": "set_aura",
+      "actor": "dotted",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "dotted",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "dotted",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
       "action": "pvp",
       "actor": "war",
       "enabled": true
@@ -170,6 +195,11 @@
     {
       "action": "pvp",
       "actor": "foe",
+      "enabled": true
+    },
+    {
+      "action": "pvp",
+      "actor": "dotted",
       "enabled": true
     },
     {
@@ -194,7 +224,7 @@
       "y": -4373.64,
       "z": 31.5573,
       "o": 0,
-      "label": "Four Orcs enter Orgrimmar"
+      "label": "Five Orcs enter Orgrimmar"
     },
     {
       "action": "teleport",
@@ -217,6 +247,15 @@
     {
       "action": "teleport",
       "actor": "pve",
+      "map": 1,
+      "x": 1629.85,
+      "y": -4373.64,
+      "z": 31.5573,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "dotted",
       "map": 1,
       "x": 1629.85,
       "y": -4373.64,
@@ -279,6 +318,39 @@
       "actor": "risk",
       "dodge": 0,
       "parry": 0
+    },
+    {
+      "action": "set_combat_avoidance",
+      "actor": "dotted",
+      "dodge": 0,
+      "parry": 0
+    },
+    {
+      "action": "learn",
+      "actor": "foe",
+      "spell": 772
+    },
+    {
+      "action": "set_power",
+      "actor": "foe",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "The Human puts Rend, a 15 s bleed ticking every 3 s, on a fifth War Mode Orc",
+      "actor": "foe",
+      "spell": 772,
+      "target": "dotted"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Rend is ticking on the Orc",
+      "actor": "dotted",
+      "metric": "aura",
+      "equals": 1,
+      "spell": 772,
+      "within_ms": 2000
     },
     {
       "action": "snapshot",
@@ -357,6 +429,29 @@
       "metric": "pvp_flagged",
       "equals": 0,
       "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Rend's ticks keep resetting the bleeding Orc's Entering Town",
+      "actor": "dotted",
+      "metric": "aura",
+      "equals": 1,
+      "spell": 999119
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: so it is still flagged with the Human long gone",
+      "actor": "dotted",
+      "metric": "pvp_flagged",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: once Rend ends Entering Town runs out and unflags it",
+      "actor": "dotted",
+      "metric": "pvp_flagged",
+      "equals": 0,
+      "within_ms": 15000
     },
     {
       "action": "assert",
