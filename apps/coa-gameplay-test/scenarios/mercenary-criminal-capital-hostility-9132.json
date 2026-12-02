@@ -2,13 +2,16 @@
   "schema": 1,
   "name": "Criminal: Blood On Your Hands makes the player's own capital factions hostile until it ends (#9132)",
   "contract": [
-    "Issue #9132 and the PR author's ruling (2026-11-25): guards and friendly NPCs are hostile only to a player",
-    "with 9930873 Criminal: Blood On Your Hands, whose tooltip says the player is attacked by their own faction.",
-    "While it lasts the server forces hostile reactions toward the Faction.dbc reputation factions whose parent",
-    "is the player's team: Stormwind, Ironforge, Darnassus, Gnomeregan Exiles and Exodar for the Alliance. A",
-    "Stormwind City Guard fixture (entry 68, faction template 11) turns hostile in both directions, the client is",
-    "sent five forced reactions, hostility survives a relog, and removal or the natural expiry of a Mercenary's 3",
-    "minute Criminal makes the guard friendly again."
+    "Issue #9132 and the PR author's ruling (2026-11-25): guards and friendly NPCs are hostile only to a",
+    "player with 9930873 Criminal: Blood On Your Hands, whose tooltip says the player is attacked by",
+    "their own faction. While it lasts the server forces hostile reactions toward the Faction.dbc",
+    "reputation factions whose parent is the player's team: Stormwind, Ironforge, Darnassus, Gnomeregan",
+    "Exiles and Exodar for the Alliance. A Stormwind City Guard fixture (entry 68, faction template 11)",
+    "turns hostile in both directions, the client is sent five forced reactions, hostility survives a",
+    "relog, and removal or the natural expiry of a Mercenary's 3 minute Criminal makes the guard friendly",
+    "again. Since the PR author's Entering Town ruling (2026-12-02) Stormwind unflags a War Mode innocent",
+    "5 s after arrival, so the Mercenary strikes the innocent first in Elwynn Forest and returns to",
+    "Stormwind as a Criminal, which Entering Town never applies to, for the guard checks."
   ],
   "timeout_ms": 360000,
   "players": [
@@ -267,6 +270,33 @@
       "row": 0
     },
     {
+      "action": "teleport",
+      "label": "The Mercenary and the innocent leave the safe city for Elwynn Forest",
+      "actor": "mercenary",
+      "map": 0,
+      "x": -9617.06,
+      "y": -288.949,
+      "z": 57.3053,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "innocent",
+      "map": 0,
+      "x": -9615.06,
+      "y": -288.949,
+      "z": 57.3053,
+      "o": 3.14159
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: in Elwynn the War Mode innocent is PvP flagged again",
+      "actor": "innocent",
+      "metric": "pvp_flagged",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
       "action": "snapshot",
       "actor": "mercenary",
       "metric": "melee_attack_count",
@@ -290,6 +320,21 @@
     {
       "action": "stop_attack",
       "actor": "mercenary"
+    },
+    {
+      "action": "teleport",
+      "label": "The Criminal Mercenary returns to Stormwind",
+      "actor": "mercenary",
+      "map": 0,
+      "x": -8809.6,
+      "y": 625.0,
+      "z": 94.979,
+      "o": 2.1
+    },
+    {
+      "action": "wait",
+      "label": "Let it arrive near the guard",
+      "ms": 3000
     },
     {
       "action": "assert",
