@@ -3060,7 +3060,8 @@ void Spell::DoAllEffectOnTarget(TargetInfo* target)
         // if target is fallged for pvp also flag caster if a player
         // xinef: do not flag spells with aura bind sight (no special attribute)
         if (effectUnit->IsPvP() && effectUnit != m_caster && effectUnit->GetOwnerGUID() != m_caster->GetGUID() &&
-            m_caster->IsPlayer() && !m_spellInfo->HasAttribute(SPELL_ATTR0_CU_NO_PVP_FLAG))
+            m_caster->IsPlayer() && !m_spellInfo->HasAttribute(SPELL_ATTR0_CU_NO_PVP_FLAG) &&
+            sScriptMgr->OnPlayerCanBePvPFlagged(m_caster->ToPlayer()))
         {
             m_caster->ToPlayer()->UpdatePvP(true);
         }
@@ -3154,7 +3155,9 @@ SpellMissInfo Spell::DoSpellHitOnUnit(Unit* unit, uint32 effectMask, bool scaleA
                 return SPELL_MISS_EVADE;
 
             // assisting case, healing and resurrection
-            if (unit->HasUnitState(UNIT_STATE_ATTACK_PLAYER))
+            Player* casterPlayer = m_caster->ToPlayer();
+            if (unit->HasUnitState(UNIT_STATE_ATTACK_PLAYER) &&
+                (!casterPlayer || sScriptMgr->OnPlayerCanBePvPFlagged(casterPlayer)))
             {
                 m_caster->SetContestedPvP();
                 if (m_caster->IsPlayer() && !m_spellInfo->HasAttribute(SPELL_ATTR0_CU_NO_PVP_FLAG))
