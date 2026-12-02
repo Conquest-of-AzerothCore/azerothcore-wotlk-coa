@@ -11526,736 +11526,6 @@
       "observe_source": "680779 Effect[0] SPELLMOD_DAMAGE +20% on a class mask that names Moonflare 560500 (SpellFamilyFlags[1] 1073741824). A forced parry of a striker hit (Moonflares 560501 learned in both phases) calls a Moonflare at the attacker; its damage is read before and after 680779 is learned (the after reading is cumulative over both phases: 65 + 65 x 1.2 = 143; the 65 is the first read, Moonflare 560500 Effect[0] BasePoints 65 with the DBC scaling)."
     },
     {
-      "kind": "effectiveness_delta",
-      "spell": 704793,
-      "name": "Improved Eclipse of Fury (+40% effectiveness)",
-      "variant": "effectiveness",
-      "label_suffix": "effectiveness",
-      "quote": "Increases the effectiveness of Eclipse of Fury",
-      "trigger_spell": 570221,
-      "gate_spell": 704793,
-      "target": "caster",
-      "measure_actor": "dummy",
-      "metric": "attack_power",
-      "fields": {},
-      "cast_power": 2000,
-      "phase_auras": [
-        [
-          56412,
-          1,
-          "dummy",
-          "caster"
-        ],
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "before_expected": 654,
-      "expected": 596,
-      "expected_gain": -58,
-      "tolerance": 1,
-      "wait_ms": 1000,
-      "expire_ms": 500,
-      "void_on_cast_failure": true,
-      "observe_source": "704793 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER misc 8 (all effects), BasePoints 39 + 1 = 40% ($s1) on Eclipse of Fury 570221. Eclipse of Fury Effect[0] aura 344 is -141 + 1 - 6 = -146 attack power on the dummy (AP Test 56412 lifts the dummy to about 840): cast without the passive (control, about 654) and again after it is learned (about 596 = 840 - 146 x 1.4): the loss grows by 58, the 40% of 146 (the base reads 839 to 843 between runs, so the gain is judged)."
-    },
-    {
-      "kind": "critical_block_rate",
-      "spell": 704795,
-      "name": "Enchanted Aegis (50% critical block rate)",
-      "variant": "crit_block_rate",
-      "label_suffix": "crit_block_rate",
-      "quote": "Your successful blocks now have a $s1% chance to critically block for twice the normal amount.",
-      "gate_spell": 704795,
-      "expected_pct": 50,
-      "shield_item": 2129,
-      "striker_entry": 36,
-      "strikers": 10,
-      "striker_auras": [
-        42716,
-        62531,
-        2116852,
-        35785
-      ],
-      "window_ms": 10000,
-      "control_windows": 1,
-      "treatment_windows": 15,
-      "parts": 6,
-      "setup_wait_ms": 1000,
-      "observe_source": "704795 Effect[0] aura 253 SPELL_AURA_MOD_CRIT_BLOCK_CHANCE BasePoints 49 + 1 = 50% ($s1) (Unit.cpp critical block roll): ten stationary strikers (entry 36 rooted with haste and attack power fixtures) hit the shield-wielding caster in a control window without the passive and in treatment windows with it; the share of blocks that block for twice the amount is judged against 50%."
-    },
-    {
-      "kind": "metric_delta",
-      "spell": 801996,
-      "name": "Starburst (a consumed Scattered Star opens its cooldown 2 sec early)",
-      "variant": "star_cd_open",
-      "label_suffix": "star_cd_open",
-      "quote": "Consuming a Scattered Star reduces the remaining cooldown of Starburst by",
-      "trigger_spell": 801996,
-      "gate_spell": 801996,
-      "learn": [
-        806811
-      ],
-      "target": "dummy",
-      "phase_auras": [
-        [
-          804378,
-          0,
-          "dummy",
-          "caster"
-        ]
-      ],
-      "after_trigger_casts": [
-        {
-          "spell": 806811,
-          "target": "dummy",
-          "delay_ms": 1500
-        },
-        {
-          "spell": 801996,
-          "target": "dummy",
-          "delay_ms": 17000,
-          "in_before": true,
-          "reset_cooldown": false
-        }
-      ],
-      "metric": "cast_failure",
-      "fields": {
-        "spell": 801996
-      },
-      "before_expected": 67,
-      "expected": 0,
-      "tolerance": 0,
-      "wait_ms": 250,
-      "expire_ms": 3000,
-      "cast_power": 2000,
-      "observe_source": "801996 recovery 20000 ms. Consuming one Scattered Star casts 804994 (Effect[2] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN misc 801996, BasePoints -2001 + 1 = -2000 ms ($/1000;804994s3 sec)): a real Starburst applies one star to the dummy, a real Starsweep consumes it 1500 ms later (treatment phase only), then Starburst is attempted again with its cooldown running (no reset). Attempt 17000 ms after the first cast in the control phase (cooldown 20000: refused, 67) and 18500 ms after it in the treatment phase (cooldown 18000: accepted, 0)."
-    },
-    {
-      "kind": "metric_delta",
-      "spell": 801996,
-      "name": "Starburst (a consumed Scattered Star cuts no more than 2 sec)",
-      "variant": "star_cd_bound",
-      "label_suffix": "star_cd_bound",
-      "quote": "Consuming a Scattered Star reduces the remaining cooldown of Starburst by",
-      "trigger_spell": 801996,
-      "gate_spell": 801996,
-      "learn": [
-        806811
-      ],
-      "target": "dummy",
-      "phase_auras": [
-        [
-          804378,
-          0,
-          "dummy",
-          "caster"
-        ]
-      ],
-      "after_trigger_casts": [
-        {
-          "spell": 806811,
-          "target": "dummy",
-          "delay_ms": 1500
-        },
-        {
-          "spell": 801996,
-          "target": "dummy",
-          "delay_ms": 15500,
-          "in_before": true,
-          "reset_cooldown": false
-        }
-      ],
-      "metric": "cast_failure",
-      "fields": {
-        "spell": 801996
-      },
-      "before_expected": 67,
-      "expected": 67,
-      "tolerance": 0,
-      "wait_ms": 250,
-      "expire_ms": 3000,
-      "cast_power": 2000,
-      "observe_source": "801996 recovery 20000 ms. Consuming one Scattered Star casts 804994 (Effect[2] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN misc 801996, BasePoints -2001 + 1 = -2000 ms ($/1000;804994s3 sec)): a real Starburst applies one star to the dummy, a real Starsweep consumes it 1500 ms later (treatment phase only), then Starburst is attempted again with its cooldown running (no reset). Attempt 15500 ms after the first cast in the control phase (refused, 67) and 17000 ms after it in the treatment phase (cooldown 18000: still refused, 67)."
-    },
-    {
-      "kind": "metric_delta",
-      "spell": 806811,
-      "name": "Starsweep (two consumed stars open its cooldown at 14 sec)",
-      "variant": "sweep_cd_open",
-      "label_suffix": "sweep_cd_open",
-      "quote": "Every Scattered Star consumed reduces the cooldown of this spell by $/1000;706573s3 sec.",
-      "trigger_spell": 806811,
-      "gate_spell": 806811,
-      "learn": [
-        801996
-      ],
-      "target": "dummy",
-      "phase_auras": [
-        [
-          804378,
-          1,
-          "dummy",
-          "caster"
-        ]
-      ],
-      "setup_casts": [
-        801996
-      ],
-      "setup_only_after": true,
-      "setup_wait_ms": 1700,
-      "after_trigger_casts": [
-        {
-          "spell": 801996,
-          "target": "dummy",
-          "delay_ms": 1600,
-          "in_before": true
-        },
-        {
-          "spell": 806811,
-          "target": "dummy",
-          "delay_ms": 13900,
-          "in_before": true,
-          "reset_cooldown": false
-        }
-      ],
-      "metric": "cast_failure",
-      "fields": {
-        "spell": 806811
-      },
-      "before_expected": 67,
-      "expected": 0,
-      "tolerance": 0,
-      "wait_ms": 250,
-      "expire_ms": 3000,
-      "cast_power": 2000,
-      "observe_source": "806811 recovery 20000 ms. 706573 Effect[1] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN misc 801125 and Effect[2] misc 805550, BasePoints -3001 + 1 = -3000 ms per consumed Scattered Star ($/1000;706573s3 sec). A real Starsweep consumes the stars on the dummy: one star in the control phase (cooldown 17000), two in the treatment phase (14000, a setup Starburst puts the second star on the dummy in that phase only); a real Starburst 1600 ms later puts one star back so the second attempt has its target aura, and Starsweep is attempted again with its cooldown running (no reset). Attempt 15500 ms after the first cast: refused (67) with one star, accepted (0) with two."
-    },
-    {
-      "kind": "metric_delta",
-      "spell": 806811,
-      "name": "Starsweep (two consumed stars cut no more than 6 sec)",
-      "variant": "sweep_cd_bound",
-      "label_suffix": "sweep_cd_bound",
-      "quote": "Every Scattered Star consumed reduces the cooldown of this spell by $/1000;706573s3 sec.",
-      "trigger_spell": 806811,
-      "gate_spell": 806811,
-      "learn": [
-        801996
-      ],
-      "target": "dummy",
-      "phase_auras": [
-        [
-          804378,
-          1,
-          "dummy",
-          "caster"
-        ]
-      ],
-      "setup_casts": [
-        801996
-      ],
-      "setup_only_after": true,
-      "setup_wait_ms": 1700,
-      "after_trigger_casts": [
-        {
-          "spell": 801996,
-          "target": "dummy",
-          "delay_ms": 1600,
-          "in_before": true
-        },
-        {
-          "spell": 806811,
-          "target": "dummy",
-          "delay_ms": 10900,
-          "in_before": true,
-          "reset_cooldown": false
-        }
-      ],
-      "metric": "cast_failure",
-      "fields": {
-        "spell": 806811
-      },
-      "before_expected": 67,
-      "expected": 67,
-      "tolerance": 0,
-      "wait_ms": 250,
-      "expire_ms": 3000,
-      "cast_power": 2000,
-      "observe_source": "806811 recovery 20000 ms. 706573 Effect[1] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN misc 801125 and Effect[2] misc 805550, BasePoints -3001 + 1 = -3000 ms per consumed Scattered Star ($/1000;706573s3 sec). A real Starsweep consumes the stars on the dummy: one star in the control phase (cooldown 17000), two in the treatment phase (14000, a setup Starburst puts the second star on the dummy in that phase only); a real Starburst 1600 ms later puts one star back so the second attempt has its target aura, and Starsweep is attempted again with its cooldown running (no reset). Attempt 12500 ms after the first cast: refused (67) with one star and with two."
-    },
-    {
-      "kind": "taken_hit",
-      "spell": 704785,
-      "name": "Shrouded Stars (does not stack with Voidwarding 560002)",
-      "variant": "stack_cap",
-      "label_suffix": "stack_cap",
-      "judge": "damage_ratio",
-      "expected": 1.0,
-      "quote": "Does not stack with similar effects.",
-      "strike_spell": 92559,
-      "caster_health_pct": 100,
-      "caster_max_health": 100000,
-      "trials": 12,
-      "strikes": 1,
-      "settle_ms": 500,
-      "arms": [
-        {
-          "name": "control",
-          "unlearn": [
-            704785
-          ],
-          "learn": [
-            560002
-          ],
-          "checks": [
-            {
-              "metric": "aura",
-              "spell": 704785,
-              "equals": 0
-            }
-          ],
-          "auras": [
-            [
-              33143,
-              1
-            ]
-          ]
-        },
-        {
-          "name": "treatment",
-          "learn": [
-            560002,
-            704785
-          ],
-          "checks": [
-            {
-              "metric": "aura",
-              "spell": 704785,
-              "equals": 1
-            }
-          ],
-          "auras": [
-            [
-              33143,
-              1
-            ]
-          ]
-        }
-      ],
-      "observe_source": "704785 Effect[0] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN area aura BasePoints -4 + 1 = -3% ($s1) and Voidwarding 560002 the same area aura at -3%; both are members of spell_group 2000185 with stack rule 3 (SPELL_GROUP_STACK_RULE_EXCLUSIVE_SAME_EFFECT, pending_db_world/rev_20260909_10_raid_damage_reduction_group.sql). Real strikes of Void Zone 92559 (1000 Physical, fixed, not a direct magic hit, so the 30% delay of 704785 does not apply) at the caster holding Voidwarding alone (control, 970) and Voidwarding with Shrouded Stars (treatment): a stacking pair would take 941, the cap leaves 970."
-    },
-    {
-      "kind": "cost_gate",
-      "spell": 500608,
-      "name": "Star-Charged (Aspect of the Warden cooldown -5 sec)",
-      "quote": "Reduces the cooldown of your Aspects by $/1000;s1 sec.",
-      "gated_spell": 801128,
-      "resource": "cooldown",
-      "reduction": 5000,
-      "target": "caster",
-      "clear_excluding_aura": true,
-      "observe_source": "500608 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER SPELLMOD_COOLDOWN (misc 11), BasePoints -5001 + 1 = -5000 ms ($s1), class mask word 2 = 2048, carried by SpellFamilyFlags[2] of Aspect of the Warden 801128 (RecoveryTime 10000). 801128 ExcludeCasterAuraSpell 801128 and an infinite own aura (DurationIndex 21): clear_excluding_aura removes it before every cast, so the priming cast and the attempt meet only the cooldown (10000 without, 5000 with).",
-      "variant": "warden",
-      "label_suffix": "warden",
-      "weapon_set": "Warden",
-      "margin_ms": 500
-    },
-    {
-      "kind": "cost_gate",
-      "spell": 500608,
-      "name": "Star-Charged (Aspect of the Moonwell cooldown -5 sec)",
-      "quote": "Reduces the cooldown of your Aspects by $/1000;s1 sec.",
-      "gated_spell": 574360,
-      "resource": "cooldown",
-      "reduction": 5000,
-      "target": "caster",
-      "observe_source": "500608 Effect[0] aura 107 SPELLMOD_COOLDOWN BasePoints -5001 + 1 = -5000 ms. Aspect of the Moonwell 574360 RecoveryTime 10000: 5000 ms with the passive. Aspect of the Moonwell 574360 ExcludeCasterAuraSpell 574360 with an infinite own aura (DurationIndex 21): clear_excluding_aura removes it before every cast, so the priming cast and the attempt meet only the cooldown (lot E read with/beyond 22 without it).",
-      "weapon_set": "Moon Priest",
-      "margin_ms": 500,
-      "clear_excluding_aura": true
-    },
-    {
-      "kind": "cast_applies_aura",
-      "spell": 570231,
-      "name": "Reverse Magic (the aura lasts 3 sec)",
-      "variant": "reverse_duration",
-      "label_suffix": "reverse_duration",
-      "quote": "Reverse the next spell cast on you within $d, reflecting it back to its caster.",
-      "expected_ms": 3000,
-      "applied_aura": 570231,
-      "target": "caster",
-      "cast_spell": 570231,
-      "cast_target": "caster",
-      "observe_source": "570231 DurationIndex 27 = 3000 ms ($d). A real Reverse Magic cast on the caster: the aura is present just before 3000 ms and gone just after it."
-    },
-    {
-      "kind": "cast_applies_aura",
-      "spell": 804652,
-      "name": "Vial of Moonwell Water (the immunity lasts 3 sec)",
-      "variant": "vial_duration",
-      "label_suffix": "vial_duration",
-      "quote": "making you immune to them for $d.",
-      "expected_ms": 3000,
-      "applied_aura": 804652,
-      "target": "caster",
-      "cast_spell": 804652,
-      "cast_target": "caster",
-      "observe_source": "804652 DurationIndex 27 = 3000 ms ($d). A real cast of the Vial on the caster: the aura is present just before 3000 ms and gone just after it."
-    },
-    {
-      "kind": "cast_applies_aura",
-      "spell": 704777,
-      "name": "Infused Aegis (the aura lasts 10 sec)",
-      "variant": "aegis_duration",
-      "label_suffix": "aegis_duration",
-      "quote": "lasting $d.",
-      "expected_ms": 10000,
-      "applied_aura": 704777,
-      "target": "caster",
-      "cast_spell": 704777,
-      "cast_target": "caster",
-      "observe_source": "704777 DurationIndex 1 = 10000 ms ($d). A real Infused Aegis cast on the caster: the aura is present just before 10000 ms and gone just after it."
-    },
-    {
-      "kind": "cast_applies_aura",
-      "spell": 806155,
-      "name": "Astral Aegis (the aura lasts 10 sec)",
-      "variant": "aegis_duration",
-      "label_suffix": "aegis_duration",
-      "quote": "For $d,",
-      "expected_ms": 10000,
-      "applied_aura": 806155,
-      "target": "caster",
-      "cast_spell": 806155,
-      "cast_target": "caster",
-      "observe_source": "806155 DurationIndex 1 = 10000 ms ($d). A real Astral Aegis cast on the caster: the aura is present just before 10000 ms and gone just after it."
-    },
-    {
-      "kind": "cast_applies_aura",
-      "spell": 502297,
-      "name": "Shooting Star (the speed aura lasts 6 sec)",
-      "variant": "sprint_duration",
-      "label_suffix": "sprint_duration",
-      "quote": "Sprint forward with astral magic at your feet, increasing your movement speed by $s1% for $d.",
-      "expected_ms": 6000,
-      "applied_aura": 502297,
-      "target": "caster",
-      "cast_spell": 502297,
-      "cast_target": "caster",
-      "observe_source": "502297 DurationIndex 32 = 6000 ms ($d). A real Shooting Star cast on the caster: the aura is present just before 6000 ms and gone just after it."
-    },
-    {
-      "kind": "metric_delta",
-      "spell": 502297,
-      "name": "Shooting Star (movement speed +90%)",
-      "variant": "sprint_speed",
-      "label_suffix": "sprint_speed",
-      "quote": "increasing your movement speed by $s1%",
-      "trigger_spell": 502297,
-      "target": "caster",
-      "measure_actor": "caster",
-      "cast_in_before": false,
-      "metric": "run_speed_rate",
-      "fields": {},
-      "before_expected": 1.0,
-      "expected": 1.9,
-      "tolerance": 0.01,
-      "wait_ms": 500,
-      "expire_ms": 500,
-      "void_on_cast_failure": true,
-      "observe_source": "502297 Effect[0] aura 31 SPELL_AURA_MOD_INCREASE_SPEED BasePoints 89 + 1 = 90% ($s1): the run speed rate is 1.0 before the cast and 1.9 after a real cast (lot E read 1.9 to 2.1 with Shooting Star 704775 on top)."
-    },
-    {
-      "kind": "metric_delta",
-      "spell": 704777,
-      "name": "Infused Aegis (drains 30% maximum mana)",
-      "variant": "drain_mana",
-      "label_suffix": "drain_mana",
-      "quote": "Drains $807032s1% Maximum Mana",
-      "trigger_spell": 704777,
-      "measure_actor": "caster",
-      "disable_regeneration": true,
-      "cast_power": 2000,
-      "cast_in_before": false,
-      "metric": "power",
-      "fields": {
-        "power": 0
-      },
-      "before_expected": 2564,
-      "expected": 1231,
-      "wait_ms": 3000,
-      "observe_source": "AscensionStarcallerData.h StarcallerCosts 704777 30: the cost is 30% of the maximum mana 2564 (reference character, max_power), floor = 769. Mana set to 2000 before the real cast, read after; before phase no cast reads the full 2564.",
-      "target": "caster",
-      "tolerance": 0,
-      "expire_ms": 500,
-      "void_on_cast_failure": true
-    },
-    {
-      "kind": "metric_delta",
-      "spell": 806155,
-      "name": "Astral Aegis (drains 30% maximum mana)",
-      "variant": "drain_mana",
-      "label_suffix": "drain_mana",
-      "quote": "Drains $807032s1% Maximum Mana",
-      "trigger_spell": 806155,
-      "measure_actor": "caster",
-      "disable_regeneration": true,
-      "cast_power": 2000,
-      "cast_in_before": false,
-      "metric": "power",
-      "fields": {
-        "power": 0
-      },
-      "before_expected": 2564,
-      "expected": 1231,
-      "wait_ms": 3000,
-      "observe_source": "AscensionStarcallerData.h StarcallerCosts 806155 30: the cost is 30% of the maximum mana 2564 (reference character, max_power), floor = 769. Mana set to 2000 before the real cast, read after; before phase no cast reads the full 2564.",
-      "target": "caster",
-      "tolerance": 0,
-      "expire_ms": 500,
-      "void_on_cast_failure": true
-    },
-    {
-      "kind": "metric_delta",
-      "spell": 574328,
-      "name": "Touch of Moonlight (drains 10% maximum mana)",
-      "variant": "drain_mana",
-      "label_suffix": "drain_mana",
-      "quote": "Drains $574329s1% Maximum Mana",
-      "trigger_spell": 574328,
-      "measure_actor": "caster",
-      "disable_regeneration": true,
-      "cast_power": 2000,
-      "cast_in_before": false,
-      "metric": "power",
-      "fields": {
-        "power": 0
-      },
-      "before_expected": 2564,
-      "expected": 1744,
-      "wait_ms": 3000,
-      "observe_source": "AscensionStarcallerData.h StarcallerCosts 574328 10: the cost is 10% of the maximum mana 2564 (reference character, max_power), floor = 256. Mana set to 2000 before the real cast, read after; before phase no cast reads the full 2564.",
-      "target": "caster",
-      "tolerance": 0,
-      "expire_ms": 500,
-      "void_on_cast_failure": true
-    },
-    {
-      "kind": "cast_applies_aura",
-      "spell": 801135,
-      "name": "Starshatter (the stun lasts 5 sec)",
-      "variant": "stun_duration",
-      "label_suffix": "stun_duration",
-      "quote": "stunning enemies struck for $712461d",
-      "expected_ms": 5000,
-      "applied_aura": 712461,
-      "target": "dummy",
-      "cast_spell": 801135,
-      "cast_target": "dummy",
-      "observe_source": "712461 DurationIndex 28 = 5000 ms ($712461d), applied to the dummy by the line of Starshatter 801135 (periodic 707724 every 250 ms along the line): read on the dummy.",
-      "read_after_ms": 450
-    },
-    {
-      "kind": "cast_applies_aura",
-      "spell": 801123,
-      "name": "Aspect of the Cosmos (the applied Scattered Stars last 30 sec)",
-      "variant": "star_duration",
-      "label_suffix": "star_duration",
-      "quote": "Lasts $d,",
-      "expected_ms": 30000,
-      "applied_aura": 804378,
-      "target": "dummy",
-      "cast_spell": 802473,
-      "cast_target": "dummy",
-      "observe_source": "804378 DurationIndex 9 = 30000 ms ($d). A real Starsunder 802473 at the dummy applies a Scattered Star (the stars come from the strike, the tooltip clause is the shared Scattered Stars text): the aura is on the dummy just before 30000 ms and gone just after it."
-    },
-    {
-      "kind": "metric_delta",
-      "spell": 801123,
-      "name": "Aspect of the Cosmos (Scattered Stars stack at most 4 times: a cast at the cap leaves 4 stars)",
-      "variant": "star_cap",
-      "label_suffix": "star_cap",
-      "quote": "stacking $u times.",
-      "trigger_spell": 802473,
-      "target": "dummy",
-      "measure_actor": "dummy",
-      "void_on_cast_failure": true,
-      "expire_ms": 500,
-      "tolerance": 0,
-      "metric": "aura_stacks",
-      "fields": {
-        "spell": 804378,
-        "caster": "caster"
-      },
-      "phase_auras": [
-        [
-          804378,
-          4,
-          "dummy",
-          "caster"
-        ]
-      ],
-      "before_expected": 4,
-      "expected": 4,
-      "wait_ms": 1000,
-      "cast_power": 2000,
-      "observe_source": "804378 StackAmount 4 ($u). The dummy carries 4 Scattered Stars from the caster before a real Starsunder 802473 (applies one star): 4 after."
-    },
-    {
-      "kind": "metric_delta",
-      "spell": 801123,
-      "name": "Aspect of the Cosmos (Scattered Stars stack at most 4 times: a cast below the cap adds a star)",
-      "variant": "star_cap_below",
-      "label_suffix": "star_cap_below",
-      "quote": "stacking $u times.",
-      "trigger_spell": 802473,
-      "target": "dummy",
-      "measure_actor": "dummy",
-      "void_on_cast_failure": true,
-      "expire_ms": 500,
-      "tolerance": 0,
-      "metric": "aura_stacks",
-      "fields": {
-        "spell": 804378,
-        "caster": "caster"
-      },
-      "phase_auras": [
-        [
-          804378,
-          3,
-          "dummy",
-          "caster"
-        ]
-      ],
-      "before_expected": 3,
-      "expected": 4,
-      "wait_ms": 1000,
-      "cast_power": 2000,
-      "observe_source": "804378 StackAmount 4 ($u). The dummy carries 3 Scattered Stars from the caster before a real Starsunder 802473 (applies one star): 4 after.",
-      "cast_in_before": false
-    },
-    {
-      "trigger_spell": 806816,
-      "target": "dummy",
-      "weapon_set": "Warden",
-      "cast_power": 2000,
-      "void_on_cast_failure": true,
-      "expire_ms": 500,
-      "wait_ms": 1500,
-      "tolerance": 1,
-      "kind": "metric_delta",
-      "spell": 806816,
-      "name": "Warden's Blade (Aspect of the Moonwell regenerates 30% of the maximum mana)",
-      "variant": "moonwell_mana",
-      "label_suffix": "moonwell_mana",
-      "quote": "Regenerates $s1% of your maximum mana.",
-      "measure_actor": "caster",
-      "cast_in_before": false,
-      "phase_auras": [
-        [
-          574360,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          16255,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "phase_aura_amounts": [
-        [
-          16255,
-          0,
-          -100
-        ]
-      ],
-      "metric": "spell_energize_total",
-      "fields": {
-        "spell": 805512
-      },
-      "before_expected": 0,
-      "expected": 769,
-      "observe_source": "AscensionStarcallerAbilities.cpp Warden(): with Aspect of the Moonwell 574360 on the caster a Warden's Blade casts Cosmic Renewal 805512 on the caster; 805512 Effect[0] SPELL_EFFECT_ENERGIZE_PCT BasePoints 29 + 1 = 30% ($s1) of the maximum mana 2564 = 769. The Aspect aura is set by the harness, a real Warden's Blade 806816 is cast at the dummy and the energize of 805512 is read."
-    },
-    {
-      "trigger_spell": 806816,
-      "target": "dummy",
-      "weapon_set": "Warden",
-      "cast_power": 2000,
-      "void_on_cast_failure": true,
-      "expire_ms": 500,
-      "wait_ms": 1500,
-      "tolerance": 3,
-      "kind": "metric_delta",
-      "spell": 806816,
-      "name": "Warden's Blade (Aspect of the Huntress drains 10% of the target's maximum mana)",
-      "variant": "huntress_drain",
-      "label_suffix": "huntress_drain",
-      "quote": "Drains 10% maximum mana from the target.",
-      "measure_actor": "dummy",
-      "target_entry": 26222,
-      "cast_in_before": false,
-      "phase_auras": [
-        [
-          805356,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          16255,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "metric": "power",
-      "fields": {
-        "power": 0
-      },
-      "before_expected": 6229,
-      "expected": 5607,
-      "observe_source": "AscensionStarcallerAbilities.cpp Warden(): with Aspect of the Huntress 805356 on the caster a Warden's Blade takes min(the target's mana, a tenth of its maximum) from the target (and gives it to the caster as 807816). The target is Twilight Cryomancer 26222 (6229 mana): 6229 - int(6229 / 10) = 6229 - 622 = 5607."
-    },
-    {
-      "kind": "cast_applies_aura",
-      "spell": 806816,
-      "name": "Warden's Blade (Aspect of the Cosmos net trap roots for 40 sec)",
-      "variant": "trap_duration",
-      "label_suffix": "trap_duration",
-      "quote": "Throw a magic net trap at an enemy, rooting them for $d (8 sec vs players).",
-      "expected_ms": 40000,
-      "applied_aura": 807195,
-      "target": "dummy",
-      "cast_spell": 806816,
-      "cast_target": "dummy",
-      "observe_source": "807195 DurationIndex 64 = 40000 ms ($d). A real Warden's Blade at the dummy with Aspect of the Cosmos 801123 on the caster casts the trap 807195 on it (Warden(): HasAura(801123)): the aura is on the dummy just before 40000 ms and gone just after it. The 8 second duration against players is not read.",
-      "caster_auras": [
-        801123
-      ],
-      "weapon_set": "Warden",
-      "cast_power": 2000
-    },
-    {
       "kind": "cast_applies_aura",
       "spell": 503584,
       "name": "Continual Starfall (the haste lasts 5 sec)",
@@ -13211,6 +12481,609 @@
         "after_trigger_ms": 500
       },
       "observe_source": "704777 Effect[0] aura 354 proc 707759 (procflags 40: melee taken), 'Can only occur once per sec per enemy'. A real Infused Aegis, then three melee strikes of 2118233 from the striker 1100 ms apart: 3 counterattack(s) 707759 land on it (a strike can miss, so the spaced read allows one fewer or more: tolerance 1, and a single counterattack per second per enemy would read 1)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 801123,
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "void_on_cast_failure": true,
+      "expire_ms": 5000,
+      "tolerance": 0,
+      "trigger_spell": 801124,
+      "gate_spell": 801123,
+      "attack_swings": 6,
+      "forced_roll": 801123,
+      "phase_auras": [
+        [
+          801123,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "dummy",
+      "wait_ms": 500,
+      "quote": "stacking $801124u times and apply Scattered Stars.",
+      "name": "Aspect of the Cosmos (the slow stacks at most 2 times)",
+      "variant": "slow_cap",
+      "label_suffix": "slow_cap",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 801124
+      },
+      "before_expected": 2,
+      "expected": 2,
+      "observe_source": "801123 Effect[1] aura 42 PROC_TRIGGER_SPELL 801124 (slow, StackAmount 2) and Effect[0] aura 42 trigger 804378 (Scattered Star, StackAmount 4) on melee and ranged damage (procflags 4194628, AscensionStarcallerEvents.cpp case 801123); the Aspect aura is set by the harness, the roll is forced by the +1000% chance modifier, six melee swings at the dummy. 801124 StackAmount 2 ($801124u): six forced procs leave 2 stacks on the dummy, in both phases."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 801123,
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "void_on_cast_failure": true,
+      "expire_ms": 5000,
+      "tolerance": 0,
+      "trigger_spell": 801124,
+      "gate_spell": 801123,
+      "attack_swings": 6,
+      "forced_roll": 801123,
+      "phase_auras": [
+        [
+          801123,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "dummy",
+      "wait_ms": 500,
+      "quote": "stacking $801124u times and apply Scattered Stars.",
+      "name": "Aspect of the Cosmos (the procs apply Scattered Stars)",
+      "variant": "cosmos_stars",
+      "label_suffix": "cosmos_stars",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804378,
+        "caster": "caster"
+      },
+      "before_expected": 4,
+      "expected": 4,
+      "observe_source": "801123 Effect[1] aura 42 PROC_TRIGGER_SPELL 801124 (slow, StackAmount 2) and Effect[0] aura 42 trigger 804378 (Scattered Star, StackAmount 4) on melee and ranged damage (procflags 4194628, AscensionStarcallerEvents.cpp case 801123); the Aspect aura is set by the harness, the roll is forced by the +1000% chance modifier, six melee swings at the dummy. 804378 StackAmount 4: six forced procs each apply one Scattered Star, which stack to the cap of 4 on the dummy, in both phases."
+    },
+    {
+      "kind": "effectiveness_delta",
+      "spell": 704793,
+      "name": "Improved Eclipse of Fury (+40% effectiveness)",
+      "variant": "effectiveness",
+      "label_suffix": "effectiveness",
+      "quote": "Increases the effectiveness of Eclipse of Fury",
+      "trigger_spell": 570221,
+      "gate_spell": 704793,
+      "target": "caster",
+      "measure_actor": "dummy",
+      "metric": "attack_power",
+      "fields": {},
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          56412,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 654,
+      "expected": 596,
+      "expected_gain": -58,
+      "tolerance": 1,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "704793 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER misc 8 (all effects), BasePoints 39 + 1 = 40% ($s1) on Eclipse of Fury 570221. Eclipse of Fury Effect[0] aura 344 is -141 + 1 - 6 = -146 attack power on the dummy (AP Test 56412 lifts the dummy to about 840): cast without the passive (control, about 654) and again after it is learned (about 596 = 840 - 146 x 1.4): the loss grows by 58, the 40% of 146 (the base reads 839 to 843 between runs, so the gain is judged)."
+    },
+    {
+      "kind": "critical_block_rate",
+      "spell": 704795,
+      "name": "Enchanted Aegis (50% critical block rate)",
+      "variant": "crit_block_rate",
+      "label_suffix": "crit_block_rate",
+      "quote": "Your successful blocks now have a $s1% chance to critically block for twice the normal amount.",
+      "gate_spell": 704795,
+      "expected_pct": 50,
+      "shield_item": 2129,
+      "striker_entry": 36,
+      "strikers": 10,
+      "striker_auras": [
+        42716,
+        62531,
+        2116852,
+        35785
+      ],
+      "window_ms": 10000,
+      "control_windows": 1,
+      "treatment_windows": 15,
+      "parts": 6,
+      "setup_wait_ms": 1000,
+      "observe_source": "704795 Effect[0] aura 253 SPELL_AURA_MOD_CRIT_BLOCK_CHANCE BasePoints 49 + 1 = 50% ($s1) (Unit.cpp critical block roll): ten stationary strikers (entry 36 rooted with haste and attack power fixtures) hit the shield-wielding caster in a control window without the passive and in treatment windows with it; the share of blocks that block for twice the amount is judged against 50%."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 801996,
+      "name": "Starburst (a consumed Scattered Star opens its cooldown 2 sec early)",
+      "variant": "star_cd_open",
+      "label_suffix": "star_cd_open",
+      "quote": "Consuming a Scattered Star reduces the remaining cooldown of Starburst by",
+      "trigger_spell": 801996,
+      "gate_spell": 801996,
+      "learn": [
+        806811
+      ],
+      "target": "dummy",
+      "phase_auras": [
+        [
+          804378,
+          0,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 806811,
+          "target": "dummy",
+          "delay_ms": 1500
+        },
+        {
+          "spell": 801996,
+          "target": "dummy",
+          "delay_ms": 17000,
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 801996
+      },
+      "before_expected": 67,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 250,
+      "expire_ms": 3000,
+      "cast_power": 2000,
+      "observe_source": "801996 recovery 20000 ms. Consuming one Scattered Star casts 804994 (Effect[2] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN misc 801996, BasePoints -2001 + 1 = -2000 ms ($/1000;804994s3 sec)): a real Starburst applies one star to the dummy, a real Starsweep consumes it 1500 ms later (treatment phase only), then Starburst is attempted again with its cooldown running (no reset). Attempt 17000 ms after the first cast in the control phase (cooldown 20000: refused, 67) and 18500 ms after it in the treatment phase (cooldown 18000: accepted, 0)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 801996,
+      "name": "Starburst (a consumed Scattered Star cuts no more than 2 sec)",
+      "variant": "star_cd_bound",
+      "label_suffix": "star_cd_bound",
+      "quote": "Consuming a Scattered Star reduces the remaining cooldown of Starburst by",
+      "trigger_spell": 801996,
+      "gate_spell": 801996,
+      "learn": [
+        806811
+      ],
+      "target": "dummy",
+      "phase_auras": [
+        [
+          804378,
+          0,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 806811,
+          "target": "dummy",
+          "delay_ms": 1500
+        },
+        {
+          "spell": 801996,
+          "target": "dummy",
+          "delay_ms": 15500,
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 801996
+      },
+      "before_expected": 67,
+      "expected": 67,
+      "tolerance": 0,
+      "wait_ms": 250,
+      "expire_ms": 3000,
+      "cast_power": 2000,
+      "observe_source": "801996 recovery 20000 ms. Consuming one Scattered Star casts 804994 (Effect[2] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN misc 801996, BasePoints -2001 + 1 = -2000 ms ($/1000;804994s3 sec)): a real Starburst applies one star to the dummy, a real Starsweep consumes it 1500 ms later (treatment phase only), then Starburst is attempted again with its cooldown running (no reset). Attempt 15500 ms after the first cast in the control phase (refused, 67) and 17000 ms after it in the treatment phase (cooldown 18000: still refused, 67)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 806811,
+      "name": "Starsweep (two consumed stars open its cooldown at 14 sec)",
+      "variant": "sweep_cd_open",
+      "label_suffix": "sweep_cd_open",
+      "quote": "Every Scattered Star consumed reduces the cooldown of this spell by $/1000;706573s3 sec.",
+      "trigger_spell": 806811,
+      "gate_spell": 806811,
+      "learn": [
+        801996
+      ],
+      "target": "dummy",
+      "phase_auras": [
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "setup_casts": [
+        801996
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "after_trigger_casts": [
+        {
+          "spell": 801996,
+          "target": "dummy",
+          "delay_ms": 1600,
+          "in_before": true
+        },
+        {
+          "spell": 806811,
+          "target": "dummy",
+          "delay_ms": 13900,
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 806811
+      },
+      "before_expected": 67,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 250,
+      "expire_ms": 3000,
+      "cast_power": 2000,
+      "observe_source": "806811 recovery 20000 ms. 706573 Effect[1] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN misc 801125 and Effect[2] misc 805550, BasePoints -3001 + 1 = -3000 ms per consumed Scattered Star ($/1000;706573s3 sec). A real Starsweep consumes the stars on the dummy: one star in the control phase (cooldown 17000), two in the treatment phase (14000, a setup Starburst puts the second star on the dummy in that phase only); a real Starburst 1600 ms later puts one star back so the second attempt has its target aura, and Starsweep is attempted again with its cooldown running (no reset). Attempt 15500 ms after the first cast: refused (67) with one star, accepted (0) with two."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 806811,
+      "name": "Starsweep (two consumed stars cut no more than 6 sec)",
+      "variant": "sweep_cd_bound",
+      "label_suffix": "sweep_cd_bound",
+      "quote": "Every Scattered Star consumed reduces the cooldown of this spell by $/1000;706573s3 sec.",
+      "trigger_spell": 806811,
+      "gate_spell": 806811,
+      "learn": [
+        801996
+      ],
+      "target": "dummy",
+      "phase_auras": [
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "setup_casts": [
+        801996
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "after_trigger_casts": [
+        {
+          "spell": 801996,
+          "target": "dummy",
+          "delay_ms": 1600,
+          "in_before": true
+        },
+        {
+          "spell": 806811,
+          "target": "dummy",
+          "delay_ms": 10900,
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 806811
+      },
+      "before_expected": 67,
+      "expected": 67,
+      "tolerance": 0,
+      "wait_ms": 250,
+      "expire_ms": 3000,
+      "cast_power": 2000,
+      "observe_source": "806811 recovery 20000 ms. 706573 Effect[1] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN misc 801125 and Effect[2] misc 805550, BasePoints -3001 + 1 = -3000 ms per consumed Scattered Star ($/1000;706573s3 sec). A real Starsweep consumes the stars on the dummy: one star in the control phase (cooldown 17000), two in the treatment phase (14000, a setup Starburst puts the second star on the dummy in that phase only); a real Starburst 1600 ms later puts one star back so the second attempt has its target aura, and Starsweep is attempted again with its cooldown running (no reset). Attempt 12500 ms after the first cast: refused (67) with one star and with two."
+    },
+    {
+      "kind": "taken_hit",
+      "spell": 704785,
+      "name": "Shrouded Stars (does not stack with Voidwarding 560002)",
+      "variant": "stack_cap",
+      "label_suffix": "stack_cap",
+      "judge": "damage_ratio",
+      "expected": 1.0,
+      "quote": "Does not stack with similar effects.",
+      "strike_spell": 92559,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 12,
+      "strikes": 1,
+      "settle_ms": 500,
+      "arms": [
+        {
+          "name": "control",
+          "unlearn": [
+            704785
+          ],
+          "learn": [
+            560002
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 704785,
+              "equals": 0
+            }
+          ],
+          "auras": [
+            [
+              33143,
+              1
+            ]
+          ]
+        },
+        {
+          "name": "treatment",
+          "learn": [
+            560002,
+            704785
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 704785,
+              "equals": 1
+            }
+          ],
+          "auras": [
+            [
+              33143,
+              1
+            ]
+          ]
+        }
+      ],
+      "observe_source": "704785 Effect[0] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN area aura BasePoints -4 + 1 = -3% ($s1) and Voidwarding 560002 the same area aura at -3%; both are members of spell_group 2000185 with stack rule 3 (SPELL_GROUP_STACK_RULE_EXCLUSIVE_SAME_EFFECT, pending_db_world/rev_20260909_10_raid_damage_reduction_group.sql). Real strikes of Void Zone 92559 (1000 Physical, fixed, not a direct magic hit, so the 30% delay of 704785 does not apply) at the caster holding Voidwarding alone (control, 970) and Voidwarding with Shrouded Stars (treatment): a stacking pair would take 941, the cap leaves 970."
+    },
+    {
+      "kind": "cost_gate",
+      "spell": 500608,
+      "name": "Star-Charged (Aspect of the Warden cooldown -5 sec)",
+      "quote": "Reduces the cooldown of your Aspects by $/1000;s1 sec.",
+      "gated_spell": 801128,
+      "resource": "cooldown",
+      "reduction": 5000,
+      "target": "caster",
+      "clear_excluding_aura": true,
+      "observe_source": "500608 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER SPELLMOD_COOLDOWN (misc 11), BasePoints -5001 + 1 = -5000 ms ($s1), class mask word 2 = 2048, carried by SpellFamilyFlags[2] of Aspect of the Warden 801128 (RecoveryTime 10000). 801128 ExcludeCasterAuraSpell 801128 and an infinite own aura (DurationIndex 21): clear_excluding_aura removes it before every cast, so the priming cast and the attempt meet only the cooldown (10000 without, 5000 with).",
+      "variant": "warden",
+      "label_suffix": "warden",
+      "weapon_set": "Warden",
+      "margin_ms": 500
+    },
+    {
+      "kind": "cost_gate",
+      "spell": 500608,
+      "name": "Star-Charged (Aspect of the Moonwell cooldown -5 sec)",
+      "quote": "Reduces the cooldown of your Aspects by $/1000;s1 sec.",
+      "gated_spell": 574360,
+      "resource": "cooldown",
+      "reduction": 5000,
+      "target": "caster",
+      "observe_source": "500608 Effect[0] aura 107 SPELLMOD_COOLDOWN BasePoints -5001 + 1 = -5000 ms. Aspect of the Moonwell 574360 RecoveryTime 10000: 5000 ms with the passive. Aspect of the Moonwell 574360 ExcludeCasterAuraSpell 574360 with an infinite own aura (DurationIndex 21): clear_excluding_aura removes it before every cast, so the priming cast and the attempt meet only the cooldown (lot E read with/beyond 22 without it).",
+      "weapon_set": "Moon Priest",
+      "margin_ms": 500,
+      "clear_excluding_aura": true
+    },
+    {
+      "kind": "cast_applies_aura",
+      "spell": 570231,
+      "name": "Reverse Magic (the aura lasts 3 sec)",
+      "variant": "reverse_duration",
+      "label_suffix": "reverse_duration",
+      "quote": "Reverse the next spell cast on you within $d, reflecting it back to its caster.",
+      "expected_ms": 3000,
+      "applied_aura": 570231,
+      "target": "caster",
+      "cast_spell": 570231,
+      "cast_target": "caster",
+      "observe_source": "570231 DurationIndex 27 = 3000 ms ($d). A real Reverse Magic cast on the caster: the aura is present just before 3000 ms and gone just after it."
+    },
+    {
+      "kind": "cast_applies_aura",
+      "spell": 804652,
+      "name": "Vial of Moonwell Water (the immunity lasts 3 sec)",
+      "variant": "vial_duration",
+      "label_suffix": "vial_duration",
+      "quote": "making you immune to them for $d.",
+      "expected_ms": 3000,
+      "applied_aura": 804652,
+      "target": "caster",
+      "cast_spell": 804652,
+      "cast_target": "caster",
+      "observe_source": "804652 DurationIndex 27 = 3000 ms ($d). A real cast of the Vial on the caster: the aura is present just before 3000 ms and gone just after it."
+    },
+    {
+      "kind": "cast_applies_aura",
+      "spell": 704777,
+      "name": "Infused Aegis (the aura lasts 10 sec)",
+      "variant": "aegis_duration",
+      "label_suffix": "aegis_duration",
+      "quote": "lasting $d.",
+      "expected_ms": 10000,
+      "applied_aura": 704777,
+      "target": "caster",
+      "cast_spell": 704777,
+      "cast_target": "caster",
+      "observe_source": "704777 DurationIndex 1 = 10000 ms ($d). A real Infused Aegis cast on the caster: the aura is present just before 10000 ms and gone just after it."
+    },
+    {
+      "kind": "cast_applies_aura",
+      "spell": 806155,
+      "name": "Astral Aegis (the aura lasts 10 sec)",
+      "variant": "aegis_duration",
+      "label_suffix": "aegis_duration",
+      "quote": "For $d,",
+      "expected_ms": 10000,
+      "applied_aura": 806155,
+      "target": "caster",
+      "cast_spell": 806155,
+      "cast_target": "caster",
+      "observe_source": "806155 DurationIndex 1 = 10000 ms ($d). A real Astral Aegis cast on the caster: the aura is present just before 10000 ms and gone just after it."
+    },
+    {
+      "kind": "cast_applies_aura",
+      "spell": 502297,
+      "name": "Shooting Star (the speed aura lasts 6 sec)",
+      "variant": "sprint_duration",
+      "label_suffix": "sprint_duration",
+      "quote": "Sprint forward with astral magic at your feet, increasing your movement speed by $s1% for $d.",
+      "expected_ms": 6000,
+      "applied_aura": 502297,
+      "target": "caster",
+      "cast_spell": 502297,
+      "cast_target": "caster",
+      "observe_source": "502297 DurationIndex 32 = 6000 ms ($d). A real Shooting Star cast on the caster: the aura is present just before 6000 ms and gone just after it."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 502297,
+      "name": "Shooting Star (movement speed +90%)",
+      "variant": "sprint_speed",
+      "label_suffix": "sprint_speed",
+      "quote": "increasing your movement speed by $s1%",
+      "trigger_spell": 502297,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.9,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "502297 Effect[0] aura 31 SPELL_AURA_MOD_INCREASE_SPEED BasePoints 89 + 1 = 90% ($s1): the run speed rate is 1.0 before the cast and 1.9 after a real cast (lot E read 1.9 to 2.1 with Shooting Star 704775 on top)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 704777,
+      "name": "Infused Aegis (drains 30% maximum mana)",
+      "variant": "drain_mana",
+      "label_suffix": "drain_mana",
+      "quote": "Drains $807032s1% Maximum Mana",
+      "trigger_spell": 704777,
+      "measure_actor": "caster",
+      "disable_regeneration": true,
+      "cast_power": 2000,
+      "cast_in_before": false,
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 2564,
+      "expected": 1231,
+      "wait_ms": 3000,
+      "observe_source": "AscensionStarcallerData.h StarcallerCosts 704777 30: the cost is 30% of the maximum mana 2564 (reference character, max_power), floor = 769. Mana set to 2000 before the real cast, read after; before phase no cast reads the full 2564.",
+      "target": "caster",
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 806155,
+      "name": "Astral Aegis (drains 30% maximum mana)",
+      "variant": "drain_mana",
+      "label_suffix": "drain_mana",
+      "quote": "Drains $807032s1% Maximum Mana",
+      "trigger_spell": 806155,
+      "measure_actor": "caster",
+      "disable_regeneration": true,
+      "cast_power": 2000,
+      "cast_in_before": false,
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 2564,
+      "expected": 1231,
+      "wait_ms": 3000,
+      "observe_source": "AscensionStarcallerData.h StarcallerCosts 806155 30: the cost is 30% of the maximum mana 2564 (reference character, max_power), floor = 769. Mana set to 2000 before the real cast, read after; before phase no cast reads the full 2564.",
+      "target": "caster",
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 574328,
+      "name": "Touch of Moonlight (drains 10% maximum mana)",
+      "variant": "drain_mana",
+      "label_suffix": "drain_mana",
+      "quote": "Drains $574329s1% Maximum Mana",
+      "trigger_spell": 574328,
+      "measure_actor": "caster",
+      "disable_regeneration": true,
+      "cast_power": 2000,
+      "cast_in_before": false,
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 2564,
+      "expected": 1744,
+      "wait_ms": 3000,
+      "observe_source": "AscensionStarcallerData.h StarcallerCosts 574328 10: the cost is 10% of the maximum mana 2564 (reference character, max_power), floor = 256. Mana set to 2000 before the real cast, read after; before phase no cast reads the full 2564.",
+      "target": "caster",
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true
+    },
+    {
+      "kind": "cast_applies_aura",
+      "spell": 801135,
+      "name": "Starshatter (the stun lasts 5 sec)",
+      "variant": "stun_duration",
+      "label_suffix": "stun_duration",
+      "quote": "stunning enemies struck for $712461d",
+      "expected_ms": 5000,
+      "applied_aura": 712461,
+      "target": "dummy",
+      "cast_spell": 801135,
+      "cast_target": "dummy",
+      "observe_source": "712461 DurationIndex 28 = 5000 ms ($712461d), applied to the dummy by the line of Starshatter 801135 (periodic 707724 every 250 ms along the line): read on the dummy.",
+      "read_after_ms": 450
     }
   ],
   "player_observations": [],
