@@ -4509,6 +4509,7 @@ class CostGateSpec:
     target_auras: tuple[tuple[int, int], ...] = ()
     location: dict | None = None
     cooldown_from_cast_end: bool = False
+    clear_excluding_aura: bool = False
 
 
 COST_GATE_DUMMY_ROOT = 42716
@@ -4690,6 +4691,21 @@ def cost_gate_cast_end_lead_ms(records: Records, spec: CostGateSpec, facts) -> i
     return facts.cast_time_ms + (RANGED_SLOT_CAST_MS if ranged else 0)
 
 
+def cost_gate_excluding_aura(records: Records, spec: CostGateSpec, facts) -> int | None:
+    if not spec.clear_excluding_aura:
+        return None
+    aura = int(records.field('Spell', spec.gated_spell, 'ExcludeCasterAuraSpell'))
+    if spec.resource != 'cooldown' or not aura or cost_gate_aura_removal(records, spec, facts):
+        raise ValueError(f'{spec.spell} cost_gate clear_excluding_aura clears the ExcludeCasterAuraSpell of a cooldown '
+                         f'gate\'s spell before each of its casts; {spec.gated_spell} names none, or its cooldown '
+                         f'starts on aura removal')
+    return aura
+
+
+def cost_gate_excluding_aura_steps(aura: int | None) -> list[dict]:
+    return [] if aura is None else [{'action': 'set_aura', 'actor': CASTER, 'spell': aura, 'stacks': 0}]
+
+
 def cost_gate_aura_removal(records: Records, spec: CostGateSpec, facts) -> list[dict]:
     if spec.resource != 'cooldown' or not cooldown_starts_on_aura_removal(records, spec.gated_spell, facts):
         return []
@@ -4708,6 +4724,7 @@ def cost_gate_scenario(class_file: dict, spec: CostGateSpec) -> tuple[dict, list
                                spec.gated_spell if spec.target == TARGET else None)
     base = cost_gate_base(spec, facts)
     cast_end_lead = cost_gate_cast_end_lead_ms(records, spec, facts)
+    excluding_aura = cost_gate_excluding_aura(records, spec, facts)
     if spec.after_casts and not spec.resets and (spec.resource != 'cooldown'
                                                  or not 0 <= spec.after_wait_ms < cost_gate_levels(spec, base)[1]):
         raise ValueError(f'{spec.spell} after_casts needs a cooldown gate and an after_wait_ms below the beyond wait')
@@ -4763,6 +4780,7 @@ def cost_gate_scenario(class_file: dict, spec: CostGateSpec) -> tuple[dict, list
                 + cost_gate_target_aura_steps(spec)
                 + ([] if spec.relocate_before_attempt is None
                    else [{'action': 'relocate', 'actor': CASTER, 'dx': spec.relocate_before_attempt}])
+                + cost_gate_excluding_aura_steps(excluding_aura)
                 + [{'action': 'cast', 'actor': CASTER, 'spell': spec.gated_spell, 'target': spec.target},
                    {'action': 'wait', 'ms': CAST_GATE_WAIT_MS},
                    measurement(label, CASTER, 'cast_failure', spell=spec.gated_spell)])
@@ -4870,6 +4888,7 @@ def cost_gate_scenario(class_file: dict, spec: CostGateSpec) -> tuple[dict, list
                       + cost_gate_target_aura_steps(spec)
                       + [measurement(f'{label} priming {aura}', CASTER, 'aura', spell=aura)
                          for aura, _ in spec.priming_reads]
+                      + cost_gate_excluding_aura_steps(excluding_aura)
                       + [{'action': 'cast', 'actor': CASTER, 'spell': spec.gated_spell, 'target': spec.target}]
                       + cost_gate_aura_removal(records, spec, facts)
                       + ([measurement(f'{label} cooldown', CASTER, 'cooldown_ms', spell=spec.gated_spell)]
@@ -5004,6 +5023,11 @@ def cost_gate_scenario(class_file: dict, spec: CostGateSpec) -> tuple[dict, list
     if spec.location is not None:
         from metric_delta_options import location
         location.fixtures(class_file, spec, spec.location, scenario)
+    if excluding_aura is not None:
+        scenario['contract'] += (f' {spec.gated_spell} cannot be cast while the caster has {excluding_aura} '
+                                 f'(ExcludeCasterAuraSpell), which its own cast leaves: that aura is removed (harness '
+                                 f'set_aura 0) right before every cast of {spec.gated_spell}, so each priming cast '
+                                 f'and judged attempt is refused only by the cooldown.')
     if cast_end_lead:
         scenario['contract'] += (f' {spec.gated_spell} casts for {cast_end_lead} ms and its cooldown starts when the '
                                  f'cast ends, so every attempt waits that much longer after its priming cast, and '
@@ -5042,13 +5066,20 @@ def cost_gate_spec(entry: dict) -> CostGateSpec:
                         cost_gate_area_dummies(entry), cost_gate_priming_arm_states(entry),
                         cost_gate_relocate_before_attempt(entry), cost_gate_rooted_dummy(entry),
                         cost_gate_target_auras(entry), cost_gate_location(entry),
-                        cost_gate_cooldown_from_cast_end(entry))
+                        cost_gate_cooldown_from_cast_end(entry), cost_gate_clear_excluding_aura(entry))
 
 
 def cost_gate_cooldown_from_cast_end(entry: dict) -> bool:
     raw = entry.get('cooldown_from_cast_end', False)
     if type(raw) is not bool:
         raise ValueError(f'{entry["spell"]} cost_gate cooldown_from_cast_end is a boolean, not {raw!r}')
+    return raw
+
+
+def cost_gate_clear_excluding_aura(entry: dict) -> bool:
+    raw = entry.get('clear_excluding_aura', False)
+    if type(raw) is not bool:
+        raise ValueError(f'{entry["spell"]} cost_gate clear_excluding_aura is a boolean, not {raw!r}')
     return raw
 
 
