@@ -22527,6 +22527,338 @@
       "expire_ms": 3000,
       "cast_power": 2000,
       "observe_source": "AscensionStarcaller.cpp:229-241 Consume(): a star on the target is consumed by Umbral Blade 681565 (TargetAuraSpell 804378), 804995 is cast and every Effect 165 of the helpers 804994, 504024, 706573 calls Reduce(player, MiscValue, -CalcValue x effectiveness): 504024 Effect[1] MiscValue 680703 (Fan of Knives chain) BasePoints -2001 = -2000, so 2000 ms with 807659, 805524 and 574348 absent. Fan of Knives 681545 (RecoveryTime 15000) is cast at the dummy and applies its own star; Umbral Blade is cast 1500 ms later in the treatment phase only (after_trigger_casts), and Fan of Knives is attempted again with its cooldown running: the cooldown ends 13000 ms after the first cast with the cut. The recast 13250 ms after the first cast (1500 + 11750) goes through with the consume (0) and is refused without it (67, 11750 ms after the cast): the cut is above 1750 ms."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 681565,
+      "name": "Umbral Blade (the second enemy takes 20% less damage)",
+      "variant": "falloff_two",
+      "label_suffix": "falloff_two",
+      "quote": "Each additional enemy beyond the first takes ${($f1-1)*100* -1}% less damage.",
+      "trigger_spell": 681565,
+      "weapon_set": "Warden",
+      "target": "dummy",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 238.3,
+      "cast_power": 2000,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 574165,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 23829.3,
+      "wait_ms": 2500,
+      "area_dummies": [
+        3
+      ],
+      "area_sum": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "observe_source": "681565 EffectDamageMultiplier[0] 0.8 and 574165 EffectDamageMultiplier[0] 0.8 with EffectChainTarget 8 (the tooltip $f1 = 0.8: 20% less per additional enemy): the stock chain multiplies each jump by the multiplier (Spell.cpp chain damage multiplier), so the jumps read 1, 0.8, 0.64 of the first hit (G-44, mentor M14-3). The first hit is the damage_sp read of the same cast on one dummy at 20000 spell power (13238.5, tolerance 1%); here 2 dummies stand at 3 yd and the total of 574165 over all of them is judged: 1.80 x 13238.5 = 23829.3, against 23829.3 if every extra enemy took a flat 20% less and 23167.4 if a jump took 25% less. Only the cast dummy carries the star the cast needs (TargetAuraSpell 804378); crits are off (16255 at -100%) and 823764 prevents resists."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 681565,
+      "name": "Umbral Blade (each further enemy takes 20% less than the one before)",
+      "variant": "falloff_three",
+      "label_suffix": "falloff_three",
+      "quote": "Each additional enemy beyond the first takes ${($f1-1)*100* -1}% less damage.",
+      "trigger_spell": 681565,
+      "weapon_set": "Warden",
+      "target": "dummy",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 323.0,
+      "cast_power": 2000,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 574165,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 32301.9,
+      "wait_ms": 2500,
+      "area_dummies": [
+        3,
+        3
+      ],
+      "area_sum": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "observe_source": "681565 EffectDamageMultiplier[0] 0.8 and 574165 EffectDamageMultiplier[0] 0.8 with EffectChainTarget 8 (the tooltip $f1 = 0.8: 20% less per additional enemy): the stock chain multiplies each jump by the multiplier (Spell.cpp chain damage multiplier), so the jumps read 1, 0.8, 0.64 of the first hit (G-44, mentor M14-3). The first hit is the damage_sp read of the same cast on one dummy at 20000 spell power (13238.5, tolerance 1%); here 3 dummies stand at 3 yd and the total of 574165 over all of them is judged: 2.44 x 13238.5 = 32301.9, against 34420.1 if every extra enemy took a flat 20% less and 30614.0 if a jump took 25% less. Only the cast dummy carries the star the cast needs (TargetAuraSpell 804378); crits are off (16255 at -100%) and 823764 prevents resists."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 680777,
+      "name": "Moontouched Weapons (each Aspect of the Warden copy gains 0.01 per point of maximum mana)",
+      "variant": "power1_hit",
+      "label_suffix": "power1_hit",
+      "quote": "Increases the damage of Aspect of the Warden by ${$POWER1*0.01}, scaling with maximum mana.",
+      "weapon_set": "Sentinel fixed",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_power": 2000,
+      "measure_actor": "caster",
+      "trigger_spell": 75,
+      "gate_spell": 302569,
+      "forced_roll": 801128,
+      "wait_ms": 4000,
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 801129,
+        "target": "dummy",
+        "critical": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          801128,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "after_auras": [
+        [
+          10040,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 100,
+      "expected": 200.0,
+      "expected_gain": 100.0,
+      "tolerance": 5.0,
+      "learn": [
+        680777
+      ],
+      "observe_source": "AscensionStarcaller.cpp:272-282 Aspect(): with 680777 on the caster the Aspect of the Warden copies (801129, three per proc) carry the damage of the triggering hit plus maximum mana / 100. Fixture weapon chosen for determinism (the Sentinel fixed bow, 106.607-106.607, mentor M11-2): the triggering Auto Shot hit is one number, so the per-hit maximum of 801129 (critical false, 16255 at -100%%, 823764) differs between the phases only by the bonus. QA Test +10000 HP/MP 10040 (+10000 maximum mana, read back exactly in lot S) is applied in the after phase only: +0.01 x 10000 = +100 per copy with the passive learned in both phases, +0 without it. The Aspect aura 801128 is set on the caster and its roll forced (the +1000% chance modifier)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 680777,
+      "name": "Moontouched Weapons (without the passive the copies do not gain)",
+      "variant": "power1_control",
+      "label_suffix": "power1_control",
+      "quote": "Increases the damage of Aspect of the Warden by ${$POWER1*0.01}, scaling with maximum mana.",
+      "weapon_set": "Sentinel fixed",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_power": 2000,
+      "measure_actor": "caster",
+      "trigger_spell": 75,
+      "gate_spell": 302569,
+      "forced_roll": 801128,
+      "wait_ms": 4000,
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 801129,
+        "target": "dummy",
+        "critical": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          801128,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "after_auras": [
+        [
+          10040,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 100,
+      "expected": 100.0,
+      "expected_gain": 0.0,
+      "tolerance": 3.0,
+      "learn": [],
+      "observe_source": "AscensionStarcaller.cpp:272-282 Aspect(): with 680777 on the caster the Aspect of the Warden copies (801129, three per proc) carry the damage of the triggering hit plus maximum mana / 100. Fixture weapon chosen for determinism (the Sentinel fixed bow, 106.607-106.607, mentor M11-2): the triggering Auto Shot hit is one number, so the per-hit maximum of 801129 (critical false, 16255 at -100%%, 823764) differs between the phases only by the bonus. QA Test +10000 HP/MP 10040 (+10000 maximum mana, read back exactly in lot S) is applied in the after phase only: +0.01 x 10000 = +100 per copy with the passive learned in both phases, +0 without it. The Aspect aura 801128 is set on the caster and its roll forced (the +1000% chance modifier)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 805437,
+      "name": "Pulverizing Blade (a stack applied at 300 more Intellect adds 10% of it to the Starsunder hit)",
+      "variant": "int_stack",
+      "label_suffix": "int_stack",
+      "quote": "@s:704171:0@",
+      "weapon_set": "Warden fixed",
+      "target": "dummy",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_power": 2000,
+      "wait_ms": 2500,
+      "trigger_spell": 802473,
+      "gate_spell": 302569,
+      "measure_actor": "caster",
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 802473,
+        "target": "dummy",
+        "critical": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          805436,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          60234,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "after_auras": [
+        [
+          805436,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          60234,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 100,
+      "expected": 127,
+      "expected_gain": 27,
+      "tolerance": 1.5,
+      "observe_source": "The flat modifier of Pulverizing 805436 (Effect[0] aura 107 SPELLMOD_EFFECT1 on Starsunder, class mask word 1 131072; AscensionStarcallerContracts.cpp:354-357 adds 10%% of the caster's Intellect to its amount, computed when the stack is applied). Fixture weapon chosen for determinism, not the spec weapon: War Staff 2535 is replaced by Aroy Arcane Staff r1 600071 (staff, 40-40, 3000 ms, no stats), so the weapon roll of the Starsunder hit is one number. Greatness 60234 (+300 Intellect, DBC BasePoints 299 + 1) is on the caster at the read in both phases, so the maximum-mana term of Starsunder (0.042 x maximum mana) is the same: in the before phase the stack is set first (Intellect 105: amount 10) and Greatness after it, in the after phase Greatness first and the stack after it (Intellect 405: amount 40). The after hit gains 30 more flat damage in the weapon part, which enters before the 90%% weapon percent effect (SpellEffects.cpp:4743-4762, weapon_percent_before_flat empty) and, the strike being an Arcane spell, no armor: 30 x 0.9 = 27. Thundering Strikes 16255 at -100%% and 823764 keep the hit plain."
     }
   ],
   "player_observations": [],
@@ -22614,6 +22946,46 @@
         "min_damage": 84.53,
         "max_damage": 119.41,
         "speed_ms": 3300,
+        "inventory_type": 17,
+        "normalized_speed": 3.3,
+        "skill_line": 136
+      },
+      "off_hand": null,
+      "ranged": null
+    },
+    "Sentinel fixed": {
+      "main_hand": {
+        "item": 2027,
+        "slot": 15,
+        "subclass": 7,
+        "min_damage": 17.25,
+        "max_damage": 28.75,
+        "speed_ms": 2300,
+        "inventory_type": 13,
+        "normalized_speed": 2.4,
+        "skill_line": 43
+      },
+      "off_hand": null,
+      "ranged": {
+        "item": 18482,
+        "slot": 17,
+        "subclass": 2,
+        "min_damage": 106.607,
+        "max_damage": 106.607,
+        "speed_ms": 3000,
+        "inventory_type": 15,
+        "normalized_speed": 2.8,
+        "skill_line": 45
+      }
+    },
+    "Warden fixed": {
+      "main_hand": {
+        "item": 600071,
+        "slot": 15,
+        "subclass": 10,
+        "min_damage": 40.0,
+        "max_damage": 40.0,
+        "speed_ms": 3000,
         "inventory_type": 17,
         "normalized_speed": 3.3,
         "skill_line": 136
