@@ -575,29 +575,513 @@
       "setup_wait_ms": 1600
     },
     {
-      "kind": "critical_block_rate",
-      "spell": 573066,
-      "name": "Demonic Bulwark (30% critical block rate)",
-      "variant": "crit_block_rate",
-      "label_suffix": "crit_block_rate",
-      "quote": "Your successful blocks now have a $s1% chance to critically block for twice the normal amount.",
-      "gate_spell": 573066,
-      "expected_pct": 30,
-      "shield_item": 2451,
-      "striker_entry": 36,
-      "strikers": 10,
-      "striker_auras": [
-        42716,
-        62531,
-        2116852,
-        35785
+      "kind": "metric_delta",
+      "spell": 301302,
+      "name": "Shieldgore (Infernal Strike is cast as Shieldgore)",
+      "variant": "transform",
+      "label_suffix": "transform",
+      "quote": "Transforms your Infernal Strike into Shieldgore.",
+      "target": "caster",
+      "metric": "temporary_spell_replacement",
+      "fields": {
+        "spell": 801016
+      },
+      "before_expected": 801016,
+      "expected": 806874,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionTalentReplacementData.h: row of class 17, specialization 17 for talent 301302 over 801016; the replacement read is Player::GetTemporarySpellReplacement(801016) 1500 ms after a real learn of 301302; control: the plain spell before the learn.",
+      "trigger_spell": 60235,
+      "gate_spell": 301302,
+      "learn": [
+        801016
       ],
-      "window_ms": 10000,
-      "control_windows": 1,
-      "treatment_windows": 15,
-      "parts": 6,
-      "setup_wait_ms": 1000,
-      "observe_source": "573066 Effect[0] aura 253 SPELL_AURA_MOD_CRIT_BLOCK_CHANCE BasePoints 29 + 1 = 30% ($s1): ten stationary strikers hit the shield-wielding caster in a control window without the passive and in treatment windows with it; the share of blocks that block for twice the amount is judged against 30%."
+      "specialization": 17,
+      "measure_actor": "caster",
+      "unlearn_after_specialization": [
+        301302,
+        804353,
+        806869,
+        806870,
+        806871,
+        806872,
+        806873,
+        806874
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 807587,
+      "name": "Hellfire Bellows (Flames of Xoroth is cast as Hellfire Bellows)",
+      "variant": "transform",
+      "label_suffix": "transform",
+      "quote": "Transforms your Flames of Xoroth into Hellfire Bellows.",
+      "target": "caster",
+      "metric": "temporary_spell_replacement",
+      "fields": {
+        "spell": 801059
+      },
+      "before_expected": 801059,
+      "expected": 520292,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionTalentReplacementData.h: row of class 17, specialization 17 for talent 807587 over 801059; the replacement read is Player::GetTemporarySpellReplacement(801059) 1500 ms after a real learn of 807587; control: the plain spell before the learn.",
+      "trigger_spell": 60235,
+      "gate_spell": 807587,
+      "learn": [
+        801059
+      ],
+      "specialization": 17,
+      "measure_actor": "caster"
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804014,
+      "name": "Hellwrath (Demon's Blood maximum stacks)",
+      "variant": "stacks",
+      "label_suffix": "stacks",
+      "quote": "Your Demon's Blood can now stack $s1 additional times",
+      "trigger_spell": 60235,
+      "gate_spell": 804014,
+      "target": "caster",
+      "metric": "spell_max_stacks",
+      "fields": {
+        "spell": 800999
+      },
+      "before_expected": 10,
+      "expected": 15,
+      "expected_gain": 5,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "804014 Effect[0] aura 107 SPELLMOD_MAX_AURA_STACKS (misc 31) BasePoints 4 + 1 = 5 ($s1) on Demon's Blood 800999 (StackAmount 10) (Spell.dbc)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 706754,
+      "name": "Imp Gang Boss (additional imps)",
+      "variant": "imps",
+      "label_suffix": "imps",
+      "quote": "Your Call: Hellfire Imp now summons $s1 additional imps.",
+      "target": "caster",
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 50301
+      },
+      "before_expected": 1,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 13000,
+      "void_on_cast_failure": true,
+      "observe_source": "706754 Effect[0] aura 107 SPELLMOD_EFFECT1 (misc 3) BasePoints 1 + 1 = 2 ($s1) on Call: Hellfire Imp 804883 (Beckon 1 imp, $805966s1): 1 imp before the learn, 3 after (Spell.dbc).",
+      "trigger_spell": 804883,
+      "gate_spell": 706754,
+      "learn": [
+        804883
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804883,
+      "name": "Call: Hellfire Imp (+2 Demonfire)",
+      "variant": "demonfire",
+      "label_suffix": "demonfire",
+      "quote": "Generates 2 Demonfire",
+      "target": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 500906
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "804883 tooltip header 'Generates 2 Demonfire': Demonfire 500906 stacks 800 ms after one cast, none before.",
+      "phase_auras": [
+        [
+          500906,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "trigger_spell": 804883,
+      "cast_in_before": false,
+      "learn": [
+        804883
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804883,
+      "name": "Call: Hellfire Imp (1 imp)",
+      "variant": "imp",
+      "label_suffix": "imp",
+      "quote": "Beckon $805966s1 Hellfire Imp",
+      "target": "caster",
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 50301
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "804883 Effect[0] TRIGGER_SPELL_WITH_VALUE 805966 BasePoints 0 + 1 = 1 ($805966s1) SUMMON of entry 50301 (Spell.dbc).",
+      "trigger_spell": 804883,
+      "cast_in_before": false,
+      "learn": [
+        804883
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804883,
+      "name": "Call: Hellfire Imp (+20 Rage)",
+      "variant": "rage",
+      "label_suffix": "rage",
+      "quote": "and generate $/10;S3 Rage",
+      "target": "caster",
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 804883
+      },
+      "before_expected": 0,
+      "expected": 200,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "804883 Effect[2] SPELL_EFFECT_ENERGIZE Rage BasePoints 199 + 1 = 200 tenths = 20 Rage ($/10;S3) (Spell.dbc).",
+      "disable_regeneration": true,
+      "phase_power": [
+        1,
+        0,
+        0
+      ],
+      "phase_power_in_uncast_before": true,
+      "trigger_spell": 804883,
+      "cast_in_before": false,
+      "learn": [
+        804883
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804340,
+      "name": "Imp Guards (1 imp: Strength)",
+      "variant": "strength1",
+      "label_suffix": "strength1",
+      "quote": "Each Hellfire Imp now reduces your damage taken by $302574s1% and increases your Strength by $302573s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 804340,
+      "target": "caster",
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 0
+      },
+      "before_expected": 128,
+      "expected": 131.84,
+      "expected_gain": 3.8400000000000034,
+      "tolerance": 1.0,
+      "wait_ms": 500,
+      "expire_ms": 13000,
+      "observe_source": "302573 Effect[0] SPELLMOD_EFFECT1 on 804340 Effect[1] aura 80: BasePoints 2 + 1 = 3% ($302573s1) per Hellfire Imp, 1 imp(s) from Call: Hellfire Imp (Spell.dbc).",
+      "learn": [
+        804883
+      ],
+      "setup_casts": [
+        804883
+      ],
+      "setup_wait_ms": 1600
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804340,
+      "name": "Imp Guards (2 imps: Strength)",
+      "variant": "strength2",
+      "label_suffix": "strength2",
+      "quote": "Each Hellfire Imp now reduces your damage taken by $302574s1% and increases your Strength by $302573s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 804340,
+      "target": "caster",
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 0
+      },
+      "before_expected": 128,
+      "expected": 135.68,
+      "expected_gain": 7.680000000000007,
+      "tolerance": 1.0,
+      "wait_ms": 500,
+      "expire_ms": 13000,
+      "observe_source": "302573 Effect[0] SPELLMOD_EFFECT1 on 804340 Effect[1] aura 80: BasePoints 2 + 1 = 3% ($302573s1) per Hellfire Imp, 2 imp(s) from Call: Hellfire Imp (Spell.dbc).",
+      "learn": [
+        804883
+      ],
+      "setup_casts": [
+        804883,
+        804883
+      ],
+      "setup_wait_ms": 1600
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 805678,
+      "name": "Demonic Grit 805678 (summons' health)",
+      "variant": "grit_health",
+      "label_suffix": "grit_health",
+      "quote": "Grant your summons demonic grit, increasing their total health by $s1%",
+      "target": "caster",
+      "metric": "owned_creature_max_health",
+      "fields": {
+        "entry": 50301
+      },
+      "before_expected": 1,
+      "expected": 1.15,
+      "tolerance": 0.002,
+      "wait_ms": 3000,
+      "expire_ms": 13000,
+      "void_on_cast_failure": true,
+      "observe_source": "805678 Effect[0] SPELL_EFFECT_ASCENSION_APPLY_AURA_TO_SUMMONS aura 133 BasePoints 14 + 1 = 15% ($s1) (Spell.dbc).",
+      "trigger_spell": 805678,
+      "cast_in_before": false,
+      "learn": [
+        804883,
+        805678
+      ],
+      "setup_casts": [
+        804883
+      ],
+      "setup_in_before": true,
+      "setup_wait_ms": 800,
+      "expected_ratio": 1.15
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 807898,
+      "name": "Demonic Grit 807898 (summons' health)",
+      "variant": "grit_health",
+      "label_suffix": "grit_health",
+      "quote": "Grant your summons demonic grit, increasing their total health by $s1%",
+      "target": "caster",
+      "metric": "owned_creature_max_health",
+      "fields": {
+        "entry": 50301
+      },
+      "before_expected": 1,
+      "expected": 1.3,
+      "tolerance": 0.002,
+      "wait_ms": 3000,
+      "expire_ms": 13000,
+      "void_on_cast_failure": true,
+      "observe_source": "807898 Effect[0] SPELL_EFFECT_ASCENSION_APPLY_AURA_TO_SUMMONS aura 133 BasePoints 29 + 1 = 30% ($s1) (Spell.dbc).",
+      "trigger_spell": 807898,
+      "cast_in_before": false,
+      "learn": [
+        804883,
+        807898
+      ],
+      "setup_casts": [
+        804883
+      ],
+      "setup_in_before": true,
+      "setup_wait_ms": 800,
+      "expected_ratio": 1.3
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804014,
+      "name": "Hellwrath (Black Shield absorb per Demon's Blood stack)",
+      "variant": "shield_stack",
+      "label_suffix": "shield_stack",
+      "quote": "and each stack now increases the absorption amount of Black Shield by $s2%.",
+      "target": "caster",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 805680,
+        "effect": 0
+      },
+      "before_expected": 1,
+      "expected": 1.0333333333333334,
+      "tolerance": 0.002,
+      "wait_ms": 500,
+      "expire_ms": 10000,
+      "void_on_cast_failure": true,
+      "observe_source": "804014 Effect[1] SPELLMOD_EFFECT1 BasePoints 0 + 1 = 1 ($s2); Black Shield 805679 'increased by $800999s3% per Demon's Blood stack' (800999 Effect[2] BasePoints 19 + 1 = 20% per stack): ten stacks consumed absorb base x (1 + 10 x 0.20) before and base x (1 + 10 x 0.21) after the learn, ratio 3.1 / 3.0.",
+      "trigger_spell": 805679,
+      "gate_spell": 804014,
+      "learn": [
+        805679
+      ],
+      "phase_auras": [
+        [
+          800999,
+          10,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expected_ratio": 1.0333333333333334
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 560828,
+      "name": "Hellfire Sieger (Black Shield at 30% health)",
+      "variant": "shield_below",
+      "label_suffix": "shield_below",
+      "quote": "Doubles the absorption of Black Shield while below 35% health.",
+      "target": "caster",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 805680,
+        "effect": 0
+      },
+      "before_expected": 1,
+      "expected": 2.0,
+      "tolerance": 0.002,
+      "wait_ms": 500,
+      "expire_ms": 10000,
+      "void_on_cast_failure": true,
+      "observe_source": "560828 Effect[0] aura 112 BasePoints 99 + 1 = 100% (doubles) on Black Shield 805679; the shield aura 805680 amount read after a cast at 30% health (fixture 10000 maximum), before and after a real learn: ratio 2.0.",
+      "trigger_spell": 805679,
+      "gate_spell": 560828,
+      "learn": [
+        805679
+      ],
+      "phase_auras": [
+        [
+          800999,
+          10,
+          "caster",
+          "caster"
+        ]
+      ],
+      "caster_health_pct": 30,
+      "disable_regeneration": true,
+      "expected_ratio": 2.0
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 560828,
+      "name": "Hellfire Sieger (Black Shield at 50% health)",
+      "variant": "shield_above",
+      "label_suffix": "shield_above",
+      "quote": "Doubles the absorption of Black Shield while below 35% health.",
+      "target": "caster",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 805680,
+        "effect": 0
+      },
+      "before_expected": 1,
+      "expected": 1.0,
+      "tolerance": 0.002,
+      "wait_ms": 500,
+      "expire_ms": 10000,
+      "void_on_cast_failure": true,
+      "observe_source": "560828 Effect[0] aura 112 BasePoints 99 + 1 = 100% (doubles) on Black Shield 805679; the shield aura 805680 amount read after a cast at 50% health (fixture 10000 maximum), before and after a real learn: ratio 1.0.",
+      "trigger_spell": 805679,
+      "gate_spell": 560828,
+      "learn": [
+        805679
+      ],
+      "phase_auras": [
+        [
+          800999,
+          10,
+          "caster",
+          "caster"
+        ]
+      ],
+      "caster_health_pct": 50,
+      "disable_regeneration": true,
+      "expected_ratio": 1.0
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 805677,
+      "name": "Sacrificial Circle (15% of maximum health)",
+      "variant": "heal_max_health",
+      "label_suffix": "heal_max_health",
+      "quote": "healing you $s2% of your maximum health,",
+      "target": "caster",
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 805677
+      },
+      "before_expected": 0,
+      "expected": 0.15,
+      "tolerance": 0.002,
+      "wait_ms": 1000,
+      "expire_ms": 13000,
+      "void_on_cast_failure": true,
+      "observe_source": "805677 Effect[1] SPELL_EFFECT_HEAL_PCT BasePoints 14 + 1 = 15% ($s2) of the maximum health (Spell.dbc).",
+      "ratio_to_metric": {
+        "metric": "max_health",
+        "fields": {}
+      },
+      "trigger_spell": 805677,
+      "cast_in_before": false,
+      "learn": [
+        805677,
+        804883
+      ],
+      "setup_casts": [
+        804883
+      ],
+      "setup_in_before": true,
+      "setup_wait_ms": 2500,
+      "caster_health_pct": 50,
+      "disable_regeneration": true
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 805677,
+      "name": "Sacrificial Circle (25% of the imp's maximum health)",
+      "variant": "heal_imp",
+      "label_suffix": "heal_imp",
+      "quote": "plus an additional amount equal to 25% of each of your Hellfire Imp's maximum health.",
+      "target": "caster",
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 706753
+      },
+      "before_expected": 0,
+      "expected": 0.25,
+      "tolerance": 0.002,
+      "wait_ms": 1000,
+      "expire_ms": 13000,
+      "void_on_cast_failure": true,
+      "observe_source": "805677 tooltip literal 25% of each sacrificed imp's maximum health: the heal event of the sacrifice spell 706753 over the imp's maximum health read before the cast.",
+      "ratio_to_metric": {
+        "metric": "owned_creature_max_health",
+        "fields": {
+          "entry": 50301
+        }
+      },
+      "trigger_spell": 805677,
+      "cast_in_before": false,
+      "learn": [
+        805677,
+        804883
+      ],
+      "setup_casts": [
+        804883
+      ],
+      "setup_in_before": true,
+      "setup_wait_ms": 2500,
+      "caster_health_pct": 50,
+      "disable_regeneration": true
     }
   ],
   "player_observations": [],
