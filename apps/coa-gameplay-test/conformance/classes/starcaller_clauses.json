@@ -3536,12 +3536,14 @@
     "clause": "Strike an enemy for $s1% Weapon Damage plus ${($m2+0)/($m1/100)}",
     "labels": [
       "502292 effect_value e0 #0",
-      "502292 effect_value #1",
       "502292 behaviour_hit_ratio flat_after_percent",
       "502292 behaviour_metric_delta flat_after_percent_ap"
     ],
     "kind": "claim",
-    "reason": "Counted pair p10c of lane F (runs 1 and 2, exit 0, no flip, worldserver 9336de086d71 = commits e27020b765, 7c7a288a29, 2f45dd4524; 35/35 ok in each run). Owner ruling Q-sc-5 A (2026-12-02, ADR 0019): Celestial Strike adds Effect[1] (152 + 1..23) after the 105%. flat_after_percent (Lunar Combatant learned, +1000 spell power = +1000 weapon damage in the treatment arm) ratio 5.4509 / 5.5314 against 5.497 (flag on; flag off 5.344), 99% intervals +437% to +453.1% and +444.3% to +462% of bonus, both above the flag-off +434.4%; pre-fix 1.9008 / 1.9245 (the 0.2 factor). flat_after_percent_ap 107 / 107. Status 2 text-align: the text shows $m2/($m1/100) (145.71 at level 60) as the flat part; the server adds $m2 (153 to 175 with the roll) after the weapon percent, which equals 105% of (weapon + 145.71) but not the plain reading \"plus 145.71\"; the client text is aligned in a separate change (text-align.md: show $m2). The data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit."
+    "reason": "Counted pair p10c of lane F (runs 1 and 2, exit 0, no flip, worldserver 9336de086d71 = commits e27020b765, 7c7a288a29, 2f45dd4524; 35/35 ok in each run). Owner ruling Q-sc-5 A (2026-12-02, ADR 0019): Celestial Strike adds Effect[1] (152 + 1..23) after the 105%. flat_after_percent (Lunar Combatant learned, +1000 spell power = +1000 weapon damage in the treatment arm) ratio 5.4509 / 5.5314 against 5.497 (flag on; flag off 5.344), 99% intervals +437% to +453.1% and +444.3% to +462% of bonus, both above the flag-off +434.4%; pre-fix 1.9008 / 1.9245 (the 0.2 factor). flat_after_percent_ap 107 / 107. Status 2 text-align: the text shows $m2/($m1/100) (145.71 at level 60) as the flat part; the server adds $m2 (153 to 175 with the roll) after the weapon percent, which equals 105% of (weapon + 145.71) but not the plain reading \"plus 145.71\"; the client text is aligned in a separate change (text-align.md: show $m2). The data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit. The data label 502292 effect_value #1 is dropped: the flat part is the expression $m2/($m1/100), which the label reader does not model; the behaviour labels flat_after_percent and flat_after_percent_ap measure the delivered amount, and the claim counts at status 2 through the ruling.",
+    "dropped_labels": [
+      "502292 effect_value #1"
+    ]
   },
   {
     "spell": 502292,
