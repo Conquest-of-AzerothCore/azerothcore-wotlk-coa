@@ -216,7 +216,7 @@ void Refresh(Player* player)
     if (AuraEffect* effect = player->GetAuraEffect(704186, EFFECT_0))
         effect->ChangeAmount(Amount(704186) + 10 * Count(player, 500906));
     if (AuraEffect* effect = player->GetAuraEffect(704953, EFFECT_0))
-        effect->ChangeAmount(Count(player, 500906));
+        effect->ChangeAmount(Count(player, 800999));
 
     scale(573075, player->HasAura(573035) ? player->GetUInt32Value(PLAYER_FIELD_COMBAT_RATING_1 + CR_BLOCK) / 2 : 0);
     if (player->HasAura(706502) && !player->HasSpell(504581))
