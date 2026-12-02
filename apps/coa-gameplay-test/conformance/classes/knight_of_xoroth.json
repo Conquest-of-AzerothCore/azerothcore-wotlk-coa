@@ -5725,6 +5725,77 @@
       "tolerance": 0,
       "wait_ms": 3500,
       "observe_source": "Hellbound Leash 804168 Effect[1] aura 81 SPLIT_DAMAGE_PCT, EffectBasePoints 19 + 1 = 20 ($s2), read as the aura amount on Rathorian 3470 (Demon) after a real cast. The redirected damage itself is not read: no actor of the harness can damage a charmed creature (observation, tool gap)."
+    },
+    {
+      "spell": 803185,
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "trigger_spell": 803185,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "dummy_distance": 8.0,
+      "metric": "distance_2d",
+      "fields": {
+        "target": "caster"
+      },
+      "before_expected": 8.0,
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "quote": "Enemies that cannot be stunned or rooted cannot be dragged.",
+      "name": "Chains of Malice (a stunnable enemy is dragged to the caster)",
+      "variant": "drag_control",
+      "label_suffix": "drag_control",
+      "expected": 3.0,
+      "after_at_least": 0.0,
+      "after_at_most": 6.0,
+      "tolerance": 0.01,
+      "observe_source": "Chains of Malice 803185 Effect[1] periodic trigger of 803186 Claw Grab (PULL_TOWARDS_DEST, mechanic 6) and Effect[2] MOD_STUN; the dummy (Harvest Golem 36, no stun or root immunity) placed 8.0 yd from the Knight reads 8 yd before the cast and 3 yd after it (distance_2d to the caster)."
+    },
+    {
+      "spell": 803185,
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "trigger_spell": 803185,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "dummy_distance": 8.0,
+      "metric": "distance_2d",
+      "fields": {
+        "target": "caster"
+      },
+      "before_expected": 8.0,
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "quote": "Enemies that cannot be stunned or rooted cannot be dragged.",
+      "name": "Chains of Malice (an enemy immune to stun and root is not dragged)",
+      "variant": "drag_immune",
+      "label_suffix": "drag_immune",
+      "target_entry": 15725,
+      "expected": 8.0,
+      "tolerance": 0.5,
+      "observe_source": "Same cast on Claw Tentacle 15725, whose creature_immunities row -160 has the STUN (2048), ROOT (64) and GRIP (32) mechanic bits set: it stays at 8 yd. The fixture is immune to all three mechanics at once, so the read does not separate which of stun, root or grip immunity blocks the drag; the claim names stun and root."
     }
   ],
   "player_observations": [],
