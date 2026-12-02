@@ -1126,7 +1126,19 @@
           "caster"
         ]
       ],
-      "observe_source": "Hellrider 803889 Effect[0] aura 31 SPELL_AURA_MOD_INCREASE_SPEED, BasePoints 9 + 1 = 10% (); 5 Demonfire consumed give x2 = 20%, so the run speed rate of the unmounted caster reads 1.2 after the cast (Demonfire set to 5 stacks before the cast)."
+      "observe_source": "Hellrider 803889 Effect[0] aura 31 SPELL_AURA_MOD_INCREASE_SPEED, BasePoints 9 + 1 = 10 percent; 5 Demonfire consumed give x2 = 20%, so the run speed rate of the unmounted caster reads 1.2 after the cast (Demonfire set to 5 stacks before the cast)."
+    },
+    {
+      "spell": 807247,
+      "name": "Hellbound Charge (2 charges, 60 sec recharge)",
+      "kind": "charge_recharge",
+      "quote": "2 Charges, 60 sec recharge",
+      "max_charges": 2,
+      "recharge_ms": 60000,
+      "target": "caster",
+      "cancel_auras": [
+        807248
+      ]
     }
   ],
   "player_observations": [],
