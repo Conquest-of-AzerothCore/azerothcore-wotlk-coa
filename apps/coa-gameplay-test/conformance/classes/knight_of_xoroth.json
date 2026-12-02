@@ -283,9 +283,111 @@
   "rotation": [],
   "stack": [],
   "behaviours": [
-    {"spell": 801067, "kind": "metric_delta", "name": "Imprison (lasts 6 sec on a Demon player)", "variant": "duration_player", "label_suffix": "duration_player", "quote": "Imprison a Demon for $d (6 sec vs players), banishing them", "trigger_spell": 801067, "target": "enemy", "measure_actor": "enemy", "enemy_player_race": 2, "enemy_player_class": 9, "enemy_casts_before": [47241], "cast_in_before": false, "phase_auras": [[823764, 1, "caster", "caster"]], "metric": "aura_duration_ms", "fields": {"spell": 801067, "caster": "caster"}, "before_expected": 0, "expected": 6000, "tolerance": 1500, "wait_ms": 1800, "expire_ms": 500, "void_on_cast_failure": true, "observe_source": "Imprison 801067 DurationIndex 9 = 30000 ms on a creature and 6 sec against players by the tooltip: an enemy player Warlock in Metamorphosis 47241 (creature type Demon) is the target; the remaining duration is read after the cast time."},
-    {"spell": 804168, "kind": "metric_delta", "name": "Hellbound Leash (lasts 8 sec on a Demon player)", "variant": "duration_player", "label_suffix": "duration_player", "quote": "forcing it to do your bidding for $d (8 sec vs players).", "trigger_spell": 804168, "target": "enemy", "measure_actor": "enemy", "enemy_player_race": 2, "enemy_player_class": 9, "enemy_casts_before": [47241], "cast_in_before": false, "cast_power": 1000, "phase_auras": [[823764, 1, "caster", "caster"]], "metric": "aura_duration_ms", "fields": {"spell": 804168, "caster": "caster"}, "before_expected": 0, "expected": 8000, "tolerance": 1500, "wait_ms": 3300, "expire_ms": 500, "void_on_cast_failure": true, "observe_source": "Hellbound Leash 804168 DurationIndex 5 = 300000 ms on a creature and 8 sec against players by the tooltip: an enemy player Warlock in Metamorphosis 47241 (creature type Demon) is the target; the remaining duration is read after the cast time."},
-    {"spell": 807247, "kind": "metric_delta", "name": "Hellbound Charge (the Mounted Combat abilities are refused while riding)", "variant": "blocks_mounted_combat", "label_suffix": "blocks_mounted_combat", "quote": "Usable while indoors, but you cannot use your", "trigger_spell": 804702, "target": "caster", "measure_actor": "caster", "gate_spell": 807247, "after_auras": [[807248, 1, "caster", "caster"]], "metric": "cast_failure", "fields": {"spell": 804702}, "before_expected": 0, "expected": 22, "tolerance": 0, "wait_ms": 500, "expire_ms": 2000, "observe_source": "AscensionXorothAbilities.cpp OnSpellCheckCast refuses Dreadrider's Stomp 804702 with SPELL_FAILED_CASTER_AURASTATE (22) while the caster holds the Hellbound Charge ride 807248, which the cast of 807247 adds (OnSpellCast). The Warsteed 804703 (804702 CasterAuraSpell) is set before each Stomp. The ride is a fixture because a real Hellbound Charge cannot land while the Warsteed is up: 807247 lacks SPELL_ATTR0_ALLOW_WHILE_MOUNTED and is refused SPELL_FAILED_NOT_MOUNTED (64), and within the global cooldown of the first Stomp it is refused SPELL_FAILED_NOT_READY (67); cast unmounted it adds 807248 (lane F3 diagnosis g1/g2). expire_ms 2000 clears the 1500 ms global cooldown of the first Stomp. The indoors half is not testable (no indoor map)."},
+    {
+      "spell": 801067,
+      "kind": "metric_delta",
+      "name": "Imprison (lasts 6 sec on a Demon player)",
+      "variant": "duration_player",
+      "label_suffix": "duration_player",
+      "quote": "Imprison a Demon for $d (6 sec vs players), banishing them",
+      "trigger_spell": 801067,
+      "target": "enemy",
+      "measure_actor": "enemy",
+      "enemy_player_race": 2,
+      "enemy_player_class": 9,
+      "enemy_casts_before": [
+        47241
+      ],
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 801067,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 6000,
+      "tolerance": 1500,
+      "wait_ms": 1800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Imprison 801067 DurationIndex 9 = 30000 ms on a creature and 6 sec against players by the tooltip: an enemy player Warlock in Metamorphosis 47241 (creature type Demon) is the target; the remaining duration is read after the cast time."
+    },
+    {
+      "spell": 804168,
+      "kind": "metric_delta",
+      "name": "Hellbound Leash (lasts 8 sec on a Demon player)",
+      "variant": "duration_player",
+      "label_suffix": "duration_player",
+      "quote": "forcing it to do your bidding for $d (8 sec vs players).",
+      "trigger_spell": 804168,
+      "target": "enemy",
+      "measure_actor": "enemy",
+      "enemy_player_race": 2,
+      "enemy_player_class": 9,
+      "enemy_casts_before": [
+        47241
+      ],
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 804168,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 8000,
+      "tolerance": 1500,
+      "wait_ms": 3300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Hellbound Leash 804168 DurationIndex 5 = 300000 ms on a creature and 8 sec against players by the tooltip: an enemy player Warlock in Metamorphosis 47241 (creature type Demon) is the target; the remaining duration is read after the cast time."
+    },
+    {
+      "spell": 807247,
+      "kind": "metric_delta",
+      "name": "Hellbound Charge (the Mounted Combat abilities are refused while riding)",
+      "variant": "blocks_mounted_combat",
+      "label_suffix": "blocks_mounted_combat",
+      "quote": "Usable while indoors, but you cannot use your",
+      "trigger_spell": 804702,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_spell": 807247,
+      "after_auras": [
+        [
+          807248,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 804702
+      },
+      "before_expected": 0,
+      "expected": 22,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "observe_source": "AscensionXorothAbilities.cpp OnSpellCheckCast refuses Dreadrider's Stomp 804702 with SPELL_FAILED_CASTER_AURASTATE (22) while the caster holds the Hellbound Charge ride 807248, which the cast of 807247 adds (OnSpellCast). The Warsteed 804703 (804702 CasterAuraSpell) is set before each Stomp. The ride is a fixture because a real Hellbound Charge cannot land while the Warsteed is up: 807247 lacks SPELL_ATTR0_ALLOW_WHILE_MOUNTED and is refused SPELL_FAILED_NOT_MOUNTED (64), and within the global cooldown of the first Stomp it is refused SPELL_FAILED_NOT_READY (67); cast unmounted it adds 807248 (lane F3 diagnosis g1/g2). expire_ms 2000 clears the 1500 ms global cooldown of the first Stomp. The indoors half is not testable (no indoor map)."
+    },
     {
       "kind": "metric_delta",
       "weapon_set": "Hellfire",
@@ -10681,6 +10783,203 @@
       "tolerance": 0,
       "void_on_cast_failure": true,
       "observe_source": "707840 ProcChance 10 ($h): AscensionXoroth.cpp:157-165 and 170-171: Blood() (called for every stack of Demon's Blood 800999 the Bloodied Blade 800997 proc grants on melee Physical damage, AscensionXorothEvents.cpp:179-183) rolls Chance(player, 707840), the DBC ProcChance, and unleashes the active Pestilence at half strength. 450 swing intervals of auto attacks at the dummy with 800997 learned and Pestilence of Death 801054 set, before the learn (0 casts of Unleash Death 801055) and after it: at about 400 landed hits the expected 10% gives 40 casts; the judge accepts 3 to 50 (a Poisson tail below 1e-5 at both ends), so the existence and the order of the rate are proven, not its percentage points (the data label proves the 10 of the $h token)."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "trigger_spell": 800168,
+      "wait_ms": 300,
+      "expire_ms": 4000,
+      "spell": 704973,
+      "name": "Stoke the Flames (Skulltaker with 6 Demonfire deals 30% more Fire damage)",
+      "variant": "fire_copy",
+      "label_suffix": "fire_copy",
+      "quote": "Skulltaker used with 6 Demonfire now deals an additional $s1% Fire damage.",
+      "gate_spell": 704973,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 704974,
+        "target": "dummy"
+      },
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 800168,
+          "target": "dummy"
+        },
+        "increments": true
+      },
+      "before_expected": 0,
+      "expected": 0.324,
+      "tolerance": 0.0162,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          500906,
+          6,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          984954,
+          0,
+          -1000
+        ]
+      ],
+      "observe_source": "704973 Effect[0] aura 354 BasePoints 29 + 1 = 30 ($s1); AscensionXorothAbilities.cpp copies damage * 30 / 100 of a Skulltaker 800168 cast that consumed 6 Demonfire as the Fire hit 704974 (Copy, base points). 704974 has SPELL_ATTR3_IGNORE_CASTER_MODIFIERS and cannot crit, so only the target's taken modifiers apply; Skulltaker 800168 Effect[1] aura 271 SPELL_AURA_MOD_DAMAGE_FROM_CASTER BasePoints 7 + 1 = +8% damage taken from the caster, applied by the Skulltaker hit itself: the copy is cast after it and receives it, the Skulltaker hit that carries it did not (mentor ruling M-5-A3). Expected copy over the Skulltaker hit 0.30 x 1.08 = 0.324, band 5% of the value. Spell penetration 823764 and a crit lock (984954 -1000) in both phases; 0 before the learn.",
+      "observe_note": "ratio of the increase of the 704974 total to the increase of the 800168 total over the after phase"
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "trigger_spell": 800168,
+      "wait_ms": 500,
+      "expire_ms": 2500,
+      "spell": 807144,
+      "name": "Brimstone Striker (Stoke the Flames cuts the Juggernaut cooldown by 4 sec)",
+      "variant": "juggernaut_cut",
+      "label_suffix": "juggernaut_cut",
+      "quote": "Damage dealt by Stoke the Flames now reduces the cooldown of Sever and Juggernaut by $/1000;807165s1 sec.",
+      "gate_spell": 807144,
+      "learn": [
+        800168,
+        704973,
+        520294
+      ],
+      "setup_casts": [
+        520294
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          500906,
+          6,
+          "caster",
+          "caster"
+        ],
+        [
+          800999,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "server_packet_u32",
+      "fields": {
+        "opcode": 1169,
+        "row": 520294,
+        "index": 3
+      },
+      "before_expected": -1,
+      "expected": 4294963296,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "807144 Effect[0] aura 42 trigger 807165 (Brimstone Imps) Effect[0] and Effect[1] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN BasePoints -4001 + 1 = -4000 ms ($/1000;807165s1 = 4 sec) on Sever 500904 (misc) and Juggernaut 520294; AscensionXorothAbilities.cpp: Skulltaker 800168 that consumed 6 Demonfire with 704973 known calls Reduce on both (Player::ModifySpellCooldown, which sends SMSG_MODIFY_COOLDOWN with the signed change when the remaining cooldown exceeds it, and clears the cooldown otherwise). Juggernaut 520294 (RecoveryTime 120000 ms) is cast first in both phases so its cooldown runs; Skulltaker with 6 Demonfire follows. The change word of the SMSG_MODIFY_COOLDOWN packet for 520294 (word 3, the signed value as u32): none before the learn of 807144 (-1), -4000 = 4294963296 after (Witch Doctor 705912 hex_cut precedent for the read)."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "trigger_spell": 800168,
+      "wait_ms": 500,
+      "expire_ms": 2500,
+      "spell": 807144,
+      "name": "Brimstone Striker (Stoke the Flames clears the Sever cooldown within its 4 sec)",
+      "variant": "sever_cut",
+      "label_suffix": "sever_cut",
+      "quote": "Damage dealt by Stoke the Flames now reduces the cooldown of Sever and Juggernaut by $/1000;807165s1 sec.",
+      "gate_spell": 807144,
+      "learn": [
+        800168,
+        704973,
+        500904
+      ],
+      "setup_casts": [
+        500904
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 1600,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          500906,
+          6,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "server_packets",
+      "fields": {
+        "opcode": 478,
+        "row": 500904
+      },
+      "before_expected": 1,
+      "expected": 3,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "807144 Effect[0] aura 42 trigger 807165 (Brimstone Imps) Effect[0] and Effect[1] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN BasePoints -4001 + 1 = -4000 ms ($/1000;807165s1 = 4 sec) on Sever 500904 (misc) and Juggernaut 520294; AscensionXorothAbilities.cpp: Skulltaker 800168 that consumed 6 Demonfire with 704973 known calls Reduce on both (Player::ModifySpellCooldown, which sends SMSG_MODIFY_COOLDOWN with the signed change when the remaining cooldown exceeds it, and clears the cooldown otherwise). Sever 500904 has RecoveryTime 4000 ms, so a 4000 ms cut always meets or exceeds its remaining cooldown, and ModifySpellCooldown then removes the cooldown (RemoveSpellCooldown with update: SMSG_CLEAR_COOLDOWN 478, first field the spell). Sever is cast first in both phases; the clear packets of row 500904: one before the learn of 807144 (the harness's cooldown reset before the setup cast, which sends one clear packet per phase; the Skulltaker without the passive adds none), three after it (the reset of the second phase, and the clear the cut of the 4 sec cooldown sends)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804013,
+      "name": "Fiery Retribution (1 imp dies: Implosion cooldown -1 sec)",
+      "variant": "implosion_cut",
+      "label_suffix": "implosion_cut",
+      "target": "caster",
+      "quote": "and Implosion by $/1000;804012s2 sec.",
+      "trigger_spell": 805677,
+      "gate_spell": 804013,
+      "learn": [
+        805677,
+        804883,
+        524897
+      ],
+      "setup_casts": [
+        804883,
+        524897
+      ],
+      "setup_wait_ms": 2500,
+      "phase_auras": [
+        [
+          500906,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "caster_health_pct": 50,
+      "disable_regeneration": true,
+      "metric": "server_packet_u32",
+      "fields": {
+        "opcode": 1169,
+        "row": 524897,
+        "index": 3
+      },
+      "before_expected": -1,
+      "expected": 4294966296,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 13000,
+      "void_on_cast_failure": true,
+      "observe_source": "804013 Effect[0] aura 4 trigger 804012 (Fiery Retribution CD) Effect[1] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN BasePoints -1001 + 1 = -1000 ms ($/1000;804012s2 = 1 sec) on Implosion 524897 (RecoveryTime 40000 ms); every imp that dies (the Sacrificial Circle 805677 sacrifices them) cuts it (AscensionXorothSummons.cpp Reduce). Call: Hellfire Imp and then Implosion (Demonfire 500906 set) are cast first in both phases, so Implosion's cooldown runs; the change word of the SMSG_MODIFY_COOLDOWN packet for 524897: none before the learn of 804013 (-1), -1000 = 4294966296 after."
     }
   ],
   "player_observations": [],
