@@ -5443,5 +5443,17 @@
     ],
     "kind": "claim",
     "reason": "Counted pair fa of lot X (two runs, no flip, exit 0, server build of the lot branch, behaviour labels ok in both): behaviour_expiry aegis_plus6: 2.0 / 2.0 against 2.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit. Row note: Counted pair fa of lot X (two runs, no flip, exit 0, server build of the lot branch, behaviour labels ok in both): behaviour_expiry aegis_plus6: 2.0 / 2.0 against 2.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit."
+  },
+  {
+    "spell": 524781,
+    "clause": "Passively gain 1 stack of Lunar Phase every $706301t1 sec.",
+    "kind": "claim",
+    "labels": [
+      "524781 behaviour_metric_delta tick_before_4s",
+      "524781 behaviour_metric_delta tick_first",
+      "524781 behaviour_metric_delta tick_second",
+      "524781 behaviour_metric_delta driver_granted"
+    ],
+    "reason": "Cycle 3 (M15-2): clause of the code-granted Lunar Phase driver 524781 (holders of 800386, AscensionStarcaller.cpp Refresh); 706301 amplitude 4000 ms. Stacks of Lunar Phase 802985 per phase: 0 at 3400 ms, 1 at 4400 ms, 2 at 8400 ms; the driver is present after learning 800386."
   }
 ]

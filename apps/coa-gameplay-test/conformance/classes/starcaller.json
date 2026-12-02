@@ -69,6 +69,11 @@
       "citation": "ascensionsidekick data.js coaKits Starcaller Sentinel kit, fetched 2026-09-18"
     },
     {
+      "spell": 524781,
+      "name": "Lunar Phase",
+      "citation": "AscensionStarcaller.cpp:303-304 (Refresh casts it on holders of 800386 that lack the aura; code-granted, so audit-extra cannot list it); Spell.dbc Effect[0] amplitude of 706301 = 4000 ms; mentor ruling M15-2 (m15-decisions.md, Lunar Phase driver 524781)"
+    },
+    {
       "spell": 570124,
       "name": "Grace of the Moon",
       "citation": "ascensionsidekick data.js coaKits Starcaller Moon Priest kit, fetched 2026-09-18"
