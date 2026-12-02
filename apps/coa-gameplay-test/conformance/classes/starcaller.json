@@ -13405,6 +13405,183 @@
         "hit_arm": true
       },
       "observe_source": "One real Starsunder at the dummy, 823764 and Thundering Strikes 16255 at -100% in both phases, nothing cast in the before phase. The hit is the weapon part ($s3 = 90% of the weapon damage, about 130 at the reference weapon: 252 total read at no spell power) plus the Arcane part (122.69 at the reference stats, the c-val read of the data label) plus the spell power coefficient 0.3 x 40000 = 12000: about 12250, within 1.5% (the weapon part is not derived from the DBC here; the spell power term decides)."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Warden",
+      "target": "dummy",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 300,
+      "cast_power": 2000,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 680214,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 9898,
+      "wait_ms": 2500,
+      "spell": 680212,
+      "gate_spell": 680212,
+      "name": "Warden's Precision (the blades with 20000 spell power)",
+      "variant": "blades_sp",
+      "label_suffix": "blades_sp",
+      "quote": "Your Warden's Blade now launches an additional 2 blades at the target, dealing ${$680214m1+$680214ppl1+$SP*0.245} Spellstrike Damage.",
+      "trigger_spell": 805508,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "player_spell_power": 20000,
+      "observe_source": "680212 Effect[1] aura 42 casts the blades 680213 -> 680214 twice per Warden's Blade 805508 (the blades entry reads 2 hits of 680214). 680214 Effect[0] SCHOOL_DAMAGE base 45 + 1 + 1.0 per level over 57 = 49 (the c-val read of the data label) and the spell power coefficient 0.245: 2 x (49 + 0.245 x 20000) = 9898 at 20000 spell power. 680214 also carries Effect[1] NORMALIZED_WEAPON_DMG, which the tooltip does not state (about 132 per blade at the reference weapon: 362 for the two blades at no spell power against 98 from Effect[0]); the tolerance 3% (300) covers it. One real Warden's Blade with Warden's Precision learned, 823764 and Thundering Strikes 16255 at -100% in both phases, nothing cast in the before phase."
+    },
+    {
+      "spell": 801145,
+      "name": "Astral Blessing (gaining mana generates no threat)",
+      "kind": "metric_delta",
+      "variant": "mana_no_threat",
+      "label_suffix": "mana_no_threat",
+      "quote": "In addition, gaining mana no longer generates threat.",
+      "trigger_spell": 12051,
+      "gate_spell": 801145,
+      "target": "caster",
+      "select_dummy": true,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "setup_casts": [
+        41394
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 1500,
+      "setup_only_before": true,
+      "metric": "threat",
+      "fields": {
+        "target": "caster"
+      },
+      "before_expected": 500,
+      "expected": 520,
+      "expected_gain": 20,
+      "tolerance": 3,
+      "cast_power": 500,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "power",
+            "fields": {
+              "power": 0
+            },
+            "before_expected": 2564,
+            "expected": 895,
+            "tolerance": 40,
+            "source": "Evocation 12051 energizes the caster: the uncast before reads the full pool 2564, the cast phase sets 500 and one 15% tick (385 of 2564) leaves about 895 by 2500 ms"
+          }
+        ]
+      },
+      "observe_source": "Unit.cpp:9425 and SpellAuraEffects.cpp:7161/7195 skip the energize threat of a unit with 801145 (Unit::GainsManaWithoutThreat). Setup, before phase only: Light of the Naaru 41394 at the dummy, so the dummy holds the caster on its threat list (the reading, about 1000, varies by 10% between runs, so the gain is judged). After phase: Evocation 12051 self-cast with the mana pool at 500, one 15% energize tick by 2500 ms (385 mana, threat 0.5 per point = 192) plus the flat 20 threat of the cast itself. With Moon Gazing learned the dummy threat on the caster rises by 20 only (the cast's flat threat), the energize adds none."
+    },
+    {
+      "spell": 801145,
+      "name": "Astral Blessing (control: without the passive the energize generates threat)",
+      "kind": "metric_delta",
+      "variant": "mana_threat_control",
+      "label_suffix": "mana_threat_control",
+      "quote": "In addition, gaining mana no longer generates threat.",
+      "trigger_spell": 12051,
+      "gate_spell": 800386,
+      "target": "caster",
+      "select_dummy": true,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "setup_casts": [
+        41394
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 1500,
+      "setup_only_before": true,
+      "metric": "threat",
+      "fields": {
+        "target": "caster"
+      },
+      "before_expected": 500,
+      "expected": 712,
+      "expected_gain": 212,
+      "tolerance": 25,
+      "cast_power": 500,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "power",
+            "fields": {
+              "power": 0
+            },
+            "before_expected": 2564,
+            "expected": 895,
+            "tolerance": 40,
+            "source": "Evocation 12051 energizes the caster: the uncast before reads the full pool 2564, the cast phase sets 500 and one 15% tick (385 of 2564) leaves about 895 by 2500 ms"
+          }
+        ]
+      },
+      "observe_source": "Unit.cpp:9425 and SpellAuraEffects.cpp:7161/7195 skip the energize threat of a unit with 801145 (Unit::GainsManaWithoutThreat). Setup, before phase only: Light of the Naaru 41394 at the dummy, so the dummy holds the caster on its threat list (the reading, about 1000, varies by 10% between runs, so the gain is judged). After phase: Evocation 12051 self-cast with the mana pool at 500, one 15% energize tick by 2500 ms (385 mana, threat 0.5 per point = 192) plus the flat 20 threat of the cast itself. Control, Moon Gazing not learned (800386 learned as a no-op gate): the same cast raises it by 212 = 20 + 192."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 704798,
+      "name": "Warrior of Elune (the movement speed stacks with Moonwalk at night)",
+      "variant": "speed_moonwalk",
+      "label_suffix": "speed_moonwalk",
+      "quote": "Movement speed granted by this talent stacks with Moonwalk.",
+      "trigger_spell": 60229,
+      "gate_spell": 704798,
+      "target": "caster",
+      "learn": [
+        300256
+      ],
+      "hour": 0,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.2,
+      "expected": 1.31,
+      "tolerance": 0.015,
+      "wait_ms": 3000,
+      "expire_ms": 3000,
+      "weapon_set": "Warden",
+      "observe_source": "Moonwalk 300256 applies Moonwalk 301328 at night (Effect[0] aura 171 SPELL_AURA_MOD_SPEED_ALWAYS, +20%; the night_speed entry of lot A reads 1.2 at hour 0); 704798 Effect[1] aura 31 SPELL_AURA_MOD_INCREASE_SPEED, BasePoints 9 + 1 = +10% ($s2). Moonwalk is learned in both phases and the clock is at hour 0: the speed reads 1.2 without the passive and the two together (+10% and +20%) read 1.30 added or 1.32 multiplied, so the expectation is 1.31 within 0.015 (a stack excludes 1.2, the larger alone, and 1.1)."
     }
   ],
   "player_observations": [],
