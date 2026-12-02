@@ -3,6 +3,8 @@
 #include "GameTime.h"
 #include "LocalLevelScaling.h"
 #include "Random.h"
+#include <optional>
+#include <string_view>
 
 namespace CoAChallenges
 {
@@ -38,8 +40,8 @@ namespace CoAChallenges
 
         struct CursedState
         {
-            std::array<CoACurses::LaneClock, 2> lanes;
-            std::array<uint32, 2> forced = { 0, 0 };
+            std::array<CoACurses::LaneClock, CoACurses::LANE_COUNT> lanes;
+            std::array<uint32, CoACurses::LANE_COUNT> forced = {};
             CoACurses::ProbeTracker probes;
             PresenceOverride presence = PresenceOverride::Auto;
             bool initialised = false;
@@ -71,7 +73,7 @@ namespace CoAChallenges
         struct ProofTarget
         {
             uint32 guid = 0;
-            CoACurses::Lane lane = CoACurses::Lane::Minor;
+            CoACurses::Lane lane = CoACurses::Lane::Nuisance;
             bool active = false;
         };
 
@@ -84,12 +86,27 @@ namespace CoAChallenges
 
         size_t LaneIndex(CoACurses::Lane lane)
         {
-            return lane == CoACurses::Lane::Minor ? 0 : 1;
+            return static_cast<size_t>(lane);
         }
 
         CoACurses::Lane LaneAt(size_t index)
         {
-            return index == 0 ? CoACurses::Lane::Minor : CoACurses::Lane::Major;
+            return static_cast<CoACurses::Lane>(index);
+        }
+
+        constexpr std::array<std::string_view, CoACurses::LANE_COUNT> LANE_NAMES = { "nuisance", "hindrance", "major" };
+
+        std::string_view LaneName(CoACurses::Lane lane)
+        {
+            return LANE_NAMES[LaneIndex(lane)];
+        }
+
+        std::optional<CoACurses::Lane> LaneByName(std::string_view name)
+        {
+            for (size_t index = 0; index < LANE_NAMES.size(); ++index)
+                if (LANE_NAMES[index] == name)
+                    return LaneAt(index);
+            return std::nullopt;
         }
 
         uint64 NowMs()
@@ -102,9 +119,9 @@ namespace CoAChallenges
             return uint64(std::chrono::duration_cast<Milliseconds>(GameTime::SteadyNow().time_since_epoch()).count());
         }
 
-        uint32 RandomGapMs()
+        uint32 GapMs(Player const* player)
         {
-            return urand(CoACurses::GAP_MIN_MS, CoACurses::GAP_MAX_MS);
+            return CoACurses::GapMsFor(player->GetLevel());
         }
 
         bool IsCursedRun(Player* player)
@@ -135,7 +152,7 @@ namespace CoAChallenges
         void InitialiseLanes(Player* player, CursedState& state)
         {
             for (size_t index = 0; index < state.lanes.size(); ++index)
-                state.lanes[index].StartGap(RandomGapMs());
+                state.lanes[index].StartGap(GapMs(player));
             for (int pass = 0; pass < 3; ++pass)
             {
                 for (CoACurses::Curse const& curse : CoACurses::Pool())
@@ -160,7 +177,10 @@ namespace CoAChallenges
         CoACurses::Curse const* RollCurse(Player* player, CursedState& state, size_t index)
         {
             CoACurses::Lane const lane = LaneAt(index);
-            uint8 const otherDamage = LaneDamage(state.lanes[1 - index]);
+            uint32 otherDamage = 0;
+            for (size_t other = 0; other < state.lanes.size(); ++other)
+                if (other != index)
+                    otherDamage += LaneDamage(state.lanes[other]);
             uint8 const level = player->GetLevel();
 
             if (uint32 const forced = state.forced[index])
@@ -482,7 +502,7 @@ namespace CoAChallenges
                 if (clock.phase == CoACurses::Phase::Active)
                 {
                     if (!clock.curse || !HasOwnedFamilyAura(player, *clock.curse))
-                        clock.OnEnded(RandomGapMs());
+                        clock.OnEnded(GapMs(player));
                     continue;
                 }
 
@@ -494,7 +514,7 @@ namespace CoAChallenges
                     if (CoACurses::Curse const* curse = RollCurse(player, state, index))
                         Append(actions, index, clock.Begin(curse, now), clock);
                     else
-                        clock.StartGap(RandomGapMs());
+                        clock.StartGap(GapMs(player));
                 }
                 Append(actions, index, events, clock);
             }
@@ -697,7 +717,7 @@ namespace CoAChallenges
             handler->SendErrorMessage("Cursed: '{}' is not on a Cursed! run.", target.GetName());
             return false;
         }
-        handler->PSendSysMessage("Cursed: next {} roll for {} is {}.", index == 0 ? "minor" : "major",
+        handler->PSendSysMessage("Cursed: next {} roll for {} is {}.", LaneName(LaneAt(index)),
             target.GetName(), spell);
         return true;
     }
@@ -739,9 +759,10 @@ namespace CoAChallenges
             handler->SendErrorMessage("Cursed: player '{}' is not online.", target.GetName());
             return false;
         }
-        if (which != "minor" && which != "major" && which != "unrelated")
+        std::optional<CoACurses::Lane> const lane = LaneByName(which);
+        if (!lane && which != "unrelated")
         {
-            handler->SendErrorMessage("Cursed: reply must be minor, major or unrelated.");
+            handler->SendErrorMessage("Cursed: reply must be nuisance, hindrance, major or unrelated.");
             return false;
         }
         bool tracked = false;
@@ -776,7 +797,7 @@ namespace CoAChallenges
                                 requested = false;
                     }
                 }
-                else if (CoACurses::LaneClock const& clock = state->lanes[which == "minor" ? 0 : 1];
+                else if (CoACurses::LaneClock const& clock = state->lanes[LaneIndex(*lane)];
                     clock.proofCounter && clock.proofSequence == state->probes.sequence)
                 {
                     counter = *clock.proofCounter;
@@ -804,9 +825,11 @@ namespace CoAChallenges
         std::string phase, Optional<std::string> detail)
     {
         Player* player = target.GetConnectedPlayer();
-        if (!player || (lane != "minor" && lane != "major"))
+        std::optional<CoACurses::Lane> const track = LaneByName(lane);
+        if (!player || !track)
         {
-            handler->SendErrorMessage("Cursed: expect needs an online player and the minor or major lane.");
+            handler->SendErrorMessage(
+                "Cursed: expect needs an online player and the nuisance, hindrance or major track.");
             return false;
         }
         CoACurses::Phase wanted;
@@ -831,7 +854,7 @@ namespace CoAChallenges
             if (CursedState* state = FindState(player))
             {
                 found = true;
-                CoACurses::LaneClock const& clock = state->lanes[lane == "minor" ? 0 : 1];
+                CoACurses::LaneClock const& clock = state->lanes[LaneIndex(*track)];
                 actual = clock.phase;
                 curse = clock.curse;
                 requested = clock.proofCounter && clock.proofSequence == state->probes.sequence;
