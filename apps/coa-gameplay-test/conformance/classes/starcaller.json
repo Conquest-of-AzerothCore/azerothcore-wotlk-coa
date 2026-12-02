@@ -671,6 +671,334 @@
       "cast_in_before": false,
       "cast_power": 1363,
       "void_on_cast_failure": true
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 300992,
+      "name": "Nebula (a blocked attack applies a Scattered Star to the attacker)",
+      "variant": "block_star",
+      "label_suffix": "block_star",
+      "quote": "Blocking enemy attacks now applies Scattered Stars to the attacker.",
+      "trigger_spell": 60235,
+      "gate_spell": 300992,
+      "target": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804378,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "300992 Effect[0] aura 42 trigger 804378 (Spell.dbc); AscensionStarcallerEvents.cpp:48-49 takes a block, :153-154 casts Stars on the attacker. One blocked melee strike of 2118233 (block 100 set by the harness) leaves one Scattered Star on the striker; without the passive none.",
+      "strike": {
+        "spell": 2118233,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 300
+      },
+      "caster_avoidance": {
+        "block": 100
+      },
+      "measure_actor": "striker"
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 805505,
+      "name": "Starlight Duelist (parry grants the damage aura)",
+      "variant": "parry_duelist",
+      "label_suffix": "parry_duelist",
+      "quote": "Blocking or parrying an attack now increases your damage dealt by $807660s1% for $807660d.",
+      "trigger_spell": 60235,
+      "gate_spell": 805505,
+      "target": "caster",
+      "metric": "aura_apply_count",
+      "fields": {
+        "spell": 807660
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "805505 Effect[0] aura 42 trigger 807660, ProcChance 5 (Spell.dbc); AscensionStarcallerEvents.cpp:52-53 takes a block or parry with Chance(player, 805505), :216 casts 807660 on the player. 160 forced parries (or blocks) of 2118233: the chance of no proc at 5% is 0.95^160 = 0.03%; the read is 'at least one application'.",
+      "strike": {
+        "spell": 2118233,
+        "health": 1000000,
+        "max_health": 1000000,
+        "count": 160,
+        "wait_ms": 120
+      },
+      "caster_avoidance": {
+        "parry": 100
+      },
+      "after_at_least": 1
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 805505,
+      "name": "Starlight Duelist (block grants the damage aura)",
+      "variant": "block_duelist",
+      "label_suffix": "block_duelist",
+      "quote": "Blocking or parrying an attack now increases your damage dealt by $807660s1% for $807660d.",
+      "trigger_spell": 60235,
+      "gate_spell": 805505,
+      "target": "caster",
+      "metric": "aura_apply_count",
+      "fields": {
+        "spell": 807660
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "805505 Effect[0] aura 42 trigger 807660, ProcChance 5 (Spell.dbc); AscensionStarcallerEvents.cpp:52-53 takes a block or parry with Chance(player, 805505), :216 casts 807660 on the player. 160 forced parries (or blocks) of 2118233: the chance of no proc at 5% is 0.95^160 = 0.03%; the read is 'at least one application'.",
+      "strike": {
+        "spell": 2118233,
+        "health": 1000000,
+        "max_health": 1000000,
+        "count": 160,
+        "wait_ms": 120
+      },
+      "caster_avoidance": {
+        "block": 100
+      },
+      "after_at_least": 1
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 807659,
+      "name": "Dancing in the Moonlight (parry restores Energy)",
+      "variant": "parry_energy",
+      "label_suffix": "parry_energy",
+      "quote": "Parrying an attack now regenerates $805506s2 of your Energy",
+      "trigger_spell": 60235,
+      "gate_spell": 807659,
+      "target": "caster",
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 805506
+      },
+      "before_expected": 0,
+      "expected": 15,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "807659 Effect[1] aura 42 trigger 805506; 805506 Effect[1] SPELL_EFFECT_ENERGIZE misc 3 (energy) BasePoints 14 + 1 = 15 ($s2); AscensionStarcallerEvents.cpp:57-58 parry with Chance(player, id, 1000), :217 casts 805506. One forced parry.",
+      "strike": {
+        "spell": 2118233,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 300
+      },
+      "caster_avoidance": {
+        "parry": 100
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 807659,
+      "name": "Dancing in the Moonlight (parry deals weapon damage)",
+      "variant": "parry_damage",
+      "label_suffix": "parry_damage",
+      "quote": "and deals $805506s1% Weapon Damage to the attacker.",
+      "trigger_spell": 60235,
+      "gate_spell": 807659,
+      "target": "caster",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 805506,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "807659 Effect[1] aura 42 trigger 805506 (Effect[0] 31 SPELL_EFFECT_WEAPON_PERCENT_DAMAGE 64 + 1 = 65% = $s1). One forced parry yields one hit of 805506 at the striker.",
+      "strike": {
+        "spell": 2118233,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 300
+      },
+      "caster_avoidance": {
+        "parry": 100
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 807659,
+      "name": "Dancing in the Moonlight (once per second, three parries inside 0.9 s)",
+      "variant": "parry_icd",
+      "label_suffix": "parry_icd",
+      "quote": "Can only occur once per sec.",
+      "trigger_spell": 60235,
+      "gate_spell": 807659,
+      "target": "caster",
+      "metric": "spell_energize_count",
+      "fields": {
+        "spell": 805506
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionStarcallerEvents.cpp Chance(player, 807659, 1000): three forced parries 300 ms apart give one energize.",
+      "strike": {
+        "spell": 2118233,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 3,
+        "wait_ms": 300
+      },
+      "caster_avoidance": {
+        "parry": 100
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 807659,
+      "name": "Dancing in the Moonlight (three parries 1.1 s apart)",
+      "variant": "parry_spaced",
+      "label_suffix": "parry_spaced",
+      "quote": "Can only occur once per sec.",
+      "trigger_spell": 60235,
+      "gate_spell": 807659,
+      "target": "caster",
+      "metric": "spell_energize_count",
+      "fields": {
+        "spell": 805506
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Control of parry_icd: three forced parries 1100 ms apart give three energizes (the 1000 ms interval has passed).",
+      "strike": {
+        "spell": 2118233,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 3,
+        "wait_ms": 1100
+      },
+      "caster_avoidance": {
+        "parry": 100
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 560501,
+      "name": "Moonflares (a parried attack calls a Moonflare)",
+      "variant": "parry_flare",
+      "label_suffix": "parry_flare",
+      "quote": "Avoiding melee attacks will call down a Moonflare at the attacker",
+      "trigger_spell": 60235,
+      "gate_spell": 560501,
+      "target": "caster",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 560500,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "560501 Effect[0] aura 42 trigger 560500 (Moonflare, Effect[0] school damage); AscensionStarcallerEvents.cpp:50-51 avoid && melee taken with Chance(player, id, 1000), :180 casts 560500 at the attacker. One forced parry.",
+      "strike": {
+        "spell": 2118233,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 300
+      },
+      "caster_avoidance": {
+        "parry": 100
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 560501,
+      "name": "Moonflares (three parries inside 0.9 s)",
+      "variant": "flare_icd",
+      "label_suffix": "flare_icd",
+      "quote": "Can occur only once per second.",
+      "trigger_spell": 60235,
+      "gate_spell": 560501,
+      "target": "caster",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 560500,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Chance(player, 560501, 1000): three forced parries 300 ms apart give one Moonflare.",
+      "strike": {
+        "spell": 2118233,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 3,
+        "wait_ms": 300
+      },
+      "caster_avoidance": {
+        "parry": 100
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 560501,
+      "name": "Moonflares (three parries 1.1 s apart)",
+      "variant": "flare_spaced",
+      "label_suffix": "flare_spaced",
+      "quote": "Can occur only once per second.",
+      "trigger_spell": 60235,
+      "gate_spell": 560501,
+      "target": "caster",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 560500,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Control of flare_icd: three forced parries 1100 ms apart give three Moonflares.",
+      "strike": {
+        "spell": 2118233,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 3,
+        "wait_ms": 1100
+      },
+      "caster_avoidance": {
+        "parry": 100
+      }
     }
   ],
   "player_observations": [],
