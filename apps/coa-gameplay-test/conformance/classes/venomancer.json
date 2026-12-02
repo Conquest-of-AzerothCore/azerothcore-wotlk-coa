@@ -5866,12 +5866,12 @@
         ]
       },
       "critical": false,
-      "trials": 20,
-      "parts": 4,
+      "trials": 50,
+      "parts": 5,
       "second_hit_expected": 1.0,
       "void_on_cast_failure": true,
       "expected_source": "Corrosive Bite 631226 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, BasePoints 19 + 1 = +20% ($631226s1), class mask word 1 65536 = SpellFamilyFlags[1] of Widowmaker 804961; the expected mean ratio of Widowmaker hits with Corrosive Bite over without is 1.20 (band: the larger of 5% of 20 and 2 points).",
-      "observe_source": "Both arms cast Facemelter 800871 at the dummy before every Widowmaker 804961 (AscensionVenomancerAbilities.cpp:205-206 casts 631226 when the caster has 630934 after a Facemelter cast; Select(631226) consumes it on the next Widowmaker), the treatment arm with Corrosive Bile 630934 learned, so Facemelter's own effects cancel; non-critical hits, 823764 (no resist) in both arms. Measured +19.1% to +19.3% (99% interval 18.5 to 19.9), inside the band 17.4 to 22.6: the +20% modifier does not scale the whole hit (observation), a second Widowmaker without a new Facemelter reads 1.00 ('your next'). Facemelter and Widowmaker need Spider Form (CasterAuraSpell 804972), set by the harness. Reference search 2026-11-30: coa-history spell 630934, 631226 (186 logs): 0 events (passive and helper); ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Corrosive Bile: 'After using Facemelter, your next Widowmaker within 15 seconds now deals 20% increased damage and strikes 2 additional nearby enemies.'; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+      "observe_source": "Both arms cast Facemelter 800871 at the dummy before every Widowmaker 804961 (AscensionVenomancerAbilities.cpp:205-206 casts 631226 when the caster has 630934 after a Facemelter cast; Select(631226) consumes it on the next Widowmaker), the treatment arm with Corrosive Bile 630934 learned, so Facemelter's own effects cancel; non-critical hits, 823764 (no resist) in both arms. Measured +19.1% to +19.3% (99% interval 18.5 to 19.9), inside the band 17.4 to 22.6: the +20% modifier does not scale the whole hit (observation), a second Widowmaker without a new Facemelter reads 1.00 ('your next'). Facemelter and Widowmaker need Spider Form (CasterAuraSpell 804972), set by the harness. Reference search 2026-11-30: coa-history spell 630934, 631226 (186 logs): 0 events (passive and helper); ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Corrosive Bile: 'After using Facemelter, your next Widowmaker within 15 seconds now deals 20% increased damage and strikes 2 additional nearby enemies.'; the installed /srv/coa/server-data/dbc Spell.dbc governs. Trial size (2026-12-02): 250 trials per arm (50 per part x 5 parts, each part inside one scenario's 600000 ms). The batch 4 run read a 99% half-width of 1.13 points at 80 trials per arm against a power limit of 1 (half the band of 2) and was not judged; the half-width falls with 1/sqrt(n), so 250 trials give about 0.64, 64% of the limit (the tool sizes 159 for 80%). A true bonus on the stated value reads outside the band of 2 points with probability about 6e-16 per run."
     },
     {
       "spell": 630934,
@@ -5946,11 +5946,11 @@
         ]
       },
       "critical": false,
-      "trials": 20,
-      "parts": 4,
+      "trials": 130,
+      "parts": 2,
       "void_on_cast_failure": true,
       "expected_source": "Nerubian Spider Form 800389 Effect[2] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, MiscValue 127, BasePoints 9 + 1 = +10% ($800389s3); the expected mean ratio of Venom Fang hits with Cunning of the Nerub'ar over without is 1.10 (band: the larger of 5% of 10 and 2 points).",
-      "observe_source": "AscensionVenomancer.cpp:385 (Refresh) casts 800389 on a Spider Form caster that has 805140. Non-critical Venom Fang 502903 hits at the dummy, Spider Form 800841 and the no-resist aura 823764 set in both arms, Cunning learned in the treatment arm only: measured +9.7% to +9.97% (99% interval 9.2 to 10.4, 664 trials per arm), inside the band 7.6 to 12.4. A variant without the Spider Form aura (the harness fixture adds the CasterAuraSpell) read the same +9.9%. Reference search 2026-11-30: coa-history spell 805140, 800389 (186 logs): 0 events (passive and helper); ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Cunning of the Nerub'ar: 'increasing your damage dealt by 10% and causing it to allow your Nerubian Sting to stack 1 additional time.'; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+      "observe_source": "AscensionVenomancer.cpp:385 (Refresh) casts 800389 on a Spider Form caster that has 805140. Non-critical Venom Fang 502903 hits at the dummy, Spider Form 800841 and the no-resist aura 823764 set in both arms, Cunning learned in the treatment arm only: measured +9.7% to +9.97% (99% interval 9.2 to 10.4, 664 trials per arm), inside the band 7.6 to 12.4. A variant without the Spider Form aura (the harness fixture adds the CasterAuraSpell) read the same +9.9%. Reference search 2026-11-30: coa-history spell 805140, 800389 (186 logs): 0 events (passive and helper); ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Cunning of the Nerub'ar: 'increasing your damage dealt by 10% and causing it to allow your Nerubian Sting to stack 1 additional time.'; the installed /srv/coa/server-data/dbc Spell.dbc governs. Trial size (2026-12-02): 260 trials per arm (130 per part x 2 parts, each part inside one scenario's 600000 ms). The batch 4 run read a 99% half-width of 1.23 points at 80 trials per arm against a power limit of 1 (half the band of 2) and was not judged; the half-width falls with 1/sqrt(n), so 260 trials give about 0.68, 68% of the limit (the tool sizes 188 for 80%). A true bonus on the stated value reads outside the band of 2 points with probability about 3e-14 per run."
     },
     {
       "spell": 805140,
@@ -6605,12 +6605,12 @@
         ]
       },
       "critical": false,
-      "trials": 20,
+      "trials": 75,
       "parts": 4,
       "second_hit_expected": 1.0,
       "void_on_cast_failure": true,
       "expected_source": "Death Spray 706272 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, BasePoints 19 + 1 = +20% ($706272s2), class mask word 1 16384 = SpellFamilyFlags[1] of Venom Fang 502903 (Spell.dbc); the expected mean ratio of Venom Fang hits with the aura over without is 1.20 (band: the larger of 5% of 20 and 2 points).",
-      "observe_source": "The aura 706272 is the effect of the proc; it is set on the caster in the treatment arm (a precondition fixture: the claim here is what the aura does to the next Venom Fang, the 5% proc is its own entry spray_rate); Spider Form 800841 and the no-resist aura 823764 in both arms; non-critical Venom Fang 502903 hits: measured +19.9% to +20.0% (99% interval 19.2 to 20.7), inside the band; a second Venom Fang without a new aura reads 1.00 ('your next'; the aura is consumed by AscensionVenomancerAbilities.cpp:43-50, VenomancerFinite). Widow's Kiss 807600, also named by the tooltip, is not tested by this entry. Reference search 2026-11-30: coa-history spell 706271, 706272 (186 logs): 0 events; ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Death Spray: '... within 8 seconds and increase its damage by 20%. Can occur only once every 2 sec.'; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+      "observe_source": "The aura 706272 is the effect of the proc; it is set on the caster in the treatment arm (a precondition fixture: the claim here is what the aura does to the next Venom Fang, the 5% proc is its own entry spray_rate); Spider Form 800841 and the no-resist aura 823764 in both arms; non-critical Venom Fang 502903 hits: measured +19.9% to +20.0% (99% interval 19.2 to 20.7), inside the band; a second Venom Fang without a new aura reads 1.00 ('your next'; the aura is consumed by AscensionVenomancerAbilities.cpp:43-50, VenomancerFinite). Widow's Kiss 807600, also named by the tooltip, is not tested by this entry. Reference search 2026-11-30: coa-history spell 706271, 706272 (186 logs): 0 events; ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Death Spray: '... within 8 seconds and increase its damage by 20%. Can occur only once every 2 sec.'; the installed /srv/coa/server-data/dbc Spell.dbc governs. Trial size (2026-12-02): 300 trials per arm (75 per part x 4 parts, each part inside one scenario's 600000 ms). The batch 4 run read a 99% half-width of 1.33 points at 80 trials per arm against a power limit of 1 (half the band of 2) and was not judged; the half-width falls with 1/sqrt(n), so 300 trials give about 0.69, 69% of the limit (the tool sizes 223 for 80%). A true bonus on the stated value reads outside the band of 2 points with probability about 7e-14 per run."
     },
     {
       "spell": 706271,
@@ -7617,7 +7617,7 @@
       "observe_spell": 804961,
       "cast_power": 100,
       "critical": false,
-      "trials": 24,
+      "trials": 72,
       "control": {
         "auras": [
           [
@@ -7647,7 +7647,8 @@
         ],
         "target_health_pct": 30
       },
-      "expected_source": "AscensionVenomancerContracts.cpp:426-427 (DamageFactor: Widowmaker 804961 damage is multiplied by 1 + Amount(805933, effect 1)/100 while the target health is below 35%; 805933 Effect[1] BasePoints 19 + 1 = 20) and AscensionVenomancerEvents.cpp:113 and :299 (a damage event of the owner on a target below 35% health reduces the cooldown of Noxious Empowerment 804964 by abs(Amount(805934)) = 2000 ms). Arm: below 35%: 30% health, the hit with the passive over the hit without it is 1.20. Reference search 2026-11-30: coa-history spell 805933, 805934 and 804964 (0 events (passive, helper and cooldown spell)); bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Black Widow 29-77-4-6b \"reduces the cooldown of Noxious Empowerment by -2 sec ... Widowmaker now deals 20% increased damage to enemies below 35% health\"; installed /srv/coa/server-data/dbc Spell.dbc governs."
+      "expected_source": "AscensionVenomancerContracts.cpp:426-427 (DamageFactor: Widowmaker 804961 damage is multiplied by 1 + Amount(805933, effect 1)/100 while the target health is below 35%; 805933 Effect[1] BasePoints 19 + 1 = 20) and AscensionVenomancerEvents.cpp:113 and :299 (a damage event of the owner on a target below 35% health reduces the cooldown of Noxious Empowerment 804964 by abs(Amount(805934)) = 2000 ms). Arm: below 35%: 30% health, the hit with the passive over the hit without it is 1.20. Reference search 2026-11-30: coa-history spell 805933, 805934 and 804964 (0 events (passive, helper and cooldown spell)); bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Black Widow 29-77-4-6b \"reduces the cooldown of Noxious Empowerment by -2 sec ... Widowmaker now deals 20% increased damage to enemies below 35% health\"; installed /srv/coa/server-data/dbc Spell.dbc governs. Trial size (2026-12-02): 144 trials per arm (72 per part x 2 parts, each part inside one scenario's 600000 ms). The batch 4 run read a 99% half-width of 1.54 points at 24 trials per arm against a power limit of 1 (half the band of 2) and was not judged; the half-width falls with 1/sqrt(n), so 144 trials give about 0.63, 63% of the limit (the tool sizes 89 for 80%). A true bonus on the stated value reads outside the band of 2 points with probability about 2e-16 per run.",
+      "parts": 2
     },
     {
       "spell": 805933,
@@ -7660,7 +7661,7 @@
       "observe_spell": 804961,
       "cast_power": 100,
       "critical": false,
-      "trials": 24,
+      "trials": 72,
       "control": {
         "auras": [
           [
@@ -7690,7 +7691,8 @@
         ],
         "target_health_pct": 60
       },
-      "expected_source": "AscensionVenomancerContracts.cpp:426-427 (DamageFactor: Widowmaker 804961 damage is multiplied by 1 + Amount(805933, effect 1)/100 while the target health is below 35%; 805933 Effect[1] BasePoints 19 + 1 = 20) and AscensionVenomancerEvents.cpp:113 and :299 (a damage event of the owner on a target below 35% health reduces the cooldown of Noxious Empowerment 804964 by abs(Amount(805934)) = 2000 ms). Arm: control: 60% health, the ratio is 1.0. Reference search 2026-11-30: coa-history spell 805933, 805934 and 804964 (0 events (passive, helper and cooldown spell)); bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Black Widow 29-77-4-6b \"reduces the cooldown of Noxious Empowerment by -2 sec ... Widowmaker now deals 20% increased damage to enemies below 35% health\"; installed /srv/coa/server-data/dbc Spell.dbc governs."
+      "expected_source": "AscensionVenomancerContracts.cpp:426-427 (DamageFactor: Widowmaker 804961 damage is multiplied by 1 + Amount(805933, effect 1)/100 while the target health is below 35%; 805933 Effect[1] BasePoints 19 + 1 = 20) and AscensionVenomancerEvents.cpp:113 and :299 (a damage event of the owner on a target below 35% health reduces the cooldown of Noxious Empowerment 804964 by abs(Amount(805934)) = 2000 ms). Arm: control: 60% health, the ratio is 1.0. Reference search 2026-11-30: coa-history spell 805933, 805934 and 804964 (0 events (passive, helper and cooldown spell)); bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Black Widow 29-77-4-6b \"reduces the cooldown of Noxious Empowerment by -2 sec ... Widowmaker now deals 20% increased damage to enemies below 35% health\"; installed /srv/coa/server-data/dbc Spell.dbc governs. Trial size (2026-12-02): 144 trials per arm (72 per part x 2 parts, each part inside one scenario's 600000 ms). The batch 4 run read a 99% half-width of 1.39 points at 24 trials per arm against a power limit of 1 (half the band of 2) and was not judged; the half-width falls with 1/sqrt(n), so 144 trials give about 0.57, 57% of the limit (the tool sizes 73 for 80%). A true bonus on the stated value reads outside the band of 2 points with probability about 9e-20 per run.",
+      "parts": 2
     },
     {
       "spell": 805933,
@@ -17313,11 +17315,11 @@
         ]
       },
       "critical": false,
-      "trials": 20,
-      "parts": 4,
+      "trials": 105,
+      "parts": 3,
       "void_on_cast_failure": true,
       "expected_source": "Noxious Empowerment 804964 Effect[1] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, MiscValue 127 (all schools), BasePoints 19 + 1 = +20% ($s2); the expected mean ratio of Venom Fang hits with the Enrage over without is 1.20 (band: the larger of 5% of 20 and 2 points).",
-      "observe_source": "Non-critical Venom Fang 502903 hits at the dummy, Spider Form 800841 and the no-resist aura 823764 set in both arms; the treatment arm casts Noxious Empowerment 804964 for real before every hit (cooldown reset, Spider Form is its CasterAuraSpell), the control arm does not. Reference search 2026-12-01: coa-history spell 804964 (186 logs): 0 events (no cast in the logs); ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust) agrees with the tooltip where quoted below; the installed /srv/coa/server-data/dbc Spell.dbc governs. Noxious Empowerment 29-77-4-5 'increasing your damage dealt by 20%'."
+      "observe_source": "Non-critical Venom Fang 502903 hits at the dummy, Spider Form 800841 and the no-resist aura 823764 set in both arms; the treatment arm casts Noxious Empowerment 804964 for real before every hit (cooldown reset, Spider Form is its CasterAuraSpell), the control arm does not. Reference search 2026-12-01: coa-history spell 804964 (186 logs): 0 events (no cast in the logs); ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust) agrees with the tooltip where quoted below; the installed /srv/coa/server-data/dbc Spell.dbc governs. Noxious Empowerment 29-77-4-5 'increasing your damage dealt by 20%'. Trial size (2026-12-02): 315 trials per arm (105 per part x 3 parts, each part inside one scenario's 600000 ms). The batch 4 run read a 99% half-width of 1.39 points at 80 trials per arm against a power limit of 1 (half the band of 2) and was not judged; the half-width falls with 1/sqrt(n), so 315 trials give about 0.70, 70% of the limit (the tool sizes 243 for 80%). A true bonus on the stated value reads outside the band of 2 points with probability about 2e-13 per run."
     },
     {
       "spell": 503851,
@@ -17923,11 +17925,11 @@
         ]
       },
       "critical": false,
-      "trials": 40,
+      "trials": 140,
       "cast_power": 100,
       "void_on_cast_failure": true,
       "parts": 2,
-      "observe_source": "$s1 = 15 (503854 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 0 SPELLMOD_DAMAGE, BasePoints 14 + 1; class mask SpellFamilyFlags[1] 16384 = Venom Fang 502903; Spell.dbc). Non-critical Venom Fang hits at the dummy (the critical filter drops the hits the Potency aura 572055 makes critical in the treatment arm), no-resist aura 823764; 503854 learned in the treatment arm only (control). Expected mean ratio 1.15; a talent that does nothing (1.0) or applies twice (1.30) is outside the band (the larger of 5% of 15 and 2 points). Reference search 2026-12-01 (coa-history spell 503854 and 572055, 186 logs): 503854: 0 events (passive); 572055: SPELL_AURA_APPLIED 1 and SPELL_AURA_REFRESH 1 in 1 log (the aura exists in play, no duration read); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Potency 503854 \"Increases the damage dealt by Venom Fang by 15% and causes it to increase the target's chance to be critically struck by spells by 3% for 15 seconds.\" (the same figures); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+      "observe_source": "$s1 = 15 (503854 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 0 SPELLMOD_DAMAGE, BasePoints 14 + 1; class mask SpellFamilyFlags[1] 16384 = Venom Fang 502903; Spell.dbc). Non-critical Venom Fang hits at the dummy (the critical filter drops the hits the Potency aura 572055 makes critical in the treatment arm), no-resist aura 823764; 503854 learned in the treatment arm only (control). Expected mean ratio 1.15; a talent that does nothing (1.0) or applies twice (1.30) is outside the band (the larger of 5% of 15 and 2 points). Reference search 2026-12-01 (coa-history spell 503854 and 572055, 186 logs): 503854: 0 events (passive); 572055: SPELL_AURA_APPLIED 1 and SPELL_AURA_REFRESH 1 in 1 log (the aura exists in play, no duration read); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Potency 503854 \"Increases the damage dealt by Venom Fang by 15% and causes it to increase the target's chance to be critically struck by spells by 3% for 15 seconds.\" (the same figures); the installed /srv/coa/server-data/dbc Spell.dbc governs. Trial size (2026-12-02): 280 trials per arm (140 per part x 2 parts, each part inside one scenario's 600000 ms). The batch 4 run read a 99% half-width of 1.31 points at 80 trials per arm against a power limit of 1 (half the band of 2) and was not judged; the half-width falls with 1/sqrt(n), so 280 trials give about 0.70, 70% of the limit (the tool sizes 216 for 80%). A true bonus on the stated value reads outside the band of 2 points with probability about 2e-13 per run."
     },
     {
       "spell": 503854,
@@ -18125,11 +18127,11 @@
       },
       "critical": true,
       "force_crit": "spell",
-      "trials": 20,
+      "trials": 120,
       "cast_power": 100,
       "void_on_cast_failure": true,
-      "parts": 2,
-      "observe_source": "$s1 = 50 (504704 Effect[0] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS, BasePoints 49 + 1, made a dummy by AscensionVenomancerContracts.cpp:156). AscensionVenomancerAbilities.cpp:154-155 (OnSpellCalculatedTarget): a critical hit of Widow's Kiss, Widowmaker or Venom Fang on a target holding a poison-dispel aura is multiplied by 1 + 50/100: the damage of critical hits rises by 50% (the tooltip words \"critical damage dealt\" read as the damage the critical hits deal; the other reading, +50% of the crit bonus only, would be x1.25 and is not what the tooltip says). Crippling Poison 3409 (Dispel 4 poison) is set on the dummy before every trial in both arms where the target is poisoned (a precondition fixture: the claim's subject is the critical damage, the poison its condition); a forced spell crit rating makes every cast critical; the critical filter keeps the crits; 504704 is learned in the treatment arm only (control). Observed spell 502903 (Venom Fang). Expected mean ratio 1.5: a talent that does nothing (1.0) or applies twice (2.25) is outside the band. Reference search 2026-12-01 (coa-history spell 504704, 186 logs): 0 events (passive); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Deadly Kiss 504704 \"Increases critical damage dealt by Widow's Kiss, Widowmaker and Venom Fang by 50% against Poisoned targets.\" (the same figure); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "parts": 3,
+      "observe_source": "$s1 = 50 (504704 Effect[0] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS, BasePoints 49 + 1, made a dummy by AscensionVenomancerContracts.cpp:156). AscensionVenomancerAbilities.cpp:154-155 (OnSpellCalculatedTarget): a critical hit of Widow's Kiss, Widowmaker or Venom Fang on a target holding a poison-dispel aura is multiplied by 1 + 50/100: the damage of critical hits rises by 50% (the tooltip words \"critical damage dealt\" read as the damage the critical hits deal; the other reading, +50% of the crit bonus only, would be x1.25 and is not what the tooltip says). Crippling Poison 3409 (Dispel 4 poison) is set on the dummy before every trial in both arms where the target is poisoned (a precondition fixture: the claim's subject is the critical damage, the poison its condition); a forced spell crit rating makes every cast critical; the critical filter keeps the crits; 504704 is learned in the treatment arm only (control). Observed spell 502903 (Venom Fang). Expected mean ratio 1.5: a talent that does nothing (1.0) or applies twice (2.25) is outside the band. Reference search 2026-12-01 (coa-history spell 504704, 186 logs): 0 events (passive); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Deadly Kiss 504704 \"Increases critical damage dealt by Widow's Kiss, Widowmaker and Venom Fang by 50% against Poisoned targets.\" (the same figure); the installed /srv/coa/server-data/dbc Spell.dbc governs. Trial size (2026-12-02): 360 trials per arm (120 per part x 3 parts, each part inside one scenario's 600000 ms). The batch 4 run read a 99% half-width of 2.42 points at 40 trials per arm against a power limit of 1.25 (half the band of 2.5) and was not judged; the half-width falls with 1/sqrt(n), so 360 trials give about 0.81, 65% of the limit (the tool sizes 235 for 80%). A true bonus on the stated value reads outside the band of 2.5 points with probability about 1e-15 per run.",
       "target_auras": [
         [
           3409,
@@ -18168,11 +18170,11 @@
       },
       "critical": true,
       "force_crit": "spell",
-      "trials": 20,
+      "trials": 155,
       "cast_power": 100,
       "void_on_cast_failure": true,
       "parts": 2,
-      "observe_source": "$s1 = 50 (504704 Effect[0] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS, BasePoints 49 + 1, made a dummy by AscensionVenomancerContracts.cpp:156). AscensionVenomancerAbilities.cpp:154-155 (OnSpellCalculatedTarget): a critical hit of Widow's Kiss, Widowmaker or Venom Fang on a target holding a poison-dispel aura is multiplied by 1 + 50/100: the damage of critical hits rises by 50% (the tooltip words \"critical damage dealt\" read as the damage the critical hits deal; the other reading, +50% of the crit bonus only, would be x1.25 and is not what the tooltip says). Crippling Poison 3409 (Dispel 4 poison) is set on the dummy before every trial in both arms where the target is poisoned (a precondition fixture: the claim's subject is the critical damage, the poison its condition); a forced spell crit rating makes every cast critical; the critical filter keeps the crits; 504704 is learned in the treatment arm only (control). Observed spell 502903 (Venom Fang). Expected mean ratio 1: the control for the condition: with no poison on the target the talent changes nothing, so a talent that ignored the condition (1.5) is outside the band. Reference search 2026-12-01 (coa-history spell 504704, 186 logs): 0 events (passive); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Deadly Kiss 504704 \"Increases critical damage dealt by Widow's Kiss, Widowmaker and Venom Fang by 50% against Poisoned targets.\" (the same figure); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+      "observe_source": "$s1 = 50 (504704 Effect[0] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS, BasePoints 49 + 1, made a dummy by AscensionVenomancerContracts.cpp:156). AscensionVenomancerAbilities.cpp:154-155 (OnSpellCalculatedTarget): a critical hit of Widow's Kiss, Widowmaker or Venom Fang on a target holding a poison-dispel aura is multiplied by 1 + 50/100: the damage of critical hits rises by 50% (the tooltip words \"critical damage dealt\" read as the damage the critical hits deal; the other reading, +50% of the crit bonus only, would be x1.25 and is not what the tooltip says). Crippling Poison 3409 (Dispel 4 poison) is set on the dummy before every trial in both arms where the target is poisoned (a precondition fixture: the claim's subject is the critical damage, the poison its condition); a forced spell crit rating makes every cast critical; the critical filter keeps the crits; 504704 is learned in the treatment arm only (control). Observed spell 502903 (Venom Fang). Expected mean ratio 1: the control for the condition: with no poison on the target the talent changes nothing, so a talent that ignored the condition (1.5) is outside the band. Reference search 2026-12-01 (coa-history spell 504704, 186 logs): 0 events (passive); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Deadly Kiss 504704 \"Increases critical damage dealt by Widow's Kiss, Widowmaker and Venom Fang by 50% against Poisoned targets.\" (the same figure); the installed /srv/coa/server-data/dbc Spell.dbc governs. Trial size (2026-12-02): 310 trials per arm (155 per part x 2 parts, each part inside one scenario's 600000 ms). The batch 4 run read a 99% half-width of 1.74 points at 40 trials per arm against a power limit of 1 (half the band of 2) and was not judged; the half-width falls with 1/sqrt(n), so 310 trials give about 0.63, 63% of the limit (the tool sizes 190 for 80%). A true bonus on the stated value reads outside the band of 2 points with probability about 2e-16 per run."
     },
     {
       "spell": 504704,
@@ -18213,11 +18215,11 @@
       },
       "critical": true,
       "force_crit": "spell",
-      "trials": 20,
+      "trials": 120,
       "cast_power": 100,
       "void_on_cast_failure": true,
-      "parts": 1,
-      "observe_source": "$s1 = 50 (504704 Effect[0] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS, BasePoints 49 + 1, made a dummy by AscensionVenomancerContracts.cpp:156). AscensionVenomancerAbilities.cpp:154-155 (OnSpellCalculatedTarget): a critical hit of Widow's Kiss, Widowmaker or Venom Fang on a target holding a poison-dispel aura is multiplied by 1 + 50/100: the damage of critical hits rises by 50% (the tooltip words \"critical damage dealt\" read as the damage the critical hits deal; the other reading, +50% of the crit bonus only, would be x1.25 and is not what the tooltip says). Crippling Poison 3409 (Dispel 4 poison) is set on the dummy before every trial in both arms where the target is poisoned (a precondition fixture: the claim's subject is the critical damage, the poison its condition); a forced spell crit rating makes every cast critical; the critical filter keeps the crits; 504704 is learned in the treatment arm only (control). Observed spell 804961 (Widowmaker). Expected mean ratio 1.5: a talent that does nothing (1.0) or applies twice (2.25) is outside the band. Reference search 2026-12-01 (coa-history spell 504704, 186 logs): 0 events (passive); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Deadly Kiss 504704 \"Increases critical damage dealt by Widow's Kiss, Widowmaker and Venom Fang by 50% against Poisoned targets.\" (the same figure); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "parts": 2,
+      "observe_source": "$s1 = 50 (504704 Effect[0] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS, BasePoints 49 + 1, made a dummy by AscensionVenomancerContracts.cpp:156). AscensionVenomancerAbilities.cpp:154-155 (OnSpellCalculatedTarget): a critical hit of Widow's Kiss, Widowmaker or Venom Fang on a target holding a poison-dispel aura is multiplied by 1 + 50/100: the damage of critical hits rises by 50% (the tooltip words \"critical damage dealt\" read as the damage the critical hits deal; the other reading, +50% of the crit bonus only, would be x1.25 and is not what the tooltip says). Crippling Poison 3409 (Dispel 4 poison) is set on the dummy before every trial in both arms where the target is poisoned (a precondition fixture: the claim's subject is the critical damage, the poison its condition); a forced spell crit rating makes every cast critical; the critical filter keeps the crits; 504704 is learned in the treatment arm only (control). Observed spell 804961 (Widowmaker). Expected mean ratio 1.5: a talent that does nothing (1.0) or applies twice (2.25) is outside the band. Reference search 2026-12-01 (coa-history spell 504704, 186 logs): 0 events (passive); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Deadly Kiss 504704 \"Increases critical damage dealt by Widow's Kiss, Widowmaker and Venom Fang by 50% against Poisoned targets.\" (the same figure); the installed /srv/coa/server-data/dbc Spell.dbc governs. Trial size (2026-12-02): 240 trials per arm (120 per part x 2 parts, each part inside one scenario's 600000 ms). The batch 4 run read a 99% half-width of 2.67 points at 20 trials per arm against a power limit of 1.25 (half the band of 2.5) and was not judged; the half-width falls with 1/sqrt(n), so 240 trials give about 0.77, 62% of the limit (the tool sizes 143 for 80%). A true bonus on the stated value reads outside the band of 2.5 points with probability about 6e-17 per run.",
       "target_auras": [
         [
           3409,
@@ -18497,12 +18499,12 @@
         502903
       ],
       "critical": false,
-      "trials": 30,
+      "trials": 120,
       "cast_power": 100,
       "warmup_power": 100,
       "void_on_cast_failure": true,
-      "parts": 2,
-      "observe_source": "$707358s1 = 30 (707358 Effect[0] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, +30; AscensionVenomancer.cpp:403-407 (Refresh, every 500 ms) applies it for 4000 ms to a caster that holds Skulk 800843 and 706026). Skulk and its CasterAuraSpell Spider Form 800841 are set on the caster before every trial in both arms as a precondition fixture (the claim states the effect in Skulk, not Skulk itself; Skulk's own damage bonus is in both arms and cancels in the ratio); a warm-up Venom Fang (GCD, not counted) gives the 500 ms Refresh time to apply the helper before the first trial. Non-critical Venom Fang hits at the dummy with no-resist 823764; 706026 learned in the treatment arm only (control). Expected mean ratio 1.30; a talent that does nothing (1.0) or applies twice (1.60) is outside the band (the larger of 5% of 30 and 2 points). Reference search 2026-12-01 (coa-history spell 706026 and 707358, 186 logs): 0 events (passive and helper); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Bugging 706026 \"Harmful spells cast out of Skulk increase the damage you deal to the enemy by 30% for 4 seconds.\" (older wording); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+      "parts": 3,
+      "observe_source": "$707358s1 = 30 (707358 Effect[0] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, +30; AscensionVenomancer.cpp:403-407 (Refresh, every 500 ms) applies it for 4000 ms to a caster that holds Skulk 800843 and 706026). Skulk and its CasterAuraSpell Spider Form 800841 are set on the caster before every trial in both arms as a precondition fixture (the claim states the effect in Skulk, not Skulk itself; Skulk's own damage bonus is in both arms and cancels in the ratio); a warm-up Venom Fang (GCD, not counted) gives the 500 ms Refresh time to apply the helper before the first trial. Non-critical Venom Fang hits at the dummy with no-resist 823764; 706026 learned in the treatment arm only (control). Expected mean ratio 1.30; a talent that does nothing (1.0) or applies twice (1.60) is outside the band (the larger of 5% of 30 and 2 points). Reference search 2026-12-01 (coa-history spell 706026 and 707358, 186 logs): 0 events (passive and helper); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Bugging 706026 \"Harmful spells cast out of Skulk increase the damage you deal to the enemy by 30% for 4 seconds.\" (older wording); the installed /srv/coa/server-data/dbc Spell.dbc governs. Trial size (2026-12-02): 360 trials per arm (120 per part x 3 parts, each part inside one scenario's 600000 ms). The batch 4 run read a 99% half-width of 1.72 points at 60 trials per arm against a power limit of 1 (half the band of 2) and was not judged; the half-width falls with 1/sqrt(n), so 360 trials give about 0.70, 70% of the limit (the tool sizes 278 for 80%). A true bonus on the stated value reads outside the band of 2 points with probability about 2e-13 per run."
     },
     {
       "spell": 706038,
@@ -20671,7 +20673,7 @@
       "cast_power": 100,
       "force_crit": "spell",
       "critical": true,
-      "trials": 20,
+      "trials": 125,
       "warmup": [
         502903
       ],
@@ -20704,7 +20706,8 @@
       },
       "void_on_cast_failure": true,
       "expected_source": "Vulnerable 572056 Effect[0] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN, MiscValue 126, BasePoints 9 + 1 = +10% ($572056s1); the expected mean ratio of critical Venom Fang hits on the dummy with 574354 learned over without is 1.10 (band: the larger of 5% of 10 and 2 points).",
-      "observe_source": "AscensionVenomancerEvents.cpp:86 (Check: a critical damage event passes) and :199-200 (Proc: a critical hit casts Vulnerable 572056 at the target, Effect[0] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN, MiscValue 126, BasePoints 9 + 1 = 10, DurationIndex 8 = 15000 ms; Spell.dbc). Spell crit is forced, so every Venom Fang 502903 hit is critical and each hit refreshes Vulnerable (aura 15000 ms): after the warmup crit (cast at the start of each arm) every observed hit meets an applied Vulnerable in the treatment arm, and none in the control arm (574354 unknown). Spider Form and 823764 set in both arms. Reference search 2026-12-01: coa-history spell 574354, 572056: 574354: 0 events in 186 logs (passive); 572056 Vulnerable: 2 SPELL_AURA_APPLIED, 3 SPELL_AURA_REFRESH, 1 SPELL_AURA_REMOVED by players in 2 logs; bindmysoul talents.normalized.json (fetched 2026-07-22, older state, lowest trust): Vulnerability 29-77-10-6: While Blight Venom is active, your auto attacks now have a 10% chance to apply it. In addition, your offensive critical strikes now increase the target's spell damage taken by 10% for 15 seconds.; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+      "observe_source": "AscensionVenomancerEvents.cpp:86 (Check: a critical damage event passes) and :199-200 (Proc: a critical hit casts Vulnerable 572056 at the target, Effect[0] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN, MiscValue 126, BasePoints 9 + 1 = 10, DurationIndex 8 = 15000 ms; Spell.dbc). Spell crit is forced, so every Venom Fang 502903 hit is critical and each hit refreshes Vulnerable (aura 15000 ms): after the warmup crit (cast at the start of each arm) every observed hit meets an applied Vulnerable in the treatment arm, and none in the control arm (574354 unknown). Spider Form and 823764 set in both arms. Reference search 2026-12-01: coa-history spell 574354, 572056: 574354: 0 events in 186 logs (passive); 572056 Vulnerable: 2 SPELL_AURA_APPLIED, 3 SPELL_AURA_REFRESH, 1 SPELL_AURA_REMOVED by players in 2 logs; bindmysoul talents.normalized.json (fetched 2026-07-22, older state, lowest trust): Vulnerability 29-77-10-6: While Blight Venom is active, your auto attacks now have a 10% chance to apply it. In addition, your offensive critical strikes now increase the target's spell damage taken by 10% for 15 seconds.; the installed /srv/coa/server-data/dbc Spell.dbc governs. Trial size (2026-12-02): 375 trials per arm (125 per part x 3 parts, each part inside one scenario's 600000 ms). The batch 4 run read a 99% half-width of 2.64 points at 20 trials per arm against a power limit of 1 (half the band of 2) and was not judged; the half-width falls with 1/sqrt(n), so 375 trials give about 0.61, 61% of the limit (the tool sizes 219 for 80%). A true bonus on the stated value reads outside the band of 2 points with probability about 3e-17 per run.",
+      "parts": 3
     },
     {
       "spell": 503799,
@@ -26852,7 +26855,7 @@
       "quote": "Increases the healing of Shadra's Prayer, Green Salve, and Alkahest by $s1%.",
       "observe_spell": 800870,
       "critical": false,
-      "trials": 40,
+      "trials": 46,
       "cast_power": 1500,
       "metric": "spell_heal_total",
       "caster": "caster",
@@ -26883,9 +26886,9 @@
       "target_health_pct": 5,
       "expected": 1.2,
       "void_on_cast_failure": true,
-      "observe_source": "$s1 = 20 (706010 Effect[0] BasePoints 19 + DieSides 1, made a dummy by AscensionVenomancerContracts.cpp:180-183 and read as GetAuraEffectOfRankedSpell(706009,EFFECT_0)); AscensionVenomancer.cpp:173-183 HealingFactor multiplies the healing of Shadra's Prayer 800870, Green Salve 800902 and Alkahest 504342 (and the Green Salve seek heal 803529) by 1 + Amount/100, applied to direct heals in OnSpellCalculatedTarget (AscensionVenomancerAbilities.cpp:157-158) and to periodic ticks (AscensionVenomancerContracts.cpp:454-456). Only rank 2 706010 is learned, in the treatment phase or arm (control: not learned; a lower rank cannot be cast while a higher rank is known). The window excludes +0% and double (+40%). Shadra's Prayer 800870 (Effect[1] direct heal on the target, Effect[0] periodic heal every 3000 ms) is cast 40 times per arm in each of 3 parts at a grouped ally held at 5% health with 20000 spell power fixed (aura 984954 removes spell crits in both arms, so no direct heal is a critical one that the filter drops); each trial waits 2000 ms past the cast so that its direct heal and the first tick (4500 ms after the cast start) are always both counted. Reference search 2026-12-01 (coa-history spell 706010, 186 logs): 0 events (passive); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "observe_source": "$s1 = 20 (706010 Effect[0] BasePoints 19 + DieSides 1, made a dummy by AscensionVenomancerContracts.cpp:180-183 and read as GetAuraEffectOfRankedSpell(706009,EFFECT_0)); AscensionVenomancer.cpp:173-183 HealingFactor multiplies the healing of Shadra's Prayer 800870, Green Salve 800902 and Alkahest 504342 (and the Green Salve seek heal 803529) by 1 + Amount/100, applied to direct heals in OnSpellCalculatedTarget (AscensionVenomancerAbilities.cpp:157-158) and to periodic ticks (AscensionVenomancerContracts.cpp:454-456). Only rank 2 706010 is learned, in the treatment phase or arm (control: not learned; a lower rank cannot be cast while a higher rank is known). The window excludes +0% and double (+40%). Shadra's Prayer 800870 (Effect[1] direct heal on the target, Effect[0] periodic heal every 3000 ms) is cast 40 times per arm in each of 3 parts at a grouped ally held at 5% health with 20000 spell power fixed (aura 984954 removes spell crits in both arms, so no direct heal is a critical one that the filter drops); each trial waits 2000 ms past the cast so that its direct heal and the first tick (4500 ms after the cast start) are always both counted. Reference search 2026-12-01 (coa-history spell 706010, 186 logs): 0 events (passive); the installed /srv/coa/server-data/dbc Spell.dbc governs. Trial size (2026-12-02): 276 trials per arm (46 per part x 6 parts, each part inside one scenario's 600000 ms). The batch 4 run read a 99% half-width of 1.04 points at 120 trials per arm against a power limit of 1 (half the band of 2) and was not judged; the half-width falls with 1/sqrt(n), so 276 trials give about 0.69, 69% of the limit (the tool sizes 204 for 80%). A true bonus on the stated value reads outside the band of 2 points with probability about 7e-14 per run.",
       "cast_wait_ms": 2000,
-      "parts": 3
+      "parts": 6
     },
     {
       "spell": 706010,
@@ -31582,10 +31585,10 @@
         ]
       },
       "critical": false,
-      "trials": 20,
-      "parts": 4,
+      "trials": 130,
+      "parts": 2,
       "void_on_cast_failure": true,
-      "expected_source": "Playing With Poison 707563 Effect[0] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE MiscValue 8 (Nature), BasePoints 4 + 1 = +5% ($s1) and Effect[1] SPELL_AURA_MOD_HEALING_DONE_PERCENT (the class contract turns the DBC aura 118 into 136, AscensionVenomancerContracts.cpp:167), BasePoints 2 + 1 = +3% ($s2). Venom Fang 502903 (Nature) is cast at the dummy with no-resist 823764 in both arms and the learn between them: the expected mean ratio is 1.05 (band: the larger of 5% of 5 and 2 points, so 1.0 and 1.10 are outside). Reference search 2026-12-01 (coa-history spell 707563: 0 events (passive)); ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+      "expected_source": "Playing With Poison 707563 Effect[0] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE MiscValue 8 (Nature), BasePoints 4 + 1 = +5% ($s1) and Effect[1] SPELL_AURA_MOD_HEALING_DONE_PERCENT (the class contract turns the DBC aura 118 into 136, AscensionVenomancerContracts.cpp:167), BasePoints 2 + 1 = +3% ($s2). Venom Fang 502903 (Nature) is cast at the dummy with no-resist 823764 in both arms and the learn between them: the expected mean ratio is 1.05 (band: the larger of 5% of 5 and 2 points, so 1.0 and 1.10 are outside). Reference search 2026-12-01 (coa-history spell 707563: 0 events (passive)); ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs. Trial size (2026-12-02): 260 trials per arm (130 per part x 2 parts, each part inside one scenario's 600000 ms). The batch 4 run read a 99% half-width of 1.24 points at 80 trials per arm against a power limit of 1 (half the band of 2) and was not judged; the half-width falls with 1/sqrt(n), so 260 trials give about 0.69, 69% of the limit (the tool sizes 191 for 80%). A true bonus on the stated value reads outside the band of 2 points with probability about 6e-14 per run."
     },
     {
       "spell": 707563,
@@ -37053,6 +37056,338 @@
         ]
       },
       "observe_source": "Skulk 800843 Effect[1] aura 16 SPELL_AURA_MOD_STEALTH, EffectBasePoints 4 + 1 + 8 per level above SpellLevel 1 (EffectRealPointsPerLevel 8.0, MaxLevel 0, no cap) = 477 stealth at level 60 (CasterAuraSpell 800841 set by the harness, a precondition fixture). Black Widow 504322 Effect[1] aura 154 SPELL_AURA_MOD_STEALTH_LEVEL, EffectBasePoints 26 + 1 = +27 stealth. WorldObject::CanDetectStealthOf (Object.cpp:2065-2145): detection = 30 + 5 x (level - 1) + stealth detection, range = 0.3 x (detection - stealth) + combat reach, in the observer's front half. Lurker (ADR 1410): a level 60 creature 62 yd along x, facing the caster, with Life Scent 706617 (aura 17 MOD_STEALTH_DETECT +400) set on itself each phase: detection 30 + 295 + 400 = 725, inside the map sight range (c5-B6 found a bare level 60 dummy beyond sight at 93 yd). Upper bound of widow_stealth: with Black Widow (504 stealth) the lurker still sees the Skulking caster at 62 yd (66.3 yd + reach), so before (1) and after Black Widow and a real Skulk (1). Together with widow_stealth (hidden at 70.5 yd) the added stealth x satisfies 0.3 x (248 - x) + reach < 70.5 and >= 62, about 18 < x <= 46 at a 1.5 yd reach: it excludes no reduction (0) and a doubled one (54); a binary detection read cannot resolve a 10% error in the 27 points. Reference search 2026-12-01 (coa-history spell 504322: 0 events (passive)); CoaServer reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 560195,
+      "name": "Fangbinder (Serpent's Fang can no longer miss, pooled)",
+      "kind": "hit_ratio",
+      "variant": "fang_landed",
+      "label_suffix": "fang_landed",
+      "quote": "can no longer miss.",
+      "expected": 1.0,
+      "observe_spell": 800946,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          560195
+        ]
+      },
+      "rate": "landed",
+      "expected_points": 4,
+      "trials": 160,
+      "parts": 48,
+      "streams": 8,
+      "cast_power": 1500,
+      "fixture": {
+        "spell_hit_rating": 0
+      },
+      "void_on_cast_failure": true,
+      "isolation": {
+        "reach_yd": 0,
+        "source": "Serpent's Fang 800946 (EffectImplicitTargetA[0] 6, no radius, no chain target) is cast at the stream's own dummy by id; Fangbinder 560195 changes its owner's own spell hit chance only, the heal 560202 needs a wounded ally in range and there is none, and the streams are never grouped"
+      },
+      "observe_source": "Fangbinder 560195 (passive, learned for real in the treatment arm) Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, MiscValue 16 (SPELLMOD_RESIST_MISS_CHANCE), BasePoints 99 + 1 = +100, class mask SpellFamilyFlags[1] 16777216 = that of Serpent's Fang 800946 (Spell.dbc). Unit::MagicSpellHitResult gives a same-level creature target a base hit chance of 96 and applies SPELLMOD_RESIST_MISS_CHANCE of the spell to it (clamped to 100), so without the passive the spell misses 4% of its casts and with it none. Serpent's Fang 800946 (DmgClass 1 magic, Nature) is cast at the dummy with the reference character's spell hit rating set to 0 (fixture spell_hit_rating 0; the reference character carries 10000, which already removes every miss) and the no-resist aura 823764 in both arms, 160 casts per arm and part over 48 parts in 8 streams as Witch Doctor Staff of the Coven 807905 hit_landed; the share of casts whose damage hit lands (damage hits over casts) must differ by the stated 4 points: a passive that does nothing reads 0 and a miss left in the treatment arm reads under 4. Reference search 2026-12-02 (coa-history spell 560195 and 800946, 186 logs): 560195: 0 events (passive); 800946 is cast by players in the logs, no miss rate is derived from them; ~/CoaServer/reference snapshots carry the tooltip text only ('Increases the healing of Serpent's Fang by 50% and Serpent's Fang can no longer miss.'); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 502903,
+      "gate_spell": 807600,
+      "name": "Venom Fang (applies a Brood Mark with Widow's Kiss known)",
+      "kind": "metric_delta",
+      "variant": "applies_mark",
+      "label_suffix": "applies_mark",
+      "quote": "Applies 1 Brood Mark",
+      "trigger_spell": 502903,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "cast_power": 100,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804972
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "The tooltip line is conditional ($?s807600[Applies 1 Brood Mark][]), shown with Widow's Kiss 807600 known. Brood Mark 804972 is gained on the first successful damaging hit of Venom Fang rank 502903: 1 stack at chance 100 (AscensionCustomResourceData.h:327-330 lists the rule {29, 502896, 502904, 804972, 1, FirstSuccessfulDamagingHit} with the enabling aura 92143 Brood Marks, the Level 10 class passive carried by every Venomancer; AscensionClassContracts26To32Data.h:81 lists the same rule with 807600). A first run with 807600 alone read 0 stacks after the Fang (prove-x1, 2 runs), so the effective enabler is 92143 and the entry sets it as a precondition fixture in both phases (phase_auras, not the subject); 807600 is learned at the start. The stacks read 0 before the cast (the before phase makes no cast) and 1, 800 ms after one real Venom Fang at the dummy (first cast: the Venomancer check refuses Fang only with two stacks of 807244, AscensionVenomancerAbilities.cpp:77). Same shape as Widow's Kiss 504705 applies_mark. Reference search 2026-12-02 (coa-history spell 502903, 186 logs): 4 SPELL_CAST_SUCCESS and 4 SPELL_DAMAGE in 1 log, no Brood Mark stack read; ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "phase_auras": [
+        [
+          92143,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 572901,
+      "name": "Facemelter (Requires Spider Form: a cast outside Spider Form must be refused, one in it goes through)",
+      "kind": "metric_delta",
+      "variant": "spider_form_gate",
+      "label_suffix": "spider_form_gate",
+      "quote": "Requires Spider Form",
+      "trigger_spell": 572901,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 100,
+      "after_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 572901
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "observe_source": "Facemelter 572901 tooltip line $?a800841[][]Requires Spider Form is shown red outside Spider Form 800841 (Spell.dbc Description). Control (before): no Spider Form on the caster, the Brood Mark 804972 its CasterAuraSpell names set by the harness, one real cast at the dummy; the casts of 572901 counted over that phase alone (phase_since) must be 0 if the form is required. Treatment (after): Spider Form 800841 set on the caster, the same cast goes through (1). The first prove pair (prove-x1, cast_failure metric) read cast_failure 0 in the control phase as well. Reference search 2026-12-02 (coa-history spell 572901, 186 logs): 0 events (not cast in the logs); ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "phase_since": true
+    },
+    {
+      "spell": 573342,
+      "name": "Widowmaker (Requires Spider Form: a cast outside Spider Form must be refused, one in it goes through)",
+      "kind": "metric_delta",
+      "variant": "spider_form_gate",
+      "label_suffix": "spider_form_gate",
+      "quote": "Requires Spider Form",
+      "trigger_spell": 573342,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 100,
+      "after_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 573342
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "observe_source": "Widowmaker 573342 tooltip line $?a800841[][]Requires Spider Form is shown red outside Spider Form 800841 (Spell.dbc Description). Control (before): no Spider Form on the caster, the Brood Mark 804972 its CasterAuraSpell names set by the harness, one real cast at the dummy; the casts of 573342 counted over that phase alone (phase_since) must be 0 if the form is required. Treatment (after): Spider Form 800841 set on the caster, the same cast goes through (1). The first prove pair (prove-x1, cast_failure metric) read cast_failure 0 in the control phase as well. Reference search 2026-12-02 (coa-history spell 573342, 186 logs): 0 events (not cast in the logs); ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "phase_since": true
+    },
+    {
+      "spell": 807605,
+      "name": "Rotfang (Requires Spider Form: a cast outside Spider Form must be refused, one in it goes through)",
+      "kind": "metric_delta",
+      "variant": "spider_form_gate",
+      "label_suffix": "spider_form_gate",
+      "quote": "Requires Spider Form",
+      "trigger_spell": 807605,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 100,
+      "after_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 807605
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "observe_source": "Rotfang 807605 tooltip line $?a800841[][]Requires Spider Form is shown red outside Spider Form 800841 (Spell.dbc Description). Control (before): no Spider Form on the caster, the Brood Mark 804972 its CasterAuraSpell names set by the harness, one real cast at the dummy; the casts of 807605 counted over that phase alone (phase_since) must be 0 if the form is required. Treatment (after): Spider Form 800841 set on the caster, the same cast goes through (1). The first prove pair (prove-x1, cast_failure metric) read cast_failure 0 in the control phase as well. Reference search 2026-12-02 (coa-history spell 807605, 186 logs): 0 events (not cast in the logs); ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "phase_since": true
+    },
+    {
+      "spell": 707234,
+      "name": "Suffocating Coils (a Mushroom drops below the target when the Coil ends, Spore active)",
+      "kind": "metric_delta",
+      "variant": "coil_mushroom",
+      "label_suffix": "coil_mushroom",
+      "quote": "if Spore is active on the target, drop a Mushroom below them",
+      "trigger_spell": 707234,
+      "gate_spell": 707234,
+      "gate_timing": "start",
+      "setup_only_after": true,
+      "setup_casts": [
+        572869
+      ],
+      "setup_wait_ms": 2000,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 506018
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 4800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Suffocating Coil 707234 (DurationIndex 35 = 4000 ms) ends on the target and, when the caster's Spore (a spell named like 804983) is on it, drops a Mushroom 506018 of 0.125 coefficient below the target (AscensionVenomancerAuras.cpp:187-194). Both phases cast the Coil at the dummy 800 ms before the read, 4800 ms after the cast: control without Spore (no Mushroom: 0), treatment after a real Spore 572869 cast (one Mushroom alive: 1; it detonates 2000 ms after it spawns, so it is still there 800 ms after the Coil ends; Spore's own Mushroom drops 10000 ms after Spore lands, later than the read). The Coil is cast directly (its passive proc 707233 is the chance claim). Reference search 2026-12-02 (coa-history spell 707233, 707234 and 572869, 186 logs): 707233: 0 events (passive); 707234: 22 aura applications and 22 removals in 1 log; ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 800843,
+      "name": "Skulk (next Widow's Kiss has no cost)",
+      "kind": "cost_gate",
+      "variant": "free_kiss",
+      "label_suffix": "free_kiss",
+      "quote": "or Widow's Kiss",
+      "gated_spell": 504705,
+      "resource": "power",
+      "reduction": 40,
+      "target": "dummy",
+      "setup_casts": [
+        [
+          800843,
+          "caster"
+        ]
+      ],
+      "next_arm": true,
+      "cast_auras": [
+        {
+          "spell": 504705,
+          "auras": [
+            807600
+          ],
+          "reason": "precondition fixture: Widow's Kiss 504705 is accepted only with 807600 and two stacks of 807244 (AscensionVenomancerAbilities.cpp:74-77); the claim measured is the cost"
+        },
+        {
+          "spell": 504705,
+          "auras": [
+            807244
+          ],
+          "stacks": 2,
+          "reason": "precondition fixture: the two Venom Fang stacks 807244 the Kiss check needs (AscensionVenomancerAbilities.cpp:74), set again before every attempt"
+        }
+      ],
+      "observe_source": "The tooltip words are conditional ($?s807600[ or Widow's Kiss][]), shown with Widow's Kiss 807600 known. Skulk 800843 casts Tunneling 800906 (AscensionVenomancerAuras.cpp:70-72) whose Effect[1] aura 108 SPELLMOD_COST (MiscValue 11) is -81 + 1 = -80 and is raised to the full cost by the class code; the selector of 800906 names Venom Fang 800880 and Widow's Kiss 504705 (AscensionVenomancerAbilities.cpp:36). Widow's Kiss 504705 costs 40 Energy (PowerType 3, ManaCost 40). Arms: with 0 Energy and no Skulk the cast is refused (85), after a Skulk cast it goes through, and the next attempt is refused again (the buff is consumed). 807600 and two stacks of 807244 are set before each attempt as precondition fixtures. Reference search 2026-12-02 (coa-history spell 800843 and 504705, 186 logs): 800843: 44 casts and 45 removals in 25-29 logs; 504705: 0 events; ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 800843,
+      "name": "Skulk (next Widow's Kiss +300% damage)",
+      "kind": "hit_ratio",
+      "variant": "kiss_damage",
+      "label_suffix": "kiss_damage",
+      "quote": "or Widow's Kiss",
+      "metric": "spell_damage_total",
+      "expected": 4.0,
+      "observe_spell": 504705,
+      "cast_power": 100,
+      "control": {
+        "auras": [
+          [
+            807600,
+            1
+          ],
+          [
+            807244,
+            2
+          ],
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            807600,
+            1
+          ],
+          [
+            807244,
+            2
+          ],
+          [
+            823764,
+            1
+          ],
+          [
+            800906,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 80,
+      "parts": 4,
+      "void_on_cast_failure": true,
+      "expected_source": "$800906m1+$800906ppl1 = 300 at level 60 (800906 Effect[0] aura 108 ADD_PCT_MODIFIER, BasePoints 49 plus per-level points; the selector of 800906 names Widow's Kiss 504705, AscensionVenomancerAbilities.cpp:36). Non-critical Widow's Kiss 504705 hits at the dummy without the buff (control) and with Tunneling 800906 set on the caster before each trial (a precondition fixture, as for the Venom Fang fang_damage entry; the real grant is proved by the tunneling entry); 807600 and two stacks of 807244 are set in both arms because Widow's Kiss is accepted only with them, and no-resist aura 823764 in both. The expected mean ratio is 1 + 300/100 = 4.0 (band: the larger of 5% of the 300 point bonus and 2 points). Reference search 2026-12-02 (coa-history spell 800843 and 504705, 186 logs): 800843: 44 casts and 45 removals in 25-29 logs; 504705: 0 events; ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 707234,
+      "name": "Suffocating Coil (the dropped Mushroom explodes 2 s after it spawns)",
+      "kind": "metric_delta",
+      "variant": "coil_fuse",
+      "label_suffix": "coil_fuse",
+      "quote": "that will explode after 2 sec,",
+      "trigger_spell": 707234,
+      "gate_spell": 707234,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "setup_casts": [
+        572869
+      ],
+      "setup_wait_ms": 2000,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 506018
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 5900,
+      "expiry_wait_ms": 200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          5850,
+          5950
+        ],
+        "expired": [
+          6050,
+          6150
+        ]
+      },
+      "observe_source": "Suffocating Coil 707234 ends 4000 ms after it lands (DurationIndex 35) and drops the Mushroom 506018 below a target that carries the caster's Spore (AscensionVenomancerAuras.cpp:187-194); the Mushroom schedules Detonate at 2000 ms on spawn (AscensionVenomancerSummons.cpp:161-162), then the owner casts 504543 at the enemies in range and it despawns. A real Spore 572869 is cast 2000 ms before the Coil; the owned Mushroom count reads 0 before the Coil (the before phase makes no cast), 1 at 5850-5950 ms after the Coil cast (about 1.9 s old: a fuse 10% short, 1.8 s, would be gone) and 0 at 6050-6150 ms (about 2.1 s old: a fuse 10% long, 2.2 s, would still be there). Reference search 2026-12-02 (coa-history spell 707233, 707234 and 572869, 186 logs): 707233: 0 events (passive); 707234: 22 aura applications and 22 removals in 1 log, no Mushroom event; ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
     }
   ],
   "player_observations": [],
