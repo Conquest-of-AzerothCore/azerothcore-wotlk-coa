@@ -115,14 +115,16 @@
       "300252 effect_value 520422e0 #0",
       "300252 behaviour_metric_delta comet_dmg_sp0",
       "300252 behaviour_metric_delta comet_dmg_sp",
+      "300252 behaviour_metric_delta comet_extra_dmg",
       "300252 behaviour_metric_delta comet_primary",
       "300252 behaviour_metric_delta comet_in4",
       "300252 behaviour_metric_delta comet_out8",
+      "300252 behaviour_metric_delta comet_out10",
       "300252 behaviour_metric_delta comet_dist4",
       "300252 behaviour_metric_delta comet_dist8"
     ],
     "kind": "claim",
-    "reason": "Counted pair k2 of lot X pass 3 (two runs, exit 0, no flip, server build of the lot branch, behaviour labels ok in both): behaviour_metric_delta comet_dmg_sp0 (ok): 504.0 / 504.0 against 504.0; behaviour_metric_delta comet_dmg_sp (ok): 6504.0 / 6504.0 against 6504.0; behaviour_metric_delta comet_primary (ok): 1.0 / 1.0 against 1.0; behaviour_metric_delta comet_in4 (ok): 1.0 / 1.0 against 1.0; behaviour_metric_delta comet_out8 (ok): 0.0 / 0.0 against 0.0; behaviour_metric_delta comet_dist4 (ok): 4.0 / 4.0 against 4.0; behaviour_metric_delta comet_dist8 (ok): 8.0 / 8.0 against 8.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit. Row note: Cycle 3: the value label of the formula token is unmodelled; comet_dmg_sp0 / comet_dmg_sp read the comet damage 504 at 0 and 6504 at 20000 spell power (500 + 2 x 2 levels, slope 0.3). The radius label reads an effect the class contract removes (value scenario fails); a real cast of the comet 520422 hits the target and an enemy 4 yd from it, not an enemy 8 yd from it (radius 5 yd: SpellRadius 8 = 5, $520422a3; the first note said 8 yd, that is the index; the edge adds the target reach: hit at 6 yd, not at 7). Live tiers differ from the server: fix-notes/second-moon-two-damage-tiers-live.md.",
+    "reason": "Counted pair e1 of lot X pass 5 (two runs, exit 0, no flip, server build of the lot branch after the I-11 merge, behaviour labels ok in both): behaviour_metric_delta comet_dmg_sp0 (ok): 708.0 / 708.0 against 708.0; behaviour_metric_delta comet_dmg_sp (ok): 6708.0 / 6708.0 against 6708.0; behaviour_metric_delta comet_extra_dmg (ok): 204.0 / 204.0 against 204.0; behaviour_metric_delta comet_primary (ok): 1.0 / 1.0 against 1.0; behaviour_metric_delta comet_in4 (ok): 1.0 / 1.0 against 1.0; behaviour_metric_delta comet_out8 (ok): 0.0 / 0.0 against 0.0; behaviour_metric_delta comet_out10 (ok): 0.0 / 0.0 against 0.0; behaviour_metric_delta comet_dist4 (ok): 4.0 / 4.0 against 4.0; behaviour_metric_delta comet_dist8 (ok): 8.0 / 8.0 against 8.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit. Row note: Cycle 5 post-fix (M16-3, ADR 0015: the load-time correction of 520422 is deleted, the DBC two tiers are served). The target of the comet takes Effect[0] + Effect[2] on one damage event: 708 at 0 spell power (500 + 2 x 2 levels = 504, plus 200 + 2 x 2 levels = 204) and 6708 at 20000 spell power (504 + 0.3 x 20000 + 204); every other enemy within the radius takes Effect[2] only, 204 at 20000 spell power (comet_extra_dmg, an enemy 4 yd from the target: no spell power term). The radius is 5 yd (SpellRadius index 8, $520422a3): an enemy 4 yd from the target is hit, enemies 8 and 10 yd away are not (the area test adds the target's reach: hit at 6 yd, not at 7). Status 2 text-align (M16-3, text-align.md): the tooltip describes one damage tier, $520422m1 + $spa x 0.3 for every enemy within $520422a3 yds, while the DBC and the live logs give a higher tier on the target and Effect[2] alone on the others; the server follows the DBC. The unmodelled formula-token label 300252 effect_value #1 and the radius label stay dropped.",
     "dropped_labels": [
       "300252 effect_radius 520422e2 #2",
       "300252 effect_value #1"
@@ -1069,10 +1071,12 @@
     "labels": [
       "563725 effect_value e2 #0",
       "563725 behaviour_metric_delta power1_hit",
-      "563725 behaviour_metric_delta apply_star"
+      "563725 behaviour_metric_delta apply_star",
+      "563725 behaviour_metric_delta weapon_percent_hit",
+      "563725 behaviour_metric_delta weapon_percent_control"
     ],
     "kind": "claim",
-    "reason": "M-15 S1: apply_star (a real Arrow of the Goddess at the dummy reads 0 Scattered Stars before and 1 after) is linked to the clause: the arrow's star application half. power1_hit (the POWER1 term, +2.2 percent inside the 5 percent band) stays the pass 3 label. The $s3% (400 percent) Ranged Weapon Damage part is read by no behaviour label: it has the data label e2 only. Pass 5 also repaired the data readback 563725 behaviour_cast_applies_aura star_duration (it alerted at 0 ms because the read came before the 2000 ms ranged-slot cast ended): the entry now carries ranged_slot_cast with read_after_ms 2800 (T4-1 shape), both runs ok (29838 ms) with the expiry pair. Cycle 2 pass 5, counted pair r01 (two runs, exit 0, no flip, lot build): behaviour_metric_delta apply_star: 1.0 / 1.0 against 1.0.",
+    "reason": "Row 99, S1 of M15-2 (closing/final.md blocker 4): the 400 percent Ranged Weapon Damage part is now read by a behaviour label. weapon_percent_hit (Sentinel fixed: Ogre Toothpick Shooter 18482, 106.607-106.607; Lunar Combatant 805828 learned in both phases, so one weapon damage per spell power point, ADR 0018; QA Test +1000 SP 10030 in the after phase only; Thundering Strikes 16255 at -100 percent and 823764 in both phases): the hit of 563725 on the dummy (spell_damage_max) reads 1756 before and 5846 after, a gain of 4090 against 4 x 1000 = 4000 (+2.25 percent, inside the 5 percent band, the same steady offset as power1_hit; 300 percent would gain 3000, 500 percent 5000). weapon_percent_control (the same entry without 805828): 1659 before and 1659 after, a gain of 0, so the +1000 SP does not reach the arrow by a spell power term of its own and the gain above is the weapon route. The flat maximum-mana term (power1_hit, 4601 against 4500), the attack power part and every multiplier cancel between the phases. Counted pair y01 (2 runs, exit 0, no flip, lot build 9a1316446d + the entries, full class file, --behaviour 563725): every label of the spell ok in both runs, 0 alerts. Discovery, not evidence: d11. The earlier labels of the row (e2 #0 data read, power1_hit, apply_star) are unchanged.",
     "dropped_labels": [
       "563725 effect_value #1"
     ]
@@ -4313,10 +4317,11 @@
     "clause": "The target gains $s2% increased Mana regeneration for $d.",
     "labels": [
       "803617 effect_value e1 #1",
-      "803617 behaviour_cast_combat peaceful aura"
+      "803617 behaviour_cast_combat peaceful aura",
+      "803617 behaviour_metric_delta regen_x3"
     ],
     "kind": "claim",
-    "reason": "Counted pair k3 of lot X pass 4 (two runs, exit 0, no flip, server build of the lot branch, behaviour labels ok in both): behaviour_cast_combat peaceful aura (ok): 200.0 / 200.0 against 200.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit. Row note: Cycle 4 (T8-1, ADR 1468): the peaceful_resurrect aura claim reads the aura on the ally after the accepted resurrection: present, amount 200 against 200 (BasePoints 199 + 1), and the remaining duration within 8250..10000 ms (10000 ms DBC less the time elapsed since the cast ended: 8448 and 8473 read). The unmodelled duration label aura_duration_ms #2 is judged by 803617 behaviour_cast_combat peaceful aura. The value scenario reads aura_amount on the ally before it accepts the resurrection (0 on a dead ally): label dropped.",
+    "reason": "Counted pair e2 of lot X pass 5 (two runs, exit 0, no flip, server build of the lot branch after the I-11 merge, behaviour labels ok in both): behaviour_cast_combat peaceful aura (ok): 200.0 / 200.0 against 200.0; behaviour_metric_delta regen_x3 (ok): 3.0 / 3.0 against 3.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit. Row note: Cycle 5 (M15-2): two reads. (1) 803617 behaviour_cast_combat peaceful aura: after the accepted out-of-combat resurrection the aura of 803617 is on the revived ally, amount 200 against 200 (BasePoints 199 + 1), remaining duration within 8250..10000 ms (8448 and 8473 read, T8-1, ADR 1468). (2) 803617 behaviour_metric_delta regen_x3: the aura (set with set_aura on a Starcaller caster, Effect[1] aura 110, 200%) triples the player's mana_regen state: 17.4992 -> 52.4977, ratio 3 within 0.01 (the before read is a floor of 17). The second read is on the caster, not on a resurrected ally: the metric_delta route has no resurrection arm, and the aura effect is the same on any player. The unmodelled duration label aura_duration_ms #2 and the aura_amount label (read on a dead ally before the resurrection) stay dropped (ADR 1468).",
     "dropped_labels": [
       "803617 aura_amount e1 #1",
       "803617 aura_duration_ms #2"
@@ -4590,10 +4595,12 @@
     "spell": 801996,
     "clause": "dealing ${$m1+$spa*0.3+$AP*0.15+0} Arcane damage,",
     "labels": [
-      "801996 behaviour_metric_delta strike_damage"
+      "801996 behaviour_metric_delta strike_damage",
+      "801996 behaviour_metric_delta power1_hit",
+      "801996 behaviour_metric_delta block_value"
     ],
     "kind": "claim",
-    "reason": "The tooltip formula ${$m1+$spa*0.3+$AP*0.15+0} reads 18.05 at 107 attack power and no spell power; the server value is 82: 2 + 0.15 x attack power 16.05 + 0.5 x block value 13 (AscensionStarcallerContracts.cpp:349-350) + 0.02 x maximum mana 51.3 (AscensionStarcallerData.h:100). The prose of the next clause names block value and maximum mana without a coefficient: judged by behaviour (82 within 2.0 of 82.3), status 2 text-align candidate, see questions.md Q-D1.",
+    "reason": "Counted pair p11c of lane F (runs 1 and 2, exit 0, no flip, worldserver 2cdd449ad789 = commit 21feb6ff38; 9/9 ok in each run). Owner rulings Q-sc-1 A and Q-sc-7 A (2026-12-02, ADR 0016): Starburst keeps 0.5 x block value and takes 0.05 x maximum mana (live fit of logs 11 and 158, M17-1). strike_damage 159 / 159 against 159.25 (2 + 0.15 x 107 AP + 0.5 x 26 block value + 0.05 x 2564 maximum mana; pre-fix pair p11pre: 82 / 82); power1_hit 159 -> 659, a gain of 500 / 500 for +10000 maximum mana against 500 (tolerance 25; pre-fix 200); block_value 159 -> 172 under Blanket of Stars 804381, a gain of 13 / 13 against 13.5 (tolerance 1.5). Status 2 text-align: the tooltip shows only 2 + 0.3 SP + 0.15 AP; the hit also adds 0.5 x block value and 0.05 x maximum mana, which the client text does not show (text-align.md). The dropped data label reads the tooltip formula alone.",
     "dropped_labels": [
       "801996 effect_value e0 #1"
     ]
@@ -4601,12 +4608,24 @@
   {
     "spell": 801996,
     "clause": "scaling with block value and maximum mana and reducing their attack speed by $704796s1% for $704796d.",
-    "labels": [
-      "801996 effect_value 704796e0 #2",
-      "801996 spell_duration 704796 #3",
-      "801996 behaviour_metric_delta slow"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "scaling with block value and maximum mana",
+        "labels": [
+          "801996 behaviour_metric_delta power1_hit",
+          "801996 behaviour_metric_delta block_value"
+        ]
+      },
+      {
+        "claim": "and reducing their attack speed by $704796s1% for $704796d.",
+        "labels": [
+          "801996 effect_value 704796e0 #2",
+          "801996 spell_duration 704796 #3",
+          "801996 behaviour_metric_delta slow"
+        ]
+      }
+    ]
   },
   {
     "spell": 801996,
@@ -5248,9 +5267,11 @@
     "clause": "and restores $804994s2% maximum mana for each Scattered Star.",
     "labels": [
       "806811 effect_value 804994e1 #3",
-      "806811 behaviour_metric_delta mana_per_star"
+      "806811 behaviour_metric_delta mana_per_star",
+      "806811 behaviour_metric_delta mana_per_star_count"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Counted pair e1 of lot X pass 5 (two runs, exit 0, no flip, server build of the lot branch after the I-11 merge, behaviour labels ok in both): behaviour_metric_delta mana_per_star (ok): 410.0 / 410.0 against 410.0; behaviour_metric_delta mana_per_star_count (ok): 2.0 / 2.0 against 2.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit. Row note: Cycle 5 (G4): mana_per_star reads the total of 410 for two stars (8% of 2564 maximum mana: 205 per star), which equals one gain of floor(2 x 2564 x 0.08) too; mana_per_star_count reads the energize events of 804994 from one Starsweep with two stars on the dummy: 0 before, 2 after (one gain per consumed star)."
   },
   {
     "spell": 805563,
