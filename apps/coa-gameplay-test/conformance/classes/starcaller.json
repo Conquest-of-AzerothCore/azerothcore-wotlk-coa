@@ -12204,9 +12204,18 @@
       "wait_ms": 3000,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "New Moon 800394 is set on the caster in both phases, the mana is set to 2000 before each Hand of Elune cast and 704343 is learned between them: the cost is 20 percent of 2564 = 512.8 without the passive (reads 1488 after), and 10 percent less is 461.5 (2000 - 461.5 = 1538.5 if the percent applies to the cost) or 256.4 (1743.6 if it is ten points of the 20 percent share). ",
+      "observe_source": "704343 Effect[2] aura 107 ADD_FLAT_MODIFIER misc 12 (SPELLMOD_EFFECT2) -10 on mask New Moon 800394, which the server rewrites to SPELLMOD_COST on Hand of Elune (AscensionStarcallerContracts.cpp:153-156); the amount is computed when the aura is created, so New Moon 800394 is set on the caster in both phases (phase_auras, M8-3), after 704343 is learned in the second. The mana is set to 2000 before each Hand of Elune 801990 cast: 20 percent of 2564 = 512.8 without the passive (reads 1488 after). Expected 1538.5 = 2000 - 461.5 (tooltip: 10 percent off 20 percent of 2564); the server integer path gives 2000 - int(512 x 0.9) = 1540 and the DBC chain (18 percent of 2564 = 461) gives 1539, both inside the tolerance 2. ",
       "gate_spell": 704343,
-      "cast_in_before": true
+      "cast_in_before": true,
+      "phase_auras": [
+        [
+          800394,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expected_source": "704343 Effect[2] aura 107 ADD_FLAT_MODIFIER misc 12 (SPELLMOD_EFFECT2) -10 on mask New Moon 800394, which the server rewrites to SPELLMOD_COST on Hand of Elune (AscensionStarcallerContracts.cpp:153-156); the amount is computed when the aura is created, so New Moon 800394 is set on the caster in both phases (phase_auras, M8-3), after 704343 is learned in the second. The mana is set to 2000 before each Hand of Elune 801990 cast: 20 percent of 2564 = 512.8 without the passive (reads 1488 after). Expected 1538.5 = 2000 - 461.5 (tooltip: 10 percent off 20 percent of 2564); the server integer path gives 2000 - int(512 x 0.9) = 1540 and the DBC chain (18 percent of 2564 = 461) gives 1539, both inside the tolerance 2. "
     },
     {
       "spell": 504003,
@@ -12272,7 +12281,7 @@
     },
     {
       "spell": 704343,
-      "name": "Full Cycle (control: no cost change without the New Moon aura)",
+      "name": "Full Cycle (control: Full Moon 800393 on the caster leaves the cost unchanged)",
       "kind": "metric_delta",
       "variant": "new_moon_control",
       "label_suffix": "new_moon_control",
@@ -12293,9 +12302,17 @@
       "wait_ms": 3000,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "New Moon 800394 is set on the caster in both phases, the mana is set to 2000 before each Hand of Elune cast and 704343 is learned between them: the cost is 20 percent of 2564 = 512.8 without the passive (reads 1488 after), and 10 percent less is 461.5 (2000 - 461.5 = 1538.5 if the percent applies to the cost) or 256.4 (1743.6 if it is ten points of the 20 percent share). ",
+      "observe_source": "Control of new_moon_cost_power: Full Moon 800393 (not New Moon) is set on the caster in both phases and 704343 is learned between them; Full Moon only raises the healing of Hand of Elune (704343 Effect[0]), so the cast still spends 20 percent of 2564 = 512.8 and the mana reads 1488 in both phases.",
       "gate_spell": 704343,
-      "cast_in_before": true
+      "cast_in_before": true,
+      "phase_auras": [
+        [
+          800393,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
     },
     {
       "spell": 300249,
@@ -13479,13 +13496,14 @@
           1,
           [
             118,
-            853,
-            5782
+            31589,
+            1130
           ]
         ]
       ],
       "trials": 1,
       "wait_ms": 2600,
+      "matched_wait": true,
       "arms": [
         {
           "name": "no_cast",
@@ -13507,7 +13525,7 @@
           ]
         }
       ],
-      "expected_source": "575334 Effect[1] 38 SPELL_EFFECT_DISPEL EffectMiscValue 1 (magic), EffectBasePoints -1 + 1... = 1 ($s2 = 1), TARGET 56 (the raid area of the caster). The ally carries three magic debuffs (Polymorph 118, Hammer of Justice 853, Fear 5782, Dispel 1): one is removed."
+      "expected_source": "575334 Effect[1] 38 SPELL_EFFECT_DISPEL EffectMiscValue 1 (magic), $s2 = 1, TARGET 56 (the raid area of the caster): one of three magic debuffs is removed. Fixtures (M8-4): Polymorph 118 (20000 ms), Slow 31589 (15000 ms), Hunter's Mark 1130 (300000 ms), all Dispel 1, no damage and no movement, all longer than the 6700 ms window (3600 cast waits + 2600 + 500); Hammer of Justice 853 (3000 ms) and Fear 5782 (the ally runs) dropped. The ally is grouped automatically (575334 Effect[1] 38 on TARGET 56, ADR 1452)."
     },
     {
       "spell": 704745,
@@ -13521,13 +13539,14 @@
           1,
           [
             118,
-            853,
-            5782
+            31589,
+            1130
           ]
         ]
       ],
       "trials": 1,
       "wait_ms": 2600,
+      "matched_wait": true,
       "arms": [
         {
           "name": "no_cast",
@@ -13561,7 +13580,7 @@
           ]
         }
       ],
-      "expected_source": "704745 Final Prayer Effect[1] aura 107 ADD_FLAT_MODIFIER misc 3 (SPELLMOD_EFFECT1... 3 = EFFECT1 of the spell mask (0, 4096, 524288)) +1: Prayer of Elune dispels one magic effect without it and two with it. The ally carries three magic debuffs (118, 853, 5782)."
+      "expected_source": "704745 Final Prayer Effect[0] aura 107 misc 12 (SPELLMOD_EFFECT2, the dispel is 575334 Effect[1]) and Effect[1] aura 107 misc 3 (SPELLMOD_EFFECT1), BasePoints 0 in the DBC read (the tooltip $s1 says 1): one magic effect without it, two with it. Fixtures (M8-4): Polymorph 118 (20000 ms), Slow 31589 (15000 ms), Hunter's Mark 1130 (300000 ms), all Dispel 1, no damage and no movement, all longer than the 6700 ms window (3600 cast waits + 2600 + 500); Hammer of Justice 853 (3000 ms) and Fear 5782 (the ally runs) dropped. The ally is grouped automatically (575334 Effect[1] 38 on TARGET 56, ADR 1452). If learned still reads 1 grouped, add the spell_modifier read of M8-4 step 3."
     },
     {
       "spell": 504001,
@@ -14001,6 +14020,42 @@
       },
       "before_expected": 0,
       "expected": 5
+    },
+    {
+      "spell": 503779,
+      "kind": "cast_time_cut",
+      "name": "Lunar Swiftness (Hand of Elune cast time -20%)",
+      "variant": "cast_end",
+      "label_suffix": "cast_end",
+      "weapon_set": "Sentinel",
+      "quote": "now reduces the cast time of the next Hand of Elune",
+      "cast_spell": 801990,
+      "cast_target": "caster",
+      "expected_pct": 20,
+      "windows": [
+        [
+          1900,
+          2150
+        ],
+        [
+          1500,
+          1750
+        ]
+      ],
+      "repeats": 5,
+      "treatment_learn": [
+        503779
+      ],
+      "treatment_casts": [
+        {
+          "spell": 803925,
+          "target": "dummy",
+          "wait_ms": 0
+        }
+      ],
+      "observe_source": "AscensionStarcallerAbilities.cpp:301-304 casts 503780 on the caster when a Moon Arrow (801972 family) hits and 503779 is on it; 503780 Effect[0] aura 108 SPELLMOD_CASTING_TIME BasePoints -21 + 1 = -20%, mask = SpellFamilyFlags[1] of Hand of Elune 801990 (CastingTimeIndex 5 = 2000 ms, no ranged slot). T4-5 (ADR 1457): control arm 5 casts, then 503779 learned and a real Moon Arrow 803925 at the dummy before each treatment cast (hit_ratio_cast wait 3600 ms covers its 2500 ms cast and travel); cast ends bracketed by casting polls: 2000 vs 1600 ms. Windows, repeats and the Moon Arrow wait are the taking lot's to check. The mana is set to 2000 before each Hand of Elune cast (five casts of 512 would drain the pool) and the dummy stands at 20 yd, outside the Moon Arrow minimum range (the first run failed both casts: reasons 128 and 85).",
+      "dummy_distance": 20,
+      "cast_power": 2000
     }
   ],
   "player_observations": [],
