@@ -42,17 +42,26 @@ class HeldCastTests(unittest.TestCase):
         self.assertTrue(all(step['min'] == 1 and step['metric'] == 'aura_stacks' for step in guards))
 
     def test_a_later_part_casts_the_held_spell_again_without_a_baseline(self):
-        steps = steps_of(self.class_file, attack_entry(self.class_file), 1)
+        entry = attack_entry(self.class_file)
+        del entry['uncritical_swings']
+        steps = steps_of(self.class_file, entry, 1)
         self.assertEqual(sum(step['action'] == 'cast' and step['spell'] == 805776 for step in steps), 1)
         self.assertEqual(sum(step['action'] == 'attack' for step in steps), 1)
 
     def test_uncritical_swings_refresh_the_suppressor_and_assert_no_critical_swing(self):
         steps = steps_of(self.class_file, attack_entry(self.class_file), 1)
-        attack = next(index for index, step in enumerate(steps) if step['action'] == 'attack')
-        stop = next(index for index, step in enumerate(steps) if step['action'] == 'stop_attack')
-        waits = [step['ms'] for step in steps[attack:stop] if step['action'] == 'wait']
+        attacks = [index for index, step in enumerate(steps) if step['action'] == 'attack']
+        stops = [index for index, step in enumerate(steps) if step['action'] == 'stop_attack']
+        self.assertEqual(len(attacks), len(stops))
+        self.assertGreater(len(attacks), 1)
+        waits = [step['ms'] for start, end in zip(attacks, stops) for step in steps[start:end]
+                 if step['action'] == 'wait']
+        self.assertEqual(len(waits), len(attacks))
         self.assertTrue(all(ms <= SUPPRESSION_REFRESH_MS for ms in waits))
-        refreshes = [step for step in steps[attack:stop] if step['action'] == 'set_aura' and step['spell'] == SUPPRESSOR
+        for start, end in zip(attacks, stops):
+            self.assertFalse(any(step['action'] == 'set_aura' and step['spell'] == SUPPRESSOR
+                                 for step in steps[start:end]))
+        refreshes = [step for step in steps[:stops[-1]] if step['action'] == 'set_aura' and step['spell'] == SUPPRESSOR
                      and step['stacks'] == 1 and 'effect' not in step]
         self.assertEqual(len(refreshes), len(waits))
         crit = next(step for step in steps if step['action'] == 'assert' and step.get('critical') is True)

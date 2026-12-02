@@ -1144,7 +1144,7 @@
       },
       "trial_hand": "both",
       "residual_target": 0.001,
-      "min_detectable": 5,
+      "min_detectable": 4,
       "min_parts": 2,
       "trigger_text": "your auto attacks",
       "event_metric": "spell_cast_count",
@@ -1186,7 +1186,8 @@
       ],
       "uncritical_swings": {
         "source": "AscensionVenomancerEvents.cpp:85-86 accepts any damaging critical strike without the 10% roll and :195-196 then casts 805896 for a critical auto attack, so a critical swing would add an unrolled event"
-      }
+      },
+      "sized_attempts": 16358
     },
     {
       "aura": 805776,
@@ -37819,6 +37820,101 @@
       "wait_ms": 800,
       "expire_ms": 500,
       "observe_source": "Owner ruling O-23 (Q-v-15, Venomancer ADR 0033): Widowmaker rank 6 (805517, trainer-learned at level 40 in chain 804961) displays Requires Spider Form. AscensionVenomancerAbilities.cpp OnSpellCheckCast refuses Spender(info) without Spider Form 800841 with SPELL_FAILED_ONLY_SHAPESHIFT (94); Beetle Form 803183 does not satisfy it. Control (before): Beetle Form 803183 + Brood Mark 804972 -> cast_failure 94. Treatment (after): Spider Form 800841 + Brood Mark 804972 -> cast_failure 0. Reference search 2026-12-02 (coa-history, 186 logs): 805517 1 cast (Gaarych, 2026-08-02 21:03:23, in Spider Form); /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 706035,
+      "name": "Surprise Strategy (critical Venom Fangs trigger Surprise Strategy 15% of the time)",
+      "kind": "flat_chance_rate",
+      "variant": "crit_rate",
+      "label_suffix": "crit_rate",
+      "quote": "Critical strikes now have a $h% chance",
+      "chance_pct": 15,
+      "talents": [
+        706035
+      ],
+      "trigger_spell": 502903,
+      "trigger_target": "dummy",
+      "cast_power": 100,
+      "cast_wait_ms": 5200,
+      "attempt_auras": [
+        {
+          "spell": 800841,
+          "stacks": 1,
+          "source": "Spider Form 800841 held before each cast (precondition fixture, not the claim): Venom Fang 502903 requires Spider Form as its CasterAuraSpell"
+        },
+        {
+          "spell": 823764,
+          "stacks": 1,
+          "source": "caster aura 823764 (target resistance -9999 on the magic schools): no Venom Fang is fully resisted, so every cast lands as a critical direct hit (precondition fixture, not the claim)"
+        }
+      ],
+      "player_ratings": {
+        "spell_crit_rating": 2800,
+        "spell_hit_rating": 1600
+      },
+      "rating_bonus": {
+        "rating": 10,
+        "expected_pct": 200.0,
+        "tolerance": 0.01
+      },
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 502903,
+        "target": "dummy"
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 504211
+      },
+      "cycles": 640,
+      "unlearned_cycles": 3,
+      "trials_per_cycle": 1,
+      "parts": 25,
+      "observe_source": "Surprise Strategy 706035 Effect[0] aura 42 triggers 504211, ProcChance 15 = $h (Spell.dbc); rev_20260910_14_venomancer_completion.sql:40 and rev_20261003_10_coa_script_rolled_proc_chance.sql set spell_proc Chance 100 so the script roll is the only one. AscensionVenomancerEvents.cpp:103 passes a critical damage or healing event of the caster through Chance(player, 706035, 5000) (roll_chance_f of ProcChance 15, 5000 ms internal cooldown scheduled after a success, AscensionVenomancer.cpp:220-236) and :267 casts 504211 on the caster. Each cycle casts Venom Fang 502903 (instant, 35 Energy, Nature direct damage, CasterAuraSpell 800841) at the dummy, spaced 5200 ms apart so the 5000 ms internal cooldown never blocks the next trial. Caster carries 2800 spell critical strike rating (gtCombatRatings row 1059 = 14.0/pt, gtOCTClassCombatRatingScalar class 29 = 1.0 -> +200.0% spell crit, verified per part by combat_rating_bonus of CR_CRIT_SPELL = 10 at 200.0 within 0.01, Unit.h:241) and 1600 spell hit rating (+200.0% spell hit, 8.0/pt) with 823764 (-9999 target resistance), so every Venom Fang lands as a critical direct hit. 25 parts x 640 treatment cycles = 16000 trials (flip-proof need 13534 at 15% for 25 parts; between-part Student t 99% half-width ~0.79 pts inside the +-2.00 pt G-19 band [0.13, 0.17], residual false-alert ~3.6e-5 per pair <= 0.1%, rejects errors >= 2.1 pts with >= 99.9% probability); 25 x 3 = 75 unlearned control trials must see 0 casts of 504211. Reference search 2026-12-02 (coa-history, 186 logs): 706035: 0 events (passive); 504211: 114 SPELL_AURA_APPLIED in 3 logs; ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state): Surprise Strategy 'Critical strikes now have a 15% chance'; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 707233,
+      "name": "Suffocating Coils (a periodic tick launches Suffocating Coil 8% of the time)",
+      "kind": "flat_chance_rate",
+      "variant": "coil_rate",
+      "label_suffix": "coil_rate",
+      "quote": "Periodic damage now has an $h% chance to cause you to launch webs at your target, wrapping them in a Suffocating Coil.",
+      "chance_pct": 8,
+      "talents": [
+        707233
+      ],
+      "trigger_spell": 705985,
+      "trigger_target": "dummy",
+      "attempt_auras": [
+        {
+          "spell": 823764,
+          "stacks": 1,
+          "source": "caster aura 823764 (target resistance -9999 on the magic schools): no Wicked Poison tick is fully resisted, so every logged tick is a damage event the proc check sees (precondition fixture, not the claim)"
+        }
+      ],
+      "stop_trigger_aura": true,
+      "cast_wait_ms": 1700,
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 705985,
+        "target": "dummy",
+        "periodic": true
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 707234
+      },
+      "cycles": 250,
+      "unlearned_cycles": 2,
+      "trials_per_cycle": 1,
+      "parts": 15,
+      "streams": 8,
+      "isolation": {
+        "reach_yd": 0,
+        "source": "Wicked Poison 705985 has one target (EffectImplicitTargetA 6, no radius, no chain); Suffocating Coil 707234 is a single-target periodic beam on the stream's dummy (it only drops a Mushroom when Spore 804983 is active on the target, which is never cast here); aura_ascension_venomancer_event accepts only the owner's own outgoing periodic damage (AscensionVenomancerEvents.cpp:108); nobody is grouped.",
+        "wards": []
+      },
+      "observe_source": "Suffocating Coils 707233 Effect[0] aura 42 triggers 707234, ProcChance 8 = $h (Spell.dbc); rev_20260910_14_venomancer_completion.sql:46 and rev_20261003_10_coa_script_rolled_proc_chance.sql set spell_proc Chance 100 so the script roll is the only one. AscensionVenomancerEvents.cpp:108 accepts a periodic damage event of the caster whose spell is not 707234 through Chance(player, 707233) (roll_chance_f of ProcChance 8, no internal cooldown, AscensionVenomancer.cpp:220-236) and :275 casts 707234 at the target. Each cycle casts Wicked Poison 705985 at the dummy (1500 ms tick, 6000 ms duration, 0 cost), waits 1700 ms for its first tick and removes 705985 (stop_trigger_aura). Trial: periodic damage events of 705985 on the dummy; event: casts of 707234 by the caster (707234's own ticks are excluded both by the script check info->Id != 707234 and by the 705985 trial filter). 15 parts x 8 streams x 250 cycles = 30000 treatment trials (flip-proof need 8285 at 8% for 15 parts; between-part Student t 99% half-width ~0.47 pts inside the +-2.00 pt G-19 band [0.06, 0.10], residual false-alert < 1e-20 per pair <= 0.1%, rejects errors >= 2.02 pts with >= 99.9% probability); 15 x 8 x 2 = 240 unlearned control trials must see 0 casts of 707234. Reference search 2026-12-02 (coa-history, 186 logs): 707233: 0 events (passive); 707234: 22 SPELL_AURA_APPLIED and 107 SPELL_PERIODIC_DAMAGE in 1 log; ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state): Suffocating Coils lists 5% (older state); the installed /srv/coa/server-data/dbc Spell.dbc (ProcChance 8) governs."
     }
   ],
   "player_observations": [],

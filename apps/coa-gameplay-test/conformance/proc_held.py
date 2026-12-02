@@ -72,12 +72,15 @@ def held_guard_steps(entry: dict, moment: str) -> list[dict]:
 
 def swing_wait_steps(entry: dict, label: str, ms: int) -> list[dict]:
     if not uncritical(entry):
-        return [{'action': 'wait', 'label': label, 'ms': ms}]
+        return [{'action': 'attack', 'actor': CASTER, 'target': TARGET}, {'action': 'wait', 'label': label, 'ms': ms},
+                {'action': 'stop_attack', 'actor': CASTER}]
     steps = []
     left = ms
     while left > 0:
         chunk = min(left, SUPPRESSION_REFRESH_MS)
-        steps += suppression_steps() + [{'action': 'wait', 'label': label, 'ms': chunk}]
+        steps += (suppression_steps() + [{'action': 'attack', 'actor': CASTER, 'target': TARGET},
+                                         {'action': 'wait', 'label': label, 'ms': chunk},
+                                         {'action': 'stop_attack', 'actor': CASTER}])
         left -= chunk
     return steps
 
@@ -94,8 +97,7 @@ def swing_block(entry: dict, label: str, ms: int, hand: dict, moment: str, drain
     if not held_casts(entry) and not uncritical(entry):
         return ([{'action': 'attack', 'actor': CASTER, 'target': TARGET}, {'action': 'wait', 'label': label, 'ms': ms},
                  {'action': 'stop_attack', 'actor': CASTER}] + drain)
-    return ([{'action': 'attack', 'actor': CASTER, 'target': TARGET}] + swing_wait_steps(entry, label, ms)
-            + [{'action': 'stop_attack', 'actor': CASTER}] + drain + held_guard_steps(entry, moment)
+    return (swing_wait_steps(entry, label, ms) + drain + held_guard_steps(entry, moment)
             + uncritical_guard_steps(entry, hand, moment))
 
 
