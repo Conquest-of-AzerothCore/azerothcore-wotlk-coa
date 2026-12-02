@@ -4,6 +4,7 @@
 #include <limits>
 #include <optional>
 #include <unordered_map>
+#include <utility>
 #include <vector>
 
 using namespace CoAFishingEventsPolicy;
@@ -165,6 +166,42 @@ void IsValidEventTypeRules()
     assert(IsValidEventType(2));
     assert(!IsValidEventType(3));
 }
+
+void ChooseRewardSplitsBothByRoll()
+{
+    EventRow const row{ EventType::GiantFish, 6295, 1, 0, 2, 25 };
+    std::optional<Reward> const even = ChooseReward(row, 0);
+    assert(even && even->currency == Currency::Tokens && even->amount == 2);
+    std::optional<Reward> const odd = ChooseReward(row, 1);
+    assert(odd && odd->currency == Currency::Runes && odd->amount == 25);
+}
+
+void ChooseRewardUsesTheOnlySetColumn()
+{
+    std::optional<Reward> const runes = ChooseReward(EventRow{ EventType::RarePool, 1, 1, 60, 0, 40 }, 0);
+    assert(runes && runes->currency == Currency::Runes && runes->amount == 40);
+    std::optional<Reward> const tokens = ChooseReward(EventRow{ EventType::RarePool, 1, 1, 60, 4, 0 }, 1);
+    assert(tokens && tokens->currency == Currency::Tokens && tokens->amount == 4);
+    assert(!ChooseReward(EventRow{ EventType::RarePool, 1, 1, 60, 0, 0 }, 0));
+    assert(!ChooseReward(Row(EventType::GiantFish, 6295), 1));
+}
+
+void PendingKillsTakeOnceAndPrune()
+{
+    PendingKills kills;
+    kills.Track(10, 99, EventRow{ EventType::HostilePull, 735, 1, 60, 4, 50 }, 100);
+    kills.Track(11, 99, EventRow{ EventType::HostilePull, 735, 1, 60, 4, 50 }, 50);
+    assert(kills.Size() == 2);
+    assert(!kills.Take(12));
+    std::optional<std::pair<std::uint64_t, EventRow>> const taken = kills.Take(10);
+    assert(taken && taken->first == 99 && taken->second.rewardTokens == 4 && taken->second.rewardRunes == 50);
+    assert(!kills.Take(10));
+    kills.Prune(49);
+    assert(kills.Size() == 1);
+    kills.Prune(50);
+    assert(kills.Size() == 0);
+    assert(!kills.Take(11));
+}
 }
 
 int main()
@@ -184,5 +221,8 @@ int main()
     ArmedEventIsSingleUse();
     LogoutKeepsARunningCooldown();
     LogoutForgetsAnElapsedCooldown();
+    ChooseRewardSplitsBothByRoll();
+    ChooseRewardUsesTheOnlySetColumn();
+    PendingKillsTakeOnceAndPrune();
     return 0;
 }
