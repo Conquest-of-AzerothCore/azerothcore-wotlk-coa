@@ -8346,6 +8346,8 @@ def crit_rate_scenario(class_file: dict, spec: HitRatioSpec,
     refreshed = {name: overrides.get(name, CritRateArm()).refresh for name in HIT_RATIO_ARMS}
     if spec.trials < 1 or (spec.control == spec.treatment and observed['control'] == observed['treatment']):
         raise ValueError(f'{spec.spell} crit_rate needs trials and two different arms')
+    if spec.parts < 1:
+        raise ValueError(f'{spec.spell} crit_rate needs at least one part')
     if spec.control.cast_routes or spec.treatment.cast_routes:
         raise ValueError(f'{spec.spell} crit_rate casts its arm spells at the dummy, with no stated cast target')
     if spec.force_crit is not None or spec.critical is not None or spec.swing_hand is not None:
@@ -8357,9 +8359,6 @@ def crit_rate_scenario(class_file: dict, spec: HitRatioSpec,
                          f'observed spells {sorted(set(observed.values()))}, whose hits it starts')
     if spec.cast_wait_ms:
         raise ValueError(f'{spec.spell} crit_rate waits after each cast through the arms\' wait_ms, not cast_wait_ms')
-    if spec.target_auras and spec.cast_spell is None:
-        raise ValueError(f'{spec.spell} crit_rate sets no target_auras without a cast_spell; the observed spell\'s '
-                         f'own TargetAuraState fixture comes from the DBC')
     if spec.read_target is not None:
         raise ValueError(f'{spec.spell} crit_rate reads the hits of its casts on their own target, with no read_target')
     records = Records(dataset(Path(class_file.get('dbc_dir', DBC_DIR))))
@@ -8458,6 +8457,10 @@ def crit_rate_scenario(class_file: dict, spec: HitRatioSpec,
         model['observed'] = dict(observed)
     if spec.cast_spell is not None:
         model['cast_spell'] = spec.cast_spell
+    if spec.parts > 1:
+        model['parts'] = spec.parts
+        scenario['contract'] += (f'; one of {spec.parts} identical parts whose landed and critical hits are summed '
+                                 f'per arm before the judge')
     expectation = Expectation(f'{spec.spell} {BEHAVIOUR_CRIT_RATE}' + suffix, BEHAVIOUR_CRIT_RATE, spec.spell,
                               spec.observe_spell, None, str(spec.expected), prose_rule(entry.quote, spec.spell),
                               model)
@@ -8478,7 +8481,8 @@ def crit_rate_learn_contract(spec: HitRatioSpec, distance: float | None) -> str:
 
 def crit_rate_cast_spell_contract(spec: HitRatioSpec) -> str:
     if spec.cast_spell is None:
-        return ''
+        return (f'; the fixture auras {list(spec.target_auras)} are set on the {spec.target} by the caster before '
+                f'every cast of the observed spell' if spec.target_auras else '')
     text = (f'; every arm casts {spec.cast_spell} and counts the hits of its observed spell that the cast starts, '
             f'on the {spec.target}')
     if spec.target_auras:

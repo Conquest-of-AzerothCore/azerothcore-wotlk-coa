@@ -77,6 +77,7 @@ class ChargeSlots:
     spend: int
     power: int | None
     target_auras: tuple[tuple[int, int], ...] = ()
+    own_trials: bool = False
 
 
 @dataclass(frozen=True)
@@ -245,15 +246,22 @@ def charge_slots_of(entry: dict) -> ChargeSlots | None:
     if raw is None:
         return None
     auras = raw.get('target_auras', [])
-    if set(raw) - {'spell', 'spend', 'power', 'target_auras'} or any(
+    if set(raw) - {'spell', 'spend', 'power', 'target_auras', 'own_trials'} or type(raw.get('own_trials', False)) \
+            is not bool or any(
             type(raw.get(key)) is not int or raw[key] < 1 for key in ('spell', 'spend')) or (
             raw.get('power') is not None and (type(raw['power']) is not int or raw['power'] < 0)) or (
             not isinstance(auras, list) or any(not isinstance(item, list) or len(item) != 2
                                                or any(type(value) is not int or value < 1 for value in item)
                                                for item in auras)):
         raise ValueError(f'{entry["spell"]} {KIND} charge_slots is {{"spell", "spend" (positive), "power" (optional), '
-                         f'"target_auras" (optional [[aura, stacks], ...])}}, not {raw!r}')
-    return ChargeSlots(raw['spell'], raw['spend'], raw.get('power'), tuple((aura, stacks) for aura, stacks in auras))
+                         f'"target_auras" (optional [[aura, stacks], ...]), "own_trials" (optional boolean)}}, not '
+                         f'{raw!r}')
+    return ChargeSlots(raw['spell'], raw['spend'], raw.get('power'), tuple((aura, stacks) for aura, stacks in auras),
+                       raw.get('own_trials', False))
+
+
+def own_trials(spec) -> bool:
+    return spec.charge_slots is not None and spec.charge_slots.own_trials
 
 
 def charge_record(records: Records, spell: int) -> tuple[int, int]:
@@ -279,8 +287,10 @@ def layout_of(entry: dict, has_setup: bool) -> tuple[Step, ...]:
         {'do': TRIGGER, 'wait_ms': int(entry['cast_wait_ms'])}]
     layout = tuple(Step(item['do'], int(item.get('wait_ms', item.get('ms', 0)))) for item in raw)
     tokens = [step.token for step in layout]
-    if any(token not in TOKENS for token in tokens) or TRIGGER not in tokens:
-        raise ValueError(f'{entry["spell"]} {KIND} layout {tokens} needs a trigger and only {TOKENS}')
+    spends_are_trials = (entry.get('charge_slots') or {}).get('own_trials') is True
+    if any(token not in TOKENS for token in tokens) or (TRIGGER in tokens) == spends_are_trials:
+        raise ValueError(f'{entry["spell"]} {KIND} layout {tokens} needs only {TOKENS} and a trigger, except with '
+                         f'charge_slots own_trials, whose spends are the trials and which takes no trigger')
     if (SETUP in tokens) != has_setup or tokens.count(SETUP) > 1:
         raise ValueError(f'{entry["spell"]} {KIND} layout {tokens} and its setup disagree')
     if tokens.count(START) != tokens.count(END) or tokens.count(START) > 1 or (
@@ -336,11 +346,13 @@ def flat_chance_spec(entry: dict) -> FlatChanceSpec:
     if charged != (spec.event.metric == CHARGE_METRIC) or charged != (CHARGES in tokens):
         raise ValueError(f'{spell} {KIND} reads {CHARGE_METRIC} events exactly with charge_slots and one '
                          f'{CHARGES!r} layout step')
-    if charged and (tokens.count(CHARGES) > 1 or START not in tokens or tokens.index(CHARGES) > tokens.index(START)
+    if charged and (tokens.count(CHARGES) > 1 or START not in tokens
+                    or (tokens.index(CHARGES) < tokens.index(START)) == own_trials(spec)
                     or spec.event.spell != spec.charge_slots.spell or spec.event.target is not None
                     or spec.trials_per_cycle > spec.charge_slots.spend):
         raise ValueError(f'{spell} {KIND} charge_slots spends {spec.charge_slots.spend} charge(s) of the event spell '
-                         f'once per cycle before its start read, at least trials_per_cycle')
+                         f'once per cycle before its start read (after it with own_trials), at least '
+                         f'trials_per_cycle')
     if spec.trial.also_spells and spec.charge_slots is not None:
         raise ValueError(f'{spell} {KIND} sums also_spells into the trials, which charge_slots compare with the open '
                          f'slots of one trial spell')
@@ -437,8 +449,12 @@ def charge_steps(records: Records, slots: ChargeSlots, wait_ms: int) -> list[dic
                'caster': CASTER} for aura, stacks in slots.target_auras]
     spend += [{'action': 'cast', 'actor': CASTER, 'spell': slots.spell, 'target': TARGET},
               {'action': 'wait', 'label': 'charge', 'ms': minimum_wait_ms(records, slots.spell)}]
-    return ([{'action': 'restore_charges', 'actor': CASTER, 'spell': slots.spell}] + spend * slots.spend
+    return (([] if slots.own_trials else [restore_step(slots)]) + spend * slots.spend
             + [{'action': 'wait', 'label': 'charges', 'ms': wait_ms}])
+
+
+def restore_step(slots: ChargeSlots) -> dict:
+    return {'action': 'restore_charges', 'actor': CASTER, 'spell': slots.spell}
 
 
 def leave_combat_steps(spec: FlatChanceSpec, index: int) -> list[dict]:
@@ -469,6 +485,8 @@ def cycle_steps(records: Records, spec: FlatChanceSpec, setup: Setup | None, ind
             steps += each_stream(one, streams)
             continue
         if step.token in (START, END):
+            if step.token == START and own_trials(spec):
+                steps += each_stream([restore_step(spec.charge_slots)], streams)
             steps += reads(index, step.token)
             continue
         if step.token == CHARGES:
@@ -660,11 +678,18 @@ def flat_chance_scenario(class_file: dict, spec: FlatChanceSpec) -> tuple[dict, 
     if charge_window is not None:
         maximum, recovery_ms = charge_window
         model['charges'] = {'spell': spec.charge_slots.spell, 'maximum': maximum, 'spend': spec.charge_slots.spend}
+        if own_trials(spec):
+            model['charges']['own_trials'] = True
+            scenario['contract'] += (f'; own_trials: each cycle restores the charges before its start read, so the '
+                                     f'{spec.charge_slots.spend} spending cast(s) of {spec.charge_slots.spell} fall '
+                                     f'inside the window and their own hits are the trials (each opens the slot its '
+                                     f'own hit may refill); the restored charges are the end read less the start read '
+                                     f'({maximum}) plus the {spec.charge_slots.spend} spent')
         scenario['contract'] += (f'; an event is a restored charge of {spec.charge_slots.spell} ({maximum} charges, '
                                  f'{recovery_ms} ms recovery, SpellCharges and SpellChargesCategory): each cycle '
                                  f'restores its charges, spends {spec.charge_slots.spend} with real casts and reads '
                                  f'{CHARGE_METRIC} at its start and end, within the recovery; a start read off '
-                                 f'{maximum - spec.charge_slots.spend} or more trials than open slots in a cycle '
+                                 f'{maximum - (0 if own_trials(spec) else spec.charge_slots.spend)} or more trials than open slots in a cycle '
                                  f'make the part unmeasured, more restores than trials alert')
         if spec.charge_slots.target_auras:
             scenario['contract'] += (f'; before each spending cast the caster sets '
@@ -675,7 +700,7 @@ def flat_chance_scenario(class_file: dict, spec: FlatChanceSpec) -> tuple[dict, 
     return timed(scenario, waited_ms(steps), MAX_ACCELERATED_SCENARIO_MS), [expectation]
 
 
-def arm_counts(runs: list[Run], arm: dict, per_proc: int) -> list[tuple[float, float]] | str:
+def arm_counts(runs: list[Run], arm: dict, per_proc: int, spent: int = 0) -> list[tuple[float, float]] | str:
     parts = []
     for run in runs:
         events = trials = 0.0
@@ -685,7 +710,7 @@ def arm_counts(runs: list[Run], arm: dict, per_proc: int) -> list[tuple[float, f
             if missing:
                 return missing_measurement(run, segment[missing])
             trials += values['end trials'] - values['start trials']
-            events += values['end events'] - values['start events']
+            events += values['end events'] - values['start events'] + spent
             for start, end in zip(segment.get(also_key('start'), ()), segment.get(also_key('end'), ())):
                 added = {label: run.values.get(label) for label in (start, end)}
                 missing = next((label for label, value in added.items() if value is None), None)
@@ -700,7 +725,8 @@ def charge_reading(runs: list[Run], model: dict) -> tuple[str, str] | None:
     charges = model.get('charges')
     if charges is None:
         return None
-    opened = charges['maximum'] - charges['spend']
+    spent = charges['spend'] if charges.get('own_trials') else 0
+    opened = charges['maximum'] - charges['spend'] + spent
     for run in runs:
         for arm in model['arms']:
             for segment in arm['segments']:
@@ -708,10 +734,11 @@ def charge_reading(runs: list[Run], model: dict) -> tuple[str, str] | None:
                 if any(value is None for value in values.values()):
                     continue
                 trials = values['end trials'] - values['start trials']
-                restored = values['end events'] - values['start events']
+                restored = values['end events'] - values['start events'] + spent
                 if values['start events'] != opened:
+                    left = 'restored before the spends' if spent else 'left after the spent charges'
                     return 'unmeasured', (f'{segment["start events"]} reads {values["start events"]:g} charges, not '
-                                          f'the {opened:g} left after the spent charges')
+                                          f'the {opened:g} {left}')
                 if trials > charges['spend']:
                     return 'unmeasured', (f'{segment["end trials"]}: {trials:g} trials over {charges["spend"]} open '
                                           f'charge slot(s) (capping risk)')
@@ -763,7 +790,9 @@ def flat_chance_judgement(base: Verdict, runs: list[Run], model: dict) -> Verdic
             return replace(base, status='unmeasured', explanation=off)
     detail, controls_held, deciding = [], True, {}
     for arm in model['arms']:
-        parts = arm_counts(runs, arm, int(model['events_per_proc']))
+        charges = model.get('charges') or {}
+        parts = arm_counts(runs, arm, int(model['events_per_proc']),
+                           int(charges['spend']) if charges.get('own_trials') else 0)
         if isinstance(parts, str):
             return replace(base, status='unmeasured', explanation=parts)
         if any(events < 0 or trials < 0 for events, trials in parts):
