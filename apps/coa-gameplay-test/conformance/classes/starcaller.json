@@ -29814,6 +29814,146 @@
       "expected": 528,
       "tolerance": 1,
       "observe_source": "Precondition read of weapon_damage: the armor of the creature dummy (entry 36), 528 (mitigation.REFERENCE_TARGET)."
+    },
+    {
+      "spell": 504786,
+      "kind": "metric_delta",
+      "quote": "Can only occur once per sec.",
+      "trigger_spell": 680589,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "weapon_set": "Sentinel",
+      "force_crit": "ranged",
+      "cast_power": 2000,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "variant": "once_per_sec",
+      "label_suffix": "once_per_sec",
+      "name": "Moon Gazing (two critical hits in one instant give one Lunar Phase stack)",
+      "gate_spell": 504786,
+      "setup_casts": [
+        520481
+      ],
+      "setup_wait_ms": 1300,
+      "area_dummies": [
+        22
+      ],
+      "phase_auras": [
+        [
+          802985,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          524781,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          524781,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 802985
+      },
+      "before_expected": 1,
+      "expected": 2,
+      "wait_ms": 4500,
+      "observe_source": "AscensionStarcallerEvents.cpp:87 (case 504786: crit and Chance(player, 504786, 1000)): Chance schedules a 1000 ms timer on the first proc and refuses every later proc while it runs (AscensionStarcaller.cpp:185-196); the proc calls GainPhase (one Lunar Phase 802985 stack, AscensionStarcaller.cpp:197-207). Arrows In The Night 520481, cast as a setup in both phases, makes one Huntress Shot 680589 strike a second enemy (ExtraTargets, AscensionStarcallerAbilities.cpp:197-198; area dummy 22 yd from the caster, 2 yd behind the dummy at 20 yd); with the forced ranged crit both enemies are struck critically by the same missile (speed 60, about 33 ms apart), two critical damage proc events inside one second (two_crit_events, same fixture). Lunar Phase is removed and the driver 524781 set again at the start of each phase; the setup wait 1300 ms (Huntress Shot cast 2500 ms) and the wait 4500 ms put the read 5800 ms after the driver reset, so exactly one driver tick (4000 ms period) falls in each phase. Lunar Phase reads 1 without Moon Gazing (the tick) and 2 with it: one stack from the two critical hits, not two."
+    },
+    {
+      "spell": 504786,
+      "kind": "metric_delta",
+      "quote": "Can only occur once per sec.",
+      "trigger_spell": 680589,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "weapon_set": "Sentinel",
+      "force_crit": "ranged",
+      "cast_power": 2000,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "variant": "two_crit_events",
+      "label_suffix": "two_crit_events",
+      "name": "Moon Gazing (control: the two-enemy Huntress Shot raises two critical proc events)",
+      "gate_spell": 706575,
+      "setup_casts": [
+        520481
+      ],
+      "setup_wait_ms": 1300,
+      "area_dummies": [
+        22
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 680821
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "wait_ms": 4500,
+      "observe_source": "Control of once_per_sec, same fixture (forced ranged crit, Arrows In The Night 520481 setup, area dummy at 22 yd, same timing), Moon Gazing not learned. Star Pupil 706575 (learned as the gate) has the same spell_proc row and the same Starcaller proc script as Moon Gazing (rev_20260909_06_starcaller_completion.sql) and the same critical damage condition without a timer (AscensionStarcallerEvents.cpp:105-106 damage and crit) and gives one Star Pupil 680821 stack to the caster per event (:253-254, StackAmount 4). 680821 reads 0 without 706575 and 2 with it: the one Huntress Shot raises a critical damage proc event on each enemy, so without the one-second limit Moon Gazing would give 2 stacks there."
+    },
+    {
+      "spell": 504786,
+      "kind": "metric_delta",
+      "quote": "Can only occur once per sec.",
+      "trigger_spell": 680589,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "weapon_set": "Sentinel",
+      "force_crit": "ranged",
+      "cast_power": 2000,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "variant": "spaced_crits",
+      "label_suffix": "spaced_crits",
+      "name": "Moon Gazing (control: two critical Huntress Shots 1.6 s apart give two stacks)",
+      "gate_spell": 504786,
+      "phase_auras": [
+        [
+          802985,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          524781,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          524781,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 680589,
+          "target": "dummy",
+          "delay_ms": 2800,
+          "in_before": true
+        }
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 802985
+      },
+      "before_expected": 1,
+      "expected": 3,
+      "wait_ms": 3600,
+      "observe_source": "Control of once_per_sec: the limit ends. Two Huntress Shots 680589 at the dummy (20 yd, forced ranged crit, one enemy, cast time 2500 ms), the second cast 2800 ms after the first, so the two critical hits land about 2.8 s apart; Lunar Phase removed and the driver 524781 set again at the start of each phase, read 6400 ms after it (one driver tick at 4000 ms in each phase). Lunar Phase 802985 reads 1 without Moon Gazing (the tick) and 3 with it (the tick and one stack per critical hit): the second critical hit falls after the 1000 ms timer of the first (AscensionStarcaller.cpp:185-196)."
     }
   ],
   "player_observations": [],
