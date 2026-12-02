@@ -22141,6 +22141,244 @@
       "dummy_distance": 15,
       "void_on_cast_failure": true,
       "observe_source": "Lunar Revelation 681521 Effect[0] aura 108 SPELLMOD_CRITICAL_CHANCE (MiscValue 7) BasePoints 9 + 1 = +10, class masks word 0 537001984 on Moon Arrow. The 490-trial crit_rate step read +12.04 points (99% +8.49..+16.34), measured: the one-hour scenario cap holds 490 casts of 3.6 s per arm. Pooled proof (Reaper 560434 shape): 100 parts of 70 Moon Arrows per arm, 7000 per arm."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Warden",
+      "spell": 802797,
+      "name": "Vigil of the Moon (the area removes the stealth of an enemy)",
+      "variant": "reveals_stealth",
+      "label_suffix": "reveals_stealth",
+      "quote": "Call one of Elune's watchers down to an area for $d, revealing stealthed and invisible enemies.",
+      "trigger_spell": 802797,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          1787,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 1787
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "cast_power": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "802797 Effect[0] and Effect[1] SPELL_EFFECT_PERSISTENT_AREA_AURA aura 41 SPELL_AURA_DISPEL_IMMUNITY (misc 5 = stealth, 6 = invisibility, radius index 13) at the destination, on the enemies of the area; Vigil is a real cast at the dummy 20 yd away (range index 4). The enemy dummy holds level-60 Stealth 1787 (dispel type stealth) as a precondition fixture in both phases: the aura is present without the cast (1) and gone 1500 ms after a real Vigil cast at it (0), so the enemy is revealed."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Warden",
+      "spell": 802797,
+      "name": "Vigil of the Moon (the area removes the invisible of an enemy)",
+      "variant": "reveals_invisible",
+      "label_suffix": "reveals_invisible",
+      "quote": "Call one of Elune's watchers down to an area for $d, revealing stealthed and invisible enemies.",
+      "trigger_spell": 802797,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          32612,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 32612
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "cast_power": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "802797 Effect[0] and Effect[1] SPELL_EFFECT_PERSISTENT_AREA_AURA aura 41 SPELL_AURA_DISPEL_IMMUNITY (misc 5 = stealth, 6 = invisibility, radius index 13) at the destination, on the enemies of the area; Vigil is a real cast at the dummy 20 yd away (range index 4). The enemy dummy holds Invisibility 32612 (dispel type invisibility, the aura of the mage spell 66) as a precondition fixture in both phases: the aura is present without the cast (1) and gone 1500 ms after a real Vigil cast at it (0), so the enemy is revealed."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 572416,
+      "quote": "Increases the effectiveness of your Aspects by $s1%",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0.6,
+      "cast_power": 2000,
+      "wait_ms": 1000,
+      "trigger_spell": 800507,
+      "gate_spell": 572416,
+      "attack_swings": 4,
+      "forced_roll": 803888,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803888,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 800507,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 38.49,
+      "name": "Aspect Mastery (20% effectiveness of the Aspect of the Stars strike, DBC literal value, ruling Q-w-1 pending)",
+      "variant": "strike_effectiveness",
+      "label_suffix": "strike_effectiveness",
+      "expected": 63,
+      "observe_source": "572416 has two aura 108 SPELL_AURA_ADD_PCT_MODIFIER effects of 20%: Effect[0] SPELLMOD_ALL_EFFECTS (misc 8) on class mask word 2 = 2048 and Effect[1] SPELLMOD_DAMAGE (misc 0) on mask (128, 134217728, 0). Aspect of the Stars 803888 (flags[2] 2048) and its strike 800507 (flags (0, 134217728, 2048)) match both masks. Aspect() casts Copy(800507, Amount(803888, 1, player)) (AscensionStarcaller.cpp:292), and Amount is CalcValue(caster) with the caster's spell mods; the cast of 800507 applies ALL_EFFECTS again in its own CalcValue and SPELLMOD_DAMAGE once. By the DBC masks the value is therefore a = trunc(31 x 1.2) = 37, b = trunc((a + 7.49) x 1.2) = 53, damage = trunc(b x 1.2) = 63 (attack power term 0.07 x 107 = 7.49; read 63 and 49 in both runs of the lot W pass 2 proves r04 and r05), against 38.49 without the passive and the tooltip's 20% of that, 46.19. The expected value is the DBC literal one, kept as evidence only: the claim is not linked in the ledger until ruling Q-w-1 settles whether the tooltip or the DBC masks decide. Auto swings at the dummy with the Aspect aura on the caster in both phases and the roll forced, the passive learned between the phases; the reading is the per-hit maximum of the non-critical strikes (spell_damage_max with critical false, so neither the number of strikes nor a critical strike moves it); 823764 and Thundering Strikes 16255 at -100% as in the strike_damage entry.",
+      "learn": [
+        803888
+      ],
+      "weapon_set": "Moon Guard"
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 704389,
+      "quote": "Increases the effectiveness of your Aspects by $s1%",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0.6,
+      "cast_power": 2000,
+      "wait_ms": 1000,
+      "trigger_spell": 800507,
+      "gate_spell": 704389,
+      "attack_swings": 4,
+      "forced_roll": 803888,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803888,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 800507,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 38.49,
+      "name": "Aspect Mastery (10% effectiveness of the Aspect of the Stars strike, DBC literal value, ruling Q-w-1 pending)",
+      "variant": "strike_effectiveness",
+      "label_suffix": "strike_effectiveness",
+      "expected": 49,
+      "observe_source": "704389 has two aura 108 SPELL_AURA_ADD_PCT_MODIFIER effects of 10%: Effect[0] SPELLMOD_ALL_EFFECTS (misc 8) on class mask word 2 = 2048 and Effect[1] SPELLMOD_DAMAGE (misc 0) on mask (128, 134217728, 0). Aspect of the Stars 803888 (flags[2] 2048) and its strike 800507 (flags (0, 134217728, 2048)) match both masks. Aspect() casts Copy(800507, Amount(803888, 1, player)) (AscensionStarcaller.cpp:292), and Amount is CalcValue(caster) with the caster's spell mods; the cast of 800507 applies ALL_EFFECTS again in its own CalcValue and SPELLMOD_DAMAGE once. By the DBC masks the value is therefore a = trunc(31 x 1.1) = 34, b = trunc((a + 7.49) x 1.1) = 45, damage = trunc(b x 1.1) = 49 (attack power term 0.07 x 107 = 7.49; read 63 and 49 in both runs of the lot W pass 2 proves r04 and r05), against 38.49 without the passive and the tooltip's 10% of that, 42.34. The expected value is the DBC literal one, kept as evidence only: the claim is not linked in the ledger until ruling Q-w-1 settles whether the tooltip or the DBC masks decide. Auto swings at the dummy with the Aspect aura on the caster in both phases and the roll forced, the passive learned between the phases; the reading is the per-hit maximum of the non-critical strikes (spell_damage_max with critical false, so neither the number of strikes nor a critical strike moves it); 823764 and Thundering Strikes 16255 at -100% as in the strike_damage entry.",
+      "learn": [
+        803888
+      ],
+      "weapon_set": "Moon Guard"
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Warden",
+      "spell": 802797,
+      "name": "Vigil of the Moon (the area aura is on the enemy 14.25 s after the cast)",
+      "variant": "duration_present",
+      "label_suffix": "duration_present",
+      "quote": "Call one of Elune's watchers down to an area for $d, revealing stealthed and invisible enemies.",
+      "trigger_spell": 802797,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 802797
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 14250,
+      "expire_ms": 500,
+      "cast_power": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "802797 DurationIndex 8 = 15000 ms ($d). The persistent area aura 802797 (aura 41 on the enemies of the area) is read on the enemy dummy 20 yd away: absent without the cast, present 14250 ms after a real Vigil cast (5% before the stated end)."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Warden",
+      "spell": 802797,
+      "name": "Vigil of the Moon (the area aura is off the enemy 15.85 s after the cast)",
+      "variant": "duration_gone",
+      "label_suffix": "duration_gone",
+      "quote": "Call one of Elune's watchers down to an area for $d, revealing stealthed and invisible enemies.",
+      "trigger_spell": 802797,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 802797
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 15850,
+      "expire_ms": 500,
+      "cast_power": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "802797 DurationIndex 8 = 15000 ms ($d). The persistent area aura 802797 (aura 41 on the enemies of the area) is read on the enemy dummy 20 yd away: absent without the cast, absent 15850 ms after it (5% and 100 ms after the stated end)."
     }
   ],
   "player_observations": [],
