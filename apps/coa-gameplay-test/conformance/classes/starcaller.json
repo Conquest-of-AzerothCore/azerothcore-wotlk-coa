@@ -29490,6 +29490,205 @@
       "after_at_most": 101,
       "tolerance": 1,
       "observe_source": "Lunar Charge 680215 (owner ruling Q-sc-6 A, 2026-12-02; ADR 0020): 805006 takes its distance bonus from the Shooting Star damage aura 804996 (Effect[1] ADD_PCT_MODIFIER +15% per stack on 805006, StackAmount 120) only; the class code factor 1 + distance / 100 is removed. Layout of lot W pass 4 (dg6): Warden, caster at 20000 spell power, Shooting Star 502297 on until the hit, 804996 set to 100 stacks (x16), Starsunder 801127 cast at the dummy releases the charge; relocate_before_trigger dx 20 moves the caster 20 yd toward the dummy (placed 3 + 2 x 20 = 43 yd away) before each Starsunder, in both phases; only the after phase knows 680215. 823764 and Thundering Strikes 16255 at -100%. Read: the stacks of 804996 on the caster after the hit, 100 (101 with one tick); without 680215 the sprint is not released by the hit and keeps ticking to the cap, 120."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "expire_ms": 31000,
+      "tolerance": 0,
+      "spell": 524642,
+      "name": "Star-Guided Arrows (a Scattered Star hit refreshes a spent Trueshot charge: the third cast goes through)",
+      "variant": "trueshot_refresh",
+      "label_suffix": "trueshot_refresh",
+      "quote": "chance to refresh a charge of Trueshot",
+      "trigger_spell": 520739,
+      "gate_spell": 524642,
+      "forced_roll": 524642,
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          804378,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          804378,
+          4,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 520739,
+          "target": "dummy",
+          "delay_ms": 2700,
+          "in_before": true,
+          "reset_cooldown": false
+        },
+        {
+          "spell": 520739,
+          "target": "dummy",
+          "delay_ms": 2700,
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 520739
+      },
+      "before_expected": 67,
+      "expected": 0,
+      "wait_ms": 1000,
+      "observe_source": "Trueshot 520739 has 2 charges and an 18000 ms recovery (category 66, SpellChargesCategory.dbc). 524642 is rolled on every damage event of the star hit 804995 (AscensionStarcallerEvents.cpp:92, shared condition with 706230); the roll is forced (+1000% chance modifier, forced_roll) so a star hit always refreshes a charge. Trueshot consumes the caster-owned stars on the dummy (one 804995 hit per star) and is refused without a star on its target, so one star owned by the dummy and four owned by the caster are set in each phase. Two real Trueshots 2700 ms apart spend both charges and a third is refused SPELL_FAILED_NOT_READY (67) without 524642; with it the star hits of the first cast refresh a charge and the third goes through (0). The control phase ends with both charges spent; expire_ms 31000 lets the pool recover (2 charges at 18000 ms each, recovered one after the other: both back 36000 ms after the first spend, the treatment's first cast comes 37400 ms after it) so the treatment starts from a full pool (M16-1). The ally arm counts the star hits 804995 (cumulative): 4 after the control phase, 8 after the treatment, which only a first treatment cast that went through can produce.",
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 804995,
+              "target": "dummy"
+            },
+            "before_expected": 4,
+            "expected": 8,
+            "tolerance": 0,
+            "source": "one star hit 804995 per caster-owned star consumed by the first Trueshot of each phase (4 stars set per phase); discovery of the control phase read 4"
+          }
+        ]
+      }
+    },
+    {
+      "spell": 524642,
+      "name": "Star-Guided Arrows (Trueshot charge rate)",
+      "kind": "flat_chance_rate",
+      "weapon_set": "Sentinel",
+      "label_suffix": "trueshot_charge_rate",
+      "quote": "chance to refresh a charge of Trueshot",
+      "chance_pct": 25,
+      "trigger_spell": 520739,
+      "trigger_target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 2000,
+      "layout": [
+        {
+          "do": "start"
+        },
+        {
+          "do": "charges",
+          "wait_ms": 1500
+        },
+        {
+          "do": "end"
+        }
+      ],
+      "charge_slots": {
+        "spell": 520739,
+        "spend": 1,
+        "power": 2000,
+        "target_auras": [
+          [
+            804378,
+            1
+          ]
+        ],
+        "own_trials": true
+      },
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 804995,
+        "target": "dummy"
+      },
+      "event": {
+        "metric": "spell_charges",
+        "spell": 520739
+      },
+      "cycles": 145,
+      "unlearned_cycles": 2,
+      "trials_per_cycle": 1,
+      "parts": 20,
+      "variant": "trueshot_charge_rate",
+      "expected_source": "524642 ProcChance 25 ($h): every damage event of the Scattered Star hit 804995 rolls Chance(player, 524642) (AscensionStarcallerEvents.cpp:89-92, shared condition with 706230) and a success calls RestoreSpellCharge(Highest(player, 520590)) (Events.cpp:168-170); Highest returns the learned rank 520739 and every rank shares the pool 520590 (M16-1). Trueshot 520739 has 2 charges with an 18000 ms recovery (SpellCharges.dbc, category 66). own_trials (ADR 1463): each cycle restores the charges, reads 2, spends ONE Trueshot on a dummy carrying a caster-owned Scattered Star (target_auras sets it right before the cast) and waits 1500 ms; the cast's own star hit 804995 is the trial and the restored charge count is the end read less the start read plus 1 (the window of 3900 ms stays under the 18000 ms recovery). Pilot (t01, one stream, a two-spend layout): the second Trueshot of every cycle is refused SPELL_FAILED_TARGET_AURASTATE (111), 175 refusals in 175 cycles, and the one landed Trueshot deals 2 star hits; cause not established (hypothesis: the star of the first cast is still present when the second star is set, so the set does not add one); the entry therefore spends once per cycle (t02, one stream, 300 trials): 1 star hit per cycle, no refused cast, 0 events in 50 control casts and 77 in 300 treatment casts (25.7 percent). Sized by the rule of the kind for 20 parts (Student t): 20295 trials, planned 145 x 7 x 20 = 20300; 20 parts keep each scenario under the 10000 step limit.",
+      "streams": 7,
+      "isolation": {
+        "reach_yd": 8.0,
+        "source": "Trueshot 520739 triggers 562322, whose damage effect lands at the destination of its target in an 8 yd area (EffectRadiusIndex 14, SpellRadius 8 yd, SpellRadius.dbc) and whose Effect[2] 572315 starts the star consumption on every unit it hits (Hit(), AscensionStarcallerAbilities.cpp); the Scattered Star hit 804995 is single target (EffectImplicitTargetA 6). Every cast is at the stream's own dummy by id, the streams are ungrouped and 100 / 6 yd apart."
+      }
+    },
+    {
+      "spell": 561022,
+      "name": "Hunter's Sight (Aspect of the Huntress: auto attack miss count)",
+      "kind": "metric_delta",
+      "variant": "miss_rate",
+      "label_suffix": "miss_rate",
+      "quote": "Aspect of the Huntress now increases your chance to hit by $s2%.",
+      "trigger_spell": 805356,
+      "gate_spell": 561022,
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "attack_swings": 768,
+      "phase_auras": [
+        [
+          805356,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "player_ratings": {
+        "melee_hit_rating": 0
+      },
+      "metric": "melee_misses_dealt",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 30.0,
+      "expected": 45.36,
+      "expected_gain": 15.36,
+      "tolerance": 15.0,
+      "wait_ms": 500,
+      "expire_ms": 1000,
+      "observe_source": "Hunter's Sight 561022 with Aspect of the Huntress 805356 (owner ruling Q-sc-2 A, 2026-12-02: the server keeps +3 hit): Refresh() runs every 250 ms and holds Coalesce Mana 561096 with amounts {3, 3} while the player has both 561022 and 805356 (AscensionStarcaller.cpp:338); AscensionStarcallerContracts.cpp:207-221 gives 561096 SPELL_AURA_MOD_HIT_CHANCE and SPELL_AURA_MOD_SPELL_HIT_CHANCE, BasePoints 2 + DieSides 1 = +3. Both phases set Aspect of the Huntress 805356 and run with melee_hit_rating 0 (this entry only, so the 10000 reference rating does not hide the hit chance); the talent is learned between the phases and the expire wait of 1000 ms covers four Refresh ticks. Reading: main-hand auto attack misses (melee_misses_dealt hand 0) of the Sentinel mace 2027 (2300 ms) against the level 60 dummy 36 at 3 yd: defense 300 against weapon skill 300 is a 5.0 percent miss chance, 2.0 percent with +3. The counter is cumulative over the scenario, so the judged value is the gain (the second phase's misses) with expected_gain = swings x 0.02; the before reading (the first phase's misses, expected swings x 0.05) is a floor only (before_expected 30 less the tolerance 15, against 38.4 expected). Pilot v01 (300 swings per phase, two runs, not evidence): 18 misses in the first phase in both runs (6.0 percent) and gains of 4 and 5 (1.3 and 1.7 percent). Size: 768 swings per phase is the most that the accelerated cap MAX_ACCELERATED_SCENARIO_MS 3600000 holds (waits 2 x 768 x 2300 + 7000 = 3539800 ms plus the 60000 ms margin); the 1500 of the mentor's brief would wait 6.9 million ms. Judgement band: gain 15.36 +- 15 (1 to 30 misses), exact binomial false-fail 0.025 percent per run of the gain and under 0.001 percent for the floor, 0.05 percent per pair of two runs; a talent that does nothing (5 percent in the second phase, mean 38.4) falls inside the band in 9.2 percent of the runs, 0.85 percent of the pairs."
+    },
+    {
+      "spell": 561022,
+      "name": "Hunter's Sight (Aspect of the Huntress: melee hit chance)",
+      "kind": "metric_delta",
+      "variant": "hit_chance",
+      "label_suffix": "hit_chance",
+      "quote": "Aspect of the Huntress now increases your chance to hit by $s2%.",
+      "trigger_spell": 805356,
+      "gate_spell": 561022,
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "attack_swings": 1,
+      "phase_auras": [
+        [
+          805356,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "player_ratings": {
+        "melee_hit_rating": 0
+      },
+      "metric": "melee_hit_chance",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 3,
+      "expected_gain": 3,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 1000,
+      "observe_source": "Hunter's Sight 561022 with Aspect of the Huntress 805356 (owner ruling Q-sc-2 A, 2026-12-02: the server keeps +3 hit): Refresh() runs every 250 ms and holds Coalesce Mana 561096 with amounts {3, 3} while the player has both 561022 and 805356 (AscensionStarcaller.cpp:338); AscensionStarcallerContracts.cpp:207-221 gives 561096 SPELL_AURA_MOD_HIT_CHANCE and SPELL_AURA_MOD_SPELL_HIT_CHANCE, BasePoints 2 + DieSides 1 = +3. Both phases set Aspect of the Huntress 805356 and run with melee_hit_rating 0 (this entry only, so the 10000 reference rating does not hide the hit chance); the talent is learned between the phases and the expire wait of 1000 ms covers four Refresh ticks. Reading: m_modMeleeHitChance (melee_hit_chance) after one swing interval of each phase: 0 without the talent (rating 0, no other hit source) and +3 with it, which also proves that no other hit source survives the override (Asteroid Belt Intellect hit rating included). Tolerance 0.01."
     }
   ],
   "player_observations": [],
