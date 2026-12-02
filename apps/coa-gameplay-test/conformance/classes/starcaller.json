@@ -12780,6 +12780,112 @@
           "in_before": false
         }
       ]
+    },
+    {
+      "kind": "flat_chance_rate",
+      "spell": 572416,
+      "name": "Aspect Mastery rank 2 (Aspect of the Stars procs 35% of the time)",
+      "variant": "aspect_stars_chance",
+      "label_suffix": "aspect_stars_chance",
+      "quote": "and their chance to trigger by $s3%.",
+      "chance_pct": 35,
+      "trigger_spell": 75,
+      "trigger_target": "dummy",
+      "dummy_distance": 20,
+      "learn": [
+        302569,
+        803888
+      ],
+      "cast_wait_ms": 2600,
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 75,
+        "target": "dummy"
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 800507
+      },
+      "events_per_proc": 1,
+      "cycles": 320,
+      "unlearned_cycles": 2,
+      "trials_per_cycle": 1,
+      "parts": 12,
+      "streams": 7,
+      "isolation": {
+        "reach_yd": 10.0,
+        "source": "Auto Shot 75 is a single-target ranged attack at the stream's own dummy by id; the control arm casts Starcall 302569 once per stream and part (a 10 yd area) instead of the Aspect; the streams are ungrouped."
+      },
+      "observe_source": "572416 Effect[2] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER SPELLMOD_CHANCE_OF_SUCCESS (misc 18), BasePoints 9 + 1 = 10 ($s3), class mask word 2 = 2048 = Aspect of the Stars 803888 (ProcChance 25): Chance(player, 803888) applies the modifier to its 25 (AscensionStarcaller.cpp:185-192), so the chance is 35% (the modifier is a flat +10, the same reading as the spell_modifier read of lot C: base 100 -> 110). The Aspect is cast once per arm (every 100000 cycles) with the power refilled; the trial is the Auto Shot damage count on the dummy (the ranged half, the lot A / C shape of aspect_stars_rate), the event the cast count of Copy 800507. The treatment arm has 572416 learned; the control arm (unlearned) casts Starcall 302569 instead of the Aspect, so any event alerts.",
+      "setup": {
+        "spell": 803888,
+        "target": "dummy",
+        "power": 2000,
+        "every": 100000
+      },
+      "setup_wait_ms": 2300,
+      "cast_power": 0,
+      "unlearned": {
+        "setup": {
+          "spell": 302569,
+          "target": "dummy",
+          "power": 2000,
+          "every": 100000
+        }
+      }
+    },
+    {
+      "kind": "flat_chance_rate",
+      "spell": 704389,
+      "name": "Aspect Mastery rank 1 (Aspect of the Stars procs 30% of the time)",
+      "variant": "aspect_stars_chance",
+      "label_suffix": "aspect_stars_chance",
+      "quote": "and their chance to trigger by $s3%.",
+      "chance_pct": 30,
+      "trigger_spell": 75,
+      "trigger_target": "dummy",
+      "dummy_distance": 20,
+      "learn": [
+        302569,
+        803888
+      ],
+      "cast_wait_ms": 2600,
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 75,
+        "target": "dummy"
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 800507
+      },
+      "events_per_proc": 1,
+      "cycles": 295,
+      "unlearned_cycles": 2,
+      "trials_per_cycle": 1,
+      "parts": 12,
+      "streams": 7,
+      "isolation": {
+        "reach_yd": 10.0,
+        "source": "Auto Shot 75 is a single-target ranged attack at the stream's own dummy by id; the control arm casts Starcall 302569 once per stream and part (a 10 yd area) instead of the Aspect; the streams are ungrouped."
+      },
+      "observe_source": "704389 Effect[2] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER SPELLMOD_CHANCE_OF_SUCCESS (misc 18), BasePoints 4 + 1 = 5 ($s3), class mask word 2 = 2048 = Aspect of the Stars 803888 (ProcChance 25): Chance(player, 803888) applies the modifier to its 25 (AscensionStarcaller.cpp:185-192), so the chance is 30% (the modifier is a flat +5, the same reading as the spell_modifier read of lot C: base 100 -> 105). The Aspect is cast once per arm (every 100000 cycles) with the power refilled; the trial is the Auto Shot damage count on the dummy (the ranged half, the lot A / C shape of aspect_stars_rate), the event the cast count of Copy 800507. The treatment arm has 704389 learned; the control arm (unlearned) casts Starcall 302569 instead of the Aspect, so any event alerts.",
+      "setup": {
+        "spell": 803888,
+        "target": "dummy",
+        "power": 2000,
+        "every": 100000
+      },
+      "setup_wait_ms": 2300,
+      "cast_power": 0,
+      "unlearned": {
+        "setup": {
+          "spell": 302569,
+          "target": "dummy",
+          "power": 2000,
+          "every": 100000
+        }
+      }
     }
   ],
   "player_observations": [],
