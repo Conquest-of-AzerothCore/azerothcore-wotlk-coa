@@ -183,25 +183,33 @@
   {
     "spell": 300772,
     "clause": "Aspect of the Cosmos no longer slows enemy movement speed.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "300772 behaviour_metric_delta no_slow"
+    ],
+    "kind": "claim",
+    "reason": "Counted pair f01 (two runs, no flip, server build of the lot branch, behaviour labels ok in both): no_slow: 0.0 / 0.0 against 0.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit. "
   },
   {
     "spell": 300772,
     "clause": "Instead, your melee and ranged attacks now grant you $300773s1% increased movement speed for $300773d,",
     "labels": [
       "300772 effect_value 300773e0 #0",
-      "300772 spell_duration 300773 #1"
+      "300772 spell_duration 300773 #1",
+      "300772 behaviour_metric_delta cosmic_speed",
+      "300772 behaviour_expiry cosmic_duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Counted pair f01 (two runs, no flip, server build of the lot branch, behaviour labels ok in both): cosmic_speed: 1.149999976158142 / 1.149999976158142 against 1.15; cosmic_duration: 1.0 / 1.0 against 1.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit. "
   },
   {
     "spell": 300772,
     "clause": "stacking $300773u times.",
     "labels": [
-      "300772 max_stacks 300773 #2"
+      "300772 max_stacks 300773 #2",
+      "300772 behaviour_metric_delta cosmic_stacks"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Counted pair f01 (two runs, no flip, server build of the lot branch, behaviour labels ok in both): cosmic_stacks: 3.0 / 3.0 against 3.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit. "
   },
   {
     "spell": 300876,
@@ -280,9 +288,13 @@
     "clause": "Starfire Shot: Burns the target, dealing $561122o1 Spellfire damage over $561122d.",
     "labels": [
       "500205 effect_value #0",
-      "500205 spell_duration 561122 #1"
+      "500205 spell_duration 561122 #1",
+      "500205 behaviour_metric_delta burn_total",
+      "500205 behaviour_metric_delta burn_present",
+      "500205 behaviour_metric_delta burn_gone"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Counted pair d10 (two runs, no flip, server build of the lot branch, behaviour labels ok in both): burn_total: 720.0 / 720.0 against 720.0; burn_present: 1.0 / 1.0 against 1.0; burn_gone: 0.0 / 0.0 against 0.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit. "
   },
   {
     "spell": 500205,
@@ -330,9 +342,16 @@
     "spell": 500608,
     "clause": "Reduces the cooldown of your Aspects by $/1000;s1 sec.",
     "labels": [
-      "500608 effect_value e0 #0"
+      "500608 effect_value e0 #0",
+      "500608 cost_gate 574360 without",
+      "500608 cost_gate 574360 with",
+      "500608 cost_gate 574360 beyond",
+      "500608 cost_gate 801128 warden without",
+      "500608 cost_gate 801128 warden with",
+      "500608 cost_gate 801128 warden beyond"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Counted pair fb2 of lot X (two runs, no flip, exit 0, server build of the lot branch, behaviour labels ok in both): cost_gate 574360 without: 67.0 / 67.0 against 67.0; cost_gate 574360 with: 0.0 / 0.0 against 0.0; cost_gate 574360 beyond: 67.0 / 67.0 against 67.0; cost_gate 801128 warden without: 67.0 / 67.0 against 67.0; cost_gate 801128 warden with: 0.0 / 0.0 against 0.0; cost_gate 801128 warden beyond: 67.0 / 67.0 against 67.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit."
   },
   {
     "spell": 503583,
@@ -349,17 +368,22 @@
     "clause": "Astral Flares called down by Aspect of the Stars now increase your haste by $503585s1% for $503585d,",
     "labels": [
       "503584 effect_value 503585e0 #0",
-      "503584 spell_duration 503585 #1"
+      "503584 spell_duration 503585 #1",
+      "503584 behaviour_expiry flare_duration",
+      "503584 behaviour_metric_delta flare_haste"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Counted pair fb2 of lot X (two runs, no flip, exit 0, server build of the lot branch, behaviour labels ok in both): behaviour_expiry flare_duration: 1.0 / 1.0 against 1.0; behaviour_metric_delta flare_haste: 2233.009765625 / 2233.009765625 against 2233.01. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit."
   },
   {
     "spell": 503584,
     "clause": "stacking $503585u times.",
     "labels": [
-      "503584 max_stacks 503585 #2"
+      "503584 max_stacks 503585 #2",
+      "503584 behaviour_metric_delta flare_cap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Counted pair fb2 of lot X (two runs, no flip, exit 0, server build of the lot branch, behaviour labels ok in both): behaviour_metric_delta flare_cap: 3.0 / 3.0 against 3.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit."
   },
   {
     "spell": 503637,
@@ -376,9 +400,11 @@
     "spell": 503639,
     "clause": "Increases the duration of Blanket of Stars by $/1000;s1 sec.",
     "labels": [
-      "503639 effect_value e0 #0"
+      "503639 effect_value e0 #0",
+      "503639 behaviour_expiry blanket_plus4"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Counted pair fa of lot X (two runs, no flip, exit 0, server build of the lot branch, behaviour labels ok in both): behaviour_expiry blanket_plus4: 2.0 / 2.0 against 2.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit."
   },
   {
     "spell": 503779,
@@ -426,18 +452,23 @@
     "spell": 504004,
     "clause": "Moon Arrow deals $s2% more damage",
     "labels": [
-      "504004 effect_value e1 #0"
+      "504004 effect_value e1 #0",
+      "504004 behaviour_hit_ratio moon_arrow_damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Counted pair f01 (two runs, no flip, server build of the lot branch, behaviour labels ok in both): moon_arrow_damage: 19.17808219178083 / 19.17808219178083 against 19.999999999999996. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit. "
   },
   {
     "spell": 504004,
     "clause": "and increases the target's spell damage taken by $504005s1% for $504005d.",
     "labels": [
       "504004 effect_value 504005e0 #1",
-      "504004 spell_duration 504005 #2"
+      "504004 spell_duration 504005 #2",
+      "504004 behaviour_hit_ratio spell_taken",
+      "504004 behaviour_expiry taken_duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Counted pair f01 (two runs, no flip, server build of the lot branch, behaviour labels ok in both): spell_taken: 9.893237220240358 / 9.75624875803538 against 10.000000000000009; taken_duration: 1.0 / 1.0 against 1.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit. The data read `behaviour_cast_applies_aura taken_duration` alerts (the same tool bound); the expiry pair is the cited label."
   },
   {
     "spell": 504006,
@@ -452,35 +483,46 @@
     "spell": 504006,
     "clause": "stacking $680811u times.",
     "labels": [
-      "504006 max_stacks 680811 #2"
+      "504006 max_stacks 680811 #2",
+      "504006 behaviour_metric_delta hunt_stacks"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Counted pair f01 (two runs, no flip, server build of the lot branch, behaviour labels ok in both): hunt_stacks: 2.0 / 2.0 against 2.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit. "
   },
   {
     "spell": 504628,
     "clause": "Dealing damage grants you Cosmic Harmony, increasing the healing of your next ability within $504630d by $504630s1%.",
     "labels": [
       "504628 spell_duration 504630 #0",
-      "504628 effect_value 504630e0 #1"
+      "504628 effect_value 504630e0 #1",
+      "504628 behaviour_hit_ratio harmony_heal"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Counted pair fb2 of lot X (two runs, no flip, exit 0, server build of the lot branch, behaviour labels ok in both): behaviour_hit_ratio harmony_heal: 4.832713754646845 / 4.832713754646845 against 5.000000000000004. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit."
   },
   {
     "spell": 504628,
     "clause": "Effective healing grants you Cosmic Wrath, increasing the damage of your next ability within $504631d by $504631s1%.",
     "labels": [
       "504628 spell_duration 504631 #2",
-      "504628 effect_value 504631e0 #3"
+      "504628 effect_value 504631e0 #3",
+      "504628 behaviour_hit_ratio wrath_damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Counted pair fb2 of lot X (two runs, no flip, exit 0, server build of the lot branch, behaviour labels ok in both): behaviour_hit_ratio wrath_damage: 4.993125664630305 / 4.9867633645525045 against 5.000000000000004. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit."
   },
   {
     "spell": 504628,
     "clause": "@ext:These effects cannot occur more than once per sec.:ext@",
     "labels": [
-      "504628 effect_value #4"
+      "504628 behaviour_metric_delta proc_icd",
+      "504628 behaviour_metric_delta proc_spaced"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Counted pair fb2 of lot X (two runs, no flip, exit 0, server build of the lot branch, behaviour labels ok in both): behaviour_metric_delta proc_icd: 1.0 / 1.0 against 1.0; behaviour_metric_delta proc_spaced: 3.0 / 3.0 against 3.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit. Row note: The unmodelled data label measures nothing the clause states (a once-per-second interval); the interval is read by the proc_icd and proc_spaced behaviour labels.",
+    "dropped_labels": [
+      "504628 effect_value #4"
+    ]
   },
   {
     "spell": 504694,
@@ -535,9 +577,11 @@
     "spell": 520481,
     "clause": "and explode with astral energy for $d,",
     "labels": [
-      "520481 aura_duration_ms #1"
+      "520481 aura_duration_ms #1",
+      "520481 behaviour_expiry arrows_duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Counted pair f01 (two runs, no flip, server build of the lot branch, behaviour labels ok in both): arrows_duration: 1.0 / 1.0 against 1.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit. "
   },
   {
     "spell": 520481,
@@ -662,17 +706,21 @@
     "spell": 524643,
     "clause": "Mount a Huntress Saber for $704772d,",
     "labels": [
-      "524643 spell_duration 704772 #0"
+      "524643 spell_duration 704772 #0",
+      "524643 behaviour_expiry saber_duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Counted pair f01 (two runs, no flip, server build of the lot branch, behaviour labels ok in both): saber_duration: 1.0 / 1.0 against 1.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit. "
   },
   {
     "spell": 524643,
     "clause": "increasing your movement speed by $704772s2%, making you immune to movement slowing effects.",
     "labels": [
-      "524643 effect_value 704772e1 #1"
+      "524643 effect_value 704772e1 #1",
+      "524643 behaviour_metric_delta saber_speed"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Counted pair f01 (two runs, no flip, server build of the lot branch, behaviour labels ok in both): saber_speed: 1.5 / 1.5 against 1.5. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit. "
   },
   {
     "spell": 524643,
@@ -774,9 +822,11 @@
     "spell": 560721,
     "clause": "Increases the damage dealt by consuming Scattered Stars by $s1%.",
     "labels": [
-      "560721 effect_value e0 #0"
+      "560721 effect_value e0 #0",
+      "560721 behaviour_hit_ratio star_damage_bonus"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Counted pair f01 (two runs, no flip, server build of the lot branch, behaviour labels ok in both): star_damage_bonus: 14.38098107906125 / 14.27467414633603 against 14.999999999999991. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit. "
   },
   {
     "spell": 560896,
@@ -881,7 +931,7 @@
     "clause": "Increases your Arcane damage by $s1%",
     "labels": [
       "561222 effect_value e0 #0",
-      "561222 behaviour_metric_delta damage"
+      "561222 behaviour_hit_ratio damage"
     ],
     "kind": "claim"
   },
@@ -917,24 +967,32 @@
   {
     "spell": 563725,
     "clause": "Can be consumed by spells to deal additional Arcane Damage.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "563725 behaviour_metric_delta consumable"
+    ],
+    "kind": "claim",
+    "reason": "Counted pair m8post (lane F, runs 20261202-043220/-043258, worldserver beb487903e00 = fix 0111e44833, two runs, no flip, behaviour labels ok in both): consumable: 1.0 / 1.0 against 1.0. Pre-fix pair m8pre (worldserver 74f5682551f7) read apply_star 0 with arrow_hit 1 (M8-1 defect)."
   },
   {
     "spell": 563725,
     "clause": "$?s704797[ and increases your Arcane Damage dealt by $704797s1%.][] Lasts $d,",
     "labels": [
-      "563725 spell_duration 804378 #2"
+      "563725 spell_duration 804378 #2",
+      "563725 behaviour_expiry star_duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Counted pair m8post (lane F, runs 20261202-043220/-043258, worldserver beb487903e00 = fix 0111e44833, two runs, no flip, behaviour labels ok in both): star_duration: 1.0 / 1.0 against 1.0. Pre-fix pair m8pre (worldserver 74f5682551f7) read apply_star 0 with arrow_hit 1 (M8-1 defect). The data labels of the row are not rejudged here: the C0 compare read 563725 spell_duration 804378 30000 and max_stacks 804378 4 ok under the older numbers #1/#2; the integrator confirms the current #2/#3 at the re-audit. The data read 563725 behaviour_cast_applies_aura star_duration alerts (the same tool bound as 680589, lot S tool-gaps item 1); the expiry pair is the cited label."
   },
   {
     "spell": 563725,
     "clause": "stacking $u times.",
     "labels": [
-      "563725 max_stacks 804378 #3"
+      "563725 max_stacks 804378 #3",
+      "563725 behaviour_metric_delta star_cap",
+      "563725 behaviour_metric_delta star_cap_below"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Counted pair m8post (lane F, runs 20261202-043220/-043258, worldserver beb487903e00 = fix 0111e44833, two runs, no flip, behaviour labels ok in both): star_cap: 4.0 / 4.0 against 4.0; star_cap_below: 4.0 / 4.0 against 4.0. Pre-fix pair m8pre (worldserver 74f5682551f7) read apply_star 0 with arrow_hit 1 (M8-1 defect). The data labels of the row are not rejudged here: the C0 compare read 563725 spell_duration 804378 30000 and max_stacks 804378 4 ok under the older numbers #1/#2; the integrator confirms the current #2/#3 at the re-audit."
   },
   {
     "spell": 570124,
@@ -985,30 +1043,37 @@
     "spell": 570231,
     "clause": "Reverse the next spell cast on you within $d, reflecting it back to its caster.",
     "labels": [
-      "570231 aura_duration_ms #0"
+      "570231 aura_duration_ms #0",
+      "570231 behaviour_expiry reverse_duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Counted pair fb2 of lot X (two runs, no flip, exit 0, server build of the lot branch, behaviour labels ok in both): behaviour_expiry reverse_duration: 1.0 / 1.0 against 1.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit."
   },
   {
     "spell": 570231,
     "clause": "Reversing a spell in this way drains ${$806233m1+$806233ppl1+$SP*.2} of the attacker's mana.",
     "labels": [
-      "570231 behaviour_metric_delta reflect_drain",
-      "570231 behaviour_metric_delta reflect_drain_base"
+      "570231 behaviour_metric_delta reflect_drain"
     ],
     "kind": "claim",
-    "reason": "Mentor decision C-27 (Q-E-2): the C0 alert (600 read against 1050 expected) is an incorrect test: the value scenario reads CalcValue (150 + 15 x 30 = 600) and cannot see the spell power term added at the hit. A real reflected cast (a passive mana creature casts Arcane Volley 101423 at the caster 500 ms after Reverse Magic, the reflect script casts Reverse Magic 806233 back) drains exactly 600 at no spell power and exactly 1000 at 2000 spell power (600 + 0.2 x 2000), in both runs of the counted pair. The reading replaces the value label (dropped_labels).",
+    "reason": "Mentor decision C-27 (Q-E-2): the C0 alert (600 read against 1050 expected) is an incorrect test: the value scenario reads CalcValue (150 + 15 x 30 = 600) and cannot see the spell power term added at the hit. A real reflected cast (a passive mana creature casts Arcane Volley 101423 at the caster 500 ms after Reverse Magic, the reflect script casts Reverse Magic 806233 back) drains exactly 1000 at 2000 spell power (600 + 0.2 x 2000), in the counted pairs of cycle 2. The no-spell-power control entry reflect_drain_base (600 at no spell power, a lot E label) was removed in cycle 2: it read no drain at all in 2 of about 10 runs (mana 6229 before and after, with a single strike or two strikes, at 500 or 1200 ms), which flipped the pairs; the 1000 read cannot be reached without the 0.2 coefficient (600 otherwise), so the term is proven by reflect_drain alone. Cause of the missing reflect in the control entry not found.",
     "dropped_labels": [
-      "570231 effect_value 806233e0 #1"
+      "570231 effect_value 806233e0 #1",
+      "570231 behaviour_metric_delta reflect_drain_base"
     ]
   },
   {
     "spell": 572221,
     "clause": "Reduces the mana cost of Huntress Shot and Trueshot and increases their damage dealt by $s1%.",
     "labels": [
-      "572221 effect_value e0 #0"
+      "572221 effect_value e0 #0",
+      "572221 behaviour_hit_ratio hs_damage",
+      "572221 behaviour_metric_delta hs_cost",
+      "572221 behaviour_metric_delta ts_cost",
+      "572221 behaviour_hit_ratio ts_damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Counted pair f01 (two runs, no flip, server build of the lot branch, behaviour labels ok in both): hs_damage: 29.67790994514148 / 29.331092801387683 against 30.000000000000004; hs_cost: 1642.0 / 1642.0 against 1642.0; ts_cost: 1847.0 / 1847.0 against 1847.0; ts_damage: 29.423068618560254 / 29.48441608828729 against 30.000000000000004. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit. "
   },
   {
     "spell": 572416,
@@ -1024,7 +1089,7 @@
     "clause": "and their chance to trigger by $s3%.",
     "labels": [
       "572416 effect_value e2 #1",
-      "572416 behaviour_metric_delta chance"
+      "572416 behaviour_metric_delta aspect_stars_chance"
     ],
     "kind": "claim"
   },
@@ -1099,7 +1164,8 @@
     "spell": 574328,
     "clause": "Drains $574329s1% Maximum Mana",
     "labels": [
-      "574328 effect_value 574329e0 #0"
+      "574328 effect_value 574329e0 #0",
+      "574328 behaviour_metric_delta drain_mana"
     ],
     "kind": "claim",
     "text_source": {
@@ -1111,7 +1177,8 @@
       "ruling": null,
       "spell": 574328,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "reason": "Counted pair fb2 of lot X (two runs, no flip, exit 0, server build of the lot branch, behaviour labels ok in both): behaviour_metric_delta drain_mana: 1744.0 / 1744.0 against 1744.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit."
   },
   {
     "spell": 574328,
@@ -1156,9 +1223,12 @@
     "spell": 574348,
     "clause": "Increases the effectiveness of consuming Scattered Stars by $s2%.",
     "labels": [
-      "574348 effect_value e1 #0"
+      "574348 effect_value e1 #0",
+      "574348 behaviour_metric_delta mana_effectiveness",
+      "574348 behaviour_hit_ratio star_damage_effectiveness"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Counted pair f01 (two runs, no flip, server build of the lot branch, behaviour labels ok in both): mana_effectiveness: 492.0 / 492.0 against 492.0; star_damage_effectiveness: 39.448579735975066 / 39.507227273742764 against 39.99999999999999. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit. "
   },
   {
     "spell": 574349,
@@ -1401,7 +1471,8 @@
     "spell": 680212,
     "clause": "dealing ${$680214m1+$680214ppl1+$SP*0.245} Spellstrike Damage.",
     "labels": [
-      "680212 effect_value 680214e0 #0"
+      "680212 effect_value 680214e0 #0",
+      "680212 behaviour_metric_delta blades_sp"
     ],
     "kind": "claim"
   },
@@ -1492,7 +1563,9 @@
   {
     "spell": 680589,
     "clause": "Can be consumed by spells to deal additional Arcane Damage.",
-    "labels": [],
+    "labels": [
+      "680589 behaviour_metric_delta consumable"
+    ],
     "kind": "claim",
     "text_source": {
       "table": "coa_client_spell_description",
@@ -1503,13 +1576,15 @@
       "ruling": null,
       "spell": 680589,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "reason": "Counted pair f01 (two runs, no flip, server build of the lot branch, behaviour labels ok in both): consumable: 1.0 / 1.0 against 1.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit. "
   },
   {
     "spell": 680589,
     "clause": "$?s704797[ and increases your Arcane Damage dealt by $704797s1%.][] Lasts $d,",
     "labels": [
-      "680589 spell_duration 804378 #3"
+      "680589 spell_duration 804378 #3",
+      "680589 behaviour_expiry star_duration"
     ],
     "kind": "claim",
     "text_source": {
@@ -1521,13 +1596,16 @@
       "ruling": null,
       "spell": 680589,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "reason": "Counted pair f01 (two runs, no flip, server build of the lot branch, behaviour labels ok in both): star_duration: 1.0 / 1.0 against 1.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit. The data read `behaviour_cast_applies_aura star_duration` alerts (a tool bound, fix-notes/tool-gaps.md item 1); the expiry pair is the cited label."
   },
   {
     "spell": 680589,
     "clause": "stacking $u times.",
     "labels": [
-      "680589 max_stacks 804378 #4"
+      "680589 max_stacks 804378 #4",
+      "680589 behaviour_metric_delta star_cap",
+      "680589 behaviour_metric_delta star_cap_below"
     ],
     "kind": "claim",
     "text_source": {
@@ -1539,15 +1617,21 @@
       "ruling": null,
       "spell": 680589,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "reason": "Counted pair f01 (two runs, no flip, server build of the lot branch, behaviour labels ok in both): star_cap: 4.0 / 4.0 against 4.0; star_cap_below: 4.0 / 4.0 against 4.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit. "
   },
   {
     "spell": 680223,
     "clause": "Reduces the mana cost of Huntress Shot and Trueshot and increases their damage dealt by $s1%.",
     "labels": [
-      "680223 effect_value e0 #0"
+      "680223 effect_value e0 #0",
+      "680223 behaviour_hit_ratio hs_damage",
+      "680223 behaviour_metric_delta hs_cost",
+      "680223 behaviour_metric_delta ts_cost",
+      "680223 behaviour_hit_ratio ts_damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Counted pair f01 (two runs, no flip, server build of the lot branch, behaviour labels ok in both): hs_damage: 14.889928304408295 / 13.912965131993872 against 14.999999999999991; hs_cost: 1565.0 / 1565.0 against 1565.0; ts_cost: 1770.0 / 1770.0 against 1770.0; ts_damage: 14.899334676982413 / 14.368101604855621 against 14.999999999999991. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit. "
   },
   {
     "spell": 680233,
@@ -1574,7 +1658,9 @@
       "680233 effect_value e1 #1",
       "680233 behaviour_metric_delta expertise_rating"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "promise_of names the previous clause of the spell (\"critical strike rating\"): this clause continues its sentence, so the rating word promises the read. The behaviour label is the live expertise rating read (combat_rating 23, 10000 -> 10010.5 after a real learn of 680233, the crit_melee shape of the same spell).",
+    "promise_of": "Increases your critical strike rating by $s1% of your Intellect"
   },
   {
     "spell": 680301,
@@ -1598,7 +1684,8 @@
     "spell": 681545,
     "clause": "Unleash hidden blades upon nearby enemies, dealing ${$m1+0+$POWER1*0.03+$SP*0.3} Arcane damage scaling with maximum mana.",
     "labels": [
-      "681545 effect_value e0 #0"
+      "681545 effect_value e0 #0",
+      "681545 behaviour_metric_delta damage_sp"
     ],
     "kind": "claim"
   },
@@ -1623,7 +1710,8 @@
     "clause": "$?s704797[ and increases your Arcane Damage dealt by $704797s1%.][] Lasts $d,",
     "labels": [
       "681545 spell_duration 804378 #2",
-      "681545 behaviour_metric_delta star_duration"
+      "681545 behaviour_metric_delta star_lasts_present",
+      "681545 behaviour_metric_delta star_lasts_gone"
     ],
     "kind": "claim"
   },
@@ -1665,7 +1753,8 @@
     "clause": "Send forth bonds of justice to an enemy, tethering them to you for $d.",
     "labels": [
       "680705 aura_duration_ms #0",
-      "680705 behaviour_metric_delta duration"
+      "680705 behaviour_metric_delta duration",
+      "680705 behaviour_expiry duration"
     ],
     "kind": "claim"
   },
@@ -1673,7 +1762,8 @@
     "spell": 680705,
     "clause": "If the tether is broken through expiration or the target runs at least 10 yds from you, they are gripped back towards you, taking ${$680707m1+$680707ppl1+$spa*1.2} Arcane damage.",
     "labels": [
-      "680705 effect_value 680707e0 #1"
+      "680705 effect_value 680707e0 #1",
+      "680705 behaviour_metric_delta grip_sp"
     ],
     "kind": "claim"
   },
@@ -1707,7 +1797,8 @@
     "clause": "Fan of Knives now marks enemies with Vengeance for $680710d.",
     "labels": [
       "680711 spell_duration 680710 #0",
-      "680711 behaviour_metric_delta vengeance_duration"
+      "680711 behaviour_metric_delta vengeance_duration",
+      "680711 behaviour_expiry vengeance_duration"
     ],
     "kind": "claim"
   },
@@ -1716,7 +1807,7 @@
     "clause": "Successfully marking an enemy increases the range of your next Astral Blade by $680713s1 yards.",
     "labels": [
       "680711 effect_value 680713e0 #1",
-      "680711 behaviour_metric_delta vengeance_range"
+      "680711 behaviour_metric_delta range_marked"
     ],
     "kind": "claim"
   },
@@ -1725,7 +1816,7 @@
     "clause": "Casting Astral Blade on a marked enemy causes it to deal $680710s1% more damage.",
     "labels": [
       "680711 effect_value 680710e0 #2",
-      "680711 behaviour_metric_delta vengeance_damage"
+      "680711 behaviour_hit_ratio vengeance_damage_ratio"
     ],
     "kind": "claim"
   },
@@ -1757,7 +1848,8 @@
     "clause": "$?s704797[ and increases your Arcane Damage dealt by $704797s1%.][] Lasts $d,",
     "labels": [
       "680725 spell_duration 804378 #0",
-      "680725 behaviour_metric_delta star_duration"
+      "680725 behaviour_metric_delta star_lasts_present",
+      "680725 behaviour_metric_delta star_lasts_gone"
     ],
     "kind": "claim"
   },
@@ -1894,7 +1986,9 @@
     "clause": "Reduces the cooldown of Fan of Knives by $/1000;s1 sec.",
     "labels": [
       "680770 effect_value e0 #0",
-      "680770 behaviour_metric_delta cooldown"
+      "680770 cost_gate 681545 without",
+      "680770 cost_gate 681545 with",
+      "680770 cost_gate 681545 beyond"
     ],
     "kind": "claim"
   },
@@ -1903,7 +1997,9 @@
     "clause": "Reduces the cooldown of Shadowsong's Mandate by $s1%",
     "labels": [
       "680771 effect_value e0 #0",
-      "680771 behaviour_metric_delta cooldown"
+      "680771 cost_gate 805439 without",
+      "680771 cost_gate 805439 with",
+      "680771 cost_gate 805439 beyond"
     ],
     "kind": "claim"
   },
@@ -1921,7 +2017,7 @@
     "clause": "Increases the damage dealt by consuming Scattered Stars by $s1%.",
     "labels": [
       "680773 effect_value e0 #0",
-      "680773 behaviour_metric_delta star_damage"
+      "680773 behaviour_hit_ratio star_damage"
     ],
     "kind": "claim"
   },
@@ -1941,7 +2037,7 @@
     "clause": "Increases your Arcane critical damage dealt by $s1%.",
     "labels": [
       "680775 effect_value e0 #0",
-      "680775 behaviour_metric_delta crit_damage"
+      "680775 behaviour_hit_ratio crit_damage"
     ],
     "kind": "claim"
   },
@@ -1957,9 +2053,12 @@
     "spell": 680779,
     "clause": "Increases the damage of Starsunder and Moonflare by $s1%.",
     "labels": [
-      "680779 effect_value e0 #0"
+      "680779 effect_value e0 #0",
+      "680779 behaviour_hit_ratio starsunder_damage",
+      "680779 behaviour_metric_delta flare_damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Counted pair fa of lot X (two runs, no flip, exit 0, server build of the lot branch, behaviour labels ok in both): behaviour_hit_ratio starsunder_damage: 19.987159012430933 / 20.008633481721283 against 19.999999999999996; behaviour_metric_delta flare_damage: 143.0 / 143.0 against 143.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit."
   },
   {
     "spell": 680784,
@@ -1983,9 +2082,11 @@
     "spell": 680788,
     "clause": "Damage dealt by Aspect of the Stars now strikes $s1 additional nearby enemies.",
     "labels": [
-      "680788 effect_value e0 #0"
+      "680788 effect_value e0 #0",
+      "680788 behaviour_metric_delta extra_strikes"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Counted pair fa of lot X (two runs, no flip, exit 0, server build of the lot branch, behaviour labels ok in both): behaviour_metric_delta extra_strikes: 4.0 / 4.0 against 4.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit."
   },
   {
     "spell": 680789,
@@ -2011,9 +2112,12 @@
     "spell": 680791,
     "clause": "Increases the damage of your Moonblade and Starsweep by $s1%",
     "labels": [
-      "680791 effect_value e0 #0"
+      "680791 effect_value e0 #0",
+      "680791 behaviour_hit_ratio starsweep_damage",
+      "680791 behaviour_hit_ratio moonblade_damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Counted pair fa of lot X (two runs, no flip, exit 0, server build of the lot branch, behaviour labels ok in both): behaviour_hit_ratio starsweep_damage: 50.00134056568521 / 49.99900780657784 against 50.0; behaviour_hit_ratio moonblade_damage: 49.967874155311854 / 50.02690341673392 against 50.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit."
   },
   {
     "spell": 680791,
@@ -2091,17 +2195,22 @@
     "spell": 680813,
     "clause": "Increases the damage of Trueshot by $s1%.",
     "labels": [
-      "680813 effect_value e0 #0"
+      "680813 effect_value e0 #0",
+      "680813 behaviour_hit_ratio damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Counted pair f01 (two runs, no flip, server build of the lot branch, behaviour labels ok in both): damage: 24.42009807737213 / 24.884756621611047 against 25.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit. "
   },
   {
     "spell": 680820,
     "clause": "Reduces the cast time of Moonwell Splash by $/1000;S1 sec.",
     "labels": [
-      "680820 effect_value e0 #0"
+      "680820 effect_value e0 #0",
+      "680820 behaviour_metric_delta cast_held",
+      "680820 behaviour_metric_delta cast_ended"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Counted pair fb2 of lot X (two runs, no flip, exit 0, server build of the lot branch, behaviour labels ok in both): behaviour_metric_delta cast_held: 1.0 / 1.0 against 1.0; behaviour_metric_delta cast_ended: 0.0 / 0.0 against 0.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit."
   },
   {
     "spell": 680822,
@@ -2120,7 +2229,9 @@
     "spell": 680822,
     "clause": "For the duration, the range of Astral Blade is increased by $680847s2 yards and will teleport you to your target.",
     "labels": [
-      "680822 effect_value 680847e1 #2"
+      "680822 effect_value 680847e1 #2",
+      "680822 behaviour_metric_delta range_30",
+      "680822 behaviour_metric_delta blade_teleports"
     ],
     "kind": "claim"
   },
@@ -2156,8 +2267,12 @@
   {
     "spell": 681330,
     "clause": "In addition, gaining mana no longer generates threat.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "681330 behaviour_metric_delta mana_no_threat",
+      "681330 behaviour_metric_delta mana_threat_control"
+    ],
+    "kind": "claim",
+    "reason": "Counted pair f01 (two runs, no flip, server build of the lot branch, behaviour labels ok in both): mana_no_threat: 20.0 / 20.0 against 20.0; mana_threat_control: 212.0 / 212.0 against 212.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit. "
   },
   {
     "spell": 681407,
@@ -2221,7 +2336,7 @@
     "clause": "and their chance to trigger by $s3%.",
     "labels": [
       "704389 effect_value e2 #1",
-      "704389 behaviour_metric_delta chance"
+      "704389 behaviour_metric_delta aspect_stars_chance"
     ],
     "kind": "claim"
   },
@@ -2230,9 +2345,9 @@
     "clause": "Increases the damage of Astral Blade, Starsunder, and Warden's Blade by $s1%.",
     "labels": [
       "704603 effect_value e0 #0",
-      "704603 behaviour_metric_delta astral_blade",
-      "704603 behaviour_metric_delta starsunder",
-      "704603 behaviour_metric_delta wardens_blade"
+      "704603 behaviour_hit_ratio astral_blade",
+      "704603 behaviour_hit_ratio starsunder",
+      "704603 behaviour_hit_ratio wardens_blade"
     ],
     "kind": "claim"
   },
@@ -2252,9 +2367,9 @@
     "clause": "Increases the damage of Astral Blade, Starsunder, and Warden's Blade by $s1%.",
     "labels": [
       "704605 effect_value e0 #0",
-      "704605 behaviour_metric_delta astral_blade",
-      "704605 behaviour_metric_delta starsunder",
-      "704605 behaviour_metric_delta wardens_blade"
+      "704605 behaviour_hit_ratio astral_blade",
+      "704605 behaviour_hit_ratio starsunder",
+      "704605 behaviour_hit_ratio wardens_blade"
     ],
     "kind": "claim"
   },
@@ -2439,25 +2554,33 @@
     "spell": 704766,
     "clause": "Increases the damage dealt by consuming Scattered Stars by $s1%.",
     "labels": [
-      "704766 effect_value e0 #0"
+      "704766 effect_value e0 #0",
+      "704766 behaviour_hit_ratio star_damage_bonus"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Counted pair f01 (two runs, no flip, server build of the lot branch, behaviour labels ok in both): star_damage_bonus: 29.276260398073628 / 29.243899436650732 against 30.000000000000004. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit. "
   },
   {
     "spell": 704769,
     "clause": "Increases your damage dealt by $s2% on enemies further than 30 yds.",
     "labels": [
-      "704769 effect_value e1 #0"
+      "704769 effect_value e1 #0",
+      "704769 behaviour_hit_ratio far_damage",
+      "704769 behaviour_hit_ratio near_unchanged"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Counted pair f01 (two runs, no flip, server build of the lot branch, behaviour labels ok in both): far_damage: 4.566210045662111 / 4.566210045662111 against 5.000000000000004; near_unchanged: 0.0 / 0.0 against 0.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit. "
   },
   {
     "spell": 704770,
     "clause": "Increases your damage dealt by $s2% on enemies further than 30 yds.",
     "labels": [
-      "704770 effect_value e1 #0"
+      "704770 effect_value e1 #0",
+      "704770 behaviour_hit_ratio far_damage",
+      "704770 behaviour_hit_ratio near_unchanged"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Counted pair f01 (two runs, no flip, server build of the lot branch, behaviour labels ok in both): far_damage: 9.589041095890405 / 9.589041095890405 against 10.000000000000009; near_unchanged: 0.0 / 0.0 against 0.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit. "
   },
   {
     "spell": 704771,
@@ -2492,31 +2615,41 @@
     "spell": 704776,
     "clause": "Increases effectiveness of Celestial Mind by $s1%.",
     "labels": [
-      "704776 effect_value e0 #0"
+      "704776 effect_value e0 #0",
+      "704776 behaviour_metric_delta celestial_mind"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Counted pair fb2 of lot X (two runs, no flip, exit 0, server build of the lot branch, behaviour labels ok in both): behaviour_metric_delta celestial_mind: 6.0 / 6.0 against 6.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit."
   },
   {
     "spell": 704777,
     "clause": "Drains $807032s1% Maximum Mana",
     "labels": [
-      "704777 effect_value 807032e0 #0"
+      "704777 effect_value 807032e0 #0",
+      "704777 behaviour_metric_delta drain_mana"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Counted pair fb2 of lot X (two runs, no flip, exit 0, server build of the lot branch, behaviour labels ok in both): behaviour_metric_delta drain_mana: 1231.0 / 1231.0 against 1231.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit."
   },
   {
     "spell": 704777,
     "clause": "Instantly counterattack any enemy that strikes you from the front in melee for Arcane damage, lasting $d.",
     "labels": [
-      "704777 aura_duration_ms #1"
+      "704777 aura_duration_ms #1",
+      "704777 behaviour_expiry aegis_duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Counted pair fb2 of lot X (two runs, no flip, exit 0, server build of the lot branch, behaviour labels ok in both): behaviour_expiry aegis_duration: 1.0 / 1.0 against 1.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit."
   },
   {
     "spell": 704777,
     "clause": "Can only occur once per sec per enemy.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "704777 behaviour_metric_delta counter_icd",
+      "704777 behaviour_metric_delta counter_spaced"
+    ],
+    "kind": "claim",
+    "reason": "Counted pair fb2 of lot X (two runs, no flip, exit 0, server build of the lot branch, behaviour labels ok in both): behaviour_metric_delta counter_icd: 1.0 / 1.0 against 1.0; behaviour_metric_delta counter_spaced: 2.0 / 3.0 against 3.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit."
   },
   {
     "spell": 704777,
@@ -2591,16 +2724,20 @@
     "spell": 704785,
     "clause": "Does not stack with similar effects.",
     "labels": [
-      "704785 behaviour_group_stack_cap"
+      "704785 behaviour_group_stack_cap",
+      "704785 behaviour_hit_ratio stack_cap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Counted pair fa of lot X (two runs, no flip, exit 0, server build of the lot branch, behaviour labels ok in both): behaviour_group_stack_cap: 970.0 / 970.0 against 970.0; behaviour_hit_ratio stack_cap: 0.0 / 0.0 against 0.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit. Row note: The cap is read from real hits of a fixed physical strike (Void Zone 92559): 970 with Voidwarding alone and with both passives (a stacking pair would take 941)."
   },
   {
     "spell": 704786,
     "clause": "Reduces the cooldown of Sentinel Glaive by $/1000;s1 sec.",
     "labels": [
       "704786 effect_value e0 #0",
-      "704786 behaviour_metric_delta cooldown"
+      "704786 cost_gate 800506 without",
+      "704786 cost_gate 800506 with",
+      "704786 cost_gate 800506 beyond"
     ],
     "kind": "claim"
   },
@@ -2608,9 +2745,12 @@
     "spell": 704787,
     "clause": "Increases your healing done and received by $s1%,",
     "labels": [
-      "704787 effect_value e0 #0"
+      "704787 effect_value e0 #0",
+      "704787 behaviour_hit_ratio heal_done",
+      "704787 behaviour_hit_ratio heal_received"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Counted pair fa of lot X (two runs, no flip, exit 0, server build of the lot branch, behaviour labels ok in both): behaviour_hit_ratio heal_done: 9.66542750929369 / 9.66542750929369 against 10.000000000000009; behaviour_hit_ratio heal_received: 9.66542750929369 / 9.66542750929369 against 10.000000000000009. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit. Row note: Healing done and received above 50% health; the clause 'doubled while below 50% health' is the next ledger row, read by the lot D doubled_low / not_doubled_full entries."
   },
   {
     "spell": 704787,
@@ -2636,7 +2776,8 @@
     "clause": "Increases the duration of Astral Blade by $/1000;s1 sec.",
     "labels": [
       "704789 effect_value e0 #0",
-      "704789 behaviour_metric_delta duration"
+      "704789 behaviour_metric_delta lasts_present",
+      "704789 behaviour_metric_delta lasts_gone"
     ],
     "kind": "claim"
   },
@@ -2645,7 +2786,9 @@
     "clause": "Reduces the cooldown of Warden's Blade by $s1%.",
     "labels": [
       "704790 effect_value e0 #0",
-      "704790 behaviour_metric_delta cooldown"
+      "704790 cost_gate 805508 without",
+      "704790 cost_gate 805508 with",
+      "704790 cost_gate 805508 beyond"
     ],
     "kind": "claim"
   },
@@ -2665,15 +2808,18 @@
       "704793 effect_value e0 #0",
       "704793 behaviour_metric_delta effectiveness"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Counted pair fa of lot X (two runs, no flip, exit 0, server build of the lot branch, behaviour labels ok in both): behaviour_metric_delta effectiveness: -58.0 / -58.0 against -58.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit."
   },
   {
     "spell": 704794,
     "clause": "Increases the damage of Celestial Cleave by $s2%",
     "labels": [
-      "704794 effect_value e1 #0"
+      "704794 effect_value e1 #0",
+      "704794 behaviour_hit_ratio cleave_damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Counted pair fa of lot X (two runs, no flip, exit 0, server build of the lot branch, behaviour labels ok in both): behaviour_hit_ratio cleave_damage: 9.993411842213629 / 10.024495173010028 against 10.000000000000009. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit."
   },
   {
     "spell": 704794,
@@ -2689,9 +2835,11 @@
     "clause": "Your successful blocks now have a $s1% chance to critically block for twice the normal amount.",
     "labels": [
       "704795 effect_value e0 #0",
-      "704795 behaviour_metric_delta crit_block"
+      "704795 behaviour_metric_delta crit_block",
+      "704795 behaviour_metric_delta crit_block_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Counted pair fa of lot X (two runs, no flip, exit 0, server build of the lot branch, behaviour labels ok in both): behaviour_metric_delta crit_block: 50.0 / 50.0 against 50.0; behaviour_metric_delta crit_block_rate: 0.5022595633632487 / 0.49593393431255123 against 0.5. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit."
   },
   {
     "spell": 704798,
@@ -2714,7 +2862,9 @@
   {
     "spell": 704798,
     "clause": "Movement speed granted by this talent stacks with Moonwalk.",
-    "labels": [],
+    "labels": [
+      "704798 behaviour_metric_delta speed_moonwalk"
+    ],
     "kind": "claim"
   },
   {
@@ -2751,16 +2901,18 @@
     "spell": 706232,
     "clause": "Increases the effectiveness of Aspects by $s1%.",
     "labels": [
-      "706232 effect_value e0 #0"
+      "706232 effect_value e0 #0",
+      "706232 behaviour_hit_ratio huntress_reduction"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Counted pair fb2 of lot X (two runs, no flip, exit 0, server build of the lot branch, behaviour labels ok in both): behaviour_hit_ratio huntress_reduction: -4.005173324157408 / -4.003488516964982 against -4.0000000000000036. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit. Row note: Aspect of the Huntress 805356 is the Aspect whose effect is a plain DBC aura amount (-25% damage done grows to -28%); the Aspect of the Moonwell doubling is hard-coded in the server (fix note aspects-effectiveness-moonwell-hardcoded.md)."
   },
   {
     "spell": 706235,
     "clause": "Increases your Arcane damage by $s1%",
     "labels": [
       "706235 effect_value e0 #0",
-      "706235 behaviour_metric_delta damage"
+      "706235 behaviour_hit_ratio damage"
     ],
     "kind": "claim"
   },
@@ -2789,9 +2941,11 @@
       "706574 effect_value 805566e0 #0",
       "706574 spell_duration 805566 #1",
       "706574 behaviour_metric_delta star_taken",
-      "706574 behaviour_metric_delta star_taken_duration"
+      "706574 behaviour_metric_delta star_taken_present",
+      "706574 behaviour_metric_delta star_taken_gone"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Behaviour: the 10 s stated duration, as a present (9500 ms) and gone (10600 ms) read of Astral Combatant 805566 after a real Umbral Blade on a star-carrying dummy. The 10% amount stays the data read of 805566 (aura_amount star_taken and effect_value): no hit read of the amplified star damage is built."
   },
   {
     "spell": 706575,
@@ -2808,31 +2962,41 @@
       "706575 effect_value 680821e0 #0",
       "706575 spell_duration 680821 #1",
       "706575 behaviour_metric_delta crit_duration",
-      "706575 behaviour_metric_delta cast_time"
+      "706575 behaviour_metric_delta cast_time",
+      "706575 behaviour_expiry crit_duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Behaviour: the 8 s stated duration, the expiry pair of Star Pupil 680821 on the caster after a critical Starsunder (cast_applies_aura crit_duration). The cast time cut of Moonwell Splash (spell_cast_time_ms 1000 -> 750) stays a data read (cast_time label)."
   },
   {
     "spell": 706575,
     "clause": "stacking $680821u times.",
     "labels": [
-      "706575 max_stacks 680821 #2"
+      "706575 max_stacks 680821 #2",
+      "706575 behaviour_metric_delta crit_cap"
     ],
     "kind": "claim"
   },
   {
     "spell": 706575,
     "clause": "While this is active, Moonwell Splash is castable while moving.",
-    "labels": [],
+    "labels": [
+      "706575 behaviour_metric_delta moving_cast"
+    ],
     "kind": "claim"
   },
   {
     "spell": 706575,
     "clause": "@ext:Stacks are not removed while Lunar Eclipse is active.:ext@",
     "labels": [
-      "706575 effect_value #3"
+      "706575 behaviour_metric_delta stack_consumed",
+      "706575 behaviour_metric_delta eclipse_keeps"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "The label 706575 effect_value #3 is the unmodelled placeholder of the @ext: marker of the clause (the clause states no figure); the claim is the Lunar Eclipse condition, judged by stack_consumed (a Moonwell Splash cast consumes the stack, 0) and eclipse_keeps (the same cast with Lunar Eclipse 800386 on the caster keeps it, 1).",
+    "dropped_labels": [
+      "706575 effect_value #3"
+    ]
   },
   {
     "spell": 707554,
@@ -2871,7 +3035,9 @@
     "clause": "Reduces the cooldown of Astral Blade by $/1000;s1 sec.",
     "labels": [
       "707636 effect_value e0 #0",
-      "707636 behaviour_metric_delta cooldown"
+      "707636 cost_gate 805563 without",
+      "707636 cost_gate 805563 with",
+      "707636 cost_gate 805563 beyond"
     ],
     "kind": "claim"
   },
@@ -2953,9 +3119,11 @@
     "spell": 707894,
     "clause": "Increases the damage of Celestial Cleave by $s2%",
     "labels": [
-      "707894 effect_value e1 #0"
+      "707894 effect_value e1 #0",
+      "707894 behaviour_hit_ratio cleave_damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Counted pair fa of lot X (two runs, no flip, exit 0, server build of the lot branch, behaviour labels ok in both): behaviour_hit_ratio cleave_damage: 19.98065127001769 / 19.99341509589265 against 19.999999999999996. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit."
   },
   {
     "spell": 707894,
@@ -3085,24 +3253,32 @@
   {
     "spell": 302569,
     "clause": "Can be consumed by spells to deal additional Arcane Damage.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "302569 behaviour_metric_delta consumable"
+    ],
+    "kind": "claim",
+    "reason": "Counted pair f01 (two runs, no flip, server build of the lot branch, behaviour labels ok in both): consumable: 1.0 / 1.0 against 1.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit. "
   },
   {
     "spell": 302569,
     "clause": "$?s704797[ and increases your Arcane Damage dealt by $704797s1%.][] Lasts $d,",
     "labels": [
-      "302569 spell_duration 804378 #2"
+      "302569 spell_duration 804378 #2",
+      "302569 behaviour_expiry star_duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Counted pair f01 (two runs, no flip, server build of the lot branch, behaviour labels ok in both): star_duration: 1.0 / 1.0 against 1.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit. "
   },
   {
     "spell": 302569,
     "clause": "stacking $u times.",
     "labels": [
-      "302569 max_stacks 804378 #3"
+      "302569 max_stacks 804378 #3",
+      "302569 behaviour_metric_delta star_cap",
+      "302569 behaviour_metric_delta star_cap_below"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Counted pair f01 (two runs, no flip, server build of the lot branch, behaviour labels ok in both): star_cap: 4.0 / 4.0 against 4.0; star_cap_below: 4.0 / 4.0 against 4.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit. "
   },
   {
     "spell": 800501,
@@ -3143,9 +3319,11 @@
     "labels": [
       "502297 effect_value e0 #0",
       "502297 aura_amount e0 #0",
-      "502297 aura_duration_ms #1"
+      "502297 aura_duration_ms #1",
+      "502297 behaviour_metric_delta sprint_speed"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Counted pair fb2 of lot X (two runs, no flip, exit 0, server build of the lot branch, behaviour labels ok in both): behaviour_metric_delta sprint_speed: 1.899999976158142 / 1.899999976158142 against 1.9. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit."
   },
   {
     "spell": 502297,
@@ -3177,9 +3355,11 @@
       "800506 spell_duration 800559 #2",
       "800506 behaviour_metric_delta cost_amount",
       "800506 behaviour_metric_delta cost_amount_far",
-      "800506 behaviour_metric_delta cost_duration"
+      "800506 behaviour_metric_delta cost_lasts_present",
+      "800506 behaviour_metric_delta cost_lasts_gone"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Behaviour: the 8 s stated duration of the cost debuff 800559 on the dummy, present 7500 ms and gone 8600 ms after a real Sentinel Glaive. The 15% cost increase stays a data read (cost_amount, cost_amount_far, effect_value); the maximum mana term of the first clause has no hit read in this row."
   },
   {
     "spell": 800508,
@@ -3235,7 +3415,9 @@
   {
     "spell": 803888,
     "clause": "Can be consumed by spells to deal additional Arcane Damage.",
-    "labels": [],
+    "labels": [
+      "803888 behaviour_metric_delta consumable"
+    ],
     "kind": "claim",
     "text_source": {
       "table": "coa_client_spell_description",
@@ -3253,7 +3435,7 @@
     "clause": "$?s704797[ and increases your Arcane Damage dealt by $704797s1%.][] Lasts $d,",
     "labels": [
       "803888 spell_duration 804378 #2",
-      "803888 behaviour_metric_delta star_duration"
+      "803888 behaviour_metric_delta star_lasts"
     ],
     "kind": "claim",
     "text_source": {
@@ -3323,31 +3505,43 @@
     "spell": 801123,
     "clause": "stacking $801124u times and apply Scattered Stars.",
     "labels": [
-      "801123 max_stacks 801124 #3"
+      "801123 max_stacks 801124 #3",
+      "801123 behaviour_metric_delta slow_cap",
+      "801123 behaviour_metric_delta cosmos_stars"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Counted pair fc of lot X (two runs, no flip, exit 0, server build of the lot branch, behaviour labels ok in both): behaviour_metric_delta slow_cap: 2.0 / 2.0 against 2.0; behaviour_metric_delta cosmos_stars: 4.0 / 4.0 against 4.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit."
   },
   {
     "spell": 801123,
     "clause": "Can be consumed by spells to deal additional Arcane Damage.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "804378 behaviour_metric_delta star_consumed_sweep",
+      "804378 behaviour_metric_delta star_consumed_lance"
+    ],
+    "kind": "claim",
+    "reason": "Counted pair fb2 of lot X (two runs, no flip, exit 0, server build of the lot branch, behaviour labels ok in both): behaviour_metric_delta star_consumed_sweep: 1.0 / 1.0 against 1.0; behaviour_metric_delta star_consumed_lance: 1.0 / 1.0 against 1.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit."
   },
   {
     "spell": 801123,
     "clause": "$?s704797[ and increases your Arcane Damage dealt by $704797s1%.][] Lasts $d,",
     "labels": [
-      "801123 spell_duration 804378 #4"
+      "801123 spell_duration 804378 #4",
+      "804378 behaviour_expiry star_duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Counted pair fb2 of lot X (two runs, no flip, exit 0, server build of the lot branch, behaviour labels ok in both): behaviour_expiry star_duration: 1.0 / 1.0 against 1.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit."
   },
   {
     "spell": 801123,
     "clause": "stacking $u times.",
     "labels": [
-      "801123 max_stacks 804378 #5"
+      "801123 max_stacks 804378 #5",
+      "804378 behaviour_metric_delta star_cap",
+      "804378 behaviour_metric_delta star_cap_below"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Counted pair fb2 of lot X (two runs, no flip, exit 0, server build of the lot branch, behaviour labels ok in both): behaviour_metric_delta star_cap: 4.0 / 4.0 against 4.0; behaviour_metric_delta star_cap_below: 4.0 / 4.0 against 4.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit."
   },
   {
     "spell": 801123,
@@ -3416,7 +3610,8 @@
     "clause": "Strike an enemy for $s3% Weapon Damage plus ${$m2+$POWER1*0.042+$spa*0.3} Arcane Damage, increased further based on your maximum mana.",
     "labels": [
       "802473 effect_value e2 #1",
-      "802473 effect_value e1 #2"
+      "802473 effect_value e1 #2",
+      "802473 behaviour_metric_delta damage_sp"
     ],
     "kind": "claim"
   },
@@ -3433,7 +3628,8 @@
     "clause": "$?s704797[ and increases your Arcane Damage dealt by $704797s1%.][] Lasts $d,",
     "labels": [
       "802473 spell_duration 804378 #3",
-      "802473 behaviour_metric_delta star_duration"
+      "802473 behaviour_metric_delta star_lasts_present",
+      "802473 behaviour_metric_delta star_lasts_gone"
     ],
     "kind": "claim"
   },
@@ -3463,7 +3659,9 @@
   {
     "spell": 801128,
     "clause": "Can be consumed by spells to deal additional Arcane Damage.",
-    "labels": [],
+    "labels": [
+      "801128 behaviour_metric_delta consumable"
+    ],
     "kind": "claim"
   },
   {
@@ -3471,7 +3669,7 @@
     "clause": "$?s704797[ and increases your Arcane Damage dealt by $704797s1%.][] Lasts $d,",
     "labels": [
       "801128 spell_duration 804378 #2",
-      "801128 behaviour_metric_delta star_duration"
+      "801128 behaviour_metric_delta star_lasts"
     ],
     "kind": "claim"
   },
@@ -3556,9 +3754,11 @@
     "spell": 801135,
     "clause": "Call down the power of the stars, sending forth Elune’s astral light in a line outward from you, stunning enemies struck for $712461d and applying a Scattered Star.",
     "labels": [
-      "801135 spell_duration 712461 #0"
+      "801135 spell_duration 712461 #0",
+      "801135 behaviour_expiry stun_duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Counted pair fb2 of lot X (two runs, no flip, exit 0, server build of the lot branch, behaviour labels ok in both): behaviour_expiry stun_duration: 1.0 / 1.0 against 1.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit. Row note: The aura is read on the dummy by the expiry pair of the cast (the stun lands from the line of 707724 ticks); the readback label behaviour_cast_applies_aura stun_duration alerts in the pair (a tool bound, the first read happens before the line reaches the dummy) and is not cited."
   },
   {
     "spell": 801143,
@@ -3592,7 +3792,10 @@
   {
     "spell": 801145,
     "clause": "In addition, gaining mana no longer generates threat.",
-    "labels": [],
+    "labels": [
+      "801145 behaviour_metric_delta mana_no_threat",
+      "801145 behaviour_metric_delta mana_threat_control"
+    ],
     "kind": "claim"
   },
   {
@@ -3823,7 +4026,14 @@
   {
     "spell": 804469,
     "clause": "$?s500205[\r\n\r\nLunar Eclipse: Burns the target, dealing $561122o1 Spellfire damage over $561122d. Enemies affected by your Starfire cannot stealth.][]",
-    "labels": [],
+    "labels": [
+      "804469 behaviour_metric_delta lunar_burn",
+      "804469 behaviour_metric_delta burn_total",
+      "804469 behaviour_metric_delta burn_present",
+      "804469 behaviour_metric_delta burn_gone",
+      "804469 behaviour_metric_delta stealth_control",
+      "804469 behaviour_metric_delta no_stealth"
+    ],
     "kind": "claim",
     "text_source": {
       "table": "coa_client_spell_description",
@@ -3834,7 +4044,8 @@
       "ruling": null,
       "spell": 804469,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "reason": "Counted pair d10 (two runs, no flip, server build of the lot branch, behaviour labels ok in both): lunar_burn: 1.0 / 1.0 against 1.0; burn_total: 720.0 / 720.0 against 720.0; burn_present: 1.0 / 1.0 against 1.0; burn_gone: 0.0 / 0.0 against 0.0; stealth_control: 1.0 / 1.0 against 1.0; no_stealth: 0.0 / 0.0 against 0.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit. "
   },
   {
     "spell": 804469,
@@ -3989,9 +4200,12 @@
     "clause": "Consuming a Scattered Star reduces the remaining cooldown of Starburst by $/1000;804994s3 sec.",
     "labels": [
       "801996 effect_value 804994e2 #4",
-      "801996 behaviour_metric_delta star_cooldown"
+      "801996 behaviour_metric_delta star_cooldown",
+      "801996 behaviour_metric_delta star_cd_open",
+      "801996 behaviour_metric_delta star_cd_bound"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Counted pair fa of lot X (two runs, no flip, exit 0, server build of the lot branch, behaviour labels ok in both): behaviour_metric_delta star_cooldown: 15985.0 / 15985.0 against 16000.0; behaviour_metric_delta star_cd_open: 0.0 / 0.0 against 0.0; behaviour_metric_delta star_cd_bound: 67.0 / 67.0 against 67.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit."
   },
   {
     "spell": 802203,
@@ -4074,9 +4288,11 @@
     "spell": 804381,
     "clause": "Cover your shield in a blanket of stars for $d,",
     "labels": [
-      "804381 aura_duration_ms #0"
+      "804381 aura_duration_ms #0",
+      "804381 behaviour_expiry blanket_duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Counted pair fa of lot X (two runs, no flip, exit 0, server build of the lot branch, behaviour labels ok in both): behaviour_expiry blanket_duration: 1.0 / 1.0 against 1.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit."
   },
   {
     "spell": 804381,
@@ -4093,9 +4309,11 @@
     "spell": 804385,
     "clause": "Increases the duration of Aegis spells by $/1000;s1 sec.",
     "labels": [
-      "804385 effect_value e0 #0"
+      "804385 effect_value e0 #0",
+      "804385 behaviour_expiry aegis_plus3"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Counted pair fa of lot X (two runs, no flip, exit 0, server build of the lot branch, behaviour labels ok in both): behaviour_expiry aegis_plus3: 2.0 / 2.0 against 2.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit."
   },
   {
     "spell": 804386,
@@ -4118,9 +4336,11 @@
     "spell": 804652,
     "clause": "Drink from your enchanted moonwell vial, instantly removing all crowd control effects and making you immune to them for $d.",
     "labels": [
-      "804652 aura_duration_ms #0"
+      "804652 aura_duration_ms #0",
+      "804652 behaviour_expiry vial_duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Counted pair fb2 of lot X (two runs, no flip, exit 0, server build of the lot branch, behaviour labels ok in both): behaviour_expiry vial_duration: 1.0 / 1.0 against 1.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit."
   },
   {
     "spell": 804652,
@@ -4222,9 +4442,11 @@
     "spell": 805356,
     "clause": "stacking $u times.",
     "labels": [
-      "805356 max_stacks 804378 #4"
+      "805356 max_stacks 804378 #4",
+      "805356 behaviour_metric_delta star_cap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Counted pair f01 (two runs, no flip, server build of the lot branch, behaviour labels ok in both): star_cap: 4.0 / 4.0 against 4.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit. "
   },
   {
     "spell": 805356,
@@ -4266,7 +4488,8 @@
     "clause": "Next 5 Starsunders within $d deal increasing damage,",
     "labels": [
       "805437 spell_duration 704171 #0",
-      "805437 behaviour_metric_delta duration"
+      "805437 behaviour_metric_delta lasts_present",
+      "805437 behaviour_metric_delta lasts_gone"
     ],
     "kind": "claim"
   },
@@ -4280,7 +4503,9 @@
     "spell": 805437,
     "clause": "with each subsequent use, stacking $805436u times.",
     "labels": [
-      "805437 max_stacks 805436 #1"
+      "805437 max_stacks 805436 #1",
+      "805437 behaviour_metric_delta stacks_four",
+      "805437 behaviour_metric_delta applies_five"
     ],
     "kind": "claim"
   },
@@ -4300,16 +4525,20 @@
     "spell": 805439,
     "clause": "While active, your damaging critical strikes have a $h% chance to trigger Warden's Blade.",
     "labels": [
-      "805439 effect_value #2"
+      "805439 behaviour_metric_delta mandate_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "effect_value #2 is unmodelled for the $h token (a chance has no no-combat read); the chance is proven by the flat_chance_rate entry mandate_rate (T-q10 also_spells, ADR 1450: the trials are the Sentinel Glaive hits plus the Warden's Blade hits, the events the Warden's Blade casts).",
+    "dropped_labels": [
+      "805439 effect_value #2"
+    ]
   },
   {
     "spell": 805503,
     "clause": "Increases the damage of Lunar Lance by $s1%.",
     "labels": [
       "805503 effect_value e0 #0",
-      "805503 behaviour_metric_delta lance_damage"
+      "805503 behaviour_hit_ratio lance_damage"
     ],
     "kind": "claim"
   },
@@ -4336,9 +4565,11 @@
     "spell": 806816,
     "clause": "Regenerates $s1% of your maximum mana.",
     "labels": [
-      "806816 effect_value 805512e0 #1"
+      "806816 effect_value 805512e0 #1",
+      "805512 behaviour_metric_delta moonwell_mana"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Counted pair fb2 of lot X (two runs, no flip, exit 0, server build of the lot branch, behaviour labels ok in both): behaviour_metric_delta moonwell_mana: 769.0 / 769.0 against 769.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit."
   },
   {
     "spell": 806816,
@@ -4363,9 +4594,11 @@
     "spell": 806816,
     "clause": "Throw a magic net trap at an enemy, rooting them for $d (8 sec vs players).",
     "labels": [
-      "806816 spell_duration 807195 #5"
+      "806816 spell_duration 807195 #5",
+      "807195 behaviour_expiry trap_duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Counted pair fb2 of lot X (two runs, no flip, exit 0, server build of the lot branch, behaviour labels ok in both): behaviour_expiry trap_duration: 1.0 / 1.0 against 1.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit. Row note: The expiry pair reads the 40000 ms root on a creature (DurationIndex 64); the stated '8 sec vs players' is the OnCalcMaxDuration cap for player-controlled targets (AscensionStarcallerAbilities.cpp) and is not read: it needs an enemy player fixture."
   },
   {
     "spell": 806816,
@@ -4376,8 +4609,12 @@
   {
     "spell": 806816,
     "clause": "Drains 10% maximum mana from the target.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "807816 behaviour_metric_delta huntress_drain",
+      "807816 behaviour_metric_delta huntress_gain"
+    ],
+    "kind": "claim",
+    "reason": "Counted pair fb2 of lot X (two runs, no flip, exit 0, server build of the lot branch, behaviour labels ok in both): behaviour_metric_delta huntress_drain: 5624.0 / 5624.0 against 5607.0; behaviour_metric_delta huntress_gain: 622.0 / 622.0 against 622.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit."
   },
   {
     "spell": 806816,
@@ -4410,7 +4647,8 @@
     "clause": "Your Scattered Stars can now stack $s2 additional times",
     "labels": [
       "805524 effect_value e1 #0",
-      "805524 behaviour_metric_delta extra_stacks"
+      "805524 behaviour_metric_delta sixth_star",
+      "805524 behaviour_metric_delta no_seventh"
     ],
     "kind": "claim"
   },
@@ -4491,9 +4729,12 @@
     "clause": "Every Scattered Star consumed reduces the cooldown of this spell by $/1000;706573s3 sec.",
     "labels": [
       "806811 effect_value 706573e2 #1",
-      "806811 behaviour_metric_delta cooldown_cut"
+      "806811 behaviour_metric_delta cooldown_cut",
+      "806811 behaviour_metric_delta sweep_cd_open",
+      "806811 behaviour_metric_delta sweep_cd_bound"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Counted pair fa of lot X (two runs, no flip, exit 0, server build of the lot branch, behaviour labels ok in both): behaviour_metric_delta cooldown_cut: 13494.0 / 13494.0 against 13500.0; behaviour_metric_delta sweep_cd_open: 0.0 / 0.0 against 0.0; behaviour_metric_delta sweep_cd_bound: 67.0 / 67.0 against 67.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit."
   },
   {
     "spell": 806811,
@@ -4529,7 +4770,9 @@
     "spell": 805563,
     "clause": "Strike an enemy with precision, dealing ${($m1+$POWER1*0.1)+$SP*1+$AP*1} Arcane damage, increased further based on your maximum mana.",
     "labels": [
-      "805563 effect_value e0 #1"
+      "805563 effect_value e0 #1",
+      "805563 behaviour_metric_delta damage_sp",
+      "805563 behaviour_metric_delta damage_ap"
     ],
     "kind": "claim"
   },
@@ -4540,8 +4783,8 @@
       "805563 effect_value e1 #2",
       "805563 aura_amount e1 #2",
       "805563 aura_duration_ms #3",
-      "805563 behaviour_metric_delta debuff_amount",
-      "805563 behaviour_metric_delta debuff_duration"
+      "805563 behaviour_metric_delta debuff_duration",
+      "805563 behaviour_hit_ratio debuff_ratio"
     ],
     "kind": "claim"
   },
@@ -4571,17 +4814,21 @@
     "spell": 806155,
     "clause": "Drains $807032s1% Maximum Mana",
     "labels": [
-      "806155 effect_value 807032e0 #0"
+      "806155 effect_value 807032e0 #0",
+      "806155 behaviour_metric_delta drain_mana"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Counted pair fb2 of lot X (two runs, no flip, exit 0, server build of the lot branch, behaviour labels ok in both): behaviour_metric_delta drain_mana: 1231.0 / 1231.0 against 1231.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit."
   },
   {
     "spell": 806155,
     "clause": "For $d,",
     "labels": [
-      "806155 aura_duration_ms #1"
+      "806155 aura_duration_ms #1",
+      "806155 behaviour_expiry aegis_duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Counted pair fb2 of lot X (two runs, no flip, exit 0, server build of the lot branch, behaviour labels ok in both): behaviour_expiry aegis_duration: 1.0 / 1.0 against 1.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit."
   },
   {
     "spell": 806155,
@@ -4694,7 +4941,9 @@
     "spell": 807741,
     "clause": "Teleport to a target location, silencing all enemies around you for $807722d.",
     "labels": [
-      "807741 spell_duration 807722 #0"
+      "807741 spell_duration 807722 #0",
+      "807741 behaviour_metric_delta silence_present",
+      "807741 behaviour_metric_delta silence_gone"
     ],
     "kind": "claim"
   },
@@ -4702,8 +4951,10 @@
     "spell": 807936,
     "clause": "Increases the duration of Aegis spells by $/1000;s1 sec.",
     "labels": [
-      "807936 effect_value e0 #0"
+      "807936 effect_value e0 #0",
+      "807936 behaviour_expiry aegis_plus6"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Counted pair fa of lot X (two runs, no flip, exit 0, server build of the lot branch, behaviour labels ok in both): behaviour_expiry aegis_plus6: 2.0 / 2.0 against 2.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit."
   }
 ]
