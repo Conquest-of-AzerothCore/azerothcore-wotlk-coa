@@ -6108,6 +6108,254 @@
       "before_expected": 13000,
       "expected": 0,
       "observe_source": "AscensionStarcallerEvents.cpp:249-251 Reduce(player, 805563, INT32_MAX) (RemoveSpellCooldown) on a successful roll of a Scattered Star damage event; the cast of 801243 repeats it (Effect[1] 195 SPELL_EFFECT_ASCENSION_RESET_COOLDOWN of 805563). In both phases a real Astral Blade (RecoveryTime 20000) is cast, 1500 ms later a real Fan of Knives (one star), 1500 ms later the Umbral Blade that consumes the star, and the cooldown of Astral Blade is read 4000 ms after it: 20000 less about 7000 ms elapsed = 13000 (tolerance 1500) without the passive; with the passive and the forced roll the star hit resets it: 0 (tolerance 1500)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 681545,
+      "target": "dummy",
+      "void_on_cast_failure": true,
+      "tolerance": 1500,
+      "cast_power": 2000,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "weapon_set": "Warden",
+      "trigger_spell": 681545,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "name": "Fan of Knives (the applied Scattered Stars last 30 sec)",
+      "variant": "star_duration",
+      "label_suffix": "star_duration",
+      "quote": "@s:804378:0@",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 804378
+      },
+      "before_expected": 0,
+      "expected": 28800,
+      "observe_source": "Scattered Stars 804378: DurationIndex 9 = 30000 ms (SpellDuration.dbc, $804378d), StackAmount 4 ($804378u), applied to the target by Stars() through a cast of 804378 (AscensionStarcaller.cpp). The remaining duration of 804378 on the dummy after a real Fan of Knives at the dummy 3 yd away: 30000 less the wait and flight time (28800, tolerance 1500); none before."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 681545,
+      "target": "dummy",
+      "void_on_cast_failure": true,
+      "tolerance": 0,
+      "cast_power": 2000,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "weapon_set": "Warden",
+      "trigger_spell": 681545,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "name": "Fan of Knives (Scattered Stars stack at most 4 times)",
+      "variant": "star_cap",
+      "label_suffix": "star_cap",
+      "quote": "@s:804378:0@",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804378,
+        "caster": "caster"
+      },
+      "before_expected": 4,
+      "expected": 4,
+      "phase_auras": [
+        [
+          804378,
+          4,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "observe_source": "Scattered Stars 804378: DurationIndex 9 = 30000 ms (SpellDuration.dbc, $804378d), StackAmount 4 ($804378u), applied to the target by Stars() through a cast of 804378 (AscensionStarcaller.cpp). Four stacks are set on the dummy before the cast (phase fixture), then a real Fan of Knives at the dummy 3 yd away: the application adds no fifth stack, 4 before and after (StackAmount 4)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 802473,
+      "target": "dummy",
+      "void_on_cast_failure": true,
+      "tolerance": 1500,
+      "cast_power": 2000,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "weapon_set": "Warden",
+      "trigger_spell": 802473,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "name": "Starsunder (the applied Scattered Stars last 30 sec)",
+      "variant": "star_duration",
+      "label_suffix": "star_duration",
+      "quote": "@s:804378:0@",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 804378
+      },
+      "before_expected": 0,
+      "expected": 28800,
+      "observe_source": "Scattered Stars 804378: DurationIndex 9 = 30000 ms (SpellDuration.dbc, $804378d), StackAmount 4 ($804378u), applied to the target by Stars() through a cast of 804378 (AscensionStarcaller.cpp). The remaining duration of 804378 on the dummy after a real Starsunder at the dummy: 30000 less the wait and flight time (28800, tolerance 1500); none before."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 802473,
+      "target": "dummy",
+      "void_on_cast_failure": true,
+      "tolerance": 0,
+      "cast_power": 2000,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "weapon_set": "Warden",
+      "trigger_spell": 802473,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "name": "Starsunder (Scattered Stars stack at most 4 times)",
+      "variant": "star_cap",
+      "label_suffix": "star_cap",
+      "quote": "@s:804378:0@",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804378,
+        "caster": "caster"
+      },
+      "before_expected": 4,
+      "expected": 4,
+      "phase_auras": [
+        [
+          804378,
+          4,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "observe_source": "Scattered Stars 804378: DurationIndex 9 = 30000 ms (SpellDuration.dbc, $804378d), StackAmount 4 ($804378u), applied to the target by Stars() through a cast of 804378 (AscensionStarcaller.cpp). Four stacks are set on the dummy before the cast (phase fixture), then a real Starsunder at the dummy: the application adds no fifth stack, 4 before and after (StackAmount 4)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 803888,
+      "target": "dummy",
+      "void_on_cast_failure": true,
+      "tolerance": 1500,
+      "cast_power": 2000,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "trigger_spell": 800507,
+      "gate_spell": 803888,
+      "gate_cast": true,
+      "attack_swings": 1,
+      "forced_roll": 803888,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "name": "Aspect of the Stars (the applied Scattered Stars last 30 sec)",
+      "variant": "star_duration",
+      "label_suffix": "star_duration",
+      "quote": "@s:804378:0@",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 804378
+      },
+      "before_expected": 0,
+      "expected": 28800,
+      "observe_source": "Scattered Stars 804378: DurationIndex 9 = 30000 ms (SpellDuration.dbc, $804378d), StackAmount 4 ($804378u), applied to the target by Stars() through a cast of 804378 (AscensionStarcaller.cpp). The remaining duration of 804378 on the dummy after one melee swing with the roll forced (+1000% chance modifier) and the Aspect cast at the caster: 30000 less the wait and flight time (28800, tolerance 1500); none before."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 803888,
+      "target": "dummy",
+      "void_on_cast_failure": true,
+      "tolerance": 0,
+      "cast_power": 2000,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "trigger_spell": 800507,
+      "gate_spell": 803888,
+      "gate_cast": true,
+      "attack_swings": 1,
+      "forced_roll": 803888,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "name": "Aspect of the Stars (Scattered Stars stack at most 4 times)",
+      "variant": "star_cap",
+      "label_suffix": "star_cap",
+      "quote": "@s:804378:0@",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804378,
+        "caster": "caster"
+      },
+      "before_expected": 4,
+      "expected": 4,
+      "phase_auras": [
+        [
+          804378,
+          4,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "observe_source": "Scattered Stars 804378: DurationIndex 9 = 30000 ms (SpellDuration.dbc, $804378d), StackAmount 4 ($804378u), applied to the target by Stars() through a cast of 804378 (AscensionStarcaller.cpp). Four stacks are set on the dummy before the cast (phase fixture), then one melee swing with the roll forced (+1000% chance modifier) and the Aspect cast at the caster: the application adds no fifth stack, 4 before and after (StackAmount 4)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 801128,
+      "target": "dummy",
+      "void_on_cast_failure": true,
+      "tolerance": 1500,
+      "cast_power": 2000,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "trigger_spell": 801129,
+      "gate_spell": 801128,
+      "gate_cast": true,
+      "attack_swings": 1,
+      "forced_roll": 801128,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "name": "Aspect of the Warden (the applied Scattered Stars last 30 sec)",
+      "variant": "star_duration",
+      "label_suffix": "star_duration",
+      "quote": "@s:804378:0@",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 804378
+      },
+      "before_expected": 0,
+      "expected": 28800,
+      "observe_source": "Scattered Stars 804378: DurationIndex 9 = 30000 ms (SpellDuration.dbc, $804378d), StackAmount 4 ($804378u), applied to the target by Stars() through a cast of 804378 (AscensionStarcaller.cpp). The remaining duration of 804378 on the dummy after one melee swing with the roll forced (+1000% chance modifier) and the Aspect cast at the caster: 30000 less the wait and flight time (28800, tolerance 1500); none before."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 801128,
+      "target": "dummy",
+      "void_on_cast_failure": true,
+      "tolerance": 0,
+      "cast_power": 2000,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "trigger_spell": 801129,
+      "gate_spell": 801128,
+      "gate_cast": true,
+      "attack_swings": 1,
+      "forced_roll": 801128,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "name": "Aspect of the Warden (Scattered Stars stack at most 4 times)",
+      "variant": "star_cap",
+      "label_suffix": "star_cap",
+      "quote": "@s:804378:0@",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804378,
+        "caster": "caster"
+      },
+      "before_expected": 4,
+      "expected": 4,
+      "phase_auras": [
+        [
+          804378,
+          4,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "observe_source": "Scattered Stars 804378: DurationIndex 9 = 30000 ms (SpellDuration.dbc, $804378d), StackAmount 4 ($804378u), applied to the target by Stars() through a cast of 804378 (AscensionStarcaller.cpp). Four stacks are set on the dummy before the cast (phase fixture), then one melee swing with the roll forced (+1000% chance modifier) and the Aspect cast at the caster: the application adds no fifth stack, 4 before and after (StackAmount 4)."
     }
   ],
   "player_observations": [],
