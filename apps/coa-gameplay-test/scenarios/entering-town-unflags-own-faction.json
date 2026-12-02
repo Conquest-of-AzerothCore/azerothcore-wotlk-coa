@@ -18,9 +18,10 @@
     "Horde flight master Devrak) gives the High-Risk Orc the aura and unflags it again. In Gadgetzan (area 976,",
     "flight masters for both factions) a Mercenary Orc and the War Mode Human both get the aura; when it runs out",
     "the Mercenary is neither free-for-all nor flagged and the Human cannot attack it, and in open Tanaris the",
-    "Mercenary is both again."
+    "Mercenary is both again. By ruling the starter towns count too: Razor Hill (area 362) unflags the High-Risk",
+    "Orc and Goldshire (area 87) the War Mode Human through Entering Town."
   ],
-  "timeout_ms": 150000,
+  "timeout_ms": 240000,
   "location": {
     "map": 1,
     "x": 1007.78,
@@ -688,6 +689,96 @@
       "metric": "pvp_flagged",
       "equals": 1,
       "within_ms": 3000
+    },
+    {
+      "action": "teleport",
+      "actor": "risk",
+      "map": 1,
+      "x": 1007.78,
+      "y": -4446.22,
+      "z": 11.2022,
+      "o": 0,
+      "label": "The High-Risk Orc steps back out into Durotar"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: flagged again in open Durotar",
+      "actor": "risk",
+      "metric": "pvp_flagged",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "teleport",
+      "actor": "risk",
+      "map": 1,
+      "x": 326.81,
+      "y": -4706.65,
+      "z": 15.3665,
+      "o": 0,
+      "label": "and goes to Razor Hill, a starter town"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Horde starter town starts Entering Town",
+      "actor": "risk",
+      "metric": "aura",
+      "equals": 1,
+      "spell": 999119,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: and unflags the Orc",
+      "actor": "risk",
+      "metric": "pvp_flagged",
+      "equals": 0,
+      "within_ms": 7000
+    },
+    {
+      "action": "teleport",
+      "actor": "foe",
+      "map": 0,
+      "x": -10235.2,
+      "y": 1222.47,
+      "z": 43.6252,
+      "o": 0,
+      "label": "The War Mode Human goes to open Westfall"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: flagged again outside a town",
+      "actor": "foe",
+      "metric": "pvp_flagged",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "teleport",
+      "actor": "foe",
+      "map": 0,
+      "x": -9448.55,
+      "y": 68.236,
+      "z": 56.3225,
+      "o": 0,
+      "label": "and on to Goldshire, a starter town"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Alliance starter town starts Entering Town",
+      "actor": "foe",
+      "metric": "aura",
+      "equals": 1,
+      "spell": 999119,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: and unflags the Human",
+      "actor": "foe",
+      "metric": "pvp_flagged",
+      "equals": 0,
+      "within_ms": 7000
     }
   ]
 }

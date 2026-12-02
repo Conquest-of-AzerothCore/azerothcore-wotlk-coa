@@ -1,6 +1,7 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
 #include "AscensionTerritory.h"
+#include "AreaDefines.h"
 #include "DBCStores.h"
 #include "Log.h"
 #include "MapMgr.h"
@@ -17,7 +18,27 @@ enum TownAccess : uint8
     TOWN_ACCESS_HORDE = 0x2
 };
 
-constexpr uint32 AREA_NIGHTHAVEN = 2361;
+enum TownAreas : uint32
+{
+    AREA_DOLANAAR = 186,
+    AREA_BLOODHOOF_VILLAGE = 222,
+    AREA_NIGHTHAVEN = 2361
+};
+
+struct StarterTown
+{
+    uint32 AreaId;
+    uint8 Access;
+};
+
+constexpr StarterTown StarterTowns[] = {
+    {AREA_GOLDSHIRE, TOWN_ACCESS_ALLIANCE},
+    {AREA_KHARANOS, TOWN_ACCESS_ALLIANCE},
+    {AREA_DOLANAAR, TOWN_ACCESS_ALLIANCE},
+    {AREA_BRILL, TOWN_ACCESS_HORDE},
+    {AREA_BLOODHOOF_VILLAGE, TOWN_ACCESS_HORDE},
+    {AREA_RAZOR_HILL, TOWN_ACCESS_HORDE}
+};
 
 std::unordered_map<uint32, uint8> FlightMasterTowns;
 
@@ -72,7 +93,9 @@ void IndexFlightMasterTowns()
     }
 
     FlightMasterTowns[AREA_NIGHTHAVEN] |= TOWN_ACCESS_ALLIANCE | TOWN_ACCESS_HORDE;
-    LOG_INFO("server.loading", ">> Indexed {} flight master towns for Entering Town", FlightMasterTowns.size());
+    for (StarterTown const& town : StarterTowns)
+        FlightMasterTowns[town.AreaId] |= town.Access;
+    LOG_INFO("server.loading", ">> Indexed {} towns for Entering Town", FlightMasterTowns.size());
 }
 
 class AscensionTerritoryWorld final : public WorldScript
