@@ -1,4 +1,4 @@
-# 1446. "Forcing players to move" promises the forced-forward read
+# 1476. "Forcing players to move" promises the forced-forward read
 
 - Status: proposed (provisional number, renumbered at merge)
 - Date: 2026-11-30

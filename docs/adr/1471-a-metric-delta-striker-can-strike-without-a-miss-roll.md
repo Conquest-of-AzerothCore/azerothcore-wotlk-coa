@@ -1,4 +1,4 @@
-# 1441. A metric_delta striker can strike without a miss roll
+# 1471. A metric_delta striker can strike without a miss roll
 
 - Status: proposed (provisional number, renumbered at merge)
 - Date: 2026-12-01

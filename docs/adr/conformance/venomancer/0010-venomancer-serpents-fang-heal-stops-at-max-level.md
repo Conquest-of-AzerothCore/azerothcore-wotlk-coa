@@ -13,7 +13,7 @@ test wrong and the server right.
 
 ## Decision
 
-`venomancer.json` lists `per_level_max_level` in `token_reads` (shared ADR 1448). No server change.
+`venomancer.json` lists `per_level_max_level` in `token_reads` (shared ADR 1478). No server change.
 
 ## Consequences
 

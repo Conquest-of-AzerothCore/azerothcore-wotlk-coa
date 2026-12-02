@@ -1,4 +1,4 @@
-# 1456. A proc chance modifier can be cast for real
+# 1486. A proc chance modifier can be cast for real
 
 - Status: proposed (provisional number, renumbered at merge)
 - Date: 2026-12-01

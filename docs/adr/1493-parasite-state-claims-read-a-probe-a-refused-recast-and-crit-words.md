@@ -1,4 +1,4 @@
-# 1463. Parasite state claims read a damage probe, a refused recast and the critically-strike words
+# 1493. Parasite state claims read a damage probe, a refused recast and the critically-strike words
 
 - Status: proposed (provisional number, renumbered at merge)
 - Date: 2026-12-01

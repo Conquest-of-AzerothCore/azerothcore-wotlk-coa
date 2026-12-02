@@ -1,4 +1,4 @@
-# 1451. A charge recharge can start at the cast end
+# 1481. A charge recharge can start at the cast end
 
 - Status: proposed (provisional number, renumbered at merge)
 - Date: 2026-12-01

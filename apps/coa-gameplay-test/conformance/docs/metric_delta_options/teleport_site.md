@@ -1,4 +1,4 @@
-# Teleport site (`metric_delta` `teleport_site`, ADR 1444, provisional)
+# Teleport site (`metric_delta` `teleport_site`, ADR 1474, provisional)
 
 `teleport_site` is `{"map", "x", "y", "z", "o", "source"}`: right after the base steps, before both phases, the
 caster is teleported to that point (the harness `teleport` step) and waits 2000 ms there. `source` cites where the

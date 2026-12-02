@@ -1,8 +1,8 @@
-# 1457. A spawn fuse can read an owner fuse, a talent-less trigger or an anchor
+# 1487. A spawn fuse can read an owner fuse, a talent-less trigger or an anchor
 
 - Status: proposed (provisional number, renumbered at merge)
 - Date: 2026-12-01
-- Rulings: ADR 0602 (spawn fuse), ADR 1447 (an uncast control), radius_edge (a refused cast as the control)
+- Rulings: ADR 0602 (spawn fuse), ADR 1477 (an uncast control), radius_edge (a refused cast as the control)
 
 ## Context
 

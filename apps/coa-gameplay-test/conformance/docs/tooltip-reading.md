@@ -105,7 +105,7 @@ from `CasterStats`. A tooltip with no `$`/`@` token at all, or a `readout.unread
 `@ext:...:ext@` note, is `generic: ` instead (never a number either way, so never guessed; see "No-combat scenario
 of a rank" below).
 
-### Client token reads a class opts into (`token_reads`, ADR 1442)
+### Client token reads a class opts into (`token_reads`, ADR 1472)
 
 A class file's `token_reads` list switches on reads of tokens the client prints but the reader leaves unreadable by
 default, so finished classes keep their scenarios. `profile.character_of` copies the list into
@@ -119,7 +119,7 @@ default, so finished classes keep their scenarios. `profile.character_of` copies
 | `proc_charges` | `$n`, `$<id>n`, and `$n` inside `${...}` | `ProcCharges` | `count` |
 | `numberless_conditionals` | `$?...[A][B]` whose branches read no value and no unreadable entry | nothing | none |
 | `bonus_healing` | `$bh`, `$BH` | `healing_power` read for schools 1 to 6, used when all six are equal | as `$SP` |
-| `per_level_max_level` | `$pplN`, `$<id>pplN` | the level stops at the spell's `MaxLevel` when it is above 0 and below the caster level, as the server (ADR 1448) | as `$mN` |
+| `per_level_max_level` | `$pplN`, `$<id>pplN` | the level stops at the spell's `MaxLevel` when it is above 0 and below the caster level, as the server (ADR 1478) | as `$mN` |
 
 A `misc_value` token is never compared with `CalcValue` (a resurrection's `$q1` mana is not its health effect): the
 value scenario reports it `unmodelled`, and a behaviour label (`peaceful_resurrect`, `cast_combat` with
@@ -175,7 +175,7 @@ Libram's reported 188 matches `EffectRealPointsPerLevel × (60 − BaseLevel)` e
 = 188`) and would not match a skill-rank reading (which gives 0). `player_tooltip_readings` (below) carries this
 citation.
 A class whose `token_reads` lists `per_level_max_level` stops that level at the spell's `MaxLevel` when it is above
-0, as `SpellEffectInfo::CalcValue` does (ADR 1448); the Libram and Eternal Blessing formula spells have `MaxLevel` 0.
+0, as `SpellEffectInfo::CalcValue` does (ADR 1478); the Libram and Eternal Blessing formula spells have `MaxLevel` 0.
 
 ### `$<name>` resolved against the spell it names
 

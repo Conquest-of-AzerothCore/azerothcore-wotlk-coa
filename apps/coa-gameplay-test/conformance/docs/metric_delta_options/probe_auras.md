@@ -1,4 +1,4 @@
-# Probe auras (`metric_delta` `probe_auras`, ADR 1463, provisional)
+# Probe auras (`metric_delta` `probe_auras`, ADR 1493, provisional)
 
 `probe_auras` is `{"auras": [[spell, stacks, on, by], ...], "wait_ms": ms}` (`stacks` from 1, `on` and `by` each
 `caster` or `dummy`, a spell names one unit once, `wait_ms` 1 to 30000). At the trigger point of every phase (right

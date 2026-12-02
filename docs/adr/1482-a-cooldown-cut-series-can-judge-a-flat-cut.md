@@ -1,4 +1,4 @@
-# 1452. A cooldown cut series can judge a flat cut
+# 1482. A cooldown cut series can judge a flat cut
 
 - Status: proposed (provisional number, renumbered at merge)
 - Date: 2026-12-01

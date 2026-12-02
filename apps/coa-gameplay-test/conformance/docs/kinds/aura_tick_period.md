@@ -1,4 +1,4 @@
-# Aura tick periods (`behaviour_metric_delta`, `kind: "aura_tick_period"`, ADR 1443, provisional)
+# Aura tick periods (`behaviour_metric_delta`, `kind: "aura_tick_period"`, ADR 1473, provisional)
 
 The period of an aura's ticks where the tooltip names another spell's amplitude (`$502946t3`, the `$t1` of a pulled
 `@s:705985:0@` tooltip) or a passive's own (`$T2`), which the value scenario leaves unmeasurable. The ticks are read as

@@ -1,4 +1,4 @@
-# 1445. A stun state read is promised by "unable to move"
+# 1475. A stun state read is promised by "unable to move"
 
 - Status: proposed (provisional number, renumbered at merge)
 - Date: 2026-11-30

@@ -1,4 +1,4 @@
-# 1443. An aura tick period is judged from stamped events
+# 1473. An aura tick period is judged from stamped events
 
 - Status: proposed (provisional number, renumbered at merge)
 - Date: 2026-11-30

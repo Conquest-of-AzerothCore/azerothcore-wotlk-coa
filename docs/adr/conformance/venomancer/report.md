@@ -27,8 +27,8 @@ Source key (paths are relative to P unless they start with `docs/`, `src/`, `dat
 | H1 to H5 | `fixes/H1/notes.md` to `fixes/H5/notes.md` and `verdicts/H5/` (post-pair focused waves and review fixes) |
 | TX2 | `fixes/TX2/notes.md` and `verdicts/TX2/` (O-25 client texts, lab client renders, ADR 0034) |
 | FIN | `fin/tally-fin.json` and `fin/delta-compare/` in the verdict archive (147-scenario delta, snapshots, final tally) |
-| RENUM | `adr-renumber-plan.md` (shared ADR collision audit and mapping `1441` to `1469`) |
-| ADR n | `docs/adr/conformance/venomancer/n-*.md` (class) or `docs/adr/n-*.md` (shared, `1441` to `1469`) |
+| RENUM | `adr-renumber-plan.md` (shared ADR collision audit and mapping `1471` to `1499`) |
+| ADR n | `docs/adr/conformance/venomancer/n-*.md` (class) or `docs/adr/n-*.md` (shared, `1471` to `1499`) |
 
 ## 1. Scope
 
@@ -56,7 +56,7 @@ Source key (paths are relative to P unless they start with `docs/`, `src/`, `dat
     docs, `snapshots.py`, `snapshots/venomancer.json`, and unfinished-class fixture update in `test_rerun.py`), plus
     `tools/test_source.py` (unfinished-class fixture updated from Venomancer 29 to Tinker 28).
   - **34 Venomancer class ADRs** (`docs/adr/conformance/venomancer/0001` to `0034`), plus `README.md` and this report.
-  - **29 shared conformance ADRs** (`docs/adr/1441` to `1469`, none on `origin/main`, renumbered from provisional
+  - **29 shared conformance ADRs** (`docs/adr/1471` to `1499`, none on `origin/main`, renumbered from provisional
     numbers before publication; section 5.1).
 
 ## 2. Coverage by final status
@@ -262,7 +262,7 @@ in `pair/flips-1..5`.
 28 server fixes are recorded as Venomancer ADRs (`0003` to `0009`, `0011` to `0025`, and `0028` to `0033`; ADRs `0028`
 and `0031` are inert-in-play roll helpers allowing conformance forcing fixtures without changing gameplay odds). Six
 more ADRs carry no server fix: `0001` and `0002` (base data and weapon sets), `0010` (class opt-in reader key
-`per_level_max_level`, shared ADR 1448), `0026` (client texts, 5 SQL rows), `0027` (owner rulings in the ledger), and
+`per_level_max_level`, shared ADR 1478), `0026` (client texts, 5 SQL rows), `0027` (owner rulings in the ledger), and
 `0034` (O-25 client texts, 5 SQL rows, and lab render verification). Every server fix had its root cause established
 first (`rootcause/c2` to `c13`) under guide section 7 and standing SQL authorization O-3.
 
@@ -335,7 +335,7 @@ and O-25 for the two client-text files.
 - **No engine file under `src/server/game/`** is changed by Venomancer against `origin/main`.
 - The branch's only non-Venomancer C++ diff against `origin/main` is **2 opcode-allowlist lines** in
   `src/server/coa/CoAGameplayTest.cpp` (`ObserveExtensionPacket`, adding `SMSG_MOVE_SET_HOVER`,
-  `SMSG_MOVE_UNSET_HOVER`, `SMSG_START_MIRROR_TIMER`, and `SMSG_FORCE_MOVE_ROOT`; owner ruling O-13, shared ADR 1461).
+  `SMSG_MOVE_UNSET_HOVER`, `SMSG_START_MIRROR_TIMER`, and `SMSG_FORCE_MOVE_ROOT`; owner ruling O-13, shared ADR 1491).
 - Because `CoAGameplayTest.cpp` is in `shared_class_files`, the `source` stage emits an **advisory**
   `conformance_reruns` (`advisory: true, enforced: false`) naming all finished classes [FINAL s3].
 - All shared conformance tool additions are opt-in: every finished class (`13, 14, 15, 19, 20, 21, 23, 25, 27, 30, 31`)
@@ -415,7 +415,7 @@ recorded in `mentor-decisions.md` [DEC]:
 | O-10 | Q-v-4 (2026-12-01) | Venoxis Rage 707224 / 805431 buff text | Align buff text to 30% now (ADR 0026, `rev_20261201_40`) |
 | O-11 | Q-v-5 (2026-12-01) | Decay 800910, Suffocating Coils 707233 | Keep CoA level curve; align client texts later; slots `282.0`, `282.1`, `359.0` status 2 (ADR 0027) |
 | O-12 | Q-v-6 (2026-12-01) | `Chance()` applying `SPELLMOD_CHANCE_OF_SUCCESS` | Approved; class fix, inert in play (ADR 0028) |
-| O-13 | Q-v-7 (2026-12-01) | Harness packets (hover, mirror timer, force root) + flight check | Approved 2 allowlist lines in `CoAGameplayTest.cpp` (shared ADR 1461); flying is not possible in our game version — verify no Venomancer form lets a player fly |
+| O-13 | Q-v-7 (2026-12-01) | Harness packets (hover, mirror timer, force root) + flight check | Approved 2 allowlist lines in `CoAGameplayTest.cpp` (shared ADR 1491); flying is not possible in our game version — verify no Venomancer form lets a player fly |
 | O-14 | Q-v-8 (2026-12-01) | Green Salve r9 502981; Widowmaker r8-9 573341/573342 | Keep server values AND align client texts now (ADR 0026); unprinted per-level points recorded (D-24, D-28) |
 | O-15 | Q-v-9 (2026-12-01) | Sporelord 804989, 504855, 805238 Mushroom coefficient | Keep `.25` AND change Mushroom 504543 text now (ADR 0026); slots `96.0`, `497.0` data `ok` |
 | O-16 | Q-v-10 (2026-12-01) | Serpent Lord 805104 cast time | Leave Spider Form abilities instant; slot `481.0` status 2 (ADR 0027) |
@@ -488,42 +488,43 @@ Texts left untouched under O-25: Widowmaker `573341` / `573342` unprinted per-le
 
 ### 5.1 Shared conformance ADRs added during the Venomancer pass
 
-29 shared conformance ADRs (`docs/adr/1441` to `1469`) were added on this branch (`1441` kept its number; the 28
-provisional numbers `1396..1431` colliding with `origin/main` were renumbered to `1442..1469` in wave DOC against
-`origin/main` `538faa963f`, whose highest shared ADR is `1440`) [RENUM]. All extensions are opt-in and keep all
+29 shared conformance ADRs (`docs/adr/1471` to `1499`) were added on this branch. Their provisional numbers collided
+with `origin/main` twice: wave DOC moved them to `1441..1469` against `538faa963f` [RENUM], and the merge of
+`d1752ecb8f` (Starcaller, whose ADRs end at `1470`) moved them to `1471..1499`. The verdict archive keeps the older
+numbers. All extensions are opt-in and keep all
 finished-class generations byte-identical. Main's ADRs `1437` to `1440` arrived via merges and are not Venomancer's.
 
 | ADR (final) | Provisional | Title | Wave / commit |
 |---:|---:|---|---|
-| 1441 | 1441 | A metric_delta striker can strike without a miss roll | G `807d2687cf` |
-| 1442 | 1396 | A class can opt into client token reads | C-token-1 `a6dd384a99` |
-| 1443 | 1397 | An aura tick period is judged from stamped events | C-amplitude `396f9e14fc` |
-| 1444 | 1400 | A metric delta can start at a cited teleport site | C-state `2ef25f0e59` |
-| 1445 | 1401 | A stun state read is promised by "unable to move" | C-state `2ef25f0e59` |
-| 1446 | 1402 | "Forcing players to move" promises the forced-forward read | C-state `2ef25f0e59` |
-| 1447 | 1404 | A spawn placement kind counts, places and aims owned summons | C-spawn `92654eb8bb` |
-| 1448 | 1408 | A class can opt into the per-level MaxLevel cap | FX3 `033429010c` |
-| 1449 | 1409 | A pushback reduction entry can co-learn spells | FX4 `e39e7b5b95` |
-| 1450 | 1410 | A class can set its forms before the power fixture | FX5 `c85accb615` |
-| 1451 | 1411 | A charge recharge can start at the cast end | C-cost `bef90ffc7d` |
-| 1452 | 1412 | A cooldown cut series can judge a flat cut | C-cost `bef90ffc7d` |
-| 1453 | 1413 | A cost gate can force the crit of its after casts | C-cost `bef90ffc7d` |
-| 1454 | 1415 | A "chance to be hit" claim promises the taken spell hit read | C-proc `e7758140a5` |
-| 1455 | 1416 | An attack proc can hold a cast condition and swing without crits | C-proc `e7758140a5` |
-| 1456 | 1417 | A proc chance modifier can be cast for real | C-proc `e7758140a5` |
-| 1457 | 1418 | A spawn fuse can read an owner fuse, a talent-less trigger or an anchor | C-proc `e7758140a5` |
-| 1458 | 1419 | A spawn front kind places an unowned summon before its caster | C-proc `e7758140a5` |
-| 1459 | 1420 | A dummy cast at the caster can be forced to hit | FX6 `f50a32ac91` |
-| 1460 | 1421 | A class can count the all-spells cost sentence by its sampled arms | FX7 `4fdf4a08f4` |
-| 1461 | 1422 | The harness counts hover, mirror timer and force root orders | FX8 `19984545c7` (O-13) |
-| 1462 | 1423 | A monotone series can lengthen the setup wait | T1 `2e25cb27a0` |
-| 1463 | 1424 | Parasite state claims read a damage probe, a refused recast and the critically-strike words | T1 `2e25cb27a0` |
-| 1464 | 1425 | A ratio to metric can divide by a sum of two reads | T1 `2e25cb27a0` |
-| 1465 | 1426 | A pushback reduction can cast its reducer before every repeat | T1 `2e25cb27a0` |
-| 1466 | 1427 | A spawn fuse can read a creature that a kill spawns | T1 `2e25cb27a0` |
-| 1467 | 1428 | An enemy shooter can follow a trigger on the caster and a moved caster | T2 `b767a4497a` |
-| 1468 | 1429 | A spawn placement can judge its radius around the caster | T2 `b767a4497a` |
-| 1469 | 1431 | An outgoing avoidance elimination can judge selected outcomes in a form | T2 `b767a4497a` |
+| 1471 | 1441 | A metric_delta striker can strike without a miss roll | G `807d2687cf` |
+| 1472 | 1396 | A class can opt into client token reads | C-token-1 `a6dd384a99` |
+| 1473 | 1397 | An aura tick period is judged from stamped events | C-amplitude `396f9e14fc` |
+| 1474 | 1400 | A metric delta can start at a cited teleport site | C-state `2ef25f0e59` |
+| 1475 | 1401 | A stun state read is promised by "unable to move" | C-state `2ef25f0e59` |
+| 1476 | 1402 | "Forcing players to move" promises the forced-forward read | C-state `2ef25f0e59` |
+| 1477 | 1404 | A spawn placement kind counts, places and aims owned summons | C-spawn `92654eb8bb` |
+| 1478 | 1408 | A class can opt into the per-level MaxLevel cap | FX3 `033429010c` |
+| 1479 | 1409 | A pushback reduction entry can co-learn spells | FX4 `e39e7b5b95` |
+| 1480 | 1410 | A class can set its forms before the power fixture | FX5 `c85accb615` |
+| 1481 | 1411 | A charge recharge can start at the cast end | C-cost `bef90ffc7d` |
+| 1482 | 1412 | A cooldown cut series can judge a flat cut | C-cost `bef90ffc7d` |
+| 1483 | 1413 | A cost gate can force the crit of its after casts | C-cost `bef90ffc7d` |
+| 1484 | 1415 | A "chance to be hit" claim promises the taken spell hit read | C-proc `e7758140a5` |
+| 1485 | 1416 | An attack proc can hold a cast condition and swing without crits | C-proc `e7758140a5` |
+| 1486 | 1417 | A proc chance modifier can be cast for real | C-proc `e7758140a5` |
+| 1487 | 1418 | A spawn fuse can read an owner fuse, a talent-less trigger or an anchor | C-proc `e7758140a5` |
+| 1488 | 1419 | A spawn front kind places an unowned summon before its caster | C-proc `e7758140a5` |
+| 1489 | 1420 | A dummy cast at the caster can be forced to hit | FX6 `f50a32ac91` |
+| 1490 | 1421 | A class can count the all-spells cost sentence by its sampled arms | FX7 `4fdf4a08f4` |
+| 1491 | 1422 | The harness counts hover, mirror timer and force root orders | FX8 `19984545c7` (O-13) |
+| 1492 | 1423 | A monotone series can lengthen the setup wait | T1 `2e25cb27a0` |
+| 1493 | 1424 | Parasite state claims read a damage probe, a refused recast and the critically-strike words | T1 `2e25cb27a0` |
+| 1494 | 1425 | A ratio to metric can divide by a sum of two reads | T1 `2e25cb27a0` |
+| 1495 | 1426 | A pushback reduction can cast its reducer before every repeat | T1 `2e25cb27a0` |
+| 1496 | 1427 | A spawn fuse can read a creature that a kill spawns | T1 `2e25cb27a0` |
+| 1497 | 1428 | An enemy shooter can follow a trigger on the caster and a moved caster | T2 `b767a4497a` |
+| 1498 | 1429 | A spawn placement can judge its radius around the caster | T2 `b767a4497a` |
+| 1499 | 1431 | An outgoing avoidance elimination can judge selected outcomes in a form | T2 `b767a4497a` |
 
 ### 5.2 Post-pair additive Python extensions (waves H1 to H5)
 
@@ -631,7 +632,7 @@ Per "fix only what the report describes", these were recorded during the pass an
 
 - **Sun Cleric `MaxLevel` cap (D-13)**: applying the `$ppl` `MaxLevel` cap globally changes three Solar Invocation:
   Ascension value scenarios (`500152` `187.2 -> 37.44`, `502440` `128.92 -> 46.88`, `502441` `120.96 -> 60.48`; no
-  ledger row, matching the server cap). Kept opt-in (`per_level_max_level`, shared ADR 1448) so finished-class digests
+  ledger row, matching the server cap). Kept opt-in (`per_level_max_level`, shared ADR 1478) so finished-class digests
   stay byte-identical; noted for the owner [DEC D-13; DRAFT s3.3].
 - **Eight other self-heal IDs (D-11)**: RC2 found eight additional IDs sharing the `spell_proc 0xFFFFF` pattern; left
   untouched because only `560200`, `560281`, and `706018` were reported [DEC D-11].
@@ -672,7 +673,7 @@ with its digest file committed in `apps/coa-gameplay-test/conformance/snapshots/
 
 ### 9.2 Completed finalization checks
 
-- Shared conformance ADRs renumbered (`1441` to `1469`, zero collisions with `origin/main` `538faa963f`) and all
+- Shared conformance ADRs renumbered (`1471` to `1499`, zero collisions with `origin/main` `d1752ecb8f`) and all
   citations updated (wave DOC).
 - Class report (`report.md`) and ADR index (`README.md`, `0001` to `0034`) updated to the final count of record
   (**815 / 14 / 0 / 3 of 832**; strict **814 / 14 / 0 / 4**), TX2 lab renders, and verdict archive (wave FIN).

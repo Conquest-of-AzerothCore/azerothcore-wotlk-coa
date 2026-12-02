@@ -34,7 +34,7 @@ ranged mode. In the ability mode a refusal after the trigger is the effect under
 Sun Cleric: Calm 804057 `shooter_ranged` (Auto Shot of a Witch Hunter enemy) and `shooter_ability` (Justice 572848 of a
 Sun Cleric enemy, the positive control).
 
-## A trigger on the caster and a moved caster (ADR 1467, provisional)
+## A trigger on the caster and a moved caster (ADR 1497, provisional)
 
 Four optional keys, absent by default (the scenario and model are then unchanged):
 

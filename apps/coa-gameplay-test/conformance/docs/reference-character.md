@@ -89,7 +89,7 @@ mask that drops a DBC bit. Witch Hunter: 501349 = 71335936 (`AscensionClassMecha
 
 `form_before_power` [spell ids] names the forms whose generated `set_aura` fixture must precede the power fixture
 (a shapeshift reapplied after `set_power` clamps Rage to 0; ADR
-[1450](../../../../docs/adr/1450-a-class-can-set-its-forms-before-the-power-fixture.md), provisional).
+[1480](../../../../docs/adr/1480-a-class-can-set-its-forms-before-the-power-fixture.md), provisional).
 `ManifestWriter.add` runs `hoisted_forms`: inside a run of caster `set_power`, `reset_cooldown`, `add_item` and
 `set_aura` steps, a listed caster `set_aura` after the run's first `set_power` moves to just before it; any other step
 ends the run, so nothing crosses a cast or a read. `check_form_before_power` refuses a value that is not a non-empty

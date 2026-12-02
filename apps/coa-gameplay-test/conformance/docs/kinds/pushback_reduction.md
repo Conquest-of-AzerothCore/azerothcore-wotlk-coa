@@ -25,10 +25,10 @@ pushback suffered from taking damage") is promised the casting state the kind re
 `caster_auras` (`[[spell, stacks]]`, ADR 1278) hold a condition on the caster in every phase: right before each cast
 every aura is removed and set again (harness `set_aura`), so the cast starts under a fresh application and the contrast
 stays the reducer. Unphased 803645 ("while Inner Demon is active"): Inner Demon 804216 held, the talent learned.
-`co_learn` (`[spell, ...]`, ADR 1449) learns more spells with `cast_spell` before the first cast, so every phase holds
+`co_learn` (`[spell, ...]`, ADR 1479) learns more spells with `cast_spell` before the first cast, so every phase holds
 them; without it the scenario is unchanged. For a reducer that only stays known while its talent is known: Weaver Form
 804980 is unlearned by the Venomancer refresh unless the talent 706940 is known, so its entry co-learns 706940.
-`reducer_each: true` (ADR 1465, provisional) casts the reducer for real, and waits `reducer_wait_ms`, before every
+`reducer_each: true` (ADR 1495, provisional) casts the reducer for real, and waits `reducer_wait_ms`, before every
 reduced repeat instead of once before them, for a reducer aura shorter than the repeats; it needs a cast reducer (no
 `reducer_learn`) and at least two repeats. Absent, the scenario is unchanged. Lifeblood 804963 (10 s aura, 10 repeats
 of a Mycosis cast) `pushback_game_time`.

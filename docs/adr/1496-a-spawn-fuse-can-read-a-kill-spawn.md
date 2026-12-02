@@ -1,8 +1,8 @@
-# 1466. A spawn fuse can read a creature that a kill spawns
+# 1496. A spawn fuse can read a creature that a kill spawns
 
 - Status: proposed (provisional number, renumbered at merge)
 - Date: 2026-12-01
-- Rulings: ADR 0602 and ADR 1457 (spawn_fuse), ADR 1447 (spawn_placement kill arms)
+- Rulings: ADR 0602 and ADR 1487 (spawn_fuse), ADR 1477 (spawn_placement kill arms)
 
 ## Context
 

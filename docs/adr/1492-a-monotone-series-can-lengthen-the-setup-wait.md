@@ -1,4 +1,4 @@
-# 1462. A monotone series can lengthen the setup wait
+# 1492. A monotone series can lengthen the setup wait
 
 - Status: proposed (provisional number, renumbered at merge)
 - Date: 2026-12-01

@@ -1,4 +1,4 @@
-# 1447. A spawn placement kind counts, places and aims owned summons
+# 1477. A spawn placement kind counts, places and aims owned summons
 
 - Status: proposed (provisional number, renumbered at merge)
 - Date: 2026-11-30

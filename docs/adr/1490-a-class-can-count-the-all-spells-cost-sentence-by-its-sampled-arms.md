@@ -1,4 +1,4 @@
-# 1460. A class can count the all-spells cost sentence by its sampled arms
+# 1490. A class can count the all-spells cost sentence by its sampled arms
 
 - Status: proposed (provisional number, renumbered at merge)
 - Date: 2026-12-01
