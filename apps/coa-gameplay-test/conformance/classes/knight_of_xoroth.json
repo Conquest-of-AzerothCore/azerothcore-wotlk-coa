@@ -5154,6 +5154,201 @@
       },
       "expected": 1.111111,
       "expected_source": "524920 Effect[1] aura 280 SPELL_AURA_MOD_ARMOR_PENETRATION_PCT, BasePoints 29 + 1 = 30% ($s2). Engine armor penetration cap (Unit.cpp CalcArmorReducedDamage; the Bloodmage Barely Human 504254 armor_penetration entry): the penetration removes p x (armor + K) / 3 of an armor of at least (armor + K) / 3, so with Lesser Armor 673 at 5000 on the dummy (armor 5528) and K = 5500 the mean hit ratio is 1 / (1 - p / 3) = 1.1111 for p = 0.30. Sever 501505 non-critical hits at the dummy with Demonfire 0 in the control arm, and in the treatment arm a real Burning Blade 524920 (its Demonfire precondition set to 1, consumed by the cast) before every trial; the expected value comes from the DBC amount and the formula, never from a run."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 560828,
+      "name": "Hellfire Sieger (Black Shield at 30% health)",
+      "variant": "absorb_below",
+      "label_suffix": "absorb_below",
+      "quote": "Doubles the absorption of Black Shield while below 35% health.",
+      "target": "caster",
+      "metric": "spell_absorb_total",
+      "fields": {
+        "spell": 41394,
+        "caster": "striker",
+        "target": "caster"
+      },
+      "before_expected": 1,
+      "expected": 2.0,
+      "tolerance": 0.002,
+      "wait_ms": 500,
+      "expire_ms": 10000,
+      "void_on_cast_failure": true,
+      "observe_source": "560828 Effect[0] aura 112 BasePoints 99 + 1 = 100% (doubles) on Black Shield 805679; the damage the shield 805680 absorbs from seven Light of the Naaru 41394 hit (1100 Holy each, 7700 in all, above the largest shield 5160) cast by the striker 200 ms after the cast, with the caster at 800 of 2714 health when the shield is computed and 20000 after it, read per phase before and after a real learn: ratio 2.0.",
+      "trigger_spell": 805679,
+      "gate_spell": 560828,
+      "learn": [
+        805679
+      ],
+      "phase_auras": [
+        [
+          800999,
+          10,
+          "caster",
+          "caster"
+        ]
+      ],
+      "disable_regeneration": true,
+      "expected_ratio": 2.0,
+      "caster_health": [
+        800,
+        2714
+      ],
+      "strike": {
+        "spell": 41394,
+        "health": 20000,
+        "max_health": 20000,
+        "count": 7,
+        "wait_ms": 200,
+        "after_trigger_ms": 200
+      },
+      "phase_since": true
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 560828,
+      "name": "Hellfire Sieger (Black Shield at 50% health)",
+      "variant": "absorb_above",
+      "label_suffix": "absorb_above",
+      "quote": "Doubles the absorption of Black Shield while below 35% health.",
+      "target": "caster",
+      "metric": "spell_absorb_total",
+      "fields": {
+        "spell": 41394,
+        "caster": "striker",
+        "target": "caster"
+      },
+      "before_expected": 1,
+      "expected": 1.0,
+      "tolerance": 0.002,
+      "wait_ms": 500,
+      "expire_ms": 10000,
+      "void_on_cast_failure": true,
+      "observe_source": "560828 Effect[0] aura 112 BasePoints 99 + 1 = 100% (doubles) on Black Shield 805679; the damage the shield 805680 absorbs from seven Light of the Naaru 41394 hit (1100 Holy each, 7700 in all, above the largest shield 5160) cast by the striker 200 ms after the cast, with the caster at 1357 of 2714 health when the shield is computed and 20000 after it, read per phase before and after a real learn: ratio 1.0.",
+      "trigger_spell": 805679,
+      "gate_spell": 560828,
+      "learn": [
+        805679
+      ],
+      "phase_auras": [
+        [
+          800999,
+          10,
+          "caster",
+          "caster"
+        ]
+      ],
+      "disable_regeneration": true,
+      "expected_ratio": 1.0,
+      "caster_health": [
+        1357,
+        2714
+      ],
+      "strike": {
+        "spell": 41394,
+        "health": 20000,
+        "max_health": 20000,
+        "count": 7,
+        "wait_ms": 200,
+        "after_trigger_ms": 200
+      },
+      "phase_since": true
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804014,
+      "name": "Hellwrath (Black Shield absorb per Demon's Blood stack)",
+      "variant": "shield_absorb",
+      "label_suffix": "shield_absorb",
+      "quote": "and each stack now increases the absorption amount of Black Shield by $s2%.",
+      "target": "caster",
+      "metric": "spell_absorb_total",
+      "fields": {
+        "spell": 41394,
+        "caster": "striker",
+        "target": "caster"
+      },
+      "before_expected": 1,
+      "expected": 1.0333333333333334,
+      "tolerance": 0.002,
+      "wait_ms": 500,
+      "expire_ms": 10000,
+      "void_on_cast_failure": true,
+      "observe_source": "804014 Effect[1] SPELLMOD_EFFECT1 BasePoints 0 + 1 = 1 ($s2); Black Shield 805679 'increased by $800999s3% per Demon's Blood stack' (800999 Effect[2] BasePoints 19 + 1 = 20% per stack): ten stacks consumed, the damage the shield 805680 absorbs from seven Light of the Naaru 41394 hits (1100 Holy each, 7700 in all, above the largest shield) cast by the striker 200 ms after the cast: base x (1 + 10 x 0.20) before and base x (1 + 10 x 0.21) after the learn, ratio 3.1 / 3.0.",
+      "trigger_spell": 805679,
+      "gate_spell": 804014,
+      "learn": [
+        805679
+      ],
+      "phase_auras": [
+        [
+          800999,
+          10,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expected_ratio": 1.0333333333333334,
+      "phase_since": true,
+      "strike": {
+        "spell": 41394,
+        "health": 20000,
+        "max_health": 20000,
+        "count": 7,
+        "wait_ms": 200,
+        "after_trigger_ms": 200
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 706758,
+      "name": "Soul Furnace (shield of 15% of the destroyed imp's health)",
+      "variant": "shield_absorb",
+      "label_suffix": "shield_absorb",
+      "quote": "Sacrificial Circle now grants you a damage absorption shield equal to 15% of the total health of each destroyed imp for $/1000;s1 sec.",
+      "metric": "spell_absorb_total",
+      "fields": {
+        "spell": 41394,
+        "caster": "striker",
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0.15,
+      "gate_spell": 706758,
+      "cast_in_before": true,
+      "observe_source": "706758 tooltip literal 15% of the total health of each destroyed imp; with 706758 the server casts Soul Furnace 706759 on the caster with BasePoints[2] = int32(CountPctFromMaxHealth(15)) of the sacrificed imp (AscensionXorothSummons.cpp:293-297); 706759 Effect[2] aura 69 SPELL_AURA_SCHOOL_ABSORB. The damage that shield absorbs from one Light of the Naaru 41394 hit (1100 Holy) cast by the striker 300 ms after a Sacrificial Circle without (before) and with (after) a real learn of 706758, over the imp's maximum health read right before each cast (the imp dies in it).",
+      "ratio_to_metric": {
+        "metric": "owned_creature_max_health",
+        "fields": {
+          "entry": 50301
+        },
+        "before_trigger": true
+      },
+      "trigger_spell": 805677,
+      "learn": [
+        805677,
+        804883
+      ],
+      "setup_casts": [
+        804883
+      ],
+      "setup_wait_ms": 2500,
+      "caster_health_pct": 50,
+      "disable_regeneration": true,
+      "void_on_cast_failure": true,
+      "wait_ms": 1000,
+      "expire_ms": 13000,
+      "tolerance": 0.002,
+      "target": "caster",
+      "strike": {
+        "spell": 41394,
+        "health": 20000,
+        "max_health": 20000,
+        "count": 1,
+        "wait_ms": 200,
+        "after_trigger_ms": 300
+      }
     }
   ],
   "player_observations": [],
