@@ -3,7 +3,8 @@
   "name": "Cursed!: from level 55 the next curse is announced as soon as the last ends",
   "contract": [
     "From level 55 the gap is 0 s: once Minor Feebleness 901808 has ended, the nuisance track announces",
-    "its next curse on the next update, and that curse still waits for its warning and proof before landing."
+    "its next curse within two world updates; the check runs 100 ms after the end (four 25 ms simulated steps), so",
+    "any gap longer than that fails. The curse still waits for its warning and proof before landing."
   ],
   "timeout_ms": 300000,
   "location": {
@@ -89,7 +90,7 @@
     },
     {
       "action": "wait",
-      "ms": 1000
+      "ms": 100
     },
     {
       "action": "console",
