@@ -761,12 +761,13 @@
       "524913 behaviour_metric_delta charges",
       "524913 behaviour_metric_delta all_crit",
       "524913 behaviour_metric_delta no_plain",
-      "524913 behaviour_hit_ratio damage"
+      "524913 behaviour_hit_ratio damage",
+      "524913 behaviour_hit_ratio damage_warbringer"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p16"
+    "source_prove": "q10"
   },
   {
     "spell": 524913,
@@ -855,12 +856,14 @@
     "clause": "When you use an ability that consumes Demonfire with 6 stacks, you now unleash your active Pestilence at half of their effectiveness.",
     "labels": [
       "560633 behaviour_metric_delta unleash_cast",
-      "560633 behaviour_metric_delta unleash_cast_5"
+      "560633 behaviour_metric_delta unleash_cast_5",
+      "560633 behaviour_hit_ratio half_effect mean_ratio"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p10"
+    "source_prove": "q03",
+    "reason": "The half effectiveness is a mean_ratio of the Unleash Death 801055 hits of a 6 Demonfire Skulltaker over those of a Brimstone Bludgeon, both on a dummy holding the Skulltaker debuff 800168: 0.4992 and 0.4992 against 0.5."
   },
   {
     "spell": 560655,
@@ -943,8 +946,15 @@
   {
     "spell": 570727,
     "clause": "Deals increased damage per Demonfire consumed.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "802586 behaviour_hit_ratio demonfire_3",
+      "802586 behaviour_hit_ratio demonfire_6"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "q11",
+    "reason": "Claim 87 (mentor ruling M-4-B3: directional). The arms 1, 3 and 6 Demonfire rise strictly (ratios 1.3068-1.3088 and 1.7558-1.7634); the per-stack figure 18% is read from Ascension changelog record 66622 (the record that backs Skulltaker 803900), not from the code."
   },
   {
     "spell": 572370,
@@ -1020,37 +1030,65 @@
   {
     "spell": 680199,
     "clause": "Gore now heals you for 50% of the damage dealt over 3 sec",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "680199 behaviour_metric_delta gore_heal"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "q06"
   },
   {
     "spell": 680199,
     "clause": "and grants a stack of Gorged for $680203d.",
     "labels": [
+      "680199 behaviour_metric_delta stack_gain",
       "680199 spell_duration 680203 #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "q06",
+    "reason": "Kept data labels 680199 spell_duration 680203 #0 are ok in the C0 compare and not rejudged here: the integrator confirms them at the re-audit."
   },
   {
     "spell": 680199,
     "clause": "At 3 stacks,",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "680199 behaviour_metric_delta leech_3",
+      "680199 behaviour_metric_delta leech_2"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "q06"
   },
   {
     "spell": 680199,
     "clause": "your next $?s800710[Brimstone Bludgeon][Sever] will consume the stacks to leech an additional 200% of the damage dealt by it from up to $680204i enemies within $680204a1 yds.",
     "labels": [
+      "680199 behaviour_metric_delta leech_3",
+      "680199 behaviour_metric_delta leech_2",
       "680199 effect_value #1",
       "680199 effect_radius 680204e0 #2"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "q06",
+    "reason": "Kept data labels 680199 effect_value #1, 680199 effect_radius 680204e0 #2 are ok in the C0 compare and not rejudged here: the integrator confirms them at the re-audit."
   },
   {
     "spell": 680199,
     "clause": "In addition, $?s800710[Brimstone Bludgeon][Sever] now strikes an additional time after 1 sec but has a $?s800710[12 sec][2] increased cooldown.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "680199 behaviour_metric_delta extra_strike",
+      "680199 behaviour_metric_delta cooldown"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "q06"
   },
   {
     "spell": 680216,
@@ -1142,22 +1180,39 @@
   {
     "spell": 681449,
     "clause": "Critical damage taken now grants you 1 Demonfire",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "681449 behaviour_taken_hit demonfire"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "q13",
+    "reason": "Second design (taken_hit counts, an orc player striker with forced melee crit casting Fatal Wound 21140): 10 judged trials per arm in both runs, every trial matches."
   },
   {
     "spell": 681449,
     "clause": "and $/10;521452s1 Rage.",
     "labels": [
+      "681449 behaviour_taken_hit demonfire",
       "681449 effect_value 521452e0 #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "q13",
+    "reason": "Kept data labels 681449 effect_value 521452e0 #0 are ok in the C0 compare and not rejudged here: the integrator confirms them at the re-audit. Second design (taken_hit counts, an orc player striker with forced melee crit casting Fatal Wound 21140): 10 judged trials per arm in both runs, every trial matches."
   },
   {
     "spell": 681449,
     "clause": "Can only occur once every 3 sec.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "681449 behaviour_taken_hit once_per_3s"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "q13",
+    "reason": "Second design (taken_hit counts, an orc player striker with forced melee crit casting Fatal Wound 21140): 10 judged trials per arm in both runs, every trial matches."
   },
   {
     "spell": 704182,
@@ -1186,16 +1241,28 @@
   {
     "spell": 704186,
     "clause": "Increases the Weapon Damage dealt by $?s800710[Brimstone Bludgeon][Sever] by 10%,",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "704186 behaviour_hit_ratio sever_0",
+      "704186 behaviour_hit_ratio sever_6"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "q10"
   },
   {
     "spell": 704186,
     "clause": "increased by $707630s1% for each Demonfire you have active.",
     "labels": [
+      "704186 behaviour_hit_ratio sever_0",
+      "704186 behaviour_hit_ratio sever_6",
       "704186 effect_value 707630e0 #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "q10",
+    "reason": "Kept data labels 704186 effect_value 707630e0 #0 are ok in the C0 compare and not rejudged here: the integrator confirms them at the re-audit."
   },
   {
     "spell": 704452,
@@ -1261,17 +1328,24 @@
     "spell": 704953,
     "clause": "Each stack of Demon's Blood now increases the critical strike chance of $?s800710[Brimstone Bludgeon][Sever] and Meatsaw by $s2%.",
     "labels": [
-      "704953 effect_value e1 #0"
+      "704953 behaviour_metric_delta blood_stacks",
+      "704953 behaviour_metric_delta demonfire_stacks"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "q01"
   },
   {
     "spell": 704954,
     "clause": "Increases the effectiveness of the unleash effect from Pestilence of Death by $s1%.",
     "labels": [
-      "704954 effect_value e0 #0"
+      "704954 behaviour_hit_ratio bludgeon_unleash"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "q03"
   },
   {
     "spell": 704956,
@@ -1488,9 +1562,19 @@
     "spell": 704980,
     "clause": "Increases the duration of your Mark spells by $s2%",
     "labels": [
+      "704980 behaviour_metric_delta mark_duration",
+      "704980 behaviour_metric_delta greater_mark_duration"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": [
+      "p16"
+    ],
+    "dropped_labels": [
       "704980 effect_value e1 #0"
     ],
-    "kind": "claim"
+    "reason": "Darkrider effect 1 is a removed own effect (removed_own_effects, AscensionXorothContracts.cpp:497-498): its value scenario is unmodelled by design; the stated 50% is read by the mark_duration and greater_mark_duration behaviour entries (1.8e6 -> 2.7e6 ms on a real Mark cast)."
   },
   {
     "spell": 704980,
@@ -2120,9 +2204,12 @@
     "spell": 707388,
     "clause": "Increases the critical strike chance of Gore by $s1%",
     "labels": [
-      "707388 effect_value e0 #0"
+      "707388 behaviour_metric_delta crit_gore"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "q01"
   },
   {
     "spell": 707388,
@@ -2177,9 +2264,14 @@
     "spell": 707631,
     "clause": "Generating a stack of Demon's Blood now has a $h% chance to unleash your active Pestilence at half of their effectiveness.",
     "labels": [
+      "707631 behaviour_metric_delta unleash_rate",
       "707631 effect_value #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "q14",
+    "reason": "Kept data labels 707631 effect_value #0 are ok in the C0 compare and not rejudged here: the integrator confirms them at the re-audit. Behaviour read is coarse by design (p14): auto attacks with Bloodied Blade 800997 learned give 23 and 20 casts of Unleash Death 801055 against 0 before the learn (about 400 landed hits, 5% expected, accepted 3 to 50); the 5 of the $h token is the data label."
   },
   {
     "spell": 707632,
@@ -2348,9 +2440,14 @@
     "spell": 707840,
     "clause": "Generating a stack of Demon's Blood now has a $h% chance to unleash your active Pestilence at half of their effectiveness.",
     "labels": [
+      "707840 behaviour_metric_delta unleash_rate",
       "707840 effect_value #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "q14",
+    "reason": "Kept data labels 707840 effect_value #0 are ok in the C0 compare and not rejudged here: the integrator confirms them at the re-audit. Behaviour read is coarse by design (p14): 42 and 42 casts of Unleash Death 801055 against 0 before the learn (about 400 landed hits, 10% expected, accepted 3 to 50); the 10 of the $h token is the data label."
   },
   {
     "spell": 712460,
@@ -2531,7 +2628,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p10"
+    "source_prove": "q08"
   },
   {
     "spell": 800710,
@@ -2550,7 +2647,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p10"
+    "source_prove": "q08"
   },
   {
     "spell": 800710,
@@ -2572,8 +2669,20 @@
   {
     "spell": 801002,
     "clause": "Let out a terrifying howl, unleashing your$?s704961[ and your Greater Imp's][] active Pestilence on nearby enemies to trigger a powerful effect.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "801054 behaviour_metric_delta unleash_death",
+      "801053 behaviour_metric_delta unleash_conquest",
+      "802344 behaviour_metric_delta unleash_famine",
+      "804786 behaviour_metric_delta unleash_apocalypse",
+      "802345 behaviour_metric_delta unleash_war"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": [
+      "p17",
+      "p18"
+    ]
   },
   {
     "spell": 501518,
@@ -2673,12 +2782,14 @@
     "clause": "$?s801002[\n\nUnleash: Interrupts all enemy casts within $802857a2 yds, preventing any spell from that school of magic from being cast for $802857d.][]",
     "labels": [
       "801053 effect_radius 802857e1 #2",
-      "801053 spell_duration 802857 #3"
+      "801053 spell_duration 802857 #3",
+      "801053 behaviour_metric_delta unleash_conquest"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": [
+      "p17",
       "u1"
     ]
   },
@@ -2698,12 +2809,14 @@
       "801054 effect_value 801055e0 #1",
       "801054 effect_radius 802858e0 #2",
       "801054 effect_value 801055e1 #3",
-      "801054 spell_duration 801055 #4"
+      "801054 spell_duration 801055 #4",
+      "801054 behaviour_metric_delta unleash_death"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": [
+      "p17",
       "u1"
     ]
   },
@@ -2888,26 +3001,44 @@
     "labels": [
       "802344 effect_radius 801052e0 #2",
       "802344 effect_value 801052e0 #3",
-      "802344 spell_duration 801052 #4"
+      "802344 spell_duration 801052 #4",
+      "802344 behaviour_metric_delta unleash_famine"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": [
+      "p17",
       "u1"
     ]
   },
   {
     "spell": 802345,
     "clause": "Emanate a pestilence, causing each Demonfire spent to heal for $?s704182[1.5%][1%] of your maximum health.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "802345 behaviour_metric_delta demonfire_heal",
+      "802345 behaviour_metric_delta demonfire_heal_704182"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": [
+      "p18"
+    ]
   },
   {
     "spell": 802345,
     "clause": "$?s801002[\r\n\r\nUnleash: Leeches ${$802855m1+$802855ppl1+$SP*.2+$AP*.16} health from nearby enemies and restores $802855s3% of your maximum health.][]",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "802345 behaviour_metric_delta unleash_war",
+      "802345 behaviour_metric_delta unleash_war_heal"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": [
+      "p18"
+    ]
   },
   {
     "spell": 802602,
@@ -3246,11 +3377,22 @@
     "spell": 803889,
     "clause": "Increases your melee haste, movement speed, and mounted movement speed by $s1% for $d.",
     "labels": [
+      "803889 behaviour_metric_delta duration_1_demonfire",
+      "803889 behaviour_metric_delta amount_1_demonfire",
+      "803889 behaviour_metric_delta speed_1_demonfire"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": [
+      "p23"
+    ],
+    "dropped_labels": [
       "803889 effect_value e0 #0",
       "803889 aura_amount e0 #0",
       "803889 aura_duration_ms #1"
     ],
-    "kind": "claim"
+    "reason": "The value scenario casts Hellrider with the Demonfire the harness grants for the cast: a Demonfire spender is refused without a stack (AscensionXorothAbilities.cpp:273-274), so its aura reads 12 percent and 12000 ms (1 stack, +20% per Demonfire) against the tooltip base 10 and 10 s. The base is read through the 1 and 5 Demonfire behaviour entries (12/12000 and 20/20000, linear +20% of 10 and 10000)."
   },
   {
     "spell": 803889,
@@ -3264,7 +3406,7 @@
     "evidence": "data",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": [
-      "p11"
+      "p23"
     ]
   },
   {
@@ -3278,7 +3420,7 @@
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": [
-      "p11"
+      "p23"
     ]
   },
   {
@@ -3505,9 +3647,20 @@
     "spell": 804683,
     "clause": "Create a Blacksmithing Forge and an Anvil at your location for $d.",
     "labels": [
+      "804683 behaviour_metric_delta forge_created",
+      "804683 behaviour_metric_delta anvil_created",
+      "804683 behaviour_metric_delta forge_lasts"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": [
+      "p24"
+    ],
+    "dropped_labels": [
       "804683 aura_duration_ms #0"
     ],
-    "kind": "claim"
+    "reason": "Hell's Forge creates two gameobjects (SPELL_EFFECT_TRANS_DOOR), no aura: aura_duration_ms is unmodelled; the 120 s ($d, DurationIndex 4) is read by the forge_lasts entry on the despawn of the object."
   },
   {
     "spell": 804702,
@@ -3545,14 +3698,28 @@
   {
     "spell": 804703,
     "clause": "stacking up to 2 times.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "804703 behaviour_metric_delta path_cap_l20"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": [
+      "p19"
+    ]
   },
   {
     "spell": 804703,
     "clause": "This increases to 3 times at level 30",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "804703 behaviour_metric_delta path_cap_l30"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": [
+      "p19"
+    ]
   },
   {
     "spell": 804703,
@@ -3565,7 +3732,7 @@
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": [
-      "p09"
+      "p19"
     ]
   },
   {
@@ -3580,7 +3747,7 @@
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": [
-      "p09"
+      "p19"
     ]
   },
   {
@@ -3633,9 +3800,19 @@
     "spell": 804774,
     "clause": "Summon a Dreadsteed Portal for $d.",
     "labels": [
+      "804774 behaviour_metric_delta portal_created",
+      "804774 behaviour_metric_delta portal_lasts"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": [
+      "p24"
+    ],
+    "dropped_labels": [
       "804774 aura_duration_ms #0"
     ],
-    "kind": "claim"
+    "reason": "Dreadsteed Portal summons a creature (SPELL_EFFECT_SUMMON), no aura: aura_duration_ms is unmodelled; the 60 s ($d, DurationIndex 3) is read by the portal_lasts entry on the despawn of the creature."
   },
   {
     "spell": 804774,
@@ -3683,8 +3860,15 @@
   {
     "spell": 804786,
     "clause": "$?s801002[\r\n\r\nUnleash: Deal ${$560817m1*$<scalingbp>+$spfi*0.24} Fire damage plus an additional ${$560817m2*$<scalingbp>+$spfi*0.0725} every $560817t2 sec to nearby enemies in a $560817a yd radius for $560817d.][]",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "804786 behaviour_metric_delta unleash_apocalypse"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": [
+      "p17"
+    ]
   },
   {
     "spell": 804788,
@@ -4154,7 +4338,7 @@
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": [
-      "p13"
+      "p29"
     ]
   },
   {
@@ -4167,17 +4351,26 @@
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": [
-      "p13"
+      "p29"
     ]
   },
   {
     "spell": 807247,
     "clause": "Briefly jump atop your Xorothian Warsteed, increasing your movement speed by $807248s2% for $807248d.",
     "labels": [
-      "807247 effect_value 807248e1 #0",
-      "807247 spell_duration 807248 #1"
+      "807247 spell_duration 807248 #1",
+      "807247 behaviour_metric_delta speed_amount"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": [
+      "p29"
+    ],
+    "dropped_labels": [
+      "807247 effect_value 807248e1 #0"
+    ],
+    "reason": "effect_value is not measured by the generator for this multi-effect aura (not_measured in the C0 compare); the stated 70 percent is read by the speed_amount entry on a real cast."
   },
   {
     "spell": 807247,
