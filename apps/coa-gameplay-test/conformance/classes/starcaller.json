@@ -11852,6 +11852,191 @@
       "margin_ms": 500,
       "cast_power": 2000,
       "observe_source": "680771 Effect[0] aura 107/108 cooldown modifier of 805439 (SPELLMOD_COOLDOWN, misc 11); 805439 RecoveryTime 120000 ms, so the reduced cooldown is 90000 ms. Arms timed from a priming cast: an attempt 90000+500 ms later without the passive (refused), with it (goes through), 90000-500 ms later with it (refused)."
+    },
+    {
+      "spell": 561222,
+      "kind": "hit_ratio",
+      "name": "Moonlit Impaler rank 1 (Arcane damage +5%)",
+      "variant": "damage",
+      "label_suffix": "damage",
+      "quote": "Increases your Arcane damage by $s1%",
+      "observe_spell": 574165,
+      "cast_power": 2000,
+      "weapon_set": "Warden",
+      "void_on_cast_failure": true,
+      "critical": false,
+      "trials": 20,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          561222
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "expected": 1.05,
+      "observe_source": "Umbral Blade 681565 triggers its damage spell 574165 (SCHOOL_DAMAGE, Arcane, TargetAuraSpell 804378: a Scattered Star on the dummy before every cast, target_auras); the hits of 574165 are the observed damage. 823764 removes resists in both arms; spell power and attack power fixtures of 20000 make the stat part dominate the die (the Bloodmage precedent); non-critical hits only; the passive is learned in the treatment arm only. 561222 Effect[0] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, MiscValue 64 (Arcane), BasePoints 4 + 1 = 5% ($s1).",
+      "cast_spell": 681565,
+      "fixture": {
+        "spell_power": 20000,
+        "attack_power": 20000
+      },
+      "target_auras": [
+        [
+          804378,
+          1
+        ]
+      ]
+    },
+    {
+      "spell": 706235,
+      "kind": "hit_ratio",
+      "name": "Moonlit Impaler rank 2 (Arcane damage +10%)",
+      "variant": "damage",
+      "label_suffix": "damage",
+      "quote": "Increases your Arcane damage by $s1%",
+      "observe_spell": 574165,
+      "cast_power": 2000,
+      "weapon_set": "Warden",
+      "void_on_cast_failure": true,
+      "critical": false,
+      "trials": 20,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          706235
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "expected": 1.1,
+      "observe_source": "Umbral Blade 681565 triggers its damage spell 574165 (SCHOOL_DAMAGE, Arcane, TargetAuraSpell 804378: a Scattered Star on the dummy before every cast, target_auras); the hits of 574165 are the observed damage. 823764 removes resists in both arms; spell power and attack power fixtures of 20000 make the stat part dominate the die (the Bloodmage precedent); non-critical hits only; the passive is learned in the treatment arm only. 706235 Effect[0] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, MiscValue 64 (Arcane), BasePoints 9 + 1 = 10% ($s1).",
+      "cast_spell": 681565,
+      "fixture": {
+        "spell_power": 20000,
+        "attack_power": 20000
+      },
+      "target_auras": [
+        [
+          804378,
+          1
+        ]
+      ]
+    },
+    {
+      "spell": 680773,
+      "kind": "hit_ratio",
+      "name": "Celestial Surge (consumed Scattered Star damage +10%)",
+      "variant": "star_damage",
+      "label_suffix": "star_damage",
+      "quote": "Increases the damage dealt by consuming Scattered Stars by $s1%.",
+      "observe_spell": 804995,
+      "cast_power": 2000,
+      "weapon_set": "Warden",
+      "void_on_cast_failure": true,
+      "critical": false,
+      "trials": 20,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          680773
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "expected": 1.1,
+      "observe_source": "680773 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_DAMAGE (misc 0), BasePoints 9 + 1 = 10% ($s1), class mask word 1 = 2048 (Scattered Star damage 804995). A real Umbral Blade 681565 consumes the Scattered Star set on the dummy and the star hit 804995 is the observed damage; 823764 removes resists in both arms; stat fixtures of 20000; non-critical hits only; the passive is learned in the treatment arm only.",
+      "cast_spell": 681565,
+      "fixture": {
+        "spell_power": 20000,
+        "attack_power": 20000
+      },
+      "target_auras": [
+        [
+          804378,
+          1
+        ]
+      ]
+    },
+    {
+      "spell": 680775,
+      "kind": "hit_ratio",
+      "name": "Wrath of the Moon (Arcane critical damage +20%)",
+      "variant": "crit_damage",
+      "label_suffix": "crit_damage",
+      "quote": "Increases your Arcane critical damage dealt by $s1%.",
+      "observe_spell": 574165,
+      "cast_power": 2000,
+      "weapon_set": "Warden",
+      "void_on_cast_failure": true,
+      "critical": true,
+      "trials": 20,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          680775
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "expected": 1.2,
+      "observe_source": "Umbral Blade 681565 triggers its damage spell 574165 (SCHOOL_DAMAGE, Arcane, TargetAuraSpell 804378: a Scattered Star on the dummy before every cast, target_auras); the hits of 574165 are the observed damage. 823764 removes resists in both arms; spell power and attack power fixtures of 20000 make the stat part dominate the die (the Bloodmage precedent); non-critical hits only; the passive is learned in the treatment arm only. 680775 Effect[0] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, MiscValue 64 (Arcane), BasePoints 19 + 1 = 20% ($s1): the critical hit damage ratio against the control arm, forced critical strikes, critical hits only (the Templar Chivalric 705272 shape).",
+      "cast_spell": 681565,
+      "fixture": {
+        "spell_power": 20000,
+        "attack_power": 20000
+      },
+      "target_auras": [
+        [
+          804378,
+          1
+        ]
+      ],
+      "force_crit": "melee"
     }
   ],
   "player_observations": [],
