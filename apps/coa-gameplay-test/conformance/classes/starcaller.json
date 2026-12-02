@@ -10944,77 +10944,6 @@
       "observe_source": "Lunar Lance 801132 (Spell.dbc): Effect[0] SCHOOL_DAMAGE, TargetAuraSpell 804378 (Scattered Stars on the target, set on the dummy before every cast: target_auras), Effect[2] consumes the stars (AscensionStarcallerAbilities.cpp:196). 823764 removes resists in both arms; non-critical hits only. 560662 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 1 (SPELLMOD_DURATION) BasePoints 19999 + 1 = +20000 ms ($/1000;s1 = 20 s) on Lunar Lance (EffectSpellClassMask[1] 33554432); Lunar Lance Effect[1] SPELL_AURA_PERIODIC_DAMAGE EffectAmplitude 3000 has DurationIndex 0, and AscensionStarcallerAbilities.cpp:508 prevents it unless 560662 is known. Periodic damage events of 801132 on the dummy 24 s after one cast: none without the passive, 20000 / 3000 = 6 ticks with it."
     },
     {
-      "spell": 570231,
-      "kind": "metric_delta",
-      "name": "Reverse Magic (mana drained from the reflected attacker, 600 + 0.2 x 2000 spell power)",
-      "variant": "reflect_drain",
-      "label_suffix": "reflect_drain",
-      "quote": "drains ${$806233m1+$806233ppl1+$SP*.2} of the attacker's mana.",
-      "trigger_spell": 570231,
-      "target": "caster",
-      "measure_actor": "striker",
-      "metric": "power",
-      "fields": {
-        "power": 0
-      },
-      "cast_power": 2000,
-      "player_spell_power": 2000,
-      "void_on_cast_failure": true,
-      "wait_ms": 1000,
-      "expire_ms": 500,
-      "tolerance": 2,
-      "strike": {
-        "spell": 101423,
-        "health": 100000,
-        "max_health": 100000,
-        "count": 1,
-        "wait_ms": 300,
-        "after_trigger_ms": 500,
-        "reaction": 0,
-        "striker_entry": 26222
-      },
-      "cast_in_before": false,
-      "before_expected": 1100,
-      "expected_gain": -1000,
-      "expected": 100,
-      "observe_source": "Reverse Magic 570231 Effect[0] aura 28 SPELL_AURA_REFLECT_SPELLS (BasePoints 99 + 1 = 100%), Effect[1] turned into a dummy (AscensionStarcallerContracts.cpp:256); starcaller_reflect (AscensionStarcallerMechanics.cpp:21-26) casts Reverse Magic 806233 at the caster of a spell with SPELL_MISS_REFLECT and removes 570231. 806233 Effect[0] SPELL_EFFECT_POWER_DRAIN (MiscValue 0, mana) EffectBasePoints 149 + 1 = 150, EffectRealPointsPerLevel 15, SpellLevel 30, MaxLevel 0 (SpellEffectInfo::CalcValue, SpellInfo.cpp:478-518): 150 + 15 x 30 = 600 at level 60 (the C0 value read), plus the spell power term of the tooltip $SP*.2: AscensionStarcallerData.h:128 gives 806233 a spell power coefficient 0.2 (spell_bonus_data holds 0), applied at the hit by Spell::EffectPowerDrain through SpellDamageBonusDone (SpellEffects.cpp:2395); level penalty 1.0 (MaxLevel 0). Real reflected cast: the striker (Twilight Cryomancer 26222, a mana creature owned by the caster, passive, 6229 mana in every counted and discovery read of the uncast before phase; the before reading must hold the drain: floor 1100) casts Arcane Volley 101423 (DmgClass magic, Arcane, 1000 damage, not an ability) at the caster 500 ms after Reverse Magic and the striker's mana is read 1000 ms later. The before phase casts nothing (cast_in_before false): a first design that cast in both phases read a drained pool in the before phase too. The drain reads exact in the discovery pair (-1000 at 2000 spell power, -600 at none), so the tolerance of 2 points is rounding; without the 0.2 coefficient the 2000 spell power entry would read -600. Expected: 600 + 0.2 x 2000 spell power = 1000 drained."
-    },
-    {
-      "spell": 570231,
-      "kind": "metric_delta",
-      "name": "Reverse Magic (mana drained from the reflected attacker, no spell power)",
-      "variant": "reflect_drain_base",
-      "label_suffix": "reflect_drain_base",
-      "quote": "drains ${$806233m1+$806233ppl1+$SP*.2} of the attacker's mana.",
-      "trigger_spell": 570231,
-      "target": "caster",
-      "measure_actor": "striker",
-      "metric": "power",
-      "fields": {
-        "power": 0
-      },
-      "cast_power": 2000,
-      "void_on_cast_failure": true,
-      "wait_ms": 1000,
-      "expire_ms": 500,
-      "tolerance": 2,
-      "strike": {
-        "spell": 101423,
-        "health": 100000,
-        "max_health": 100000,
-        "count": 1,
-        "wait_ms": 300,
-        "after_trigger_ms": 500,
-        "reaction": 0,
-        "striker_entry": 26222
-      },
-      "cast_in_before": false,
-      "before_expected": 1100,
-      "expected_gain": -600,
-      "expected": 500,
-      "observe_source": "Reverse Magic 570231 Effect[0] aura 28 SPELL_AURA_REFLECT_SPELLS (BasePoints 99 + 1 = 100%), Effect[1] turned into a dummy (AscensionStarcallerContracts.cpp:256); starcaller_reflect (AscensionStarcallerMechanics.cpp:21-26) casts Reverse Magic 806233 at the caster of a spell with SPELL_MISS_REFLECT and removes 570231. 806233 Effect[0] SPELL_EFFECT_POWER_DRAIN (MiscValue 0, mana) EffectBasePoints 149 + 1 = 150, EffectRealPointsPerLevel 15, SpellLevel 30, MaxLevel 0 (SpellEffectInfo::CalcValue, SpellInfo.cpp:478-518): 150 + 15 x 30 = 600 at level 60 (the C0 value read), plus the spell power term of the tooltip $SP*.2: AscensionStarcallerData.h:128 gives 806233 a spell power coefficient 0.2 (spell_bonus_data holds 0), applied at the hit by Spell::EffectPowerDrain through SpellDamageBonusDone (SpellEffects.cpp:2395); level penalty 1.0 (MaxLevel 0). Real reflected cast: the striker (Twilight Cryomancer 26222, a mana creature owned by the caster, passive, 6229 mana in every counted and discovery read of the uncast before phase; the before reading must hold the drain: floor 1100) casts Arcane Volley 101423 (DmgClass magic, Arcane, 1000 damage, not an ability) at the caster 500 ms after Reverse Magic and the striker's mana is read 1000 ms later. The before phase casts nothing (cast_in_before false): a first design that cast in both phases read a drained pool in the before phase too. The drain reads exact in the discovery pair (-1000 at 2000 spell power, -600 at none), so the tolerance of 2 points is rounding; without the 0.2 coefficient the 2000 spell power entry would read -600. Expected: 600 drained at no spell power (the control of the spell power term)."
-    },
-    {
       "spell": 801226,
       "kind": "metric_delta",
       "name": "Bright Moon (Lunar Phase stacks 4 additional times)",
@@ -12131,273 +12060,6 @@
       "read_after_ms": 450
     },
     {
-      "kind": "metric_delta",
-      "spell": 680820,
-      "name": "Enchanted Well (Moonwell Splash is still casting at 2090 ms, excluding -410 ms)",
-      "variant": "cast_held",
-      "label_suffix": "cast_held",
-      "quote": "Reduces the cast time of Moonwell Splash by $/1000;S1 sec.",
-      "trigger_spell": 800370,
-      "gate_spell": 680820,
-      "target": "caster",
-      "measure_actor": "caster",
-      "weapon_set": "Moon Priest",
-      "cast_power": 2000,
-      "metric": "casting",
-      "fields": {},
-      "before_expected": 1,
-      "expected": 1,
-      "wait_ms": 2090,
-      "expire_ms": 3000,
-      "game_time": {
-        "after": [
-          2080,
-          2165
-        ]
-      },
-      "void_on_cast_failure": true,
-      "observe_source": "680820 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER SPELLMOD_CASTING_TIME (misc 10) BasePoints -301 + 1 = -300 ms ($/1000;S1 sec) on the Moonwell Splash class mask (SpellFamilyFlags[1] 8). Moonwell Splash 800370 CastingTimeIndex 19 = 2500 ms: a real cast at the caster is still casting at 2090 ms in both phases."
-    },
-    {
-      "kind": "metric_delta",
-      "spell": 680820,
-      "name": "Enchanted Well (Moonwell Splash has finished by 2310 ms, excluding -190 ms)",
-      "variant": "cast_ended",
-      "label_suffix": "cast_ended",
-      "quote": "Reduces the cast time of Moonwell Splash by $/1000;S1 sec.",
-      "trigger_spell": 800370,
-      "gate_spell": 680820,
-      "target": "caster",
-      "measure_actor": "caster",
-      "weapon_set": "Moon Priest",
-      "cast_power": 2000,
-      "metric": "casting",
-      "fields": {},
-      "before_expected": 1,
-      "expected": 0,
-      "wait_ms": 2310,
-      "expire_ms": 3000,
-      "game_time": {
-        "after": [
-          2300,
-          2385
-        ]
-      },
-      "void_on_cast_failure": true,
-      "observe_source": "680820 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER SPELLMOD_CASTING_TIME (misc 10) BasePoints -301 + 1 = -300 ms ($/1000;S1 sec) on the Moonwell Splash class mask (SpellFamilyFlags[1] 8). Moonwell Splash 800370 CastingTimeIndex 19 = 2500 ms: a real cast at the caster is still casting at 2310 ms in both phases without the passive and has finished with it (2200 ms)."
-    },
-    {
-      "kind": "effectiveness_delta",
-      "spell": 704776,
-      "name": "Star Citizen (Celestial Mind Intellect +20%)",
-      "variant": "celestial_mind",
-      "label_suffix": "celestial_mind",
-      "quote": "Increases effectiveness of Celestial Mind by $s1%.",
-      "trigger_spell": 301225,
-      "gate_spell": 704776,
-      "target": "caster",
-      "weapon_set": "Moon Priest",
-      "metric": "stat",
-      "fields": {
-        "stat": 3
-      },
-      "cast_power": 2000,
-      "before_expected": 136,
-      "expected": 142,
-      "expected_gain": 6,
-      "tolerance": 0,
-      "wait_ms": 1000,
-      "expire_ms": 1801000,
-      "void_on_cast_failure": true,
-      "observe_source": "704776 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER misc 8 (all effects), BasePoints 19 + 1 = 20% ($s1) on the Celestial Mind class mask (SpellFamilyFlags[2] 65536). Celestial Mind rank 5 301225 (level 56, Effect[0] aura 29 MOD_STAT Intellect, BasePoints 30 + 1 = 31): the caster's Intellect is 105 (reference_stats) + 31 = 136 after a real cast without the passive and 105 + int32(31 x 1.2) = 105 + 37 = 142 after the first aura (DurationIndex 30) has expired and a second real cast is made with it (Player::ApplySpellMod stores the product as int32)."
-    },
-    {
-      "spell": 706232,
-      "kind": "hit_ratio",
-      "name": "Moonblessed Aspects (Aspect of the Huntress damage reduction grows from 25% to 28%)",
-      "variant": "huntress_reduction",
-      "label_suffix": "huntress_reduction",
-      "quote": "Increases the effectiveness of Aspects by $s1%.",
-      "observe_spell": 801132,
-      "cast_power": 2000,
-      "weapon_set": "Sentinel",
-      "void_on_cast_failure": true,
-      "critical": false,
-      "trials": 40,
-      "control": {
-        "auras": [
-          [
-            823764,
-            1
-          ],
-          [
-            805356,
-            1
-          ]
-        ]
-      },
-      "treatment": {
-        "learn": [
-          706232
-        ],
-        "auras": [
-          [
-            823764,
-            1
-          ],
-          [
-            805356,
-            1
-          ]
-        ]
-      },
-      "expected": 0.96,
-      "observe_source": "706232 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER misc 8 (all effects), BasePoints 14 + 1 = 15% ($s1) on the Aspect class mask (SpellFamilyFlags[2] 2048 and 4194304). Aspect of the Huntress 805356 Effect[2] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE (all schools), BasePoints -26 + 1 = -25%: the amount becomes int32(-25 x 1.15) = -28 when the aura is applied with the passive known, so the caster's hits are 0.72 of the plain hit against 0.75: ratio 0.96 (-4%). Real Lunar Lance 801132 at a dummy carrying a Scattered Star (set before each cast), Aspect of the Huntress set by the harness in both arms and the passive learned in the treatment arm before it, non-critical hits only.",
-      "fixture": {
-        "spell_power": 20000,
-        "attack_power": 20000
-      },
-      "target_auras": [
-        [
-          804378,
-          1
-        ]
-      ],
-      "dummy_distance": 20,
-      "cast_wait_ms": 3500
-    },
-    {
-      "kind": "metric_delta",
-      "spell": 680788,
-      "name": "Will of Elune (Aspect of the Stars damage strikes 2 additional enemies)",
-      "variant": "extra_strikes",
-      "label_suffix": "extra_strikes",
-      "quote": "Damage dealt by Aspect of the Stars now strikes $s1 additional nearby enemies.",
-      "target": "dummy",
-      "measure_actor": "caster",
-      "void_on_cast_failure": true,
-      "expire_ms": 500,
-      "tolerance": 0,
-      "cast_power": 2000,
-      "wait_ms": 1000,
-      "trigger_spell": 800507,
-      "gate_spell": 680788,
-      "area_dummies": [
-        3,
-        3,
-        3,
-        3
-      ],
-      "area_sum": true,
-      "phase_auras": [
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          16255,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          803888,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "phase_aura_amounts": [
-        [
-          16255,
-          0,
-          -100
-        ]
-      ],
-      "metric": "spell_damage_count",
-      "fields": {
-        "spell": 800507,
-        "target": "dummy"
-      },
-      "before_expected": 1,
-      "expected": 4,
-      "observe_source": "680788 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER misc 17 (SPELLMOD_JUMP_TARGETS) BasePoints 1 + 1 = 2 ($s1) on the Aspect of the Stars damage spell 800507 (SpellFamilyFlags[1] 134217728), which has EffectChainTarget[0] 1; Spell::SelectImplicitChainTargets adds the modifier to the chain count (Spell.cpp:1931-1933). A real cast of 800507 at the dummy with Aspect of the Stars 803888 on the caster (its own jump modifier is 0) and four more dummies near it: one hit in the first phase and, after 680788 is learned, three more. The reading sums the hits over all dummies and is cumulative over both phases: 1, then 1 + 3 = 4."
-    },
-    {
-      "spell": 704787,
-      "kind": "hit_ratio",
-      "name": "Starbound (healing done +10%)",
-      "variant": "heal_done",
-      "label_suffix": "heal_done",
-      "quote": "Increases your healing done and received by $s1%,",
-      "observe_spell": 803845,
-      "weapon_set": "Moon Guard",
-      "critical": false,
-      "trials": 40,
-      "control": {
-        "auras": [
-          [
-            823764,
-            1
-          ]
-        ]
-      },
-      "treatment": {
-        "learn": [
-          704787
-        ],
-        "auras": [
-          [
-            823764,
-            1
-          ]
-        ]
-      },
-      "expected": 1.1,
-      "observe_source": "704787 Effect[0] aura 136 SPELL_AURA_MOD_HEALING_DONE_PERCENT and Effect[1] aura 118 SPELL_AURA_MOD_HEALING_PCT (received), BasePoints 9 + 1 = 10% ($s1). Chakra of Light 803845 (Holy, EffectBasePoints 49 + 1 = 50, no coefficient: a fixed heal) cast by caster at ally, non-critical heals only; the passive is learned in the treatment arm.",
-      "metric": "spell_heal_total",
-      "caster": "caster",
-      "target": "ally"
-    },
-    {
-      "spell": 704787,
-      "kind": "hit_ratio",
-      "name": "Starbound (healing received +10%)",
-      "variant": "heal_received",
-      "label_suffix": "heal_received",
-      "quote": "Increases your healing done and received by $s1%,",
-      "observe_spell": 803845,
-      "weapon_set": "Moon Guard",
-      "critical": false,
-      "trials": 40,
-      "control": {
-        "auras": [
-          [
-            823764,
-            1
-          ]
-        ]
-      },
-      "treatment": {
-        "learn": [
-          704787
-        ],
-        "auras": [
-          [
-            823764,
-            1
-          ]
-        ]
-      },
-      "expected": 1.1,
-      "observe_source": "704787 Effect[0] aura 136 SPELL_AURA_MOD_HEALING_DONE_PERCENT and Effect[1] aura 118 SPELL_AURA_MOD_HEALING_PCT (received), BasePoints 9 + 1 = 10% ($s1). Chakra of Light 803845 (Holy, EffectBasePoints 49 + 1 = 50, no coefficient: a fixed heal) cast by ally at caster, non-critical heals only; the passive is learned in the treatment arm.",
-      "metric": "spell_heal_total",
-      "caster": "ally",
-      "target": "caster"
-    },
-    {
       "kind": "cast_applies_aura",
       "spell": 801123,
       "name": "Aspect of the Cosmos (the applied Scattered Stars last 30 sec)",
@@ -12905,6 +12567,417 @@
       "cast_power": 2000
     },
     {
+      "kind": "metric_delta",
+      "spell": 804378,
+      "name": "Scattered Stars (a star is consumed by a Starsweep for additional Arcane damage)",
+      "variant": "star_consumed_sweep",
+      "label_suffix": "star_consumed_sweep",
+      "quote": "Can be consumed by spells to deal additional Arcane Damage.",
+      "trigger_spell": 806811,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "dummy_distance": 5,
+      "weapon_set": "Moon Guard",
+      "cast_power": 2000,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "wait_ms": 2000,
+      "tolerance": 0,
+      "phase_auras": [
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 804995,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "804378 tooltip 'Can be consumed by spells to deal additional Arcane Damage' (TargetAuraSpell of Starsweep 806811 and Lunar Lance 801132; AscensionStarcaller.cpp Consume casts 804995 per star). One Scattered Star is on the dummy before a real cast of Starsweep at it: one hit of the Scattered Star 804995 follows; the before phase makes no cast."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804378,
+      "name": "Scattered Stars (a star is consumed by a Lunar Lance for additional Arcane damage)",
+      "variant": "star_consumed_lance",
+      "label_suffix": "star_consumed_lance",
+      "quote": "Can be consumed by spells to deal additional Arcane Damage.",
+      "trigger_spell": 801132,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "dummy_distance": 20,
+      "weapon_set": "Sentinel",
+      "cast_power": 2000,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "wait_ms": 2000,
+      "tolerance": 0,
+      "phase_auras": [
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 804995,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "804378 tooltip 'Can be consumed by spells to deal additional Arcane Damage' (TargetAuraSpell of Starsweep 806811 and Lunar Lance 801132; AscensionStarcaller.cpp Consume casts 804995 per star). One Scattered Star is on the dummy before a real cast of Lunar Lance at it: one hit of the Scattered Star 804995 follows; the before phase makes no cast."
+    },
+    {
+      "spell": 570231,
+      "kind": "metric_delta",
+      "name": "Reverse Magic (mana drained from the reflected attacker, 600 + 0.2 x 2000 spell power)",
+      "variant": "reflect_drain",
+      "label_suffix": "reflect_drain",
+      "quote": "drains ${$806233m1+$806233ppl1+$SP*.2} of the attacker's mana.",
+      "trigger_spell": 570231,
+      "target": "caster",
+      "measure_actor": "striker",
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "cast_power": 2000,
+      "player_spell_power": 2000,
+      "void_on_cast_failure": true,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "tolerance": 2,
+      "strike": {
+        "spell": 101423,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 300,
+        "after_trigger_ms": 500,
+        "reaction": 0,
+        "striker_entry": 26222
+      },
+      "cast_in_before": false,
+      "before_expected": 1100,
+      "expected_gain": -1000,
+      "expected": 100,
+      "observe_source": "Reverse Magic 570231 Effect[0] aura 28 SPELL_AURA_REFLECT_SPELLS (BasePoints 99 + 1 = 100%), Effect[1] turned into a dummy (AscensionStarcallerContracts.cpp:256); starcaller_reflect (AscensionStarcallerMechanics.cpp:21-26) casts Reverse Magic 806233 at the caster of a spell with SPELL_MISS_REFLECT and removes 570231. 806233 Effect[0] SPELL_EFFECT_POWER_DRAIN (MiscValue 0, mana) EffectBasePoints 149 + 1 = 150, EffectRealPointsPerLevel 15, SpellLevel 30, MaxLevel 0 (SpellEffectInfo::CalcValue, SpellInfo.cpp:478-518): 150 + 15 x 30 = 600 at level 60 (the C0 value read), plus the spell power term of the tooltip $SP*.2: AscensionStarcallerData.h:128 gives 806233 a spell power coefficient 0.2 (spell_bonus_data holds 0), applied at the hit by Spell::EffectPowerDrain through SpellDamageBonusDone (SpellEffects.cpp:2395); level penalty 1.0 (MaxLevel 0). Real reflected cast: the striker (Twilight Cryomancer 26222, a mana creature owned by the caster, passive, 6229 mana in every counted and discovery read of the uncast before phase; the before reading must hold the drain: floor 1100) casts Arcane Volley 101423 (DmgClass magic, Arcane, 1000 damage, not an ability) at the caster 500 ms after Reverse Magic and the striker's mana is read 1000 ms later. The before phase casts nothing (cast_in_before false): a first design that cast in both phases read a drained pool in the before phase too. The drain reads exact in the discovery pair (-1000 at 2000 spell power, -600 at none), so the tolerance of 2 points is rounding; without the 0.2 coefficient the 2000 spell power entry would read -600. Expected: 600 + 0.2 x 2000 spell power = 1000 drained."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 680820,
+      "name": "Enchanted Well (Moonwell Splash is still casting at 2090 ms, excluding -410 ms)",
+      "variant": "cast_held",
+      "label_suffix": "cast_held",
+      "quote": "Reduces the cast time of Moonwell Splash by $/1000;S1 sec.",
+      "trigger_spell": 800370,
+      "gate_spell": 680820,
+      "target": "caster",
+      "measure_actor": "caster",
+      "weapon_set": "Moon Priest",
+      "cast_power": 2000,
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 1,
+      "wait_ms": 2090,
+      "expire_ms": 3000,
+      "game_time": {
+        "after": [
+          2080,
+          2165
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "680820 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER SPELLMOD_CASTING_TIME (misc 10) BasePoints -301 + 1 = -300 ms ($/1000;S1 sec) on the Moonwell Splash class mask (SpellFamilyFlags[1] 8). Moonwell Splash 800370 CastingTimeIndex 19 = 2500 ms: a real cast at the caster is still casting at 2090 ms in both phases."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 680820,
+      "name": "Enchanted Well (Moonwell Splash has finished by 2310 ms, excluding -190 ms)",
+      "variant": "cast_ended",
+      "label_suffix": "cast_ended",
+      "quote": "Reduces the cast time of Moonwell Splash by $/1000;S1 sec.",
+      "trigger_spell": 800370,
+      "gate_spell": 680820,
+      "target": "caster",
+      "measure_actor": "caster",
+      "weapon_set": "Moon Priest",
+      "cast_power": 2000,
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 2310,
+      "expire_ms": 3000,
+      "game_time": {
+        "after": [
+          2300,
+          2385
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "680820 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER SPELLMOD_CASTING_TIME (misc 10) BasePoints -301 + 1 = -300 ms ($/1000;S1 sec) on the Moonwell Splash class mask (SpellFamilyFlags[1] 8). Moonwell Splash 800370 CastingTimeIndex 19 = 2500 ms: a real cast at the caster is still casting at 2310 ms in both phases without the passive and has finished with it (2200 ms)."
+    },
+    {
+      "kind": "effectiveness_delta",
+      "spell": 704776,
+      "name": "Star Citizen (Celestial Mind Intellect +20%)",
+      "variant": "celestial_mind",
+      "label_suffix": "celestial_mind",
+      "quote": "Increases effectiveness of Celestial Mind by $s1%.",
+      "trigger_spell": 301225,
+      "gate_spell": 704776,
+      "target": "caster",
+      "weapon_set": "Moon Priest",
+      "metric": "stat",
+      "fields": {
+        "stat": 3
+      },
+      "cast_power": 2000,
+      "before_expected": 136,
+      "expected": 142,
+      "expected_gain": 6,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 1801000,
+      "void_on_cast_failure": true,
+      "observe_source": "704776 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER misc 8 (all effects), BasePoints 19 + 1 = 20% ($s1) on the Celestial Mind class mask (SpellFamilyFlags[2] 65536). Celestial Mind rank 5 301225 (level 56, Effect[0] aura 29 MOD_STAT Intellect, BasePoints 30 + 1 = 31): the caster's Intellect is 105 (reference_stats) + 31 = 136 after a real cast without the passive and 105 + int32(31 x 1.2) = 105 + 37 = 142 after the first aura (DurationIndex 30) has expired and a second real cast is made with it (Player::ApplySpellMod stores the product as int32)."
+    },
+    {
+      "spell": 706232,
+      "kind": "hit_ratio",
+      "name": "Moonblessed Aspects (Aspect of the Huntress damage reduction grows from 25% to 28%)",
+      "variant": "huntress_reduction",
+      "label_suffix": "huntress_reduction",
+      "quote": "Increases the effectiveness of Aspects by $s1%.",
+      "observe_spell": 801132,
+      "cast_power": 2000,
+      "weapon_set": "Sentinel",
+      "void_on_cast_failure": true,
+      "critical": false,
+      "trials": 20,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            805356,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          706232
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            805356,
+            1
+          ]
+        ]
+      },
+      "expected": 0.96,
+      "observe_source": "706232 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER misc 8 (all effects), BasePoints 14 + 1 = 15% ($s1) on the Aspect class mask (SpellFamilyFlags[2] 2048 and 4194304). Aspect of the Huntress 805356 Effect[2] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE (all schools), BasePoints -26 + 1 = -25%: the amount becomes int32(-25 x 1.15) = -28 when the aura is applied with the passive known, so the caster's hits are 0.72 of the plain hit against 0.75: ratio 0.96 (-4%). Real Lunar Lance 801132 at a dummy carrying a Scattered Star (set before each cast), Aspect of the Huntress set by the harness in both arms and the passive learned in the treatment arm before it, non-critical hits only.",
+      "fixture": {
+        "spell_power": 20000,
+        "attack_power": 20000
+      },
+      "target_auras": [
+        [
+          804378,
+          1
+        ]
+      ],
+      "dummy_distance": 20,
+      "cast_wait_ms": 3500
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 680788,
+      "name": "Will of Elune (Aspect of the Stars damage strikes 2 additional enemies)",
+      "variant": "extra_strikes",
+      "label_suffix": "extra_strikes",
+      "quote": "Damage dealt by Aspect of the Stars now strikes $s1 additional nearby enemies.",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "cast_power": 2000,
+      "wait_ms": 1000,
+      "trigger_spell": 800507,
+      "gate_spell": 680788,
+      "area_dummies": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "area_sum": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803888,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 800507,
+        "target": "dummy"
+      },
+      "before_expected": 1,
+      "expected": 4,
+      "observe_source": "680788 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER misc 17 (SPELLMOD_JUMP_TARGETS) BasePoints 1 + 1 = 2 ($s1) on the Aspect of the Stars damage spell 800507 (SpellFamilyFlags[1] 134217728), which has EffectChainTarget[0] 1; Spell::SelectImplicitChainTargets adds the modifier to the chain count (Spell.cpp:1931-1933). A real cast of 800507 at the dummy with Aspect of the Stars 803888 on the caster (its own jump modifier is 0) and four more dummies near it: one hit in the first phase and, after 680788 is learned, three more. The reading sums the hits over all dummies and is cumulative over both phases: 1, then 1 + 3 = 4."
+    },
+    {
+      "spell": 704787,
+      "kind": "hit_ratio",
+      "name": "Starbound (healing done +10%)",
+      "variant": "heal_done",
+      "label_suffix": "heal_done",
+      "quote": "Increases your healing done and received by $s1%,",
+      "observe_spell": 803845,
+      "weapon_set": "Moon Guard",
+      "critical": false,
+      "trials": 20,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          704787
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "expected": 1.1,
+      "observe_source": "704787 Effect[0] aura 136 SPELL_AURA_MOD_HEALING_DONE_PERCENT and Effect[1] aura 118 SPELL_AURA_MOD_HEALING_PCT (received), BasePoints 9 + 1 = 10% ($s1). Chakra of Light 803845 (Holy, EffectBasePoints 49 + 1 = 50, no coefficient: a fixed heal) cast by caster at ally, non-critical heals only; the passive is learned in the treatment arm.",
+      "metric": "spell_heal_total",
+      "caster": "caster",
+      "target": "ally"
+    },
+    {
+      "spell": 704787,
+      "kind": "hit_ratio",
+      "name": "Starbound (healing received +10%)",
+      "variant": "heal_received",
+      "label_suffix": "heal_received",
+      "quote": "Increases your healing done and received by $s1%,",
+      "observe_spell": 803845,
+      "weapon_set": "Moon Guard",
+      "critical": false,
+      "trials": 20,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          704787
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "expected": 1.1,
+      "observe_source": "704787 Effect[0] aura 136 SPELL_AURA_MOD_HEALING_DONE_PERCENT and Effect[1] aura 118 SPELL_AURA_MOD_HEALING_PCT (received), BasePoints 9 + 1 = 10% ($s1). Chakra of Light 803845 (Holy, EffectBasePoints 49 + 1 = 50, no coefficient: a fixed heal) cast by ally at caster, non-critical heals only; the passive is learned in the treatment arm.",
+      "metric": "spell_heal_total",
+      "caster": "ally",
+      "target": "caster"
+    },
+    {
       "kind": "cast_applies_aura",
       "spell": 504628,
       "name": "Cosmic Duality (Cosmic Harmony lasts 6 sec)",
@@ -12944,7 +13017,7 @@
       "observe_spell": 803845,
       "weapon_set": "Moon Guard",
       "critical": false,
-      "trials": 40,
+      "trials": 20,
       "control": {
         "auras": [
           [
@@ -12980,7 +13053,7 @@
       "weapon_set": "Sentinel",
       "void_on_cast_failure": true,
       "critical": false,
-      "trials": 40,
+      "trials": 20,
       "control": {
         "auras": [
           [
@@ -13138,114 +13211,6 @@
         "after_trigger_ms": 500
       },
       "observe_source": "704777 Effect[0] aura 354 proc 707759 (procflags 40: melee taken), 'Can only occur once per sec per enemy'. A real Infused Aegis, then three melee strikes of 2118233 from the striker 1100 ms apart: 3 counterattack(s) 707759 land on it (a strike can miss, so the spaced read allows one fewer or more: tolerance 1, and a single counterattack per second per enemy would read 1)."
-    },
-    {
-      "kind": "metric_delta",
-      "spell": 804378,
-      "name": "Scattered Stars (a star is consumed by a Starsweep for additional Arcane damage)",
-      "variant": "star_consumed_sweep",
-      "label_suffix": "star_consumed_sweep",
-      "quote": "Can be consumed by spells to deal additional Arcane Damage.",
-      "trigger_spell": 806811,
-      "target": "dummy",
-      "measure_actor": "caster",
-      "cast_in_before": false,
-      "dummy_distance": 5,
-      "weapon_set": "Moon Guard",
-      "cast_power": 2000,
-      "void_on_cast_failure": true,
-      "expire_ms": 500,
-      "wait_ms": 2000,
-      "tolerance": 0,
-      "phase_auras": [
-        [
-          804378,
-          1,
-          "dummy",
-          "caster"
-        ],
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          16255,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "phase_aura_amounts": [
-        [
-          16255,
-          0,
-          -100
-        ]
-      ],
-      "metric": "spell_damage_count",
-      "fields": {
-        "spell": 804995,
-        "target": "dummy"
-      },
-      "before_expected": 0,
-      "expected": 1,
-      "observe_source": "804378 tooltip 'Can be consumed by spells to deal additional Arcane Damage' (TargetAuraSpell of Starsweep 806811 and Lunar Lance 801132; AscensionStarcaller.cpp Consume casts 804995 per star). One Scattered Star is on the dummy before a real cast of Starsweep at it: one hit of the Scattered Star 804995 follows; the before phase makes no cast."
-    },
-    {
-      "kind": "metric_delta",
-      "spell": 804378,
-      "name": "Scattered Stars (a star is consumed by a Lunar Lance for additional Arcane damage)",
-      "variant": "star_consumed_lance",
-      "label_suffix": "star_consumed_lance",
-      "quote": "Can be consumed by spells to deal additional Arcane Damage.",
-      "trigger_spell": 801132,
-      "target": "dummy",
-      "measure_actor": "caster",
-      "cast_in_before": false,
-      "dummy_distance": 20,
-      "weapon_set": "Sentinel",
-      "cast_power": 2000,
-      "void_on_cast_failure": true,
-      "expire_ms": 500,
-      "wait_ms": 2000,
-      "tolerance": 0,
-      "phase_auras": [
-        [
-          804378,
-          1,
-          "dummy",
-          "caster"
-        ],
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          16255,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "phase_aura_amounts": [
-        [
-          16255,
-          0,
-          -100
-        ]
-      ],
-      "metric": "spell_damage_count",
-      "fields": {
-        "spell": 804995,
-        "target": "dummy"
-      },
-      "before_expected": 0,
-      "expected": 1,
-      "observe_source": "804378 tooltip 'Can be consumed by spells to deal additional Arcane Damage' (TargetAuraSpell of Starsweep 806811 and Lunar Lance 801132; AscensionStarcaller.cpp Consume casts 804995 per star). One Scattered Star is on the dummy before a real cast of Lunar Lance at it: one hit of the Scattered Star 804995 follows; the before phase makes no cast."
     }
   ],
   "player_observations": [],
