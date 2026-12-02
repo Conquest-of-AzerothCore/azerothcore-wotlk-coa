@@ -594,8 +594,13 @@
   {
     "spell": 504786,
     "clause": "Can only occur once per sec.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "504786 behaviour_metric_delta once_per_sec",
+      "504786 behaviour_metric_delta two_crit_events",
+      "504786 behaviour_metric_delta spaced_crits"
+    ],
+    "kind": "claim",
+    "reason": "Two critical hits of one Huntress Shot inside one second (Arrows In The Night strikes a second enemy, forced ranged crit) give one Lunar Phase stack (once_per_sec: tick 1 without Moon Gazing, 2 with it); the same fixture raises two critical proc events (two_crit_events: Star Pupil 706575, same spell_proc row and script without a timer, 0 / 2 stacks), and two critical hits 2.8 s apart give two stacks (spaced_crits: 1 / 3). Route agent, counted pairs r53g and r53h (two runs each, no flip)."
   },
   {
     "spell": 504786,
