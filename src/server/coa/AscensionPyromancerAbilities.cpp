@@ -17,7 +17,7 @@
 namespace
 {
 using namespace AscensionPyromancer;
-constexpr float DragonLeapMaxClimb = 3.0f;
+constexpr float DragonLeapMaxClimb = 8.0f;
 constexpr uint32 selected[] = {802168, 520927, 573284, 520823, 524707, 806783, 707478};
 bool Select(uint32 id, SpellInfo const* info)
 {
@@ -89,8 +89,8 @@ class pyromancer_spells : public AllSpellScript
     void OnSpellCheckCast(Spell* spell, bool, SpellCastResult& result) override
     {
         Unit* caster = spell->GetCaster();
-        if (result != SPELL_CAST_OK || !caster || !caster->IsPlayer() || !spell->m_targets.HasDst() ||
-            !Named(spell->GetSpellInfo(), 806611))
+        if (result != SPELL_CAST_OK || !caster || !caster->IsPlayer() || !caster->GetMap()->IsBattleground() ||
+            !spell->m_targets.HasDst() || !Named(spell->GetSpellInfo(), 806611))
             return;
         if (spell->m_targets.GetDstPos()->GetPositionZ() - caster->GetPositionZ() > DragonLeapMaxClimb)
             result = SPELL_FAILED_NOPATH;

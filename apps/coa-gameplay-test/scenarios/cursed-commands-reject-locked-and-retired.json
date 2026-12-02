@@ -1,0 +1,154 @@
+{
+  "schema": 1,
+  "name": "Cursed!: locked tiers and the retired minor track are refused",
+  "contract": [
+    "As an administrator, forcing Sloth 901801 at level 9 is refused (Hindrance unlocks at 10) and nothing is",
+    "queued: the hindrance track stays in its gap and Sloth is never cast. The same force succeeds at level 10.",
+    "While the nuisance track has a proof request outstanding, reply minor is refused; reply nuisance lands it."
+  ],
+  "timeout_ms": 300000,
+  "location": {
+    "map": 0,
+    "x": -9617.06,
+    "y": -288.949,
+    "z": 57.3053
+  },
+  "players": [
+    {
+      "id": "hero",
+      "race": 1,
+      "class": 1,
+      "level": 1,
+      "security": 3
+    }
+  ],
+  "steps": [
+    {
+      "action": "start_challenge",
+      "actor": "hero",
+      "challenge": 617,
+      "level": 1
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "challenge_start_code",
+      "equals": 0,
+      "within_ms": 3000,
+      "label": "the Cursed! trial activates"
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "aura",
+      "spell": 943601,
+      "equals": 1,
+      "within_ms": 3000,
+      "label": "the trial applies Cursed! 943601"
+    },
+    {
+      "action": "set_level",
+      "actor": "hero",
+      "value": 9
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "console",
+      "command": "coa cursed presence Harnessa present"
+    },
+    {
+      "action": "command",
+      "actor": "hero",
+      "command": ".coa cursed force Harnessa 901801",
+      "rejected": true
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "console",
+      "command": "coa cursed expect Harnessa hindrance gap unforced"
+    },
+    {
+      "action": "set_level",
+      "actor": "hero",
+      "value": 10
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "console",
+      "command": "coa cursed expect Harnessa hindrance gap unforced"
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "spell_cast_count",
+      "spell": 901801,
+      "equals": 0,
+      "label": "Sloth was never queued at level 9"
+    },
+    {
+      "action": "command",
+      "actor": "hero",
+      "command": ".coa cursed force Harnessa 901843"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "console",
+      "command": "coa cursed expect Harnessa nuisance warning requested"
+    },
+    {
+      "action": "command",
+      "actor": "hero",
+      "command": ".coa cursed reply Harnessa minor",
+      "rejected": true
+    },
+    {
+      "action": "command",
+      "actor": "hero",
+      "command": ".coa cursed reply Harnessa nuisance"
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "aura",
+      "spell": 901843,
+      "equals": 1,
+      "label": "the nuisance reply lands Overgrowth",
+      "within_ms": 6000
+    },
+    {
+      "action": "command",
+      "actor": "hero",
+      "command": ".coa cursed force Harnessa 901801"
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "command",
+      "actor": "hero",
+      "command": ".coa cursed reply Harnessa hindrance"
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "aura",
+      "spell": 901801,
+      "equals": 1,
+      "label": "the same Sloth force succeeds at level 10",
+      "within_ms": 6000
+    }
+  ]
+}
