@@ -14056,6 +14056,238 @@
       "observe_source": "AscensionStarcallerAbilities.cpp:301-304 casts 503780 on the caster when a Moon Arrow (801972 family) hits and 503779 is on it; 503780 Effect[0] aura 108 SPELLMOD_CASTING_TIME BasePoints -21 + 1 = -20%, mask = SpellFamilyFlags[1] of Hand of Elune 801990 (CastingTimeIndex 5 = 2000 ms, no ranged slot). T4-5 (ADR 1457): control arm 5 casts, then 503779 learned and a real Moon Arrow 803925 at the dummy before each treatment cast (hit_ratio_cast wait 3600 ms covers its 2500 ms cast and travel); cast ends bracketed by casting polls: 2000 vs 1600 ms. Windows, repeats and the Moon Arrow wait are the taking lot's to check. The mana is set to 2000 before each Hand of Elune cast (five casts of 512 would drain the pool) and the dummy stands at 20 yd, outside the Moon Arrow minimum range (the first run failed both casts: reasons 128 and 85).",
       "dummy_distance": 20,
       "cast_power": 2000
+    },
+    {
+      "spell": 503027,
+      "kind": "metric_delta",
+      "quote": "Lunar Eclipse: This spell is instant and heals the ally for an additional",
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 503027,
+      "target": "caster",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          802985,
+          4,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "phase_since": true,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 503027,
+        "target": "caster"
+      },
+      "setup_casts": [
+        800386
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1500,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "variant": "eclipse_pct",
+      "label_suffix": "eclipse_pct",
+      "name": "Moonwell Splash (Lunar Eclipse: one heal of the base plus 5 percent of the maximum health, 40000)",
+      "caster_health": [
+        1000,
+        40000
+      ],
+      "before_expected": 917.5,
+      "expected": 2917.5,
+      "tolerance": 90.0,
+      "observe_source": "Clear Waters 800398 is Moonwell Splash's Lunar effect: Effect[1] SPELL_EFFECT_HEAL_PCT BasePoints 4 + 1 = 5 percent ($800398s2). Thundering Strikes 16255 is held at -100 percent crit. Lunar Phase 802985 is set to 4 stacks in both phases (S4 fixture of the 802203 heal entries); in the after phase only, Lunar Eclipse 800386 is cast for real first, so the next Lunar Phase spell, Moonwell Splash 503027, triggers its Lunar effect. The reads are per phase (phase_since). The caster stands at 1000 of 40000 health, so the heal is not overhealed. The heal total of 503027 on the caster reads the mean 917.5 without the Eclipse and 917.5 + 5 percent of 40000 = 2917.5 with it (one heal: eclipse_count reads 1 heal in each phase)."
+    },
+    {
+      "spell": 503027,
+      "kind": "metric_delta",
+      "quote": "Lunar Eclipse: This spell is instant and heals the ally for an additional",
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 503027,
+      "target": "caster",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          802985,
+          4,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "phase_since": true,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 503027,
+        "target": "caster"
+      },
+      "setup_casts": [
+        800386
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1500,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "variant": "eclipse_count",
+      "label_suffix": "eclipse_count",
+      "name": "Moonwell Splash (Lunar Eclipse: still one heal)",
+      "caster_health": [
+        1000,
+        40000
+      ],
+      "before_expected": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "observe_source": "Clear Waters 800398 is Moonwell Splash's Lunar effect: Effect[1] SPELL_EFFECT_HEAL_PCT BasePoints 4 + 1 = 5 percent ($800398s2). Thundering Strikes 16255 is held at -100 percent crit. Lunar Phase 802985 is set to 4 stacks in both phases (S4 fixture of the 802203 heal entries); in the after phase only, Lunar Eclipse 800386 is cast for real first, so the next Lunar Phase spell, Moonwell Splash 503027, triggers its Lunar effect. The reads are per phase (phase_since). The caster stands at 1000 of 40000 health, so the heal is not overhealed. One heal event in each phase: the Lunar effect adds the percent of the maximum health to the heal, it is not a second heal."
+    },
+    {
+      "spell": 503027,
+      "kind": "metric_delta",
+      "quote": "Lunar Eclipse: This spell is instant and heals the ally for an additional",
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 503027,
+      "target": "caster",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          802985,
+          4,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "phase_since": true,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 503027,
+        "target": "caster"
+      },
+      "setup_casts": [
+        800386
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1500,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "variant": "eclipse_pct_low",
+      "label_suffix": "eclipse_pct_low",
+      "name": "Moonwell Splash (Lunar Eclipse: the same at 10000 maximum health)",
+      "caster_health": [
+        1000,
+        10000
+      ],
+      "before_expected": 917.5,
+      "expected": 1417.5,
+      "tolerance": 90.0,
+      "observe_source": "Clear Waters 800398 is Moonwell Splash's Lunar effect: Effect[1] SPELL_EFFECT_HEAL_PCT BasePoints 4 + 1 = 5 percent ($800398s2). Thundering Strikes 16255 is held at -100 percent crit. Lunar Phase 802985 is set to 4 stacks in both phases (S4 fixture of the 802203 heal entries); in the after phase only, Lunar Eclipse 800386 is cast for real first, so the next Lunar Phase spell, Moonwell Splash 503027, triggers its Lunar effect. The reads are per phase (phase_since). The caster stands at 1000 of 10000 health, so the heal is not overhealed. With 10000 maximum health the Eclipse heal reads 917.5 + 500 = 1417.5; with eclipse_pct (40000) the two entries differ by the 5 percent of 30000 = 1500 whatever the base is."
+    },
+    {
+      "spell": 503027,
+      "kind": "metric_delta",
+      "quote": "Lunar Eclipse: This spell is instant and heals the ally for an additional",
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 503027,
+      "target": "caster",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          802985,
+          4,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "phase_since": true,
+      "metric": "casting",
+      "fields": {
+        "spell": 503027,
+        "target": "caster"
+      },
+      "setup_casts": [
+        800386
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1500,
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "variant": "eclipse_instant",
+      "label_suffix": "eclipse_instant",
+      "name": "Moonwell Splash (Lunar Eclipse: no longer casting 600 ms after the cast start)",
+      "caster_health": [
+        1000,
+        40000
+      ],
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "observe_source": "Clear Waters 800398 is Moonwell Splash's Lunar effect: Effect[1] SPELL_EFFECT_HEAL_PCT BasePoints 4 + 1 = 5 percent ($800398s2). Thundering Strikes 16255 is held at -100 percent crit. Lunar Phase 802985 is set to 4 stacks in both phases (S4 fixture of the 802203 heal entries); in the after phase only, Lunar Eclipse 800386 is cast for real first, so the next Lunar Phase spell, Moonwell Splash 503027, triggers its Lunar effect. The reads are per phase (phase_since). The caster stands at 1000 of 40000 health, so the heal is not overhealed. Moonwell Splash has a 2500 ms cast time (CastingTimeIndex 19): 600 ms after the cast starts the caster is still casting without the Eclipse (1) and with it is not (0): the spell is instant."
     }
   ],
   "player_observations": [],
