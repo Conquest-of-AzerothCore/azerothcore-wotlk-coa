@@ -159,6 +159,7 @@ void ApplyContracts(SpellInfo* info)
     {
         info->Effects[1].ApplyAuraName = SPELL_AURA_MOD_TOTAL_STAT_PERCENTAGE;
         info->Effects[2].Effect = 0;
+        info->Targets |= TARGET_FLAG_UNIT;
     }
     if (id == 680847)
         dummy(0);
