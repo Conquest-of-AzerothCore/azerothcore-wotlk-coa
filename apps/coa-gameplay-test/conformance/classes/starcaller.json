@@ -1385,6 +1385,143 @@
       "tolerance": 0,
       "expire_ms": 500,
       "void_on_cast_failure": true
+    },
+    {
+      "spell": 805433,
+      "name": "Moonlit Bulwark (shield equal to maximum mana)",
+      "variant": "shield",
+      "quote": "Grants you a shield for an amount equal to your maximum mana for $d.",
+      "trigger_spell": 805433,
+      "cast_in_before": false,
+      "measure_actor": "caster",
+      "metric": "spell_absorb_total",
+      "fields": {
+        "spell": 41394,
+        "caster": "striker",
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 2564,
+      "wait_ms": 500,
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 3,
+        "wait_ms": 300,
+        "after_trigger_ms": 500
+      },
+      "observe_source": "805433 Effect[0] aura 69 SPELL_AURA_SCHOOL_ABSORB, amount set by AscensionStarcallerContracts.cpp:341 to the maximum mana (2564). Three 1100 hits (3300) exhaust it: the absorbed total reads 2564.",
+      "kind": "metric_delta",
+      "label_suffix": "shield",
+      "target": "caster",
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true
+    },
+    {
+      "kind": "cast_state",
+      "spell": 805433,
+      "name": "Moonlit Bulwark (usable while stunned)",
+      "quote": "Usable while stunned.",
+      "state_aura": 56,
+      "control_spell": 801126,
+      "blocked_result": 108,
+      "observe_source": "Stun 56 on the caster: Moonlit Bulwark is cast, Celestial Aegis 801126 (no usable-while-stunned flag) is refused with SPELL_FAILED_STUNNED (108)."
+    },
+    {
+      "spell": 801155,
+      "name": "Astral Reconstitution (30% of damage taken restored as mana)",
+      "variant": "convert",
+      "quote": "Surround yourself with lunar light, causing $s1% of damage taken to be converted into mana for $d.",
+      "trigger_spell": 801155,
+      "cast_in_before": false,
+      "disable_regeneration": true,
+      "measure_actor": "caster",
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 801149
+      },
+      "before_expected": 0,
+      "expected": 330,
+      "wait_ms": 500,
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 300,
+        "after_trigger_ms": 500
+      },
+      "observe_source": "801155 Effect[0] aura 354 trigger 801149, BasePoints 29 + 1 = 30% ($s1); AscensionStarcallerEvents.cpp:58-59 and :222 restore damage * 30 / 100 as mana (801149) per hit: 30% of 1100 = 330.",
+      "kind": "metric_delta",
+      "label_suffix": "convert",
+      "target": "caster",
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 680742,
+      "name": "Font of Magic (4 Celestial Aegis casts spend 120% of the maximum mana)",
+      "variant": "heal_after_four",
+      "quote": "you heal for $572033s1% of your maximum health.",
+      "trigger_spell": 801126,
+      "gate_spell": 680742,
+      "cast_in_before": true,
+      "cast_power": 2000,
+      "measure_actor": "caster",
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 572033
+      },
+      "before_expected": 0,
+      "expected": 400,
+      "tolerance": 1,
+      "wait_ms": 1000,
+      "expire_ms": 1000,
+      "post_trigger_casts": {
+        "spell": 801126,
+        "count": 3,
+        "gap_ms": 1600,
+        "health_pct": 50
+      },
+      "observe_source": "680742 Effect[0] aura 42; AscensionStarcallerAbilities.cpp:207-215 sums the percent of the maximum mana spent by non-triggered mana casts and casts Font of Magic Heal 572033 (SPELL_EFFECT_HEAL_PCT BasePoints 3 + 1 = 4% of maximum health; the fixture maximum health is 10000: 400) each time 100% is reached. Celestial Aegis costs 30%: four casts (120%) cross 100%, three (90%) do not.",
+      "kind": "metric_delta",
+      "label_suffix": "heal_after_four",
+      "target": "caster",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 680742,
+      "name": "Font of Magic (3 Celestial Aegis casts spend 90% of the maximum mana)",
+      "variant": "no_heal_after_three",
+      "quote": "Each time you spend a cumulative $572063u% of your maximum mana,",
+      "trigger_spell": 801126,
+      "gate_spell": 680742,
+      "cast_in_before": true,
+      "cast_power": 2000,
+      "measure_actor": "caster",
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 572033
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 1,
+      "wait_ms": 1000,
+      "expire_ms": 1000,
+      "post_trigger_casts": {
+        "spell": 801126,
+        "count": 2,
+        "gap_ms": 1600,
+        "health_pct": 50
+      },
+      "observe_source": "680742 Effect[0] aura 42; AscensionStarcallerAbilities.cpp:207-215 sums the percent of the maximum mana spent by non-triggered mana casts and casts Font of Magic Heal 572033 (SPELL_EFFECT_HEAL_PCT BasePoints 3 + 1 = 4% of maximum health; the fixture maximum health is 10000: 400) each time 100% is reached. Celestial Aegis costs 30%: four casts (120%) cross 100%, three (90%) do not.",
+      "kind": "metric_delta",
+      "label_suffix": "no_heal_after_three",
+      "target": "caster",
+      "void_on_cast_failure": true
     }
   ],
   "player_observations": [],
