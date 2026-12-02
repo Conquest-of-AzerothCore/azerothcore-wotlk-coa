@@ -1067,6 +1067,11 @@ observed spell whose hits are its own periodic ticks (Blade of Faith 803880, eve
 `ally_distance` (ADR 0207) groups the ally with the caster and moves it that far before the trials, for an aura that
 reaches party members within a radius; the ally must be the caster or the target (Fortified Body 300515: a self heal
 of the ally at 30 yd and at 45 yd).
+`force_crit: "weapon"` (hit_ratio only, ADR 1456, provisional) sets both `melee_crit_rating` and `ranged_crit_rating`: a
+DmgClass 2 or 3 spell rolls the crit of its attack type (`Unit::SpellDoneCritChance`), and the Spell constructor picks
+`RANGED_ATTACK` only for a ranged weapon spell, so a DmgClass 3 spell without the ranged slot (Lunar Lance 801132) may
+roll the melee crit. `spell_crit_rating` does not reach either: Tyrande's Guidance 706572 read 0 critical hits of Lunar
+Lance and Starfire Shot 804469 under `force_crit: "spell"` (lot S prove d05).
 An arm `casts` item may be `{spell, target?, power?}` instead of a spell id (ADR 1226, provisional): the caster makes
 that cast at `target` (`caster`, `dummy`, or `ally` when the ally is the scenario's caster or target; default the
 dummy), with its power set to `power` right before it when stated, so a percentage cost does not drain the pool over

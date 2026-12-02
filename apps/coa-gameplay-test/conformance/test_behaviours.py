@@ -14226,6 +14226,7 @@ from test_cost_gate_excluding_aura import CostGateExcludingAuraTests  # noqa: E4
 from test_dispel_count_group import DispelCountGroupTests  # noqa: E402,F401
 from test_cast_applies_aura_ranged_slot import CastAppliesAuraRangedSlotTests  # noqa: E402,F401
 from test_cast_applies_aura_target_auras import CastAppliesAuraTargetAurasTests  # noqa: E402,F401
+from test_hit_ratio_weapon_crit import HitRatioWeaponCritTests  # noqa: E402,F401
 from test_cooldown_trial_stop_attack import CooldownTrialStopAttackTests  # noqa: E402,F401
 from test_crit_rate_cast_spell import CritRateCastSpellTests  # noqa: E402,F401
 from test_crit_rate_refresh import CritRateRefreshTests  # noqa: E402,F401

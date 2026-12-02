@@ -7585,6 +7585,9 @@ SWING_SETTLE_MS = 100
 HIT_RATIO_FIXTURE_STATS = frozenset({'attack_power', 'ranged_attack_power', 'spell_power', 'spell_hit_rating',
                                      'melee_hit_rating', 'ranged_hit_rating'})
 HIT_RATIO_RATES = ('critical', 'proc', 'landed')
+WEAPON_FORCE_CRIT = 'weapon'
+HIT_RATIO_FORCE_CRIT_FIELDS = {**{name: (field,) for name, field in FORCE_CRIT_RATINGS.items()},
+                               WEAPON_FORCE_CRIT: (FORCE_CRIT_RATINGS['melee'], FORCE_CRIT_RATINGS['ranged'])}
 LANDED_COUNT_METRIC = 'spell_go_count'
 
 
@@ -7901,8 +7904,9 @@ def hit_ratio_scenario(class_file: dict, spec: HitRatioSpec) -> tuple[dict, list
     if spec.treatment_amounts and (spec.swing_hand is not None or spec.rate):
         raise ValueError(f'{spec.spell} hit_ratio {hit_ratio_amounts.NAME} reads the caster\'s aura amounts before '
                          f'each treatment observed cast, with no swings or rate')
-    if spec.force_crit is not None and spec.force_crit not in FORCE_CRIT_RATINGS:
-        raise ValueError(f'{spec.spell} force_crit {spec.force_crit!r} is not one of {sorted(FORCE_CRIT_RATINGS)}')
+    if spec.force_crit is not None and spec.force_crit not in HIT_RATIO_FORCE_CRIT_FIELDS:
+        raise ValueError(f'{spec.spell} force_crit {spec.force_crit!r} is not one of '
+                         f'{sorted(HIT_RATIO_FORCE_CRIT_FIELDS)}')
     if spec.metric not in HIT_RATIO_METRICS:
         raise ValueError(f'{spec.spell} hit_ratio metric {spec.metric!r} is not one of {sorted(HIT_RATIO_METRICS)}')
     if spec.metric == ENERGIZE_METRIC and (spec.critical is not None or spec.force_crit is not None
@@ -8000,8 +8004,11 @@ def hit_ratio_scenario(class_file: dict, spec: HitRatioSpec) -> tuple[dict, list
                           f'{hit_ratio_trial_limit(class_file, spec, swing_ms)} trials fit')
     player = {**player_fixture(class_file), **dict(spec.fixture)}
     if spec.force_crit is not None:
-        player[FORCE_CRIT_RATINGS[spec.force_crit]] = FORCED_CRIT_RATING
+        player.update({field: FORCED_CRIT_RATING for field in HIT_RATIO_FORCE_CRIT_FIELDS[spec.force_crit]})
     critical = '' if spec.critical is None else f', counting only hits with critical={spec.critical}'
+    if spec.force_crit == WEAPON_FORCE_CRIT:
+        critical += (f' (melee_crit_rating and ranged_crit_rating {FORCED_CRIT_RATING}: a damage class 2 or 3 spell '
+                     f'rolls the crit of its attack type, Unit::SpellDoneCritChance)')
     suffix = f' {spec.label_suffix}' if spec.label_suffix else ''
     ally = {**player_fixture(class_file), 'id': ALLY, **(dict(spec.fixture) if spec.caster == ALLY else {})}
     players = [player] + ([ally] if ALLY in (spec.caster, spec.target) else [])
