@@ -1550,6 +1550,83 @@
       "expire_ms": 13000,
       "void_on_cast_failure": true,
       "observe_source": "804013 Effect[0] aura 4 trigger 804012 (Fiery Retribution CD) Effect[0] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN BasePoints -2001 + 1 = -2000 ms ($/1000;804012s1 = 2 sec) on Sacrificial Circle 805677 (RecoveryTime 60000); 2 imp(s) from Call: Hellfire Imp are sacrificed by the cast, so 2 deaths: the cooldown-modify packet count of 805677 (SMSG_MODIFY_COOLDOWN, one per death) reads 0 before the learn of 804013 and 2 after."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 805074,
+      "name": "Call: Hellfire Abyssal (1 imp: Rage left after the cast)",
+      "variant": "spent1",
+      "label_suffix": "spent1",
+      "quote": "Costs $/10;805916s2 less Rage for each active Hellfire Imp.",
+      "target": "dummy",
+      "trigger_spell": 805074,
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "learn": [
+        805074,
+        804883
+      ],
+      "setup_casts": [
+        804883
+      ],
+      "setup_wait_ms": 1600,
+      "metric": "power",
+      "fields": {
+        "power": 1
+      },
+      "before_expected": 0,
+      "expected": 150,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "disable_regeneration": true,
+      "phase_power": [
+        1,
+        0,
+        0
+      ],
+      "phase_power_in_uncast_before": true,
+      "observe_source": "805074 ManaCost 1000 tenths (100 Rage); 805916 Effect[1] SPELLMOD_COST BasePoints -151 + 1 = -150 tenths per active Hellfire Imp ($/10;805916s2 = 15 Rage): with 1 imp(s) the cast takes 850 of the 1000 tenths the fixture sets, leaving 150."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 805074,
+      "name": "Call: Hellfire Abyssal (2 imps: Rage left after the cast)",
+      "variant": "spent2",
+      "label_suffix": "spent2",
+      "quote": "Costs $/10;805916s2 less Rage for each active Hellfire Imp.",
+      "target": "dummy",
+      "trigger_spell": 805074,
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "learn": [
+        805074,
+        804883
+      ],
+      "setup_casts": [
+        804883,
+        804883
+      ],
+      "setup_wait_ms": 1600,
+      "metric": "power",
+      "fields": {
+        "power": 1
+      },
+      "before_expected": 0,
+      "expected": 300,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "disable_regeneration": true,
+      "phase_power": [
+        1,
+        0,
+        0
+      ],
+      "phase_power_in_uncast_before": true,
+      "observe_source": "805074 ManaCost 1000 tenths (100 Rage); 805916 Effect[1] SPELLMOD_COST BasePoints -151 + 1 = -150 tenths per active Hellfire Imp ($/10;805916s2 = 15 Rage): with 2 imp(s) the cast takes 700 of the 1000 tenths the fixture sets, leaving 300."
     }
   ],
   "player_observations": [],
