@@ -11,7 +11,9 @@
     "Dispel Magic 527 on the War Mode player's Shadow Word: Pain 589 is refused the same way; the War Mode",
     "player's own Fortitude lands on the PvE cleric. A grouped PvE warrior's Battle Shout 6673 reaches the PvE",
     "member but neither the War Mode nor the High-Risk member. In the Deadmines the cleric's Fortitude lands on",
-    "the High-Risk player. Back in Elwynn, Resurrection 2006 on the dead War Mode player is refused with 12."
+    "the High-Risk player. By the PR author's ruling a PvE player who is PvP flagged in an enemy town may assist:",
+    "in Stonard (Horde-only flight master) the flagged cleric's Fortitude lands on the War Mode player. Back in",
+    "Elwynn, Resurrection 2006 on the dead War Mode player is refused with 12."
   ],
   "timeout_ms": 150000,
   "location": {
@@ -439,6 +441,71 @@
       "spell": 1243,
       "equals": 1,
       "within_ms": 2000
+    },
+    {
+      "action": "teleport",
+      "label": "The PvE cleric and the War Mode player go to Stonard, a Horde town",
+      "actor": "cleric",
+      "map": 0,
+      "x": -10446.9,
+      "y": -3261.91,
+      "z": 20.1795,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "war",
+      "map": 0,
+      "x": -10446.9,
+      "y": -3261.91,
+      "z": 20.1795,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: in the enemy town the PvE cleric is PvP flagged",
+      "actor": "cleric",
+      "metric": "pvp_flagged",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "set_power",
+      "actor": "cleric",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "cast",
+      "actor": "cleric",
+      "spell": 1243,
+      "ignore_gcd": true,
+      "target": "war",
+      "label": "While flagged there, the PvE cleric buffs the War Mode player"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: a flagged PvE player in an enemy town can buff its own faction's War Mode player",
+      "actor": "war",
+      "metric": "aura",
+      "spell": 1243,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "teleport",
+      "label": "The War Mode player returns to Elwynn",
+      "actor": "war",
+      "map": 0,
+      "x": -9617.06,
+      "y": -288.949,
+      "z": 57.3053,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "label": "Let it arrive",
+      "ms": 3000
     },
     {
       "action": "die",
