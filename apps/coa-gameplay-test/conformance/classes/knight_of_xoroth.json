@@ -1742,6 +1742,33 @@
     },
     {
       "kind": "metric_delta",
+      "spell": 706755,
+      "name": "Impcaller (Call: Hellfire Imp is cast as Impcaller)",
+      "variant": "transform",
+      "label_suffix": "transform",
+      "quote": "Transforms your Call: Hellfire Imp into Impcaller.",
+      "target": "caster",
+      "metric": "temporary_spell_replacement",
+      "fields": {
+        "spell": 804883
+      },
+      "before_expected": 804883,
+      "expected": 707666,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionTalentReplacementData.h: row of class 17, specialization 17 for talent 706755 over 804883; the replacement read is Player::GetTemporarySpellReplacement(804883) 3500 ms after a real learn of 706755; control: the plain spell before the learn. Call: Hellfire Imp is learned after the specialization switch, which removes the CoA talent spells the caster knew.",
+      "trigger_spell": 60235,
+      "gate_spell": 706755,
+      "specialization": 17,
+      "learn_after_specialization": [
+        804883
+      ],
+      "measure_actor": "caster"
+    },
+    {
+      "kind": "metric_delta",
       "spell": 804014,
       "name": "Hellwrath (Demon's Blood maximum stacks)",
       "variant": "stacks",
