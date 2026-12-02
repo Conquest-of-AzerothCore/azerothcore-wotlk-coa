@@ -1,5 +1,6 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
+#include "AscensionAssistTarget.h"
 #include "AscensionRulesets.h"
 #include "AscensionTerritory.h"
 #include "Map.h"
@@ -8,6 +9,7 @@
 #include "ScriptMgr.h"
 #include "Spell.h"
 #include "SpellInfo.h"
+#include <vector>
 
 namespace
 {
@@ -52,6 +54,28 @@ bool Dueling(Player const* first, Player const* second)
     return first->duel && first->duel->Opponent == second && first->duel->State == DUEL_STATE_IN_PROGRESS;
 }
 
+bool PvPBlocked(Unit const* attacker, Unit const* target)
+{
+    Player const* attackerPlayer = OwnerPlayer(attacker);
+    Player const* targetPlayer = OwnerPlayer(target);
+    if (!attackerPlayer || !targetPlayer || attackerPlayer == targetPlayer || Dueling(attackerPlayer, targetPlayer))
+        return false;
+    return IsPveProtected(attackerPlayer) || IsPveProtected(targetPlayer);
+}
+
+void StopPlayerAttacks(Player* player)
+{
+    if (Unit* victim = player->GetVictim(); victim && PvPBlocked(player, victim))
+        player->AttackStop();
+
+    std::vector<Unit*> blocked;
+    for (Unit* attacker : player->getAttackers())
+        if (PvPBlocked(attacker, player))
+            blocked.push_back(attacker);
+    for (Unit* attacker : blocked)
+        attacker->AttackStop();
+}
+
 void SyncTerritoryPvP(Player* player)
 {
     if (!player->HasAura(SPELL_PVE) || AscensionRulesets::InTeamBattle(player))
@@ -68,6 +92,8 @@ void SyncTerritoryPvP(Player* player)
 
     if (!player->pvpInfo.IsHostile && player->IsPvP() && !player->HasPlayerFlag(PLAYER_FLAGS_IN_PVP))
         player->UpdatePvP(false);
+    if (IsPveProtected(player))
+        StopPlayerAttacks(player);
 }
 
 void SyncTerritoryPvPAfterUpdate(Player* player)
@@ -78,12 +104,6 @@ void SyncTerritoryPvPAfterUpdate(Player* player)
         if (Player* player = ObjectAccessor::FindPlayer(guid); player && player->IsInWorld())
             SyncTerritoryPvP(player);
     }, 0ms);
-}
-
-bool IsAssistSpell(SpellInfo const* spellInfo)
-{
-    return spellInfo->IsPositive() && (spellInfo->GetExplicitTargetMask()
-        & (TARGET_FLAG_UNIT_ALLY | TARGET_FLAG_UNIT_RAID | TARGET_FLAG_UNIT_PARTY | TARGET_FLAG_CORPSE_ALLY));
 }
 
 class AscensionPveProtectionUnit final : public UnitScript
@@ -99,11 +119,13 @@ public:
 
     bool CanUnitAttack(Unit const* attacker, Unit const* target, SpellInfo const*) override
     {
-        Player const* attackerPlayer = OwnerPlayer(attacker);
-        Player const* targetPlayer = OwnerPlayer(target);
-        if (!attackerPlayer || !targetPlayer || attackerPlayer == targetPlayer || Dueling(attackerPlayer, targetPlayer))
-            return true;
-        return !IsPveProtected(attackerPlayer) && !IsPveProtected(targetPlayer);
+        return !PvPBlocked(attacker, target);
+    }
+
+    uint32 DealDamage(Unit* attacker, Unit* victim, uint32 damage, DamageEffectType damageType,
+        std::optional<uint32>*) override
+    {
+        return damageType != SELF_DAMAGE && PvPBlocked(attacker, victim) ? 0 : damage;
     }
 };
 
@@ -115,9 +137,8 @@ public:
 
     void OnSpellCheckCast(Spell* spell, bool, SpellCastResult& result) override
     {
-        Unit* target = spell->m_targets.GetUnitTarget();
-        if (result == SPELL_CAST_OK && target && IsAssistSpell(spell->GetSpellInfo())
-            && AssistBlocked(spell->GetCaster(), target))
+        Unit* target = AscensionAssistTarget::Of(spell);
+        if (result == SPELL_CAST_OK && target && AssistBlocked(spell->GetCaster(), target))
             result = SPELL_FAILED_BAD_TARGETS;
     }
 };

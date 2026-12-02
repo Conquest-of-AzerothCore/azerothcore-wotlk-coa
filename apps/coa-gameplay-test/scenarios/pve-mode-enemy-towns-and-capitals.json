@@ -8,10 +8,10 @@
     "soon as they leave instead of after the usual five minutes. A PvE Orc in Sentinel Hill (area 108, Alliance",
     "flight master Thor) is flagged within 3 s and stays flagged 8 s later. A War Mode Human, unflagged there by",
     "its own Entering Town, can attack it, and once it does the Orc can fight back; in open Westfall the flag is",
-    "gone within 3 s and the Human cannot attack. A PvE Human is flagged in Stonard (area 75, Horde flight master",
-    "Breyk) but not in Gadgetzan (area 976, flight masters for both factions); in Orgrimmar it is, and it is",
-    "unflagged within 3 s of stepping into Durotar. On the Gurubashi Arena floor (area 2177, AREA_FLAG_ARENA) two",
-    "PvE players can attack each other."
+    "gone within 3 s, the Human's attack begun in the town lands no more swings, and the Human cannot attack. A",
+    "PvE Human is flagged in Stonard (area 75, Horde flight master Breyk) but not in Gadgetzan (area 976, flight",
+    "masters for both factions); in Orgrimmar it is, and it is unflagged within 3 s of stepping into Durotar. On",
+    "the Gurubashi Arena floor (area 2177, AREA_FLAG_ARENA) two PvE players can attack each other."
   ],
   "timeout_ms": 150000,
   "location": {
@@ -209,6 +209,25 @@
       "metric": "pvp_flagged",
       "equals": 1,
       "within_ms": 3000
+    },
+    {
+      "action": "snapshot",
+      "actor": "pve_horde",
+      "metric": "health",
+      "save_as": "orc_health"
+    },
+    {
+      "action": "wait",
+      "label": "Give any leftover swing time to land",
+      "ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Human's attack from the town takes no health once the Orc is protected",
+      "actor": "pve_horde",
+      "metric": "health",
+      "relative_to": "orc_health",
+      "min": 0
     },
     {
       "action": "assert",
