@@ -18,7 +18,7 @@ from values import (ALLY, AURA_STATE_FROZEN, AURA_STATE_HEALTHLESS_20_PERCENT, A
                     disabled_foreign_effects, facts_of, fixture_health_step, foreign_aura_grants, foreign_effect,
                     foreign_radius, pay_power_steps, periodic_reason, required_target_health_steps, sample_labels,
                     value_scenario, HEALTH_POWER, OVER_TICKS_REASON, PER_TICK_FOREIGN_TOTALS, per_tick_ticks,
-                    structure_stats, REMOVED_RADIUS, RankFacts, first_aura_effect)
+                    structure_stats, REMOVED_RADIUS, REMOVED_VALUE, RankFacts, first_aura_effect)
 
 sys.path.append(str(Path(__file__).resolve().parents[1]))
 import run
@@ -1173,6 +1173,42 @@ class RemovedOwnEffectTest(unittest.TestCase):
         scenario, rules = self.read(self.kept)
         self.assertEqual(rules[f'{VOODOO_CAULDRON} effect_radius e2 #2'], 'read radius_yards')
         self.assertIn('spell_effect_radius', [step.get('metric') for step in scenario['steps']])
+
+
+KNIGHT_OF_XOROTH_CLASS_ID = 17
+DARKRIDER = 704980
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+class RemovedOwnEffectValueTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        class_file = load_class_file(KNIGHT_OF_XOROTH_CLASS_ID)
+        kept = [entry for entry in class_file.get('removed_own_effects', []) if entry['spell'] != DARKRIDER]
+        cls.kept = {**class_file, 'removed_own_effects': kept}
+        cls.removed = {**class_file, 'removed_own_effects': kept + [
+            {'spell': DARKRIDER, 'effect': 1, 'reason': 'fixture: the load contract zeroes Effect[1]'}]}
+        cls.darkrider = next(spell for spell in class_spells(DBC_DIR, KNIGHT_OF_XOROTH_CLASS_ID, HEADER)
+                             if DARKRIDER in spell.ranks)
+
+    def read(self, class_file: dict) -> tuple[list[tuple], dict, dict]:
+        scenario, expectations, _ = value_scenario(class_file, self.darkrider, DARKRIDER)
+        reads = [(step.get('spell'), step.get('effect')) for step in scenario['steps']
+                 if step.get('metric') == 'spell_effect_value']
+        return reads, {expectation.label: expectation.rule for expectation in expectations}, scenario
+
+    def test_the_removed_value_is_unmeasurable_and_not_read(self):
+        reads, rules, scenario = self.read(self.removed)
+        self.assertEqual(rules[f'{DARKRIDER} effect_value e1 #0'], UNMEASURABLE + REMOVED_VALUE)
+        self.assertEqual(rules[f'{DARKRIDER} effect_value e2 #1'], 'read flat')
+        self.assertNotIn((DARKRIDER, 1), reads)
+        self.assertIn((DARKRIDER, 2), reads)
+        run.validate(scenario)
+
+    def test_without_the_class_fact_the_value_is_read(self):
+        reads, rules, _ = self.read(self.kept)
+        self.assertEqual(rules[f'{DARKRIDER} effect_value e1 #0'], 'read percent')
+        self.assertIn((DARKRIDER, 1), reads)
 
 
 DREADFALL = 806175
