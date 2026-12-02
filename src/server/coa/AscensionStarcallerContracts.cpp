@@ -272,6 +272,8 @@ void ApplyContracts(SpellInfo* info)
     }
     if (Named(info, 801978))
         info->TargetAuraSpell = 0;
+    if (Any(info, {801978, 801125, 800496}))
+        info->AscensionFlatAfterWeaponPercent = true;
     if (id == 680213 || id == 300256)
     {
         info->Effects[0].ApplyAuraName = SPELL_AURA_PERIODIC_DUMMY;
