@@ -9742,6 +9742,831 @@
         807248
       ],
       "observe_source": "Hellbound Charge 807247 Effect[0] SPELL_AURA_DUMMY; AscensionXorothAbilities.cpp:578-579 adds Hellbound Charge ride 807248 (Effect[1] aura 32 MOD_INCREASE_MOUNTED_SPEED BasePoints 69 + 1 = 70, $807248s2). The amount of effect 1 of 807248 on the caster is read right after a real cast."
+    },
+    {
+      "spell": 704954,
+      "name": "Boundless Fury (the unleash of Pestilence of Death is 30% stronger)",
+      "kind": "hit_ratio",
+      "variant": "bludgeon_unleash",
+      "label_suffix": "bludgeon_unleash",
+      "quote": "Increases the effectiveness of the unleash effect from",
+      "observe_spell": 801055,
+      "cast_spell": 520005,
+      "learn": [
+        800710
+      ],
+      "cast_power": 600,
+      "weapon_set": "War",
+      "target": "dummy",
+      "critical": false,
+      "trials": 60,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "target_auras": [
+        [
+          800168,
+          1
+        ]
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            801054,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            801054,
+            1
+          ]
+        ],
+        "learn": [
+          704954
+        ]
+      },
+      "expected": 1.3,
+      "expected_source": "704954 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER BasePoints 29 + 1 = 30% ($s1). Unleash Death 801055 is cast by Unleash(player, center, strength) (AscensionXoroth.cpp:278-318): the strength is 1 for Brimstone Bludgeon 520005 (AscensionXorothAbilities.cpp:581-582), 0.5 for a Demonfire spender at 6 Demonfire with Pestilence Unbound 560633 (AscensionXorothAbilities.cpp:543-544), and is multiplied by 1 + Amount(704954)/100 when 704954 is known (AscensionXoroth.cpp:302-303); the effect values of 801055 are multiplied by that strength (AscensionXorothContracts.cpp:594-595). The Skulltaker debuff 800168 (Effect[1] aura 271 SPELL_AURA_MOD_DAMAGE_FROM_CASTER, +8%) is set on the dummy so that this entry holds the same target state as the 560633 half_effect partner, whose Skulltaker casts apply it. Non-critical Unleash Death 801055 hits at the dummy after a real Brimstone Bludgeon 520005 with Pestilence of Death 801054 set on the caster, without and with 704954 learned: mean ratio 1.30."
+    },
+    {
+      "spell": 560633,
+      "name": "Pestilence Unbound (the unleash of a 6 Demonfire spender is half as strong as Brimstone Bludgeon's)",
+      "kind": "hit_ratio",
+      "variant": "half_effect",
+      "label_suffix": "half_effect",
+      "quote": "at half of their effectiveness",
+      "observe_spell": 801055,
+      "cast_spell": 800168,
+      "learn": [
+        800168,
+        560633
+      ],
+      "cast_power": 600,
+      "weapon_set": "War",
+      "target": "dummy",
+      "critical": false,
+      "trials": 60,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            801054,
+            1
+          ],
+          [
+            500906,
+            6
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            801054,
+            1
+          ],
+          [
+            500906,
+            6
+          ]
+        ],
+        "learn": [
+          704954
+        ]
+      },
+      "expected": 1.3,
+      "mean_ratio": {
+        "of": "704954 behaviour_hit_ratio bludgeon_unleash",
+        "arm": "control",
+        "expected": 0.5
+      },
+      "expected_source": "560633 tooltip: 'unleash your active Pestilence at half of their effectiveness'. Unleash Death 801055 is cast by Unleash(player, center, strength) (AscensionXoroth.cpp:278-318): the strength is 1 for Brimstone Bludgeon 520005 (AscensionXorothAbilities.cpp:581-582), 0.5 for a Demonfire spender at 6 Demonfire with Pestilence Unbound 560633 (AscensionXorothAbilities.cpp:543-544), and is multiplied by 1 + Amount(704954)/100 when 704954 is known (AscensionXoroth.cpp:302-303); the effect values of 801055 are multiplied by that strength (AscensionXorothContracts.cpp:594-595). Primary ratio: the half-strength unleash of a Skulltaker 800168 cast at 6 Demonfire without and with 704954 (1.30). mean_ratio: the control arm per-hit mean of Unleash Death 801055 after that spender over the control arm mean after a Brimstone Bludgeon (full strength): 0.5."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "dummy",
+      "expire_ms": 500,
+      "spell": 680199,
+      "gate_spell": 680199,
+      "measure_actor": "caster",
+      "void_on_cast_failure": true,
+      "name": "Gorged (Gore heals 50% of the damage it deals over 3 sec)",
+      "variant": "gore_heal",
+      "label_suffix": "gore_heal",
+      "quote": "now heals you for 50% of the damage dealt over 3 sec",
+      "trigger_spell": 680944,
+      "wait_ms": 3600,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 681206
+      },
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 680944
+        },
+        "increments": true
+      },
+      "caster_health_pct": 30,
+      "disable_regeneration": true,
+      "before_expected": 0,
+      "expected": 0.5,
+      "tolerance": 0.01,
+      "observe_source": "680199 tooltip: Gore heals 50% of the damage dealt over 3 sec. AscensionXorothAbilities.cpp:427-431 casts the periodic heal 681206 (amplitude 1000 ms) with a sixth of the hit's damage per tick. The heal of 681206 on the caster over the damage of Gore 680944, both as increases over the after phase, with the caster held at 30% health so that no heal is lost to the maximum: 0.5 after the learn, 0 before."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "dummy",
+      "expire_ms": 500,
+      "spell": 680199,
+      "gate_spell": 680199,
+      "measure_actor": "caster",
+      "void_on_cast_failure": true,
+      "name": "Gorged (Gore grants a stack of Gorged)",
+      "variant": "stack_gain",
+      "label_suffix": "stack_gain",
+      "quote": "and grants a stack of Gorged",
+      "trigger_spell": 680944,
+      "wait_ms": 500,
+      "cast_in_before": false,
+      "trigger_only_after": true,
+      "gate_timing": "start",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 680203,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "observe_source": "680199 tooltip: Gore grants a stack of Gorged. AscensionXorothAbilities.cpp:427-430 casts Gorged 680203 (StackAmount 3) on the caster for each Gore; one real Gore with 680199 known leaves 1 stack, none before."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "dummy",
+      "expire_ms": 500,
+      "spell": 680199,
+      "gate_spell": 680199,
+      "measure_actor": "caster",
+      "void_on_cast_failure": true,
+      "name": "Gorged (Sever with 3 stacks leeches 200% of its damage)",
+      "variant": "leech_3",
+      "label_suffix": "leech_3",
+      "quote": "will consume the stacks to leech an additional 200%",
+      "trigger_spell": 501505,
+      "wait_ms": 700,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 680204
+      },
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 501505
+        },
+        "increments": true
+      },
+      "after_auras": [
+        [
+          680203,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "caster_health_pct": 30,
+      "disable_regeneration": true,
+      "before_expected": 0,
+      "expected": 2.0,
+      "tolerance": 0.01,
+      "observe_source": "680199 tooltip: with 3 stacks the next Sever consumes them to leech an additional 200% of the damage dealt by it. AscensionXorothAbilities.cpp:432-440 casts the leech 680204 (SPELL_EFFECT_HEALTH_LEECH, ValueMultiplier 1) with twice the hit's damage on each enemy within 10 yd of the target (at most 5), which heals the caster by the leeched amount, and removes Gorged 680203. The heal of 680204 on the caster over the damage of Sever 501505, both as increases over the after phase: 3 stacks of Gorged on the caster give 2.0 (one dummy within 10 yd); the plain Sever before the learn gives 0."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "dummy",
+      "expire_ms": 500,
+      "spell": 680199,
+      "gate_spell": 680199,
+      "measure_actor": "caster",
+      "void_on_cast_failure": true,
+      "name": "Gorged (Sever with 2 stacks leeches nothing)",
+      "variant": "leech_2",
+      "label_suffix": "leech_2",
+      "quote": "will consume the stacks to leech an additional 200%",
+      "trigger_spell": 501505,
+      "wait_ms": 700,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 680204
+      },
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 501505
+        },
+        "increments": true
+      },
+      "after_auras": [
+        [
+          680203,
+          2,
+          "caster",
+          "caster"
+        ]
+      ],
+      "caster_health_pct": 30,
+      "disable_regeneration": true,
+      "before_expected": 0,
+      "expected": 0.0,
+      "tolerance": 0.01,
+      "observe_source": "680199 tooltip: with 3 stacks the next Sever consumes them to leech an additional 200% of the damage dealt by it. AscensionXorothAbilities.cpp:432-440 casts the leech 680204 (SPELL_EFFECT_HEALTH_LEECH, ValueMultiplier 1) with twice the hit's damage on each enemy within 10 yd of the target (at most 5), which heals the caster by the leeched amount, and removes Gorged 680203. The heal of 680204 on the caster over the damage of Sever 501505, both as increases over the after phase: 2 stacks give no leech (0); the plain Sever before the learn gives 0."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "dummy",
+      "expire_ms": 500,
+      "spell": 680199,
+      "gate_spell": 680199,
+      "measure_actor": "caster",
+      "void_on_cast_failure": true,
+      "name": "Gorged (Sever strikes an additional time after 1 sec)",
+      "variant": "extra_strike",
+      "label_suffix": "extra_strike",
+      "quote": "now strikes an additional time after 1 sec",
+      "trigger_spell": 501505,
+      "wait_ms": 1700,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 501505
+      },
+      "before_expected": 1,
+      "expected": 3,
+      "tolerance": 0,
+      "observe_source": "680199 tooltip: Sever strikes an additional time after 1 sec. AscensionXorothAbilities.cpp:622-632 schedules a second cast of Sever 1 s after the first with 680199 known. The cumulative damage count of 501505 on the caster is 1 after one real Sever without 680199 and 3 after the next Sever with it (the strike and its repeat)."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "dummy",
+      "expire_ms": 2500,
+      "spell": 680199,
+      "gate_spell": 680199,
+      "measure_actor": "caster",
+      "void_on_cast_failure": true,
+      "name": "Gorged (Sever has a 2 sec increased cooldown)",
+      "variant": "cooldown",
+      "label_suffix": "cooldown",
+      "quote": "increased cooldown",
+      "trigger_spell": 501505,
+      "wait_ms": 300,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 501505
+      },
+      "before_expected": 3700,
+      "expected": 5700,
+      "expected_gain": 2000,
+      "tolerance": 400,
+      "observe_source": "680199 tooltip: Sever has a 2 sec increased cooldown. Sever 501505 has RecoveryTime 4000 ms (Spell.dbc); AscensionXorothAbilities.cpp:616-617 adds 2000 ms to it with 680199 known. The remaining cooldown read 300 ms after a real Sever is about 3700 ms before the learn and 5700 after (the repeat strike comes 1 s after the cast, after the reading)."
+    },
+    {
+      "spell": 704186,
+      "name": "Hand of Doom (Sever weapon damage +10% plus 10% per Demonfire, 0 Demonfire)",
+      "kind": "hit_ratio",
+      "variant": "sever_0",
+      "label_suffix": "sever_0",
+      "quote": "Increases the Weapon Damage dealt by",
+      "observe_spell": 501505,
+      "learn": [
+        501505
+      ],
+      "weapon_set": "War",
+      "target": "dummy",
+      "critical": false,
+      "trials": 80,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            500906,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            500906,
+            0
+          ]
+        ],
+        "learn": [
+          704186
+        ]
+      },
+      "expected": 1.1,
+      "expected_source": "704186 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER misc 12 (SPELLMOD_EFFECT2) BasePoints 9 + 1 = 10 points, raised by 10 ($707630s1: 707630 Effect[0] BasePoints 9 + 1) for each Demonfire (AscensionXoroth.cpp:216-217), on the weapon percent effect (Effect[1], 100%) of Sever 501505, which multiplies the whole weapon hit (Spell::EffectWeaponDmg: (weapon damage + fixed bonus) x percent). Non-critical Sever hits at the dummy without and with 704186 learned, with 0 Demonfire set before every trial: 1 + (10 + 10 x 0)/100 = 1.1."
+    },
+    {
+      "spell": 704186,
+      "name": "Hand of Doom (Sever weapon damage +10% plus 10% per Demonfire, 6 Demonfire)",
+      "kind": "hit_ratio",
+      "variant": "sever_6",
+      "label_suffix": "sever_6",
+      "quote": "Increases the Weapon Damage dealt by",
+      "observe_spell": 501505,
+      "learn": [
+        501505
+      ],
+      "weapon_set": "War",
+      "target": "dummy",
+      "critical": false,
+      "trials": 80,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            500906,
+            6
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            500906,
+            6
+          ]
+        ],
+        "learn": [
+          704186
+        ]
+      },
+      "expected": 1.7,
+      "expected_source": "704186 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER misc 12 (SPELLMOD_EFFECT2) BasePoints 9 + 1 = 10 points, raised by 10 ($707630s1: 707630 Effect[0] BasePoints 9 + 1) for each Demonfire (AscensionXoroth.cpp:216-217), on the weapon percent effect (Effect[1], 100%) of Sever 501505, which multiplies the whole weapon hit (Spell::EffectWeaponDmg: (weapon damage + fixed bonus) x percent). Non-critical Sever hits at the dummy without and with 704186 learned, with 6 Demonfire set before every trial: 1 + (10 + 10 x 6)/100 = 1.7."
+    },
+    {
+      "spell": 520005,
+      "name": "Brimstone Bludgeon (scales with Hand of Doom, a modifier of Sever)",
+      "kind": "hit_ratio",
+      "variant": "scales_hand_of_doom",
+      "label_suffix": "scales_hand_of_doom",
+      "quote": "Scales with modifiers to",
+      "observe_spell": 520005,
+      "learn": [
+        800710,
+        520005
+      ],
+      "weapon_set": "War",
+      "target": "dummy",
+      "critical": false,
+      "trials": 80,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            500906,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            500906,
+            0
+          ]
+        ],
+        "learn": [
+          704186
+        ]
+      },
+      "expected": 1.1,
+      "expected_source": "800710 tooltip: 'Increases the Weapon Damage dealt by Brimstone Bludgeon by 10%' for Hand of Doom 704186 (the tooltip of 704186 names Brimstone Bludgeon with 800710 known) and 'Scales with modifiers to Sever': a +10% of the Weapon Damage dealt, so the mean ratio is 1.10. Non-critical Brimstone Bludgeon 520005 hits at the dummy without and with 704186 learned, 0 Demonfire set before every trial."
+    },
+    {
+      "spell": 524913,
+      "name": "Decimation (the critical Warbringer deals 100% more damage)",
+      "kind": "hit_ratio",
+      "variant": "damage_warbringer",
+      "label_suffix": "damage_warbringer",
+      "quote": "increased damage",
+      "observe_spell": 802586,
+      "learn": [
+        802586
+      ],
+      "cast_power": 200,
+      "weapon_set": "War",
+      "target": "dummy",
+      "force_crit": "melee",
+      "critical": true,
+      "trials": 60,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            500906,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            500906,
+            1
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 524913,
+            "target": "caster"
+          }
+        ],
+        "casts_wait_ms": 300
+      },
+      "expected": 2.0,
+      "expected_source": "Tooltip 524913: 'Your next 5 (1 vs players) Skulltaker or Warbringer is guaranteed to critically strike for 100% (25% vs players) increased damage'; AscensionXorothAbilities.cpp:390-391 applies x2.0 against a non-player. Critical Warbringer 802586 hits at the dummy with 1 Demonfire in both arms (forced critical melee rating), without and with a real Decimation cast before every trial: x2.0 on a creature."
+    },
+    {
+      "spell": 802586,
+      "name": "Warbringer (damage per Demonfire consumed, 3 against 1)",
+      "kind": "hit_ratio",
+      "variant": "demonfire_3",
+      "label_suffix": "demonfire_3",
+      "quote": "Deals increased damage per",
+      "observe_spell": 802586,
+      "learn": [
+        802586
+      ],
+      "weapon_set": "War",
+      "target": "dummy",
+      "critical": false,
+      "trials": 60,
+      "parts": 3,
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": [
+          [
+            500906,
+            1
+          ],
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            500906,
+            3
+          ],
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "expected": 1.3051,
+      "expected_source": "Ascension changelog record 66622 (2025-12-22, realm 4): 'Skulltaker and Warbringer benefit from Demonfire reduced to 20/18% from 35/25% per stack' (the record that backs the Skulltaker entry 803900 demonfire; the tooltip of 570727/802586 states no figure, mentor ruling M-4-B3 reads claim 87 as directional: damage rises with every Demonfire consumed). Non-critical Warbringer 802586 hits at the dummy with 1 Demonfire (control) and 3 Demonfire (treatment) set before every trial: (1 + 3 x 0.18) / 1.18 = 1.3051. The arms 1, 3 and 6 rise strictly."
+    },
+    {
+      "spell": 802586,
+      "name": "Warbringer (damage per Demonfire consumed, 6 against 1)",
+      "kind": "hit_ratio",
+      "variant": "demonfire_6",
+      "label_suffix": "demonfire_6",
+      "quote": "Deals increased damage per",
+      "observe_spell": 802586,
+      "learn": [
+        802586
+      ],
+      "weapon_set": "War",
+      "target": "dummy",
+      "critical": false,
+      "trials": 60,
+      "parts": 3,
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": [
+          [
+            500906,
+            1
+          ],
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            500906,
+            6
+          ],
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "expected": 1.7627,
+      "expected_source": "Ascension changelog record 66622 (2025-12-22, realm 4): 'Skulltaker and Warbringer benefit from Demonfire reduced to 20/18% from 35/25% per stack' (the record that backs the Skulltaker entry 803900 demonfire; the tooltip of 570727/802586 states no figure, mentor ruling M-4-B3 reads claim 87 as directional: damage rises with every Demonfire consumed). Non-critical Warbringer 802586 hits at the dummy with 1 Demonfire (control) and 6 Demonfire (treatment) set before every trial: (1 + 6 x 0.18) / 1.18 = 1.7627. The arms 1, 3 and 6 rise strictly."
+    },
+    {
+      "spell": 681449,
+      "name": "Bringer of Destruction (demonfire)",
+      "kind": "taken_hit",
+      "variant": "demonfire",
+      "label_suffix": "demonfire",
+      "judge": "counts",
+      "quote": "Critical damage taken now grants you 1",
+      "strike_spell": 21140,
+      "striker_race": 2,
+      "striker_force_crit": "melee",
+      "trials": 10,
+      "settle_ms": 3500,
+      "caster_health_pct": 100,
+      "caster_max_health": 20000,
+      "count_reads": {
+        "hits": {
+          "metric": "spell_damage_count",
+          "spell": 21140,
+          "caster": "striker",
+          "target": "caster"
+        },
+        "crits": {
+          "metric": "spell_damage_count",
+          "spell": 21140,
+          "caster": "striker",
+          "target": "caster",
+          "critical": true
+        },
+        "demonfire": {
+          "metric": "aura_apply_count",
+          "spell": 500906,
+          "actor": "caster"
+        },
+        "rage": {
+          "metric": "spell_energize_total",
+          "spell": 521452,
+          "actor": "caster"
+        }
+      },
+      "count_total": [
+        "hits"
+      ],
+      "arms": [
+        {
+          "name": "control",
+          "unlearn": [
+            681449
+          ],
+          "strikes": 1,
+          "counts": {
+            "crits": 1,
+            "demonfire": 0,
+            "rage": 0
+          }
+        },
+        {
+          "name": "treatment",
+          "learn": [
+            681449
+          ],
+          "strikes": 1,
+          "counts": {
+            "crits": 1,
+            "demonfire": 1,
+            "rage": 50
+          }
+        }
+      ],
+      "observe_source": "681449 Effect[0] aura 42 PROC_TRIGGER_SPELL 524912 (Demonfire +1), Effect[1] aura 42 PROC_TRIGGER_SPELL 521452 (Energize Rage, BasePoints 49 + 1 = 50 tenths = 5 Rage, $/10;521452s1); AscensionXorothEvents.cpp:65 rolls Chance(player, 681449, 3000) on critical damage taken. An orc player striker with 100000 melee crit rating casts Fatal Wound 21140 (Physical, 240 damage) at the caster (20000 health) every trial, the caster holding the passive (treatment, learned) or not (control, unlearned); trials are spaced 3500 ms apart so the 3 s limit never holds a trial. Every critical strike taken grants 1 Demonfire (aura applications of 500906 on the caster), none in the control."
+    },
+    {
+      "spell": 681449,
+      "name": "Bringer of Destruction (once_per_3s)",
+      "kind": "taken_hit",
+      "variant": "once_per_3s",
+      "label_suffix": "once_per_3s",
+      "judge": "counts",
+      "quote": "Can only occur once every 3 sec",
+      "strike_spell": 21140,
+      "striker_race": 2,
+      "striker_force_crit": "melee",
+      "trials": 10,
+      "settle_ms": 3500,
+      "caster_health_pct": 100,
+      "caster_max_health": 20000,
+      "count_reads": {
+        "hits": {
+          "metric": "spell_damage_count",
+          "spell": 21140,
+          "caster": "striker",
+          "target": "caster"
+        },
+        "crits": {
+          "metric": "spell_damage_count",
+          "spell": 21140,
+          "caster": "striker",
+          "target": "caster",
+          "critical": true
+        },
+        "demonfire": {
+          "metric": "aura_apply_count",
+          "spell": 500906,
+          "actor": "caster"
+        },
+        "rage": {
+          "metric": "spell_energize_total",
+          "spell": 521452,
+          "actor": "caster"
+        }
+      },
+      "count_total": [
+        "hits"
+      ],
+      "arms": [
+        {
+          "name": "control",
+          "unlearn": [
+            681449
+          ],
+          "strikes": 2,
+          "counts": {
+            "crits": 2,
+            "demonfire": 0,
+            "rage": 0
+          }
+        },
+        {
+          "name": "treatment",
+          "learn": [
+            681449
+          ],
+          "strikes": 2,
+          "counts": {
+            "crits": 2,
+            "demonfire": 1,
+            "rage": 50
+          }
+        }
+      ],
+      "observe_source": "681449 Effect[0] aura 42 PROC_TRIGGER_SPELL 524912 (Demonfire +1), Effect[1] aura 42 PROC_TRIGGER_SPELL 521452 (Energize Rage, BasePoints 49 + 1 = 50 tenths = 5 Rage, $/10;521452s1); AscensionXorothEvents.cpp:65 rolls Chance(player, 681449, 3000) on critical damage taken. An orc player striker with 100000 melee crit rating casts Fatal Wound 21140 (Physical, 240 damage) at the caster (20000 health) every trial, the caster holding the passive (treatment, learned) or not (control, unlearned); trials are spaced 3500 ms apart so the 3 s limit never holds a trial. Two critical strikes taken within a trial (the strikes are 300 ms apart) grant only 1 Demonfire and 5 Rage, none in the control."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "dummy",
+      "spell": 707631,
+      "name": "Hellborn (5%: a stack of Demon's Blood unleashes the active Pestilence)",
+      "variant": "unleash_rate",
+      "label_suffix": "unleash_rate",
+      "quote": "unleash your active",
+      "gate_spell": 707631,
+      "trigger_spell": 801055,
+      "attack_swings": 450,
+      "learn": [
+        800997
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          801054,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "force_crit": "melee",
+      "measure_actor": "caster",
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 801055
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "after_at_least": 3,
+      "after_at_most": 50,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "707631 ProcChance 5 ($h): AscensionXoroth.cpp:157-165 and 170-171: Blood() (called for every stack of Demon's Blood 800999 the Bloodied Blade 800997 proc grants on melee Physical damage, AscensionXorothEvents.cpp:179-183) rolls Chance(player, 707631), the DBC ProcChance, and unleashes the active Pestilence at half strength. 450 swing intervals of auto attacks at the dummy with 800997 learned and Pestilence of Death 801054 set, before the learn (0 casts of Unleash Death 801055) and after it: at about 400 landed hits the expected 5% gives 20 casts; the judge accepts 3 to 50 (a Poisson tail below 1e-5 at both ends), so the existence and the order of the rate are proven, not its percentage points (the data label proves the 5 of the $h token)."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "dummy",
+      "spell": 707840,
+      "name": "Hellborn (10%: a stack of Demon's Blood unleashes the active Pestilence)",
+      "variant": "unleash_rate",
+      "label_suffix": "unleash_rate",
+      "quote": "unleash your active",
+      "gate_spell": 707840,
+      "trigger_spell": 801055,
+      "attack_swings": 450,
+      "learn": [
+        800997
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          801054,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "force_crit": "melee",
+      "measure_actor": "caster",
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 801055
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "after_at_least": 3,
+      "after_at_most": 50,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "707840 ProcChance 10 ($h): AscensionXoroth.cpp:157-165 and 170-171: Blood() (called for every stack of Demon's Blood 800999 the Bloodied Blade 800997 proc grants on melee Physical damage, AscensionXorothEvents.cpp:179-183) rolls Chance(player, 707840), the DBC ProcChance, and unleashes the active Pestilence at half strength. 450 swing intervals of auto attacks at the dummy with 800997 learned and Pestilence of Death 801054 set, before the learn (0 casts of Unleash Death 801055) and after it: at about 400 landed hits the expected 10% gives 40 casts; the judge accepts 3 to 50 (a Poisson tail below 1e-5 at both ends), so the existence and the order of the rate are proven, not its percentage points (the data label proves the 10 of the $h token)."
     }
   ],
   "player_observations": [],
