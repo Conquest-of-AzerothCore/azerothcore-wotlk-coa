@@ -282,13 +282,6 @@ void ApplyContracts(SpellInfo* info)
         dummy(0), dummy(1);
     if (id == 560634)
         dummy(0), dummy(1), dummy(2);
-    if (id == 520422)
-    {
-        info->Effects[0].TargetA = SpellImplicitTargetInfo(TARGET_DEST_TARGET_ENEMY);
-        info->Effects[0].TargetB = SpellImplicitTargetInfo(TARGET_UNIT_DEST_AREA_ENEMY);
-        info->Effects[0].RadiusEntry = info->Effects[2].RadiusEntry;
-        info->Effects[2].Effect = 0;
-    }
     if (id == 563725)
         for (uint8 slot = EFFECT_0; slot <= EFFECT_2; ++slot)
             if (info->Effects[slot].RadiusEntry)
