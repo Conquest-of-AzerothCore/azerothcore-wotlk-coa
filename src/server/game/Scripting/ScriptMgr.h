@@ -328,6 +328,7 @@ public: /* PlayerScript */
     void OnPlayerUpdate(Player* player, uint32 p_time);
     void OnPlayerPVPKill(Player* killer, Player* killed);
     void OnPlayerPVPFlagChange(Player* player, bool state);
+    bool OnPlayerCanBePvPFlagged(Player* player);
     void OnPlayerCreatureKill(Player* killer, Creature* killed);
     void OnPlayerCreatureKilledByPet(Player* petOwner, Creature* killed);
     void OnPlayerKilledByCreature(Creature* killer, Player* killed);

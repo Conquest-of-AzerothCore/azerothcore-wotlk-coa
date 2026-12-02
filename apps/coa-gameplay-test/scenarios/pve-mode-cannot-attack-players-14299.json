@@ -1,0 +1,316 @@
+{
+  "schema": 1,
+  "name": "PvE Mode: no attacks to or from other players outside a duel (#14299, #14356)",
+  "contract": [
+    "Issues #14299 and #14356, the PvE Mode 9931032 tooltip (\"Cannot attack or be attacked by other players\") and",
+    "the PR author's ruling (2026-12-02): outside a duel, a PvE Mode player can neither attack nor be attacked by",
+    "any player, PvP flagged or not, and trying gives no PvP flag. In Winterspring at #14299's reported position",
+    "(neutral zone, no FFA, no town) a PvE Orc and a War Mode Human with PvP on cannot attack each other in",
+    "either direction, nor can the Orc and a PvE Human who toggled PvP on. The Orc's attack request on the Human",
+    "lands no swing and leaves it unflagged. Control: two War Mode players of opposite factions can still attack",
+    "each other, and once the PvE Orc's duel with a War Mode Orc starts they can attack each other. Pets and AoE",
+    "are covered by the same owner check but are untested here."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 1,
+    "x": 6387.91,
+    "y": -2862.41,
+    "z": 608.648,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "pve",
+      "race": 2,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "war",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "pve_ally",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "war_orc",
+      "race": 2,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "war_ally",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login scripts settle",
+      "ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "actor": "pve",
+      "spell": 9931032,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "pve",
+      "spell": 1004119,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "pve",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "war",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "war",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "war",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "pve_ally",
+      "spell": 9931032,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "pve_ally",
+      "spell": 1004119,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "pve_ally",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "war_orc",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "war_orc",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "war_orc",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "war_ally",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "war_ally",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "war_ally",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "pvp",
+      "actor": "war",
+      "enabled": true
+    },
+    {
+      "action": "pvp",
+      "actor": "pve_ally",
+      "enabled": true
+    },
+    {
+      "action": "pvp",
+      "actor": "war_orc",
+      "enabled": true
+    },
+    {
+      "action": "pvp",
+      "actor": "war_ally",
+      "enabled": true
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the War Mode Human is PvP flagged",
+      "actor": "war",
+      "metric": "pvp_flagged",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the PvE Human with PvP toggled on is PvP flagged",
+      "actor": "pve_ally",
+      "metric": "pvp_flagged",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the PvE Orc is not PvP flagged",
+      "actor": "pve",
+      "metric": "pvp_flagged",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: two War Mode players of opposite factions can attack each other",
+      "actor": "war_orc",
+      "metric": "can_attack",
+      "target": "war_ally",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the PvE Orc cannot attack the flagged War Mode Human",
+      "actor": "pve",
+      "metric": "can_attack",
+      "target": "war",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the War Mode Human cannot attack the PvE Orc",
+      "actor": "war",
+      "metric": "can_attack",
+      "target": "pve",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the PvE Orc cannot attack a flagged PvE Human",
+      "actor": "pve",
+      "metric": "can_attack",
+      "target": "pve_ally",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the flagged PvE Human cannot attack the PvE Orc",
+      "actor": "pve_ally",
+      "metric": "can_attack",
+      "target": "pve",
+      "equals": 0
+    },
+    {
+      "action": "attack",
+      "label": "The PvE Orc tries to attack the War Mode Human anyway",
+      "actor": "pve",
+      "target": "war"
+    },
+    {
+      "action": "wait",
+      "label": "Give a swing and the PvP flag time to happen",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the PvE Orc is still not PvP flagged",
+      "actor": "pve",
+      "metric": "pvp_flagged",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the PvE Orc landed no melee swing",
+      "actor": "pve",
+      "metric": "melee_damage_count",
+      "equals": 0
+    },
+    {
+      "action": "cast",
+      "label": "The PvE Orc challenges the War Mode Orc to a duel",
+      "actor": "pve",
+      "spell": 7266,
+      "target": "war_orc"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the War Mode Orc is asked to duel",
+      "actor": "war_orc",
+      "metric": "server_packets",
+      "opcode": 359,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "client_packet",
+      "label": "The War Mode Orc accepts (CMSG_DUEL_ACCEPTED)",
+      "actor": "war_orc",
+      "opcode": 364,
+      "consumed": false,
+      "fields": [
+        {
+          "duel_arbiter": "war_orc"
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the duel counts down",
+      "actor": "war_orc",
+      "metric": "server_packets",
+      "opcode": 695,
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "Let the duel countdown finish",
+      "ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: in a duel the PvE Orc can attack its opponent",
+      "actor": "pve",
+      "metric": "can_attack",
+      "target": "war_orc",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: and its opponent can attack it",
+      "actor": "war_orc",
+      "metric": "can_attack",
+      "target": "pve",
+      "equals": 1
+    }
+  ]
+}
