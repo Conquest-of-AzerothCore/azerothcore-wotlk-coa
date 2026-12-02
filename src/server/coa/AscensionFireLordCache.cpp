@@ -137,7 +137,7 @@ public:
             return;
 
         Map* map = player->GetMap();
-        if (!map || map->GetId() != MoltenCoreMapId)
+        if (!map || map->GetId() != MoltenCoreMapId || map->IsScriptedPrivateInstance())
             return;
 
         CharacterDatabase.Execute(

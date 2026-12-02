@@ -368,8 +368,11 @@ namespace
             me->RemoveAllDynObjects();
             BossAI::JustDied(killer);
             CleanseCorruptedBlood();
-            GrantRunes();
-            CreditStraightToTheHeart();
+            if (Map const* map = me->GetMap(); map && !map->IsScriptedPrivateInstance())
+            {
+                GrantRunes();
+                CreditStraightToTheHeart();
+            }
         }
 
         void CreditStraightToTheHeart()

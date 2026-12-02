@@ -1,13 +1,17 @@
 #include "ManastormModuleConfig.h"
+#include "ManastormReleaseStage.h"
 #include "ManastormRewards.h"
 
 #include "GlobalScript.h"
+#include "Group.h"
 #include "Item.h"
 #include "ItemScript.h"
 #include "ItemTemplate.h"
 #include "LootMgr.h"
+#include "Map.h"
 #include "ObjectMgr.h"
 #include "Player.h"
+#include "ScriptMgr.h"
 #include "Spell.h"
 #include "Util.h"
 #include "WorldScript.h"
@@ -218,6 +222,48 @@ namespace
         uint32 Weight = 0;
     };
 
+    bool IsItemAllowedForManastormStage(ItemTemplate const* proto, uint32 releasedStage)
+    {
+        if (!proto)
+            return true;
+
+        return ManastormReleaseStage::IsClassicItemAllowedForStage(
+            proto->ItemId,
+            proto->Description,
+            proto->Class,
+            proto->InventoryType,
+            proto->Quality,
+            proto->RequiredLevel,
+            proto->ItemLevel,
+            releasedStage);
+    }
+
+    bool IsManastormCacheLockedByReleaseStage(uint32 cacheItemEntry)
+    {
+        return ManastormModuleConfig::Enabled() &&
+            ManastormModuleConfig::FollowReleaseStage() &&
+            ManastormRewards::Instance().IsCacheItemEntry(cacheItemEntry) &&
+            ManastormReleaseStage::RequiredStage(cacheItemEntry) > ManastormModuleConfig::ReleaseStage();
+    }
+
+    bool WasItemCountedInUnlooted(LootItem const& entry, ItemTemplate const* proto, Loot const& loot, Player* lootOwner)
+    {
+        if (entry.is_looted || entry.needs_quest || !entry.conditions.empty() || entry.freeforall ||
+            (proto && proto->HasFlag(ITEM_FLAG_MULTI_DROP)) || !lootOwner)
+            return false;
+
+        if (Group* group = lootOwner->GetGroup())
+        {
+            for (GroupReference* itr = group->GetFirstMember(); itr != nullptr; itr = itr->next())
+                if (Player* member = itr->GetSource())
+                    if (entry.AllowedForPlayer(member, loot.sourceWorldObjectGUID))
+                        return true;
+            return false;
+        }
+
+        return entry.AllowedForPlayer(lootOwner, loot.sourceWorldObjectGUID);
+    }
+
     class item_manastorm_cache final :
         public ItemScript
     {
@@ -233,6 +279,12 @@ namespace
             Item* item,
             SpellCastTargets const&) override
         {
+            if (player && item && IsManastormCacheLockedByReleaseStage(item->GetEntry()))
+            {
+                player->SendSystemMessage("This Manastorm Cache is not released yet.");
+                return true;
+            }
+
             if (player &&
                 item &&
                 player->IsAlive() &&
@@ -244,6 +296,96 @@ namespace
             }
 
             return true;
+        }
+    };
+
+    class manastorm_release_cache_open final : public PlayerScript
+    {
+    public:
+        manastorm_release_cache_open()
+            : PlayerScript("manastorm_release_cache_open", { PLAYERHOOK_ON_BEFORE_OPEN_ITEM }) { }
+
+        bool OnPlayerBeforeOpenItem(Player* player, Item* item) override
+        {
+            if (!player || !item || !IsManastormCacheLockedByReleaseStage(item->GetEntry()))
+                return true;
+
+            player->SendSystemMessage("This Manastorm Cache is not released yet.");
+            return false;
+        }
+    };
+
+    class manastorm_release_loot_guard final : public MiscScript
+    {
+    public:
+        manastorm_release_loot_guard()
+            : MiscScript("manastorm_release_loot_guard", { MISCHOOK_ON_AFTER_LOOT_TEMPLATE_PROCESS }) { }
+
+        void OnAfterLootTemplateProcess(Loot* loot, LootTemplate const* /*tab*/, LootStore const& store,
+            Player* lootOwner, bool /*personal*/, bool /*noEmptyError*/, uint16 /*lootMode*/) override
+        {
+            if (!loot || !lootOwner)
+                return;
+
+            uint32 effectiveStage = ManastormReleaseStage::AllReleased;
+            if (&store == &LootTemplates_Creature || &store == &LootTemplates_Gameobject)
+            {
+                Map const* map = lootOwner->FindMap();
+                if (!map || !map->IsScriptedPrivateInstance())
+                    return;
+                effectiveStage = RaidRelease::ReleasedStage();
+            }
+            else if (&store == &LootTemplates_Item)
+            {
+                if (!ManastormModuleConfig::Enabled() || !ManastormModuleConfig::FollowReleaseStage())
+                    return;
+                Item const* container = lootOwner->GetItemByGuid(loot->containerGUID);
+                if (!container || !ManastormRewards::Instance().IsCacheItemEntry(container->GetEntry()))
+                    return;
+                effectiveStage = ManastormModuleConfig::ReleaseStage();
+            }
+            else
+                return;
+
+            if (effectiveStage >= RaidRelease::AllReleased || loot->items.empty())
+                return;
+
+            std::vector<LootItem> kept;
+            kept.reserve(loot->items.size());
+            bool removed = false;
+
+            for (LootItem const& entry : loot->items)
+            {
+                if (entry.needs_quest)
+                {
+                    kept.push_back(entry);
+                    continue;
+                }
+
+                ItemTemplate const* proto = sObjectMgr->GetItemTemplate(entry.itemid);
+                if (IsItemAllowedForManastormStage(proto, effectiveStage))
+                {
+                    kept.push_back(entry);
+                    continue;
+                }
+
+                LOG_WARN("module.manastorm.endless",
+                    "Filtered item {} ('{}', ilvl {}) from Manastorm {} loot at release stage {} (maxIlvl={}).",
+                    entry.itemid, proto ? proto->Name1 : "", proto ? proto->ItemLevel : 0, store.GetName(),
+                    effectiveStage, RaidRelease::MaxClassicLootItemLevel(effectiveStage));
+                if (WasItemCountedInUnlooted(entry, proto, *loot, lootOwner) && loot->unlootedCount > 0)
+                    --loot->unlootedCount;
+                removed = true;
+            }
+
+            if (!removed)
+                return;
+
+            loot->items = std::move(kept);
+            for (uint8 i = 0; i < loot->items.size(); ++i)
+                loot->items[i].itemIndex = i;
+            if (loot->items.empty())
+                loot->unlootedCount = 0;
         }
     };
 
@@ -337,6 +479,13 @@ namespace
                 return true;
             }
 
+            bool const followRelease = ManastormModuleConfig::FollowReleaseStage();
+            uint32 const releaseStage = followRelease
+                ? ManastormModuleConfig::ReleaseStage()
+                : ManastormReleaseStage::AllReleased;
+            if (followRelease && ManastormReleaseStage::RequiredStage(container->GetEntry()) > releaseStage)
+                return false;
+
             ManastormPreferredPrimaryStat const preference =
                 ResolvePreferredPrimaryStat(
                     player);
@@ -350,6 +499,8 @@ namespace
             uint64 totalWeight = 0;
 
             uint64 usableWeight = 0;
+
+            bool filteredByReleaseStage = false;
 
             for (LootStoreItem* entry :
                 entries)
@@ -373,6 +524,12 @@ namespace
                     item))
                 {
                     return true;
+                }
+
+                if (followRelease && !IsItemAllowedForManastormStage(item, releaseStage))
+                {
+                    filteredByReleaseStage = true;
+                    continue;
                 }
 
                 uint32 const weight =
@@ -420,7 +577,7 @@ namespace
                 totalWeight >
                     std::numeric_limits<uint32>::max())
             {
-                return true;
+                return !filteredByReleaseStage;
             }
 
             uint32 roll =
@@ -682,6 +839,8 @@ namespace
 void AddSC_manastorm_cache_loot()
 {
     new item_manastorm_cache();
+    new manastorm_release_cache_open();
+    new manastorm_release_loot_guard();
     new manastorm_material_cache_loader();
     new manastorm_material_cache_selector();
     new item_manastorm_bonus_cache();

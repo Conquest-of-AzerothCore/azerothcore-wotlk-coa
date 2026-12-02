@@ -259,10 +259,13 @@ struct instance_molten_core : public InstanceScript
 
         if (bossId == DATA_MAJORDOMO_EXECUTUS && state == DONE)
         {
-            if (GameObject* cache = instance->GetGameObject(_cacheOfTheFirelordGUID))
+            if (!instance->IsScriptedPrivateInstance())
             {
-                cache->SetRespawnTime(7 * DAY);
-                cache->SetLootRecipient(instance);
+                if (GameObject* cache = instance->GetGameObject(_cacheOfTheFirelordGUID))
+                {
+                    cache->SetRespawnTime(7 * DAY);
+                    cache->SetLootRecipient(instance);
+                }
             }
 
             SummonRagnarosPortal();

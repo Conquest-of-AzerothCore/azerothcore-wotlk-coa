@@ -152,7 +152,10 @@ namespace coa_world_boss_instance
             Creature* boss = unit->ToCreature();
             if (!boss || boss->GetEntry() != _config.bossEntry || boss->GetMapId() != _config.bossMap)
                 return;
-            uint32 const raid = boss->GetMap()->GetPlayersCountExceptGMs();
+            Map* map = boss->GetMap();
+            if (!map || map->IsScriptedPrivateInstance())
+                return;
+            uint32 const raid = map->GetPlayersCountExceptGMs();
             if (LootTemplate const* loot = LootTemplates_Creature.GetLootFor(boss->GetCreatureTemplate()->lootid))
             {
                 Player const* looter = boss->GetLootRecipient();

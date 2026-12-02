@@ -92,9 +92,11 @@ namespace
         coa_flex_loot() : MiscScript("coa_flex_loot", { MISCHOOK_ON_AFTER_LOOT_TEMPLATE_PROCESS }) { }
 
         void OnAfterLootTemplateProcess(Loot* loot, LootTemplate const* /*tab*/, LootStore const& store,
-            Player* lootOwner, bool /*personal*/, bool /*noEmptyError*/, uint16 /*lootMode*/) override
+            Player* lootOwner, bool /*personal*/, bool /*noEmptyError*/, uint16 lootMode) override
         {
-            if (!loot || !lootOwner || &store != &LootTemplates_Creature || !lootOwner->GetMap())
+            Map* map = lootOwner ? lootOwner->FindMap() : nullptr;
+            if (!loot || !map || &store != &LootTemplates_Creature || !lootMode ||
+                map->IsScriptedPrivateInstance())
                 return;
 
             auto refIt = g_tokenRefByEntry.end();

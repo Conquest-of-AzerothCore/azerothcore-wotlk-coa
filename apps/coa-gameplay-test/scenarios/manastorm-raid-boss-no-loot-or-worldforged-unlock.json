@@ -1,0 +1,201 @@
+{
+  "schema": 1,
+  "name": "Manastorm raid bosses drop no raid loot and grant no Worldforged upgrade unlocks or runes",
+  "contract": [
+    "Inside a Manastorm private raid instance, BossAI::_Reset() must not restore m_LootMode so a real raid boss such as Magmadar drops zero items and zero gold on death.",
+    "Defeating Hakkar inside a Manastorm private instance must not grant Hakkar's 2500 Runes of Ascension and must not unlock the Worldforged Hakkar upgrade tier for the account."
+  ],
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "hero",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "security": 2
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "add_item",
+      "actor": "hero",
+      "item": 1388061
+    },
+    {
+      "action": "add_item",
+      "actor": "hero",
+      "item": 375250,
+      "count": 110000
+    },
+    {
+      "action": "command",
+      "actor": "hero",
+      "command": ".manastorm segment test 609"
+    },
+    {
+      "action": "assert",
+      "label": "The player entered a private Manastorm Molten Core instance",
+      "actor": "hero",
+      "metric": "private_instance",
+      "within_ms": 10000,
+      "equals": 1
+    },
+    {
+      "action": "set_phase",
+      "label": "Match the native phase 1 room so DB-spawned Magmadar is visible",
+      "actor": "hero",
+      "value": 1
+    },
+    {
+      "action": "teleport_to_spawn",
+      "actor": "hero",
+      "guid": 56683
+    },
+    {
+      "action": "assert",
+      "label": "Leaving the preparation bubble clears its safety aura",
+      "actor": "hero",
+      "metric": "aura",
+      "spell": 93307,
+      "within_ms": 3000,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "label": "Allow JustRespawned and BossAI::_Reset() to tick before killing Magmadar",
+      "ms": 2000
+    },
+    {
+      "action": "attack_nearby",
+      "label": "Kill DB-spawned Magmadar inside Manastorm",
+      "actor": "hero",
+      "entry": 11982,
+      "kill": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "loot_nearby",
+      "actor": "hero",
+      "entry": 11982
+    },
+    {
+      "action": "assert",
+      "label": "Manastorm Magmadar corpse holds zero items",
+      "actor": "hero",
+      "metric": "loot_count",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Manastorm Magmadar corpse holds zero gold",
+      "actor": "hero",
+      "metric": "loot_gold",
+      "equals": 0
+    },
+    {
+      "action": "summon",
+      "label": "Summon Hakkar inside the Manastorm private instance",
+      "actor": "hero",
+      "as": "ms_hakkar",
+      "entry": 14834,
+      "distance": 5,
+      "unowned": true
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 14834,
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "attack_nearby",
+      "label": "Kill Hakkar inside Manastorm",
+      "actor": "hero",
+      "entry": 14834,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "Hakkar falls",
+      "actor": "ms_hakkar",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "Hakkar inside Manastorm does not grant his 2500 Runes of Ascension",
+      "actor": "hero",
+      "metric": "item_count",
+      "item": 375250,
+      "equals": 110000
+    },
+    {
+      "action": "loot_nearby",
+      "actor": "hero",
+      "entry": 14834
+    },
+    {
+      "action": "assert",
+      "label": "Hakkar corpse inside Manastorm holds zero items",
+      "actor": "hero",
+      "metric": "loot_count",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Hakkar corpse inside Manastorm holds zero gold",
+      "actor": "hero",
+      "metric": "loot_gold",
+      "equals": 0
+    },
+    {
+      "action": "client_packet",
+      "label": "Attempt to upgrade Rusty Blunderbuss after killing Hakkar in Manastorm",
+      "actor": "hero",
+      "opcode": 1723,
+      "fields": [
+        { "u32": 1 },
+        { "u32": 1 }
+      ]
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "Worldforged Hakkar tier stays locked after a Manastorm kill",
+      "actor": "hero",
+      "metric": "server_packet_contains",
+      "opcode": 1724,
+      "text": "Defeat Hakkar",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Upgraded ilvl 64 item was not granted",
+      "actor": "hero",
+      "metric": "item_count",
+      "item": 1378061,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Base ilvl 60 item remains in bag",
+      "actor": "hero",
+      "metric": "item_count",
+      "item": 1388061,
+      "equals": 1
+    }
+  ]
+}

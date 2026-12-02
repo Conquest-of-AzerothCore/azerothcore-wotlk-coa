@@ -416,7 +416,10 @@ namespace
         void JustDied(Unit* killer) override
         {
             custom_world_boss_coa::JustDied(killer);
-            uint32 const raid = me->GetMap()->GetPlayersCountExceptGMs();
+            Map* map = me->GetMap();
+            if (!map || map->IsScriptedPrivateInstance())
+                return;
+            uint32 const raid = map->GetPlayersCountExceptGMs();
             if (LootTemplate const* loot = LootTemplates_Creature.GetLootFor(me->GetCreatureTemplate()->lootid))
             {
                 uint8 const group = me->GetMap()->IsHeroic() ? SETIS_HEROIC_GROUP : SETIS_NORMAL_GROUP;

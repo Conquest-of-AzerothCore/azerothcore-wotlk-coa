@@ -22,6 +22,69 @@ def method(source, signature):
     return source[start:end]
 
 
+def check_release_stages(compiler):
+    with tempfile.TemporaryDirectory(prefix='manastorm-stage-') as directory:
+        out = Path(directory)
+        (out / 'Define.h').write_text('#pragma once\n#include <cstdint>\nusing uint32 = std::uint32_t;\n')
+        cpp = out / 'stage_checks.cpp'
+        exe = out / ('stage_checks.exe' if os.name == 'nt' else 'stage_checks')
+        cpp.write_text('''#include "ManastormReleaseStage.h"
+#include <cassert>
+
+int main()
+{
+    static_assert(ManastormReleaseStage::RequiredStage(1278050) == 0);
+    static_assert(ManastormReleaseStage::RequiredStage(1278051) == RaidRelease::StageHeroicDungeons);
+    static_assert(ManastormReleaseStage::RequiredStage(1278054) == RaidRelease::StageMythicDungeons);
+    static_assert(ManastormReleaseStage::RequiredStage(1278052) == RaidRelease::StageZulGurub);
+    static_assert(ManastormReleaseStage::RequiredStage(1278053) == RaidRelease::StageZulGurub);
+    static_assert(ManastormReleaseStage::RequiredStage(1278055) == RaidRelease::StageZulGurub);
+    static_assert(ManastormReleaseStage::RequiredStage(1278057) == RaidRelease::StageZulGurub);
+    static_assert(ManastormReleaseStage::RequiredStage(1278056) == RaidRelease::StageMoltenCore);
+    static_assert(ManastormReleaseStage::RequiredStage(1278058) == RaidRelease::StageMoltenCore);
+    static_assert(ManastormReleaseStage::RequiredStage(1278059) == RaidRelease::StageMoltenCore);
+    static_assert(ManastormReleaseStage::RequiredStage(1278060) == RaidRelease::StageMoltenCore);
+    static_assert(ManastormReleaseStage::RequiredStage(1278062) == RaidRelease::StageMoltenCore);
+    static_assert(ManastormReleaseStage::RequiredStage(1278061) == RaidRelease::StageOnyxiasLair);
+    static_assert(ManastormReleaseStage::RequiredStage(1278063) == RaidRelease::StageOnyxiasLair);
+    static_assert(ManastormReleaseStage::RequiredStage(1278064) == RaidRelease::StageOnyxiasLair);
+    static_assert(ManastormReleaseStage::RequiredStage(1278065) == RaidRelease::StageOnyxiasLair);
+    static_assert(ManastormReleaseStage::RequiredStage(1278067) == RaidRelease::StageOnyxiasLair);
+    static_assert(ManastormReleaseStage::RequiredStage(1278066) == RaidRelease::StageBlackwingLair);
+    static_assert(ManastormReleaseStage::RequiredStage(1278068) == RaidRelease::StageBlackwingLair);
+    static_assert(ManastormReleaseStage::RequiredStage(1278069) == RaidRelease::StageBlackwingLair);
+    static_assert(ManastormReleaseStage::RequiredStage(1278071) == RaidRelease::StageBlackwingLair);
+    static_assert(ManastormReleaseStage::RequiredStage(1278070) == RaidRelease::StageAhnQiraj);
+    static_assert(ManastormReleaseStage::RequiredStage(1278072) == RaidRelease::StageAhnQiraj);
+    static_assert(ManastormReleaseStage::RequiredStage(1278073) == RaidRelease::StageAhnQiraj);
+    static_assert(ManastormReleaseStage::RequiredStage(1278074) == RaidRelease::StageAhnQiraj);
+    static_assert(ManastormReleaseStage::RequiredStage(1278075) == RaidRelease::StageAhnQiraj);
+    static_assert(ManastormReleaseStage::RequiredStage(1278076) == RaidRelease::StageAhnQiraj);
+    static_assert(ManastormReleaseStage::RequiredStage(1278077) == RaidRelease::StageAhnQiraj);
+    static_assert(ManastormReleaseStage::RequiredStage(1278078) == RaidRelease::StageAhnQiraj);
+    static_assert(ManastormReleaseStage::RequiredStage(1278080) == RaidRelease::StageAhnQiraj);
+    static_assert(ManastormReleaseStage::RequiredStage(1278079) == RaidRelease::StageNaxxramas);
+    static_assert(ManastormReleaseStage::RequiredStage(1278081) == RaidRelease::StageNaxxramas);
+    static_assert(ManastormReleaseStage::RequiredStage(1278082) == RaidRelease::StageNaxxramas);
+    static_assert(ManastormReleaseStage::RequiredStage(1278083) == RaidRelease::StageNaxxramas);
+    static_assert(ManastormReleaseStage::RequiredStage(1278084) == RaidRelease::StageNaxxramas);
+
+    assert(!ManastormReleaseStage::IsClassicItemAllowedForStage(17076, "", 2, 13, 4, 60, 72, RaidRelease::StageHeroicDungeons));
+    assert(!ManastormReleaseStage::IsClassicItemAllowedForStage(999999, "", 4, 5, 4, 60, 68, RaidRelease::StageHeroicDungeons));
+    assert(ManastormReleaseStage::IsClassicItemAllowedForStage(999999, "@Heroic Dungeon@", 4, 5, 3, 60, 61, RaidRelease::StageHeroicDungeons));
+    assert(ManastormReleaseStage::IsClassicItemAllowedForStage(17076, "", 2, 13, 4, 60, 72, RaidRelease::StageMoltenCore));
+    assert(ManastormReleaseStage::IsClassicItemAllowedForStage(11885, "", 12, 0, 1, 0, 60, 0));
+    return 0;
+}
+''')
+        inc = [str(out), str(MODULE), str(ROOT / 'src/server/coa')]
+        flags = (['/nologo', '/std:c++20', '/EHsc'] + ['/I' + i for i in inc] + [str(cpp), '/Fe' + str(exe)]
+                 if Path(compiler).stem.lower() == 'cl'
+                 else ['-std=c++20', '-Wall', '-Wextra', '-Werror'] + ['-I' + i for i in inc] + [str(cpp), '-o', str(exe)])
+        subprocess.run([compiler, *flags], cwd=out, check=True, timeout=120)
+        subprocess.run([str(exe)], cwd=out, check=True, timeout=30)
+
+
 def main():
     rewards = (MODULE / 'ManastormRewards.cpp').read_text()
     sources = [(MODULE / 'ManastormClientBridge.cpp', ['char const* ValidateEnter(']),
@@ -43,6 +106,7 @@ def main():
                  else ['-std=c++20', str(cpp), '-o', str(exe)])
         subprocess.run([compiler, *flags], cwd=out, check=True, timeout=120)
         subprocess.run([str(exe)], cwd=out, check=True, timeout=30)
+    check_release_stages(compiler)
     migrations = [ROOT / 'data/sql/updates/pending_db_characters' / name for name in
                   ['rev_1792493075163811100.sql', 'rev_1792515600000000000.sql']]
     migration = '\n'.join(path.read_text() for path in migrations)

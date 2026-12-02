@@ -917,6 +917,9 @@ public:
             return true;
         }
 
+        if (Map const* map = player->FindMap(); map && map->IsScriptedPrivateInstance())
+            return false;
+
         ManastormRun const* run =
             ManastormMgr::Instance()
                 .GetRunFor(player);

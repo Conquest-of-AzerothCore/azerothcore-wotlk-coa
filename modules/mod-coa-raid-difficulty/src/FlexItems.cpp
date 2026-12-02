@@ -174,14 +174,17 @@ namespace
         coa_flex_items() : MiscScript("coa_flex_items", { MISCHOOK_ON_AFTER_LOOT_TEMPLATE_PROCESS }) { }
 
         void OnAfterLootTemplateProcess(Loot* loot, LootTemplate const* /*tab*/, LootStore const& store,
-            Player* lootOwner, bool /*personal*/, bool /*noEmptyError*/, uint16 /*lootMode*/) override
+            Player* lootOwner, bool /*personal*/, bool /*noEmptyError*/, uint16 lootMode) override
         {
-            if (!loot || !lootOwner || !lootOwner->FindMap())
+            Map const* map = lootOwner ? lootOwner->FindMap() : nullptr;
+            if (!loot || !map || map->IsScriptedPrivateInstance())
                 return;
 
             uint32 baseEntry;
             if (&store == &LootTemplates_Creature)
             {
+                if (!lootMode)
+                    return;
                 Creature const* creature = lootOwner->GetMap()->GetCreature(loot->sourceWorldObjectGUID);
                 if (!creature)
                     return;
