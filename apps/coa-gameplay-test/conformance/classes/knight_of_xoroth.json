@@ -2336,6 +2336,125 @@
       "trials": 40
     },
     {
+      "kind": "hit_ratio",
+      "spell": 301302,
+      "quote": "@s:804353:0@",
+      "observe_spell": 806874,
+      "cast_power": 1000,
+      "learn": [
+        806874
+      ],
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "name": "Shieldgore (attack power term)",
+      "variant": "ap_slope",
+      "label_suffix": "ap_slope",
+      "expected": 0.35,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "attack_power",
+        "coefficient": 0.35,
+        "source": "tooltip ${$m2+0+$AP*.35} of Shieldgore 804353 and its ranks",
+        "held": [
+          "block_value"
+        ],
+        "done_factor": true
+      },
+      "expected_source": "Shieldgore rank 7 806874 (the rank T1 reads at level 60) Effect[1] SPELL_EFFECT_SCHOOL_DAMAGE, tooltip \"causing ${$m2+0+$AP*.35} High Threat Fire Damage, scaling with your block value\". Two attack powers at one block value: QA Test +1000 Melee and Ranged AP 10031 Effect[0] aura 99 SPELL_AURA_MOD_ATTACK_POWER set to 1000 (control) and 3000 (treatment); the shield's block value is the same in both arms, so the per-hit difference is the attack-power term alone, whatever the block-value coefficient (Q-kx-1): 0.35 x the read attack-power difference. Spell penetration 823764 in both arms, non-critical hits only. The damage-done factor of Shieldgore at the dummy is read before every cast (melee_spell_damage_done_scripted: a 1000 probe gives 800 on this server, a diagnostic run of 2026-12-02), so the difference judged is coefficient x stat difference x factor."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 301302,
+      "quote": "@s:804353:0@",
+      "observe_spell": 806874,
+      "cast_power": 1000,
+      "learn": [
+        806874
+      ],
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "name": "Shieldgore (block value slope, Q-kx-1)",
+      "variant": "block_slope",
+      "label_suffix": "block_slope",
+      "expected": 1,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10037,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10037,
+            0,
+            1000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "block_value",
+        "coefficient": 1,
+        "source": "server choice 1:1, AscensionXorothContracts.cpp value += GetShieldBlockValue(), pending owner question Q-kx-1",
+        "held": [
+          "attack_power"
+        ],
+        "done_factor": true
+      },
+      "expected_source": "The tooltip says only \"scaling with your block value\" (no amount); the server adds the block value once (AscensionXorothContracts.cpp:578-579). Two block values at one attack power: QA Test +100 Block Value 10037 Effect[0] aura 158 SPELL_AURA_MOD_SHIELD_BLOCKVALUE set to 1000 in the treatment arm only. The slope measures the server's coefficient for owner question Q-kx-1; it is not counted before the ruling. The damage-done factor of Shieldgore at the dummy is read before every cast (melee_spell_damage_done_scripted: a 1000 probe gives 800 on this server, a diagnostic run of 2026-12-02), so the difference judged is coefficient x stat difference x factor."
+    },
+    {
       "kind": "metric_delta",
       "spell": 301302,
       "name": "Shieldgore (+2 Demonfire)",
