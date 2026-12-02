@@ -13023,6 +13023,261 @@
       "before_expected": 97,
       "expected": 0,
       "observe_source": "Astral Blade 805563 has the Combat Range 0-5 yd (SpellRange index 2) and the dummy stands 7 yd away. A real Fan of Knives 681545 (an area spell around the caster, 8 yd radius) is cast before the Astral Blade in both phases: without 680711 (control, the phase before the learn) it marks nobody and the Astral Blade is refused with SPELL_FAILED_OUT_OF_RANGE (97, SharedDefines.h:1147); with 680711 learned the dummy is marked with Vengeance 680710, the range modifier 680713 (+25 yd, read by vengeance_range) is set and the Astral Blade goes through (0)."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Warden",
+      "target": "dummy",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 62,
+      "cast_power": 2000,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 681545,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 6168.92,
+      "wait_ms": 2500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "spell": 681545,
+      "name": "Fan of Knives (damage with 20000 spell power)",
+      "variant": "damage_sp",
+      "label_suffix": "damage_sp",
+      "quote": "Unleash hidden blades upon nearby enemies, dealing ${$m1+0+$POWER1*0.03+$SP*0.3} Arcane damage scaling with maximum mana.",
+      "trigger_spell": 681545,
+      "observe_source": "One real cast at the dummy, 823764 on the caster (no resist) and Thundering Strikes 16255 at -100% (no critical strike) in both phases, nothing cast in the before phase (0). Effect[0] roll 90..94 (mean 92) + 0.03 x max mana 2564 (76.92) = 168.92 at no spell power (the c-val read of the data label); the spell power coefficient 0.3 x 20000 = 6000 added: 6168.92, within 1%.",
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Warden",
+      "target": "dummy",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 208,
+      "cast_power": 2000,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 805563,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 20837.5,
+      "wait_ms": 3000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "spell": 805563,
+      "name": "Astral Blade (damage with 20000 spell power)",
+      "variant": "damage_sp",
+      "label_suffix": "damage_sp",
+      "quote": "Strike an enemy with precision, dealing ${($m1+$POWER1*0.1)+$SP*1+$AP*1} Arcane damage, increased further based on your maximum mana.",
+      "trigger_spell": 805563,
+      "observe_source": "One real cast at the dummy, 823764 on the caster (no resist) and Thundering Strikes 16255 at -100% (no critical strike) in both phases, nothing cast in the before phase (0). The data label read gives 837.5 at the reference stats ($m1 roll 106..107 + 0.1 x max mana + spell power x 1 + attack power x 1); the spell power coefficient 1 x 20000 is added: 20837.5, within 1%.",
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Warden",
+      "target": "dummy",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 208,
+      "cast_power": 2000,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 805563,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 20837.5,
+      "wait_ms": 3000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "spell": 805563,
+      "name": "Astral Blade (damage with 20000 attack power)",
+      "variant": "damage_ap",
+      "label_suffix": "damage_ap",
+      "quote": "Strike an enemy with precision, dealing ${($m1+$POWER1*0.1)+$SP*1+$AP*1} Arcane damage, increased further based on your maximum mana.",
+      "trigger_spell": 805563,
+      "observe_source": "One real cast at the dummy, 823764 on the caster (no resist) and Thundering Strikes 16255 at -100% (no critical strike) in both phases, nothing cast in the before phase (0). 837.5 at the reference stats; the attack power coefficient 1 x 20000 is added: 20837.5, within 1%.",
+      "player_attack_power": 20000
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Warden",
+      "target": "dummy",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 132,
+      "cast_power": 2000,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 574165,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 13238.5,
+      "wait_ms": 2500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "spell": 681565,
+      "name": "Umbral Blade (damage with 20000 spell power)",
+      "variant": "damage_sp",
+      "label_suffix": "damage_sp",
+      "quote": "Slash an enemy, dealing ${$m1+0+$spa*0.635+$AP*0.22} Arcane damage to them and nearby enemies.",
+      "trigger_spell": 681565,
+      "observe_source": "One real cast at the dummy, 823764 on the caster (no resist) and Thundering Strikes 16255 at -100% (no critical strike) in both phases, nothing cast in the before phase (0). A Scattered Star on the dummy (TargetAuraSpell 804378). The carrier 681565 Effect[0] roll 478..501 + 4.25 per level (mean 515) plus 0.22 x 107 attack power (23.54) = 538.5 at no spell power; the spell power coefficient 0.635 x 20000 = 12700 added: 13238.5, within 1%.",
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Warden",
+      "target": "dummy",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 245,
+      "cast_power": 2000,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 680707,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 24440.8,
+      "wait_ms": 9500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "spell": 680705,
+      "name": "Bonds of Justice (the grip back with 20000 spell power)",
+      "variant": "grip_sp",
+      "label_suffix": "grip_sp",
+      "quote": "If the tether is broken through expiration or the target runs at least 10 yds from you, they are gripped back towards you, taking ${$680707m1+$680707ppl1+$spa*1.2} Arcane damage.",
+      "trigger_spell": 680705,
+      "observe_source": "One real cast at the dummy, 823764 on the caster (no resist) and Thundering Strikes 16255 at -100% (no critical strike) in both phases, nothing cast in the before phase (0). The tether (8 s) expires and grips the target back: 680707 Effect[0] 74 + 6.2 per level over 59 levels = 440.8 (the c-val read of the data label) plus the spell power coefficient 1.2 x 20000 = 24000: 24440.8, within 1%. Read 9500 ms after the cast.",
+      "player_spell_power": 20000
     }
   ],
   "player_observations": [],
