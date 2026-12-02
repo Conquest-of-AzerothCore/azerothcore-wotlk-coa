@@ -5115,6 +5115,246 @@
       "void_on_cast_failure": true,
       "expected": 1.8,
       "expected_source": "Demonfire 500906 set to 4 stacks before every cast in both arms. Seeking Flame generates 2 Demonfire before the damage is taken, so the count read at damage time is 4 + 2 = 6: 1 + (20 + 6 x 10)/100 = 1.80 (AscensionXorothContracts.cpp:630-631)."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "trigger_spell": 501505,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "spell": 300375,
+      "name": "Seething Strikes (Sever puts Seething Strikes on the target)",
+      "variant": "crit_taken_aura",
+      "label_suffix": "crit_taken_aura",
+      "quote": "and it now increases the targets chance to be critically struck by $681268s1% for $681268d.",
+      "gate_spell": 300375,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 681268,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "observe_source": "300375 Effect[1] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL (681268) and AscensionXorothAbilities.cpp:443-444: a Sever 501505 hit with 300375 known casts Seething Strikes 681268 on the target. 681268 Effect[0] aura 197 SPELL_AURA_MOD_ATTACKER_SPELL_AND_WEAPON_CRIT_CHANCE, BasePoints 2 + 1 = 3% ($681268s1), DurationIndex 29 = 12000 ms ($681268d). A real Sever at the dummy after learning 300375 (gate at the start of the after phase); 681268 is read on the dummy, 0 without a cast.",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "void_on_cast_failure": true,
+      "measure_actor": "dummy"
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "trigger_spell": 501505,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "spell": 300375,
+      "name": "Seething Strikes (target is critically struck 3% more often)",
+      "variant": "crit_taken_amount",
+      "label_suffix": "crit_taken_amount",
+      "quote": "and it now increases the targets chance to be critically struck by $681268s1% for $681268d.",
+      "gate_spell": 300375,
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 681268,
+        "effect": 0,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "observe_source": "300375 Effect[1] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL (681268) and AscensionXorothAbilities.cpp:443-444: a Sever 501505 hit with 300375 known casts Seething Strikes 681268 on the target. 681268 Effect[0] aura 197 SPELL_AURA_MOD_ATTACKER_SPELL_AND_WEAPON_CRIT_CHANCE, BasePoints 2 + 1 = 3% ($681268s1), DurationIndex 29 = 12000 ms ($681268d). A real Sever at the dummy after learning 300375 (gate at the start of the after phase); 681268 is read on the dummy, 0 without a cast.",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "void_on_cast_failure": true,
+      "measure_actor": "dummy"
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "trigger_spell": 501505,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "spell": 300375,
+      "name": "Seething Strikes (the crit-taken effect lasts 12 seconds)",
+      "variant": "crit_taken_duration",
+      "label_suffix": "crit_taken_duration",
+      "quote": "and it now increases the targets chance to be critically struck by $681268s1% for $681268d.",
+      "gate_spell": 300375,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 681268,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 12000,
+      "tolerance": 600,
+      "observe_source": "300375 Effect[1] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL (681268) and AscensionXorothAbilities.cpp:443-444: a Sever 501505 hit with 300375 known casts Seething Strikes 681268 on the target. 681268 Effect[0] aura 197 SPELL_AURA_MOD_ATTACKER_SPELL_AND_WEAPON_CRIT_CHANCE, BasePoints 2 + 1 = 3% ($681268s1), DurationIndex 29 = 12000 ms ($681268d). A real Sever at the dummy after learning 300375 (gate at the start of the after phase); 681268 is read on the dummy, 0 without a cast.",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "void_on_cast_failure": true,
+      "measure_actor": "dummy"
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "caster",
+      "trigger_spell": 60235,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "spell": 92101,
+      "name": "Greater Imp (expertise +10)",
+      "variant": "expertise",
+      "label_suffix": "expertise",
+      "quote": "Teaches you Summon: Greater Imp and increases your expertise by $s3.",
+      "gate_spell": 92101,
+      "metric": "expertise",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 10,
+      "tolerance": 0,
+      "observe_source": "92101 Effect[2] aura 240 SPELL_AURA_MOD_EXPERTISE, BasePoints 9 + 1 = 10 ($s3). The expertise of the caster read before and after learning 92101.",
+      "expected_gain": 10
+    },
+    {
+      "spell": 704988,
+      "name": "Punisher (Seeking Flame attack power scaling +25%)",
+      "kind": "hit_ratio",
+      "variant": "scaling_ap",
+      "label_suffix": "scaling_ap",
+      "quote": "Increases the attack power and spell power scaling of Seeking Flame by $s1%.",
+      "observe_spell": 560668,
+      "cast_power": 200,
+      "weapon_set": "Hellfire",
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          704988
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 4,
+      "void_on_cast_failure": true,
+      "expected": 1.0408,
+      "expected_source": "704988 Effect[0] and Effect[1] aura 108 BasePoints 24 + 1 = 25% ($s1); AscensionXorothContracts.cpp:572-573 multiplies the coefficient part of Seeking Flame's effect value by 1.25. The coefficient part is 0.33 x attack power 416 = 137.28 (AscensionXorothData.h:33, reference AP 416, no spell power), so the effect value of a hit grows by 34.32 on a total of about 841.5 (844 and 839 read before in two runs, p18): 1 + 34.32 / 841.5 = 1.0408. The effect value itself is not judged because its random die (35 sides) makes one read vary by +-17."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "trigger_spell": 800168,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "spell": 805693,
+      "name": "Infernal Steel (the next Hellmaw costs half the Rage)",
+      "variant": "steel_cost",
+      "label_suffix": "steel_cost",
+      "quote": "and cost $520021s2% less Rage.",
+      "gate_spell": 805693,
+      "metric": "spell_power_cost",
+      "fields": {
+        "spell": 573336
+      },
+      "before_expected": 200,
+      "expected": 100,
+      "tolerance": 0,
+      "observe_source": "AscensionXorothAbilities.cpp:641-642: a Skulltaker 800168 cast with exactly 6 Demonfire and 805693 known casts Infernal Steel 520021 on the caster. 520021 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER BasePoints -26 + 1 = -25% on SpellModOp 19 (tick period) and Effect[1] BasePoints -51 + 1 = -50% on SpellModOp 14 (cost) ($520021s1 and $520021s2), DurationIndex 8 ($520021d). Demonfire 500906 at 6 stacks before the cast. The Rage cost of Hellmaw 573336 (ManaCost 200) is read on the caster before and after a Skulltaker at 6 Demonfire.",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          500906,
+          6,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "trigger_spell": 573336,
+      "wait_ms": 300,
+      "expire_ms": 2500,
+      "spell": 805693,
+      "name": "Infernal Steel (the next Hellmaw ticks 25% faster)",
+      "variant": "steel_tick",
+      "label_suffix": "steel_tick",
+      "quote": "now causes your next Hellmaw within $520021d to tick $520021s1% faster",
+      "gate_spell": 805693,
+      "metric": "aura_amplitude_ms",
+      "fields": {
+        "spell": 573336,
+        "effect": 0,
+        "caster": "caster"
+      },
+      "before_expected": 3000,
+      "expected": 2250,
+      "tolerance": 1,
+      "observe_source": "520021 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER BasePoints -26 + 1 = -25% on SpellModOp 19 (SPELLMOD_ACTIVATION_TIME, the tick period; SpellAuraEffects.cpp:725) ($520021s1). Hellmaw 573336 Effect[0] periodic damage amplitude 3000 ms. Infernal Steel is set on the caster in the after phase only (its grant by Skulltaker at 6 Demonfire is steel_aura); a real Hellmaw is cast at the dummy in both phases and the amplitude of its periodic effect is read on the dummy: 3000 without, 2250 with.",
+      "measure_actor": "dummy",
+      "after_auras": [
+        [
+          520021,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "trigger_spell": 800168,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "spell": 802615,
+      "name": "Fury of Xoroth (Xorothian Rage makes the next Infernal Strike a guaranteed critical strike)",
+      "variant": "rage_crit",
+      "label_suffix": "rage_crit",
+      "quote": "causing your next Infernal Strike within $802618d to be guaranteed to critically strike.",
+      "gate_spell": 802615,
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 801016,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 100,
+      "tolerance": 0.01,
+      "observe_source": "802618 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER SPELLMOD_CRITICAL_CHANCE (misc 7) BasePoints 99 + 1 = +100%; AscensionXorothAbilities.cpp:639-640 casts 802618 after a Skulltaker at 6 Demonfire with 802615 known. The spell-done critical strike chance of Infernal Strike 801016 against the dummy is read before and after the Skulltaker.",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          500906,
+          6,
+          "caster",
+          "caster"
+        ]
+      ]
     }
   ],
   "player_observations": [],
