@@ -56,6 +56,11 @@ namespace
     CoAFishingEventsPolicy::PlayerEventState PlayerState;
     CoAFishingEventsPolicy::PendingKills PendingHostileKills;
 
+    uint64 MapKey(Map const* map)
+    {
+        return (uint64(map->GetId()) << 32) | map->GetInstanceId();
+    }
+
     uint32 GiveRunes(Player* player, uint32 amount)
     {
         ItemPosCountVec dest;
@@ -166,8 +171,8 @@ namespace
         {
             uint64 const now = GameTime::GetGameTime().count();
             PendingHostileKills.Prune(now);
-            PendingHostileKills.Track(creature->GetGUID().GetRawValue(), player->GetGUID().GetRawValue(), row,
-                now + row.durationSeconds + UNKILLED_HOSTILE_GRACE_SECONDS);
+            PendingHostileKills.Track(creature->GetGUID().GetRawValue(), MapKey(creature->GetMap()),
+                player->GetGUID().GetRawValue(), row, now + row.durationSeconds + UNKILLED_HOSTILE_GRACE_SECONDS);
         }
 
         if (CreatureAI* ai = creature->AI())
@@ -305,7 +310,7 @@ namespace
                 return;
 
             std::optional<std::pair<uint64, EventRow>> const pending =
-                PendingHostileKills.Take(creature->GetGUID().GetRawValue());
+                PendingHostileKills.Take(creature->GetGUID().GetRawValue(), MapKey(creature->GetMap()));
             if (!pending)
                 return;
 

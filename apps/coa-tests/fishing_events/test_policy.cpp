@@ -189,18 +189,35 @@ void ChooseRewardUsesTheOnlySetColumn()
 void PendingKillsTakeOnceAndPrune()
 {
     PendingKills kills;
-    kills.Track(10, 99, EventRow{ EventType::HostilePull, 735, 1, 60, 4, 50 }, 100);
-    kills.Track(11, 99, EventRow{ EventType::HostilePull, 735, 1, 60, 4, 50 }, 50);
+    kills.Track(10, 0, 99, EventRow{ EventType::HostilePull, 735, 1, 60, 4, 50 }, 100);
+    kills.Track(11, 0, 99, EventRow{ EventType::HostilePull, 735, 1, 60, 4, 50 }, 50);
     assert(kills.Size() == 2);
-    assert(!kills.Take(12));
-    std::optional<std::pair<std::uint64_t, EventRow>> const taken = kills.Take(10);
+    assert(!kills.Take(12, 0));
+    std::optional<std::pair<std::uint64_t, EventRow>> const taken = kills.Take(10, 0);
     assert(taken && taken->first == 99 && taken->second.rewardTokens == 4 && taken->second.rewardRunes == 50);
-    assert(!kills.Take(10));
+    assert(!kills.Take(10, 0));
     kills.Prune(49);
     assert(kills.Size() == 1);
     kills.Prune(50);
     assert(kills.Size() == 0);
-    assert(!kills.Take(11));
+    assert(!kills.Take(11, 0));
+}
+
+void PendingKillsKeepSameGuidOnOtherMapsApart()
+{
+    std::uint64_t const easternKingdoms = 0;
+    std::uint64_t const kalimdor = std::uint64_t(1) << 32;
+    std::uint64_t const kalimdorCopy = kalimdor | 7;
+    PendingKills kills;
+    kills.Track(10, easternKingdoms, 99, EventRow{ EventType::HostilePull, 735, 1, 60, 4, 50 }, 100);
+    kills.Track(10, kalimdor, 98, EventRow{ EventType::HostilePull, 3461, 1, 60, 4, 80 }, 100);
+    assert(kills.Size() == 2);
+    assert(!kills.Take(10, kalimdorCopy));
+    std::optional<std::pair<std::uint64_t, EventRow>> const kalimdorKill = kills.Take(10, kalimdor);
+    assert(kalimdorKill && kalimdorKill->first == 98 && kalimdorKill->second.entry == 3461);
+    std::optional<std::pair<std::uint64_t, EventRow>> const easternKill = kills.Take(10, easternKingdoms);
+    assert(easternKill && easternKill->first == 99 && easternKill->second.entry == 735);
+    assert(kills.Size() == 0);
 }
 }
 
@@ -224,5 +241,6 @@ int main()
     ChooseRewardSplitsBothByRoll();
     ChooseRewardUsesTheOnlySetColumn();
     PendingKillsTakeOnceAndPrune();
+    PendingKillsKeepSameGuidOnOtherMapsApart();
     return 0;
 }

@@ -5,6 +5,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <iterator>
+#include <map>
 #include <mutex>
 #include <optional>
 #include <unordered_map>
@@ -189,16 +190,17 @@ private:
 class PendingKills
 {
 public:
-    void Track(std::uint64_t creature, std::uint64_t fisher, EventRow const& row, std::uint64_t expiresAt)
+    void Track(std::uint64_t creature, std::uint64_t place, std::uint64_t fisher, EventRow const& row,
+        std::uint64_t expiresAt)
     {
         std::lock_guard lock(_lock);
-        _kills[creature] = Pending{ fisher, row, expiresAt };
+        _kills[{ creature, place }] = Pending{ fisher, row, expiresAt };
     }
 
-    std::optional<std::pair<std::uint64_t, EventRow>> Take(std::uint64_t creature)
+    std::optional<std::pair<std::uint64_t, EventRow>> Take(std::uint64_t creature, std::uint64_t place)
     {
         std::lock_guard lock(_lock);
-        auto const found = _kills.find(creature);
+        auto const found = _kills.find({ creature, place });
         if (found == _kills.end())
             return std::nullopt;
         std::pair<std::uint64_t, EventRow> const taken{ found->second.fisher, found->second.row };
@@ -228,7 +230,7 @@ private:
     };
 
     mutable std::mutex _lock;
-    std::unordered_map<std::uint64_t, Pending> _kills;
+    std::map<std::pair<std::uint64_t, std::uint64_t>, Pending> _kills;
 };
 }
 
