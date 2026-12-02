@@ -29060,6 +29060,74 @@
         "reach_yd": 8.0,
         "source": "Trueshot 520739 triggers 562322, whose damage effect lands at the destination of its target in an 8 yd area (EffectRadiusIndex 14, SpellRadius 8 yd, SpellRadius.dbc) and whose Effect[2] 572315 starts the star consumption on every unit it hits (Hit(), AscensionStarcallerAbilities.cpp); the Scattered Star hit 804995 is single target (EffectImplicitTargetA 6). Every cast is at the stream's own dummy by id, the streams are ungrouped and 100 / 6 yd apart."
       }
+    },
+    {
+      "spell": 561022,
+      "name": "Hunter's Sight (Aspect of the Huntress: auto attack miss count)",
+      "kind": "metric_delta",
+      "variant": "miss_rate",
+      "label_suffix": "miss_rate",
+      "quote": "Aspect of the Huntress now increases your chance to hit by $s2%.",
+      "trigger_spell": 805356,
+      "gate_spell": 561022,
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "attack_swings": 768,
+      "phase_auras": [
+        [
+          805356,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "player_ratings": {
+        "melee_hit_rating": 0
+      },
+      "metric": "melee_misses_dealt",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 30.0,
+      "expected": 45.36,
+      "expected_gain": 15.36,
+      "tolerance": 15.0,
+      "wait_ms": 500,
+      "expire_ms": 1000,
+      "observe_source": "Hunter's Sight 561022 with Aspect of the Huntress 805356 (owner ruling Q-sc-2 A, 2026-12-02: the server keeps +3 hit): Refresh() runs every 250 ms and holds Coalesce Mana 561096 with amounts {3, 3} while the player has both 561022 and 805356 (AscensionStarcaller.cpp:338); AscensionStarcallerContracts.cpp:207-221 gives 561096 SPELL_AURA_MOD_HIT_CHANCE and SPELL_AURA_MOD_SPELL_HIT_CHANCE, BasePoints 2 + DieSides 1 = +3. Both phases set Aspect of the Huntress 805356 and run with melee_hit_rating 0 (this entry only, so the 10000 reference rating does not hide the hit chance); the talent is learned between the phases and the expire wait of 1000 ms covers four Refresh ticks. Reading: main-hand auto attack misses (melee_misses_dealt hand 0) of the Sentinel mace 2027 (2300 ms) against the level 60 dummy 36 at 3 yd: defense 300 against weapon skill 300 is a 5.0 percent miss chance, 2.0 percent with +3. The counter is cumulative over the scenario, so the judged value is the gain (the second phase's misses) with expected_gain = swings x 0.02; the before reading (the first phase's misses, expected swings x 0.05) is a floor only (before_expected 30 less the tolerance 15, against 38.4 expected). Pilot v01 (300 swings per phase, two runs, not evidence): 18 misses in the first phase in both runs (6.0 percent) and gains of 4 and 5 (1.3 and 1.7 percent). Size: 768 swings per phase is the most that the accelerated cap MAX_ACCELERATED_SCENARIO_MS 3600000 holds (waits 2 x 768 x 2300 + 7000 = 3539800 ms plus the 60000 ms margin); the 1500 of the mentor's brief would wait 6.9 million ms. Judgement band: gain 15.36 +- 15 (1 to 30 misses), exact binomial false-fail 0.025 percent per run of the gain and under 0.001 percent for the floor, 0.05 percent per pair of two runs; a talent that does nothing (5 percent in the second phase, mean 38.4) falls inside the band in 9.2 percent of the runs, 0.85 percent of the pairs."
+    },
+    {
+      "spell": 561022,
+      "name": "Hunter's Sight (Aspect of the Huntress: melee hit chance)",
+      "kind": "metric_delta",
+      "variant": "hit_chance",
+      "label_suffix": "hit_chance",
+      "quote": "Aspect of the Huntress now increases your chance to hit by $s2%.",
+      "trigger_spell": 805356,
+      "gate_spell": 561022,
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "attack_swings": 1,
+      "phase_auras": [
+        [
+          805356,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "player_ratings": {
+        "melee_hit_rating": 0
+      },
+      "metric": "melee_hit_chance",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 3,
+      "expected_gain": 3,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 1000,
+      "observe_source": "Hunter's Sight 561022 with Aspect of the Huntress 805356 (owner ruling Q-sc-2 A, 2026-12-02: the server keeps +3 hit): Refresh() runs every 250 ms and holds Coalesce Mana 561096 with amounts {3, 3} while the player has both 561022 and 805356 (AscensionStarcaller.cpp:338); AscensionStarcallerContracts.cpp:207-221 gives 561096 SPELL_AURA_MOD_HIT_CHANCE and SPELL_AURA_MOD_SPELL_HIT_CHANCE, BasePoints 2 + DieSides 1 = +3. Both phases set Aspect of the Huntress 805356 and run with melee_hit_rating 0 (this entry only, so the 10000 reference rating does not hide the hit chance); the talent is learned between the phases and the expire wait of 1000 ms covers four Refresh ticks. Reading: m_modMeleeHitChance (melee_hit_chance) after one swing interval of each phase: 0 without the talent (rating 0, no other hit source) and +3 with it, which also proves that no other hit source survives the override (Asteroid Belt Intellect hit rating included). Tolerance 0.01."
     }
   ],
   "player_observations": [],
