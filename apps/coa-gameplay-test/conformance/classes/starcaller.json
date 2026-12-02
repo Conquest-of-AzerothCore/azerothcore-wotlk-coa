@@ -12037,6 +12037,289 @@
         ]
       ],
       "force_crit": "melee"
+    },
+    {
+      "spell": 704603,
+      "kind": "hit_ratio",
+      "name": "Fury of the Stars 704603 (Astral Blade damage +15%)",
+      "variant": "astral_blade",
+      "label_suffix": "astral_blade",
+      "quote": "Increases the damage of Astral Blade, Starsunder, and Warden's Blade by $s1%.",
+      "observe_spell": 805563,
+      "cast_power": 2000,
+      "weapon_set": "Warden",
+      "void_on_cast_failure": true,
+      "critical": false,
+      "trials": 20,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          704603
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "expected": 1.15,
+      "observe_source": "704603 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_DAMAGE (misc 0), BasePoints 14 + 1 = 15% ($s1), class masks word 1 = 67239936 (Warden's Blade 67108864 and Starsunder 131072) and word 2 = 2097152 (Astral Blade): a real cast of Astral Blade 805563 at the dummy, its hits against the control arm. 823764 removes resists in both arms; stat fixtures of 20000 make the stat parts dominate the dice; non-critical hits only; the passive is learned in the treatment arm only.",
+      "fixture": {
+        "spell_power": 20000,
+        "attack_power": 20000
+      },
+      "cast_wait_ms": 5600
+    },
+    {
+      "spell": 704603,
+      "kind": "hit_ratio",
+      "name": "Fury of the Stars 704603 (Starsunder damage +15%)",
+      "variant": "starsunder",
+      "label_suffix": "starsunder",
+      "quote": "Increases the damage of Astral Blade, Starsunder, and Warden's Blade by $s1%.",
+      "observe_spell": 802473,
+      "cast_power": 2000,
+      "weapon_set": "Warden",
+      "void_on_cast_failure": true,
+      "critical": false,
+      "trials": 20,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          704603
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "expected": 1.15,
+      "observe_source": "704603 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_DAMAGE (misc 0), BasePoints 14 + 1 = 15% ($s1), class masks word 1 = 67239936 (Warden's Blade 67108864 and Starsunder 131072) and word 2 = 2097152 (Astral Blade): a real cast of Starsunder 802473 at the dummy, its hits against the control arm. 823764 removes resists in both arms; stat fixtures of 20000 make the stat parts dominate the dice; non-critical hits only; the passive is learned in the treatment arm only.",
+      "fixture": {
+        "spell_power": 20000,
+        "attack_power": 20000
+      }
+    },
+    {
+      "spell": 704603,
+      "kind": "hit_ratio",
+      "name": "Fury of the Stars 704603 (Warden's Blade damage +15%)",
+      "variant": "wardens_blade",
+      "label_suffix": "wardens_blade",
+      "quote": "Increases the damage of Astral Blade, Starsunder, and Warden's Blade by $s1%.",
+      "observe_spell": 805508,
+      "cast_power": 2000,
+      "weapon_set": "Warden",
+      "void_on_cast_failure": true,
+      "critical": false,
+      "trials": 20,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          704603
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "expected": 1.15,
+      "observe_source": "704603 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_DAMAGE (misc 0), BasePoints 14 + 1 = 15% ($s1), class masks word 1 = 67239936 (Warden's Blade 67108864 and Starsunder 131072) and word 2 = 2097152 (Astral Blade): a real cast of Warden's Blade 805508 at the dummy, its hits against the control arm. 823764 removes resists in both arms; stat fixtures of 20000 make the stat parts dominate the dice; non-critical hits only; the passive is learned in the treatment arm only.",
+      "fixture": {
+        "spell_power": 20000,
+        "attack_power": 20000
+      }
+    },
+    {
+      "spell": 704605,
+      "kind": "hit_ratio",
+      "name": "Fury of the Stars 704605 (Astral Blade damage +30%)",
+      "variant": "astral_blade",
+      "label_suffix": "astral_blade",
+      "quote": "Increases the damage of Astral Blade, Starsunder, and Warden's Blade by $s1%.",
+      "observe_spell": 805563,
+      "cast_power": 2000,
+      "weapon_set": "Warden",
+      "void_on_cast_failure": true,
+      "critical": false,
+      "trials": 20,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          704605
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "expected": 1.3,
+      "observe_source": "704605 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_DAMAGE (misc 0), BasePoints 29 + 1 = 30% ($s1), class masks word 1 = 67239936 (Warden's Blade 67108864 and Starsunder 131072) and word 2 = 2097152 (Astral Blade): a real cast of Astral Blade 805563 at the dummy, its hits against the control arm. 823764 removes resists in both arms; stat fixtures of 20000 make the stat parts dominate the dice; non-critical hits only; the passive is learned in the treatment arm only.",
+      "fixture": {
+        "spell_power": 20000,
+        "attack_power": 20000
+      },
+      "cast_wait_ms": 5600
+    },
+    {
+      "spell": 704605,
+      "kind": "hit_ratio",
+      "name": "Fury of the Stars 704605 (Starsunder damage +30%)",
+      "variant": "starsunder",
+      "label_suffix": "starsunder",
+      "quote": "Increases the damage of Astral Blade, Starsunder, and Warden's Blade by $s1%.",
+      "observe_spell": 802473,
+      "cast_power": 2000,
+      "weapon_set": "Warden",
+      "void_on_cast_failure": true,
+      "critical": false,
+      "trials": 20,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          704605
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "expected": 1.3,
+      "observe_source": "704605 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_DAMAGE (misc 0), BasePoints 29 + 1 = 30% ($s1), class masks word 1 = 67239936 (Warden's Blade 67108864 and Starsunder 131072) and word 2 = 2097152 (Astral Blade): a real cast of Starsunder 802473 at the dummy, its hits against the control arm. 823764 removes resists in both arms; stat fixtures of 20000 make the stat parts dominate the dice; non-critical hits only; the passive is learned in the treatment arm only.",
+      "fixture": {
+        "spell_power": 20000,
+        "attack_power": 20000
+      }
+    },
+    {
+      "spell": 704605,
+      "kind": "hit_ratio",
+      "name": "Fury of the Stars 704605 (Warden's Blade damage +30%)",
+      "variant": "wardens_blade",
+      "label_suffix": "wardens_blade",
+      "quote": "Increases the damage of Astral Blade, Starsunder, and Warden's Blade by $s1%.",
+      "observe_spell": 805508,
+      "cast_power": 2000,
+      "weapon_set": "Warden",
+      "void_on_cast_failure": true,
+      "critical": false,
+      "trials": 20,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          704605
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "expected": 1.3,
+      "observe_source": "704605 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_DAMAGE (misc 0), BasePoints 29 + 1 = 30% ($s1), class masks word 1 = 67239936 (Warden's Blade 67108864 and Starsunder 131072) and word 2 = 2097152 (Astral Blade): a real cast of Warden's Blade 805508 at the dummy, its hits against the control arm. 823764 removes resists in both arms; stat fixtures of 20000 make the stat parts dominate the dice; non-critical hits only; the passive is learned in the treatment arm only.",
+      "fixture": {
+        "spell_power": 20000,
+        "attack_power": 20000
+      }
+    },
+    {
+      "spell": 805503,
+      "kind": "hit_ratio",
+      "name": "Moonstone (Lunar Lance damage +20%)",
+      "variant": "lance_damage",
+      "label_suffix": "lance_damage",
+      "quote": "Increases the damage of Lunar Lance by $s1%.",
+      "observe_spell": 801132,
+      "cast_power": 2000,
+      "weapon_set": "Sentinel",
+      "void_on_cast_failure": true,
+      "critical": false,
+      "trials": 20,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          805503
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "expected": 1.2,
+      "observe_source": "805503 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_DAMAGE, BasePoints 19 + 1 = 20% ($s1), class mask word 1 = 33554432 (Lunar Lance 801132): the hits of a real Lunar Lance against the dummy with a Scattered Star set before every cast (TargetAuraSpell 804378), control against treatment with 805503 learned. 823764 removes resists in both arms; stat fixtures of 20000; non-critical hits only.",
+      "fixture": {
+        "spell_power": 20000,
+        "attack_power": 20000
+      },
+      "target_auras": [
+        [
+          804378,
+          1
+        ]
+      ],
+      "dummy_distance": 20,
+      "cast_wait_ms": 3500
     }
   ],
   "player_observations": [],
