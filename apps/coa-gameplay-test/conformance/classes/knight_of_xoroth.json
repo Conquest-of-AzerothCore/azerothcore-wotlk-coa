@@ -10681,6 +10681,1452 @@
       "tolerance": 0,
       "void_on_cast_failure": true,
       "observe_source": "707840 ProcChance 10 ($h): AscensionXoroth.cpp:157-165 and 170-171: Blood() (called for every stack of Demon's Blood 800999 the Bloodied Blade 800997 proc grants on melee Physical damage, AscensionXorothEvents.cpp:179-183) rolls Chance(player, 707840), the DBC ProcChance, and unleashes the active Pestilence at half strength. 450 swing intervals of auto attacks at the dummy with 800997 learned and Pestilence of Death 801054 set, before the learn (0 casts of Unleash Death 801055) and after it: at about 400 landed hits the expected 10% gives 40 casts; the judge accepts 3 to 50 (a Poisson tail below 1e-5 at both ends), so the existence and the order of the rate are proven, not its percentage points (the data label proves the 10 of the $h token)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 300382,
+      "name": "Xorothian Strength (Strength +5%)",
+      "variant": "strength",
+      "label_suffix": "strength",
+      "quote": "Increases your Strength and Intellect by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 300382,
+      "target": "caster",
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 0
+      },
+      "before_expected": 128,
+      "expected": 134.4,
+      "expected_gain": 6.400000000000006,
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "300382 Effect[0] aura 137 SPELL_AURA_MOD_TOTAL_STAT_PERCENTAGE misc 0 (Strength), BasePoints 4 + 1 = 5% ($s1); AscensionXorothContracts.cpp:334 adds Intellect with the same points. Reference Strength 128, exact (pre-truncation) read before and after a real learn."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 300382,
+      "name": "Xorothian Strength (Intellect +5%)",
+      "variant": "intellect",
+      "label_suffix": "intellect",
+      "quote": "Increases your Strength and Intellect by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 300382,
+      "target": "caster",
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 3
+      },
+      "before_expected": 28,
+      "expected": 29.4,
+      "expected_gain": 1.3999999999999986,
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "300382 Effect[0] aura 137 BasePoints 4 + 1 = 5% ($s1) on Intellect (second effect added by AscensionXorothContracts.cpp:334). Reference Intellect 28."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 570100,
+      "name": "Xorothian Strength rank 2 (Strength +10%)",
+      "variant": "strength",
+      "label_suffix": "strength",
+      "quote": "Increases your Strength and Intellect by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 570100,
+      "target": "caster",
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 0
+      },
+      "before_expected": 128,
+      "expected": 140.8,
+      "expected_gain": 12.800000000000011,
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "570100 Effect[0] aura 137 misc 0 (Strength), BasePoints 9 + 1 = 10% ($s1); rank 2 learned alone replaces rank 1. Reference Strength 128."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 570100,
+      "name": "Xorothian Strength rank 2 (Intellect +10%)",
+      "variant": "intellect",
+      "label_suffix": "intellect",
+      "quote": "Increases your Strength and Intellect by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 570100,
+      "target": "caster",
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 3
+      },
+      "before_expected": 28,
+      "expected": 30.8,
+      "expected_gain": 2.8000000000000007,
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "570100 Effect[0] aura 137 BasePoints 9 + 1 = 10% ($s1) on Intellect (second effect added by AscensionXorothContracts.cpp:334). Reference Intellect 28."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 302549,
+      "name": "Demonfire Plating (Stamina +6%)",
+      "variant": "stamina",
+      "label_suffix": "stamina",
+      "quote": "and increases your Stamina by $s2%.",
+      "trigger_spell": 60235,
+      "gate_spell": 302549,
+      "target": "caster",
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 2
+      },
+      "before_expected": 116,
+      "expected": 122.96,
+      "expected_gain": 6.959999999999994,
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "302549 Effect[1] aura 137 misc 2 (Stamina), BasePoints 5 + 1 = 6% ($s2). Reference Stamina 116."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 704966,
+      "name": "Demonfire Plating rank 2 (Stamina +3%)",
+      "variant": "stamina",
+      "label_suffix": "stamina",
+      "quote": "and increases your Stamina by $s2%.",
+      "trigger_spell": 60235,
+      "gate_spell": 704966,
+      "target": "caster",
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 2
+      },
+      "before_expected": 116,
+      "expected": 119.48,
+      "expected_gain": 3.480000000000004,
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "704966 Effect[1] aura 137 misc 2 (Stamina), BasePoints 2 + 1 = 3% ($s2). Reference Stamina 116."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 302549,
+      "name": "Demonfire Plating (damage taken -4%)",
+      "variant": "taken",
+      "label_suffix": "taken",
+      "quote": "Reduces your damage taken by $s1%",
+      "trigger_spell": 60235,
+      "gate_spell": 302549,
+      "target": "caster",
+      "cast_in_before": false,
+      "strike": {
+        "spell": 41394,
+        "health": 20000,
+        "max_health": 20000,
+        "count": 1,
+        "wait_ms": 200,
+        "in_before": true
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 41394,
+        "caster": "striker",
+        "target": "caster"
+      },
+      "before_expected": 1100,
+      "expected": 2156,
+      "tolerance": 1.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "302549 Effect[0] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN misc 126 (every school but Physical), BasePoints -5 + 1 = -4 ($s1). A 1100 Holy hit of Light of the Naaru 41394 cast by the striker at the caster reads 1100 before the learn; the after reading is the running total of both phases, 1100 plus 1100 less 4%."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 704966,
+      "name": "Demonfire Plating rank 2 (damage taken -2%)",
+      "variant": "taken",
+      "label_suffix": "taken",
+      "quote": "Reduces your damage taken by $s1%",
+      "trigger_spell": 60235,
+      "gate_spell": 704966,
+      "target": "caster",
+      "cast_in_before": false,
+      "strike": {
+        "spell": 41394,
+        "health": 20000,
+        "max_health": 20000,
+        "count": 1,
+        "wait_ms": 200,
+        "in_before": true
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 41394,
+        "caster": "striker",
+        "target": "caster"
+      },
+      "before_expected": 1100,
+      "expected": 2178,
+      "tolerance": 1.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "704966 Effect[0] aura 87 misc 126, BasePoints -3 + 1 = -2 ($s1). A 1100 Holy hit of Light of the Naaru 41394 cast by the striker at the caster reads 1100 before the learn; the after reading is the running total of both phases, 1100 plus 1100 less 2%."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 300385,
+      "name": "Xorothian Finesse (parry +5%)",
+      "variant": "parry",
+      "label_suffix": "parry",
+      "quote": "Increases your chance to parry by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 300385,
+      "target": "caster",
+      "metric": "parry_chance",
+      "fields": {},
+      "before_expected": 5,
+      "expected": 10,
+      "expected_gain": 5,
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "300385 Effect[0] aura 47 SPELL_AURA_MOD_PARRY_PERCENT, BasePoints 4 + 1 = 5 ($s1). Parry chance before (5, the class base) and after a real learn."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 500003,
+      "name": "Taskmaster (critical strike chance +3%)",
+      "variant": "crit_all",
+      "label_suffix": "crit_all",
+      "quote": "Increases your critical strike chance by $s2% plus an additional $s1% against Demons.",
+      "trigger_spell": 60235,
+      "gate_spell": 500003,
+      "target": "caster",
+      "metric": "melee_crit_chance_refreshed",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 3,
+      "expected_gain": 3,
+      "tolerance": 0.0001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "crit_field_refresh": true,
+      "observe_source": "500003 Effect[1] aura 290 SPELL_AURA_MOD_CRIT_PCT, BasePoints 2 + 1 = 3 ($s2). The reference character has 0% melee critical chance."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 500003,
+      "name": "Taskmaster (critical strike chance against a Demon)",
+      "variant": "crit_demon",
+      "label_suffix": "crit_demon",
+      "quote": "Increases your critical strike chance by $s2% plus an additional $s1% against Demons.",
+      "trigger_spell": 60235,
+      "gate_spell": 500003,
+      "target": "dummy",
+      "target_entry": 416,
+      "metric": "melee_crit_chance_against",
+      "fields": {
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 18,
+      "expected_gain": 18,
+      "tolerance": 0.0001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "crit_field_refresh": true,
+      "observe_source": "500003 Effect[1] aura 290 +3 ($s2) and Effect[0] aura 112 BasePoints 14 + 1 = 15 ($s1) which AscensionXorothContracts.cpp:175 moves to ASCENSION_CREATURE_GLOBAL_CRIT, MiscValueB 4 (Demon): 3 + 15 against a Demon creature (entry 416)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 500003,
+      "name": "Taskmaster (critical strike chance against a non-Demon)",
+      "variant": "crit_other_type",
+      "label_suffix": "crit_other_type",
+      "quote": "Increases your critical strike chance by $s2% plus an additional $s1% against Demons.",
+      "trigger_spell": 60235,
+      "gate_spell": 500003,
+      "target": "dummy",
+      "metric": "melee_crit_chance_against",
+      "fields": {
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "expected_gain": 3,
+      "tolerance": 0.0001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "crit_field_refresh": true,
+      "observe_source": "500003 Effect[1] aura 290 +3 ($s2) applies to every creature; the additional 15 is Demon-only, so the default dummy reads +3."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 300376,
+      "name": "Rage of Xoroth (a critical strike enrages: melee attack speed +15%)",
+      "variant": "enrage_haste",
+      "label_suffix": "enrage_haste",
+      "quote": "Your critical strikes now enrage you, increasing your melee attack speed by $805799s1%.",
+      "trigger_spell": 501505,
+      "gate_spell": 300376,
+      "target": "dummy",
+      "force_crit": "melee",
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 3600,
+      "expected": 3130.4348,
+      "expected_gain": -469.5652,
+      "tolerance": 2,
+      "wait_ms": 300,
+      "expire_ms": 3000,
+      "void_on_cast_failure": true,
+      "observe_source": "300376 Effect[0] aura 42 PROC_TRIGGER_SPELL 805799 (ProcChance 100); 805799 Effect[0] aura 138 SPELL_AURA_MOD_MELEE_HASTE, BasePoints 14 + 1 = 15% ($805799s1), DurationIndex 27. A forced-critical real Sever 501505 at the dummy before and after a real learn of 300376; the main hand speed 3600 ms reads 3600 / 1.15 after the crit."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 524922,
+      "name": "Demonic Rage (a Demon's Blood stack from Bloodied Blade generates 1 additional Rage)",
+      "variant": "extra_rage",
+      "label_suffix": "extra_rage",
+      "quote": "Generating Demon's Blood stacks now generates $/10;s1 additional Rage.",
+      "trigger_spell": 501505,
+      "gate_spell": 524922,
+      "target": "dummy",
+      "cast_power": 300,
+      "learn": [
+        800997
+      ],
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 524922,
+        "power": 1
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 3000,
+      "void_on_cast_failure": true,
+      "observe_source": "524922 Effect[0] aura 107 SPELLMOD_EFFECT1 (misc 3) BasePoints 9 + 1 = 10 raw = 1 Rage ($/10;s1) on 521226. AscensionXorothEvents.cpp:181-182: a Bloodied Blade 800997 hit (one Demon's Blood stack) with 524922 known energizes Amount(524922) = 10 raw Rage under the name 524922. One real Sever 501505 at the dummy: 0 energize of 524922 without the passive, 10 with it."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 300384,
+      "name": "Ragefist (maximum Rage +10)",
+      "variant": "max_rage",
+      "label_suffix": "max_rage",
+      "quote": "Increases your maximum Rage by $/10;s1",
+      "trigger_spell": 60235,
+      "gate_spell": 300384,
+      "target": "caster",
+      "metric": "max_power",
+      "fields": {
+        "power": 1
+      },
+      "before_expected": 1000,
+      "expected": 1100,
+      "expected_gain": 100,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "300384 Effect[0] aura 35 SPELL_AURA_MOD_INCREASE_ENERGY misc 1 (Rage), BasePoints 99 + 1 = 100 raw = 10 Rage ($/10;s1). Maximum Rage read before and after a real learn (base 1000 raw)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 301356,
+      "name": "Ragefist rank 2 (maximum Rage +20)",
+      "variant": "max_rage",
+      "label_suffix": "max_rage",
+      "quote": "Increases your maximum Rage by $/10;s1",
+      "trigger_spell": 60235,
+      "gate_spell": 301356,
+      "target": "caster",
+      "metric": "max_power",
+      "fields": {
+        "power": 1
+      },
+      "before_expected": 1000,
+      "expected": 1200,
+      "expected_gain": 200,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "301356 Effect[0] aura 35 SPELL_AURA_MOD_INCREASE_ENERGY misc 1 (Rage), BasePoints 199 + 1 = 200 raw = 20 Rage ($/10;s1). Maximum Rage read before and after a real learn (base 1000 raw)."
+    },
+    {
+      "spell": 300384,
+      "name": "Ragefist (disarm duration -15%)",
+      "kind": "duration_ratio",
+      "variant": "disarm",
+      "label_suffix": "disarm",
+      "quote": "and reduces the duration of disarm effects against you by $s2%.",
+      "expected_ratio": 0.85,
+      "vehicle_spell": 301235,
+      "striker_entry": 36,
+      "observe_source": "300384 Effect[1] aura 232 SPELL_AURA_MECHANIC_DURATION_MOD, MiscValue 3 (MECHANIC_DISARM), BasePoints -16 + 1 = -15 ($s2). Vehicle 301235 (disarm, the Templar Finesse precedent) cast by the striker entry 36 at the caster before and after a real learn."
+    },
+    {
+      "spell": 301356,
+      "name": "Ragefist (disarm duration -30%)",
+      "kind": "duration_ratio",
+      "variant": "disarm",
+      "label_suffix": "disarm",
+      "quote": "and reduces the duration of disarm effects against you by $s2%.",
+      "expected_ratio": 0.7,
+      "vehicle_spell": 301235,
+      "striker_entry": 36,
+      "observe_source": "301356 Effect[1] aura 232 SPELL_AURA_MECHANIC_DURATION_MOD, MiscValue 3 (MECHANIC_DISARM), BasePoints -31 + 1 = -30 ($s2). Vehicle 301235 (disarm, the Templar Finesse precedent) cast by the striker entry 36 at the caster before and after a real learn."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 302581,
+      "name": "Demonskin (each Demon's Blood stack adds 1% Armor: 10 stacks)",
+      "variant": "armor_10",
+      "label_suffix": "armor_10",
+      "quote": "Each stack of Demon's Blood also increases your Armor by $s1%.",
+      "weapon_set": "Defiance",
+      "trigger_spell": 60235,
+      "gate_spell": 302581,
+      "target": "caster",
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 1475,
+      "expected": 1606.3,
+      "expected_gain": 131.29999999999995,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          800999,
+          10,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "302581 Effect[0] aura 107 SPELLMOD_EFFECT2 BasePoints 0 + 1 = 1 ($s1); AscensionXorothContracts.cpp:590-591 sets Effect[1] of Demon's Blood 800999 (aura 142 SPELL_AURA_MOD_BASE_RESISTANCE_PCT, armor) to Amount(302581) = 1 per stack with 302581 known. Ten stacks of 800999 held in both phases: 1475 armor without 302581, +10% of the 1313 item armor with it (the 706564 entry measured the same 1313 base)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 302581,
+      "name": "Demonskin (each Demon's Blood stack adds 1% Armor: 5 stacks)",
+      "variant": "armor_5",
+      "label_suffix": "armor_5",
+      "quote": "Each stack of Demon's Blood also increases your Armor by $s1%.",
+      "weapon_set": "Defiance",
+      "trigger_spell": 60235,
+      "gate_spell": 302581,
+      "target": "caster",
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 1475,
+      "expected": 1540.65,
+      "expected_gain": 65.65000000000009,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          800999,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "As armor_10 with five stacks of 800999: +5% of the 1313 item armor."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 704956,
+      "name": "Heart of Xoroth (Demon's Blood grows to 15 stacks from real melee hits)",
+      "variant": "stacks_real",
+      "label_suffix": "stacks_real",
+      "quote": "Allows Demon's Blood to stack $s1 additional times.",
+      "trigger_spell": 704956,
+      "gate_spell": 704956,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "attack_swings": 17,
+      "learn": [
+        800997
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 800999
+      },
+      "before_expected": 10,
+      "expected": 15,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 61000,
+      "observe_source": "704956 Effect[0] aura 107 SPELLMOD_MAX_AURA_STACKS (misc 31) BasePoints 4 + 1 = 5 ($s1) on Demon's Blood 800999 (StackAmount 10). Bloodied Blade 800997 adds one stack of 800999 per swing: 17 auto-attack swings at the dummy read 10 stacks without 704956 and 15 with it, the 60 s aura expiring between the phases (the Hellwrath 804014 stacks_real design)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 520295,
+      "name": "Burning Rage (immune to incapacitate, banish and polymorph for 6 s)",
+      "variant": "immune_lasts",
+      "label_suffix": "immune_lasts",
+      "quote": "and making you immune to incapacitate, banish, and polymorph effects for $d.",
+      "trigger_spell": 520295,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 520295
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 5700,
+      "expiry_wait_ms": 600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          5550,
+          6100
+        ],
+        "expired": [
+          6150,
+          6595
+        ]
+      },
+      "observe_source": "Burning Rage 520295 DurationIndex 32 = 6000 ms ($d). The aura on the caster reads present at 5700 ms and gone at 6200 ms of game time (the G-19 band of 10 percent: held above 5400 ms, gone below 6600 ms); the uncast before phase reads 0.",
+      "gate_spell": 520295,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 0
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 805679,
+      "name": "Black Shield (the shield lasts 30 s)",
+      "variant": "shield_lasts",
+      "label_suffix": "shield_lasts",
+      "quote": "for $805680d.",
+      "trigger_spell": 805679,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 805680
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 28500,
+      "expiry_wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          28350,
+          28900
+        ],
+        "expired": [
+          31350,
+          32000
+        ]
+      },
+      "observe_source": "Black Shield 805680 DurationIndex 9 = 30000 ms ($805680d), applied by a real cast of 805679 with one Demon's Blood stack. Present at 28500 ms, gone at 30500 ms of game time (band 10 percent: above 27000, below 33000); the uncast before phase reads 0.",
+      "gate_spell": 805679,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "phase_auras": [
+        [
+          800999,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 801063,
+      "name": "Suffuse (3 Demonfire last 9 s)",
+      "variant": "suffuse_lasts",
+      "label_suffix": "suffuse_lasts",
+      "quote": "Lasts $/1000;500906s3 sec for each Demonfire consumed.",
+      "trigger_spell": 801063,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 801064
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 8550,
+      "expiry_wait_ms": 900,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          8400,
+          8950
+        ],
+        "expired": [
+          9300,
+          9895
+        ]
+      },
+      "observe_source": "Suffuse 801063 with three Demonfire: 801064 lasts 3 x 3000 ms = 9000 ms. Present at 8550 ms, gone at 9450 ms of game time (band 10 percent: above 8100, below 9900); the uncast before phase reads 0.",
+      "gate_spell": 801063,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "phase_auras": [
+        [
+          500906,
+          3,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804345,
+      "name": "Demon's Blood (the granted aura lasts 60 s)",
+      "variant": "blood_lasts",
+      "label_suffix": "blood_lasts",
+      "quote": "and grant Demon's Blood for $800999d.",
+      "trigger_spell": 501505,
+      "target": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 800999
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 57000,
+      "expiry_wait_ms": 6000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          56850,
+          57400
+        ],
+        "expired": [
+          62850,
+          63500
+        ]
+      },
+      "observe_source": "Demon's Blood 800999 DurationIndex 3 = 60000 ms ($800999d), granted through Blood() by one real Sever 501505 hit with Bloodied Blade 800997 (the same Blood() the 804345 proc calls, AscensionXorothEvents.cpp:188-190). Present at 57000 ms, gone at 66000 ms of game time (band 10 percent: above 54000, below 66000); the uncast before phase reads 0.",
+      "gate_spell": 800997,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 300
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 800999,
+      "name": "Demon's Blood (stacks up to 10 times from real melee hits)",
+      "variant": "stack_cap",
+      "label_suffix": "stack_cap",
+      "quote": "stacking up to $u times.",
+      "trigger_spell": 800999,
+      "gate_spell": 800997,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "attack_swings": 13,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 800999
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 61000,
+      "observe_source": "Demon's Blood 800999 StackAmount 10 ($u). Bloodied Blade 800997 (learned between the phases) adds one stack of 800999 per melee swing: 13 auto-attack swings at the dummy leave 0 stacks without it and 10 (the cap, three swings over) with it, the 60 s aura expiring between the phases."
+    },
+    {
+      "spell": 520294,
+      "kind": "metric_delta",
+      "name": "Juggernaut (a real heal tick with 1 Demon's Blood stack: 57.12)",
+      "variant": "heal_event_1",
+      "label_suffix": "heal_event_1",
+      "quote": "you heal every $T2 sec for ${$m2+0+$AP*.1}, increased per Demon's Blood stack consumed.",
+      "trigger_spell": 520294,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          800999,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "caster_health_pct": 30,
+      "disable_regeneration": true,
+      "metric": "spell_heal_max",
+      "fields": {
+        "spell": 520294
+      },
+      "before_expected": 0,
+      "expected": 57.12,
+      "tolerance": 1.5,
+      "wait_ms": 2800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Juggernaut 520294 Effect[1] aura 8 PERIODIC_HEAL: (6 + attack power 416 x 0.1) x (1 + 0.2 x 1 consumed Demon's Blood stack(s), 800999 Effect[2] 19 + 1 = 20% per stack) = 57.12. The largest heal event of 520294 on the caster after one real cast (caster held at 30% health, regeneration off); no cast and no heal in the before phase."
+    },
+    {
+      "spell": 520294,
+      "kind": "metric_delta",
+      "name": "Juggernaut (a real heal tick with 5 Demon's Blood stacks: 95.2)",
+      "variant": "heal_event_5",
+      "label_suffix": "heal_event_5",
+      "quote": "you heal every $T2 sec for ${$m2+0+$AP*.1}, increased per Demon's Blood stack consumed.",
+      "trigger_spell": 520294,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          800999,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "caster_health_pct": 30,
+      "disable_regeneration": true,
+      "metric": "spell_heal_max",
+      "fields": {
+        "spell": 520294
+      },
+      "before_expected": 0,
+      "expected": 95.2,
+      "tolerance": 1.5,
+      "wait_ms": 2800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Juggernaut 520294 Effect[1] aura 8 PERIODIC_HEAL: (6 + attack power 416 x 0.1) x (1 + 0.2 x 5 consumed Demon's Blood stack(s), 800999 Effect[2] 19 + 1 = 20% per stack) = 95.2. The largest heal event of 520294 on the caster after one real cast (caster held at 30% health, regeneration off); no cast and no heal in the before phase."
+    },
+    {
+      "spell": 801063,
+      "kind": "metric_delta",
+      "name": "Suffuse (a real heal tick of 801064 with 3 Demonfire)",
+      "variant": "heal_event",
+      "label_suffix": "heal_event",
+      "quote": "Embrace your mortal body, restoring ${$801064m1*$<scalingbp>+$STA*0.1+$AP*0.05} health every $801064t1 sec, scaling with Stamina and defense rating.",
+      "trigger_spell": 801063,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          500906,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "caster_health_pct": 30,
+      "disable_regeneration": true,
+      "metric": "spell_heal_max",
+      "fields": {
+        "spell": 801064
+      },
+      "before_expected": 0,
+      "expected": 230.38,
+      "tolerance": 1.5,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Suffuse 801064 Effect[0] aura 8 PERIODIC_HEAL, EffectBasePoints 199 + die 2 = 200 to 201 scaled by $<scalingbp> plus Stamina 116 x 0.1 plus attack power 416 x 0.05 = 230.38 (the heal_amount entry's value read). The largest heal event of 801064 on the caster after one real cast with 3 Demonfire (first tick 3000 ms after the cast), caster at 30% health, regeneration off; no heal in the before phase."
+    },
+    {
+      "spell": 800999,
+      "kind": "metric_delta",
+      "name": "Demon's Blood (10 stacks raise a real heal by 10%: a Suffuse tick 230 to 253)",
+      "variant": "heal_event",
+      "label_suffix": "heal_event",
+      "quote": "Embrace your inner demon, increasing healing received by $s1%$?s302581[ and Armor by $302581s1%][], stacking up to $u times.",
+      "trigger_spell": 801063,
+      "target": "caster",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          500906,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          800999,
+          10,
+          "caster",
+          "caster"
+        ]
+      ],
+      "caster_health_pct": 30,
+      "disable_regeneration": true,
+      "metric": "spell_heal_max",
+      "fields": {
+        "spell": 801064
+      },
+      "before_expected": 230.38,
+      "expected": 253.418,
+      "tolerance": 2,
+      "wait_ms": 3500,
+      "expire_ms": 7000,
+      "void_on_cast_failure": true,
+      "observe_source": "800999 Effect[0] aura 118 MOD_HEALING_PCT, BasePoints 0 + 1 = 1 ($s1) per stack, ten stacks: +10% healing received. A real Suffuse 801063 (Demonfire 3) heals the caster by ticks of 801064 (230.38, the heal_event entry of 801063); the largest 801064 heal event reads 230 in the before phase and, with ten stacks of 800999 set in the after phase only, 230.38 x 1.10 = 253.4 (the maximum over both phases)."
+    },
+    {
+      "spell": 801042,
+      "kind": "metric_delta",
+      "name": "Flay Corpse (five heal ticks of 4% maximum health: 20%)",
+      "variant": "heal_event_total",
+      "label_suffix": "heal_event_total",
+      "quote": "and then healing you and your summons for $s2% maximum health every $t2 sec for $d.",
+      "trigger_spell": 801042,
+      "target": "caster",
+      "cast_in_before": false,
+      "setup_target": "corpse",
+      "setup_only_after": true,
+      "setup_casts": [
+        501505
+      ],
+      "corpse": {
+        "entry": 6,
+        "health": 50,
+        "distance": 3
+      },
+      "setup_wait_ms": 12000,
+      "caster_health_pct": 30,
+      "disable_regeneration": true,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 801042
+      },
+      "ratio_to_metric": {
+        "metric": "max_health",
+        "fields": {}
+      },
+      "before_expected": 0,
+      "expected": 0.2,
+      "tolerance": 0.012,
+      "wait_ms": 6000,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            801042,
+            12
+          ]
+        ]
+      },
+      "observe_source": "Flay Corpse 801042 Effect[1] aura OBS_MOD_HEALTH, BasePoints 3 + 1 = 4% ($s2) of the maximum health every 1000 ms ($t2) for 5000 ms ($d): five ticks, 20% of the maximum health. The heals of 801042 on the caster over 6000 ms after the corpse is consumed (Sever kills the corpse, the cast follows), over the maximum health; caster at 30% health, regeneration off. The control phase has no corpse and no cast: 0."
+    },
+    {
+      "spell": 801042,
+      "kind": "metric_delta",
+      "name": "Flay Corpse (exactly five heal ticks)",
+      "variant": "heal_event_count",
+      "label_suffix": "heal_event_count",
+      "quote": "and then healing you and your summons for $s2% maximum health every $t2 sec for $d.",
+      "trigger_spell": 801042,
+      "target": "caster",
+      "cast_in_before": false,
+      "setup_target": "corpse",
+      "setup_only_after": true,
+      "setup_casts": [
+        501505
+      ],
+      "corpse": {
+        "entry": 6,
+        "health": 50,
+        "distance": 3
+      },
+      "setup_wait_ms": 12000,
+      "caster_health_pct": 30,
+      "disable_regeneration": true,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 801042
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 6500,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            801042,
+            12
+          ]
+        ]
+      },
+      "observe_source": "Flay Corpse 801042: 1000 ms ticks for 5000 ms: five heal events of 801042 on the caster over 6500 ms after the cast (a longer wait than the aura would add none, a shorter one fewer); the control phase has no corpse and no cast: 0."
+    },
+    {
+      "spell": 704991,
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "name": "Hellstriker (a critical Gore keeps Hellrider up 2 s past its 12 s end)",
+      "variant": "crit_extends_presence",
+      "label_suffix": "crit_extends_presence",
+      "quote": "Direct critical strikes now increase the duration of Hellrider on you by $/1000;680727s1 sec.",
+      "trigger_spell": 680944,
+      "gate_spell": 704991,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "force_crit": "melee",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "setup_casts": [
+        803889
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 3000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500906,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 803889
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 10500,
+      "expiry_wait_ms": 700,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          10300,
+          10800
+        ],
+        "expired": [
+          11000,
+          11500
+        ]
+      },
+      "game_time_anchor": {
+        "setup_spell": 803889,
+        "after": [
+          13450,
+          13950
+        ],
+        "expired": [
+          14150,
+          14650
+        ],
+        "source": "Hellrider 803889 with one Demonfire consumed lasts 12000 ms (DurationIndex 1 = 10000 ms x 1.2, the duration_1_demonfire entry). A forced-critical Gore 680944 3000 ms after the cast adds 680727 Effect[0] BasePoints 1999 + 1 = 2000 ms ($/1000;680727s1): the aura ends 14000 ms after the Hellrider cast (remaining 9000 + 2000 = 11000, below the 12000 maximum). Present 13450..13950 ms after the Hellrider cast (past the 12000 ms end) and gone 14150..14650 ms; the extension lies between 1450 and 2650 ms. The before phase casts nothing (0)."
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Hellrider 803889 with one Demonfire consumed lasts 12000 ms (DurationIndex 1 = 10000 ms x 1.2, the duration_1_demonfire entry). A forced-critical Gore 680944 3000 ms after the cast adds 680727 Effect[0] BasePoints 1999 + 1 = 2000 ms ($/1000;680727s1): the aura ends 14000 ms after the Hellrider cast (remaining 9000 + 2000 = 11000, below the 12000 maximum). Present 13450..13950 ms after the Hellrider cast (past the 12000 ms end) and gone 14150..14650 ms; the extension lies between 1450 and 2650 ms. The before phase casts nothing (0)."
+    },
+    {
+      "spell": 704991,
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "name": "Hellstriker (the extension cannot take Hellrider past its 12 s maximum)",
+      "variant": "cap_presence",
+      "label_suffix": "cap_presence",
+      "quote": "@ext:Duration cannot exceed maximum duration.:ext@",
+      "trigger_spell": 680944,
+      "gate_spell": 704991,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "force_crit": "melee",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "setup_casts": [
+        803889
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500906,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 803889
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 11700,
+      "expiry_wait_ms": 600,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          11500,
+          12000
+        ],
+        "expired": [
+          12100,
+          12600
+        ]
+      },
+      "game_time_anchor": {
+        "setup_spell": 803889,
+        "after": [
+          12100,
+          12400
+        ],
+        "expired": [
+          12600,
+          13000
+        ],
+        "source": "Hellrider 803889 with one Demonfire consumed lasts 12000 ms (maximum duration 12000 ms). A forced-critical Gore 500 ms after the cast would add 2000 ms to the remaining 11500 ms (13500 ms): capped at the maximum, the aura ends 12500 ms after the Hellrider cast (12000 ms from its start, reset at the crit 500 ms in); uncapped it would end at 14000 ms. Present 12100..12400 ms after the Hellrider cast (past the 12000 ms natural end, so the hit extended it) and gone 12600..13000 ms (the uncapped end 14000 ms is excluded). The before phase casts nothing (0)."
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Hellrider 803889 with one Demonfire consumed lasts 12000 ms (maximum duration 12000 ms). A forced-critical Gore 500 ms after the cast would add 2000 ms to the remaining 11500 ms (13500 ms): capped at the maximum, the aura ends 12500 ms after the Hellrider cast (12000 ms from its start, reset at the crit 500 ms in); uncapped it would end at 14000 ms. Present 12100..12400 ms after the Hellrider cast (past the 12000 ms natural end, so the hit extended it) and gone 12600..13000 ms (the uncapped end 14000 ms is excluded). The before phase casts nothing (0)."
+    },
+    {
+      "spell": 503365,
+      "kind": "metric_delta",
+      "name": "Chainwhip (the silence on a Humanoid holds at 2.0 s and is gone at 2.5 s)",
+      "variant": "silence_presence",
+      "label_suffix": "silence_presence",
+      "quote": "and silencing them for $d, generating a large amount of threat.",
+      "trigger_spell": 503365,
+      "gate_spell": 503365,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "target_entry": 6,
+      "measure_actor": "dummy",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 503365,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 1900,
+      "expiry_wait_ms": 600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          1800,
+          2150
+        ],
+        "expired": [
+          2400,
+          2750
+        ]
+      },
+      "observe_source": "Chainwhip 503365 Effect[2] aura 27 MOD_SILENCE, DurationIndex 39 = 2000 ms ($d). The strike lands about 200 ms after the cast (the silence entry read 1750 ms remaining 400 ms after the cast), so the aura on the Kobold Vermin 6 ends about 2200 ms after the cast: present 1800..2150 ms after the trigger cast (at or past the stated 2000 ms less the flight) and gone 2400..2750 ms (more than 10 percent over the stated end excluded as the G-19 band). The before phase casts nothing (0)."
+    },
+    {
+      "kind": "cost_gate",
+      "spell": 704185,
+      "name": "Chain Warden (Chains of Malice cooldown -30 sec)",
+      "variant": "cooldown_gate",
+      "label_suffix": "cooldown_gate",
+      "quote": "Reduces the cooldown of Chains of Malice$?s706935[and Chains of Xoroth,][] by $/1000;s3 sec,",
+      "gated_spell": 803185,
+      "resource": "cooldown",
+      "reduction": 30000,
+      "margin_ms": 500,
+      "target": "dummy",
+      "weapon_set": "War",
+      "cast_power": 1000,
+      "dummy_distance": 8.0,
+      "cast_auras": [
+        {
+          "spell": 803185,
+          "auras": [
+            823764
+          ],
+          "reason": "precondition fixture: 823764 prevents full resist on Chains of Malice periodic and stun effects"
+        }
+      ],
+      "observe_source": "704185 Effect[2] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER SPELLMOD_COOLDOWN (misc 11) BasePoints -30001 + 1 = -30000 ms ($/1000;s3 = 30 sec), class mask word 2 = 1 on Chains of Malice 803185 (RecoveryTime 90000 ms, Spell.dbc). Arms timed from a priming cast: an attempt 60500 ms later without the passive (refused), 60500 ms later with it (goes through), and 59500 ms later with it (refused)."
+    },
+    {
+      "spell": 805669,
+      "kind": "metric_delta",
+      "name": "Demon Heart (generates 50 Rage)",
+      "variant": "rage",
+      "label_suffix": "rage",
+      "quote": "and $/10;s2 Rage.",
+      "trigger_spell": 805669,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 0,
+      "disable_regeneration": true,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 805669,
+        "power": 1
+      },
+      "before_expected": 0,
+      "expected": 500,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Demon Heart 805669 Effect[1] SPELL_EFFECT_ENERGIZE Rage (MiscValue 1), BasePoints 499 + 1 = 500 raw = 50 Rage ($/10;s2). The energize log of 805669 on the Rage power after one real cast at 0 Rage (regeneration off); no cast in the before phase."
+    },
+    {
+      "spell": 807730,
+      "kind": "metric_delta",
+      "name": "Demonic Power (threat generated +180% with Physical)",
+      "variant": "threat_physical",
+      "label_suffix": "threat_physical",
+      "quote": "Your inner demon radiates from within, increasing your threat generated by $s1%, plus an additional ${$m3-$m1}% with Fire spells and abilities.",
+      "trigger_spell": 807730,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "metric": "threat_multiplier",
+      "fields": {
+        "school_mask": 1
+      },
+      "before_expected": 1.0,
+      "expected": 2.8,
+      "tolerance": 0.001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "807730 Effect[0] aura 10 SPELL_AURA_MOD_THREAT, MiscValue 123 (every school but Fire), BasePoints 179 + 1 = +180% ($s1). The caster's threat multiplier for the Physical mask (1) before and after a real learn: 1.0 then 2.8."
+    },
+    {
+      "spell": 807730,
+      "kind": "metric_delta",
+      "name": "Demonic Power (threat generated +230% with Fire: 50 points more)",
+      "variant": "threat_fire",
+      "label_suffix": "threat_fire",
+      "quote": "Your inner demon radiates from within, increasing your threat generated by $s1%, plus an additional ${$m3-$m1}% with Fire spells and abilities.",
+      "trigger_spell": 807730,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "metric": "threat_multiplier",
+      "fields": {
+        "school_mask": 4
+      },
+      "before_expected": 1.0,
+      "expected": 3.3,
+      "tolerance": 0.001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "807730 Effect[2] aura 10 SPELL_AURA_MOD_THREAT, MiscValue 4 (Fire), BasePoints 229 + 1 = +230% ($m3): 50 points above Effect[0] (180, $m1), the ${$m3-$m1}% of the tooltip. The caster's threat multiplier for the Fire mask (4) before and after a real learn: 1.0 then 3.3."
+    },
+    {
+      "spell": 680723,
+      "kind": "metric_delta",
+      "name": "Brute Strength (Flesh Hook reaches 5 yd further)",
+      "variant": "range_501490",
+      "label_suffix": "range_501490",
+      "quote": "and increases the range of Flesh Hook, Chains of Malice, and Chainwhip by $s2 yds.",
+      "trigger_spell": 501490,
+      "gate_spell": 680723,
+      "target": "dummy",
+      "dummy_distance": 33,
+      "cast_power": 1000,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 501490
+      },
+      "before_expected": 97,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 600,
+      "expire_ms": 3000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "680723 Effect[1] aura 107 SPELLMOD_RANGE (misc 5) BasePoints 4 + 1 = 5 yd ($s2), class mask word 3 = 4718592 on Flesh Hook 501490 (Spell.dbc range 30 yd). The dummy stands 33 yd away, beyond the 30 yd range (plus the combat reaches) and inside it plus 5: the cast is refused out of range (97) before the learn and goes through (0) after it."
+    },
+    {
+      "spell": 680723,
+      "kind": "metric_delta",
+      "name": "Brute Strength (Chains of Malice reaches 5 yd further)",
+      "variant": "range_803185",
+      "label_suffix": "range_803185",
+      "quote": "and increases the range of Flesh Hook, Chains of Malice, and Chainwhip by $s2 yds.",
+      "trigger_spell": 803185,
+      "gate_spell": 680723,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1000,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 803185
+      },
+      "before_expected": 97,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 600,
+      "expire_ms": 3000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "680723 Effect[1] aura 107 SPELLMOD_RANGE (misc 5) BasePoints 4 + 1 = 5 yd ($s2), class mask word 3 = 4718592 on Chains of Malice 803185 (Spell.dbc range 15 yd). The dummy stands 20 yd away, beyond the 15 yd range (plus the combat reaches) and inside it plus 5: the cast is refused out of range (97) before the learn and goes through (0) after it."
+    },
+    {
+      "spell": 680723,
+      "kind": "metric_delta",
+      "name": "Brute Strength (Chainwhip reaches 5 yd further)",
+      "variant": "range_503365",
+      "label_suffix": "range_503365",
+      "quote": "and increases the range of Flesh Hook, Chains of Malice, and Chainwhip by $s2 yds.",
+      "trigger_spell": 503365,
+      "gate_spell": 680723,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1000,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 503365
+      },
+      "before_expected": 97,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 600,
+      "expire_ms": 3000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "680723 Effect[1] aura 107 SPELLMOD_RANGE (misc 5) BasePoints 4 + 1 = 5 yd ($s2), class mask word 3 = 4718592 on Chainwhip 503365 (Spell.dbc range 15 yd). The dummy stands 20 yd away, beyond the 15 yd range (plus the combat reaches) and inside it plus 5: the cast is refused out of range (97) before the learn and goes through (0) after it."
+    },
+    {
+      "spell": 704185,
+      "kind": "count",
+      "name": "Chain Warden (Chainwhip strikes 2 additional enemies)",
+      "variant": "extra_503365",
+      "label_suffix": "extra_503365",
+      "quote": "and allows Flesh Hook and Chainwhip to strike up to $s2 additional enemies near your primary target.",
+      "expected": 2,
+      "target_rank": 503365,
+      "weapon_set": "War",
+      "radius": 10.0,
+      "repeats": 5,
+      "radius_reason": "Chainwhip 503365 is a melee-class chain (EffectChainTarget 1): Spell::SearchChainTargets takes a jump radius of 10 yd for SPELL_DAMAGE_CLASS_MELEE (Spell.cpp:2210-2213). Effect[1] of 704185 aura 107 SPELLMOD_JUMP_TARGETS (misc 17) BasePoints 1 + 1 = 2 ($s2) adds the targets. The extra dummies stand within 10 yd of the primary."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 803185,
+      "weapon_set": "War",
+      "trigger_spell": 803185,
+      "target": "dummy",
+      "dummy_distance": 8.0,
+      "cast_power": 1000,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "name": "Chains of Malice (the stun lasts 5 s)",
+      "variant": "stun_lasts",
+      "label_suffix": "stun_lasts",
+      "quote": "stunning them and dragging them with you for $d.",
+      "measure_actor": "dummy",
+      "gate_spell": 803185,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 803185
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 4550,
+      "expiry_wait_ms": 900,
+      "game_time": {
+        "after": [
+          4400,
+          4950
+        ],
+        "expired": [
+          5300,
+          5850
+        ]
+      },
+      "observe_source": "Chains of Malice 803185 DurationIndex 28 = 5000 ms ($d), Effect[2] aura 12 SPELL_AURA_MOD_STUN. The aura 803185 on the dummy 8 yd from the Knight: present at 4550 ms and gone at 5450 ms of game time (band 10 percent: from 4500 to 5500); the uncast before phase reads 0."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 706566,
+      "weapon_set": "War",
+      "trigger_spell": 801063,
+      "gate_spell": 706566,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "name": "Suffusion of Essence (Suffuse lasts 5 s per Demonfire: 15 s with 3)",
+      "variant": "suffuse_plus",
+      "label_suffix": "suffuse_plus",
+      "quote": "Increases the duration of Suffuse by $/1000;s1 sec for each Demonfire consumed.",
+      "phase_auras": [
+        [
+          500906,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 801064
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 14550,
+      "expiry_wait_ms": 900,
+      "game_time": {
+        "after": [
+          14400,
+          14950
+        ],
+        "expired": [
+          15300,
+          15850
+        ]
+      },
+      "observe_source": "Suffuse 801063 with three Demonfire lasts 3 x 3000 ms = 9000 ms (the suffuse_lasts entry); 706566 Effect[0] aura 107 SPELLMOD_DURATION (misc 23) BasePoints 1999 + 1 = 2000 ms ($/1000;s1) per Demonfire adds 3 x 2000 ms: 801064 lasts 15000 ms. Present at 14550 ms, gone at 15450 ms of game time (band 10 percent: from 13500 to 16500); the uncast before phase reads 0."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 803185,
+      "weapon_set": "War",
+      "trigger_spell": 803185,
+      "target": "dummy",
+      "dummy_distance": 8.0,
+      "cast_power": 1000,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "name": "Chains of Malice (the damage ticks every 1 sec: 3 ticks in 2550 ms)",
+      "variant": "ticks_2550",
+      "label_suffix": "ticks_2550",
+      "quote": "Every $t1 sec,",
+      "measure_actor": "caster",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 803185,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "wait_ms": 2550,
+      "observe_source": "Chains of Malice 803185 Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectAmplitude 1000 ms ($t1 = 1 sec). The damage events of 803185 on the dummy 2550 ms after the cast, read at two times 1000 ms apart: the count rises by one per second (a 2000 ms period would add one per two seconds, a 500 ms period two per second); the uncast before phase reads 0."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 803185,
+      "weapon_set": "War",
+      "trigger_spell": 803185,
+      "target": "dummy",
+      "dummy_distance": 8.0,
+      "cast_power": 1000,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "name": "Chains of Malice (the damage ticks every 1 sec: 4 ticks in 3550 ms)",
+      "variant": "ticks_3550",
+      "label_suffix": "ticks_3550",
+      "quote": "Every $t1 sec,",
+      "measure_actor": "caster",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 803185,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 4,
+      "wait_ms": 3550,
+      "observe_source": "Chains of Malice 803185 Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectAmplitude 1000 ms ($t1 = 1 sec). The damage events of 803185 on the dummy 3550 ms after the cast, read at two times 1000 ms apart: the count rises by one per second (a 2000 ms period would add one per two seconds, a 500 ms period two per second); the uncast before phase reads 0."
     }
   ],
   "player_observations": [],
