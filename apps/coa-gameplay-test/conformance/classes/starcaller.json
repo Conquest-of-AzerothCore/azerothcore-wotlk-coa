@@ -6682,6 +6682,236 @@
       },
       "setup_wait_ms": 1600,
       "observe_source": "AscensionStarcaller.cpp:244-245 Chance(player, 802680) after a consumed star (ProcChance 15, Spell.dbc), then Cast(player, player, 802681). Each cycle: a real Starburst applies one star, a real Starsweep consumes it (the 804995 hit is the trial) and the Blade of the Moon aura cast 802681 is the event."
+    },
+    {
+      "spell": 704788,
+      "name": "Tyrande's Guidance (Starburst critical strike chance +10%)",
+      "variant": "crit_gain",
+      "quote": "Increases the critical strike chance of your",
+      "trigger_spell": 60235,
+      "gate_spell": 704788,
+      "target": "caster",
+      "select_dummy": true,
+      "learn": [
+        801996
+      ],
+      "metric": "spell_done_crit_chance_scripted",
+      "fields": {
+        "spell": 801996,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "expected_gain": 10,
+      "tolerance": 0.05,
+      "observe_source": "704788 Effect[0] is turned into a dummy by the contract (AscensionStarcallerContracts.cpp:228-229); AscensionStarcallerAbilities.cpp:219-223 OnSpellCritChance adds 10 to Starburst 801996 while 704788 is on the caster. The scripted crit probe of Starburst reads +10 after the learn.",
+      "kind": "metric_delta",
+      "label_suffix": "crit_gain",
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 704788,
+      "name": "Tyrande's Guidance (no crit gain on Starsweep)",
+      "variant": "other_spell",
+      "quote": "Increases the critical strike chance of your",
+      "trigger_spell": 60235,
+      "gate_spell": 704788,
+      "target": "caster",
+      "select_dummy": true,
+      "learn": [
+        806811
+      ],
+      "metric": "spell_done_crit_chance_scripted",
+      "fields": {
+        "spell": 806811,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "expected_gain": 0,
+      "tolerance": 0.05,
+      "observe_source": "Negative partner of crit_gain: the hook names Starburst 801996 only, so Starsweep 806811 gains 0.",
+      "kind": "metric_delta",
+      "label_suffix": "other_spell",
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 680791,
+      "name": "Lunar Knight (Starsweep critical strike chance +20%)",
+      "variant": "crit_gain",
+      "quote": "and their chance to critically strike by $s2%.",
+      "trigger_spell": 60235,
+      "gate_spell": 680791,
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 806811,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 20,
+      "expected_gain": 20,
+      "tolerance": 0.0001,
+      "observe_source": "680791 Effect[1] aura 108 misc 7 (SPELLMOD_CRIT_CHANCE) BasePoints 19 + 1 = 20% ($s2) on the Moonblade and Starsweep class mask (SpellFamilyFlags[2] 64).",
+      "kind": "metric_delta",
+      "label_suffix": "crit_gain",
+      "target": "caster",
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 704792,
+      "name": "Starburst Invigoration (Energy regeneration +15%)",
+      "variant": "energy_regen",
+      "quote": "Increases your Energy regeneration by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 704792,
+      "metric": "power",
+      "fields": {
+        "power": 3
+      },
+      "phase_power": [
+        3,
+        0,
+        0
+      ],
+      "before_expected": 30,
+      "expected": 34.5,
+      "expected_ratio": 1.15,
+      "tolerance": 0.05,
+      "wait_ms": 5000,
+      "observe_source": "704792 Effect[0] aura 110 SPELL_AURA_MOD_POWER_REGEN_PERCENT misc 3 (energy), BasePoints 14 + 1 = 15% ($s1). Energy set to 0 before each phase's cast, read after 5000 ms of regeneration: the ratio after / before 1.15 (energy regenerates in whole points, so within 0.05).",
+      "kind": "metric_delta",
+      "label_suffix": "energy_regen",
+      "target": "caster",
+      "expire_ms": 500,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 704785,
+      "name": "Shrouded Stars (the delayed damage is taken over 10 sec)",
+      "variant": "delay_ticks",
+      "quote": "instead taking it over $954791d.",
+      "trigger_spell": 60235,
+      "gate_spell": 704785,
+      "measure_actor": "caster",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 954791,
+        "caster": "caster",
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 320,
+      "tolerance": 2,
+      "wait_ms": 12000,
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 300,
+        "after_trigger_ms": 500
+      },
+      "observe_source": "AscensionStarcallerAuras.cpp:221-225 delays 30% of a non-periodic magic hit (320 of the 1067 left after the -3%) through Magic Stagger 954791 (Effect[0] aura 3 periodic damage, amplitude 1000 ms, DurationIndex 1). The periodic damage of 954791 summed over 12 s reads the 320 delayed.",
+      "kind": "metric_delta",
+      "label_suffix": "delay_ticks",
+      "target": "caster",
+      "expire_ms": 500,
+      "void_on_cast_failure": true
+    },
+    {
+      "kind": "cost_gate",
+      "spell": 503637,
+      "name": "Dance In The Starlight (Blanket of Stars cooldown -10 sec)",
+      "quote": "Reduces the cooldown of Blanket of Stars by $/1000;s1 sec.",
+      "gated_spell": 804381,
+      "resource": "cooldown",
+      "reduction": 10000,
+      "target": "caster",
+      "margin_ms": 500,
+      "observe_source": "804381 RecoveryTime 35000 ms; 503637 Effect[0] aura 107 misc 11 (SPELLMOD_COOLDOWN) BasePoints -10001: -10000 ms. Blanket of Stars is cast, then attempted again 500 ms past 25000 ms with and 500 ms before it with the passive (refused), and 34 s without (refused)."
+    },
+    {
+      "spell": 801996,
+      "name": "Starburst (a consumed Scattered Star cuts its remaining cooldown by 2 sec)",
+      "variant": "star_cooldown",
+      "quote": "Consuming a",
+      "trigger_spell": 801996,
+      "target": "dummy",
+      "cast_in_before": false,
+      "measure_actor": "caster",
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 801996
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "learn": [
+        806811
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 806811,
+          "delay_ms": 1500,
+          "target": "dummy"
+        }
+      ],
+      "before_expected": 0,
+      "expected": 16000,
+      "tolerance": 700,
+      "wait_ms": 500,
+      "observe_source": "801996 RecoveryTime 20000 ms; 804994 Effect[2] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN BasePoints -2001 on Starburst: -2000 ms per star consumed. Starburst applies one star; 1500 ms later a real Starsweep consumes it; the remaining Starburst cooldown 500 ms after that is 20000 - 2000 - about 2000 elapsed = 16000.",
+      "kind": "metric_delta",
+      "label_suffix": "star_cooldown",
+      "expire_ms": 500,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 804386,
+      "name": "Command (taunts the enemy)",
+      "variant": "taunt",
+      "quote": "Taunt an enemy to attack you for $d.",
+      "trigger_spell": 804386,
+      "target": "dummy",
+      "cast_in_before": false,
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 804386
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "cast_power": 2000,
+      "observe_source": "804386 Effect[0] SPELL_EFFECT_ATTACK_ME, Effect[1] aura 11 (taunt) on the target: the aura 804386 is on the dummy after the cast.",
+      "kind": "metric_delta",
+      "label_suffix": "taunt",
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500
     }
   ],
   "player_observations": [],
