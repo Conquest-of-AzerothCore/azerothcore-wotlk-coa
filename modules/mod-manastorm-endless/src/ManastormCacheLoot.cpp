@@ -7,6 +7,7 @@
 #include "Item.h"
 #include "ItemScript.h"
 #include "ItemTemplate.h"
+#include "LootItemStorage.h"
 #include "LootMgr.h"
 #include "Map.h"
 #include "ObjectMgr.h"
@@ -238,11 +239,16 @@ namespace
             releasedStage);
     }
 
+    bool IsStageTrackedManastormCache(uint32 itemEntry)
+    {
+        return ManastormRewards::Instance().IsCacheItemEntry(itemEntry) ||
+            ManastormReleaseStage::RequiredStage(itemEntry) > 0;
+    }
+
     bool IsManastormCacheLockedByReleaseStage(uint32 cacheItemEntry)
     {
         return ManastormModuleConfig::Enabled() &&
             ManastormModuleConfig::FollowReleaseStage() &&
-            ManastormRewards::Instance().IsCacheItemEntry(cacheItemEntry) &&
             ManastormReleaseStage::RequiredStage(cacheItemEntry) > ManastormModuleConfig::ReleaseStage();
     }
 
@@ -262,6 +268,47 @@ namespace
         }
 
         return entry.AllowedForPlayer(lootOwner, loot.sourceWorldObjectGUID);
+    }
+
+    void SanitizeStoredManastormCacheLoot(Player* player, Item* item)
+    {
+        if (!player || !item || !ManastormModuleConfig::Enabled() || !ManastormModuleConfig::FollowReleaseStage())
+            return;
+
+        if (!IsStageTrackedManastormCache(item->GetEntry()))
+            return;
+
+        uint32 const effectiveStage = ManastormModuleConfig::ReleaseStage();
+        if (effectiveStage >= RaidRelease::AllReleased)
+            return;
+
+        Loot& loot = item->loot;
+        loot.containerGUID = item->GetGUID();
+        if (!item->m_lootGenerated && !sLootItemStorage->LoadStoredLoot(item, player))
+            return;
+
+        if (loot.items.empty())
+            return;
+
+        for (LootItem& entry : loot.items)
+        {
+            if (entry.is_looted || entry.needs_quest)
+                continue;
+
+            ItemTemplate const* proto = sObjectMgr->GetItemTemplate(entry.itemid);
+            if (IsItemAllowedForManastormStage(proto, effectiveStage))
+                continue;
+
+            LOG_WARN("module.manastorm.endless",
+                "Filtered stored item {} ('{}', ilvl {}) from Manastorm cache {} at release stage {} (maxIlvl={}).",
+                entry.itemid, proto ? proto->Name1 : "", proto ? proto->ItemLevel : 0, item->GetEntry(),
+                effectiveStage, RaidRelease::MaxClassicLootItemLevel(effectiveStage));
+
+            if ((entry.is_counted || WasItemCountedInUnlooted(entry, proto, loot, player)) && loot.unlootedCount > 0)
+                --loot.unlootedCount;
+            entry.is_looted = true;
+            sLootItemStorage->RemoveStoredLootItem(item->GetGUID(), entry.itemid, entry.count, &loot, entry.itemIndex);
+        }
     }
 
     class item_manastorm_cache final :
@@ -291,6 +338,7 @@ namespace
                 player->IsAlive() &&
                 !player->IsInCombat())
             {
+                SanitizeStoredManastormCacheLoot(player, item);
                 player->SendLoot(
                     item->GetGUID(),
                     LOOT_CORPSE);
@@ -308,13 +356,19 @@ namespace
 
         bool OnPlayerBeforeOpenItem(Player* player, Item* item) override
         {
-            if (!player || !item || !IsManastormCacheLockedByReleaseStage(item->GetEntry()))
+            if (!player || !item)
                 return true;
 
-            player->SendEquipError(EQUIP_ERR_CANT_DO_RIGHT_NOW, item, nullptr);
-            player->SendLootRelease(item->GetGUID());
-            player->SendSystemMessage("This Manastorm Cache is not released yet.");
-            return false;
+            if (IsManastormCacheLockedByReleaseStage(item->GetEntry()))
+            {
+                player->SendEquipError(EQUIP_ERR_CANT_DO_RIGHT_NOW, item, nullptr);
+                player->SendLootRelease(item->GetGUID());
+                player->SendSystemMessage("This Manastorm Cache is not released yet.");
+                return false;
+            }
+
+            SanitizeStoredManastormCacheLoot(player, item);
+            return true;
         }
     };
 
@@ -343,7 +397,7 @@ namespace
                 if (!ManastormModuleConfig::Enabled() || !ManastormModuleConfig::FollowReleaseStage())
                     return;
                 Item const* container = lootOwner->GetItemByGuid(loot->containerGUID);
-                if (!container || !ManastormRewards::Instance().IsCacheItemEntry(container->GetEntry()))
+                if (!container || !IsStageTrackedManastormCache(container->GetEntry()))
                     return;
                 effectiveStage = ManastormModuleConfig::ReleaseStage();
             }
@@ -475,9 +529,8 @@ namespace
                     loot.containerGUID);
 
             if (!container ||
-                !ManastormRewards::Instance()
-                    .IsCacheItemEntry(
-                        container->GetEntry()))
+                !IsStageTrackedManastormCache(
+                    container->GetEntry()))
             {
                 return true;
             }
