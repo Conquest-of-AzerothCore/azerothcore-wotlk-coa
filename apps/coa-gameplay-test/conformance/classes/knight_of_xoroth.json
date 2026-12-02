@@ -11666,6 +11666,148 @@
       "expire_ms": 13000,
       "void_on_cast_failure": true,
       "observe_source": "805677 Effect[0] SPELL_EFFECT_TRIGGER_SPELL 706752 on every owned Hellfire Imp 50301 within the radius (AscensionXorothSummons.cpp Sacrifice: the imp is killed by the cast and stays in the world as a creature corpse). The dead creatures of entry 50301 near the caster read 0 before the cast (the imp of the before phase is alive, then gone at its 12 s expiry) and 1 after the sacrifice of one imp."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804879,
+      "name": "Legion's Presence (the aura reaches an ally at 27.5 yd, not one at 28.5 yd)",
+      "variant": "radius",
+      "label_suffix": "radius",
+      "quote": "Emanate an aura to all party and raid members within $a1 yds for $d,",
+      "trigger_spell": 804879,
+      "gate_spell": 804879,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "ally",
+      "metric": "aura",
+      "fields": {
+        "spell": 804879
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 2,
+        "arms": [
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "aura",
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "ally2 stands 28.5 yd from the caster, 0.5 yd beyond the edge 25 + 1.5 + 1.5 = 28 yd (IsWithinDistInMap with both object sizes, AnyGroupedUnitInObjectRangeCheck, SpellAuras.cpp:2938 and GridNotifiers.h:1051); a radius 10% high (27.5 yd, edge 30.5) would reach it",
+            "fields": {
+              "spell": 804879
+            }
+          },
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "distance_2d",
+            "before_expected": 27.5,
+            "expected": 27.5,
+            "tolerance": 0.25,
+            "source": "ally_offsets moves ally 27.5 yd along x from the shared spawn, dz 0; the caster stays",
+            "fields": {
+              "target": "caster"
+            }
+          },
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "distance_2d",
+            "before_expected": 28.5,
+            "expected": 28.5,
+            "tolerance": 0.25,
+            "source": "ally_offsets moves ally2 28.5 yd along x from the shared spawn, dz 0; the caster stays",
+            "fields": {
+              "target": "caster"
+            }
+          },
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "combat_reach",
+            "before_expected": 1.5,
+            "expected": 1.5,
+            "tolerance": 0.01,
+            "source": "the ally's combat reach, an object size term of the edge (GetObjectSize = UNIT_FIELD_COMBATREACH, Player.h:1110): 1.5; a read off 1.5 voids the trial",
+            "precondition": true
+          },
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "combat_reach",
+            "before_expected": 1.5,
+            "expected": 1.5,
+            "tolerance": 0.01,
+            "source": "the ally2's combat reach, an object size term of the edge: 1.5; a read off 1.5 voids the trial",
+            "precondition": true
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "combat_reach",
+            "before_expected": 1.5,
+            "expected": 1.5,
+            "tolerance": 0.01,
+            "source": "the caster's combat reach, the other object size term of the edge: 1.5; a read off 1.5 voids the trial",
+            "precondition": true
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 27.5,
+        "ally2": 28.5
+      },
+      "observe_source": "804879 Legion's Presence: Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_RAID aura 136 with SpellRadius index 20 = 25 yd ($a1), SpellDuration index 8 = 15000 ms ($d). The aura 804879 is read on ally (27.5 yd) before the learn (no cast in the control) and after it, and on ally2 (28.5 yd): absent. Edge 25 + 1.5 + 1.5 = 28 yd (the AreaAura search: IsWithinDistInMap adds both combat reaches); a radius 10% low (22.5 yd, edge 25.5) would miss the ally at 27.5 yd, one 10% high (27.5 yd, edge 30.5) would reach the ally2 at 28.5 yd."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804879,
+      "name": "Legion's Presence (the aura lasts 15 sec)",
+      "variant": "lasts",
+      "label_suffix": "lasts",
+      "quote": "Emanate an aura to all party and raid members within $a1 yds for $d,",
+      "trigger_spell": 804879,
+      "gate_spell": 804879,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 804879
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 14200,
+      "expire_ms": 500,
+      "expiry_wait_ms": 1700,
+      "game_time": {
+        "after": [
+          14050,
+          14400
+        ],
+        "expired": [
+          15800,
+          16200
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "804879 Legion's Presence: Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_RAID aura 136 with SpellRadius index 20 = 25 yd ($a1), SpellDuration index 8 = 15000 ms ($d). The aura 804879 on the caster reads 1 at 14.2 s and 0 at 15.9 s after the cast, 0 before the spell is learned."
     }
   ],
   "player_observations": [],
