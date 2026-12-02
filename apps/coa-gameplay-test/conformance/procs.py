@@ -862,11 +862,10 @@ def trials_step(entry: dict, label: str) -> dict:
 def attempt_auras(entry: dict) -> list[dict]:
     auras = entry.get('attempt_auras', [])
     from proc_avoided import AVOIDED
-    stacked_taken_hit = entry['trigger']['action'] == TAKEN_HIT and entry.get('event_metric') == 'aura_stacks'
     active_attack = entry['trigger']['action'] == ATTACK and casts_self_buff(entry)
-    if auras and entry['trigger']['action'] not in (CAST, AVOIDED) and not stacked_taken_hit and not active_attack:
-        raise ValueError(f'Proc {entry["aura"]} sets attempt_auras without a cast, an avoided trigger, an active '
-                         f'attack self-buff or a taken_hit trigger with aura_stacks events')
+    if auras and entry['trigger']['action'] not in (CAST, AVOIDED, TAKEN_HIT) and not active_attack:
+        raise ValueError(f'Proc {entry["aura"]} sets attempt_auras without a cast, an avoided, a taken_hit trigger or '
+                         f'an active attack self-buff')
     for aura in auras:
         if set(aura) - {'target'} != {'spell', 'stacks', 'source'} or not isinstance(aura['stacks'], int) \
                 or aura['stacks'] < 0:
@@ -1061,8 +1060,9 @@ def counts_summons(entry: dict) -> bool:
 
 
 def checked_summon_entry(entry: dict) -> None:
-    if entry['trigger']['action'] != CAST or entry.get('event_actor') or entry.get('extra_event_terms'):
-        raise ValueError(f'Proc {entry["aura"]} counts summons, which needs a cast trigger and no other event terms')
+    if entry['trigger']['action'] not in (CAST, ATTACK) or entry.get('event_actor') or entry.get('extra_event_terms'):
+        raise ValueError(f'Proc {entry["aura"]} counts summons, which needs a cast or attack trigger and no other '
+                         f'event terms')
     if not isinstance(entry.get('event_entry'), int) or entry['event_entry'] <= 0:
         raise ValueError(f'Proc {entry["aura"]} counts summons of a positive creature event_entry')
 

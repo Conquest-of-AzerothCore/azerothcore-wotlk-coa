@@ -2317,11 +2317,23 @@ class TakenHitStackEventsTest(unittest.TestCase):
             with self.subTest(change=change), self.assertRaises(ValueError):
                 proc_plan(load_fixture_class_file(23), self.entry(**change))
 
-    def test_attempt_auras_on_a_taken_hit_trigger_need_stack_events(self):
+    def test_attempt_auras_on_a_taken_hit_trigger_allow_cast_and_stack_events(self):
         from procs import attempt_auras
         self.assertEqual([step['spell'] for step in attempt_auras(self.entry())], [self.STACK, self.CONDITION])
+        self.assertEqual([step['spell'] for step in attempt_auras(self.entry(event_metric='spell_cast_count'))],
+                         [self.STACK, self.CONDITION])
         with self.assertRaises(ValueError):
-            attempt_auras(self.entry(event_metric='spell_cast_count'))
+            attempt_auras({**self.entry(), 'trigger': {'action': 'attack', 'spell': 0}})
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+    def test_an_attack_trigger_can_count_summon_events(self):
+        entry = {**templar_proc(WARRIOR_OF_DAWN), 'event_metric': 'owned_creature_summon_count', 'event_entry': 999299}
+        scenario, [expectation] = proc_scenario(CLASS_FILE, entry)
+        run.validate(scenario, run.SIMULATED_CLOCK)
+        reads = [step for step in scenario['steps'] if step.get('metric') == 'owned_creature_summon_count']
+        self.assertEqual(len(reads), 1)
+        self.assertEqual(reads[0]['entry'], 999299)
+        self.assertEqual(expectation.model['event_metric'], 'owned_creature_summon_count')
 
 
 class TakenHitStackCompareTest(unittest.TestCase):

@@ -13,24 +13,30 @@ counts `trial` and `event` reads, before `talents` (default `spell`) are learned
 
 A cycle follows `layout`, a list of `{"do": ...}` steps: `trigger` (the `caster_health_pct` and `attempt_auras`
 fixtures, the power and cooldown fixtures, the cast at `trigger_target`, a wait of `wait_ms`, then with
-`stop_trigger_aura` the trigger aura removed from the dummy), `setup` (a real `setup` cast every `setup.every`
-cycles, then `wait_ms`), `start` and `end` (the reads of one cycle, for a counter that belongs to one creature), and
-`wait`. Without `layout` a cycle is `setup` (with `setup_wait_ms`, when there is a setup) then `trigger` (with
+`stop_trigger_aura` the trigger aura removed from the dummy), `setup` (optional `auras` set before the cast in the
+same format as `attempt_auras`, a real `setup` cast every `setup.every` cycles, then `wait_ms`; optional
+`stop_aura: true` removes `setup.spell` from `setup.target` at the end of each cycle after `end` reads), `start` and
+`end` (the reads of one cycle, for a counter that belongs to one creature or a per-cycle point-in-time `aura` event),
+and `wait`. Without `layout` a cycle is `setup` (with `setup_wait_ms`, when there is a setup) then `trigger` (with
 `cast_wait_ms`). Without `start`/`end` the reads bracket each arm. `unlearned` may name another `setup` and creature
 `entry` for the control, when the treatment's creature exists only with the talent (Viper Ward 707329).
 
-Reads: `trial` is `spell_damage_count` (with `periodic` and `target`), `spell_heal_count` (with `target`),
+Reads: `trial` is `spell_damage_count` (with `periodic`, `critical` and `target`), `spell_heal_count` (with `target`),
 `spell_cast_count`, `owned_creature_spell_cast_count` (with `entry`), or a creature's melee count read by `entry`
 alone, no `spell` (ADR 1380): `pet_melee_hits` (its landed swings: crits, glancing and plain hits) or
 `pet_melee_swings` (every swing), both recorded from the attacker state updates the caster sees
 (`CoAGameplayTest.cpp` `meleeOutcomesByAttacker`), for a chance per hit of a summoned creature (Pecking 570737,
-War Falcon 50393); `event` is `spell_cast_count`,
-`owned_creature_summon_count` (with `entry`) or `owned_creature_spell_cast_count` (with `entry`). Every cast must be
+War Falcon 50393); `event` is `spell_cast_count`, `spell_energize_count`, `spell_cooldown_modify_count`,
+`owned_creature_summon_count` (with `entry`), `owned_creature_spell_cast_count` (with `entry`), `server_packets` (with
+a positive integer `opcode` and no other filter, for a charge-refresh packet such as `SMSG_SET_SPELL_CHARGES` 2501 /
+`0x09C5`), or `aura` (with `spell` and optional `target`, read on `target` cast by `caster` when `target` is `dummy`;
+requires `start` and `end` in `layout` so each cycle measures 0/1 aura presence). Every cast must be
 spaced by its cast time and global cooldown (`stack_chance_rate.minimum_wait_ms`), a costed cast names its power,
 and the talents are never learned up front.
 
 `player_ratings` (a map of the player fixture's rating fields, such as `ranged_crit_rating`, to non-negative integers)
-sets those ratings on the caster for both arms of every part, for a chance that a rating raises. With it,
+sets those ratings on the caster (every stream's caster when `streams > 1`) for both arms of every part, for a chance
+that a rating raises or a critical-only trigger. With it,
 `rating_bonus` (`{"rating": CombatRating, "expected_pct": n, "tolerance": n}`) reads `combat_rating_bonus` of that
 rating once per part, after the learns; a part whose bonus is missing or off the stated percentage points by more
 than the tolerance makes the verdict `unmeasured` (the fixture is not the stated arm). The entry's `chance_pct` is

@@ -1524,6 +1524,109 @@
         ]
       ],
       "sized_attempts": 24000
+    },
+    {
+      "aura": 704264,
+      "name": "Spider Lord (melee auto attacks in Beetle Form summon Scarabs)",
+      "tooltip": "Augments |cffffffffBeetle Form|r into a |cffffffffSpider Lord|r, reducing damage taken by $805139s3%, and while |CffffffffLocust Swarm|r is active your summons now gain $s1% increased haste and damage.\r\n\r\nCasting |cffffffffHivebreak|r and |cffffffffCarapace Crash|r now has a $h% chance, and melee auto attacks now have a $560988h% chance, to summon 1 |cffffffffScarab|r to aid you in combat for $560989d.",
+      "chance_token": "$560988h",
+      "band": true,
+      "baseline": true,
+      "trigger": {
+        "action": "attack",
+        "spell": 0
+      },
+      "residual_target": 0.001,
+      "min_detectable": 4,
+      "sized_attempts": 23172,
+      "trigger_text": "melee auto attacks",
+      "event_metric": "owned_creature_summon_count",
+      "event_entry": 999299,
+      "proc_spell": 560989,
+      "events_per_proc": 1,
+      "proc_spell_source": "560988 Effect[0] aura 42 triggers 560989 (Scarab, creature 999299, 12000 ms); AscensionVenomancerEvents.cpp:211 calls Summon(player, target, 560989), which spawns creature 999299 via SummonCreature (AscensionVenomancerSummons.cpp:64-72); Spell.dbc.",
+      "handler": "spell_proc row rev_20260910_14_venomancer_completion.sql:27 (704264: ProcFlags 1048575, SpellTypeMask 7, SpellPhaseMask 2, HitMask 32767, AttributesMask 2) with Chance 100 after rev_20261003_10_coa_script_rolled_proc_chance.sql so the script roll is the only one; aura_ascension_venomancer_event CheckProc AscensionVenomancerEvents.cpp:91-92 checks damage && automatic && player->HasAura(Beetle) && AscensionVenomancer::Roll(player, sSpellMgr->GetSpellInfo(560988)) (ProcChance 15 = $560988h, no internal cooldown, AscensionVenomancer.cpp:220-226) and :211 summons Scarab 560989 (creature 999299, AscensionVenomancerSummons.cpp:64-72). Fortitude two-handed mace 2533 (3300 ms main hand) swings at the dummy while Beetle Form 803183 is held for real in both baseline (704264 unlearned) and treatment; sized_attempts 23172 (residual_target 0.001 per pair, min_detectable 4 pts, minimum 15448 trials). Reference search 2026-12-02 (coa-history, 186 logs): 704264 0 events (passive), 560988 0 events, 560989 12834 SPELL_SUMMON in 72 logs; installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "dbc": {
+        "704264": {
+          "ProcChance": 40,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        },
+        "560988": {
+          "ProcChance": 15,
+          "ProcFlags": 20,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "704264": {
+          "ProcFlags": 1048575,
+          "SpellTypeMask": 7,
+          "SpellPhaseMask": 2,
+          "HitMask": 32767,
+          "AttributesMask": 2,
+          "Chance": 100,
+          "Cooldown": 0
+        },
+        "560988": {}
+      },
+      "internal_cooldown_ms": 0,
+      "held_casts": [
+        {
+          "spell": 803183,
+          "power": 1500,
+          "source": "the condition the tooltip names (Beetle Form augmented into Spider Lord, AscensionVenomancerEvents.cpp:91 player->HasAura(Beetle)): Beetle Form 803183 (DurationIndex 21 permanent) is cast for real before the baseline swings, so both baseline (704264 unlearned) and treatment hold it"
+        }
+      ]
+    },
+    {
+      "aura": 803210,
+      "name": "Regenerative Properties (damage taken shatters exoskeleton)",
+      "tooltip": "Reduces all damage taken by $s2%, but damage taken now has a $h% chance to shatter your exoskeleton, removing this damage reduction effect.\r\n\r\nWhen your exoskeleton shatters you regenerate $803211o2% of your maximum health over $803211d, after this duration your exoskeleton regenerates.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "trigger": {
+        "action": "taken_hit",
+        "spell": 41394,
+        "striker_entry": 36
+      },
+      "attempt_auras": [
+        {
+          "spell": 803211,
+          "stacks": 0,
+          "source": "clears shattered state 803211 (DurationIndex 29 = 12000 ms) before each 500 ms strike so !player->HasAura(803211) (AscensionVenomancerEvents.cpp:51) lets every strike roll independently (precondition fixture, not the claim)"
+        }
+      ],
+      "residual_target": 0.001,
+      "min_detectable": 4,
+      "sized_attempts": 16358,
+      "min_parts": 10,
+      "trigger_text": "damage taken",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 803211,
+      "events_per_proc": 1,
+      "proc_spell_source": "803210 Effect[0] aura 42 triggers 803211 (Regenerative Properties shattered state, 12000 ms); AscensionVenomancerEvents.cpp:314 calls Cast(player, player, 803211); Spell.dbc.",
+      "handler": "spell_proc row rev_20260910_14_venomancer_completion.sql:51 (803210: ProcFlags 1048575, SpellTypeMask 7, SpellPhaseMask 2, HitMask 32767, AttributesMask 2) with Chance 100 after rev_20261003_10_coa_script_rolled_proc_chance.sql so the script roll is the only one; aura_ascension_venomancer_event CheckProc AscensionVenomancerEvents.cpp:51 checks received && damage && !player->HasAura(803211) && Chance(player, 803210) (ProcChance 10 = $h, no internal cooldown, AscensionVenomancer.cpp:220-236) and :314 casts 803211 on the caster. A stationary striker (creature 36) casts Light of the Naaru 41394 at the caster every 500 ms with 803211 cleared before each strike so every hit rolls independently; sized_attempts 16358 (residual_target 0.001 per pair, min_detectable 4 pts, minimum 10905 trials). Reference search 2026-12-02 (coa-history, 186 logs): 803210 0 events (passive), 803211 0 events; installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "dbc": {
+        "803210": {
+          "ProcChance": 10,
+          "ProcFlags": 4,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "803210": {
+          "ProcFlags": 1048575,
+          "SpellTypeMask": 7,
+          "SpellPhaseMask": 2,
+          "HitMask": 32767,
+          "AttributesMask": 2,
+          "Chance": 100,
+          "Cooldown": 0
+        }
+      },
+      "internal_cooldown_ms": 0
     }
   ],
   "triggers": [],
@@ -38045,6 +38148,187 @@
         "wards": []
       },
       "observe_source": "Suffocating Coils 707233 Effect[0] aura 42 triggers 707234, ProcChance 8 = $h (Spell.dbc); rev_20260910_14_venomancer_completion.sql:46 and rev_20261003_10_coa_script_rolled_proc_chance.sql set spell_proc Chance 100 so the script roll is the only one. AscensionVenomancerEvents.cpp:108 accepts a periodic damage event of the caster whose spell is not 707234 through Chance(player, 707233) (roll_chance_f of ProcChance 8, no internal cooldown, AscensionVenomancer.cpp:220-236) and :275 casts 707234 at the target. Each cycle casts Wicked Poison 705985 at the dummy (1500 ms tick, 6000 ms duration, 0 cost), waits 1700 ms for its first tick and removes 705985 (stop_trigger_aura). Trial: periodic damage events of 705985 on the dummy; event: casts of 707234 by the caster (707234's own ticks are excluded both by the script check info->Id != 707234 and by the 705985 trial filter). 15 parts x 8 streams x 250 cycles = 30000 treatment trials (flip-proof need 8285 at 8% for 15 parts; between-part Student t 99% half-width ~0.47 pts inside the +-2.00 pt G-19 band [0.06, 0.10], residual false-alert < 1e-20 per pair <= 0.1%, rejects errors >= 2.02 pts with >= 99.9% probability); 15 x 8 x 2 = 240 unlearned control trials must see 0 casts of 707234. Reference search 2026-12-02 (coa-history, 186 logs): 707233: 0 events (passive); 707234: 22 SPELL_AURA_APPLIED and 107 SPELL_PERIODIC_DAMAGE in 1 log; ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state): Suffocating Coils lists 5% (older state); the installed /srv/coa/server-data/dbc Spell.dbc (ProcChance 8) governs."
+    },
+    {
+      "spell": 504339,
+      "name": "Occultist (Green Salve refreshes an Alkahest charge 30% of the time)",
+      "kind": "flat_chance_rate",
+      "variant": "refresh_rate",
+      "label_suffix": "refresh_rate",
+      "quote": "Casting Green Salve or Serpent's Fang now has a $h% chance to refresh a charge of Alkahest.",
+      "chance_pct": 30,
+      "talents": [
+        504339
+      ],
+      "learn": [
+        504342
+      ],
+      "trigger_spell": 800902,
+      "trigger_target": "caster",
+      "cast_power": 1500,
+      "cast_wait_ms": 1600,
+      "trial": {
+        "metric": "spell_cast_count",
+        "spell": 800902
+      },
+      "event": {
+        "metric": "server_packets",
+        "opcode": 2501
+      },
+      "cycles": 250,
+      "unlearned_cycles": 2,
+      "trials_per_cycle": 1,
+      "parts": 15,
+      "streams": 8,
+      "isolation": {
+        "reach_yd": 0,
+        "source": "Green Salve 800902 is a single-target ally heal cast on the stream's own caster (EffectImplicitTargetA 21, no radius, no chain); Alkahest 504342 is never cast and nobody is grouped; server_packets opcode 2501 (SMSG_SET_SPELL_CHARGES 0x09C5) counts only packets sent to each stream's own caster session.",
+        "wards": []
+      },
+      "observe_source": "Occultist 504339 ProcChance 30 = $h (Spell.dbc; no spell_proc row). AscensionVenomancerAbilities.cpp:205-206 checks Any(info, {800946, 800902}) && Chance(player, 504339) (roll_chance_f of ProcChance 30, no internal cooldown, AscensionVenomancer.cpp:220-236) and calls player->RestoreSpellCharge(Highest(player, 504342)). Alkahest 504342 carries SpellCharges.dbc category 67 (SpellChargesCategory.dbc: max 2, recovery 12000 ms), so RestoreSpellCharge (Player.cpp:17806-17845) unconditionally sends SMSG_SET_SPELL_CHARGES (0x09C5 = 2501, >= FirstExtensionOpcode 0x520, counted by CoAGameplayTest.cpp:1838-1865, 7794-7805 server_packets). Green Salve 800902 has no spell charges and Alkahest is never cast during either arm, so every 0x09C5 packet in the arm comes exclusively from RestoreSpellCharge. 15 parts x 8 streams x 250 cycles = 30000 treatment Green Salve casts (flip-proof need 23539 at 30% for 15 parts; SE 0.002646, between-part Student t 99% half-width ~0.79 pts inside the +-2.00 pt G-19 band [0.28, 0.32], room 1.21 pts = 4.58 SE, residual false-alert 9.2e-6 per pair <= 0.1%, rejects errors >= 2.05 pts with >= 99.9% probability); 15 x 8 x 2 = 240 unlearned control casts must see 0 packets. Reference search 2026-12-02 (coa-history, 186 logs): 504339 0 events (passive), 504342 0 events; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 504375,
+      "name": "Deadly Neurotoxins (critical Venom Fang extends Rotfang 40% of the time)",
+      "kind": "flat_chance_rate",
+      "variant": "rotfang_extend_rate",
+      "label_suffix": "rotfang_extend_rate",
+      "quote": "Damage dealt in this way has a $h% chance",
+      "chance_pct": 40,
+      "talents": [
+        504375
+      ],
+      "learn": [
+        804977
+      ],
+      "trigger_spell": 502903,
+      "trigger_target": "dummy",
+      "cast_power": 100,
+      "attempt_auras": [
+        {
+          "spell": 800841,
+          "stacks": 1,
+          "source": "Spider Form 800841 held before each Venom Fang cast (precondition fixture, not the claim): Venom Fang 502903 requires Spider Form as its CasterAuraSpell"
+        }
+      ],
+      "setup": {
+        "spell": 804977,
+        "target": "dummy",
+        "power": 100,
+        "every": 1,
+        "auras": [
+          {
+            "spell": 804972,
+            "stacks": 1,
+            "source": "Brood Mark 804972 held before each Rotfang cast (precondition fixture, not the claim): Rotfang 804977 requires and consumes Brood Mark as its CasterAuraSpell"
+          },
+          {
+            "spell": 823764,
+            "stacks": 1,
+            "source": "caster aura 823764 (-9999 target resistance on magic schools): prevents full resists on Rotfang 804977 and Venom Fang 502903 (precondition fixture, not the claim)"
+          }
+        ],
+        "stop_aura": true
+      },
+      "layout": [
+        {
+          "do": "start"
+        },
+        {
+          "do": "setup",
+          "wait_ms": 1100
+        },
+        {
+          "do": "trigger",
+          "wait_ms": 23250
+        },
+        {
+          "do": "end"
+        }
+      ],
+      "player_ratings": {
+        "spell_crit_rating": 2800,
+        "spell_hit_rating": 1600
+      },
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 502903,
+        "target": "dummy",
+        "critical": true
+      },
+      "event": {
+        "metric": "aura",
+        "spell": 804977,
+        "target": "dummy"
+      },
+      "cycles": 62,
+      "unlearned_cycles": 2,
+      "trials_per_cycle": 1,
+      "parts": 36,
+      "streams": 12,
+      "isolation": {
+        "reach_yd": 0,
+        "source": "Rotfang 804977, Venom Fang 502903 and Deadly Neurotoxins 504794 are single-target spells on each stream's own dummy (EffectImplicitTargetA 6, radius 0, no chain); aura reads filter by each stream's own caster GUID; nobody is grouped.",
+        "wards": []
+      },
+      "observe_source": "Deadly Neurotoxins 504375 ProcChance 40 = $h (Spell.dbc); rev_20260910_14_venomancer_completion.sql:16 and rev_20261003_10_coa_script_rolled_proc_chance.sql set spell_proc Chance 100 so the script roll is the only one. AscensionVenomancerEvents.cpp:79, 186-190 triggers on a non-periodic critical hit of Venom Fang 502903 (a rank of 800880), deals bonus Nature damage via 504794, and rolls AscensionVenomancer::Roll(player, GetSpellInfo()) (40%, no internal cooldown) to extend Rotfang 804977 (DurationIndex 106 = 24000 ms) by std::abs(Amount(504795)) = 1000 ms (AscensionVenomancer.cpp:295-309). Each cycle casts Rotfang 804977 at the dummy (1100 ms wait), casts one guaranteed-critical Venom Fang 502903 (spell_crit_rating 2800 = +200% spell crit, spell_hit_rating 1600 = +200% spell hit, 823764 no-resist), waits 23250 ms (so every stream 0..11 reads at ~24530-24596 ms after its Rotfang cast, > 400 ms past the 24000 ms unextended expiry and > 400 ms before the 25000 ms extended expiry), reads Rotfang 804977 presence on dummy (0 unextended, 1 extended), and clears 804977 before the next cycle. Trial: critical spell_damage_count of 502903 on dummy; event: per-cycle aura presence of 804977 on dummy. 36 parts x 12 streams x 62 cycles = 26784 treatment trials (flip-proof need 24906 at 40% for 36 parts; SE 0.002993, between-part Student t 99% half-width ~0.82 pts inside the +-2.00 pt G-19 band [0.38, 0.42], room 1.18 pts = 3.96 SE, residual false-alert 1.51e-4 per pair <= 0.1%, rejects errors >= 2.05 pts with >= 99.9% probability); 36 x 12 x 2 = 864 unlearned control trials must read 0 auras present at 24.5 s. Reference search 2026-12-02 (coa-history, 186 logs): 504375, 504794, 804977 0 events; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 804980,
+      "name": "Weaver Form (periodic damage restores 5% base mana 15% of the time)",
+      "kind": "flat_chance_rate",
+      "variant": "mana_rate",
+      "label_suffix": "mana_rate",
+      "quote": "and giving periodic damage dealt a $804981h% chance",
+      "chance_pct": 15,
+      "talents": [
+        706940
+      ],
+      "trigger_spell": 705985,
+      "trigger_target": "dummy",
+      "attempt_auras": [
+        {
+          "spell": 823764,
+          "stacks": 1,
+          "source": "caster aura 823764 (-9999 target resistance on magic schools): no Wicked Poison 705985 tick is fully resisted (precondition fixture, not the claim)"
+        }
+      ],
+      "stop_trigger_aura": true,
+      "setup": {
+        "spell": 804980,
+        "target": "caster",
+        "power": 1500,
+        "every": 1000
+      },
+      "unlearned": {
+        "setup": {
+          "spell": 60235,
+          "target": "caster"
+        }
+      },
+      "setup_wait_ms": 1700,
+      "cast_wait_ms": 1700,
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 705985,
+        "target": "dummy",
+        "periodic": true
+      },
+      "event": {
+        "metric": "spell_energize_count",
+        "spell": 681318
+      },
+      "cycles": 160,
+      "unlearned_cycles": 2,
+      "trials_per_cycle": 1,
+      "parts": 15,
+      "streams": 8,
+      "isolation": {
+        "reach_yd": 0,
+        "source": "Wicked Poison 705985 is a single-target DoT on each stream's own dummy (EffectImplicitTargetA 6, radius 0, no chain); Weaver Form 804980 and its helper 804981 are self-only auras that energize only the caster (EnergizeBySpell 681318, AscensionVenomancerEvents.cpp:115, 296); nobody is grouped.",
+        "wards": []
+      },
+      "observe_source": "Weaver Form passive 706940 teaches Weaver Form 804980 (AscensionVenomancer.cpp:416-424), which raises helper aura 804981 (ProcChance 15 = $804981h, Spell.dbc; AscensionVenomancer.cpp:389). rev_20260910_14_venomancer_completion.sql:53 and rev_20261003_10_coa_script_rolled_proc_chance.sql set spell_proc Chance 100 on 804981 so the script roll is the only one. AscensionVenomancerEvents.cpp:115, 296 passes any outgoing periodic damage event through Chance(player, 804981) (roll_chance_f of ProcChance 15, no internal cooldown, AscensionVenomancer.cpp:220-236) and calls Mana(player, CalculatePct(GetCreateMana(), Amount(681318))) -> EnergizeBySpell(player, 681318, ..., POWER_MANA) (AscensionVenomancer.cpp:215-218). Each cycle casts Wicked Poison 705985 (1500 ms tick, 6000 ms duration, 0 cost) at the dummy, waits 1700 ms for its first tick and clears 705985 (stop_trigger_aura); Weaver Form 804980 is cast once at the start of the treatment arm (Greatness 60235 in the unlearned control). Trial: periodic spell_damage_count of 705985 on dummy; event: spell_energize_count of 681318 on caster. 15 parts x 8 streams x 160 cycles = 19200 treatment trials (flip-proof need 14292 at 15% for 15 parts; SE 0.002577, between-part Student t 99% half-width ~0.77 pts inside the +-2.00 pt G-19 band [0.13, 0.17], room 1.23 pts = 4.78 SE, residual false-alert 3.4e-6 per pair <= 0.1%, rejects errors >= 2.05 pts with >= 99.9% probability); 15 x 8 x 2 = 240 unlearned control trials must see 0 energizes. Reference search 2026-12-02 (coa-history, 186 logs): 706940 0 events, 804980 4 casts in 3 logs, 804981 0 events, 681318 567 SPELL_ENERGIZE in 6 logs (mean 78.0); installed /srv/coa/server-data/dbc Spell.dbc governs."
     }
   ],
   "player_observations": [],

@@ -813,7 +813,7 @@
     "spell": 504339,
     "clause": "Casting Green Salve or Serpent's Fang now has a $h% chance to refresh a charge of Alkahest.",
     "labels": [
-      "504339 effect_value #0"
+      "504339 behaviour_metric_delta refresh_rate"
     ],
     "kind": "claim"
   },
@@ -1068,7 +1068,7 @@
       {
         "claim": "Damage dealt in this way has a $h% chance",
         "labels": [
-          "504375 effect_value #1"
+          "504375 behaviour_metric_delta rotfang_extend_rate"
         ]
       },
       {
@@ -1082,7 +1082,7 @@
     "dropped_labels": [
       "504375 effect_value 504795e0 #2"
     ],
-    "reason": "FX10 (O-21, Venomancer ADR 0031): \"504375 behaviour_metric_delta rotfang_extend\" (forced_roll 504375, counted pair 2/2 ok) proves that two critical Venom Fangs extend the 24 s Rotfang by 1 s each to 26 s (present at 25.81-25.95 s and gone at 26.11-26.25 s after Rotfang; the start read takes no cast); the data label \"504375 effect_value 504795e0 #2\" is dropped for this behaviour label. Claim 0 ($h% chance) keeps its data label because a forced roll does not prove the 40% probability."
+    "reason": "FX10 (O-21, Venomancer ADR 0031): \"504375 behaviour_metric_delta rotfang_extend\" (forced_roll 504375, counted pair 2/2 ok) proves that two critical Venom Fangs extend the 24 s Rotfang by 1 s each to 26 s (present at 25.81-25.95 s and gone at 26.11-26.25 s after Rotfang; the start read takes no cast); the data label \"504375 effect_value 504795e0 #2\" is dropped for this behaviour label. H3 counted pair (20261202-101318 / 20261202-102728, 2/2 ok, 0 flips): \"504375 behaviour_metric_delta rotfang_extend_rate\" proves the 40% extension rate across 36 parts x 12 streams x 62 cycles = 26784 critical Venom Fang trials (unlearned 0/864 in both runs; run1 10611/26784 = 0.3962 [0.3869, 0.4055], run2 10726/26784 = 0.4005 [0.3917, 0.4092] inside [0.3800, 0.4200]; residual <= 1.5e-4/pair)."
   },
   {
     "spell": 504393,
@@ -2567,7 +2567,7 @@
     "spell": 704264,
     "clause": "and melee auto attacks now have a $560988h% chance,",
     "labels": [
-      "704264 effect_value #3"
+      "704264 proc_rate"
     ],
     "kind": "claim"
   },
@@ -3705,7 +3705,7 @@
       {
         "claim": "and giving periodic damage dealt a $804981h% chance",
         "labels": [
-          "706940 effect_value #1"
+          "804980 behaviour_metric_delta mana_rate"
         ]
       },
       {
@@ -3717,7 +3717,7 @@
       }
     ],
     "kind": "claim",
-    "reason": "B6: needs a new kind: the proc restores mana through EnergizeBySpell 681318 (not a cast) and flat_chance_rate has no spell_energize_count event; a procs entry for 804980 (cast_self_buff and then attempt_auras) cannot hold the form out of its baseline arm (events in the baseline) and a real cast of 804980 needs the talent 706940."
+    "reason": "H3 counted pair (20261202-101318 / 20261202-102728, 2/2 ok, 0 flips): \"804980 behaviour_metric_delta mana_rate\" counts spell_energize_count of 681318 across 15 parts x 8 streams x 160 Wicked Poison cycles = 19200 periodic damage trials in Weaver Form 804980 (unlearned 0/240 in both runs; run1 2840/19200 = 0.1479 [0.1393, 0.1566], run2 2832/19200 = 0.1475 [0.1390, 0.1560] inside [0.1300, 0.1700]; residual <= 3.5e-6/pair)."
   },
   {
     "spell": 706940,
@@ -5564,7 +5564,7 @@
     "spell": 803210,
     "clause": "but damage taken now has a $h% chance to shatter your exoskeleton, removing this damage reduction effect.",
     "labels": [
-      "803210 effect_value #1"
+      "803210 proc_rate"
     ],
     "kind": "claim"
   },
