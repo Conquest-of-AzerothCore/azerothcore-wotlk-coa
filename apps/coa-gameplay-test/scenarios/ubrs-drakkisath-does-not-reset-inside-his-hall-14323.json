@@ -1,0 +1,141 @@
+{
+  "schema": 1,
+  "name": "General Drakkisath does not reset inside his hall on Heroic (#14323)",
+  "contract": "#14323: General Drakkisath reset while the group still fought him inside his hall. On Heroic and Mythic his leash was a 60-yard circle around his spawn, but the hall in front of his dais reaches up to 85 yards from it towards its entrance (vmap line of sight from his spawn). Covered here: a player walks 75 yards from the spawn into the hall, Drakkisath follows past 65 yards and stays in combat; with the 60-yard circle he reset.",
+  "timeout_ms": 150000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "p1",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "melee_hit_rating": 10000
+    }
+  ],
+  "steps": [
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "p1",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "teleport",
+      "label": "p1 stands at General Drakkisath's spawn in a Heroic Upper Blackrock Spire",
+      "actor": "p1",
+      "map": 229,
+      "x": 36.45,
+      "y": -285.99,
+      "z": 111.04,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Upper Blackrock Spire on Heroic",
+      "actor": "p1",
+      "metric": "map_difficulty",
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 50000000,
+      "maximum": 50000000
+    },
+    {
+      "action": "summon",
+      "actor": "p1",
+      "as": "drakkisath",
+      "entry": 10363,
+      "distance": 1
+    },
+    {
+      "action": "attack",
+      "actor": "p1",
+      "target": "drakkisath"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: General Drakkisath is in combat",
+      "actor": "drakkisath",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "relocate",
+      "label": "p1 walks into the hall towards its entrance (part 1)",
+      "actor": "p1",
+      "dx": -11.41,
+      "dy": -14.88
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "relocate",
+      "label": "p1 walks into the hall towards its entrance (part 2)",
+      "actor": "p1",
+      "dx": -11.41,
+      "dy": -14.88
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "relocate",
+      "label": "p1 walks into the hall towards its entrance (part 3)",
+      "actor": "p1",
+      "dx": -11.41,
+      "dy": -14.88
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "relocate",
+      "label": "p1 walks into the hall towards its entrance (part 4)",
+      "actor": "p1",
+      "dx": -11.41,
+      "dy": -14.88
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Drakkisath follows p1 more than 65 yards from the summon point into his hall (the 60-yard circle sent him home)",
+      "actor": "drakkisath",
+      "metric": "point_distance_2d",
+      "x": 37.45,
+      "y": -285.99,
+      "min": 65,
+      "within_ms": 20000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Drakkisath stays in combat inside his hall",
+      "actor": "drakkisath",
+      "metric": "combat",
+      "equals": 1
+    }
+  ]
+}

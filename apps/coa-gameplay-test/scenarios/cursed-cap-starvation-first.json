@@ -3,8 +3,9 @@
   "name": "Cursed!: Hemophilia is never rolled while Starvation is pending",
   "contract": [
     "Issue #10788. The damage cap applies in both orders. While Starvation 901871 is announced in the",
-    "major lane, a forced Hemophilia 901827 in the minor lane is replaced by another tier 2 curse,",
-    "which lands; Hemophilia itself never does."
+    "major lane, a forced Hemophilia 901827 in the hindrance lane is replaced by another tier 2 curse,",
+    "which lands; Hemophilia itself never does.",
+    "Overgrowth 901843 (0%) is active in the nuisance track throughout, so the cap sums both other tracks."
   ],
   "timeout_ms": 300000,
   "location": {
@@ -60,6 +61,27 @@
     },
     {
       "action": "console",
+      "command": "coa cursed force Harnessa 901843"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "console",
+      "command": "coa cursed reply Harnessa nuisance"
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "aura",
+      "spell": 901843,
+      "equals": 1,
+      "label": "a damage-free Overgrowth is active in the nuisance track",
+      "within_ms": 6000
+    },
+    {
+      "action": "console",
       "command": "coa cursed force Harnessa 901871"
     },
     {
@@ -76,7 +98,7 @@
     },
     {
       "action": "console",
-      "command": "coa cursed reply Harnessa minor"
+      "command": "coa cursed reply Harnessa hindrance"
     },
     {
       "action": "wait",
@@ -84,7 +106,7 @@
     },
     {
       "action": "console",
-      "command": "coa cursed expect Harnessa minor active hindrance"
+      "command": "coa cursed expect Harnessa hindrance active hindrance"
     },
     {
       "action": "assert",
