@@ -249,6 +249,11 @@
       "reason": "AscensionXorothContracts.cpp:299-312 rewrites Chop Shop effect 0 into a crit chance flat modifier and sets Effects[1] and Effects[2].Effect = 0; AscensionXoroth.cpp:218-219 sets the effect 0 amount to the Demonfire count. The value scenario stopped reading $s2 (Spell effect does not exist, M-2-2)"
     },
     {
+      "spell": 704954,
+      "effect": 1,
+      "reason": "AscensionXorothContracts.cpp:468-472 sets Boundless Fury Effects[1].Effect = 0. The passive scenario read the DBC spell modifier of this effect (C-10, M-3-C T3d)"
+    },
+    {
       "spell": 704980,
       "effect": 1,
       "reason": "AscensionXorothContracts.cpp:497-498 sets Darkrider Effects[1].Effect = 0; AscensionXorothAbilities.cpp:313-314 still reads its points (Amount(704980, 1), Mark duration). The value scenario stopped reading $s2 (Spell effect does not exist, M-2-2)"
@@ -257,7 +262,13 @@
   "foreign_aura_grants": [],
   "effect_overrides": [],
   "item_armor_subclass_effects": [],
-  "unmodelled_effects": [],
+  "unmodelled_effects": [
+    {
+      "spell": 704954,
+      "effect": 0,
+      "reason": "AscensionXorothContracts.cpp:468-472 turns the Boundless Fury effect 0 aura into SPELL_AURA_DUMMY, so the DBC spell modifier on Unleash Death 801054 is not applied; AscensionXoroth.cpp:302-303 multiplies the unleash strength by 1 + Amount(704954) / 100 when 801055 is unleashed. The 30% is a behaviour claim, not a passive spell modifier (C-10, M-3-C T3d)"
+    }
+  ],
   "literal_tokens": [],
   "effect_notes": [],
   "passive_targets": [],
@@ -1738,6 +1749,33 @@
         801059
       ],
       "specialization": 17,
+      "measure_actor": "caster"
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 706755,
+      "name": "Impcaller (Call: Hellfire Imp is cast as Impcaller)",
+      "variant": "transform",
+      "label_suffix": "transform",
+      "quote": "Transforms your Call: Hellfire Imp into Impcaller.",
+      "target": "caster",
+      "metric": "temporary_spell_replacement",
+      "fields": {
+        "spell": 804883
+      },
+      "before_expected": 804883,
+      "expected": 707666,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionTalentReplacementData.h: row of class 17, specialization 17 for talent 706755 over 804883; the replacement read is Player::GetTemporarySpellReplacement(804883) 3500 ms after a real learn of 706755; control: the plain spell before the learn. Call: Hellfire Imp is learned after the specialization switch, which removes the CoA talent spells the caster knew.",
+      "trigger_spell": 60235,
+      "gate_spell": 706755,
+      "specialization": 17,
+      "learn_after_specialization": [
+        804883
+      ],
       "measure_actor": "caster"
     },
     {

@@ -238,6 +238,13 @@ effect 0 a Holy-school `SPELL_AURA_MOD_SPELL_CRIT_CHANCE_SCHOOL` aura, the entry
 chance 0 and 6%), Scourgebane (Holy, magic) 14 and 45 (2.93% and 8.93%), Physical Argent Blade 0 and 0;
 `templar-aggramars-rage-holy-crit-rolls` forces effect 0 to 100 so every Chastise and Scourgebane crits.
 
+An effect listed in the class file's `removed_own_effects` (ADR 0364, the effect a class contract sets to
+`Effect = 0`) that `classify` would otherwise give a plan is `unmodelled: effect a class contract removes
+(removed_own_effects)` with no plan (ADR 1474): the DBC still describes it, the live `SpellInfo` does not, so no
+probe reads it. An effect already unmodelled or closed keeps its own reason. Knight of
+Xoroth: Chop Shop 704953 and Boundless Fury 704954, effect 1. An effect whose aura a contract only replaces (Boundless
+Fury effect 0 turned into `SPELL_AURA_DUMMY`) stays an `unmodelled_effects` entry.
+
 A class file's `effect_notes` list (`[{"spell": <id>, "effect": <n>, "reason": "..."}]`) substitutes a specific
 explanation for `classify`'s own generic `unmodelled: ` reason, the same `{spell_id or rank_id, effect}` lookup as
 `effect_overrides`, applied only when the generic reason already starts with `unmodelled: ` (it never turns a
