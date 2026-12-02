@@ -28,5 +28,5 @@
   ends.
 - Tests: `test_crit_rate_observed_target_auras` (registered in `test_behaviours.py`): the fixture before each Lunar
   Lance of both arms, the scenario without the key equal to the keyed one less the fixture steps, a seeded all-crit
-  treatment `ok` against `treatment_share` 100 and a natural share alerting. The `cast_spell` refusal test drops the
-  former refusal.
+  treatment `ok` against `treatment_share` 100 and a natural share alerting. The former refusal tests change:
+  `test_crit_rate_cast_spell` drops it and `test_crit_rate_target_state` now expects the fixture before every cast.
