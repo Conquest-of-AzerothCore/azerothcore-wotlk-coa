@@ -594,8 +594,13 @@
   {
     "spell": 504786,
     "clause": "Can only occur once per sec.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "504786 behaviour_metric_delta once_per_sec",
+      "504786 behaviour_metric_delta two_crit_events",
+      "504786 behaviour_metric_delta spaced_crits"
+    ],
+    "kind": "claim",
+    "reason": "Two critical hits of one Huntress Shot inside one second (Arrows In The Night strikes a second enemy, forced ranged crit) give one Lunar Phase stack (once_per_sec: tick 1 without Moon Gazing, 2 with it); the same fixture raises two critical proc events (two_crit_events: Star Pupil 706575, same spell_proc row and script without a timer, 0 / 2 stacks), and two critical hits 2.8 s apart give two stacks (spaced_crits: 1 / 3). Route agent, counted pairs r53g and r53h (two runs each, no flip)."
   },
   {
     "spell": 504786,
@@ -776,9 +781,14 @@
     "spell": 524642,
     "clause": "Damage dealt by Scattered Stars now has a $h% chance to refresh a charge of Trueshot.",
     "labels": [
-      "524642 effect_value #0"
+      "524642 behaviour_metric_delta trueshot_refresh",
+      "524642 behaviour_metric_delta trueshot_charge_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "effect_value #0 is unmodelled for the $h token; the 25 percent chance is proven by the flat_chance_rate entry trueshot_charge_rate (counted pair u01, both runs ok: 5072 and 5094 restored charges in 20300 Trueshot casts, rates 0.2499 and 0.2509, between-part 99% interval [0.2404, 0.2593] and [0.2437, 0.2581] inside the G-19 band [0.23, 0.27]; the control without the talent read 0 events in 280 casts, a rate above 0.0232 excluded at 99%; 20300 trials per run, sized by the kind's flip-proof rule for 20 parts, 20295). The trial is the star hit 804995 of the spending Trueshot 520739 (own_trials, ADR 1463): each cycle restores both charges, reads 2, casts one Trueshot at a dummy carrying a caster-owned Scattered Star, waits 1500 ms and reads again; no spend was refused (a refusal would make the verdict unmeasured, ADR 1466). The refresh itself is trueshot_refresh (cast_failure 67 then 0, star hits 4 then 8, both runs ok). Cycle 2 pass 7.",
+    "dropped_labels": [
+      "524642 effect_value #0"
+    ]
   },
   {
     "spell": 524643,
@@ -975,9 +985,12 @@
     "spell": 561022,
     "clause": "Aspect of the Huntress now increases your chance to hit by $s2%.",
     "labels": [
-      "561022 effect_value e1 #0"
+      "561022 effect_value e1 #0",
+      "561022 behaviour_metric_delta hit_chance",
+      "561022 behaviour_metric_delta miss_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Owner ruling Q-sc-2 (answer A, 2026-12-02; mentor m17-decisions M17-6): the server keeps +3 melee/ranged hit and +3 spell hit while Hunter's Sight 561022 and Aspect of the Huntress 805356 are both held (Coalesce Mana 561096 with {3, 3}, AscensionStarcaller.cpp:338 and AscensionStarcallerContracts.cpp:207-221); the text and the server agree, the DBC Effect[1] reading is recorded in ADR 0017. Counted pair w01 (2 runs, exit 0, no flip, lot build, full class file, --behaviour 561022): hit_chance (melee_hit_chance with melee_hit_rating 0, Aspect on in both phases): 0 then 3 in both runs, expected gain 3 within 0.01, so no other hit source survives the override; miss_rate (melee_misses_dealt, hand 0, Sentinel mace 2300 ms, level 60 dummy, melee_hit_rating 0 for this entry only, 768 swings per phase): first phase 36 and 49 misses (4.7 and 6.4 percent, 5.0 percent expected, floor 30 less 15), second phase with the talent 14 and 15 misses (1.8 and 2.0 percent, 2.0 percent expected = 15.36), gain band 15.36 +- 15 (exact binomial: false-fail 0.05 percent per pair, a talent that does nothing passes a run in 9.2 percent, a pair in 0.85 percent). Deviations from the brief M17-6, forced by the tool: 768 swings per phase instead of 1500 (two phases of 1500 x 2300 ms wait 6.9 million ms, the accelerated cap MAX_ACCELERATED_SCENARIO_MS is 3600000; 768 is the most that fits); the melee_misses_dealt counter is cumulative, so the verdict judges the gain (second phase's misses, expected 15.36) and the first phase only as a floor (before_expected 30 less the tolerance 15; expected = floor + gain is a tool rule), not as 38.4 +- 25. metric_delta has no trials key or sizing output (summary.json sizing is null), the swing count is attack_swings. Pilot v01 (300 swings, 2 runs, discovery): 18 misses in phase 1 in both runs, gains 4 and 5. Discovery, not evidence: v01. Cycle 2 pass 8."
   },
   {
     "spell": 561022,
@@ -1623,10 +1636,12 @@
       "680215 effect_value 805006e0 #0",
       "680215 behaviour_metric_delta charge_stacks_0",
       "680215 behaviour_metric_delta charge_stacks_0_sp",
-      "680215 behaviour_metric_delta charge_stacks_10_sp"
+      "680215 behaviour_metric_delta charge_stacks_10_sp",
+      "680215 behaviour_metric_delta charge_distance_20",
+      "680215 behaviour_metric_delta charge_distance_20_stacks"
     ],
     "kind": "claim",
-    "reason": "Mentor M15-1: the 7.4x reads of pass 3 were a fixture effect (the Shooting Star damage aura 804996, +15% per stack, stayed up from the sprints of both phases). The DBC delivers \"increased based on distance travelled\" in 804996 (502297 Effect[1] triggers it every 200 ms; 804996 Effect[1] ADD_PCT_MODIFIER +15 per stack on 805006 only, StackAmount 120). Counted arms at distance 0 with the stacks set exactly: the base hit (450 to 479 times the level 60 scaling base plus 0.05 attack power), the 0.2875 spell power slope at 20000 spell power, and 10 stacks = 2.5 times the hit. The extra 1 + distance / 100 factor of the class code has no DBC or text source and goes to the owner (Q-sc-6); the data label stays as the $m1 read."
+    "reason": "Mentor M15-1: the 7.4x reads of pass 3 were a fixture effect (the Shooting Star damage aura 804996, +15% per stack, stayed up from the sprints of both phases). The DBC delivers \"increased based on distance travelled\" in 804996 (502297 Effect[1] triggers it every 200 ms; 804996 Effect[1] ADD_PCT_MODIFIER +15 per stack on 805006 only, StackAmount 120). Counted arms at distance 0 with the stacks set exactly: the base hit (450 to 479 times the level 60 scaling base plus 0.05 attack power), the 0.2875 spell power slope at 20000 spell power, and 10 stacks = 2.5 times the hit. The data label stays as the $m1 read. Counted pair p10c of lane F (runs 1 and 2, exit 0, no flip, worldserver 9336de086d71 = commits e27020b765, 7c7a288a29, 2f45dd4524; 35/35 ok in each run). Owner ruling Q-sc-6 A (2026-12-02, ADR 0020): the class code distance factor is removed; the distance clause is the DBC aura 804996 (+15% per stack). charge_distance_20 (20 yd moved, 100 stacks) 99248 / 99360 inside 99194..100589, the distance 0 value (pre-fix 117600 / 117808, x1.185); charge_distance_20_stacks 100 / 100; charge_stacks_0, _0_sp and _10_sp ok in both runs. The data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit."
   },
   {
     "spell": 680589,
@@ -3521,9 +3536,14 @@
     "clause": "Strike an enemy for $s1% Weapon Damage plus ${($m2+0)/($m1/100)}",
     "labels": [
       "502292 effect_value e0 #0",
-      "502292 effect_value #1"
+      "502292 behaviour_hit_ratio flat_after_percent",
+      "502292 behaviour_metric_delta flat_after_percent_ap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Counted pair p10c of lane F (runs 1 and 2, exit 0, no flip, worldserver 9336de086d71 = commits e27020b765, 7c7a288a29, 2f45dd4524; 35/35 ok in each run). Owner ruling Q-sc-5 A (2026-12-02, ADR 0019): Celestial Strike adds Effect[1] (152 + 1..23) after the 105%. flat_after_percent (Lunar Combatant learned, +1000 spell power = +1000 weapon damage in the treatment arm) ratio 5.4509 / 5.5314 against 5.497 (flag on; flag off 5.344), 99% intervals +437% to +453.1% and +444.3% to +462% of bonus, both above the flag-off +434.4%; pre-fix 1.9008 / 1.9245 (the 0.2 factor). flat_after_percent_ap 107 / 107. Status 2 text-align: the text shows $m2/($m1/100) (145.71 at level 60) as the flat part; the server adds $m2 (153 to 175 with the roll) after the weapon percent, which equals 105% of (weapon + 145.71) but not the plain reading \"plus 145.71\"; the client text is aligned in a separate change (text-align.md: show $m2). The data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit. The data label 502292 effect_value #1 is dropped: the flat part is the expression $m2/($m1/100), which the label reader does not model; the behaviour labels flat_after_percent and flat_after_percent_ap measure the delivered amount, and the claim counts at status 2 through the ruling.",
+    "dropped_labels": [
+      "502292 effect_value #1"
+    ]
   },
   {
     "spell": 502292,
@@ -4293,13 +4313,13 @@
     "clause": "The target gains $s2% increased Mana regeneration for $d.",
     "labels": [
       "803617 effect_value e1 #1",
-      "803617 aura_duration_ms #2",
       "803617 behaviour_cast_combat peaceful aura"
     ],
     "kind": "claim",
-    "reason": "Counted pair k1 of lot X pass 3 (two runs, exit 0, no flip, server build of the lot branch, behaviour labels ok in both): behaviour_cast_combat peaceful aura (ok): 200.0 / 200.0 against 200.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit. Row note: TOOL GAP (T item): the peaceful_resurrect aura claim does not judge the remaining duration (ADR 1446), so the unmodelled duration label stays: a T item, a duration read of the aura after the accepted resurrection. Row note: Cycle 3 (cause found): the value scenario reads aura_amount on the ally before it accepts the resurrection (measured 0 on a dead ally); the peaceful_resurrect aura claim reads the aura and its amount after the accepted resurrection: 200 against 200 (BasePoints 199 + 1). The remaining duration is not judged by that kind (ADR 1446), so the unmodelled duration label stays.",
+    "reason": "Counted pair k3 of lot X pass 4 (two runs, exit 0, no flip, server build of the lot branch, behaviour labels ok in both): behaviour_cast_combat peaceful aura (ok): 200.0 / 200.0 against 200.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit. Row note: Cycle 4 (T8-1, ADR 1468): the peaceful_resurrect aura claim reads the aura on the ally after the accepted resurrection: present, amount 200 against 200 (BasePoints 199 + 1), and the remaining duration within 8250..10000 ms (10000 ms DBC less the time elapsed since the cast ended: 8448 and 8473 read). The unmodelled duration label aura_duration_ms #2 is judged by 803617 behaviour_cast_combat peaceful aura. The value scenario reads aura_amount on the ally before it accepts the resurrection (0 on a dead ally): label dropped.",
     "dropped_labels": [
-      "803617 aura_amount e1 #1"
+      "803617 aura_amount e1 #1",
+      "803617 aura_duration_ms #2"
     ]
   },
   {
@@ -4393,7 +4413,8 @@
     "clause": "Fire an enchanted arrow, dealing $s2% Ranged Weapon Damage plus ${$801977m1+$801977ppl1+$POWER1*.09} Arcane damage, scaling further based on your maximum mana.",
     "labels": [
       "804469 effect_value e1 #0",
-      "804469 behaviour_metric_delta power1_total"
+      "804469 behaviour_metric_delta power1_total",
+      "804469 behaviour_metric_delta power1_hit"
     ],
     "kind": "claim",
     "text_source": {
@@ -4406,7 +4427,7 @@
       "spell": 804469,
       "dbc_differs": "no field differs from Spell.dbc"
     },
-    "reason": "The generated value label read another effect or spell than the formula total (cause and derivation in the entry observe_source). The entry reads the effect the server scales; metric spell_effect_value counts as data evidence, no real hit is measured here. Read 358 against the tooltip total 358.76 (128 + 0.09 x 2564). The other label of the row (804469 effect_value e1 #0) is ok in the C0 compare: the integrator confirms it at the re-audit."
+    "reason": "The generated value label read another effect or spell than the formula total (cause and derivation in the entry observe_source). The entry reads the effect the server scales; metric spell_effect_value counts as data evidence, no real hit is measured here. Read 358 against the tooltip total 358.76 (128 + 0.09 x 2564). The other label of the row (804469 effect_value e1 #0) is ok in the C0 compare: the integrator confirms it at the re-audit. Counted pair p10c of lane F (runs 1 and 2, exit 0, no flip, worldserver 9336de086d71 = commits e27020b765, 7c7a288a29, 2f45dd4524; 35/35 ok in each run). Owner ruling Q-sc-5 A (2026-12-02, ADR 0019): the Arcane part is added after the 200%. power1_hit 603 -> 1523, a gain of 920 / 920 for +10000 maximum mana against 900 (tolerance 45; the steady 2.2% shot offset of M13-3); pre-fix 969 and +1840. The separate Arcane amount of the text is now delivered. The data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit."
   },
   {
     "spell": 804469,
@@ -4662,9 +4683,12 @@
     "clause": "Devastate an enemy, dealing $s2% Weapon Damage plus ${$m1+0+$INT*1} Arcane damage",
     "labels": [
       "802680 effect_value 801125e1 #2",
-      "802680 effect_value 801125e0 #3"
+      "802680 effect_value 801125e0 #3",
+      "802680 behaviour_metric_delta moonblade_int",
+      "802680 behaviour_metric_delta moonblade_int_stat"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Counted pair p10c of lane F (runs 1 and 2, exit 0, no flip, worldserver 9336de086d71 = commits e27020b765, 7c7a288a29, 2f45dd4524; 35/35 ok in each run). Owner ruling Q-sc-5 A (2026-12-02, ADR 0019): Moonblade adds the Intellect amount after the 130%. moonblade_int 3155 / 3154 against 3159 (tolerance 40; pre-fix 4085 / 4093), moonblade_int_stat 3105 / 3105. The data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit."
   },
   {
     "spell": 802680,
@@ -4826,10 +4850,13 @@
     "labels": [
       "804739 behaviour_metric_delta full_moon_instant",
       "804739 behaviour_metric_delta full_moon_control",
-      "804739 behaviour_metric_delta new_moon_cooldown"
+      "804739 behaviour_metric_delta new_moon_cooldown",
+      "804739 behaviour_metric_delta full_moon_cooldown",
+      "804739 behaviour_metric_delta new_moon_hidden",
+      "804739 behaviour_metric_delta new_moon_hidden_full_moon"
     ],
     "kind": "claim",
-    "reason": "Counted pair k1 of lot X pass 3 (two runs, exit 0, no flip, server build of the lot branch; alerting: 804739 behaviour_metric_delta new_moon_cooldown): behaviour_metric_delta full_moon_instant (ok): 1.0 / 1.0 against 1.0; behaviour_metric_delta full_moon_control (ok): 0.0 / 0.0 against 0.0; behaviour_metric_delta new_moon_cooldown (alert): 119394.0 / 119402.0 against 89400.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit. Row note: Cycle 3: Full Moon half proven (zone present 600 ms after the cast with Full Moon, absent without it: the 2000 ms cast). New Moon half: the remaining cooldown reads 119397 / 119409 ms after a cast with New Moon 800394 against the 90000 ms the tooltip states (120 s less 30 s of 800385): nothing applies 800385, defect candidate, fix-notes/moonwell-new-moon-cooldown-not-applied.md; the label alerts and is cited as evidence. cooldown_ms is a readback."
+    "reason": "Counted pair p9c of lane F (runs 20261202-103803 and 20261202-103841, build 544a084f8b1d, 17/17 ok in each run, no flip, exit 0; ADR 0014): new_moon_cooldown 89402 / 89411 against 89400, new_moon_hidden 1 (the 800394 apply now applies 800385), new_moon_hidden_full_moon 0, full_moon_cooldown ok (117394 before the fix). Counted pair k1 of lot X pass 3 (two runs, exit 0, no flip): full_moon_instant 1.0 / 1.0 against 1.0, full_moon_control 0.0 / 0.0 against 0.0; its new_moon_cooldown alert (119394 / 119402 against 89400, nothing applied 800385) was the defect fixed by ADR 0014. Zone present 600 ms after the cast with Full Moon, absent without it (the 2000 ms cast). cooldown_ms is a readback. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit."
   },
   {
     "spell": 805356,
@@ -5006,9 +5033,11 @@
     "spell": 806816,
     "clause": "Attack with celestial fervor, dealing $s2% Weapon Damage and triggering a unique effect based on your active Aspect.",
     "labels": [
-      "806816 effect_value e1 #0"
+      "806816 effect_value e1 #0",
+      "806816 behaviour_metric_delta weapon_damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Counted pair n2 of lot X pass 4 (two runs, exit 0, no flip, server build of the lot branch, behaviour labels ok in both): behaviour_metric_delta weapon_damage (ok): 121.0 / 121.0 against 121.0; behaviour_metric_delta weapon_damage_ap (ok): 107.0 / 107.0 against 107.0; behaviour_metric_delta weapon_damage_armor (ok): 528.0 / 528.0 against 528.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit. Row note: Cycle 4: weapon_damage reads one real Warden's Blade at the creature dummy with the fixed staff (40-40): (40 + 107 / 14 x 3.3 + 1) x 200% reduced by the dummy armor 528 (91.24% kept), two precondition entries read the attack power and the armor."
   },
   {
     "spell": 806816,
@@ -5264,17 +5293,34 @@
   {
     "spell": 805828,
     "clause": "Elune's Grace flows through every strike.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "805828 behaviour_metric_delta weapon_sp",
+      "805828 behaviour_metric_delta weapon_sp_min"
+    ],
+    "kind": "claim",
+    "reason": "Counted pair p10c of lane F (runs 1 and 2, exit 0, no flip, worldserver 9336de086d71 = commits e27020b765, 7c7a288a29, 2f45dd4524; 35/35 ok in each run). Owner ruling Q-sc-3 A (2026-12-02, ADR 0018): weapon damage +1 per spell power point. weapon_sp_min +20000 / +20000 against 20000 (pre-fix pair p10pre2: +4000, the 0.2 factor); weapon_sp +18248 / +18248 per plain auto attack against 18353 (tolerance 918; pre-fix +3650). The lead-in line cites the weapon labels of the clause it introduces (row 461)."
   },
   {
     "spell": 805828,
     "clause": "You gain Intellect equal to $s1% of your Strength and your weapon damage is increased by your Spell Power.",
-    "labels": [
-      "805828 effect_value e0 #0",
-      "805828 behaviour_metric_delta intellect"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "You gain Intellect equal to $s1% of your Strength",
+        "labels": [
+          "805828 effect_value e0 #0",
+          "805828 behaviour_metric_delta intellect"
+        ]
+      },
+      {
+        "claim": "and your weapon damage is increased by your Spell Power.",
+        "labels": [
+          "805828 behaviour_metric_delta weapon_sp",
+          "805828 behaviour_metric_delta weapon_sp_min"
+        ]
+      }
     ],
-    "kind": "claim"
+    "reason": "Counted pair p10c of lane F (runs 1 and 2, exit 0, no flip, worldserver 9336de086d71 = commits e27020b765, 7c7a288a29, 2f45dd4524; 35/35 ok in each run). Split (M17-3): the Intellect share keeps 805828 effect_value e0 #0 and behaviour intellect; the weapon clause is proven by weapon_sp_min +20000 / +20000 and weapon_sp +18248 / +18248 (owner ruling Q-sc-3 A, 2026-12-02, ADR 0018). The data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit."
   },
   {
     "spell": 806155,
