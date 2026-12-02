@@ -1,5 +1,6 @@
 from dataclasses import dataclass, replace
 from pathlib import Path
+import struct
 
 from behaviours import BEHAVIOUR_METRIC_DELTA, CONDITION_CONTRAST, LEARNED_CONTRAST, METRIC_DELTA_MAX_DUMMY_DISTANCE, \
     behaviour_entry, prose_rule, waited_ms
@@ -21,13 +22,16 @@ ORDER = 46
 METRIC = 'flat_chance_rate'
 UNLEARNED = 'unlearned'
 TREATMENT = 'treatment'
-TRIGGER, SETUP, START, END, WAIT = 'trigger', 'setup', 'start', 'end', 'wait'
-TOKENS = (TRIGGER, SETUP, START, END, WAIT)
+TRIGGER, SETUP, START, END, WAIT, CHARGES = 'trigger', 'setup', 'start', 'end', 'wait', 'charges'
+TOKENS = (TRIGGER, SETUP, START, END, WAIT, CHARGES)
 CREATURE_MELEE_METRICS = ('pet_melee_hits', 'pet_melee_swings')
 TRIAL_METRICS = ('spell_damage_count', 'spell_heal_count', 'spell_cast_count', 'owned_creature_spell_cast_count',
                  *CREATURE_MELEE_METRICS)
+CHARGE_METRIC = 'spell_charges'
 EVENT_METRICS = ('spell_cast_count', 'owned_creature_summon_count', 'owned_creature_spell_cast_count',
-                 'spell_cooldown_modify_count')
+                 'spell_cooldown_modify_count', CHARGE_METRIC)
+CHARGE_LINK = ('SpellCharges', (2, 8), struct.Struct('<2I'))
+CHARGE_CATEGORY = ('SpellChargesCategory', (3, 12), struct.Struct('<3I'))
 OWNED_METRICS = ('owned_creature_spell_cast_count', *CREATURE_MELEE_METRICS)
 ENTRY_ONLY_METRICS = ('owned_creature_summon_count', *CREATURE_MELEE_METRICS)
 TARGETS = (TARGET, CASTER)
@@ -63,6 +67,13 @@ class Setup:
 class Step:
     token: str
     wait_ms: int
+
+
+@dataclass(frozen=True)
+class ChargeSlots:
+    spell: int
+    spend: int
+    power: int | None
 
 
 @dataclass(frozen=True)
@@ -121,6 +132,7 @@ class FlatChanceSpec:
     rating_bonus: RatingBonus | None = None
     attack_time: AttackTime | None = None
     out_of_combat_control: bool = False
+    charge_slots: ChargeSlots | None = None
 
 
 def attempt_auras_of(entry: dict) -> tuple[AttemptAura, ...]:
@@ -206,6 +218,26 @@ def read_of(entry: dict, allowed: tuple[str, ...], role: str, spell: int) -> Rea
     return read
 
 
+def charge_slots_of(entry: dict) -> ChargeSlots | None:
+    raw = entry.get('charge_slots')
+    if raw is None:
+        return None
+    if set(raw) - {'spell', 'spend', 'power'} or any(
+            type(raw.get(key)) is not int or raw[key] < 1 for key in ('spell', 'spend')) or (
+            raw.get('power') is not None and (type(raw['power']) is not int or raw['power'] < 0)):
+        raise ValueError(f'{entry["spell"]} {KIND} charge_slots is {{"spell", "spend" (positive), "power" (optional)}}, '
+                         f'not {raw!r}')
+    return ChargeSlots(raw['spell'], raw['spend'], raw.get('power'))
+
+
+def charge_record(records: Records, spell: int) -> tuple[int, int]:
+    category = next((link[1] for link in records.raw_records(*CHARGE_LINK) if link[0] == spell), None)
+    row = next((row for row in records.raw_records(*CHARGE_CATEGORY) if row[0] == category), None)
+    if row is None:
+        raise ValueError(f'{spell} has no SpellCharges row: charge_slots needs a spell with native charges')
+    return row[1], row[2]
+
+
 def setup_of(entry: dict | None) -> Setup | None:
     if entry is None:
         return None
@@ -252,7 +284,7 @@ def flat_chance_spec(entry: dict) -> FlatChanceSpec:
         entry.get('label_suffix', 'flat_chance'),
         float(entry['dummy_distance']) if entry.get('dummy_distance') is not None else None,
         player_ratings=player_ratings_of(entry), rating_bonus=rating_bonus_of(entry), attack_time=attack_time_of(entry),
-        out_of_combat_control=entry.get('out_of_combat_control', False))
+        out_of_combat_control=entry.get('out_of_combat_control', False), charge_slots=charge_slots_of(entry))
     spec = replace(spec, isolation=isolation_of(entry, KIND, spec.dummy_distance))
     if spec.rating_bonus is not None and spec.isolation.streams > 1:
         raise ValueError(f'{spell} {KIND} reads a rating bonus on the first caster only, so it runs one stream')
@@ -273,6 +305,16 @@ def flat_chance_spec(entry: dict) -> FlatChanceSpec:
     if spec.dummy_distance is not None and not 0 < spec.dummy_distance <= METRIC_DELTA_MAX_DUMMY_DISTANCE:
         raise ValueError(f'{spell} {KIND} places the dummy {spec.dummy_distance:g} yd away, outside (0, '
                          f'{METRIC_DELTA_MAX_DUMMY_DISTANCE}] yd')
+    tokens = [step.token for step in spec.layout]
+    charged = spec.charge_slots is not None
+    if charged != (spec.event.metric == CHARGE_METRIC) or charged != (CHARGES in tokens):
+        raise ValueError(f'{spell} {KIND} reads {CHARGE_METRIC} events exactly with charge_slots and one '
+                         f'{CHARGES!r} layout step')
+    if charged and (tokens.count(CHARGES) > 1 or START not in tokens or tokens.index(CHARGES) > tokens.index(START)
+                    or spec.event.spell != spec.charge_slots.spell or spec.event.target is not None
+                    or spec.trials_per_cycle > spec.charge_slots.spend):
+        raise ValueError(f'{spell} {KIND} charge_slots spends {spec.charge_slots.spend} charge(s) of the event spell '
+                         f'once per cycle before its start read, at least trials_per_cycle')
     if spec.rating_bonus is not None and not spec.player_ratings:
         raise ValueError(f'{spell} {KIND} reads a rating bonus without a player_ratings fixture')
     if (spec.unlearned_setup is not None or spec.unlearned_entry is not None) and spec.setup is None:
@@ -343,6 +385,31 @@ def check_spacing(records: Records, spec: FlatChanceSpec, setup: Setup | None):
                              f'{minimum_wait_ms(records, spell)} ms cast and global cooldown')
 
 
+def check_charge_window(records: Records, spec: FlatChanceSpec) -> tuple[int, int]:
+    maximum, recovery_ms = charge_record(records, spec.charge_slots.spell)
+    if spec.charge_slots.spend > maximum:
+        raise ValueError(f'{spec.spell} {KIND} spends {spec.charge_slots.spend} of the {maximum} charges of '
+                         f'{spec.charge_slots.spell}')
+    tokens = [step.token for step in spec.layout]
+    window = spec.charge_slots.spend * minimum_wait_ms(records, spec.charge_slots.spell) + sum(
+        step.wait_ms for step in spec.layout[tokens.index(CHARGES):tokens.index(END)])
+    if window >= recovery_ms:
+        raise ValueError(f'{spec.spell} {KIND} waits {window} ms from the spent charge to its end read, not below the '
+                         f'{recovery_ms} ms charge recovery of {spec.charge_slots.spell}: a natural recovery would '
+                         f'count as an event')
+    return maximum, recovery_ms
+
+
+def charge_steps(records: Records, slots: ChargeSlots, wait_ms: int) -> list[dict]:
+    facts = facts_of(records, slots.spell)
+    spend = [{'action': 'set_power', 'actor': CASTER, 'power': facts.power_type, 'value': slots.power}] \
+        if slots.power is not None else []
+    spend += [{'action': 'cast', 'actor': CASTER, 'spell': slots.spell, 'target': TARGET},
+              {'action': 'wait', 'label': 'charge', 'ms': minimum_wait_ms(records, slots.spell)}]
+    return ([{'action': 'restore_charges', 'actor': CASTER, 'spell': slots.spell}] + spend * slots.spend
+            + [{'action': 'wait', 'label': 'charges', 'ms': wait_ms}])
+
+
 def leave_combat_steps(spec: FlatChanceSpec, index: int) -> list[dict]:
     return [{'action': 'command', 'actor': CASTER, 'command': LEAVE_COMBAT_COMMAND},
             {'action': 'assert', 'label': chance_mark(spec, f'{UNLEARNED} c{index} out of combat'), 'actor': CASTER,
@@ -372,6 +439,9 @@ def cycle_steps(records: Records, spec: FlatChanceSpec, setup: Setup | None, ind
             continue
         if step.token in (START, END):
             steps += reads(index, step.token)
+            continue
+        if step.token == CHARGES:
+            steps += each_stream(charge_steps(records, spec.charge_slots, step.wait_ms), streams)
             continue
         steps.append({'action': 'wait', 'label': 'cycle', 'ms': step.wait_ms})
     return steps + wards.after_cycle(index)
@@ -449,13 +519,16 @@ def flat_chance_scenario(class_file: dict, spec: FlatChanceSpec) -> tuple[dict, 
             check_power(records, spec, setup.spell, setup.power, 'setup')
             check_spacing(records, spec, setup)
     check_spacing(records, spec, None)
+    charge_window = check_charge_window(records, spec) if spec.charge_slots is not None else None
     armed = armed_for(class_file, records, spec.trigger_spell)
     streams = streams_of(spec.isolation)
     chance = spec.chance_pct / 100
     needed = PILOT_TRIALS if spec.pilot else arm_trials_needed(chance, 1, spec.parts)
     steps = stream_base_steps(armed, streams) + each_stream(
         [{'action': 'learn', 'actor': CASTER, 'spell': spell}
-         for spell in dict.fromkeys((spec.trigger_spell, *spec.learn))], streams)
+         for spell in dict.fromkeys((spec.trigger_spell, *spec.learn,
+                                     *((spec.charge_slots.spell,) if spec.charge_slots is not None else ())))],
+        streams)
     if spec.rating_bonus is not None:
         steps.append(measurement(chance_mark(spec, 'rating bonus'), CASTER, 'combat_rating_bonus',
                                  rating=spec.rating_bonus.rating))
@@ -542,6 +615,15 @@ def flat_chance_scenario(class_file: dict, spec: FlatChanceSpec) -> tuple[dict, 
         model.update(streams=spec.isolation.streams, isolation=isolation_bounds(steps))
     if spec.out_of_combat_control:
         model['control'] = OUT_OF_COMBAT
+    if charge_window is not None:
+        maximum, recovery_ms = charge_window
+        model['charges'] = {'spell': spec.charge_slots.spell, 'maximum': maximum, 'spend': spec.charge_slots.spend}
+        scenario['contract'] += (f'; an event is a restored charge of {spec.charge_slots.spell} ({maximum} charges, '
+                                 f'{recovery_ms} ms recovery, SpellCharges and SpellChargesCategory): each cycle '
+                                 f'restores its charges, spends {spec.charge_slots.spend} with real casts and reads '
+                                 f'{CHARGE_METRIC} at its start and end, within the recovery; a start read off '
+                                 f'{maximum - spec.charge_slots.spend} or more trials than open slots in a cycle '
+                                 f'make the part unmeasured, more restores than trials alert')
     expectation = Expectation(chance_mark(spec, ''), BEHAVIOUR_METRIC_DELTA, spec.spell, spec.trigger_spell, None,
                               f'{spec.chance_pct:g}% per trial', prose_rule(entry.quote, spec.spell), model)
     return timed(scenario, waited_ms(steps), MAX_ACCELERATED_SCENARIO_MS), [expectation]
@@ -560,6 +642,31 @@ def arm_counts(runs: list[Run], arm: dict, per_proc: int) -> list[tuple[float, f
             events += values['end events'] - values['start events']
         parts.append((events / per_proc, trials))
     return parts
+
+
+def charge_reading(runs: list[Run], model: dict) -> tuple[str, str] | None:
+    charges = model.get('charges')
+    if charges is None:
+        return None
+    opened = charges['maximum'] - charges['spend']
+    for run in runs:
+        for arm in model['arms']:
+            for segment in arm['segments']:
+                values = {edge: run.values.get(segment[edge]) for edge in EDGES}
+                if any(value is None for value in values.values()):
+                    continue
+                trials = values['end trials'] - values['start trials']
+                restored = values['end events'] - values['start events']
+                if values['start events'] != opened:
+                    return 'unmeasured', (f'{segment["start events"]} reads {values["start events"]:g} charges, not '
+                                          f'the {opened:g} left after the spent charges')
+                if trials > charges['spend']:
+                    return 'unmeasured', (f'{segment["end trials"]}: {trials:g} trials over {charges["spend"]} open '
+                                          f'charge slot(s) (capping risk)')
+                if restored > trials:
+                    return 'alert', (f'{segment["end events"]}: {restored:g} charges restored over {trials:g} trials '
+                                     f'(a natural recovery or another restore leaked into the window)')
+    return None
 
 
 def rating_bonus_reading(runs: list[Run], bonus: dict) -> str | None:
@@ -591,6 +698,9 @@ def flat_chance_judgement(base: Verdict, runs: list[Run], model: dict) -> Verdic
     isolation = isolation_reading(runs, model.get('isolation', []))
     if isolation:
         return replace(base, status=isolation[0], explanation=isolation[1])
+    charged = charge_reading(runs, model)
+    if charged:
+        return replace(base, status=charged[0], explanation=charged[1])
     if model.get('rating_bonus') is not None:
         off = rating_bonus_reading(runs, model['rating_bonus'])
         if off is not None:

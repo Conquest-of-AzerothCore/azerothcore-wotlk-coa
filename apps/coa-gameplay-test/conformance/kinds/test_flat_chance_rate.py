@@ -3,7 +3,7 @@ import unittest
 from behaviours import behaviour_scenario
 from kinds.flat_chance_rate import POOLED_JUDGE, flat_chance_verdict
 from kinds.stack_chance_rate import STREAM_LOCATION, arm_trials_needed
-from profile import DBC_DIR
+from profile import DBC_DIR, load_class_file
 import run
 from test_behaviours import FakeRun, base_verdict
 
@@ -524,6 +524,107 @@ class FlatChanceCreatureMeleeTrialTests(unittest.TestCase):
 
     def test_mutant_a_proc_rolled_twice_per_creature_hit_alerts(self):
         self.assertEqual(self.pooled({'unlearned': (27, 0), 'treatment': (1404, 505)}).status, 'alert')
+
+TRUESHOT = 520590
+STAR_GUIDED_ARROWS = {
+    'spell': 524642, 'name': 'Star-Guided Arrows (Trueshot charge rate)', 'kind': 'flat_chance_rate',
+    'label_suffix': 'trueshot_charge_rate', 'quote': 'chance to refresh a charge of Trueshot', 'chance_pct': 25,
+    'trigger_spell': 804469, 'trigger_target': 'dummy', 'dummy_distance': 20, 'learn': [302569],
+    'setup': {'spell': 302569, 'target': 'dummy', 'power': 2000, 'every': 1},
+    'layout': [{'do': 'charges', 'wait_ms': 0}, {'do': 'start'}, {'do': 'setup', 'wait_ms': 2300},
+               {'do': 'trigger', 'wait_ms': 4500}, {'do': 'end'}],
+    'charge_slots': {'spell': TRUESHOT, 'spend': 1, 'power': 2000},
+    'trial': {'metric': 'spell_damage_count', 'spell': 804995, 'target': 'dummy'},
+    'event': {'metric': 'spell_charges', 'spell': TRUESHOT},
+    'cycles': 300, 'unlearned_cycles': 50, 'trials_per_cycle': 1, 'parts': 1, 'pilot': True}
+
+
+def charged_run(expectation, per_cycle: dict) -> FakeRun:
+    values = {}
+    for arm in expectation.model['arms']:
+        for index, segment in enumerate(arm['segments']):
+            start, trials, restored = per_cycle.get((arm['name'], index), (1, 1, 0))
+            values.update({segment['start trials']: 10.0 * index, segment['end trials']: 10.0 * index + trials,
+                           segment['start events']: start, segment['end events']: start + restored})
+    return FakeRun(values)
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class FlatChanceChargeSlotTests(unittest.TestCase):
+    def built(self, **changes):
+        return behaviour_scenario(load_class_file(26), {**STAR_GUIDED_ARROWS, **changes})
+
+    def judged(self, per_cycle: dict):
+        _, [expectation] = self.built()
+        return flat_chance_verdict(base_verdict(expectation), charged_run(expectation, per_cycle), expectation.model)
+
+    def test_each_cycle_restores_spends_and_reads_the_charges_around_its_trials(self):
+        scenario, [expectation] = self.built()
+        run.validate(scenario, run.SIMULATED_CLOCK)
+        steps = scenario['steps']
+        restore = next(index for index, step in enumerate(steps) if step['action'] == 'restore_charges')
+        self.assertEqual(steps[restore:restore + 7], [
+            {'action': 'restore_charges', 'actor': 'caster', 'spell': TRUESHOT},
+            {'action': 'set_power', 'actor': 'caster', 'power': 0, 'value': 2000},
+            {'action': 'cast', 'actor': 'caster', 'spell': TRUESHOT, 'target': 'dummy'},
+            {'action': 'wait', 'label': 'charge', 'ms': 2400},
+            {'action': 'wait', 'label': 'charges', 'ms': 0},
+            {**steps[restore + 5], 'label': '524642 behaviour_metric_delta trueshot_charge_rate unlearned c0 start '
+                                            'trials'},
+            {**steps[restore + 6], 'label': '524642 behaviour_metric_delta trueshot_charge_rate unlearned c0 start '
+                                            'events', 'metric': 'spell_charges', 'spell': TRUESHOT}])
+        self.assertEqual(sum(1 for step in steps if step['action'] == 'restore_charges'), 350)
+        learned = [step['spell'] for step in steps if step['action'] == 'learn']
+        self.assertLess(learned.index(TRUESHOT), learned.index(524642))
+        self.assertEqual(expectation.model['charges'], {'spell': TRUESHOT, 'maximum': 2, 'spend': 1})
+        self.assertIn('18000 ms recovery', scenario['contract'])
+
+    def test_an_entry_without_charge_slots_has_no_charge_step(self):
+        scenario, [expectation] = behaviour_scenario(CLASS_FILE, TICK)
+        self.assertFalse([step for step in scenario['steps'] if step['action'] == 'restore_charges'])
+        self.assertNotIn('charges', expectation.model)
+
+    def test_refused_charge_inputs(self):
+        layout = STAR_GUIDED_ARROWS['layout']
+        refused = {
+            'no charge step': {'layout': layout[1:]},
+            'charge step without slots': {'charge_slots': None},
+            'another event': {'event': {'metric': 'spell_cast_count', 'spell': TRUESHOT}},
+            'another spell': {'event': {'metric': 'spell_charges', 'spell': 302569}},
+            'after the start read': {'layout': [layout[1], layout[0], *layout[2:]]},
+            'more trials than slots': {'trials_per_cycle': 2},
+            'malformed': {'charge_slots': {'spell': TRUESHOT, 'spend': 0}},
+            'over the maximum': {'charge_slots': {'spell': TRUESHOT, 'spend': 3}, 'trials_per_cycle': 3},
+            'past the recovery': {'layout': [*layout[:3], {'do': 'trigger', 'wait_ms': 13300}, layout[4]]},
+            'no native charges': {'charge_slots': {'spell': 302569, 'spend': 1},
+                                  'event': {'metric': 'spell_charges', 'spell': 302569}},
+        }
+        for why, changes in refused.items():
+            entry = {key: value for key, value in {**STAR_GUIDED_ARROWS, **changes}.items() if value is not None}
+            with self.subTest(why), self.assertRaises(ValueError):
+                behaviour_scenario(load_class_file(26), entry)
+
+    def test_a_start_read_off_the_spent_charges_is_unmeasured(self):
+        verdict = self.judged({('treatment', 3): (2, 1, 0)})
+        self.assertEqual(verdict.status, 'unmeasured')
+        self.assertIn('not the 1 left after the spent charges', verdict.explanation)
+
+    def test_more_trials_than_open_slots_is_unmeasured(self):
+        verdict = self.judged({('treatment', 3): (1, 2, 1)})
+        self.assertEqual(verdict.status, 'unmeasured')
+        self.assertIn('capping risk', verdict.explanation)
+
+    def test_mutant_a_restore_without_a_trial_alerts(self):
+        verdict = self.judged({('treatment', 3): (1, 0, 1)})
+        self.assertEqual(verdict.status, 'alert')
+        self.assertIn('leaked into the window', verdict.explanation)
+
+    def test_held_windows_reach_the_rate_judge(self):
+        restored = {('treatment', index): (1, 1, 1) for index in range(0, 300, 4)}
+        verdict = self.judged(restored)
+        self.assertEqual([arm['procs'] for arm in verdict.detail['arms']], [0, 75])
+        self.assertEqual([arm['trials'] for arm in verdict.detail['arms']], [50, 300])
+
 
 if __name__ == '__main__':
     unittest.main()
