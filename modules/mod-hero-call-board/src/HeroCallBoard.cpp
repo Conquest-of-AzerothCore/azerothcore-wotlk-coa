@@ -487,8 +487,11 @@ public:
         Difficulty /*difficulty*/, std::list<DungeonEncounter const*> const* /*encounters*/, uint32 dungeonId,
         bool updated) override
     {
-        if (!enabled.load() || !updated || !dungeonId || !map || !map->IsNonRaidDungeon()
+        if (!enabled.load() || !dungeonId || !map || !map->IsNonRaidDungeon()
             || map->IsScriptedPrivateInstance() || !source || source->FindMap() != map)
+            return;
+
+        if (!updated && source->GetInstanceScript())
             return;
 
         auto const* dungeon = sLFGMgr->GetLFGDungeon(dungeonId);
