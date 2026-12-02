@@ -1357,6 +1357,25 @@ The verdict detail gives the landed hits per trial of both sides. Reaper claim 3
 strikes per cast) over Murder 504622 (1 hit) at the 35785 attack power arm, stated 1.0759
 (`.agents/plans/reaper-conformance/flow/lot-a/design-349-part4.md`).
 
+`stat_slope: {"stat": "attack_power"|"block_value", "coefficient": c, "source": text, "held"?: [stat, ...],
+"done_factor"?: bool}` (ADR 1475, provisional; `hit_ratio_stat_slope.py`) judges a stat term of a damage formula instead
+of a ratio. Before every observed cast of both arms the caster's `stat` and each `held` stat are read (`<label> <arm>
+stat_slope <stat> <trial>`); the arms set two values of the stat with an arm aura and its `aura_amounts`. Each stat must
+read one value per arm over all trials and parts, the `held` stats the same value in both arms, and the two arms
+different values; otherwise, or with a read missing, the verdict is `unmeasured`. The judged value is the per-hit
+difference of the treatment arm over the control arm against `c` times the read stat difference (the flat-difference
+judge of `expected_token`: the band is the larger of 5% and 2 points), and the explanation gives the measured slope per
+point with its 99% interval. With `done_factor` (a melee or ranged spell only) `melee_spell_damage_done_scripted` of a
+1000 probe of the observed spell at its target is read before every observed cast, must read the same in both arms, and
+scales the stated difference by its value over 1000 (a done modifier on the whole hit is read, not assumed). The entry
+`expected` is `c`; the ratio of the arms is not judged. Refused with swings, a rate, versus, `expected_token`, stated
+parts, `mean_ratio`, `second_hit_expected`, `control_excluded`, `band_points` or a caster other than the player. Absent,
+the scenario and model are unchanged. Knight of Xoroth Shieldgore 301302 (rank 7 806874): `ap_slope`, QA Test +1000
+Melee and Ranged AP 10031 effect 0 at 1000 and 3000 with block value held, coefficient 0.35 from the tooltip, done
+factor read (800 of 1000 on this server); `block_slope`, QA Test +100 Block Value 10037 effect 0 at 1000 in the
+treatment arm only with attack power held, coefficient 1 from the server (owner question Q-kx-1; not counted before the
+ruling).
+
 `avoided_grant` (ADR 1285; `hit_ratio_avoided.py`) earns the treatment aura by the real dodge route instead of
 setting it: `{"proc_aura", "striker_entry", "strikers", "striker_auras", "swing_ms", "grant_ms", "lead_ms"}`, `grant_ms` and
 `lead_ms` whole numbers of `swing_ms`. The strikers of `proc_avoided` swing at the caster in both arms with the caster's dodge at 100%

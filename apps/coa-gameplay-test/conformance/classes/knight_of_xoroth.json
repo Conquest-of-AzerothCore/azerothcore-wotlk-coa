@@ -2185,6 +2185,88 @@
       "disable_regeneration": true
     },
     {
+      "kind": "metric_delta",
+      "spell": 805677,
+      "name": "Sacrificial Circle (25% of the imp's maximum health)",
+      "variant": "heal_imp",
+      "label_suffix": "heal_imp",
+      "quote": "plus an additional amount equal to 25% of each of your Hellfire Imp's maximum health.",
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 706753,
+        "caster_entry": 50301
+      },
+      "before_expected": 0,
+      "expected": 0.25,
+      "cast_in_before": false,
+      "observe_source": "805677 tooltip literal 25% of each sacrificed imp's maximum health; the server heals the master with Sacrificial Circle 706753 (SPELL_EFFECT_HEAL, cast by the imp, then SPELL_EFFECT_INSTAKILL on the imp) for int32(CountPctFromMaxHealth(25)) of the imp (AscensionXorothSummons.cpp:292-295). The heal of 706753 from the Hellfire Imp entry 50301 on the caster over the imp's maximum health read right before the cast (the imp dies in it).",
+      "ratio_to_metric": {
+        "metric": "owned_creature_max_health",
+        "fields": {
+          "entry": 50301
+        },
+        "before_trigger": true
+      },
+      "trigger_spell": 805677,
+      "learn": [
+        805677,
+        804883
+      ],
+      "setup_casts": [
+        804883
+      ],
+      "setup_in_before": true,
+      "setup_wait_ms": 2500,
+      "caster_health_pct": 50,
+      "disable_regeneration": true,
+      "void_on_cast_failure": true,
+      "wait_ms": 1000,
+      "expire_ms": 13000,
+      "tolerance": 0.002,
+      "target": "caster"
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 706758,
+      "name": "Soul Furnace (shield of 15% of the destroyed imp's health)",
+      "variant": "shield_imp",
+      "label_suffix": "shield_imp",
+      "quote": "Sacrificial Circle now grants you a damage absorption shield equal to 15% of the total health of each destroyed imp for $/1000;s1 sec.",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 706759,
+        "effect": 2
+      },
+      "before_expected": 0,
+      "expected": 0.15,
+      "gate_spell": 706758,
+      "cast_in_before": true,
+      "observe_source": "706758 tooltip literal 15% of the total health of each destroyed imp; with 706758 the server casts Soul Furnace 706759 on the caster with BasePoints[2] = int32(CountPctFromMaxHealth(15)) of the sacrificed imp (AscensionXorothSummons.cpp:293-297); 706759 Effect[2] aura 69 SPELL_AURA_SCHOOL_ABSORB. Its amount on the caster after a Sacrificial Circle without (before) and with (after) a real learn of 706758, over the imp's maximum health read right before each cast (the imp dies in it).",
+      "ratio_to_metric": {
+        "metric": "owned_creature_max_health",
+        "fields": {
+          "entry": 50301
+        },
+        "before_trigger": true
+      },
+      "trigger_spell": 805677,
+      "learn": [
+        805677,
+        804883
+      ],
+      "setup_casts": [
+        804883
+      ],
+      "setup_wait_ms": 2500,
+      "caster_health_pct": 50,
+      "disable_regeneration": true,
+      "void_on_cast_failure": true,
+      "wait_ms": 1000,
+      "expire_ms": 13000,
+      "tolerance": 0.002,
+      "target": "caster"
+    },
+    {
       "kind": "hit_ratio",
       "spell": 704986,
       "name": "Warden of Hellfire (Meatsaw +30%)",
@@ -2334,6 +2416,125 @@
         804353
       ],
       "trials": 40
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 301302,
+      "quote": "@s:804353:0@",
+      "observe_spell": 806874,
+      "cast_power": 1000,
+      "learn": [
+        806874
+      ],
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "name": "Shieldgore (attack power term)",
+      "variant": "ap_slope",
+      "label_suffix": "ap_slope",
+      "expected": 0.35,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "attack_power",
+        "coefficient": 0.35,
+        "source": "tooltip ${$m2+0+$AP*.35} of Shieldgore 804353 and its ranks",
+        "held": [
+          "block_value"
+        ],
+        "done_factor": true
+      },
+      "expected_source": "Shieldgore rank 7 806874 (the rank T1 reads at level 60) Effect[1] SPELL_EFFECT_SCHOOL_DAMAGE, tooltip \"causing ${$m2+0+$AP*.35} High Threat Fire Damage, scaling with your block value\". Two attack powers at one block value: QA Test +1000 Melee and Ranged AP 10031 Effect[0] aura 99 SPELL_AURA_MOD_ATTACK_POWER set to 1000 (control) and 3000 (treatment); the shield's block value is the same in both arms, so the per-hit difference is the attack-power term alone, whatever the block-value coefficient (Q-kx-1): 0.35 x the read attack-power difference. Spell penetration 823764 in both arms, non-critical hits only. The damage-done factor of Shieldgore at the dummy is read before every cast (melee_spell_damage_done_scripted: a 1000 probe gives 800 on this server, a diagnostic run of 2026-12-02), so the difference judged is coefficient x stat difference x factor."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 301302,
+      "quote": "@s:804353:0@",
+      "observe_spell": 806874,
+      "cast_power": 1000,
+      "learn": [
+        806874
+      ],
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "name": "Shieldgore (block value slope, Q-kx-1)",
+      "variant": "block_slope",
+      "label_suffix": "block_slope",
+      "expected": 1,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10037,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10037,
+            0,
+            1000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "block_value",
+        "coefficient": 1,
+        "source": "server choice 1:1, AscensionXorothContracts.cpp value += GetShieldBlockValue(), pending owner question Q-kx-1",
+        "held": [
+          "attack_power"
+        ],
+        "done_factor": true
+      },
+      "expected_source": "The tooltip says only \"scaling with your block value\" (no amount); the server adds the block value once (AscensionXorothContracts.cpp:578-579). Two block values at one attack power: QA Test +100 Block Value 10037 Effect[0] aura 158 SPELL_AURA_MOD_SHIELD_BLOCKVALUE set to 1000 in the treatment arm only. The slope measures the server's coefficient for owner question Q-kx-1; it is not counted before the ruling. The damage-done factor of Shieldgore at the dummy is read before every cast (melee_spell_damage_done_scripted: a 1000 probe gives 800 on this server, a diagnostic run of 2026-12-02), so the difference judged is coefficient x stat difference x factor."
     },
     {
       "kind": "metric_delta",

@@ -2,7 +2,7 @@ import unittest
 
 from behaviours import behaviour_scenario
 from compare import judge_behaviour
-from profile import DBC_DIR, load_fixture_class_file
+from profile import DBC_DIR, load_class_file, load_fixture_class_file
 import run
 from test_behaviours import FakeRun, base_verdict
 
@@ -72,6 +72,76 @@ class RatioToMetricTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             behaviour_scenario(load_fixture_class_file(23),
                                ratio_entry(ratio_to_metric={'metric': 'mana_regen', 'increments': 1}))
+
+
+KNIGHT, CIRCLE, IMP_ENTRY = 17, 805677, 50301
+
+
+def knight_entry(spell: int, suffix: str) -> dict:
+    return next(item for item in load_class_file(KNIGHT)['behaviours']
+                if item.get('spell') == spell and item.get('label_suffix') == suffix)
+
+
+def trigger_casts(steps: list[dict]) -> list[int]:
+    return [index for index, step in enumerate(steps) if step['action'] == 'cast' and step['spell'] == CIRCLE]
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class BeforeTriggerBaseTests(unittest.TestCase):
+    def test_the_base_of_a_phase_with_the_trigger_cast_is_read_right_before_it(self):
+        scenario, [expectation] = behaviour_scenario(load_class_file(KNIGHT), knight_entry(706758, 'shield_imp'))
+        run.validate(scenario)
+        steps = scenario['steps']
+        labels = [step.get('label') for step in steps]
+        casts = trigger_casts(steps)
+        self.assertEqual(len(casts), 2)
+        for moment, cast in zip(('before', 'after'), casts):
+            label = expectation.model[f'{moment}_label']
+            base = labels.index(f'{label} ratio base')
+            self.assertEqual(base, cast - 1)
+            self.assertLess(base, labels.index(label))
+            self.assertEqual((steps[base]['metric'], steps[base]['entry']), ('owned_creature_max_health', IMP_ENTRY))
+        self.assertIn('read right before the cast of 805677', scenario['contract'])
+
+    def test_a_phase_without_the_trigger_cast_keeps_the_base_after_its_reading(self):
+        scenario, [expectation] = behaviour_scenario(load_class_file(KNIGHT), knight_entry(CIRCLE, 'heal_imp'))
+        steps = scenario['steps']
+        labels = [step.get('label') for step in steps]
+        before, after = expectation.model['before_label'], expectation.model['after_label']
+        self.assertEqual(labels.index(f'{before} ratio base'), labels.index(before) + 1)
+        [cast] = trigger_casts(steps)
+        self.assertEqual(labels.index(f'{after} ratio base'), cast - 1)
+        self.assertEqual(steps[labels.index(after)]['caster_entry'], IMP_ENTRY)
+
+    def test_mutant_without_the_key_the_base_follows_the_reading_after_the_imp_died(self):
+        entry = knight_entry(CIRCLE, 'heal_imp')
+        plain = {**entry, 'ratio_to_metric': {key: value for key, value in entry['ratio_to_metric'].items()
+                                              if key != 'before_trigger'}}
+        scenario, [expectation] = behaviour_scenario(load_class_file(KNIGHT), plain)
+        labels = [step.get('label') for step in scenario['steps']]
+        after = expectation.model['after_label']
+        self.assertEqual(labels.index(f'{after} ratio base'), labels.index(after) + 1)
+        self.assertNotIn('read right before the cast', scenario['contract'])
+
+    def test_the_judge_divides_by_the_pre_cast_base(self):
+        _, [expectation] = behaviour_scenario(load_class_file(KNIGHT), knight_entry(CIRCLE, 'heal_imp'))
+        before, after = expectation.model['before_label'], expectation.model['after_label']
+
+        def judged(after_value, after_base) -> str:
+            reads = {before: 0, f'{before} ratio base': 678, after: after_value, f'{after} ratio base': after_base}
+            reads = {label: value for label, value in reads.items() if value is not None}
+            return judge_behaviour(base_verdict(expectation), FakeRun(reads), expectation).status
+
+        self.assertEqual(judged(169, 678), 'ok')
+        self.assertEqual(judged(101, 678), 'alert')
+        self.assertEqual(judged(169, None), 'alert')
+
+    def test_refused_inputs(self):
+        entry = knight_entry(CIRCLE, 'heal_imp')
+        for raw in ({**entry['ratio_to_metric'], 'before_trigger': 1},
+                    {**entry['ratio_to_metric'], 'increments': True}):
+            with self.subTest(raw=raw), self.assertRaises(ValueError):
+                behaviour_scenario(load_class_file(KNIGHT), {**entry, 'ratio_to_metric': raw})
 
 
 if __name__ == '__main__':

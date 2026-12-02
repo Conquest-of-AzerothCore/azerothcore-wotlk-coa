@@ -8,6 +8,7 @@ import control_excluded
 import hit_ratio_amounts
 import hit_ratio_avoided
 import hit_ratio_mean_ratio
+import hit_ratio_stat_slope
 import hit_ratio_versus
 import hit_ratio_void
 from hits import (ARMOR_LABEL, DAMAGE_TAKEN, DRAIN_MS, HEAL_KINDS, MAIN_HAND, MAX_ACCELERATED_SCENARIO_MS,
@@ -7569,6 +7570,7 @@ class HitRatioSpec:
     mean_ratio: dict | None = None
     second_hit_expected: float | None = None
     read_target: str | None = None
+    stat_slope: dict | None = None
 
 
 ENGINE_AMOUNT_EPSILON = 1e-6
@@ -7824,6 +7826,12 @@ def hit_ratio_steps(records: Records, spec: HitRatioSpec, swing_ms: int = 0) -> 
                 steps += [measurement(hit_ratio_amounts.label(versus_prefix, spell, effect, trial), spec.caster,
                                       'aura_amount', spell=spell, effect=effect)
                           for spell, effect, _ in spec.treatment_amounts]
+            if spec.stat_slope is not None:
+                for read in hit_ratio_stat_slope.reads(spec.stat_slope):
+                    metric, read_fields = hit_ratio_stat_slope.read_step(spec.stat_slope, read, spec.observe_spell,
+                                                                         spec.target)
+                    steps.append(measurement(hit_ratio_stat_slope.label(versus_prefix, name, read, trial), CASTER,
+                                             metric, **read_fields))
             steps += healed + hit_ratio_cast(records, spec.cast_spell or spec.observe_spell, spec.caster, spec.target,
                                              spec.cast_power, after_required=arm, preceding=steps)
             if spec.cast_wait_ms:
@@ -7908,6 +7916,16 @@ def hit_ratio_scenario(class_file: dict, spec: HitRatioSpec) -> tuple[dict, list
         raise ValueError(f'{spec.spell} hit_ratio {hit_ratio_versus.NAME} judges main-hand swings, without an '
                          f'expected_token, rate, stated parts or target_entry')
     hit_ratio_avoided.check(spec)
+    if spec.stat_slope is not None:
+        hit_ratio_stat_slope.check(spec.spell, spec.stat_slope, spec.expected, {
+            'swing_hand': spec.swing_hand is not None, 'rate': bool(spec.rate), 'versus': spec.versus is not None,
+            'expected_token': bool(spec.expected_token), 'stated': spec.stated is not None,
+            'mean_ratio': spec.mean_ratio is not None, 'second_hit_expected': spec.second_hit_expected is not None,
+            'control_residual': spec.control_residual is not None, 'band_points': spec.band_points is not None,
+            'caster': spec.caster != CASTER})
+        hit_ratio_stat_slope.check_damage_class(spec.spell, spec.stat_slope, spec.observe_spell,
+                                                int(Records(dataset(Path(class_file.get('dbc_dir', DBC_DIR))))
+                                                    .field('Spell', spec.observe_spell, 'DmgClass')))
     if spec.mean_ratio is not None and (spec.swing_hand is not None or spec.rate or spec.versus is not None
                                         or spec.expected_token or spec.stated is not None):
         raise ValueError(f'{spec.spell} hit_ratio {hit_ratio_mean_ratio.NAME} compares plain per-hit means: no swings, '
@@ -8048,9 +8066,11 @@ def hit_ratio_scenario(class_file: dict, spec: HitRatioSpec) -> tuple[dict, list
                     f'the cumulative {HIT_RATIO_WORDS[spec.metric]} and hit count read after every trial{critical}; '
                     + (f'the per-hit mean '
                        f'of the treatment arm over the control arm must give the stated bonus of '
-                       f'{(spec.expected - 1) * 100:+g}%' if spec.versus is None
+                       f'{(spec.expected - 1) * 100:+g}%' if spec.versus is None and spec.stat_slope is None
                        else 'the per-hit difference of the treatment arm over the control arm is judged against the '
-                            'modelled versus difference'),
+                            'modelled versus difference' if spec.versus is not None
+                       else 'the per-hit difference of the treatment arm over the control arm is judged against the '
+                            'stat slope'),
         'players': players,
         'creatures': ([{**creature_fixture(class_file, distance),
                         **({'entry': spec.target_entry} if spec.target_entry is not None else {})}]
@@ -8091,6 +8111,11 @@ def hit_ratio_scenario(class_file: dict, spec: HitRatioSpec) -> tuple[dict, list
                                                                 hit_ratio_label(spec.spell, spec.label_suffix),
                                                                 spec.trials)
         scenario['contract'] += hit_ratio_amounts.contract(spec.treatment_amounts, spec.caster)
+    if spec.stat_slope is not None:
+        model[hit_ratio_stat_slope.NAME] = hit_ratio_stat_slope.model(spec.stat_slope,
+                                                                      hit_ratio_label(spec.spell, spec.label_suffix),
+                                                                      spec.trials)
+        scenario['contract'] += hit_ratio_stat_slope.contract(spec.stat_slope, CASTER)
     if spec.avoided_grant is not None:
         model[hit_ratio_avoided.NAME] = hit_ratio_avoided.model(spec.avoided_grant,
                                                                 hit_ratio_label(spec.spell, spec.label_suffix),
@@ -8270,7 +8295,7 @@ def hit_ratio_spec(entry: dict) -> HitRatioSpec:
                         hit_ratio_amounts.parse(entry.get(hit_ratio_amounts.NAME)),
                         hit_ratio_mean_ratio.parse(entry.get(hit_ratio_mean_ratio.NAME)),
                         None if entry.get('second_hit_expected') is None else float(entry['second_hit_expected']),
-                        entry.get('read_target'))
+                        entry.get('read_target'), hit_ratio_stat_slope.parse(entry.get(hit_ratio_stat_slope.NAME)))
 
 
 def hit_ratio_band_points(entry: dict) -> float | None:

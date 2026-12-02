@@ -44,6 +44,7 @@ import control_excluded
 import hit_ratio_amounts
 import hit_ratio_avoided
 import hit_ratio_mean_ratio
+import hit_ratio_stat_slope
 import hit_ratio_versus
 import hit_ratio_void
 from expiry import BEHAVIOUR_EXPIRY, EXPIRY_KIND, combined_status, expiry_readings, fixture_note
@@ -5198,6 +5199,11 @@ def behaviour_hit_ratio_verdict(base: Verdict, run: Run | list[Run], model: dict
         absent = hit_ratio_amounts.absent(runs, model[hit_ratio_amounts.NAME])
         if absent:
             return replace(base, status='unmeasured', explanation=f'not judged: {absent}')
+    slope = model.get(hit_ratio_stat_slope.NAME)
+    if slope:
+        slope_values = hit_ratio_stat_slope.arm_values(runs, slope)
+        if isinstance(slope_values, str):
+            return replace(base, status='unmeasured', explanation=f'not judged: {slope_values}')
     scale = 100.0 if model.get('rate') else 1.0
     between_parts = len(runs) >= MINIMUM_BETWEEN_PARTS and bool(model.get('rate'))
     series = {}
@@ -5260,6 +5266,8 @@ def behaviour_hit_ratio_verdict(base: Verdict, run: Run | list[Run], model: dict
     control, treatment = (per_event_sample(*series[arm]) for arm in ('control', 'treatment'))
     flat = model.get('expected_delta')
     scaled = ''
+    if slope:
+        flat = hit_ratio_stat_slope.expected_delta(slope, slope_values)
     if versus:
         flat = versus_flat / versus_hits if versus_hits else None
         if flat is None:
@@ -5285,6 +5293,8 @@ def behaviour_hit_ratio_verdict(base: Verdict, run: Run | list[Run], model: dict
                  else bonus_of(treatment, control, float(model['expected_bonus'])))
     except ValueError as error:
         return replace(base, status='unmeasured', explanation=f'not judged: {error}')
+    if slope:
+        scaled += hit_ratio_stat_slope.text(slope, slope_values, bonus)
     stated = model.get('stated')
     stepped = stated and flat is None and stated.get('truncated') and (
         engine_amount_band_reading(bonus, stated) if stated.get('band') else engine_step_reading(bonus, stated))

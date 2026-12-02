@@ -2,17 +2,20 @@ NAME = 'ratio_to_metric'
 ORDER = 25
 JUDGED_MOMENTS = ('before', 'after', 'expired')
 SUMMED = ('fields_sum', 'area_sum', 'ring_sum')
+BEFORE_TRIGGER = 'before_trigger'
 
 
 def parse(raw) -> dict:
-    if not isinstance(raw, dict) or set(raw) - {'metric', 'fields', 'increments'} \
+    if not isinstance(raw, dict) or set(raw) - {'metric', 'fields', 'increments', BEFORE_TRIGGER} \
             or not isinstance(raw.get('metric'), str) or not isinstance(raw.get('fields', {}), dict) \
-            or type(raw.get('increments', False)) is not bool:
-        raise ValueError(f'ratio_to_metric is {{"metric": name, "fields": {{...}}, "increments": bool}}, the read each '
-                         f'judged reading is divided by, not {raw!r}')
+            or type(raw.get('increments', False)) is not bool or type(raw.get(BEFORE_TRIGGER, False)) is not bool:
+        raise ValueError(f'ratio_to_metric is {{"metric": name, "fields": {{...}}, "increments": bool, '
+                         f'"{BEFORE_TRIGGER}": bool}}, the read each judged reading is divided by, not {raw!r}')
     parsed = {'metric': raw['metric'], 'fields': dict(raw.get('fields', {}))}
     if raw.get('increments'):
         parsed['increments'] = True
+    if raw.get(BEFORE_TRIGGER):
+        parsed[BEFORE_TRIGGER] = True
     return parsed
 
 
@@ -24,6 +27,9 @@ def check(spec, base):
     combined = [name for name, _ in spec.options if name in SUMMED]
     if combined:
         raise ValueError(f'{spec.spell} ratio_to_metric cannot divide a summed reading ({combined})')
+    if base.get(BEFORE_TRIGGER) and base.get('increments'):
+        raise ValueError(f'{spec.spell} ratio_to_metric {BEFORE_TRIGGER} reads one base before the trigger cast, not '
+                         f'the increments of a running total')
 
 
 def base_label(label: str) -> str:
@@ -35,16 +41,40 @@ def fixtures(class_file: dict, spec, base: dict, scenario: dict):
     from profile import measurement
     judged = {metric_delta_label(spec, moment) for moment in JUDGED_MOMENTS}
     steps = []
+    phase_start = 0
+    moved = 0
     for step in scenario['steps']:
         steps.append(step)
         if step.get('action') == 'assert' and step.get('label') in judged:
-            steps.append(measurement(base_label(step['label']), step['actor'], base['metric'], **base['fields']))
+            read = measurement(base_label(step['label']), step['actor'], base['metric'], **base['fields'])
+            trigger = trigger_cast_index(steps, phase_start, spec.trigger_spell) if base.get(BEFORE_TRIGGER) else None
+            if trigger is None:
+                steps.append(read)
+            else:
+                steps.insert(trigger, read)
+                moved += 1
+            phase_start = len(steps)
+    if base.get(BEFORE_TRIGGER) and not moved:
+        raise ValueError(f'{spec.spell} ratio_to_metric {BEFORE_TRIGGER} needs a cast of the trigger spell '
+                         f'{spec.trigger_spell} before a judged reading')
     scenario['steps'] = steps
-    scenario['contract'] += (f' Each judged reading is {spec.metric} {spec.fields} divided by {base["metric"]} '
-                             f'{base["fields"]} of the same unit, read right after it.')
+    if base.get(BEFORE_TRIGGER):
+        scenario['contract'] += (f' Each judged reading is {spec.metric} {spec.fields} divided by {base["metric"]} '
+                                 f'{base["fields"]}, read right before the cast of {spec.trigger_spell} that precedes '
+                                 f'it in its phase (the unit the base reads does not outlive that cast), or right '
+                                 f'after the reading in a phase without that cast.')
+    else:
+        scenario['contract'] += (f' Each judged reading is {spec.metric} {spec.fields} divided by {base["metric"]} '
+                                 f'{base["fields"]} of the same unit, read right after it.')
     if base.get('increments'):
         scenario['contract'] += (' Both reads are running totals, so the after reading divides the increase of the '
                                  'measured total over the after phase by the increase of the base over it.')
+
+
+def trigger_cast_index(steps: list[dict], start: int, spell: int) -> int | None:
+    casts = [index for index in range(start, len(steps))
+             if steps[index].get('action') == 'cast' and steps[index].get('spell') == spell]
+    return casts[-1] if casts else None
 
 
 def model(spec, base: dict) -> dict:
