@@ -1185,6 +1185,171 @@
       "void_on_cast_failure": true,
       "expected": 1.25,
       "expected_source": "707515 Effect[1] aura 107 ADD_FLAT_MODIFIER SPELLMOD_DAMAGE (misc 12, class mask word 2 = 262144, Seeking Flame), BasePoints 24 + 1 = 25% ($s2); the script applies it only while Hellfire Form 805696 is active (AscensionXorothContracts.cpp:628). A real Hellfire Form cast before every Seeking Flame in both arms, 707515 learned in the treatment arm only."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "trigger_spell": 801016,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "spell": 802615,
+      "name": "Fury of Xoroth (Infernal Strike grants Xorothian Fury)",
+      "variant": "fury_stack",
+      "label_suffix": "fury_stack",
+      "quote": "Infernal Strike now grants you a stack of Xorothian Fury",
+      "gate_spell": 802615,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 802617,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionXorothAbilities.cpp:493-496: an Infernal Strike cast with 802615 known casts Xorothian Fury 802617 (StackAmount from the DBC) on the caster. A real cast of Infernal Strike 801016 at the dummy after learning 802615 (gate at the start of the after phase); the stacks of 802617 are read on the caster, 0 without a cast."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "trigger_spell": 800168,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "spell": 802615,
+      "name": "Fury of Xoroth (Skulltaker with 6 Demonfire grants Xorothian Rage)",
+      "variant": "rage_aura",
+      "label_suffix": "rage_aura",
+      "quote": "Additionally, using Skulltaker with 6 stacks of Demonfire grants you Xorothian Rage",
+      "gate_spell": 802615,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 802618,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionXorothAbilities.cpp:639-640: a Skulltaker 800168 cast with exactly 6 Demonfire stacks and 802615 known casts Xorothian Rage 802618 on the caster. Demonfire 500906 set to 6 stacks on the caster before the cast; 802618 read on the caster after it.",
+      "phase_auras": [
+        [
+          500906,
+          6,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "trigger_spell": 800168,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "spell": 805693,
+      "name": "Infernal Steel (Skulltaker with 6 Demonfire speeds the next Hellmaw)",
+      "variant": "steel_aura",
+      "label_suffix": "steel_aura",
+      "quote": "Casting Skulltaker with 6 Demonfire stacks now causes your next Hellmaw",
+      "gate_spell": 805693,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 520021,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionXorothAbilities.cpp:641-642: a Skulltaker 800168 cast with 6 Demonfire stacks and 805693 known casts Infernal Steel 520021 on the caster. Demonfire 500906 at 6 stacks before the cast; 520021 read on the caster after it.",
+      "phase_auras": [
+        [
+          500906,
+          6,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "trigger_spell": 801059,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "spell": 704452,
+      "name": "Rain of Chaos (Flames of Xoroth with 6 Demonfire calls down Rain of Chaos)",
+      "variant": "rain_cast",
+      "label_suffix": "rain_cast",
+      "quote": "Casting Flames of Xoroth with 6 Demonfire now calls down a Rain of Chaos.",
+      "gate_spell": 704452,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 801006
+      },
+      "phase_auras": [
+        [
+          500906,
+          6,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionXorothAbilities.cpp:610-611: a Flames of Xoroth 801059 cast with exactly 6 Demonfire and 704452 known casts Rain of Chaos 801006 on the caster (704452 Effect[0] trigger 801006). Demonfire 500906 at 6 stacks before the cast; the cast count of 801006 is read on the caster, 0 before and 1 after."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "trigger_spell": 573336,
+      "wait_ms": 12600,
+      "expire_ms": 500,
+      "spell": 802619,
+      "name": "Into the Maw (Hellmaw ends with a Hellfire Explosion)",
+      "variant": "maw_explosion",
+      "label_suffix": "maw_explosion",
+      "quote": "causes a Hellfire Explosion at the end of its duration",
+      "gate_spell": 802619,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 802620
+      },
+      "phase_auras": [
+        [
+          500906,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionXorothAuras.cpp:129-136: when Hellmaw expires (not dispelled or removed early) with 802619 known and periodic damage recorded on the aura, Hellfire Explosion 802620 is copied onto the enemies within 8 yd. Hellmaw 573336 (12000 ms, DurationIndex 29) cast at the dummy with Demonfire 3 on the caster, read 12.6 s later: the cast count of 802620 on the caster, 0 without the passive and 1 with it."
     }
   ],
   "player_observations": [],
