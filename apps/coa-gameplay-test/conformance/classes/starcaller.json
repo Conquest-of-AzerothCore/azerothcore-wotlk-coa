@@ -11618,5 +11618,22 @@
     "807659": "Moon Guard",
     "807741": "Warden",
     "807936": "Moon Guard"
-  }
+  },
+  "value_links": [
+    {
+      "label": "680822 aura_amplitude_ms #4",
+      "checked_by": [
+        "680822 behaviour_metric_delta strike_tick"
+      ],
+      "arithmetic": "$531757t2 = 531757 Effect[1] aura 3 PERIODIC_DAMAGE, EffectAmplitude 1000 ms (Spell.dbc, server DBC set); the strike_tick entry reads the aura_amplitude_ms of 531757 on the dummy after a real Avatar of Vengeance cast: 0 before, 1000 after"
+    },
+    {
+      "label": "805546 aura_amplitude_ms #2",
+      "checked_by": [
+        "805546 behaviour_metric_delta drain_tick1",
+        "805546 behaviour_metric_delta drain_tick2"
+      ],
+      "arithmetic": "$805547t1 = 805547 EffectAmplitude 3000 ms (Spell.dbc, server DBC set); drain_tick1 reads one drain tick of 98 mana 3500 ms after a real cast (2434 - 98 = 2336) and drain_tick2 two ticks 6500 ms after it (2238 to 2289, one tick only reads at least 2336): the drain lands every 3000 ms"
+    }
+  ]
 }
