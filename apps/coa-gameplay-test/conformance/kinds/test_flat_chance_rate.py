@@ -579,6 +579,34 @@ class FlatChanceChargeSlotTests(unittest.TestCase):
         self.assertEqual(expectation.model['charges'], {'spell': TRUESHOT, 'maximum': 2, 'spend': 1})
         self.assertIn('18000 ms recovery', scenario['contract'])
 
+    def test_charge_target_auras_put_a_star_on_the_dummy_before_each_spending_cast(self):
+        slots = {**STAR_GUIDED_ARROWS['charge_slots'], 'target_auras': [[804378, 1]]}
+        scenario, [expectation] = self.built(charge_slots=slots)
+        run.validate(scenario, run.SIMULATED_CLOCK)
+        steps = scenario['steps']
+        star = {'action': 'set_aura', 'actor': 'caster', 'spell': 804378, 'stacks': 1, 'target': 'dummy',
+                'caster': 'caster'}
+        spends = [index for index, step in enumerate(steps) if step['action'] == 'cast' and step['spell'] == TRUESHOT]
+        self.assertEqual(len(spends), 350)
+        self.assertTrue(all(steps[index - 1] == star for index in spends))
+        self.assertEqual(sum(1 for step in steps if step == star), 350)
+        self.assertIn('before each spending cast the caster sets [[804378, 1]] (spell, stacks) on the dummy',
+                      scenario['contract'])
+        plain, [plain_expectation] = self.built()
+        self.assertEqual(plain['steps'], [step for step in steps if step != star])
+        self.assertEqual(plain_expectation, expectation)
+
+    def test_mutant_without_charge_target_auras_the_spend_finds_no_star_set(self):
+        scenario, _ = self.built()
+        self.assertFalse([step for step in scenario['steps']
+                          if step['action'] == 'set_aura' and step.get('spell') == 804378])
+        self.assertNotIn('before each spending cast', scenario['contract'])
+
+    def test_malformed_charge_target_auras_are_refused(self):
+        for raw in ([804378], [[804378, 0]], [[804378, True]], 'star', [[804378, 1, 2]]):
+            with self.subTest(raw=raw), self.assertRaises(ValueError):
+                self.built(charge_slots={**STAR_GUIDED_ARROWS['charge_slots'], 'target_auras': raw})
+
     def test_an_entry_without_charge_slots_has_no_charge_step(self):
         scenario, [expectation] = behaviour_scenario(CLASS_FILE, TICK)
         self.assertFalse([step for step in scenario['steps'] if step['action'] == 'restore_charges'])
@@ -624,6 +652,100 @@ class FlatChanceChargeSlotTests(unittest.TestCase):
         verdict = self.judged(restored)
         self.assertEqual([arm['procs'] for arm in verdict.detail['arms']], [0, 75])
         self.assertEqual([arm['trials'] for arm in verdict.detail['arms']], [50, 300])
+
+
+
+GLAIVE = 800506
+BLADE = 805508
+MANDATE = {
+    'spell': 805439, 'name': "Shadowsong's Mandate (critical strikes trigger Warden's Blade 40% of the time)",
+    'kind': 'flat_chance_rate', 'label_suffix': 'mandate_rate', 'pilot': True,
+    'quote': 'your damaging critical strikes have a $h% chance to trigger', 'chance_pct': 40,
+    'trigger_spell': GLAIVE, 'trigger_target': 'dummy', 'cast_wait_ms': 1400,
+    'player_ratings': {'melee_crit_rating': 100000},
+    'trial': {'metric': 'spell_damage_count', 'spell': GLAIVE, 'target': 'dummy', 'also_spells': [BLADE]},
+    'event': {'metric': 'spell_cast_count', 'spell': BLADE},
+    'cycles': 250, 'unlearned_cycles': 50, 'trials_per_cycle': 1, 'parts': 6,
+    'setup': {'spell': 805439, 'target': 'caster', 'power': 2000, 'every': 1}, 'setup_wait_ms': 1500}
+
+
+def summed_run(expectation, counts: dict, summed: bool = True) -> FakeRun:
+    values = {}
+    for arm in expectation.model['arms']:
+        glaive, blade, events = counts[arm['name']]
+        [segment] = arm['segments']
+        values.update({segment['start trials']: 0.0, segment['end trials']: glaive,
+                       segment['start events']: 0.0, segment['end events']: events})
+        if summed:
+            [start], [end] = segment['start also trials'], segment['end also trials']
+            values.update({start: 0.0, end: blade})
+    return FakeRun(values)
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class FlatChanceSummedTrialTests(unittest.TestCase):
+    def built(self, **changes):
+        return behaviour_scenario(load_class_file(26), {**MANDATE, **changes})
+
+    def pooled(self, counts: dict, summed: bool = True):
+        _, [expectation] = self.built()
+        runs = [summed_run(expectation, counts, summed) for _ in range(MANDATE['parts'])]
+        return POOLED_JUDGE(base_verdict(expectation), runs, expectation.model)
+
+    def test_each_edge_reads_the_trial_spell_then_each_summed_spell_then_the_events(self):
+        scenario, [expectation] = self.built()
+        run.validate(scenario, run.SIMULATED_CLOCK)
+        reads = [step for step in scenario['steps'] if step.get('metric') in ('spell_damage_count', 'spell_cast_count')
+                 and 'mandate_rate' in step.get('label', '')]
+        self.assertEqual([(step['metric'], step['spell']) for step in reads], [
+            ('spell_damage_count', GLAIVE), ('spell_damage_count', BLADE), ('spell_cast_count', BLADE)] * 4)
+        self.assertTrue(all(step['target'] == 'dummy' for step in reads if step['metric'] == 'spell_damage_count'))
+        segment = expectation.model['arms'][1]['segments'][0]
+        self.assertEqual(segment['start also trials'], [f'{segment["start trials"]} {BLADE}'])
+        self.assertEqual(segment['end also trials'], [f'{segment["end trials"]} {BLADE}'])
+        self.assertEqual(expectation.model['trial_spells'], [GLAIVE, BLADE])
+        self.assertIn(f'or of [{BLADE}] (summed trial read', scenario['contract'])
+
+    def test_an_entry_without_also_spells_is_unchanged(self):
+        scenario, [expectation] = self.built(trial={'metric': 'spell_damage_count', 'spell': GLAIVE,
+                                                    'target': 'dummy'})
+        self.assertNotIn('trial_spells', expectation.model)
+        self.assertFalse([key for arm in expectation.model['arms'] for segment in arm['segments'] for key in segment
+                          if 'also' in key])
+        self.assertNotIn('summed trial read', scenario['contract'])
+        self.assertFalse([step for step in scenario['steps'] if step.get('metric') == 'spell_damage_count'
+                          and step.get('spell') == BLADE and 'isolation' not in step.get('label', '')])
+
+    def test_refused_also_spells(self):
+        trial = MANDATE['trial']
+        refused = {
+            'on the event': {'event': {**MANDATE['event'], 'also_spells': [GLAIVE]}},
+            'another trial metric': {'trial': {'metric': 'spell_cast_count', 'spell': GLAIVE, 'also_spells': [BLADE]}},
+            'empty': {'trial': {**trial, 'also_spells': []}},
+            'the trial spell': {'trial': {**trial, 'also_spells': [GLAIVE]}},
+            'twice': {'trial': {**trial, 'also_spells': [BLADE, BLADE]}},
+            'not an id': {'trial': {**trial, 'also_spells': ['805508']}},
+            'not a list': {'trial': {**trial, 'also_spells': BLADE}},
+        }
+        for why, changes in refused.items():
+            with self.subTest(why), self.assertRaises(ValueError):
+                self.built(**changes)
+        with self.assertRaises(ValueError):
+            behaviour_scenario(load_class_file(26), {**STAR_GUIDED_ARROWS, 'trial': {
+                **STAR_GUIDED_ARROWS['trial'], 'also_spells': [BLADE]}})
+
+    def test_the_stated_chance_over_every_landed_hit_passes(self):
+        verdict = self.pooled({'unlearned': (50, 0, 0), 'treatment': (3000, 2000, 2000)})
+        self.assertEqual(verdict.status, 'ok')
+        self.assertEqual(verdict.detail['arms'][1]['trials'], 30000)
+
+    def test_mutant_events_over_the_trigger_hits_alone_alert(self):
+        verdict = self.pooled({'unlearned': (50, 0, 0), 'treatment': (3000, 0, 2000)})
+        self.assertEqual(verdict.status, 'alert')
+
+    def test_a_missing_summed_read_is_unmeasured(self):
+        self.assertEqual(self.pooled({'unlearned': (50, 0, 0), 'treatment': (3000, 2000, 2000)}, summed=False).status,
+                         'unmeasured')
 
 
 if __name__ == '__main__':
