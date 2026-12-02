@@ -235,7 +235,25 @@
       "reason": "Shared stock passive granted to every class (ClassSpells L1, LiveBaseline, trainer_spell L1 on all 21 custom classes); no SkillLineAbility row, class-neutral tooltip, no Knight of Xoroth kit listing, no log event and no Knight of Xoroth code or SQL override; Necromancer owner ruling Q-n1 covers Necromancer only; excluded as Reaper (mentor ruling M-r1-14), Starcaller and the other classes did"
     }
   ],
-  "disabled_foreign_effects": [],
+  "disabled_foreign_effects": [
+    {
+      "spell": 302546,
+      "effect": 1,
+      "reason": "AscensionXorothContracts.cpp:117-130 rebuilds 302546 effect 0 and sets Effects[1].Effect = 0; AscensionXoroth.cpp:205 still reads its points (Amount(302546, 1), block per imp with Hellsmelted Armor 707836). The value scenario of 707836 stopped reading $302546s2 (Spell effect does not exist, M-2-2)"
+    }
+  ],
+  "removed_own_effects": [
+    {
+      "spell": 704953,
+      "effect": 1,
+      "reason": "AscensionXorothContracts.cpp:299-312 rewrites Chop Shop effect 0 into a crit chance flat modifier and sets Effects[1] and Effects[2].Effect = 0; AscensionXoroth.cpp:218-219 sets the effect 0 amount to the Demonfire count. The value scenario stopped reading $s2 (Spell effect does not exist, M-2-2)"
+    },
+    {
+      "spell": 704980,
+      "effect": 1,
+      "reason": "AscensionXorothContracts.cpp:497-498 sets Darkrider Effects[1].Effect = 0; AscensionXorothAbilities.cpp:313-314 still reads its points (Amount(704980, 1), Mark duration). The value scenario stopped reading $s2 (Spell effect does not exist, M-2-2)"
+    }
+  ],
   "foreign_aura_grants": [],
   "effect_overrides": [],
   "item_armor_subclass_effects": [],
