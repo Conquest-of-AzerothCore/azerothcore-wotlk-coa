@@ -11203,7 +11203,7 @@
       "trigger_spell": 800507,
       "gate_spell": 803888,
       "gate_cast": true,
-      "attack_swings": 1,
+      "attack_swings": 4,
       "forced_roll": 803888,
       "phase_auras": [
         [
@@ -11226,17 +11226,18 @@
           -100
         ]
       ],
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_max",
       "fields": {
         "spell": 800507,
-        "target": "dummy"
+        "target": "dummy",
+        "critical": false
       },
       "before_expected": 0,
       "name": "Aspect of the Stars (the melee strike deals the formula damage)",
       "variant": "strike_damage",
       "label_suffix": "strike_damage",
       "expected": 38.49,
-      "observe_source": "Aspect of the Stars 803888 Effect[1] aura 231 BasePoints 30, DieSides 1: $m2 = 31. AscensionStarcaller.cpp Aspect(): a successful roll casts Copy(player, target, 800507, Amount(803888, 1, player)), and starcaller_scaling adds the StarcallerCoefficients row {800507, effect 0, spell power 0.10, attack power 0.07} (AscensionStarcallerData.h). One melee swing at the dummy with the Aspect cast at the caster and the roll forced by the +1000% chance modifier of the forced_roll fixture; 823764 on the caster (no resist) and Thundering Strikes 16255 at -100% (no critical strike) in both phases. The damage of 800507 on the dummy is 0 for the swing without the Aspect and 31 + 0.10 x 0 + 0.07 x 107 = 38.49 with it (reference attack power 107, Arcane spell power 0)."
+      "observe_source": "Aspect of the Stars 803888 Effect[1] aura 231 BasePoints 30, DieSides 1: $m2 = 31. AscensionStarcaller.cpp Aspect(): a successful roll casts Copy(player, target, 800507, Amount(803888, 1, player)), and starcaller_scaling adds the StarcallerCoefficients row {800507, effect 0, spell power 0.10, attack power 0.07} (AscensionStarcallerData.h). One melee swing at the dummy with the Aspect cast at the caster and the roll forced by the +1000% chance modifier of the forced_roll fixture; 823764 on the caster (no resist) and Thundering Strikes 16255 at -100% (no critical strike) in both phases. The damage of 800507 on the dummy is 0 for the swing without the Aspect and 31 + 0.10 x 0 + 0.07 x 107 = 38.49 with it (reference attack power 107, Arcane spell power 0). The hit is read as the per-hit maximum (spell_damage_max, mentor M9-6): each strike is deterministic here (no dice after CalcBaseValue, no crit, no resist), so the value is the same whether the swing window lands one, two or three strikes (the total read 162 against 108.49 in a run that landed three). The hit is read as the per-hit maximum (spell_damage_max, mentor M9-6): each strike is deterministic here (no dice after CalcBaseValue, no crit, no resist), so the value is the same whether the swing window lands one, two or three strikes (the total read 162 against 108.49 in a run that landed three). The hit is read as the per-hit maximum of the non-critical strikes (spell_damage_max with critical false, mentor M9-6): each strike is deterministic here (no dice after CalcBaseValue, no resist), so the value is the same whether the swing window lands three, four or five strikes. The strike is an Arcane spell hit that still critically strikes about 4% of the time (spell_done_crit_chance 4.2% with Thundering Strikes at -100%, diagnostic dg4): a critical strike reads 1.5 times the value (57 and 162 in the two runs that flipped, 38.49 and 108.49 x 1.5), not an extra strike, so the critical events are excluded and four swing intervals leave at most 0.04^3 = 6e-5 of a run without a non-critical strike."
     },
     {
       "kind": "metric_delta",
@@ -11252,7 +11253,7 @@
       "trigger_spell": 800507,
       "gate_spell": 803888,
       "gate_cast": true,
-      "attack_swings": 1,
+      "attack_swings": 4,
       "forced_roll": 803888,
       "phase_auras": [
         [
@@ -11275,10 +11276,11 @@
           -100
         ]
       ],
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_max",
       "fields": {
         "spell": 800507,
-        "target": "dummy"
+        "target": "dummy",
+        "critical": false
       },
       "before_expected": 0,
       "name": "Aspect of the Stars (the strike gains 0.07 per attack power)",
@@ -11286,7 +11288,7 @@
       "label_suffix": "strike_damage_ap",
       "expected": 108.49,
       "player_attack_power": 1000,
-      "observe_source": "Aspect of the Stars 803888 Effect[1] aura 231 BasePoints 30, DieSides 1: $m2 = 31. AscensionStarcaller.cpp Aspect(): a successful roll casts Copy(player, target, 800507, Amount(803888, 1, player)), and starcaller_scaling adds the StarcallerCoefficients row {800507, effect 0, spell power 0.10, attack power 0.07} (AscensionStarcallerData.h). One melee swing at the dummy with the Aspect cast at the caster and the roll forced by the +1000% chance modifier of the forced_roll fixture; 823764 on the caster (no resist) and Thundering Strikes 16255 at -100% (no critical strike) in both phases. The damage of 800507 on the dummy is 0 for the swing without the Aspect and, with the caster holding 1000 more attack power (player_attack_power fixture), 31 + 0.07 x 1107 = 108.49 with it: 70 more than strike_damage at the reference attack power 107."
+      "observe_source": "Aspect of the Stars 803888 Effect[1] aura 231 BasePoints 30, DieSides 1: $m2 = 31. AscensionStarcaller.cpp Aspect(): a successful roll casts Copy(player, target, 800507, Amount(803888, 1, player)), and starcaller_scaling adds the StarcallerCoefficients row {800507, effect 0, spell power 0.10, attack power 0.07} (AscensionStarcallerData.h). One melee swing at the dummy with the Aspect cast at the caster and the roll forced by the +1000% chance modifier of the forced_roll fixture; 823764 on the caster (no resist) and Thundering Strikes 16255 at -100% (no critical strike) in both phases. The damage of 800507 on the dummy is 0 for the swing without the Aspect and, with the caster holding 1000 more attack power (player_attack_power fixture), 31 + 0.07 x 1107 = 108.49 with it: 70 more than strike_damage at the reference attack power 107. The hit is read as the per-hit maximum (spell_damage_max, mentor M9-6): each strike is deterministic here (no dice after CalcBaseValue, no crit, no resist), so the value is the same whether the swing window lands one, two or three strikes (the total read 162 against 108.49 in a run that landed three). The hit is read as the per-hit maximum (spell_damage_max, mentor M9-6): each strike is deterministic here (no dice after CalcBaseValue, no crit, no resist), so the value is the same whether the swing window lands one, two or three strikes (the total read 162 against 108.49 in a run that landed three). The hit is read as the per-hit maximum of the non-critical strikes (spell_damage_max with critical false, mentor M9-6): each strike is deterministic here (no dice after CalcBaseValue, no resist), so the value is the same whether the swing window lands three, four or five strikes. The strike is an Arcane spell hit that still critically strikes about 4% of the time (spell_done_crit_chance 4.2% with Thundering Strikes at -100%, diagnostic dg4): a critical strike reads 1.5 times the value (57 and 162 in the two runs that flipped, 38.49 and 108.49 x 1.5), not an extra strike, so the critical events are excluded and four swing intervals leave at most 0.04^3 = 6e-5 of a run without a non-critical strike."
     },
     {
       "kind": "metric_delta",
@@ -14648,7 +14650,7 @@
       },
       "before_expected": 0,
       "expected": 1,
-      "observe_source": "The Aspect proc of one forced-roll auto swing applies a Scattered Star to the dummy (the star_duration entry); in the treatment phase a real Umbral Blade 681565 (it consumes Scattered Stars, TargetAuraSpell 804378) is cast at the dummy 600 ms after the swings and the consumed star hits for 804995: one hit of 804995 with the Aspect, none without it (no star, the cast is refused).",
+      "observe_source": "The Aspect proc of one forced-roll auto swing applies a Scattered Star to the dummy (the star_duration entry); in the treatment phase a real Umbral Blade 681565 (it consumes Scattered Stars, TargetAuraSpell 804378) is cast at the dummy 600 ms after the swings and the consumed star hits for 804995: one hit of 804995 with the Aspect, none without it (no star, the cast is refused). The consumed star is read 1500 ms after the Umbral Blade cast (post_swing_wait_ms), after the cast has completed and the star hit has landed; the earlier read came right after the cast step and flipped. The consumed star is read 1500 ms after the Umbral Blade cast (post_swing_wait_ms), after the cast has completed and the star hit has landed; the earlier read came right after the cast step and flipped. The consumed star is read 1500 ms after the Umbral Blade cast (post_swing_wait_ms), after the cast has completed and the star hit has landed; the earlier read came right after the cast step and flipped.",
       "after_at_least": 1,
       "after_at_most": 3,
       "learn": [
@@ -14661,7 +14663,8 @@
           "target": "dummy",
           "in_before": false
         }
-      ]
+      ],
+      "post_swing_wait_ms": 1500
     },
     {
       "kind": "metric_delta",
@@ -14690,7 +14693,7 @@
       },
       "before_expected": 0,
       "expected": 1,
-      "observe_source": "The Aspect proc of one forced-roll auto swing applies a Scattered Star to the dummy (the star_duration entry); in the treatment phase a real Umbral Blade 681565 (it consumes Scattered Stars, TargetAuraSpell 804378) is cast at the dummy 600 ms after the swings and the consumed star hits for 804995: one hit of 804995 with the Aspect, none without it (no star, the cast is refused).",
+      "observe_source": "The Aspect proc of one forced-roll auto swing applies a Scattered Star to the dummy (the star_duration entry); in the treatment phase a real Umbral Blade 681565 (it consumes Scattered Stars, TargetAuraSpell 804378) is cast at the dummy 600 ms after the swings and the consumed star hits for 804995: one hit of 804995 with the Aspect, none without it (no star, the cast is refused). The consumed star is read 1500 ms after the Umbral Blade cast (post_swing_wait_ms), after the cast has completed and the star hit has landed; the earlier read came right after the cast step and flipped. The consumed star is read 1500 ms after the Umbral Blade cast (post_swing_wait_ms), after the cast has completed and the star hit has landed; the earlier read came right after the cast step and flipped. The consumed star is read 1500 ms after the Umbral Blade cast (post_swing_wait_ms), after the cast has completed and the star hit has landed; the earlier read came right after the cast step and flipped.",
       "after_at_least": 1,
       "after_at_most": 3,
       "learn": [
@@ -14703,7 +14706,8 @@
           "target": "dummy",
           "in_before": false
         }
-      ]
+      ],
+      "post_swing_wait_ms": 1500
     },
     {
       "kind": "flat_chance_rate",
@@ -17601,7 +17605,7 @@
       "trigger_spell": 800507,
       "gate_spell": 803888,
       "gate_cast": true,
-      "attack_swings": 1,
+      "attack_swings": 4,
       "forced_roll": 803888,
       "phase_auras": [
         [
@@ -17624,21 +17628,19 @@
           -100
         ]
       ],
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_max",
       "fields": {
         "spell": 800507,
-        "target": "dummy"
+        "target": "dummy",
+        "critical": false
       },
       "before_expected": 0,
       "name": "Aspect of the Stars (the strike gains 0.10 per spell power)",
       "variant": "strike_damage_sp",
       "label_suffix": "strike_damage_sp",
       "expected": 2038.49,
-      "observe_source": "Aspect of the Stars 803888 Effect[1] aura 231 BasePoints 30, DieSides 1: $m2 = 31. AscensionStarcaller.cpp Aspect(): a successful roll casts Copy(player, target, 800507, Amount(803888, 1, player)), and starcaller_scaling adds the StarcallerCoefficients row {800507, effect 0, spell power 0.10, attack power 0.07} (AscensionStarcallerData.h). One melee swing at the dummy with the Aspect cast at the caster and the roll forced by the +1000% chance modifier of the forced_roll fixture; 823764 on the caster (no resist) and Thundering Strikes 16255 at -100% (no critical strike) in both phases. With the caster holding 20000 Arcane spell power (player_spell_power hit arm) the damage of 800507 on the dummy is 0 for the swing without the Aspect and 31 + 0.1 x 20000 + 0.07 x 107 = 2038.49 with it (tolerance 1%).",
-      "player_spell_power": {
-        "amount": 20000,
-        "hit_arm": true
-      }
+      "observe_source": "Aspect of the Stars 803888 Effect[1] aura 231 BasePoints 30, DieSides 1: $m2 = 31. AscensionStarcaller.cpp Aspect(): a successful roll casts Copy(player, target, 800507, Amount(803888, 1, player)), and starcaller_scaling adds the StarcallerCoefficients row {800507, effect 0, spell power 0.10, attack power 0.07} (AscensionStarcallerData.h). One melee swing at the dummy with the Aspect cast at the caster and the roll forced by the +1000% chance modifier of the forced_roll fixture; 823764 on the caster (no resist) and Thundering Strikes 16255 at -100% (no critical strike) in both phases. With the caster holding 20000 Arcane spell power (player_spell_power hit arm) the damage of 800507 on the dummy is 0 for the swing without the Aspect and 31 + 0.1 x 20000 + 0.07 x 107 = 2038.49 with it (tolerance 1%). The hit is read as the per-hit maximum (spell_damage_max, mentor M9-6): each strike is deterministic here (no dice after CalcBaseValue, no crit, no resist), so the value is the same whether the swing window lands one, two or three strikes (the total read 162 against 108.49 in a run that landed three). The hit is read as the per-hit maximum (spell_damage_max, mentor M9-6): each strike is deterministic here (no dice after CalcBaseValue, no crit, no resist), so the value is the same whether the swing window lands one, two or three strikes (the total read 162 against 108.49 in a run that landed three). The hit is read as the per-hit maximum of the non-critical strikes (spell_damage_max with critical false, mentor M9-6): each strike is deterministic here (no dice after CalcBaseValue, no resist), so the value is the same whether the swing window lands three, four or five strikes. The strike is an Arcane spell hit that still critically strikes about 4% of the time (spell_done_crit_chance 4.2% with Thundering Strikes at -100%, diagnostic dg4): a critical strike reads 1.5 times the value (57 and 162 in the two runs that flipped, 38.49 and 108.49 x 1.5), not an extra strike, so the critical events are excluded and four swing intervals leave at most 0.04^3 = 6e-5 of a run without a non-critical strike.",
+      "player_spell_power": 20000
     },
     {
       "kind": "flat_chance_rate",
