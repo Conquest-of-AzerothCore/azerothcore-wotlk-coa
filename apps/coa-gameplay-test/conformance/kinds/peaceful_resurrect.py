@@ -7,7 +7,7 @@ from behaviours import (BEHAVIOUR_CAST_COMBAT, CAST_COMBAT_RESURRECT_RESPONSE_OP
                         required_aura_steps, waited_ms)
 from hits import base_mana_steps, creature_fixture, timed
 from profile import CASTER, DBC_DIR, base_steps, measurement, player_fixture
-from tooltip import Records
+from tooltip import Records, Unreadable
 from values import ALLY, CAST_MARGIN_MS, TARGET, Expectation, dataset, facts_of
 
 KIND = 'peaceful_resurrect'
@@ -23,8 +23,13 @@ NO_CAST_FAILURE = 0
 READINGS = ('alive_unoffered', 'combat_peaceful', 'cast_failure_peaceful', 'alive_peaceful', 'health_peaceful',
             'mana_peaceful', 'combat_fighting', 'cast_failure_fighting', 'alive_fighting')
 PERCENT_READINGS = ('max_health_peaceful', 'max_power_peaceful')
+AURA_CLAIM = 'aura'
+AURA_READINGS = ('aura_peaceful', 'aura_amount_peaceful')
+EFFECT_APPLY_AURA = 6
+FRIENDLY_TARGETS = frozenset({21, 57})
 CLAIM_READINGS = {'health': ('alive_unoffered', 'cast_failure_peaceful', 'alive_peaceful', 'health_peaceful'),
                   'mana': ('alive_unoffered', 'cast_failure_peaceful', 'alive_peaceful', 'mana_peaceful'),
+                  AURA_CLAIM: ('alive_unoffered', 'cast_failure_peaceful', 'alive_peaceful', *AURA_READINGS),
                   'refusal': ('combat_peaceful', 'cast_failure_peaceful', 'alive_peaceful', 'combat_fighting',
                               'alive_fighting', 'cast_failure_fighting')}
 PERCENT_MAX_READING = {'health': ('health_peaceful', 'max_health_peaceful'),
@@ -42,6 +47,7 @@ class PeacefulResurrectSpec:
     combat_cast: int | None = None
     ally_class: int | None = None
     clamp_percent: bool = False
+    aura_effect: int | None = None
 
 
 def peaceful_resurrect_spec(entry: dict) -> PeacefulResurrectSpec:
@@ -53,12 +59,17 @@ def peaceful_resurrect_spec(entry: dict) -> PeacefulResurrectSpec:
     clamp_percent = entry.get('clamp_percent', False)
     if type(clamp_percent) is not bool:
         raise ValueError(f'{entry["spell"]} {KIND} clamp_percent must be bool, not {clamp_percent!r}')
+    aura_effect = entry.get('aura_effect')
     spec = PeacefulResurrectSpec(entry['spell'], entry['name'], entry['quote'], claims,
                                  entry.get('label_suffix', 'peaceful'), entry.get('combat_cast'), ally_class,
-                                 clamp_percent)
+                                 clamp_percent, aura_effect)
     names = [claim for claim, _ in spec.claims]
     if not names or len(set(names)) != len(names) or not set(names) <= set(CLAIM_READINGS):
         raise ValueError(f'{spec.spell} {KIND} needs distinct claims from {sorted(CLAIM_READINGS)}')
+    if (AURA_CLAIM in names) != ('aura_effect' in entry):
+        raise ValueError(f'{spec.spell} {KIND} names aura_effect exactly when it lists the {AURA_CLAIM!r} claim')
+    if aura_effect is not None and (type(aura_effect) is not int or not 0 <= aura_effect <= 2):
+        raise ValueError(f'{spec.spell} {KIND} aura_effect must be an effect index 0..2, not {aura_effect!r}')
     return spec
 
 
@@ -90,6 +101,18 @@ def pct_expected(maximum: float, percent: int) -> int:
     return int(float32(float32(float32(maximum) * float32(float(percent))) / float32(100.0)))
 
 
+def aura_amount(records: Records, spell: int, effect: int, level: int) -> float:
+    if (records.field('Spell', spell, f'Effect[{effect}]') != EFFECT_APPLY_AURA
+            or not records.field('Spell', spell, f'EffectApplyAuraName[{effect}]')
+            or records.field('Spell', spell, f'EffectImplicitTargetA[{effect}]') not in FRIENDLY_TARGETS):
+        raise ValueError(f'{spell} {KIND} aura_effect {effect} is no SPELL_EFFECT_APPLY_AURA on the friendly target')
+    try:
+        points = records.single_value(spell, effect, level)
+    except Unreadable:
+        raise ValueError(f'{spell} {KIND} aura_effect {effect} rolls its points; the aura claim reads a fixed amount')
+    return int(points) if float(points).is_integer() else points
+
+
 def reading_label(spec: PeacefulResurrectSpec, reading: str) -> str:
     return f'{spec.spell} {KIND} {spec.label_suffix} {reading}'
 
@@ -109,7 +132,10 @@ def peaceful_resurrect_scenario(class_file: dict, spec: PeacefulResurrectSpec) -
     facts = facts_of(records, spec.spell)
     effect_id, health, mana = resurrect_effect(records, spec.spell)
     is_percent = effect_id == EFFECT_RESURRECT
-    all_readings = READINGS + (PERCENT_READINGS if is_percent else ())
+    aura_points = (aura_amount(records, spec.spell, spec.aura_effect, class_file['level'])
+                   if spec.aura_effect is not None else None)
+    all_readings = (READINGS + (PERCENT_READINGS if is_percent else ())
+                    + (AURA_READINGS if aura_points is not None else ()))
     label = {reading: reading_label(spec, reading) for reading in all_readings}
 
     def attempt() -> list[dict]:
@@ -137,6 +163,10 @@ def peaceful_resurrect_scenario(class_file: dict, spec: PeacefulResurrectSpec) -
     max_reads = ([measurement(label['max_health_peaceful'], ALLY, 'max_health'),
                   measurement(label['max_power_peaceful'], ALLY, 'max_power', power=0)]
                  if is_percent else [])
+    aura_reads = ([measurement(label['aura_peaceful'], ALLY, 'aura', spell=spec.spell, caster=CASTER),
+                   measurement(label['aura_amount_peaceful'], ALLY, 'aura_amount', spell=spec.spell,
+                               effect=spec.aura_effect, caster=CASTER)]
+                  if aura_points is not None else [])
     steps = (base_steps(class_file)
              + [{'action': 'learn', 'actor': CASTER, 'spell': spell} for spell in learned]
              + [{'action': 'die', 'actor': ALLY}]
@@ -151,6 +181,7 @@ def peaceful_resurrect_scenario(class_file: dict, spec: PeacefulResurrectSpec) -
                 measurement(label['health_peaceful'], ALLY, 'health'),
                 measurement(label['mana_peaceful'], ALLY, 'power', power=0)]
              + max_reads
+             + aura_reads
              + [{'action': 'die', 'actor': ALLY}]
              + engage()
              + [measurement(label['combat_fighting'], CASTER, 'combat')]
@@ -178,13 +209,17 @@ def peaceful_resurrect_scenario(class_file: dict, spec: PeacefulResurrectSpec) -
                         if spec.combat_cast is not None else 'attacks the dummy')
                      + f' (combat 1), and the same cast is refused with '
                      f'{SPELL_FAILED_AFFECTING_COMBAT} (SPELL_FAILED_AFFECTING_COMBAT); the ally\'s response finds no '
-                     f'offer and it stays dead.'),
+                     f'offer and it stays dead.'
+                     + (f' After the accepted out-of-combat resurrection the ally carries the aura of {spec.spell} '
+                        f'from the caster with effect {spec.aura_effect} at {aura_points:g}, its Spell.dbc points.'
+                        if aura_points is not None else '')),
         'players': [player_fixture(class_file), ally],
         'creatures': [creature_fixture(class_file)],
         'steps': steps}
     expected = {'alive_unoffered': 0, 'combat_peaceful': 0, 'cast_failure_peaceful': NO_CAST_FAILURE,
                 'alive_peaceful': 1, 'health_peaceful': health, 'mana_peaceful': mana, 'combat_fighting': 1,
-                'cast_failure_fighting': SPELL_FAILED_AFFECTING_COMBAT, 'alive_fighting': 0}
+                'cast_failure_fighting': SPELL_FAILED_AFFECTING_COMBAT, 'alive_fighting': 0,
+                **({'aura_peaceful': 1, 'aura_amount_peaceful': aura_points} if aura_points is not None else {})}
     expectations = []
     for claim, quote in spec.claims:
         if is_percent and claim in PERCENT_MAX_READING:
