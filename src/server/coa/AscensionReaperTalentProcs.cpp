@@ -233,7 +233,7 @@ class aura_ascension_reaper_soulrot : public AuraScript
         if (!caster || !target || !dispeller || !caster->IsInWorld() || !dispeller->IsInWorld())
             return;
 
-        if (target->IsPvP() && dispeller->IsPlayer())
+        if (target->IsPvP() && dispeller->IsPlayer() && sScriptMgr->OnPlayerCanBePvPFlagged(dispeller->ToPlayer()))
             dispeller->ToPlayer()->UpdatePvP(true);
 
         caster->CastSpell(dispeller, 805089, true);

@@ -3155,7 +3155,7 @@ SpellMissInfo Spell::DoSpellHitOnUnit(Unit* unit, uint32 effectMask, bool scaleA
                 return SPELL_MISS_EVADE;
 
             // assisting case, healing and resurrection
-            Player* casterPlayer = m_caster->ToPlayer();
+            Player* casterPlayer = m_caster->GetCharmerOrOwnerPlayerOrPlayerItself();
             if (unit->HasUnitState(UNIT_STATE_ATTACK_PLAYER) &&
                 (!casterPlayer || sScriptMgr->OnPlayerCanBePvPFlagged(casterPlayer)))
             {
