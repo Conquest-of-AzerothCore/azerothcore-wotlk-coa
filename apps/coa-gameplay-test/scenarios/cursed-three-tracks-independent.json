@@ -3,7 +3,7 @@
   "name": "Cursed!: nuisance, hindrance and major curses run at the same time",
   "contract": [
     "Cursed! has three tracks, one curse each: nuisance (tier 1), hindrance (tier 2) and major (tiers 3-4).",
-    "At level 10 Overgrowth 901843 (230 s), Sloth 901801 (30 s) and Narcolepsy 901841 are all active at once:",
+    "At level 10 Overgrowth 901843 (230 s), Sloth 901801 (30 s) and Clumsiness 901816 (60 s) are all active at once:",
     "a nuisance curse no longer blocks a hindrance curse, and neither blocks the major track.",
     "A relog keeps each track's curse in its own track."
   ],
@@ -86,7 +86,7 @@
     },
     {
       "action": "console",
-      "command": "coa cursed force Harnessa 901841"
+      "command": "coa cursed force Harnessa 901816"
     },
     {
       "action": "wait",
@@ -117,9 +117,9 @@
       "action": "assert",
       "actor": "hero",
       "metric": "aura",
-      "spell": 901841,
+      "spell": 901816,
       "equals": 1,
-      "label": "Narcolepsy lands in the major track",
+      "label": "Clumsiness lands in the major track",
       "within_ms": 6000
     },
     {
@@ -168,7 +168,7 @@
     },
     {
       "action": "console",
-      "command": "coa cursed expect Harnessa major active 901841"
+      "command": "coa cursed expect Harnessa major active 901816"
     }
   ]
 }
