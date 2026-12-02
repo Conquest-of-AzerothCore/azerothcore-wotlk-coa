@@ -7801,6 +7801,124 @@
       "void_on_cast_failure": true,
       "cast_power": 0,
       "observe_source": "Burning Rage 520295 applies 520752 (Effect[0] aura 24 PERIODIC_ENERGIZE Rage BasePoints 149 = 150 raw = 15 Rage, EffectAmplitude 1000 ms, DurationIndex 21 infinite); three ticks in the 3500 ms wait read as 450 raw. Rage is set to 0 before the cast: 520752 is a permanent aura, so the engine skips its tick at full Rage (SpellAuraEffects.cpp HandlePeriodicEnergizeAuraTick), which made a fixture starting near full Rage read one tick every 2 s (lane F2 diagnosis)."
+    },
+    {
+      "spell": 704954,
+      "name": "Boundless Fury (the unleash of Pestilence of Death is 30% stronger)",
+      "kind": "hit_ratio",
+      "variant": "bludgeon_unleash",
+      "label_suffix": "bludgeon_unleash",
+      "quote": "Increases the effectiveness of the unleash effect from",
+      "observe_spell": 801055,
+      "cast_spell": 520005,
+      "learn": [
+        800710
+      ],
+      "cast_power": 600,
+      "weapon_set": "War",
+      "target": "dummy",
+      "critical": false,
+      "trials": 60,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "target_auras": [
+        [
+          800168,
+          1
+        ]
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            801054,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            801054,
+            1
+          ]
+        ],
+        "learn": [
+          704954
+        ]
+      },
+      "expected": 1.3,
+      "expected_source": "704954 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER BasePoints 29 + 1 = 30% ($s1). Unleash Death 801055 is cast by Unleash(player, center, strength) (AscensionXoroth.cpp:278-318): the strength is 1 for Brimstone Bludgeon 520005 (AscensionXorothAbilities.cpp:581-582), 0.5 for a Demonfire spender at 6 Demonfire with Pestilence Unbound 560633 (AscensionXorothAbilities.cpp:543-544), and is multiplied by 1 + Amount(704954)/100 when 704954 is known (AscensionXoroth.cpp:302-303); the effect values of 801055 are multiplied by that strength (AscensionXorothContracts.cpp:594-595). The Skulltaker debuff 800168 (Effect[1] aura 271 SPELL_AURA_MOD_DAMAGE_FROM_CASTER, +8%) is set on the dummy so that this entry holds the same target state as the 560633 half_effect partner, whose Skulltaker casts apply it. Non-critical Unleash Death 801055 hits at the dummy after a real Brimstone Bludgeon 520005 with Pestilence of Death 801054 set on the caster, without and with 704954 learned: mean ratio 1.30."
+    },
+    {
+      "spell": 560633,
+      "name": "Pestilence Unbound (the unleash of a 6 Demonfire spender is half as strong as Brimstone Bludgeon's)",
+      "kind": "hit_ratio",
+      "variant": "half_effect",
+      "label_suffix": "half_effect",
+      "quote": "at half of their effectiveness",
+      "observe_spell": 801055,
+      "cast_spell": 800168,
+      "learn": [
+        800168,
+        560633
+      ],
+      "cast_power": 600,
+      "weapon_set": "War",
+      "target": "dummy",
+      "critical": false,
+      "trials": 60,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            801054,
+            1
+          ],
+          [
+            500906,
+            6
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            801054,
+            1
+          ],
+          [
+            500906,
+            6
+          ]
+        ],
+        "learn": [
+          704954
+        ]
+      },
+      "expected": 1.3,
+      "mean_ratio": {
+        "of": "704954 behaviour_hit_ratio bludgeon_unleash",
+        "arm": "control",
+        "expected": 0.5
+      },
+      "expected_source": "560633 tooltip: 'unleash your active Pestilence at half of their effectiveness'. Unleash Death 801055 is cast by Unleash(player, center, strength) (AscensionXoroth.cpp:278-318): the strength is 1 for Brimstone Bludgeon 520005 (AscensionXorothAbilities.cpp:581-582), 0.5 for a Demonfire spender at 6 Demonfire with Pestilence Unbound 560633 (AscensionXorothAbilities.cpp:543-544), and is multiplied by 1 + Amount(704954)/100 when 704954 is known (AscensionXoroth.cpp:302-303); the effect values of 801055 are multiplied by that strength (AscensionXorothContracts.cpp:594-595). Primary ratio: the half-strength unleash of a Skulltaker 800168 cast at 6 Demonfire without and with 704954 (1.30). mean_ratio: the control arm per-hit mean of Unleash Death 801055 after that spender over the control arm mean after a Brimstone Bludgeon (full strength): 0.5."
     }
   ],
   "player_observations": [],
