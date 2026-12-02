@@ -8359,9 +8359,6 @@ def crit_rate_scenario(class_file: dict, spec: HitRatioSpec,
                          f'observed spells {sorted(set(observed.values()))}, whose hits it starts')
     if spec.cast_wait_ms:
         raise ValueError(f'{spec.spell} crit_rate waits after each cast through the arms\' wait_ms, not cast_wait_ms')
-    if spec.target_auras and spec.cast_spell is None:
-        raise ValueError(f'{spec.spell} crit_rate sets no target_auras without a cast_spell; the observed spell\'s '
-                         f'own TargetAuraState fixture comes from the DBC')
     if spec.read_target is not None:
         raise ValueError(f'{spec.spell} crit_rate reads the hits of its casts on their own target, with no read_target')
     records = Records(dataset(Path(class_file.get('dbc_dir', DBC_DIR))))
@@ -8484,7 +8481,8 @@ def crit_rate_learn_contract(spec: HitRatioSpec, distance: float | None) -> str:
 
 def crit_rate_cast_spell_contract(spec: HitRatioSpec) -> str:
     if spec.cast_spell is None:
-        return ''
+        return (f'; the fixture auras {list(spec.target_auras)} are set on the {spec.target} by the caster before '
+                f'every cast of the observed spell' if spec.target_auras else '')
     text = (f'; every arm casts {spec.cast_spell} and counts the hits of its observed spell that the cast starts, '
             f'on the {spec.target}')
     if spec.target_auras:

@@ -14233,6 +14233,7 @@ from test_crit_rate_refresh import CritRateRefreshTests  # noqa: E402,F401
 from test_crit_rate_target_state import CritRateTargetStateTests  # noqa: E402,F401
 from test_crit_rate_parts import CritRatePartsTests  # noqa: E402,F401
 from test_spell_extremum_evidence import SpellExtremumEvidenceTests, SpellExtremumStrikeTests  # noqa: E402,F401
+from test_crit_rate_observed_target_auras import CritRateObservedTargetAurasTests  # noqa: E402,F401
 from test_p5_link_labels import P5LinkLabelTests  # noqa: E402,F401
 from test_value_read_effects import ValueReadEffectsTests  # noqa: E402,F401
 from test_opt_in_fixture_fields import CastAppliesAuraDummyDistanceTests  # noqa: E402,F401
