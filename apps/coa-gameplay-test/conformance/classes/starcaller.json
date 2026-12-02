@@ -12396,6 +12396,513 @@
       "metric": "spell_heal_total",
       "caster": "ally",
       "target": "caster"
+    },
+    {
+      "kind": "cast_applies_aura",
+      "spell": 801123,
+      "name": "Aspect of the Cosmos (the applied Scattered Stars last 30 sec)",
+      "variant": "star_duration",
+      "label_suffix": "star_duration",
+      "quote": "Lasts $d,",
+      "expected_ms": 30000,
+      "applied_aura": 804378,
+      "target": "dummy",
+      "cast_spell": 802473,
+      "cast_target": "dummy",
+      "observe_source": "804378 DurationIndex 9 = 30000 ms ($d). A real Starsunder 802473 at the dummy applies a Scattered Star (the stars come from the strike, the tooltip clause is the shared Scattered Stars text): the aura is on the dummy just before 30000 ms and gone just after it."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 801123,
+      "name": "Aspect of the Cosmos (Scattered Stars stack at most 4 times: a cast at the cap leaves 4 stars)",
+      "variant": "star_cap",
+      "label_suffix": "star_cap",
+      "quote": "stacking $u times.",
+      "trigger_spell": 802473,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804378,
+        "caster": "caster"
+      },
+      "phase_auras": [
+        [
+          804378,
+          4,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "before_expected": 4,
+      "expected": 4,
+      "wait_ms": 1000,
+      "cast_power": 2000,
+      "observe_source": "804378 StackAmount 4 ($u). The dummy carries 4 Scattered Stars from the caster before a real Starsunder 802473 (applies one star): 4 after."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 801123,
+      "name": "Aspect of the Cosmos (Scattered Stars stack at most 4 times: a cast below the cap adds a star)",
+      "variant": "star_cap_below",
+      "label_suffix": "star_cap_below",
+      "quote": "stacking $u times.",
+      "trigger_spell": 802473,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804378,
+        "caster": "caster"
+      },
+      "phase_auras": [
+        [
+          804378,
+          3,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "before_expected": 3,
+      "expected": 4,
+      "wait_ms": 1000,
+      "cast_power": 2000,
+      "observe_source": "804378 StackAmount 4 ($u). The dummy carries 3 Scattered Stars from the caster before a real Starsunder 802473 (applies one star): 4 after.",
+      "cast_in_before": false
+    },
+    {
+      "trigger_spell": 806816,
+      "target": "dummy",
+      "weapon_set": "Warden",
+      "cast_power": 2000,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "wait_ms": 1500,
+      "tolerance": 1,
+      "kind": "metric_delta",
+      "spell": 806816,
+      "name": "Warden's Blade (Aspect of the Moonwell regenerates 30% of the maximum mana)",
+      "variant": "moonwell_mana",
+      "label_suffix": "moonwell_mana",
+      "quote": "Regenerates $s1% of your maximum mana.",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          574360,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 805512
+      },
+      "before_expected": 0,
+      "expected": 769,
+      "observe_source": "AscensionStarcallerAbilities.cpp Warden(): with Aspect of the Moonwell 574360 on the caster a Warden's Blade casts Cosmic Renewal 805512 on the caster; 805512 Effect[0] SPELL_EFFECT_ENERGIZE_PCT BasePoints 29 + 1 = 30% ($s1) of the maximum mana 2564 = 769. The Aspect aura is set by the harness, a real Warden's Blade 806816 is cast at the dummy and the energize of 805512 is read."
+    },
+    {
+      "trigger_spell": 806816,
+      "target": "dummy",
+      "weapon_set": "Warden",
+      "cast_power": 2000,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "wait_ms": 1500,
+      "tolerance": 3,
+      "kind": "metric_delta",
+      "spell": 806816,
+      "name": "Warden's Blade (Aspect of the Huntress drains 10% of the target's maximum mana)",
+      "variant": "huntress_drain",
+      "label_suffix": "huntress_drain",
+      "quote": "Drains 10% maximum mana from the target.",
+      "measure_actor": "dummy",
+      "target_entry": 26222,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          805356,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 6229,
+      "expected": 5607,
+      "observe_source": "AscensionStarcallerAbilities.cpp Warden(): with Aspect of the Huntress 805356 on the caster a Warden's Blade takes min(the target's mana, a tenth of its maximum) from the target (and gives it to the caster as 807816). The target is Twilight Cryomancer 26222 (6229 mana): 6229 - int(6229 / 10) = 6229 - 622 = 5607."
+    },
+    {
+      "kind": "cast_applies_aura",
+      "spell": 806816,
+      "name": "Warden's Blade (Aspect of the Cosmos net trap roots for 40 sec)",
+      "variant": "trap_duration",
+      "label_suffix": "trap_duration",
+      "quote": "Throw a magic net trap at an enemy, rooting them for $d (8 sec vs players).",
+      "expected_ms": 40000,
+      "applied_aura": 807195,
+      "target": "dummy",
+      "cast_spell": 806816,
+      "cast_target": "dummy",
+      "observe_source": "807195 DurationIndex 64 = 40000 ms ($d). A real Warden's Blade at the dummy with Aspect of the Cosmos 801123 on the caster casts the trap 807195 on it (Warden(): HasAura(801123)): the aura is on the dummy just before 40000 ms and gone just after it. The 8 second duration against players is not read.",
+      "caster_auras": [
+        801123
+      ],
+      "weapon_set": "Warden",
+      "cast_power": 2000
+    },
+    {
+      "kind": "cast_applies_aura",
+      "spell": 503584,
+      "name": "Continual Starfall (the haste lasts 5 sec)",
+      "variant": "flare_duration",
+      "label_suffix": "flare_duration",
+      "quote": "Astral Flares called down by Aspect of the Stars now increase your haste by $503585s1% for $503585d,",
+      "expected_ms": 5000,
+      "applied_aura": 503585,
+      "target": "caster",
+      "cast_spell": 800507,
+      "cast_target": "dummy",
+      "observe_source": "503584 Effect[0] is a dummy marker: AscensionStarcallerAbilities.cpp (spell-go hook of 800507 with 503584 on the caster) casts Continual Starfall 503585 on the caster; 503585 DurationIndex 28 = 5000 ms, StackAmount 3, Effect[0] aura 216 spell haste, Effect[1] aura 138 melee haste, Effect[2] aura 218 ranged haste, BasePoints 2 + 1 = 3% ($503585s1%) each. A real cast of the Aspect of the Stars damage spell 800507 at the dummy with the passive known: the aura is on the caster just before 5000 ms and gone just after it."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 503584,
+      "name": "Continual Starfall (the haste stacks at most 3 times)",
+      "variant": "flare_cap",
+      "label_suffix": "flare_cap",
+      "quote": "stacking $503585u times.",
+      "trigger_spell": 800507,
+      "gate_spell": 503584,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "setup_casts": [
+        800507,
+        800507,
+        800507,
+        800507
+      ],
+      "setup_wait_ms": 100,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 503585
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 2000,
+      "observe_source": "503584 Effect[0] is a dummy marker: AscensionStarcallerAbilities.cpp (spell-go hook of 800507 with 503584 on the caster) casts Continual Starfall 503585 on the caster; 503585 DurationIndex 28 = 5000 ms, StackAmount 3, Effect[0] aura 216 spell haste, Effect[1] aura 138 melee haste, Effect[2] aura 218 ranged haste, BasePoints 2 + 1 = 3% ($503585s1%) each. Five real casts of 800507 at the dummy with the passive known leave 3 stacks (the cap); without the passive the casts leave none."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 503584,
+      "name": "Continual Starfall (one stack grants 3% melee haste)",
+      "variant": "flare_haste",
+      "label_suffix": "flare_haste",
+      "quote": "now increase your haste by $503585s1%",
+      "trigger_spell": 800507,
+      "gate_spell": 503584,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 2300,
+      "expected": 2233.01,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 2000,
+      "observe_source": "503584 Effect[0] is a dummy marker: AscensionStarcallerAbilities.cpp (spell-go hook of 800507 with 503584 on the caster) casts Continual Starfall 503585 on the caster; 503585 DurationIndex 28 = 5000 ms, StackAmount 3, Effect[0] aura 216 spell haste, Effect[1] aura 138 melee haste, Effect[2] aura 218 ranged haste, BasePoints 2 + 1 = 3% ($503585s1%) each. The main hand swing time reads 2300 ms without the aura and 2300 / 1.03 = 2233 ms with one stack after one real cast of 800507 (the passive learned between the phases)."
+    },
+    {
+      "kind": "cast_applies_aura",
+      "spell": 804378,
+      "name": "Scattered Stars (the applied stars last 30 sec)",
+      "variant": "star_duration",
+      "label_suffix": "star_duration",
+      "quote": "Lasts $d,",
+      "expected_ms": 30000,
+      "applied_aura": 804378,
+      "target": "dummy",
+      "cast_spell": 802473,
+      "cast_target": "dummy",
+      "observe_source": "804378 DurationIndex 9 = 30000 ms ($d). A real Starsunder 802473 at the dummy applies a Scattered Star (the stars come from the strike, the tooltip clause is the shared Scattered Stars text): the aura is on the dummy just before 30000 ms and gone just after it."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804378,
+      "name": "Scattered Stars (stack at most 4 times: a cast at the cap leaves 4 stars)",
+      "variant": "star_cap",
+      "label_suffix": "star_cap",
+      "quote": "stacking $u times.",
+      "trigger_spell": 802473,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804378,
+        "caster": "caster"
+      },
+      "phase_auras": [
+        [
+          804378,
+          4,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "before_expected": 4,
+      "expected": 4,
+      "wait_ms": 1000,
+      "cast_power": 2000,
+      "observe_source": "804378 StackAmount 4 ($u). The dummy carries 4 Scattered Stars from the caster before a real Starsunder 802473 (applies one star): 4 after."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804378,
+      "name": "Scattered Stars (stack at most 4 times: a cast below the cap adds a star)",
+      "variant": "star_cap_below",
+      "label_suffix": "star_cap_below",
+      "quote": "stacking $u times.",
+      "trigger_spell": 802473,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804378,
+        "caster": "caster"
+      },
+      "phase_auras": [
+        [
+          804378,
+          3,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "before_expected": 3,
+      "expected": 4,
+      "wait_ms": 1000,
+      "cast_power": 2000,
+      "observe_source": "804378 StackAmount 4 ($u). The dummy carries 3 Scattered Stars from the caster before a real Starsunder 802473 (applies one star): 4 after.",
+      "cast_in_before": false
+    },
+    {
+      "trigger_spell": 806816,
+      "target": "dummy",
+      "weapon_set": "Warden",
+      "cast_power": 2000,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "wait_ms": 1500,
+      "tolerance": 1,
+      "kind": "metric_delta",
+      "spell": 805512,
+      "name": "Warden's Blade (Aspect of the Moonwell regenerates 30% of the maximum mana)",
+      "variant": "moonwell_mana",
+      "label_suffix": "moonwell_mana",
+      "quote": "Regenerates $s1% of your maximum mana.",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          574360,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 805512
+      },
+      "before_expected": 0,
+      "expected": 769,
+      "observe_source": "AscensionStarcallerAbilities.cpp Warden(): with Aspect of the Moonwell 574360 on the caster a Warden's Blade casts Cosmic Renewal 805512 on the caster; 805512 Effect[0] SPELL_EFFECT_ENERGIZE_PCT BasePoints 29 + 1 = 30% ($s1) of the maximum mana 2564 = 769. The Aspect aura is set by the harness, a real Warden's Blade 806816 is cast at the dummy and the energize of 805512 is read."
+    },
+    {
+      "trigger_spell": 806816,
+      "target": "dummy",
+      "weapon_set": "Warden",
+      "cast_power": 2000,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "wait_ms": 1500,
+      "tolerance": 25,
+      "kind": "metric_delta",
+      "spell": 807816,
+      "name": "Warden's Blade (Aspect of the Huntress drains 10% of the target's maximum mana)",
+      "variant": "huntress_drain",
+      "label_suffix": "huntress_drain",
+      "quote": "Drains 10% maximum mana from the target.",
+      "measure_actor": "dummy",
+      "target_entry": 26222,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          805356,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 6229,
+      "expected": 5607,
+      "observe_source": "AscensionStarcallerAbilities.cpp Warden(): with Aspect of the Huntress 805356 on the caster a Warden's Blade takes min(the target's mana, a tenth of its maximum) from the target (and gives it to the caster as 807816). The target is Twilight Cryomancer 26222 (6229 mana): 6229 - int(6229 / 10) = 6229 - 622 = 5607, read with a tolerance of 25 because the creature regenerates mana during the 1500 ms wait (5624 measured)."
+    },
+    {
+      "trigger_spell": 806816,
+      "target": "dummy",
+      "weapon_set": "Warden",
+      "cast_power": 2000,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "wait_ms": 1500,
+      "tolerance": 1,
+      "kind": "metric_delta",
+      "spell": 807816,
+      "name": "Warden's Blade (Aspect of the Huntress gives the caster the drained mana)",
+      "variant": "huntress_gain",
+      "label_suffix": "huntress_gain",
+      "quote": "Drains 10% maximum mana from the target.",
+      "measure_actor": "caster",
+      "target_entry": 26222,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          805356,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 807816
+      },
+      "before_expected": 0,
+      "expected": 622,
+      "observe_source": "AscensionStarcallerAbilities.cpp Warden(): the mana taken from the target (a tenth of the maximum mana 6229, 622) is given to the caster as the energize 807816, which does not depend on the target's regeneration."
+    },
+    {
+      "kind": "cast_applies_aura",
+      "spell": 807195,
+      "name": "Warden's Blade (Aspect of the Cosmos net trap roots for 40 sec)",
+      "variant": "trap_duration",
+      "label_suffix": "trap_duration",
+      "quote": "Throw a magic net trap at an enemy, rooting them for $d (8 sec vs players).",
+      "expected_ms": 40000,
+      "applied_aura": 807195,
+      "target": "dummy",
+      "cast_spell": 806816,
+      "cast_target": "dummy",
+      "observe_source": "807195 DurationIndex 64 = 40000 ms ($d). A real Warden's Blade at the dummy with Aspect of the Cosmos 801123 on the caster casts the trap 807195 on it (Warden(): HasAura(801123)): the aura is on the dummy just before 40000 ms and gone just after it. The 8 second duration against players is not read.",
+      "caster_auras": [
+        801123
+      ],
+      "weapon_set": "Warden",
+      "cast_power": 2000
     }
   ],
   "player_observations": [],
