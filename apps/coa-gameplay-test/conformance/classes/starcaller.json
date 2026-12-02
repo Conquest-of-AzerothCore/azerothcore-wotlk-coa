@@ -699,6 +699,105 @@
       "weapon_set": "Warden",
       "void_on_cast_failure": true,
       "observe_source": "680822 Avatar of Vengeance: AscensionStarcallerAbilities.cpp OnSpellCast casts the teleport 531756 and, at an enemy, the strike DoT 531757 at spell->m_targets.GetUnitTarget(); the contract zeroes Effect[2] (the DBC TARGET_UNIT_TARGET_ANY effect), so the explicit target mask needs TARGET_FLAG_UNIT or Spell::InitExplicitTargets drops the dummy (mentor M4-2). No live event of 531756/531757 (coa-history, 186 logs). Dummy 20 yd away (dummy_distance). 531757 DurationIndex 31 = 8000 ms ($531757d). Remaining duration on the dummy: 0 before, 7700 (tolerance 300) 300 ms after the cast."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 803888,
+      "quote": "and deal ${$m2+0+0.1*$spa+0.07*$AP} Arcane damage.",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 1,
+      "cast_power": 2000,
+      "wait_ms": 1000,
+      "trigger_spell": 800507,
+      "gate_spell": 803888,
+      "gate_cast": true,
+      "attack_swings": 1,
+      "forced_roll": 803888,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 800507,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "name": "Aspect of the Stars (the melee strike deals the formula damage)",
+      "variant": "strike_damage",
+      "label_suffix": "strike_damage",
+      "expected": 38.49,
+      "observe_source": "Aspect of the Stars 803888 Effect[1] aura 231 BasePoints 30, DieSides 1: $m2 = 31. AscensionStarcaller.cpp Aspect(): a successful roll casts Copy(player, target, 800507, Amount(803888, 1, player)), and starcaller_scaling adds the StarcallerCoefficients row {800507, effect 0, spell power 0.10, attack power 0.07} (AscensionStarcallerData.h). One melee swing at the dummy with the Aspect cast at the caster and the roll forced by the +1000% chance modifier of the forced_roll fixture; 823764 on the caster (no resist) and Thundering Strikes 16255 at -100% (no critical strike) in both phases. The damage of 800507 on the dummy is 0 for the swing without the Aspect and 31 + 0.10 x 0 + 0.07 x 107 = 38.49 with it (reference attack power 107, Arcane spell power 0)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 803888,
+      "quote": "and deal ${$m2+0+0.1*$spa+0.07*$AP} Arcane damage.",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 1,
+      "cast_power": 2000,
+      "wait_ms": 1000,
+      "trigger_spell": 800507,
+      "gate_spell": 803888,
+      "gate_cast": true,
+      "attack_swings": 1,
+      "forced_roll": 803888,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 800507,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "name": "Aspect of the Stars (the strike gains 0.07 per attack power)",
+      "variant": "strike_damage_ap",
+      "label_suffix": "strike_damage_ap",
+      "expected": 108.49,
+      "player_attack_power": 1000,
+      "observe_source": "Aspect of the Stars 803888 Effect[1] aura 231 BasePoints 30, DieSides 1: $m2 = 31. AscensionStarcaller.cpp Aspect(): a successful roll casts Copy(player, target, 800507, Amount(803888, 1, player)), and starcaller_scaling adds the StarcallerCoefficients row {800507, effect 0, spell power 0.10, attack power 0.07} (AscensionStarcallerData.h). One melee swing at the dummy with the Aspect cast at the caster and the roll forced by the +1000% chance modifier of the forced_roll fixture; 823764 on the caster (no resist) and Thundering Strikes 16255 at -100% (no critical strike) in both phases. The damage of 800507 on the dummy is 0 for the swing without the Aspect and, with the caster holding 1000 more attack power (player_attack_power fixture), 31 + 0.07 x 1107 = 108.49 with it: 70 more than strike_damage at the reference attack power 107."
     }
   ],
   "player_observations": [],
