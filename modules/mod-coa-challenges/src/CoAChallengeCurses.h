@@ -14,9 +14,12 @@ namespace CoACurses
 {
     enum class Lane : uint8_t
     {
-        Minor,
+        Nuisance,
+        Hindrance,
         Major
     };
+
+    inline constexpr size_t LANE_COUNT = 3;
 
     enum class Tier : uint8_t
     {
@@ -51,8 +54,6 @@ namespace CoACurses
         { 901868, Tier::Nuisance, 0, { 901869, 901860 } },
         { 901802, Tier::Hindrance, 0, {} },
         { 901801, Tier::Hindrance, 0, {} },
-        { 901807, Tier::Hindrance, 0, {} },
-        { 901806, Tier::Hindrance, 0, {} },
         { 901829, Tier::Hindrance, 0, {} },
         { 901870, Tier::Hindrance, 0, {} },
         { 901826, Tier::Hindrance, 0, {} },
@@ -62,6 +63,8 @@ namespace CoACurses
         { 901851, Tier::Hindrance, 0, { 901863 } },
         { 901853, Tier::Hindrance, 0, { 901856 } },
         { 901854, Tier::Hindrance, 0, { 901856 } },
+        { 901807, Tier::Control, 0, {} },
+        { 901806, Tier::Control, 0, {} },
         { 901800, Tier::Control, 0, {} },
         { 901841, Tier::Control, 0, {} },
         { 901842, Tier::Control, 0, {} },
@@ -84,12 +87,51 @@ namespace CoACurses
         { 901866, Tier::Lethal, 75, { 901867 } },
     }};
 
-    inline constexpr std::array<std::array<uint32_t, 4>, 4> BAND_WEIGHTS = {{
-        { 70, 30, 0, 0 },
-        { 50, 35, 15, 0 },
-        { 35, 35, 20, 10 },
-        { 25, 30, 25, 20 },
+    inline constexpr uint8_t HINDRANCE_UNLOCK_LEVEL = 10;
+    inline constexpr uint8_t CONTROL_UNLOCK_LEVEL = 10;
+
+    struct LevelBand
+    {
+        uint8_t firstLevel;
+        uint32_t value;
+    };
+
+    inline constexpr std::array<LevelBand, 9> LETHAL_PCT_BANDS = {{
+        { 1, 0 },
+        { 20, 15 },
+        { 25, 20 },
+        { 30, 25 },
+        { 35, 30 },
+        { 40, 35 },
+        { 45, 40 },
+        { 50, 45 },
+        { 55, 50 },
     }};
+
+    inline constexpr std::array<LevelBand, 7> GAP_MS_BANDS = {{
+        { 1, 30000 },
+        { 25, 25000 },
+        { 35, 20000 },
+        { 40, 15000 },
+        { 45, 10000 },
+        { 50, 5000 },
+        { 55, 0 },
+    }};
+
+    template <size_t N>
+    uint32_t BandValue(std::array<LevelBand, N> const& bands, uint8_t level)
+    {
+        uint32_t value = bands[0].value;
+        for (LevelBand const& band : bands)
+            if (band.firstLevel <= level)
+                value = band.value;
+        return value;
+    }
+
+    inline uint32_t GapMsFor(uint8_t level)
+    {
+        return BandValue(GAP_MS_BANDS, level);
+    }
 
     inline std::span<Curse const> Pool()
     {
@@ -118,42 +160,83 @@ namespace CoACurses
 
     inline Lane LaneOf(Tier tier)
     {
-        return tier == Tier::Nuisance || tier == Tier::Hindrance ? Lane::Minor : Lane::Major;
+        switch (tier)
+        {
+            case Tier::Nuisance:
+                return Lane::Nuisance;
+            case Tier::Hindrance:
+                return Lane::Hindrance;
+            case Tier::Control:
+            case Tier::Lethal:
+                return Lane::Major;
+        }
+        return Lane::Major;
     }
 
     inline uint32_t TierWeight(uint8_t level, Tier tier)
     {
-        size_t const band = level < 10 ? 0 : level < 20 ? 1 : level < 40 ? 2 : 3;
-        return BAND_WEIGHTS[band][static_cast<size_t>(tier) - 1];
+        uint32_t const lethal = BandValue(LETHAL_PCT_BANDS, level);
+        switch (tier)
+        {
+            case Tier::Nuisance:
+                return 1;
+            case Tier::Hindrance:
+                return level >= HINDRANCE_UNLOCK_LEVEL ? 1 : 0;
+            case Tier::Control:
+                return level >= CONTROL_UNLOCK_LEVEL ? 100 - lethal : 0;
+            case Tier::Lethal:
+                return lethal;
+        }
+        return 0;
     }
 
-    inline std::array<Tier, 2> LaneTiers(Lane lane)
+    inline constexpr std::array<Tier, 1> NUISANCE_TIERS = { Tier::Nuisance };
+    inline constexpr std::array<Tier, 1> HINDRANCE_TIERS = { Tier::Hindrance };
+    inline constexpr std::array<Tier, 2> MAJOR_TIERS = { Tier::Control, Tier::Lethal };
+
+    inline std::span<Tier const> LaneTiers(Lane lane)
     {
-        if (lane == Lane::Minor)
-            return { Tier::Nuisance, Tier::Hindrance };
-        return { Tier::Control, Tier::Lethal };
+        switch (lane)
+        {
+            case Lane::Nuisance:
+                return NUISANCE_TIERS;
+            case Lane::Hindrance:
+                return HINDRANCE_TIERS;
+            case Lane::Major:
+                return MAJOR_TIERS;
+        }
+        return MAJOR_TIERS;
     }
 
     inline std::optional<Tier> PickTier(uint8_t level, Lane lane, uint32_t roll)
     {
-        std::array<Tier, 2> const tiers = LaneTiers(lane);
-        uint32_t const total = TierWeight(level, tiers[0]) + TierWeight(level, tiers[1]);
+        std::span<Tier const> const tiers = LaneTiers(lane);
+        uint32_t total = 0;
+        for (Tier tier : tiers)
+            total += TierWeight(level, tier);
         if (total == 0)
             return std::nullopt;
-        uint32_t const point = roll % total;
-        return point < TierWeight(level, tiers[0]) ? tiers[0] : tiers[1];
+        uint32_t point = roll % total;
+        for (Tier tier : tiers)
+        {
+            uint32_t const weight = TierWeight(level, tier);
+            if (point < weight)
+                return tier;
+            point -= weight;
+        }
+        return std::nullopt;
     }
 
-    inline bool CapAllows(Curse const& candidate, uint8_t otherLaneDamagePct)
+    inline bool CapAllows(Curse const& candidate, uint32_t otherTracksDamagePct)
     {
-        return uint32_t(candidate.damagePct) + otherLaneDamagePct < DAMAGE_CAP_PCT;
+        return uint32_t(candidate.damagePct) + otherTracksDamagePct < DAMAGE_CAP_PCT;
     }
 
-    inline Curse const* PickCurse(Tier tier, uint8_t otherLaneDamagePct, uint32_t roll)
+    inline Curse const* PickCurse(Tier tier, uint32_t otherTracksDamagePct, uint32_t roll)
     {
         std::vector<Curse const*> allowed;
         for (Curse const& curse : POOL)
-            if (curse.tier == tier && CapAllows(curse, otherLaneDamagePct))
+            if (curse.tier == tier && CapAllows(curse, otherTracksDamagePct))
                 allowed.push_back(&curse);
         if (allowed.empty())
             return nullptr;
@@ -180,8 +263,6 @@ namespace CoACurses
     inline constexpr uint32_t FIRST_RETURN_MIN_MS = 10000;
     inline constexpr uint32_t LATER_RETURN_MIN_MS = 5000;
     inline constexpr uint32_t SILENCE_MS = 10000;
-    inline constexpr uint32_t GAP_MIN_MS = 30000;
-    inline constexpr uint32_t GAP_MAX_MS = 60000;
 
     enum class Phase : uint8_t
     {
