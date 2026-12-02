@@ -56,9 +56,15 @@ class CritRateTargetStateTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'different TargetAuraState fixtures'):
                 behaviour_scenario(load_fixture_class_file(23), ENTRY)
 
-    def test_target_auras_are_refused(self):
-        with self.assertRaises(ValueError):
-            behaviour_scenario(load_fixture_class_file(23), {**ENTRY, 'target_auras': [[MORTAL_WOUNDS, 1]]})
+    def test_target_auras_are_set_before_every_cast_of_the_observed_spell(self):
+        scenario, _ = behaviour_scenario(load_fixture_class_file(23), {**ENTRY, 'target_auras': [[MORTAL_WOUNDS, 1]]})
+        steps = scenario['steps']
+        casts = [index for index, step in enumerate(steps) if step['action'] == 'cast' and step['spell'] == ASSAULT]
+        self.assertEqual(len(casts), 2 * TRIALS)
+        for cast in casts:
+            previous = max(index for index in casts + [-1] if index < cast)
+            self.assertTrue(any(step['action'] == 'set_aura' and step['spell'] == MORTAL_WOUNDS
+                                for step in steps[previous + 1:cast]))
 
     def judged(self, treatment_crits: int, treatment_hits: int = TRIALS * 40) -> str:
         from test_behaviours import FakeRun

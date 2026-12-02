@@ -14,12 +14,22 @@ reset, the `CasterAuraSpell` set as a precondition fixture, the cast at the cast
 waits) and reads them again (end reads); the checks judge the window's increments. `learn` lists spells learned once;
 with `gate_spell` a control phase runs first and the gate is learned before the treatment phase.
 
+Prepared phases (ADR 1462, provisional, all optional): `dummy` (a distance in yd, at most 40) places the target dummy
+that far along x and the caster selects it; it is not a read unit, and casts and phase auras may name it.
+`phase_auras` (`[[aura, stacks, unit]]`, unit the caster, an ally or the dummy) are set by the caster at the start of
+each phase, then the `setup_casts` (the `casts` format, without `probes`, `power_reads` or `end_ms`) are made, all
+before the phase's start reads, so their own heals stay outside the window. An ally with `"joins": "treatment"`
+(grouped allies only) stays out of the group in the control phase and is grouped before the treatment phase; such an
+ally makes the entry run a control phase even without a gate, and every cap check then states `control_expected`.
+
 `checks` (each its own label `<spell> behaviour_metric_delta <name>`, an optional `quote` of the same tooltip):
 
 - `cap`: the treatment heals of `spell` summed over all units equal `expected` (whole, compared exactly); with a gate
   the control sum equals `control_expected`. `witness` names the phase (`control`, or `treatment`) in which every
-  unit must take at least one heal of `spell`, so each was a candidate: a unit no heal reached makes the verdict
-  `unmeasured`, never `ok`, because a missing candidate would hide an uncapped selection. A random selection of n of
+  unit must take at least one heal of `spell`, so each was a candidate (`either`: in the control or the treatment
+  window, for a nearest-first selection that never reaches the farthest candidate once the near ones join): a unit no
+  heal reached makes the verdict `unmeasured`, never `ok`, because a missing candidate would hide an uncapped
+  selection. A random selection of n of
   m candidates over k casts leaves a given unit out with probability ((m - n) / m)^k; state that bound when the
   witness is the treatment window.
 - `pair`: the treatment total of `spell` on unit `on` against `expected` times the effective healing of `source` on
@@ -30,4 +40,6 @@ with `gate_spell` a control phase runs first and the gate is learned before the 
 Witch Doctor: Jungle Booms 705859 `booms_targets` (the Jungle Shrooms pulse on the caster and seven grouped allies: 8
 without the talent, 5 with it), Splash Potion 567736 `splash_cap` (six splashes over the caster and eight creatures
 631: 48 heals, every unit healed) and Loa's Brew 501205 `echo_half` (the echo on the previous target after a Brew at
-a new one: half of that Brew's effective heal).
+a new one: half of that Brew's effective heal). Starcaller: Aspect of the Goddess 802203 `goddess_cap` (draft)
+consumes a Scattered Star on the dummy with six allies around it; four join only in the treatment, so the control
+heals the caster and the two farther allies and the treatment the five nearest units.

@@ -2150,14 +2150,14 @@ An observed spell with a `TargetAuraState` gets the DBC's own fixture once, at t
 observes it, and never again (`required_target_health_steps`: `set_health_pct` 15 and a 1000 ms wait for state 2, 30
 for state 13, Frost Nova for the frozen state; the harness refuses a `set_health_pct` that raises health; arms needing
 different fixtures are refused; ADR 1370, provisional), and the contract names it. Without it, Assault 503103 (TargetAuraState 2) was
-refused 111 on every cast (Instinctual Combatant 707319 `assault_first`). `crit_rate` refuses `target_auras`: it set
-none before, so the field was silently ignored.
+refused 111 on every cast (Instinctual Combatant 707319 `assault_first`).
 
 `cast_spell` (ADR 1449, provisional) counts the hits of an observed spell that only another cast starts: every trial of
 both arms casts `cast_spell` at the dummy, the reads stay on `observe_spell` (or an arm's own), `cast_spell` is learned
 instead of the observed spells, its `TargetAuraState` fixture is the one used, and
-`model['cast_spell']` names it. With it, `target_auras` (`[spell, stacks]`) are set on the dummy by the caster before
-every cast (refused without `cast_spell`). The wait after each cast stays the arms' `wait_ms`; `cast_wait_ms` is
+`model['cast_spell']` names it. `target_auras` (`[spell, stacks]`) are set on the dummy by the caster before every cast,
+of `cast_spell` or, without it, of the observed spell itself (ADR 1461, provisional: a state the observed spell's own
+hit needs, such as a Burning target for Lunar Lance 801132 with 561062, which no DBC TargetAuraState describes). The wait after each cast stays the arms' `wait_ms`; `cast_wait_ms` is
 refused. Pouch of Stardust 504694 `star_crit_chance`: Lunar Lance 801132 with one Scattered Star 804378 on the dummy,
 counting the Scattered Star hits 804995, 504694 set in the treatment only.
 

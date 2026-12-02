@@ -75,7 +75,8 @@
     "spell": 300249,
     "clause": "Lunar Phase now increases your ranged haste by $s1% per stack.",
     "labels": [
-      "300249 effect_value e0 #0"
+      "300249 effect_value e0 #0",
+      "300249 behaviour_metric_delta ranged_haste"
     ],
     "kind": "claim"
   },
@@ -123,7 +124,8 @@
     "labels": [
       "301225 effect_value e0 #0",
       "301225 aura_amount e0 #0",
-      "301225 aura_duration_ms #1"
+      "301225 aura_duration_ms #1",
+      "301225 behaviour_metric_delta intellect_ally"
     ],
     "kind": "claim"
   },
@@ -215,15 +217,21 @@
     "spell": 300876,
     "clause": "Increases party and raid member's melee and ranged haste by $s1%.",
     "labels": [
-      "300876 effect_value e0 #0"
+      "300876 effect_value e0 #0",
+      "300876 behaviour_party_stat_ratio",
+      "300876 behaviour_party_stat_ratio ranged"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "The grouped non-caster ally reads its attack time x 0.909 (melee and ranged), an ally 115 yd away reads no change (Monster Hunting 300872 shape). Cycle 2 pass 2, counted pair g06 (two runs, no flip, server build of the lot branch, behaviour labels ok in both): behaviour_party_stat_ratio: 0.9090909476902174 / 0.9090909476902174 against 0.9090909090909091; behaviour_party_stat_ratio ranged: 0.9090909476902174 / 0.9090909476902174 against 0.9090909090909091."
   },
   {
     "spell": 300876,
     "clause": "Does not stack with similar effects.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "300876 behaviour_group_stack_cap"
+    ],
+    "kind": "claim",
+    "reason": "With 300876 alone the median swing interval falls by 10%; with Monster Hunting 300872 (same spell group 2000182, stack rule 3) learned as well it stays at the 10% cut, not 21% (Witch Hunter entry of 300872 with the partner reversed). Cycle 2 pass 2, counted pair g06 (two runs, no flip, server build of the lot branch, behaviour labels ok in both): behaviour_group_stack_cap: 2100.0 / 2100.0 against 2098.181818181818."
   },
   {
     "spell": 300989,
@@ -262,7 +270,8 @@
     "spell": 300995,
     "clause": "Increases the bonus healing scaling of Moonwell Splash and Silverstream and the healing done through Aspect of the Goddess by $s1%.",
     "labels": [
-      "300995 effect_value e0 #0"
+      "300995 effect_value e0 #0",
+      "300995 behaviour_metric_delta moonwell_bonus"
     ],
     "kind": "claim"
   },
@@ -287,14 +296,16 @@
     "spell": 500205,
     "clause": "Starfire Shot: Burns the target, dealing $561122o1 Spellfire damage over $561122d.",
     "labels": [
-      "500205 effect_value #0",
       "500205 spell_duration 561122 #1",
       "500205 behaviour_metric_delta burn_total",
       "500205 behaviour_metric_delta burn_present",
       "500205 behaviour_metric_delta burn_gone"
     ],
     "kind": "claim",
-    "reason": "Counted pair d10 (two runs, no flip, server build of the lot branch, behaviour labels ok in both): burn_total: 720.0 / 720.0 against 720.0; burn_present: 1.0 / 1.0 against 1.0; burn_gone: 0.0 / 0.0 against 0.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit. "
+    "reason": "Counted pair d10 (two runs, no flip, server build of the lot branch, behaviour labels ok in both): burn_total: 720.0 / 720.0 against 720.0; burn_present: 1.0 / 1.0 against 1.0; burn_gone: 0.0 / 0.0 against 0.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit.  Cycle 2 pass 2: The generated value label reads no value (unmodelled): the figure of the clause is $561122o1, the total of the burn aura 561122 of another spell, not a value of 500205 (Effect[0] is aura 42 PROC_TRIGGER_SPELL, BasePoints -1). The burn_total entry judges the delivered total: 720 damage of 561122 on the dummy after the burn has run out (aura 3 PERIODIC_DAMAGE BasePoints 119 + 1 = 120 every 1000 ms, 6 ticks), and spell_duration 561122 stays ok; burn_present and burn_gone judge the 6 s duration.",
+    "dropped_labels": [
+      "500205 effect_value #0"
+    ]
   },
   {
     "spell": 500205,
@@ -310,7 +321,10 @@
     "spell": 500206,
     "clause": "Every $800393d, you cycle between Full Moon and New Moon.",
     "labels": [
-      "500206 spell_duration 800393 #0"
+      "500206 spell_duration 800393 #0",
+      "500206 behaviour_metric_delta full_moon_phase",
+      "500206 behaviour_metric_delta new_moon_phase",
+      "500206 behaviour_metric_delta full_moon_gone"
     ],
     "kind": "claim"
   },
@@ -318,7 +332,8 @@
     "spell": 500206,
     "clause": "Increases your critical strike chance by $s2%.",
     "labels": [
-      "500206 effect_value 800393e1 #1"
+      "500206 effect_value 800393e1 #1",
+      "800393 behaviour_metric_delta full_moon_crit"
     ],
     "kind": "claim"
   },
@@ -326,15 +341,20 @@
     "spell": 500206,
     "clause": "Damage dealt has a $h% chance to apply Scattered Stars.",
     "labels": [
-      "500206 effect_value #2"
+      "800394 behaviour_metric_delta new_moon_stars_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "The clause is the tooltip of New Moon 800394 (ProcChance 25, the $h chance). The C0 data label 500206 effect_value #2 reads unmodelled (the chance has no effect value); the chance is judged by the behaviour rate new_moon_stars_rate: 25 percent of the damage events apply a Scattered Star, 0 of the Full Moon control casts.",
+    "dropped_labels": [
+      "500206 effect_value #2"
+    ]
   },
   {
     "spell": 500582,
     "clause": "Increases the effectiveness of Aspect of the Goddess by $s1%.",
     "labels": [
-      "500582 effect_value e0 #0"
+      "500582 effect_value e0 #0",
+      "500582 behaviour_metric_delta aspect_effect"
     ],
     "kind": "claim"
   },
@@ -411,7 +431,7 @@
     "clause": "Moon Arrow now reduces the cast time of the next Hand of Elune within $503780d by $503780s%,",
     "labels": [
       "503779 spell_duration 503780 #0",
-      "503779 behaviour_metric_delta cast_time_cut"
+      "503779 behaviour_metric_delta cast_end"
     ],
     "kind": "claim"
   },
@@ -419,7 +439,8 @@
     "spell": 503779,
     "clause": "stacking $503780u times.",
     "labels": [
-      "503779 max_stacks 503780 #1"
+      "503779 max_stacks 503780 #1",
+      "503779 behaviour_metric_delta stack_cap"
     ],
     "kind": "claim"
   },
@@ -428,7 +449,10 @@
     "clause": "Critical heals with Hand of Elune now increase the target's armor by $504027s1% for $504027d.",
     "labels": [
       "504001 effect_value 504027e0 #0",
-      "504001 spell_duration 504027 #1"
+      "504001 spell_duration 504027 #1",
+      "504001 behaviour_metric_delta armor_crit",
+      "504001 behaviour_metric_delta armor_plain",
+      "504001 behaviour_metric_delta armor_duration"
     ],
     "kind": "claim"
   },
@@ -444,7 +468,9 @@
     "spell": 504003,
     "clause": "Increases the critical healing of Hand of Elune and Moonflow by $s1%.",
     "labels": [
-      "504003 effect_value e0 #0"
+      "504003 effect_value e0 #0",
+      "504003 behaviour_metric_delta crit_heal_hand",
+      "504003 behaviour_metric_delta crit_heal_moonflow"
     ],
     "kind": "claim"
   },
@@ -475,9 +501,12 @@
     "clause": "Starfire Shot now increases the damage the enemy takes from your Huntress Shot by $680811s1% for $680811d,",
     "labels": [
       "504006 effect_value 680811e0 #0",
-      "504006 spell_duration 680811 #1"
+      "504006 spell_duration 680811 #1",
+      "504006 behaviour_expiry hunt_duration",
+      "504006 behaviour_hit_ratio hunt_one_stack"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "hunt_duration: the debuff 680811 reads present 7.8 s and absent 8.2 s after it begins (8000 ms, DurationIndex), a real Starfire Shot at the dummy with a caster-owned star set as fixture (T4-1 ranged_slot_cast, ADR 1453; T4-2 target_auras, ADR 1454); hunt_one_stack: one stack adds about 9.9% damage to Huntress Shot against the stated 10%. Cycle 2 pass 2, counted pair g01 (two runs, no flip, server build of the lot branch, behaviour labels ok in both): behaviour_expiry hunt_duration: 1.0 / 1.0 against 1.0; behaviour_hit_ratio hunt_one_stack: 9.914104882459318 / 9.802502092618148 against 10.000000000000009."
   },
   {
     "spell": 504006,
@@ -569,9 +598,12 @@
     "clause": "Your Huntress Shots now strike ${$m1-1} additional enemies",
     "labels": [
       "520481 effect_value e0 #0",
-      "520481 aura_amount e0 #0"
+      "520481 aura_amount e0 #0",
+      "520481 behaviour_metric_delta extra_targets",
+      "520481 behaviour_metric_delta extra_target_one"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Each extra enemy logs 2 damage events of Huntress Shot (extra_target_one: 1 before, 3 with one candidate); with three candidates the count reads 5 (extra_targets): the target and exactly two more, ExtraTargets(count 3 - 1), not all three (7). Cycle 2 pass 2, counted pair g05 (two runs, no flip, server build of the lot branch, behaviour labels ok in both): behaviour_metric_delta extra_targets: 5.0 / 5.0 against 5.0; behaviour_metric_delta extra_target_one: 3.0 / 3.0 against 3.0."
   },
   {
     "spell": 520481,
@@ -602,8 +634,11 @@
   {
     "spell": 520482,
     "clause": "Your Lunar Lances now strikes an additional nearby enemy.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "520482 behaviour_metric_delta extra_target"
+    ],
+    "kind": "claim",
+    "reason": "With two candidates within 10 yd the Lunar Lance logs 2 damage events over the three enemies after the passive (the target and exactly one more), 1 before; a Scattered Star on the dummy is the precondition fixture. Cycle 2 pass 2, counted pair g05 (two runs, no flip, server build of the lot branch, behaviour labels ok in both): behaviour_metric_delta extra_target: 2.0 / 2.0 against 2.0."
   },
   {
     "spell": 520739,
@@ -617,14 +652,21 @@
   {
     "spell": 520739,
     "clause": "2 Charges,",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "520739 behaviour_metric_delta charges_max"
+    ],
+    "kind": "claim",
+    "reason": "SpellCharges 520739 links to category 66 (2 charges, 18000 ms recovery, SpellChargesCategory.dbc): a fresh caster reads 2 charges and one real Trueshot (cast time 1800 ms) leaves 1. Cycle 2 pass 2, counted pair g03 (two runs, no flip, server build of the lot branch, behaviour labels ok in both): behaviour_metric_delta charges_max: 1.0 / 1.0 against 1.0."
   },
   {
     "spell": 520739,
     "clause": "18 sec recharge",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "520739 behaviour_metric_delta charge_recharge_early",
+      "520739 behaviour_metric_delta charge_recharge_late"
+    ],
+    "kind": "claim",
+    "reason": "After one real Trueshot the caster reads 1 charge 17500 ms after the cast step and 2 charges 21500 ms after it: the spent charge returns after 18000 ms from the cast end (cast time 1800 ms). Cycle 2 pass 2, counted pair g03 (two runs, no flip, server build of the lot branch, behaviour labels ok in both): behaviour_metric_delta charge_recharge_early: 1.0 / 1.0 against 1.0; behaviour_metric_delta charge_recharge_late: 2.0 / 2.0 against 2.0."
   },
   {
     "spell": 520739,
@@ -672,7 +714,11 @@
     "spell": 520869,
     "clause": "Call down Elune's cleansing waters on an ally, removing $s1 poison and disease effect from them.",
     "labels": [
-      "520869 effect_value e0 #0"
+      "520869 effect_value e0 #0",
+      "520869 behaviour_dispel_count purify no_cast disease",
+      "520869 behaviour_dispel_count purify no_cast poison",
+      "520869 behaviour_dispel_count purify cast disease",
+      "520869 behaviour_dispel_count purify cast poison"
     ],
     "kind": "claim"
   },
@@ -680,9 +726,11 @@
     "spell": 524638,
     "clause": "Moon Arrow restores an additional $s1% of your maximum mana.",
     "labels": [
-      "524638 effect_value e0 #0"
+      "524638 effect_value e0 #0",
+      "524638 behaviour_metric_delta mana_extra"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Moon Arrow with 524638 energizes 358 mana through 804096 (14% of the 2564 reference maximum mana, 358.96) against 256 without (10%, the mana_pct entry of 803925): 4 more percent. Cycle 2 pass 2, counted pair g05 (two runs, no flip, server build of the lot branch, behaviour labels ok in both): behaviour_metric_delta mana_extra: 358.0 / 358.0 against 358.0."
   },
   {
     "spell": 524638,
@@ -690,9 +738,12 @@
     "labels": [
       "524638 effect_value e1 #1",
       "524638 behaviour_metric_delta cast_time_huntress_shot",
-      "524638 behaviour_metric_delta cast_time_moon_arrow"
+      "524638 behaviour_metric_delta cast_time_moon_arrow",
+      "524638 behaviour_metric_delta cast_end_moon_arrow",
+      "524638 behaviour_metric_delta cast_end_huntress_shot"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Cast ends bracketed by casting polls (ADR 1457): Moon Arrow 2500 ms (2000 + 500 ranged slot) falls to 2250 ms and Huntress Shot 3000 ms to 2700 ms, a cut of 10% each against the stated 10%. Cycle 2 pass 2, counted pair g05 (two runs, no flip, server build of the lot branch, behaviour labels ok in both): behaviour_metric_delta cast_end_moon_arrow: 9.94806232520975 / 9.960053262316915 against 10.0; behaviour_metric_delta cast_end_huntress_shot: 10.026648900732848 / 9.908909131304144 against 10.0."
   },
   {
     "spell": 524642,
@@ -787,7 +838,8 @@
     "spell": 560539,
     "clause": "Increases critical strike chance of all party and raid members by $s1%.",
     "labels": [
-      "560539 effect_value e0 #0"
+      "560539 effect_value e0 #0",
+      "560539 behaviour_metric_delta party_crit"
     ],
     "kind": "claim"
   },
@@ -833,7 +885,9 @@
     "clause": "Healing through Aspect of the Goddess now increases the target's healing taken from you by $s1% for $/1000;s3 sec,",
     "labels": [
       "560896 effect_value e0 #0",
-      "560896 effect_value e2 #1"
+      "560896 effect_value e2 #1",
+      "560896 behaviour_metric_delta taken_pct",
+      "560896 behaviour_expiry taken_duration"
     ],
     "kind": "claim"
   },
@@ -841,7 +895,8 @@
     "spell": 560896,
     "clause": "stacking up to ${$m2+1} times.",
     "labels": [
-      "560896 effect_value e1 #2"
+      "560896 effect_value e1 #2",
+      "560896 behaviour_metric_delta taken_stacks"
     ],
     "kind": "claim"
   },
@@ -858,7 +913,9 @@
     "spell": 560956,
     "clause": "Damage dealt by Scattered Stars now increases your healing by $680465s1%",
     "labels": [
-      "560956 effect_value 680465e0 #0"
+      "560956 effect_value 680465e0 #0",
+      "560956 behaviour_metric_delta stacks",
+      "560956 behaviour_metric_delta buff_heal"
     ],
     "kind": "claim"
   },
@@ -867,7 +924,8 @@
     "clause": "and critical strike chance by $680465s2% for $680465d,",
     "labels": [
       "560956 effect_value 680465e1 #1",
-      "560956 spell_duration 680465 #2"
+      "560956 spell_duration 680465 #2",
+      "560956 behaviour_metric_delta buff_crit"
     ],
     "kind": "claim"
   },
@@ -875,7 +933,8 @@
     "spell": 560956,
     "clause": "stacking $680465u times.",
     "labels": [
-      "560956 max_stacks 680465 #3"
+      "560956 max_stacks 680465 #3",
+      "560956 behaviour_metric_delta stacks"
     ],
     "kind": "claim"
   },
@@ -1006,7 +1065,8 @@
     "spell": 570124,
     "clause": "Lasts for $d.",
     "labels": [
-      "570124 aura_duration_ms #0"
+      "570124 aura_duration_ms #0",
+      "570124 behaviour_metric_delta duration"
     ],
     "kind": "claim"
   },
@@ -1066,14 +1126,16 @@
     "spell": 572221,
     "clause": "Reduces the mana cost of Huntress Shot and Trueshot and increases their damage dealt by $s1%.",
     "labels": [
-      "572221 effect_value e0 #0",
       "572221 behaviour_hit_ratio hs_damage",
       "572221 behaviour_metric_delta hs_cost",
       "572221 behaviour_metric_delta ts_cost",
       "572221 behaviour_hit_ratio ts_damage"
     ],
     "kind": "claim",
-    "reason": "Counted pair f01 (two runs, no flip, server build of the lot branch, behaviour labels ok in both): hs_damage: 29.67790994514148 / 29.331092801387683 against 30.000000000000004; hs_cost: 1642.0 / 1642.0 against 1642.0; ts_cost: 1847.0 / 1847.0 against 1847.0; ts_damage: 29.423068618560254 / 29.48441608828729 against 30.000000000000004. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit. "
+    "reason": "Counted pair f01 (two runs, no flip, server build of the lot branch, behaviour labels ok in both): hs_damage: 29.67790994514148 / 29.331092801387683 against 30.000000000000004; hs_cost: 1642.0 / 1642.0 against 1642.0; ts_cost: 1847.0 / 1847.0 against 1847.0; ts_damage: 29.423068618560254 / 29.48441608828729 against 30.000000000000004. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit.  Cycle 2 pass 2: The generated value label compares the unsigned tooltip number with the signed DBC points: $s1 shows 30 (the Effect[0] points -31 + 1 = -30 read without its sign) and the label's expected value takes the sign -30, an alert of the label's own sign rule, not of a value. The behaviour labels judge the delivered effect: Huntress Shot and Trueshot damage +29.7% / +29.4% against the stated +30% (hit_ratio, 99% intervals +28.9 to +30.4 and +28.6 to +30.3) and their mana cost, read as the mana left after a real cast from 2000 mana: 1488 to 1642 for Huntress Shot (cost 512 to 358, minus 30%) and 1693 to 1847 for Trueshot (cost 20% of maximum mana less its 205 star refund, minus 30%), exact reads. Contracts.cpp:221-225 rewrites Effect[0] to SPELLMOD_DAMAGE +30 and Effect[1] to SPELLMOD_COST -30, so the figure the tooltip names is the one the server delivers.",
+    "dropped_labels": [
+      "572221 effect_value e0 #0"
+    ]
   },
   {
     "spell": 572416,
@@ -1098,7 +1160,9 @@
     "clause": "Applies Eclipsing Arrows to all party and raid members within $a1 yds for $574154d.",
     "labels": [
       "572784 effect_radius e0 #0",
-      "572784 spell_duration 574154 #1"
+      "572784 spell_duration 574154 #1",
+      "572784 behaviour_metric_delta marks_allies",
+      "572784 behaviour_metric_delta mark_duration"
     ],
     "kind": "claim",
     "text_source": {
@@ -1116,7 +1180,9 @@
     "spell": 572784,
     "clause": "Casting Huntress Shot heals marked allies for ${($704232m1+$704232ppl1+$SP*.3)*((100+$887014ppl3)/100)}.",
     "labels": [
-      "572784 effect_value 704232e0 #2"
+      "572784 effect_value 704232e0 #2",
+      "572784 behaviour_metric_delta marked_heal",
+      "572784 behaviour_metric_delta marked_heal_sp"
     ],
     "kind": "claim",
     "text_source": {
@@ -1362,7 +1428,8 @@
     "spell": 574360,
     "clause": "and restores $804994s2% maximum mana for each Scattered Star.",
     "labels": [
-      "574360 effect_value 804994e1 #1"
+      "574360 effect_value 804994e1 #1",
+      "574360 behaviour_metric_delta base_mana"
     ],
     "kind": "claim",
     "text_source": {
@@ -1432,7 +1499,8 @@
     "spell": 575038,
     "clause": "and restores $804994s2% maximum mana for each Scattered Star.",
     "labels": [
-      "575038 effect_value 804994e1 #2"
+      "575038 effect_value 804994e1 #2",
+      "575038 behaviour_metric_delta mana_gain"
     ],
     "kind": "claim"
   },
@@ -1624,14 +1692,16 @@
     "spell": 680223,
     "clause": "Reduces the mana cost of Huntress Shot and Trueshot and increases their damage dealt by $s1%.",
     "labels": [
-      "680223 effect_value e0 #0",
       "680223 behaviour_hit_ratio hs_damage",
       "680223 behaviour_metric_delta hs_cost",
       "680223 behaviour_metric_delta ts_cost",
       "680223 behaviour_hit_ratio ts_damage"
     ],
     "kind": "claim",
-    "reason": "Counted pair f01 (two runs, no flip, server build of the lot branch, behaviour labels ok in both): hs_damage: 14.889928304408295 / 13.912965131993872 against 14.999999999999991; hs_cost: 1565.0 / 1565.0 against 1565.0; ts_cost: 1770.0 / 1770.0 against 1770.0; ts_damage: 14.899334676982413 / 14.368101604855621 against 14.999999999999991. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit. "
+    "reason": "Counted pair f01 (two runs, no flip, server build of the lot branch, behaviour labels ok in both): hs_damage: 14.889928304408295 / 13.912965131993872 against 14.999999999999991; hs_cost: 1565.0 / 1565.0 against 1565.0; ts_cost: 1770.0 / 1770.0 against 1770.0; ts_damage: 14.899334676982413 / 14.368101604855621 against 14.999999999999991. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit.  Cycle 2 pass 2: The generated value label compares the unsigned tooltip number with the signed DBC points: $s1 shows 15 (Effect[0] points -16 + 1 = -15 read without its sign) and the label's expected value takes the sign -15, an alert of the label's own sign rule, not of a value. The behaviour labels judge the delivered effect: Huntress Shot and Trueshot damage +14.9% / +14.9% against the stated +15% (hit_ratio) and their mana cost, read as the mana left after a real cast from 2000 mana: 1488 to 1565 for Huntress Shot (cost 512 to 435, minus 15%) and 1693 to 1770 for Trueshot, exact reads. Contracts.cpp:221-225 rewrites Effect[0] to SPELLMOD_DAMAGE and Effect[1] to SPELLMOD_COST on the same families.",
+    "dropped_labels": [
+      "680223 effect_value e0 #0"
+    ]
   },
   {
     "spell": 680233,
@@ -1668,7 +1738,8 @@
     "labels": [
       "680301 effect_value e0 #0",
       "680301 aura_amount e0 #0",
-      "680301 aura_duration_ms #1"
+      "680301 aura_duration_ms #1",
+      "680301 behaviour_metric_delta intellect_allies"
     ],
     "kind": "claim"
   },
@@ -1736,7 +1807,10 @@
     "spell": 681565,
     "clause": "Slash an enemy, dealing ${$m1+0+$spa*0.635+$AP*0.22} Arcane damage to them and nearby enemies.",
     "labels": [
-      "681565 effect_value e0 #0"
+      "681565 effect_value e0 #0",
+      "681565 behaviour_metric_delta damage_sp",
+      "681565 behaviour_metric_delta damage_ap",
+      "680704 behaviour_metric_delta damage_ap"
     ],
     "kind": "claim"
   },
@@ -2152,7 +2226,8 @@
     "spell": 680805,
     "clause": "Prayer of Elune gains an additional $s1% of your bonus healing effects.",
     "labels": [
-      "680805 effect_value e0 #0"
+      "680805 effect_value e0 #0",
+      "680805 behaviour_metric_delta prayer_bonus"
     ],
     "kind": "claim"
   },
@@ -2187,7 +2262,10 @@
     "spell": 680812,
     "clause": "Cosmic Shift now dispels all harmful effects from the target and its cooldown is reduced by $/1000;s1 sec.",
     "labels": [
-      "680812 effect_value e0 #0"
+      "680812 effect_value e0 #0",
+      "680812 cost_gate 801134 with",
+      "680812 cost_gate 801134 without",
+      "680812 cost_gate 801134 beyond"
     ],
     "kind": "claim"
   },
@@ -2285,7 +2363,8 @@
     "spell": 681407,
     "clause": "Your Hand of Elune now gains an additional $s1% of your bonus healing.",
     "labels": [
-      "681407 effect_value e0 #0"
+      "681407 effect_value e0 #0",
+      "681407 behaviour_metric_delta hand_bonus"
     ],
     "kind": "claim"
   },
@@ -2293,15 +2372,17 @@
     "spell": 681521,
     "clause": "Increases the critical strike chance of Moon Arrow, Moonflow, and Silverstream by $s1%.",
     "labels": [
-      "681521 effect_value e0 #0"
+      "681521 effect_value e0 #0",
+      "681521 behaviour_hit_ratio moon_arrow_crit_pooled"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Moon Arrow only: the pooled critical share (100 parts of 70 Moon Arrows per arm) reads +10.26 and +9.73 points against +10 (ok in both runs). Moonflow and Silverstream heal crits are not read: crit_rate and the critical hit_ratio count damage hits only. The 490-trial crit_rate step read measured (+12.04 and +9.18 points, 99 percent intervals of 8 points) and is not cited."
   },
   {
     "spell": 704343,
     "clause": "Hand of Elune gains the following Full Moon and New Moon effects.",
     "labels": [
-      "704343 behaviour_metric_delta full_moon_heal",
+      "704343 behaviour_metric_delta full_moon_heal_event",
       "704343 behaviour_metric_delta new_moon_cost"
     ],
     "kind": "claim"
@@ -2310,7 +2391,8 @@
     "spell": 704343,
     "clause": "Full Moon: Healing increased by $s1%.",
     "labels": [
-      "704343 effect_value e0 #0"
+      "704343 effect_value e0 #0",
+      "704343 behaviour_metric_delta full_moon_heal_event"
     ],
     "kind": "claim"
   },
@@ -2318,7 +2400,8 @@
     "spell": 704343,
     "clause": "New Moon: Cost reduced by $s3%.",
     "labels": [
-      "704343 effect_value e2 #1"
+      "704343 effect_value e2 #1",
+      "704343 behaviour_metric_delta new_moon_cost_power"
     ],
     "kind": "claim"
   },
@@ -2377,7 +2460,9 @@
     "spell": 704725,
     "clause": "Critical strikes with Moonflow and Prayer of Elune now apply Eclipsing Arrows to the target for $574154d.",
     "labels": [
-      "704725 spell_duration 574154 #0"
+      "704725 spell_duration 574154 #0",
+      "704725 behaviour_metric_delta marks_crit",
+      "704725 behaviour_metric_delta mark_duration"
     ],
     "kind": "claim"
   },
@@ -2385,7 +2470,9 @@
     "spell": 704725,
     "clause": "Casting Huntress Shot heals marked allies for ${$704232m1+$704232ppl1+$SP*.3}.",
     "labels": [
-      "704725 effect_value 704232e0 #1"
+      "704725 effect_value 704232e0 #1",
+      "704725 behaviour_metric_delta marked_heal",
+      "704725 behaviour_metric_delta marked_heal_sp"
     ],
     "kind": "claim"
   },
@@ -2393,7 +2480,10 @@
     "spell": 704732,
     "clause": "Reduces the cooldown of Stellar Convergence by $/1000;s1 sec.",
     "labels": [
-      "704732 effect_value e0 #0"
+      "704732 effect_value e0 #0",
+      "704732 cost_gate 572784 with",
+      "704732 cost_gate 572784 without",
+      "704732 cost_gate 572784 beyond"
     ],
     "kind": "claim"
   },
@@ -2450,23 +2540,34 @@
     "spell": 704741,
     "clause": "Your ranged damage dealt now has a $h% chance to unleash a Scattered Star.",
     "labels": [
-      "704741 effect_value #0"
+      "704741 behaviour_metric_delta blessed_star_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "The $h chance is the proc chance 15 of 704741, which has no effect value (the C0 label reads unmodelled); it is judged by the behaviour rate blessed_star_rate.",
+    "dropped_labels": [
+      "704741 effect_value #0"
+    ]
   },
   {
     "spell": 704741,
     "clause": "In addition, casting Silverstream now applies Scattered Stars on up to $807301i enemies around each target healed.",
     "labels": [
-      "704741 effect_value #1"
+      "704741 behaviour_metric_delta silverstream_stars"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "$807301i is the MaxAffectedTargets of Scattered Stars 807301 (5), which no effect value label reads (the C0 label reads unmodelled); the count is judged by the behaviour silverstream_stars: 5 stars over eight enemies.",
+    "dropped_labels": [
+      "704741 effect_value #1"
+    ]
   },
   {
     "spell": 704745,
     "clause": "Your Prayer of Elune now dispels $s1 additional effect.",
     "labels": [
-      "704745 effect_value e0 #0"
+      "704745 effect_value e0 #0",
+      "704745 behaviour_dispel_count extra_dispel no_cast magic",
+      "704745 behaviour_dispel_count extra_dispel without magic",
+      "704745 behaviour_dispel_count extra_dispel learned magic"
     ],
     "kind": "claim"
   },
@@ -2474,7 +2575,8 @@
     "spell": 704755,
     "clause": "Increases the healing of Touch of Moonlight by $s1%",
     "labels": [
-      "704755 effect_value e0 #0"
+      "704755 effect_value e0 #0",
+      "704755 behaviour_metric_delta touch_ratio"
     ],
     "kind": "claim"
   },
@@ -2482,7 +2584,8 @@
     "spell": 704755,
     "clause": "and reduces spell pushback suffered from damaging attacks by $s2%.",
     "labels": [
-      "704755 effect_value e1 #1"
+      "704755 effect_value e1 #1",
+      "704755 behaviour_metric_delta pushback"
     ],
     "kind": "claim"
   },
@@ -2490,7 +2593,8 @@
     "spell": 704756,
     "clause": "Increases your healing done by $s1%,",
     "labels": [
-      "704756 effect_value e0 #0"
+      "704756 effect_value e0 #0",
+      "704756 behaviour_metric_delta plain_ratio"
     ],
     "kind": "claim"
   },
@@ -2498,7 +2602,8 @@
     "spell": 704756,
     "clause": "plus an additional $s2% on Poisoned or Diseased targets.",
     "labels": [
-      "704756 effect_value e1 #1"
+      "704756 effect_value e1 #1",
+      "704756 behaviour_metric_delta poisoned_ratio"
     ],
     "kind": "claim"
   },
@@ -2506,7 +2611,8 @@
     "spell": 704757,
     "clause": "Increases your healing done by $s1%,",
     "labels": [
-      "704757 effect_value e0 #0"
+      "704757 effect_value e0 #0",
+      "704757 behaviour_metric_delta plain_ratio"
     ],
     "kind": "claim"
   },
@@ -2514,7 +2620,8 @@
     "spell": 704757,
     "clause": "plus an additional $s2% on Poisoned or Diseased targets.",
     "labels": [
-      "704757 effect_value e1 #1"
+      "704757 effect_value e1 #1",
+      "704757 behaviour_metric_delta poisoned_ratio"
     ],
     "kind": "claim"
   },
@@ -2522,7 +2629,9 @@
     "spell": 704759,
     "clause": "Increases the healing of Hand of Elune, Moonflow, and Silverstream by $s1%.",
     "labels": [
-      "704759 effect_value e0 #0"
+      "704759 effect_value e0 #0",
+      "704759 behaviour_metric_delta hand_ratio",
+      "704759 behaviour_metric_delta moonflow_ratio"
     ],
     "kind": "claim"
   },
@@ -2530,7 +2639,10 @@
     "spell": 704764,
     "clause": "Casting Moon Arrow now reduces the cooldown of Prayer of Elune by $/1000;804072s1 sec",
     "labels": [
-      "704764 effect_value 804072e0 #0"
+      "704764 effect_value 804072e0 #0",
+      "704764 cost_gate 801987 prayer with",
+      "704764 cost_gate 801987 prayer without",
+      "704764 cost_gate 801987 prayer beyond"
     ],
     "kind": "claim"
   },
@@ -2538,7 +2650,13 @@
     "spell": 704764,
     "clause": "and Moonflow and Celestial Form by $/1000;804072s2 sec.",
     "labels": [
-      "704764 effect_value 804072e1 #1"
+      "704764 effect_value 804072e1 #1",
+      "704764 cost_gate 575038 moonflow with",
+      "704764 cost_gate 575038 moonflow without",
+      "704764 cost_gate 575038 moonflow beyond",
+      "704764 cost_gate 801231 celestial_form with",
+      "704764 cost_gate 801231 celestial_form without",
+      "704764 cost_gate 801231 celestial_form beyond"
     ],
     "kind": "claim"
   },
@@ -3002,7 +3120,9 @@
     "spell": 707554,
     "clause": "Increases the healing of Hand of Elune, Moonflow, and Silverstream by $s1%.",
     "labels": [
-      "707554 effect_value e0 #0"
+      "707554 effect_value e0 #0",
+      "707554 behaviour_metric_delta hand_ratio",
+      "707554 behaviour_metric_delta moonflow_ratio"
     ],
     "kind": "claim"
   },
@@ -3018,7 +3138,8 @@
     "spell": 707635,
     "clause": "one for $s1% of the damage dealt",
     "labels": [
-      "707635 effect_value e0 #0"
+      "707635 effect_value e0 #0",
+      "707635 behaviour_metric_delta strikes_share"
     ],
     "kind": "claim"
   },
@@ -3026,7 +3147,8 @@
     "spell": 707635,
     "clause": "and the other for $s2% of the damage dealt.",
     "labels": [
-      "707635 effect_value e1 #1"
+      "707635 effect_value e1 #1",
+      "707635 behaviour_metric_delta strikes_share"
     ],
     "kind": "claim"
   },
@@ -3103,7 +3225,8 @@
     "spell": 707893,
     "clause": "Increases the healing of Touch of Moonlight by $s1%",
     "labels": [
-      "707893 effect_value e0 #0"
+      "707893 effect_value e0 #0",
+      "707893 behaviour_metric_delta touch_ratio"
     ],
     "kind": "claim"
   },
@@ -3111,7 +3234,8 @@
     "spell": 707893,
     "clause": "and reduces spell pushback suffered from damaging attacks by $s2%.",
     "labels": [
-      "707893 effect_value e1 #1"
+      "707893 effect_value e1 #1",
+      "707893 behaviour_metric_delta pushback"
     ],
     "kind": "claim"
   },
@@ -3138,7 +3262,8 @@
     "spell": 800292,
     "clause": "Increases your swimming speed by $s2% and allows you to breathe underwater at all times.",
     "labels": [
-      "800292 effect_value e1 #0"
+      "800292 effect_value e1 #0",
+      "800292 behaviour_metric_delta swim_speed"
     ],
     "kind": "claim"
   },
@@ -3146,7 +3271,9 @@
     "spell": 503027,
     "clause": "Envelop an ally in moonwell waters, healing them for ${($m1+0+$SP*0.9)*((100+$887014ppl3)/100)}.",
     "labels": [
-      "503027 effect_value e0 #0"
+      "503027 effect_value e0 #0",
+      "503027 behaviour_metric_delta heal_base",
+      "503027 behaviour_metric_delta heal_bh"
     ],
     "kind": "claim"
   },
@@ -3301,7 +3428,9 @@
     "spell": 800504,
     "clause": "Healing done by Hand of Elune or Touch of Moonlight now marks allies for $574154d.",
     "labels": [
-      "800504 spell_duration 574154 #0"
+      "800504 spell_duration 574154 #0",
+      "800504 behaviour_metric_delta marks",
+      "800504 behaviour_metric_delta mark_duration"
     ],
     "kind": "claim"
   },
@@ -3309,7 +3438,9 @@
     "spell": 800504,
     "clause": "Casting Huntress Shot now heals marked allies for ${($704232m1+$704232ppl1+$SP*.3)*((100+$887014ppl3)/100)}.",
     "labels": [
-      "800504 effect_value 704232e0 #1"
+      "800504 effect_value 704232e0 #1",
+      "800504 behaviour_metric_delta marked_heal",
+      "800504 behaviour_metric_delta marked_heal_sp"
     ],
     "kind": "claim"
   },
@@ -3398,7 +3529,8 @@
     "clause": "and deal ${$m2+0+0.1*$spa+0.07*$AP} Arcane damage.",
     "labels": [
       "803888 behaviour_metric_delta strike_damage",
-      "803888 behaviour_metric_delta strike_damage_ap"
+      "803888 behaviour_metric_delta strike_damage_ap",
+      "803888 behaviour_metric_delta strike_damage_sp"
     ],
     "kind": "claim",
     "text_source": {
@@ -3737,7 +3869,8 @@
     "spell": 801134,
     "clause": "Shift the target ally out of the physical plane, granting improved stealth for $d.",
     "labels": [
-      "801134 aura_duration_ms #0"
+      "801134 aura_duration_ms #0",
+      "801134 behaviour_metric_delta duration"
     ],
     "kind": "claim"
   },
@@ -3856,7 +3989,8 @@
     "spell": 801231,
     "clause": "Ascend into a celestial form for $d,",
     "labels": [
-      "801231 aura_duration_ms #0"
+      "801231 aura_duration_ms #0",
+      "801231 behaviour_metric_delta duration"
     ],
     "kind": "claim"
   },
@@ -3865,27 +3999,35 @@
     "clause": "increasing your critical strike chance by $s1%.",
     "labels": [
       "801231 effect_value e0 #1",
-      "801231 aura_amount e0 #1"
+      "801231 aura_amount e0 #1",
+      "801231 behaviour_metric_delta crit_chance"
     ],
     "kind": "claim"
   },
   {
     "spell": 801231,
     "clause": "While active, critical strikes now reduce the remaining cooldown of all healing spells by 10%",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "801231 behaviour_metric_delta cooldown_cut_event",
+      "801231 behaviour_metric_delta cooldown_cut_amount"
+    ],
+    "kind": "claim",
+    "reason": "Prayer of Elune stands for all healing spells: a forced ranged crit of Moon Arrow with Celestial Form set sends one SMSG_MODIFY_COOLDOWN for 801987 (0 without the form) and leaves 0.897 / 0.896 of the remaining cooldown of the arm without the form against 0.9 (tolerance 0.03)."
   },
   {
     "spell": 801231,
     "clause": "and apply a Scattered Star to your target and up to 4 enemies within 5 yds of them.",
-    "labels": [],
+    "labels": [
+      "801231 behaviour_metric_delta star_targets"
+    ],
     "kind": "claim"
   },
   {
     "spell": 803635,
     "clause": "Instantly brings a dead ally back to life with $s1 health",
     "labels": [
-      "803635 effect_value e0 #0"
+      "803635 effect_value e0 #0",
+      "803635 cast_combat revive health after"
     ],
     "kind": "claim"
   },
@@ -3910,7 +4052,8 @@
     "spell": 803617,
     "clause": "Brings a dead ally back to life with $s1 Health",
     "labels": [
-      "803617 effect_value e0 #0"
+      "803617 effect_value e0 #0",
+      "803617 behaviour_cast_combat peaceful health"
     ],
     "kind": "claim"
   },
@@ -3953,9 +4096,12 @@
     "clause": "and restoring $s2% of your maximum mana plus $s3.",
     "labels": [
       "803925 effect_value e1 #1",
-      "803925 effect_value e2 #2"
+      "803925 effect_value e2 #2",
+      "803925 behaviour_metric_delta mana_pct",
+      "803925 behaviour_metric_delta mana_flat"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Moon Arrow triggers 804096 (ENERGIZE_PCT, 9 + 1 = 10 percent: 256 of the 2564 reference maximum mana, mana_pct) and 804155 (ENERGIZE, 80 + 1 = 81, mana_flat); the energizes are read per triggered spell. The two data labels were ok in the I-5 audit. Cycle 2 pass 2, counted pair g03 (two runs, no flip, server build of the lot branch, behaviour labels ok in both): behaviour_metric_delta mana_pct: 256.0 / 256.0 against 256.0; behaviour_metric_delta mana_flat: 81.0 / 81.0 against 81.0."
   },
   {
     "spell": 803925,
@@ -4115,7 +4261,9 @@
     "spell": 575334,
     "clause": "and dispel $s2 harmful magic effect from them.",
     "labels": [
-      "575334 effect_value e1 #3"
+      "575334 effect_value e1 #2",
+      "575334 behaviour_dispel_count prayer_dispel no_cast magic",
+      "575334 behaviour_dispel_count prayer_dispel cast magic"
     ],
     "kind": "claim"
   },
@@ -4123,7 +4271,9 @@
     "spell": 801989,
     "clause": "Increases your healing done to allies below 20% health by $s1%.",
     "labels": [
-      "801989 effect_value e0 #0"
+      "801989 effect_value e0 #0",
+      "801989 behaviour_metric_delta low_health",
+      "801989 behaviour_metric_delta healthy_control"
     ],
     "kind": "claim"
   },
@@ -4131,7 +4281,8 @@
     "spell": 801990,
     "clause": "Drains $704518s1% Maximum Mana",
     "labels": [
-      "801990 effect_value 704518e0 #0"
+      "801990 effect_value 704518e0 #0",
+      "801990 behaviour_metric_delta drain_mana"
     ],
     "kind": "claim"
   },
@@ -4212,9 +4363,11 @@
     "clause": "While active, your healing done is increased by $s1% and your spells and abilities will not be able to miss.",
     "labels": [
       "802203 effect_value e0 #0",
-      "802203 aura_amount e0 #0"
+      "802203 aura_amount e0 #0",
+      "802203 behaviour_metric_delta aspect_heal"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "The healing half is read on the heal (aspect_heal, ratio 1.10). The second half, spells and abilities that cannot miss, has no behaviour read yet."
   },
   {
     "spell": 802203,
@@ -4356,7 +4509,8 @@
     "spell": 804733,
     "clause": "Your healing effects now apply Moonwater to the target, stacking $804735u times.",
     "labels": [
-      "804733 max_stacks 804735 #0"
+      "804733 max_stacks 804735 #0",
+      "804733 behaviour_metric_delta stack_cap"
     ],
     "kind": "claim"
   },
@@ -4420,9 +4574,11 @@
     "clause": "and apply Scattered Stars, but your damage is reduced by $s3% while this is active.",
     "labels": [
       "805356 effect_value e2 #2",
-      "805356 aura_amount e2 #2"
+      "805356 aura_amount e2 #2",
+      "805356 behaviour_hit_ratio damage_reduction"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "A non-critical Huntress Shot deals 0.7497 of its damage with the Aspect on the caster (-25.03%, 99% interval -25.48% to -24.57%, 420 trials per arm) against the stated -25% ($s3 = -26 + 1). Cycle 2 pass 2, counted pair g06 (two runs, no flip, server build of the lot branch, behaviour labels ok in both): behaviour_hit_ratio damage_reduction: -25.199125833077463 / -24.890267348641494 against -25.0."
   },
   {
     "spell": 805356,
@@ -4452,9 +4608,12 @@
     "spell": 805356,
     "clause": "@ext:Shares a cooldown with other Aspects.:ext@",
     "labels": [
-      "805356 effect_value #5"
+      "805356 effect_value #5",
+      "805356 behaviour_metric_delta shared_cooldown",
+      "805356 behaviour_metric_delta shared_refused"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "After one real cast of 805356 the remaining cooldown of Aspect of the Moonwell 574360 reads about 9.5 s (category 235, 10000 ms) and a 574360 cast 1600 ms later is refused with NOT_READY (67); without it the cast goes through (803888 and 801123 shape). Cycle 2 pass 2, counted pair g06 (two runs, no flip, server build of the lot branch, behaviour labels ok in both): behaviour_metric_delta shared_cooldown: 9494.0 / 9494.0 against 9500.0; behaviour_metric_delta shared_refused: 67.0 / 67.0 against 67.0."
   },
   {
     "spell": 805433,
@@ -4675,7 +4834,8 @@
     "spell": 805546,
     "clause": "Put an enemy to sleep for $d (6 sec vs players).",
     "labels": [
-      "805546 aura_duration_ms #0"
+      "805546 aura_duration_ms #0",
+      "805546 behaviour_metric_delta duration"
     ],
     "kind": "claim"
   },

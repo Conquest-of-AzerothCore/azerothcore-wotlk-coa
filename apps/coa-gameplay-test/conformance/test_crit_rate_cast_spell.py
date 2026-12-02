@@ -79,8 +79,6 @@ class CritRateCastSpellTests(unittest.TestCase):
         self.assertNotIn(SCATTERED_STARS, [step.get('spell') for step in scenario['steps']])
 
     def test_refusals(self):
-        with self.assertRaisesRegex(ValueError, 'target_auras without a cast_spell'):
-            behaviour_scenario(load_fixture_class_file(23), {**ENTRY, 'cast_spell': None})
         with self.assertRaisesRegex(ValueError, 'cast_spell'):
             behaviour_scenario(load_fixture_class_file(23), {**ENTRY, 'cast_spell': SCATTERED_STAR_HIT})
         with self.assertRaisesRegex(ValueError, 'cast_wait_ms'):
