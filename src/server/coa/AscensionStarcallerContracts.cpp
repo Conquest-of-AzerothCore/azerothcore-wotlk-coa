@@ -346,8 +346,6 @@ class starcaller_scaling : public UnitScript
             value += player->GetStat(STAT_INTELLECT) * .1f;
         if (info->Id == 801996 && !index)
             value += player->GetShieldBlockValue() * .5f;
-        if (info->Id == 805006 && !index)
-            value *= 1 + State(player).chargeDistance / 100.0f;
         value = std::clamp(value, float(INT32_MIN / 2), float(INT32_MAX / 2));
     }
     float Factor(Unit* target, Unit* caster, SpellInfo const* info)

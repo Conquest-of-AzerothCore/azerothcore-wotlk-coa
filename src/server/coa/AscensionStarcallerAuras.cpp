@@ -60,11 +60,8 @@ class aura_ascension_starcaller_lifecycle : public AuraScript
         {
             player->RemoveAurasByType(SPELL_AURA_MOD_DECREASE_SPEED);
             player->ApplySpellImmune(id, IMMUNITY_MECHANIC, MECHANIC_SNARE, true);
-            State(player).chargeX = player->GetPositionX();
-            State(player).chargeY = player->GetPositionY();
             State(player).chargeAura = id;
             State(player).chargeReady = false;
-            State(player).chargeDistance = 0;
         }
         if (id == 802681)
         {
