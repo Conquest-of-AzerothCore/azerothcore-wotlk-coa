@@ -1623,6 +1623,10 @@ A cast spell with a cast time and `SPELL_ATTR0_USES_RANGED_SLOT` takes 500 ms mo
 and the contract states that cast time when the read falls past the plain band. Huntress Shot 680589 (2500 ms), Moon
 Arrow 803925 (2000 ms) and Starfire Shot 804469 (3000 ms) land after their plain bound. The CoA family exceptions of
 `CalcCastTime` (Witch Hunter shots, Tinker shots, the Artificer's wand) are not modelled; the bound only fails fast.
+`target_auras` (`[[aura, stacks], ...]`, ADR 1454, provisional) has the caster set those auras on the dummy (owned by
+the caster) right before every cast of the cast spell, after the absent read, in the read and in the expiry pair; the
+cast must target the dummy. On The Hunt 504006 puts 680811 on the dummy only when Starfire Shot 804469 hits a target
+with a Scattered Star 804378, so its 8 s entry sets `[[804378, 1]]`.
 A clause whose ledger entry lists the `behaviour_expiry` label is behaviour-proven by it; an `unmeasured` or `alert`
 pair leaves the clause unproven.
 

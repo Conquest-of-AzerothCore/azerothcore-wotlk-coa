@@ -3222,6 +3222,7 @@ class CastAppliesAuraSpec:
     dummy_distance: float | None = None
     read_after_ms: int | None = None
     dummy_entry: int | None = None
+    target_auras: tuple[tuple[int, int], ...] = ()
 
 
 @dataclass(frozen=True)
@@ -3233,6 +3234,8 @@ class ExtraCast:
 
 def cast_applies_aura_steps(records: Records, spec: CastAppliesAuraSpec) -> tuple[list[dict], list[dict]]:
     auras = [{'action': 'set_aura', 'actor': CASTER, 'spell': aura, 'stacks': 1} for aura in spec.caster_auras]
+    auras += [{'action': 'set_aura', 'actor': CASTER, 'spell': aura, 'stacks': stacks, 'target': TARGET,
+               'caster': CASTER} for aura, stacks in spec.target_auras]
     if spec.cast_spell is None:
         return [], auras + [{'action': 'cast', 'actor': CASTER, 'spell': spec.spell, 'target': spec.target}]
     facts = facts_of(records, spec.cast_spell)
@@ -3241,6 +3244,29 @@ def cast_applies_aura_steps(records: Records, spec: CastAppliesAuraSpec) -> tupl
     return ([{'action': 'learn', 'actor': CASTER, 'spell': spec.cast_spell}],
             cast_gate_power_step(facts) + required_aura_steps(facts) + auras + health
             + [{'action': 'cast', 'actor': CASTER, 'spell': spec.cast_spell, 'target': target}])
+
+
+def cast_applies_aura_target_auras(entry: dict) -> tuple[tuple[int, int], ...]:
+    raw = entry.get('target_auras', ())
+    target = entry.get('target', CASTER)
+    cast_target = (entry.get('cast_target') or target) if entry.get('cast_spell') is not None else target
+    if (not isinstance(raw, (list, tuple))
+            or any(not isinstance(item, (list, tuple)) or len(item) != 2
+                   or any(type(value) is not int or value < 1 for value in item) for item in raw)):
+        raise ValueError(f'{entry["spell"]} cast_applies_aura target_auras are [aura, stacks] pairs of positive whole '
+                         f'numbers, not {raw!r}')
+    if raw and cast_target != TARGET:
+        raise ValueError(f'{entry["spell"]} cast_applies_aura target_auras are set on the {TARGET}, so the cast needs '
+                         f'the {TARGET} as its target, not {cast_target!r}')
+    return tuple((aura, stacks) for aura, stacks in raw)
+
+
+def cast_applies_aura_target_auras_text(spec: CastAppliesAuraSpec) -> str:
+    if not spec.target_auras:
+        return ''
+    return (f' Right before every cast of {spec.cast_spell or spec.spell}, the caster sets the fixture auras '
+            f'{[list(aura) for aura in spec.target_auras]} (spell, stacks) on the {TARGET}, after the absent read, so '
+            f'a cast effect that needs that state on its target finds it.')
 
 
 def extra_cast_setup(records: Records, extra: ExtraCast | None, known: int) -> list[dict]:
@@ -3324,6 +3350,7 @@ def cast_applies_aura_scenario(class_file: dict, spec: CastAppliesAuraSpec) -> t
         scenario['contract'] += (f' {spec.applied_aura} travels to the {spec.target} after the cast, so the second '
                                  f'read waits {spec.read_after_ms} ms for it to land, inside the same '
                                  f'{CAST_MARGIN_MS:g} ms band.')
+    scenario['contract'] += cast_applies_aura_target_auras_text(spec)
     if spec.extra_cast:
         scenario['contract'] += (f' {spec.extra_cast.spell} is cast at the {spec.extra_cast.target} '
                                  f'{spec.extra_cast.after_ms} ms after the cast and before the second read, which '
@@ -3407,7 +3434,8 @@ def cast_applies_aura_spec(entry: dict) -> CastAppliesAuraSpec:
                                tuple(control.get('clear_auras', ())) if control else (),
                                entry.get('label_suffix', ''), extra, entry.get('cast_target_health_pct'), force_crit,
                                tuple(int(aura) for aura in entry.get('caster_auras', ())), entry.get('dummy_distance'),
-                               cast_applies_aura_read_after(entry), cast_applies_aura_dummy_entry(entry))
+                               cast_applies_aura_read_after(entry), cast_applies_aura_dummy_entry(entry),
+                               cast_applies_aura_target_auras(entry))
 
 
 DEBT_ASSERT_TIMEOUT_MS = 2000
