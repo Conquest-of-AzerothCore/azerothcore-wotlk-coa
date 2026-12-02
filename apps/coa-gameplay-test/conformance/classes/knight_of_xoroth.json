@@ -10877,6 +10877,366 @@
       "expire_ms": 3000,
       "void_on_cast_failure": true,
       "observe_source": "300376 Effect[0] aura 42 PROC_TRIGGER_SPELL 805799 (ProcChance 100); 805799 Effect[0] aura 138 SPELL_AURA_MOD_MELEE_HASTE, BasePoints 14 + 1 = 15% ($805799s1), DurationIndex 27. A forced-critical real Sever 501505 at the dummy before and after a real learn of 300376; the main hand speed 3600 ms reads 3600 / 1.15 after the crit."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 524922,
+      "name": "Demonic Rage (a Demon's Blood stack from Bloodied Blade generates 1 additional Rage)",
+      "variant": "extra_rage",
+      "label_suffix": "extra_rage",
+      "quote": "Generating Demon's Blood stacks now generates $/10;s1 additional Rage.",
+      "trigger_spell": 501505,
+      "gate_spell": 524922,
+      "target": "dummy",
+      "cast_power": 300,
+      "learn": [
+        800997
+      ],
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 524922,
+        "power": 1
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 3000,
+      "void_on_cast_failure": true,
+      "observe_source": "524922 Effect[0] aura 107 SPELLMOD_EFFECT1 (misc 3) BasePoints 9 + 1 = 10 raw = 1 Rage ($/10;s1) on 521226. AscensionXorothEvents.cpp:181-182: a Bloodied Blade 800997 hit (one Demon's Blood stack) with 524922 known energizes Amount(524922) = 10 raw Rage under the name 524922. One real Sever 501505 at the dummy: 0 energize of 524922 without the passive, 10 with it."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 300384,
+      "name": "Ragefist (maximum Rage +10)",
+      "variant": "max_rage",
+      "label_suffix": "max_rage",
+      "quote": "Increases your maximum Rage by $/10;s1",
+      "trigger_spell": 60235,
+      "gate_spell": 300384,
+      "target": "caster",
+      "metric": "max_power",
+      "fields": {
+        "power": 1
+      },
+      "before_expected": 1000,
+      "expected": 1100,
+      "expected_gain": 100,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "300384 Effect[0] aura 35 SPELL_AURA_MOD_INCREASE_ENERGY misc 1 (Rage), BasePoints 99 + 1 = 100 raw = 10 Rage ($/10;s1). Maximum Rage read before and after a real learn (base 1000 raw)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 301356,
+      "name": "Ragefist rank 2 (maximum Rage +20)",
+      "variant": "max_rage",
+      "label_suffix": "max_rage",
+      "quote": "Increases your maximum Rage by $/10;s1",
+      "trigger_spell": 60235,
+      "gate_spell": 301356,
+      "target": "caster",
+      "metric": "max_power",
+      "fields": {
+        "power": 1
+      },
+      "before_expected": 1000,
+      "expected": 1200,
+      "expected_gain": 200,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "301356 Effect[0] aura 35 SPELL_AURA_MOD_INCREASE_ENERGY misc 1 (Rage), BasePoints 199 + 1 = 200 raw = 20 Rage ($/10;s1). Maximum Rage read before and after a real learn (base 1000 raw)."
+    },
+    {
+      "spell": 300384,
+      "name": "Ragefist (disarm duration -15%)",
+      "kind": "duration_ratio",
+      "variant": "disarm",
+      "label_suffix": "disarm",
+      "quote": "and reduces the duration of disarm effects against you by $s2%.",
+      "expected_ratio": 0.85,
+      "vehicle_spell": 301235,
+      "striker_entry": 36,
+      "observe_source": "300384 Effect[1] aura 232 SPELL_AURA_MECHANIC_DURATION_MOD, MiscValue 3 (MECHANIC_DISARM), BasePoints -16 + 1 = -15 ($s2). Vehicle 301235 (disarm, the Templar Finesse precedent) cast by the striker entry 36 at the caster before and after a real learn."
+    },
+    {
+      "spell": 301356,
+      "name": "Ragefist (disarm duration -30%)",
+      "kind": "duration_ratio",
+      "variant": "disarm",
+      "label_suffix": "disarm",
+      "quote": "and reduces the duration of disarm effects against you by $s2%.",
+      "expected_ratio": 0.7,
+      "vehicle_spell": 301235,
+      "striker_entry": 36,
+      "observe_source": "301356 Effect[1] aura 232 SPELL_AURA_MECHANIC_DURATION_MOD, MiscValue 3 (MECHANIC_DISARM), BasePoints -31 + 1 = -30 ($s2). Vehicle 301235 (disarm, the Templar Finesse precedent) cast by the striker entry 36 at the caster before and after a real learn."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 302581,
+      "name": "Demonskin (each Demon's Blood stack adds 1% Armor: 10 stacks)",
+      "variant": "armor_10",
+      "label_suffix": "armor_10",
+      "quote": "Each stack of Demon's Blood also increases your Armor by $s1%.",
+      "weapon_set": "Defiance",
+      "trigger_spell": 60235,
+      "gate_spell": 302581,
+      "target": "caster",
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 1475,
+      "expected": 1606.3,
+      "expected_gain": 131.29999999999995,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          800999,
+          10,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "302581 Effect[0] aura 107 SPELLMOD_EFFECT2 BasePoints 0 + 1 = 1 ($s1); AscensionXorothContracts.cpp:590-591 sets Effect[1] of Demon's Blood 800999 (aura 142 SPELL_AURA_MOD_BASE_RESISTANCE_PCT, armor) to Amount(302581) = 1 per stack with 302581 known. Ten stacks of 800999 held in both phases: 1475 armor without 302581, +10% of the 1313 item armor with it (the 706564 entry measured the same 1313 base)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 302581,
+      "name": "Demonskin (each Demon's Blood stack adds 1% Armor: 5 stacks)",
+      "variant": "armor_5",
+      "label_suffix": "armor_5",
+      "quote": "Each stack of Demon's Blood also increases your Armor by $s1%.",
+      "weapon_set": "Defiance",
+      "trigger_spell": 60235,
+      "gate_spell": 302581,
+      "target": "caster",
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 1475,
+      "expected": 1540.65,
+      "expected_gain": 65.65000000000009,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          800999,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "As armor_10 with five stacks of 800999: +5% of the 1313 item armor."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 704956,
+      "name": "Heart of Xoroth (Demon's Blood grows to 15 stacks from real melee hits)",
+      "variant": "stacks_real",
+      "label_suffix": "stacks_real",
+      "quote": "Allows Demon's Blood to stack $s1 additional times.",
+      "trigger_spell": 704956,
+      "gate_spell": 704956,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "attack_swings": 17,
+      "learn": [
+        800997
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 800999
+      },
+      "before_expected": 10,
+      "expected": 15,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 61000,
+      "observe_source": "704956 Effect[0] aura 107 SPELLMOD_MAX_AURA_STACKS (misc 31) BasePoints 4 + 1 = 5 ($s1) on Demon's Blood 800999 (StackAmount 10). Bloodied Blade 800997 adds one stack of 800999 per swing: 17 auto-attack swings at the dummy read 10 stacks without 704956 and 15 with it, the 60 s aura expiring between the phases (the Hellwrath 804014 stacks_real design)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 520295,
+      "name": "Burning Rage (immune to incapacitate, banish and polymorph for 6 s)",
+      "variant": "immune_lasts",
+      "label_suffix": "immune_lasts",
+      "quote": "and making you immune to incapacitate, banish, and polymorph effects for $d.",
+      "trigger_spell": 520295,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 520295
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 5700,
+      "expiry_wait_ms": 600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          5550,
+          6100
+        ],
+        "expired": [
+          6150,
+          6595
+        ]
+      },
+      "observe_source": "Burning Rage 520295 DurationIndex 32 = 6000 ms ($d). The aura on the caster reads present at 5700 ms and gone at 6200 ms of game time (the G-19 band of 10 percent: held above 5400 ms, gone below 6600 ms); the uncast before phase reads 0.",
+      "gate_spell": 520295,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 0
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 805679,
+      "name": "Black Shield (the shield lasts 30 s)",
+      "variant": "shield_lasts",
+      "label_suffix": "shield_lasts",
+      "quote": "for $805680d.",
+      "trigger_spell": 805679,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 805680
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 28500,
+      "expiry_wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          28350,
+          28900
+        ],
+        "expired": [
+          31350,
+          32000
+        ]
+      },
+      "observe_source": "Black Shield 805680 DurationIndex 9 = 30000 ms ($805680d), applied by a real cast of 805679 with one Demon's Blood stack. Present at 28500 ms, gone at 30500 ms of game time (band 10 percent: above 27000, below 33000); the uncast before phase reads 0.",
+      "gate_spell": 805679,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "phase_auras": [
+        [
+          800999,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 801063,
+      "name": "Suffuse (3 Demonfire last 9 s)",
+      "variant": "suffuse_lasts",
+      "label_suffix": "suffuse_lasts",
+      "quote": "Lasts $/1000;500906s3 sec for each Demonfire consumed.",
+      "trigger_spell": 801063,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 801064
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 8550,
+      "expiry_wait_ms": 900,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          8400,
+          8950
+        ],
+        "expired": [
+          9300,
+          9895
+        ]
+      },
+      "observe_source": "Suffuse 801063 with three Demonfire: 801064 lasts 3 x 3000 ms = 9000 ms. Present at 8550 ms, gone at 9450 ms of game time (band 10 percent: above 8100, below 9900); the uncast before phase reads 0.",
+      "gate_spell": 801063,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "phase_auras": [
+        [
+          500906,
+          3,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804345,
+      "name": "Demon's Blood (the granted aura lasts 60 s)",
+      "variant": "blood_lasts",
+      "label_suffix": "blood_lasts",
+      "quote": "and grant Demon's Blood for $800999d.",
+      "trigger_spell": 501505,
+      "target": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 800999
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 57000,
+      "expiry_wait_ms": 6000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          56850,
+          57400
+        ],
+        "expired": [
+          62850,
+          63500
+        ]
+      },
+      "observe_source": "Demon's Blood 800999 DurationIndex 3 = 60000 ms ($800999d), granted through Blood() by one real Sever 501505 hit with Bloodied Blade 800997 (the same Blood() the 804345 proc calls, AscensionXorothEvents.cpp:188-190). Present at 57000 ms, gone at 66000 ms of game time (band 10 percent: above 54000, below 66000); the uncast before phase reads 0.",
+      "gate_spell": 800997,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 300
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 800999,
+      "name": "Demon's Blood (stacks up to 10 times from real melee hits)",
+      "variant": "stack_cap",
+      "label_suffix": "stack_cap",
+      "quote": "stacking up to $u times.",
+      "trigger_spell": 800999,
+      "gate_spell": 800997,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "attack_swings": 13,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 800999
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 61000,
+      "observe_source": "Demon's Blood 800999 StackAmount 10 ($u). Bloodied Blade 800997 (learned between the phases) adds one stack of 800999 per melee swing: 13 auto-attack swings at the dummy leave 0 stacks without it and 10 (the cap, three swings over) with it, the 60 s aura expiring between the phases."
     }
   ],
   "player_observations": [],
