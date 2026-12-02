@@ -2085,8 +2085,8 @@ Four kinds can set auras around their casts. Without the fields every scenario i
 ### Crit-rate scenarios (`behaviour_crit_rate`, `kind: "crit_rate"`, ADR 0173)
 
 `crit_rate` uses the hit_ratio fields (`observe_spell`, `control` and `treatment` auras or casts, `learn`, `trials`,
-default 300) and refuses a forced crit, a crit filter, another cast spell and swings. Each arm sets its auras before
-every cast and counts the landed hits of `observe_spell` and the critical ones between a start and an end read
+default 300) and refuses a forced crit, a crit filter and swings (another cast spell: `cast_spell` below). Each arm
+sets its auras before every cast and counts the landed hits of `observe_spell` and the critical ones between a start and an end read
 (`spell_damage_count`, then with `critical: true`); the scenario uses the accelerated cap. The judge takes the 99%
 Newcombe interval of the difference of the critical shares (Wilson per arm) against `expected` points with the
 5%-or-2-points band: ok inside the band, alert outside it, `measured` across its edge ("effect present, interval
@@ -2119,6 +2119,14 @@ for state 13, Frost Nova for the frozen state; the harness refuses a `set_health
 different fixtures are refused; ADR 1370, provisional), and the contract names it. Without it, Assault 503103 (TargetAuraState 2) was
 refused 111 on every cast (Instinctual Combatant 707319 `assault_first`). `crit_rate` refuses `target_auras`: it set
 none before, so the field was silently ignored.
+
+`cast_spell` (ADR 1449, provisional) counts the hits of an observed spell that only another cast starts: every trial of
+both arms casts `cast_spell` at the dummy, the reads stay on `observe_spell` (or an arm's own), `cast_spell` is learned
+instead of the observed spells, its `TargetAuraState` fixture is the one used, and
+`model['cast_spell']` names it. With it, `target_auras` (`[spell, stacks]`) are set on the dummy by the caster before
+every cast (refused without `cast_spell`). The wait after each cast stays the arms' `wait_ms`; `cast_wait_ms` is
+refused. Pouch of Stardust 504694 `star_crit_chance`: Lunar Lance 801132 with one Scattered Star 804378 on the dummy,
+counting the Scattered Star hits 804995, 504694 set in the treatment only.
 
 ### Selected dummy and lower bound in metric_delta (ADR 0174)
 
