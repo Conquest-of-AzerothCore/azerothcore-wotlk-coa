@@ -12993,6 +12993,36 @@
           1
         ]
       ]
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Warden",
+      "target": "dummy",
+      "dummy_distance": 7,
+      "expire_ms": 1600,
+      "tolerance": 0,
+      "cast_power": 2000,
+      "wait_ms": 1500,
+      "spell": 680711,
+      "name": "Spirit of Vengeance (Astral Blade reaches a marked enemy 7 yd away)",
+      "variant": "range_marked",
+      "label_suffix": "range_marked",
+      "quote": "Successfully marking an enemy increases the range of your next Astral Blade by $680713s1 yards.",
+      "trigger_spell": 805563,
+      "gate_spell": 680711,
+      "measure_actor": "caster",
+      "setup_casts": [
+        681545
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1700,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 805563
+      },
+      "before_expected": 97,
+      "expected": 0,
+      "observe_source": "Astral Blade 805563 has the Combat Range 0-5 yd (SpellRange index 2) and the dummy stands 7 yd away. A real Fan of Knives 681545 (an area spell around the caster, 8 yd radius) is cast before the Astral Blade in both phases: without 680711 (control, the phase before the learn) it marks nobody and the Astral Blade is refused with SPELL_FAILED_OUT_OF_RANGE (97, SharedDefines.h:1147); with 680711 learned the dummy is marked with Vengeance 680710, the range modifier 680713 (+25 yd, read by vengeance_range) is set and the Astral Blade goes through (0)."
     }
   ],
   "player_observations": [],
