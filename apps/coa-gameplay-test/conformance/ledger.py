@@ -5,7 +5,7 @@ from pathlib import Path
 import re
 import subprocess
 
-from classes import PROGRESSION_HEADER, ClassSpell, class_spells
+from classes import PROGRESSION_HEADER, ClassSpell, class_spells, reached_replacement_ranks
 from coverage import FORMULA_TOKEN, LITERAL_NUMBER, TEXT_BASES, TOOLTIP_TOKEN
 from streamed import SQL_DIRECTORIES, SQL_UPDATES, TABLE, StreamedText, streamed_texts
 from tooltip import (COLOR_CODE, EXTENSION_MARKUP, SPELL_MARKUP, Readout, Records, Tooltip, conditional_bounds,
@@ -194,7 +194,8 @@ def top_level_markups(text: str) -> list[re.Match]:
 
 
 def unfold(records: Records, raws: list[str], spell: int, expanding: tuple[int, ...], evaluated: frozenset[int],
-           clauses: list[Clause], pieces: list[Piece], owner: int | None = None):
+           clauses: list[Clause], pieces: list[Piece], owner: int | None = None,
+           replacement_ranks: tuple[tuple[int, int], ...] = ()):
     shared = owner if owner is not None and not any(clause_words(raw) for raw in raws) else None
     chain = expanding + (spell,)
     for raw in raws:
@@ -208,17 +209,18 @@ def unfold(records: Records, raws: list[str], spell: int, expanding: tuple[int, 
             if pulled in evaluated or expansion_refusal(records, markup, chain) is not None:
                 continue
             pieces.append(Piece(index, raw[start:markup.start()], spell, expanding))
+            pulled = dict(replacement_ranks).get(pulled, pulled)
             unfold(records, raw_clauses(records.field('Spell', pulled, DESCRIPTION) or ''), pulled, chain, evaluated,
-                   clauses, pieces, index)
+                   clauses, pieces, index, replacement_ranks)
             start = markup.end()
         pieces.append(Piece(index, raw[start:], spell, expanding))
 
 
-def pulled_clauses(records: Records, rank_id: int, raws: list[str],
-                   evaluated: frozenset[int]) -> tuple[list[Clause], list[Piece]]:
+def pulled_clauses(records: Records, rank_id: int, raws: list[str], evaluated: frozenset[int],
+                   replacement_ranks: tuple[tuple[int, int], ...] = ()) -> tuple[list[Clause], list[Piece]]:
     clauses: list[Clause] = []
     pieces: list[Piece] = []
-    unfold(records, raws, rank_id, (), evaluated, clauses, pieces)
+    unfold(records, raws, rank_id, (), evaluated, clauses, pieces, replacement_ranks=replacement_ranks)
     return clauses, pieces
 
 
@@ -343,7 +345,9 @@ def spell_entries(class_file: dict, records: Records, spell: ClassSpell, text_ba
         entries = [{'spell': rank_id, 'clause': EMPTY_CLAUSE, 'labels': [], 'kind': 'no_claim',
                     'reason': EMPTY_REASON}]
     else:
-        clauses, pieces = pulled_clauses(records, rank_id, raws, evaluated)
+        clauses, pieces = pulled_clauses(records, rank_id, raws, evaluated,
+                                         reached_replacement_ranks(PROGRESSION_HEADER, class_file.get('class_id'),
+                                                                   class_file['level']))
         try:
             labels = clause_label_lists(class_file, records, spell, rank_id, description, pieces, len(clauses))
         except Unmodelled as error:
