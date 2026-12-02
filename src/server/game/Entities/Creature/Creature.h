@@ -292,10 +292,10 @@ public:
 
     [[nodiscard]] uint16 GetLootMode() const { return m_LootMode; }
     [[nodiscard]] bool HasLootMode(uint16 lootMode) const { return m_LootMode & lootMode; }
-    void SetLootMode(uint16 lootMode) { m_LootMode = lootMode; }
-    void AddLootMode(uint16 lootMode) { m_LootMode |= lootMode; }
+    void SetLootMode(uint16 lootMode);
+    void AddLootMode(uint16 lootMode);
     void RemoveLootMode(uint16 lootMode) { m_LootMode &= ~lootMode; }
-    void ResetLootMode() { m_LootMode = LOOT_MODE_DEFAULT; }
+    void ResetLootMode();
 
     SpellInfo const* reachWithSpellAttack(Unit* victim);
     SpellInfo const* reachWithSpellCure(Unit* victim);

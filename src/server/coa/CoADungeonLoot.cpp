@@ -251,13 +251,16 @@ public:
     CoADungeonLoot() : MiscScript("CoADungeonLoot", { MISCHOOK_ON_AFTER_LOOT_TEMPLATE_PROCESS }) { }
 
     void OnAfterLootTemplateProcess(Loot* loot, LootTemplate const*, LootStore const& store, Player* owner, bool, bool,
-        uint16) override
+        uint16 lootMode) override
     {
         if (!loot || !owner || (&store != &LootTemplates_Creature && &store != &LootTemplates_Gameobject))
             return;
 
+        if (&store == &LootTemplates_Creature && !lootMode)
+            return;
+
         Map* map = owner->FindMap();
-        if (!map)
+        if (!map || map->IsScriptedPrivateInstance())
             return;
 
         ObjectGuid const source = loot->sourceWorldObjectGUID;

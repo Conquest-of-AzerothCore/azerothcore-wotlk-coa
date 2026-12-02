@@ -13,6 +13,7 @@
 #include "WorldforgedUpgrades.h"
 
 #include "AchievementMgr.h"
+#include "AscensionRaidReleasePolicy.h"
 #include "Creature.h"
 #include "DatabaseEnv.h"
 #include "Map.h"
@@ -20,11 +21,35 @@
 #include "QueryResult.h"
 #include "ScriptMgr.h"
 
+#include <array>
 #include <set>
 #include <string>
 
 namespace
 {
+    struct UnlockBossRule
+    {
+        uint32 creature;
+        uint32 raidMap;
+    };
+
+    constexpr std::array<UnlockBossRule, 6> UNLOCK_BOSS_RULES = {{
+        { 14834, RaidRelease::MapZulGurub },
+        { 11502, RaidRelease::MapMoltenCore },
+        { 10184, RaidRelease::MapOnyxiasLair },
+        { 11583, RaidRelease::MapBlackwingLair },
+        { 15727, RaidRelease::MapTempleOfAhnQiraj },
+        { 15990, RaidRelease::MapNaxxramas }
+    }};
+
+    UnlockBossRule const* FindUnlockBossRule(uint32 creature)
+    {
+        for (UnlockBossRule const& rule : UNLOCK_BOSS_RULES)
+            if (rule.creature == creature)
+                return &rule;
+        return nullptr;
+    }
+
     void RecordUnlock(uint32 accountId, uint32 creature)
     {
         CharacterDatabase.DirectExecute(
@@ -84,11 +109,19 @@ public:
     void OnUnitDeath(Unit* unit, Unit*) override
     {
         Creature* dead = unit->ToCreature();
-        if (!dead || !dead->GetMap()->IsDungeon() || !Worldforged::IsUnlockCreature(dead->GetEntry()))
+        if (!dead || !Worldforged::IsUnlockCreature(dead->GetEntry()))
             return;
 
+        Map* map = dead->FindMap();
+        if (!map || !map->IsRaid() || map->IsScriptedPrivateInstance())
+            return;
+
+        if (UnlockBossRule const* rule = FindUnlockBossRule(dead->GetEntry()))
+            if (map->GetId() != rule->raidMap)
+                return;
+
         std::set<uint32> accounts;
-        for (MapReference const& reference : dead->GetMap()->GetPlayers())
+        for (MapReference const& reference : map->GetPlayers())
             if (Player* player = reference.GetSource())
                 accounts.insert(player->GetSession()->GetAccountId());
 
