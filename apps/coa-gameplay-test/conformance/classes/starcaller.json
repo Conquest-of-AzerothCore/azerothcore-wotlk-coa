@@ -4989,6 +4989,23 @@
       "cast_power": 2000,
       "weapon_set": "Sentinel",
       "dummy_distance": 20
+    },
+    {
+      "kind": "immunity",
+      "spell": 502297,
+      "name": "Shooting Star (cannot be slowed)",
+      "variant": "slow",
+      "label_suffix": "slow",
+      "target": "caster",
+      "quote": "While active, you cannot be slowed and cannot stop moving.",
+      "effects": [
+        {
+          "spell": 12323,
+          "words": "slowed"
+        }
+      ],
+      "weapon_set": "Sentinel",
+      "observe_source": "502297 Shooting Star (Effect[0] aura 31 SPELL_AURA_MOD_INCREASE_SPEED, Effect[1] aura 23 triggering 804996 every 200 ms, DurationIndex 32): the claim names slows. The fixture Piercing Howl 12323 (aura 33 MOD_DECREASE_SPEED, Mechanic 11 snare; the Sun Cleric 680700 precedent) is cast at the caster by the dummy while Shooting Star is on it: no aura lands; the control before the cast and after the expiry lands."
     }
   ],
   "player_observations": [],
