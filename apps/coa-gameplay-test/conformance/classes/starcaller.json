@@ -28929,6 +28929,80 @@
       "expected": 6,
       "wait_ms": 6500,
       "observe_source": "Starfire Barrage 802682 Effect[2] TRIGGER_SPELL 803264 (aura 3 PERIODIC_DAMAGE, EffectAmplitude 500 ms, DurationIndex 27 = 3000 ms: 6 ticks); every tick casts Stars(player, target) (AscensionStarcallerMechanics.cpp:33-39). 802682 has no TargetAuraSpell and no cost; the class script allows it only while Starfire Barrage 572319 is on the caster (AscensionStarcallerAbilities.cpp:167), so 572319 is set on the caster as the precondition fixture in both phases. One real Barrage at the dummy with 823764 on the caster: the number of applications of Scattered Stars 804378 on the dummy over the whole 3000 ms of 803264 is 6, one per 500 ms tick and none from the impact, none in the phase that casts nothing."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "expire_ms": 31000,
+      "tolerance": 0,
+      "spell": 524642,
+      "name": "Star-Guided Arrows (a Scattered Star hit refreshes a spent Trueshot charge: the third cast goes through)",
+      "variant": "trueshot_refresh",
+      "label_suffix": "trueshot_refresh",
+      "quote": "chance to refresh a charge of Trueshot",
+      "trigger_spell": 520739,
+      "gate_spell": 524642,
+      "forced_roll": 524642,
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          804378,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          804378,
+          4,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 520739,
+          "target": "dummy",
+          "delay_ms": 2700,
+          "in_before": true,
+          "reset_cooldown": false
+        },
+        {
+          "spell": 520739,
+          "target": "dummy",
+          "delay_ms": 2700,
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 520739
+      },
+      "before_expected": 67,
+      "expected": 0,
+      "wait_ms": 1000,
+      "observe_source": "Trueshot 520739 has 2 charges and an 18000 ms recovery (category 66, SpellChargesCategory.dbc). 524642 is rolled on every damage event of the star hit 804995 (AscensionStarcallerEvents.cpp:92, shared condition with 706230); the roll is forced (+1000% chance modifier, forced_roll) so a star hit always refreshes a charge. Trueshot consumes the caster-owned stars on the dummy (one 804995 hit per star) and is refused without a star on its target, so one star owned by the dummy and four owned by the caster are set in each phase. Two real Trueshots 2700 ms apart spend both charges and a third is refused SPELL_FAILED_NOT_READY (67) without 524642; with it the star hits of the first cast refresh a charge and the third goes through (0). The control phase ends with both charges spent; expire_ms 31000 lets the pool recover (2 charges at 18000 ms each, recovered one after the other: both back 36000 ms after the first spend, the treatment's first cast comes 37400 ms after it) so the treatment starts from a full pool (M16-1). The ally arm counts the star hits 804995 (cumulative): 4 after the control phase, 8 after the treatment, which only a first treatment cast that went through can produce.",
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 804995,
+              "target": "dummy"
+            },
+            "before_expected": 4,
+            "expected": 8,
+            "tolerance": 0,
+            "source": "one star hit 804995 per caster-owned star consumed by the first Trueshot of each phase (4 stars set per phase); discovery of the control phase read 4"
+          }
+        ]
+      }
     }
   ],
   "player_observations": [],
