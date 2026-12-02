@@ -5596,6 +5596,232 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "cast_in_before": false
+    },
+    {
+      "spell": 802437,
+      "name": "Celestial Cleave (strikes up to 5 enemies)",
+      "variant": "targets",
+      "quote": "Cleave up to $i nearby enemies in front of you for $s1% Weapon Damage as Arcane Damage.",
+      "area_dummies": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "before_expected": 0,
+      "expected": 5,
+      "trigger_spell": 802437,
+      "measure_actor": "caster",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 802437,
+        "target": "dummy"
+      },
+      "area_sum": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "observe_source": "802437 MaxAffectedTargets 5 ($i), Effect[0] TARGET_UNIT_CONE_ENEMY_104. Nine dummies stand in front within the radius; the hits of 802437 summed over all read 5.",
+      "kind": "metric_delta",
+      "label_suffix": "targets",
+      "target": "dummy",
+      "tolerance": 0,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false
+    },
+    {
+      "spell": 802437,
+      "name": "Celestial Cleave (mana per enemy struck)",
+      "variant": "mana_per_enemy",
+      "quote": "Regenerates $805989s2% maximum mana for each enemy struck.",
+      "trigger_spell": 802437,
+      "measure_actor": "caster",
+      "area_dummies": [
+        3,
+        3
+      ],
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 805989
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "disable_regeneration": true,
+      "phase_power": [
+        0,
+        1000,
+        1000
+      ],
+      "before_expected": 0,
+      "expected": 153,
+      "observe_source": "805989 Effect[1] SPELL_EFFECT_ENERGIZE_PCT BasePoints 1 + 1 = 2% ($s2) of the maximum mana 2564 = 51 per enemy; three dummies in the cone: 153.",
+      "kind": "metric_delta",
+      "label_suffix": "mana_per_enemy",
+      "target": "dummy",
+      "tolerance": 0,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false
+    },
+    {
+      "spell": 704794,
+      "name": "Pulsar Explosion 704794 (Celestial Cleave affects 1 additional enemies)",
+      "variant": "extra_targets",
+      "quote": "and allows it to affect $s1 additional enemies.",
+      "gate_spell": 704794,
+      "cast_in_before": true,
+      "trigger_spell": 802437,
+      "measure_actor": "caster",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 802437,
+        "target": "dummy"
+      },
+      "area_sum": true,
+      "area_dummies": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "expire_ms": 500,
+      "before_expected": 5,
+      "expected": 11,
+      "wait_ms": 2000,
+      "trigger_only_after": false,
+      "observe_source": "704794 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER misc 34 (max targets), BasePoints 0 + 1 = 1 ($s1), class mask on Celestial Cleave. Nine dummies; 5 are hit without the passive, 6 with it. Hits are summed over both phases (the before hits count too): before 5, after 6.",
+      "kind": "metric_delta",
+      "label_suffix": "extra_targets",
+      "target": "dummy",
+      "tolerance": 0,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 707894,
+      "name": "Pulsar Explosion 707894 (Celestial Cleave affects 2 additional enemies)",
+      "variant": "extra_targets",
+      "quote": "and allows it to affect $s1 additional enemies.",
+      "gate_spell": 707894,
+      "cast_in_before": true,
+      "trigger_spell": 802437,
+      "measure_actor": "caster",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 802437,
+        "target": "dummy"
+      },
+      "area_sum": true,
+      "area_dummies": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "expire_ms": 500,
+      "before_expected": 5,
+      "expected": 12,
+      "wait_ms": 2000,
+      "trigger_only_after": false,
+      "observe_source": "707894 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER misc 34 (max targets), BasePoints 1 + 1 = 2 ($s1), class mask on Celestial Cleave. Nine dummies; 5 are hit without the passive, 7 with it. Hits are summed over both phases (the before hits count too): before 5, after 7.",
+      "kind": "metric_delta",
+      "label_suffix": "extra_targets",
+      "target": "dummy",
+      "tolerance": 0,
+      "void_on_cast_failure": true
     }
   ],
   "player_observations": [],
