@@ -12690,6 +12690,154 @@
       "expected": 0,
       "wait_ms": 4600,
       "observe_source": "807722 Halt DurationIndex 35 = 4000 ms ($807722d), applied to the enemies around the destination of the teleport 807741. A real Halt at the dummy: the silence is on it 3500 ms after the cast and gone 4600 ms after it (the pair brackets 4000 ms by 12% before and 15% after because the waits of a loaded batch drift by a few hundred ms and the aura starts within a tick of the cast; the expiry pair of the generator is unmodelled at 4000 ms)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 803888,
+      "target": "dummy",
+      "void_on_cast_failure": true,
+      "tolerance": 0,
+      "cast_power": 2000,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "trigger_spell": 800507,
+      "gate_spell": 803888,
+      "gate_cast": true,
+      "attack_swings": 1,
+      "forced_roll": 803888,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "name": "Aspect of the Stars (the applied Scattered Star lasts 30 sec)",
+      "variant": "star_lasts",
+      "label_suffix": "star_lasts",
+      "quote": "@s:804378:0@",
+      "metric": "aura",
+      "fields": {
+        "spell": 804378,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "804378 DurationIndex 9 = 30000 ms ($d). The Aspect proc of one forced-roll auto swing applies one star (the star_duration entry reads 29463 ms left at the end of the swing window: the proc lands about 540 ms before it); the reads follow the end of the swings by 27900 ms (the star is on the dummy, about 28440 ms old) and by 30900 ms (gone, about 31440 ms old): the pair brackets 30000 ms by 5% either side.",
+      "post_swing_wait_ms": 27900,
+      "expiry_wait_ms": 3000,
+      "after_expiry_expected": 0
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 801128,
+      "target": "dummy",
+      "void_on_cast_failure": true,
+      "tolerance": 0,
+      "cast_power": 2000,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "trigger_spell": 801129,
+      "gate_spell": 801128,
+      "gate_cast": true,
+      "attack_swings": 1,
+      "forced_roll": 801128,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "name": "Aspect of the Warden (the applied Scattered Star lasts 30 sec)",
+      "variant": "star_lasts",
+      "label_suffix": "star_lasts",
+      "quote": "@s:804378:0@",
+      "metric": "aura",
+      "fields": {
+        "spell": 804378,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "804378 DurationIndex 9 = 30000 ms ($d). The Aspect proc of one forced-roll auto swing applies one star (the star_duration entry reads 29463 ms left at the end of the swing window: the proc lands about 540 ms before it); the reads follow the end of the swings by 27900 ms (the star is on the dummy, about 28440 ms old) and by 30900 ms (gone, about 31440 ms old): the pair brackets 30000 ms by 5% either side.",
+      "post_swing_wait_ms": 27900,
+      "expiry_wait_ms": 3000,
+      "after_expiry_expected": 0
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 803888,
+      "target": "dummy",
+      "void_on_cast_failure": true,
+      "tolerance": 0,
+      "cast_power": 2000,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "trigger_spell": 800507,
+      "gate_spell": 803888,
+      "gate_cast": true,
+      "attack_swings": 2,
+      "forced_roll": 803888,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "name": "Aspect of the Stars (the star it applies can be consumed for damage)",
+      "variant": "consumable",
+      "label_suffix": "consumable",
+      "quote": "@s:804378:0@",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 804995,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "The Aspect proc of one forced-roll auto swing applies a Scattered Star to the dummy (the star_duration entry); in the treatment phase a real Umbral Blade 681565 (it consumes Scattered Stars, TargetAuraSpell 804378) is cast at the dummy 600 ms after the swings and the consumed star hits for 804995: one hit of 804995 with the Aspect, none without it (no star, the cast is refused).",
+      "after_at_least": 1,
+      "after_at_most": 3,
+      "learn": [
+        681565
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 681565,
+          "delay_ms": 600,
+          "target": "dummy",
+          "in_before": false
+        }
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 801128,
+      "target": "dummy",
+      "void_on_cast_failure": true,
+      "tolerance": 0,
+      "cast_power": 2000,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "trigger_spell": 801129,
+      "gate_spell": 801128,
+      "gate_cast": true,
+      "attack_swings": 2,
+      "forced_roll": 801128,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "name": "Aspect of the Warden (the star it applies can be consumed for damage)",
+      "variant": "consumable",
+      "label_suffix": "consumable",
+      "quote": "@s:804378:0@",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 804995,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "The Aspect proc of one forced-roll auto swing applies a Scattered Star to the dummy (the star_duration entry); in the treatment phase a real Umbral Blade 681565 (it consumes Scattered Stars, TargetAuraSpell 804378) is cast at the dummy 600 ms after the swings and the consumed star hits for 804995: one hit of 804995 with the Aspect, none without it (no star, the cast is refused).",
+      "after_at_least": 1,
+      "after_at_most": 3,
+      "learn": [
+        681565
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 681565,
+          "delay_ms": 600,
+          "target": "dummy",
+          "in_before": false
+        }
+      ]
     }
   ],
   "player_observations": [],
