@@ -656,7 +656,7 @@ class FlatChanceAdditiveMetricsTests(unittest.TestCase):
         self.assertEqual(len(expectation.model['arms'][1]['setup_auras']), 240)
         with self.assertRaisesRegex(ValueError, 'aura events are read per cycle'):
             self.built(TICK, event={'metric': 'aura', 'spell': HEX, 'target': 'dummy'})
-        with self.assertRaisesRegex(ValueError, 'critical events of spell_damage_count only'):
+        with self.assertRaisesRegex(ValueError, 'critical is a boolean filter'):
             self.built(TICK, trial={'metric': 'spell_cast_count', 'spell': HEX, 'critical': True})
         for bad_setup in (
             {'spell': HEX, 'target': 'dummy', 'power': 1400, 'every': 2, 'stop_aura': True},
