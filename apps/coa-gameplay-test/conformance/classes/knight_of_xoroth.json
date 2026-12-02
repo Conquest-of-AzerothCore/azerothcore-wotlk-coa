@@ -11237,6 +11237,418 @@
       "wait_ms": 500,
       "expire_ms": 61000,
       "observe_source": "Demon's Blood 800999 StackAmount 10 ($u). Bloodied Blade 800997 (learned between the phases) adds one stack of 800999 per melee swing: 13 auto-attack swings at the dummy leave 0 stacks without it and 10 (the cap, three swings over) with it, the 60 s aura expiring between the phases."
+    },
+    {
+      "spell": 520294,
+      "kind": "metric_delta",
+      "name": "Juggernaut (a real heal tick with 1 Demon's Blood stack: 57.12)",
+      "variant": "heal_event_1",
+      "label_suffix": "heal_event_1",
+      "quote": "you heal every $T2 sec for ${$m2+0+$AP*.1}, increased per Demon's Blood stack consumed.",
+      "trigger_spell": 520294,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          800999,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "caster_health_pct": 30,
+      "disable_regeneration": true,
+      "metric": "spell_heal_max",
+      "fields": {
+        "spell": 520294
+      },
+      "before_expected": 0,
+      "expected": 57.12,
+      "tolerance": 1.5,
+      "wait_ms": 2800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Juggernaut 520294 Effect[1] aura 8 PERIODIC_HEAL: (6 + attack power 416 x 0.1) x (1 + 0.2 x 1 consumed Demon's Blood stack(s), 800999 Effect[2] 19 + 1 = 20% per stack) = 57.12. The largest heal event of 520294 on the caster after one real cast (caster held at 30% health, regeneration off); no cast and no heal in the before phase."
+    },
+    {
+      "spell": 520294,
+      "kind": "metric_delta",
+      "name": "Juggernaut (a real heal tick with 5 Demon's Blood stacks: 95.2)",
+      "variant": "heal_event_5",
+      "label_suffix": "heal_event_5",
+      "quote": "you heal every $T2 sec for ${$m2+0+$AP*.1}, increased per Demon's Blood stack consumed.",
+      "trigger_spell": 520294,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          800999,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "caster_health_pct": 30,
+      "disable_regeneration": true,
+      "metric": "spell_heal_max",
+      "fields": {
+        "spell": 520294
+      },
+      "before_expected": 0,
+      "expected": 95.2,
+      "tolerance": 1.5,
+      "wait_ms": 2800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Juggernaut 520294 Effect[1] aura 8 PERIODIC_HEAL: (6 + attack power 416 x 0.1) x (1 + 0.2 x 5 consumed Demon's Blood stack(s), 800999 Effect[2] 19 + 1 = 20% per stack) = 95.2. The largest heal event of 520294 on the caster after one real cast (caster held at 30% health, regeneration off); no cast and no heal in the before phase."
+    },
+    {
+      "spell": 801063,
+      "kind": "metric_delta",
+      "name": "Suffuse (a real heal tick of 801064 with 3 Demonfire)",
+      "variant": "heal_event",
+      "label_suffix": "heal_event",
+      "quote": "Embrace your mortal body, restoring ${$801064m1*$<scalingbp>+$STA*0.1+$AP*0.05} health every $801064t1 sec, scaling with Stamina and defense rating.",
+      "trigger_spell": 801063,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          500906,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "caster_health_pct": 30,
+      "disable_regeneration": true,
+      "metric": "spell_heal_max",
+      "fields": {
+        "spell": 801064
+      },
+      "before_expected": 0,
+      "expected": 230.38,
+      "tolerance": 1.5,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Suffuse 801064 Effect[0] aura 8 PERIODIC_HEAL, EffectBasePoints 199 + die 2 = 200 to 201 scaled by $<scalingbp> plus Stamina 116 x 0.1 plus attack power 416 x 0.05 = 230.38 (the heal_amount entry's value read). The largest heal event of 801064 on the caster after one real cast with 3 Demonfire (first tick 3000 ms after the cast), caster at 30% health, regeneration off; no heal in the before phase."
+    },
+    {
+      "spell": 800999,
+      "kind": "metric_delta",
+      "name": "Demon's Blood (10 stacks raise a real heal by 10%: a Suffuse tick 230 to 253)",
+      "variant": "heal_event",
+      "label_suffix": "heal_event",
+      "quote": "Embrace your inner demon, increasing healing received by $s1%$?s302581[ and Armor by $302581s1%][], stacking up to $u times.",
+      "trigger_spell": 801063,
+      "target": "caster",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          500906,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          800999,
+          10,
+          "caster",
+          "caster"
+        ]
+      ],
+      "caster_health_pct": 30,
+      "disable_regeneration": true,
+      "metric": "spell_heal_max",
+      "fields": {
+        "spell": 801064
+      },
+      "before_expected": 230.38,
+      "expected": 253.418,
+      "tolerance": 2,
+      "wait_ms": 3500,
+      "expire_ms": 7000,
+      "void_on_cast_failure": true,
+      "observe_source": "800999 Effect[0] aura 118 MOD_HEALING_PCT, BasePoints 0 + 1 = 1 ($s1) per stack, ten stacks: +10% healing received. A real Suffuse 801063 (Demonfire 3) heals the caster by ticks of 801064 (230.38, the heal_event entry of 801063); the largest 801064 heal event reads 230 in the before phase and, with ten stacks of 800999 set in the after phase only, 230.38 x 1.10 = 253.4 (the maximum over both phases)."
+    },
+    {
+      "spell": 801042,
+      "kind": "metric_delta",
+      "name": "Flay Corpse (five heal ticks of 4% maximum health: 20%)",
+      "variant": "heal_event_total",
+      "label_suffix": "heal_event_total",
+      "quote": "and then healing you and your summons for $s2% maximum health every $t2 sec for $d.",
+      "trigger_spell": 801042,
+      "target": "caster",
+      "cast_in_before": false,
+      "setup_target": "corpse",
+      "setup_only_after": true,
+      "setup_casts": [
+        501505
+      ],
+      "corpse": {
+        "entry": 6,
+        "health": 50,
+        "distance": 3
+      },
+      "setup_wait_ms": 12000,
+      "caster_health_pct": 30,
+      "disable_regeneration": true,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 801042
+      },
+      "ratio_to_metric": {
+        "metric": "max_health",
+        "fields": {}
+      },
+      "before_expected": 0,
+      "expected": 0.2,
+      "tolerance": 0.012,
+      "wait_ms": 6000,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            801042,
+            12
+          ]
+        ]
+      },
+      "observe_source": "Flay Corpse 801042 Effect[1] aura OBS_MOD_HEALTH, BasePoints 3 + 1 = 4% ($s2) of the maximum health every 1000 ms ($t2) for 5000 ms ($d): five ticks, 20% of the maximum health. The heals of 801042 on the caster over 6000 ms after the corpse is consumed (Sever kills the corpse, the cast follows), over the maximum health; caster at 30% health, regeneration off. The control phase has no corpse and no cast: 0."
+    },
+    {
+      "spell": 801042,
+      "kind": "metric_delta",
+      "name": "Flay Corpse (exactly five heal ticks)",
+      "variant": "heal_event_count",
+      "label_suffix": "heal_event_count",
+      "quote": "and then healing you and your summons for $s2% maximum health every $t2 sec for $d.",
+      "trigger_spell": 801042,
+      "target": "caster",
+      "cast_in_before": false,
+      "setup_target": "corpse",
+      "setup_only_after": true,
+      "setup_casts": [
+        501505
+      ],
+      "corpse": {
+        "entry": 6,
+        "health": 50,
+        "distance": 3
+      },
+      "setup_wait_ms": 12000,
+      "caster_health_pct": 30,
+      "disable_regeneration": true,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 801042
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 6500,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            801042,
+            12
+          ]
+        ]
+      },
+      "observe_source": "Flay Corpse 801042: 1000 ms ticks for 5000 ms: five heal events of 801042 on the caster over 6500 ms after the cast (a longer wait than the aura would add none, a shorter one fewer); the control phase has no corpse and no cast: 0."
+    },
+    {
+      "spell": 704991,
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "name": "Hellstriker (a critical Gore keeps Hellrider up 2 s past its 12 s end)",
+      "variant": "crit_extends_presence",
+      "label_suffix": "crit_extends_presence",
+      "quote": "Direct critical strikes now increase the duration of Hellrider on you by $/1000;680727s1 sec.",
+      "trigger_spell": 680944,
+      "gate_spell": 704991,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "force_crit": "melee",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "setup_casts": [
+        803889
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 3000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500906,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 803889
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 10500,
+      "expiry_wait_ms": 700,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          10300,
+          10800
+        ],
+        "expired": [
+          11000,
+          11500
+        ]
+      },
+      "game_time_anchor": {
+        "setup_spell": 803889,
+        "after": [
+          13450,
+          13950
+        ],
+        "expired": [
+          14150,
+          14650
+        ],
+        "source": "Hellrider 803889 with one Demonfire consumed lasts 12000 ms (DurationIndex 1 = 10000 ms x 1.2, the duration_1_demonfire entry). A forced-critical Gore 680944 3000 ms after the cast adds 680727 Effect[0] BasePoints 1999 + 1 = 2000 ms ($/1000;680727s1): the aura ends 14000 ms after the Hellrider cast (remaining 9000 + 2000 = 11000, below the 12000 maximum). Present 13450..13950 ms after the Hellrider cast (past the 12000 ms end) and gone 14150..14650 ms; the extension lies between 1450 and 2650 ms. The before phase casts nothing (0)."
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Hellrider 803889 with one Demonfire consumed lasts 12000 ms (DurationIndex 1 = 10000 ms x 1.2, the duration_1_demonfire entry). A forced-critical Gore 680944 3000 ms after the cast adds 680727 Effect[0] BasePoints 1999 + 1 = 2000 ms ($/1000;680727s1): the aura ends 14000 ms after the Hellrider cast (remaining 9000 + 2000 = 11000, below the 12000 maximum). Present 13450..13950 ms after the Hellrider cast (past the 12000 ms end) and gone 14150..14650 ms; the extension lies between 1450 and 2650 ms. The before phase casts nothing (0)."
+    },
+    {
+      "spell": 704991,
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "name": "Hellstriker (the extension cannot take Hellrider past its 12 s maximum)",
+      "variant": "cap_presence",
+      "label_suffix": "cap_presence",
+      "quote": "@ext:Duration cannot exceed maximum duration.:ext@",
+      "trigger_spell": 680944,
+      "gate_spell": 704991,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "force_crit": "melee",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "setup_casts": [
+        803889
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500906,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 803889
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 11700,
+      "expiry_wait_ms": 600,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          11500,
+          12000
+        ],
+        "expired": [
+          12100,
+          12600
+        ]
+      },
+      "game_time_anchor": {
+        "setup_spell": 803889,
+        "after": [
+          12100,
+          12400
+        ],
+        "expired": [
+          12600,
+          13000
+        ],
+        "source": "Hellrider 803889 with one Demonfire consumed lasts 12000 ms (maximum duration 12000 ms). A forced-critical Gore 500 ms after the cast would add 2000 ms to the remaining 11500 ms (13500 ms): capped at the maximum, the aura ends 12500 ms after the Hellrider cast (12000 ms from its start, reset at the crit 500 ms in); uncapped it would end at 14000 ms. Present 12100..12400 ms after the Hellrider cast (past the 12000 ms natural end, so the hit extended it) and gone 12600..13000 ms (the uncapped end 14000 ms is excluded). The before phase casts nothing (0)."
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Hellrider 803889 with one Demonfire consumed lasts 12000 ms (maximum duration 12000 ms). A forced-critical Gore 500 ms after the cast would add 2000 ms to the remaining 11500 ms (13500 ms): capped at the maximum, the aura ends 12500 ms after the Hellrider cast (12000 ms from its start, reset at the crit 500 ms in); uncapped it would end at 14000 ms. Present 12100..12400 ms after the Hellrider cast (past the 12000 ms natural end, so the hit extended it) and gone 12600..13000 ms (the uncapped end 14000 ms is excluded). The before phase casts nothing (0)."
+    },
+    {
+      "spell": 503365,
+      "kind": "metric_delta",
+      "name": "Chainwhip (the silence on a Humanoid holds at 2.0 s and is gone at 2.5 s)",
+      "variant": "silence_presence",
+      "label_suffix": "silence_presence",
+      "quote": "and silencing them for $d, generating a large amount of threat.",
+      "trigger_spell": 503365,
+      "gate_spell": 503365,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "target_entry": 6,
+      "measure_actor": "dummy",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 503365,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 1900,
+      "expiry_wait_ms": 600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          1800,
+          2150
+        ],
+        "expired": [
+          2400,
+          2750
+        ]
+      },
+      "observe_source": "Chainwhip 503365 Effect[2] aura 27 MOD_SILENCE, DurationIndex 39 = 2000 ms ($d). The strike lands about 200 ms after the cast (the silence entry read 1750 ms remaining 400 ms after the cast), so the aura on the Kobold Vermin 6 ends about 2200 ms after the cast: present 1800..2150 ms after the trigger cast (at or past the stated 2000 ms less the flight) and gone 2400..2750 ms (more than 10 percent over the stated end excluded as the G-19 band). The before phase casts nothing (0)."
     }
   ],
   "player_observations": [],
