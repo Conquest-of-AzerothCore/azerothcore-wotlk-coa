@@ -49,6 +49,11 @@ recovery would count as an event). The judge makes a part `unmeasured` when a cy
 maximum minus `spend` or a cycle has more trials than open slots, and alerts when a cycle restores more charges than
 it had trials. An entry without `charge_slots` is unchanged.
 
+`charge_slots.target_auras` (`[[aura, stacks], ...]`, ADR 1455, provisional) has the caster set those auras on the dummy
+right before each spending cast, for a spell refused without a state on its target: Trueshot 520590 needs a Scattered
+Star 804378 on the dummy (`SPELL_FAILED_TARGET_AURASTATE` 111 otherwise), while the layout's one `setup` keeps the star
+for the trigger spell. Without the key the charge step is unchanged.
+
 `player_ratings` (a map of the player fixture's rating fields, such as `ranged_crit_rating`, to non-negative integers)
 sets those ratings on the caster for both arms of every part, for a chance that a rating raises. With it,
 `rating_bonus` (`{"rating": CombatRating, "expected_pct": n, "tolerance": n}`) reads `combat_rating_bonus` of that

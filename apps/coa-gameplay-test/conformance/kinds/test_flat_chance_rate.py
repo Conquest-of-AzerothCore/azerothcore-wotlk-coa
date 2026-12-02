@@ -579,6 +579,34 @@ class FlatChanceChargeSlotTests(unittest.TestCase):
         self.assertEqual(expectation.model['charges'], {'spell': TRUESHOT, 'maximum': 2, 'spend': 1})
         self.assertIn('18000 ms recovery', scenario['contract'])
 
+    def test_charge_target_auras_put_a_star_on_the_dummy_before_each_spending_cast(self):
+        slots = {**STAR_GUIDED_ARROWS['charge_slots'], 'target_auras': [[804378, 1]]}
+        scenario, [expectation] = self.built(charge_slots=slots)
+        run.validate(scenario, run.SIMULATED_CLOCK)
+        steps = scenario['steps']
+        star = {'action': 'set_aura', 'actor': 'caster', 'spell': 804378, 'stacks': 1, 'target': 'dummy',
+                'caster': 'caster'}
+        spends = [index for index, step in enumerate(steps) if step['action'] == 'cast' and step['spell'] == TRUESHOT]
+        self.assertEqual(len(spends), 350)
+        self.assertTrue(all(steps[index - 1] == star for index in spends))
+        self.assertEqual(sum(1 for step in steps if step == star), 350)
+        self.assertIn('before each spending cast the caster sets [[804378, 1]] (spell, stacks) on the dummy',
+                      scenario['contract'])
+        plain, [plain_expectation] = self.built()
+        self.assertEqual(plain['steps'], [step for step in steps if step != star])
+        self.assertEqual(plain_expectation, expectation)
+
+    def test_mutant_without_charge_target_auras_the_spend_finds_no_star_set(self):
+        scenario, _ = self.built()
+        self.assertFalse([step for step in scenario['steps']
+                          if step['action'] == 'set_aura' and step.get('spell') == 804378])
+        self.assertNotIn('before each spending cast', scenario['contract'])
+
+    def test_malformed_charge_target_auras_are_refused(self):
+        for raw in ([804378], [[804378, 0]], [[804378, True]], 'star', [[804378, 1, 2]]):
+            with self.subTest(raw=raw), self.assertRaises(ValueError):
+                self.built(charge_slots={**STAR_GUIDED_ARROWS['charge_slots'], 'target_auras': raw})
+
     def test_an_entry_without_charge_slots_has_no_charge_step(self):
         scenario, [expectation] = behaviour_scenario(CLASS_FILE, TICK)
         self.assertFalse([step for step in scenario['steps'] if step['action'] == 'restore_charges'])

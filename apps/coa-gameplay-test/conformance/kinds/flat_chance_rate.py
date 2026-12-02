@@ -76,6 +76,7 @@ class ChargeSlots:
     spell: int
     spend: int
     power: int | None
+    target_auras: tuple[tuple[int, int], ...] = ()
 
 
 @dataclass(frozen=True)
@@ -243,12 +244,16 @@ def charge_slots_of(entry: dict) -> ChargeSlots | None:
     raw = entry.get('charge_slots')
     if raw is None:
         return None
-    if set(raw) - {'spell', 'spend', 'power'} or any(
+    auras = raw.get('target_auras', [])
+    if set(raw) - {'spell', 'spend', 'power', 'target_auras'} or any(
             type(raw.get(key)) is not int or raw[key] < 1 for key in ('spell', 'spend')) or (
-            raw.get('power') is not None and (type(raw['power']) is not int or raw['power'] < 0)):
-        raise ValueError(f'{entry["spell"]} {KIND} charge_slots is {{"spell", "spend" (positive), "power" (optional)}}, '
-                         f'not {raw!r}')
-    return ChargeSlots(raw['spell'], raw['spend'], raw.get('power'))
+            raw.get('power') is not None and (type(raw['power']) is not int or raw['power'] < 0)) or (
+            not isinstance(auras, list) or any(not isinstance(item, list) or len(item) != 2
+                                               or any(type(value) is not int or value < 1 for value in item)
+                                               for item in auras)):
+        raise ValueError(f'{entry["spell"]} {KIND} charge_slots is {{"spell", "spend" (positive), "power" (optional), '
+                         f'"target_auras" (optional [[aura, stacks], ...])}}, not {raw!r}')
+    return ChargeSlots(raw['spell'], raw['spend'], raw.get('power'), tuple((aura, stacks) for aura, stacks in auras))
 
 
 def charge_record(records: Records, spell: int) -> tuple[int, int]:
@@ -428,6 +433,8 @@ def charge_steps(records: Records, slots: ChargeSlots, wait_ms: int) -> list[dic
     facts = facts_of(records, slots.spell)
     spend = [{'action': 'set_power', 'actor': CASTER, 'power': facts.power_type, 'value': slots.power}] \
         if slots.power is not None else []
+    spend += [{'action': 'set_aura', 'actor': CASTER, 'spell': aura, 'stacks': stacks, 'target': TARGET,
+               'caster': CASTER} for aura, stacks in slots.target_auras]
     spend += [{'action': 'cast', 'actor': CASTER, 'spell': slots.spell, 'target': TARGET},
               {'action': 'wait', 'label': 'charge', 'ms': minimum_wait_ms(records, slots.spell)}]
     return ([{'action': 'restore_charges', 'actor': CASTER, 'spell': slots.spell}] + spend * slots.spend
@@ -659,6 +666,10 @@ def flat_chance_scenario(class_file: dict, spec: FlatChanceSpec) -> tuple[dict, 
                                  f'{CHARGE_METRIC} at its start and end, within the recovery; a start read off '
                                  f'{maximum - spec.charge_slots.spend} or more trials than open slots in a cycle '
                                  f'make the part unmeasured, more restores than trials alert')
+        if spec.charge_slots.target_auras:
+            scenario['contract'] += (f'; before each spending cast the caster sets '
+                                     f'{[list(aura) for aura in spec.charge_slots.target_auras]} (spell, stacks) on '
+                                     f'the dummy, a state the spending cast needs on its target')
     expectation = Expectation(chance_mark(spec, ''), BEHAVIOUR_METRIC_DELTA, spec.spell, spec.trigger_spell, None,
                               f'{spec.chance_pct:g}% per trial', prose_rule(entry.quote, spec.spell), model)
     return timed(scenario, waited_ms(steps), MAX_ACCELERATED_SCENARIO_MS), [expectation]
