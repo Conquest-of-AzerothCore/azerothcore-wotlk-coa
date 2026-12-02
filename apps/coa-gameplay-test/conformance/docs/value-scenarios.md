@@ -147,6 +147,14 @@ amplitude) and `compare` expects the token divided by it, with the total's flat 
 one point off per tick alerts. A listed effect whose points roll, or whose token is not a
 total over its ticks, stops generation. Felsworn lists Felstrike 802678 effect 0: Malice of Gul'dan 800214 and Fel
 Apprentice 92088 show `${($d*1000/$T1)*($m1+0+$SP*.05)}`, 54 over six ticks at SP 0, judged as 9 per tick.
+A class file's `value_read_effects` (`{spell, token: [spell, effect], read: [spell, effect], reason}`, ADR 1445,
+provisional) moves the read of one token of the rank `spell` to the effect a server contract adds the coefficients
+to: the token is the effect the reader resolved (own `$mN`/`$sN` or `$<id>mN`), `read` the effect `spell_effect_value`
+reads instead. The label becomes `<rank> effect_value <read spell>e<read effect> #<ordinal>` (ordinal unchanged), the
+model carries `effect_spell`/`effect` of the read and `token_effect`, and compare judges the read against the token's
+total. Generation stops when the token text has no coefficient term (`$POWER1`, `$BH`, `$SP`, `$AP`, ...), when no
+token of the rank resolves to the listed effect, when `read` names an effect `Spell.dbc` does not define or the token
+itself, or when a token is listed twice. A class without the key generates unchanged.
 An aura that `SPELL_EFFECT_ASCENSION_APPLY_AURA_TO_SUMMONS` (190) applies reaches the caster's summons only, never the
 caster. A class file's `summon_aura_carriers` (`{spell, entry, summon, learn, reason}`, ADR 0697) names a summon for
 such a rank: `value_scenario` learns `learn` and `summon`, casts `summon` (at the dummy when it is hostile), requires

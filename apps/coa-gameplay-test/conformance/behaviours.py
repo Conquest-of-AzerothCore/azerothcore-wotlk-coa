@@ -8259,28 +8259,36 @@ def crit_rate_scenario(class_file: dict, spec: HitRatioSpec,
         raise ValueError(f'{spec.spell} crit_rate needs trials and two different arms')
     if spec.control.cast_routes or spec.treatment.cast_routes:
         raise ValueError(f'{spec.spell} crit_rate casts its arm spells at the dummy, with no stated cast target')
-    if spec.force_crit is not None or spec.critical is not None or spec.cast_spell is not None or \
-            spec.swing_hand is not None:
+    if spec.force_crit is not None or spec.critical is not None or spec.swing_hand is not None:
         raise ValueError(f'{spec.spell} crit_rate counts every landed hit of its own casts, with no forced crit, '
-                         f'crit filter, other cast or swing')
-    if spec.target_auras:
-        raise ValueError(f'{spec.spell} crit_rate sets no target_auras; the observed spell\'s own TargetAuraState '
-                         f'fixture comes from the DBC')
+                         f'crit filter or swing')
+    if spec.cast_spell is not None and (type(spec.cast_spell) is not int or spec.cast_spell <= 0
+                                        or spec.cast_spell in observed.values()):
+        raise ValueError(f'{spec.spell} crit_rate cast_spell {spec.cast_spell!r} is a spell id other than the '
+                         f'observed spells {sorted(set(observed.values()))}, whose hits it starts')
+    if spec.cast_wait_ms:
+        raise ValueError(f'{spec.spell} crit_rate waits after each cast through the arms\' wait_ms, not cast_wait_ms')
+    if spec.target_auras and spec.cast_spell is None:
+        raise ValueError(f'{spec.spell} crit_rate sets no target_auras without a cast_spell; the observed spell\'s '
+                         f'own TargetAuraState fixture comes from the DBC')
     if spec.read_target is not None:
         raise ValueError(f'{spec.spell} crit_rate reads the hits of its casts on their own target, with no read_target')
     records = Records(dataset(Path(class_file.get('dbc_dir', DBC_DIR))))
     entry = behaviour_entry(records, spec.spell, spec.name, 'crit_rate', spec.quote, spec.expected)
+    cast = {name: spec.cast_spell or observed[name] for name in HIT_RATIO_ARMS}
     for name in HIT_RATIO_ARMS:
         checked_arm_leads(records, replace(spec, **{other: HitArm() for other in HIT_RATIO_ARMS if other != name}),
-                          (observed[name],), False)
-    for spell in dict.fromkeys((spec.observe_spell, *observed.values())):
+                          (cast[name],), False)
+    for spell in dict.fromkeys((spec.observe_spell, *observed.values()) if spec.cast_spell is None
+                               else (spec.cast_spell,)):
         class_file = armed_for(class_file, records, spell)
     extra_observed = tuple(spell for spell in observed.values() if spell != spec.observe_spell)
     learned = (*spec.learn, *spec.control.casts, *spec.treatment.casts)
-    steps = [{'action': 'learn', 'actor': spec.caster, 'spell': spec.observe_spell}]
-    steps += [{'action': 'learn', 'actor': spec.caster, 'spell': spell} for spell in dict.fromkeys(extra_observed)]
+    first = tuple(dict.fromkeys((spec.observe_spell, *extra_observed))) if spec.cast_spell is None \
+        else (spec.cast_spell,)
+    steps = [{'action': 'learn', 'actor': spec.caster, 'spell': spell} for spell in first]
     steps += [{'action': 'learn', 'actor': CASTER, 'spell': spell} for spell in dict.fromkeys(learned)
-              if (spell != spec.observe_spell and spell not in extra_observed) or spec.caster != CASTER]
+              if spell not in first or spec.caster != CASTER]
     reads = {}
     arm_learned = tuple(dict.fromkeys((*spec.control.learn, *spec.treatment.learn)))
     knows = {}
@@ -8295,7 +8303,7 @@ def crit_rate_scenario(class_file: dict, spec: HitRatioSpec,
                     measurement(marks[mark]['crits'], spec.caster, 'spell_damage_count', **fields, critical=True)]
 
         steps += [{'action': 'learn', 'actor': CASTER, 'spell': spell} for spell in arm.learn]
-        state_steps = required_target_health_steps(facts_of(records, observed[name]), spec.target)
+        state_steps = required_target_health_steps(facts_of(records, cast[name]), spec.target)
         if state_steps and state_steps != held_state:
             if held_state:
                 raise ValueError(f'{spec.spell} crit_rate arms observe spells with different TargetAuraState '
@@ -8312,11 +8320,13 @@ def crit_rate_scenario(class_file: dict, spec: HitRatioSpec,
                           for spell, _ in arm.auras]
             steps += [{'action': 'set_aura', 'actor': CASTER, 'spell': spell, 'stacks': stacks}
                       for spell, stacks in arm.auras]
-            for cast in arm.casts:
-                steps += hit_ratio_cast(records, cast, after_required=arm)
+            steps += [{'action': 'set_aura', 'actor': CASTER, 'spell': spell, 'stacks': stacks, 'target': spec.target,
+                       'caster': CASTER} for spell, stacks in spec.target_auras]
+            for lead in arm.casts:
+                steps += hit_ratio_cast(records, lead, after_required=arm)
             if arm.casts_wait_ms:
                 steps.append({'action': 'wait', 'label': f'{name} lead', 'ms': arm.casts_wait_ms})
-            steps += hit_ratio_cast(records, observed[name], spec.caster, spec.target, spec.cast_power,
+            steps += hit_ratio_cast(records, cast[name], spec.caster, spec.target, spec.cast_power,
                                     after_required=arm, preceding=steps)
             if waits[name]:
                 steps.append({'action': 'wait', 'label': f'{name} ticks', 'ms': waits[name]})
@@ -8334,15 +8344,16 @@ def crit_rate_scenario(class_file: dict, spec: HitRatioSpec,
     scenario = {
         'schema': 1,
         'name': f'Conformance {class_file["name"]} {spec.name} {spec.spell} behaviour crit rate{suffix}',
-        'contract': f'{spec.trials} casts of {spec.observe_spell} by {spec.caster} at {spec.target} per arm, control '
-                    f'first, the arm\'s auras {list(spec.control.auras)} / {list(spec.treatment.auras)} set before '
-                    f'every cast; the landed hits and the critical ones are counted at the start and the end of each '
-                    f'arm; {judged}'
+        'contract': f'{spec.trials} casts of {spec.cast_spell or spec.observe_spell} by {spec.caster} at {spec.target} '
+                    f'per arm, control first, the arm\'s auras {list(spec.control.auras)} / '
+                    f'{list(spec.treatment.auras)} set before every cast; the landed hits and the critical ones are '
+                    f'counted at the start and the end of each arm; {judged}'
                     + crit_rate_arm_contract(observed, waits, spec.observe_spell, refreshed)
                     + crit_rate_learn_contract(spec, distance)
-                    + crit_rate_target_state_contract(records, spec, observed)
+                    + crit_rate_target_state_contract(records, spec, cast)
+                    + crit_rate_cast_spell_contract(spec)
                     + ''.join(arm_lead_contract(records, replace(spec, **{other: HitArm() for other in HIT_RATIO_ARMS
-                                                                         if other != name}), (observed[name],))
+                                                                         if other != name}), (cast[name],))
                               for name in HIT_RATIO_ARMS),
         'players': [player],
         'creatures': [creature_fixture(class_file) if distance is None else creature_fixture(class_file, distance)],
@@ -8356,6 +8367,8 @@ def crit_rate_scenario(class_file: dict, spec: HitRatioSpec,
         model['learned'] = {name: [str(spell) for spell in getattr(spec, name).learn] for name in HIT_RATIO_ARMS}
     if any(spell != spec.observe_spell for spell in observed.values()):
         model['observed'] = dict(observed)
+    if spec.cast_spell is not None:
+        model['cast_spell'] = spec.cast_spell
     expectation = Expectation(f'{spec.spell} {BEHAVIOUR_CRIT_RATE}' + suffix, BEHAVIOUR_CRIT_RATE, spec.spell,
                               spec.observe_spell, None, str(spec.expected), prose_rule(entry.quote, spec.spell),
                               model)
@@ -8374,8 +8387,19 @@ def crit_rate_learn_contract(spec: HitRatioSpec, distance: float | None) -> str:
     return '; ' + '; '.join(parts) if parts else ''
 
 
-def crit_rate_target_state_contract(records: Records, spec: HitRatioSpec, observed: dict[str, int]) -> str:
-    stated = next(((name, spell) for name, spell in observed.items() if facts_of(records, spell).target_aura_state),
+def crit_rate_cast_spell_contract(spec: HitRatioSpec) -> str:
+    if spec.cast_spell is None:
+        return ''
+    text = (f'; every arm casts {spec.cast_spell} and counts the hits of its observed spell that the cast starts, '
+            f'on the {spec.target}')
+    if spec.target_auras:
+        text += (f'; the fixture auras {list(spec.target_auras)} are set on the {spec.target} by the caster before '
+                 f'every cast')
+    return text
+
+
+def crit_rate_target_state_contract(records: Records, spec: HitRatioSpec, cast: dict[str, int]) -> str:
+    stated = next(((name, spell) for name, spell in cast.items() if facts_of(records, spell).target_aura_state),
                   None)
     if stated is None:
         return ''
