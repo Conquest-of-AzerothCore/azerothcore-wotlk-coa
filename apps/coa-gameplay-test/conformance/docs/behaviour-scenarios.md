@@ -1618,6 +1618,11 @@ is placed midway between that floor and the tight upper bound (`expiry.anchored_
 807330's 2500 ms silence is read 126 ms before and 74 ms after the end.
 Heartseeking Bolt 807284 (3000 ms cast) reads its 807316 debuff on the dummy 3200 ms after the cast starts (it
 lands at the cast end, about 2950 ms); its expiry's applied poll waits 2000 ms plus that cast time.
+A cast spell with a cast time and `SPELL_ATTR0_USES_RANGED_SLOT` takes 500 ms more (`SpellInfo::CalcCastTime`), so
+`cast_applies_aura` accepts its `read_after_ms` below the cast time plus 500 ms plus the band (ADR 1453, provisional),
+and the contract states that cast time when the read falls past the plain band. Huntress Shot 680589 (2500 ms), Moon
+Arrow 803925 (2000 ms) and Starfire Shot 804469 (3000 ms) land after their plain bound. The CoA family exceptions of
+`CalcCastTime` (Witch Hunter shots, Tinker shots, the Artificer's wand) are not modelled; the bound only fails fast.
 A clause whose ledger entry lists the `behaviour_expiry` label is behaviour-proven by it; an `unmeasured` or `alert`
 pair leaves the clause unproven.
 
