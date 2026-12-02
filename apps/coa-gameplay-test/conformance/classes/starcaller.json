@@ -12576,6 +12576,676 @@
       "before_expected": 0.0,
       "expected": 10.0,
       "expected_gain": 10.0
+    },
+    {
+      "spell": 800504,
+      "name": "Huntress Shot heals a marked ally (800504, 0 spell power)",
+      "kind": "metric_delta",
+      "variant": "marked_heal",
+      "label_suffix": "marked_heal",
+      "quote": "Casting Huntress Shot now heals marked allies for",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "wait_ms": 3000,
+      "tolerance": 1.0,
+      "observe_source": "Eclipsing Arrows 574154 (DurationIndex 18 = 20000 ms) is the mark; AscensionStarcaller.cpp:259-263 MarkedHeal casts the heal 704232 on every assistable unit within 100 yd that carries 574154 from the caster whenever a Huntress Shot (680220 family) is cast (AscensionStarcallerAbilities.cpp:373-375). 704232 Effect[0] SPELL_EFFECT_HEAL BasePoints 54, DieSides 1, RealPointsPerLevel 4.0 over BaseLevel 15: 55 + 4 x 45 = 235 (the C0 value read 235), plus 0.3 spell power (the tooltip's $SP*.3; ModifySpellEffectBaseValue coefficient row). The caster is marked with set_aura (574154 by the caster) and heals itself: the heal 704232 on the caster is read. Spell power fixture 0: expected 235 + 0.3 x 0 = 235.0. Thundering Strikes 16255 at -100 percent crit keeps the heal from being critical. ",
+      "weapon_set": "Sentinel",
+      "trigger_spell": 680589,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          574154,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 704232,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 235.0
+    },
+    {
+      "spell": 800504,
+      "name": "Huntress Shot heals a marked ally (800504, 20000 spell power)",
+      "kind": "metric_delta",
+      "variant": "marked_heal_sp",
+      "label_suffix": "marked_heal_sp",
+      "quote": "Casting Huntress Shot now heals marked allies for",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "wait_ms": 3000,
+      "tolerance": 2.0,
+      "observe_source": "Eclipsing Arrows 574154 (DurationIndex 18 = 20000 ms) is the mark; AscensionStarcaller.cpp:259-263 MarkedHeal casts the heal 704232 on every assistable unit within 100 yd that carries 574154 from the caster whenever a Huntress Shot (680220 family) is cast (AscensionStarcallerAbilities.cpp:373-375). 704232 Effect[0] SPELL_EFFECT_HEAL BasePoints 54, DieSides 1, RealPointsPerLevel 4.0 over BaseLevel 15: 55 + 4 x 45 = 235 (the C0 value read 235), plus 0.3 spell power (the tooltip's $SP*.3; ModifySpellEffectBaseValue coefficient row). The caster is marked with set_aura (574154 by the caster) and heals itself: the heal 704232 on the caster is read. Spell power fixture 20000: expected 235 + 0.3 x 20000 = 6235.0. Thundering Strikes 16255 at -100 percent crit keeps the heal from being critical. ",
+      "weapon_set": "Sentinel",
+      "trigger_spell": 680589,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          574154,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 704232,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 6235.0,
+      "player_spell_power": 20000
+    },
+    {
+      "spell": 704725,
+      "name": "Huntress Shot heals a marked ally (704725, 0 spell power)",
+      "kind": "metric_delta",
+      "variant": "marked_heal",
+      "label_suffix": "marked_heal",
+      "quote": "Casting Huntress Shot heals marked allies for",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "wait_ms": 3000,
+      "tolerance": 1.0,
+      "observe_source": "Eclipsing Arrows 574154 (DurationIndex 18 = 20000 ms) is the mark; AscensionStarcaller.cpp:259-263 MarkedHeal casts the heal 704232 on every assistable unit within 100 yd that carries 574154 from the caster whenever a Huntress Shot (680220 family) is cast (AscensionStarcallerAbilities.cpp:373-375). 704232 Effect[0] SPELL_EFFECT_HEAL BasePoints 54, DieSides 1, RealPointsPerLevel 4.0 over BaseLevel 15: 55 + 4 x 45 = 235 (the C0 value read 235), plus 0.3 spell power (the tooltip's $SP*.3; ModifySpellEffectBaseValue coefficient row). The caster is marked with set_aura (574154 by the caster) and heals itself: the heal 704232 on the caster is read. Spell power fixture 0: expected 235 + 0.3 x 0 = 235.0. Thundering Strikes 16255 at -100 percent crit keeps the heal from being critical. ",
+      "weapon_set": "Sentinel",
+      "trigger_spell": 680589,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          574154,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 704232,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 235.0
+    },
+    {
+      "spell": 704725,
+      "name": "Huntress Shot heals a marked ally (704725, 20000 spell power)",
+      "kind": "metric_delta",
+      "variant": "marked_heal_sp",
+      "label_suffix": "marked_heal_sp",
+      "quote": "Casting Huntress Shot heals marked allies for",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "wait_ms": 3000,
+      "tolerance": 2.0,
+      "observe_source": "Eclipsing Arrows 574154 (DurationIndex 18 = 20000 ms) is the mark; AscensionStarcaller.cpp:259-263 MarkedHeal casts the heal 704232 on every assistable unit within 100 yd that carries 574154 from the caster whenever a Huntress Shot (680220 family) is cast (AscensionStarcallerAbilities.cpp:373-375). 704232 Effect[0] SPELL_EFFECT_HEAL BasePoints 54, DieSides 1, RealPointsPerLevel 4.0 over BaseLevel 15: 55 + 4 x 45 = 235 (the C0 value read 235), plus 0.3 spell power (the tooltip's $SP*.3; ModifySpellEffectBaseValue coefficient row). The caster is marked with set_aura (574154 by the caster) and heals itself: the heal 704232 on the caster is read. Spell power fixture 20000: expected 235 + 0.3 x 20000 = 6235.0. Thundering Strikes 16255 at -100 percent crit keeps the heal from being critical. ",
+      "weapon_set": "Sentinel",
+      "trigger_spell": 680589,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          574154,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 704232,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 6235.0,
+      "player_spell_power": 20000
+    },
+    {
+      "spell": 572784,
+      "name": "Huntress Shot heals a marked ally (572784, 0 spell power)",
+      "kind": "metric_delta",
+      "variant": "marked_heal",
+      "label_suffix": "marked_heal",
+      "quote": "Casting Huntress Shot heals marked allies for",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "wait_ms": 3000,
+      "tolerance": 1.0,
+      "observe_source": "Eclipsing Arrows 574154 (DurationIndex 18 = 20000 ms) is the mark; AscensionStarcaller.cpp:259-263 MarkedHeal casts the heal 704232 on every assistable unit within 100 yd that carries 574154 from the caster whenever a Huntress Shot (680220 family) is cast (AscensionStarcallerAbilities.cpp:373-375). 704232 Effect[0] SPELL_EFFECT_HEAL BasePoints 54, DieSides 1, RealPointsPerLevel 4.0 over BaseLevel 15: 55 + 4 x 45 = 235 (the C0 value read 235), plus 0.3 spell power (the tooltip's $SP*.3; ModifySpellEffectBaseValue coefficient row). The caster is marked with set_aura (574154 by the caster) and heals itself: the heal 704232 on the caster is read. Spell power fixture 0: expected 235 + 0.3 x 0 = 235.0. Thundering Strikes 16255 at -100 percent crit keeps the heal from being critical. ",
+      "weapon_set": "Sentinel",
+      "trigger_spell": 680589,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          574154,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 704232,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 235.0
+    },
+    {
+      "spell": 572784,
+      "name": "Huntress Shot heals a marked ally (572784, 20000 spell power)",
+      "kind": "metric_delta",
+      "variant": "marked_heal_sp",
+      "label_suffix": "marked_heal_sp",
+      "quote": "Casting Huntress Shot heals marked allies for",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "wait_ms": 3000,
+      "tolerance": 2.0,
+      "observe_source": "Eclipsing Arrows 574154 (DurationIndex 18 = 20000 ms) is the mark; AscensionStarcaller.cpp:259-263 MarkedHeal casts the heal 704232 on every assistable unit within 100 yd that carries 574154 from the caster whenever a Huntress Shot (680220 family) is cast (AscensionStarcallerAbilities.cpp:373-375). 704232 Effect[0] SPELL_EFFECT_HEAL BasePoints 54, DieSides 1, RealPointsPerLevel 4.0 over BaseLevel 15: 55 + 4 x 45 = 235 (the C0 value read 235), plus 0.3 spell power (the tooltip's $SP*.3; ModifySpellEffectBaseValue coefficient row). The caster is marked with set_aura (574154 by the caster) and heals itself: the heal 704232 on the caster is read. Spell power fixture 20000: expected 235 + 0.3 x 20000 = 6235.0. Thundering Strikes 16255 at -100 percent crit keeps the heal from being critical. ",
+      "weapon_set": "Sentinel",
+      "trigger_spell": 680589,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          574154,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 704232,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 6235.0,
+      "player_spell_power": 20000
+    },
+    {
+      "spell": 800504,
+      "name": "Eclipsing Arrows (a Hand of Elune heal marks the ally)",
+      "kind": "metric_delta",
+      "variant": "marks",
+      "label_suffix": "marks",
+      "quote": "Healing done by Hand of Elune or Touch of Moonlight now marks allies for $574154d.",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "wait_ms": 3500,
+      "tolerance": 0,
+      "observe_source": "AscensionStarcallerAbilities.cpp:358-359: a heal of Hand of Elune 801990 or Touch of Moonlight 574328 casts the mark 574154 on the target when the caster has 800504. Hand of Elune is cast at the caster in both phases (the caster is held at 1000 of 5000 health, the hook passes the effective healing: an overhealing cast has none); the aura 574154 of the caster is read: 0 without 800504 and 1 with it.",
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 801990,
+      "gate_spell": 800504,
+      "target": "caster",
+      "measure_actor": "caster",
+      "caster_health": [
+        1000,
+        5000
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 574154,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1
+    },
+    {
+      "spell": 800504,
+      "name": "Eclipsing Arrows (the mark lasts 20 seconds)",
+      "kind": "metric_delta",
+      "variant": "mark_duration",
+      "label_suffix": "mark_duration",
+      "quote": "Healing done by Hand of Elune or Touch of Moonlight now marks allies for $574154d.",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "wait_ms": 21300,
+      "tolerance": 0,
+      "observe_source": "Eclipsing Arrows 574154 DurationIndex 18 = 20000 ms: the mark of a real Hand of Elune heal (800504 known) lands when the 2000 ms cast completes: present 21.3 s after the cast starts and gone 22.9 s after it.",
+      "trigger_spell": 801990,
+      "gate_spell": 800504,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 574154,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "expiry_wait_ms": 1600,
+      "game_time": {
+        "after": [
+          21150,
+          21650
+        ],
+        "expired": [
+          22700,
+          23090
+        ]
+      },
+      "weapon_set": "Moon Priest",
+      "caster_health": [
+        1000,
+        5000
+      ]
+    },
+    {
+      "spell": 704725,
+      "name": "Lunar Cascade (a critical Moonflow marks the target)",
+      "kind": "metric_delta",
+      "variant": "marks_crit",
+      "label_suffix": "marks_crit",
+      "quote": "Critical strikes with Moonflow and Prayer of Elune now apply Eclipsing Arrows to the target for $574154d.",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "wait_ms": 3500,
+      "tolerance": 0,
+      "observe_source": "AscensionStarcallerAbilities.cpp:363-365: a critical heal of Moonflow / Prayer of Elune casts the mark 574154 on the target when the caster has 704725. Moonflow is cast at the caster with every cast critical (force_crit spell): the aura 574154 on the caster is 0 without 704725 and 1 with it.",
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 575038,
+      "gate_spell": 704725,
+      "target": "caster",
+      "measure_actor": "caster",
+      "force_crit": "spell",
+      "metric": "aura",
+      "fields": {
+        "spell": 574154,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1
+    },
+    {
+      "spell": 704725,
+      "name": "Lunar Cascade (the mark lasts 20 seconds)",
+      "kind": "metric_delta",
+      "variant": "mark_duration",
+      "label_suffix": "mark_duration",
+      "quote": "Critical strikes with Moonflow and Prayer of Elune now apply Eclipsing Arrows to the target for $574154d.",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "wait_ms": 19300,
+      "tolerance": 0,
+      "observe_source": "Eclipsing Arrows 574154 DurationIndex 18 = 20000 ms: the mark a critical Moonflow (704725 known, force_crit spell) puts on the caster is present 19.3 s after the cast and gone 20.9 s after it.",
+      "trigger_spell": 575038,
+      "gate_spell": 704725,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 574154,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "expiry_wait_ms": 1600,
+      "game_time": {
+        "after": [
+          19150,
+          19650
+        ],
+        "expired": [
+          20700,
+          21090
+        ]
+      },
+      "weapon_set": "Moon Priest",
+      "force_crit": "spell"
+    },
+    {
+      "spell": 572784,
+      "name": "Eclipse Arrows (the cast marks a grouped ally)",
+      "kind": "metric_delta",
+      "variant": "marks_allies",
+      "label_suffix": "marks_allies",
+      "quote": "Applies Eclipsing Arrows to all party and raid members within $a1 yds",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "wait_ms": 2500,
+      "tolerance": 0,
+      "observe_source": "AscensionStarcallerAbilities.cpp:410-414: casting 572784 casts the mark 574154 on every assistable unit within 40 yd that is the caster or in its raid. The mark 574154 from the caster is read on the grouped ally: 0 before and 1 after the cast.",
+      "trigger_spell": 572784,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 574154,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1
+    },
+    {
+      "spell": 572784,
+      "name": "Eclipse Arrows (the mark lasts 20 seconds)",
+      "kind": "metric_delta",
+      "variant": "mark_duration",
+      "label_suffix": "mark_duration",
+      "quote": "Eclipsing Arrows to all party and raid members within $a1 yds for $574154d.",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "wait_ms": 19300,
+      "tolerance": 0,
+      "observe_source": "Eclipsing Arrows 574154 DurationIndex 18 = 20000 ms: the mark of a real 572784 cast on the caster is present 19.3 s after it and gone 20.9 s after it.",
+      "trigger_spell": 572784,
+      "gate_spell": 572784,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 574154,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "expiry_wait_ms": 1600,
+      "game_time": {
+        "after": [
+          19150,
+          19650
+        ],
+        "expired": [
+          20700,
+          21090
+        ]
+      },
+      "cast_in_before": false
+    },
+    {
+      "spell": 560539,
+      "name": "Flow of Waters (a grouped ally gains 3% critical strike chance)",
+      "kind": "metric_delta",
+      "variant": "party_crit",
+      "label_suffix": "party_crit",
+      "quote": "Increases critical strike chance of all party and raid members by $s1%.",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "wait_ms": 1500,
+      "tolerance": 0.01,
+      "observe_source": "Flow of Waters 560539 Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_RAID aura 290 MOD_CRIT_PCT BasePoints 2 + 1 = 3 percent (RadiusIndex 12, 100 yd): the spell crit chance (school 6) of a grouped ally gains 3 when the caster learns the passive.",
+      "trigger_spell": 60235,
+      "gate_spell": 560539,
+      "target": "caster",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "spell_crit_chance",
+      "fields": {
+        "school": 6
+      },
+      "before_expected": 0.0,
+      "expected": 3.0,
+      "expected_gain": 3.0
+    },
+    {
+      "spell": 575038,
+      "name": "Moonflow (restores 8% maximum mana for each Scattered Star)",
+      "kind": "metric_delta",
+      "variant": "mana_gain",
+      "label_suffix": "mana_gain",
+      "quote": "@s:804716:0@",
+      "trigger_spell": 575038,
+      "target": "caster",
+      "measure_actor": "caster",
+      "select_dummy": true,
+      "dummy_distance": 20,
+      "phase_auras": [
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          802985,
+          4,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "setup_casts": [
+        41394,
+        800386
+      ],
+      "setup_cast_targets": [
+        "dummy",
+        "caster"
+      ],
+      "setup_wait_ms": 1500,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 804994,
+        "power": 0
+      },
+      "before_expected": 0,
+      "expected": 205,
+      "tolerance": 0,
+      "wait_ms": 5000,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "observe_source": "Moonflow 575038 in Lunar Eclipse consumes the Scattered Star of the dummy: Consume() energizes uint32(max mana x .08f) under 804994 per star (AscensionStarcaller.cpp:233): floor(2564 x 0.08f) = 205 for one star (the base_mana entry of 574360, same fixture, read on 804994 energize total)."
+    },
+    {
+      "spell": 503027,
+      "name": "Moonwell Splash (heal without bonus healing)",
+      "kind": "metric_delta",
+      "variant": "heal_base",
+      "label_suffix": "heal_base",
+      "quote": "Envelop an ally in moonwell waters, healing them for",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "wait_ms": 3500,
+      "tolerance": 85.0,
+      "observe_source": "Moonwell Splash 503027 Effect[0] SPELL_EFFECT_HEAL BasePoints 874, DieSides 86, RealPointsPerLevel 11.776: the C0 value read of its formula was 912.9 over 45 reads against the mean 917.5; the heal read is the mean 917.5 within three standard deviations of the roll (sigma 24.8).",
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 503027,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 503027,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 917.5
+    },
+    {
+      "spell": 503027,
+      "name": "Moonwell Splash (heal with +1000 spell power)",
+      "kind": "metric_delta",
+      "variant": "heal_bh",
+      "label_suffix": "heal_bh",
+      "quote": "Envelop an ally in moonwell waters, healing them for",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "wait_ms": 3500,
+      "tolerance": 85.0,
+      "observe_source": "Moonwell Splash 503027 with +1000 spell power (QA Test +1000 SP 10030): the mean 917.5 + 0.9 x 1000 = 1817.5 within three standard deviations of the roll (sigma 24.8).",
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 503027,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          10030,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 503027,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1817.5
     }
   ],
   "player_observations": [],
