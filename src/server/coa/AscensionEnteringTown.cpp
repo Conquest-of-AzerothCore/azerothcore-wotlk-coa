@@ -81,7 +81,7 @@ void SyncAfterUpdate(Player* player)
 
 void LeaveTownFlag(Player* player)
 {
-    if (!InSafeTown(player))
+    if (!InSafeTown(player) || player->GetCombatManager().HasPvPCombat())
         return;
     player->RemovePlayerFlag(PLAYER_FLAGS_IN_PVP);
     player->UpdatePvP(false);

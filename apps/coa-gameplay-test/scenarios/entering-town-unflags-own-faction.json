@@ -10,8 +10,9 @@
     "it off until it ends; leaving re-flags both rulesets at once. Four Orcs enter Orgrimmar: War Mode and High-",
     "Risk get the aura, the Criminal and an unflagged PvE Orc do not. The War Mode Orc is unflagged 5 s later and",
     "a War Mode Human there can no longer attack it, while the Human's hits keep the High-Risk Orc's aura and",
-    "flag until 5 s after the Human leaves. Removing Criminal starts the aura and unflags. Stepping into Durotar",
-    "re-flags War Mode, and Razor Hill (area 362, Durotar Horde) gives the High-Risk Orc the aura and unflags it",
+    "flag; after the Human leaves, the flag stays while the Orc is in PvP combat and a fresh Entering Town",
+    "removes it once that combat ends. Removing Criminal starts the aura and unflags. Stepping into Durotar re-",
+    "flags War Mode, and Razor Hill (area 362, Durotar Horde) gives the High-Risk Orc the aura and unflags it",
     "again."
   ],
   "timeout_ms": 150000,
@@ -352,11 +353,11 @@
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: five seconds after the last hit the High-Risk Orc is unflagged",
+      "label": "DISCRIMINATING: once out of PvP combat a fresh Entering Town unflags the High-Risk Orc",
       "actor": "risk",
       "metric": "pvp_flagged",
       "equals": 0,
-      "within_ms": 8000
+      "within_ms": 16000
     },
     {
       "action": "assert",
