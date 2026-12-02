@@ -1521,6 +1521,16 @@ An arm may state `learns` (spells learned before the arm and unlearned after it,
 be set with `set_aura`) and `cast: false` (the arm waits and reads the same way without casting, and expects no
 removal: a no-cast control). The control arm is an arm without auras or learns, or a no-cast arm (ADR 1198).
 
+ADR 1452 (provisional): when an `Effect[n]` 38 (SPELL_EFFECT_DISPEL) of `cast_spell` has a party or raid implicit target
+(4, 20, 33, 34, 35, 37, 56, 57, 58, 61), the ally is grouped with the caster before any fixture is set, since
+`TARGET_CHECK_PARTY`/`TARGET_CHECK_RAID` skip a unit outside the caster's group (Spell.cpp `IsInRaidWith`). `group`
+(`true`) also groups for a dispel the tool cannot see (a triggered one); `group: false` is refused for a party or raid
+dispel. `matched_wait` (`true`) makes a no-cast arm wait as long as a cast arm, the cast's own waits included. Every
+entry is refused when a fixture's SpellDuration is not longer than the longest arm's read window (its cast waits plus
+`wait_ms`) plus 500 ms: a fixture expiring there reads as a removal. Prayer of Elune 575334
+(TARGET_UNIT_CASTER_AREA_RAID 56) read one "removal" per cast without grouping: Hammer of Justice 853 (3000 ms) expiring
+in its 6200 ms window.
+
 ### Threat-tick periods
 
 A `threat_tick_ratio` entry may set `ticks` (default 1) and `label_suffix`: the wait then lets that many periodic ticks

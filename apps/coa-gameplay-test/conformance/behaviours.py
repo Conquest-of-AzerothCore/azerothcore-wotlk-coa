@@ -10703,6 +10703,8 @@ def behaviour_scenario(class_file: dict, entry: dict) -> tuple[dict, list[Expect
 DISPEL_COUNT_TARGET = ALLY
 DISPEL_COUNT_TRIALS = 3
 DISPEL_COUNT_WAIT_MS = 800
+SPELL_EFFECT_DISPEL = 38
+PARTY_OR_RAID_TARGETS = frozenset({4, 20, 33, 34, 35, 37, 56, 57, 58, 61})
 
 
 @dataclass(frozen=True)
@@ -10725,6 +10727,8 @@ class DispelCountSpec:
     trials: int = DISPEL_COUNT_TRIALS
     wait_ms: int = DISPEL_COUNT_WAIT_MS
     label_suffix: str = ''
+    group: bool | None = None
+    matched_wait: bool = False
 
 
 def dispel_count_check(spec: DispelCountSpec) -> str:
@@ -10737,6 +10741,44 @@ def dispel_count_read_label(spec: DispelCountSpec, arm: str, trial: int, debuff:
 
 def dispel_count_label(spec: DispelCountSpec, arm: str, dispel_type: int) -> str:
     return f'{dispel_count_check(spec)} {arm} {DISPEL_TYPE_NAMES[dispel_type]}'
+
+
+def dispel_reaches_group_only(records: Records, spell: int) -> bool:
+    return any(records.field('Spell', spell, f'Effect[{effect}]') == SPELL_EFFECT_DISPEL
+               and {records.field('Spell', spell, f'EffectImplicitTarget{side}[{effect}]') for side in 'AB'}
+               & PARTY_OR_RAID_TARGETS for effect in range(3))
+
+
+def dispel_count_grouped(records: Records, spec: DispelCountSpec) -> bool:
+    if spec.group is False and dispel_reaches_group_only(records, spec.cast_spell):
+        raise ValueError(f'{spec.spell} dispel_count group is false, but {spec.cast_spell} dispels party or raid '
+                         f'members only')
+    return bool(spec.group) or dispel_reaches_group_only(records, spec.cast_spell)
+
+
+def dispel_count_cast_steps(records: Records, spec: DispelCountSpec) -> list[dict]:
+    return hit_ratio_cast(records, spec.cast_spell, CASTER, DISPEL_COUNT_TARGET)
+
+
+def dispel_count_wait_ms(records: Records, spec: DispelCountSpec, arm: DispelCountArm) -> int:
+    if arm.cast or not spec.matched_wait:
+        return spec.wait_ms
+    return waited_ms(dispel_count_cast_steps(records, spec)) + spec.wait_ms
+
+
+def dispel_count_window_ms(records: Records, spec: DispelCountSpec, arm: DispelCountArm) -> int:
+    cast_ms = waited_ms(dispel_count_cast_steps(records, spec)) if arm.cast else 0
+    return cast_ms + dispel_count_wait_ms(records, spec, arm)
+
+
+def debuff_duration_ms(records: Records, debuff: int) -> float | None:
+    try:
+        return records.duration_ms(debuff)
+    except Unreadable:
+        index = records.field('Spell', debuff, 'DurationIndex')
+        if index == 0 or records.field('SpellDuration', index, 'Duration') < 0:
+            return None
+        raise ValueError(f'dispel_count debuff {debuff} has a duration the tool cannot read')
 
 
 def dispel_count_validate(records: Records, spec: DispelCountSpec):
@@ -10763,14 +10805,24 @@ def dispel_count_validate(records: Records, spec: DispelCountSpec):
             if not 0 <= count <= len(dict(spec.debuffs)[dispel_type]):
                 raise ValueError(f'{spec.spell} dispel_count arm {arm.name} expects {count} of type {dispel_type}, '
                                  f'more than the {len(dict(spec.debuffs)[dispel_type])} debuffs it carries')
+    window = max(dispel_count_window_ms(records, spec, arm) for arm in spec.arms) + CAST_MARGIN_MS
+    for _, debuffs in spec.debuffs:
+        for debuff in debuffs:
+            duration = debuff_duration_ms(records, debuff)
+            if duration is not None and duration <= window:
+                raise ValueError(f'{spec.spell} dispel_count debuff {debuff} lasts {duration:g} ms, not longer than '
+                                 f'the {window} ms read window, so it would expire without a dispel')
 
 
 def dispel_count_scenario(class_file: dict, spec: DispelCountSpec) -> tuple[dict, list[Expectation]]:
     records = Records(dataset(Path(class_file.get('dbc_dir', DBC_DIR))))
     dispel_count_validate(records, spec)
+    grouped = dispel_count_grouped(records, spec)
     entry = behaviour_entry(records, spec.spell, spec.name, 'dispel_count', spec.quote, 0.0)
     debuffs = [debuff for _, group in spec.debuffs for debuff in group]
     steps = [{'action': 'learn', 'actor': CASTER, 'spell': spec.cast_spell}]
+    if grouped:
+        steps.append({'action': 'group', 'actor': CASTER, 'target': DISPEL_COUNT_TARGET})
     for arm in spec.arms:
         steps += [{'action': 'learn', 'actor': CASTER, 'spell': spell} for spell in arm.learns]
         steps += [{'action': 'set_aura', 'actor': CASTER, 'spell': spell, 'stacks': stacks}
@@ -10781,8 +10833,8 @@ def dispel_count_scenario(class_file: dict, spec: DispelCountSpec) -> tuple[dict
             steps += [measurement(dispel_count_read_label(spec, arm.name, trial, debuff, BEFORE), DISPEL_COUNT_TARGET,
                                   'aura', spell=debuff) for debuff in debuffs]
             if arm.cast:
-                steps += hit_ratio_cast(records, spec.cast_spell, CASTER, DISPEL_COUNT_TARGET)
-            steps.append({'action': 'wait', 'ms': spec.wait_ms})
+                steps += dispel_count_cast_steps(records, spec)
+            steps.append({'action': 'wait', 'ms': dispel_count_wait_ms(records, spec, arm)})
             steps += [measurement(dispel_count_read_label(spec, arm.name, trial, debuff, AFTER), DISPEL_COUNT_TARGET,
                                   'aura', spell=debuff) for debuff in debuffs]
             steps += [{'action': 'set_aura', 'actor': DISPEL_COUNT_TARGET, 'spell': debuff, 'stacks': 0}
@@ -10794,6 +10846,11 @@ def dispel_count_scenario(class_file: dict, spec: DispelCountSpec) -> tuple[dict
         (f' Arm {arm.name} learns {list(arm.learns)} first and unlearns them after.' if arm.learns else '')
         + (f' Arm {arm.name} does not cast: it waits and reads the same way, so it expects no removal.'
            if not arm.cast else '') for arm in spec.arms)
+    if grouped:
+        arm_notes += (f' The ally is grouped with the caster first: {spec.cast_spell} dispels party or raid members '
+                      f'only.')
+    if spec.matched_wait:
+        arm_notes += ' A no-cast arm waits as long as a cast arm, the cast\'s own waits included.'
     scenario = {
         'schema': 1,
         'name': f'Conformance {class_file["name"]} {spec.name} {spec.spell} behaviour dispel count'
@@ -10828,10 +10885,13 @@ def dispel_count_spec(entry: dict) -> DispelCountSpec:
                  for arm in entry['arms'])
     if any(type(arm.cast) is not bool for arm in arms):
         raise ValueError(f'{entry["spell"]} dispel_count arm cast is true or false')
+    for key in ('group', 'matched_wait'):
+        if key in entry and type(entry[key]) is not bool:
+            raise ValueError(f'{entry["spell"]} dispel_count {key} is true or false')
     debuffs = tuple((int(kind), tuple(int(debuff) for debuff in group)) for kind, group in entry['debuffs'])
     return DispelCountSpec(entry['spell'], entry['name'], entry['quote'], entry['cast_spell'], debuffs, arms,
                            entry.get('trials', DISPEL_COUNT_TRIALS), entry.get('wait_ms', DISPEL_COUNT_WAIT_MS),
-                           entry.get('label_suffix', ''))
+                           entry.get('label_suffix', ''), entry.get('group'), entry.get('matched_wait', False))
 
 
 def behaviour_entries(class_file: dict, spell_ids: list[int] | None) -> list[dict]:
