@@ -2120,7 +2120,7 @@
       "wait_ms": 2500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "AscensionStarcallerContracts.cpp:182 adds AURA_INTERRUPT_FLAG_TAKE_DAMAGE to 805546 (Spell.dbc AuraInterruptFlags 0, Effect[0] aura 12 MOD_STUN, DurationIndex 9 = 30000 ms). Control: the same cast with no damage keeps the sleep on the dummy 2500 ms later; uncast before reads 0."
+      "observe_source": "AscensionStarcallerContracts.cpp:182-183 adds AURA_INTERRUPT_FLAG_TAKE_DAMAGE to 805546 (Spell.dbc 805546 AuraInterruptFlags 0, Effect[0] aura 12 MOD_STUN, DurationIndex 9 = 30000 ms; Starcaller ADR 0003); Unit::DealDamage (Unit.cpp:1245-1257) removes such auras on every damage, absorbed included. Control: the same cast with no damage keeps the sleep on the dummy 2500 ms later; uncast before reads 0."
     },
     {
       "spell": 805546,
@@ -2153,7 +2153,7 @@
           "caster"
         ]
       ],
-      "observe_source": "AscensionStarcallerContracts.cpp:182 adds AURA_INTERRUPT_FLAG_TAKE_DAMAGE to 805546 (Spell.dbc AuraInterruptFlags 0, Effect[0] aura 12 MOD_STUN, DurationIndex 9 = 30000 ms). Darkrend Scythe 704256 (periodic damage every 2000 ms) is set on the dummy by the caster right after the cast; the sleep aura is gone 2500 ms later, after a tick."
+      "observe_source": "AscensionStarcallerContracts.cpp:182-183 adds AURA_INTERRUPT_FLAG_TAKE_DAMAGE to 805546 (Spell.dbc 805546 AuraInterruptFlags 0, Effect[0] aura 12 MOD_STUN, DurationIndex 9 = 30000 ms; Starcaller ADR 0003); Unit::DealDamage (Unit.cpp:1245-1257) removes such auras on every damage, absorbed included. Darkrend Scythe 704256 (periodic damage every 2000 ms) is set on the dummy by the caster right after the cast; the sleep aura is gone 2500 ms later, after a tick."
     },
     {
       "spell": 801990,
@@ -3910,6 +3910,327 @@
         "caster"
       ],
       "setup_wait_ms": 1500
+    },
+    {
+      "spell": 805546,
+      "name": "Moonlit Slumber (a fully absorbed hit ends it)",
+      "kind": "metric_delta",
+      "variant": "absorbed_ends",
+      "label_suffix": "absorbed_ends",
+      "quote": "Damage dealt will end the effect.",
+      "trigger_spell": 805546,
+      "target": "dummy",
+      "dummy_distance": 3,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 805546,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "after_trigger_auras": [
+        [
+          71586,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          704256,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "observe_source": "AscensionStarcallerContracts.cpp:182-183 adds AURA_INTERRUPT_FLAG_TAKE_DAMAGE to 805546 (Spell.dbc 805546 AuraInterruptFlags 0, Effect[0] aura 12 MOD_STUN, DurationIndex 9 = 30000 ms; Starcaller ADR 0003); Unit::DealDamage (Unit.cpp:1245-1257) removes such auras on every damage, absorbed included. Hardened Skin 71586 (Spell.dbc aura 69 SCHOOL_ABSORB, MiscValue 127 all schools, EffectBasePoints 6399 = 6400 absorbed, 10 s) then Darkrend Scythe 704256 (aura 3 PERIODIC_DAMAGE, EffectBasePoints 55, every 2000 ms) are set on the dummy by the caster right after the cast, so its one tick in the 2500 ms wait is fully absorbed. The sleep aura is gone 2500 ms later."
+    },
+    {
+      "spell": 805546,
+      "name": "Moonlit Slumber (the absorbed tick lands with an absorb)",
+      "kind": "metric_delta",
+      "variant": "absorbed_tick",
+      "label_suffix": "absorbed_tick",
+      "quote": "Damage dealt will end the effect.",
+      "trigger_spell": 805546,
+      "target": "dummy",
+      "dummy_distance": 3,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_absorb_total",
+      "fields": {
+        "spell": 704256,
+        "target": "dummy",
+        "periodic": true
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "after_trigger_auras": [
+        [
+          71586,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          704256,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "observe_source": "Hardened Skin 71586 (Spell.dbc aura 69 SCHOOL_ABSORB, MiscValue 127 all schools, EffectBasePoints 6399 = 6400 absorbed, 10 s) then Darkrend Scythe 704256 (aura 3 PERIODIC_DAMAGE, EffectBasePoints 55, every 2000 ms) are set on the dummy by the caster right after the cast, so its one tick in the 2500 ms wait is fully absorbed. Control for absorbed_ends: the caster's periodic log of 704256 on the dummy carries an absorb of at least 1, so the tick happened.",
+      "after_at_least": 1
+    },
+    {
+      "spell": 805546,
+      "name": "Moonlit Slumber (the absorbed tick deals no damage)",
+      "kind": "metric_delta",
+      "variant": "absorbed_no_damage",
+      "label_suffix": "absorbed_no_damage",
+      "quote": "Damage dealt will end the effect.",
+      "trigger_spell": 805546,
+      "target": "dummy",
+      "dummy_distance": 3,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_with_resist_total",
+      "fields": {
+        "spell": 704256,
+        "target": "dummy",
+        "periodic": true
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "after_trigger_auras": [
+        [
+          71586,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          704256,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "observe_source": "Hardened Skin 71586 (Spell.dbc aura 69 SCHOOL_ABSORB, MiscValue 127 all schools, EffectBasePoints 6399 = 6400 absorbed, 10 s) then Darkrend Scythe 704256 (aura 3 PERIODIC_DAMAGE, EffectBasePoints 55, every 2000 ms) are set on the dummy by the caster right after the cast, so its one tick in the 2500 ms wait is fully absorbed. Control for absorbed_ends: the caster's periodic log of 704256 on the dummy sums 0 damage plus resist, so the hit that ended the sleep dealt none."
+    },
+    {
+      "spell": 805546,
+      "name": "Moonlit Slumber (the sleep outlasts the first drain tick)",
+      "kind": "metric_delta",
+      "variant": "sleep_after_tick1",
+      "label_suffix": "sleep_after_tick1",
+      "quote": "While sleeping, you drain ${$805547m1+$805547ppl1} mana from them every $805547t1 sec.",
+      "trigger_spell": 805546,
+      "target": "dummy",
+      "target_entry": 11795,
+      "dummy_distance": 3,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 805546,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "805547 Effect[0] aura 64 SPELL_AURA_PERIODIC_MANA_LEECH EffectAmplitude 3000 ms; the leech tick (SpellAuraEffects.cpp:7094-7095 HandlePeriodicManaLeechAuraTick) skips the TAKE_DAMAGE removal for a spell with SPELL_ATTR4_DAMAGE_DOESNT_BREAK_AURAS, which AscensionStarcallerContracts.cpp:184-185 sets on 805547 (Starcaller ADR 0003). Mylentha Riverbend 11795 (2434 maximum mana, so the leech ticks). Read 3500 ms after a real cast, after the first tick: the sleep is still on the dummy; uncast before reads 0."
+    },
+    {
+      "spell": 805546,
+      "name": "Moonlit Slumber (drains 98 mana again at the second tick)",
+      "kind": "metric_delta",
+      "variant": "drain_tick2",
+      "label_suffix": "drain_tick2",
+      "quote": "While sleeping, you drain ${$805547m1+$805547ppl1} mana from them every $805547t1 sec.",
+      "trigger_spell": 805546,
+      "target": "dummy",
+      "target_entry": 11795,
+      "dummy_distance": 3,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 2434,
+      "expected": 2238,
+      "after_at_least": 2238,
+      "after_at_most": 2289,
+      "tolerance": 0,
+      "wait_ms": 6500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "805547m1 + 805547ppl1 = 98 at the reference level (C0 effect_value 805546 805547e0 ok), EffectAmplitude 3000 ms, DurationIndex 9 = 30000 ms. Mylentha Riverbend 11795 (2434 maximum mana) regenerates 17 mana per 2000 ms regeneration tick once below maximum (lot B diagnostic reads 4500-9500 ms). Read 6500 ms after a real cast: two ticks of 98, 2434 - 196 = 2238, plus the regeneration since the first drain at 3000 ms (2 ticks in lane F pair f1, 2272; one more is allowed for read jitter): 2238 to 2289. One drain tick only reads at least 2336."
+    },
+    {
+      "spell": 502292,
+      "name": "Celestial Strike (regenerates 10% of maximum mana plus 79)",
+      "kind": "metric_delta",
+      "variant": "mana_regen",
+      "label_suffix": "mana_regen",
+      "quote": "and regenerate $562714s1% of your maximum mana plus $562714m2.",
+      "trigger_spell": 502292,
+      "target": "dummy",
+      "cast_in_before": false,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 562714,
+        "power": 0
+      },
+      "before_expected": 0,
+      "expected": 335,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "weapon_set": "Warden",
+      "void_on_cast_failure": true,
+      "observe_source": "562714 Celestial Strike (Base Regen): Effect[0] 137 ENERGIZE_PCT mana BasePoints 9 + 1 = 10% of maximum mana; Effect[1] 30 ENERGIZE mana BasePoints 19 + DieSides 1, RealPointsPerLevel 1.0, BaseLevel = SpellLevel 1, MaxLevel 0: 20 + (60 - 1) = 79 at level 60 (SpellEffectInfo::CalcValue). Live (coa-history, Skzz 502292 at 60, 2026-08-23): two 562714 SPELL_ENERGIZE events per cast, 1173 + 79 (mentor M4-1). Reference max mana 2564: floor(2564 x 10 / 100) = 256, + 79 = 335. One real Celestial Strike 502292 at the dummy after the learn; the uncast before phase reads 0 (control). Total of the caster's 562714 mana energize events: 0 before, 335 after."
+    },
+    {
+      "spell": 502292,
+      "name": "Celestial Strike (two mana energize events per cast)",
+      "kind": "metric_delta",
+      "variant": "mana_regen_events",
+      "label_suffix": "mana_regen_events",
+      "quote": "and regenerate $562714s1% of your maximum mana plus $562714m2.",
+      "trigger_spell": 502292,
+      "target": "dummy",
+      "cast_in_before": false,
+      "metric": "spell_energize_count",
+      "fields": {
+        "spell": 562714,
+        "power": 0
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "weapon_set": "Warden",
+      "void_on_cast_failure": true,
+      "observe_source": "562714 Celestial Strike (Base Regen): Effect[0] 137 ENERGIZE_PCT mana BasePoints 9 + 1 = 10% of maximum mana; Effect[1] 30 ENERGIZE mana BasePoints 19 + DieSides 1, RealPointsPerLevel 1.0, BaseLevel = SpellLevel 1, MaxLevel 0: 20 + (60 - 1) = 79 at level 60 (SpellEffectInfo::CalcValue). Live (coa-history, Skzz 502292 at 60, 2026-08-23): two 562714 SPELL_ENERGIZE events per cast, 1173 + 79 (mentor M4-1). Reference max mana 2564: floor(2564 x 10 / 100) = 256, + 79 = 335. One real Celestial Strike 502292 at the dummy after the learn; the uncast before phase reads 0 (control). Count of the caster's 562714 mana energize events: 0 before, 2 after (the percent part and the flat part, as live)."
+    },
+    {
+      "spell": 680822,
+      "name": "Avatar of Vengeance (teleports to the target)",
+      "kind": "metric_delta",
+      "variant": "teleport",
+      "label_suffix": "teleport",
+      "quote": "Transform into an Avatar of Vengeance, teleporting to your target",
+      "trigger_spell": 680822,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "nearest_creature_distance",
+      "fields": {
+        "entry": 36
+      },
+      "before_expected": 20,
+      "expected": 2.8,
+      "tolerance": 0.1,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "weapon_set": "Warden",
+      "void_on_cast_failure": true,
+      "observe_source": "680822 Avatar of Vengeance: AscensionStarcallerAbilities.cpp OnSpellCast casts the teleport 531756 and, at an enemy, the strike DoT 531757 at spell->m_targets.GetUnitTarget(); the contract zeroes Effect[2] (the DBC TARGET_UNIT_TARGET_ANY effect), so the explicit target mask needs TARGET_FLAG_UNIT or Spell::InitExplicitTargets drops the dummy (mentor M4-2). No live event of 531756/531757 (coa-history, 186 logs). Dummy 20 yd away (dummy_distance). 531756 Effect[0] TELEPORT_UNITS TargetA 1 caster, TargetB 65 TARGET_DEST_TARGET_BACK, RadiusIndex 7 = 2 yd, plus the dummy's bounding radius (Spell::SelectImplicitTargetDestTargets): Harvest Golem 36 display 367 BoundingRadius 0.79645, scale 1, so 2.796 yd. nearest_creature_distance (caster to the nearest living creature 36, the dummy, 2D): 20 before the cast, 2.8 (tolerance 0.1) 300 ms after."
+    },
+    {
+      "spell": 680822,
+      "name": "Avatar of Vengeance (strikes an enemy target with 531757)",
+      "kind": "metric_delta",
+      "variant": "strike_dot",
+      "label_suffix": "strike_dot",
+      "quote": "If your target is an enemy, you strike them",
+      "trigger_spell": 680822,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 531757
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "weapon_set": "Warden",
+      "void_on_cast_failure": true,
+      "observe_source": "680822 Avatar of Vengeance: AscensionStarcallerAbilities.cpp OnSpellCast casts the teleport 531756 and, at an enemy, the strike DoT 531757 at spell->m_targets.GetUnitTarget(); the contract zeroes Effect[2] (the DBC TARGET_UNIT_TARGET_ANY effect), so the explicit target mask needs TARGET_FLAG_UNIT or Spell::InitExplicitTargets drops the dummy (mentor M4-2). No live event of 531756/531757 (coa-history, 186 logs). Dummy 20 yd away (dummy_distance). 531757 on the dummy: absent before the cast, present 300 ms after."
+    },
+    {
+      "spell": 680822,
+      "name": "Avatar of Vengeance (strike ticks every 1 sec)",
+      "kind": "metric_delta",
+      "variant": "strike_tick",
+      "label_suffix": "strike_tick",
+      "quote": "per $531757t2 sec",
+      "trigger_spell": 680822,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "aura_amplitude_ms",
+      "fields": {
+        "spell": 531757,
+        "effect": 1
+      },
+      "before_expected": 0,
+      "expected": 1000,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "weapon_set": "Warden",
+      "void_on_cast_failure": true,
+      "observe_source": "680822 Avatar of Vengeance: AscensionStarcallerAbilities.cpp OnSpellCast casts the teleport 531756 and, at an enemy, the strike DoT 531757 at spell->m_targets.GetUnitTarget(); the contract zeroes Effect[2] (the DBC TARGET_UNIT_TARGET_ANY effect), so the explicit target mask needs TARGET_FLAG_UNIT or Spell::InitExplicitTargets drops the dummy (mentor M4-2). No live event of 531756/531757 (coa-history, 186 logs). Dummy 20 yd away (dummy_distance). 531757 Effect[1] aura 3 PERIODIC_DAMAGE, EffectAmplitude 1000 ms ($531757t2; Effect[0] is not an aura). Amplitude on the dummy: 0 before, 1000 after."
+    },
+    {
+      "spell": 680822,
+      "name": "Avatar of Vengeance (strike lasts 8 sec)",
+      "kind": "metric_delta",
+      "variant": "strike_duration",
+      "label_suffix": "strike_duration",
+      "quote": "for $531757d",
+      "trigger_spell": 680822,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 531757
+      },
+      "before_expected": 0,
+      "expected": 7700,
+      "tolerance": 300,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "weapon_set": "Warden",
+      "void_on_cast_failure": true,
+      "observe_source": "680822 Avatar of Vengeance: AscensionStarcallerAbilities.cpp OnSpellCast casts the teleport 531756 and, at an enemy, the strike DoT 531757 at spell->m_targets.GetUnitTarget(); the contract zeroes Effect[2] (the DBC TARGET_UNIT_TARGET_ANY effect), so the explicit target mask needs TARGET_FLAG_UNIT or Spell::InitExplicitTargets drops the dummy (mentor M4-2). No live event of 531756/531757 (coa-history, 186 logs). Dummy 20 yd away (dummy_distance). 531757 DurationIndex 31 = 8000 ms ($531757d). Remaining duration on the dummy: 0 before, 7700 (tolerance 300) 300 ms after the cast."
     }
   ],
   "player_observations": [],
