@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "Fishing events: with the default config no catch starts an event",
   "contract": [
-    "CoA.FishingEvents.Enable defaults to 0 and the coa_fishing_event table ships empty, so open-water catches stay stock: no creature is pulled and no pool appears.",
+    "CoA.FishingEvents.Enable defaults to 0, so open-water catches stay stock even in Elwynn Forest, whose coa_fishing_event rows name Murloc Streamrunner (735) and Floating Debris (180655): no creature is pulled and no pool appears.",
     "hook_fish summons an owned, ready Fishing Bobber (35591) in front of the angler and use_gameobject runs the native catch in GameObject::Use, so the Fishing cast and the water check are not tested."
   ],
   "timeout_ms": 90000,
@@ -134,6 +134,14 @@
       "actor": "angler",
       "metric": "nearby_gameobject_count",
       "entry": 180248,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: no Floating Debris from the Elwynn row appeared",
+      "actor": "angler",
+      "metric": "nearby_gameobject_count",
+      "entry": 180655,
       "equals": 0
     }
   ]
