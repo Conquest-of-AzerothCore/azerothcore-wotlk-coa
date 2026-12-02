@@ -2626,6 +2626,8 @@ Options with a module:
   read, the named point `model` (ADR 0588)
 - [`phase_aura_amounts`](metric_delta_options/phase_aura_amounts.md): an effect amount on a phase or after aura
   fixture, the second named point `phase_steps` (ADR 0585)
+- [`swing_phase_aura_amounts`](metric_delta_options/swing_phase_aura_amounts.md): the `phase_aura_amounts` steps in
+  each auto-attack phase too, opt-in, the named point `attack_phase_steps` (ADR 1470, provisional)
 - [`extra_corpses`](metric_delta_options/extra_corpses.md): more corpse fixtures, each killed by its own setup cast
   in the treatment phase (ADR 0620)
 - [`area_dummies`](metric_delta_options/area_dummies.md): more dummies beside the dummy, struck by an area cast and
