@@ -25637,6 +25637,52 @@
       "before_expected": 0,
       "expected": 1,
       "observe_source": "The drained mana is given to the caster by one energize of 807816 (AscensionStarcallerAbilities.cpp Warden()): one event per Warden's Blade cast (G4, mentor M15-2: the number of gains beside the total of 622)."
+    },
+    {
+      "kind": "flat_chance_rate",
+      "spell": 680771,
+      "name": "Highest Order (Warden's Blade trigger chance +60%)",
+      "variant": "certain_rate",
+      "label_suffix": "certain_rate",
+      "quote": "and increases the chance to trigger Warden's Blade by $s2%.",
+      "chance_pct": 100,
+      "bonus_pct": 60,
+      "talents": [
+        805439,
+        680771
+      ],
+      "trigger_spell": 800506,
+      "trigger_target": "dummy",
+      "cast_wait_ms": 1400,
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 800506,
+        "target": "dummy",
+        "also_spells": [
+          805508
+        ],
+        "critical": true
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 805508
+      },
+      "setup": {
+        "spell": 805439,
+        "target": "caster",
+        "power": 2000,
+        "every": 1
+      },
+      "setup_wait_ms": 1500,
+      "cycles": 200,
+      "unlearned_cycles": 80,
+      "trials_per_cycle": 0.6,
+      "parts": 4,
+      "streams": 1,
+      "observe_source": "680771 Effect[1] aura 107 SPELLMOD_CHANCE_OF_SUCCESS (misc 18) +60 ($s2) on Shadowsong's Mandate 805439 (ProcChance 40): 40 + 60 = 100, so every damaging critical strike triggers Warden's Blade 805508 (AscensionStarcallerEvents.cpp case 805439: damage && crit && Chance(player, id), then Cast(player, target, Highest(player, 805508))). M14-2 route (row 188): natural crits (no crit rating fixture), so the Warden's Blade chain ends on its first non-critical hit; a trial is a critical hit of Sentinel Glaive 800506 or Warden's Blade 805508 at the dummy (trial critical filter + also_spells, ADR 1467 provisional), an event a cast of 805508. Certain chance judged on the pooled trials: one critical trial without its Blade alerts; the Wilson 99% lower bound must reach 0.97 (G-19 band of +60), so at least 215 critical trials with none missing. Control: both talents unlearned (no event, as the 805439 entry's control); the 805439 entry (row 434, 40%) is the arm without 680771. trials_per_cycle 0.25 is a placeholder for c/(1-c) at the natural crit chance c: run the pilot, then set trials from sizing.trials (M7-3) with at least 215 in the treatment. Lot W: the unlearned control needs critical trials of its own and a Warden without Shadowsong's Mandate has a critical chance near 0 (the +15% of 805439 is what makes the hits critical), so both arms carry melee_crit_rating 300 (player_ratings): the control then has trials and no event, the treatment is the same fixture plus the learned talents. Pilot (prove r19 / r20, 4 parts of 300 cycles): 841 and 848 critical trials, 0.70 per cycle, all with their Blade; the control 91 and 94 trials with no event; trials_per_cycle 0.6 is the conservative value of that pilot (M7-3).",
+      "player_ratings": {
+        "melee_crit_rating": 300
+      }
     }
   ],
   "player_observations": [],
