@@ -1405,6 +1405,124 @@
       "void_on_cast_failure": true,
       "cast_power": 2000,
       "observe_source": "Umbral Blade 681565 starts Consume Scattered Stars 804716, whose ticks cast the Scattered Star hit 804995 on the target for each star (AscensionStarcallerAuras.cpp:155-157). A real Starsunder 802473 cast at the dummy applies one star (apply_star entry); the Umbral Blade cast afterwards consumes it: one damage event of 804995 on the dummy. The before phase casts nothing (Umbral Blade is refused without a star, SPELL_FAILED_TARGET_AURASTATE 111): 0 events."
+    },
+    {
+      "spell": 803888,
+      "name": "Aspect of the Stars (shared cooldown read on the other Aspect)",
+      "kind": "metric_delta",
+      "variant": "shared_cooldown",
+      "label_suffix": "shared_cooldown",
+      "quote": "Shares a cooldown with other Aspects.",
+      "trigger_spell": 803888,
+      "learn": [
+        803888,
+        574360
+      ],
+      "target": "caster",
+      "cast_in_before": false,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "cast_power": 2000,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 574360
+      },
+      "before_expected": 0,
+      "expected": 9500,
+      "tolerance": 1500,
+      "void_on_cast_failure": true,
+      "weapon_set": "Warden",
+      "observe_source": "803888 and 574360 (Aspect of the Moonwell) both carry Category 235 with CategoryRecoveryTime 10000 (Spell.dbc). One cast of 803888 is followed 500 ms later by a read of the remaining cooldown of 574360, which was never cast: 0 before the cast (control) and 10000 less the elapsed time after it, expected 9500 within 1500 (Aspect of the Moonwell 574360 shape, lot B)."
+    },
+    {
+      "spell": 803888,
+      "name": "Aspect of the Stars (cast refused after the other Aspect)",
+      "kind": "metric_delta",
+      "variant": "shared_refused",
+      "label_suffix": "shared_refused",
+      "quote": "Shares a cooldown with other Aspects.",
+      "trigger_spell": 803888,
+      "learn": [
+        803888,
+        574360
+      ],
+      "target": "caster",
+      "cast_power": 2000,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 803888
+      },
+      "before_expected": 0,
+      "expected": 67,
+      "setup_casts": [
+        574360
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "weapon_set": "Warden",
+      "observe_source": "803888 and 574360 both carry Category 235 with CategoryRecoveryTime 10000 (Spell.dbc). Without any cast of 574360 the cast of 803888 goes through (cast_failure 0, the control); 574360 is cast for real and 1600 ms later, past the 1000 ms global cooldown category, 803888 is refused with SPELL_FAILED_NOT_READY (67) (Aspect of the Moonwell 574360 shape, lot B)."
+    },
+    {
+      "spell": 801128,
+      "name": "Aspect of the Warden (shared cooldown read on the other Aspect)",
+      "kind": "metric_delta",
+      "variant": "shared_cooldown",
+      "label_suffix": "shared_cooldown",
+      "quote": "Shares a cooldown with other Aspects.",
+      "trigger_spell": 801128,
+      "learn": [
+        801128,
+        574360
+      ],
+      "target": "caster",
+      "cast_in_before": false,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "cast_power": 2000,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 574360
+      },
+      "before_expected": 0,
+      "expected": 9500,
+      "tolerance": 1500,
+      "void_on_cast_failure": true,
+      "weapon_set": "Warden",
+      "observe_source": "801128 and 574360 (Aspect of the Moonwell) both carry Category 235 with CategoryRecoveryTime 10000 (Spell.dbc). One cast of 801128 is followed 500 ms later by a read of the remaining cooldown of 574360, which was never cast: 0 before the cast (control) and 10000 less the elapsed time after it, expected 9500 within 1500 (Aspect of the Moonwell 574360 shape, lot B)."
+    },
+    {
+      "spell": 801128,
+      "name": "Aspect of the Warden (cast refused after the other Aspect)",
+      "kind": "metric_delta",
+      "variant": "shared_refused",
+      "label_suffix": "shared_refused",
+      "quote": "Shares a cooldown with other Aspects.",
+      "trigger_spell": 801128,
+      "learn": [
+        801128,
+        574360
+      ],
+      "target": "caster",
+      "cast_power": 2000,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 801128
+      },
+      "before_expected": 0,
+      "expected": 67,
+      "setup_casts": [
+        574360
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "weapon_set": "Warden",
+      "observe_source": "801128 and 574360 both carry Category 235 with CategoryRecoveryTime 10000 (Spell.dbc). Without any cast of 574360 the cast of 801128 goes through (cast_failure 0, the control); 574360 is cast for real and 1600 ms later, past the 1000 ms global cooldown category, 801128 is refused with SPELL_FAILED_NOT_READY (67) (Aspect of the Moonwell 574360 shape, lot B)."
     }
   ],
   "player_observations": [],
