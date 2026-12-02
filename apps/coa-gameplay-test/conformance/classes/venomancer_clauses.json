@@ -2548,11 +2548,12 @@
       {
         "claim": "and while Locust Swarm is active your summons now gain $s1% increased damage",
         "labels": [
-          "704264 effect_value e0 #1"
+          "704264 behaviour_metric_delta swarm_damage"
         ]
       }
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "H2: 704264 Effect[0] is turned into a dummy aura by AscensionVenomancerContracts.cpp:84-85, leaving the data label \"704264 effect_value e0 #1\" not_measured; dropped on claim 1 for the behaviour label \"704264 behaviour_metric_delta swarm_damage\" (Fungarian 45896 strike 503929 with Locust Swarm 560247 in Beetle Form 803183, ratio 1.30 with 704264 over without), matching claim 0's \"704264 behaviour_metric_delta swarm_haste\"."
   },
   {
     "spell": 704264,
