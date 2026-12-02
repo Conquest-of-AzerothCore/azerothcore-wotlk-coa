@@ -11203,6 +11203,268 @@
       "expire_ms": 13000,
       "void_on_cast_failure": true,
       "observe_source": "707666 (Impcaller aura) Effect[0] SPELL_EFFECT_ASCENSION_APPLY_AURA_TO_SUMMONS aura 133 BasePoints 29 + 1 = 30% ($s1); AscensionXorothSummons.cpp Scale: imp maximum health x 1.3 with 706755. Maximum health of one imp from Call: Hellfire Imp 3000 ms after its cast, before the learn and after it: ratio 1.3."
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "trigger_spell": 524897,
+      "spell": 524897,
+      "name": "Implosion (the imps remain 12 sec)",
+      "variant": "imps_last",
+      "label_suffix": "imps_last",
+      "quote": "beckoning Hellfire Imps to aid you in battle for $d,",
+      "gate_spell": 524897,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 50301
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "after_expiry_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 11200,
+      "expire_ms": 500,
+      "expiry_wait_ms": 1700,
+      "game_time": {
+        "after": [
+          11050,
+          11400
+        ],
+        "expired": [
+          12800,
+          13200
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "524897 Implosion: Effect[0] SPELL_EFFECT_SUMMON of Hellfire Imps 50301, SpellDuration index 29 = 12000 ms ($d); AscensionXorothAbilities.cpp summons 1 + Demonfire consumed imps (704217 Effect[1] aura 107 SPELLMOD_EFFECT1 BasePoints 0 + 1 = 1 per Demonfire, $704217s2), at most 12; Demonfire 500906 is the cast's CasterAuraSpell. Implosion cast at the dummy with 1 Demonfire: 2 imps are owned at 11.2 s and none at 12.9 s after the cast (none before the learn of the spell).",
+      "phase_auras": [
+        [
+          500906,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 0,
+      "learn": []
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "trigger_spell": 524897,
+      "spell": 524897,
+      "name": "Implosion (1 Demonfire consumed: 2 imps)",
+      "variant": "imps_fire1",
+      "label_suffix": "imps_fire1",
+      "quote": "Deals increased damage and increases the amount of imps summoned by $704217s2 for each Demonfire consumed.",
+      "gate_spell": 524897,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 50301
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 13000,
+      "phase_auras": [
+        [
+          500906,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "524897 Implosion: Effect[0] SPELL_EFFECT_SUMMON of Hellfire Imps 50301, SpellDuration index 29 = 12000 ms ($d); AscensionXorothAbilities.cpp summons 1 + Demonfire consumed imps (704217 Effect[1] aura 107 SPELLMOD_EFFECT1 BasePoints 0 + 1 = 1 per Demonfire, $704217s2), at most 12; Demonfire 500906 is the cast's CasterAuraSpell. Demonfire fixture 1 stacks before the cast: 2 imps (1 + 1 x 1), read 800 ms after; none before the spell is learned."
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "trigger_spell": 524897,
+      "spell": 524897,
+      "name": "Implosion (3 Demonfire consumed: 4 imps)",
+      "variant": "imps_fire3",
+      "label_suffix": "imps_fire3",
+      "quote": "Deals increased damage and increases the amount of imps summoned by $704217s2 for each Demonfire consumed.",
+      "gate_spell": 524897,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 50301
+      },
+      "before_expected": 0,
+      "expected": 4,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 13000,
+      "phase_auras": [
+        [
+          500906,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "524897 Implosion: Effect[0] SPELL_EFFECT_SUMMON of Hellfire Imps 50301, SpellDuration index 29 = 12000 ms ($d); AscensionXorothAbilities.cpp summons 1 + Demonfire consumed imps (704217 Effect[1] aura 107 SPELLMOD_EFFECT1 BasePoints 0 + 1 = 1 per Demonfire, $704217s2), at most 12; Demonfire 500906 is the cast's CasterAuraSpell. Demonfire fixture 3 stacks before the cast: 4 imps (1 + 3 x 1), read 800 ms after; none before the spell is learned."
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "trigger_spell": 805074,
+      "spell": 805074,
+      "name": "Call: Hellfire Abyssal (the abyssal remains 15 sec)",
+      "variant": "abyssal_lasts",
+      "label_suffix": "abyssal_lasts",
+      "quote": "The abyssal remains to aid you in battle for $704247d",
+      "gate_spell": 805074,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 50375
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 14200,
+      "expire_ms": 500,
+      "expiry_wait_ms": 1700,
+      "game_time": {
+        "after": [
+          14050,
+          14400
+        ],
+        "expired": [
+          15800,
+          16200
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "805074 Effect[0] SPELL_EFFECT_TRIGGER_SPELL 704247 (Hellfire Abyssal, SPELL_EFFECT_SUMMON of 50375, SpellDuration index 8 = 15000 ms, $704247d); AscensionXorothAbilities.cpp summons it for the spell's duration. The owned Abyssal 50375 reads 1 at 14.2 s and 0 at 15.9 s after the cast (none before the spell is learned). Rage 1000 tenths covers its cost.",
+      "cast_power": 1000,
+      "learn": []
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "trigger_spell": 804169,
+      "spell": 804169,
+      "name": "Curse of Xoroth (the curse lasts 15 sec)",
+      "variant": "curse_lasts",
+      "label_suffix": "curse_lasts",
+      "quote": "Curse an enemy for $d,",
+      "gate_spell": 804169,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 804169,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 14200,
+      "expire_ms": 500,
+      "expiry_wait_ms": 1700,
+      "game_time": {
+        "after": [
+          14050,
+          14400
+        ],
+        "expired": [
+          15800,
+          16200
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "804169 Effect[0] SPELL_EFFECT_APPLY_AURA 3 (periodic damage, amplitude 3000), SpellDuration index 8 = 15000 ms ($d). The aura 804169 of the caster on the dummy reads 1 at 14.2 s and 0 at 15.9 s after the cast, 0 before the spell is learned.",
+      "cast_power": 1000,
+      "learn": []
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "trigger_spell": 804353,
+      "spell": 804169,
+      "name": "Curse of Xoroth (Shieldgore inside the window (11 s) grants Black Shield: 1)",
+      "variant": "shield_in",
+      "label_suffix": "shield_in",
+      "quote": "Your next Shieldgore within $680729d grants you Black Shield,",
+      "gate_spell": 804169,
+      "gate_timing": "start",
+      "learn": [
+        804353
+      ],
+      "setup_casts": [
+        804169
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 11000,
+      "setup_only_after": true,
+      "cast_power": 1000,
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 805680,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 13000,
+      "void_on_cast_failure": true,
+      "observe_source": "804169 Curse of Xoroth tooltip: next Shieldgore within $680729d (680729 SpellDuration index 29 = 12000 ms) grants Black Shield 805680 (AscensionXorothAbilities.cpp: a Curse cast gives the caster the 680729 window aura, Shieldgore 804353 within it casts 805680). The Curse is cast first (after the learn only), Shieldgore 11 s later: Black Shield on the caster reads 1 (0 before: no Curse, no shield)."
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "trigger_spell": 804353,
+      "spell": 804169,
+      "name": "Curse of Xoroth (Shieldgore after the window (13 s) grants Black Shield: 0)",
+      "variant": "shield_out",
+      "label_suffix": "shield_out",
+      "quote": "Your next Shieldgore within $680729d grants you Black Shield,",
+      "gate_spell": 804169,
+      "gate_timing": "start",
+      "learn": [
+        804353
+      ],
+      "setup_casts": [
+        804169
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 13000,
+      "setup_only_after": true,
+      "cast_power": 1000,
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 805680,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 13000,
+      "void_on_cast_failure": true,
+      "observe_source": "804169 Curse of Xoroth tooltip: next Shieldgore within $680729d (680729 SpellDuration index 29 = 12000 ms) grants Black Shield 805680 (AscensionXorothAbilities.cpp: a Curse cast gives the caster the 680729 window aura, Shieldgore 804353 within it casts 805680). The Curse is cast first (after the learn only), Shieldgore 13 s later: Black Shield on the caster reads 0 (0 before: no Curse, no shield)."
     }
   ],
   "player_observations": [],
