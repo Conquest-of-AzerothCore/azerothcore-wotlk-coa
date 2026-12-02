@@ -643,6 +643,20 @@ class RunnerTests(unittest.TestCase):
             with self.subTest(target=target), self.assertRaises(ValueError):
                 run.validate(scenario)
 
+    def test_unit_target_requires_a_scenario_unit(self):
+        scenario = copy.deepcopy(self.scenario)
+        scenario['steps'].append({'action': 'assert', 'actor': 'target', 'metric': 'unit_target',
+                                 'target': 'caster', 'equals': 1})
+        self.assertIs(run.validate(scenario), scenario)
+        for target in (None, 'absent'):
+            scenario = copy.deepcopy(self.scenario)
+            step = {'action': 'assert', 'actor': 'target', 'metric': 'unit_target', 'equals': 0}
+            if target is not None:
+                step['target'] = target
+            scenario['steps'].append(step)
+            with self.subTest(target=target), self.assertRaises(ValueError):
+                run.validate(scenario)
+
     def test_owned_creature_count_creator_filter(self):
         for value in (False, True, None, 0, 1, 'true'):
             scenario = copy.deepcopy(self.scenario)

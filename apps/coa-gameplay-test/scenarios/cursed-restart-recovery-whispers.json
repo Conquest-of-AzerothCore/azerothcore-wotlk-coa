@@ -4,7 +4,7 @@
   "contract": [
     "Issue #10788. After a restart the lanes are rebuilt from the player's own curse auras, parents",
     "first. With self-cast Whispers 901868 and its Visions helper 901860 present when the trial starts,",
-    "the minor lane records Whispers; removing Visions keeps the lane busy until Whispers itself ends."
+    "the nuisance lane records Whispers; removing Visions keeps the lane busy until Whispers itself ends."
   ],
   "timeout_ms": 300000,
   "location": {
@@ -67,7 +67,15 @@
     },
     {
       "action": "console",
-      "command": "coa cursed expect Harnessa minor active 901868"
+      "command": "coa cursed expect Harnessa nuisance active 901868"
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "aura",
+      "spell": 901860,
+      "equals": 1,
+      "label": "the rebuild keeps Whispers' Visions helper 901860"
     },
     {
       "action": "set_aura",
@@ -81,7 +89,7 @@
     },
     {
       "action": "console",
-      "command": "coa cursed expect Harnessa minor active 901868"
+      "command": "coa cursed expect Harnessa nuisance active 901868"
     },
     {
       "action": "set_aura",
@@ -95,7 +103,7 @@
     },
     {
       "action": "console",
-      "command": "coa cursed expect Harnessa minor gap"
+      "command": "coa cursed expect Harnessa nuisance gap"
     }
   ]
 }

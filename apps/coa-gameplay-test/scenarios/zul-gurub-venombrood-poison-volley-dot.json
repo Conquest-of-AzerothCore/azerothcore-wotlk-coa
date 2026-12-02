@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "name": "Zul'Gurub: Razzashi Venombrood's Poison Volley poisons the targets it hits",
+  "contract": [
+    "Round 13 (tester, 2026-12-01): the Razzashi spiders' poison deals no damage. Razzashi Venombrood (14532)",
+    "casts Poison Volley (2118914), whose two effects are dummies; live combat logs of 2026-08-02 show each",
+    "target it hits gaining the Poison Volley aura 2118915 (200 Nature every 3 s on Normal) and taking its",
+    "ticks. Nothing applied 2118915 here, so the volley hit for nothing. A Venombrood fights the hero in",
+    "Zul'Gurub Normal: once it casts the volley, the hero carries 2118915 and takes its periodic damage from",
+    "the Venombrood. Before, the aura never appeared."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "hero",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_health",
+      "actor": "hero",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "teleport",
+      "actor": "hero",
+      "map": 309,
+      "x": -12326.5,
+      "y": -1577.11,
+      "z": 133.588,
+      "o": 0.0,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "label": "Let the hero settle",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the hero is in Zul'Gurub",
+      "actor": "hero",
+      "metric": "map_id",
+      "equals": 309
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Zul'Gurub runs on Normal",
+      "actor": "hero",
+      "metric": "map_difficulty",
+      "equals": 0
+    },
+    {
+      "action": "summon",
+      "label": "A Razzashi Venombrood stands 4 yards in front of the hero",
+      "actor": "hero",
+      "entry": 14532,
+      "as": "venom",
+      "distance": 4,
+      "unowned": true
+    },
+    {
+      "action": "attack",
+      "label": "The hero pulls the Venombrood",
+      "actor": "hero",
+      "target": "venom"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Venombrood fights",
+      "actor": "venom",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Venombrood casts Poison Volley",
+      "actor": "hero",
+      "metric": "spell_go_count",
+      "caster": "venom",
+      "spell": 2118914,
+      "min": 1,
+      "within_ms": 20000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the volley leaves its poison on the hero",
+      "actor": "hero",
+      "metric": "aura",
+      "spell": 2118915,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the poison ticks on the hero",
+      "actor": "hero",
+      "metric": "spell_damage_count",
+      "caster": "venom",
+      "spell": 2118915,
+      "target": "hero",
+      "min": 1,
+      "within_ms": 5000
+    }
+  ]
+}

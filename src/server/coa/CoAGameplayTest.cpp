@@ -4061,6 +4061,8 @@ private:
         }
         if (metric == "victim")
             return unit->GetVictim() == GetUnit(step.get<std::string>("target")) ? 1.0 : 0.0;
+        if (metric == "unit_target")
+            return unit->GetTarget() == GetUnit(step.get<std::string>("target"))->GetGUID() ? 1.0 : 0.0;
         if (metric == "has_redirects")
             return unit->GetThreatMgr().HasRedirects() ? 1.0 : 0.0;
         if (metric == "player_name")

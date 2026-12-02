@@ -1,0 +1,425 @@
+{
+  "schema": 1,
+  "name": "Mercenary for Hire!: a Criminal kill is announced to the victim's zone as Criminal Intent",
+  "contract": [
+    "When a Mercenary kill earns the 8 minute Criminal: Blood On Your Hands 9930873, every player in the",
+    "victim's zone gets the system line '<icon> [Criminal Intent] <icon> Killer has slain Victim near you at",
+    "<area>!'. The icon is 9930872 Criminal Intent's Achievement_Boss_EdwinVancleef. The PR author's rulings",
+    "(2026-12-01): only kills that give the 8 minute Criminal, the killer always red and the victim always",
+    "blue, plain orange [Criminal Intent], both factions and everyone in that zone, the killer and victim too.",
+    "d97d1a and 15a6ca were measured from the PR author's screenshot of original Ascension; the red",
+    "ff0000 (hostile nameplate red) is the PR author's ruling (2026-12-01).",
+    "A War Mode Human attacks a High-Risk Human Mercenary at Jerod's Landing (area 797 of Elwynn Forest by",
+    "map 0005032 and AreaTable.dbc), which kills it in self-defence: no line. The Mercenary then strikes and",
+    "kills a second War Mode Human: a witness there, the killer and the victim get the line. A player left in",
+    "Stormwind City, another zone of the same map, gets nothing. Player names are generated, so the checks",
+    "cover the line around them."
+  ],
+  "timeout_ms": 180000,
+  "players": [
+    {
+      "id": "mercenary",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "melee_hit_rating": 600,
+      "expertise_rating": 600
+    },
+    {
+      "id": "defender",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "melee_hit_rating": 600,
+      "expertise_rating": 600
+    },
+    {
+      "id": "innocent",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "melee_hit_rating": 600,
+      "expertise_rating": 600
+    },
+    {
+      "id": "witness",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "melee_hit_rating": 600,
+      "expertise_rating": 600
+    },
+    {
+      "id": "faraway",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "melee_hit_rating": 600,
+      "expertise_rating": 600
+    }
+  ],
+  "location": {
+    "map": 0,
+    "x": -8809.6,
+    "y": 625.0,
+    "z": 94.979,
+    "o": 2.1
+  },
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login scripts settle",
+      "ms": 3000
+    },
+    {
+      "action": "cast",
+      "actor": "defender",
+      "spell": 84420
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the defender is in War Mode",
+      "actor": "defender",
+      "metric": "aura",
+      "spell": 1004119,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "cast",
+      "actor": "innocent",
+      "spell": 84420
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the innocent is in War Mode",
+      "actor": "innocent",
+      "metric": "aura",
+      "spell": 1004119,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "cast",
+      "actor": "mercenary",
+      "spell": 84421
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Mercenary-to-be is in High-Risk",
+      "actor": "mercenary",
+      "metric": "aura",
+      "spell": 1004019,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "wait",
+      "label": "Let the ruleset spell's global cooldown pass",
+      "ms": 2000
+    },
+    {
+      "action": "cast",
+      "actor": "mercenary",
+      "spell": 9930874
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: and takes up Mercenary for Hire!",
+      "actor": "mercenary",
+      "metric": "aura",
+      "spell": 9930874,
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "teleport",
+      "actor": "mercenary",
+      "map": 0,
+      "x": -9918.7,
+      "y": -216.7,
+      "z": 53.5,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "defender",
+      "map": 0,
+      "x": -9916.7,
+      "y": -216.7,
+      "z": 53.5,
+      "o": 3.14159
+    },
+    {
+      "action": "teleport",
+      "actor": "innocent",
+      "map": 0,
+      "x": -9916.7,
+      "y": -214.7,
+      "z": 53.5,
+      "o": 3.14159
+    },
+    {
+      "action": "teleport",
+      "actor": "witness",
+      "map": 0,
+      "x": -9920.7,
+      "y": -214.7,
+      "z": 53.5,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "label": "Let everyone arrive at Jerod's Landing",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Stormwind City is another zone on the same map",
+      "actor": "faraway",
+      "metric": "map_id",
+      "equals": 0
+    },
+    {
+      "action": "set_health",
+      "actor": "mercenary",
+      "maximum": 1000000,
+      "value": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "defender",
+      "maximum": 1000000,
+      "value": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "innocent",
+      "maximum": 1000000,
+      "value": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "witness",
+      "maximum": 1000000,
+      "value": 1000000
+    },
+    {
+      "action": "set_combat_avoidance",
+      "actor": "mercenary",
+      "dodge": 0,
+      "parry": 0
+    },
+    {
+      "action": "set_combat_avoidance",
+      "actor": "defender",
+      "dodge": 0,
+      "parry": 0
+    },
+    {
+      "action": "set_combat_avoidance",
+      "actor": "innocent",
+      "dodge": 0,
+      "parry": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "defender",
+      "metric": "melee_damage_count",
+      "save_as": "first_swings"
+    },
+    {
+      "action": "attack",
+      "label": "The defender attacks the Mercenary first",
+      "actor": "defender",
+      "target": "mercenary"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the defender's hits land",
+      "actor": "defender",
+      "metric": "melee_damage_count",
+      "relative_to": "first_swings",
+      "min": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "snapshot",
+      "actor": "mercenary",
+      "metric": "melee_damage_count",
+      "save_as": "defence_swings"
+    },
+    {
+      "action": "attack",
+      "label": "The Mercenary defends itself",
+      "actor": "mercenary",
+      "target": "defender"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Mercenary's hits land",
+      "actor": "mercenary",
+      "metric": "melee_damage_count",
+      "relative_to": "defence_swings",
+      "min": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "set_health",
+      "actor": "defender",
+      "value": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Mercenary kills its attacker",
+      "actor": "defender",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 6000
+    },
+    {
+      "action": "stop_attack",
+      "actor": "mercenary"
+    },
+    {
+      "action": "stop_attack",
+      "actor": "defender"
+    },
+    {
+      "action": "wait",
+      "label": "Give a wrong announcement time to arrive",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: a kill in self-defence gives no Criminal",
+      "actor": "mercenary",
+      "metric": "aura",
+      "spell": 9930873,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: a kill in self-defence is not announced",
+      "actor": "witness",
+      "metric": "system_message_contains",
+      "text": "[Criminal Intent]",
+      "equals": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "mercenary",
+      "metric": "melee_damage_count",
+      "save_as": "crime_swings"
+    },
+    {
+      "action": "attack",
+      "label": "The Mercenary strikes the innocent first",
+      "actor": "mercenary",
+      "target": "innocent"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Mercenary's hits land",
+      "actor": "mercenary",
+      "metric": "melee_damage_count",
+      "relative_to": "crime_swings",
+      "min": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "set_health",
+      "actor": "innocent",
+      "value": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Mercenary kills the innocent",
+      "actor": "innocent",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 6000
+    },
+    {
+      "action": "stop_attack",
+      "actor": "mercenary"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the kill gives the 8 minute Criminal",
+      "actor": "mercenary",
+      "metric": "aura_duration_ms",
+      "spell": 9930873,
+      "min": 470000,
+      "max": 480000,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the line opens with the icon and orange Criminal Intent",
+      "actor": "witness",
+      "metric": "system_message_contains",
+      "text": "|TInterface\\Icons\\Achievement_Boss_EdwinVancleef:0|t |cffd97d1a[Criminal Intent]|r |T",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: then the icon again and the red killer",
+      "actor": "witness",
+      "metric": "system_message_contains",
+      "text": "|cffd97d1a[Criminal Intent]|r |TInterface\\Icons\\Achievement_Boss_EdwinVancleef:0|t |cffff0000",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the killer has slain the blue victim",
+      "actor": "witness",
+      "metric": "system_message_contains",
+      "text": "|r has slain |cff15a6ca",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: near the victim's subzone",
+      "actor": "witness",
+      "metric": "system_message_contains",
+      "text": "|r near you at Jerod's Landing!",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the killer hears it too",
+      "actor": "mercenary",
+      "metric": "system_message_contains",
+      "text": "|cffd97d1a[Criminal Intent]|r |TInterface\\Icons\\Achievement_Boss_EdwinVancleef:0|t |cffff0000",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the victim hears it too",
+      "actor": "innocent",
+      "metric": "system_message_contains",
+      "text": "|cffd97d1a[Criminal Intent]|r |TInterface\\Icons\\Achievement_Boss_EdwinVancleef:0|t |cffff0000",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "wait",
+      "label": "Give a wrong announcement time to reach Stormwind",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: another zone hears nothing",
+      "actor": "faraway",
+      "metric": "system_message_contains",
+      "text": "[Criminal Intent]",
+      "equals": 0
+    }
+  ]
+}

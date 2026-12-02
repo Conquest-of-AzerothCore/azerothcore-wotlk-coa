@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "name": "Qiraji Stinger is not in the Valley of Trials (#9746, #12588)",
+  "contract": "#9746, #12588 and #12668 found the Worldforged pickup Stinger (gameobject 95938, Qiraji Stinger item 515380, level 52) in the Valley of Trials at guid 6942050 (-680.1, -4319.8, 46.966), a level 1-10 zone. That spawn is removed until its live position is known. Expected: guid 6942050 is not spawned and the Un'Goro Crater spawn 6942049 (-7826.1, -1305, -271.62) remains.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 1,
+    "x": -680.1,
+    "y": -4319.8,
+    "z": 47.5,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 2,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "DISCRIMINATING: the Valley of Trials Stinger is not spawned",
+      "metric": "spawn_active",
+      "spawn": 6942050,
+      "equals": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": -7826.1,
+      "y": -1305,
+      "z": -271.0,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "CONTROL: the Un'Goro Crater Stinger remains spawned",
+      "metric": "spawn_active",
+      "spawn": 6942049,
+      "equals": 1
+    }
+  ]
+}
