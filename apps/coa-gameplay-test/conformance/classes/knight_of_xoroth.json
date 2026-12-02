@@ -11632,6 +11632,40 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "AscensionXorothSummons.cpp: every Hellfire Imp 50301 registers GetThreatMgr().RegisterRedirectThreat(706571, owner, 100) at summon (100% of its threat goes to the owner). Reaper threat_redirect precedent (ADR 1401 shape). Control phase: no imp, the dummy's threat on the caster reads 0. Treatment: one real imp; after the casts and 4000 ms, with imp damage landed (owned_damage_landed least 1), the dummy's threat on the caster is at least 1."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 805677,
+      "name": "Sacrificial Circle (a sacrificed imp leaves a corpse)",
+      "variant": "corpse",
+      "label_suffix": "corpse",
+      "quote": "Hellfire Imps sacrificed in this way leave behind corpses.",
+      "target": "caster",
+      "trigger_spell": 805677,
+      "cast_in_before": false,
+      "learn": [
+        805677,
+        804883
+      ],
+      "setup_casts": [
+        804883
+      ],
+      "setup_in_before": true,
+      "setup_wait_ms": 2500,
+      "caster_health_pct": 50,
+      "disable_regeneration": true,
+      "metric": "nearby_creature_count",
+      "fields": {
+        "entry": 50301,
+        "dead": true
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 13000,
+      "void_on_cast_failure": true,
+      "observe_source": "805677 Effect[0] SPELL_EFFECT_TRIGGER_SPELL 706752 on every owned Hellfire Imp 50301 within the radius (AscensionXorothSummons.cpp Sacrifice: the imp is killed by the cast and stays in the world as a creature corpse). The dead creatures of entry 50301 near the caster read 0 before the cast (the imp of the before phase is alive, then gone at its 12 s expiry) and 1 after the sacrifice of one imp."
     }
   ],
   "player_observations": [],
