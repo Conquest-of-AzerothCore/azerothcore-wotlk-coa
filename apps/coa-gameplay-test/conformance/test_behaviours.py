@@ -14222,6 +14222,8 @@ from test_fixed_count_swing import FixedCountSwingTests  # noqa: E402,F401
 from test_cost_gate_relocate import CostGateRelocateBeforeAttemptTests  # noqa: E402,F401
 from test_cost_gate_aura_removal import CostGateCooldownOnEventTests  # noqa: E402,F401
 from test_cost_gate_cast_end import CostGateCooldownFromCastEndTests  # noqa: E402,F401
+from test_cooldown_trial_stop_attack import CooldownTrialStopAttackTests  # noqa: E402,F401
+from test_crit_rate_cast_spell import CritRateCastSpellTests  # noqa: E402,F401
 from test_crit_rate_refresh import CritRateRefreshTests  # noqa: E402,F401
 from test_crit_rate_target_state import CritRateTargetStateTests  # noqa: E402,F401
 from test_p5_link_labels import P5LinkLabelTests  # noqa: E402,F401
