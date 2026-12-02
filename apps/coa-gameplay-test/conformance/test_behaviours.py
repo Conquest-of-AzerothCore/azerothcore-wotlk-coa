@@ -6439,6 +6439,7 @@ class CastConditionScenarioTests(unittest.TestCase):
             cast_condition_scenario(CLASS_FILE, cast_condition_spec(entry))
         for bad in (
             {**entry, 'blocked_result': SPELL_FAILED_ONLY_OUTDOORS},
+            {**entry, 'target': 'dummy'},
             {**entry, 'dead_target': True},
             {**entry, 'target': 'ally', 'dead_target': 1},
             {**divine_charge_cast_condition_entry(), 'dead_target': True},

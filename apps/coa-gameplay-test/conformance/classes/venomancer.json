@@ -19489,7 +19489,7 @@
       "wait_ms": 1500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Widowmaker 573342 (rank 9 of the chain 804961 -> 573342, learned at level 58; SpellLevel 58, MaxLevel 64): Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE Shadow, BasePoints 605 + die 43 + 6.98 per level over BaseLevel 58, Speed 45; CasterAuraSpell Brood Mark 804972 (set in the phase as a precondition fixture); class coefficient 0.45 (AscensionVenomancerData.h:158, 0 at the reference spell power); the Brood Mark multiplier (1, 1.25, 1.60, 2.05, 2.60, 3.50) is AscensionVenomancer.cpp:244-248. EXPECTED RANGE (owner ruling O-14 keeps the server; mentor decision D-28): the server's own amount, not the printed 605 inside a 5% window. DBC /srv/coa/server-data/dbc Spell.dbc 573342 Effect[0]: BasePoints 605, RealPointsPerLevel 6.98333, DieSides 43, BaseLevel 58, SpellLevel 58, MaxLevel 64; the test character is level 60 (class file level). SpellEffectInfo::CalcValue (SpellInfo.cpp:480-517): per-level points int((60 - 58) x 6.98333) = 13, then a roll of 1 to 43, so one hit before the Marks is 605 + 13 + 1..43 = 619 to 661. Spell power 0 at the reference stats (coefficient 0.45 x 0), no level curve (573342 is not in AscensionScalingBaseData). Mark multiplier BroodMultiplier (AscensionVenomancer.cpp:247-251), effectiveness 0: x1.25 here. Band: floor(619 x 1.25) = 773 to ceil(661 x 1.25) = 827 (rounded outward to whole points; the damage read is an integer), expected 800 (the mean hit 640), so every die roll lands inside and a correct server never alerts; no Mark count overlaps the next band (1 Mark tops at 827, 2 Marks start at 990), a missing effect reads 0 and an effect applied twice reads about twice the lower bound, both outside. The printed text value (605 + $sps x 0.45) x multiplier omits the 13 per-level points and the die (the printed value is below the server range); that is the ruled client-text item (O-14, with O-7 and O-11): the unprinted per-level points wait for the later text alignment. The damage of 573342 on the dummy is read 1500 ms after one real cast with 1 Brood Mark (precondition fixture) and the no-resist aura 823764; the read before the cast is 0 (control). Reference search 2026-12-01 (coa-history spell 573342 and 800884, 186 logs): 573342: 0 events; 800884: SPELL_AURA_APPLIED 1 in 1 log (the healing reduction exists in play); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Widowmaker 804961 (rank 1) \"Inject shadow venom into an enemy, dealing Shadow damage and reducing their healing received by 50% for 8 seconds. 1 Mark: 55 + 56.25% shadow SP\" (rank 1 figures, older state); the installed /srv/coa/server-data/dbc Spell.dbc governs. Reg's Test Aura 984954 (Effect[1] aura 57 SPELL_AURA_MOD_SPELL_CRIT_CHANCE -1000%, precondition fixture) is set in each phase so the DmgClass 1 Shadow hit cannot critically strike (0% residual crit chance)."
+      "observe_source": "Widowmaker 573342 (rank 9 of the chain 804961 -> 573342, learned at level 58; SpellLevel 58, MaxLevel 64): Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE Shadow, BasePoints 605 + die 43 + 6.98 per level over BaseLevel 58, Speed 45; CasterAuraSpell Brood Mark 804972 (set in the phase as a precondition fixture); class coefficient 0.45 (AscensionVenomancerData.h:158, 0 at the reference spell power); the Brood Mark multiplier (1, 1.25, 1.60, 2.05, 2.60, 3.50) is AscensionVenomancer.cpp:244-248. EXPECTED RANGE (owner ruling O-14 keeps the server; mentor decision D-28): the server's own amount, not the printed 605 inside a 5% window. DBC /srv/coa/server-data/dbc Spell.dbc 573342 Effect[0]: BasePoints 605, RealPointsPerLevel 6.98333, DieSides 43, BaseLevel 58, SpellLevel 58, MaxLevel 64; the test character is level 60 (class file level). SpellEffectInfo::CalcValue (SpellInfo.cpp:480-517): per-level points int((60 - 58) x 6.98333) = 13, then a roll of 1 to 43, so one hit before the Marks is 605 + 13 + 1..43 = 619 to 661. Spell power 0 at the reference stats (coefficient 0.45 x 0), no level curve (573342 is not in AscensionScalingBaseData). Mark multiplier BroodMultiplier (AscensionVenomancer.cpp:247-251), effectiveness 0: x1.25 here. Band: floor(619 x 1.25) = 773 to ceil(661 x 1.25) = 827 (rounded outward to whole points; the damage read is an integer), expected 800 (the mean hit 640), so every die roll lands inside and a correct server never alerts; no Mark count overlaps the next band (1 Mark tops at 827, 2 Marks start at 990), a missing effect reads 0 and an effect applied twice reads about twice the lower bound, both outside. The printed text value (605 + $sps x 0.45) x multiplier omits the 13 per-level points and the die (the printed value is below the server range); that is the ruled client-text item (O-14, with O-7 and O-11): the unprinted per-level points wait for the later text alignment. The damage of 573342 on the dummy is read 1500 ms after one real cast with 1 Brood Mark (precondition fixture) and the no-resist aura 823764; the read before the cast is 0 (control). Reference search 2026-12-01 (coa-history spell 573342 and 800884, 186 logs): 573342: 0 events; 800884: SPELL_AURA_APPLIED 1 in 1 log (the healing reduction exists in play); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Widowmaker 804961 (rank 1) \"Inject shadow venom into an enemy, dealing Shadow damage and reducing their healing received by 50% for 8 seconds. 1 Mark: 55 + 56.25% shadow SP\" (rank 1 figures, older state); the installed /srv/coa/server-data/dbc Spell.dbc governs. Reg's Test Aura 984954 (Effect[0] aura 52 SPELL_AURA_MOD_CRIT_PCT +101% and Effect[1] aura 57 SPELL_AURA_MOD_SPELL_CRIT_CHANCE -1000%, summed to -899% in StatSystem.cpp:1022, precondition fixture) is set in each phase so the DmgClass 1 Shadow hit cannot critically strike (0% residual crit chance)."
     },
     {
       "spell": 573342,
@@ -19541,7 +19541,7 @@
       "wait_ms": 1500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Widowmaker 573342 (rank 9 of the chain 804961 -> 573342, learned at level 58; SpellLevel 58, MaxLevel 64): Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE Shadow, BasePoints 605 + die 43 + 6.98 per level over BaseLevel 58, Speed 45; CasterAuraSpell Brood Mark 804972 (set in the phase as a precondition fixture); class coefficient 0.45 (AscensionVenomancerData.h:158, 0 at the reference spell power); the Brood Mark multiplier (1, 1.25, 1.60, 2.05, 2.60, 3.50) is AscensionVenomancer.cpp:244-248. EXPECTED RANGE (owner ruling O-14 keeps the server; mentor decision D-28): the server's own amount, not the printed 605 inside a 5% window. DBC /srv/coa/server-data/dbc Spell.dbc 573342 Effect[0]: BasePoints 605, RealPointsPerLevel 6.98333, DieSides 43, BaseLevel 58, SpellLevel 58, MaxLevel 64; the test character is level 60 (class file level). SpellEffectInfo::CalcValue (SpellInfo.cpp:480-517): per-level points int((60 - 58) x 6.98333) = 13, then a roll of 1 to 43, so one hit before the Marks is 605 + 13 + 1..43 = 619 to 661. Spell power 0 at the reference stats (coefficient 0.45 x 0), no level curve (573342 is not in AscensionScalingBaseData). Mark multiplier BroodMultiplier (AscensionVenomancer.cpp:247-251), effectiveness 0: x1.6 here. Band: floor(619 x 1.6) = 990 to ceil(661 x 1.6) = 1058 (rounded outward to whole points; the damage read is an integer), expected 1024 (the mean hit 640), so every die roll lands inside and a correct server never alerts; no Mark count overlaps the next band (1 Mark tops at 827, 2 Marks start at 990), a missing effect reads 0 and an effect applied twice reads about twice the lower bound, both outside. The printed text value (605 + $sps x 0.45) x multiplier omits the 13 per-level points and the die (the printed value is below the server range); that is the ruled client-text item (O-14, with O-7 and O-11): the unprinted per-level points wait for the later text alignment. The damage of 573342 on the dummy is read 1500 ms after one real cast with 2 Brood Marks (precondition fixture) and the no-resist aura 823764; the read before the cast is 0 (control). Reference search 2026-12-01 (coa-history spell 573342 and 800884, 186 logs): 573342: 0 events; 800884: SPELL_AURA_APPLIED 1 in 1 log (the healing reduction exists in play); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Widowmaker 804961 (rank 1) \"Inject shadow venom into an enemy, dealing Shadow damage and reducing their healing received by 50% for 8 seconds. 1 Mark: 55 + 56.25% shadow SP\" (rank 1 figures, older state); the installed /srv/coa/server-data/dbc Spell.dbc governs. Reg's Test Aura 984954 (Effect[1] aura 57 SPELL_AURA_MOD_SPELL_CRIT_CHANCE -1000%, precondition fixture) is set in each phase so the DmgClass 1 Shadow hit cannot critically strike (0% residual crit chance)."
+      "observe_source": "Widowmaker 573342 (rank 9 of the chain 804961 -> 573342, learned at level 58; SpellLevel 58, MaxLevel 64): Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE Shadow, BasePoints 605 + die 43 + 6.98 per level over BaseLevel 58, Speed 45; CasterAuraSpell Brood Mark 804972 (set in the phase as a precondition fixture); class coefficient 0.45 (AscensionVenomancerData.h:158, 0 at the reference spell power); the Brood Mark multiplier (1, 1.25, 1.60, 2.05, 2.60, 3.50) is AscensionVenomancer.cpp:244-248. EXPECTED RANGE (owner ruling O-14 keeps the server; mentor decision D-28): the server's own amount, not the printed 605 inside a 5% window. DBC /srv/coa/server-data/dbc Spell.dbc 573342 Effect[0]: BasePoints 605, RealPointsPerLevel 6.98333, DieSides 43, BaseLevel 58, SpellLevel 58, MaxLevel 64; the test character is level 60 (class file level). SpellEffectInfo::CalcValue (SpellInfo.cpp:480-517): per-level points int((60 - 58) x 6.98333) = 13, then a roll of 1 to 43, so one hit before the Marks is 605 + 13 + 1..43 = 619 to 661. Spell power 0 at the reference stats (coefficient 0.45 x 0), no level curve (573342 is not in AscensionScalingBaseData). Mark multiplier BroodMultiplier (AscensionVenomancer.cpp:247-251), effectiveness 0: x1.6 here. Band: floor(619 x 1.6) = 990 to ceil(661 x 1.6) = 1058 (rounded outward to whole points; the damage read is an integer), expected 1024 (the mean hit 640), so every die roll lands inside and a correct server never alerts; no Mark count overlaps the next band (1 Mark tops at 827, 2 Marks start at 990), a missing effect reads 0 and an effect applied twice reads about twice the lower bound, both outside. The printed text value (605 + $sps x 0.45) x multiplier omits the 13 per-level points and the die (the printed value is below the server range); that is the ruled client-text item (O-14, with O-7 and O-11): the unprinted per-level points wait for the later text alignment. The damage of 573342 on the dummy is read 1500 ms after one real cast with 2 Brood Marks (precondition fixture) and the no-resist aura 823764; the read before the cast is 0 (control). Reference search 2026-12-01 (coa-history spell 573342 and 800884, 186 logs): 573342: 0 events; 800884: SPELL_AURA_APPLIED 1 in 1 log (the healing reduction exists in play); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Widowmaker 804961 (rank 1) \"Inject shadow venom into an enemy, dealing Shadow damage and reducing their healing received by 50% for 8 seconds. 1 Mark: 55 + 56.25% shadow SP\" (rank 1 figures, older state); the installed /srv/coa/server-data/dbc Spell.dbc governs. Reg's Test Aura 984954 (Effect[0] aura 52 SPELL_AURA_MOD_CRIT_PCT +101% and Effect[1] aura 57 SPELL_AURA_MOD_SPELL_CRIT_CHANCE -1000%, summed to -899% in StatSystem.cpp:1022, precondition fixture) is set in each phase so the DmgClass 1 Shadow hit cannot critically strike (0% residual crit chance)."
     },
     {
       "spell": 573342,
@@ -19593,7 +19593,7 @@
       "wait_ms": 1500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Widowmaker 573342 (rank 9 of the chain 804961 -> 573342, learned at level 58; SpellLevel 58, MaxLevel 64): Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE Shadow, BasePoints 605 + die 43 + 6.98 per level over BaseLevel 58, Speed 45; CasterAuraSpell Brood Mark 804972 (set in the phase as a precondition fixture); class coefficient 0.45 (AscensionVenomancerData.h:158, 0 at the reference spell power); the Brood Mark multiplier (1, 1.25, 1.60, 2.05, 2.60, 3.50) is AscensionVenomancer.cpp:244-248. EXPECTED RANGE (owner ruling O-14 keeps the server; mentor decision D-28): the server's own amount, not the printed 605 inside a 5% window. DBC /srv/coa/server-data/dbc Spell.dbc 573342 Effect[0]: BasePoints 605, RealPointsPerLevel 6.98333, DieSides 43, BaseLevel 58, SpellLevel 58, MaxLevel 64; the test character is level 60 (class file level). SpellEffectInfo::CalcValue (SpellInfo.cpp:480-517): per-level points int((60 - 58) x 6.98333) = 13, then a roll of 1 to 43, so one hit before the Marks is 605 + 13 + 1..43 = 619 to 661. Spell power 0 at the reference stats (coefficient 0.45 x 0), no level curve (573342 is not in AscensionScalingBaseData). Mark multiplier BroodMultiplier (AscensionVenomancer.cpp:247-251), effectiveness 0: x2.05 here. Band: floor(619 x 2.05) = 1268 to ceil(661 x 2.05) = 1356 (rounded outward to whole points; the damage read is an integer), expected 1312 (the mean hit 640), so every die roll lands inside and a correct server never alerts; no Mark count overlaps the next band (1 Mark tops at 827, 2 Marks start at 990), a missing effect reads 0 and an effect applied twice reads about twice the lower bound, both outside. The printed text value (605 + $sps x 0.45) x multiplier omits the 13 per-level points and the die (the printed value is below the server range); that is the ruled client-text item (O-14, with O-7 and O-11): the unprinted per-level points wait for the later text alignment. The damage of 573342 on the dummy is read 1500 ms after one real cast with 3 Brood Marks (precondition fixture) and the no-resist aura 823764; the read before the cast is 0 (control). Reference search 2026-12-01 (coa-history spell 573342 and 800884, 186 logs): 573342: 0 events; 800884: SPELL_AURA_APPLIED 1 in 1 log (the healing reduction exists in play); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Widowmaker 804961 (rank 1) \"Inject shadow venom into an enemy, dealing Shadow damage and reducing their healing received by 50% for 8 seconds. 1 Mark: 55 + 56.25% shadow SP\" (rank 1 figures, older state); the installed /srv/coa/server-data/dbc Spell.dbc governs. Reg's Test Aura 984954 (Effect[1] aura 57 SPELL_AURA_MOD_SPELL_CRIT_CHANCE -1000%, precondition fixture) is set in each phase so the DmgClass 1 Shadow hit cannot critically strike (0% residual crit chance)."
+      "observe_source": "Widowmaker 573342 (rank 9 of the chain 804961 -> 573342, learned at level 58; SpellLevel 58, MaxLevel 64): Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE Shadow, BasePoints 605 + die 43 + 6.98 per level over BaseLevel 58, Speed 45; CasterAuraSpell Brood Mark 804972 (set in the phase as a precondition fixture); class coefficient 0.45 (AscensionVenomancerData.h:158, 0 at the reference spell power); the Brood Mark multiplier (1, 1.25, 1.60, 2.05, 2.60, 3.50) is AscensionVenomancer.cpp:244-248. EXPECTED RANGE (owner ruling O-14 keeps the server; mentor decision D-28): the server's own amount, not the printed 605 inside a 5% window. DBC /srv/coa/server-data/dbc Spell.dbc 573342 Effect[0]: BasePoints 605, RealPointsPerLevel 6.98333, DieSides 43, BaseLevel 58, SpellLevel 58, MaxLevel 64; the test character is level 60 (class file level). SpellEffectInfo::CalcValue (SpellInfo.cpp:480-517): per-level points int((60 - 58) x 6.98333) = 13, then a roll of 1 to 43, so one hit before the Marks is 605 + 13 + 1..43 = 619 to 661. Spell power 0 at the reference stats (coefficient 0.45 x 0), no level curve (573342 is not in AscensionScalingBaseData). Mark multiplier BroodMultiplier (AscensionVenomancer.cpp:247-251), effectiveness 0: x2.05 here. Band: floor(619 x 2.05) = 1268 to ceil(661 x 2.05) = 1356 (rounded outward to whole points; the damage read is an integer), expected 1312 (the mean hit 640), so every die roll lands inside and a correct server never alerts; no Mark count overlaps the next band (1 Mark tops at 827, 2 Marks start at 990), a missing effect reads 0 and an effect applied twice reads about twice the lower bound, both outside. The printed text value (605 + $sps x 0.45) x multiplier omits the 13 per-level points and the die (the printed value is below the server range); that is the ruled client-text item (O-14, with O-7 and O-11): the unprinted per-level points wait for the later text alignment. The damage of 573342 on the dummy is read 1500 ms after one real cast with 3 Brood Marks (precondition fixture) and the no-resist aura 823764; the read before the cast is 0 (control). Reference search 2026-12-01 (coa-history spell 573342 and 800884, 186 logs): 573342: 0 events; 800884: SPELL_AURA_APPLIED 1 in 1 log (the healing reduction exists in play); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Widowmaker 804961 (rank 1) \"Inject shadow venom into an enemy, dealing Shadow damage and reducing their healing received by 50% for 8 seconds. 1 Mark: 55 + 56.25% shadow SP\" (rank 1 figures, older state); the installed /srv/coa/server-data/dbc Spell.dbc governs. Reg's Test Aura 984954 (Effect[0] aura 52 SPELL_AURA_MOD_CRIT_PCT +101% and Effect[1] aura 57 SPELL_AURA_MOD_SPELL_CRIT_CHANCE -1000%, summed to -899% in StatSystem.cpp:1022, precondition fixture) is set in each phase so the DmgClass 1 Shadow hit cannot critically strike (0% residual crit chance)."
     },
     {
       "spell": 573342,
@@ -19645,7 +19645,7 @@
       "wait_ms": 1500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Widowmaker 573342 (rank 9 of the chain 804961 -> 573342, learned at level 58; SpellLevel 58, MaxLevel 64): Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE Shadow, BasePoints 605 + die 43 + 6.98 per level over BaseLevel 58, Speed 45; CasterAuraSpell Brood Mark 804972 (set in the phase as a precondition fixture); class coefficient 0.45 (AscensionVenomancerData.h:158, 0 at the reference spell power); the Brood Mark multiplier (1, 1.25, 1.60, 2.05, 2.60, 3.50) is AscensionVenomancer.cpp:244-248. EXPECTED RANGE (owner ruling O-14 keeps the server; mentor decision D-28): the server's own amount, not the printed 605 inside a 5% window. DBC /srv/coa/server-data/dbc Spell.dbc 573342 Effect[0]: BasePoints 605, RealPointsPerLevel 6.98333, DieSides 43, BaseLevel 58, SpellLevel 58, MaxLevel 64; the test character is level 60 (class file level). SpellEffectInfo::CalcValue (SpellInfo.cpp:480-517): per-level points int((60 - 58) x 6.98333) = 13, then a roll of 1 to 43, so one hit before the Marks is 605 + 13 + 1..43 = 619 to 661. Spell power 0 at the reference stats (coefficient 0.45 x 0), no level curve (573342 is not in AscensionScalingBaseData). Mark multiplier BroodMultiplier (AscensionVenomancer.cpp:247-251), effectiveness 0: x2.6 here. Band: floor(619 x 2.6) = 1609 to ceil(661 x 2.6) = 1719 (rounded outward to whole points; the damage read is an integer), expected 1664 (the mean hit 640), so every die roll lands inside and a correct server never alerts; no Mark count overlaps the next band (1 Mark tops at 827, 2 Marks start at 990), a missing effect reads 0 and an effect applied twice reads about twice the lower bound, both outside. The printed text value (605 + $sps x 0.45) x multiplier omits the 13 per-level points and the die (the printed value is below the server range); that is the ruled client-text item (O-14, with O-7 and O-11): the unprinted per-level points wait for the later text alignment. The damage of 573342 on the dummy is read 1500 ms after one real cast with 4 Brood Marks (precondition fixture) and the no-resist aura 823764; the read before the cast is 0 (control). Reference search 2026-12-01 (coa-history spell 573342 and 800884, 186 logs): 573342: 0 events; 800884: SPELL_AURA_APPLIED 1 in 1 log (the healing reduction exists in play); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Widowmaker 804961 (rank 1) \"Inject shadow venom into an enemy, dealing Shadow damage and reducing their healing received by 50% for 8 seconds. 1 Mark: 55 + 56.25% shadow SP\" (rank 1 figures, older state); the installed /srv/coa/server-data/dbc Spell.dbc governs. Reg's Test Aura 984954 (Effect[1] aura 57 SPELL_AURA_MOD_SPELL_CRIT_CHANCE -1000%, precondition fixture) is set in each phase so the DmgClass 1 Shadow hit cannot critically strike (0% residual crit chance)."
+      "observe_source": "Widowmaker 573342 (rank 9 of the chain 804961 -> 573342, learned at level 58; SpellLevel 58, MaxLevel 64): Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE Shadow, BasePoints 605 + die 43 + 6.98 per level over BaseLevel 58, Speed 45; CasterAuraSpell Brood Mark 804972 (set in the phase as a precondition fixture); class coefficient 0.45 (AscensionVenomancerData.h:158, 0 at the reference spell power); the Brood Mark multiplier (1, 1.25, 1.60, 2.05, 2.60, 3.50) is AscensionVenomancer.cpp:244-248. EXPECTED RANGE (owner ruling O-14 keeps the server; mentor decision D-28): the server's own amount, not the printed 605 inside a 5% window. DBC /srv/coa/server-data/dbc Spell.dbc 573342 Effect[0]: BasePoints 605, RealPointsPerLevel 6.98333, DieSides 43, BaseLevel 58, SpellLevel 58, MaxLevel 64; the test character is level 60 (class file level). SpellEffectInfo::CalcValue (SpellInfo.cpp:480-517): per-level points int((60 - 58) x 6.98333) = 13, then a roll of 1 to 43, so one hit before the Marks is 605 + 13 + 1..43 = 619 to 661. Spell power 0 at the reference stats (coefficient 0.45 x 0), no level curve (573342 is not in AscensionScalingBaseData). Mark multiplier BroodMultiplier (AscensionVenomancer.cpp:247-251), effectiveness 0: x2.6 here. Band: floor(619 x 2.6) = 1609 to ceil(661 x 2.6) = 1719 (rounded outward to whole points; the damage read is an integer), expected 1664 (the mean hit 640), so every die roll lands inside and a correct server never alerts; no Mark count overlaps the next band (1 Mark tops at 827, 2 Marks start at 990), a missing effect reads 0 and an effect applied twice reads about twice the lower bound, both outside. The printed text value (605 + $sps x 0.45) x multiplier omits the 13 per-level points and the die (the printed value is below the server range); that is the ruled client-text item (O-14, with O-7 and O-11): the unprinted per-level points wait for the later text alignment. The damage of 573342 on the dummy is read 1500 ms after one real cast with 4 Brood Marks (precondition fixture) and the no-resist aura 823764; the read before the cast is 0 (control). Reference search 2026-12-01 (coa-history spell 573342 and 800884, 186 logs): 573342: 0 events; 800884: SPELL_AURA_APPLIED 1 in 1 log (the healing reduction exists in play); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Widowmaker 804961 (rank 1) \"Inject shadow venom into an enemy, dealing Shadow damage and reducing their healing received by 50% for 8 seconds. 1 Mark: 55 + 56.25% shadow SP\" (rank 1 figures, older state); the installed /srv/coa/server-data/dbc Spell.dbc governs. Reg's Test Aura 984954 (Effect[0] aura 52 SPELL_AURA_MOD_CRIT_PCT +101% and Effect[1] aura 57 SPELL_AURA_MOD_SPELL_CRIT_CHANCE -1000%, summed to -899% in StatSystem.cpp:1022, precondition fixture) is set in each phase so the DmgClass 1 Shadow hit cannot critically strike (0% residual crit chance)."
     },
     {
       "spell": 573342,
@@ -19697,7 +19697,7 @@
       "wait_ms": 1500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Widowmaker 573342 (rank 9 of the chain 804961 -> 573342, learned at level 58; SpellLevel 58, MaxLevel 64): Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE Shadow, BasePoints 605 + die 43 + 6.98 per level over BaseLevel 58, Speed 45; CasterAuraSpell Brood Mark 804972 (set in the phase as a precondition fixture); class coefficient 0.45 (AscensionVenomancerData.h:158, 0 at the reference spell power); the Brood Mark multiplier (1, 1.25, 1.60, 2.05, 2.60, 3.50) is AscensionVenomancer.cpp:244-248. EXPECTED RANGE (owner ruling O-14 keeps the server; mentor decision D-28): the server's own amount, not the printed 605 inside a 5% window. DBC /srv/coa/server-data/dbc Spell.dbc 573342 Effect[0]: BasePoints 605, RealPointsPerLevel 6.98333, DieSides 43, BaseLevel 58, SpellLevel 58, MaxLevel 64; the test character is level 60 (class file level). SpellEffectInfo::CalcValue (SpellInfo.cpp:480-517): per-level points int((60 - 58) x 6.98333) = 13, then a roll of 1 to 43, so one hit before the Marks is 605 + 13 + 1..43 = 619 to 661. Spell power 0 at the reference stats (coefficient 0.45 x 0), no level curve (573342 is not in AscensionScalingBaseData). Mark multiplier BroodMultiplier (AscensionVenomancer.cpp:247-251), effectiveness 0: x3.5 here. Band: floor(619 x 3.5) = 2166 to ceil(661 x 3.5) = 2314 (rounded outward to whole points; the damage read is an integer), expected 2240 (the mean hit 640), so every die roll lands inside and a correct server never alerts; no Mark count overlaps the next band (1 Mark tops at 827, 2 Marks start at 990), a missing effect reads 0 and an effect applied twice reads about twice the lower bound, both outside. The printed text value (605 + $sps x 0.45) x multiplier omits the 13 per-level points and the die (the printed value is below the server range); that is the ruled client-text item (O-14, with O-7 and O-11): the unprinted per-level points wait for the later text alignment. The damage of 573342 on the dummy is read 1500 ms after one real cast with 5 Brood Marks (precondition fixture) and the no-resist aura 823764; the read before the cast is 0 (control). Reference search 2026-12-01 (coa-history spell 573342 and 800884, 186 logs): 573342: 0 events; 800884: SPELL_AURA_APPLIED 1 in 1 log (the healing reduction exists in play); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Widowmaker 804961 (rank 1) \"Inject shadow venom into an enemy, dealing Shadow damage and reducing their healing received by 50% for 8 seconds. 1 Mark: 55 + 56.25% shadow SP\" (rank 1 figures, older state); the installed /srv/coa/server-data/dbc Spell.dbc governs. Reg's Test Aura 984954 (Effect[1] aura 57 SPELL_AURA_MOD_SPELL_CRIT_CHANCE -1000%, precondition fixture) is set in each phase so the DmgClass 1 Shadow hit cannot critically strike (0% residual crit chance)."
+      "observe_source": "Widowmaker 573342 (rank 9 of the chain 804961 -> 573342, learned at level 58; SpellLevel 58, MaxLevel 64): Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE Shadow, BasePoints 605 + die 43 + 6.98 per level over BaseLevel 58, Speed 45; CasterAuraSpell Brood Mark 804972 (set in the phase as a precondition fixture); class coefficient 0.45 (AscensionVenomancerData.h:158, 0 at the reference spell power); the Brood Mark multiplier (1, 1.25, 1.60, 2.05, 2.60, 3.50) is AscensionVenomancer.cpp:244-248. EXPECTED RANGE (owner ruling O-14 keeps the server; mentor decision D-28): the server's own amount, not the printed 605 inside a 5% window. DBC /srv/coa/server-data/dbc Spell.dbc 573342 Effect[0]: BasePoints 605, RealPointsPerLevel 6.98333, DieSides 43, BaseLevel 58, SpellLevel 58, MaxLevel 64; the test character is level 60 (class file level). SpellEffectInfo::CalcValue (SpellInfo.cpp:480-517): per-level points int((60 - 58) x 6.98333) = 13, then a roll of 1 to 43, so one hit before the Marks is 605 + 13 + 1..43 = 619 to 661. Spell power 0 at the reference stats (coefficient 0.45 x 0), no level curve (573342 is not in AscensionScalingBaseData). Mark multiplier BroodMultiplier (AscensionVenomancer.cpp:247-251), effectiveness 0: x3.5 here. Band: floor(619 x 3.5) = 2166 to ceil(661 x 3.5) = 2314 (rounded outward to whole points; the damage read is an integer), expected 2240 (the mean hit 640), so every die roll lands inside and a correct server never alerts; no Mark count overlaps the next band (1 Mark tops at 827, 2 Marks start at 990), a missing effect reads 0 and an effect applied twice reads about twice the lower bound, both outside. The printed text value (605 + $sps x 0.45) x multiplier omits the 13 per-level points and the die (the printed value is below the server range); that is the ruled client-text item (O-14, with O-7 and O-11): the unprinted per-level points wait for the later text alignment. The damage of 573342 on the dummy is read 1500 ms after one real cast with 5 Brood Marks (precondition fixture) and the no-resist aura 823764; the read before the cast is 0 (control). Reference search 2026-12-01 (coa-history spell 573342 and 800884, 186 logs): 573342: 0 events; 800884: SPELL_AURA_APPLIED 1 in 1 log (the healing reduction exists in play); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Widowmaker 804961 (rank 1) \"Inject shadow venom into an enemy, dealing Shadow damage and reducing their healing received by 50% for 8 seconds. 1 Mark: 55 + 56.25% shadow SP\" (rank 1 figures, older state); the installed /srv/coa/server-data/dbc Spell.dbc governs. Reg's Test Aura 984954 (Effect[0] aura 52 SPELL_AURA_MOD_CRIT_PCT +101% and Effect[1] aura 57 SPELL_AURA_MOD_SPELL_CRIT_CHANCE -1000%, summed to -899% in StatSystem.cpp:1022, precondition fixture) is set in each phase so the DmgClass 1 Shadow hit cannot critically strike (0% residual crit chance)."
     },
     {
       "spell": 804969,
@@ -36031,7 +36031,7 @@
       "wait_ms": 8000,
       "expire_ms": 19000,
       "void_on_cast_failure": true,
-      "observe_source": "Spider Lord 704264 Effect[0] BasePoints 29 + DieSides 1 = 30 ($s1, Spell.dbc; turned into a dummy aura by AscensionVenomancerContracts.cpp:84-85, which leaves data check 704264 effect_value e0 #1 not_measured). No separate buff aura is applied to the summon: AscensionVenomancerContracts.cpp:435-437 (ModifySpellEffectBaseValue) adds +30% (AddPct(value, Amount(704264))) to spells cast by any owned summon in State(player).summons while the caster has 704264, Beetle Form 803183 and Locust Swarm 560247, and AscensionVenomancerSummons.cpp:188-197 scales melee summons' weapon damage by 1 + 30/100. A Fungarian 45896 (Fungal Assailant 504344 at the dummy, 20000 ms) casts 503929 (fixed BasePoints 225 + DieSides 1 = 226, scaled by <scalingbp> to 223.16 -> integer hit 223 at level 60 SP 0) every 2000 ms before 704264 and every 1538.46 ms after. In each phase 504344 is cast in setup_casts (setup_wait_ms 1800, mana refilled), then phase_since snapshots spell_damage_total and spell_damage_count (caster_entry 45896, spell 503929, critical false) right before Locust Swarm 560247 (10000 ms duration; CasterAuraSpell 803183 set before Rage via form_before_power, no-resist 823764 precondition fixture) is cast for real; wait_ms 8000 stays inside the 10 s Swarm window and 1800 + 8000 < 20000 ms Fungarian lifetime, while expire_ms 19000 lets both the control Fungarian and Swarm expire before the treatment phase. Expected per-hit damage: integer floor 223 before (control: Locust Swarm alone adds none) and 289.9 after (223 x 1.30), expected_ratio 1.30 +- 0.01 ([1.29, 1.31], narrower than the G-19 2-point band [1.28, 1.32], excluding 1.0 no-effect and 1.60/1.69 double-effect while allowing integer truncation). Residual all-crit failure probability at the summon's 5% base spell crit (4 control strikes, 5 treatment strikes): 2 * (0.05^4 + 0.05^5) = 1.31e-5 per pair (0.00131% <= 0.1%). Reference search 2026-12-02 (coa-history, 186 logs): 704264 0 events (passive), 560247 1765 SPELL_CAST_SUCCESS / 7405 SPELL_AURA_APPLIED in 70 logs, 503929 6 SPELL_DAMAGE in 3 logs; /srv/coa/server-data/dbc Spell.dbc governs."
+      "observe_source": "Spider Lord 704264 Effect[0] BasePoints 29 + DieSides 1 = 30 ($s1, Spell.dbc; turned into a dummy aura by AscensionVenomancerContracts.cpp:84-85, which leaves data check 704264 effect_value e0 #1 not_measured). No separate buff aura is applied to the summon: AscensionVenomancerContracts.cpp:435-437 (ModifySpellEffectBaseValue) adds +30% (AddPct(value, Amount(704264))) to spells cast by any owned summon in State(player).summons while the caster has 704264, Beetle Form 803183 and Locust Swarm 560247, and AscensionVenomancerSummons.cpp:188-197 scales melee summons' weapon damage by 1 + 30/100. A Fungarian 45896 (Fungal Assailant 504344 at the dummy, 20000 ms) casts 503929 (fixed BasePoints 225 + DieSides 1 = 226, scaled by <scalingbp> to 223.16 -> integer hit 223 at level 60 SP 0) every 2000 ms before 704264 and every 1538.46 ms after. In each phase 504344 is cast in setup_casts (setup_wait_ms 1800, mana refilled), then phase_since snapshots spell_damage_total and spell_damage_count (caster_entry 45896, spell 503929, critical false) right before Locust Swarm 560247 (10000 ms duration; CasterAuraSpell 803183 set before Rage via form_before_power, no-resist 823764 precondition fixture) is cast for real; wait_ms 8000 stays inside the 10 s Swarm window and 1800 + 8000 < 20000 ms Fungarian lifetime, while expire_ms 19000 lets both the control Fungarian and Swarm expire before the treatment phase. Expected per-hit damage: integer floor 223 before (control: Locust Swarm alone adds none) and 289.9 after (223 x 1.30), expected_ratio 1.30 +- 0.01 ([1.29, 1.31], narrower than the G-19 2-point band [1.28, 1.32], excluding 1.0 no-effect and 1.60/1.69 double-effect while allowing integer truncation). Residual all-crit failure probability at the summon's 5% base spell crit (4 control strikes, 5 treatment strikes): 2 * (0.05^4 + 0.05^5) = 1.31e-5 per pair (0.00131% <= 0.1%). Reference search 2026-12-02 (coa-history, 186 logs): 704264 0 events (passive), 560247 1765 SPELL_CAST_SUCCESS / 7405 SPELL_AURA_APPLIED in 70 logs, 503929 6 SPELL_DAMAGE in 3 logs; /srv/coa/server-data/dbc Spell.dbc governs. Scope note: Fungarian 45896 attacks solely via spell 503929, so this entry proves the summon spell-damage branch (AscensionVenomancerContracts.cpp:435-437); the separate melee SetBaseWeaponDamage branch for Scarabs/Spiderlings (AscensionVenomancerSummons.cpp:193-196) is not covered here (owned_creature_weapon_damage_min is not mapped in coverage.py and melee swings carry a 1.5x random weapon range with crits/glancing)."
     },
     {
       "spell": 805931,
@@ -38093,7 +38093,8 @@
       "trial": {
         "metric": "spell_damage_count",
         "spell": 502903,
-        "target": "dummy"
+        "target": "dummy",
+        "critical": true
       },
       "event": {
         "metric": "spell_cast_count",
@@ -38103,7 +38104,7 @@
       "unlearned_cycles": 3,
       "trials_per_cycle": 1,
       "parts": 25,
-      "observe_source": "Surprise Strategy 706035 Effect[0] aura 42 triggers 504211, ProcChance 15 = $h (Spell.dbc); rev_20260910_14_venomancer_completion.sql:40 and rev_20261003_10_coa_script_rolled_proc_chance.sql set spell_proc Chance 100 so the script roll is the only one. AscensionVenomancerEvents.cpp:103 passes a critical damage or healing event of the caster through Chance(player, 706035, 5000) (roll_chance_f of ProcChance 15, 5000 ms internal cooldown scheduled after a success, AscensionVenomancer.cpp:220-236) and :267 casts 504211 on the caster. Each cycle casts Venom Fang 502903 (instant, 35 Energy, Nature direct damage, CasterAuraSpell 800841) at the dummy, spaced 5200 ms apart so the 5000 ms internal cooldown never blocks the next trial. Caster carries 2800 spell critical strike rating (gtCombatRatings row 1059 = 14.0/pt, gtOCTClassCombatRatingScalar class 29 = 1.0 -> +200.0% spell crit, verified per part by combat_rating_bonus of CR_CRIT_SPELL = 10 at 200.0 within 0.01, Unit.h:241) and 1600 spell hit rating (+200.0% spell hit, 8.0/pt) with 823764 (-9999 target resistance), so every Venom Fang lands as a critical direct hit. 25 parts x 640 treatment cycles = 16000 trials (flip-proof need 13534 at 15% for 25 parts; between-part Student t 99% half-width ~0.79 pts inside the +-2.00 pt G-19 band [0.13, 0.17], residual false-alert ~3.6e-5 per pair <= 0.1%, rejects errors >= 2.1 pts with >= 99.9% probability); 25 x 3 = 75 unlearned control trials must see 0 casts of 504211. Reference search 2026-12-02 (coa-history, 186 logs): 706035: 0 events (passive); 504211: 114 SPELL_AURA_APPLIED in 3 logs; ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state): Surprise Strategy 'Critical strikes now have a 15% chance'; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+      "observe_source": "Surprise Strategy 706035 Effect[0] aura 42 triggers 504211, ProcChance 15 = $h (Spell.dbc); rev_20260910_14_venomancer_completion.sql:40 and rev_20261003_10_coa_script_rolled_proc_chance.sql set spell_proc Chance 100 so the script roll is the only one. AscensionVenomancerEvents.cpp:103 passes a critical damage or healing event of the caster through Chance(player, 706035, 5000) (roll_chance_f of ProcChance 15, 5000 ms internal cooldown scheduled after a success, AscensionVenomancer.cpp:220-236) and :267 casts 504211 on the caster. Each cycle casts Venom Fang 502903 (instant, 35 Energy, Nature direct damage, CasterAuraSpell 800841) at the dummy, spaced 5200 ms apart so the 5000 ms internal cooldown never blocks the next trial. Caster carries 2800 spell critical strike rating (gtCombatRatings row 1059 = 14.0/pt, gtOCTClassCombatRatingScalar class 29 = 1.0 -> +200.0% spell crit, verified per part by combat_rating_bonus of CR_CRIT_SPELL = 10 at 200.0 within 0.01, Unit.h:241) and 1600 spell hit rating (+200.0% spell hit, 8.0/pt) with 823764 (-9999 target resistance), so every Venom Fang lands as a critical direct hit (trial filters critical: true explicitly). 25 parts x 640 treatment cycles = 16000 trials (flip-proof need 13534 at 15% for 25 parts; SE 0.002823, between-part Student t 99% half-width 0.79 pts inside the +-2.00 pt G-19 band [0.13, 0.17], room 1.21 pts = 4.29 SE, residual false-alert 3.61e-5 per pair <= 0.1%, rejects errors >= 2.09 pts in 1 run and >= 1.73 pts per pair with >= 99.9% probability); 25 x 3 = 75 unlearned control trials must see 0 casts of 504211. Reference search 2026-12-02 (coa-history, 186 logs): 706035: 0 events (passive); 504211: 114 SPELL_AURA_APPLIED in 3 logs; ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state): Surprise Strategy 'Critical strikes now have a 15% chance'; the installed /srv/coa/server-data/dbc Spell.dbc governs."
     },
     {
       "spell": 707233,
@@ -38147,11 +38148,11 @@
         "source": "Wicked Poison 705985 has one target (EffectImplicitTargetA 6, no radius, no chain); Suffocating Coil 707234 is a single-target periodic beam on the stream's dummy (it only drops a Mushroom when Spore 804983 is active on the target, which is never cast here); aura_ascension_venomancer_event accepts only the owner's own outgoing periodic damage (AscensionVenomancerEvents.cpp:108); nobody is grouped.",
         "wards": []
       },
-      "observe_source": "Suffocating Coils 707233 Effect[0] aura 42 triggers 707234, ProcChance 8 = $h (Spell.dbc); rev_20260910_14_venomancer_completion.sql:46 and rev_20261003_10_coa_script_rolled_proc_chance.sql set spell_proc Chance 100 so the script roll is the only one. AscensionVenomancerEvents.cpp:108 accepts a periodic damage event of the caster whose spell is not 707234 through Chance(player, 707233) (roll_chance_f of ProcChance 8, no internal cooldown, AscensionVenomancer.cpp:220-236) and :275 casts 707234 at the target. Each cycle casts Wicked Poison 705985 at the dummy (1500 ms tick, 6000 ms duration, 0 cost), waits 1700 ms for its first tick and removes 705985 (stop_trigger_aura). Trial: periodic damage events of 705985 on the dummy; event: casts of 707234 by the caster (707234's own ticks are excluded both by the script check info->Id != 707234 and by the 705985 trial filter). 15 parts x 8 streams x 250 cycles = 30000 treatment trials (flip-proof need 8285 at 8% for 15 parts; between-part Student t 99% half-width ~0.47 pts inside the +-2.00 pt G-19 band [0.06, 0.10], residual false-alert < 1e-20 per pair <= 0.1%, rejects errors >= 2.02 pts with >= 99.9% probability); 15 x 8 x 2 = 240 unlearned control trials must see 0 casts of 707234. Reference search 2026-12-02 (coa-history, 186 logs): 707233: 0 events (passive); 707234: 22 SPELL_AURA_APPLIED and 107 SPELL_PERIODIC_DAMAGE in 1 log; ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state): Suffocating Coils lists 5% (older state); the installed /srv/coa/server-data/dbc Spell.dbc (ProcChance 8) governs."
+      "observe_source": "Suffocating Coils 707233 Effect[0] aura 42 triggers 707234, ProcChance 8 = $h (Spell.dbc); rev_20260910_14_venomancer_completion.sql:46 and rev_20261003_10_coa_script_rolled_proc_chance.sql set spell_proc Chance 100 so the script roll is the only one. AscensionVenomancerEvents.cpp:108 accepts a periodic damage event of the caster whose spell is not 707234 through Chance(player, 707233) (roll_chance_f of ProcChance 8, no internal cooldown, AscensionVenomancer.cpp:220-236) and :275 casts 707234 at the target. Each cycle casts Wicked Poison 705985 at the dummy (1500 ms tick, 6000 ms duration, 0 cost), waits 1700 ms for its first tick and removes 705985 (stop_trigger_aura). Trial: periodic damage events of 705985 on the dummy; event: casts of 707234 by the caster (707234's own ticks are excluded both by the script check info->Id != 707234 and by the 705985 trial filter). 15 parts x 8 streams x 250 cycles = 30000 treatment trials (flip-proof need 8250 at 8% for 15 parts; SE 0.001566, between-part Student t 99% half-width 0.47 pts inside the +-2.00 pt G-19 band [0.06, 0.10], room 1.53 pts = 9.79 SE, residual false-alert 2.44e-22 per pair <= 0.1%, rejects errors >= 2.02 pts in 1 run and >= 1.81 pts per pair with >= 99.9% probability; note that x0.8 = 6.4% and x1.2 = 9.6% lie inside the fixed G-19 +-2 pt floor for p < 10%); 15 x 8 x 2 = 240 unlearned control trials must see 0 casts of 707234. Reference search 2026-12-02 (coa-history, 186 logs): 707233: 0 events (passive); 707234: 22 SPELL_AURA_APPLIED and 107 SPELL_PERIODIC_DAMAGE in 1 log; ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state): Suffocating Coils lists 5% (older state); the installed /srv/coa/server-data/dbc Spell.dbc (ProcChance 8) governs."
     },
     {
       "spell": 504339,
-      "name": "Occultist (Green Salve refreshes an Alkahest charge 30% of the time)",
+      "name": "Occultist (Green Salve refreshes a spent Alkahest charge 30% of the time)",
       "kind": "flat_chance_rate",
       "variant": "refresh_rate",
       "label_suffix": "refresh_rate",
@@ -38166,26 +38167,184 @@
       "trigger_spell": 800902,
       "trigger_target": "caster",
       "cast_power": 1500,
-      "cast_wait_ms": 1600,
+      "setup": {
+        "spell": 504342,
+        "target": "caster",
+        "power": 1500,
+        "every": 1,
+        "restore_charges": true
+      },
+      "layout": [
+        {
+          "do": "setup",
+          "wait_ms": 1900
+        },
+        {
+          "do": "start"
+        },
+        {
+          "do": "trigger",
+          "wait_ms": 1600
+        },
+        {
+          "do": "end"
+        }
+      ],
       "trial": {
         "metric": "spell_cast_count",
         "spell": 800902
       },
       "event": {
-        "metric": "server_packets",
-        "opcode": 2501
+        "metric": "spell_charges",
+        "spell": 504342
       },
-      "cycles": 250,
+      "cycles": 80,
       "unlearned_cycles": 2,
       "trials_per_cycle": 1,
-      "parts": 15,
-      "streams": 8,
+      "parts": 36,
+      "streams": 10,
       "isolation": {
         "reach_yd": 0,
-        "source": "Green Salve 800902 is a single-target ally heal cast on the stream's own caster (EffectImplicitTargetA 21, no radius, no chain); Alkahest 504342 is never cast and nobody is grouped; server_packets opcode 2501 (SMSG_SET_SPELL_CHARGES 0x09C5) counts only packets sent to each stream's own caster session.",
+        "source": "Alkahest 504342 and Green Salve 800902 are single-target ally heals cast on each stream's own caster (EffectImplicitTargetA 21, no radius, no chain); nobody is grouped; spell_charges reads each stream caster's own Alkahest 504342 Available count.",
         "wards": []
       },
-      "observe_source": "Occultist 504339 ProcChance 30 = $h (Spell.dbc; no spell_proc row). AscensionVenomancerAbilities.cpp:205-206 checks Any(info, {800946, 800902}) && Chance(player, 504339) (roll_chance_f of ProcChance 30, no internal cooldown, AscensionVenomancer.cpp:220-236) and calls player->RestoreSpellCharge(Highest(player, 504342)). Alkahest 504342 carries SpellCharges.dbc category 67 (SpellChargesCategory.dbc: max 2, recovery 12000 ms), so RestoreSpellCharge (Player.cpp:17806-17845) unconditionally sends SMSG_SET_SPELL_CHARGES (0x09C5 = 2501, >= FirstExtensionOpcode 0x520, counted by CoAGameplayTest.cpp:1838-1865, 7794-7805 server_packets). Green Salve 800902 has no spell charges and Alkahest is never cast during either arm, so every 0x09C5 packet in the arm comes exclusively from RestoreSpellCharge. 15 parts x 8 streams x 250 cycles = 30000 treatment Green Salve casts (flip-proof need 23539 at 30% for 15 parts; SE 0.002646, between-part Student t 99% half-width ~0.79 pts inside the +-2.00 pt G-19 band [0.28, 0.32], room 1.21 pts = 4.58 SE, residual false-alert 9.2e-6 per pair <= 0.1%, rejects errors >= 2.05 pts with >= 99.9% probability); 15 x 8 x 2 = 240 unlearned control casts must see 0 packets. Reference search 2026-12-02 (coa-history, 186 logs): 504339 0 events (passive), 504342 0 events; installed /srv/coa/server-data/dbc Spell.dbc governs."
+      "observe_source": "Occultist 504339 ProcChance 30 = $h (Spell.dbc; no spell_proc row). AscensionVenomancerAbilities.cpp:205-206 checks Any(info, {800946, 800902}) && Chance(player, 504339) (roll_chance_f of ProcChance 30, no internal cooldown, AscensionVenomancer.cpp:220-236) and calls player->RestoreSpellCharge(Highest(player, 504342)). Alkahest 504342 carries SpellCharges.dbc category 67 (SpellChargesCategory.dbc: max 2, recovery 12000 ms). Up front every stream restores and reads its Alkahest 504342 charge pool (2). Each cycle restores Alkahest charges to 2, casts Alkahest 504342 at the caster (1600 ms cast, 1900 ms wait -> consumes 1 charge, NextRecovery = now + 12000 ms), reads start spell_charges of 504342 (required strictly below pool = 1, else unmeasured), casts Green Salve 800902 at the caster (1600 ms wait, 10+ s before natural recharge), and reads end spell_charges of 504342 (2 if restored, 1 if not; any drop alerts). Wrong spell, consume and no-op all fail. 36 parts x 10 streams x 80 cycles = 28800 treatment Green Salve casts (flip-proof need 21793 at 30% for 36 parts; SE 0.002700, between-part Student t 99% half-width 0.74 pts inside the +-2.00 pt G-19 band [0.28, 0.32], room 1.26 pts = 4.68 SE, residual false-alert 5.66e-6 per pair <= 0.1%, rejects errors >= 2.10 pts in 1 run and >= 1.76 pts per pair with >= 99.9% probability); 36 x 10 x 2 = 720 unlearned control casts must see 0 charge gains. Reference search 2026-12-02 (coa-history, 186 logs): 504339 0 events (passive), 504342 0 events; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 504339,
+      "name": "Occultist (Serpent's Fang refreshes a spent Alkahest charge 30% of the time)",
+      "kind": "flat_chance_rate",
+      "variant": "fang_refresh_rate",
+      "label_suffix": "fang_refresh_rate",
+      "quote": "Casting Green Salve or Serpent's Fang now has a $h% chance to refresh a charge of Alkahest.",
+      "chance_pct": 30,
+      "talents": [
+        504339
+      ],
+      "learn": [
+        504342
+      ],
+      "trigger_spell": 800946,
+      "trigger_target": "dummy",
+      "cast_power": 1500,
+      "setup": {
+        "spell": 504342,
+        "target": "caster",
+        "power": 1500,
+        "every": 1,
+        "restore_charges": true
+      },
+      "layout": [
+        {
+          "do": "setup",
+          "wait_ms": 1900
+        },
+        {
+          "do": "start"
+        },
+        {
+          "do": "trigger",
+          "wait_ms": 1700
+        },
+        {
+          "do": "end"
+        }
+      ],
+      "trial": {
+        "metric": "spell_cast_count",
+        "spell": 800946
+      },
+      "event": {
+        "metric": "spell_charges",
+        "spell": 504342
+      },
+      "cycles": 80,
+      "unlearned_cycles": 2,
+      "trials_per_cycle": 1,
+      "parts": 36,
+      "streams": 10,
+      "isolation": {
+        "reach_yd": 0,
+        "source": "Alkahest 504342 is a self-heal on each stream's own caster and Serpent's Fang 800946 is a single-target Nature spell on each stream's own dummy (EffectImplicitTargetA 6, radius 0, no chain); nobody is grouped; spell_charges reads each stream caster's own Alkahest 504342 Available count.",
+        "wards": []
+      },
+      "observe_source": "Occultist 504339 ProcChance 30 = $h (Spell.dbc; no spell_proc row). AscensionVenomancerAbilities.cpp:205-206 checks Any(info, {800946, 800902}) && Chance(player, 504339) (roll_chance_f of ProcChance 30, no internal cooldown, AscensionVenomancer.cpp:220-236) and calls player->RestoreSpellCharge(Highest(player, 504342)). Alkahest 504342 carries SpellCharges.dbc category 67 (SpellChargesCategory.dbc: max 2, recovery 12000 ms). Up front every stream restores and reads its Alkahest 504342 charge pool (2). Each cycle restores Alkahest charges to 2, casts Alkahest 504342 at the caster (1600 ms cast, 1900 ms wait -> consumes 1 charge, NextRecovery = now + 12000 ms), reads start spell_charges of 504342 (required strictly below pool = 1, else unmeasured), casts Serpent's Fang 800946 at the dummy (1700 ms wait, 10+ s before natural recharge), and reads end spell_charges of 504342 (2 if restored, 1 if not; any drop alerts). Wrong spell, consume and no-op all fail. 36 parts x 10 streams x 80 cycles = 28800 treatment Serpent's Fang casts (flip-proof need 21793 at 30% for 36 parts; SE 0.002700, between-part Student t 99% half-width 0.74 pts inside the +-2.00 pt G-19 band [0.28, 0.32], room 1.26 pts = 4.68 SE, residual false-alert 5.66e-6 per pair <= 0.1%, rejects errors >= 2.10 pts in 1 run and >= 1.76 pts per pair with >= 99.9% probability); 36 x 10 x 2 = 720 unlearned control casts must see 0 charge gains. Reference search 2026-12-02 (coa-history, 186 logs): 504339 0 events (passive), 504342 0 events; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 504339,
+      "name": "Occultist (Green Salve gives back a spent usable Alkahest charge)",
+      "kind": "metric_delta",
+      "variant": "salve_charge_back",
+      "label_suffix": "salve_charge_back",
+      "quote": "Casting Green Salve or Serpent's Fang now has a $h% chance to refresh a charge of Alkahest.",
+      "trigger_spell": 800902,
+      "target": "caster",
+      "forced_roll": 504339,
+      "learn": [
+        504342
+      ],
+      "setup_casts": [
+        504342,
+        504342
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 2000,
+      "cast_power": 1500,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "post_trigger_casts": {
+        "spell": 504342,
+        "count": 1,
+        "gap_ms": 1600
+      },
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 504342
+      },
+      "before_expected": 67,
+      "expected": 0,
+      "wait_ms": 2500,
+      "expire_ms": 26000,
+      "observe_source": "AscensionVenomancerAbilities.cpp:205-206: casting Green Salve 800902 with Occultist 504339 (forced_roll 504339 via SPELLMOD_CHANCE_OF_SUCCESS +1000%, AscensionVenomancer.cpp:225) calls RestoreSpellCharge(Highest(player, 504342)). Alkahest 504342 has 2 charges, 12 s recharge (SpellChargesCategory 67). Both charges are spent by two real Alkahest casts at the caster, Green Salve 800902 is cast at the caster, then a third Alkahest is attempted: before learning 504339 it fails SPELL_FAILED_NOT_READY (67, 0 charges left, control), after learning 504339 it succeeds (0, restored charge is castable). expire_ms 26000 lets both charges recharge between phases. Reference search 2026-12-02 (coa-history, 186 logs): 504339 0 events (passive), 504342 0 events; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 504339,
+      "name": "Occultist (Serpent's Fang gives back a spent usable Alkahest charge)",
+      "kind": "metric_delta",
+      "variant": "fang_charge_back",
+      "label_suffix": "fang_charge_back",
+      "quote": "Casting Green Salve or Serpent's Fang now has a $h% chance to refresh a charge of Alkahest.",
+      "trigger_spell": 800946,
+      "target": "dummy",
+      "forced_roll": 504339,
+      "learn": [
+        504342
+      ],
+      "setup_casts": [
+        504342,
+        504342
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 2000,
+      "cast_power": 1500,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "post_trigger_casts": {
+        "spell": 504342,
+        "count": 1,
+        "gap_ms": 1600
+      },
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 504342
+      },
+      "before_expected": 67,
+      "expected": 0,
+      "wait_ms": 2500,
+      "expire_ms": 26000,
+      "observe_source": "AscensionVenomancerAbilities.cpp:205-206: casting Serpent's Fang 800946 with Occultist 504339 (forced_roll 504339 via SPELLMOD_CHANCE_OF_SUCCESS +1000%, AscensionVenomancer.cpp:225) calls RestoreSpellCharge(Highest(player, 504342)). Alkahest 504342 has 2 charges, 12 s recharge (SpellChargesCategory 67). Both charges are spent by two real Alkahest casts at the caster, Serpent's Fang 800946 is cast at the dummy, then a third Alkahest is attempted: before learning 504339 it fails SPELL_FAILED_NOT_READY (67, 0 charges left, control), after learning 504339 it succeeds (0, restored charge is castable). expire_ms 26000 lets both charges recharge between phases. Reference search 2026-12-02 (coa-history, 186 logs): 504339 0 events (passive), 504342 0 events; installed /srv/coa/server-data/dbc Spell.dbc governs."
     },
     {
       "spell": 504375,
@@ -38204,19 +38363,17 @@
       "trigger_spell": 502903,
       "trigger_target": "dummy",
       "cast_power": 100,
-      "attempt_auras": [
-        {
-          "spell": 800841,
-          "stacks": 1,
-          "source": "Spider Form 800841 held before each Venom Fang cast (precondition fixture, not the claim): Venom Fang 502903 requires Spider Form as its CasterAuraSpell"
-        }
-      ],
       "setup": {
         "spell": 804977,
         "target": "dummy",
         "power": 100,
         "every": 1,
         "auras": [
+          {
+            "spell": 800841,
+            "stacks": 1,
+            "source": "Spider Form 800841 held before each Rotfang setup cast and subsequent Venom Fang trigger cast (precondition fixture, not the claim): Rotfang 804977 is a Spender requiring Spider Form (AscensionVenomancerAbilities.cpp:72-75) and Venom Fang 502903 requires Spider Form as its CasterAuraSpell"
+          },
           {
             "spell": 804972,
             "stacks": 1,
@@ -38228,6 +38385,7 @@
             "source": "caster aura 823764 (-9999 target resistance on magic schools): prevents full resists on Rotfang 804977 and Venom Fang 502903 (precondition fixture, not the claim)"
           }
         ],
+        "verify_aura": true,
         "stop_aura": true
       },
       "layout": [
@@ -38261,17 +38419,17 @@
         "spell": 804977,
         "target": "dummy"
       },
-      "cycles": 62,
+      "cycles": 56,
       "unlearned_cycles": 2,
       "trials_per_cycle": 1,
-      "parts": 36,
+      "parts": 40,
       "streams": 12,
       "isolation": {
         "reach_yd": 0,
         "source": "Rotfang 804977, Venom Fang 502903 and Deadly Neurotoxins 504794 are single-target spells on each stream's own dummy (EffectImplicitTargetA 6, radius 0, no chain); aura reads filter by each stream's own caster GUID; nobody is grouped.",
         "wards": []
       },
-      "observe_source": "Deadly Neurotoxins 504375 ProcChance 40 = $h (Spell.dbc); rev_20260910_14_venomancer_completion.sql:16 and rev_20261003_10_coa_script_rolled_proc_chance.sql set spell_proc Chance 100 so the script roll is the only one. AscensionVenomancerEvents.cpp:79, 186-190 triggers on a non-periodic critical hit of Venom Fang 502903 (a rank of 800880), deals bonus Nature damage via 504794, and rolls AscensionVenomancer::Roll(player, GetSpellInfo()) (40%, no internal cooldown) to extend Rotfang 804977 (DurationIndex 106 = 24000 ms) by std::abs(Amount(504795)) = 1000 ms (AscensionVenomancer.cpp:295-309). Each cycle casts Rotfang 804977 at the dummy (1100 ms wait), casts one guaranteed-critical Venom Fang 502903 (spell_crit_rating 2800 = +200% spell crit, spell_hit_rating 1600 = +200% spell hit, 823764 no-resist), waits 23250 ms (so every stream 0..11 reads at ~24530-24596 ms after its Rotfang cast, > 400 ms past the 24000 ms unextended expiry and > 400 ms before the 25000 ms extended expiry), reads Rotfang 804977 presence on dummy (0 unextended, 1 extended), and clears 804977 before the next cycle. Trial: critical spell_damage_count of 502903 on dummy; event: per-cycle aura presence of 804977 on dummy. 36 parts x 12 streams x 62 cycles = 26784 treatment trials (flip-proof need 24906 at 40% for 36 parts; SE 0.002993, between-part Student t 99% half-width ~0.82 pts inside the +-2.00 pt G-19 band [0.38, 0.42], room 1.18 pts = 3.96 SE, residual false-alert 1.51e-4 per pair <= 0.1%, rejects errors >= 2.05 pts with >= 99.9% probability); 36 x 12 x 2 = 864 unlearned control trials must read 0 auras present at 24.5 s. Reference search 2026-12-02 (coa-history, 186 logs): 504375, 504794, 804977 0 events; installed /srv/coa/server-data/dbc Spell.dbc governs."
+      "observe_source": "Deadly Neurotoxins 504375 ProcChance 40 = $h (Spell.dbc); rev_20260910_14_venomancer_completion.sql:16 and rev_20261003_10_coa_script_rolled_proc_chance.sql set spell_proc Chance 100 so the script roll is the only one. AscensionVenomancerEvents.cpp:79, 186-190 triggers on a non-periodic critical hit of Venom Fang 502903 (a rank of 800880), deals bonus Nature damage via 504794, and rolls AscensionVenomancer::Roll(player, GetSpellInfo()) (40%, no internal cooldown) to extend Rotfang 804977 (DurationIndex 106 = 24000 ms) by std::abs(Amount(504795)) = 1000 ms (AscensionVenomancer.cpp:295-309). Each cycle verifies Rotfang 804977 is absent at start (start == 0 required per segment), sets Spider Form 800841, Brood Mark 804972 and no-resist 823764 before casting Rotfang 804977 at the dummy (1100 ms wait), verifies Rotfang 804977 aura == 1 on the dummy on every cycle of both arms (setup verify_aura: true), casts one guaranteed-critical Venom Fang 502903 (spell_crit_rating 2800 = +200% spell crit, spell_hit_rating 1600 = +200% spell hit), waits 23250 ms (so every stream 0..11 reads > 400 ms past the 24000 ms unextended expiry and > 350 ms before the 25000 ms extended expiry), reads Rotfang 804977 presence on dummy (0 unextended, 1 extended), and clears 804977 before the next cycle. Trial: critical spell_damage_count of 502903 on dummy; event: per-cycle aura presence of 804977 on dummy. 40 parts x 12 streams x 56 cycles = 26880 treatment trials (flip-proof need 24784 at 40% for 40 parts; SE 0.002988, between-part Student t 99% half-width 0.81 pts inside the +-2.00 pt G-19 band [0.38, 0.42], room 1.19 pts = 3.985 SE, residual false-alert 1.35e-4 per pair <= 0.1%, rejects errors >= 2.12 pts in 1 run and >= 1.75 pts per pair with >= 99.9% probability); 40 x 12 x 2 = 960 unlearned control trials (all guarded by setup verify_aura) must read 0 auras present at ~24.5 s. Reference search 2026-12-02 (coa-history, 186 logs): 504375, 504794, 804977 0 events; installed /srv/coa/server-data/dbc Spell.dbc governs."
     },
     {
       "spell": 804980,
