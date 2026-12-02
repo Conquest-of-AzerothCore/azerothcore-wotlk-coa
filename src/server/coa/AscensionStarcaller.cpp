@@ -230,7 +230,8 @@ bool Consume(Player* player, Unit* target)
     float effectiveness = (player->HasAura(807659) ? 1.5f : 1) * (player->HasAura(805524) ? 1.5f : 1);
     if (player->HasAura(574348))
         effectiveness *= 1.0f + Amount(574348, 1, player) / 100.0f;
-    Mana(player, uint32(player->GetMaxPower(POWER_MANA) * .08f * effectiveness * (player->HasAura(574360) ? 2 : 1)));
+    float moonwell = player->HasAura(574360) ? 1.0f + Amount(574360, EFFECT_1, player) / 100.0f : 1.0f;
+    Mana(player, uint32(player->GetMaxPower(POWER_MANA) * .08f * effectiveness * moonwell));
     for (uint32 helper : {804994, 504024, 706573})
         if (SpellInfo const* info = sSpellMgr->GetSpellInfo(helper))
             for (auto const& effect : info->Effects)
