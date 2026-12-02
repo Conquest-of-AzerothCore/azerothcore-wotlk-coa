@@ -329,7 +329,8 @@ not in the table fails the whole run (`EvidenceError`, no default):
   "While", "Whenever", "As long as" (`coverage.CONDITION_WORDS`, ADR 0548) or "After killing" (a kill as the
   condition, set up by a real killing cast on a corpse fixture, ADR 1413); the effect claim of the same sentence
   still needs its own promised read. `distance_2d` (the distance between two actors) is a state read too: behaviour
-  under a learned or own-cast contrast for a clause that promises the move ("location", "hook", "pull", ADR 0584).
+  under a learned or own-cast contrast for a clause that promises the move ("location", "hook", "pull", ADR 0584;
+  "knock back", "knockback", ADR 1469).
   `point_distance_2d` (the distance from a unit to a fixed point) is one as well, for a clause that promises a leap
   or a range ("leap", "range", "yd", ADR 0708).
   A stat read as a

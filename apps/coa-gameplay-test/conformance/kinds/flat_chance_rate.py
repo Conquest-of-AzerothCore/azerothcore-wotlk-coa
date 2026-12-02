@@ -1,10 +1,12 @@
 from dataclasses import dataclass, replace
+import math
 from pathlib import Path
 import struct
 
 from behaviours import BEHAVIOUR_METRIC_DELTA, CONDITION_CONTRAST, LEARNED_CONTRAST, METRIC_DELTA_MAX_DUMMY_DISTANCE, \
     behaviour_entry, prose_rule, waited_ms
-from compare import CONTRAST, Verdict, Run, missing_measurement
+from compare import (CONTRAST, FLOAT_EPSILON, Verdict, Run, describe_failures, failure_reasons, missing_measurement,
+                     rate_judgement)
 from hits import MAX_ACCELERATED_SCENARIO_MS, creature_fixture, timed
 from kinds.stack_chance_rate import (CONTROL_MINIMUM_TRIALS, DUMMY_DISTANCE, PILOT_TRIALS, STATUS_ORDER, Isolation,
                                      Stream, arm_trials_needed, control_reading, crossing_steps, each_stream,
@@ -12,7 +14,7 @@ from kinds.stack_chance_rate import (CONTROL_MINIMUM_TRIALS, DUMMY_DISTANCE, PIL
                                      minimum_wait_ms, on_stream, placement_steps, stream_base_steps, stream_scenario,
                                      streams_of, treatment_reading, triggered_spells, ward_hit_steps,
                                      ward_placement_steps)
-from procs import rate_band
+from procs import Z_99, rate_band
 from profile import CASTER, DBC_DIR, measurement, player_fixture
 from tooltip import Records
 from values import MAX_SCENARIO_STEPS, TARGET, Expectation, armed_for, dataset, facts_of, fixture_health_step
@@ -28,6 +30,8 @@ CREATURE_MELEE_METRICS = ('pet_melee_hits', 'pet_melee_swings')
 TRIAL_METRICS = ('spell_damage_count', 'spell_heal_count', 'spell_cast_count', 'owned_creature_spell_cast_count',
                  *CREATURE_MELEE_METRICS)
 CHARGE_METRIC = 'spell_charges'
+CRITICAL_TRIAL_METRICS = ('spell_damage_count', 'spell_heal_count')
+CERTAIN = 1.0
 EVENT_METRICS = ('spell_cast_count', 'owned_creature_summon_count', 'owned_creature_spell_cast_count',
                  'spell_cooldown_modify_count', CHARGE_METRIC)
 CHARGE_LINK = ('SpellCharges', (2, 8), struct.Struct('<2I'))
@@ -55,6 +59,7 @@ class Read:
     target: str | None
     periodic: bool | None
     also_spells: tuple[int, ...] = ()
+    critical: bool | None = None
 
 
 @dataclass(frozen=True)
@@ -137,6 +142,7 @@ class FlatChanceSpec:
     attack_time: AttackTime | None = None
     out_of_combat_control: bool = False
     charge_slots: ChargeSlots | None = None
+    bonus_pct: float | None = None
 
 
 def attempt_auras_of(entry: dict) -> tuple[AttemptAura, ...]:
@@ -219,6 +225,11 @@ def read_of(entry: dict, allowed: tuple[str, ...], role: str, spell: int) -> Rea
         raise ValueError(f'{spell} {KIND} {role} metric {metric} needs the owned creature entry')
     if read.periodic is not None and metric != 'spell_damage_count':
         raise ValueError(f'{spell} {KIND} {role} filters periodic events of spell_damage_count only')
+    if 'critical' in entry:
+        if role != 'trial' or metric not in CRITICAL_TRIAL_METRICS or type(entry['critical']) is not bool:
+            raise ValueError(f'{spell} {KIND} {role} critical is a boolean filter of a {CRITICAL_TRIAL_METRICS} '
+                             f'trial read, not {entry["critical"]!r}')
+        read = replace(read, critical=entry['critical'])
     if 'also_spells' in entry:
         return replace(read, also_spells=also_spells_of(entry['also_spells'], read, role, spell))
     return read
@@ -320,7 +331,8 @@ def flat_chance_spec(entry: dict) -> FlatChanceSpec:
         entry.get('label_suffix', 'flat_chance'),
         float(entry['dummy_distance']) if entry.get('dummy_distance') is not None else None,
         player_ratings=player_ratings_of(entry), rating_bonus=rating_bonus_of(entry), attack_time=attack_time_of(entry),
-        out_of_combat_control=entry.get('out_of_combat_control', False), charge_slots=charge_slots_of(entry))
+        out_of_combat_control=entry.get('out_of_combat_control', False), charge_slots=charge_slots_of(entry),
+        bonus_pct=bonus_pct_of(entry))
     spec = replace(spec, isolation=isolation_of(entry, KIND, spec.dummy_distance))
     if spec.rating_bonus is not None and spec.isolation.streams > 1:
         raise ValueError(f'{spell} {KIND} reads a rating bonus on the first caster only, so it runs one stream')
@@ -328,8 +340,11 @@ def flat_chance_spec(entry: dict) -> FlatChanceSpec:
     chance = spec.chance_pct / 100
     if type(spec.out_of_combat_control) is not bool:
         raise ValueError(f'{spell} {KIND} out_of_combat_control is a boolean, not {spec.out_of_combat_control!r}')
-    if not 0 < chance < 1 or spec.events_per_proc < 1 or spec.trials_per_cycle <= 0:
-        raise ValueError(f'{spell} {KIND} needs a chance below 100%, a positive events_per_proc and trials_per_cycle')
+    if not 0 < chance <= CERTAIN or spec.events_per_proc < 1 or spec.trials_per_cycle <= 0:
+        raise ValueError(f'{spell} {KIND} needs a chance up to 100%, a positive events_per_proc and trials_per_cycle')
+    if (chance == CERTAIN) != (spec.bonus_pct is not None):
+        raise ValueError(f'{spell} {KIND} takes bonus_pct, the stated bonus whose band bounds a certain chance, '
+                         f'exactly when chance_pct is 100')
     if spec.trigger_target not in TARGETS:
         raise ValueError(f'{spell} {KIND} trigger target {spec.trigger_target!r} is not one of {TARGETS}')
     if any(talent in spec.learn for talent in spec.talents):
@@ -361,7 +376,7 @@ def flat_chance_spec(entry: dict) -> FlatChanceSpec:
     if (spec.unlearned_setup is not None or spec.unlearned_entry is not None) and spec.setup is None:
         raise ValueError(f'{spell} {KIND} overrides the unlearned setup of an entry with no setup')
     planned = spec.cycles * spec.trials_per_cycle * spec.parts * streams
-    needed = PILOT_TRIALS if spec.pilot else arm_trials_needed(chance, 1, spec.parts)
+    needed = treatment_trials_needed(spec)
     if planned < needed:
         raise ValueError(f'{spell} {KIND} plans {planned:g} trials over {spec.parts} part(s) and {streams} '
                          f'stream(s), fewer than the {needed} flip-proof trials the band of {spec.chance_pct:g}% needs')
@@ -372,6 +387,45 @@ def flat_chance_spec(entry: dict) -> FlatChanceSpec:
             raise ValueError(f'{spell} {KIND} reads ward hits only at a cycle end read or before a setup recast '
                              f'of the same ward entry')
     return spec
+
+
+def bonus_pct_of(entry: dict) -> float | None:
+    raw = entry.get('bonus_pct')
+    if raw is None:
+        return None
+    if type(raw) not in (int, float) or not 0 < raw <= 100:
+        raise ValueError(f'{entry["spell"]} {KIND} bonus_pct is the stated percent bonus in (0, 100], not {raw!r}')
+    return float(raw)
+
+
+def certain_band(spec: FlatChanceSpec) -> float | None:
+    return None if spec.bonus_pct is None else rate_band(spec.bonus_pct / 100)
+
+
+def certain_trials_needed(band: float) -> int:
+    return math.ceil(Z_99 ** 2 * (1 - band) / band - FLOAT_EPSILON)
+
+
+def treatment_trials_needed(spec: FlatChanceSpec) -> int:
+    if spec.pilot:
+        return PILOT_TRIALS
+    band = certain_band(spec)
+    if band is not None:
+        return certain_trials_needed(band)
+    return arm_trials_needed(spec.chance_pct / 100, 1, spec.parts)
+
+
+def certain_reading(arm: dict, events: float, trials: float) -> tuple[str, float | None, float | None, str]:
+    band = float(arm['certain_band'])
+    status, low, high, why = rate_judgement(events, trials, arm['minimum'], CERTAIN)
+    if low is not None and events < trials:
+        status, why = 'alert', f'{why}: {trials - events:g} trial(s) without their event, where every trial has one'
+    elif low is not None and low < CERTAIN - band - FLOAT_EPSILON:
+        status, why = 'measured', f'{why} not inside the band [{CERTAIN - band:.4f}, {CERTAIN:.4f}]'
+    elif low is not None:
+        why = f'{why} inside the band [{CERTAIN - band:.4f}, {CERTAIN:.4f}]'
+    return status, low, high, (f'{arm["name"]}: {events:g} events in {trials:g} trials against a certain chance '
+                               f'(pooled over the parts), {why}')
 
 
 def chance_mark(spec: FlatChanceSpec, mark: str) -> str:
@@ -388,6 +442,8 @@ def read_step(label: str, read: Read, entry: int | None, stream: Stream) -> dict
         fields['target'] = read.target
     if read.periodic is not None:
         fields['periodic'] = read.periodic
+    if read.critical is not None:
+        fields['critical'] = read.critical
     return on_stream(measurement(label, CASTER, read.metric, **fields), stream)
 
 
@@ -577,7 +633,7 @@ def flat_chance_scenario(class_file: dict, spec: FlatChanceSpec) -> tuple[dict, 
     armed = armed_for(class_file, records, spec.trigger_spell)
     streams = streams_of(spec.isolation)
     chance = spec.chance_pct / 100
-    needed = PILOT_TRIALS if spec.pilot else arm_trials_needed(chance, 1, spec.parts)
+    needed = treatment_trials_needed(spec)
     steps = stream_base_steps(armed, streams) + each_stream(
         [{'action': 'learn', 'actor': CASTER, 'spell': spell}
          for spell in dict.fromkeys((spec.trigger_spell, *spec.learn,
@@ -616,6 +672,8 @@ def flat_chance_scenario(class_file: dict, spec: FlatChanceSpec) -> tuple[dict, 
              'segments': unlearned_segments},
             {'name': TREATMENT, 'role': TREATMENT, 'minimum': needed, 'expected': chance,
              'segments': treatment_segments}]
+    if certain_band(spec) is not None:
+        arms[1]['certain_band'] = certain_band(spec)
     dummy = creature_fixture(armed)
     if spec.dummy_distance is not None:
         dummy['distance'] = spec.dummy_distance
@@ -636,10 +694,16 @@ def flat_chance_scenario(class_file: dict, spec: FlatChanceSpec) -> tuple[dict, 
                      + (f' or of {list(spec.trial.also_spells)} (summed trial read: a chained hit of these spells '
                         f'rolls the chance again, so the events are judged over every landed hit)'
                         if spec.trial.also_spells else '')
+                     + (f' (critical hits only)' if spec.trial.critical else
+                        f' (non-critical hits only)' if spec.trial.critical is False else '')
                      + f', an event a {spec.event.metric} of '
                      f'{spec.event.spell or spec.event.entry} ({spec.events_per_proc} per proc), and the rate must '
                      f'hold {spec.chance_pct:g}% in a {interval_name(spec.parts)} inside its G-19 band'
-                     + (f'; fixtures: {fixtures}' if fixtures else '')),
+                     + (f'; fixtures: {fixtures}' if fixtures else '')
+                     + (f'; a certain chance: every trial must produce its event (one trial without it alerts), '
+                        f'judged on the pooled trials of every part, whose Wilson 99% lower bound must reach '
+                        f'{1 - certain_band(spec):.4f}, the G-19 band of the stated +{spec.bonus_pct:g}%, so the '
+                        f'treatment arm needs at least {needed} trials' if spec.bonus_pct is not None else '')),
         'players': [{**player_fixture(armed), **dict(spec.player_ratings)}],
         'creatures': [dummy],
         'steps': steps}
@@ -689,8 +753,10 @@ def flat_chance_scenario(class_file: dict, spec: FlatChanceSpec) -> tuple[dict, 
                                  f'{recovery_ms} ms recovery, SpellCharges and SpellChargesCategory): each cycle '
                                  f'restores its charges, spends {spec.charge_slots.spend} with real casts and reads '
                                  f'{CHARGE_METRIC} at its start and end, within the recovery; a start read off '
-                                 f'{maximum - (0 if own_trials(spec) else spec.charge_slots.spend)} or more trials than open slots in a cycle '
-                                 f'make the part unmeasured, more restores than trials alert')
+                                 f'{maximum - (0 if own_trials(spec) else spec.charge_slots.spend)}, a refused '
+                                 f'spending cast (a native cast failure of {spec.charge_slots.spell} in the result) '
+                                 f'or more trials than open slots in a cycle make the part unmeasured, more '
+                                 f'restores than trials alert')
         if spec.charge_slots.target_auras:
             scenario['contract'] += (f'; before each spending cast the caster sets '
                                      f'{[list(aura) for aura in spec.charge_slots.target_auras]} (spell, stacks) on '
@@ -728,6 +794,11 @@ def charge_reading(runs: list[Run], model: dict) -> tuple[str, str] | None:
     spent = charges['spend'] if charges.get('own_trials') else 0
     opened = charges['maximum'] - charges['spend'] + spent
     for run in runs:
+        refused = failure_reasons(run, charges['spell'])
+        if refused:
+            return 'unmeasured', (f'{len(refused)} spending cast(s) of {charges["spell"]} refused '
+                                  f'({describe_failures(refused)}): a refused spend keeps a charge that the end read '
+                                  f'counts as restored')
         for arm in model['arms']:
             for segment in arm['segments']:
                 values = {edge: run.values.get(segment[edge]) for edge in EDGES}
@@ -803,8 +874,11 @@ def flat_chance_judgement(base: Verdict, runs: list[Run], model: dict) -> Verdic
             status, why = control_reading(arm, trials, events)
             controls_held = status == 'ok'
         else:
-            status, low, high, why = treatment_reading(arm, parts, events, trials)
-            reading.update(expected=arm['expected'], band=rate_band(arm['expected']), low=low, high=high,
+            certain = arm.get('certain_band') is not None
+            status, low, high, why = (certain_reading(arm, events, trials) if certain
+                                      else treatment_reading(arm, parts, events, trials))
+            band = arm['certain_band'] if certain else rate_band(arm['expected'])
+            reading.update(expected=arm['expected'], band=band, low=low, high=high,
                            measured=events / trials if trials > 0 else None)
             deciding = reading
         reading.update(status=status, reason=why)
