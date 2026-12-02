@@ -6,9 +6,9 @@ from behaviours import (BEHAVIOUR_METRIC_DELTA, CONDITION_CONTRAST, LEARNED_CONT
                         dummy_placement, dummy_placement_text, hit_ratio_cast, prose_rule, ranged_slot_cast_ms,
                         waited_ms)
 from bonus import bonus_band
-from compare import Run, Verdict
+from compare import Run, Verdict, missing_measurement
 from hits import creature_fixture, timed
-from kinds.pushback_reduction import PUSHBACK_POLL_MS, pushback_end_bracket
+from kinds.pushback_reduction import PUSHBACK_POLL_MS
 from profile import CASTER, DBC_DIR, base_steps, measurement, player_fixture
 from tooltip import Records
 from values import Expectation, GCD_WAIT_MS, TARGET, dataset, facts_of
@@ -168,15 +168,57 @@ def cast_time_cut_spec(entry: dict) -> CastTimeCutSpec:
                            None if entry.get('dummy_distance') is None else float(entry['dummy_distance']))
 
 
+def cast_end_bounds(run: Run, phase: dict) -> tuple[float | None, float | None] | str:
+    start = run.values.get(phase['start'])
+    if start is None:
+        return missing_measurement(run, phase['start'])
+    last_casting, first_idle = None, None
+    for time_label, casting_label in phase['polls']:
+        at, casting = run.values.get(time_label), run.values.get(casting_label)
+        if at is None or casting is None:
+            return missing_measurement(run, time_label if at is None else casting_label)
+        if casting >= 0.5:
+            if first_idle is not None:
+                return f'the caster casts again at {at - start:g} ms after an idle poll'
+            last_casting = at - start
+        elif first_idle is None:
+            first_idle = at - start
+    return last_casting, first_idle
+
+
+def open_cut_verdict(base: Verdict, model: dict, bounds: dict) -> Verdict:
+    def mean(values: list) -> float:
+        return math.inf if None in values else sum(values) / len(values)
+
+    lowest = {arm: sum(low or 0.0 for low, _ in pairs) / len(pairs) for arm, pairs in bounds.items()}
+    highest = {arm: mean([high for _, high in pairs]) for arm, pairs in bounds.items()}
+    cut_low = (1 - highest[ARMS[1]] / lowest[ARMS[0]]) * 100 if lowest[ARMS[0]] else -math.inf
+    cut_high = (1 - lowest[ARMS[1]] / highest[ARMS[0]]) * 100
+    expected, band = float(model['expected_pct']), float(model['band'])
+    low, high = expected - band, expected + band
+    status = 'alert' if cut_high < low or cut_low > high else 'unmeasured'
+    return replace(base, status=status, expected=expected, low=low, high=high,
+                   detail={'cut_range': [cut_low, cut_high]},
+                   explanation=f'a cast did not end inside its polled window; the polls bound the cut to '
+                               f'{cut_low:.4g}% to {cut_high:.4g}% against the stated {expected:g}%, band {low:g} to '
+                               f'{high:g}: ' + ('wholly outside the band' if status == 'alert'
+                                                else 'not decided, widen the window'))
+
+
 def behaviour_cast_time_cut_verdict(base: Verdict, run: Run, model: dict) -> Verdict:
-    means, spreads = {}, {}
+    bounds = {}
     for arm, samples in model['samples'].items():
-        middles = []
+        bounds[arm] = []
         for index, phase in enumerate(samples, 1):
-            bracket = pushback_end_bracket(run, phase)
-            if isinstance(bracket, str):
-                return replace(base, status='unmeasured', explanation=f'{arm} {index}: {bracket}')
-            middles.append((bracket[0] + bracket[1]) / 2)
+            found = cast_end_bounds(run, phase)
+            if isinstance(found, str):
+                return replace(base, status='unmeasured', explanation=f'{arm} {index}: {found}')
+            bounds[arm].append(found)
+    if any(None in pair for pairs in bounds.values() for pair in pairs):
+        return open_cut_verdict(base, model, bounds)
+    means, spreads = {}, {}
+    for arm, pairs in bounds.items():
+        middles = [(last + first) / 2 for last, first in pairs]
         means[arm] = sum(middles) / len(middles)
         spreads[arm] = sum((middle - means[arm]) ** 2 for middle in middles) / (len(middles) - 1) / len(middles)
     control, treatment = means[ARMS[0]], means[ARMS[1]]

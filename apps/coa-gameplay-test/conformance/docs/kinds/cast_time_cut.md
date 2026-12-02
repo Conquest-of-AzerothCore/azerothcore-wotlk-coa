@@ -12,7 +12,10 @@ time are polled every millisecond over the arm's window (`windows: [[low, high],
 treatment, after the start). A cast ends between its last casting and its first idle poll
 (`pushback_reduction.pushback_end_bracket`). The judge takes the mean bracket middle of each arm and the cut
 `(1 - treatment / control) x 100` with its 99% interval (delta method): `ok` inside `expected_pct` +- the G-19 band,
-`alert` outside, `measured` across an edge; a cast that does not end inside its window is `unmeasured`.
+`alert` outside, `measured` across an edge. A cast still casting at its window's end (or idle at its first poll)
+leaves its end open on that side: the arm means are then bounded, and the cut range they allow is `alert` when it lies
+wholly outside the band, else `unmeasured` (widen the window). A recast after an idle poll or a missing read is
+`unmeasured`.
 
 Generation refuses an instant cast spell (a ranged-slot spell counts its 500 ms), a cut outside (0, 100), one repeat,
 an empty treatment, a target other than the caster or the dummy, and a window that does not hold the expected end

@@ -19,7 +19,9 @@
 - A new kind `cast_time_cut` casts `cast_spell` `repeats` times in a control arm and in a treatment arm (learns,
   real prior casts and auras, at least one), stamps each start and polls `casting` with game time over a window per
   arm. The judge takes the mean bracket middles and the cut `(1 - treatment / control) x 100` with its 99% interval
-  against `expected_pct` within the G-19 band.
+  against `expected_pct` within the G-19 band. A cast that leaves its window open on one side bounds its arm mean;
+  the cut range is `alert` when wholly outside the band, else `unmeasured`, so a server with no cut alerts instead of
+  reading unmeasured.
 - It reuses `pushback_end_bracket`. The metric `cast_time_casting` is state evidence; the contrast is `learned` with
   `treatment_learn`, else `condition`.
 - Refused: an instant cast spell, a cut outside (0, 100), one repeat, an empty treatment, a target other than the

@@ -59,8 +59,9 @@ class CastTimeCutTests(unittest.TestCase):
         self.assertEqual(self.judged({'control': [2000, 2001], 'treatment': [1999, 2000]}), 'alert')
         self.assertEqual(self.judged({'control': [2000, 2001], 'treatment': [1800, 1801]}), 'alert')
 
-    def test_a_cast_that_never_ends_in_its_window_is_unmeasured(self):
-        self.assertEqual(self.judged({'control': [2000, 2001], 'treatment': [1600, 9999]}), 'unmeasured')
+    def test_a_cast_past_its_window_bounds_the_cut_and_decides_only_outside_the_band(self):
+        self.assertEqual(self.judged({'control': [2000, 2160], 'treatment': [1640, 1641]}), 'unmeasured')
+        self.assertEqual(self.judged({'control': [2000, 2001], 'treatment': [1600, 9999]}), 'alert')
 
     def test_refused_inputs(self):
         refused = {
