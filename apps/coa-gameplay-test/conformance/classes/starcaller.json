@@ -22184,6 +22184,1571 @@
       "trials": 250,
       "expected_source": "Pouch of Stardust 504694 Effect[1] is rewritten to SPELL_AURA_ADD_FLAT_MODIFIER +10 SPELLMOD_CRITICAL_CHANCE on flag96(0, 2048, 134217728) (AscensionStarcallerContracts.cpp case 504694): +10 points of critical strike chance for the Scattered Star hit 804995. Lunar Lance 801132 at the dummy starts the consume 804716 (periodic dummy, amplitude 500 ms) that removes one Scattered Star 804378 and casts 804995 per tick (AscensionStarcaller.cpp Consume, AscensionStarcallerAuras.cpp Tick); 804378 StackAmount 4, so 4 stars are set on the dummy before every cast (crit_rate cast_spell and target_auras, ADR 1449) and each arm waits 5000 ms after each cast. 823764 removes resists in both arms; 504694 is set in the treatment arm only. No forced crit: the caster's own spell crit chance is the control share. Thirteen parts of 250 trials (ADR 1458, crit_rate parts): each part is its own scenario under the 3.6 M ms cap and the hits of every arm are summed over the parts before the judge.",
       "parts": 13
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 802680,
+      "name": "Blade of the Moon (Moonblade deals Intellect as Arcane damage at Intellect 3105)",
+      "variant": "moonblade_int",
+      "label_suffix": "moonblade_int",
+      "quote": "@s:801125:0@",
+      "trigger_spell": 801125,
+      "learn": [
+        801125
+      ],
+      "weapon_set": "Moon Guard",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 100,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          802681,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          48100,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ],
+        [
+          48100,
+          0,
+          3000
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 801125,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 3159,
+      "tolerance": 40,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "observe_source": "Moonblade 801125 tooltip: $s2 = 130 percent Weapon Damage (Effect[1] weapon percent, BasePoints 129 + 1) plus ${$m1+0+$INT*1} Arcane damage ($m1 = 0, Effect[0] normalized weapon damage with BasePoints -1). One real Moonblade (the transform aura 802681 held, as the Moonblade damage hit_ratio entry) at the dummy, Thundering Strikes 16255 at -100 percent crit and 823764 against resists. Intellect 48100 (aura 29 MOD_STAT misc 3) is raised by 3000 through phase_aura_amounts to 105 + 3000 = 3105 (reference stat 3, 105; a larger amount gave an Intellect critical chance above 100 percent that beat the -100 of 16255: 78286 = 1.5 x 52190), so the Intellect term dominates the weapon part: 3105 + 1.3 x (roll mean 23.0 + 107 / 14 x 2.4 = 18.3) = 3159 within 40, while an Intellect term inside the 130 percent weapon part would read about 4090. Nothing is cast in the before phase: 0."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 802680,
+      "name": "Blade of the Moon (Intellect precondition: 3105 with the aura amount raised)",
+      "variant": "moonblade_int_stat",
+      "label_suffix": "moonblade_int_stat",
+      "quote": "@s:801125:0@",
+      "trigger_spell": 801125,
+      "learn": [
+        801125
+      ],
+      "weapon_set": "Moon Guard",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          802681,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          48100,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ],
+        [
+          48100,
+          0,
+          3000
+        ]
+      ],
+      "metric": "stat",
+      "fields": {
+        "stat": 3
+      },
+      "before_expected": 3105,
+      "expected": 3105,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Precondition read of moonblade_int: the caster's Intellect (stat 3) with Intellect 48100 at 3000: the reference Intellect 105 plus 3000."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 574328,
+      "name": "Touch of Moonlight (heal at 20000 spell power: formula of the tooltip)",
+      "variant": "heal_formula",
+      "label_suffix": "heal_formula",
+      "quote": "scaling with maximum mana.",
+      "trigger_spell": 574328,
+      "weapon_set": "Moon Priest",
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 574328,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 4242,
+      "tolerance": 30,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "observe_source": "Touch of Moonlight 574328 tooltip ${($m1+$POWER1*0.08+$SP*0.2+$RAP*.1)*((100+$887014ppl3)/100)}, 'scaling with maximum mana': $m1 = Effect[0] SPELL_EFFECT_HEAL BasePoints 30, DieSides 3 (31 to 33, mean 32, EffectRealPointsPerLevel 0); 0.08 x the maximum mana 2564 (reference character, max_power) = 205.1; 0.2 x 20000 spell power = 4000; 0.1 x the ranged attack power (46 at the reference character, about 5); the factor ((100 + $887014ppl3) / 100) is 1: the tuning aura 887014 Effect[2] is aura 136 MOD_HEALING_DONE_PERCENT with BasePoints -1 and no per-level points. Total 4242 within 30 (a spread of 1 either way from the die). Thundering Strikes 16255 held at -100 percent crit so the heal is never critical. The caster heals itself; nothing is cast in the before phase: 0."
+    },
+    {
+      "trigger_spell": 574328,
+      "weapon_set": "Moon Priest",
+      "target": "caster",
+      "measure_actor": "caster",
+      "quote": "Lunar Eclipse: This spell is instant and refunds its mana cost and 1 stack of Lunar Phase.",
+      "setup_casts": [
+        800386
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1500,
+      "phase_since": true,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "kind": "metric_delta",
+      "spell": 574328,
+      "name": "Touch of Moonlight (Lunar Eclipse: no longer casting 600 ms after the cast start)",
+      "variant": "eclipse_instant",
+      "label_suffix": "eclipse_instant",
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          802985,
+          4,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "casting",
+      "fields": {
+        "spell": 574328,
+        "target": "caster"
+      },
+      "caster_health": [
+        1000,
+        40000
+      ],
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 600,
+      "observe_source": "Touch of Moonlight 574328 has a 1500 ms cast time (CastingTimeIndex 16). Lunar Phase 802985 is set to 4 stacks in both phases (S4 fixture of the 802203 heal entries); in the after phase only, Lunar Eclipse 800386 is cast for real first, so the next Lunar Phase spell, Touch of Moonlight (Lunar() in AscensionStarcaller.cpp), triggers its Lunar effect. 600 ms after the cast starts the caster is still casting without the Eclipse (1) and with it is not (0): the spell is instant (the Moonwell Splash eclipse_instant shape)."
+    },
+    {
+      "trigger_spell": 574328,
+      "weapon_set": "Moon Priest",
+      "target": "caster",
+      "measure_actor": "caster",
+      "quote": "Lunar Eclipse: This spell is instant and refunds its mana cost and 1 stack of Lunar Phase.",
+      "setup_casts": [
+        800386
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1500,
+      "phase_since": true,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "kind": "metric_delta",
+      "spell": 574328,
+      "name": "Touch of Moonlight (Lunar Eclipse: refunds the mana cost)",
+      "variant": "eclipse_refund",
+      "label_suffix": "eclipse_refund",
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          802985,
+          4,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "caster_health": [
+        1000,
+        40000
+      ],
+      "before_expected": -256,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "observe_source": "StarcallerCosts 574328 10: the cost is 10 percent of the maximum mana 2564 = 256 (the drain_mana entry reads 2000 -> 1744). Mana is set to 2000 before the real cast with regeneration off and read 3000 ms later. The reads are per phase (phase_since): the change of mana over the cast. Without the Eclipse: -256 (the control phase). With Lunar Eclipse 800386 cast first (Lunar Phase set to 4 stacks): the cost is refunded, 0."
+    },
+    {
+      "trigger_spell": 574328,
+      "weapon_set": "Moon Priest",
+      "target": "caster",
+      "measure_actor": "caster",
+      "quote": "Lunar Eclipse: This spell is instant and refunds its mana cost and 1 stack of Lunar Phase.",
+      "setup_casts": [
+        800386
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1500,
+      "phase_since": true,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "kind": "metric_delta",
+      "spell": 574328,
+      "name": "Touch of Moonlight (Lunar Eclipse: refunds 1 stack of Lunar Phase)",
+      "variant": "eclipse_phase",
+      "label_suffix": "eclipse_phase",
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          802985,
+          4,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 802985,
+        "caster": "caster"
+      },
+      "caster_health": [
+        1000,
+        40000
+      ],
+      "before_expected": 0,
+      "expected": -3,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "observe_source": "Lunar Phase 802985 is set to 4 stacks in both phases. The reads are per phase (phase_since): the change of the stacks over the cast. Without the Eclipse the heal leaves 4 (0, the control phase). With Lunar Eclipse 800386 cast first the heal spends the 4 stacks of the Eclipse (SpendLunarPhase, Lunar Phase threshold 4) and refunds 1: 1 stack, a change of -3, read 1000 ms after the instant cast."
+    },
+    {
+      "kind": "flat_chance_rate",
+      "spell": 801123,
+      "name": "Aspect of the Cosmos (melee and ranged damage slows the target 40% of the time)",
+      "variant": "cosmos_rate",
+      "label_suffix": "cosmos_rate",
+      "quote": "Melee and ranged damage dealt has a $h% chance to slow enemy movement speed",
+      "chance_pct": 40,
+      "trigger_spell": 75,
+      "trigger_target": "dummy",
+      "dummy_distance": 20,
+      "learn": [
+        302569
+      ],
+      "cast_wait_ms": 2600,
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 75,
+        "target": "dummy"
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 801124
+      },
+      "events_per_proc": 1,
+      "cycles": 333,
+      "unlearned_cycles": 2,
+      "trials_per_cycle": 1,
+      "parts": 12,
+      "streams": 7,
+      "isolation": {
+        "reach_yd": 10.0,
+        "source": "Auto Shot 75 is a single-target ranged attack at the stream's own dummy by id; the control arm casts Starcall 302569 once per stream and part (a 10 yd area) instead of the Aspect; the streams are ungrouped."
+      },
+      "observe_source": "801123 ProcChance 40 ($h); every melee or ranged damage event that is not periodic rolls Chance(player, 801123) while the Aspect aura is on the caster (AscensionStarcallerEvents.cpp case 801123: (melee || ranged) && damage && !periodic) and a success casts the slow 801124 at the target (Aspect() at AscensionStarcaller.cpp, skipped only with 300772). The Aspect (DurationIndex 21, infinite) is cast once per arm (every 100000 cycles) with the power refilled; the control arm casts Starcall instead because the Aspect is not learned. The trial is the Auto Shot damage count on the dummy (the ranged half, the aspect_stars_rate shape of Aspect of the Stars 803888), the event the cast count of 801124. Control: the Aspect unlearned for two cycles per stream and part.",
+      "setup": {
+        "spell": 801123,
+        "target": "dummy",
+        "power": 2000,
+        "every": 100000
+      },
+      "setup_wait_ms": 2300,
+      "cast_power": 0,
+      "unlearned": {
+        "setup": {
+          "spell": 302569,
+          "target": "dummy",
+          "power": 2000,
+          "every": 100000
+        }
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "target": "enemy",
+      "measure_actor": "enemy",
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 804386,
+      "quote": "If the target is a player, they are unable to stop moving for $805575d.",
+      "trigger_spell": 804386,
+      "weapon_set": "Moon Guard",
+      "enemy_player_race": 2,
+      "metric": "aura",
+      "fields": {
+        "spell": 805575,
+        "caster": "caster"
+      },
+      "observe_source": "Command 804386 Effect[2] SPELL_EFFECT_TRIGGER_SPELL 805575 (aura 241 FORCE_MOVE_FORWARD, SPELL_ATTR3_ONLY_ON_PLAYER), DurationIndex 27 = 3000 ms ($805575d, SpellDuration.dbc). An enemy player (race 2, PvP on both sides, the layout of the Necromancer Command: Bonefreeze entries) is the target of a real Command; the aura is read on the player, present just before the stated end and gone just after it (the 500 ms floor of the expiry pairs).",
+      "name": "Command (an enemy player cannot stop moving for 3 sec) (present 2.5 s after the cast)",
+      "variant": "player_stuck_present",
+      "label_suffix": "player_stuck_present",
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 2500
+    },
+    {
+      "kind": "metric_delta",
+      "target": "enemy",
+      "measure_actor": "enemy",
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 804386,
+      "quote": "If the target is a player, they are unable to stop moving for $805575d.",
+      "trigger_spell": 804386,
+      "weapon_set": "Moon Guard",
+      "enemy_player_race": 2,
+      "metric": "aura",
+      "fields": {
+        "spell": 805575,
+        "caster": "caster"
+      },
+      "observe_source": "Command 804386 Effect[2] SPELL_EFFECT_TRIGGER_SPELL 805575 (aura 241 FORCE_MOVE_FORWARD, SPELL_ATTR3_ONLY_ON_PLAYER), DurationIndex 27 = 3000 ms ($805575d, SpellDuration.dbc). An enemy player (race 2, PvP on both sides, the layout of the Necromancer Command: Bonefreeze entries) is the target of a real Command; the aura is read on the player, present just before the stated end and gone just after it (the 500 ms floor of the expiry pairs).",
+      "name": "Command (an enemy player cannot stop moving for 3 sec) (gone 3.6 s after the cast)",
+      "variant": "player_stuck_gone",
+      "label_suffix": "player_stuck_gone",
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 3600
+    },
+    {
+      "kind": "metric_delta",
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 804739,
+      "quote": "Creates a zone blessed by moonwell waters for $d at the target location.",
+      "trigger_spell": 804739,
+      "weapon_set": "Moon Priest",
+      "cast_power": 2000,
+      "destination_unit": "caster",
+      "phase_auras": [
+        [
+          800393,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 804739,
+        "caster": "caster"
+      },
+      "observe_source": "Moonwell 804739 Effect[0] SPELL_EFFECT_PERSISTENT_AREA_AURA (aura 118), DurationIndex 8 = 15000 ms ($d, SpellDuration.dbc), cast at a destination (Targets 64): the harness sends the caster's own ground position (destination_unit). Full Moon 800393 is set on the caster in both phases so that the cast (2000 ms otherwise, CastingTimeIndex 5) is instant and the aura starts with the cast. The aura 804739 on the caster, standing in the zone, is read present just before 15000 ms and gone just after it; nothing is cast in the before phase.",
+      "name": "Moonwell (the zone lasts 15 sec) (present 14.25 s after the cast)",
+      "variant": "zone_present",
+      "label_suffix": "zone_present",
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 14250
+    },
+    {
+      "kind": "metric_delta",
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 804739,
+      "quote": "Creates a zone blessed by moonwell waters for $d at the target location.",
+      "trigger_spell": 804739,
+      "weapon_set": "Moon Priest",
+      "cast_power": 2000,
+      "destination_unit": "caster",
+      "phase_auras": [
+        [
+          800393,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 804739,
+        "caster": "caster"
+      },
+      "observe_source": "Moonwell 804739 Effect[0] SPELL_EFFECT_PERSISTENT_AREA_AURA (aura 118), DurationIndex 8 = 15000 ms ($d, SpellDuration.dbc), cast at a destination (Targets 64): the harness sends the caster's own ground position (destination_unit). Full Moon 800393 is set on the caster in both phases so that the cast (2000 ms otherwise, CastingTimeIndex 5) is instant and the aura starts with the cast. The aura 804739 on the caster, standing in the zone, is read present just before 15000 ms and gone just after it; nothing is cast in the before phase.",
+      "name": "Moonwell (the zone lasts 15 sec) (gone 15.85 s after the cast)",
+      "variant": "zone_gone",
+      "label_suffix": "zone_gone",
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 15850
+    },
+    {
+      "kind": "metric_delta",
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 3,
+      "spell": 680774,
+      "name": "Elune's Presence (a grouped ally within the radius gains 20% maximum health)",
+      "variant": "ally_health",
+      "label_suffix": "ally_health",
+      "quote": "Gain the blessing of a goddess, granting all party or raid members within $a yds $s1% temporary maximum health for $d.",
+      "trigger_spell": 680774,
+      "weapon_set": "Moon Priest",
+      "cast_power": 2000,
+      "grouped_ally": {
+        "dy": 15,
+        "grouped": true
+      },
+      "metric": "max_health",
+      "fields": {},
+      "before_expected": 2082,
+      "expected": 2498,
+      "wait_ms": 1500,
+      "observe_source": "Elune's Presence 680774 Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_RAID (TARGET_UNIT_CASTER_AREA_RAID 56), aura 133 MOD_INCREASE_HEALTH_PERCENT, BasePoints 19 + 1 = 20 ($s1), EffectRadiusIndex 227 = 40 yd ($a, SpellRadius.dbc), DurationIndex 1 = 10000 ms. A grouped ally 15 yd from the caster (inside the radius; the ungrouped and the beyond-radius cases are not read: the fixture places an ally at most 20 yd away) reads its maximum health before and after one real cast: 2082 (the reference maximum health read by the Moon Guard max_health entry) x 1.2 = 2498."
+    },
+    {
+      "kind": "metric_delta",
+      "target": "caster",
+      "measure_actor": "striker",
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 806155,
+      "quote": "direct Magic damage taken will silence the attacker for $806453d",
+      "trigger_spell": 806155,
+      "weapon_set": "Moon Guard",
+      "cast_power": 2000,
+      "strike": {
+        "spell": 41394,
+        "health": 1000000,
+        "max_health": 1000000,
+        "count": 1,
+        "wait_ms": 100,
+        "after_trigger_ms": 600
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 806453,
+        "caster": "caster"
+      },
+      "observe_source": "Astral Aegis 806155 Effect[1] aura 42 proc 806453 (AscensionStarcallerEvents.cpp case 806155: a direct, non-periodic damage event of a Magic school taken casts 806453 and 806156 at the attacker); 806453 Effect[1] aura 27 MOD_SILENCE, DurationIndex 36 = 1000 ms ($806453d). Light of the Naaru 41394 (1100 Holy, direct, magic) cast by the passive striker at the caster 600 ms after a real Astral Aegis: the silence is read on the striker, present just before 1000 ms and gone after it (the 500 ms floor of the expiry pairs, reads counted from the end of the strike step); nothing is cast in the before phase.",
+      "name": "Astral Aegis (the attacker is silenced for 1 sec) (present 0.5 s after the cast)",
+      "variant": "silence_present",
+      "label_suffix": "silence_present",
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 500
+    },
+    {
+      "kind": "metric_delta",
+      "target": "caster",
+      "measure_actor": "striker",
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 806155,
+      "quote": "direct Magic damage taken will silence the attacker for $806453d",
+      "trigger_spell": 806155,
+      "weapon_set": "Moon Guard",
+      "cast_power": 2000,
+      "strike": {
+        "spell": 41394,
+        "health": 1000000,
+        "max_health": 1000000,
+        "count": 1,
+        "wait_ms": 100,
+        "after_trigger_ms": 600
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 806453,
+        "caster": "caster"
+      },
+      "observe_source": "Astral Aegis 806155 Effect[1] aura 42 proc 806453 (AscensionStarcallerEvents.cpp case 806155: a direct, non-periodic damage event of a Magic school taken casts 806453 and 806156 at the attacker); 806453 Effect[1] aura 27 MOD_SILENCE, DurationIndex 36 = 1000 ms ($806453d). Light of the Naaru 41394 (1100 Holy, direct, magic) cast by the passive striker at the caster 600 ms after a real Astral Aegis: the silence is read on the striker, present just before 1000 ms and gone after it (the 500 ms floor of the expiry pairs, reads counted from the end of the strike step); nothing is cast in the before phase.",
+      "name": "Astral Aegis (the attacker is silenced for 1 sec) (gone 1.6 s after the cast)",
+      "variant": "silence_gone",
+      "label_suffix": "silence_gone",
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 1600
+    },
+    {
+      "kind": "metric_delta",
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 45,
+      "spell": 806155,
+      "name": "Astral Aegis (the attacker takes Arcane damage with 20000 spell power)",
+      "variant": "aegis_damage",
+      "label_suffix": "aegis_damage",
+      "quote": "and deal ${$806156m1*$<scalingbp>+$spa*.18} Arcane damage to them.",
+      "trigger_spell": 806155,
+      "weapon_set": "Moon Guard",
+      "cast_power": 2000,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "strike": {
+        "spell": 41394,
+        "health": 1000000,
+        "max_health": 1000000,
+        "count": 1,
+        "wait_ms": 100,
+        "after_trigger_ms": 600
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 806156,
+        "caster": "caster",
+        "target": "striker"
+      },
+      "before_expected": 0,
+      "expected": 3656,
+      "wait_ms": 1000,
+      "observe_source": "Astral Armor 806156 Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE BasePoints 56 + 1 = 57 ($806156m1), cast at the attacker by Astral Aegis 806155 (AscensionStarcallerEvents.cpp); the engine adds 0.18 x spell power (AscensionStarcallerData.h row 806156, the tooltip's $spa*.18). 57 x scalingbp (0.9874 at level 60, the polynomial of test_tooltip.py SCALINGBP_TERMS, the same factor read for the Argent Blade tooltip) = 56.3, plus 0.18 x 20000 = 3600: 3656 within 45 (the factor is not read from the server: 57 against 56.3 is inside the band). 823764 against resists; Thundering Strikes 16255 at -100 percent crit."
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 806816,
+      "weapon_set": "Warden",
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          802203,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "quote": "@s:807992:0@",
+      "trigger_spell": 806816,
+      "metric": "aura",
+      "fields": {
+        "spell": 807992,
+        "caster": "caster"
+      },
+      "observe_source": "Warden's Blade 806816 under Aspect 802203 casts Elune's Cradle 807992 at the target (AscensionStarcallerAbilities.cpp Warden()): Effect[0] SPELL_EFFECT_PERSISTENT_AREA_AURA (aura 8 PERIODIC_HEAL every 3000 ms), DurationIndex 29 = 12000 ms ($d, SpellDuration.dbc), radius 10 yd (EffectRadiusIndex 13). The caster stands 3 yd from the dummy, inside the radius; its aura 807992 is read present just before 12000 ms and gone just after it. The Aspect aura 802203 is set on the caster in both phases; nothing is cast in the before phase.",
+      "name": "Warden's Blade (Elune's Cradle lasts 12 sec) (present 11.4 s after the cast)",
+      "variant": "cradle_present",
+      "label_suffix": "cradle_present",
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 11400
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 806816,
+      "weapon_set": "Warden",
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          802203,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "quote": "@s:807992:0@",
+      "trigger_spell": 806816,
+      "metric": "aura",
+      "fields": {
+        "spell": 807992,
+        "caster": "caster"
+      },
+      "observe_source": "Warden's Blade 806816 under Aspect 802203 casts Elune's Cradle 807992 at the target (AscensionStarcallerAbilities.cpp Warden()): Effect[0] SPELL_EFFECT_PERSISTENT_AREA_AURA (aura 8 PERIODIC_HEAL every 3000 ms), DurationIndex 29 = 12000 ms ($d, SpellDuration.dbc), radius 10 yd (EffectRadiusIndex 13). The caster stands 3 yd from the dummy, inside the radius; its aura 807992 is read present just before 12000 ms and gone just after it. The Aspect aura 802203 is set on the caster in both phases; nothing is cast in the before phase.",
+      "name": "Warden's Blade (Elune's Cradle lasts 12 sec) (gone 12.7 s after the cast)",
+      "variant": "cradle_gone",
+      "label_suffix": "cradle_gone",
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 12700
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 25,
+      "spell": 806816,
+      "weapon_set": "Warden",
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          802203,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Warden's Blade (Elune's Cradle heals for 75 plus 8% of the bonus healing, at 20000 spell power and +10% healing done)",
+      "variant": "cradle_heal",
+      "label_suffix": "cradle_heal",
+      "quote": "@s:807992:0@",
+      "trigger_spell": 806816,
+      "player_spell_power": 20000,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 807992,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1841,
+      "wait_ms": 3600,
+      "observe_source": "Elune's Cradle 807992 Effect[0] aura 8 PERIODIC_HEAL BasePoints 74 + 1 = 75 ($m1) every 3000 ms; 75 x scalingbp (0.9874 at level 60) = 74.1 plus 0.08 x the bonus healing (20000 spell power fixture, the tooltip's $BH*0.08 = 1600): 1674 for the first tick read 3600 ms after the cast (one tick of 3000 ms). The caster is the one ally inside the area. Aspect of the Goddess 802203, set on the caster, raises the healing done by 10 percent (aura 136 MOD_HEALING_DONE_PERCENT, BasePoints 9 + 1, its tooltip: your healing done is increased by 10%): 1674 x 1.1 = 1841 (a first read gave 1841 against 1674 without the factor)."
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 806816,
+      "weapon_set": "Warden",
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          802203,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Warden's Blade (Elune's Cradle heals every 3 sec: 2 ticks in 6.5 sec)",
+      "variant": "cradle_ticks",
+      "label_suffix": "cradle_ticks",
+      "quote": "@s:807992:0@",
+      "trigger_spell": 806816,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 807992,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "wait_ms": 6500,
+      "observe_source": "Elune's Cradle 807992 aura 8 PERIODIC_HEAL, EffectAmplitude 3000 ($t1): ticks at 3000 and 6000 ms inside the read at 6500 ms (a tick every 2000 ms would count 3, every 4000 ms 1)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 575051,
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 575051,
+      "target": "ally",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "wait_ms": 4000,
+      "quote": "Unleash a stream of moonwell water on an ally that bounces to nearby allies",
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "ally_arm": {
+        "allies": 6,
+        "ally_health": {
+          "ally": [
+            1000,
+            10000
+          ],
+          "ally2": [
+            2000,
+            10000
+          ],
+          "ally3": [
+            3000,
+            10000
+          ],
+          "ally4": [
+            4000,
+            10000
+          ],
+          "ally5": [
+            6000,
+            10000
+          ],
+          "ally6": [
+            8000,
+            10000
+          ]
+        }
+      },
+      "name": "Silverstream (the first heal)",
+      "variant": "chain_primary",
+      "label_suffix": "chain_primary",
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 575051,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 611.5,
+      "tolerance": 7,
+      "observe_source": "Silverstream 575051 Effect[0] SPELL_EFFECT_HEAL (BasePoints 595, DieSides 12, EffectRealPointsPerLevel 2.58194: 606 to 617 at level 60, mean 611.5, the tooltip's $m1) on TARGET_UNIT_TARGET_CHAINHEAL_ALLY, EffectChainTarget 5 ($x1), EffectDamageMultiplier[0] 0.9 ($f1: each bounce reduced by ${($f1-1)*100*-1}% = 10 percent). Spell::SearchChainTargets (Spell.cpp:2210-2275) takes TARGET_CHECK_ALLY units within 12.5 yd of the last target and picks the highest health deficit each jump; the caster stands at full health (deficit 0, never picked). Six allies at the shared spawn have health 1000, 2000, 3000, 4000, 6000 and 8000 of 10000 (deficits 9000 to 2000, regeneration off). A real Silverstream cast at the lowest ally heals ally, ally2, ally3, ally4 and ally5 in that order and never ally6; Thundering Strikes 16255 at -100 percent crit, no bonus healing. Nothing is cast in the before phase. Read: the heal of 575051 on ally: 611.5 within 7 (the die spreads 5.5 either way, times the 0.9 factors)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 575051,
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 575051,
+      "target": "ally",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "wait_ms": 4000,
+      "quote": "Unleash a stream of moonwell water on an ally that bounces to nearby allies",
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "ally_arm": {
+        "allies": 6,
+        "ally_health": {
+          "ally": [
+            1000,
+            10000
+          ],
+          "ally2": [
+            2000,
+            10000
+          ],
+          "ally3": [
+            3000,
+            10000
+          ],
+          "ally4": [
+            4000,
+            10000
+          ],
+          "ally5": [
+            6000,
+            10000
+          ],
+          "ally6": [
+            8000,
+            10000
+          ]
+        }
+      },
+      "name": "Silverstream (the first bounce is 90 percent)",
+      "variant": "chain_bounce1",
+      "label_suffix": "chain_bounce1",
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 575051,
+        "target": "ally2"
+      },
+      "before_expected": 0,
+      "expected": 550.4,
+      "tolerance": 7,
+      "observe_source": "Silverstream 575051 Effect[0] SPELL_EFFECT_HEAL (BasePoints 595, DieSides 12, EffectRealPointsPerLevel 2.58194: 606 to 617 at level 60, mean 611.5, the tooltip's $m1) on TARGET_UNIT_TARGET_CHAINHEAL_ALLY, EffectChainTarget 5 ($x1), EffectDamageMultiplier[0] 0.9 ($f1: each bounce reduced by ${($f1-1)*100*-1}% = 10 percent). Spell::SearchChainTargets (Spell.cpp:2210-2275) takes TARGET_CHECK_ALLY units within 12.5 yd of the last target and picks the highest health deficit each jump; the caster stands at full health (deficit 0, never picked). Six allies at the shared spawn have health 1000, 2000, 3000, 4000, 6000 and 8000 of 10000 (deficits 9000 to 2000, regeneration off). A real Silverstream cast at the lowest ally heals ally, ally2, ally3, ally4 and ally5 in that order and never ally6; Thundering Strikes 16255 at -100 percent crit, no bonus healing. Nothing is cast in the before phase. Read: the heal of 575051 on ally2: 550.4 within 7 (the die spreads 5.5 either way, times the 0.9 factors)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 575051,
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 575051,
+      "target": "ally",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "wait_ms": 4000,
+      "quote": "Unleash a stream of moonwell water on an ally that bounces to nearby allies",
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "ally_arm": {
+        "allies": 6,
+        "ally_health": {
+          "ally": [
+            1000,
+            10000
+          ],
+          "ally2": [
+            2000,
+            10000
+          ],
+          "ally3": [
+            3000,
+            10000
+          ],
+          "ally4": [
+            4000,
+            10000
+          ],
+          "ally5": [
+            6000,
+            10000
+          ],
+          "ally6": [
+            8000,
+            10000
+          ]
+        }
+      },
+      "name": "Silverstream (the second bounce is 81 percent)",
+      "variant": "chain_bounce2",
+      "label_suffix": "chain_bounce2",
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 575051,
+        "target": "ally3"
+      },
+      "before_expected": 0,
+      "expected": 495.3,
+      "tolerance": 6,
+      "observe_source": "Silverstream 575051 Effect[0] SPELL_EFFECT_HEAL (BasePoints 595, DieSides 12, EffectRealPointsPerLevel 2.58194: 606 to 617 at level 60, mean 611.5, the tooltip's $m1) on TARGET_UNIT_TARGET_CHAINHEAL_ALLY, EffectChainTarget 5 ($x1), EffectDamageMultiplier[0] 0.9 ($f1: each bounce reduced by ${($f1-1)*100*-1}% = 10 percent). Spell::SearchChainTargets (Spell.cpp:2210-2275) takes TARGET_CHECK_ALLY units within 12.5 yd of the last target and picks the highest health deficit each jump; the caster stands at full health (deficit 0, never picked). Six allies at the shared spawn have health 1000, 2000, 3000, 4000, 6000 and 8000 of 10000 (deficits 9000 to 2000, regeneration off). A real Silverstream cast at the lowest ally heals ally, ally2, ally3, ally4 and ally5 in that order and never ally6; Thundering Strikes 16255 at -100 percent crit, no bonus healing. Nothing is cast in the before phase. Read: the heal of 575051 on ally3: 495.3 within 6 (the die spreads 5.5 either way, times the 0.9 factors)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 575051,
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 575051,
+      "target": "ally",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "wait_ms": 4000,
+      "quote": "Unleash a stream of moonwell water on an ally that bounces to nearby allies",
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "ally_arm": {
+        "allies": 6,
+        "ally_health": {
+          "ally": [
+            1000,
+            10000
+          ],
+          "ally2": [
+            2000,
+            10000
+          ],
+          "ally3": [
+            3000,
+            10000
+          ],
+          "ally4": [
+            4000,
+            10000
+          ],
+          "ally5": [
+            6000,
+            10000
+          ],
+          "ally6": [
+            8000,
+            10000
+          ]
+        }
+      },
+      "name": "Silverstream (heals 5 targets in all)",
+      "variant": "chain_targets",
+      "label_suffix": "chain_targets",
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 575051
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "tolerance": 0,
+      "observe_source": "Silverstream 575051 Effect[0] SPELL_EFFECT_HEAL (BasePoints 595, DieSides 12, EffectRealPointsPerLevel 2.58194: 606 to 617 at level 60, mean 611.5, the tooltip's $m1) on TARGET_UNIT_TARGET_CHAINHEAL_ALLY, EffectChainTarget 5 ($x1), EffectDamageMultiplier[0] 0.9 ($f1: each bounce reduced by ${($f1-1)*100*-1}% = 10 percent). Spell::SearchChainTargets (Spell.cpp:2210-2275) takes TARGET_CHECK_ALLY units within 12.5 yd of the last target and picks the highest health deficit each jump; the caster stands at full health (deficit 0, never picked). Six allies at the shared spawn have health 1000, 2000, 3000, 4000, 6000 and 8000 of 10000 (deficits 9000 to 2000, regeneration off). A real Silverstream cast at the lowest ally heals ally, ally2, ally3, ally4 and ally5 in that order and never ally6; Thundering Strikes 16255 at -100 percent crit, no bonus healing. Nothing is cast in the before phase. Read: the count of heals of 575051 from the caster on any target: 5 (one more target would read 6, six allies and the caster being offered)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 575051,
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 575051,
+      "target": "caster",
+      "measure_actor": "caster",
+      "quote": "Lunar Eclipse: Doubles the healing and mana cost and makes it instant cast.",
+      "setup_casts": [
+        800386
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1500,
+      "phase_since": true,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "caster_health": [
+        1000,
+        40000
+      ],
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          802985,
+          4,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "name": "Silverstream (Lunar Eclipse doubles the healing)",
+      "variant": "eclipse_heal",
+      "label_suffix": "eclipse_heal",
+      "cast_power": 2000,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 575051,
+        "target": "caster"
+      },
+      "before_expected": 611.5,
+      "expected": 1223,
+      "tolerance": 12,
+      "wait_ms": 4000,
+      "observe_source": "Silverstream 575051 is a Lunar Phase spell (Lunar() in AscensionStarcaller.cpp, root 575039); Lunar Phase 802985 is set to 4 stacks in both phases, and in the after phase only Lunar Eclipse 800386 is cast for real first (the 503027 eclipse entries). The reads are per phase (phase_since) from a caster alone at 1000 of 40000 health; Thundering Strikes 16255 at -100 percent crit. The heal of 575051 on the caster: 611.5 without the Eclipse (606 to 617), twice that with it: 1223 within 12."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 575051,
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 575051,
+      "target": "caster",
+      "measure_actor": "caster",
+      "quote": "Lunar Eclipse: Doubles the healing and mana cost and makes it instant cast.",
+      "setup_casts": [
+        800386
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1500,
+      "phase_since": true,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "caster_health": [
+        1000,
+        40000
+      ],
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          802985,
+          4,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "name": "Silverstream (Lunar Eclipse doubles the mana cost)",
+      "variant": "eclipse_cost",
+      "label_suffix": "eclipse_cost",
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": -393,
+      "expected": -786,
+      "tolerance": 2,
+      "wait_ms": 4000,
+      "observe_source": "Silverstream 575051 is a Lunar Phase spell (Lunar() in AscensionStarcaller.cpp, root 575039); Lunar Phase 802985 is set to 4 stacks in both phases, and in the after phase only Lunar Eclipse 800386 is cast for real first (the 503027 eclipse entries). The reads are per phase (phase_since) from a caster alone at 1000 of 40000 health; Thundering Strikes 16255 at -100 percent crit. Mana is set to 2000 before the cast with regeneration off: the control phase reads -393 (a first pair of this entry: 31 percent of the base mana, not of the maximum mana 2564; the read is the precondition) and the Eclipse doubles it, -786, both within 2 (rounding)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 575051,
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 575051,
+      "target": "caster",
+      "measure_actor": "caster",
+      "quote": "Lunar Eclipse: Doubles the healing and mana cost and makes it instant cast.",
+      "setup_casts": [
+        800386
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1500,
+      "phase_since": true,
+      "void_on_cast_failure": true,
+      "expire_ms": 3000,
+      "caster_health": [
+        1000,
+        40000
+      ],
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          802985,
+          4,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "name": "Silverstream (Lunar Eclipse: no longer casting 600 ms after the cast start)",
+      "variant": "eclipse_instant",
+      "label_suffix": "eclipse_instant",
+      "cast_power": 2000,
+      "metric": "casting",
+      "fields": {
+        "spell": 575051,
+        "target": "caster"
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 600,
+      "observe_source": "Silverstream 575051 is a Lunar Phase spell (Lunar() in AscensionStarcaller.cpp, root 575039); Lunar Phase 802985 is set to 4 stacks in both phases, and in the after phase only Lunar Eclipse 800386 is cast for real first (the 503027 eclipse entries). The reads are per phase (phase_since) from a caster alone at 1000 of 40000 health; Thundering Strikes 16255 at -100 percent crit. The phases are 3000 ms apart so that the before-phase cast (2500 ms) ends before the after phase starts and cannot spend the Eclipse (lot P pass 4, C-59). Silverstream has a 2500 ms cast time (CastingTimeIndex 19): 600 ms after the cast starts the caster is still casting without the Eclipse (1) and with it is not (0)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 807195,
+      "name": "Cosmic Trap (damage dealt ends the root)",
+      "variant": "root_breaks",
+      "label_suffix": "root_breaks",
+      "quote": "Damage dealt may end the effect.",
+      "trigger_spell": 806816,
+      "learn": [
+        802473
+      ],
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "weapon_set": "Warden",
+      "cast_power": 2000,
+      "cast_in_before": true,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "phase_auras": [
+        [
+          801123,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 802473,
+          "target": "dummy",
+          "delay_ms": 2000
+        }
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 807195
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "observe_source": "Cosmic Trap 807195 Effect[0] aura 26 SPELL_AURA_MOD_ROOT; AscensionStarcallerContracts.cpp adds AURA_INTERRUPT_FLAG_TAKE_DAMAGE to it. A real Warden's Blade 806816 with Aspect of the Cosmos 801123 on the caster roots the dummy (Warden(), AscensionStarcallerAbilities.cpp) in both phases. Control phase: nothing more, the root is still on the dummy 2500 ms after the blade (1). Treatment phase: a real Starsunder 802473 (a weapon and Arcane strike that needs no star on the target, as the Starsunder damage_sp entry, 823764 against resists, crit off) at the dummy 2000 ms after the blade: the root is read 2500 ms after that cast (4500 ms after the blade) and is gone (0); the control read follows the blade by the same 2500 ms (a first pair read the control at 500 ms, before the root lands, and the root still present after the damage). The pass-1 design used the root's own passive as the gate and cast 800507, whose direct cast does no damage of its own; a second design cast Starsunder 802473 without learning it (spell_active false in the harness record: the damage did not land, root_break_damage read 0); the entry now learns it."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 806816,
+      "name": "Warden's Blade (the enemy player takes 40% less healing)",
+      "variant": "heal_reduction",
+      "label_suffix": "heal_reduction",
+      "quote": "@s:805511:0@",
+      "trigger_spell": 806816,
+      "target": "enemy",
+      "measure_actor": "enemy",
+      "enemy_player_race": 2,
+      "weapon_set": "Warden",
+      "cast_power": 2000,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          801128,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "enemy_casts": [
+        9840
+      ],
+      "enemy_casts_in_before": true,
+      "enemy_cast_wait_ms": 6800,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 9840,
+        "target": "enemy"
+      },
+      "before_expected": 156,
+      "expected": 248,
+      "tolerance": 3,
+      "wait_ms": 1000,
+      "expire_ms": 1000,
+      "observe_source": "Warden's Strike 805511 (Aspect of the Warden 801128 active, Warden() in AscensionStarcallerAbilities.cpp) Effect[1] aura 118 MOD_HEALING_PCT, BasePoints -41 + 1 = -40 ($s2 = 40), DurationIndex 31 = 8000 ms. An enemy player (race 2, PvP on both sides, the layout of the Necromancer Command: Blight healing entry) puts Rejuvenation 9840 on itself (a fixed HoT of 78 every 3000 ms, no spell power) right after the blade; the heal totals are read 6800 ms after that cast, after two ticks (3000 and 6000 ms), both inside the 8000 ms of the debuff. The read is cumulative over the scenario (the Necromancer entry): before (control) no blade, 2 x 78 = 156. After: 156 plus 2 x int(78 x 0.6) = 2 x 46 = 92, 248 within 3 (a rounded 47 per tick reads 250); a first pair read 248 against an expected 93 of the phase alone."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 807195,
+      "name": "Cosmic Trap (the damage that should end the root lands: precondition)",
+      "variant": "root_break_damage",
+      "label_suffix": "root_break_damage",
+      "quote": "Damage dealt may end the effect.",
+      "trigger_spell": 806816,
+      "learn": [
+        802473
+      ],
+      "target": "dummy",
+      "measure_actor": "caster",
+      "weapon_set": "Warden",
+      "cast_power": 2000,
+      "cast_in_before": true,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "phase_auras": [
+        [
+          801123,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 802473,
+          "target": "dummy",
+          "delay_ms": 2000
+        }
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 802473,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "Precondition of root_breaks: the Starsunder 802473 cast 2000 ms after the blade lands one damage event on the dummy in the treatment phase, none in the control phase."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 680774,
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 680774,
+      "cast_power": 2000,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 3,
+      "measure_actor": "ally",
+      "quote": "Gain the blessing of a goddess, granting all party or raid members within $a yds $s1% temporary maximum health for $d.",
+      "ally_arm": {
+        "allies": 2
+      },
+      "ally_offsets": {
+        "ally": 38,
+        "ally2": 46
+      },
+      "metric": "max_health",
+      "fields": {},
+      "before_expected": 2082,
+      "wait_ms": 1500,
+      "name": "Elune's Presence (a grouped ally 38 yd away gains 20% maximum health)",
+      "variant": "radius_in",
+      "label_suffix": "radius_in",
+      "expected": 2498,
+      "observe_source": "Elune's Presence 680774 Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_RAID (TARGET_UNIT_CASTER_AREA_RAID), EffectRadiusIndex 227 = 40 yd ($a, SpellRadius.dbc), aura 133 +20 percent maximum health. Two grouped allies are moved along x from the caster by ally_offsets: ally to 38 yd and ally2 to 46 yd, 2 yd inside and 6 yd beyond the edge (a first pair with ally2 at 42 yd read the gain: the area edge adds the reaches of the units, so the outer ally stands 6 yd beyond). Before the cast both read the reference maximum health 2082 (the Moon Guard max_health entry); one real cast. The ally at 38 yd reads 2498 (2082 x 1.2)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 680774,
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 680774,
+      "cast_power": 2000,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 3,
+      "measure_actor": "ally2",
+      "quote": "Gain the blessing of a goddess, granting all party or raid members within $a yds $s1% temporary maximum health for $d.",
+      "ally_arm": {
+        "allies": 2
+      },
+      "ally_offsets": {
+        "ally": 38,
+        "ally2": 46
+      },
+      "metric": "max_health",
+      "fields": {},
+      "before_expected": 2082,
+      "wait_ms": 1500,
+      "name": "Elune's Presence (a grouped ally 46 yd away gains nothing)",
+      "variant": "radius_out",
+      "label_suffix": "radius_out",
+      "expected": 2082,
+      "observe_source": "Elune's Presence 680774 Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_RAID (TARGET_UNIT_CASTER_AREA_RAID), EffectRadiusIndex 227 = 40 yd ($a, SpellRadius.dbc), aura 133 +20 percent maximum health. Two grouped allies are moved along x from the caster by ally_offsets: ally to 38 yd and ally2 to 46 yd, 2 yd inside and 6 yd beyond the edge (a first pair with ally2 at 42 yd read the gain: the area edge adds the reaches of the units, so the outer ally stands 6 yd beyond). Before the cast both read the reference maximum health 2082 (the Moon Guard max_health entry); one real cast. The ally2 at 46 yd, outside the 40 yd radius, still reads 2082."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 680774,
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 680774,
+      "cast_power": 2000,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0.5,
+      "measure_actor": "ally",
+      "quote": "Gain the blessing of a goddess, granting all party or raid members within $a yds $s1% temporary maximum health for $d.",
+      "ally_arm": {
+        "allies": 2
+      },
+      "ally_offsets": {
+        "ally": 38,
+        "ally2": 46
+      },
+      "metric": "distance_2d",
+      "fields": {
+        "target": "caster"
+      },
+      "before_expected": 38,
+      "wait_ms": 500,
+      "name": "Elune's Presence (precondition: the ally stands 38 yd from the caster)",
+      "variant": "radius_in_distance",
+      "label_suffix": "radius_in_distance",
+      "expected": 38,
+      "observe_source": "Precondition of radius_in: the 2D distance from ally to the caster, read in both phases (ally_offsets moves it 38 yd along x)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 680774,
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 680774,
+      "cast_power": 2000,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0.5,
+      "measure_actor": "ally2",
+      "quote": "Gain the blessing of a goddess, granting all party or raid members within $a yds $s1% temporary maximum health for $d.",
+      "ally_arm": {
+        "allies": 2
+      },
+      "ally_offsets": {
+        "ally": 38,
+        "ally2": 46
+      },
+      "metric": "distance_2d",
+      "fields": {
+        "target": "caster"
+      },
+      "before_expected": 46,
+      "wait_ms": 500,
+      "name": "Elune's Presence (precondition: ally2 stands 46 yd from the caster)",
+      "variant": "radius_out_distance",
+      "label_suffix": "radius_out_distance",
+      "expected": 46,
+      "observe_source": "Precondition of radius_out: the 2D distance from ally2 to the caster, read in both phases (ally_offsets moves it 46 yd along x)."
     }
   ],
   "player_observations": [],
