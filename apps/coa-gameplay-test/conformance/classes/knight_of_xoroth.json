@@ -8393,6 +8393,33 @@
           80000
         ]
       }
+    },
+    {
+      "spell": 807247,
+      "name": "Hellbound Charge (movement speed +70% while riding)",
+      "kind": "metric_delta",
+      "variant": "speed_amount",
+      "label_suffix": "speed_amount",
+      "quote": "Briefly jump atop your",
+      "trigger_spell": 807247,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 807248,
+        "effect": 1
+      },
+      "before_expected": 0,
+      "expected": 70,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cancel_auras": [
+        807248
+      ],
+      "observe_source": "Hellbound Charge 807247 Effect[0] SPELL_AURA_DUMMY; AscensionXorothAbilities.cpp:578-579 adds Hellbound Charge ride 807248 (Effect[1] aura 32 MOD_INCREASE_MOUNTED_SPEED BasePoints 69 + 1 = 70, $807248s2). The amount of effect 1 of 807248 on the caster is read right after a real cast."
     }
   ],
   "player_observations": [],
