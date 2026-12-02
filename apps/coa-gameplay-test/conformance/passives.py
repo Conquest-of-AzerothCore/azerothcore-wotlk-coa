@@ -93,6 +93,7 @@ BEHAVIOUR_LABELS = {
     'health_ratio': lambda entry: [f"{entry['spell']} {pct} behaviour_ratio" for pct, _ in entry['levels']],
     'crit_guarantee': lambda entry: [f"{entry['spell']} behaviour_crit_guarantee {entry['trial_spell']}"],
     'aura_grant': lambda entry: [f"{entry['spell']} behaviour_aura_grant"],
+    'group_stack_cap': lambda entry: [f"{entry['spell']} behaviour_group_stack_cap"],
     'oath_consumption': lambda entry: [f"{entry['spell']} behaviour_oath_consumption"],
     'oath_consumption_removal': lambda entry: [f"{entry['spell']} behaviour_oath_consumption_removal"],
     'internal_cooldown_gate': lambda entry: [f"{entry['spell']} behaviour_internal_cooldown_gate"],
