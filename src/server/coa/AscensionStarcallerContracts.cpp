@@ -179,8 +179,6 @@ void ApplyContracts(SpellInfo* info)
         effect.TargetA = SpellImplicitTargetInfo(TARGET_UNIT_CASTER);
         effect.TargetB = SpellImplicitTargetInfo();
     }
-    if (id == 805546)
-        info->AuraInterruptFlags |= AURA_INTERRUPT_FLAG_TAKE_DAMAGE;
     if (id == 680705)
     {
         info->Effects[0].ApplyAuraName = SPELL_AURA_PERIODIC_DUMMY;
@@ -302,6 +300,10 @@ enum StarfireSpells : uint32
     SPELL_STARFIRE_SHOT = 801978,
     SPELL_STARFIRE_FLAT_DAMAGE = 801977
 };
+enum SleepSpells : uint32
+{
+    SPELL_MOONLIT_SLUMBER = 805546
+};
 
 class starcaller_scaling : public UnitScript
 {
@@ -310,7 +312,7 @@ class starcaller_scaling : public UnitScript
         : UnitScript("starcaller_scaling", true,
                      {UNITHOOK_MODIFY_SPELL_EFFECT_BASE_VALUE, UNITHOOK_MODIFY_SPELL_DAMAGE_TAKEN,
                       UNITHOOK_MODIFY_PERIODIC_DAMAGE_AURAS_TICK, UNITHOOK_MODIFY_HEAL_RECEIVED,
-                      UNITHOOK_MODIFY_MELEE_DAMAGE})
+                      UNITHOOK_MODIFY_MELEE_DAMAGE, UNITHOOK_ON_DAMAGE})
     {
     }
     void ModifySpellEffectBaseValue(Unit const* caster, SpellInfo const* info, uint8 index, float& value) override
@@ -393,6 +395,11 @@ class starcaller_scaling : public UnitScript
                     break;
                 }
         heal = uint32(heal * factor);
+    }
+    void OnDamage(Unit*, Unit* victim, uint32& damage) override
+    {
+        if (damage && victim && victim->HasAura(SPELL_MOONLIT_SLUMBER))
+            victim->RemoveAurasDueToSpell(SPELL_MOONLIT_SLUMBER);
     }
 };
 }
