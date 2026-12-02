@@ -5168,6 +5168,222 @@
       },
       "expected": 1.111111,
       "expected_source": "524920 Effect[1] aura 280 SPELL_AURA_MOD_ARMOR_PENETRATION_PCT, BasePoints 29 + 1 = 30% ($s2). Engine armor penetration cap (Unit.cpp CalcArmorReducedDamage; the Bloodmage Barely Human 504254 armor_penetration entry): the penetration removes p x (armor + K) / 3 of an armor of at least (armor + K) / 3, so with Lesser Armor 673 at 5000 on the dummy (armor 5528) and K = 5500 the mean hit ratio is 1 / (1 - p / 3) = 1.1111 for p = 0.30. Sever 501505 non-critical hits at the dummy with Demonfire 0 in the control arm, and in the treatment arm a real Burning Blade 524920 (its Demonfire precondition set to 1, consumed by the cast) before every trial; the expected value comes from the DBC amount and the formula, never from a run."
+    },
+    {
+      "spell": 520294,
+      "kind": "metric_delta",
+      "name": "Juggernaut (heal per tick with 1 Demon's Blood stack: (6 + AP x 0.1) x 1.2)",
+      "variant": "heal_1_stack",
+      "label_suffix": "heal_1_stack",
+      "quote": "you heal every $T2 sec for ${$m2+0+$AP*.1}, increased per Demon's Blood stack consumed.",
+      "trigger_spell": 520294,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          800999,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 520294,
+        "effect": 1
+      },
+      "before_expected": 0,
+      "expected": 57.12,
+      "tolerance": 1.5,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Juggernaut 520294 Effect[1] aura 8 PERIODIC_HEAL, EffectBasePoints 5 + 1 = 6 ($m2) plus 10% of attack power 416 (the value scenario's read, $AP*.1 = 41.6) = 47.6, times 1 + 0.2 x 1 consumed Demon's Blood stack (800999 Effect[2] 19 + 1 = 20% per stack, the same per-stack rate as Black Shield): 57.12; the aura amount is an integer, so up to 1.5 below the formula is truncation."
+    },
+    {
+      "spell": 520294,
+      "kind": "metric_delta",
+      "name": "Juggernaut (heal per tick with 5 Demon's Blood stacks: (6 + AP x 0.1) x 2.0)",
+      "variant": "heal_5_stacks",
+      "label_suffix": "heal_5_stacks",
+      "quote": "you heal every $T2 sec for ${$m2+0+$AP*.1}, increased per Demon's Blood stack consumed.",
+      "trigger_spell": 520294,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          800999,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 520294,
+        "effect": 1
+      },
+      "before_expected": 0,
+      "expected": 95.2,
+      "tolerance": 1.5,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Juggernaut 520294 Effect[1] aura 8 PERIODIC_HEAL, 6 + 41.6 = 47.6 per tick before the stack term, times 1 + 0.2 x 5 consumed Demon's Blood stacks: 95.2; the aura amount is an integer, so up to 1.5 below the formula is truncation."
+    },
+    {
+      "spell": 801042,
+      "kind": "metric_delta",
+      "trigger_spell": 801042,
+      "target": "caster",
+      "cast_in_before": false,
+      "setup_target": "corpse",
+      "setup_only_after": true,
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 801042,
+        "effect": 1
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "name": "Flay Corpse (heals 4% maximum health per tick)",
+      "variant": "heal_amount",
+      "label_suffix": "heal_amount",
+      "quote": "and then healing you and your summons for $s2% maximum health every $t2 sec for $d.",
+      "setup_casts": [
+        501505
+      ],
+      "corpse": {
+        "entry": 6,
+        "health": 50,
+        "distance": 3
+      },
+      "expected": 4,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            801042,
+            12
+          ]
+        ]
+      },
+      "observe_source": "Flay Corpse 801042 Effect[1] aura 20 OBS_MOD_HEALTH, EffectBasePoints 3 + 1 = 4 ($s2), applied to the caster after the corpse is consumed; the control phase has no corpse and no aura.",
+      "setup_wait_ms": 12000
+    },
+    {
+      "spell": 801042,
+      "kind": "metric_delta",
+      "trigger_spell": 801042,
+      "target": "caster",
+      "cast_in_before": false,
+      "setup_target": "corpse",
+      "setup_only_after": true,
+      "metric": "aura_amplitude_ms",
+      "fields": {
+        "spell": 801042,
+        "effect": 1
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "name": "Flay Corpse (heals every 1 sec)",
+      "variant": "heal_period",
+      "label_suffix": "heal_period",
+      "quote": "and then healing you and your summons for $s2% maximum health every $t2 sec for $d.",
+      "setup_casts": [
+        501505
+      ],
+      "corpse": {
+        "entry": 6,
+        "health": 50,
+        "distance": 3
+      },
+      "expected": 1000,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            801042,
+            12
+          ]
+        ]
+      },
+      "observe_source": "Flay Corpse 801042 Effect[1] EffectAmplitude 1000 ms ($t2), read as the amplitude of the aura on the caster after the corpse is consumed.",
+      "setup_wait_ms": 12000
+    },
+    {
+      "spell": 801042,
+      "kind": "metric_delta",
+      "trigger_spell": 801042,
+      "target": "caster",
+      "cast_in_before": false,
+      "setup_target": "corpse",
+      "setup_only_after": true,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 801042
+      },
+      "before_expected": 0,
+      "tolerance": 800,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "name": "Flay Corpse (heal lasts 5 sec)",
+      "variant": "heal_duration",
+      "label_suffix": "heal_duration",
+      "quote": "and then healing you and your summons for $s2% maximum health every $t2 sec for $d.",
+      "setup_casts": [
+        501505
+      ],
+      "corpse": {
+        "entry": 6,
+        "health": 50,
+        "distance": 3
+      },
+      "expected": 5000,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            801042,
+            12
+          ]
+        ]
+      },
+      "observe_source": "Flay Corpse 801042 DurationIndex 28 = 5000 ms ($d), read as the remaining duration of the aura on the caster shortly after the corpse is consumed, within 800 ms of the full duration.",
+      "setup_wait_ms": 12000
+    },
+    {
+      "spell": 800999,
+      "kind": "metric_delta",
+      "name": "Demon's Blood (10 stacks of 800999 raise healing received by 10%)",
+      "variant": "healing_received",
+      "label_suffix": "healing_received",
+      "quote": "Embrace your inner demon, increasing healing received by $s1%$?s302581[ and Armor by $302581s1%][], stacking up to $u times.",
+      "trigger_spell": 520295,
+      "target": "caster",
+      "cast_in_before": false,
+      "after_trigger_auras": [
+        [
+          800999,
+          10,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_healing_taken",
+      "fields": {
+        "spell": 2050,
+        "target": "caster"
+      },
+      "before_expected": 1000,
+      "expected": 1100,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "800999 Effect[0] aura 118 MOD_HEALING_PCT, EffectBasePoints 0 + 1 = 1 ($s1) per stack, ten stacks. SpellHealingBonusTaken of a 1000 Greater Heal 2050 on the caster reads 1000 without the aura and 1100 with ten stacks set after the trigger cast."
     }
   ],
   "player_observations": [],
