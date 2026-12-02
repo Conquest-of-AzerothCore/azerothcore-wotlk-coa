@@ -101,6 +101,29 @@ namespace CoAChallenges
         {
             return GameModeShards[guid & (GameModeShardCount - 1)];
         }
+
+        uint8 ComputeGameModeFastFlag(uint32 mask, GameModeBaseList const& bases) noexcept
+        {
+            if (!mask)
+                return CoAFastFlags::FLAG_MODE_ZERO;
+            for (auto const& [bit, unusedBase] : bases)
+                if (mask & bit)
+                    return CoAFastFlags::FLAG_MODE_WITH_RULES;
+            return CoAFastFlags::FLAG_MODE_NO_RULES;
+        }
+
+        std::pair<uint64, std::shared_ptr<GameModeBaseList const>> GameModeBaseSnapshotWithGen()
+        {
+            thread_local LocalGameModeBase local;
+            uint64 const gen = GameModeBaseGen.load(std::memory_order_acquire);
+            if (local.gen != gen || !local.snap)
+            {
+                std::lock_guard<std::mutex> lock(GameModeBaseMutex);
+                local.snap = GameModeBasePtr;
+                local.gen = GameModeBaseGen.load(std::memory_order_relaxed);
+            }
+            return { local.gen, local.snap };
+        }
     }
 
     void BuildGameModeBaseMap()
@@ -119,21 +142,27 @@ namespace CoAChallenges
             GameModeBasePtr = std::move(fresh);
             GameModeBaseGen.fetch_add(1, std::memory_order_release);
         }
+        for (GameModeShard& shard : GameModeShards)
+        {
+            for (;;)
+            {
+                auto const [gen, bases] = GameModeBaseSnapshotWithGen();
+                std::lock_guard<std::mutex> lock(shard.mutex);
+                if (GameModeBaseGen.load(std::memory_order_acquire) != gen)
+                    continue;
+                for (auto const& [guid, mask] : shard.cache)
+                    FastFlagsUpdateBits(guid, CoAFastFlags::FLAG_MODE_MASK,
+                        ComputeGameModeFastFlag(mask, *bases));
+                break;
+            }
+        }
         LOG_INFO("module.coa_challenges", "Game mode -> base challenge map: {} entries",
             entries);
     }
 
     std::shared_ptr<GameModeBaseList const> GameModeBaseSnapshot()
     {
-        thread_local LocalGameModeBase local;
-        uint64 const gen = GameModeBaseGen.load(std::memory_order_acquire);
-        if (local.gen != gen || !local.snap)
-        {
-            std::lock_guard<std::mutex> lock(GameModeBaseMutex);
-            local.snap = GameModeBasePtr;
-            local.gen = GameModeBaseGen.load(std::memory_order_relaxed);
-        }
-        return local.snap;
+        return GameModeBaseSnapshotWithGen().second;
     }
 
     uint32 GameModeBaseForBit(uint32 bit)
@@ -181,6 +210,8 @@ namespace CoAChallenges
 
     uint32 CachedGameModeMask(uint32 guid)
     {
+        if (CoAFastFlags::HasZeroGameMode(FastFlagsLoad(guid)))
+            return 0;
         GameModeShard& shard = GameModeShardFor(guid);
         for (;;)
         {
@@ -209,12 +240,32 @@ namespace CoAChallenges
                     hook(guid);
             }
 
-            std::lock_guard<std::mutex> lock(shard.mutex);
-            // The stored mask changed while we were loading: the snapshot is stale, reload.
-            if (guard && shard.generation != generation)
+            bool reload = false;
+            for (;;)
+            {
+                uint64 baseGen = 0;
+                uint8 modeFlag = CoAFastFlags::FLAG_MODE_ZERO;
+                if (mask)
+                {
+                    auto const [snapGen, bases] = GameModeBaseSnapshotWithGen();
+                    baseGen = snapGen;
+                    modeFlag = ComputeGameModeFastFlag(mask, *bases);
+                }
+                std::lock_guard<std::mutex> lock(shard.mutex);
+                // The stored mask changed while we were loading: the snapshot is stale, reload.
+                if (guard && shard.generation != generation)
+                {
+                    reload = true;
+                    break;
+                }
+                if (mask && GameModeBaseGen.load(std::memory_order_acquire) != baseGen)
+                    continue;
+                shard.cache[guid] = mask;
+                FastFlagsUpdateBits(guid, CoAFastFlags::FLAG_MODE_MASK, modeFlag);
+                return mask;
+            }
+            if (reload)
                 continue;
-            shard.cache[guid] = mask;
-            return mask;
         }
     }
 
@@ -225,6 +276,7 @@ namespace CoAChallenges
         shard.cache.erase(guid);
         shard.toggleMask.erase(guid);
         ++shard.generation;
+        FastFlagsUpdateBits(guid, CoAFastFlags::FLAG_MODE_MASK, CoAFastFlags::FLAG_MODE_UNKNOWN);
     }
 
     // Apply/remove the base challenge's aura for the bits that changed. The
@@ -272,11 +324,26 @@ namespace CoAChallenges
     {
         CharacterDatabase.Execute(
             "REPLACE INTO coa_character_gamemode (guid, gameMode) VALUES ({}, {})", guid, mask);
-        GameModeShard& shard = GameModeShardFor(guid);
-        std::lock_guard<std::mutex> lock(shard.mutex);
-        shard.cache[guid] = mask;
-        // Drop any in-flight load: it read the pre-write mask and must not overwrite this one.
-        ++shard.generation;
+        for (;;)
+        {
+            uint64 baseGen = 0;
+            uint8 modeFlag = CoAFastFlags::FLAG_MODE_ZERO;
+            if (mask)
+            {
+                auto const [snapGen, bases] = GameModeBaseSnapshotWithGen();
+                baseGen = snapGen;
+                modeFlag = ComputeGameModeFastFlag(mask, *bases);
+            }
+            GameModeShard& shard = GameModeShardFor(guid);
+            std::lock_guard<std::mutex> lock(shard.mutex);
+            if (mask && GameModeBaseGen.load(std::memory_order_acquire) != baseGen)
+                continue;
+            shard.cache[guid] = mask;
+            // Drop any in-flight load: it read the pre-write mask and must not overwrite this one.
+            ++shard.generation;
+            FastFlagsUpdateBits(guid, CoAFastFlags::FLAG_MODE_MASK, modeFlag);
+            return;
+        }
     }
 
     // NOTE: pass the mask explicitly after a toggle — SaveGameModeMask uses the

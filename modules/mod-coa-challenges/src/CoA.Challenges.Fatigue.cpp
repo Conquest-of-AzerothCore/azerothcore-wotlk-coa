@@ -195,6 +195,8 @@ namespace CoAChallenges
         if (!player || FatigueCount.load(std::memory_order_relaxed) == 0)
             return;
         uint32 guid = player->GetGUID().GetCounter();
+        if (CoAFastFlags::HasNoChallenge(FastFlagsLoad(guid)))
+            return;
         uint32 cid;
         {
             std::lock_guard<std::mutex> lock(FatigueMutex);

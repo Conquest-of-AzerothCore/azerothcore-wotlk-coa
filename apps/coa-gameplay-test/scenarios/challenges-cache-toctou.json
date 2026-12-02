@@ -51,6 +51,24 @@
     },
     {
       "action": "assert",
+      "label": "DISCRIMINATING: fast flags stay coherent across direct SQL mutations and cache clears",
+      "actor": "a",
+      "metric": "system_message_contains",
+      "text": "cachetoctou fastflags: ok=1 -> PASS",
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: online FailChallenge invalidates PermaDeathFailureCache and blocks resurrect",
+      "actor": "a",
+      "metric": "system_message_contains",
+      "text": "cachetoctou permadeath fail: before=1 cleared=1 after=1 -> PASS",
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
       "label": "DISCRIMINATING: no TOCTOU check failed",
       "actor": "a",
       "metric": "system_message_contains",

@@ -31,6 +31,7 @@
 #include "CoA.Prestige.API.h"
 #include "CoAChallengeParse.h"
 #include "CoAChallengeInternal.h"
+#include "CoAChallengeFastFlags.h"
 #include "MiscScript.h"
 #include "TaskScheduler.h"
 #include "StringFormat.h"
@@ -259,7 +260,6 @@ namespace CoAChallenges
 
     using DefMap = std::unordered_map<uint32, ChallengeDef>;
     std::shared_ptr<DefMap const> GetDefSnapshot();
-    DefMap const& DefSnapshotRef();
     bool ChallengeHasRule(DefMap const& defs, uint32 challengeID, std::string_view rule);
     bool ChallengeHasRule(uint32 challengeID, std::string_view rule);
 
@@ -274,9 +274,9 @@ namespace CoAChallenges
     template <typename T>
     T DefField(uint32 challengeID, T ChallengeDef::*member, T def)
     {
-        DefMap const& defs = DefSnapshotRef();
-        auto it = defs.find(challengeID);
-        if (it != defs.end())
+        std::shared_ptr<DefMap const> const defs = GetDefSnapshot();
+        auto it = defs->find(challengeID);
+        if (it != defs->end())
             return it->second.*member;
         return def;
     }
@@ -372,13 +372,18 @@ void SeedCharChallengeCache(uint32 guid, uint64 generation, std::vector<ActiveCh
 void PreloadLoginChallengeRows(uint32 guid);
 std::vector<ActiveChallengeRow> TakeLoginChallengeRows(uint32 guid);
 void ForgetLoginChallengeRows(uint32 guid);
+uint8 FastFlagsLoad(uint32 guid) noexcept;
+void FastFlagsUpdateBits(uint32 guid, uint8 mask, uint8 value) noexcept;
+bool AnyAdventureModeActive() noexcept;
 bool PlayerHasAnyChallenge(uint32 guid);
 bool PlayerHasAnyChallengeOrMode(uint32 guid);
+bool PlayerHasAnyChallengeOrRuleMode(uint32 guid);
 bool HasActiveChallenge(uint32 guid, uint32 challengeID);
 void ClearPermaDeathFailureCache(uint32 guid);
 void ClearAllPermaDeathFailureCache();
 uint64 PermaDeathFailureCacheGeneration(uint32 guid);
 void SeedPermaDeathFailureCache(uint32 guid, uint64 generation, bool hasPermaDeath);
+void CursesOnDelete(uint32 guid);
 bool RespondToDeathEnabled();
 extern std::atomic<uint32> HungerFoodSpellSetting;
 extern std::atomic<uint32> HungerDrinkSpellSetting;

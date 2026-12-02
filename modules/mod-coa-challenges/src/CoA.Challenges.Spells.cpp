@@ -101,9 +101,9 @@ namespace CoAChallenges
     std::vector<uint32> GetChallengeSpells(uint32 challengeID, uint32 level)
     {
         std::string raw;
-        DefMap const& defs = DefSnapshotRef();
-        auto it = defs.find(challengeID);
-        if (it != defs.end())
+        std::shared_ptr<DefMap const> const defs = GetDefSnapshot();
+        auto it = defs->find(challengeID);
+        if (it != defs->end())
         {
             auto const& sp = it->second.spells;
             auto unionSp = sp.find(0);
@@ -206,6 +206,8 @@ namespace CoAChallenges
             return;
 
         uint32 const guid = player->GetGUID().GetCounter();
+        if (!PlayerHasAnyChallengeOrRuleMode(guid))
+            return;
         for (auto const& [challengeId, level] : CachedCharChallenges(guid))
         {
             for (uint32 spell : GetChallengeSpells(challengeId, level))

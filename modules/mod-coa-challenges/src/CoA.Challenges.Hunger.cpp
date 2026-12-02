@@ -141,6 +141,8 @@ namespace CoAChallenges
         if (!player || HungerCount.load(std::memory_order_relaxed) == 0)
             return;
         uint32 guid = player->GetGUID().GetCounter();
+        if (CoAFastFlags::HasNoChallengeOrMode(FastFlagsLoad(guid)))
+            return;
 
         // Runs for every player on every update: leave before reading timers/auras
         // for the many without a hunger challenge.

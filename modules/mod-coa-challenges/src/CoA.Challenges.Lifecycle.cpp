@@ -12,6 +12,45 @@
 
 namespace CoAChallenges
 {
+    namespace
+    {
+        CoAFastFlags::GuidFlagTable& FastFlags()
+        {
+            static CoAFastFlags::GuidFlagTable* const table = new CoAFastFlags::GuidFlagTable();
+            return *table;
+        }
+
+        std::atomic<uint32> ActiveAdventureModeCount{0};
+        std::atomic<uint32> PermaDeathOverrideIdForTest{0};
+
+        bool ContainsAdventureMode(std::vector<std::pair<uint32, uint32>> const& active) noexcept
+        {
+            for (auto const& [cid, unusedLevel] : active)
+                if (cid == 211 || cid == 425)
+                    return true;
+            return false;
+        }
+    }
+
+    uint8 FastFlagsLoad(uint32 guid) noexcept
+    {
+        return FastFlags().Load(guid);
+    }
+
+    void FastFlagsUpdateBits(uint32 guid, uint8 mask, uint8 value) noexcept
+    {
+        FastFlags().UpdateBits(guid, mask, value);
+    }
+
+    bool AnyAdventureModeActive() noexcept
+    {
+        return ActiveAdventureModeCount.load(std::memory_order_relaxed) != 0;
+    }
+
+    void Test_SetPermaDeathOverrideId(uint32 challengeID)
+    {
+        PermaDeathOverrideIdForTest.store(challengeID, std::memory_order_relaxed);
+    }
 
     bool HasFailure(uint32 guid, uint32 challengeID)
     {
@@ -357,6 +396,9 @@ namespace CoAChallenges
     // permadeath by default: dying just fails the challenge.
     bool IsPermaDeath(uint32 challengeID)
     {
+        uint32 const overrideId = PermaDeathOverrideIdForTest.load(std::memory_order_relaxed);
+        if (overrideId && challengeID == overrideId)
+            return true;
         return DefField<bool>(challengeID, &ChallengeDef::noResurrect, false);
     }
 
@@ -390,7 +432,10 @@ namespace CoAChallenges
         std::lock_guard<std::mutex> lock(shard.mutex);
         if (shard.generation != generation)
             return;
-        shard.cache.try_emplace(guid, hasPermaDeath);
+        auto [it, inserted] = shard.cache.try_emplace(guid, hasPermaDeath);
+        if (inserted)
+            FastFlags().UpdateBits(guid, CoAFastFlags::FLAG_PERMA_MASK,
+                hasPermaDeath ? CoAFastFlags::FLAG_PERMA_FAILED : CoAFastFlags::FLAG_PERMA_NONE);
     }
 
     void ClearPermaDeathFailureCache(uint32 guid)
@@ -399,6 +444,7 @@ namespace CoAChallenges
         std::lock_guard<std::mutex> lock(shard.mutex);
         shard.cache.erase(guid);
         ++shard.generation;
+        FastFlags().UpdateBits(guid, CoAFastFlags::FLAG_PERMA_MASK, CoAFastFlags::FLAG_PERMA_UNKNOWN);
     }
 
     void ClearAllPermaDeathFailureCache()
@@ -406,6 +452,8 @@ namespace CoAChallenges
         for (PermaDeathShard& shard : PermaDeathShards)
         {
             std::lock_guard<std::mutex> lock(shard.mutex);
+            for (auto const& [guid, unusedPerma] : shard.cache)
+                FastFlags().UpdateBits(guid, CoAFastFlags::FLAG_PERMA_MASK, CoAFastFlags::FLAG_PERMA_UNKNOWN);
             shard.cache.clear();
             ++shard.generation;
         }
@@ -416,6 +464,12 @@ namespace CoAChallenges
         if (!player)
             return false;
         uint32 guid = player->GetGUID().GetCounter();
+        uint8 const bits = FastFlags().Load(guid);
+        if (CoAFastFlags::HasNoPermaDeath(bits))
+            return false;
+        if (CoAFastFlags::HasPermaDeath(bits))
+            return true;
+
         PermaDeathShard& shard = PermaDeathShardFor(guid);
         for (;;)
         {
@@ -446,6 +500,8 @@ namespace CoAChallenges
             if (shard.generation != generation)
                 continue;
             shard.cache[guid] = hasPerma;
+            FastFlags().UpdateBits(guid, CoAFastFlags::FLAG_PERMA_MASK,
+                hasPerma ? CoAFastFlags::FLAG_PERMA_FAILED : CoAFastFlags::FLAG_PERMA_NONE);
             return hasPerma;
         }
     }
@@ -787,6 +843,41 @@ namespace CoAChallenges
         {
             return CharChallengeShards[guid & (CharChallengeShardCount - 1)];
         }
+
+        void SetCharCacheEntryLocked(CharChallengeShard& shard, uint32 guid,
+            std::vector<std::pair<uint32, uint32>> active, bool overwrite)
+        {
+            auto it = shard.cache.find(guid);
+            if (it != shard.cache.end())
+            {
+                if (!overwrite)
+                    return;
+                bool const hadAdv = ContainsAdventureMode(it->second);
+                bool const hasAdv = ContainsAdventureMode(active);
+                if (!hadAdv && hasAdv)
+                    ActiveAdventureModeCount.fetch_add(1, std::memory_order_relaxed);
+                else if (hadAdv && !hasAdv)
+                    ActiveAdventureModeCount.fetch_sub(1, std::memory_order_relaxed);
+                uint8 const flagVal = active.empty()
+                    ? CoAFastFlags::FLAG_CHAR_NONE
+                    : uint8(CoAFastFlags::FLAG_CHAR_ACTIVE
+                        | (hasAdv ? CoAFastFlags::FLAG_CHAR_ADVENTURE : 0u));
+                it->second = std::move(active);
+                FastFlags().UpdateBits(guid,
+                    CoAFastFlags::FLAG_CHAR_MASK | CoAFastFlags::FLAG_CHAR_ADVENTURE, flagVal);
+                return;
+            }
+            bool const hasAdv = ContainsAdventureMode(active);
+            if (hasAdv)
+                ActiveAdventureModeCount.fetch_add(1, std::memory_order_relaxed);
+            uint8 const flagVal = active.empty()
+                ? CoAFastFlags::FLAG_CHAR_NONE
+                : uint8(CoAFastFlags::FLAG_CHAR_ACTIVE
+                    | (hasAdv ? CoAFastFlags::FLAG_CHAR_ADVENTURE : 0u));
+            shard.cache.emplace(guid, std::move(active));
+            FastFlags().UpdateBits(guid,
+                CoAFastFlags::FLAG_CHAR_MASK | CoAFastFlags::FLAG_CHAR_ADVENTURE, flagVal);
+        }
     }
 
     std::vector<std::pair<uint32, uint32>> LoadCharChallenges(uint32 guid)
@@ -851,6 +942,8 @@ namespace CoAChallenges
     // thread can rehash under the caller, which is the failure #4021 had to fix elsewhere.
     std::vector<std::pair<uint32, uint32>> CachedCharChallenges(uint32 guid)
     {
+        if (CoAFastFlags::HasNoChallenge(FastFlags().Load(guid)))
+            return {};
         CharChallengeShard& shard = CharChallengeShardFor(guid);
         for (;;)
         {
@@ -884,7 +977,7 @@ namespace CoAChallenges
             // The row set changed while we were loading: the snapshot is stale, reload.
             if (guard && shard.generation != generation)
                 continue;
-            shard.cache[guid] = active;
+            SetCharCacheEntryLocked(shard, guid, active, true);
             return active;
         }
     }
@@ -910,7 +1003,7 @@ namespace CoAChallenges
         std::lock_guard<std::mutex> lock(shard.mutex);
         if (shard.generation != generation)
             return;
-        shard.cache.try_emplace(guid, std::move(active));
+        SetCharCacheEntryLocked(shard, guid, std::move(active), false);
     }
 
     // Rows read while the character loads (Player::LoadFromDB), kept for PushLoginState in the same
@@ -957,29 +1050,66 @@ namespace CoAChallenges
     {
         CharChallengeShard& shard = CharChallengeShardFor(guid);
         std::lock_guard<std::mutex> lock(shard.mutex);
-        shard.cache.erase(guid);
+        auto it = shard.cache.find(guid);
+        if (it != shard.cache.end())
+        {
+            if (ContainsAdventureMode(it->second))
+                ActiveAdventureModeCount.fetch_sub(1, std::memory_order_relaxed);
+            shard.cache.erase(it);
+        }
         ++shard.generation;
+        FastFlags().UpdateBits(guid,
+            CoAFastFlags::FLAG_CHAR_MASK | CoAFastFlags::FLAG_CHAR_ADVENTURE,
+            CoAFastFlags::FLAG_CHAR_UNKNOWN);
     }
 
     bool PlayerHasAnyChallenge(uint32 guid)
     {
-        {
-            CharChallengeShard& shard = CharChallengeShardFor(guid);
-            std::lock_guard<std::mutex> lock(shard.mutex);
-            auto it = shard.cache.find(guid);
-            if (it != shard.cache.end())
-                return !it->second.empty();
-        }
+        uint8 const bits = FastFlags().Load(guid);
+        if (CoAFastFlags::HasNoChallenge(bits))
+            return false;
+        if (CoAFastFlags::HasActiveChallengeKnown(bits))
+            return true;
         return !CachedCharChallenges(guid).empty();
     }
 
     bool PlayerHasAnyChallengeOrMode(uint32 guid)
     {
+        uint8 const bits = FastFlags().Load(guid);
+        if (CoAFastFlags::HasNoChallengeOrMode(bits))
+            return false;
+        if (CoAFastFlags::HasActiveChallengeKnown(bits))
+            return true;
+        if (CoAFastFlags::HasNoChallenge(bits))
+            return CachedGameModeMask(guid) != 0;
         return PlayerHasAnyChallenge(guid) || CachedGameModeMask(guid) != 0;
+    }
+
+    bool PlayerHasAnyChallengeOrRuleMode(uint32 guid)
+    {
+        uint8 const bits = FastFlags().Load(guid);
+        if (CoAFastFlags::HasNoChallengeOrRuleMode(bits))
+            return false;
+        if (CoAFastFlags::HasActiveChallengeKnown(bits) || CoAFastFlags::HasRuleGameModeKnown(bits))
+            return true;
+        if (!CoAFastFlags::HasNoChallenge(bits) && PlayerHasAnyChallenge(guid))
+            return true;
+        if (CoAFastFlags::HasNoRuleGameMode(FastFlags().Load(guid)))
+            return false;
+        uint32 const mask = CachedGameModeMask(guid);
+        if (!mask)
+            return false;
+        auto const bases = GameModeBaseSnapshot();
+        for (auto const& [bit, unusedBase] : *bases)
+            if (mask & bit)
+                return true;
+        return false;
     }
 
     bool HasActiveChallenge(uint32 guid, uint32 challengeID)
     {
+        if (CoAFastFlags::HasNoChallenge(FastFlags().Load(guid)))
+            return false;
         {
             CharChallengeShard& shard = CharChallengeShardFor(guid);
             std::lock_guard<std::mutex> lock(shard.mutex);
@@ -1122,40 +1252,52 @@ namespace CoAChallenges
         if (!player || !rule || !ChallengesEnabled())
             return false;
         uint32 const guid = player->GetGUID().GetCounter();
-        DefMap const& defs = DefSnapshotRef();
+        uint8 const bits = FastFlags().Load(guid);
+        if (CoAFastFlags::HasNoChallengeOrRuleMode(bits))
+            return false;
 
-        bool hit = false;
+        std::shared_ptr<DefMap const> defs;
+        if (!CoAFastFlags::HasNoChallenge(bits))
         {
-            CharChallengeShard& shard = CharChallengeShardFor(guid);
-            std::lock_guard<std::mutex> lock(shard.mutex);
-            auto it = shard.cache.find(guid);
-            if (it != shard.cache.end())
+            defs = GetDefSnapshot();
+            bool hit = false;
             {
-                hit = true;
-                for (auto const& [cid, unusedLevel] : it->second)
-                    if (ChallengeHasRule(defs, cid, rule))
+                CharChallengeShard& shard = CharChallengeShardFor(guid);
+                std::lock_guard<std::mutex> lock(shard.mutex);
+                auto it = shard.cache.find(guid);
+                if (it != shard.cache.end())
+                {
+                    hit = true;
+                    for (auto const& [cid, unusedLevel] : it->second)
+                        if (ChallengeHasRule(*defs, cid, rule))
+                            return true;
+                }
+            }
+            if (!hit)
+            {
+                for (auto const& [cid, unusedLevel] : CachedCharChallenges(guid))
+                    if (ChallengeHasRule(*defs, cid, rule))
                         return true;
             }
-        }
-        if (!hit)
-        {
-            for (auto const& [cid, unusedLevel] : CachedCharChallenges(guid))
-                if (ChallengeHasRule(defs, cid, rule))
-                    return true;
         }
 
         // Game mode scope: a mode that is on without a trial applies its base
         // challenge's rules too (bit -> base, e.g. 0x100 -> 61 Nightmare).
-        uint32 const mask = CachedGameModeMask(guid);
-        if (mask)
+        if (!CoAFastFlags::HasNoRuleGameMode(FastFlags().Load(guid)))
         {
-            auto const bases = GameModeBaseSnapshot();
-            for (auto const& [bit, base] : *bases)
+            uint32 const mask = CachedGameModeMask(guid);
+            if (mask)
             {
-                if (!(mask & bit))
-                    continue;
-                if (ChallengeHasRule(defs, base, rule))
-                    return true;
+                if (!defs)
+                    defs = GetDefSnapshot();
+                auto const bases = GameModeBaseSnapshot();
+                for (auto const& [bit, base] : *bases)
+                {
+                    if (!(mask & bit))
+                        continue;
+                    if (ChallengeHasRule(*defs, base, rule))
+                        return true;
+                }
             }
         }
         return false;
@@ -1169,7 +1311,9 @@ namespace CoAChallenges
         if (!player || !rule)
             return 0;
         uint32 const guid = player->GetGUID().GetCounter();
-        DefMap const& defs = DefSnapshotRef();
+        if (CoAFastFlags::HasNoChallenge(FastFlags().Load(guid)))
+            return 0;
+        std::shared_ptr<DefMap const> const defs = GetDefSnapshot();
 
         {
             CharChallengeShard& shard = CharChallengeShardFor(guid);
@@ -1179,7 +1323,7 @@ namespace CoAChallenges
             {
                 for (auto const& [cid, challengeLevel] : it->second)
                 {
-                    if (ChallengeHasRule(defs, cid, rule))
+                    if (ChallengeHasRule(*defs, cid, rule))
                     {
                         level = challengeLevel;
                         return cid;
@@ -1190,7 +1334,7 @@ namespace CoAChallenges
         }
         for (auto const& [cid, challengeLevel] : CachedCharChallenges(guid))
         {
-            if (ChallengeHasRule(defs, cid, rule))
+            if (ChallengeHasRule(*defs, cid, rule))
             {
                 level = challengeLevel;
                 return cid;
@@ -2048,6 +2192,7 @@ namespace CoAChallenges
             "DELETE FROM coa_character_challenge WHERE guid = {} AND challengeId = {}",
             guid, challengeID);
         ClearCharChallengeCache(guid);
+        ClearPermaDeathFailureCache(guid);
         RemoveChallengeSpell(player, challengeID);
         RemoveMeterAuras(player);
         RemoveHungerChallenge(player, challengeID);

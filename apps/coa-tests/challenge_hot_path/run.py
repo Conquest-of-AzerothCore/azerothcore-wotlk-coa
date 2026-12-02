@@ -15,6 +15,8 @@ def main():
     spells = (mod / 'CoA.Challenges.Spells.cpp').read_text(encoding='utf-8')
     defs = (mod / 'CoA.Challenges.Definitions.cpp').read_text(encoding='utf-8')
     curses = (mod / 'CoA.Challenges.Curses.cpp').read_text(encoding='utf-8')
+    lifecycle = (mod / 'CoA.Challenges.Lifecycle.cpp').read_text(encoding='utf-8')
+    review_h = (mod / 'CoA.Challenges.Review.h').read_text(encoding='utf-8')
 
     apply_creature = extract(spells, 'void ApplyActiveChallengeSpellsToCreature(Player* player, Creature* creature)')
     assert 'CachedCharChallenges' in apply_creature
@@ -34,17 +36,30 @@ def main():
     def_has = extract(defs, 'bool DefHas(uint32 challengeID)')
     assert 'DefMutex' not in def_has
 
+    assert 'DefSnapshotRef' not in review_h
+
+    fail_challenge = extract(lifecycle, 'void FailChallenge(')
+    assert 'ClearPermaDeathFailureCache' in fail_challenge
+
+    curses_login = extract(curses, 'void CursesOnLogin(Player* player)')
+    assert 'ChallengesEnabled' in curses_login
+
     curses_update = extract(curses, 'void CursesUpdate(Player* player, uint32 diff)')
-    assert 'CursesExternalEpoch' in curses_update
-    assert 'CursesTrackedKey' in curses_update
+    assert 'FLAG_CURSES_TRACKED' in curses_update
+    assert 'CursesTrackedKey' not in curses_update
+    assert 'CursesExternalEpoch' not in curses_update
 
     cosmetic_struct = extract(scripts, 'struct CosmeticEliteDisplay : DataMap::Base') + ';'
     cosmetic_update = extract(scripts, 'void UpdateCosmeticElite(Player* player, uint32 diff)')
 
     code = r'''
+#include "CoAChallengeFastFlags.h"
+#include <atomic>
 #include <cassert>
 #include <cstdint>
+#include <string>
 #include <unordered_set>
+#include <utility>
 #include <vector>
 
 using uint32 = std::uint32_t;
@@ -54,8 +69,9 @@ struct DataMap
     struct Base { virtual ~Base() = default; };
 };
 
-constexpr char const* CosmeticEliteKey = "coa_challenges.cosmetic_elite";
+static std::string const CosmeticEliteKey = "coa_challenges.cosmetic_elite";
 constexpr uint32 CosmeticEliteRefreshMs = 1000;
+std::atomic<uint32> CosmeticEliteEntryCount{0};
 ''' + cosmetic_struct + r'''
 
 struct WorldSession
@@ -79,7 +95,7 @@ struct PlayerData
 {
     CosmeticEliteDisplay display;
     template <class T>
-    T* GetDefault(char const*) { return &display; }
+    T* GetDefault(std::string const&) { return &display; }
 };
 
 struct Player
@@ -118,6 +134,16 @@ void ResendCreatureQuery(WorldSession* session, uint32 entry)
 
 int main()
 {
+    CoAFastFlags::GuidFlagTable flags;
+    assert(flags.Load(42) == 0);
+    flags.UpdateBits(42, CoAFastFlags::FLAG_CHAR_MASK | CoAFastFlags::FLAG_CHAR_ADVENTURE,
+        CoAFastFlags::FLAG_CHAR_NONE);
+    flags.UpdateBits(42, CoAFastFlags::FLAG_MODE_MASK, CoAFastFlags::FLAG_MODE_NO_RULES);
+    assert(CoAFastFlags::HasNoChallengeOrRuleMode(flags.Load(42)));
+    assert(!CoAFastFlags::HasNoChallengeOrMode(flags.Load(42)));
+    flags.ResetGuid(42);
+    assert(flags.Load(42) == 0);
+
     WorldSession session;
     Player player;
     player.session = &session;
@@ -155,15 +181,55 @@ int main()
 '''
     compiler = shutil.which(os.environ.get('CXX', 'cl.exe' if os.name == 'nt' else 'c++'))
     assert compiler
+    is_cl = Path(compiler).stem.lower() == 'cl'
     with tempfile.TemporaryDirectory(prefix='coa-challenge-hot-path-') as folder:
         src = Path(folder) / 'test.cpp'
         exe = Path(folder) / ('test.exe' if os.name == 'nt' else 'test')
         src.write_text(code, encoding='utf-8')
-        if os.name == 'nt':
-            subprocess.run([compiler, '/std:c++20', '/EHsc', str(src), f'/Fe:{exe}'], check=True)
-        else:
-            subprocess.run([compiler, '-std=c++20', str(src), '-o', str(exe)], check=True)
+        flags = (['/std:c++20', '/EHsc', '/I' + str(mod), str(src), f'/Fe:{exe}']
+                 if is_cl
+                 else ['-std=c++20', '-I' + str(mod), str(src), '-o', str(exe)])
+        subprocess.run([compiler, *flags], check=True)
         subprocess.run([str(exe)], check=True)
+
+        gtest_dir = Path(folder) / 'gtest'
+        gtest_dir.mkdir(parents=True, exist_ok=True)
+        (gtest_dir / 'gtest.h').write_text(r'''#pragma once
+#include <cstdlib>
+#include <vector>
+inline std::vector<void(*)()>& GTestRegistry()
+{
+    static std::vector<void(*)()> tests;
+    return tests;
+}
+struct GTestRegistrar
+{
+    explicit GTestRegistrar(void(*fn)()) { GTestRegistry().push_back(fn); }
+};
+#define TEST(suite, name) void suite##_##name(); static GTestRegistrar reg_##suite##_##name(&suite##_##name); void suite##_##name()
+#define EXPECT_EQ(a, b) do { if (!((a) == (b))) std::abort(); } while (0)
+#define EXPECT_NE(a, b) do { if (!((a) != (b))) std::abort(); } while (0)
+#define EXPECT_TRUE(cond) do { if (!(cond)) std::abort(); } while (0)
+#define EXPECT_FALSE(cond) do { if ((cond)) std::abort(); } while (0)
+''', encoding='utf-8')
+        unit_src = Path(folder) / 'fast_flags_unit.cpp'
+        unit_code = (ROOT / 'modules/mod-coa-challenges/tests/CoAChallengeFastFlagsTest.cpp').read_text(encoding='utf-8')
+        unit_src.write_text(unit_code + '''
+int main()
+{
+    if (GTestRegistry().size() != 3)
+        return 2;
+    for (auto fn : GTestRegistry())
+        fn();
+    return 0;
+}
+''', encoding='utf-8')
+        unit_exe = Path(folder) / ('fast_flags_unit.exe' if os.name == 'nt' else 'fast_flags_unit')
+        unit_flags = (['/std:c++20', '/EHsc', '/I' + str(folder), '/I' + str(mod), str(unit_src), f'/Fe:{unit_exe}']
+                      if is_cl
+                      else ['-std=c++20', '-pthread', '-I' + str(folder), '-I' + str(mod), str(unit_src), '-o', str(unit_exe)])
+        subprocess.run([compiler, *unit_flags], check=True)
+        subprocess.run([str(unit_exe)], check=True, timeout=60)
     print('PASS: mod-coa-challenges hot-path guards, CosmeticElite throttle, and cache queries verified')
 
 

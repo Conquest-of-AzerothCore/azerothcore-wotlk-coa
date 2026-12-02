@@ -36,16 +36,16 @@ namespace CoAChallenges
             }
             return local;
         }
+
+        DefMap const& DefSnapshotRef()
+        {
+            return *ThreadLocalDefSnapshot().snap;
+        }
     }
 
     std::shared_ptr<DefMap const> GetDefSnapshot()
     {
         return ThreadLocalDefSnapshot().snap;
-    }
-
-    DefMap const& DefSnapshotRef()
-    {
-        return *ThreadLocalDefSnapshot().snap;
     }
 
     bool ChallengeHasRule(DefMap const& defs, uint32 challengeID, std::string_view rule)
