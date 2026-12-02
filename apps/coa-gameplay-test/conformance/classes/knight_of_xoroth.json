@@ -5557,6 +5557,76 @@
       "expire_ms": 14000,
       "void_on_cast_failure": true,
       "observe_source": "A forced-critical Gore 680944 comes 500 ms after the Hellrider cast, with less than 2000 ms of the duration used. Hellstriker 704991 would add 2000 ms (680727 BasePoints 1999 + 1) but the duration cannot exceed the maximum: the reading of the phase with the passive exceeds the phase without it only by the 500 ms the first phase had used before the Gore, never by 2000 ms. Hellrider's own duration reads 12000 ms in this fixture (10000 x 1.2: a Demonfire stack is consumed by the cast although the fixture clears it, the open C2 stray stack), so the entry judges the gain between the phases, not the absolute duration."
+    },
+    {
+      "spell": 503365,
+      "kind": "metric_delta",
+      "name": "Chainwhip (silences a Humanoid for 2 sec)",
+      "variant": "silence",
+      "label_suffix": "silence",
+      "quote": "and silencing them for $d, generating a large amount of threat.",
+      "trigger_spell": 503365,
+      "target": "dummy",
+      "target_entry": 6,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 503365,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1800,
+      "tolerance": 400,
+      "wait_ms": 400,
+      "expire_ms": 2500,
+      "void_on_cast_failure": true,
+      "observe_source": "Chainwhip 503365 Effect[2] aura 27 MOD_SILENCE, DurationIndex 39 = 2000 ms ($d), read as the remaining duration of the aura on a Kobold Vermin 6 (a Humanoid; the Harvest Golem 36 of the value scenario read no aura) 400 ms after the cast: the strike lands about 200 ms after the cast, so about 1800 ms remain. A read 100 ms after the cast finds no aura yet (the value scenario read, an alert of its timing)."
+    },
+    {
+      "spell": 804168,
+      "kind": "metric_delta",
+      "trigger_spell": 804168,
+      "target": "dummy",
+      "target_entry": 19284,
+      "measure_actor": "dummy",
+      "cast_power": 1000,
+      "before_expected": 0,
+      "expire_ms": 500,
+      "phase_caster_level": [
+        59,
+        60
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "quote": "Bind an enemy Demon up to level ${$m1+$ppl1},",
+      "name": "Hellbound Leash (a level 59 caster cannot bind a level 60 Demon, a level 60 caster can)",
+      "variant": "level_gate",
+      "label_suffix": "level_gate",
+      "metric": "aura",
+      "fields": {
+        "spell": 804168,
+        "caster": "caster"
+      },
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "observe_source": "Hellbound Leash 804168 Effect[0] SPELL_AURA_MOD_CHARM, BasePoints 41 + 1 = 42 plus EffectRealPointsPerLevel 1.0 x (caster level - BaseLevel 42): the highest level Spell::CheckCast accepts (Spell.cpp:6912-6914) equals the caster level. The Demon is a creature of the harness (level 60, Invading Felguard 19284): refused with the caster at level 59 (aura 0), bound at level 60 (aura 1). The level is a scenario fixture (phase_caster_level) because the harness fixes every dummy at the class level."
     }
   ],
   "player_observations": [],
