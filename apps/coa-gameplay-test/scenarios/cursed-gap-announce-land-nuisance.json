@@ -3,7 +3,7 @@
   "name": "Cursed!: the first curse waits for the gap, is announced, then lands after its warning",
   "contract": [
     "Issue #10788. At level 1 a Cursed! lane waits exactly 30 s before its first roll, so none of the",
-    "25 tier 1-2 curses is cast in the first 28 s (only the nuisance lane is unlocked below level 10).",
+    "25 checked curses (12 tier 1, 11 tier 2, Major and Medium Feebleness) is cast in the first 28 s.",
     "A forced tier 1 curse (Shortening 901844) is announced at once, asks for a time-sync proof with the",
     "announcement and lands 5 s later once the proof reply arrives.",
     "Without any forcing, the nuisance track is still in its gap at 28 s and has announced a curse by 31.5 s."
