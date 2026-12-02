@@ -2271,6 +2271,15 @@ the one 3 yd behind never.
   (`before`) using a symmetric `swing_interval + CAST_MARGIN_MS` (`500 ms`) window (refusing `forced_chance`,
   `expected_gain`, and `expected_ratio` because `after` precedes `before`).
   Bloodmage: Moon Gaze 562723 and Blood Feast 706605.
+- `cast_condition` `condition: "not_in_arena"` (optional `target` `'caster'`/`'dummy'`/`'ally'` and optional
+  `dead_target: true` for `target: 'ally'`) verifies `SPELL_ATTR4_NOT_IN_ARENA_OR_RATED_BATTLEGROUND` (`0x10000`) or
+  the 10-minute default arena cooldown rule (`Spell.cpp:6195-6199`, `SPELL_FAILED_NOT_IN_ARENA = 151`). The outside-arena
+  control arm runs first (`in_arena == 0`, optional dead ally `alive == 0`, `cast_failure == 0`, then `ally` accepts the
+  resurrection so it can enter the War Game). Teri Glozilk (`9990001`) then starts a private Nagrand Arena War Game
+  against a consenting `rival` (grouping `caster` and `ally` when `target == 'ally'`, no global arena queue), kills
+  `ally` inside the arena when `dead_target` is set, verifies `in_arena == 1` (and `alive == 0`), and attempts `spell`
+  again expecting `151`. Each arm voids via `priming_void` if its arena or target-life precondition did not hold.
+  Venomancer: Spawn 807675.
 - `script_hit` `receiver: "caster"` reads a heal the script casts on the caster (a damage hit on the caster is refused);
   `model_auras` names auras the treatment casts put on the caster, which the hit model then counts among its modifiers
   (they must be cast by the entry), and `unresisted: true` drops the resistance mitigation for a hit that ignores it.
@@ -2647,6 +2656,9 @@ Options with a module:
   intervals after each trigger cast, through the named point `after_trigger_steps` (ADR 0993)
 - [`teleport_site`](metric_delta_options/teleport_site.md): the caster teleported once, right after the base steps,
   to cited coordinates, such as a flying area for a flight form (ADR 1400, provisional)
+- [`submerge_arms`](metric_delta_options/submerge_arms.md): pairs `teleport_site` at surface water with an identical
+  `control` player arm, submerges both by `dive_dz` (after casting the form on `caster` only), proves submersion on
+  both arms and form survival on `caster`, and checks `SMSG_START_MIRROR_TIMER` (473, `BREATH_TIMER = 1`)
 - [`player_attack_power`](metric_delta_options/player_attack_power.md): the caster's attack-power fixture; with
   `player_spell_power` `hit_arm`, the spell power a hit ran at recorded on its verdict (ADR 0734)
 - [`caster_avoidance`](metric_delta_options/caster_avoidance.md): the caster's dodge and parry set right before each

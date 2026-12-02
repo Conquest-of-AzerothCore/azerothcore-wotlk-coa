@@ -25,9 +25,10 @@ from behaviours import (AFTER, AGGRO_REDIRECT_REACTION, BEFORE, BEHAVIOUR_ABSORB
                         BEHAVIOUR_EVENT_DELAY, BEHAVIOUR_THREAT_SLOPE, BEHAVIOUR_TRIGGER, IMMUNITY_CASTS,
                         MECHANIC_LAND_ATTEMPTS,
                         NO_CAST_FAILURE, RESURRECT_EFFECTS, SPELL_FAILED_AFFECTING_COMBAT,
-                        SPELL_FAILED_ONLY_MOUNTED,
+                        SPELL_FAILED_NOT_IN_ARENA, SPELL_FAILED_ONLY_MOUNTED,
                         SPELL_FAILED_ONLY_OUTDOORS, SPELL_FAILED_TARGET_AURASTATE, STRIKER, TAKEN_HIT_PVP_LOCATION,
-                        BEHAVIOUR_HIT_RATIO, CAST_CONDITION_OUT_OF_COMBAT, NotModelled, sized_behaviour,
+                        BEHAVIOUR_HIT_RATIO, CAST_CONDITION_NOT_IN_ARENA, CAST_CONDITION_OUT_OF_COMBAT,
+                        NotModelled, sized_behaviour,
                         AuraGrantSpec, CritGuaranteeSpec, HealingRatioTarget, IcdGateSpec, OathConsumptionSpec,
                         OathConsumptionRemovalSpec,
                         absorb_pierce_ratio_scenario, absorb_pierce_ratio_spec,
@@ -6406,6 +6407,46 @@ class CastConditionScenarioTests(unittest.TestCase):
         self.assertEqual(RESURRECT_EFFECTS, frozenset({18, 113}))
 
     @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+    def test_not_in_arena_enters_private_wargame_and_checks_dead_ally_preconditions(self):
+        entry = {'spell': 807675, 'name': 'Spawn', 'kind': 'cast_condition', 'quote': 'Not usable in arena.',
+                 'condition': CAST_CONDITION_NOT_IN_ARENA, 'target': 'ally', 'dead_target': True}
+        scenario, expectations = cast_condition_scenario(load_class_file(29), cast_condition_spec(entry))
+        validated = run.validate(scenario)
+        self.assertEqual([player['id'] for player in validated['players']], ['caster', 'ally', 'rival'])
+        self.assertEqual([creature['entry'] for creature in validated['creatures']], [36, 9990001])
+        steps = validated['steps']
+        casts = [index for index, step in enumerate(steps) if step['action'] == 'cast' and step['spell'] == 807675]
+        self.assertEqual(len(casts), 2)
+        group_step = next(index for index, step in enumerate(steps) if step['action'] == 'group')
+        self.assertLess(casts[0], group_step)
+        self.assertLess(group_step, casts[1])
+        blocked, allowed = expectations
+        self.assertEqual(blocked.displayed, str(SPELL_FAILED_NOT_IN_ARENA))
+        self.assertEqual(allowed.displayed, str(NO_CAST_FAILURE))
+        self.assertEqual(allowed.model['priming_void'],
+                         {'807675 cast_condition arena_allowed': 0,
+                          '807675 cast_condition target_alive_allowed': 0})
+        self.assertEqual(blocked.model['priming_void'],
+                         {'807675 cast_condition arena_blocked': 1,
+                          '807675 cast_condition ally_arena_blocked': 1,
+                          '807675 cast_condition target_alive_blocked': 0})
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+    def test_not_in_arena_rejects_unrestricted_spell_and_bad_options(self):
+        entry = {'spell': DIVINE_CHARGE, 'name': 'Divine Charge', 'kind': 'cast_condition',
+                 'quote': 'Can only be used outdoors.', 'condition': CAST_CONDITION_NOT_IN_ARENA}
+        with self.assertRaisesRegex(ValueError, 'SPELL_ATTR4_NOT_IN_ARENA_OR_RATED_BATTLEGROUND'):
+            cast_condition_scenario(CLASS_FILE, cast_condition_spec(entry))
+        for bad in (
+            {**entry, 'blocked_result': SPELL_FAILED_ONLY_OUTDOORS},
+            {**entry, 'dead_target': True},
+            {**entry, 'target': 'ally', 'dead_target': 1},
+            {**divine_charge_cast_condition_entry(), 'dead_target': True},
+        ):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                cast_condition_spec(bad)
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
     def test_peaceful_gate_cast_attack_swings_runs_treatment_before_cancel_and_control(self):
         entry = {'spell': 562723, 'name': 'Moon Gaze', 'kind': 'metric_delta', 'variant': 'no_attack',
                  'label_suffix': 'no_attack',
@@ -6517,6 +6558,38 @@ class JudgeCastConditionTests(unittest.TestCase):
                                          blocked).status, 'alert')
         self.assertEqual(judge_behaviour(base_verdict(allowed),
                                          FakeRun({**ok_values, '562723 cast_condition allowed': 1.0}),
+                                         allowed).status, 'alert')
+
+    def test_not_in_arena_checks_arena_and_dead_target_preconditions(self):
+        blocked = Expectation('807675 cast_condition blocked', BEHAVIOUR_CAST_CONDITION, 807675, 807675, None,
+                              str(SPELL_FAILED_NOT_IN_ARENA), 'prose: "Not usable in arena." (807675)',
+                              {'kind': 'cast_condition', 'quote': 'Not usable in arena.',
+                               'priming_void': {'807675 cast_condition arena_blocked': 1,
+                                                '807675 cast_condition ally_arena_blocked': 1,
+                                                '807675 cast_condition target_alive_blocked': 0}})
+        allowed = Expectation('807675 cast_condition allowed', BEHAVIOUR_CAST_CONDITION, 807675, 807675, None,
+                              str(NO_CAST_FAILURE), 'prose: "Not usable in arena." (807675)',
+                              {'kind': 'cast_condition', 'quote': 'Not usable in arena.',
+                               'priming_void': {'807675 cast_condition arena_allowed': 0,
+                                                '807675 cast_condition target_alive_allowed': 0}})
+        ok_values = {'807675 cast_condition arena_allowed': 0.0, '807675 cast_condition target_alive_allowed': 0.0,
+                     '807675 cast_condition allowed': 0.0, '807675 cast_condition arena_blocked': 1.0,
+                     '807675 cast_condition ally_arena_blocked': 1.0, '807675 cast_condition target_alive_blocked': 0.0,
+                     '807675 cast_condition blocked': float(SPELL_FAILED_NOT_IN_ARENA)}
+        self.assertEqual(judge_behaviour(base_verdict(allowed), FakeRun(ok_values), allowed).status, 'ok')
+        self.assertEqual(judge_behaviour(base_verdict(blocked), FakeRun(ok_values), blocked).status, 'ok')
+        self.assertEqual(judge_behaviour(base_verdict(blocked),
+                                         FakeRun({**ok_values, '807675 cast_condition arena_blocked': 0.0}),
+                                         blocked).status, 'unmeasured')
+        self.assertEqual(judge_behaviour(base_verdict(blocked),
+                                         FakeRun({**ok_values, '807675 cast_condition target_alive_blocked': 1.0}),
+                                         blocked).status, 'unmeasured')
+        self.assertEqual(judge_behaviour(base_verdict(blocked),
+                                         FakeRun({**ok_values, '807675 cast_condition blocked': 0.0}),
+                                         blocked).status, 'alert')
+        self.assertEqual(judge_behaviour(base_verdict(allowed),
+                                         FakeRun({**ok_values,
+                                                  '807675 cast_condition allowed': float(SPELL_FAILED_NOT_IN_ARENA)}),
                                          allowed).status, 'alert')
 
 

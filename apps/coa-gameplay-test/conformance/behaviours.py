@@ -5436,13 +5436,25 @@ def cast_gate_spec(entry: dict) -> CastGateSpec:
 SPELL_FAILED_ONLY_OUTDOORS = 93
 SPELL_FAILED_ONLY_MOUNTED = 91
 SPELL_FAILED_AFFECTING_COMBAT = 1
+SPELL_FAILED_NOT_IN_ARENA = 151
 NOT_IN_COMBAT_ONLY_PEACEFUL = 0x10000000
+NOT_IN_ARENA_OR_RATED_BATTLEGROUND = 0x10000
+IGNORE_DEFAULT_ARENA_RESTRICTIONS = 0x20000
+ARENA_DEFAULT_RECOVERY_MS = 600000
 CAST_CONDITION_OUTDOORS = 'outdoors'
 CAST_CONDITION_MOUNTED = 'mounted'
 CAST_CONDITION_AVOIDED = 'avoided'
 CAST_CONDITION_OUT_OF_COMBAT = 'out_of_combat'
+CAST_CONDITION_NOT_IN_ARENA = 'not_in_arena'
 CAST_CONDITIONS = (CAST_CONDITION_OUTDOORS, CAST_CONDITION_MOUNTED, CAST_CONDITION_AVOIDED,
-                   CAST_CONDITION_OUT_OF_COMBAT)
+                   CAST_CONDITION_OUT_OF_COMBAT, CAST_CONDITION_NOT_IN_ARENA)
+WAR_GAMES_TERI_ENTRY = 9990001
+WAR_GAMES_TERI = 'teri'
+WAR_GAMES_RIVAL = 'rival'
+WAR_GAMES_NAGRAND_OPTION = 1
+WAR_GAMES_ACCEPT_OPTION = 0
+WAR_GAMES_CHALLENGE_WITHIN_MS = 3000
+WAR_GAMES_ENTER_WITHIN_MS = 30000
 AVOIDING_ATTACKER = 'attacker'
 AVOIDING_ROOT = 42716
 AVOIDING_DODGE = 26669
@@ -5464,6 +5476,7 @@ class CastConditionSpec:
     learn: tuple[int, ...] = ()
     target: str = CASTER
     corpse: tuple[int, int, float, int] | None = None
+    dead_target: bool = False
 
 
 def cast_condition_corpse(raw) -> tuple[int, int, float, int]:
@@ -5487,11 +5500,12 @@ def cast_condition_label(spell: int, moment: str) -> str:
     return f'{spell} cast_condition {moment}'
 
 
-def cast_condition_attempt(spell: int, facts, moment: str, target: str = CASTER) -> list[dict]:
+def cast_condition_attempt(spell: int, facts, moment: str, target: str = CASTER,
+                           wait_ms: int = CAST_GATE_WAIT_MS) -> list[dict]:
     label = cast_condition_label(spell, moment)
     return ([{'action': 'reset_cooldown', 'actor': CASTER, 'spell': spell}] + cast_gate_power_step(facts)
             + [{'action': 'cast', 'actor': CASTER, 'spell': spell, 'target': target},
-               {'action': 'wait', 'ms': CAST_GATE_WAIT_MS},
+               {'action': 'wait', 'ms': wait_ms},
                measurement(label, CASTER, 'cast_failure', spell=spell)])
 
 
@@ -5564,6 +5578,91 @@ def cast_condition_scenario(class_file: dict, spec: CastConditionSpec) -> tuple[
                         prose_rule(entry.quote, spec.spell), allowed_model),
         ]
         return timed(scenario, waited_ms(steps)), expectations
+    if spec.condition == CAST_CONDITION_NOT_IN_ARENA:
+        attr4 = int(records.field('Spell', spec.spell, 'AttributesEx4') or 0)
+        recovery_ms = int(records.field('Spell', spec.spell, 'RecoveryTime') or 0)
+        if not (attr4 & NOT_IN_ARENA_OR_RATED_BATTLEGROUND
+                or (recovery_ms >= ARENA_DEFAULT_RECOVERY_MS and not (attr4 & IGNORE_DEFAULT_ARENA_RESTRICTIONS))):
+            raise ValueError(f'{spec.spell} cast_condition {CAST_CONDITION_NOT_IN_ARENA} needs '
+                             f'SPELL_ATTR4_NOT_IN_ARENA_OR_RATED_BATTLEGROUND or a >= 10 min RecoveryTime')
+        arena_allowed = cast_condition_label(spec.spell, 'arena_allowed')
+        arena_blocked = cast_condition_label(spec.spell, 'arena_blocked')
+        ally_arena_blocked = cast_condition_label(spec.spell, 'ally_arena_blocked')
+        target_alive_allowed = cast_condition_label(spec.spell, 'target_alive_allowed')
+        target_alive_blocked = cast_condition_label(spec.spell, 'target_alive_blocked')
+        learned = list(dict.fromkeys((spec.spell, *spec.learn)))
+        players = [player_fixture(class_file)]
+        if spec.target == ALLY:
+            players.append({**player_fixture(class_file), 'id': ALLY})
+        players.append({**player_fixture(class_file), 'id': WAR_GAMES_RIVAL})
+        creatures = [creature_fixture(class_file),
+                     {'id': WAR_GAMES_TERI, 'owner': CASTER, 'entry': WAR_GAMES_TERI_ENTRY, 'distance': 2,
+                      'faction': 35}]
+        allowed_pre = ([{'action': 'die', 'actor': ALLY}] if spec.dead_target else []) + [
+            measurement(arena_allowed, CASTER, 'in_arena')]
+        if spec.dead_target:
+            allowed_pre.append(measurement(target_alive_allowed, ALLY, 'alive'))
+        revive_steps = (resurrect_response('accept the resurrection before entering the arena') if spec.dead_target
+                        else [{'action': 'cancel_aura', 'actor': CASTER, 'spell': spec.spell},
+                              {'action': 'wait', 'ms': GCD_WAIT_MS}])
+        enter_arena = (([{'action': 'group', 'actor': CASTER, 'target': ALLY}] if spec.target == ALLY else [])
+                       + [{'action': 'gossip_hello', 'actor': CASTER, 'target': WAR_GAMES_TERI},
+                          {'action': 'gossip_select', 'actor': CASTER, 'option': WAR_GAMES_NAGRAND_OPTION,
+                           'code_actor': WAR_GAMES_RIVAL},
+                          {'action': 'assert', 'label': 'rival sees the wargame challenge',
+                           'actor': WAR_GAMES_RIVAL, 'metric': 'gossip_options', 'equals': 2,
+                           'within_ms': WAR_GAMES_CHALLENGE_WITHIN_MS},
+                          {'action': 'gossip_select', 'actor': WAR_GAMES_RIVAL, 'option': WAR_GAMES_ACCEPT_OPTION},
+                          {'action': 'assert', 'label': 'caster enters the arena', 'actor': CASTER,
+                           'metric': 'in_arena', 'equals': 1, 'within_ms': WAR_GAMES_ENTER_WITHIN_MS}]
+                       + ([{'action': 'assert', 'label': 'ally enters the arena', 'actor': ALLY,
+                            'metric': 'in_arena', 'equals': 1, 'within_ms': WAR_GAMES_ENTER_WITHIN_MS}]
+                          if spec.target == ALLY else []))
+        blocked_pre = ([{'action': 'die', 'actor': ALLY}] if spec.dead_target else []) + [
+            measurement(arena_blocked, CASTER, 'in_arena')]
+        if spec.target == ALLY:
+            blocked_pre.append(measurement(ally_arena_blocked, ALLY, 'in_arena'))
+        if spec.dead_target:
+            blocked_pre.append(measurement(target_alive_blocked, ALLY, 'alive'))
+        steps = (base_steps(class_file)
+                 + [{'action': 'learn', 'actor': CASTER, 'spell': spell} for spell in learned]
+                 + allowed_pre
+                 + required_aura_steps(facts)
+                 + cast_condition_attempt(spec.spell, facts, 'allowed', target=spec.target,
+                                          wait_ms=facts.cast_time_ms + CAST_GATE_WAIT_MS)
+                 + revive_steps
+                 + enter_arena
+                 + blocked_pre
+                 + required_aura_steps(facts)
+                 + cast_condition_attempt(spec.spell, facts, 'blocked', target=spec.target))
+        allowed_void = {arena_allowed: 0, **({target_alive_allowed: 0} if spec.dead_target else {})}
+        blocked_void = {arena_blocked: 1,
+                        **({ally_arena_blocked: 1} if spec.target == ALLY else {}),
+                        **({target_alive_blocked: 0} if spec.dead_target else {})}
+        target_note = ' on a dead ally' if spec.dead_target else f' on {spec.target}'
+        scenario = {
+            'schema': 1,
+            'name': f'Conformance {class_file["name"]} {spec.name} {spec.spell} behaviour cast condition',
+            'contract': (f'Outside-arena and inside-arena cast-attempt check of {spec.spell}\'s own "{spec.quote}" '
+                         f'clause (Spell::CheckCast SPELL_FAILED_NOT_IN_ARENA {spec.blocked_result}): outside an '
+                         f'arena (in_arena 0) the spell is attempted{target_note}, expecting {NO_CAST_FAILURE} (no '
+                         f'failure), then Teri Glozilk ({WAR_GAMES_TERI_ENTRY}) sends the caster'
+                         f'{" and grouped ally" if spec.target == ALLY else ""} into a private Nagrand Arena War Game '
+                         f'against a consenting rival (in_arena 1) and the same cast is attempted{target_note}, '
+                         f'expecting refusal with code {spec.blocked_result} (SPELL_FAILED_NOT_IN_ARENA). Each arm '
+                         f'verifies its arena and target preconditions and is unmeasured if they did not hold.'),
+            'players': players,
+            'creatures': creatures,
+            'steps': steps}
+        blocked_model = {'kind': 'cast_condition', 'quote': entry.quote, 'priming_void': blocked_void}
+        allowed_model = {'kind': 'cast_condition', 'quote': entry.quote, 'priming_void': allowed_void}
+        expectations = [
+            Expectation(blocked_label, BEHAVIOUR_CAST_CONDITION, spec.spell, spec.spell, None,
+                        str(spec.blocked_result), prose_rule(entry.quote, spec.spell), blocked_model),
+            Expectation(allowed_label, BEHAVIOUR_CAST_CONDITION, spec.spell, spec.spell, None, str(NO_CAST_FAILURE),
+                        prose_rule(entry.quote, spec.spell), allowed_model),
+        ]
+        return timed(scenario, waited_ms(steps) + WAR_GAMES_ENTER_WITHIN_MS), expectations
     if spec.condition == CAST_CONDITION_OUTDOORS:
         setup_blocked = [{'action': 'teleport', 'actor': CASTER, **INDOOR_LOCATION},
                          {'action': 'wait', 'ms': 2000}]
@@ -5622,27 +5721,38 @@ def cast_condition_scenario(class_file: dict, spec: CastConditionSpec) -> tuple[
 
 def cast_condition_spec(entry: dict) -> CastConditionSpec:
     condition = entry['condition']
-    blocked_result = entry.get('blocked_result', SPELL_FAILED_AFFECTING_COMBAT
-                               if condition == CAST_CONDITION_OUT_OF_COMBAT else None)
+    default_blocked = (SPELL_FAILED_AFFECTING_COMBAT if condition == CAST_CONDITION_OUT_OF_COMBAT
+                       else SPELL_FAILED_NOT_IN_ARENA if condition == CAST_CONDITION_NOT_IN_ARENA else None)
+    blocked_result = entry.get('blocked_result', default_blocked)
     if condition == CAST_CONDITION_OUT_OF_COMBAT and blocked_result != SPELL_FAILED_AFFECTING_COMBAT:
         raise ValueError(f'{entry["spell"]} cast_condition {CAST_CONDITION_OUT_OF_COMBAT} expects '
                          f'blocked_result {SPELL_FAILED_AFFECTING_COMBAT}, not {blocked_result!r}')
+    if condition == CAST_CONDITION_NOT_IN_ARENA and blocked_result != SPELL_FAILED_NOT_IN_ARENA:
+        raise ValueError(f'{entry["spell"]} cast_condition {CAST_CONDITION_NOT_IN_ARENA} expects '
+                         f'blocked_result {SPELL_FAILED_NOT_IN_ARENA}, not {blocked_result!r}')
     if blocked_result is None:
         raise KeyError('blocked_result')
     target = entry.get('target', CASTER)
-    if target not in (CASTER, TARGET):
-        raise ValueError(f'{entry["spell"]} cast_condition target must be {CASTER!r} or {TARGET!r}, not {target!r}')
-    if target != CASTER and condition != CAST_CONDITION_OUT_OF_COMBAT:
+    allowed_targets = (CASTER, TARGET, ALLY) if condition == CAST_CONDITION_NOT_IN_ARENA else (CASTER, TARGET)
+    if target not in allowed_targets:
+        raise ValueError(f'{entry["spell"]} cast_condition target must be in {allowed_targets!r}, not {target!r}')
+    if target != CASTER and condition not in (CAST_CONDITION_OUT_OF_COMBAT, CAST_CONDITION_NOT_IN_ARENA):
         raise ValueError(f'{entry["spell"]} cast_condition target {target!r} is only supported for '
-                         f'{CAST_CONDITION_OUT_OF_COMBAT}')
+                         f'{CAST_CONDITION_OUT_OF_COMBAT} or {CAST_CONDITION_NOT_IN_ARENA}')
     corpse = entry.get('corpse')
     if corpse is not None:
         if condition != CAST_CONDITION_OUT_OF_COMBAT:
             raise ValueError(f'{entry["spell"]} cast_condition corpse is only supported for '
                              f'{CAST_CONDITION_OUT_OF_COMBAT}')
         corpse = cast_condition_corpse(corpse)
+    raw_dead_target = entry.get('dead_target', False)
+    if not isinstance(raw_dead_target, bool):
+        raise ValueError(f'{entry["spell"]} cast_condition dead_target must be a boolean, not {raw_dead_target!r}')
+    if raw_dead_target and (condition != CAST_CONDITION_NOT_IN_ARENA or target != ALLY):
+        raise ValueError(f'{entry["spell"]} cast_condition dead_target requires condition '
+                         f'{CAST_CONDITION_NOT_IN_ARENA} and target {ALLY!r}')
     return CastConditionSpec(entry['spell'], entry['name'], entry['quote'], condition,
-                             blocked_result, tuple(entry.get('learn', ())), target, corpse)
+                             blocked_result, tuple(entry.get('learn', ())), target, corpse, raw_dead_target)
 
 
 CAST_COMBAT_SETTLE_MS = CAST_MARGIN_MS
