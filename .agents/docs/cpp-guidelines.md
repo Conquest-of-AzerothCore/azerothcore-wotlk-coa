@@ -26,6 +26,9 @@ Hard rules (also enforced by CI with `-Werror`, plus `cppcheck`):
 - **Namespace**: project-wide `Acore::` (no `Trinity::` remnants — rename when porting from upstream forks).
 - **Long-lived references**: don't store a raw `Player*` / `Creature*` / `Unit*` past the current call/tick — the object can be removed (logout, despawn, instance unload) and the pointer dangles. Store the `ObjectGuid` and resolve at use time via `ObjectAccessor::FindPlayer(guid)`, `Map::GetCreature(guid)`, etc.
 - **DB queries**: use `PreparedStatement` (via `WorldDatabase` / `CharacterDatabase` / `LoginDatabase` and the prepared-statement enums), not raw query strings. Non-blocking reads go async: `_queryProcessor.AddCallback(db.AsyncQuery(stmt).WithPreparedCallback(...))` (or `WithCallback`). Multi-statement writes wrap in `SQLTransaction` + `Execute` / `AppendPreparedStatement`.
+- **New CoA source files**: classify every new `.cpp`/`.h` under `src/server/coa/` (class prefix, or `shared` /
+  `no_effect` in `tools/coa_file_classes.json`), or the `class-files` source suite fails —
+  `docs/coa/conformance-start-a-class.md` step 9, `docs/coa/class-conformance.md` 14.5.
 - **Timed actions in AI**: use `EventMap` (event id → delay; simple) or `TaskScheduler` (lambdas, repeats, cancellation), both members of `CreatureAI` — don't roll your own tick counters. See any boss script under `src/server/scripts/`.
 
 ## Player lifecycle

@@ -6,6 +6,7 @@ import configparser
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 import hashlib
+import io
 import ipaddress
 import json
 import math
@@ -502,8 +503,13 @@ def unique_object(pairs):
     return result
 
 
+def decode_json(data):
+    text = io.TextIOWrapper(io.BytesIO(data), encoding='utf-8-sig').read()
+    return json.loads(text, object_pairs_hook=unique_object)
+
+
 def read_json(path):
-    return json.loads(Path(path).read_text(encoding='utf-8-sig'), object_pairs_hook=unique_object)
+    return decode_json(Path(path).read_bytes())
 
 
 def read_published_json(path):

@@ -150,6 +150,17 @@ class TrialsTest(unittest.TestCase):
         self.assertLess(high, 0.20)
         self.assertGreater(low, 0.0)
 
+    def test_attempt_trials_count_strikers_of_an_avoided_proc_and_trials_per_attempt_otherwise(self):
+        from proc_avoided import AVOIDED
+        from procs import attempt_trials
+        self.assertEqual(attempt_trials({'aura': 1, 'trigger': {'action': 'cast', 'spell': 2}}), 1)
+        self.assertEqual(
+            attempt_trials({'aura': 1, 'trigger': {'action': 'cast', 'spell': 2}, 'trials_per_attempt': 2}), 2)
+        self.assertEqual(attempt_trials({'aura': 1, 'trigger': {'action': AVOIDED, 'strikers': 3}}), 3)
+        for invalid in (0, True, False, 2.0):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                attempt_trials({'aura': 1, 'trigger': {'action': 'cast', 'spell': 2}, 'trials_per_attempt': invalid})
+
 
 def first_step(steps, action):
     return next(index for index, step in enumerate(steps) if step['action'] == action)
@@ -196,6 +207,21 @@ class ProcCompareTest(unittest.TestCase):
         verdict = self.verdict()
         self.assertEqual(verdict.status, 'insufficient_trials')
         self.assertIn('1 of 2 parts', verdict.explanation)
+
+    def test_a_short_manifest_judges_its_kept_parts_against_the_scaled_minimum(self):
+        from compare import compare
+        from short import SHORT_KEY
+        self.workspace.scenario(PROC_KEY, 'proc', [proc_expectation(parts=2)], steps=proc_steps(850, 170))
+        manifest, results = self.workspace.manifest()
+        document = json.loads(manifest.read_text(encoding='utf-8'))
+        document[SHORT_KEY] = {'budget': 850, 'families': {PROC_LABEL: {'check': PROC_CHECK, 'parts': 2, 'kept': 1,
+                                                                        'part_trials': 850, 'keys': [PROC_KEY]}},
+                               'unchanged': {}}
+        manifest.write_text(json.dumps(document), encoding='utf-8')
+        verdict = next(verdict for verdict in compare(manifest, results, tooltips=chance_reader())
+                       if verdict.check == PROC_CHECK)
+        self.assertEqual(verdict.status, 'ok')
+        self.assertIn('1 of 1 parts', verdict.explanation)
 
     def test_several_events_per_proc_count_one_proc(self):
         self.workspace.scenario(PROC_KEY, 'proc', [proc_expectation(events_per_proc=2)],
