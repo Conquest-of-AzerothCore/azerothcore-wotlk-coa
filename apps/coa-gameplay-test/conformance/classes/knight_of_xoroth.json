@@ -998,6 +998,241 @@
       "learn": [
         501505
       ]
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "trigger_spell": 560668,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "spell": 560668,
+      "name": "Seeking Flame (generates 2 Demonfire)",
+      "variant": "generates_demonfire",
+      "label_suffix": "generates_demonfire",
+      "quote": "Generates 2 Demonfire",
+      "cast_in_before": false,
+      "measure_actor": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 500906,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "Seeking Flame 560668 header 'Generates 2 Demonfire' (M-2-5 H row): Demonfire 500906 (StackAmount 6) read 0 uncast and 2 after one real cast, no Demonfire set before."
+    },
+    {
+      "spell": 807671,
+      "name": "Brimstone Flames (Seeking Flame +20% on Pestilence of Apocalypse targets)",
+      "kind": "hit_ratio",
+      "variant": "pestilence",
+      "label_suffix": "pestilence",
+      "quote": "Damage dealt by Seeking Flame is increased by $s1% on enemies affected by Pestilence of Apocalypse.",
+      "observe_spell": 560668,
+      "cast_power": 200,
+      "weapon_set": "Hellfire",
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            500906,
+            0
+          ]
+        ],
+        "target_auras": [
+          [
+            804801,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            500906,
+            0
+          ]
+        ],
+        "target_auras": [
+          [
+            804801,
+            1
+          ]
+        ],
+        "learn": [
+          807671
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 4,
+      "void_on_cast_failure": true,
+      "expected": 1.2,
+      "expected_source": "807671 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER SPELLMOD_DAMAGE (misc 3, class mask word 1 = 64) BasePoints 19 + 1 = 20% ($s1); the script (AscensionXorothContracts.cpp:630) applies it when the target holds 804801 cast by the player. Seeking Flame non-critical hits at the dummy with 804801 set on it, without and with 807671, no Demonfire."
+    },
+    {
+      "spell": 807671,
+      "name": "Brimstone Flames (an additional 10% per Demonfire, 3 stacks)",
+      "kind": "hit_ratio",
+      "variant": "per_demonfire",
+      "label_suffix": "per_demonfire",
+      "quote": "Damage dealt is increased by an additional $707630s1% for each Demonfire you have active.",
+      "observe_spell": 560668,
+      "cast_power": 200,
+      "weapon_set": "Hellfire",
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            500906,
+            3
+          ]
+        ],
+        "target_auras": [
+          [
+            804801,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            500906,
+            3
+          ]
+        ],
+        "target_auras": [
+          [
+            804801,
+            1
+          ]
+        ],
+        "learn": [
+          807671
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 4,
+      "void_on_cast_failure": true,
+      "expected": 1.5,
+      "expected_source": "707630 Effect[0] BasePoints 9 + 1 = 10% per Demonfire ($707630s1); Demonfire 500906 set to 3 stacks before every cast in both arms: 20% + 3 x 10% = +50% (AscensionXorothContracts.cpp:631)."
+    },
+    {
+      "spell": 707515,
+      "name": "Grotesque (Seeking Flame deals 25% more damage in Hellfire Form)",
+      "kind": "hit_ratio",
+      "variant": "form_damage",
+      "label_suffix": "form_damage",
+      "quote": "While Hellfire Form is active, your Seeking Flame now has no cooldown and deals $s2% more damage.",
+      "observe_spell": 560668,
+      "cast_power": 200,
+      "weapon_set": "Hellfire",
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 805696,
+            "target": "caster"
+          }
+        ],
+        "casts_wait_ms": 300
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 805696,
+            "target": "caster"
+          }
+        ],
+        "casts_wait_ms": 300,
+        "learn": [
+          707515
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 4,
+      "void_on_cast_failure": true,
+      "expected": 1.25,
+      "expected_source": "707515 Effect[1] aura 107 ADD_FLAT_MODIFIER SPELLMOD_DAMAGE (misc 12, class mask word 2 = 262144, Seeking Flame), BasePoints 24 + 1 = 25% ($s2); the script applies it only while Hellfire Form 805696 is active (AscensionXorothContracts.cpp:628). A real Hellfire Form cast before every Seeking Flame in both arms, 707515 learned in the treatment arm only."
+    },
+    {
+      "spell": 300375,
+      "name": "Seething Strikes (Sever +30% against Burning targets)",
+      "kind": "hit_ratio",
+      "variant": "burning",
+      "label_suffix": "burning",
+      "quote": "Increases the damage of Sever by $s1% against Burning targets",
+      "observe_spell": 501505,
+      "cast_power": 200,
+      "weapon_set": "Hellfire",
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_auras": [
+          [
+            348,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_auras": [
+          [
+            348,
+            1
+          ]
+        ],
+        "learn": [
+          300375
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 4,
+      "void_on_cast_failure": true,
+      "expected": 1.3,
+      "expected_source": "300375 Effect[0] aura 112 OVERRIDE_CLASS_SCRIPTS BasePoints 29 + 1 = 30% ($s1): the script (AscensionXorothContracts.cpp:633) multiplies Sever (500904, 520005) when the target has aura state 30 from the player. Burning 348 set on the dummy in both arms."
     }
   ],
   "player_observations": [],
