@@ -11102,6 +11102,107 @@
       "cast_power": 1000,
       "measure_actor": "caster",
       "observe_source": "807587 Effect[0] aura 42 trigger 704541 (Hellfire Bellows2); the replacement of Flames of Xoroth 801059 by Hellfire Bellows 520292 is read by another entry (transform). AscensionXorothAbilities.cpp OnSpellHitResult: Reduce(706756, abs(Amount(704541))) per enemy hit by 520292 or 520857; script: Reduce(id, abs(Amount(704195, EFFECT_2)) * fire) for Demonfire consumed (704195 Effect[2] BasePoints -3001 + 1 = -3000 ms). Player::ModifySpellCooldown sends SMSG_MODIFY_COOLDOWN (1169: spell u32, caster guid, the signed change in ms) when the remaining cooldown exceeds the change. Demonfire 500906 set to 2 stacks before the cast in both phases; the change word of the packet for 520292: none before the learn (-1), -6000 = 4294961296 after."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "trigger_spell": 501518,
+      "spell": 706755,
+      "name": "Impcaller (Infernal Strike summons a Hellfire Imp for 10 sec)",
+      "variant": "imp_lasts",
+      "label_suffix": "imp_lasts",
+      "quote": "Transforms your Call: Hellfire Imp into Impcaller.@s:707666:0@",
+      "gate_spell": 706755,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "learn": [
+        501518
+      ],
+      "cast_power": 1000,
+      "measure_actor": "caster",
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 50301
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 9200,
+      "expire_ms": 500,
+      "expiry_wait_ms": 1700,
+      "game_time": {
+        "after": [
+          9050,
+          9400
+        ],
+        "expired": [
+          10800,
+          11200
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "706755 Impcaller (talent of the Defiance/Hellfire imp line): Effect[0] aura 42 trigger 807699 (Hellfire Imp, SPELL_EFFECT_SUMMON of 50301, SpellDuration index 1 = 10000 ms), Effect[1] aura 107 SPELLMOD_COST (misc 14) BasePoints 99 + 1 = +100 tenths = 10 Rage ($/10;706755s2) on class mask word 1 768 (Shieldgore 256, Infernal Strike 512); AscensionXorothAbilities.cpp: Infernal(info) with 706755 known summons an imp (Summon, duration of 807699). An Infernal Strike 501518 at the dummy with Rage 1000 tenths (cost 400 + 100 tenths, no imp without the talent): the owned Hellfire Imps 50301 read 0 before the learn, 1 at 9.2 s and 0 at 10.9 s after the cast (the 10 s lifetime of 807699)."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "trigger_spell": 501518,
+      "spell": 706755,
+      "name": "Impcaller (Infernal Strike Rage cost +10)",
+      "variant": "cost",
+      "label_suffix": "cost",
+      "quote": "Transforms your Call: Hellfire Imp into Impcaller.@s:707666:0@",
+      "gate_spell": 706755,
+      "learn": [
+        501518
+      ],
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "measure_actor": "caster",
+      "metric": "power",
+      "fields": {
+        "power": 1
+      },
+      "before_expected": 600,
+      "expected": 500,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 13000,
+      "void_on_cast_failure": true,
+      "observe_source": "706755 Impcaller (talent of the Defiance/Hellfire imp line): Effect[0] aura 42 trigger 807699 (Hellfire Imp, SPELL_EFFECT_SUMMON of 50301, SpellDuration index 1 = 10000 ms), Effect[1] aura 107 SPELLMOD_COST (misc 14) BasePoints 99 + 1 = +100 tenths = 10 Rage ($/10;706755s2) on class mask word 1 768 (Shieldgore 256, Infernal Strike 512); AscensionXorothAbilities.cpp: Infernal(info) with 706755 known summons an imp (Summon, duration of 807699). Infernal Strike 501518 costs 400 tenths of Rage (Spell.dbc); a real cast with 1000 tenths fixed leaves 600 before the learn and 500 after it (cost 500); regeneration is off."
+    },
+    {
+      "kind": "metric_delta",
+      "target": "caster",
+      "trigger_spell": 60235,
+      "spell": 706755,
+      "name": "Impcaller (maximum health of imps +30%)",
+      "variant": "imp_health",
+      "label_suffix": "imp_health",
+      "quote": "Transforms your Call: Hellfire Imp into Impcaller.@s:707666:0@",
+      "gate_spell": 706755,
+      "learn": [
+        804883
+      ],
+      "setup_casts": [
+        804883
+      ],
+      "setup_wait_ms": 3000,
+      "metric": "owned_creature_max_health",
+      "fields": {
+        "entry": 50301
+      },
+      "before_expected": 1,
+      "expected": 1.3,
+      "expected_ratio": 1.3,
+      "tolerance": 0.002,
+      "wait_ms": 500,
+      "expire_ms": 13000,
+      "void_on_cast_failure": true,
+      "observe_source": "707666 (Impcaller aura) Effect[0] SPELL_EFFECT_ASCENSION_APPLY_AURA_TO_SUMMONS aura 133 BasePoints 29 + 1 = 30% ($s1); AscensionXorothSummons.cpp Scale: imp maximum health x 1.3 with 706755. Maximum health of one imp from Call: Hellfire Imp 3000 ms after its cast, before the learn and after it: ratio 1.3."
     }
   ],
   "player_observations": [],
