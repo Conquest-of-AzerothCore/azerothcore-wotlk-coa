@@ -277,7 +277,7 @@ class starcaller_spells : public AllSpellScript
                 FireBarrageFlurry(player, target);
             if (id == 800507 && player->HasAura(503584))
                 Cast(player, player, 503585);
-            if (Any(info, {680220, 801127, 800497, 680703}))
+            if (Any(info, {680220, 801127, 800497, 680703, 563725}))
                 Stars(player, target, (Named(info, 680703) && player->HasAura(680708)) ? 2 : 1);
             if (Named(info, 680220) && spell->GetScriptValue(800386))
                 Stars(player, target, 2);
