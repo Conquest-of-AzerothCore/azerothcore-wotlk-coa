@@ -498,6 +498,506 @@
       "expected_gain": 20,
       "tolerance": 0.0001,
       "observe_source": "301358 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER SPELLMOD_CRIT_CHANCE (misc 7), BasePoints 19 + 1 = 20% ($s1), class mask word 1 = 32 (Seeking Flame 560668). Reads the spell-done crit chance of 560668 against the dummy before and after learning the passive."
+    },
+    {
+      "spell": 704992,
+      "name": "Infernal Pursuit (root duration -15%)",
+      "kind": "duration_ratio",
+      "variant": "root",
+      "label_suffix": "root",
+      "quote": "and reduces the duration of root effects against you by $s2%.",
+      "expected_ratio": 0.85,
+      "vehicle_spell": 29991,
+      "striker_entry": 36,
+      "attempts": 1,
+      "margin_ms": 50,
+      "observe_source": "704992 Effect[1] aura 232 SPELL_AURA_MECHANIC_DURATION_MOD, EffectMiscValue 7 (MECHANIC_ROOT), BasePoints -16 + 1 = -15% ($s2). Vehicle Chains of Ice 29991 (Mechanic 7, 10000 ms) cast by the striker entry 36 at the caster before and after a real learn (Felsworn 300465 precedent)."
+    },
+    {
+      "spell": 707745,
+      "name": "Infernal Pursuit (root duration -30%)",
+      "kind": "duration_ratio",
+      "variant": "root",
+      "label_suffix": "root",
+      "quote": "and reduces the duration of root effects against you by $s2%.",
+      "expected_ratio": 0.7,
+      "vehicle_spell": 29991,
+      "striker_entry": 36,
+      "attempts": 1,
+      "margin_ms": 50,
+      "observe_source": "707745 Effect[1] aura 232 SPELL_AURA_MECHANIC_DURATION_MOD, EffectMiscValue 7 (MECHANIC_ROOT), BasePoints -31 + 1 = -30% ($s2). Vehicle Chains of Ice 29991 (Mechanic 7, 10000 ms) cast by the striker entry 36 at the caster before and after a real learn (Felsworn 300465 precedent)."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "caster",
+      "trigger_spell": 60235,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "spell": 705000,
+      "name": "To Ashes (critical strike chance of skulltaker)",
+      "variant": "crit_skulltaker",
+      "label_suffix": "crit_skulltaker",
+      "quote": "Increases the critical strike chance of abilities that spend Demonfire by $s1%.",
+      "gate_spell": 705000,
+      "metric": "spell_done_crit_chance_scripted",
+      "fields": {
+        "spell": 803900,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "expected_gain": 5,
+      "tolerance": 0.05,
+      "observe_source": "705000 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER SPELLMOD_CRIT_CHANCE (misc 7), BasePoints 4 + 1 = 5% ($s1), class mask words 0, 33554435, 33554436 (the spenders Skulltaker, Flames of Xoroth, Melt, A Curse from Hell). Reads the spell-done crit chance of 803900 against the dummy before and after learning the passive.",
+      "select_dummy": true,
+      "learn": [
+        803900
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "caster",
+      "trigger_spell": 60235,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "spell": 705000,
+      "name": "To Ashes (critical strike chance of flames)",
+      "variant": "crit_flames",
+      "label_suffix": "crit_flames",
+      "quote": "Increases the critical strike chance of abilities that spend Demonfire by $s1%.",
+      "gate_spell": 705000,
+      "metric": "spell_done_crit_chance_scripted",
+      "fields": {
+        "spell": 573448,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "expected_gain": 5,
+      "tolerance": 0.05,
+      "observe_source": "705000 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER SPELLMOD_CRIT_CHANCE (misc 7), BasePoints 4 + 1 = 5% ($s1), class mask words 0, 33554435, 33554436 (the spenders Skulltaker, Flames of Xoroth, Melt, A Curse from Hell). Reads the spell-done crit chance of 573448 against the dummy before and after learning the passive.",
+      "select_dummy": true,
+      "learn": [
+        573448
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "caster",
+      "trigger_spell": 60235,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "spell": 705000,
+      "name": "To Ashes (critical strike chance of melt)",
+      "variant": "crit_melt",
+      "label_suffix": "crit_melt",
+      "quote": "Increases the critical strike chance of abilities that spend Demonfire by $s1%.",
+      "gate_spell": 705000,
+      "metric": "spell_done_crit_chance_scripted",
+      "fields": {
+        "spell": 803334,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "expected_gain": 5,
+      "tolerance": 0.05,
+      "observe_source": "705000 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER SPELLMOD_CRIT_CHANCE (misc 7), BasePoints 4 + 1 = 5% ($s1), class mask words 0, 33554435, 33554436 (the spenders Skulltaker, Flames of Xoroth, Melt, A Curse from Hell). Reads the spell-done crit chance of 803334 against the dummy before and after learning the passive.",
+      "select_dummy": true,
+      "learn": [
+        803334
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "trigger_spell": 805696,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "spell": 805696,
+      "name": "Hellfire Form (Fire critical strike chance)",
+      "variant": "crit_fire",
+      "label_suffix": "crit_fire",
+      "quote": "and Fire critical strike chance by $s2% for $d.",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 560668,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 15,
+      "expected_gain": 15,
+      "tolerance": 0.0001,
+      "void_on_cast_failure": true,
+      "observe_source": "805696 Effect[1] aura 71 SPELL_AURA_MOD_SPELL_CRIT_CHANCE_SCHOOL, MiscValue 4 (Fire), BasePoints 14 + 1 = 15% ($s2). Spell-done crit chance of Seeking Flame 560668 (Fire) against the dummy read before and after a real cast of Hellfire Form."
+    },
+    {
+      "spell": 300374,
+      "name": "Invasion (10% Fire damage above 80% health)",
+      "kind": "hit_ratio",
+      "variant": "above80",
+      "label_suffix": "above80",
+      "quote": "All Fire damage dealt is increased by $s1% to enemies above 80% health.",
+      "observe_spell": 560668,
+      "cast_power": 200,
+      "weapon_set": "Hellfire",
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          300374
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 4,
+      "void_on_cast_failure": true,
+      "expected": 1.1,
+      "expected_source": "300374 Effect[0] aura 303 SPELL_AURA_MOD_DAMAGE_DONE_VERSUS_AURASTATE (misc 28 = health above 80%), BasePoints 9 + 1 = 10% ($s1). Seeking Flame 560668 (Fire) non-critical hits at the dummy at full health, without and with 300374 learned; 823764 removes resists in both arms."
+    },
+    {
+      "spell": 301357,
+      "name": "Invasion (20% Fire damage above 80% health)",
+      "kind": "hit_ratio",
+      "variant": "above80",
+      "label_suffix": "above80",
+      "quote": "All Fire damage dealt is increased by $s1% to enemies above 80% health.",
+      "observe_spell": 560668,
+      "cast_power": 200,
+      "weapon_set": "Hellfire",
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          301357
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 4,
+      "void_on_cast_failure": true,
+      "expected": 1.2,
+      "expected_source": "301357 Effect[0] aura 303 SPELL_AURA_MOD_DAMAGE_DONE_VERSUS_AURASTATE (misc 28 = health above 80%), BasePoints 19 + 1 = 20% ($s1). Seeking Flame 560668 (Fire) non-critical hits at the dummy at full health, without and with 301357 learned; 823764 removes resists in both arms."
+    },
+    {
+      "spell": 805696,
+      "name": "Hellfire Form (Fire damage +20%)",
+      "kind": "hit_ratio",
+      "variant": "fire_damage",
+      "label_suffix": "fire_damage",
+      "quote": "Enter your Hellfire Form, increasing your Fire damage dealt by $s1%",
+      "observe_spell": 560668,
+      "cast_power": 200,
+      "weapon_set": "Hellfire",
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 805696,
+            "target": "caster"
+          }
+        ],
+        "casts_wait_ms": 300
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 4,
+      "void_on_cast_failure": true,
+      "expected": 1.2,
+      "expected_source": "805696 Effect[0] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, MiscValue 4 (Fire), BasePoints 19 + 1 = 20% ($s1). Seeking Flame 560668 non-critical hits, without and with a real cast of Hellfire Form before every cast."
+    },
+    {
+      "spell": 704994,
+      "name": "Xorothian Empowerment (party attack power)",
+      "kind": "party_stat_ratio",
+      "quote": "Increases the attack power of all party and raid members $s1%.",
+      "expected": 1.05,
+      "metric": "attack_power",
+      "weapon_set": "Hellfire",
+      "radius_reason": "704994 Effect[0] 65 SPELL_EFFECT_APPLY_AREA_AURA_RAID, aura 166 SPELL_AURA_MOD_ATTACK_POWER_PCT, EffectRadiusIndex 287 (100 yd), BasePoints 4 + 1 = 5% ($s1); Effect[1] aura 167 the ranged attack power. The grouped, non-caster ally's attack power is read before and after the caster learns 704994: x1.05 (Templar Call of the Monastery 560550 shape)."
+    },
+    {
+      "spell": 300963,
+      "name": "Hellbringer (party damage, ally read)",
+      "kind": "party_stat_ratio",
+      "quote": "Increases the all damage dealt by party and raid members by $s1%.",
+      "expected": 1.03,
+      "metric": "spell_damage_done",
+      "metric_fields": {
+        "spell": 560668
+      },
+      "needs_dummy_target": true,
+      "weapon_set": "Hellfire",
+      "radius_reason": "300963 Effect[0] 65 SPELL_EFFECT_APPLY_AREA_AURA_RAID, aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, MiscValue 127 (all schools), EffectRadiusIndex 287, BasePoints 2 + 1 = 3% ($s1). spell_damage_done with reference spell Seeking Flame 560668 is read on a grouped, non-caster ally before and after the learn (Reaper Death's Presence 520371 shape)."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "trigger_spell": 501518,
+      "wait_ms": 300,
+      "expire_ms": 2500,
+      "spell": 704999,
+      "name": "Combusting Blade (Infernal Strike costs 5 Rage less)",
+      "variant": "rage_cost",
+      "label_suffix": "rage_cost",
+      "quote": "and reduces the Rage cost of Infernal Strike by $/10;s2.",
+      "gate_spell": 704999,
+      "metric": "power",
+      "fields": {
+        "power": 1
+      },
+      "before_expected": 0,
+      "expected": 50,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "704999 Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER SPELLMOD_COST (misc 14), BasePoints -51 + 1 = -50 (tenths of Rage, $/10;s2 = 5), class mask word 1 = 512 (Infernal Strike 501518, ManaCost 400). The harness pays the DBC cost 400 before each cast; the Rage left after the cast is 50 with the passive and 0 without."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "trigger_spell": 501518,
+      "wait_ms": 300,
+      "expire_ms": 2500,
+      "spell": 707837,
+      "name": "Combusting Blade (Infernal Strike costs 10 Rage less)",
+      "variant": "rage_cost",
+      "label_suffix": "rage_cost",
+      "quote": "and reduces the Rage cost of Infernal Strike by $/10;s2.",
+      "gate_spell": 707837,
+      "metric": "power",
+      "fields": {
+        "power": 1
+      },
+      "before_expected": 0,
+      "expected": 100,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "707837 Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER SPELLMOD_COST (misc 14), BasePoints -101 + 1 = -100 (tenths of Rage, $/10;s2 = 10), class mask word 1 = 512 (Infernal Strike 501518, ManaCost 400). The harness pays the DBC cost 400 before each cast; the Rage left after the cast is 100 with the passive and 0 without."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "trigger_spell": 573336,
+      "wait_ms": 14200,
+      "expire_ms": 500,
+      "spell": 704989,
+      "name": "Shadowflame Forge (Hellmaw lasts 15 sec)",
+      "variant": "hellmaw_lasts",
+      "label_suffix": "hellmaw_lasts",
+      "quote": "Increases the duration of Hellmaw by $/1000;s1 sec.",
+      "gate_spell": 704989,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 573336,
+        "caster": "caster"
+      },
+      "phase_auras": [
+        [
+          500906,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "tolerance": 0,
+      "expiry_wait_ms": 1700,
+      "game_time": {
+        "after": [
+          14050,
+          14400
+        ],
+        "expired": [
+          15800,
+          16200
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "704989 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER SPELLMOD_DURATION (misc 1), BasePoints 2999 + 1 = +3000 ms ($/1000;s1 = 3), class mask word 0 = 64 (Hellmaw 573336, DurationIndex 29 = 12000 ms), stated end 15000 ms. Hellmaw is cast at the dummy with Demonfire 500906 as its caster-aura precondition; the aura must be held at about 14050-14400 ms game time and gone at 15800-16200 ms, which excludes an end more than 5% off 15000."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "trigger_spell": 573336,
+      "wait_ms": 17250,
+      "expire_ms": 500,
+      "spell": 707838,
+      "name": "Shadowflame Forge (Hellmaw lasts 18 sec)",
+      "variant": "hellmaw_lasts",
+      "label_suffix": "hellmaw_lasts",
+      "quote": "Increases the duration of Hellmaw by $/1000;s1 sec.",
+      "gate_spell": 707838,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 573336,
+        "caster": "caster"
+      },
+      "phase_auras": [
+        [
+          500906,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "tolerance": 0,
+      "expiry_wait_ms": 1850,
+      "game_time": {
+        "after": [
+          17000,
+          17500
+        ],
+        "expired": [
+          18950,
+          19400
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "707838 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER SPELLMOD_DURATION (misc 1), BasePoints 5999 + 1 = +6000 ms ($/1000;s1 = 6), class mask word 0 = 64 (Hellmaw 573336, DurationIndex 29 = 12000 ms), stated end 18000 ms. Hellmaw is cast at the dummy with Demonfire 500906 as its caster-aura precondition; the aura must be held at about 17000-17500 ms game time and gone at 18950-19400 ms, which excludes an end more than 5% off 18000."
+    },
+    {
+      "spell": 300963,
+      "name": "Hellbringer (a grouped party member deals 3% more damage)",
+      "kind": "hit_ratio",
+      "variant": "party_damage",
+      "label_suffix": "party_damage",
+      "quote": "Increases the all damage dealt by party and raid members by $s1%.",
+      "expected": 1.03,
+      "observe_spell": 560668,
+      "caster": "ally",
+      "target": "dummy",
+      "ally_distance": 1,
+      "cast_wait_ms": 2000,
+      "control": {},
+      "treatment": {
+        "learn": [
+          300963
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "cast_unit_auras": [
+        [
+          823764,
+          1
+        ]
+      ],
+      "weapon_set": "Hellfire",
+      "expected_source": "300963 Effect[0] 65 APPLY_AREA_AURA_RAID, aura 79 MOD_DAMAGE_PERCENT_DONE misc 127, BasePoints 2 + 1 = 3%. A grouped ally casts Seeking Flame 560668 at the dummy; the caster learns 300963 in the treatment arm only (Reaper 520371 shape)."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "caster",
+      "trigger_spell": 60235,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "spell": 705000,
+      "name": "To Ashes (control: seeking_flame is not a spender, no gain)",
+      "variant": "crit_seeking_flame_none",
+      "label_suffix": "crit_seeking_flame_none",
+      "quote": "Increases the critical strike chance of abilities that spend Demonfire by $s1%.",
+      "gate_spell": 705000,
+      "metric": "spell_done_crit_chance_scripted",
+      "fields": {
+        "spell": 560668,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "expected_gain": 0,
+      "tolerance": 0.05,
+      "observe_source": "705000 class mask words 0, 33554435, 33554436 do not name 560668 (SpellFamilyFlags of seeking_flame); the hook of the script (AscensionXorothAbilities.cpp:358) adds the amount to Demonfire spenders only (Spender, AscensionXoroth.cpp:87). Control arm: no gain.",
+      "select_dummy": true,
+      "learn": [
+        560668
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "caster",
+      "trigger_spell": 60235,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "spell": 705000,
+      "name": "To Ashes (control: sever is not a spender, no gain)",
+      "variant": "crit_sever_none",
+      "label_suffix": "crit_sever_none",
+      "quote": "Increases the critical strike chance of abilities that spend Demonfire by $s1%.",
+      "gate_spell": 705000,
+      "metric": "spell_done_crit_chance_scripted",
+      "fields": {
+        "spell": 501505,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "expected_gain": 0,
+      "tolerance": 0.05,
+      "observe_source": "705000 class mask words 0, 33554435, 33554436 do not name 501505 (SpellFamilyFlags of sever); the hook of the script (AscensionXorothAbilities.cpp:358) adds the amount to Demonfire spenders only (Spender, AscensionXoroth.cpp:87). Control arm: no gain.",
+      "select_dummy": true,
+      "learn": [
+        501505
+      ]
     }
   ],
   "player_observations": [],
