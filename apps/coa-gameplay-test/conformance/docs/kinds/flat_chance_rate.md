@@ -29,6 +29,14 @@ War Falcon 50393); `event` is `spell_cast_count`,
 spaced by its cast time and global cooldown (`stack_chance_rate.minimum_wait_ms`), a costed cast names its power,
 and the talents are never learned up front.
 
+`also_spells` (a list of spell ids on a `spell_damage_count` trial, ADR 1450, provisional) sums the landed hits of
+those spells into the trials: each is read with the trial's target and periodic filter wherever the trial is read
+(`<trial label> <spell>`), and the judge adds their differences. It is for a chance that a triggered hit rolls again,
+a chain: Shadowsong's Mandate 805439 rolls on every damaging critical strike, the Warden's Blade 805508 hits it
+triggers included, so the trials are the Sentinel Glaive 800506 hits plus the Warden's Blade hits and the events the
+Warden's Blade casts. Refused on the event, another trial metric, an empty or repeated list, the trial spell itself,
+and with `charge_slots`. An entry without it is unchanged.
+
 `charge_slots` (`{"spell", "spend", "power"}`, ADR 1447, provisional) counts restored charges of a spell with native
 charges as the events, for a chance to refresh a charge (Star-Guided Arrows 524642, Trueshot 520590). The `event` is
 then `spell_charges` of that spell and the layout holds one `charges` step before its `start` read: the harness
