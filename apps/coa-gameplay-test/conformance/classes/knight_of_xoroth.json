@@ -5355,6 +5355,320 @@
           "caster"
         ]
       ]
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "trigger_spell": 800168,
+      "wait_ms": 300,
+      "expire_ms": 2500,
+      "spell": 500551,
+      "name": "Hellfire Rituals (Skulltaker critical strikes put Hellfire Rituals on the Greater Imp)",
+      "variant": "imp_haste_stacks",
+      "label_suffix": "imp_haste_stacks",
+      "quote": "Critical strikes with Skulltaker now increases the haste of your Greater Imp by $500552s1% for $500552d.",
+      "gate_spell": 500551,
+      "metric": "pet_aura_stacks",
+      "fields": {
+        "spell": 500552
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "observe_source": "AscensionXorothAbilities.cpp:491-492: a critical Skulltaker 800168 with 500551 known casts Hellfire Rituals 500552 on the Greater Imp (pet entry 510100) (Summon: Greater Imp 520661, a 10 s cast, made in both phases). 500552 Effect[0] aura 138 SPELL_AURA_MOD_MELEE_HASTE BasePoints 14 + 1 = 15% ($500552s1), DurationIndex 31 = 8000 ms ($500552d). Melee critical strike rating raised so that the Skulltaker crits; the pet's aura is read after it, with and without 500551 known.",
+      "force_crit": "melee",
+      "phase_auras": [
+        [
+          500906,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          92101,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": {
+        "except": [
+          [
+            520661,
+            7
+          ]
+        ]
+      },
+      "learn": [
+        92101,
+        520661
+      ],
+      "setup_casts": [
+        520661
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 10500
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "trigger_spell": 800168,
+      "wait_ms": 300,
+      "expire_ms": 2500,
+      "spell": 500551,
+      "name": "Hellfire Rituals (Hellfire Rituals hastes the Greater Imp by 15%)",
+      "variant": "imp_haste_amount",
+      "label_suffix": "imp_haste_amount",
+      "quote": "Critical strikes with Skulltaker now increases the haste of your Greater Imp by $500552s1% for $500552d.",
+      "gate_spell": 500551,
+      "metric": "pet_aura_amount",
+      "fields": {
+        "spell": 500552,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": 15,
+      "tolerance": 0,
+      "observe_source": "AscensionXorothAbilities.cpp:491-492: a critical Skulltaker 800168 with 500551 known casts Hellfire Rituals 500552 on the Greater Imp (pet entry 510100) (Summon: Greater Imp 520661, a 10 s cast, made in both phases). 500552 Effect[0] aura 138 SPELL_AURA_MOD_MELEE_HASTE BasePoints 14 + 1 = 15% ($500552s1), DurationIndex 31 = 8000 ms ($500552d). Melee critical strike rating raised so that the Skulltaker crits; the pet's aura is read after it, with and without 500551 known.",
+      "force_crit": "melee",
+      "phase_auras": [
+        [
+          500906,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          92101,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": {
+        "except": [
+          [
+            520661,
+            7
+          ]
+        ]
+      },
+      "learn": [
+        92101,
+        520661
+      ],
+      "setup_casts": [
+        520661
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 10500
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "trigger_spell": 800168,
+      "wait_ms": 300,
+      "expire_ms": 2500,
+      "spell": 500551,
+      "name": "Hellfire Rituals (Hellfire Rituals lasts 8 seconds)",
+      "variant": "imp_haste_duration",
+      "label_suffix": "imp_haste_duration",
+      "quote": "Critical strikes with Skulltaker now increases the haste of your Greater Imp by $500552s1% for $500552d.",
+      "gate_spell": 500551,
+      "metric": "pet_aura_duration_ms",
+      "fields": {
+        "spell": 500552
+      },
+      "before_expected": 0,
+      "expected": 8000,
+      "tolerance": 600,
+      "observe_source": "AscensionXorothAbilities.cpp:491-492: a critical Skulltaker 800168 with 500551 known casts Hellfire Rituals 500552 on the Greater Imp (pet entry 510100) (Summon: Greater Imp 520661, a 10 s cast, made in both phases). 500552 Effect[0] aura 138 SPELL_AURA_MOD_MELEE_HASTE BasePoints 14 + 1 = 15% ($500552s1), DurationIndex 31 = 8000 ms ($500552d). Melee critical strike rating raised so that the Skulltaker crits; the pet's aura is read after it, with and without 500551 known.",
+      "force_crit": "melee",
+      "phase_auras": [
+        [
+          500906,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          92101,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": {
+        "except": [
+          [
+            520661,
+            7
+          ]
+        ]
+      },
+      "learn": [
+        92101,
+        520661
+      ],
+      "setup_casts": [
+        520661
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 10500
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "caster",
+      "trigger_spell": 802602,
+      "wait_ms": 300,
+      "expire_ms": 2500,
+      "spell": 802602,
+      "name": "Doom (Doom transforms the Greater Imp)",
+      "variant": "doom_aura",
+      "label_suffix": "doom_aura",
+      "quote": "Transforms your Greater Imp into a Doomguard for $d.",
+      "gate_spell": 802602,
+      "metric": "pet_aura_stacks",
+      "fields": {
+        "spell": 802602
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "observe_source": "802602 Doom: Effect[0] aura 56 SPELL_AURA_TRANSFORM and Effect[1] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE BasePoints 49 + 1 = 50% ($s2) on the pet (target 5), DurationIndex 18 = 20000 ms ($d), ManaCost 500 (50 Rage), RecoveryTime 60000. The Greater Imp is summoned with Summon: Greater Imp 520661 in both phases; the before phase skips the Doom cast, the after phase casts it on the player and it lands on the pet.",
+      "cast_power": 500,
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "phase_auras": [
+        [
+          92101,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": {
+        "except": [
+          [
+            520661,
+            7
+          ]
+        ]
+      },
+      "learn": [
+        92101,
+        520661
+      ],
+      "setup_casts": [
+        520661
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 10500
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "caster",
+      "trigger_spell": 802602,
+      "wait_ms": 300,
+      "expire_ms": 2500,
+      "spell": 802602,
+      "name": "Doom (Doom lasts 20 seconds)",
+      "variant": "doom_duration",
+      "label_suffix": "doom_duration",
+      "quote": "Transforms your Greater Imp into a Doomguard for $d.",
+      "gate_spell": 802602,
+      "metric": "pet_aura_duration_ms",
+      "fields": {
+        "spell": 802602
+      },
+      "before_expected": 0,
+      "expected": 20000,
+      "tolerance": 600,
+      "observe_source": "802602 Doom: Effect[0] aura 56 SPELL_AURA_TRANSFORM and Effect[1] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE BasePoints 49 + 1 = 50% ($s2) on the pet (target 5), DurationIndex 18 = 20000 ms ($d), ManaCost 500 (50 Rage), RecoveryTime 60000. The Greater Imp is summoned with Summon: Greater Imp 520661 in both phases; the before phase skips the Doom cast, the after phase casts it on the player and it lands on the pet.",
+      "cast_power": 500,
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "phase_auras": [
+        [
+          92101,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": {
+        "except": [
+          [
+            520661,
+            7
+          ]
+        ]
+      },
+      "learn": [
+        92101,
+        520661
+      ],
+      "setup_casts": [
+        520661
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 10500
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "caster",
+      "trigger_spell": 802602,
+      "wait_ms": 300,
+      "expire_ms": 2500,
+      "spell": 802602,
+      "name": "Doom (the Doomguard deals 50% more damage)",
+      "variant": "doom_damage",
+      "label_suffix": "doom_damage",
+      "quote": "While transformed, your Doomguard deals $s2% more damage,",
+      "gate_spell": 802602,
+      "metric": "pet_aura_amount",
+      "fields": {
+        "spell": 802602,
+        "effect": 1
+      },
+      "before_expected": 0,
+      "expected": 50,
+      "tolerance": 0,
+      "observe_source": "802602 Doom: Effect[0] aura 56 SPELL_AURA_TRANSFORM and Effect[1] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE BasePoints 49 + 1 = 50% ($s2) on the pet (target 5), DurationIndex 18 = 20000 ms ($d), ManaCost 500 (50 Rage), RecoveryTime 60000. The Greater Imp is summoned with Summon: Greater Imp 520661 in both phases; the before phase skips the Doom cast, the after phase casts it on the player and it lands on the pet.",
+      "cast_power": 500,
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "phase_auras": [
+        [
+          92101,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": {
+        "except": [
+          [
+            520661,
+            7
+          ]
+        ]
+      },
+      "learn": [
+        92101,
+        520661
+      ],
+      "setup_casts": [
+        520661
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 10500
     }
   ],
   "player_observations": [],
