@@ -8216,7 +8216,6 @@ def hit_ratio_streamed(class_file: dict, entry: dict) -> tuple[dict, list[Expect
     if scenario['steps'][:len(base)] != base:
         raise ValueError(f'{spec.spell} hit_ratio streams expect the scenario to open with the base steps')
     body = scenario['steps'][len(base):]
-    player = scenario['players'][0]
 
     def mark(text: str) -> str:
         return f'{hit_ratio_label(spec.spell, spec.label_suffix)} {text}'
@@ -8227,8 +8226,7 @@ def hit_ratio_streamed(class_file: dict, entry: dict) -> tuple[dict, list[Expect
     isolation_steps = placement_steps(isolation, streams, mark)
     crossing = crossing_steps(isolation, streams, mark, damage, ())
     scenario['steps'] = stream_base_steps(armed, streams) + isolation_steps + streamed_steps(body, streams) + crossing
-    scenario = stream_scenario(scenario, armed, isolation, streams)
-    scenario['players'] = [{**player, 'id': stream.caster} for stream in streams]
+    scenario = stream_scenario(scenario, isolation, streams)
     per_stream = math.ceil(spec.trials / count)
     scenario['contract'] += (f'; each stream makes {per_stream} trials per arm, {per_stream * count} in all, and the '
                              f'reads of the streams are summed per label before the unchanged hit ratio judge')
