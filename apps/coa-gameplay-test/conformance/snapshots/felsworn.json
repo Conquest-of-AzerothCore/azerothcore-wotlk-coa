@@ -5,7 +5,7 @@
     "all": {
       "arguments": [],
       "files": {
-        "manifest.json": "c5b3875a4d61aa2dbd7ff27a2084a10db4123d9dac37fdfb9b91f219a8e211ad",
+        "manifest.json": "8abeaa34d906c14183dbf0385b3b5408642632dd8080282ea02620d6e79b4a36",
         "scenarios/conformance-felsworn-behaviour-300465-duration-ratio-root.json": "f47122b7fc5b78d3f903bd4ccede38e6b135386aa11bee65a55f3d044a2da1fe",
         "scenarios/conformance-felsworn-behaviour-300465-duration-ratio-snare.json": "f702be5ab522551c483178a21f6bf77b84b3b7ce9c7773561e949b5b7d41b13e",
         "scenarios/conformance-felsworn-behaviour-300466-hit-ratio-damage-part-1.json": "4c96d094042cc2986848cd053d2286c274d5be3e2303fec6e2a0d5b27168e75d",
@@ -50,7 +50,7 @@
         "scenarios/conformance-felsworn-behaviour-300480-swing-reset-rate-part-4.json": "154575e68b94e506a3b28f444e26dd4b59b8c3604f489c0480a05ffcea09c9b3",
         "scenarios/conformance-felsworn-behaviour-300480-swing-reset-rate-part-5.json": "9fc9c4127242648954c1594a508441d6b9dcbb3fc90ed7474ebfe5e4e14c4e19",
         "scenarios/conformance-felsworn-behaviour-300480-swing-reset-rate-part-6.json": "901d07c709936246faff981685c0763f37ea118096c734e4464ea5caa658b35d",
-        "scenarios/conformance-felsworn-behaviour-300483-hit-ratio-crit-damage-hit.json": "52a982e484ddb572009af028340faaa8e58b7ee5085323887da44fbc6966af35",
+        "scenarios/conformance-felsworn-behaviour-300483-hit-ratio-crit-damage-hit.json": "625ac432172677936f8ddc40b933a509f77b1d0628ae4a8c921af11281db0b37",
         "scenarios/conformance-felsworn-behaviour-300483-last-application-expiry.json": "ef03c8d6e5a914a9f04dbf148f1b2e4d13a629eeefc9df12810897040e1d3efd",
         "scenarios/conformance-felsworn-behaviour-300483-metric-delta-crit-damage.json": "4f6c81de5839acbd1661eed8f732d45288e394627d701629fc04a3c9aca4af48",
         "scenarios/conformance-felsworn-behaviour-300483-metric-delta-gone.json": "3677f9164fa6350b57a7ba5028753507309e43a8b03510a4329990b39c6a1138",

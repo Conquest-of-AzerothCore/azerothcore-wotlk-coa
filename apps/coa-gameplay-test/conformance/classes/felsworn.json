@@ -17835,7 +17835,7 @@
     },
     {
       "spell": 300483,
-      "name": "Chaotic Intuition (three stacks raise a forced spell critical hit by 3%)",
+      "name": "Chaotic Intuition (three stacks raise a forced spell critical hit by 1%, +3% critical bonus)",
       "kind": "hit_ratio",
       "variant": "crit_damage_hit",
       "label_suffix": "crit_damage_hit",
@@ -17866,6 +17866,10 @@
         ]
       },
       "expected": 1.01,
+      "band_points": 0.5,
+      "control_excluded": {
+        "residual": 0.0001
+      },
       "critical": true,
       "force_crit": "spell",
       "trials": 40,

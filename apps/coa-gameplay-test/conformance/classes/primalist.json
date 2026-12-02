@@ -13482,6 +13482,10 @@
       "label_suffix": "crit_dmg_1stack",
       "quote": "Each stack of Earthshaping now increases your critical damage dealt by $s1%.",
       "expected": 1.016667,
+      "band_points": 1.0,
+      "control_excluded": {
+        "residual": 0.0001
+      },
       "observe_spell": 582532,
       "learn": [
         582532

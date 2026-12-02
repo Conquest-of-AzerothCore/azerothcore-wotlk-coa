@@ -2111,9 +2111,6 @@ void Unit::CalculateMeleeDamage(Unit* victim, CalcDamageInfo* damageInfo, Weapon
                 damageInfo->TargetState     = VICTIMSTATE_HIT;
                 // Crit bonus calc
                 uint32 const crTypeMask = damageInfo->target->GetCreatureTypeMask();
-                SpellDmgClass const dmgClass = (damageInfo->attackType == RANGED_ATTACK)
-                    ? SPELL_DAMAGE_CLASS_RANGED
-                    : SPELL_DAMAGE_CLASS_MELEE;
                 for (uint8 i = 0; i < MAX_ITEM_PROTO_DAMAGES; ++i)
                 {
                     int32 crit_bonus = int32(damageInfo->damages[i].damage);
@@ -2130,7 +2127,7 @@ void Unit::CalculateMeleeDamage(Unit* victim, CalcDamageInfo* damageInfo, Weapon
                     }
 
                     // Increase crit damage from SPELL_AURA_MOD_CRIT_DAMAGE_BONUS
-                    mod += GetTotalCritDamageBonusAuraModifier(damageInfo->damages[i].damageSchoolMask, dmgClass);
+                    mod += GetTotalCritDamageBonusAuraModifier(damageInfo->damages[i].damageSchoolMask, SPELL_DAMAGE_CLASS_MELEE);
 
                     // Increase crit damage from SPELL_AURA_MOD_CRIT_PERCENT_VERSUS
                     mod += GetTotalAuraModifierByMiscMask(SPELL_AURA_MOD_CRIT_PERCENT_VERSUS, crTypeMask);
