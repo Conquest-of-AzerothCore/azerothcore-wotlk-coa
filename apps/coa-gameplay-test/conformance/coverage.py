@@ -537,7 +537,7 @@ STATE_PROMISES = {
     'owned_creature_react_state': r'aggres+ive|defensive|passive',
     'casting': r'\bcast\w*|haste|all actions|interrupt\w*',
     'item_count': r'creat\w*|brew\w*|conjur\w*',
-    'distance_2d': r'location|hook\w*|pull\w*',
+    'distance_2d': r'location|hook\w*|pull\w*|knock(?:s|ed|ing)?(?: \w+){0,3} back|knockback\w*',
     'point_distance_2d': r'leap\w*|range|yds?',
     'can_detect': r'seen|detect\w*|stealth\w*',
     'temporary_spell_replacement': r'transform\w*|replac\w*|last \w+ consumed',

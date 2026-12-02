@@ -25,6 +25,7 @@ READINGS = ('alive_unoffered', 'combat_peaceful', 'cast_failure_peaceful', 'aliv
 PERCENT_READINGS = ('max_health_peaceful', 'max_power_peaceful')
 AURA_CLAIM = 'aura'
 AURA_READINGS = ('aura_peaceful', 'aura_amount_peaceful')
+AURA_DURATION_READING = 'aura_duration_peaceful'
 EFFECT_APPLY_AURA = 6
 FRIENDLY_TARGETS = frozenset({21, 57})
 CLAIM_READINGS = {'health': ('alive_unoffered', 'cast_failure_peaceful', 'alive_peaceful', 'health_peaceful'),
@@ -113,6 +114,14 @@ def aura_amount(records: Records, spell: int, effect: int, level: int) -> float:
     return int(points) if float(points).is_integer() else points
 
 
+def aura_duration(records: Records, spell: int) -> int:
+    try:
+        return int(records.duration_ms(spell))
+    except Unreadable:
+        raise ValueError(f'{spell} {KIND} has no fixed SpellDuration.dbc duration; the aura claim reads its remaining '
+                         f'duration against it')
+
+
 def reading_label(spec: PeacefulResurrectSpec, reading: str) -> str:
     return f'{spec.spell} {KIND} {spec.label_suffix} {reading}'
 
@@ -134,8 +143,9 @@ def peaceful_resurrect_scenario(class_file: dict, spec: PeacefulResurrectSpec) -
     is_percent = effect_id == EFFECT_RESURRECT
     aura_points = (aura_amount(records, spec.spell, spec.aura_effect, class_file['level'])
                    if spec.aura_effect is not None else None)
+    aura_ms = aura_duration(records, spec.spell) if aura_points is not None else None
     all_readings = (READINGS + (PERCENT_READINGS if is_percent else ())
-                    + (AURA_READINGS if aura_points is not None else ()))
+                    + (AURA_READINGS + (AURA_DURATION_READING,) if aura_points is not None else ()))
     label = {reading: reading_label(spec, reading) for reading in all_readings}
 
     def attempt() -> list[dict]:
@@ -165,7 +175,9 @@ def peaceful_resurrect_scenario(class_file: dict, spec: PeacefulResurrectSpec) -
                  if is_percent else [])
     aura_reads = ([measurement(label['aura_peaceful'], ALLY, 'aura', spell=spec.spell, caster=CASTER),
                    measurement(label['aura_amount_peaceful'], ALLY, 'aura_amount', spell=spec.spell,
-                               effect=spec.aura_effect, caster=CASTER)]
+                               effect=spec.aura_effect, caster=CASTER),
+                   measurement(label[AURA_DURATION_READING], ALLY, 'aura_duration_ms', spell=spec.spell,
+                               caster=CASTER)]
                   if aura_points is not None else [])
     steps = (base_steps(class_file)
              + [{'action': 'learn', 'actor': CASTER, 'spell': spell} for spell in learned]
@@ -211,7 +223,9 @@ def peaceful_resurrect_scenario(class_file: dict, spec: PeacefulResurrectSpec) -
                      f'{SPELL_FAILED_AFFECTING_COMBAT} (SPELL_FAILED_AFFECTING_COMBAT); the ally\'s response finds no '
                      f'offer and it stays dead.'
                      + (f' After the accepted out-of-combat resurrection the ally carries the aura of {spec.spell} '
-                        f'from the caster with effect {spec.aura_effect} at {aura_points:g}, its Spell.dbc points.'
+                        f'from the caster with effect {spec.aura_effect} at {aura_points:g}, its Spell.dbc points, and '
+                        f'a remaining duration of at most {aura_ms} ms (SpellDuration.dbc) and at least that less the '
+                        f'time elapsed since its {facts.cast_time_ms} ms cast ended.'
                         if aura_points is not None else '')),
         'players': [player_fixture(class_file), ally],
         'creatures': [creature_fixture(class_file)],
@@ -236,19 +250,41 @@ def peaceful_resurrect_scenario(class_file: dict, spec: PeacefulResurrectSpec) -
         else:
             model = {'kind': KIND, 'quote': quote, 'claim': claim,
                      'readings': {reading: [label[reading], expected[reading]] for reading in CLAIM_READINGS[claim]}}
+            if claim == AURA_CLAIM:
+                model['duration_check'] = {'label': label[AURA_DURATION_READING], 'duration_ms': aura_ms,
+                                           'cast_time_ms': facts.cast_time_ms}
             displayed = str(expected[CLAIM_READINGS[claim][-1]])
         expectations.append(Expectation(claim_label(spec.spell, spec.label_suffix, claim), BEHAVIOUR_CAST_COMBAT,
                                         spec.spell, spec.spell, None, displayed, prose_rule(quote, spec.spell), model))
     return timed(scenario, waited_ms(steps)), expectations
 
 
+def duration_reading(run, duration_check: dict) -> tuple[str, bool]:
+    from compare import elapsed_bound
+    measured = float(run.values[duration_check['label']])
+    expected = float(duration_check['duration_ms'])
+    since_cast = elapsed_bound(run, duration_check['label'])
+    if since_cast is None:
+        return (f'{AURA_DURATION_READING} {measured:g} (expected {expected:g}; no step timing bounds the time '
+                f'elapsed since the cast)'), False
+    cast_time = float(duration_check['cast_time_ms'])
+    window = since_cast - cast_time
+    low = expected - window
+    return (f'{AURA_DURATION_READING} {measured:g} (expected {low:g}..{expected:g}: {expected:g} ms less up to '
+            f'{window:g} ms elapsed since the cast ended, {since_cast:g} ms after the cast step less its '
+            f'{cast_time:g} ms cast time)'), low <= measured <= expected
+
+
 def peaceful_resurrect_verdict(base, run, model: dict):
     from compare import missing_measurement
     readings = model['readings']
     percent_check = model.get('percent_check')
+    duration_check = model.get('duration_check')
     required_labels = [label for label, _ in readings.values()]
     if percent_check is not None:
         required_labels += [percent_check['label'], percent_check['max_label']]
+    if duration_check is not None:
+        required_labels.append(duration_check['label'])
     missing = next((label for label in required_labels if run.values.get(label) is None), None)
     if missing is not None:
         return replace(base, explanation=missing_measurement(run, missing))
@@ -283,13 +319,19 @@ def peaceful_resurrect_verdict(base, run, model: dict):
                                    + (f'; wrong: {sorted(wrong)}' if wrong else ''))
     final_label, final_expected = list(readings.values())[-1]
     measured = float(run.values[final_label])
-    status = 'ok' if not wrong else 'alert'
     read = ', '.join(f'{reading} {float(run.values[label]):g} (expected {expected:g})'
                      for reading, (label, expected) in readings.items())
+    if duration_check is not None:
+        duration_text, duration_held = duration_reading(run, duration_check)
+        read = f'{read}, {duration_text}'
+        if not duration_held:
+            wrong[AURA_DURATION_READING] = float(run.values[duration_check['label']])
+    status = 'ok' if not wrong else 'alert'
+    rule = ('every reading is compared exactly' if duration_check is None
+            else 'the remaining duration within its window, every other reading exactly')
     return replace(base, status=status, measured=measured, expected=float(final_expected), low=float(final_expected),
                    high=float(final_expected),
-                   explanation=f'{read}; every reading is compared exactly' + (f'; wrong: {sorted(wrong)}'
-                                                                              if wrong else ''))
+                   explanation=f'{read}; {rule}' + (f'; wrong: {sorted(wrong)}' if wrong else ''))
 
 
 def scenario(class_file: dict, entry: dict) -> tuple[dict, list[Expectation]]:
