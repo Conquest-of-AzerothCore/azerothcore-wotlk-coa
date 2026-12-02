@@ -7,10 +7,11 @@
     "spells cannot reach a War Mode 1004119 or High-Risk 1004019 player, resurrection included, while dungeons,",
     "raids and battlegrounds stay open (a PvE player in a random dungeon can heal a War Mode one), and the rule",
     "is one way. In Elwynn a PvE Sun Cleric's Power Word: Fortitude 1243 on a War Mode and on a High-Risk Human",
-    "is refused with SPELL_FAILED_BAD_TARGETS (12) and leaves no aura, but lands on another PvE player; the War",
-    "Mode player's own Fortitude lands on the PvE cleric. A grouped PvE warrior's Battle Shout 6673 reaches the",
-    "PvE member but neither the War Mode nor the High-Risk member. In the Deadmines the cleric's Fortitude lands",
-    "on the High-Risk player. Back in Elwynn, Resurrection 2006 on the dead War Mode player is refused with 12."
+    "is refused with SPELL_FAILED_BAD_TARGETS (12) and leaves no aura, but lands on another PvE player, and its",
+    "Dispel Magic 527 on the War Mode player's Shadow Word: Pain 589 is refused the same way; the War Mode",
+    "player's own Fortitude lands on the PvE cleric. A grouped PvE warrior's Battle Shout 6673 reaches the PvE",
+    "member but neither the War Mode nor the High-Risk member. In the Deadmines the cleric's Fortitude lands on",
+    "the High-Risk player. Back in Elwynn, Resurrection 2006 on the dead War Mode player is refused with 12."
   ],
   "timeout_ms": 150000,
   "location": {
@@ -256,6 +257,49 @@
       "spell": 1243,
       "equals": 1,
       "within_ms": 2000
+    },
+    {
+      "action": "learn",
+      "actor": "cleric",
+      "spell": 527
+    },
+    {
+      "action": "set_aura",
+      "label": "The War Mode player carries a magic debuff",
+      "actor": "war",
+      "spell": 589,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "cleric",
+      "spell": 527,
+      "ignore_gcd": true,
+      "target": "war",
+      "label": "The PvE cleric tries Dispel Magic on the War Mode player"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the friendly dispel is refused as an invalid target",
+      "actor": "cleric",
+      "metric": "cast_failure",
+      "spell": 527,
+      "equals": 12,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the debuff stays on the War Mode player",
+      "actor": "war",
+      "metric": "aura",
+      "spell": 589,
+      "equals": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "war",
+      "spell": 589,
+      "stacks": 0
     },
     {
       "action": "cast",

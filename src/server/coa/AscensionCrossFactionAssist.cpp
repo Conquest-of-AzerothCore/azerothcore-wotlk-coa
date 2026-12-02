@@ -1,5 +1,6 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
+#include "AscensionAssistTarget.h"
 #include "AscensionRulesets.h"
 #include "Map.h"
 #include "Player.h"
@@ -38,12 +39,6 @@ bool CrossFactionAssistBlocked(Unit const* assister, Unit const* target)
         && !(Both(assisterPlayer, targetPlayer, SPELL_MERCENARY) && assisterPlayer->IsInSameRaidWith(targetPlayer));
 }
 
-bool IsAssistSpell(SpellInfo const* spellInfo)
-{
-    return spellInfo->IsPositive() && (spellInfo->GetExplicitTargetMask()
-        & (TARGET_FLAG_UNIT_ALLY | TARGET_FLAG_UNIT_RAID | TARGET_FLAG_UNIT_PARTY | TARGET_FLAG_CORPSE_ALLY));
-}
-
 class AscensionCrossFactionAssistUnit final : public UnitScript
 {
 public:
@@ -64,9 +59,8 @@ public:
 
     void OnSpellCheckCast(Spell* spell, bool, SpellCastResult& result) override
     {
-        Unit* target = spell->m_targets.GetUnitTarget();
-        if (result == SPELL_CAST_OK && target && IsAssistSpell(spell->GetSpellInfo())
-            && CrossFactionAssistBlocked(spell->GetCaster(), target))
+        Unit* target = AscensionAssistTarget::Of(spell);
+        if (result == SPELL_CAST_OK && target && CrossFactionAssistBlocked(spell->GetCaster(), target))
             result = SPELL_FAILED_BAD_TARGETS;
     }
 };
