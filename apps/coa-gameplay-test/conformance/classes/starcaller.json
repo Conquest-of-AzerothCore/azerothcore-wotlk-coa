@@ -20375,6 +20375,591 @@
       "expected": 0,
       "tolerance": 0,
       "observe_source": "Clear Waters 800398 is Moonwell Splash's Lunar effect: Effect[1] SPELL_EFFECT_HEAL_PCT BasePoints 4 + 1 = 5 percent ($800398s2). Thundering Strikes 16255 is held at -100 percent crit. Lunar Phase 802985 is set to 4 stacks in both phases (S4 fixture of the 802203 heal entries); in the after phase only, Lunar Eclipse 800386 is cast for real first, so the next Lunar Phase spell, Moonwell Splash 503027, triggers its Lunar effect. The reads are per phase (phase_since). The caster stands at 1000 of 40000 health, so the heal is not overhealed. Moonwell Splash has a 2500 ms cast time (CastingTimeIndex 19): 600 ms after the cast starts the caster is still casting without the Eclipse (1) and with it is not (0): the spell is instant."
+    },
+    {
+      "kind": "flat_chance_rate",
+      "spell": 800394,
+      "name": "New Moon (damage dealt applies a Scattered Star 25% of the time)",
+      "variant": "new_moon_stars_rate",
+      "label_suffix": "new_moon_stars_rate",
+      "quote": "Damage dealt has a $h% chance to apply",
+      "chance_pct": 25,
+      "trigger_spell": 75,
+      "trigger_target": "dummy",
+      "dummy_distance": 20,
+      "learn": [
+        302569
+      ],
+      "cast_wait_ms": 2600,
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 75,
+        "target": "dummy"
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 804378
+      },
+      "events_per_proc": 1,
+      "cycles": 262,
+      "unlearned_cycles": 2,
+      "trials_per_cycle": 1,
+      "parts": 12,
+      "streams": 7,
+      "isolation": {
+        "reach_yd": 10.0,
+        "source": "Auto Shot 75 is a single-target ranged attack at the stream's own dummy by id; the control arm casts Starcall 302569 once per stream and part (a 10 yd area) instead of the setup; the streams are ungrouped."
+      },
+      "observe_source": "800394 ProcChance 25 ($h); every damage event of the caster rolls Chance(player, 800394) while New Moon is on it (AscensionStarcallerEvents.cpp:81-82) and a success calls Stars(player, target), one cast of Scattered Stars 804378 at the target (AscensionStarcaller.cpp:209-215). New Moon is cast at the caster each cycle (the control arm casts Full Moon 800393 instead, which applies no star). The trial is the Auto Shot damage count on the dummy, the event the cast count of 804378.",
+      "setup": {
+        "spell": 800394,
+        "target": "caster",
+        "power": 2000,
+        "every": 1
+      },
+      "setup_wait_ms": 2300,
+      "unlearned": {
+        "setup": {
+          "spell": 800393,
+          "target": "caster",
+          "power": 2000,
+          "every": 1
+        }
+      }
+    },
+    {
+      "kind": "flat_chance_rate",
+      "spell": 704741,
+      "name": "Blessed By The Stars (ranged damage applies a Scattered Star 15% of the time)",
+      "variant": "blessed_star_rate",
+      "label_suffix": "blessed_star_rate",
+      "quote": "Your ranged damage dealt now has a $h% chance to unleash a",
+      "chance_pct": 15,
+      "trigger_spell": 75,
+      "trigger_target": "dummy",
+      "dummy_distance": 20,
+      "learn": [
+        302569
+      ],
+      "cast_wait_ms": 2600,
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 75,
+        "target": "dummy"
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 804378
+      },
+      "events_per_proc": 1,
+      "cycles": 178,
+      "unlearned_cycles": 2,
+      "trials_per_cycle": 1,
+      "parts": 12,
+      "streams": 7,
+      "isolation": {
+        "reach_yd": 10.0,
+        "source": "Auto Shot 75 is a single-target ranged attack at the stream's own dummy by id; the control arm casts Starcall 302569 once per stream and part (a 10 yd area) instead of the setup; the streams are ungrouped."
+      },
+      "observe_source": "704741 ProcChance 15 ($h), Effect[0] aura 42 PROC_TRIGGER_SPELL: ranged damage of the caster rolls Chance(player, 704741) (AscensionStarcallerEvents.cpp:113-114) and a success calls Stars(player, target), one cast of Scattered Stars 804378 at the target. The trial is the Auto Shot damage count on the dummy, the event the cast count of 804378; the control arm runs before 704741 is learned."
+    },
+    {
+      "spell": 704741,
+      "kind": "metric_delta",
+      "variant": "silverstream_stars",
+      "label_suffix": "silverstream_stars",
+      "name": "Blessed By The Stars (Silverstream applies Scattered Stars on up to 5 enemies around the healed ally)",
+      "quote": "casting Silverstream now applies Scattered Stars on up to",
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 575039,
+      "gate_spell": 704741,
+      "cast_in_before": true,
+      "target": "caster",
+      "dummy_distance": 5,
+      "area_dummies": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "area_sum": true,
+      "measure_actor": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804378,
+        "caster": "caster"
+      },
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionStarcallerAbilities.cpp:345-354: a Silverstream 575039 heal event (overhealing included) with Blessed By The Stars 704741 on the caster calls Stars(player, enemy) on up to 5 valid enemies Nearby(target, 15) the healed unit; Scattered Stars 807301 MaxAffectedTargets 5 ($807301i). The caster heals itself with a real Silverstream; eight dummies stand 5 yd away (the dummy and seven area dummies), within 15 yd of the healed caster. Scattered Stars 804378 owned by the caster summed over the eight dummies: 0 without the passive (before) and 5 with it (after)."
+    },
+    {
+      "spell": 801231,
+      "kind": "metric_delta",
+      "variant": "star_targets",
+      "label_suffix": "star_targets",
+      "name": "Celestial Form (a critical strike applies a Scattered Star to the target and up to 4 enemies within 5 yd)",
+      "quote": "and apply a Scattered Star to your target and up to 4 enemies within 5 yds of them.",
+      "weapon_set": "Sentinel",
+      "trigger_spell": 803925,
+      "target": "dummy",
+      "dummy_distance": 12,
+      "force_crit": "ranged",
+      "setup_casts": [
+        801231
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1500,
+      "area_dummies": [
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12
+      ],
+      "area_sum": true,
+      "measure_actor": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804378,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionStarcallerEvents.cpp:201-210 (case 801231): a critical non-periodic strike with Celestial Form on the caster calls Stars(player, enemy) on up to 5 valid enemies Nearby(target, 5), the struck target included (the loop stops at 5). A forced ranged crit of Moon Arrow 803925 at the dummy with seven more dummies on the same spot: Scattered Stars 804378 owned by the caster summed over the eight dummies reads 0 without the form (before) and 5 with it (after)."
+    },
+    {
+      "spell": 801231,
+      "kind": "metric_delta",
+      "quote": "While active, critical strikes now reduce the remaining cooldown of all healing spells by 10%",
+      "weapon_set": "Sentinel",
+      "trigger_spell": 803925,
+      "target": "dummy",
+      "dummy_distance": 12,
+      "force_crit": "ranged",
+      "setup_casts": [
+        801987
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_wait_ms": 5000,
+      "after_auras": [
+        [
+          801231,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "caster",
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "variant": "cooldown_cut_event",
+      "label_suffix": "cooldown_cut_event",
+      "name": "Celestial Form (a critical strike modifies the cooldown of Prayer of Elune)",
+      "phase_since": true,
+      "metric": "spell_cooldown_modify_count",
+      "fields": {
+        "spell": 801987
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "observe_source": "AscensionStarcallerEvents.cpp:201-203 (case 801231): a critical non-periodic strike with Celestial Form on the caster calls ReduceHealing(player, 10), which ModifySpellCooldown(-10 percent of the remaining cooldown) on every known healing spell of the class family (AscensionStarcaller.cpp:160-169). Prayer of Elune 801987 (30000 ms recovery) is cast for real in both phases, then a forced ranged crit of Moon Arrow 803925 at the dummy; the SMSG_MODIFY_COOLDOWN packets for 801987 read 0 without the form (before) and 1 with it set (after)."
+    },
+    {
+      "spell": 801231,
+      "kind": "metric_delta",
+      "quote": "While active, critical strikes now reduce the remaining cooldown of all healing spells by 10%",
+      "weapon_set": "Sentinel",
+      "trigger_spell": 803925,
+      "target": "dummy",
+      "dummy_distance": 12,
+      "force_crit": "ranged",
+      "setup_casts": [
+        801987
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_wait_ms": 5000,
+      "after_auras": [
+        [
+          801231,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "caster",
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "variant": "cooldown_cut_amount",
+      "label_suffix": "cooldown_cut_amount",
+      "name": "Celestial Form (a critical strike cuts the remaining cooldown of Prayer of Elune by 10 percent)",
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 801987
+      },
+      "before_expected": 20000,
+      "expected": 18000,
+      "expected_ratio": 0.9,
+      "tolerance": 0.03,
+      "observe_source": "Same cast as cooldown_cut_event; the remaining cooldown of Prayer of Elune 801987 (30000 ms) right after the crit reads about 26 s without the form and 0.9 of that with it (ReduceHealing(player, 10) cuts 10 percent of the remaining cooldown, AscensionStarcaller.cpp:160-169)."
+    },
+    {
+      "kind": "flat_chance_rate",
+      "spell": 560539,
+      "name": "Flow of Waters (critical Moon Arrows send an Owl to a nearby ally 35% of the time)",
+      "variant": "owl_rate",
+      "label_suffix": "owl_rate",
+      "quote": "critical strikes with",
+      "chance_pct": 35,
+      "trigger_spell": 803925,
+      "trigger_target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 100,
+      "cast_wait_ms": 3200,
+      "player_ratings": {
+        "ranged_crit_rating": 100000
+      },
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 803925,
+        "target": "dummy"
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 560634
+      },
+      "events_per_proc": 1,
+      "cycles": 320,
+      "unlearned_cycles": 2,
+      "trials_per_cycle": 1,
+      "parts": 12,
+      "streams": 7,
+      "isolation": {
+        "reach_yd": 10.0,
+        "source": "Moon Arrow 803925 is a single-target ranged spell at the stream's own dummy by id; the Owl 560634 is cast at an ally (the caster) and the streams are ungrouped."
+      },
+      "observe_source": "560539 ProcChance 35, Effect[1] aura 42 PROC_TRIGGER_SPELL -> 560634: AscensionStarcallerEvents.cpp:97 accepts every critical damage event of Moon Arrow (Named 801972) and the core proc roll of the aura (35) decides; case 560539 (Events.cpp:183-190) casts 560634 at the nearest ally in the raid (the caster). ranged_crit_rating 100000 makes every Moon Arrow (DmgClass 3 ranged) critical. The trial is the Moon Arrow damage count at the dummy, the event the cast count of 560634; the control arm runs before 560539 is learned."
+    },
+    {
+      "spell": 560896,
+      "name": "Tear Drops (one stack of the Aspect of the Goddess aura raises the healing taken by 1 percent)",
+      "kind": "metric_delta",
+      "variant": "taken_pct",
+      "label_suffix": "taken_pct",
+      "quote": "now increases the target's healing taken from you by",
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 800370,
+      "gate_spell": 560896,
+      "target": "caster",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 800370,
+        "target": "caster"
+      },
+      "before_expected": 300.0,
+      "expected": 303.0,
+      "expected_ratio": 1.01,
+      "tolerance": 0.005,
+      "phase_since": true,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Thundering Strikes 16255 is held at -100 percent crit (phase_aura_amounts) so no heal is critical (Ranger 524600 shape). The caster's spell power fixture is 20000 (player_spell_power), which the server counts as 20000 healing power too, so the bonus terms dwarf the roll of the heal and the ratio is exact to a few per mille. Tear Drops 560896 carries flat spell mods on the Aspect of the Goddess heal helper 801401 (SpellFamilyFlags[2] 134217728): EFFECT2 +1 (Effect[1], aura 283 SPELL_AURA_MOD_HEALING_RECEIVED, base -1 so 0 + 1), MAX_AURA_STACKS +9 and DURATION +10000 ms (data/sql/updates/pending_db_world/rev_20260921_15_starcaller_tear_drops.sql); the ability script prevents Effect[1] unless the caster has 560896 (AscensionStarcallerAbilities.cpp:510). A real cast of 801401 at the caster, then a real Moonwell Splash 800370: the heal total reads 1 percent more with one stack (after) than without Tear Drops (before, where the aura is prevented).",
+      "player_spell_power": 20000,
+      "setup_casts": [
+        801401
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_wait_ms": 1500
+    },
+    {
+      "spell": 560896,
+      "kind": "metric_delta",
+      "variant": "taken_stacks",
+      "label_suffix": "taken_stacks",
+      "quote": "stacking up to ${$m2+1} times.",
+      "name": "Tear Drops (the Aspect of the Goddess aura stacks up to 10 times)",
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 801401,
+      "gate_spell": 560896,
+      "cast_in_before": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 801401
+      },
+      "setup_casts": [
+        801401,
+        801401,
+        801401,
+        801401,
+        801401,
+        801401,
+        801401,
+        801401,
+        801401,
+        801401
+      ],
+      "setup_cast_targets": [
+        "caster",
+        "caster",
+        "caster",
+        "caster",
+        "caster",
+        "caster",
+        "caster",
+        "caster",
+        "caster",
+        "caster"
+      ],
+      "setup_wait_ms": 1600,
+      "before_expected": 0,
+      "expected": 10,
+      "tolerance": 0,
+      "wait_ms": 1600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Tear Drops 560896 carries flat spell mods on the Aspect of the Goddess heal helper 801401 (SpellFamilyFlags[2] 134217728): EFFECT2 +1 (Effect[1], aura 283 SPELL_AURA_MOD_HEALING_RECEIVED, base -1 so 0 + 1), MAX_AURA_STACKS +9 and DURATION +10000 ms (data/sql/updates/pending_db_world/rev_20260921_15_starcaller_tear_drops.sql); the ability script prevents Effect[1] unless the caster has 560896 (AscensionStarcallerAbilities.cpp:510). Eleven real casts of 801401 at the caster: no aura without Tear Drops (before, the effect is prevented), 10 stacks with it (after: the eleventh cast stays at the cap)."
+    },
+    {
+      "spell": 560896,
+      "kind": "cast_applies_aura",
+      "variant": "taken_duration",
+      "label_suffix": "taken_duration",
+      "quote": "for $/1000;s3 sec,",
+      "name": "Tear Drops (the Aspect of the Goddess aura lasts 10 sec)",
+      "weapon_set": "Moon Priest",
+      "target": "caster",
+      "cast_spell": 801401,
+      "cast_target": "caster",
+      "caster_auras": [
+        560896
+      ],
+      "expected_ms": 10000,
+      "applied_aura": 801401,
+      "read_after_ms": 400,
+      "void_on_cast_failure": true,
+      "observe_source": "Tear Drops 560896 carries flat spell mods on the Aspect of the Goddess heal helper 801401 (SpellFamilyFlags[2] 134217728): EFFECT2 +1 (Effect[1], aura 283 SPELL_AURA_MOD_HEALING_RECEIVED, base -1 so 0 + 1), MAX_AURA_STACKS +9 and DURATION +10000 ms (data/sql/updates/pending_db_world/rev_20260921_15_starcaller_tear_drops.sql); the ability script prevents Effect[1] unless the caster has 560896 (AscensionStarcallerAbilities.cpp:510). 560896 Effect[2] BasePoints 9999 + 1 = 10000 ms ($/1000;s3). Tear Drops is set on the caster, then a real cast of 801401 at the caster; the aura is read present until about 10000 ms."
+    },
+    {
+      "spell": 575038,
+      "name": "Moonflow (Lunar Eclipse consumes the Scattered Star of an enemy 35 yd away)",
+      "kind": "metric_delta",
+      "variant": "radius_inside",
+      "label_suffix": "radius_inside",
+      "quote": "consumes Scattered Stars from enemies you are in combat with within",
+      "trigger_spell": 575038,
+      "target": "caster",
+      "measure_actor": "caster",
+      "select_dummy": true,
+      "dummy_distance": 35,
+      "phase_auras": [
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          802985,
+          4,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "setup_casts": [
+        41394,
+        800386
+      ],
+      "setup_cast_targets": [
+        "dummy",
+        "caster"
+      ],
+      "setup_wait_ms": 1500,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 804995,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 73.5,
+      "tolerance": 1.0,
+      "wait_ms": 5000,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "observe_source": "Same recipe as star_damage with the dummy 35 yd from the caster. The tooltip radius $680803a1 is radius index 23 = 40 yd (SpellRadius.dbc RadiusMin 40, RadiusMax 40); the server consumes Nearby(player, 30) around the caster (AscensionStarcallerAbilities.cpp:402). A star on the dummy is consumed (73.5 damage of 804995) only when the dummy lies within the radius."
+    },
+    {
+      "spell": 575038,
+      "name": "Moonflow (Lunar Eclipse consumes the Scattered Star of an enemy 46 yd away)",
+      "kind": "metric_delta",
+      "variant": "radius_outside",
+      "label_suffix": "radius_outside",
+      "quote": "consumes Scattered Stars from enemies you are in combat with within",
+      "trigger_spell": 575038,
+      "target": "caster",
+      "measure_actor": "caster",
+      "select_dummy": true,
+      "dummy_distance": 46,
+      "phase_auras": [
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          802985,
+          4,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "setup_casts": [
+        41394,
+        800386
+      ],
+      "setup_cast_targets": [
+        "dummy",
+        "caster"
+      ],
+      "setup_wait_ms": 1500,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 804995,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0.0,
+      "tolerance": 1.0,
+      "wait_ms": 5000,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "observe_source": "Same recipe as star_damage with the dummy 46 yd from the caster. The tooltip radius $680803a1 is radius index 23 = 40 yd (SpellRadius.dbc RadiusMin 40, RadiusMax 40); the server consumes Nearby(player, 30) around the caster (AscensionStarcallerAbilities.cpp:402). A star on the dummy is consumed (0.0 damage of 804995) only when the dummy lies within the radius."
+    },
+    {
+      "spell": 681521,
+      "kind": "hit_ratio",
+      "name": "Lunar Revelation (Moon Arrow critical share +10 points, pooled)",
+      "variant": "moon_arrow_crit_pooled",
+      "label_suffix": "moon_arrow_crit_pooled",
+      "quote": "Increases the critical strike chance of",
+      "expected": 1.0,
+      "observe_spell": 803925,
+      "learn": [
+        803925
+      ],
+      "control": {},
+      "treatment": {
+        "learn": [
+          681521
+        ]
+      },
+      "rate": "critical",
+      "expected_points": 10,
+      "trials": 70,
+      "parts": 100,
+      "cast_power": 100,
+      "dummy_distance": 15,
+      "void_on_cast_failure": true,
+      "observe_source": "Lunar Revelation 681521 Effect[0] aura 108 SPELLMOD_CRITICAL_CHANCE (MiscValue 7) BasePoints 9 + 1 = +10, class masks word 0 537001984 on Moon Arrow. The 490-trial crit_rate step read +12.04 points (99% +8.49..+16.34), measured: the one-hour scenario cap holds 490 casts of 3.6 s per arm. Pooled proof (Reaper 560434 shape): 100 parts of 70 Moon Arrows per arm, 7000 per arm."
     }
   ],
   "player_observations": [],
