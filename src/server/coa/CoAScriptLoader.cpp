@@ -28,6 +28,7 @@ void AddSC_AscensionMercenaryCriminal();
 void AddSC_AscensionHighRisk();
 void AddSC_AscensionHonorableCombat();
 void AddSC_AscensionPveProtection();
+void AddSC_AscensionEnteringTown();
 void AddSC_AscensionFelCommutation();
 void AddSC_AscensionQuestLogOverflow();
 void AddSC_AscensionQuestLogExtended();
@@ -895,6 +896,7 @@ void AddCoAScripts()
     AddSC_AscensionHighRisk();
     AddSC_AscensionHonorableCombat();
     AddSC_AscensionPveProtection();
+    AddSC_AscensionEnteringTown();
     AddSC_AscensionFelCommutation();
     AddSC_AscensionQuestLogOverflow();
     AddSC_AscensionQuestLogExtended();

@@ -1,7 +1,7 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
 #include "AscensionRulesets.h"
-#include "DBCStores.h"
+#include "AscensionTerritory.h"
 #include "Map.h"
 #include "ObjectAccessor.h"
 #include "Player.h"
@@ -11,29 +11,14 @@
 
 namespace
 {
+using AscensionTerritory::InEnemyTerritory;
+
 enum PveProtectionSpells : uint32
 {
     SPELL_HIGH_RISK = 1004019,
     SPELL_WAR_MODE = 1004119,
     SPELL_PVE = 9931032
 };
-
-bool InEnemyTerritory(Player const* player)
-{
-    AreaTableEntry const* zone = sAreaTableStore.LookupEntry(player->GetZoneId());
-    if (!zone)
-        return false;
-
-    uint32 const enemyTeam = player->GetTeamId(true) == TEAM_ALLIANCE ? AREATEAM_HORDE : AREATEAM_ALLY;
-    if (zone->team != enemyTeam)
-        return false;
-
-    if (zone->flags & AREA_FLAG_CAPITAL)
-        return true;
-
-    AreaTableEntry const* area = sAreaTableStore.LookupEntry(player->GetAreaId());
-    return area && area->zone && (area->flags & AREA_FLAG_TOWN);
-}
 
 bool IsPveProtected(Player const* player)
 {
