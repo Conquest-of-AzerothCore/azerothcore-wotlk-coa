@@ -708,6 +708,425 @@
       "cast_spell": 803731,
       "cast_target": "ally",
       "observe_source": "803731 DurationIndex 30 = 1800000 ms ($d; Spell.dbc). Real cast on the grouped ally: aura absent before, present right after, expiry pair brackets 1800000 ms."
+    },
+    {
+      "spell": 803671,
+      "name": "Mark of Zeliek (resource costs -5% on ally)",
+      "kind": "metric_delta",
+      "variant": "cost",
+      "label_suffix": "cost",
+      "quote": "reducing their resource costs by $s2%",
+      "trigger_spell": 803671,
+      "target": "ally",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "spell_power_cost",
+      "fields": {
+        "spell": 501518
+      },
+      "before_expected": 400,
+      "expected": 380,
+      "expected_gain": -20,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "observe_source": "803671 Effect[1] aura 72 SPELL_AURA_MOD_POWER_COST_SCHOOL_PCT MiscValue 127, BasePoints -6 + DieSides 1 = -5 (Spell.dbc). The ally reads the cost of Infernal Strike 501518 (ManaCost 400 raw Rage, school fire) before the uncast control and after a real cast: SpellInfo::CalcPowerCost."
+    },
+    {
+      "spell": 803731,
+      "name": "Greater Mark of Zeliek (resource costs -5% on nearby allies)",
+      "kind": "metric_delta",
+      "variant": "cost",
+      "label_suffix": "cost",
+      "quote": "reducing their resource costs by $s2%",
+      "trigger_spell": 803731,
+      "target": "caster",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "spell_power_cost",
+      "fields": {
+        "spell": 501518
+      },
+      "before_expected": 400,
+      "expected": 380,
+      "expected_gain": -20,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "observe_source": "803731 Effect[1] aura 72 SPELL_AURA_MOD_POWER_COST_SCHOOL_PCT MiscValue 127, BasePoints -6 + DieSides 1 = -5 (Spell.dbc). The ally reads the cost of Infernal Strike 501518 (ManaCost 400 raw Rage, school fire) before the uncast control and after a real cast: SpellInfo::CalcPowerCost."
+    },
+    {
+      "spell": 804703,
+      "name": "Xorothian Warsteed (a cast with a cast time is not refused while moving)",
+      "kind": "metric_delta",
+      "variant": "moving_cast",
+      "label_suffix": "moving_cast",
+      "cast_in_before": false,
+      "quote": "Can be used in combat and is castable while moving.",
+      "trigger_spell": 804703,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 804703
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "moving_before_trigger": {
+        "flag": "forward"
+      },
+      "observe_source": "Warsteed 804703 CastingTimeIndex 16; a player cast with a cast time and the movement interrupt flag is refused while the caster moves (SPELL_FAILED_MOVING 51, Spell::prepare). The caster holds the forward movement flag from before the cast to the read: cast_failure 0 in both phases. Control entry moving_control: Prayer of Elune 575334 is refused with 51 under the same flag."
+    },
+    {
+      "spell": 804703,
+      "name": "Xorothian Warsteed (control: a spell with the movement interrupt bit is refused while moving)",
+      "kind": "metric_delta",
+      "variant": "moving_control",
+      "label_suffix": "moving_control",
+      "quote": "Can be used in combat and is castable while moving.",
+      "trigger_spell": 575334,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 575334
+      },
+      "before_expected": 51,
+      "expected": 51,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "moving_before_trigger": {
+        "flag": "forward"
+      },
+      "observe_source": "Control arm of moving_cast: Prayer of Elune 575334 (CastingTimeIndex 5, InterruptFlags 15, movement bit set) under the same forward movement flag is refused with SPELL_FAILED_MOVING (51) in both phases."
+    },
+    {
+      "spell": 803889,
+      "name": "Hellrider (duration +20% per Demonfire: 5 stacks = 20000 ms)",
+      "kind": "metric_delta",
+      "variant": "duration_per_demonfire",
+      "label_suffix": "duration_per_demonfire",
+      "quote": "Duration and effectiveness increased by 20% per Demonfire consumed.",
+      "trigger_spell": 803889,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 803889
+      },
+      "before_expected": 0,
+      "expected": 20000,
+      "tolerance": 300,
+      "wait_ms": 100,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          500906,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Hellrider 803889 DurationIndex 1 (10000 ms); 5 Demonfire consumed give +100%. Demonfire 500906 set to 5 stacks on the caster before the cast; the caster reads the duration of its 803889 aura right after."
+    },
+    {
+      "spell": 803889,
+      "name": "Hellrider (effectiveness +20% per Demonfire: 5 stacks = 20%)",
+      "kind": "metric_delta",
+      "variant": "amount_per_demonfire",
+      "label_suffix": "amount_per_demonfire",
+      "quote": "Duration and effectiveness increased by 20% per Demonfire consumed.",
+      "trigger_spell": 803889,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 803889,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": 20,
+      "tolerance": 0.5,
+      "wait_ms": 100,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          500906,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Hellrider 803889 Effect[0] aura 31 BasePoints 9 + 1 = 10%; 5 Demonfire consumed give x2 = 20%. Demonfire set to 5 stacks before the cast; the caster reads the amount of effect 0 right after."
+    },
+    {
+      "spell": 804785,
+      "name": "Hellfire Stirrups (refused in combat)",
+      "kind": "metric_delta",
+      "variant": "combat",
+      "label_suffix": "combat",
+      "quote": "Cannot be used in combat.",
+      "trigger_spell": 804785,
+      "target": "caster",
+      "measure_actor": "caster",
+      "select_dummy": true,
+      "cast_in_before": false,
+      "setup_only_after": true,
+      "setup_casts": [
+        804703,
+        804702
+      ],
+      "setup_cast_targets": [
+        "caster",
+        "dummy"
+      ],
+      "setup_wait_ms": 1600,
+      "cast_power": 1000,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 804785
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 804702
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "The Dreadrider Stomp 804702 hit the dummy once, so the caster is in combat with it."
+          }
+        ]
+      },
+      "observe_source": "Hellfire Stirrups 804785 carries SPELL_ATTR0_NOT_IN_COMBAT_ONLY_PEACEFUL (Attributes 419692544), so Spell::CheckCast refuses it in combat with SPELL_FAILED_AFFECTING_COMBAT (1). The caster mounts with a real Warsteed cast, enters combat with a real Dreadrider Stomp 804702 at the dummy, then casts Stirrups."
+    },
+    {
+      "spell": 803889,
+      "name": "Hellrider (cast while mounted on the Warsteed is accepted)",
+      "kind": "metric_delta",
+      "variant": "mounted",
+      "label_suffix": "mounted",
+      "quote": "Usable while mounted.",
+      "trigger_spell": 803889,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "setup_only_after": true,
+      "setup_casts": [
+        804703
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_wait_ms": 1600,
+      "cast_power": 1000,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 803889
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 804703
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "The Warsteed aura 804703 (aura 78 MOUNTED) is on the caster when Hellrider is cast."
+          }
+        ]
+      },
+      "observe_source": "Hellrider 803889 carries SPELL_ATTR0_ALLOW_WHILE_MOUNTED (Attributes 16777232). The caster mounts with a real Warsteed cast and casts Hellrider: accepted (0). Control entry mounted_control: Sever 501505 without the attribute is refused while mounted."
+    },
+    {
+      "spell": 803889,
+      "name": "Hellrider (control: a spell without the attribute is refused while mounted)",
+      "kind": "metric_delta",
+      "variant": "mounted_control",
+      "label_suffix": "mounted_control",
+      "quote": "Usable while mounted.",
+      "trigger_spell": 804703,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "setup_only_after": true,
+      "setup_casts": [
+        804703
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_wait_ms": 1600,
+      "cast_power": 1000,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 804703
+      },
+      "before_expected": 0,
+      "expected": 64,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Control arm of mounted: a first Warsteed cast mounts the caster; a second Warsteed cast, a spell without SPELL_ATTR0_ALLOW_WHILE_MOUNTED (Attributes 1114112), is refused with SPELL_FAILED_NOT_MOUNTED (64, Spell::CheckCast IsMounted), so the caster was mounted when Hellrider was accepted."
+    },
+    {
+      "spell": 804703,
+      "name": "Xorothian Warsteed (cast in combat is accepted)",
+      "kind": "metric_delta",
+      "variant": "combat_cast",
+      "label_suffix": "combat_cast",
+      "quote": "Can be used in combat and is castable while moving.",
+      "trigger_spell": 804703,
+      "target": "caster",
+      "measure_actor": "caster",
+      "select_dummy": true,
+      "cast_in_before": false,
+      "setup_casts": [
+        501505
+      ],
+      "setup_cast_targets": [
+        "dummy"
+      ],
+      "setup_wait_ms": 1600,
+      "cast_power": 1000,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 804703
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 501505
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Sever 501505 hit the dummy once, so the caster is in combat with it."
+          }
+        ]
+      },
+      "observe_source": "Warsteed 804703 carries no SPELL_ATTR0_NOT_IN_COMBAT_ONLY_PEACEFUL (Attributes 1114112). The caster enters combat with a real Sever at the dummy and casts the Warsteed: accepted (0). Control entry combat_control: Brown Horse 458 under the same setup."
+    },
+    {
+      "spell": 804703,
+      "name": "Warsteed (Path of Hellfire caps at 5 stacks at level 60)",
+      "kind": "metric_delta",
+      "variant": "path_cap_60",
+      "label_suffix": "path_cap_60",
+      "quote": "and 5 times at level 40.",
+      "trigger_spell": 804703,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804787
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 20000,
+      "expire_ms": 500,
+      "observe_source": "Warsteed 804703 Effect[2] aura 23 periodic, EffectAmplitude 3000 ms ($t3); the stacks of Path of Hellfire 804787 are read after 20000 ms of idling on the mount (the caster neither deals nor takes damage)."
+    },
+    {
+      "spell": 804703,
+      "name": "Warsteed (Path of Hellfire caps at 5 stacks at level 40)",
+      "kind": "metric_delta",
+      "variant": "path_cap_l40",
+      "label_suffix": "path_cap_l40",
+      "quote": "stacking up to 2 times. This increases to 3 times at level 30 and 5 times at level 40.",
+      "trigger_spell": 804703,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804787
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 20000,
+      "expire_ms": 500,
+      "observe_source": "Warsteed 804703 Effect[2] aura 23 periodic, EffectAmplitude 3000 ms ($t3); the stacks of Path of Hellfire 804787 are read after 20000 ms of idling on the mount (the caster neither deals nor takes damage).",
+      "caster_level": 40
+    },
+    {
+      "spell": 803889,
+      "name": "Hellrider (movement speed +20% per Demonfire: 5 stacks = +20% x 5... rate 1.2)",
+      "kind": "metric_delta",
+      "variant": "speed_per_demonfire",
+      "label_suffix": "speed_per_demonfire",
+      "quote": "Duration and effectiveness increased by 20% per Demonfire consumed.",
+      "trigger_spell": 803889,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.2,
+      "tolerance": 0.005,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          500906,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Hellrider 803889 Effect[0] aura 31 SPELL_AURA_MOD_INCREASE_SPEED, BasePoints 9 + 1 = 10% (); 5 Demonfire consumed give x2 = 20%, so the run speed rate of the unmounted caster reads 1.2 after the cast (Demonfire set to 5 stacks before the cast)."
     }
   ],
   "player_observations": [],
