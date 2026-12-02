@@ -5627,6 +5627,104 @@
       "tolerance": 0,
       "wait_ms": 3500,
       "observe_source": "Hellbound Leash 804168 Effect[0] SPELL_AURA_MOD_CHARM, BasePoints 41 + 1 = 42 plus EffectRealPointsPerLevel 1.0 x (caster level - BaseLevel 42): the highest level Spell::CheckCast accepts (Spell.cpp:6912-6914) equals the caster level. The Demon is a creature of the harness (level 60, Invading Felguard 19284): refused with the caster at level 59 (aura 0), bound at level 60 (aura 1). The level is a scenario fixture (phase_caster_level) because the harness fixes every dummy at the class level."
+    },
+    {
+      "spell": 801063,
+      "kind": "metric_delta",
+      "quote": "Embrace your mortal body, restoring ${$801064m1*$<scalingbp>+$STA*0.1+$AP*0.05} health every $801064t1 sec, scaling with Stamina and defense rating.",
+      "trigger_spell": 801063,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          500906,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Suffuse (heals 230 per tick: 801064 base 200 to 201 plus Stamina x 0.1 and attack power x 0.05)",
+      "variant": "heal_amount",
+      "label_suffix": "heal_amount",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 801064,
+        "effect": 0
+      },
+      "expected": 230.38,
+      "tolerance": 1.5,
+      "observe_source": "Suffuse 801064 Effect[0] aura 8 PERIODIC_HEAL, EffectBasePoints 199 + die 2 = 200 to 201 scaled by $<scalingbp> plus Stamina 116 x 0.1 plus attack power 416 x 0.05 = 230.38 (the value scenario's evaluation of the tooltip with the reference stats); the defense rating term the tooltip names without a coefficient is 0 for the reference character (no defense rating in the class file). Read as the aura amount after a real cast with 3 Demonfire."
+    },
+    {
+      "spell": 801063,
+      "kind": "metric_delta",
+      "quote": "Embrace your mortal body, restoring ${$801064m1*$<scalingbp>+$STA*0.1+$AP*0.05} health every $801064t1 sec, scaling with Stamina and defense rating.",
+      "trigger_spell": 801063,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          500906,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Suffuse (heals every 3 sec)",
+      "variant": "heal_period",
+      "label_suffix": "heal_period",
+      "metric": "aura_amplitude_ms",
+      "fields": {
+        "spell": 801064,
+        "effect": 0
+      },
+      "expected": 3000,
+      "tolerance": 0,
+      "observe_source": "Suffuse 801064 Effect[0] EffectAmplitude 3000 ms ($801064t1 = 3 sec), read as the amplitude of the aura after a real cast with 3 Demonfire."
+    },
+    {
+      "spell": 804168,
+      "kind": "metric_delta",
+      "trigger_spell": 804168,
+      "target": "dummy",
+      "target_entry": 3470,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "before_expected": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "quote": "While active, $s2% of all damage it takes is redirected to you.",
+      "name": "Hellbound Leash (20% of the damage the Demon takes is redirected: aura amount)",
+      "variant": "redirect_amount",
+      "label_suffix": "redirect_amount",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 804168,
+        "effect": 1
+      },
+      "expected": 20,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "observe_source": "Hellbound Leash 804168 Effect[1] aura 81 SPLIT_DAMAGE_PCT, EffectBasePoints 19 + 1 = 20 ($s2), read as the aura amount on Rathorian 3470 (Demon) after a real cast. The redirected damage itself is not read: no actor of the harness can damage a charmed creature (observation, tool gap)."
     }
   ],
   "player_observations": [],
