@@ -362,6 +362,7 @@ SHIPPED_EXCLUSIVE = {'bloodforged-high-risk-drop', 'coa-prestige-chromie-spawns'
                      'battleground-wide-bracket-combat-level',
                      'battleground-wide-bracket-derived-scaling', 'battleground-wide-bracket-output-scaling',
                      'battleground-wide-bracket-gear-catch-up', 'battleground-templar-tuning',
+                     'pyromancer-dragon-leap-climb-limit',
                      'necromancer-life-for-power-battleground-catch-up',
                      'battleground-rank-catch-up-necromancer-off',
                      'battleground-rank-catch-up-necromancer-raise',

@@ -61,7 +61,14 @@ the set to the trigger spell, and its contract sentence replaces this one. A beh
 provisional) sets `refresh_stats` on every base `set_skill` step of its scenario (and of its expiry scenario), so the
 server recomputes the caster's stats after the skill is set: the base steps equip the weapons before `set_skill`, and
 `Player::UpdateCritPercentage` (`StatSystem.cpp:838-850`) clamps the stored crit at the equip-time weapon skill
-otherwise. Any other value, or a scenario without such a step, is refused; absent, the scenario is unchanged. The
+otherwise. Any other value, or a scenario without such a step, is refused; absent, the scenario is unchanged. A
+behaviour entry's optional `restart_auras` (a list of aura spell ids; ADR
+[1464](../../../../docs/adr/1464-a-behaviour-entry-can-restart-its-fixture-auras.md), provisional) puts a `set_aura`
+step with stacks 0 on the same recipient right before every `set_aura` step of those auras with stacks above 0, unless
+the step before already is a `set_aura` of that aura on that recipient: a `set_aura` of an aura still present only
+changes its stacks and keeps its running timer (`CoAGameplayTest.cpp:9680-9690`), so a short fixture aura re-set every
+trial can expire between two sets. Each set then starts the full duration; the contract names the auras; a wrong value,
+or an aura no `set_aura` step sets, is refused; the expiry scenario is not changed. The
 class file's `weapon` stays the default set's main hand
 (`check_weapon_sets` refuses another, an unknown set name or a hand in the wrong slot). Classes without `weapon_sets`
 keep `weapon` and `alternate_weapons`. The Witch Hunter (class 15) sets, from `item_template` on 2026-11-15:

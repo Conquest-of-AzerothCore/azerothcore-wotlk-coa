@@ -261,14 +261,15 @@ def isolation_reading(runs: list[Run], bounds: list[dict]) -> tuple[str, str] | 
     return None
 
 
-def stream_scenario(scenario: dict, armed: dict, isolation: Isolation, streams: list[Stream]) -> dict:
+def stream_scenario(scenario: dict, isolation: Isolation, streams: list[Stream]) -> dict:
     if isolation.streams == 1:
         return scenario
     spacing = stream_spacing(isolation.streams)
     dummy = scenario['creatures'][0]
     scenario['schema'] = 1 if isolation.streams <= SCHEMA_ONE_PLAYERS else 2
     scenario['location'] = dict(STREAM_LOCATION)
-    scenario['players'] = [{**player_fixture(armed), 'id': stream.caster} for stream in streams]
+    caster = scenario['players'][0]
+    scenario['players'] = [{**caster, 'id': stream.caster} for stream in streams]
     scenario['creatures'] = [{**dummy, 'id': stream.dummy, 'owner': stream.caster,
                               'distance': round(stream.index * spacing, 3)} for stream in streams]
     scenario['contract'] += (f'; {isolation.streams} streams, each its own caster and dummy: the dummies stand '
@@ -436,7 +437,7 @@ def stack_chance_scenario(class_file: dict, spec: StackChanceSpec) -> tuple[dict
         'players': [player_fixture(armed)],
         'creatures': [dummy],
         'steps': steps}
-    scenario = stream_scenario(scenario, armed, spec.isolation, streams)
+    scenario = stream_scenario(scenario, spec.isolation, streams)
     model = {'kind': KIND, 'metric': METRIC, 'quote': entry.quote, 'chance_pct': spec.chance_pct,
              'stack_aura': spec.stack_aura, 'trial_spell': spec.trial_spell, 'event_spell': spec.event_spell,
              'event_offset': spec.event_offset, 'pilot': spec.pilot, 'arms': arms}

@@ -255,6 +255,18 @@ class FlatChanceRateTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, f'{needed} flip-proof trials'):
             self.built(TICK_STREAMS, cycles=needed // (21 * 8) - 1)
 
+    def test_streams_keep_the_class_and_entry_ratings_on_every_caster(self):
+        rated_class = {**CLASS_FILE, 'ratings': {'spell_hit_rating': 10000}}
+        entry = {**TICK_STREAMS, 'player_ratings': {'ranged_crit_rating': 280}}
+        scenario, _ = behaviour_scenario(rated_class, entry)
+        run.validate(scenario, run.SIMULATED_CLOCK)
+        self.assertEqual([(player['id'], player['spell_hit_rating'], player['ranged_crit_rating'])
+                          for player in scenario['players']],
+                         [(caster, 10000, 280) for caster in ['caster'] + [f'caster{index}' for index in range(1, 8)]])
+        single, _ = behaviour_scenario(rated_class, {**TICK, 'player_ratings': {'ranged_crit_rating': 280}})
+        self.assertEqual([{**player, 'id': 'caster'} for player in scenario['players']],
+                         single['players'] * TICK_STREAMS['streams'])
+
     def test_streams_need_a_settled_isolation(self):
         with self.assertRaisesRegex(ValueError, 'settle their isolation'):
             self.built({key: value for key, value in TICK_STREAMS.items() if key != 'isolation'})
