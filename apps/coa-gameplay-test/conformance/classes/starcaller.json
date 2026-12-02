@@ -5304,6 +5304,53 @@
       "parts": 8,
       "expected": 1.1,
       "expected_source": "Pouch of Stardust 504694 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 15 (critical damage bonus) BasePoints 9 + 1 = 10 percent ($s1); the server multiplies a critical Scattered Star hit 804995 by 1.1 while 504694 is known (AscensionStarcallerAbilities.cpp:241-242). Lunar Lance 801132 (the Scattered Stars on the dummy are set before every cast: target_auras) starts the consume that casts 804995; the spell critical strike is forced in both arms and only critical hits count; 504694 set in the treatment arm only. 823764 removes resists in both arms. The critical strike chance half of the clause (Effect[1] SPELLMOD_CRITICAL_CHANCE +10) is not read here: crit_rate refuses another cast spell and a prepared target, so no rate arm exists for a hit of 804995."
+    },
+    {
+      "spell": 575051,
+      "kind": "metric_delta",
+      "name": "Silverstream (first heal with +1000 spell power)",
+      "variant": "heal_bh",
+      "label_suffix": "heal_bh",
+      "quote": "healing for ${$m1+$BH*.87}",
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 575051,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          10030,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 575051,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1481.5,
+      "tolerance": 6.5,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "observe_source": "Silverstream 575051 Effect[0] SPELL_EFFECT_HEAL BasePoints 595, EffectDieSides 12 (a roll of 1 to 12, mean 6.5), EffectRealPointsPerLevel 2.58194, BaseLevel 56, MaxLevel 60 (SpellEffectInfo::CalcValue, SpellInfo.cpp:478-518): 595 + int(4 x 2.58194) = 605, plus the roll, so 606 to 617 (mean 611.5), the tooltip's $m1. The $BH term is the bonus healing of the caster at the hit: 0.87 (AscensionStarcallerData.h:68-70, row 575051, equal to the tooltip's $BH*.87). QA Test +1000 SP 10030 (aura 135 MOD_HEALING_DONE +1000 and aura 345) gives 1000 bonus healing: 611.5 + 0.87 x 1000 = 1481.5, a spread of 5.5 either way from the die. Thundering Strikes 16255 held at -100 percent crit so the heal is never critical (the 802203 heal_bh shape). The caster is the only ally, so the chain heals it once (the first heal; the bounce reduction f1 is not read). Read 1485 and 1481 in the discovery pair."
     }
   ],
   "player_observations": [],
