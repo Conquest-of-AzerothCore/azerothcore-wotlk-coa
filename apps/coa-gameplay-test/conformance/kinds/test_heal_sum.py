@@ -145,5 +145,95 @@ class HealSumTests(unittest.TestCase):
         self.assertEqual(judged(expectation, counts({'treatment': too_high}, SPLASH)).status, 'alert')
 
 
+GODDESS, GODDESS_HEAL, MOONFLOW, STARS, LUNAR_PHASE, LUNAR_ECLIPSE, NAARU = (802203, 801401, 575038, 804378, 802985,
+                                                                         800386, 41394)
+GODDESS_ENTRY = {
+    'spell': GODDESS, 'kind': 'heal_sum', 'variant': 'goddess_cap', 'name': 'Aspect of the Goddess',
+    'quote': 'consuming Scattered Stars now heals up to', 'dummy': 10,
+    'allies': [{'id': f'a{index}', 'dx': 10, 'dy': offset, **({'joins': 'treatment'} if index < 5 else {})}
+               for index, offset in zip(range(1, 7), (2, -2, 4, -4, 6, -6))],
+    'phase_auras': [[STARS, 1, 'dummy'], [LUNAR_PHASE, 4, CASTER]],
+    'setup_casts': [{'spell': NAARU, 'target': 'dummy', 'watch_ms': 1500, 'poll_ms': 500},
+                    {'spell': GODDESS, 'target': CASTER, 'watch_ms': 1500, 'poll_ms': 500},
+                    {'spell': LUNAR_ECLIPSE, 'target': CASTER, 'watch_ms': 1500, 'poll_ms': 500}],
+    'casts': [{'spell': MOONFLOW, 'target': CASTER, 'watch_ms': 5000, 'poll_ms': 500}],
+    'checks': [{'name': 'goddess_cap', 'judge': 'cap', 'spell': GODDESS_HEAL, 'expected': 5, 'control_expected': 3,
+                'witness': 'either'}]}
+
+
+def starcaller_scenario(entry: dict):
+    return behaviour_scenario(load_class_file(26), entry)
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class HealSumPreparedTests(unittest.TestCase):
+    def test_joiners_group_before_the_treatment_and_each_phase_is_prepared_before_its_reads(self):
+        scenario, [expectation] = starcaller_scenario(GODDESS_ENTRY)
+        steps = run.validate(scenario, run.SIMULATED_CLOCK)['steps']
+        groups = [index for index, step in enumerate(steps) if step['action'] == 'group']
+        self.assertEqual([steps[index]['target'] for index in groups], ['a5', 'a6', 'a1', 'a2', 'a3', 'a4'])
+        starts = [index for index, step in enumerate(steps)
+                  if step.get('label', '').endswith(' start caster 801401 count')]
+        ends = [index for index, step in enumerate(steps)
+                if step.get('label', '').endswith(' end caster 801401 count')]
+        self.assertEqual(len(starts), 2)
+        self.assertTrue(ends[0] < groups[2] and groups[-1] < starts[1])
+        for start, previous in zip(starts, (0, ends[0])):
+            window = steps[previous:start]
+            casts = [step['spell'] for step in window if step['action'] == 'cast']
+            self.assertEqual(casts, [NAARU, GODDESS, LUNAR_ECLIPSE])
+            self.assertIn({'action': 'set_aura', 'actor': CASTER, 'spell': STARS, 'stacks': 1, 'target': 'dummy',
+                           'caster': CASTER}, window)
+        self.assertEqual([creature['id'] for creature in scenario['creatures']], ['dummy'])
+        self.assertIn({'action': 'select', 'actor': CASTER, 'target': 'dummy'}, steps)
+        self.assertEqual(expectation.model['phases'], ['control', 'treatment'])
+        self.assertNotIn('dummy', expectation.model['units'])
+        self.assertIn("['a1', 'a2', 'a3', 'a4'] stay out of the group in the control phase", scenario['contract'])
+
+    def test_seeded_the_witness_spans_both_windows_and_a_sixth_heal_alerts(self):
+        _, [expectation] = starcaller_scenario(GODDESS_ENTRY)
+        control = {CASTER: 1, 'a5': 1, 'a6': 1}
+        treatment = {'a1': 1, 'a2': 1, 'a3': 1, 'a4': 1, 'a5': 1}
+        self.assertEqual(judged(expectation, counts({'control': control, 'treatment': treatment},
+                                                    GODDESS_HEAL)).status, 'ok')
+        uncapped = {**treatment, 'a6': 1}
+        self.assertEqual(judged(expectation, counts({'control': control, 'treatment': uncapped},
+                                                    GODDESS_HEAL)).status, 'alert')
+        unreached = {CASTER: 1, 'a5': 1}
+        self.assertEqual(judged(expectation, counts({'control': unreached, 'treatment': treatment},
+                                                    GODDESS_HEAL)).status, 'unmeasured')
+
+    def test_mutant_without_the_new_keys_the_entry_is_one_ungated_phase(self):
+        plain = {key: value for key, value in GODDESS_ENTRY.items()
+                 if key not in ('dummy', 'phase_auras', 'setup_casts')}
+        plain = {**plain, 'allies': [{key: value for key, value in ally.items() if key != 'joins'}
+                                     for ally in GODDESS_ENTRY['allies']],
+                 'checks': [{**GODDESS_ENTRY['checks'][0], 'control_expected': None, 'witness': 'treatment'}]}
+        scenario, [expectation] = starcaller_scenario(plain)
+        self.assertEqual(expectation.model['phases'], ['treatment'])
+        self.assertNotIn('creatures', scenario)
+        self.assertIn('One treatment phase, no gate.', scenario['contract'])
+
+    def test_refused_prepared_inputs(self):
+        check = GODDESS_ENTRY['checks'][0]
+        bad = {
+            'joins another phase': {'allies': [{'id': 'a1', 'dx': 10, 'dy': 2, 'joins': 'control'}]},
+            'joins ungrouped': {'allies': [{'id': 'a1', 'dx': 10, 'dy': 2, 'joins': 'treatment', 'grouped': False}]},
+            'dummy too far': {'dummy': 50},
+            'aura on nobody': {'phase_auras': [[STARS, 1, 'nobody']]},
+            'aura of no stack': {'phase_auras': [[STARS, 0, 'dummy']]},
+            'malformed aura': {'phase_auras': [[STARS, 1]]},
+            'setup probes': {'setup_casts': [{'spell': NAARU, 'target': 'dummy', 'watch_ms': 1500, 'probes': [500]}]},
+            'cast at an absent dummy': {'dummy': None},
+            'either without a control': {'allies': [{'id': 'a1', 'dx': 10, 'dy': 2}],
+                                         'checks': [{**check, 'control_expected': None}]},
+            'control total missing': {'checks': [{**check, 'control_expected': None}]},
+        }
+        for why, changes in bad.items():
+            entry = {key: value for key, value in {**GODDESS_ENTRY, **changes}.items() if value is not None}
+            with self.subTest(why), self.assertRaises(ValueError):
+                starcaller_scenario(entry)
+
+
 if __name__ == '__main__':
     unittest.main()
