@@ -5847,6 +5847,267 @@
       "expected": 7000,
       "wait_ms": 1500,
       "observe_source": "800506 Effect[2] TRIGGER_SPELL 800559 (Cost Increase, SpellEffects.cpp launch-target cast at the Glaive's own cast; 800559 Speed 25, so it lands after the flight time of the distance). 800559 Effect[0] aura 72 SPELL_AURA_MOD_POWER_COST_SCHOOL_PCT MiscValue 127, BasePoints 14 + 1 = 15 ($800559s1), DurationIndex 31 = 8000 ms ($800559d). The remaining duration of 800559 on the dummy 1500 ms after the cast: 8000 less the 1500 ms wait plus the flight time and tick latency (7000, tolerance 1100); absent before the cast."
+    },
+    {
+      "kind": "cooldown_reset_rate",
+      "spell": 807160,
+      "name": "Infused Blades (Astral Blade resets its own cooldown 30% of the time)",
+      "variant": "reset_rate",
+      "label_suffix": "reset_rate",
+      "quote": "% chance to reset its own cooldown and refund its maximum mana cost.",
+      "talent": 807160,
+      "chance_pct": 30,
+      "weapon_set": "Warden",
+      "reset_between_attempts": true,
+      "cast_power": 2000,
+      "trial_casts": true,
+      "residual_target": 0.001,
+      "min_detectable": 5,
+      "trigger_spell": 805563,
+      "reset_spell": 805563,
+      "casts": 2000,
+      "control_casts": 100,
+      "cast_wait_ms": 1400,
+      "parts": 7,
+      "observe_source": "AscensionStarcallerAbilities.cpp:329-333: a completed Astral Blade 805563 cast that is not nested in another event rolls Chance(player, 807160) (Spell.dbc ProcChance 30 = $h); a success calls Reduce(player, 805563, INT32_MAX), i.e. Player::RemoveSpellCooldown with an update, a SMSG_CLEAR_COOLDOWN of 805563. Astral Blade has no Spell.dbc cost (its 25% of maximum mana is class code), so the power is set to 2000 before every cast; the harness cooldown reset between attempts sends one clear of 805563 itself and is taken out. Control: the talent unlearned for 100 casts, any reset alerts."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Warden",
+      "target": "dummy",
+      "void_on_cast_failure": true,
+      "expire_ms": 1600,
+      "tolerance": 0,
+      "cast_power": 2000,
+      "wait_ms": 1500,
+      "spell": 807160,
+      "name": "Infused Blades (a successful roll refunds the maximum mana cost)",
+      "variant": "refund",
+      "label_suffix": "refund",
+      "quote": "% chance to reset its own cooldown and refund its maximum mana cost.",
+      "trigger_spell": 805563,
+      "gate_spell": 807160,
+      "forced_roll": 807160,
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 807568,
+        "power": 0
+      },
+      "before_expected": 0,
+      "expected": 641,
+      "observe_source": "AscensionStarcallerAbilities.cpp:329-333: a successful Chance(player, 807160) roll after a completed Astral Blade casts Mana(player, spell->GetPowerCost(), 807568), an energize of 807568 for the cast's cost: 25% of the reference maximum mana 2564 = 641 (the same cost the Astral Blade drain entry reads, 2000 to 1359). The roll is forced by the +1000% chance modifier of the forced_roll fixture; without the passive (before phase) the cast leaves no 807568 energize, 0."
+    },
+    {
+      "kind": "flat_chance_rate",
+      "spell": 803888,
+      "name": "Aspect of the Stars (auto attacks proc 25% of the time)",
+      "variant": "aspect_stars_rate",
+      "label_suffix": "aspect_stars_rate",
+      "quote": "Melee and ranged auto attacks now have a $h% chance to apply",
+      "chance_pct": 25,
+      "trigger_spell": 75,
+      "trigger_target": "dummy",
+      "dummy_distance": 20,
+      "learn": [
+        302569
+      ],
+      "cast_wait_ms": 2600,
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 75,
+        "target": "dummy"
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 800507
+      },
+      "events_per_proc": 1,
+      "cycles": 270,
+      "unlearned_cycles": 2,
+      "trials_per_cycle": 1,
+      "parts": 12,
+      "streams": 7,
+      "isolation": {
+        "reach_yd": 10.0,
+        "source": "Auto Shot 75 is a single-target ranged attack at the stream's own dummy by id; the control arm casts Starcall 302569 once per stream and part (a 10 yd area) instead of the Aspect; the streams are ungrouped."
+      },
+      "observe_source": "803888 ProcChance 25 ($h); every damage event of a ranged or melee auto attack rolls Chance(player, 803888) while the Aspect aura is on the caster (AscensionStarcallerEvents.cpp:73-77, Aspect() at AscensionStarcaller.cpp:265-285) and a success applies a star and casts Copy 800507 (Aspect of the Stars damage) at the target. The Aspect (DurationIndex 21, infinite) is cast once per arm (every 100000 cycles) with the power refilled; the control arm casts Starcall instead because the Aspect is not learned. The trial is the Auto Shot damage count on the dummy (the ranged half; the melee half rolls the same handler on PROC_FLAG_DONE_MELEE_AUTO_ATTACK, lot A shape of Aspect of the Huntress 805356), the event the cast count of 800507. Control: the Aspect unlearned for two cycles per stream and part.",
+      "setup": {
+        "spell": 803888,
+        "target": "dummy",
+        "power": 2000,
+        "every": 100000
+      },
+      "setup_wait_ms": 2300,
+      "cast_power": 0,
+      "unlearned": {
+        "setup": {
+          "spell": 302569,
+          "target": "dummy",
+          "power": 2000,
+          "every": 100000
+        }
+      }
+    },
+    {
+      "kind": "flat_chance_rate",
+      "spell": 801128,
+      "name": "Aspect of the Warden (auto attacks proc 10% of the time, 3 additional strikes)",
+      "variant": "aspect_warden_rate",
+      "label_suffix": "aspect_warden_rate",
+      "quote": "Melee and ranged auto attacks have a $h% chance to strike 3 additional times",
+      "chance_pct": 10,
+      "trigger_spell": 75,
+      "trigger_target": "dummy",
+      "dummy_distance": 20,
+      "learn": [
+        302569
+      ],
+      "cast_wait_ms": 2600,
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 75,
+        "target": "dummy"
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 801129
+      },
+      "events_per_proc": 3,
+      "cycles": 140,
+      "unlearned_cycles": 2,
+      "trials_per_cycle": 1,
+      "parts": 12,
+      "streams": 7,
+      "isolation": {
+        "reach_yd": 10.0,
+        "source": "Auto Shot 75 is a single-target ranged attack at the stream's own dummy by id; the control arm casts Starcall 302569 once per stream and part (a 10 yd area) instead of the Aspect; the streams are ungrouped."
+      },
+      "observe_source": "801128 ProcChance 10 ($h); every damage event of a ranged or melee auto attack rolls Chance(player, 801128, 0, bonus) while the Aspect aura is on the caster (bonus 0 without Scattering Blades 806739; AscensionStarcallerEvents.cpp:73-77, Aspect() at AscensionStarcaller.cpp:265-285) and a success applies a star and casts Copy 801129 three times at the target. The Aspect (DurationIndex 21, infinite) is cast once per arm (every 100000 cycles) with the power refilled; the control arm casts Starcall instead because the Aspect is not learned. The trial is the Auto Shot damage count on the dummy (the ranged half; lot A shape of Aspect of the Huntress 805356), the event the cast count of 801129, 3 per proc. Control: the Aspect unlearned for two cycles per stream and part.",
+      "setup": {
+        "spell": 801128,
+        "target": "dummy",
+        "power": 2000,
+        "every": 100000
+      },
+      "setup_wait_ms": 2300,
+      "cast_power": 0,
+      "unlearned": {
+        "setup": {
+          "spell": 302569,
+          "target": "dummy",
+          "power": 2000,
+          "every": 100000
+        }
+      }
+    },
+    {
+      "kind": "flat_chance_rate",
+      "spell": 801143,
+      "name": "Stellar Amplification (Scattered Star damage resets Astral Blade 15% of the time)",
+      "variant": "stellar_amp_rate",
+      "label_suffix": "stellar_amp_rate",
+      "quote": "Dealing damage with Scattered Stars now has a $h% chance to reset the cooldown",
+      "chance_pct": 15,
+      "trigger_spell": 804469,
+      "trigger_target": "dummy",
+      "dummy_distance": 20,
+      "learn": [
+        302569
+      ],
+      "cast_wait_ms": 4500,
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 804995,
+        "target": "dummy"
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 801243
+      },
+      "cycles": 178,
+      "unlearned_cycles": 2,
+      "trials_per_cycle": 1,
+      "parts": 12,
+      "streams": 7,
+      "isolation": {
+        "reach_yd": 10.0,
+        "source": "Starcall 302569 is a 10 yd area spell (SpellRadius 13) around its target and the Unleashed Wisp 504002 a 5 yd area (SpellRadius 8); Starfire Shot 804469 and the Scattered Star 804995 are single target; every cast is at the stream's own dummy by id and the streams are ungrouped."
+      },
+      "observe_source": "Starfire Shot 804469 needs a Scattered Star on its target (TargetAuraSpell 804378), so each cycle starts with a real Starcall 302569 (2000 ms, 10 percent-cost fixture power 2000, cooldown reset by the harness) that applies one star through Stars() on its hit (AscensionStarcallerAbilities.cpp:280-281, Named 800497 chain). 801143 ProcChance 15 ($h); every damage event of Scattered Star 804995 rolls Chance(player, 801143) (AscensionStarcallerEvents.cpp:91-93, 801143 case) and a success removes the cooldown of Astral Blade and casts Stellar Amplification 801243 on the caster (Events.cpp:249-251). The one star Starcall applies is consumed by the Starfire Shot's Consume Scattered Stars 804716, so one cycle is one star damage event. The trial is the damage count of 804995 on the dummy, the event the cast count of 801243. Control: the talent unlearned for two cycles per stream and part.",
+      "setup": {
+        "spell": 302569,
+        "target": "dummy",
+        "power": 2000,
+        "every": 1
+      },
+      "setup_wait_ms": 2300
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Warden",
+      "target": "dummy",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "cast_power": 2000,
+      "wait_ms": 4000,
+      "spell": 801143,
+      "trigger_spell": 681565,
+      "gate_spell": 801143,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "forced_roll": 801143,
+      "measure_actor": "caster",
+      "name": "Stellar Amplification (a successful roll makes the next Astral Blade free)",
+      "variant": "free_cost",
+      "label_suffix": "free_cost",
+      "quote": "make your next Astral Blade free of cost.",
+      "setup_casts": [
+        681545
+      ],
+      "setup_wait_ms": 1500,
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 801243,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": -100,
+      "observe_source": "AscensionStarcallerEvents.cpp:249-251 Cast(player, player, 801243) on a successful roll of a Scattered Star damage event. 801243 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER misc 3 (SPELLMOD_COST), BasePoints -101 + 1 = -100 percent, class mask word 0 = 1048576 = SpellFamilyFlags[2] of Astral Blade 805563. The Scattered Star hit comes from a real Fan of Knives (one star) consumed by a real Umbral Blade (consumable entry of 681545); the roll is forced by the +1000% chance modifier of the forced_roll fixture. Without the Umbral Blade cast (before phase) there is no star hit: no aura, 0; after it the amount of the cost modifier is -100."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Warden",
+      "target": "dummy",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 1500,
+      "cast_power": 2000,
+      "wait_ms": 4000,
+      "spell": 801143,
+      "trigger_spell": 681565,
+      "gate_spell": 801143,
+      "forced_roll": 801143,
+      "measure_actor": "caster",
+      "name": "Stellar Amplification (a successful roll resets the cooldown of Astral Blade)",
+      "variant": "reset_cooldown",
+      "label_suffix": "reset_cooldown",
+      "quote": "chance to reset the cooldown of",
+      "setup_casts": [
+        805563,
+        681545
+      ],
+      "setup_wait_ms": 1500,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 805563
+      },
+      "before_expected": 13000,
+      "expected": 0,
+      "observe_source": "AscensionStarcallerEvents.cpp:249-251 Reduce(player, 805563, INT32_MAX) (RemoveSpellCooldown) on a successful roll of a Scattered Star damage event; the cast of 801243 repeats it (Effect[1] 195 SPELL_EFFECT_ASCENSION_RESET_COOLDOWN of 805563). In both phases a real Astral Blade (RecoveryTime 20000) is cast, 1500 ms later a real Fan of Knives (one star), 1500 ms later the Umbral Blade that consumes the star, and the cooldown of Astral Blade is read 4000 ms after it: 20000 less about 7000 ms elapsed = 13000 (tolerance 1500) without the passive; with the passive and the forced roll the star hit resets it: 0 (tolerance 1500)."
     }
   ],
   "player_observations": [],
