@@ -248,7 +248,76 @@
   "talent_modifiers": [],
   "rotation": [],
   "stack": [],
-  "behaviours": [],
+  "behaviours": [
+    {
+      "spell": 501518,
+      "kind": "metric_delta",
+      "name": "Infernal Strike (generates 2 Demonfire)",
+      "variant": "demonfire",
+      "label_suffix": "demonfire",
+      "quote": "Generates 2 Demonfire",
+      "trigger_spell": 501518,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 500906
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Infernal Strike 501518 tooltip header 'Generates 2 Demonfire'; AscensionCustomResourceData.h:156-158 (resource gain 2 AuraStacks on 500906). Demonfire aura 500906 cleared before both reads; one real cast; exact stack count."
+    },
+    {
+      "spell": 578119,
+      "kind": "metric_delta",
+      "name": "Meatsaw (generates 2 Demonfire)",
+      "variant": "demonfire",
+      "label_suffix": "demonfire",
+      "quote": "Generates 2 Demonfire",
+      "trigger_spell": 578119,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 500906
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Meatsaw 578119 tooltip header 'Generates 2 Demonfire'; exact stack count after one real cast from 0."
+    },
+    {
+      "spell": 805669,
+      "kind": "metric_delta",
+      "name": "Demon Heart (generates 6 Demonfire)",
+      "variant": "demonfire",
+      "label_suffix": "demonfire",
+      "quote": "Embrace your inner demon, instantly generating 6 stacks of Demonfire",
+      "trigger_spell": 805669,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 500906
+      },
+      "before_expected": 0,
+      "expected": 6,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Demon Heart 805669 Effect[0] 175 MiscValue 6 TriggerSpell 500906; tooltip 'instantly generating 6 stacks of Demonfire'."
+    }
+  ],
   "player_observations": [],
   "player_tooltip_readings": [],
   "hit_notes": [],
