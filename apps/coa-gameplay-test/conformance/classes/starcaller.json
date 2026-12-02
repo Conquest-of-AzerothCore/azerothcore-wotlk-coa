@@ -12903,6 +12903,241 @@
       ],
       "weapon_set": "Warden",
       "cast_power": 2000
+    },
+    {
+      "kind": "cast_applies_aura",
+      "spell": 504628,
+      "name": "Cosmic Duality (Cosmic Harmony lasts 6 sec)",
+      "variant": "harmony_duration",
+      "label_suffix": "harmony_duration",
+      "quote": "Dealing damage grants you Cosmic Harmony, increasing the healing of your next ability within $504630d by $504630s1%.",
+      "expected_ms": 6000,
+      "applied_aura": 504630,
+      "target": "caster",
+      "cast_spell": 800507,
+      "cast_target": "dummy",
+      "observe_source": "504628 Effect[0] aura 42 PROC_TRIGGER_SPELL (ProcChance 100); AscensionStarcallerEvents.cpp case 504628 takes a non-periodic damage or heal event through Chance(player, 504628, 1000) (one proc per second) and casts Cosmic Harmony 504630 on the caster after damage or Cosmic Wrath 504631 after healing. 504630 (aura 136 healing done +5%, BasePoints 4 + 1) and 504631 (aura 79 damage done +5%, BasePoints 4 + 1) have DurationIndex 32 = 6000 ms. A real cast of 800507 at the dummy with the passive known grants Cosmic Harmony: on the caster just before 6000 ms and gone just after it."
+    },
+    {
+      "kind": "cast_applies_aura",
+      "spell": 504628,
+      "name": "Cosmic Duality (Cosmic Wrath lasts 6 sec)",
+      "variant": "wrath_duration",
+      "label_suffix": "wrath_duration",
+      "quote": "Effective healing grants you Cosmic Wrath, increasing the damage of your next ability within $504631d by $504631s1%.",
+      "expected_ms": 6000,
+      "applied_aura": 504631,
+      "target": "caster",
+      "cast_spell": 803845,
+      "cast_target": "caster",
+      "observe_source": "504628 Effect[0] aura 42 PROC_TRIGGER_SPELL (ProcChance 100); AscensionStarcallerEvents.cpp case 504628 takes a non-periodic damage or heal event through Chance(player, 504628, 1000) (one proc per second) and casts Cosmic Harmony 504630 on the caster after damage or Cosmic Wrath 504631 after healing. 504630 (aura 136 healing done +5%, BasePoints 4 + 1) and 504631 (aura 79 damage done +5%, BasePoints 4 + 1) have DurationIndex 32 = 6000 ms. A real Chakra of Light 803845 (an instant heal) on the caster at 50% health (an effective heal) grants Cosmic Wrath: on the caster just before 6000 ms and gone just after it.",
+      "weapon_set": "Moon Guard",
+      "cast_target_health_pct": 50
+    },
+    {
+      "spell": 504628,
+      "kind": "hit_ratio",
+      "name": "Cosmic Duality (Cosmic Harmony raises the next heal by 5%)",
+      "variant": "harmony_heal",
+      "label_suffix": "harmony_heal",
+      "quote": "Dealing damage grants you Cosmic Harmony, increasing the healing of your next ability within $504630d by $504630s1%.",
+      "observe_spell": 803845,
+      "weapon_set": "Moon Guard",
+      "critical": false,
+      "trials": 40,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [],
+        "auras": [
+          [
+            504630,
+            1
+          ]
+        ]
+      },
+      "expected": 1.05,
+      "observe_source": "504628 Effect[0] aura 42 PROC_TRIGGER_SPELL (ProcChance 100); AscensionStarcallerEvents.cpp case 504628 takes a non-periodic damage or heal event through Chance(player, 504628, 1000) (one proc per second) and casts Cosmic Harmony 504630 on the caster after damage or Cosmic Wrath 504631 after healing. 504630 (aura 136 healing done +5%, BasePoints 4 + 1) and 504631 (aura 79 damage done +5%, BasePoints 4 + 1) have DurationIndex 32 = 6000 ms. Chakra of Light 803845 (a fixed heal of 50) cast at the ally with Cosmic Harmony 504630 set on the caster in the treatment arm only: 50 x 1.05 = 52 against 50, non-critical heals only.",
+      "metric": "spell_heal_total",
+      "caster": "caster",
+      "target": "ally"
+    },
+    {
+      "spell": 504628,
+      "kind": "hit_ratio",
+      "name": "Cosmic Duality (Cosmic Wrath raises the next damage by 5%)",
+      "variant": "wrath_damage",
+      "label_suffix": "wrath_damage",
+      "quote": "Effective healing grants you Cosmic Wrath, increasing the damage of your next ability within $504631d by $504631s1%.",
+      "observe_spell": 801132,
+      "cast_power": 2000,
+      "weapon_set": "Sentinel",
+      "void_on_cast_failure": true,
+      "critical": false,
+      "trials": 40,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [],
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            504631,
+            1
+          ]
+        ]
+      },
+      "expected": 1.05,
+      "observe_source": "504628 Effect[0] aura 42 PROC_TRIGGER_SPELL (ProcChance 100); AscensionStarcallerEvents.cpp case 504628 takes a non-periodic damage or heal event through Chance(player, 504628, 1000) (one proc per second) and casts Cosmic Harmony 504630 on the caster after damage or Cosmic Wrath 504631 after healing. 504630 (aura 136 healing done +5%, BasePoints 4 + 1) and 504631 (aura 79 damage done +5%, BasePoints 4 + 1) have DurationIndex 32 = 6000 ms. Lunar Lance 801132 at a dummy carrying a Scattered Star (set before each cast) with Cosmic Wrath 504631 set on the caster in the treatment arm only: the non-critical hits are 1.05 times the control hits.",
+      "fixture": {
+        "spell_power": 20000,
+        "attack_power": 20000
+      },
+      "target_auras": [
+        [
+          804378,
+          1
+        ]
+      ],
+      "dummy_distance": 20,
+      "cast_wait_ms": 3500
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 504628,
+      "name": "Cosmic Duality (three damage events inside one second give one Cosmic Harmony)",
+      "variant": "proc_icd",
+      "label_suffix": "proc_icd",
+      "quote": "These effects cannot occur more than once per sec.",
+      "trigger_spell": 800507,
+      "gate_spell": 504628,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "setup_casts": [
+        800507,
+        800507
+      ],
+      "setup_wait_ms": 300,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 504630
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "504628 Effect[0] aura 42 PROC_TRIGGER_SPELL (ProcChance 100); AscensionStarcallerEvents.cpp case 504628 takes a non-periodic damage or heal event through Chance(player, 504628, 1000) (one proc per second) and casts Cosmic Harmony 504630 on the caster after damage or Cosmic Wrath 504631 after healing. 504630 (aura 136 healing done +5%, BasePoints 4 + 1) and 504631 (aura 79 damage done +5%, BasePoints 4 + 1) have DurationIndex 32 = 6000 ms. Three real casts of 800507 at the dummy 300 ms apart with the passive known: Cosmic Harmony is cast 1 time(s); without the passive none."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 504628,
+      "name": "Cosmic Duality (three damage events 1.1 sec apart give three)",
+      "variant": "proc_spaced",
+      "label_suffix": "proc_spaced",
+      "quote": "These effects cannot occur more than once per sec.",
+      "trigger_spell": 800507,
+      "gate_spell": 504628,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "setup_casts": [
+        800507,
+        800507
+      ],
+      "setup_wait_ms": 1100,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 504630
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "504628 Effect[0] aura 42 PROC_TRIGGER_SPELL (ProcChance 100); AscensionStarcallerEvents.cpp case 504628 takes a non-periodic damage or heal event through Chance(player, 504628, 1000) (one proc per second) and casts Cosmic Harmony 504630 on the caster after damage or Cosmic Wrath 504631 after healing. 504630 (aura 136 healing done +5%, BasePoints 4 + 1) and 504631 (aura 79 damage done +5%, BasePoints 4 + 1) have DurationIndex 32 = 6000 ms. Three real casts of 800507 at the dummy 1100 ms apart with the passive known: Cosmic Harmony is cast 3 time(s); without the passive none."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 704777,
+      "name": "Infused Aegis (three melee strikes inside one second are counterattacked once)",
+      "variant": "counter_icd",
+      "label_suffix": "counter_icd",
+      "quote": "Can only occur once per sec per enemy.",
+      "trigger_spell": 704777,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 707759,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 2000,
+      "cast_in_before": false,
+      "strike": {
+        "spell": 2118233,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 3,
+        "wait_ms": 300,
+        "after_trigger_ms": 500
+      },
+      "observe_source": "704777 Effect[0] aura 354 proc 707759 (procflags 40: melee taken), 'Can only occur once per sec per enemy'. A real Infused Aegis, then three melee strikes of 2118233 from the striker 300 ms apart: 1 counterattack(s) 707759 land on it (a strike can miss, so the spaced read allows one fewer or more: tolerance 1, and a single counterattack per second per enemy would read 1)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 704777,
+      "name": "Infused Aegis (three melee strikes 1.1 sec apart are counterattacked at least twice)",
+      "variant": "counter_spaced",
+      "label_suffix": "counter_spaced",
+      "quote": "Can only occur once per sec per enemy.",
+      "trigger_spell": 704777,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 707759,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 2000,
+      "cast_in_before": false,
+      "strike": {
+        "spell": 2118233,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 3,
+        "wait_ms": 1100,
+        "after_trigger_ms": 500
+      },
+      "observe_source": "704777 Effect[0] aura 354 proc 707759 (procflags 40: melee taken), 'Can only occur once per sec per enemy'. A real Infused Aegis, then three melee strikes of 2118233 from the striker 1100 ms apart: 3 counterattack(s) 707759 land on it (a strike can miss, so the spaced read allows one fewer or more: tolerance 1, and a single counterattack per second per enemy would read 1)."
     }
   ],
   "player_observations": [],
