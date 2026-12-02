@@ -11313,6 +11313,294 @@
       "expected": 108.49,
       "player_attack_power": 1000,
       "observe_source": "Aspect of the Stars 803888 Effect[1] aura 231 BasePoints 30, DieSides 1: $m2 = 31. AscensionStarcaller.cpp Aspect(): a successful roll casts Copy(player, target, 800507, Amount(803888, 1, player)), and starcaller_scaling adds the StarcallerCoefficients row {800507, effect 0, spell power 0.10, attack power 0.07} (AscensionStarcallerData.h). One melee swing at the dummy with the Aspect cast at the caster and the roll forced by the +1000% chance modifier of the forced_roll fixture; 823764 on the caster (no resist) and Thundering Strikes 16255 at -100% (no critical strike) in both phases. The damage of 800507 on the dummy is 0 for the swing without the Aspect and, with the caster holding 1000 more attack power (player_attack_power fixture), 31 + 0.07 x 1107 = 108.49 with it: 70 more than strike_damage at the reference attack power 107."
+    },
+    {
+      "spell": 704759,
+      "name": "Teachings of Elune (Hand of Elune heals 10% more)",
+      "kind": "metric_delta",
+      "variant": "hand_ratio",
+      "label_suffix": "hand_ratio",
+      "quote": "Increases the healing of Hand of Elune, Moonflow, and Silverstream by $s1%.",
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 801990,
+      "gate_spell": 704759,
+      "target": "caster",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          10030,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 801990,
+        "target": "caster"
+      },
+      "before_expected": 600.0,
+      "expected": 660.0,
+      "expected_ratio": 1.1,
+      "tolerance": 0.02,
+      "phase_since": true,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Thundering Strikes 16255 is held at -100 percent crit (phase_aura_amounts) so no heal is critical (Ranger 524600 shape). QA Test +1000 SP 10030 adds 1000 spell power and healing power to the caster in both phases (Effect[0] aura 345 misc 127, Effect[1] aura 135 misc 126, 999 + 1). Teachings of Elune 704759 Effect[0] aura 108 ADD_PCT_MODIFIER misc 0 (SPELLMOD_DAMAGE, healing) BasePoints 9 + 1 = 10 percent, EffectSpellClassMask (537001984, 262144, 0) = the Hand of Elune / Moonflow / Silverstream family flags ($s1). The passive is learned between the two phases; the same real cast of the heal is read in both (spell_heal_total of the heal on the caster), so the ratio of the two reads is the heal change; the roll of the heal (Hand 300..311) is under half a percent of it. "
+    },
+    {
+      "spell": 707554,
+      "name": "Teachings of Elune (Hand of Elune heals 20% more)",
+      "kind": "metric_delta",
+      "variant": "hand_ratio",
+      "label_suffix": "hand_ratio",
+      "quote": "Increases the healing of Hand of Elune, Moonflow, and Silverstream by $s1%.",
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 801990,
+      "gate_spell": 707554,
+      "target": "caster",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          10030,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 801990,
+        "target": "caster"
+      },
+      "before_expected": 600.0,
+      "expected": 720.0,
+      "expected_ratio": 1.2,
+      "tolerance": 0.02,
+      "phase_since": true,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Thundering Strikes 16255 is held at -100 percent crit (phase_aura_amounts) so no heal is critical (Ranger 524600 shape). QA Test +1000 SP 10030 adds 1000 spell power and healing power to the caster in both phases (Effect[0] aura 345 misc 127, Effect[1] aura 135 misc 126, 999 + 1). Teachings of Elune 707554 Effect[0] aura 108 ADD_PCT_MODIFIER misc 0 (SPELLMOD_DAMAGE, healing) BasePoints 19 + 1 = 20 percent, EffectSpellClassMask (537001984, 262144, 0) = the Hand of Elune / Moonflow / Silverstream family flags ($s1). The passive is learned between the two phases; the same real cast of the heal is read in both (spell_heal_total of the heal on the caster), so the ratio of the two reads is the heal change; the roll of the heal (Hand 300..311) is under half a percent of it. "
+    },
+    {
+      "spell": 704759,
+      "name": "Teachings of Elune (Moonflow heals 10% more)",
+      "kind": "metric_delta",
+      "variant": "moonflow_ratio",
+      "label_suffix": "moonflow_ratio",
+      "quote": "Increases the healing of Hand of Elune, Moonflow, and Silverstream by $s1%.",
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 575038,
+      "gate_spell": 704759,
+      "target": "caster",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          10030,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 575038,
+        "target": "caster"
+      },
+      "before_expected": 800.0,
+      "expected": 880.0,
+      "expected_ratio": 1.1,
+      "tolerance": 0.02,
+      "phase_since": true,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Thundering Strikes 16255 is held at -100 percent crit (phase_aura_amounts) so no heal is critical (Ranger 524600 shape). QA Test +1000 SP 10030 adds 1000 spell power and healing power to the caster in both phases (Effect[0] aura 345 misc 127, Effect[1] aura 135 misc 126, 999 + 1). Teachings of Elune 704759 Effect[0] aura 108 ADD_PCT_MODIFIER misc 0 (SPELLMOD_DAMAGE, healing) BasePoints 9 + 1 = 10 percent, EffectSpellClassMask (537001984, 262144, 0) = the Hand of Elune / Moonflow / Silverstream family flags ($s1). The passive is learned between the two phases; the same real cast of the heal is read in both (spell_heal_total of the heal on the caster), so the ratio of the two reads is the heal change; the roll of the heal (Hand 300..311) is under half a percent of it. "
+    },
+    {
+      "spell": 707554,
+      "name": "Teachings of Elune (Moonflow heals 20% more)",
+      "kind": "metric_delta",
+      "variant": "moonflow_ratio",
+      "label_suffix": "moonflow_ratio",
+      "quote": "Increases the healing of Hand of Elune, Moonflow, and Silverstream by $s1%.",
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 575038,
+      "gate_spell": 707554,
+      "target": "caster",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          10030,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 575038,
+        "target": "caster"
+      },
+      "before_expected": 800.0,
+      "expected": 960.0,
+      "expected_ratio": 1.2,
+      "tolerance": 0.02,
+      "phase_since": true,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Thundering Strikes 16255 is held at -100 percent crit (phase_aura_amounts) so no heal is critical (Ranger 524600 shape). QA Test +1000 SP 10030 adds 1000 spell power and healing power to the caster in both phases (Effect[0] aura 345 misc 127, Effect[1] aura 135 misc 126, 999 + 1). Teachings of Elune 707554 Effect[0] aura 108 ADD_PCT_MODIFIER misc 0 (SPELLMOD_DAMAGE, healing) BasePoints 19 + 1 = 20 percent, EffectSpellClassMask (537001984, 262144, 0) = the Hand of Elune / Moonflow / Silverstream family flags ($s1). The passive is learned between the two phases; the same real cast of the heal is read in both (spell_heal_total of the heal on the caster), so the ratio of the two reads is the heal change; the roll of the heal (Hand 300..311) is under half a percent of it. "
+    },
+    {
+      "spell": 704755,
+      "name": "Enchanted Water (Touch of Moonlight heals 10% more)",
+      "kind": "metric_delta",
+      "variant": "touch_ratio",
+      "label_suffix": "touch_ratio",
+      "quote": "Increases the healing of Touch of Moonlight by $s1%",
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 574328,
+      "gate_spell": 704755,
+      "target": "caster",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          10030,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 574328,
+        "target": "caster"
+      },
+      "before_expected": 200.0,
+      "expected": 220.0,
+      "expected_ratio": 1.1,
+      "tolerance": 0.025,
+      "phase_since": true,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Thundering Strikes 16255 is held at -100 percent crit (phase_aura_amounts) so no heal is critical (Ranger 524600 shape). QA Test +1000 SP 10030 adds 1000 spell power and healing power to the caster in both phases (Effect[0] aura 345 misc 127, Effect[1] aura 135 misc 126, 999 + 1). Enchanted Water 704755 Effect[0] aura 108 ADD_PCT_MODIFIER misc 0 BasePoints 9 + 1 = 10 percent on Touch of Moonlight 574328 (SpellFamilyFlags[0] 262144 = EffectSpellClassMask[0]). "
+    },
+    {
+      "spell": 707893,
+      "name": "Enchanted Water (Touch of Moonlight heals 20% more)",
+      "kind": "metric_delta",
+      "variant": "touch_ratio",
+      "label_suffix": "touch_ratio",
+      "quote": "Increases the healing of Touch of Moonlight by $s1%",
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 574328,
+      "gate_spell": 707893,
+      "target": "caster",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          10030,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 574328,
+        "target": "caster"
+      },
+      "before_expected": 200.0,
+      "expected": 240.0,
+      "expected_ratio": 1.2,
+      "tolerance": 0.025,
+      "phase_since": true,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Thundering Strikes 16255 is held at -100 percent crit (phase_aura_amounts) so no heal is critical (Ranger 524600 shape). QA Test +1000 SP 10030 adds 1000 spell power and healing power to the caster in both phases (Effect[0] aura 345 misc 127, Effect[1] aura 135 misc 126, 999 + 1). Enchanted Water 707893 Effect[0] aura 108 ADD_PCT_MODIFIER misc 0 BasePoints 19 + 1 = 20 percent on Touch of Moonlight 574328. "
     }
   ],
   "player_observations": [],
