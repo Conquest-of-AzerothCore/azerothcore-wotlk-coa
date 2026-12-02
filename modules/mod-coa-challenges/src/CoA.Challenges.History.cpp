@@ -335,9 +335,11 @@ namespace CoAChallenges
             return;
 
         uint32 guid = player->GetGUID().GetCounter();
+        uint64 const permaGen = PermaDeathFailureCacheGeneration(guid);
         QueryResult result = CharacterDatabase.Query(
             "SELECT challengeId, level FROM coa_challenge_failure WHERE guid = {}", guid);
 
+        bool hasPermaDeath = false;
         WorldPacket data(SMSG_COA_CHALLENGE_FAILURE_LIST, 128);
         if (!result)
         {
@@ -349,9 +351,13 @@ namespace CoAChallenges
             do
             {
                 Field* f = result->Fetch();
-                AppendFailureRecord(data, player->GetName(), f[0].Get<uint32>(), f[1].Get<uint32>());
+                uint32 const challengeId = f[0].Get<uint32>();
+                if (!hasPermaDeath && IsPermaDeath(challengeId))
+                    hasPermaDeath = true;
+                AppendFailureRecord(data, player->GetName(), challengeId, f[1].Get<uint32>());
             } while (result->NextRow());
         }
+        SeedPermaDeathFailureCache(guid, permaGen, hasPermaDeath);
 
         session->SendPacket(&data);
         LOG_INFO("module.coa_challenges", "Sent SMSG 0x5A2 FAILURE_LIST to {}",

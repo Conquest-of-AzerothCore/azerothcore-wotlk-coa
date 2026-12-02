@@ -96,16 +96,14 @@ namespace CoAChallenges
 
     bool IsSharedFate(uint32 challengeID)
     {
-        return DefField<bool>(challengeID, &ChallengeDef::sharedFate,
-            "CoAChallenges.SharedFate." + std::to_string(challengeID), false);
+        return DefField<bool>(challengeID, &ChallengeDef::sharedFate, false);
     }
 
     // Mutual-exclusion group (client definitions). 0 = none. Two active
     // challenges with the same non-zero group cannot coexist.
     uint32 ExclusiveGroup(uint32 challengeID)
     {
-        return DefField<uint32>(challengeID, &ChallengeDef::exclusiveGroup,
-            "CoAChallenges.ExclusiveGroup." + std::to_string(challengeID), 0);
+        return DefField<uint32>(challengeID, &ChallengeDef::exclusiveGroup, 0);
     }
 
     // A trial (client IsTrial=true) is exclusive with everything: you cannot
@@ -113,14 +111,12 @@ namespace CoAChallenges
     // (IsTrial=false) may stack (subject to ExclusiveGroup).
     bool IsTrialChallenge(uint32 challengeID)
     {
-        return DefField<bool>(challengeID, &ChallengeDef::isTrial,
-            "CoAChallenges.IsTrial." + std::to_string(challengeID), false);
+        return DefField<bool>(challengeID, &ChallengeDef::isTrial, false);
     }
 
     bool IsPrestigeChallenge(uint32 challengeID)
     {
-        return DefField<bool>(challengeID, &ChallengeDef::isPrestige,
-            "CoAChallenges.IsPrestige." + std::to_string(challengeID), false);
+        return DefField<bool>(challengeID, &ChallengeDef::isPrestige, false);
     }
 
     // The client treats a player as "prestiged" iff they have COA_PRESTIGE_AURA
@@ -133,8 +129,7 @@ namespace CoAChallenges
 
     uint32 RequiredGameMode(uint32 challengeID)
     {
-        return DefField<uint32>(challengeID, &ChallengeDef::requiredGameMode,
-            "CoAChallenges.RequiredGameMode." + std::to_string(challengeID), 0);
+        return DefField<uint32>(challengeID, &ChallengeDef::requiredGameMode, 0);
     }
 
     // Game modes are NOT player-toggleable (AppendClientConfig locks the UI): the
@@ -259,6 +254,7 @@ namespace CoAChallenges
         CharacterDatabase.DirectExecute("DELETE FROM coa_character_objective WHERE guid = {}", guid);
         CharacterDatabase.DirectExecute("DELETE FROM coa_challenge_completion WHERE guid = {}", guid);
         CharacterDatabase.DirectExecute("DELETE FROM coa_challenge_failure WHERE guid = {}", guid);
+        ClearPermaDeathFailureCache(guid);
         auto* snapshots = CharacterDatabase.GetPreparedStatement(CHAR_DEL_COA_CHALLENGE_FAILURE_SNAPSHOTS);
         snapshots->SetData(0, guid);
         CharacterDatabase.DirectExecute(snapshots);
@@ -303,20 +299,17 @@ namespace CoAChallenges
 
     uint32 RequiredGameEvent(uint32 challengeID)
     {
-        return DefField<uint32>(challengeID, &ChallengeDef::requiredGameEvent,
-            "CoAChallenges.RequiredGameEvent." + std::to_string(challengeID), 0);
+        return DefField<uint32>(challengeID, &ChallengeDef::requiredGameEvent, 0);
     }
 
     bool NoRewards(uint32 challengeID)
     {
-        return DefField<bool>(challengeID, &ChallengeDef::noRewards,
-            "CoAChallenges.NoRewards." + std::to_string(challengeID), false);
+        return DefField<bool>(challengeID, &ChallengeDef::noRewards, false);
     }
 
     bool ChallengeExists(uint32 challengeID)
     {
-        return !DefField<std::string>(challengeID, &ChallengeDef::name,
-            "CoAChallenges.Name." + std::to_string(challengeID), "").empty();
+        return !DefField<std::string>(challengeID, &ChallengeDef::name, "").empty();
     }
 
     // Conflict check for activation. Returns the Enum.ChallengeResponse code
@@ -360,27 +353,101 @@ namespace CoAChallenges
     }
 
     // "Dead forever": failing a permadeath challenge blocks resurrection.
-    // EXPLICIT only (CoAChallenges.NoResurrect.<id>) — hardcore/1-life is NOT
+    // EXPLICIT only (noResurrect in coa_challenge_definition) — hardcore/1-life is NOT
     // permadeath by default: dying just fails the challenge.
     bool IsPermaDeath(uint32 challengeID)
     {
-        return DefField<bool>(challengeID, &ChallengeDef::noResurrect,
-            "CoAChallenges.NoResurrect." + std::to_string(challengeID), false);
+        return DefField<bool>(challengeID, &ChallengeDef::noResurrect, false);
+    }
+
+    namespace
+    {
+        constexpr std::size_t PermaDeathShardCount = 64;
+        struct alignas(64) PermaDeathShard
+        {
+            std::mutex mutex;
+            std::unordered_map<uint32, bool> cache;
+            uint64 generation = 0;
+        };
+        std::array<PermaDeathShard, PermaDeathShardCount> PermaDeathShards;
+
+        PermaDeathShard& PermaDeathShardFor(uint32 guid)
+        {
+            return PermaDeathShards[guid & (PermaDeathShardCount - 1)];
+        }
+    }
+
+    uint64 PermaDeathFailureCacheGeneration(uint32 guid)
+    {
+        PermaDeathShard& shard = PermaDeathShardFor(guid);
+        std::lock_guard<std::mutex> lock(shard.mutex);
+        return shard.generation;
+    }
+
+    void SeedPermaDeathFailureCache(uint32 guid, uint64 generation, bool hasPermaDeath)
+    {
+        PermaDeathShard& shard = PermaDeathShardFor(guid);
+        std::lock_guard<std::mutex> lock(shard.mutex);
+        if (shard.generation != generation)
+            return;
+        shard.cache.try_emplace(guid, hasPermaDeath);
+    }
+
+    void ClearPermaDeathFailureCache(uint32 guid)
+    {
+        PermaDeathShard& shard = PermaDeathShardFor(guid);
+        std::lock_guard<std::mutex> lock(shard.mutex);
+        shard.cache.erase(guid);
+        ++shard.generation;
+    }
+
+    void ClearAllPermaDeathFailureCache()
+    {
+        for (PermaDeathShard& shard : PermaDeathShards)
+        {
+            std::lock_guard<std::mutex> lock(shard.mutex);
+            shard.cache.clear();
+            ++shard.generation;
+        }
     }
 
     bool HasPermaDeathFailure(Player* player)
     {
-        uint32 guid = player->GetGUID().GetCounter();
-        QueryResult r = CharacterDatabase.Query(
-            "SELECT challengeId FROM coa_challenge_failure WHERE guid = {}", guid);
-        if (!r)
+        if (!player)
             return false;
-        do
+        uint32 guid = player->GetGUID().GetCounter();
+        PermaDeathShard& shard = PermaDeathShardFor(guid);
+        for (;;)
         {
-            if (IsPermaDeath(r->Fetch()[0].Get<uint32>()))
-                return true;
-        } while (r->NextRow());
-        return false;
+            uint64 generation = 0;
+            {
+                std::lock_guard<std::mutex> lock(shard.mutex);
+                auto it = shard.cache.find(guid);
+                if (it != shard.cache.end())
+                    return it->second;
+                generation = shard.generation;
+            }
+
+            bool hasPerma = false;
+            if (QueryResult r = CharacterDatabase.Query(
+                    "SELECT challengeId FROM coa_challenge_failure WHERE guid = {}", guid))
+            {
+                do
+                {
+                    if (IsPermaDeath(r->Fetch()[0].Get<uint32>()))
+                    {
+                        hasPerma = true;
+                        break;
+                    }
+                } while (r->NextRow());
+            }
+
+            std::lock_guard<std::mutex> lock(shard.mutex);
+            if (shard.generation != generation)
+                continue;
+            shard.cache[guid] = hasPerma;
+            return hasPerma;
+        }
     }
 
     bool AdventureModeChangeBlocked(Player* player)
@@ -705,16 +772,22 @@ namespace CoAChallenges
 
     // In-memory mirror of coa_character_challenge, for the same reason the game mode mask has one:
     // PlayerHasRule is called from the combat hooks and must not reach the database.
-    std::mutex CharChallengeMutex;
-    std::unordered_map<uint32, std::vector<std::pair<uint32, uint32>>> CharChallengeCache;
-    // Bumped under CharChallengeMutex on every invalidation. A load that started before the bump
-    // must not publish its now-stale snapshot (time-of-check to time-of-use): without it, a Clear
-    // issued while the entry is still absent is a no-op and the late insert would resurrect an
-    // invalidated row set. A single monotonic counter (not a per-guid map) keeps no per-character
-    // state alive; the only cost is that a clear on any character also invalidates other in-flight
-    // loads, which merely forces an extra reload on the cold path. Scope is in-process and covers
-    // writes made through this module, not direct SQL/external writes.
-    static uint64 CharChallengeGeneration = 0;
+    namespace
+    {
+        constexpr std::size_t CharChallengeShardCount = 64;
+        struct alignas(64) CharChallengeShard
+        {
+            std::mutex mutex;
+            std::unordered_map<uint32, std::vector<std::pair<uint32, uint32>>> cache;
+            uint64 generation = 0;
+        };
+        std::array<CharChallengeShard, CharChallengeShardCount> CharChallengeShards;
+
+        CharChallengeShard& CharChallengeShardFor(uint32 guid)
+        {
+            return CharChallengeShards[guid & (CharChallengeShardCount - 1)];
+        }
+    }
 
     std::vector<std::pair<uint32, uint32>> LoadCharChallenges(uint32 guid)
     {
@@ -778,25 +851,26 @@ namespace CoAChallenges
     // thread can rehash under the caller, which is the failure #4021 had to fix elsewhere.
     std::vector<std::pair<uint32, uint32>> CachedCharChallenges(uint32 guid)
     {
+        CharChallengeShard& shard = CharChallengeShardFor(guid);
         for (;;)
         {
             uint64 generation = 0;
             bool guard = false;
             {
-                std::lock_guard<std::mutex> lock(CharChallengeMutex);
-                auto it = CharChallengeCache.find(guid);
-                if (it != CharChallengeCache.end())
+                std::lock_guard<std::mutex> lock(shard.mutex);
+                auto it = shard.cache.find(guid);
+                if (it != shard.cache.end())
                     return it->second;
                 guard = CacheGenerationGuardEnabled();
                 if (guard)
-                    generation = CharChallengeGeneration;
+                    generation = shard.generation;
             }
 
             std::vector<std::pair<uint32, uint32>> active = LoadCharChallenges(guid);
             {
                 // Copy the hook under its own mutex (the setter can run on the GM command thread
                 // while a map thread is here). Invoke it after unlocking so its Clear* call, which
-                // takes CharChallengeMutex, cannot deadlock.
+                // takes CharChallengeShardFor(guid).mutex, cannot deadlock.
                 std::function<void(uint32)> hook;
                 {
                     std::lock_guard<std::mutex> lock(CharChallengeHookMutex);
@@ -806,20 +880,21 @@ namespace CoAChallenges
                     hook(guid);
             }
 
-            std::lock_guard<std::mutex> lock(CharChallengeMutex);
+            std::lock_guard<std::mutex> lock(shard.mutex);
             // The row set changed while we were loading: the snapshot is stale, reload.
-            if (guard && CharChallengeGeneration != generation)
+            if (guard && shard.generation != generation)
                 continue;
-            CharChallengeCache[guid] = active;
+            shard.cache[guid] = active;
             return active;
         }
     }
 
     // Read before loading rows for SeedCharChallengeCache, so an invalidation in between is detected.
-    uint64 CharChallengeCacheGeneration()
+    uint64 CharChallengeCacheGeneration(uint32 guid)
     {
-        std::lock_guard<std::mutex> lock(CharChallengeMutex);
-        return CharChallengeGeneration;
+        CharChallengeShard& shard = CharChallengeShardFor(guid);
+        std::lock_guard<std::mutex> lock(shard.mutex);
+        return shard.generation;
     }
 
     // Publishes rows the caller loaded after reading CharChallengeCacheGeneration: never over an
@@ -831,10 +906,11 @@ namespace CoAChallenges
         for (ActiveChallengeRow const& row : rows)
             active.emplace_back(row.challengeId, row.level);
 
-        std::lock_guard<std::mutex> lock(CharChallengeMutex);
-        if (CharChallengeGeneration != generation)
+        CharChallengeShard& shard = CharChallengeShardFor(guid);
+        std::lock_guard<std::mutex> lock(shard.mutex);
+        if (shard.generation != generation)
             return;
-        CharChallengeCache.try_emplace(guid, std::move(active));
+        shard.cache.try_emplace(guid, std::move(active));
     }
 
     // Rows read while the character loads (Player::LoadFromDB), kept for PushLoginState in the same
@@ -845,7 +921,7 @@ namespace CoAChallenges
 
     void PreloadLoginChallengeRows(uint32 guid)
     {
-        uint64 const generation = CharChallengeCacheGeneration();
+        uint64 const generation = CharChallengeCacheGeneration(guid);
         std::vector<ActiveChallengeRow> rows = LoadActiveChallengeRows(guid);
         SeedCharChallengeCache(guid, generation, rows);
         std::lock_guard<std::mutex> lock(LoginChallengeRowsMutex);
@@ -861,7 +937,7 @@ namespace CoAChallenges
                 preloaded = std::move(node.mapped());
         }
 
-        uint64 const generation = CharChallengeCacheGeneration();
+        uint64 const generation = CharChallengeCacheGeneration(guid);
         if (preloaded && preloaded->first == generation)
             return std::move(preloaded->second);
 
@@ -879,24 +955,157 @@ namespace CoAChallenges
     // Called wherever the module adds or removes a row of coa_character_challenge, and at logout.
     void ClearCharChallengeCache(uint32 guid)
     {
-        std::lock_guard<std::mutex> lock(CharChallengeMutex);
-        CharChallengeCache.erase(guid);
-        ++CharChallengeGeneration;
+        CharChallengeShard& shard = CharChallengeShardFor(guid);
+        std::lock_guard<std::mutex> lock(shard.mutex);
+        shard.cache.erase(guid);
+        ++shard.generation;
+    }
+
+    bool PlayerHasAnyChallenge(uint32 guid)
+    {
+        {
+            CharChallengeShard& shard = CharChallengeShardFor(guid);
+            std::lock_guard<std::mutex> lock(shard.mutex);
+            auto it = shard.cache.find(guid);
+            if (it != shard.cache.end())
+                return !it->second.empty();
+        }
+        return !CachedCharChallenges(guid).empty();
+    }
+
+    bool PlayerHasAnyChallengeOrMode(uint32 guid)
+    {
+        return PlayerHasAnyChallenge(guid) || CachedGameModeMask(guid) != 0;
+    }
+
+    bool HasActiveChallenge(uint32 guid, uint32 challengeID)
+    {
+        {
+            CharChallengeShard& shard = CharChallengeShardFor(guid);
+            std::lock_guard<std::mutex> lock(shard.mutex);
+            auto it = shard.cache.find(guid);
+            if (it != shard.cache.end())
+            {
+                for (auto const& [cid, unusedLevel] : it->second)
+                    if (cid == challengeID)
+                        return true;
+                return false;
+            }
+        }
+        for (auto const& [cid, unusedLevel] : CachedCharChallenges(guid))
+            if (cid == challengeID)
+                return true;
+        return false;
     }
 
     // CoAChallenges.Enable is read when the configuration loads, not on every call: the combat hooks
     // reach it on every hit, and each read of a setting the realm's configuration does not define
     // logs a warning - millions of lines an hour on a realm shipped without mod-coa-challenges.conf.
     std::atomic<bool> ChallengesEnabledSetting{true};
+    std::atomic<bool> RespondToDeathSetting{true};
+    std::atomic<uint32> HungerFoodSpellSetting{93175};
+    std::atomic<uint32> HungerDrinkSpellSetting{93176};
+    std::atomic<uint32> HungerMaxSetting{100};
+    std::atomic<uint32> FoodRestoreSetting{1};
+    std::atomic<uint32> DrinkRestoreSetting{1};
+    std::atomic<uint32> ThirstMsSetting{10000};
+    std::atomic<uint32> HungerMsSetting{16000};
+    std::atomic<uint32> FoodTickMsSetting{HUNGER_FOOD_TICK_MS};
+    std::atomic<uint32> DrinkTickMsSetting{HUNGER_DRINK_TICK_MS};
+    std::atomic<uint32> FatigueMaxSetting{100};
+    std::atomic<uint32> FatigueFillSecondsSetting{420};
+    std::atomic<uint32> FatigueSafeGraceMsSetting{1000};
+    std::atomic<uint32> HighRiskAuraSetting{1004019};
 
     void LoadChallengesEnabled()
     {
-        ChallengesEnabledSetting = sConfigMgr->GetOption<bool>("CoAChallenges.Enable", true);
+        ChallengesEnabledSetting.store(
+            sConfigMgr->GetOption<bool>("CoAChallenges.Enable", true), std::memory_order_relaxed);
+        RespondToDeathSetting.store(
+            sConfigMgr->GetOption<bool>("CoAChallenges.RespondToDeath", true), std::memory_order_relaxed);
+        HungerFoodSpellSetting.store(
+            sConfigMgr->GetOption<uint32>("CoAChallenges.HungerFoodSpell", 93175), std::memory_order_relaxed);
+        HungerDrinkSpellSetting.store(
+            sConfigMgr->GetOption<uint32>("CoAChallenges.HungerDrinkSpell", 93176), std::memory_order_relaxed);
+        HungerMaxSetting.store(
+            sConfigMgr->GetOption<uint32>("CoAChallenges.HungerMax", 100), std::memory_order_relaxed);
+        FoodRestoreSetting.store(
+            sConfigMgr->GetOption<uint32>("CoAChallenges.FoodRestore", 1), std::memory_order_relaxed);
+        DrinkRestoreSetting.store(
+            sConfigMgr->GetOption<uint32>("CoAChallenges.DrinkRestore", 1), std::memory_order_relaxed);
+        ThirstMsSetting.store(
+            sConfigMgr->GetOption<uint32>("CoAChallenges.ThirstSecondsPerPoint", 10) * 1000,
+            std::memory_order_relaxed);
+        HungerMsSetting.store(
+            sConfigMgr->GetOption<uint32>("CoAChallenges.HungerSecondsPerPoint", 16) * 1000,
+            std::memory_order_relaxed);
+        FoodTickMsSetting.store(
+            sConfigMgr->GetOption<uint32>("CoAChallenges.FoodTickMs", HUNGER_FOOD_TICK_MS),
+            std::memory_order_relaxed);
+        DrinkTickMsSetting.store(
+            sConfigMgr->GetOption<uint32>("CoAChallenges.DrinkTickMs", HUNGER_DRINK_TICK_MS),
+            std::memory_order_relaxed);
+        FatigueMaxSetting.store(
+            std::max<uint32>(1, sConfigMgr->GetOption<uint32>("CoAChallenges.FatigueMax", 100)),
+            std::memory_order_relaxed);
+        FatigueFillSecondsSetting.store(
+            std::max<uint32>(1, sConfigMgr->GetOption<uint32>("CoAChallenges.FatigueSecondsToFill", 420)),
+            std::memory_order_relaxed);
+        FatigueSafeGraceMsSetting.store(
+            sConfigMgr->GetOption<uint32>("CoAChallenges.Fatigue.SafeGraceSeconds", 1) * 1000,
+            std::memory_order_relaxed);
+        HighRiskAuraSetting.store(
+            sConfigMgr->GetOption<uint32>("CoAChallenges.HighRisk.Aura", 1004019), std::memory_order_relaxed);
     }
 
     bool ChallengesEnabled()
     {
         return ChallengesEnabledSetting.load(std::memory_order_relaxed);
+    }
+
+    bool RespondToDeathEnabled()
+    {
+        return RespondToDeathSetting.load(std::memory_order_relaxed);
+    }
+
+    uint32 HungerMaxConfig()
+    {
+        return HungerMaxSetting.load(std::memory_order_relaxed);
+    }
+
+    uint32 FoodRestoreConfig()
+    {
+        return FoodRestoreSetting.load(std::memory_order_relaxed);
+    }
+
+    uint32 DrinkRestoreConfig()
+    {
+        return DrinkRestoreSetting.load(std::memory_order_relaxed);
+    }
+
+    uint32 ThirstMsConfig()
+    {
+        return ThirstMsSetting.load(std::memory_order_relaxed);
+    }
+
+    uint32 HungerMsConfig()
+    {
+        return HungerMsSetting.load(std::memory_order_relaxed);
+    }
+
+    uint32 FoodTickMsConfig()
+    {
+        return FoodTickMsSetting.load(std::memory_order_relaxed);
+    }
+
+    uint32 DrinkTickMsConfig()
+    {
+        return DrinkTickMsSetting.load(std::memory_order_relaxed);
+    }
+
+    uint32 FatigueSafeGraceMs()
+    {
+        return FatigueSafeGraceMsSetting.load(std::memory_order_relaxed);
     }
 
     // Implicit global activation gate (#4205 family): OUTSIDE_INTERACTION.
@@ -910,27 +1119,44 @@ namespace CoAChallenges
     {
         // The combat hooks read the rules through here, and they are registered whatever the
         // setting says: without this an operator who turns the module off still pays for it.
-        if (!player || !ChallengesEnabled())
+        if (!player || !rule || !ChallengesEnabled())
             return false;
-        uint32 guid = player->GetGUID().GetCounter();
+        uint32 const guid = player->GetGUID().GetCounter();
+        DefMap const& defs = DefSnapshotRef();
 
-        for (auto const& [cid, unusedLevel] : CachedCharChallenges(guid))
+        bool hit = false;
         {
-            std::string rules = ChallengeRules(cid);
-            if (RuleListContains(rules, rule))
-                return true;
+            CharChallengeShard& shard = CharChallengeShardFor(guid);
+            std::lock_guard<std::mutex> lock(shard.mutex);
+            auto it = shard.cache.find(guid);
+            if (it != shard.cache.end())
+            {
+                hit = true;
+                for (auto const& [cid, unusedLevel] : it->second)
+                    if (ChallengeHasRule(defs, cid, rule))
+                        return true;
+            }
+        }
+        if (!hit)
+        {
+            for (auto const& [cid, unusedLevel] : CachedCharChallenges(guid))
+                if (ChallengeHasRule(defs, cid, rule))
+                    return true;
         }
 
         // Game mode scope: a mode that is on without a trial applies its base
         // challenge's rules too (bit -> base, e.g. 0x100 -> 61 Nightmare).
-        uint32 mask = CachedGameModeMask(guid);
-        for (auto const& [bit, base] : GameModeBaseSnapshot())
+        uint32 const mask = CachedGameModeMask(guid);
+        if (mask)
         {
-            if (!(mask & bit))
-                continue;
-            std::string rules = ChallengeRules(base);
-            if (RuleListContains(rules, rule))
-                return true;
+            auto const bases = GameModeBaseSnapshot();
+            for (auto const& [bit, base] : *bases)
+            {
+                if (!(mask & bit))
+                    continue;
+                if (ChallengeHasRule(defs, base, rule))
+                    return true;
+            }
         }
         return false;
     }
@@ -940,13 +1166,31 @@ namespace CoAChallenges
     uint32 ActiveChallengeWithRule(Player* player, char const* rule, uint32& level)
     {
         level = 0;
-        if (!player)
+        if (!player || !rule)
             return 0;
-        uint32 guid = player->GetGUID().GetCounter();
+        uint32 const guid = player->GetGUID().GetCounter();
+        DefMap const& defs = DefSnapshotRef();
+
+        {
+            CharChallengeShard& shard = CharChallengeShardFor(guid);
+            std::lock_guard<std::mutex> lock(shard.mutex);
+            auto it = shard.cache.find(guid);
+            if (it != shard.cache.end())
+            {
+                for (auto const& [cid, challengeLevel] : it->second)
+                {
+                    if (ChallengeHasRule(defs, cid, rule))
+                    {
+                        level = challengeLevel;
+                        return cid;
+                    }
+                }
+                return 0;
+            }
+        }
         for (auto const& [cid, challengeLevel] : CachedCharChallenges(guid))
         {
-            std::string rules = ChallengeRules(cid);
-            if (RuleListContains(rules, rule))
+            if (ChallengeHasRule(defs, cid, rule))
             {
                 level = challengeLevel;
                 return cid;
@@ -1485,13 +1729,16 @@ namespace CoAChallenges
     // at once and skip the gate.
     uint32 NextGatedLevel(Player* player)
     {
+        if (!player || !ChallengesEnabled())
+            return 0;
         uint32 guid = player->GetGUID().GetCounter();
+        if (!PlayerHasAnyChallenge(guid))
+            return 0;
         uint32 curLevel = player->GetLevel();
         uint32 gate = 0;
         for (uint32 cid : ActiveChallenges(guid))
         {
-            std::string rules = ChallengeRules(cid);
-            if (!RuleListContains(rules, "CHALLENGE_RULES_TYPE_NO_LEVEL_PAST_REQUIREMENTS"))
+            if (!ChallengeHasRule(cid, "CHALLENGE_RULES_TYPE_NO_LEVEL_PAST_REQUIREMENTS"))
                 continue;
             for (Objective const& o : GetObjectives(cid))
             {
@@ -1625,7 +1872,11 @@ namespace CoAChallenges
     // money). Only counts when the objective's level has not been reached yet.
     void MarkObjectives(Player* player, char const* type, uint32 eventValue)
     {
+        if (!player || !ChallengesEnabled())
+            return;
         uint32 guid = player->GetGUID().GetCounter();
+        if (!PlayerHasAnyChallenge(guid))
+            return;
         for (uint32 cid : ActiveChallenges(guid))
         {
             bool marked = false;
@@ -1858,6 +2109,7 @@ namespace CoAChallenges
             }
             std::lock_guard<std::mutex> lock(PendingFailMutex);
             PendingFailBroadcast[guid] = pending;
+            PendingFailCount.store(uint32(PendingFailBroadcast.size()), std::memory_order_relaxed);
         }
     }
 
@@ -1878,6 +2130,7 @@ namespace CoAChallenges
             "DELETE FROM coa_character_challenge WHERE guid = {} AND challengeId = {}",
             guid, challengeID);
         ClearCharChallengeCache(guid);
+        ClearPermaDeathFailureCache(guid);
         LOG_INFO("module.coa_challenges", "Challenge {} ({}) failed for offline character {} (deaths={})",
             challengeID, ChallengeName(challengeID), guid, deaths);
 
@@ -1901,6 +2154,7 @@ namespace CoAChallenges
         }
         std::lock_guard<std::mutex> lock(PendingFailMutex);
         PendingFailBroadcast[guid] = pending;
+        PendingFailCount.store(uint32(PendingFailBroadcast.size()), std::memory_order_relaxed);
     }
 
     // Shared fate (Duo/Trio/Vitality): one holder's death fails EVERY holder
@@ -1963,6 +2217,13 @@ namespace CoAChallenges
         {
             if (guid.IsEmpty())
                 return;
+            if (ObjectAccessor::FindPlayer(guid))
+            {
+                for (auto const& [cid, unusedLevel] : CachedCharChallenges(guid.GetCounter()))
+                    if (IsSharedFate(cid))
+                        targets.emplace_back(guid, cid);
+                return;
+            }
             if (QueryResult r = CharacterDatabase.Query(
                     "SELECT challengeId FROM coa_character_challenge WHERE guid = {}",
                     guid.GetCounter()))
@@ -2008,57 +2269,68 @@ namespace CoAChallenges
 
     void HandlePlayerDeath(Player* player)
     {
-        if (!ChallengesEnabled())
-            return;
-        if (!sConfigMgr->GetOption<bool>("CoAChallenges.RespondToDeath", true))
+        if (!ChallengesEnabled() || !RespondToDeathEnabled())
             return;
 
         uint32 guid = player->GetGUID().GetCounter();
-        std::set<uint32> actives = ActiveChallenges(guid);
+        auto const cached = CachedCharChallenges(guid);
 
-        if (QueryResult result = CharacterDatabase.Query(
-                "SELECT challengeId, level, deaths FROM coa_character_challenge WHERE guid = {}", guid))
+        if (!cached.empty())
         {
-            do
+            if (QueryResult result = CharacterDatabase.Query(
+                    "SELECT challengeId, level, deaths FROM coa_character_challenge WHERE guid = {}", guid))
             {
-                Field* f = result->Fetch();
-                uint32 challengeID = f[0].Get<uint32>();
-                uint32 level = f[1].Get<uint32>();
-
-                // Shared fate overrides lives counting: one death fails all.
-                if (IsSharedFate(challengeID))
+                do
                 {
-                    FailSharedFate(player, challengeID);
-                    continue;
-                }
+                    Field* f = result->Fetch();
+                    uint32 challengeID = f[0].Get<uint32>();
+                    uint32 level = f[1].Get<uint32>();
 
-                // Total lives come from the client definition (WITHOUT_DEATH
-                // MiscValue1; see CoAExport). Absent = deaths don't affect it.
-                uint32 lives = LivesTotal(challengeID);
-                if (!lives)
-                    continue;
+                    // Shared fate overrides lives counting: one death fails all.
+                    if (IsSharedFate(challengeID))
+                    {
+                        FailSharedFate(player, challengeID);
+                        continue;
+                    }
 
-                uint32 deaths = f[2].Get<uint32>() + 1;
+                    // Total lives come from the client definition (WITHOUT_DEATH
+                    // MiscValue1; see CoAExport). Absent = deaths don't affect it.
+                    uint32 lives = LivesTotal(challengeID);
+                    if (!lives)
+                        continue;
 
-                // Synchronous: the completion/fail decision below must not race
-                // the death counter write (see also SaveModeDeaths).
-                CharacterDatabase.DirectExecute(
-                    "UPDATE coa_character_challenge SET deaths = {} WHERE guid = {} AND challengeId = {}",
-                    deaths, guid, challengeID);
+                    uint32 deaths = f[2].Get<uint32>() + 1;
 
-                SendDeathUpdate(player, challengeID, level, deaths);
+                    // Synchronous: the completion/fail decision below must not race
+                    // the death counter write (see also SaveModeDeaths).
+                    CharacterDatabase.DirectExecute(
+                        "UPDATE coa_character_challenge SET deaths = {} WHERE guid = {} AND challengeId = {}",
+                        deaths, guid, challengeID);
 
-                if (deaths >= lives)
-                    FailChallenge(player, challengeID, level, deaths);
-            } while (result->NextRow());
+                    SendDeathUpdate(player, challengeID, level, deaths);
+
+                    if (deaths >= lives)
+                        FailChallenge(player, challengeID, level, deaths);
+                } while (result->NextRow());
+            }
         }
 
         // Game mode scope: a mode on WITHOUT its base challenge loses lives too
         // (same counter aura; persisted in coa_character_gamemode_lives).
         uint32 mask = CachedGameModeMask(guid);
-        for (auto const& [bit, base] : GameModeBaseSnapshot())
+        if (!mask)
+            return;
+        auto const hasActiveBase = [&cached](uint32 base)
         {
-            if (!(mask & bit) || actives.count(base))
+            for (auto const& [cid, unusedLevel] : cached)
+                if (cid == base)
+                    return true;
+            return false;
+        };
+        auto const bases = GameModeBaseSnapshot();
+        for (auto const& [bit, base] : *bases)
+        {
+            if (!(mask & bit) || hasActiveBase(base))
                 continue;
             uint32 lives = LivesTotal(base);
             if (!lives)
@@ -2347,6 +2619,7 @@ namespace CoAChallenges
         restore->Append(deleteSnapshot);
         CharacterDatabase.DirectCommitTransaction(restore);
         ClearCharChallengeCache(guid);
+        ClearPermaDeathFailureCache(guid);
 
         bool const resurrected = !player->IsAlive();
         if (resurrected)
