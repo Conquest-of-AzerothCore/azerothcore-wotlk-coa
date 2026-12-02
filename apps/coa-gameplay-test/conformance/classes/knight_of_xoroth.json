@@ -1418,6 +1418,110 @@
       "setup_in_before": true,
       "setup_wait_ms": 800,
       "expected_ratio": 1.5
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 805074,
+      "name": "Call: Hellfire Abyssal (1 imp: Rage cost)",
+      "variant": "cost1",
+      "label_suffix": "cost1",
+      "quote": "Costs $/10;805916s2 less Rage for each active Hellfire Imp.",
+      "target": "caster",
+      "trigger_spell": 60235,
+      "gate_spell": 805074,
+      "metric": "spell_power_cost",
+      "fields": {
+        "spell": 805074
+      },
+      "before_expected": 1000,
+      "expected": 850,
+      "expected_gain": -150,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 13000,
+      "void_on_cast_failure": true,
+      "learn": [
+        804883
+      ],
+      "setup_casts": [
+        804883
+      ],
+      "setup_wait_ms": 1600,
+      "setup_only_after": true,
+      "observe_source": "805074 ManaCost 1000 tenths (100 Rage, Spell.dbc); 805916 Effect[1] aura 107 SPELLMOD_COST (MiscValue 14) mask word 0 32768 = 805074, BasePoints -151 + 1 = -150 tenths = 15 Rage ($/10;805916s2) per active Hellfire Imp: cost read without imps and with 1 imp(s) from Call: Hellfire Imp 804883."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 805074,
+      "name": "Call: Hellfire Abyssal (2 imps: Rage cost)",
+      "variant": "cost2",
+      "label_suffix": "cost2",
+      "quote": "Costs $/10;805916s2 less Rage for each active Hellfire Imp.",
+      "target": "caster",
+      "trigger_spell": 60235,
+      "gate_spell": 805074,
+      "metric": "spell_power_cost",
+      "fields": {
+        "spell": 805074
+      },
+      "before_expected": 1000,
+      "expected": 700,
+      "expected_gain": -300,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 13000,
+      "void_on_cast_failure": true,
+      "learn": [
+        804883
+      ],
+      "setup_casts": [
+        804883,
+        804883
+      ],
+      "setup_wait_ms": 1600,
+      "setup_only_after": true,
+      "observe_source": "805074 ManaCost 1000 tenths (100 Rage, Spell.dbc); 805916 Effect[1] aura 107 SPELLMOD_COST (MiscValue 14) mask word 0 32768 = 805074, BasePoints -151 + 1 = -150 tenths = 15 Rage ($/10;805916s2) per active Hellfire Imp: cost read without imps and with 2 imp(s) from Call: Hellfire Imp 804883."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 524897,
+      "name": "Implosion (+30 Rage)",
+      "variant": "rage",
+      "label_suffix": "rage",
+      "quote": "and generating $/10;s3 Rage.",
+      "target": "dummy",
+      "trigger_spell": 524897,
+      "cast_in_before": false,
+      "cast_power": 0,
+      "learn": [
+        524897
+      ],
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 524897
+      },
+      "before_expected": 0,
+      "expected": 300,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "disable_regeneration": true,
+      "phase_power": [
+        1,
+        0,
+        0
+      ],
+      "phase_power_in_uncast_before": true,
+      "phase_auras": [
+        [
+          500906,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "524897 Effect[2] SPELL_EFFECT_ENERGIZE Rage BasePoints 299 + 1 = 300 tenths = 30 Rage ($/10;s3) (Spell.dbc); Implosion needs the caster aura Demonfire 500906 (CasterAuraSpell), set in both phases."
     }
   ],
   "player_observations": [],
