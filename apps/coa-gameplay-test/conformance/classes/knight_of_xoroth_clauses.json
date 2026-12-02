@@ -75,9 +75,15 @@
     "spell": 300374,
     "clause": "All Fire damage dealt is increased by $s1% to enemies above 80% health.",
     "labels": [
-      "300374 effect_value e0 #0"
+      "300374 behaviour_hit_ratio above80"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p05",
+    "dropped_labels": [
+      "300374 effect_value e0 #0"
+    ]
   },
   {
     "spell": 300375,
@@ -150,9 +156,11 @@
     "spell": 300386,
     "clause": "Forgefiend's Bulwark now also increases your critical strike chance by $s1%.",
     "labels": [
-      "300386 effect_value e0 #0"
+      "300386 behaviour_metric_delta crit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 300387,
@@ -297,9 +305,16 @@
     "spell": 300963,
     "clause": "Increases the all damage dealt by party and raid members by $s1%.",
     "labels": [
-      "300963 effect_value e0 #0"
+      "300963 behaviour_party_stat_ratio",
+      "300963 behaviour_hit_ratio party_damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p08",
+    "dropped_labels": [
+      "300963 effect_value e0 #0"
+    ]
   },
   {
     "spell": 300963,
@@ -310,14 +325,22 @@
   {
     "spell": 301302,
     "clause": "Transforms your Infernal Strike into Shieldgore.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "301302 behaviour_metric_delta transform"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 301302,
     "clause": "Generates 2 Demonfire",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "301302 behaviour_metric_delta demonfire"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 301302,
@@ -355,9 +378,15 @@
     "spell": 301358,
     "clause": "Increases the critical strike chance of Seeking Flame by $s1%.",
     "labels": [
-      "301358 effect_value e0 #0"
+      "301358 behaviour_metric_delta crit_seeking_flame"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p02",
+    "dropped_labels": [
+      "301358 effect_value e0 #0"
+    ]
   },
   {
     "spell": 302548,
@@ -420,17 +449,29 @@
     "spell": 500004,
     "clause": "Increases your attack power by $s1% of your Intellect",
     "labels": [
-      "500004 effect_value e0 #0"
+      "500004 behaviour_metric_delta ap_int"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p02",
+    "dropped_labels": [
+      "500004 effect_value e0 #0"
+    ]
   },
   {
     "spell": 500004,
     "clause": "and your spell damage by $s2% of your Strength.",
     "labels": [
-      "500004 effect_value e1 #1"
+      "500004 behaviour_metric_delta sp_str"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p02",
+    "dropped_labels": [
+      "500004 effect_value e1 #1"
+    ]
   },
   {
     "spell": 501490,
@@ -444,9 +485,13 @@
     "spell": 501490,
     "clause": "and generating $/10;800605s3 Rage.",
     "labels": [
-      "501490 effect_value 800605e2 #1"
+      "501490 effect_value 800605e2 #1",
+      "501490 behaviour_metric_delta rage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p04"
   },
   {
     "spell": 500551,
@@ -480,15 +525,25 @@
     "spell": 501505,
     "clause": "and generating $/10;S3 Rage.",
     "labels": [
-      "501505 effect_value e2 #2"
+      "501505 effect_value e2 #2",
+      "501505 behaviour_metric_delta rage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p04"
   },
   {
     "spell": 520008,
     "clause": "Abilities that spend Demonfire now refund 1 Demonfire when used with at least 4 stacks.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "520008 behaviour_metric_delta refund_4",
+      "520008 behaviour_metric_delta refund_3"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p06"
   },
   {
     "spell": 520290,
@@ -502,11 +557,18 @@
     "spell": 520294,
     "clause": "Consume all of your Demon's Blood to become a juggernaut, reducing all damage taken by $s1% for $d.",
     "labels": [
-      "520294 effect_value e0 #0",
       "520294 aura_amount e0 #0",
-      "520294 aura_duration_ms #1"
+      "520294 aura_duration_ms #1",
+      "520294 behaviour_hit_ratio damage_taken"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p08",
+    "dropped_labels": [
+      "520294 effect_value e0 #0"
+    ],
+    "reason": "effect_value e0 is not measured by the generator for this multi-effect aura; the -30% damage taken is read by the hit_ratio entry damage_taken (0.70 over 10 trials per arm, Demon's Blood 1 stack). The other labels (aura_amount e0, aura_duration_ms) are ok in the C0 compare."
   },
   {
     "spell": 520294,
@@ -538,8 +600,16 @@
   {
     "spell": 520295,
     "clause": "Usable while incapacitated, banished, or polymorphed.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "520295 behaviour_metric_delta usable_stunned",
+      "520295 behaviour_metric_delta usable_incapacitated",
+      "520295 behaviour_metric_delta usable_banished",
+      "520295 behaviour_metric_delta usable_polymorphed"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p08"
   },
   {
     "spell": 520296,
@@ -551,14 +621,24 @@
   {
     "spell": 520296,
     "clause": "Unleash Pestilence now triggers no cooldown on it's first use.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "520296 behaviour_metric_delta first_use"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p07"
   },
   {
     "spell": 520296,
     "clause": "Unleash Pestilence can only be reset this way once every 30 sec.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "520296 behaviour_metric_delta once_per_30"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p07"
   },
   {
     "spell": 520372,
@@ -603,9 +683,11 @@
     "spell": 524897,
     "clause": "and generating $/10;s3 Rage.",
     "labels": [
-      "524897 effect_value e2 #2"
+      "524897 behaviour_metric_delta rage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 524897,
@@ -618,8 +700,16 @@
   {
     "spell": 524913,
     "clause": "Your next 5 (1 vs players) Skulltaker or Warbringer is guaranteed to critically strike for 100% (25% vs players) increased damage.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "524913 behaviour_metric_delta charges",
+      "524913 behaviour_metric_delta all_crit",
+      "524913 behaviour_metric_delta no_plain",
+      "524913 behaviour_hit_ratio damage"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p16"
   },
   {
     "spell": 524913,
@@ -641,24 +731,42 @@
     "spell": 524920,
     "clause": "and increasing your Armor penetration by $s2% while active.",
     "labels": [
+      "524920 behaviour_hit_ratio armor_penetration"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p18",
+    "dropped_labels": [
       "524920 effect_value e1 #1",
       "524920 aura_amount e1 #1"
-    ],
-    "kind": "claim"
+    ]
   },
   {
     "spell": 524920,
     "clause": "Lasts for $n attacks.",
     "labels": [
-      "524920 effect_value #2"
+      "524920 behaviour_metric_delta charges_df1"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p18",
+    "dropped_labels": [
+      "524920 effect_value #2"
+    ]
   },
   {
     "spell": 524920,
     "clause": "Lasts for 1 additional attack per Demonfire consumed.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "524920 behaviour_metric_delta charges_df1",
+      "524920 behaviour_metric_delta charges_df3"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p18"
   },
   {
     "spell": 524922,
@@ -686,16 +794,24 @@
   {
     "spell": 560633,
     "clause": "When you use an ability that consumes Demonfire with 6 stacks, you now unleash your active Pestilence at half of their effectiveness.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "560633 behaviour_metric_delta unleash_cast",
+      "560633 behaviour_metric_delta unleash_cast_5"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p10"
   },
   {
     "spell": 560655,
     "clause": "Increases your block value by $s1%.",
     "labels": [
-      "560655 effect_value e0 #0"
+      "560655 behaviour_metric_delta block_value"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 560655,
@@ -732,8 +848,13 @@
   {
     "spell": 570727,
     "clause": "Transforms your Flames of Xoroth into Warbringer.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "570727 behaviour_metric_delta transform"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03"
   },
   {
     "spell": 570727,
@@ -865,8 +986,14 @@
   {
     "spell": 680216,
     "clause": "Casting Unleash Pestilence now removes all active movement impairing effects from you.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "680216 behaviour_metric_delta removes_slow",
+      "680216 behaviour_metric_delta removes_root"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p09"
   },
   {
     "spell": 680300,
@@ -980,8 +1107,13 @@
   {
     "spell": 704452,
     "clause": "Casting Flames of Xoroth with 6 Demonfire now calls down a Rain of Chaos.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "704452 behaviour_metric_delta rain_cast"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p14"
   },
   {
     "spell": 704452,
@@ -1060,16 +1192,27 @@
     "spell": 704957,
     "clause": "Damaging abilities that spend Demonfire now increase the damage and cost of your next 2 Gores by $681184s1% for $681184d.",
     "labels": [
+      "704957 behaviour_metric_delta charges"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p14",
+    "dropped_labels": [
       "704957 effect_value 681184e0 #0",
       "704957 spell_duration 681184 #1"
-    ],
-    "kind": "claim"
+    ]
   },
   {
     "spell": 704957,
     "clause": "At the end of the duration, or when all stacks are consumed, you instantly cast Meatsaw free of cost.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "704957 behaviour_metric_delta meatsaw"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p14"
   },
   {
     "spell": 704958,
@@ -1091,17 +1234,31 @@
     "spell": 704959,
     "clause": "Increases your critical strike rating by $s1% of your Intellect",
     "labels": [
-      "704959 effect_value e0 #0"
+      "704959 behaviour_metric_delta crit_rating_melee",
+      "704959 behaviour_metric_delta crit_rating_ranged",
+      "704959 behaviour_metric_delta crit_rating_spell"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p02",
+    "dropped_labels": [
+      "704959 effect_value e0 #0"
+    ]
   },
   {
     "spell": 704959,
     "clause": "and your spell hit chance by $s2%.",
     "labels": [
-      "704959 effect_value e1 #1"
+      "704959 behaviour_metric_delta hit_spell"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p02",
+    "dropped_labels": [
+      "704959 effect_value e1 #1"
+    ]
   },
   {
     "spell": 704961,
@@ -1172,18 +1329,21 @@
     "spell": 704972,
     "clause": "Increases your Fire damage dealt by $s1%",
     "labels": [
-      "704972 effect_value e0 #0"
+      "704972 behaviour_hit_ratio fire"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 704972,
     "clause": "and dealing Fire damage increases the enemy spell damage taken by $572860s1% for $572860d.",
     "labels": [
-      "704972 effect_value 572860e0 #1",
-      "704972 spell_duration 572860 #2"
+      "704972 behaviour_hit_ratio debuff"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 704973,
@@ -1244,9 +1404,13 @@
     "spell": 704986,
     "clause": "Increases the damage dealt by Skulltaker, Flames of Xoroth, and Meatsaw by $s1%.",
     "labels": [
-      "704986 effect_value e0 #0"
+      "704986 behaviour_hit_ratio meatsaw",
+      "704986 behaviour_hit_ratio skulltaker",
+      "704986 behaviour_hit_ratio flames"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 704987,
@@ -1276,9 +1440,15 @@
     "spell": 704989,
     "clause": "Increases the duration of Hellmaw by $/1000;s1 sec.",
     "labels": [
-      "704989 effect_value e0 #0"
+      "704989 behaviour_metric_delta hellmaw_lasts"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p07",
+    "dropped_labels": [
+      "704989 effect_value e0 #0"
+    ]
   },
   {
     "spell": 704991,
@@ -1300,25 +1470,44 @@
     "spell": 704992,
     "clause": "Increases your melee haste by $s1%",
     "labels": [
-      "704992 effect_value e0 #0"
+      "704992 behaviour_metric_delta haste"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03",
+    "dropped_labels": [
+      "704992 effect_value e0 #0"
+    ]
   },
   {
     "spell": 704992,
     "clause": "and reduces the duration of root effects against you by $s2%.",
     "labels": [
-      "704992 effect_value e1 #1"
+      "704992 behaviour_duration_ratio root",
+      "704992 behaviour_expiry root"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03",
+    "dropped_labels": [
+      "704992 effect_value e1 #1"
+    ]
   },
   {
     "spell": 704994,
     "clause": "Increases the attack power of all party and raid members $s1%.",
     "labels": [
-      "704994 effect_value e0 #0"
+      "704994 behaviour_party_stat_ratio"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03",
+    "dropped_labels": [
+      "704994 effect_value e0 #0"
+    ]
   },
   {
     "spell": 704994,
@@ -1338,9 +1527,15 @@
     "spell": 704999,
     "clause": "Increases your Intellect by $s1%",
     "labels": [
-      "704999 effect_value e0 #0"
+      "704999 behaviour_metric_delta intellect"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p04",
+    "dropped_labels": [
+      "704999 effect_value e0 #0"
+    ]
   },
   {
     "spell": 704999,
@@ -1354,15 +1549,30 @@
     "spell": 705000,
     "clause": "Increases the critical strike chance of abilities that spend Demonfire by $s1%.",
     "labels": [
-      "705000 effect_value e0 #0"
+      "705000 behaviour_metric_delta crit_skulltaker",
+      "705000 behaviour_metric_delta crit_flames",
+      "705000 behaviour_metric_delta crit_melt",
+      "705000 behaviour_metric_delta crit_seeking_flame_none",
+      "705000 behaviour_metric_delta crit_sever_none"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p10",
+    "dropped_labels": [
+      "705000 effect_value e0 #0"
+    ]
   },
   {
     "spell": 705005,
     "clause": "Casting $?s800710[Brimstone Bludgeon][Sever] now removes the cost of your next Infernal Strike.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "705005 behaviour_metric_delta free_strike"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p06"
   },
   {
     "spell": 705008,
@@ -1447,16 +1657,27 @@
   {
     "spell": 706331,
     "clause": "Damaging abilities that spend Demonfire now refresh a charge of Gore.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "706331 behaviour_metric_delta gore_charge"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p07"
   },
   {
     "spell": 706501,
     "clause": "Damage dealt by Meatsaw now ignores $s1% of the target's Armor.",
     "labels": [
-      "706501 effect_value e0 #0"
+      "706501 behaviour_hit_ratio ignores_armor"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p18",
+    "dropped_labels": [
+      "706501 effect_value e0 #0"
+    ]
   },
   {
     "spell": 706502,
@@ -1486,9 +1707,16 @@
     "spell": 706502,
     "clause": "Annihilate up to $i enemies in a frontal cone,",
     "labels": [
+      "504581 targets behaviour_fixed_count"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p09",
+    "dropped_labels": [
       "706502 effect_value #3"
     ],
-    "kind": "claim"
+    "reason": "unmodelled: the clause belongs to the Annihilation 504581 tooltip pulled into 706502 (MaxAffectedTargets 10, not a value token); the count is read by the fixed_count entry 504581 targets (primary plus 9, a tenth candidate unhit)."
   },
   {
     "spell": 706502,
@@ -1502,8 +1730,13 @@
   {
     "spell": 706502,
     "clause": "and generating 4 Demonfire.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "504581 behaviour_metric_delta demonfire"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p09"
   },
   {
     "spell": 706502,
@@ -1537,9 +1770,11 @@
     "spell": 706564,
     "clause": "Increases your armor value from items by $s2%",
     "labels": [
-      "706564 effect_value e1 #0"
+      "706564 behaviour_metric_delta armor"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 706564,
@@ -1579,17 +1814,22 @@
     "spell": 706569,
     "clause": "Each Hellfire Imp active now increases your chance to block by $302546s1%.",
     "labels": [
-      "706569 effect_value 302546e0 #0"
+      "706569 behaviour_metric_delta imps1",
+      "706569 behaviour_metric_delta imps2"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 706569,
     "clause": "In addition, increases your chance to block by $s2% at all times.",
     "labels": [
-      "706569 effect_value e1 #1"
+      "706569 behaviour_metric_delta block"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 707345,
@@ -1622,9 +1862,11 @@
     "spell": 706754,
     "clause": "Your Call: Hellfire Imp now summons $s1 additional imps.",
     "labels": [
-      "706754 effect_value e0 #0"
+      "706754 behaviour_metric_delta imps"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 706755,
@@ -1684,17 +1926,21 @@
     "spell": 707028,
     "clause": "Reduces the cooldown of Implosion by $/1000;s1 sec.",
     "labels": [
-      "707028 effect_value e0 #0"
+      "707028 behaviour_metric_delta cooldown"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 707232,
     "clause": "Your Suffuse now increases your movement speed by $s1%.",
     "labels": [
-      "707232 effect_value e0 #0"
+      "707232 behaviour_metric_delta speed"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 707388,
@@ -1722,16 +1968,28 @@
   {
     "spell": 707390,
     "clause": "Critical strikes with Gore now generate 1 additional Demonfire.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "707390 behaviour_metric_delta crit_gore",
+      "707390 behaviour_metric_delta plain_gore"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p08"
   },
   {
     "spell": 707515,
     "clause": "While Hellfire Form is active, your Seeking Flame now has no cooldown and deals $s2% more damage.",
     "labels": [
-      "707515 effect_value e1 #0"
+      "707515 behaviour_hit_ratio form_damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p11",
+    "dropped_labels": [
+      "707515 effect_value e1 #0"
+    ]
   },
   {
     "spell": 707614,
@@ -1780,17 +2038,30 @@
     "spell": 707745,
     "clause": "Increases your melee haste by $s1%",
     "labels": [
-      "707745 effect_value e0 #0"
+      "707745 behaviour_metric_delta haste"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03",
+    "dropped_labels": [
+      "707745 effect_value e0 #0"
+    ]
   },
   {
     "spell": 707745,
     "clause": "and reduces the duration of root effects against you by $s2%.",
     "labels": [
-      "707745 effect_value e1 #1"
+      "707745 behaviour_duration_ratio root",
+      "707745 behaviour_expiry root"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03",
+    "dropped_labels": [
+      "707745 effect_value e1 #1"
+    ]
   },
   {
     "spell": 707835,
@@ -1804,41 +2075,64 @@
     "spell": 707836,
     "clause": "Each Hellfire Imp active now increases your chance to block by $302546s2%.",
     "labels": [
-      "707836 effect_value 302546e1 #0"
+      "707836 behaviour_metric_delta imps1",
+      "707836 behaviour_metric_delta imps2"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 707836,
     "clause": "In addition, increases your chance to block by $s2% at all times.",
     "labels": [
-      "707836 effect_value e1 #1"
+      "707836 behaviour_metric_delta block"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 707837,
     "clause": "Increases your Intellect by $s1%",
     "labels": [
-      "707837 effect_value e0 #0"
+      "707837 behaviour_metric_delta intellect"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p04",
+    "dropped_labels": [
+      "707837 effect_value e0 #0"
+    ]
   },
   {
     "spell": 707837,
     "clause": "and reduces the Rage cost of Infernal Strike by $/10;s2.",
     "labels": [
-      "707837 effect_value e1 #1"
+      "707837 behaviour_metric_delta rage_cost"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p04",
+    "dropped_labels": [
+      "707837 effect_value e1 #1"
+    ]
   },
   {
     "spell": 707838,
     "clause": "Increases the duration of Hellmaw by $/1000;s1 sec.",
     "labels": [
-      "707838 effect_value e0 #0"
+      "707838 behaviour_metric_delta hellmaw_lasts"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p07",
+    "dropped_labels": [
+      "707838 effect_value e0 #0"
+    ]
   },
   {
     "spell": 707839,
@@ -1909,28 +2203,50 @@
   {
     "spell": 803900,
     "clause": "Deals increased damage per Demonfire consumed.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "803900 behaviour_hit_ratio demonfire"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p05"
   },
   {
     "spell": 800169,
     "clause": "Taunts an enemy target to attack you.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "800169 behaviour_metric_delta taunt"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p05"
   },
   {
     "spell": 578119,
     "clause": "Generates 2 Demonfire",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "578119 behaviour_metric_delta demonfire"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p02"
   },
   {
     "spell": 578119,
     "clause": "Quickly swing a massive blade at up to $i nearby enemies,",
     "labels": [
+      "578119 targets behaviour_fixed_count"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p08",
+    "dropped_labels": [
       "578119 effect_value #0"
     ],
-    "kind": "claim"
+    "reason": "unmodelled: $i is MaxAffectedTargets 5, not a value token; the count is read by the fixed_count entry 578119 targets (primary plus 4, a sixth candidate unhit)."
   },
   {
     "spell": 578119,
@@ -1944,8 +2260,14 @@
   {
     "spell": 800702,
     "clause": "While above 75% health, all direct Physical damage dealt will grant a stack of Hellknight.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "800702 behaviour_metric_delta stack_high",
+      "800702 behaviour_metric_delta stack_low"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p06"
   },
   {
     "spell": 800702,
@@ -1982,14 +2304,24 @@
   {
     "spell": 800710,
     "clause": "Transforms your Sever into Brimstone Bludgeon.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "800710 behaviour_metric_delta transform"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p01"
   },
   {
     "spell": 800710,
     "clause": "Generates 1 Demonfire",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "520005 behaviour_metric_delta generates_demonfire"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p10"
   },
   {
     "spell": 800710,
@@ -2002,8 +2334,13 @@
   {
     "spell": 800710,
     "clause": "Unleashes your active Pestilence to trigger a powerful effect.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "520005 behaviour_metric_delta unleash_cast"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p10"
   },
   {
     "spell": 800710,
@@ -2014,8 +2351,13 @@
   {
     "spell": 800997,
     "clause": "Melee Physical damage dealt now generates a stack of Demon's Blood.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "800997 behaviour_metric_delta blood_per_hit"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p07"
   },
   {
     "spell": 801002,
@@ -2026,8 +2368,13 @@
   {
     "spell": 501518,
     "clause": "Generates 2 Demonfire",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "501518 behaviour_metric_delta demonfire"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p02"
   },
   {
     "spell": 501518,
@@ -2041,8 +2388,13 @@
   {
     "spell": 801042,
     "clause": "Consume the target corpse, generating 20 Rage",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "801042 behaviour_metric_delta rage"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p05"
   },
   {
     "spell": 801042,
@@ -2058,20 +2410,35 @@
   {
     "spell": 801042,
     "clause": "Once a corpse has been flayed, it cannot be flayed again.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "801042 behaviour_metric_delta once"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p05"
   },
   {
     "spell": 801042,
     "clause": "Cannot be used in combat.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "801042 behaviour_metric_delta in_combat"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p09"
   },
   {
     "spell": 801042,
     "clause": "Only usable on Humanoids, Beasts, or Demons.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "801042 behaviour_metric_delta elemental"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p05"
   },
   {
     "spell": 801053,
@@ -2115,8 +2482,13 @@
   {
     "spell": 573448,
     "clause": "Deals increased damage per Demonfire consumed.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "573448 behaviour_hit_ratio demonfire"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p05"
   },
   {
     "spell": 573448,
@@ -2148,9 +2520,16 @@
     "spell": 801063,
     "clause": "Lasts $/1000;500906s3 sec for each Demonfire consumed.",
     "labels": [
+      "801063 behaviour_metric_delta duration_per_demonfire"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p09",
+    "dropped_labels": [
       "801063 effect_value 500906e2 #2"
     ],
-    "kind": "claim"
+    "reason": "not measured as a value: the 3 s per Demonfire is read as the duration of the heal aura 801064 after a cast with 3 Demonfire (9000 ms within 300 ms, metric aura_duration_ms, evidence class data)."
   },
   {
     "spell": 801063,
@@ -2174,9 +2553,17 @@
     "spell": 801067,
     "clause": "Imprison a Demon for $d (6 sec vs players), banishing them, preventing all action, and making them invulnerable to all spells and attacks.",
     "labels": [
+      "801067 behaviour_metric_delta applied",
+      "801067 behaviour_metric_delta duration"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p11",
+    "dropped_labels": [
       "801067 aura_duration_ms #0"
     ],
-    "kind": "claim"
+    "reason": "unmodelled for the two-part 'for $d (6 sec vs players)' clause; the creature duration is read by the duration entry (30000 ms within 1500 ms on a level 15 Demon) and the application by the applied entry. The 6 s against players is not read."
   },
   {
     "spell": 801067,
@@ -2303,10 +2690,16 @@
     "spell": 802615,
     "clause": "Infernal Strike now grants you a stack of Xorothian Fury, increasing the chance for your next Skulltaker within $802617d to critically strike by $802617s1% per stack,",
     "labels": [
+      "802615 behaviour_metric_delta fury_stack"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p13",
+    "dropped_labels": [
       "802615 spell_duration 802617 #0",
       "802615 effect_value 802617e0 #1"
-    ],
-    "kind": "claim"
+    ]
   },
   {
     "spell": 802615,
@@ -2317,8 +2710,13 @@
   {
     "spell": 802615,
     "clause": "Additionally, using Skulltaker with 6 stacks of Demonfire grants you Xorothian Rage,",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "802615 behaviour_metric_delta rage_aura"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p13"
   },
   {
     "spell": 802615,
@@ -2332,10 +2730,16 @@
     "spell": 802619,
     "clause": "Hellmaw causes a Hellfire Explosion at the end of its duration, dealing additional Fire damage to all nearby enemies within $802620a1 yards equal to $s1% of the periodic damage dealt over the duration.",
     "labels": [
+      "802619 behaviour_metric_delta maw_explosion"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p15",
+    "dropped_labels": [
       "802619 effect_radius 802620e0 #0",
       "802619 effect_value e0 #1"
-    ],
-    "kind": "claim"
+    ]
   },
   {
     "spell": 803185,
@@ -2493,9 +2897,12 @@
     "spell": 804013,
     "clause": "Each time a Hellfire Imp dies, you reduce the cooldown of Sacrificial Circle by $/1000;804012s1 sec",
     "labels": [
-      "804013 effect_value 804012e0 #0"
+      "804013 behaviour_metric_delta circle1",
+      "804013 behaviour_metric_delta circle2"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 804013,
@@ -2509,17 +2916,21 @@
     "spell": 804014,
     "clause": "Your Demon's Blood can now stack $s1 additional times",
     "labels": [
-      "804014 effect_value e0 #0"
+      "804014 behaviour_metric_delta stacks"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 804014,
     "clause": "and each stack now increases the absorption amount of Black Shield by $s2%.",
     "labels": [
-      "804014 effect_value e1 #1"
+      "804014 behaviour_metric_delta shield_stack"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 804168,
@@ -2534,9 +2945,17 @@
     "spell": 804168,
     "clause": "forcing it to do your bidding for $d (8 sec vs players).",
     "labels": [
+      "804168 behaviour_metric_delta applied",
+      "804168 behaviour_metric_delta duration"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p11",
+    "dropped_labels": [
       "804168 aura_duration_ms #1"
     ],
-    "kind": "claim"
+    "reason": "unmodelled for the two-part 'for $d (8 sec vs players)' clause; the creature duration is read by the duration entry (300000 ms within 1500 ms on a level 15 Demon) and the application by the applied entry. The 8 s against players is not read."
   },
   {
     "spell": 804168,
@@ -2600,9 +3019,12 @@
     "spell": 804340,
     "clause": "and increases your Strength by $302573s1%.",
     "labels": [
-      "804340 effect_value 302573e0 #1"
+      "804340 behaviour_metric_delta strength1",
+      "804340 behaviour_metric_delta strength2"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 804345,
@@ -2655,9 +3077,11 @@
     "spell": 804354,
     "clause": "and increases its damage by $s1%.",
     "labels": [
-      "804354 effect_value e0 #1"
+      "804354 behaviour_hit_ratio damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 804683,
@@ -2853,10 +3277,11 @@
     "spell": 804879,
     "clause": "increasing their damage dealt by $s1%.",
     "labels": [
-      "804879 effect_value e0 #2",
-      "804879 aura_amount e0 #2"
+      "804879 behaviour_hit_ratio damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 804879,
@@ -2871,33 +3296,41 @@
     "spell": 804879,
     "clause": "and total health increased by $s3% while this effect is active on them.",
     "labels": [
-      "804879 effect_value e2 #4",
-      "804879 aura_amount e2 #4"
+      "804879 behaviour_metric_delta imp_health"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 804883,
     "clause": "Generates 2 Demonfire",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "804883 behaviour_metric_delta demonfire"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 804883,
     "clause": "Beckon $805966s1 Hellfire Imp$?s706754[s][] to aid you in battle for $805966d",
     "labels": [
-      "804883 effect_value 805966e0 #0",
-      "804883 spell_duration 805966 #1"
+      "804883 behaviour_metric_delta imp"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 804883,
     "clause": "and generate $/10;S3 Rage.",
     "labels": [
-      "804883 effect_value e2 #2"
+      "804883 behaviour_metric_delta rage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 804883,
@@ -2950,27 +3383,45 @@
     "spell": 805074,
     "clause": "Costs $/10;805916s2 less Rage for each active Hellfire Imp.",
     "labels": [
-      "805074 effect_value 805916e1 #5"
+      "805074 behaviour_metric_delta spent1",
+      "805074 behaviour_metric_delta spent2"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 680944,
     "clause": "2 Charges,",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "680944 behaviour_charge_recharge"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p01"
   },
   {
     "spell": 680944,
     "clause": "8 sec recharge",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "680944 behaviour_charge_recharge"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p01"
   },
   {
     "spell": 680944,
     "clause": "Generates 1 Demonfire",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "680944 behaviour_metric_delta generates_demonfire"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p01"
   },
   {
     "spell": 680944,
@@ -2984,8 +3435,13 @@
   {
     "spell": 805669,
     "clause": "Embrace your inner demon, instantly generating 6 stacks of Demonfire",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "805669 behaviour_metric_delta demonfire"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p02"
   },
   {
     "spell": 805669,
@@ -2998,8 +3454,13 @@
   {
     "spell": 560668,
     "clause": "Generates 2 Demonfire",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "560668 behaviour_metric_delta generates_demonfire"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p11"
   },
   {
     "spell": 560668,
@@ -3021,9 +3482,11 @@
     "spell": 805677,
     "clause": "healing you $s2% of your maximum health,",
     "labels": [
-      "805677 effect_value e1 #1"
+      "805677 behaviour_metric_delta heal_max_health"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 805677,
@@ -3057,17 +3520,32 @@
     "spell": 805679,
     "clause": "Consume all of your Demon's Blood stacks to create a demonic shield that absorbs ${$805680m1+$805680ppl1} damage,",
     "labels": [
+      "805679 behaviour_taken_hit absorb_1_stacks"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p10",
+    "dropped_labels": [
       "805679 effect_value 805680e0 #0"
     ],
-    "kind": "claim"
+    "reason": "not measured as a value: the absorb is read as the amount the shield absorbs (1032 for one stack, taken_hit absorb judge) and as the aura amount for five stacks (1720), both equal to (500 + 8 x (60 - 15)) x (1 + 0.2 x stacks), the tooltip total $805680m1+$805680ppl1 times the stack scaling."
   },
   {
     "spell": 805679,
     "clause": "increased by $800999s3% per Demon's Blood stack,",
     "labels": [
+      "805679 behaviour_taken_hit absorb_1_stacks",
+      "805679 behaviour_metric_delta amount_5_stacks"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p10",
+    "dropped_labels": [
       "805679 effect_value 800999e2 #1"
     ],
-    "kind": "claim"
+    "reason": "not measured as a value: the 20% per stack is read through the one-stack absorb (1032 = 860 x 1.2) and the five-stack aura amount (1720 = 860 x 2.0)."
   },
   {
     "spell": 805679,
@@ -3081,10 +3559,16 @@
     "spell": 805693,
     "clause": "Casting Skulltaker with 6 Demonfire stacks now causes your next Hellmaw within $520021d to tick $520021s1% faster",
     "labels": [
+      "805693 behaviour_metric_delta steel_aura"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p13",
+    "dropped_labels": [
       "805693 spell_duration 520021 #0",
       "805693 effect_value 520021e0 #1"
-    ],
-    "kind": "claim"
+    ]
   },
   {
     "spell": 805693,
@@ -3106,20 +3590,33 @@
     "spell": 805696,
     "clause": "Enter your Hellfire Form, increasing your Fire damage dealt by $s1%",
     "labels": [
+      "805696 behaviour_hit_ratio fire_damage"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03",
+    "dropped_labels": [
       "805696 effect_value e0 #0",
       "805696 aura_amount e0 #0"
-    ],
-    "kind": "claim"
+    ]
   },
   {
     "spell": 805696,
     "clause": "and Fire critical strike chance by $s2% for $d.",
     "labels": [
-      "805696 effect_value e1 #1",
-      "805696 aura_amount e1 #1",
+      "805696 behaviour_metric_delta crit_fire",
       "805696 aura_duration_ms #2"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03",
+    "dropped_labels": [
+      "805696 effect_value e1 #1",
+      "805696 aura_amount e1 #1"
+    ],
+    "reason": "Kept data labels 805696 aura_duration_ms #2 are ok in the C0 compare and not rejudged here: the integrator confirms them at the re-audit. "
   },
   {
     "spell": 805697,
@@ -3240,8 +3737,12 @@
   {
     "spell": 807587,
     "clause": "Transforms your Flames of Xoroth into Hellfire Bellows.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "807587 behaviour_metric_delta transform"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 807587,
