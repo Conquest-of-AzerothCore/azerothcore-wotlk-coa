@@ -213,13 +213,11 @@ int main()
     static_assert(RaidRelease::MaxClassicLootItemLevel(RaidRelease::StageAhnQiraj) == 98);
     static_assert(RaidRelease::MaxClassicLootItemLevel(RaidRelease::StageNaxxramas) == 0xFFFFFFFFu);
 
-    static_assert(RaidRelease::IsBloodforgedDescription("@|cFFCC0000Bloodforged|r@"));
-    static_assert(RaidRelease::IsBloodforgedDescription("@|cFFCC0000Heroic Bloodforged|r@"));
-    static_assert(!RaidRelease::IsBloodforgedDescription("@Heroic Molten Core@"));
-
     static_assert(RaidRelease::ItemRequiredStageFromDescription("") == 0);
     static_assert(RaidRelease::ItemRequiredStageFromDescription("@Worldforged@") == 0);
+    static_assert(RaidRelease::ItemRequiredStageFromDescription("@Heroic@") == RaidRelease::StageHeroicDungeons);
     static_assert(RaidRelease::ItemRequiredStageFromDescription("@Heroic Dungeon@") == RaidRelease::StageHeroicDungeons);
+    static_assert(RaidRelease::ItemRequiredStageFromDescription("@Mythic@") == RaidRelease::StageMythicDungeons);
     static_assert(RaidRelease::ItemRequiredStageFromDescription("@Mythic Dungeon@") == RaidRelease::StageMythicDungeons);
     static_assert(RaidRelease::ItemRequiredStageFromDescription("@Mythic 1@") == RaidRelease::StageMythicDungeons);
     static_assert(RaidRelease::ItemRequiredStageFromDescription("@Mythic 40@") == RaidRelease::StageMythicDungeons);
@@ -243,6 +241,9 @@ int main()
     static_assert(RaidRelease::SpecialRaidItemStage(17204) == RaidRelease::StageMoltenCore);
     static_assert(RaidRelease::SpecialRaidItemStage(18563) == RaidRelease::StageMoltenCore);
     static_assert(RaidRelease::SpecialRaidItemStage(18564) == RaidRelease::StageMoltenCore);
+    static_assert(RaidRelease::SpecialRaidItemStage(217204) == RaidRelease::StageMoltenCore);
+    static_assert(RaidRelease::SpecialRaidItemStage(318564) == RaidRelease::StageMoltenCore);
+    static_assert(RaidRelease::SpecialRaidItemStage(1317204) == RaidRelease::StageMoltenCore);
     static_assert(RaidRelease::SpecialRaidItemStage(21232) == RaidRelease::StageAhnQiraj);
     static_assert(RaidRelease::SpecialRaidItemStage(21237) == RaidRelease::StageAhnQiraj);
     static_assert(RaidRelease::SpecialRaidItemStage(11885) == 0);

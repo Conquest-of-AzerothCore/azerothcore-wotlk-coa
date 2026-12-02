@@ -71,8 +71,10 @@ namespace ManastormReleaseStage
         uint32 itemClass, uint32 inventoryType, uint32 quality, uint32 requiredLevel,
         uint32 itemLevel, uint32 effectiveStage)
     {
-        if (requiredLevel > 60 || effectiveStage >= RaidRelease::AllReleased)
+        if (effectiveStage >= RaidRelease::AllReleased)
             return true;
+        if (requiredLevel > 60)
+            return false;
 
         uint32 const requiredStage = ClassicItemRequiredStage(itemEntry, description);
         bool const combatGear = RaidRelease::IsClassicCombatGear(itemClass, inventoryType, quality, requiredLevel);

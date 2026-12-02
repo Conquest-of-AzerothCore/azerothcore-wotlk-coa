@@ -112,7 +112,7 @@ public:
         if (!dead || !Worldforged::IsUnlockCreature(dead->GetEntry()))
             return;
 
-        Map* map = dead->GetMap();
+        Map* map = dead->FindMap();
         if (!map || !map->IsRaid() || map->IsScriptedPrivateInstance())
             return;
 

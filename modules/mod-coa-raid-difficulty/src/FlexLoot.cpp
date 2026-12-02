@@ -100,9 +100,9 @@ namespace
                 return;
 
             auto refIt = g_tokenRefByEntry.end();
-            if (Creature const* creature = lootOwner->GetMap()->GetCreature(loot->sourceWorldObjectGUID))
+            if (Creature const* creature = map->GetCreature(loot->sourceWorldObjectGUID))
             {
-                uint8 const mode = uint8(lootOwner->GetMap()->GetSpawnMode());
+                uint8 const mode = uint8(map->GetSpawnMode());
                 uint32 const baseEntry = creature->GetEntry() % 100000;
                 uint32 const difficultyEntry = baseEntry + uint32(mode) * 100000;
                 refIt = g_tokenRefByEntry.find(difficultyEntry);
@@ -111,7 +111,7 @@ namespace
             if (refIt == g_tokenRefByEntry.end())
                 return;
 
-            uint32 const bonusRolls = coa_flex::BonusTokenRolls(lootOwner->GetMap());
+            uint32 const bonusRolls = coa_flex::BonusTokenRolls(map);
             if (!bonusRolls)
                 return;
 

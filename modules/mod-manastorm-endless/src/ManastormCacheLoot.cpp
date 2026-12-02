@@ -281,6 +281,7 @@ namespace
         {
             if (player && item && IsManastormCacheLockedByReleaseStage(item->GetEntry()))
             {
+                player->SendEquipError(EQUIP_ERR_CANT_DO_RIGHT_NOW, item, nullptr);
                 player->SendSystemMessage("This Manastorm Cache is not released yet.");
                 return true;
             }
@@ -310,6 +311,8 @@ namespace
             if (!player || !item || !IsManastormCacheLockedByReleaseStage(item->GetEntry()))
                 return true;
 
+            player->SendEquipError(EQUIP_ERR_CANT_DO_RIGHT_NOW, item, nullptr);
+            player->SendLootRelease(item->GetGUID());
             player->SendSystemMessage("This Manastorm Cache is not released yet.");
             return false;
         }

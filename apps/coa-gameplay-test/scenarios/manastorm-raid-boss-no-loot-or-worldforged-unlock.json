@@ -3,6 +3,7 @@
   "name": "Manastorm raid bosses drop no raid loot and grant no Worldforged upgrade unlocks or runes",
   "contract": [
     "Inside a Manastorm private raid instance, BossAI::_Reset() must not restore m_LootMode so a real raid boss such as Magmadar drops zero items and zero gold on death.",
+    "Defeating Ragnaros inside a Manastorm Molten Core private instance (map 409 == MapMoltenCore) must drop zero loot/gold and must not unlock the Worldforged Ragnaros tier.",
     "Defeating Hakkar inside a Manastorm private instance must not grant Hakkar's 2500 Runes of Ascension and must not unlock the Worldforged Hakkar upgrade tier for the account."
   ],
   "timeout_ms": 120000,
@@ -24,6 +25,11 @@
       "action": "add_item",
       "actor": "hero",
       "item": 1388061
+    },
+    {
+      "action": "add_item",
+      "actor": "hero",
+      "item": 1378061
     },
     {
       "action": "add_item",
@@ -98,6 +104,100 @@
       "actor": "hero",
       "metric": "loot_gold",
       "equals": 0
+    },
+    {
+      "action": "summon",
+      "label": "Summon Ragnaros on his canonical Molten Core map inside Manastorm",
+      "actor": "hero",
+      "as": "ms_ragnaros",
+      "entry": 11502,
+      "distance": 5,
+      "unowned": true
+    },
+    {
+      "action": "select",
+      "actor": "hero",
+      "target": "ms_ragnaros"
+    },
+    {
+      "action": "command",
+      "label": "Kill Ragnaros inside Manastorm Molten Core",
+      "actor": "hero",
+      "command": ".die"
+    },
+    {
+      "action": "assert",
+      "label": "Ragnaros falls",
+      "actor": "ms_ragnaros",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 15000
+    },
+    {
+      "action": "loot_nearby",
+      "actor": "hero",
+      "entry": 11502
+    },
+    {
+      "action": "assert",
+      "label": "Ragnaros corpse inside Manastorm holds zero items",
+      "actor": "hero",
+      "metric": "loot_count",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Ragnaros corpse inside Manastorm holds zero gold",
+      "actor": "hero",
+      "metric": "loot_gold",
+      "equals": 0
+    },
+    {
+      "action": "client_packet",
+      "label": "Attempt to upgrade ilvl 64 Rusty Blunderbuss after killing Ragnaros on Manastorm MC",
+      "actor": "hero",
+      "opcode": 1723,
+      "fields": [
+        { "u32": 1380061 },
+        { "u32": 1 }
+      ]
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "Worldforged Ragnaros tier stays locked after a same-map Manastorm kill",
+      "actor": "hero",
+      "metric": "server_packet_contains",
+      "opcode": 1724,
+      "text": "Defeat Ragnaros",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Ragnaros-tier ilvl 70 item was not granted",
+      "actor": "hero",
+      "metric": "item_count",
+      "item": 1380061,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Hakkar-tier ilvl 64 item remains at 1",
+      "actor": "hero",
+      "metric": "item_count",
+      "item": 1378061,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Runes unchanged after Ragnaros kill",
+      "actor": "hero",
+      "metric": "item_count",
+      "item": 375250,
+      "equals": 110000
     },
     {
       "action": "summon",
@@ -183,11 +283,11 @@
     },
     {
       "action": "assert",
-      "label": "Upgraded ilvl 64 item was not granted",
+      "label": "Upgraded ilvl 64 item was not granted by Hakkar",
       "actor": "hero",
       "metric": "item_count",
       "item": 1378061,
-      "equals": 0
+      "equals": 1
     },
     {
       "action": "assert",

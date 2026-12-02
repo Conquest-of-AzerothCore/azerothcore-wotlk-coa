@@ -136,7 +136,7 @@ public:
         if (!item || item->GetEntry() != FireLordCacheEntry)
             return;
 
-        Map* map = player->GetMap();
+        Map* map = player->FindMap();
         if (!map || map->GetId() != MoltenCoreMapId || map->IsScriptedPrivateInstance())
             return;
 

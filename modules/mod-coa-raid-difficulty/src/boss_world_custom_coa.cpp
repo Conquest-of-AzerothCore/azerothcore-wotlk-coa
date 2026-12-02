@@ -416,18 +416,18 @@ namespace
         void JustDied(Unit* killer) override
         {
             custom_world_boss_coa::JustDied(killer);
-            Map* map = me->GetMap();
+            Map* map = me->FindMap();
             if (!map || map->IsScriptedPrivateInstance())
                 return;
             uint32 const raid = map->GetPlayersCountExceptGMs();
             if (LootTemplate const* loot = LootTemplates_Creature.GetLootFor(me->GetCreatureTemplate()->lootid))
             {
-                uint8 const group = me->GetMap()->IsHeroic() ? SETIS_HEROIC_GROUP : SETIS_NORMAL_GROUP;
+                uint8 const group = map->IsHeroic() ? SETIS_HEROIC_GROUP : SETIS_NORMAL_GROUP;
                 Player const* looter = me->GetLootRecipient();
                 for (uint32 i = coa_setis::MinItems; i < coa_setis::LootItems(raid); ++i)
                     loot->Process(me->loot, LootTemplates_Creature, me->GetLootMode(), looter, group);
             }
-            me->GetMap()->DoForAllPlayers([](Player* player)
+            map->DoForAllPlayers([](Player* player)
             {
                 if (player->IsGameMaster())
                     return;

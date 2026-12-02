@@ -140,11 +140,6 @@ constexpr std::string_view LeadingTag(std::string_view description)
     return description.substr(1, end - 1);
 }
 
-constexpr bool IsBloodforgedDescription(std::string_view description)
-{
-    return LeadingTag(description).find("Bloodforged") != std::string_view::npos;
-}
-
 constexpr bool IsNumericMythicTag(std::string_view tag)
 {
     constexpr std::string_view prefix = "Mythic ";
@@ -168,9 +163,9 @@ constexpr std::uint32_t ItemRequiredStageFromDescription(std::string_view descri
     std::string_view const tag = LeadingTag(description);
     if (!tag.empty())
     {
-        if (tag == "Heroic Dungeon")
+        if (tag == "Heroic Dungeon" || tag == "Heroic")
             stage = MaxStage(stage, StageHeroicDungeons);
-        else if (tag == "Mythic Dungeon" || IsNumericMythicTag(tag))
+        else if (tag == "Mythic Dungeon" || tag == "Mythic" || IsNumericMythicTag(tag))
             stage = MaxStage(stage, StageMythicDungeons);
         else if (EndsWith(tag, " Zul'Gurub"))
             stage = MaxStage(stage, StageZulGurub);
@@ -214,6 +209,9 @@ constexpr std::uint32_t SpecialRaidItemStage(std::uint32_t itemId)
         case 17204:
         case 18563:
         case 18564:
+        case 217204:
+        case 318564:
+        case 1317204:
             return StageMoltenCore;
         case 21232:
         case 21237:
