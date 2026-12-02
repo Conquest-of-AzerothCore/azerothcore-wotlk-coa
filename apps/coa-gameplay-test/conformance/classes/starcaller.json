@@ -28929,6 +28929,123 @@
       "expected": 6,
       "wait_ms": 6500,
       "observe_source": "Starfire Barrage 802682 Effect[2] TRIGGER_SPELL 803264 (aura 3 PERIODIC_DAMAGE, EffectAmplitude 500 ms, DurationIndex 27 = 3000 ms: 6 ticks); every tick casts Stars(player, target) (AscensionStarcallerMechanics.cpp:33-39). 802682 has no TargetAuraSpell and no cost; the class script allows it only while Starfire Barrage 572319 is on the caster (AscensionStarcallerAbilities.cpp:167), so 572319 is set on the caster as the precondition fixture in both phases. One real Barrage at the dummy with 823764 on the caster: the number of applications of Scattered Stars 804378 on the dummy over the whole 3000 ms of 803264 is 6, one per 500 ms tick and none from the impact, none in the phase that casts nothing."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 806816,
+      "quote": "Attack with celestial fervor, dealing $s2% Weapon Damage",
+      "trigger_spell": 806816,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "weapon_set": "Warden fixed",
+      "cast_power": 2000,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "wait_ms": 1500,
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "name": "Warden's Blade (200% Weapon Damage on the creature dummy: (40 + 107 / 14 x 3.3 + 1) x 2 reduced by its armor 528)",
+      "variant": "weapon_damage",
+      "label_suffix": "weapon_damage",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 806816,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 121,
+      "tolerance": 1,
+      "observe_source": "Warden's Blade 806816 Effect[0] SPELL_EFFECT_NORMALIZED_WEAPON_DMG (BasePoints 0 + DieSides 1 = 1 flat), Effect[1] SPELL_EFFECT_WEAPON_PERCENT_DAMAGE BasePoints 199 + 1 = 200 ($s2), SchoolMask 1 (physical), no Aspect on the caster so no triggered effect. Fixture weapon chosen for determinism (the Warden fixed staff 600071, 40-40, speed 3000 ms, normalized speed 3.3, as the Pulverizing int_stack entry): the roll is one number. Thundering Strikes 16255 at -100 percent crit: no critical. Expected: weapon roll 40 + attack power 107 / 14 x 3.3 = 65.2 (65), plus the flat 1, times 200 percent = 132 (hits.py script_flat_then_percent_model order: percent after the flat), times 1 - armor_reduction(528, 60, 60) = 0.91241 (mitigation.py: armor / (85 x level + 400), then ratio / (1 + ratio)) = 120.4, 121 (the engine rounds the armor-reduced amount up); nothing is cast in the before phase: 0."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 806816,
+      "quote": "Attack with celestial fervor, dealing $s2% Weapon Damage",
+      "trigger_spell": 806816,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "weapon_set": "Warden fixed",
+      "cast_power": 2000,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "wait_ms": 500,
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "name": "Warden's Blade (precondition: attack power 107 with the fixed staff)",
+      "variant": "weapon_damage_ap",
+      "label_suffix": "weapon_damage_ap",
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 107,
+      "expected": 107,
+      "tolerance": 1,
+      "observe_source": "Precondition read of weapon_damage: the caster's attack power with the fixed staff and the no-crit aura (reference stats 107)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 806816,
+      "quote": "Attack with celestial fervor, dealing $s2% Weapon Damage",
+      "trigger_spell": 806816,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "weapon_set": "Warden fixed",
+      "cast_power": 2000,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "wait_ms": 500,
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "name": "Warden's Blade (precondition: armor 528 of the creature dummy)",
+      "variant": "weapon_damage_armor",
+      "label_suffix": "weapon_damage_armor",
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 528,
+      "expected": 528,
+      "tolerance": 1,
+      "observe_source": "Precondition read of weapon_damage: the armor of the creature dummy (entry 36), 528 (mitigation.REFERENCE_TARGET)."
     }
   ],
   "player_observations": [],
