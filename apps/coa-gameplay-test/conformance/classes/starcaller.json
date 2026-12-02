@@ -11313,6 +11313,339 @@
       "expected": 108.49,
       "player_attack_power": 1000,
       "observe_source": "Aspect of the Stars 803888 Effect[1] aura 231 BasePoints 30, DieSides 1: $m2 = 31. AscensionStarcaller.cpp Aspect(): a successful roll casts Copy(player, target, 800507, Amount(803888, 1, player)), and starcaller_scaling adds the StarcallerCoefficients row {800507, effect 0, spell power 0.10, attack power 0.07} (AscensionStarcallerData.h). One melee swing at the dummy with the Aspect cast at the caster and the roll forced by the +1000% chance modifier of the forced_roll fixture; 823764 on the caster (no resist) and Thundering Strikes 16255 at -100% (no critical strike) in both phases. The damage of 800507 on the dummy is 0 for the swing without the Aspect and, with the caster holding 1000 more attack power (player_attack_power fixture), 31 + 0.07 x 1107 = 108.49 with it: 70 more than strike_damage at the reference attack power 107."
+    },
+    {
+      "kind": "cast_applies_aura",
+      "spell": 804381,
+      "name": "Blanket of Stars (the aura lasts 8 sec)",
+      "variant": "blanket_duration",
+      "label_suffix": "blanket_duration",
+      "quote": "Cover your shield in a blanket of stars for $d,",
+      "expected_ms": 8000,
+      "applied_aura": 804381,
+      "target": "caster",
+      "cast_spell": 804381,
+      "cast_target": "caster",
+      "observe_source": "804381 DurationIndex 31 = 8000 ms ($d). A real Blanket of Stars cast on the caster: the aura is present just before 8000 ms and gone just after it."
+    },
+    {
+      "kind": "cast_applies_aura",
+      "spell": 503639,
+      "name": "Starcovered Night (Blanket of Stars lasts 4 sec longer)",
+      "variant": "blanket_plus4",
+      "label_suffix": "blanket_plus4",
+      "quote": "Increases the duration of Blanket of Stars by $/1000;s1 sec.",
+      "expected_ms": 12000,
+      "applied_aura": 804381,
+      "target": "caster",
+      "cast_spell": 804381,
+      "cast_target": "caster",
+      "observe_source": "503639 Effect[0] aura 107 SPELLMOD_DURATION (misc 1) BasePoints 3999 + 1 = +4000 ms ($s1) on the Blanket of Stars 804381 class mask (DurationIndex 31 = 8000 ms): the aura read from a real cast ends at 8000 ms without the passive and 12000 ms with it.",
+      "control": {
+        "expected_ms": 8000
+      }
+    },
+    {
+      "kind": "cast_applies_aura",
+      "spell": 804385,
+      "name": "Cosmic Crown (Aegis spells last 3 sec longer)",
+      "variant": "aegis_plus3",
+      "label_suffix": "aegis_plus3",
+      "quote": "Increases the duration of Aegis spells by $/1000;s1 sec.",
+      "expected_ms": 13000,
+      "applied_aura": 801126,
+      "target": "caster",
+      "cast_spell": 801126,
+      "cast_target": "caster",
+      "observe_source": "804385 Effect[0] aura 107 SPELLMOD_DURATION (misc 1) BasePoints 2999 + 1 = +3000 ms ($s1) on the Aegis class mask (SpellFamilyFlags[1] 268435456), which Celestial Aegis 801126 carries (DurationIndex 1 = 10000 ms): the aura of a real cast ends at 10000 ms without the passive and 13000 ms with it.",
+      "control": {
+        "expected_ms": 10000
+      }
+    },
+    {
+      "kind": "cast_applies_aura",
+      "spell": 807936,
+      "name": "Cosmic Crown rank 2 (Aegis spells last 6 sec longer)",
+      "variant": "aegis_plus6",
+      "label_suffix": "aegis_plus6",
+      "quote": "Increases the duration of Aegis spells by $/1000;s1 sec.",
+      "expected_ms": 16000,
+      "applied_aura": 801126,
+      "target": "caster",
+      "cast_spell": 801126,
+      "cast_target": "caster",
+      "observe_source": "807936 Effect[0] aura 107 SPELLMOD_DURATION (misc 1) BasePoints 5999 + 1 = +6000 ms ($s1) on the Aegis class mask (SpellFamilyFlags[1] 268435456), which Celestial Aegis 801126 carries (DurationIndex 1 = 10000 ms): the aura of a real cast ends at 10000 ms without the passive and 16000 ms with it.",
+      "control": {
+        "expected_ms": 10000
+      }
+    },
+    {
+      "spell": 680779,
+      "kind": "hit_ratio",
+      "name": "Moonveil Screen (Starsunder damage +20%)",
+      "variant": "starsunder_damage",
+      "label_suffix": "starsunder_damage",
+      "quote": "Increases the damage of Starsunder and Moonflare by $s1%.",
+      "observe_spell": 802473,
+      "cast_power": 2000,
+      "weapon_set": "Moon Guard",
+      "void_on_cast_failure": true,
+      "critical": false,
+      "trials": 20,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          680779
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "expected": 1.2,
+      "observe_source": "680779 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER misc 0 (SPELLMOD_DAMAGE) BasePoints 19 + 1 = 20% ($s1) on the class mask of Starsunder 802473 (SpellFamilyFlags[1] 131072): a real cast at the dummy, its non-critical hits against the control arm. 823764 removes resists in both arms; attack power and spell power fixtures make the die small against the hit.",
+      "fixture": {
+        "spell_power": 20000,
+        "attack_power": 20000
+      }
+    },
+    {
+      "spell": 680791,
+      "kind": "hit_ratio",
+      "name": "Lunar Knight (Starsweep damage +50%)",
+      "variant": "starsweep_damage",
+      "label_suffix": "starsweep_damage",
+      "quote": "Increases the damage of your Moonblade and Starsweep by $s1%",
+      "observe_spell": 806811,
+      "cast_power": 2000,
+      "weapon_set": "Moon Guard",
+      "void_on_cast_failure": true,
+      "critical": false,
+      "trials": 20,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          680791
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "expected": 1.5,
+      "observe_source": "680791 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER misc 0 (SPELLMOD_DAMAGE) BasePoints 49 + 1 = 50% ($s1) on the Moonblade and Starsweep class mask (SpellFamilyFlags[2] 64): a real Starsweep 806811 at the dummy carrying a Scattered Star (set before each cast), its non-critical hits against the control arm.",
+      "fixture": {
+        "spell_power": 20000,
+        "attack_power": 20000
+      },
+      "target_auras": [
+        [
+          804378,
+          1
+        ]
+      ],
+      "cast_wait_ms": 3500
+    },
+    {
+      "spell": 680791,
+      "kind": "hit_ratio",
+      "name": "Lunar Knight (Moonblade damage +50%)",
+      "variant": "moonblade_damage",
+      "label_suffix": "moonblade_damage",
+      "quote": "Increases the damage of your Moonblade and Starsweep by $s1%",
+      "observe_spell": 801125,
+      "cast_power": 100,
+      "weapon_set": "Moon Guard",
+      "void_on_cast_failure": true,
+      "critical": false,
+      "trials": 20,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            802681,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          680791
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            802681,
+            1
+          ]
+        ]
+      },
+      "expected": 1.5,
+      "observe_source": "680791 Effect[0] aura 108 SPELLMOD_DAMAGE +50% ($s1) on the Moonblade and Starsweep class mask (SpellFamilyFlags[2] 64): a real Moonblade 801125 at the dummy (the Blade of the Moon aura 802681 set in both arms as the transform), its non-critical hits against the control arm.",
+      "fixture": {
+        "spell_power": 20000,
+        "attack_power": 20000
+      },
+      "cast_wait_ms": 3500
+    },
+    {
+      "spell": 704794,
+      "kind": "hit_ratio",
+      "name": "Pulsar Explosion rank 1 (Celestial Cleave damage +10%)",
+      "variant": "cleave_damage",
+      "label_suffix": "cleave_damage",
+      "quote": "Increases the damage of Celestial Cleave by $s2%",
+      "observe_spell": 802437,
+      "cast_power": 100,
+      "weapon_set": "Moon Guard",
+      "void_on_cast_failure": true,
+      "critical": false,
+      "trials": 20,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          704794
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "expected": 1.1,
+      "observe_source": "704794 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER misc 0 (SPELLMOD_DAMAGE) BasePoints 9 + 1 = 10% ($s2) on the Celestial Cleave class mask (SpellFamilyFlags[1] 128): a real Celestial Cleave 802437 at the dummy, its non-critical hits against the control arm.",
+      "fixture": {
+        "spell_power": 20000,
+        "attack_power": 20000
+      }
+    },
+    {
+      "spell": 707894,
+      "kind": "hit_ratio",
+      "name": "Pulsar Explosion rank 2 (Celestial Cleave damage +20%)",
+      "variant": "cleave_damage",
+      "label_suffix": "cleave_damage",
+      "quote": "Increases the damage of Celestial Cleave by $s2%",
+      "observe_spell": 802437,
+      "cast_power": 100,
+      "weapon_set": "Moon Guard",
+      "void_on_cast_failure": true,
+      "critical": false,
+      "trials": 20,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          707894
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "expected": 1.2,
+      "observe_source": "707894 Effect[1] aura 108 SPELLMOD_DAMAGE BasePoints 19 + 1 = 20% ($s2) on the Celestial Cleave class mask (SpellFamilyFlags[1] 128): a real Celestial Cleave 802437 at the dummy, its non-critical hits against the control arm.",
+      "fixture": {
+        "spell_power": 20000,
+        "attack_power": 20000
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 680779,
+      "name": "Moonveil Screen (Moonflare damage +20%)",
+      "variant": "flare_damage",
+      "label_suffix": "flare_damage",
+      "quote": "Increases the damage of Starsunder and Moonflare by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 680779,
+      "learn": [
+        560501
+      ],
+      "target": "caster",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 560500,
+        "caster": "caster"
+      },
+      "before_expected": 65,
+      "expected": 143,
+      "tolerance": 3,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "strike": {
+        "spell": 2118233,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 300
+      },
+      "caster_avoidance": {
+        "parry": 100
+      },
+      "observe_source": "680779 Effect[0] SPELLMOD_DAMAGE +20% on a class mask that names Moonflare 560500 (SpellFamilyFlags[1] 1073741824). A forced parry of a striker hit (Moonflares 560501 learned in both phases) calls a Moonflare at the attacker; its damage is read before and after 680779 is learned (the after reading is cumulative over both phases: 65 + 65 x 1.2 = 143; the 65 is the first read, Moonflare 560500 Effect[0] BasePoints 65 with the DBC scaling)."
     }
   ],
   "player_observations": [],
