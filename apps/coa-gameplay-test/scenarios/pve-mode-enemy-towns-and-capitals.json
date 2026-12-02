@@ -1,0 +1,292 @@
+{
+  "schema": 1,
+  "name": "PvE Mode: enemy capitals, enemy towns and FFA areas are the only open-world PvP",
+  "contract": [
+    "The PR author's ruling (2026-12-02), made to stop PvE Mode players from killing quest NPCs in an enemy town",
+    "without risk: a PvE Mode 9931032 player is PvP flagged and attackable only in an enemy capital, in an",
+    "AREA_FLAG_TOWN subzone whose parent zone's AreaTable team is the enemy's, or in a free-for-all area, and the",
+    "flag drops as soon as they leave instead of after the usual five minutes. A PvE Orc in Sentinel Hill (area",
+    "108, Westfall 40 team Alliance) is flagged within 3 s, stays flagged 8 s later, and fights a War Mode Human",
+    "in both directions; in open Westfall the flag is gone within 3 s and the Human cannot attack. A PvE Human in",
+    "Stonard (area 75, Swamp of Sorrows team 0) is not flagged; in Orgrimmar it is, and it is unflagged within 3",
+    "s of stepping into Durotar. On the Gurubashi Arena floor (area 2177, AREA_FLAG_ARENA) two PvE players can",
+    "attack each other."
+  ],
+  "timeout_ms": 150000,
+  "location": {
+    "map": 0,
+    "x": -10235.2,
+    "y": 1222.47,
+    "z": 43.6252,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "pve_horde",
+      "race": 2,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "pve_ally",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "war_ally",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login scripts settle",
+      "ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "actor": "pve_horde",
+      "spell": 9931032,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "pve_horde",
+      "spell": 1004119,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "pve_horde",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "pve_ally",
+      "spell": 9931032,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "pve_ally",
+      "spell": 1004119,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "pve_ally",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "war_ally",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "war_ally",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "war_ally",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "pvp",
+      "actor": "war_ally",
+      "enabled": true
+    },
+    {
+      "action": "teleport",
+      "actor": "pve_horde",
+      "map": 0,
+      "x": -10624.5,
+      "y": 1096.66,
+      "z": 33.7641,
+      "o": 0,
+      "label": "The PvE Orc enters Sentinel Hill, a town in Alliance Westfall"
+    },
+    {
+      "action": "teleport",
+      "actor": "war_ally",
+      "map": 0,
+      "x": -10624.5,
+      "y": 1096.66,
+      "z": 33.7641,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the PvE Orc is PvP flagged in the enemy town",
+      "actor": "pve_horde",
+      "metric": "pvp_flagged",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "wait",
+      "label": "Stay in the town",
+      "ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: and stays flagged while it remains there",
+      "actor": "pve_horde",
+      "metric": "pvp_flagged",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the War Mode Human can attack the PvE Orc in Sentinel Hill",
+      "actor": "war_ally",
+      "metric": "can_attack",
+      "target": "pve_horde",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: and the PvE Orc can fight back",
+      "actor": "pve_horde",
+      "metric": "can_attack",
+      "target": "war_ally",
+      "equals": 1
+    },
+    {
+      "action": "teleport",
+      "actor": "pve_horde",
+      "map": 0,
+      "x": -10235.2,
+      "y": 1222.47,
+      "z": 43.6252,
+      "o": 0,
+      "label": "The PvE Orc leaves for open Westfall"
+    },
+    {
+      "action": "teleport",
+      "actor": "war_ally",
+      "map": 0,
+      "x": -10235.2,
+      "y": 1222.47,
+      "z": 43.6252,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the flag drops at once outside the town",
+      "actor": "pve_horde",
+      "metric": "pvp_flagged",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the War Mode Human can no longer attack the PvE Orc",
+      "actor": "war_ally",
+      "metric": "can_attack",
+      "target": "pve_horde",
+      "equals": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "pve_ally",
+      "map": 0,
+      "x": -10446.9,
+      "y": -3261.91,
+      "z": 20.1795,
+      "o": 0,
+      "label": "The PvE Human enters Stonard, a Horde town in unclaimed Swamp of Sorrows"
+    },
+    {
+      "action": "wait",
+      "label": "Give any PvP flag time to apply",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: a town in a zone of neither faction does not flag",
+      "actor": "pve_ally",
+      "metric": "pvp_flagged",
+      "equals": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "pve_ally",
+      "map": 1,
+      "x": 1629.85,
+      "y": -4373.64,
+      "z": 31.5573,
+      "o": 0,
+      "label": "The PvE Human enters Orgrimmar"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: an enemy capital flags the PvE Human",
+      "actor": "pve_ally",
+      "metric": "pvp_flagged",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "teleport",
+      "actor": "pve_ally",
+      "map": 1,
+      "x": 1007.78,
+      "y": -4446.22,
+      "z": 11.2022,
+      "o": 0,
+      "label": "The PvE Human steps out into Durotar"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the capital's flag drops at once instead of after five minutes",
+      "actor": "pve_ally",
+      "metric": "pvp_flagged",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "teleport",
+      "actor": "pve_horde",
+      "map": 0,
+      "x": -13210.4,
+      "y": 294.518,
+      "z": 21.8575,
+      "o": 0,
+      "label": "Both PvE players enter the Gurubashi Arena floor"
+    },
+    {
+      "action": "teleport",
+      "actor": "pve_ally",
+      "map": 0,
+      "x": -13210.4,
+      "y": 294.518,
+      "z": 21.8575,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the arena gives the free-for-all flag",
+      "actor": "pve_ally",
+      "metric": "free_for_all_pvp",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: two PvE players can fight in a free-for-all area",
+      "actor": "pve_horde",
+      "metric": "can_attack",
+      "target": "pve_ally",
+      "equals": 1
+    }
+  ]
+}
