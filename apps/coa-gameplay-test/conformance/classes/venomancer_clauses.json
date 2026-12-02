@@ -1082,7 +1082,7 @@
     "dropped_labels": [
       "504375 effect_value 504795e0 #2"
     ],
-    "reason": "FX10 (O-21, Venomancer ADR 0031): \"504375 behaviour_metric_delta rotfang_extend\" (forced_roll 504375, counted pair 2/2 ok) proves that Deadly Neurotoxins extends Rotfang by 1 s (present at 19.75 s and gone at 20.15 s against an 18 s Rotfang, absent without 504375); the data label \"504375 effect_value 504795e0 #2\" is dropped for this behaviour label. Claim 0 ($h% chance) keeps its data label because a forced roll does not prove the 40% probability."
+    "reason": "FX10 (O-21, Venomancer ADR 0031): \"504375 behaviour_metric_delta rotfang_extend\" (forced_roll 504375, counted pair 2/2 ok) proves that two critical Venom Fangs extend the 24 s Rotfang by 1 s each to 26 s (present at 25.81-25.95 s and gone at 26.11-26.25 s after Rotfang; the start read takes no cast); the data label \"504375 effect_value 504795e0 #2\" is dropped for this behaviour label. Claim 0 ($h% chance) keeps its data label because a forced roll does not prove the 40% probability."
   },
   {
     "spell": 504393,

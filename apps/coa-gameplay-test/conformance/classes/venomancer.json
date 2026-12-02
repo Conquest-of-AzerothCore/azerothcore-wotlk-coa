@@ -37748,7 +37748,7 @@
       "tolerance": 0,
       "wait_ms": 500,
       "expire_ms": 500,
-      "observe_source": "Owner ruling O-21 (Q-v-13, Venomancer ADR 0031): AscensionVenomancerEvents.cpp:91-92 checks damage && automatic && player->HasAura(Beetle) && AscensionVenomancer::Roll(player, 560988) (ProcChance 15) and summons Scarab 560989 (creature 999299) at :211. forced_roll 560988 raises 15% x 11 to 100% (removed and read gone at the end). In Beetle Form 803183, 2 auto-attack swing intervals at the dummy (Fortitude 2H mace 2533) summon 0 Scarabs per landed melee hit before 704264 is learned and 1.0 Scarab per landed melee hit after (owned_creature_summon_count / melee_damage_count increments). Proves the melee auto-attack summon route and gate; the 15% probability is not claimed from a forced roll. Reference search 2026-12-01 (coa-history, 186 logs): 560989 SPELL_SUMMON 12834 events in 72 logs; /srv/coa/server-data/dbc Spell.dbc governs."
+      "observe_source": "Owner ruling O-21 (Q-v-13, Venomancer ADR 0031): AscensionVenomancerEvents.cpp:91-92 checks damage && automatic && player->HasAura(Beetle) && AscensionVenomancer::Roll(player, 560988) (ProcChance 15) and summons Scarab 560989 (creature 999299) at :211. forced_roll 560988 raises 15% x 11 to 100% (removed and read gone at the end). In Beetle Form 803183, 2 auto-attack swing intervals at the dummy (Stalking dual daggers 2534) summon 0 Scarabs per landed melee hit before 704264 is learned and 1.0 Scarab per landed melee hit after (owned_creature_summon_count / melee_damage_count increments). Proves the melee auto-attack summon route and gate; the 15% probability is not claimed from a forced roll. Reference search 2026-12-01 (coa-history, 186 logs): 560989 SPELL_SUMMON 12834 events in 72 logs; /srv/coa/server-data/dbc Spell.dbc governs."
     },
     {
       "spell": 573307,
@@ -37780,7 +37780,7 @@
       "wait_ms": 3600,
       "expire_ms": 20500,
       "void_on_cast_failure": true,
-      "observe_source": "Owner ruling O-22 (Q-v-14, Venomancer ADR 0032): AscensionVenomancerContracts.cpp clears Lethargy 804979 Effect[1] (SPELL_EFFECT_TRIGGER_SPELL 804990 Sporelord). Wilt 804982 is cast at the dummy with no-resist fixture 823764 before and after 573307 is learned; 3600 ms later (past Wilt's 3000 ms first tick, when 573307 applies proves Lethargy 804979 is on the dummy), Sporelord 804990 stacks on the caster read 0 in both phases (previously 1 stack = +10% damage done). Reference search 2026-12-01 (coa-history, 186 logs): 804979 631 apply/refresh events, 804990 0 events; /srv/coa/server-data/dbc Spell.dbc governs."
+      "observe_source": "Owner ruling O-22 (Q-v-14, Venomancer ADR 0032): AscensionVenomancerContracts.cpp clears Lethargy 804979 Effect[1] (SPELL_EFFECT_TRIGGER_SPELL 804990 Sporelord). Wilt 804982 is cast at the dummy with no-resist fixture 823764 before and after 573307 is learned; 3600 ms later (past Wilt's 3000 ms first tick, when 573307 applies proves Lethargy 804979 is on the dummy), Sporelord 804990 stacks on the caster read 0 in both phases (previously 1 stack = +10% damage done). Reference search 2026-12-01 (coa-history, 186 logs): 804979 657 apply/refresh events, 804990 0 events; /srv/coa/server-data/dbc Spell.dbc governs."
     },
     {
       "spell": 805517,

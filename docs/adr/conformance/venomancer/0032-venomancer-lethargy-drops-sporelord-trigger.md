@@ -15,7 +15,7 @@ dispeller's resource costs by $801013s1% for $801013d." In server `Spell.dbc`, `
 - `Effect[2]`: aura 271 `SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN` misc 8 (Nature), BasePoints 4 + DieSides 1 = +5%.
 
 No tooltip promises a damage-done buff to the caster from Lethargy, Sporelord 804990's own text describes an enemy
-debuff limited to Mushroom/Fungarian damage, and 186 live logs (`coa-history`) hold 631 Lethargy apply/refresh events
+debuff limited to Mushroom/Fungarian damage, and 186 live logs (`coa-history`) hold 657 Lethargy apply/refresh events
 with 0 Sporelord 804990 events (rootcause `c11.md`). Every Lethargy application was granting the Venomancer up to +30%
 damage done in all schools and confounding the +5% Nature damage taken check (slot 129.0).
 
