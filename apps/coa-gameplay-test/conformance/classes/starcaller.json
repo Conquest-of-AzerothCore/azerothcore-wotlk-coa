@@ -11313,6 +11313,185 @@
       "expected": 108.49,
       "player_attack_power": 1000,
       "observe_source": "Aspect of the Stars 803888 Effect[1] aura 231 BasePoints 30, DieSides 1: $m2 = 31. AscensionStarcaller.cpp Aspect(): a successful roll casts Copy(player, target, 800507, Amount(803888, 1, player)), and starcaller_scaling adds the StarcallerCoefficients row {800507, effect 0, spell power 0.10, attack power 0.07} (AscensionStarcallerData.h). One melee swing at the dummy with the Aspect cast at the caster and the roll forced by the +1000% chance modifier of the forced_roll fixture; 823764 on the caster (no resist) and Thundering Strikes 16255 at -100% (no critical strike) in both phases. The damage of 800507 on the dummy is 0 for the swing without the Aspect and, with the caster holding 1000 more attack power (player_attack_power fixture), 31 + 0.07 x 1107 = 108.49 with it: 70 more than strike_damage at the reference attack power 107."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 563725,
+      "name": "Arrow of the Goddess (applies a Scattered Star)",
+      "variant": "apply_star",
+      "label_suffix": "apply_star",
+      "quote": "applying Scattered Stars to them",
+      "trigger_spell": 563725,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804378,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 4000,
+      "cast_power": 2000,
+      "observe_source": "Arrow of the Goddess 563725 tooltip: the arrow applies Scattered Stars to the enemies it hits. A real cast at the dummy; 0 stars before, one star expected after (Stars() applies one cast of 804378 per hit)."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 563725,
+      "name": "Arrow of the Goddess (hits the dummy)",
+      "variant": "arrow_hit",
+      "label_suffix": "arrow_hit",
+      "quote": "applying Scattered Stars to them",
+      "trigger_spell": 563725,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 563725,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 4000,
+      "cast_power": 2000,
+      "observe_source": "Control of apply_star: a real cast of Arrow of the Goddess at the dummy 20 yd in front of the caster lands one damage event of 563725 on the dummy, so the line reaches it."
+    },
+    {
+      "kind": "cast_applies_aura",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 10,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 563725,
+      "name": "Arrow of the Goddess (the applied Scattered Stars last 30 sec)",
+      "variant": "star_duration_expiry",
+      "label_suffix": "star_duration",
+      "quote": "@s:804378:0@",
+      "expected_ms": 30000,
+      "applied_aura": 804378,
+      "cast_spell": 563725,
+      "cast_target": "dummy",
+      "read_after_ms": 2400,
+      "observe_source": "Scattered Stars 804378: DurationIndex 9 = 30000 ms (SpellDuration.dbc, $804378d), StackAmount 4 ($804378u), applied to the target by Stars() through a cast of 804378 (AscensionStarcaller.cpp:209-215). Arrow of the Goddess 563725 (2000 ms cast, Speed 60, RecoveryTime 60000, reset before each cast) applies one star per enemy hit (Abilities.cpp OnSpellHitResult star roots). A real cast at the dummy 10 yd away (about 167 ms of travel after the 2000 ms cast); the aura is read absent before the cast and the expiry pair is timed from it around 30000 ms."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 563725,
+      "name": "Arrow of the Goddess (Scattered Stars stack at most 4 times)",
+      "variant": "star_cap",
+      "label_suffix": "star_cap",
+      "quote": "@s:804378:0@",
+      "trigger_spell": 563725,
+      "measure_actor": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804378,
+        "caster": "caster"
+      },
+      "phase_auras": [
+        [
+          804378,
+          4,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "before_expected": 4,
+      "expected": 4,
+      "wait_ms": 4000,
+      "cast_power": 2000,
+      "observe_source": "Scattered Stars 804378: DurationIndex 9 = 30000 ms (SpellDuration.dbc, $804378d), StackAmount 4 ($804378u), applied to the target by Stars() through a cast of 804378 (AscensionStarcaller.cpp:209-215). Arrow of the Goddess 563725 (2000 ms cast, Speed 60, RecoveryTime 60000, reset before each cast) applies one star per enemy hit (Abilities.cpp OnSpellHitResult star roots). Four stars are set on the dummy as a precondition fixture, then a real cast: the application adds no fifth stack (4 before and after, StackAmount 4)."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 563725,
+      "name": "Arrow of the Goddess (a cast below the cap adds a star)",
+      "variant": "star_cap_below",
+      "label_suffix": "star_cap_below",
+      "quote": "@s:804378:0@",
+      "trigger_spell": 563725,
+      "measure_actor": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804378,
+        "caster": "caster"
+      },
+      "phase_auras": [
+        [
+          804378,
+          3,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "before_expected": 3,
+      "expected": 4,
+      "wait_ms": 4000,
+      "cast_power": 2000,
+      "observe_source": "Scattered Stars 804378: DurationIndex 9 = 30000 ms (SpellDuration.dbc, $804378d), StackAmount 4 ($804378u), applied to the target by Stars() through a cast of 804378 (AscensionStarcaller.cpp:209-215). Arrow of the Goddess 563725 (2000 ms cast, Speed 60, RecoveryTime 60000, reset before each cast) applies one star per enemy hit (Abilities.cpp OnSpellHitResult star roots). Control of star_cap: three stars on the dummy (fixture), a real cast adds the fourth."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 563725,
+      "name": "Arrow of the Goddess (the star it applies can be consumed for damage)",
+      "variant": "consumable",
+      "label_suffix": "consumable",
+      "quote": "@s:804378:0@",
+      "trigger_spell": 804469,
+      "gate_spell": 804469,
+      "setup_casts": [
+        563725
+      ],
+      "setup_wait_ms": 3000,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "learn": [
+        563725
+      ],
+      "measure_actor": "caster",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 804995,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 5000,
+      "cast_power": 2000,
+      "observe_source": "Scattered Stars 804378: DurationIndex 9 = 30000 ms (SpellDuration.dbc, $804378d), StackAmount 4 ($804378u), applied to the target by Stars() through a cast of 804378 (AscensionStarcaller.cpp:209-215). Arrow of the Goddess 563725 (2000 ms cast, Speed 60, RecoveryTime 60000, reset before each cast) applies one star per enemy hit (Abilities.cpp OnSpellHitResult star roots). A real cast of the arrow at the dummy puts one star on it; Starfire Shot 804469 (needs a star, TargetAuraSpell 804378) starts Consume Scattered Stars 804716 whose tick casts the star hit 804995 at the dummy (AscensionStarcallerAuras.cpp:155-157): one damage event of 804995. The before phase casts nothing (Starfire Shot is refused without a star): 0 events."
     }
   ],
   "player_observations": [],
