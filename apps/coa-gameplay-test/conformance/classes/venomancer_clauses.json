@@ -1534,7 +1534,9 @@
       },
       {
         "claim": "and Serpent's Fang can no longer miss.",
-        "labels": []
+        "labels": [
+          "560195 behaviour_hit_ratio fang_landed"
+        ]
       }
     ],
     "kind": "claim"
@@ -3909,11 +3911,15 @@
     "claims": [
       {
         "claim": "if Spore is active on the target, drop a Mushroom below them",
-        "labels": []
+        "labels": [
+          "707234 behaviour_metric_delta coil_mushroom"
+        ]
       },
       {
         "claim": "that will explode after 2 sec,",
-        "labels": []
+        "labels": [
+          "707234 behaviour_metric_delta coil_fuse"
+        ]
       }
     ],
     "kind": "claim"
@@ -4346,7 +4352,13 @@
       },
       {
         "claim": "$?s807600[ or Widow's Kiss][]",
-        "labels": []
+        "labels": [
+          "800843 behaviour_metric_delta kiss_ends",
+          "800843 cost_gate 504705 free_kiss without",
+          "800843 cost_gate 504705 free_kiss with",
+          "800843 cost_gate 504705 free_kiss next",
+          "800843 behaviour_hit_ratio kiss_damage"
+        ]
       }
     ],
     "kind": "claim",
@@ -4459,7 +4471,9 @@
   {
     "spell": 572901,
     "clause": "$?a800841[][]Requires Spider Form",
-    "labels": [],
+    "labels": [
+      "572901 behaviour_metric_delta spider_form_gate"
+    ],
     "kind": "claim"
   },
   {
@@ -4572,7 +4586,9 @@
       },
       {
         "claim": "$?s807600[Applies 1 Brood Mark][]",
-        "labels": []
+        "labels": [
+          "502903 behaviour_metric_delta applies_mark"
+        ]
       }
     ],
     "kind": "claim"
@@ -5880,7 +5896,9 @@
   {
     "spell": 573342,
     "clause": "$?a800841[][]Requires Spider Form",
-    "labels": [],
+    "labels": [
+      "573342 behaviour_metric_delta spider_form_gate"
+    ],
     "kind": "claim",
     "text_source": {
       "table": "coa_client_spell_description",
@@ -6285,7 +6303,9 @@
   {
     "spell": 807605,
     "clause": "$?a800841[][]Requires Spider Form",
-    "labels": [],
+    "labels": [
+      "807605 behaviour_metric_delta spider_form_gate"
+    ],
     "kind": "claim"
   },
   {
