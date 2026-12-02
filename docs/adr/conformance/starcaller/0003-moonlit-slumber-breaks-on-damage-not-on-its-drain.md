@@ -1,6 +1,6 @@
 # 0003. Moonlit Slumber breaks on damage, not on its own mana drain
 
-- Status: accepted (mentor M-3-1, 2026-12-02)
+- Status: accepted (mentor M-3-1, decisions C-18 and C-19, 2026-12-02)
 - Date: 2026-12-02
 
 ## Context
@@ -20,26 +20,38 @@ leech gone, and no second tick up to 9500 ms.
 
 ## Options
 
-- Change the stock leech tick in `SpellAuraEffects.cpp` (a core file shared by every class).
-- Drop the interrupt flag and end the sleep in Starcaller code when its holder takes damage.
+- Drop the interrupt flag and end the sleep from a Starcaller `UnitScript` `OnDamage` hook on damage above 0 (first
+  pass, commit `77d09b07cc`). Rejected in review (decisions C-18/C-19): `Unit::DealDamage` (`Unit.cpp:1245-1257`)
+  removes TAKE_DAMAGE auras on fully absorbed damage, honours `SPELL_ATTR4_DAMAGE_DOESNT_BREAK_AURAS` and excludes the
+  damaging spell's own id; `OnDamage` sees post-absorb damage and no spell, so it diverged on all three.
+- Keep the flag and pass the leech's own id to the tick's removal (`RemoveAurasWithInterruptFlags(..., GetId())`).
+  Not sufficient alone: the sleep `805546` and the leech `805547` are different ids (the sleep's Apply hook casts the
+  leech), so excluding `805547` still removes `805546`.
+- Keep the flag, and give the leech tick the same two rules as `Unit.cpp:1253-1254`: skip the removal for a spell
+  with `SPELL_ATTR4_DAMAGE_DOESNT_BREAK_AURAS` and exclude its own id; set that attribute on `805547`.
 
 ## Decision
 
-The flag on `805546` is removed. `starcaller_scaling` (`AscensionStarcallerContracts.cpp`) gains the `UnitScript`
-`OnDamage` hook (`UNITHOOK_ON_DAMAGE`, dispatched from `Unit::DealDamage`): when a unit with `805546` takes damage
-greater than 0, it loses `805546`, and the existing Remove hook drops `805547`. A mana drain is power, not damage, and
-does not reach `DealDamage`.
+The third option. `AscensionStarcallerContracts.cpp` keeps `AURA_INTERRUPT_FLAG_TAKE_DAMAGE` on `805546` and adds
+`SPELL_ATTR4_DAMAGE_DOESNT_BREAK_AURAS` to `805547`. `AuraEffect::HandlePeriodicManaLeechAuraTick`
+(`SpellAuraEffects.cpp`) removes TAKE_DAMAGE auras only when its spell lacks that attribute, and excludes its own id,
+as `Unit::DealDamage` does for damage. Every damage path keeps the stock interrupt: direct, periodic and fully
+absorbed hits end the sleep, and the existing Remove hook drops `805547`.
+
+A scan of the server Spell.dbc (`/srv/coa/server-data/dbc`) found 115 spells with an aura 64
+`SPELL_AURA_PERIODIC_MANA_LEECH`: none has `AURA_INTERRUPT_FLAG_TAKE_DAMAGE` or `SPELL_ATTR4_DAMAGE_DOESNT_BREAK_AURAS`,
+no server correction or `spell_dbc` row adds either to one, so both rules change nothing for the other 114.
 
 ## Consequences
 
-- The sleep lasts its 30 sec (6 sec on players) unless its holder takes damage, and drains 98 mana every 3 sec.
-- Known difference from the flag: stock `DealDamage` also breaks TAKE_DAMAGE auras on a fully absorbed hit and honours
-  `SPELL_ATTR4_DAMAGE_DOESNT_BREAK_AURAS`; `OnDamage` sees post-absorb damage only, so a fully absorbed hit no longer
-  wakes the target and that attribute no longer protects the sleep. Accepted: the tooltip says "damage dealt", and an
-  absorbed hit deals none.
-- The hook runs for every damaged unit; its cost is one `HasAura` check. No other class uses `805546` or `805547`.
+- The sleep lasts its 30 sec (6 sec on players) unless its holder takes damage, absorbed or not, and drains 98 mana
+  every 3 sec.
+- `805547` ticks no longer break crowd control from another source on the sleeping target (stock leech ticks do). The
+  tooltip names only damage as ending effects, and the drain is power, not damage.
+- The change in the shared leech tick is inert for any spell without the attribute and without the flag on its own id.
 - Regression (class file `starcaller.json` behaviours of `805546`, Mylentha Riverbend 11795 for the drain): `holds`,
-  `damage_ends` (control: Darkrend Scythe damage still ends the sleep), `drain_early` 2434, `drain_tick1` 2336,
+  `damage_ends` (Darkrend Scythe 704256 tick ends the sleep), `absorbed_ends` with its controls `absorbed_tick` (absorb
+  64) and `absorbed_no_damage` (0) under Hardened Skin 71586, `drain_early` 2434, `drain_tick1` 2336,
   `sleep_after_tick1` (sleep present at 3500 ms) and `drain_tick2` (6500 ms: 2238 plus 0 to 3 regeneration ticks of
-  17). Lane F counted pair on worldserver `fae65addc806` (server commit 0ea258350b): runs `20261202-001827` and
-  `20261202-001906`, 6/6 ok in both, `drain_tick2` read 2272 in each.
+  17). Lane F pair on worldserver `fd64f597168b` (this commit's C++ on `77d09b07cc`): runs `20261202-003629` and
+  `20261202-003709`, 9/9 ok in both, `drain_tick2` read 2272 in each.
