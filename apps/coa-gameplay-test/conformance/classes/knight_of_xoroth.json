@@ -8254,6 +8254,145 @@
         ]
       ],
       "observe_source": "Hellrider 803889 is a Demonfire spender: AscensionXorothAbilities.cpp:273-274 refuses it with SPELL_FAILED_NO_POWER without a Demonfire 500906 stack, so the lowest cast spends 1 stack (+20% per Demonfire, AscensionXorothAuras.cpp:41-42 and AscensionXorothAbilities.cpp:306-307). Hellrider Effect[0] aura 31 SPELL_AURA_MOD_INCREASE_SPEED 10 percent x1.2 = 12 percent: the run speed rate of the unmounted caster reads 1.12."
+    },
+    {
+      "spell": 804683,
+      "kind": "metric_delta",
+      "trigger_spell": 804683,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "before_expected": 0,
+      "expire_ms": 500,
+      "observe_source": "Hell's Forge 804683 (CastingTimeIndex 7 = 10000 ms, DurationIndex 4 = 120000 ms, RecoveryTime 1200000) Effect[0] and Effect[1] SPELL_EFFECT_TRANS_DOOR of gameobjects 132847 (Hell's Forge, type 8 spell focus) and 391505 (Hell's Anvil, type 8). owned_gameobject_count of 132847 on the caster: 0 in the uncast control phase, 1 after the cast (11000 ms: the 10000 ms cast and a second).",
+      "variant": "forge_created",
+      "label_suffix": "forge_created",
+      "name": "Hell's Forge (one cast creates the Forge)",
+      "quote": "Create a Blacksmithing Forge and an Anvil at your location for $d.",
+      "metric": "owned_gameobject_count",
+      "fields": {
+        "entry": 132847
+      },
+      "expected": 1,
+      "wait_ms": 11000,
+      "weapon_set": "War"
+    },
+    {
+      "spell": 804683,
+      "kind": "metric_delta",
+      "trigger_spell": 804683,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "before_expected": 0,
+      "expire_ms": 500,
+      "observe_source": "Hell's Forge 804683 (CastingTimeIndex 7 = 10000 ms, DurationIndex 4 = 120000 ms, RecoveryTime 1200000) Effect[0] and Effect[1] SPELL_EFFECT_TRANS_DOOR of gameobjects 132847 (Hell's Forge, type 8 spell focus) and 391505 (Hell's Anvil, type 8). owned_gameobject_count of 391505 on the caster: 0 in the uncast control phase, 1 after the cast.",
+      "variant": "anvil_created",
+      "label_suffix": "anvil_created",
+      "name": "Hell's Forge (one cast creates the Anvil)",
+      "quote": "Create a Blacksmithing Forge and an Anvil at your location for $d.",
+      "metric": "owned_gameobject_count",
+      "fields": {
+        "entry": 391505
+      },
+      "expected": 1,
+      "wait_ms": 11000,
+      "weapon_set": "War"
+    },
+    {
+      "spell": 804683,
+      "kind": "metric_delta",
+      "trigger_spell": 804683,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "before_expected": 0,
+      "expire_ms": 500,
+      "observe_source": "Hell's Forge 804683 (CastingTimeIndex 7 = 10000 ms, DurationIndex 4 = 120000 ms, RecoveryTime 1200000) Effect[0] and Effect[1] SPELL_EFFECT_TRANS_DOOR of gameobjects 132847 (Hell's Forge, type 8 spell focus) and 391505 (Hell's Anvil, type 8). Read 125500 ms after the cast start (115500 ms after the object appears at the 10000 ms cast end) and again 10000 ms later: present, then gone, so the despawn lies inside 120000 ms +-6000 (5%, G-19), both reads stamped in game time.",
+      "variant": "forge_lasts",
+      "label_suffix": "forge_lasts",
+      "name": "Hell's Forge (the Forge stands 115 sec after it appears and is gone 125 sec after)",
+      "quote": "Create a Blacksmithing Forge and an Anvil at your location for $d.",
+      "metric": "owned_gameobject_count",
+      "fields": {
+        "entry": 132847
+      },
+      "expected": 1,
+      "wait_ms": 125500,
+      "weapon_set": "War",
+      "after_expiry_expected": 0,
+      "expiry_wait_ms": 10000,
+      "game_time": {
+        "after": [
+          121500,
+          130000
+        ],
+        "expired": [
+          131000,
+          140000
+        ]
+      }
+    },
+    {
+      "spell": 804774,
+      "kind": "metric_delta",
+      "trigger_spell": 804774,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "before_expected": 0,
+      "expire_ms": 500,
+      "observe_source": "Dreadsteed Portal 804774 (CastingTimeIndex 7 = 10000 ms, DurationIndex 3 = 60000 ms, RecoveryTime 1800000) Effect[0] SPELL_EFFECT_SUMMON of creature 50268 (AscensionXorothAbilities.cpp:695). owned_creature_count of entry 50268 on the caster: 0 in the uncast control phase, 1 after the cast (11000 ms).",
+      "variant": "portal_created",
+      "label_suffix": "portal_created",
+      "name": "Dreadsteed Portal (one cast summons the Portal)",
+      "quote": "Summon a Dreadsteed Portal for $d.",
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 50268
+      },
+      "expected": 1,
+      "wait_ms": 11000,
+      "weapon_set": "War"
+    },
+    {
+      "spell": 804774,
+      "kind": "metric_delta",
+      "trigger_spell": 804774,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "before_expected": 0,
+      "expire_ms": 500,
+      "observe_source": "Dreadsteed Portal 804774 (CastingTimeIndex 7 = 10000 ms, DurationIndex 3 = 60000 ms, RecoveryTime 1800000) Effect[0] SPELL_EFFECT_SUMMON of creature 50268 (AscensionXorothAbilities.cpp:695). Read 65500 ms after the cast start (55500 ms after the creature appears at the 10000 ms cast end) and again 10000 ms later: present, then gone, so the despawn lies inside 60000 ms +-3000 (5%, G-19).",
+      "variant": "portal_lasts",
+      "label_suffix": "portal_lasts",
+      "name": "Dreadsteed Portal (the Portal stands 55 sec after it appears and is gone 65 sec after)",
+      "quote": "Summon a Dreadsteed Portal for $d.",
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 50268
+      },
+      "expected": 1,
+      "wait_ms": 65500,
+      "weapon_set": "War",
+      "after_expiry_expected": 0,
+      "expiry_wait_ms": 10000,
+      "game_time": {
+        "after": [
+          61500,
+          70000
+        ],
+        "expired": [
+          71000,
+          80000
+        ]
+      }
     }
   ],
   "player_observations": [],
