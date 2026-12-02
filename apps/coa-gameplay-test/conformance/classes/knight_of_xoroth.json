@@ -5813,6 +5813,697 @@
       "setup_target": "dummy",
       "setup_wait_ms": 1700,
       "void_on_cast_failure": true
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "trigger_spell": 802342,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "spell": 802342,
+      "name": "Hellstorm (a hit deals 120 + 0.08 AP)",
+      "variant": "hit_damage",
+      "label_suffix": "hit_damage",
+      "quote": "Create a hellstorm, dealing ${$801004m1+$spfi*0.25+$AP*0.08} Fire damage",
+      "gate_spell": 802342,
+      "metric": "spell_effect_value",
+      "fields": {
+        "spell": 801004,
+        "effect": 0
+      },
+      "before_expected": 156.2,
+      "expected": 156.2,
+      "tolerance": 1.5,
+      "observe_source": "802342 Hellstorm (cost 400, RecoveryTime 30000): Effect[0] triggers 801004 (SCHOOL_DAMAGE BasePoints 119 + 1 = 120, DieSides 1, radius index 18) and AscensionXorothAbilities.cpp:563-564 casts Hellstorm Embers 801017 on the caster (aura 23 PERIODIC_TRIGGER_SPELL, amplitude 1000, DurationIndex 39 = 2000 ms), whose duration is multiplied by 1 + the Demonfire consumed (OnCalcMaxDuration, AscensionXorothAbilities.cpp:305-306). Ember Shower 801018 deals BasePoints 58 plus DieSides 2 (+1 or +2, mean 1.5) per tick. 801004 has RealPointsPerLevel 1.2 at SpellLevel 58 (level 60: +2.4) and DieSides 2 (mean +1.5): 119 + 2.4 + 1.5 = 122.9, plus 0.08 x AP 416 = 33.28 gives 156.2; Ember Shower 58 + 1.5 + 0.05 x 416 = 80.3. Reference AP 416, no spell power (read at the cast in a probe). The before phase skips the cast. Expected reading: 156.2, the server's effect value of the damage spell (CalcValue with the Xoroth coefficient row, deterministic: DieSides 1); the damage events are not compared because every hit on the dummy is scaled by about 0.81 by a factor that is not part of the tooltip (Seeking Flame mean hit 684 against effect value 842).",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500906,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "trigger_spell": 802342,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "spell": 802342,
+      "name": "Hellstorm (an ember tick deals 59 + 0.05 AP)",
+      "variant": "ember_damage",
+      "label_suffix": "ember_damage",
+      "quote": "dealing ${$801018m1+$spfi*0.05+$AP*0.05} Fire damage.",
+      "gate_spell": 802342,
+      "metric": "spell_effect_value",
+      "fields": {
+        "spell": 801018,
+        "effect": 0
+      },
+      "before_expected": 80.3,
+      "expected": 80.3,
+      "tolerance": 1.5,
+      "observe_source": "802342 Hellstorm (cost 400, RecoveryTime 30000): Effect[0] triggers 801004 (SCHOOL_DAMAGE BasePoints 119 + 1 = 120, DieSides 1, radius index 18) and AscensionXorothAbilities.cpp:563-564 casts Hellstorm Embers 801017 on the caster (aura 23 PERIODIC_TRIGGER_SPELL, amplitude 1000, DurationIndex 39 = 2000 ms), whose duration is multiplied by 1 + the Demonfire consumed (OnCalcMaxDuration, AscensionXorothAbilities.cpp:305-306). Ember Shower 801018 deals BasePoints 58 plus DieSides 2 (+1 or +2, mean 1.5) per tick. 801004 has RealPointsPerLevel 1.2 at SpellLevel 58 (level 60: +2.4) and DieSides 2 (mean +1.5): 119 + 2.4 + 1.5 = 122.9, plus 0.08 x AP 416 = 33.28 gives 156.2; Ember Shower 58 + 1.5 + 0.05 x 416 = 80.3. Reference AP 416, no spell power (read at the cast in a probe). The before phase skips the cast. Expected reading: 80.3, the server's effect value of the damage spell (CalcValue with the Xoroth coefficient row, deterministic: DieSides 1); the damage events are not compared because every hit on the dummy is scaled by about 0.81 by a factor that is not part of the tooltip (Seeking Flame mean hit 684 against effect value 842).",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500906,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "trigger_spell": 802342,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "spell": 802342,
+      "name": "Hellstorm (embers flare every second)",
+      "variant": "ember_interval",
+      "label_suffix": "ember_interval",
+      "quote": "Embers then flare every $801017t1 sec",
+      "gate_spell": 802342,
+      "metric": "aura_amplitude_ms",
+      "fields": {
+        "spell": 801017,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": 1000,
+      "tolerance": 0,
+      "observe_source": "802342 Hellstorm (cost 400, RecoveryTime 30000): Effect[0] triggers 801004 (SCHOOL_DAMAGE BasePoints 119 + 1 = 120, DieSides 1, radius index 18) and AscensionXorothAbilities.cpp:563-564 casts Hellstorm Embers 801017 on the caster (aura 23 PERIODIC_TRIGGER_SPELL, amplitude 1000, DurationIndex 39 = 2000 ms), whose duration is multiplied by 1 + the Demonfire consumed (OnCalcMaxDuration, AscensionXorothAbilities.cpp:305-306). Ember Shower 801018 deals BasePoints 58 plus DieSides 2 (+1 or +2, mean 1.5) per tick. 801004 has RealPointsPerLevel 1.2 at SpellLevel 58 (level 60: +2.4) and DieSides 2 (mean +1.5): 119 + 2.4 + 1.5 = 122.9, plus 0.08 x AP 416 = 33.28 gives 156.2; Ember Shower 58 + 1.5 + 0.05 x 416 = 80.3. Reference AP 416, no spell power (read at the cast in a probe). The before phase skips the cast. Expected reading: 1000.",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500906,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "trigger_spell": 802342,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "spell": 802342,
+      "name": "Hellstorm (embers last 2 s plus 100% per Demonfire (1 stack: 4 s))",
+      "variant": "ember_duration_d1",
+      "label_suffix": "ember_duration_d1",
+      "quote": "Embers then flare every $801017t1 sec for $801017d,",
+      "gate_spell": 802342,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 801017
+      },
+      "before_expected": 0,
+      "expected": 3700,
+      "tolerance": 600,
+      "observe_source": "802342 Hellstorm (cost 400, RecoveryTime 30000): Effect[0] triggers 801004 (SCHOOL_DAMAGE BasePoints 119 + 1 = 120, DieSides 1, radius index 18) and AscensionXorothAbilities.cpp:563-564 casts Hellstorm Embers 801017 on the caster (aura 23 PERIODIC_TRIGGER_SPELL, amplitude 1000, DurationIndex 39 = 2000 ms), whose duration is multiplied by 1 + the Demonfire consumed (OnCalcMaxDuration, AscensionXorothAbilities.cpp:305-306). Ember Shower 801018 deals BasePoints 58 plus DieSides 2 (+1 or +2, mean 1.5) per tick. 801004 has RealPointsPerLevel 1.2 at SpellLevel 58 (level 60: +2.4) and DieSides 2 (mean +1.5): 119 + 2.4 + 1.5 = 122.9, plus 0.08 x AP 416 = 33.28 gives 156.2; Ember Shower 58 + 1.5 + 0.05 x 416 = 80.3. Reference AP 416, no spell power (read at the cast in a probe). The before phase skips the cast. Expected reading: 3700.",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500906,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "trigger_spell": 802342,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "spell": 802342,
+      "name": "Hellstorm (embers last 2 s plus 100% per Demonfire (3 stacks: 8 s))",
+      "variant": "ember_duration_d3",
+      "label_suffix": "ember_duration_d3",
+      "quote": "Duration is increased by $500906s1% for each stack",
+      "gate_spell": 802342,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 801017
+      },
+      "before_expected": 0,
+      "expected": 7700,
+      "tolerance": 600,
+      "observe_source": "802342 Hellstorm (cost 400, RecoveryTime 30000): Effect[0] triggers 801004 (SCHOOL_DAMAGE BasePoints 119 + 1 = 120, DieSides 1, radius index 18) and AscensionXorothAbilities.cpp:563-564 casts Hellstorm Embers 801017 on the caster (aura 23 PERIODIC_TRIGGER_SPELL, amplitude 1000, DurationIndex 39 = 2000 ms), whose duration is multiplied by 1 + the Demonfire consumed (OnCalcMaxDuration, AscensionXorothAbilities.cpp:305-306). Ember Shower 801018 deals BasePoints 58 plus DieSides 2 (+1 or +2, mean 1.5) per tick. 801004 has RealPointsPerLevel 1.2 at SpellLevel 58 (level 60: +2.4) and DieSides 2 (mean +1.5): 119 + 2.4 + 1.5 = 122.9, plus 0.08 x AP 416 = 33.28 gives 156.2; Ember Shower 58 + 1.5 + 0.05 x 416 = 80.3. Reference AP 416, no spell power (read at the cast in a probe). The before phase skips the cast. Expected reading: 7700.",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500906,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "trigger_spell": 800168,
+      "wait_ms": 500,
+      "expire_ms": 2500,
+      "spell": 802610,
+      "name": "Ascended Warlock (Skulltaker at 6 Demonfire shortens the Doom cooldown by 5 seconds)",
+      "variant": "doom_cooldown",
+      "label_suffix": "doom_cooldown",
+      "quote": "Your Skulltaker used with 6 stacks of Demonfire now reduces the cooldown of Doom by $/1000;802611s1 seconds.",
+      "gate_spell": 802610,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 802602
+      },
+      "before_expected": 49000,
+      "expected": 44000,
+      "tolerance": 800,
+      "observe_source": "AscensionXorothAbilities.cpp:515-517 and 640-644: with 802610 known and Doom 802602 active on the Greater Imp (pet entry 510100), Skulltaker 800168 makes the imp cast Stoke the Flames 704974 at the target for half of Skulltaker's damage, and a Skulltaker at 6 Demonfire reduces the cooldown of Doom by |802611 BasePoints -5001 + 1| = 5000 ms. The Greater Imp is summoned in both phases and Doom is cast on it as setup (RecoveryTime 60000). Both phases cast Doom and then Skulltaker at 6 Demonfire; the remaining cooldown of Doom is read 500 ms after Skulltaker: 60000 - 10500 (wait after Doom) - 500 = 49000 without 802610, 44000 with it.",
+      "learn": [
+        92101,
+        520661,
+        802602
+      ],
+      "setup_casts": [
+        520661,
+        802602
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 10500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500906,
+          6,
+          "caster",
+          "caster"
+        ],
+        [
+          92101,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": {
+        "except": [
+          [
+            520661,
+            7
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "trigger_spell": 800168,
+      "wait_ms": 1500,
+      "expire_ms": 2500,
+      "spell": 802610,
+      "name": "Ascended Warlock (the Doomguard copies Skulltaker for half its damage)",
+      "variant": "doom_copy",
+      "label_suffix": "doom_copy",
+      "quote": "In addition, while Doom is active, your Doomguard will now copy your Skulltaker, dealing reduced damage.",
+      "gate_spell": 802610,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 704974,
+        "target": "dummy",
+        "pet": true
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "observe_source": "AscensionXorothAbilities.cpp:515-517 and 640-644: with 802610 known and Doom 802602 active on the Greater Imp (pet entry 510100), Skulltaker 800168 makes the imp cast Stoke the Flames 704974 at the target for half of Skulltaker's damage, and a Skulltaker at 6 Demonfire reduces the cooldown of Doom by |802611 BasePoints -5001 + 1| = 5000 ms. The Greater Imp is summoned in both phases and Doom is cast on it as setup (RecoveryTime 60000). One Skulltaker cast makes one copy: the Stoke the Flames 704974 damage events with the pet as caster on the dummy are counted, 0 without 802610 and 1 with it. The size of the copy (the tooltip says only reduced damage, 802611's sibling text 50%) is not judged: it reads 0.24 of Skulltaker's own damage events in two runs, an unexplained ratio left as an observation.",
+      "learn": [
+        92101,
+        520661,
+        802602
+      ],
+      "setup_casts": [
+        520661,
+        802602
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 10500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500906,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          92101,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": {
+        "except": [
+          [
+            520661,
+            7
+          ]
+        ]
+      }
+    },
+    {
+      "spell": 680900,
+      "name": "Infernal Pummeling (Melt raises the damage Skulltaker deals by 10%)",
+      "kind": "hit_ratio",
+      "variant": "melt_skulltaker",
+      "label_suffix": "melt_skulltaker",
+      "quote": "Melt now increases the damage your target takes from Flames of Xoroth and Skulltaker by $s1%.",
+      "observe_spell": 800168,
+      "cast_power": 1000,
+      "weapon_set": "Hellfire",
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 803334,
+            "target": "dummy"
+          }
+        ],
+        "casts_wait_ms": 1700,
+        "auras_after_required": [
+          [
+            500906,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 803334,
+            "target": "dummy"
+          }
+        ],
+        "casts_wait_ms": 1700,
+        "auras_after_required": [
+          [
+            500906,
+            1
+          ]
+        ],
+        "learn": [
+          680900
+        ]
+      },
+      "critical": false,
+      "trials": 54,
+      "parts": 8,
+      "void_on_cast_failure": true,
+      "expected": 1.1,
+      "expected_source": "680900 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER BasePoints 9 + 1 = 10% ($s1) is turned into a dummy (AscensionXorothContracts.cpp:477-478) and read as Melt's Effect[1] amount (line 593-594: Amount(680900)); Melt 803334 Effect[1] aura 271 SPELL_AURA_MOD_DAMAGE_FROM_CASTER. Melt is cast at the dummy before every observed cast in both arms, Demonfire is set after it, penetration removes resists, non-critical hits only. Observed spell: Skulltaker 800168."
+    },
+    {
+      "spell": 680900,
+      "name": "Infernal Pummeling (Melt raises the damage Flames of Xoroth deals by 10%)",
+      "kind": "hit_ratio",
+      "variant": "melt_flames",
+      "label_suffix": "melt_flames",
+      "quote": "Melt now increases the damage your target takes from Flames of Xoroth and Skulltaker by $s1%.",
+      "observe_spell": 801059,
+      "cast_power": 1000,
+      "weapon_set": "Hellfire",
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 803334,
+            "target": "dummy"
+          }
+        ],
+        "casts_wait_ms": 1700,
+        "auras_after_required": [
+          [
+            500906,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 803334,
+            "target": "dummy"
+          }
+        ],
+        "casts_wait_ms": 1700,
+        "auras_after_required": [
+          [
+            500906,
+            1
+          ]
+        ],
+        "learn": [
+          680900
+        ]
+      },
+      "critical": false,
+      "trials": 54,
+      "parts": 8,
+      "void_on_cast_failure": true,
+      "expected": 1.1,
+      "expected_source": "680900 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER BasePoints 9 + 1 = 10% ($s1) is turned into a dummy (AscensionXorothContracts.cpp:477-478) and read as Melt's Effect[1] amount (line 593-594: Amount(680900)); Melt 803334 Effect[1] aura 271 SPELL_AURA_MOD_DAMAGE_FROM_CASTER. Melt is cast at the dummy before every observed cast in both arms, Demonfire is set after it, penetration removes resists, non-critical hits only. Observed spell: Flames of Xoroth 801059."
+    },
+    {
+      "spell": 300393,
+      "name": "Calamity (Unleash Apocalypse deals 25% more damage)",
+      "kind": "hit_ratio",
+      "variant": "unleash_damage",
+      "label_suffix": "unleash_damage",
+      "quote": "Increases the damage of the Unleash effect of Pestilence of Apocalypse by $s1%",
+      "observe_spell": 560817,
+      "cast_power": 0,
+      "weapon_set": "Hellfire",
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          300393
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 4,
+      "void_on_cast_failure": true,
+      "expected": 1.25,
+      "expected_source": "300393 Calamity: Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_DAMAGE BasePoints 24 + 1 = 25% ($s1) and Effect[2] aura 107 ADD_FLAT_MODIFIER SPELLMOD_DURATION BasePoints 4999 + 1 = 5000 ms ($/1000;s3). Unleash Apocalypse 560817 (SCHOOL_DAMAGE BasePoints 149, DieSides 1, periodic E1 68, DurationIndex 31 = 8000 ms). Unleash Apocalypse is cast at the dummy, non-critical hits, without and with 300393 learned."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "caster",
+      "trigger_spell": 801002,
+      "wait_ms": 300,
+      "expire_ms": 2500,
+      "spell": 300393,
+      "name": "Calamity (Unleash Apocalypse lasts 5 seconds longer)",
+      "variant": "unleash_duration",
+      "label_suffix": "unleash_duration",
+      "quote": "and its duration is increased by $/1000;s3 sec.",
+      "gate_spell": 300393,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 560817,
+        "caster": "caster"
+      },
+      "before_expected": 7700,
+      "expected": 12700,
+      "tolerance": 600,
+      "observe_source": "300393 Calamity: Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_DAMAGE BasePoints 24 + 1 = 25% ($s1) and Effect[2] aura 107 ADD_FLAT_MODIFIER SPELLMOD_DURATION BasePoints 4999 + 1 = 5000 ms ($/1000;s3). Unleash Apocalypse 560817 (SCHOOL_DAMAGE BasePoints 149, DieSides 1, periodic E1 68, DurationIndex 31 = 8000 ms). Pestilence of Apocalypse 804786 is cast, then Unleash Pestilence 801002; the aura 560817 on the dummy is read 500 ms after: 8000 - 300 = 7700 without 300393, 13000 - 300 = 12700 with it.",
+      "measure_actor": "dummy",
+      "select_dummy": true,
+      "learn": [
+        804786
+      ],
+      "setup_casts": [
+        804786
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1700,
+      "void_on_cast_failure": true
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "trigger_spell": 800168,
+      "wait_ms": 300,
+      "expire_ms": 2500,
+      "spell": 805706,
+      "name": "Unleash refresh (Skulltaker with 4 Demonfire refreshes Unleash Apocalypse)",
+      "variant": "unleash_refresh",
+      "label_suffix": "unleash_refresh",
+      "quote": "When you spend at least 4 Demonfire stacks you now refresh the duration of your Unleash Apocalypse on the target.",
+      "gate_spell": 805706,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 560817,
+        "caster": "caster"
+      },
+      "before_expected": 3700,
+      "expected": 7700,
+      "tolerance": 700,
+      "observe_source": "AscensionXorothAbilities.cpp:534-538: a Demonfire spender cast with at least 4 Demonfire and 805706 known resets the caster's Unleash Apocalypse 560817 on the target to its maximum duration (DurationIndex 31 = 8000 ms). Pestilence of Apocalypse 804786 and Unleash Pestilence 801002 are cast as setup, each followed by 4000 ms, then Skulltaker 800168 with 4 Demonfire: the aura has aged 4000 ms, read 300 ms after the cast: 8000 - 4000 - 300 = 3700 without 805706, 8000 - 300 = 7700 with it.",
+      "learn": [
+        804786,
+        801002
+      ],
+      "setup_casts": [
+        804786,
+        801002
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 4000,
+      "measure_actor": "dummy",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500906,
+          4,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "caster",
+      "trigger_spell": 804786,
+      "wait_ms": 500,
+      "expire_ms": 2500,
+      "spell": 300398,
+      "name": "Lesser Pestilence (a Pestilence puts its Lesser Pestilence on the Greater Imp)",
+      "variant": "lesser_applied",
+      "label_suffix": "lesser_applied",
+      "quote": "Using a Pestilence now applies a Lesser Pestilence to your pet.",
+      "gate_spell": 300398,
+      "metric": "pet_aura_stacks",
+      "fields": {
+        "spell": 806962
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "observe_source": "AscensionXorothAbilities.cpp:599-606: casting Pestilence of Apocalypse 804786 with 300398 known and the Greater Imp (pet entry 510100) present casts Lesser Pestilence 806962 on the imp (Effect[0] aura 79 MOD_DAMAGE_PERCENT_DONE BasePoints 9 + 1 = 10% ($s1); Effect[1] aura 24 PERIODIC_ENERGIZE BasePoints 144 + 1, RealPointsPerLevel 10, amplitude 5000 ms ($t2)). The imp is summoned (10 s cast) in both phases; Pestilence of Apocalypse is the trigger, read on the pet after it, absent without 300398.",
+      "learn": [
+        92101,
+        520661,
+        804786
+      ],
+      "setup_casts": [
+        520661
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 10500,
+      "phase_auras": [
+        [
+          92101,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": {
+        "except": [
+          [
+            520661,
+            7
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "caster",
+      "trigger_spell": 804786,
+      "wait_ms": 500,
+      "expire_ms": 2500,
+      "spell": 300398,
+      "name": "Lesser Pestilence (Lesser Pestilence of Apocalypse raises the imp's Fire damage by 10%)",
+      "variant": "lesser_damage",
+      "label_suffix": "lesser_damage",
+      "quote": "Using a Pestilence now applies a Lesser Pestilence to your pet.",
+      "gate_spell": 300398,
+      "metric": "pet_aura_amount",
+      "fields": {
+        "spell": 806962,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "tolerance": 0,
+      "observe_source": "AscensionXorothAbilities.cpp:599-606: casting Pestilence of Apocalypse 804786 with 300398 known and the Greater Imp (pet entry 510100) present casts Lesser Pestilence 806962 on the imp (Effect[0] aura 79 MOD_DAMAGE_PERCENT_DONE BasePoints 9 + 1 = 10% ($s1); Effect[1] aura 24 PERIODIC_ENERGIZE BasePoints 144 + 1, RealPointsPerLevel 10, amplitude 5000 ms ($t2)). The imp is summoned (10 s cast) in both phases; Pestilence of Apocalypse is the trigger, read on the pet after it, absent without 300398.",
+      "learn": [
+        92101,
+        520661,
+        804786
+      ],
+      "setup_casts": [
+        520661
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 10500,
+      "phase_auras": [
+        [
+          92101,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": {
+        "except": [
+          [
+            520661,
+            7
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "caster",
+      "trigger_spell": 520661,
+      "wait_ms": 10500,
+      "expire_ms": 500,
+      "spell": 92101,
+      "name": "Summon: Greater Imp (the spell summons the Greater Imp)",
+      "variant": "imp_summon",
+      "label_suffix": "imp_summon",
+      "quote": "Teaches you Summon: Greater Imp",
+      "gate_spell": 92101,
+      "metric": "pet_entry",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 510100,
+      "tolerance": 0,
+      "observe_source": "Summon: Greater Imp 520661 Effect[0] SPELL_EFFECT_SUMMON_PET, MiscValue 510100 (CastingTimeIndex 6, 10 s). 92101 is known and its aura set; the before phase skips the cast, the after phase casts 520661 and reads the entry of the pet, 0 without one.",
+      "cast_in_before": false,
+      "learn": [
+        92101,
+        520661
+      ],
+      "phase_auras": [
+        [
+          92101,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
     }
   ],
   "player_observations": [],
