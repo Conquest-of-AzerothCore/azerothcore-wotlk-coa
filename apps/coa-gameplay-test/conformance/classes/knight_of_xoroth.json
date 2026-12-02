@@ -1045,45 +1045,6 @@
       "disable_regeneration": true
     },
     {
-      "kind": "metric_delta",
-      "spell": 805677,
-      "name": "Sacrificial Circle (25% of the imp's maximum health)",
-      "variant": "heal_imp",
-      "label_suffix": "heal_imp",
-      "quote": "plus an additional amount equal to 25% of each of your Hellfire Imp's maximum health.",
-      "target": "caster",
-      "metric": "spell_heal_total",
-      "fields": {
-        "spell": 706753
-      },
-      "before_expected": 0,
-      "expected": 0.25,
-      "tolerance": 0.002,
-      "wait_ms": 1000,
-      "expire_ms": 13000,
-      "void_on_cast_failure": true,
-      "observe_source": "805677 tooltip literal 25% of each sacrificed imp's maximum health: the heal event of the sacrifice spell 706753 over the imp's maximum health read before the cast.",
-      "ratio_to_metric": {
-        "metric": "owned_creature_max_health",
-        "fields": {
-          "entry": 50301
-        }
-      },
-      "trigger_spell": 805677,
-      "cast_in_before": false,
-      "learn": [
-        805677,
-        804883
-      ],
-      "setup_casts": [
-        804883
-      ],
-      "setup_in_before": true,
-      "setup_wait_ms": 2500,
-      "caster_health_pct": 50,
-      "disable_regeneration": true
-    },
-    {
       "kind": "hit_ratio",
       "spell": 704986,
       "name": "Warden of Hellfire (Meatsaw +30%)",
@@ -1522,6 +1483,73 @@
         ]
       ],
       "observe_source": "524897 Effect[2] SPELL_EFFECT_ENERGIZE Rage BasePoints 299 + 1 = 300 tenths = 30 Rage ($/10;s3) (Spell.dbc); Implosion needs the caster aura Demonfire 500906 (CasterAuraSpell), set in both phases."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804013,
+      "name": "Fiery Retribution (1 imp die: Sacrificial Circle cooldown)",
+      "variant": "circle1",
+      "label_suffix": "circle1",
+      "quote": "Each time a Hellfire Imp dies, you reduce the cooldown of Sacrificial Circle by $/1000;804012s1 sec",
+      "target": "caster",
+      "trigger_spell": 805677,
+      "gate_spell": 804013,
+      "learn": [
+        805677,
+        804883
+      ],
+      "setup_casts": [
+        804883
+      ],
+      "setup_wait_ms": 2500,
+      "caster_health_pct": 50,
+      "disable_regeneration": true,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 805677
+      },
+      "before_expected": 59000,
+      "expected": 57000,
+      "expected_gain": -2000,
+      "tolerance": 600,
+      "wait_ms": 500,
+      "expire_ms": 13000,
+      "void_on_cast_failure": true,
+      "observe_source": "804013 Effect[0] aura 4 trigger 804012 (Fiery Retribution CD) Effect[0] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN BasePoints -2001 + 1 = -2000 ms ($/1000;804012s1 = 2 sec) on Sacrificial Circle 805677 (RecoveryTime 60000); 1 imp(s) from Call: Hellfire Imp are sacrificed by the cast, so 1 deaths: the remaining cooldown read 500 ms after the cast falls by 2000 ms."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804013,
+      "name": "Fiery Retribution (2 imps die: Sacrificial Circle cooldown)",
+      "variant": "circle2",
+      "label_suffix": "circle2",
+      "quote": "Each time a Hellfire Imp dies, you reduce the cooldown of Sacrificial Circle by $/1000;804012s1 sec",
+      "target": "caster",
+      "trigger_spell": 805677,
+      "gate_spell": 804013,
+      "learn": [
+        805677,
+        804883
+      ],
+      "setup_casts": [
+        804883,
+        804883
+      ],
+      "setup_wait_ms": 2500,
+      "caster_health_pct": 50,
+      "disable_regeneration": true,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 805677
+      },
+      "before_expected": 59000,
+      "expected": 55000,
+      "expected_gain": -4000,
+      "tolerance": 600,
+      "wait_ms": 500,
+      "expire_ms": 13000,
+      "void_on_cast_failure": true,
+      "observe_source": "804013 Effect[0] aura 4 trigger 804012 (Fiery Retribution CD) Effect[0] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN BasePoints -2001 + 1 = -2000 ms ($/1000;804012s1 = 2 sec) on Sacrificial Circle 805677 (RecoveryTime 60000); 2 imp(s) from Call: Hellfire Imp are sacrificed by the cast, so 2 deaths: the remaining cooldown read 500 ms after the cast falls by 4000 ms."
     }
   ],
   "player_observations": [],
