@@ -11566,7 +11566,15 @@
       "before_expected": 1100,
       "expected_gain": -1000,
       "expected": 100,
-      "observe_source": "Reverse Magic 570231 Effect[0] aura 28 SPELL_AURA_REFLECT_SPELLS (BasePoints 99 + 1 = 100%), Effect[1] turned into a dummy (AscensionStarcallerContracts.cpp:256); starcaller_reflect (AscensionStarcallerMechanics.cpp:21-26) casts Reverse Magic 806233 at the caster of a spell with SPELL_MISS_REFLECT and removes 570231. 806233 Effect[0] SPELL_EFFECT_POWER_DRAIN (MiscValue 0, mana) EffectBasePoints 149 + 1 = 150, EffectRealPointsPerLevel 15, SpellLevel 30, MaxLevel 0 (SpellEffectInfo::CalcValue, SpellInfo.cpp:478-518): 150 + 15 x 30 = 600 at level 60 (the C0 value read), plus the spell power term of the tooltip $SP*.2: AscensionStarcallerData.h:128 gives 806233 a spell power coefficient 0.2 (spell_bonus_data holds 0), applied at the hit by Spell::EffectPowerDrain through SpellDamageBonusDone (SpellEffects.cpp:2395); level penalty 1.0 (MaxLevel 0). Real reflected cast: the striker (Twilight Cryomancer 26222, a mana creature owned by the caster, passive, 6229 mana in every counted and discovery read of the uncast before phase; the before reading must hold the drain: floor 1100) casts Arcane Volley 101423 (DmgClass magic, Arcane, 1000 damage, not an ability) at the caster 500 ms after Reverse Magic and the striker's mana is read 1000 ms later. The before phase casts nothing (cast_in_before false): a first design that cast in both phases read a drained pool in the before phase too. The drain reads exact in the discovery pair (-1000 at 2000 spell power, -600 at none), so the tolerance of 2 points is rounding; without the 0.2 coefficient the 2000 spell power entry would read -600. Expected: 600 + 0.2 x 2000 spell power = 1000 drained."
+      "observe_source": "Reverse Magic 570231 Effect[0] aura 28 SPELL_AURA_REFLECT_SPELLS (BasePoints 99 + 1 = 100%), Effect[1] turned into a dummy (AscensionStarcallerContracts.cpp:256); starcaller_reflect (AscensionStarcallerMechanics.cpp:21-26) casts Reverse Magic 806233 at the caster of a spell with SPELL_MISS_REFLECT and removes 570231. 806233 Effect[0] SPELL_EFFECT_POWER_DRAIN (MiscValue 0, mana) EffectBasePoints 149 + 1 = 150, EffectRealPointsPerLevel 15, SpellLevel 30, MaxLevel 0 (SpellEffectInfo::CalcValue, SpellInfo.cpp:478-518): 150 + 15 x 30 = 600 at level 60 (the C0 value read), plus the spell power term of the tooltip $SP*.2: AscensionStarcallerData.h:128 gives 806233 a spell power coefficient 0.2 (spell_bonus_data holds 0), applied at the hit by Spell::EffectPowerDrain through SpellDamageBonusDone (SpellEffects.cpp:2395); level penalty 1.0 (MaxLevel 0). Real reflected cast: the striker (Twilight Cryomancer 26222, a mana creature owned by the caster, passive, 6229 mana in every counted and discovery read of the uncast before phase; the before reading must hold the drain: floor 1100) casts Arcane Volley 101423 (DmgClass magic, Arcane, 1000 damage, not an ability) at the caster 500 ms after Reverse Magic and the striker's mana is read 1000 ms later. 823764 (Effect[0] aura 123 SPELL_AURA_MOD_TARGET_RESISTANCE, EffectMiscValue 126 = the magic schools, BasePoints -9999) is set on the caster in both phases: 806233 is a binary spell (SPELL_ATTR0_CU_BINARY_SPELL, a POWER_DRAIN), so Unit::MagicSpellHitResult (Unit.cpp:4163-4169) rolls a full resist from Unit::GetEffectiveResistChance, and the linear monster resistance of a level 60 creature (CoA.MonsterResistance PerLevel 1, PerPercent 5: 60 / 5 = 12 percent, Unit.cpp:2649-2669, 2687-2689) applies to the fixture creature (a TempSummon is not IsControlledByPlayer unless it is a trigger, TemporarySummon.cpp:215-222) and resisted the whole drain in 1 of the 2 class-end runs (P-1 run 2: 6229 before and after) and in 2 of about 10 runs of the removed reflect_drain_base; the caster's target resistance modifier brings the striker's resistance to 0 (Unit.cpp:2678, 2685), so no drain is resisted. The before phase casts nothing (cast_in_before false): a first design that cast in both phases read a drained pool in the before phase too. The drain reads exact in the discovery pair (-1000 at 2000 spell power, -600 at none), so the tolerance of 2 points is rounding; without the 0.2 coefficient the 2000 spell power entry would read -600. Expected: 600 + 0.2 x 2000 spell power = 1000 drained.",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
     },
     {
       "spell": 801226,
@@ -18632,12 +18640,6 @@
           1,
           "caster",
           "caster"
-        ],
-        [
-          10030,
-          1,
-          "caster",
-          "caster"
         ]
       ],
       "phase_aura_amounts": [
@@ -18652,15 +18654,16 @@
         "spell": 575038,
         "target": "caster"
       },
-      "before_expected": 800.0,
-      "expected": 960.0,
+      "before_expected": 12000.0,
+      "expected": 14400.0,
       "expected_ratio": 1.2,
       "tolerance": 0.02,
       "phase_since": true,
       "wait_ms": 3500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Thundering Strikes 16255 is held at -100 percent crit (phase_aura_amounts) so no heal is critical (Ranger 524600 shape). QA Test +1000 SP 10030 adds 1000 spell power and healing power to the caster in both phases (Effect[0] aura 345 misc 127, Effect[1] aura 135 misc 126, 999 + 1). Teachings of Elune 707554 Effect[0] aura 108 ADD_PCT_MODIFIER misc 0 (SPELLMOD_DAMAGE, healing) BasePoints 19 + 1 = 20 percent, EffectSpellClassMask (537001984, 262144, 0) = the Hand of Elune / Moonflow / Silverstream family flags ($s1). The passive is learned between the two phases; the same real cast of the heal is read in both (spell_heal_total of the heal on the caster), so the ratio of the two reads is the heal change; the roll of the heal (Hand 300..311) is under half a percent of it. "
+      "observe_source": "Thundering Strikes 16255 is held at -100 percent crit (phase_aura_amounts) so no heal is critical (Ranger 524600 shape). The caster's spell power fixture is 20000 (player_spell_power), which the server counts as 20000 healing power too (the Enchanted Stream 504003 crit_heal_moonflow precedent), so the bonus term (0.696 x 20000, AscensionStarcallerData.h:64) dwarfs the roll of the heal: Moonflow 575038 Effect[0] HEAL has EffectDieSides 75, which at 1000 spell power (QA Test 10030, the first design) was about 5 percent of a 1515..1553 heal and moved the ratio by up to 0.045 (P-1 run 2 read 1553 / 1794 = 1.155 against 1.2 +- 0.02); at 20000 it is about 0.5 percent. Teachings of Elune 707554 Effect[0] aura 108 ADD_PCT_MODIFIER misc 0 (SPELLMOD_DAMAGE, healing) BasePoints 19 + 1 = 20 percent, EffectSpellClassMask (537001984, 262144, 0) = the Hand of Elune / Moonflow / Silverstream family flags ($s1). The passive is learned between the two phases; the same real cast of the heal is read in both (spell_heal_total of the heal on the caster), so the ratio of the two reads is the heal change. ",
+      "player_spell_power": 20000
     },
     {
       "spell": 704755,
@@ -28115,7 +28118,7 @@
       "trigger_spell": 75,
       "cast_in_before": false,
       "measure_actor": "caster",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_max",
       "fields": {
         "spell": 75,
         "target": "dummy"
@@ -28147,7 +28150,7 @@
       "before_expected": 0,
       "expected": 1960,
       "wait_ms": 1700,
-      "observe_source": "Aspect of the Huntress 805356 Effect[0] aura 354 ASCENSION_PROC_PERCENT_EVENT BasePoints 24 + 1 = 25 ($s1), Effect[1] aura 42 PROC_TRIGGER_SPELL 804378, Effect[2] MOD_DAMAGE_PERCENT_DONE -25 ($s3); Aspect() (AscensionStarcaller.cpp:263-285) issues Copy(805357, damage / 4) on an auto attack proc, 805357 being a SPELL_EFFECT_POWER_DRAIN on TARGET_UNIT_TARGET_ENEMY. Sister of drain_amount: the same configuration (Sentinel fixed bow 18482 106.607-106.607, ranged attack power fixture 20000, 823764 and Thundering Strikes 16255 held at -100 percent, Twilight Cryomancer 26222, Aspect aura set on the caster with its roll forced) reads the damage of the one Auto Shot 75 hit after the Aspect applies its -25 percent: 1960."
+      "observe_source": "Aspect of the Huntress 805356 Effect[0] aura 354 ASCENSION_PROC_PERCENT_EVENT BasePoints 24 + 1 = 25 ($s1), Effect[1] aura 42 PROC_TRIGGER_SPELL 804378, Effect[2] MOD_DAMAGE_PERCENT_DONE -25 ($s3); Aspect() (AscensionStarcaller.cpp:263-285) issues Copy(805357, damage / 4) on an auto attack proc, 805357 being a SPELL_EFFECT_POWER_DRAIN on TARGET_UNIT_TARGET_ENEMY. Sister of drain_amount: the same configuration (Sentinel fixed bow 18482 106.607-106.607, ranged attack power fixture 20000, 823764 and Thundering Strikes 16255 held at -100 percent, Twilight Cryomancer 26222, Aspect aura set on the caster with its roll forced) reads the largest Auto Shot 75 hit on the target after the Aspect applies its -25 percent: 1960. The read is the largest hit, not the total: the 1700 ms wait sometimes holds a second Auto Shot (P-1 run 2 read a total of 3920 = 2 x 1960), and every hit of the fixed-damage bow without crit or resist deals the same 1960."
     },
     {
       "kind": "metric_delta",

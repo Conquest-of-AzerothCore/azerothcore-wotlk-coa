@@ -1174,7 +1174,7 @@
       "570231 behaviour_metric_delta reflect_drain"
     ],
     "kind": "claim",
-    "reason": "Mentor decision C-27 (Q-E-2): the C0 alert (600 read against 1050 expected) is an incorrect test: the value scenario reads CalcValue (150 + 15 x 30 = 600) and cannot see the spell power term added at the hit. A real reflected cast (a passive mana creature casts Arcane Volley 101423 at the caster 500 ms after Reverse Magic, the reflect script casts Reverse Magic 806233 back) drains exactly 1000 at 2000 spell power (600 + 0.2 x 2000), in the counted pairs of cycle 2. The no-spell-power control entry reflect_drain_base (600 at no spell power, a lot E label) was removed in cycle 2: it read no drain at all in 2 of about 10 runs (mana 6229 before and after, with a single strike or two strikes, at 500 or 1200 ms), which flipped the pairs; the 1000 read cannot be reached without the 0.2 coefficient (600 otherwise), so the term is proven by reflect_drain alone. Cause of the missing reflect in the control entry not found.",
+    "reason": "Mentor decision C-27 (Q-E-2): the C0 alert (600 read against 1050 expected) is an incorrect test: the value scenario reads CalcValue (150 + 15 x 30 = 600) and cannot see the spell power term added at the hit. A real reflected cast (a passive mana creature casts Arcane Volley 101423 at the caster 500 ms after Reverse Magic, the reflect script casts Reverse Magic 806233 back) drains exactly 1000 at 2000 spell power (600 + 0.2 x 2000), in the counted pairs of cycle 2. The no-spell-power control entry reflect_drain_base (600 at no spell power, a lot E label) was removed in cycle 2: it read no drain at all in 2 of about 10 runs (mana 6229 before and after, with a single strike or two strikes, at 500 or 1200 ms), which flipped the pairs; the 1000 read cannot be reached without the 0.2 coefficient (600 otherwise), so the term is proven by reflect_drain alone. R-1 (class-end pair P-1, run 2 read 6229 before and after, the same failure): the reflect happens (100 percent, rolled before the hit roll, Unit.cpp:4225-4235), but 806233 is a binary spell (POWER_DRAIN, SPELL_ATTR0_CU_BINARY_SPELL) and the fixture creature, a TempSummon not controlled by the player, carries the CoA linear monster resistance (level 60 x 1 / 5 = 12 percent full resist, Unit.cpp:2649-2669, 4166-4174): a fixture cause, not a defect. reflect_drain now sets 823764 (target resistance -9999, all magic schools) on the caster in both phases, so the drain cannot be resisted; 5 focused reruns of the entry read the drain in every run.",
     "dropped_labels": [
       "570231 effect_value 806233e0 #1",
       "570231 behaviour_metric_delta reflect_drain_base"
@@ -1919,12 +1919,15 @@
     "spell": 681565,
     "clause": "Slash an enemy, dealing ${$m1+0+$spa*0.635+$AP*0.22} Arcane damage to them and nearby enemies.",
     "labels": [
-      "681565 effect_value e0 #0",
       "681565 behaviour_metric_delta damage_sp",
       "681565 behaviour_metric_delta damage_ap",
       "680704 behaviour_metric_delta damage_ap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "dropped_labels": [
+      "681565 effect_value e0 #0"
+    ],
+    "reason": "R-1: the data label 681565 effect_value e0 #0 is dropped. It reads SpellEffectInfo::CalcValue on Umbral Slash's effect 142 carrier (TRIGGER_SPELL_WITH_VALUE) and its model removes a power term of 23.54 that the carrier keeps: the reads sit about 25 above the model range 503.5..526.5 in both class-end runs (means 535.1 and 540.3, 12 reads each, the same alert in both: no flip), which is the model's expectation, not the delivered damage. The delivered damage is judged by the behaviour labels on real hits, ok in both runs of P-1: damage_sp (13270 against 13238.5, the $spa*0.635 slope at 20000 spell power), damage_ap (4953 against 4938.54, the $AP*0.22 slope) and 680704 damage_ap."
   },
   {
     "spell": 681565,
@@ -4528,11 +4531,12 @@
     "spell": 575334,
     "clause": "and dispel $s2 harmful magic effect from them.",
     "labels": [
-      "575334 effect_value e1 #2",
+      "575334 effect_value e1 #3",
       "575334 behaviour_dispel_count prayer_dispel no_cast magic",
       "575334 behaviour_dispel_count prayer_dispel cast magic"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "R-1: the $s2 value label is generated as 575334 effect_value e1 #3 by the current generator (the class-end pair P-1 holds e1 #3, ok in both runs, and no e1 #2); the old name is no longer generated, so the row now cites e1 #3 ($s2 read 1 against Spell.dbc points 1). The dispel itself is behaviour proven by prayer_dispel (cast: 1 magic debuff removed per cast of 3 carried; no_cast: 0)."
   },
   {
     "spell": 801989,
@@ -4889,7 +4893,7 @@
       "805356 behaviour_metric_delta drain_count"
     ],
     "kind": "claim",
-    "reason": "M-15 G1: the drained amount is read on a mana-bearing target. Twilight Cryomancer 26222 (6229 mana) is hit by one Auto Shot 75 of the caster holding the fixed-damage bow 18482 (106.607-106.607), ranged attack power 20000 (fixture), 823764 and Thundering Strikes 16255 at -100 percent, the Aspect set on the caster with its roll forced (+1000 percent). drain_swing: that one hit deals 1960 after the Aspect's own -25 percent (the same in both runs: no crit, no resist, ranged hit rating 10000). drain_amount: the target's mana reads 6229 before and 5739 after, a drain of 490 = floor(1960 / 4), the 25 percent of the damage dealt ($s1 = 24 + 1; Aspect() issues Copy(805357, damage / 4), AscensionStarcaller.cpp:284), read exactly in both runs (tolerance 25 for the creature's regeneration): the wait of 1700 ms ends before the creature's mana regeneration shows (a wait of 2700 ms read 5756, +17, discovery q01). drain_count: exactly one cast of 805357, the POWER_DRAIN spell, for the one forced proc. The caster gains no mana (805357 states no gain in its text or DBC). The 25 percent of drain_swing is the measured damage of the sister entry in the same configuration, not an independent derivation: the claim is judged by the two entries together (tool gap 19: same_arm_ratio takes a positive gain of the entry's own reading, a drain is a loss). The chance half is proven by aspect_huntress_rate (a counted pair of an earlier pass: 28854 trials per run, between-part 99 percent interval inside the G-19 band), the data labels (25 percent) are unchanged. Cycle 2 pass 5, counted pair r01 (two runs, exit 0, no flip, lot build): behaviour_metric_delta drain_swing: 1960.0 / 1960.0 against 1960.0; behaviour_metric_delta drain_amount: 5739.0 / 5739.0 against 5739.0; behaviour_metric_delta drain_count: 1.0 / 1.0 against 1.0.",
+    "reason": "M-15 G1: the drained amount is read on a mana-bearing target. Twilight Cryomancer 26222 (6229 mana) is hit by one Auto Shot 75 of the caster holding the fixed-damage bow 18482 (106.607-106.607), ranged attack power 20000 (fixture), 823764 and Thundering Strikes 16255 at -100 percent, the Aspect set on the caster with its roll forced (+1000 percent). drain_swing: each Auto Shot hit deals 1960 after the Aspect's own -25 percent (no crit, no resist, ranged hit rating 10000), read as the largest hit (spell_damage_max) since R-1: the class-end pair's run 2 read a total of 3920 = 2 x 1960 because a second Auto Shot landed within the 1700 ms wait. drain_amount: the target's mana reads 6229 before and 5739 after, a drain of 490 = floor(1960 / 4), the 25 percent of the damage dealt ($s1 = 24 + 1; Aspect() issues Copy(805357, damage / 4), AscensionStarcaller.cpp:284), read exactly in both runs (tolerance 25 for the creature's regeneration): the wait of 1700 ms ends before the creature's mana regeneration shows (a wait of 2700 ms read 5756, +17, discovery q01). drain_count: exactly one cast of 805357, the POWER_DRAIN spell, for the one forced proc. The caster gains no mana (805357 states no gain in its text or DBC). The 25 percent of drain_swing is the measured damage of the sister entry in the same configuration, not an independent derivation: the claim is judged by the two entries together (tool gap 19: same_arm_ratio takes a positive gain of the entry's own reading, a drain is a loss). The chance half is proven by aspect_huntress_rate (a counted pair of an earlier pass: 28854 trials per run, between-part 99 percent interval inside the G-19 band), the data labels (25 percent) are unchanged. Cycle 2 pass 5, counted pair r01 (two runs, exit 0, no flip, lot build): behaviour_metric_delta drain_swing: 1960.0 / 1960.0 against 1960.0; behaviour_metric_delta drain_amount: 5739.0 / 5739.0 against 5739.0; behaviour_metric_delta drain_count: 1.0 / 1.0 against 1.0.",
     "dropped_labels": [
       "805356 effect_value #0"
     ]
