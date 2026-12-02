@@ -163,7 +163,8 @@ def verdict(verdict, run, data: dict):
         return replace(verdict, status='alert',
                        explanation=f'{verdict.explanation}; control SMSG_START_MIRROR_TIMER payload timer type '
                                    f'read {timer_type} (expected {expected_timer:g} BREATH_TIMER)')
+    timer_text = 'missing' if timer_type is None else f'{float(timer_type):g}'
     return replace(verdict,
                    explanation=f'{verdict.explanation}; both arms verified in water at surface (0 packets) and '
                                f'submerged at z={submerged_z:g}, form aura {data["trigger_spell"]} active underwater, '
-                               f'control timer type {timer_type:g}')
+                               f'control timer type {timer_text}')

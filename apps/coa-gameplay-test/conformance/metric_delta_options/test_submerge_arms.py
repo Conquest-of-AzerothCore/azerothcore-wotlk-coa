@@ -1,7 +1,9 @@
+from dataclasses import replace
 import unittest
 
 from behaviours import behaviour_scenario
 from compare import judge_behaviour
+from metric_delta_options import submerge_arms
 from profile import DBC_DIR, load_class_file
 import run
 from test_behaviours import FakeRun, base_verdict
@@ -91,6 +93,21 @@ class SubmergeArmsTests(unittest.TestCase):
                 voided = judge_behaviour(base_verdict(expectation),
                                          FakeRun(valid_reads(expectation.model, **bad)), expectation)
                 self.assertEqual(voided.status, 'unmeasured')
+
+    def test_judge_handles_missing_timer_type_when_base_verdict_is_not_ok(self):
+        _, [expectation] = behaviour_scenario(load_class_file(29), breathing_entry())
+        no_control_packet = judge_behaviour(
+            base_verdict(expectation),
+            FakeRun(valid_reads(expectation.model, before=0.0, after=0.0, control_timer_type=None)),
+            expectation)
+        self.assertEqual(no_control_packet.status, 'alert')
+        self.assertIn('control timer type missing', no_control_packet.explanation)
+        unmeasured = submerge_arms.verdict(
+            replace(base_verdict(expectation), status='unmeasured', explanation='missing before'),
+            FakeRun(valid_reads(expectation.model, control_timer_type=None)),
+            expectation.model['submerge_arms'])
+        self.assertEqual(unmeasured.status, 'unmeasured')
+        self.assertIn('control timer type missing', unmeasured.explanation)
 
 
 if __name__ == '__main__':

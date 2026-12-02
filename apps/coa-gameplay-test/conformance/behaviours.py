@@ -5580,7 +5580,7 @@ def cast_condition_scenario(class_file: dict, spec: CastConditionSpec) -> tuple[
         return timed(scenario, waited_ms(steps)), expectations
     if spec.condition == CAST_CONDITION_NOT_IN_ARENA:
         attr4 = int(records.field('Spell', spec.spell, 'AttributesEx4') or 0)
-        recovery_ms = int(records.field('Spell', spec.spell, 'RecoveryTime') or 0)
+        recovery_ms = facts.recast_ms
         if not (attr4 & NOT_IN_ARENA_OR_RATED_BATTLEGROUND
                 or (recovery_ms >= ARENA_DEFAULT_RECOVERY_MS and not (attr4 & IGNORE_DEFAULT_ARENA_RESTRICTIONS))):
             raise ValueError(f'{spec.spell} cast_condition {CAST_CONDITION_NOT_IN_ARENA} needs '
@@ -5733,7 +5733,7 @@ def cast_condition_spec(entry: dict) -> CastConditionSpec:
     if blocked_result is None:
         raise KeyError('blocked_result')
     target = entry.get('target', CASTER)
-    allowed_targets = (CASTER, TARGET, ALLY) if condition == CAST_CONDITION_NOT_IN_ARENA else (CASTER, TARGET)
+    allowed_targets = (CASTER, ALLY) if condition == CAST_CONDITION_NOT_IN_ARENA else (CASTER, TARGET)
     if target not in allowed_targets:
         raise ValueError(f'{entry["spell"]} cast_condition target must be in {allowed_targets!r}, not {target!r}')
     if target != CASTER and condition not in (CAST_CONDITION_OUT_OF_COMBAT, CAST_CONDITION_NOT_IN_ARENA):
