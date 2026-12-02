@@ -1229,6 +1229,14 @@ modelled). The arms, their levels and readings are unchanged. It refuses an inst
 302569, 2000 ms cast, 12000 ms cooldown, -50%) needs it: timed from the cast start, the `with` attempt came 4500 ms
 into the 6000 ms reduced cooldown and was refused.
 
+`clear_excluding_aura` (`true`, cooldown gates only, ADR 1451, provisional) removes the caster's aura named by the
+gated spell's `ExcludeCasterAuraSpell` (harness `set_aura` at 0 stacks) right before every cast of the gated spell,
+the priming casts and the judged attempts, so a spell whose own aura forbids its recast meets only its cooldown. The
+waits, arms, readings and judge are unchanged. It refuses a power gate, a gated spell without `ExcludeCasterAuraSpell`
+and a cooldown that starts on aura removal. Star-Charged 500608 needs it on the Aspects (Aspect of the Moonwell
+574360, Aspect of the Warden 801128: infinite own aura, `SPELL_ATTR0_NO_AURA_CANCEL`); without it the `with` and
+`beyond` attempts read 22 (`SPELL_FAILED_CASTER_AURASTATE`).
+
 `location` (`{"map", "x", "y", "z", "o"[, "ignore_access"]}`, the `metric_delta` `location` module's shape, ADR 1405,
 provisional) starts the scenario at that position, so the dummy stands along x from it. `Spell::CheckCast` refuses a
 dispel at a non-friendly target with `SPELL_FAILED_NOTHING_TO_DISPEL` (86) when the caster or the target is in a
