@@ -2731,6 +2731,965 @@
       "observe_source": "805074 ManaCost 1000 tenths (100 Rage); 805916 Effect[1] SPELLMOD_COST BasePoints -151 + 1 = -150 tenths per active Hellfire Imp ($/10;805916s2 = 15 Rage): with 2 imp(s) the cast takes 700 of the 1000 tenths the fixture sets, leaving 300."
     },
     {
+      "spell": 501518,
+      "kind": "metric_delta",
+      "name": "Infernal Strike (generates 2 Demonfire)",
+      "variant": "demonfire",
+      "label_suffix": "demonfire",
+      "quote": "Generates 2 Demonfire",
+      "trigger_spell": 501518,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 500906
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Infernal Strike 501518 tooltip header 'Generates 2 Demonfire'; AscensionCustomResourceData.h:156-158 (resource gain 2 AuraStacks on 500906). Demonfire aura 500906 cleared before both reads; one real cast; exact stack count."
+    },
+    {
+      "spell": 578119,
+      "kind": "metric_delta",
+      "name": "Meatsaw (generates 2 Demonfire)",
+      "variant": "demonfire",
+      "label_suffix": "demonfire",
+      "quote": "Generates 2 Demonfire",
+      "trigger_spell": 578119,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 500906
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Meatsaw 578119 tooltip header 'Generates 2 Demonfire'; exact stack count after one real cast from 0."
+    },
+    {
+      "spell": 805669,
+      "kind": "metric_delta",
+      "name": "Demon Heart (generates 6 Demonfire)",
+      "variant": "demonfire",
+      "label_suffix": "demonfire",
+      "quote": "Embrace your inner demon, instantly generating 6 stacks of Demonfire",
+      "trigger_spell": 805669,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 500906
+      },
+      "before_expected": 0,
+      "expected": 6,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Demon Heart 805669 Effect[0] 175 MiscValue 6 TriggerSpell 500906; tooltip 'instantly generating 6 stacks of Demonfire'."
+    },
+    {
+      "spell": 501505,
+      "kind": "metric_delta",
+      "name": "Sever (generates 20 Rage)",
+      "variant": "rage",
+      "label_suffix": "rage",
+      "quote": "and generating $/10;S3 Rage.",
+      "trigger_spell": 501505,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 300,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 804079,
+        "power": 1
+      },
+      "before_expected": 0,
+      "expected": 200,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Sever 501505 Effect[2] 142 TriggerSpell 804079 BasePoints 199 (+1 = 200 raw = 20 Rage, $/10;S3); 804079 Generate Rage Effect[0] 30 Energize MiscValue 1; read as the caster's energize log of 804079 on the Rage power."
+    },
+    {
+      "spell": 501490,
+      "kind": "metric_delta",
+      "name": "Flesh Hook (generates 10 Rage)",
+      "variant": "rage",
+      "label_suffix": "rage",
+      "quote": "and generating $/10;800605s3 Rage.",
+      "trigger_spell": 501490,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 300,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 501490,
+        "power": 1
+      },
+      "before_expected": 0,
+      "expected": 100,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Flesh Hook 501490 Effect[2] 30 Energize Rage BasePoints 99 (+1 = 100 raw = 10 Rage); the tooltip token $/10;800605s3 reads 800605 Effect[2] (BasePoints 99). Read as the caster's energize log of 501490 on the Rage power.",
+      "dummy_distance": 12
+    },
+    {
+      "spell": 801042,
+      "kind": "metric_delta",
+      "trigger_spell": 801042,
+      "target": "caster",
+      "cast_in_before": false,
+      "setup_target": "corpse",
+      "setup_only_after": true,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 801042,
+        "power": 1
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "name": "Flay Corpse (generates 20 Rage)",
+      "variant": "rage",
+      "label_suffix": "rage",
+      "quote": "Consume the target corpse, generating 20 Rage",
+      "setup_casts": [
+        501505
+      ],
+      "corpse": {
+        "entry": 6,
+        "health": 50,
+        "distance": 3
+      },
+      "expected": 200,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            801042,
+            12
+          ]
+        ]
+      },
+      "observe_source": "Flay Corpse 801042: AscensionXorothAbilities.cpp:677-689 sends EnergizeBySpell(player, 801042, 200, POWER_RAGE) once per flayed corpse of a Humanoid, Beast or Demon in range, out of combat (OnSpellCheckCast :279-293); the energize is read as the caster's energize log of 801042 on Rage. Corpse: a creature killed by a real Void Zone 501505 (Sever) cast; the control phase has no corpse.",
+      "setup_wait_ms": 12000
+    },
+    {
+      "spell": 801042,
+      "kind": "metric_delta",
+      "trigger_spell": 801042,
+      "target": "caster",
+      "cast_in_before": false,
+      "setup_target": "corpse",
+      "setup_only_after": true,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 801042,
+        "power": 1
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "name": "Flay Corpse (an Elemental corpse is not flayed)",
+      "variant": "elemental",
+      "label_suffix": "elemental",
+      "quote": "Only usable on Humanoids, Beasts, or Demons.",
+      "setup_casts": [
+        501505
+      ],
+      "corpse": {
+        "entry": 2022,
+        "health": 50,
+        "distance": 3
+      },
+      "expected": 0,
+      "observe_source": "Flay Corpse 801042: AscensionXorothAbilities.cpp:677-689 sends EnergizeBySpell(player, 801042, 200, POWER_RAGE) once per flayed corpse of a Humanoid, Beast or Demon in range, out of combat (OnSpellCheckCast :279-293); the energize is read as the caster's energize log of 801042 on Rage. Corpse: a creature killed by a real Void Zone 501505 (Sever) cast; the control phase has no corpse. Control arm: the Humanoid corpse of variant rage reads 200; an Elemental corpse (entry 2022) reads 0.",
+      "setup_wait_ms": 12000,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            801042,
+            12
+          ]
+        ]
+      }
+    },
+    {
+      "spell": 801042,
+      "kind": "metric_delta",
+      "trigger_spell": 801042,
+      "target": "caster",
+      "cast_in_before": false,
+      "setup_only_after": true,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 801042,
+        "power": 1
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "name": "Flay Corpse (a corpse is flayed once)",
+      "variant": "once",
+      "label_suffix": "once",
+      "quote": "Once a corpse has been flayed, it cannot be flayed again.",
+      "setup_casts": [
+        501505,
+        801042
+      ],
+      "setup_cast_targets": [
+        "corpse",
+        "caster"
+      ],
+      "trigger_reset_after_setup": true,
+      "setup_wait_ms": 12000,
+      "corpse": {
+        "entry": 6,
+        "health": 50,
+        "distance": 3
+      },
+      "expected": 200,
+      "observe_source": "Flay Corpse 801042: AscensionXorothAbilities.cpp:677-689 sends EnergizeBySpell(player, 801042, 200, POWER_RAGE) once per flayed corpse of a Humanoid, Beast or Demon in range, out of combat (OnSpellCheckCast :279-293); the energize is read as the caster's energize log of 801042 on Rage. Corpse: a creature killed by a real Void Zone 501505 (Sever) cast; the control phase has no corpse. Two Flay Corpse casts at one corpse (the first a setup cast, the second the trigger after its cooldown is cleared) read 200, not 400.",
+      "void_on_cast_failure": {
+        "except": [
+          [
+            801042,
+            12
+          ]
+        ]
+      }
+    },
+    {
+      "spell": 800169,
+      "kind": "metric_delta",
+      "name": "Snarl (taunts the target)",
+      "variant": "taunt",
+      "label_suffix": "taunt",
+      "quote": "Taunts an enemy target to attack you.",
+      "trigger_spell": 800169,
+      "target": "dummy",
+      "cast_in_before": false,
+      "measure_actor": "dummy",
+      "cast_power": 1000,
+      "metric": "aura",
+      "fields": {
+        "spell": 800169
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Snarl 800169 Effect[0] SPELL_EFFECT_ATTACK_ME, Effect[1] aura 11 (taunt): the aura 800169 is on the dummy after a real cast and absent before."
+    },
+    {
+      "spell": 800997,
+      "kind": "metric_delta",
+      "name": "Bloodied Blade (a stack of Demon's Blood per melee Physical hit)",
+      "variant": "blood_per_hit",
+      "label_suffix": "blood_per_hit",
+      "quote": "Melee Physical damage dealt now generates a stack of Demon's Blood.",
+      "trigger_spell": 501505,
+      "gate_spell": 800997,
+      "target": "dummy",
+      "cast_power": 300,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 800999
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "Bloodied Blade 800997 proc (AscensionXorothEvents.cpp:100, :174): a melee, non-periodic Physical hit casts Demon's Blood 800999 once (Effect[0] of 800999 is the stack). One real Sever 501505 (a melee Physical weapon hit) lands once: 0 stacks in the before phase without the passive, 1 with it. A swing-driven design read 4 then 3 stacks for the same three attack intervals (the auto-attack timer is not deterministic), so a cast with one hit is read."
+    },
+    {
+      "spell": 803900,
+      "kind": "hit_ratio",
+      "name": "Skulltaker (damage per Demonfire consumed, 6 against 1)",
+      "variant": "demonfire",
+      "label_suffix": "demonfire",
+      "quote": "Deals increased damage per Demonfire consumed.",
+      "expected": 1.8333,
+      "observe_spell": 803900,
+      "cast_power": 1000,
+      "control": {
+        "auras": [
+          [
+            500906,
+            1
+          ],
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            500906,
+            6
+          ],
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "void_on_cast_failure": true,
+      "expected_source": "Ascension changelog record 66622 (2025-12-22, realm 4): 'Skulltaker and Warbringer benefit from Demonfire reduced to 20/18% from 35/25% per stack'; docs/coa/knight-of-xoroth-completion.md and apps/coa-gameplay-test/scenarios/knight-of-xoroth-demonfire-spender-scaling.json cite the same record; no later archived record changes it. The tooltip gives no number. Non-critical hits of Skulltaker 803900 at the dummy with 1 Demonfire (control) and 6 Demonfire (treatment) set before every trial: expected mean ratio (1 + 6 x 0.20) / (1 + 0.20) = 1.8333."
+    },
+    {
+      "spell": 573448,
+      "kind": "hit_ratio",
+      "name": "Flames of Xoroth (damage per Demonfire consumed, 6 against 1)",
+      "variant": "demonfire",
+      "label_suffix": "demonfire",
+      "quote": "Deals increased damage per Demonfire consumed.",
+      "expected": 2.6667,
+      "observe_spell": 573448,
+      "cast_power": 1000,
+      "control": {
+        "auras": [
+          [
+            500906,
+            1
+          ],
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            500906,
+            6
+          ],
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "void_on_cast_failure": true,
+      "expected_source": "Client aura 704195 Demonfire Hidden Effect[1] SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_DAMAGE BasePoints 49 + 1 = +50% per stack on the Flames of Xoroth family mask (docs/coa/knight-of-xoroth-completion.md: 'Flames +50% damage per stack'; scenario knight-of-xoroth-demonfire-spender-scaling.json). The tooltip gives no number. Non-critical hits of Flames of Xoroth 573448 with 1 and 6 Demonfire: expected mean ratio (1 + 6 x 0.5) / (1 + 0.5) = 2.6667."
+    },
+    {
+      "spell": 578119,
+      "name": "Meatsaw (strikes up to 5 nearby enemies: the primary and 4 more)",
+      "kind": "fixed_count",
+      "variant": "targets",
+      "label_suffix": "targets",
+      "quote": "Quickly swing a massive blade at up to $i nearby enemies,",
+      "expected": 4,
+      "radius": 6,
+      "radius_reason": "Meatsaw 578119 Effect[0] and Effect[1] use TARGET_SRC_CASTER (22) with TARGET_UNIT_SRC_AREA_ENEMY (15) and EffectRadiusIndex 193 (SpellRadius RadiusMax 6.0 yd); MaxAffectedTargets 5.",
+      "metric": "spell_damage_count",
+      "cast_spell": 578119,
+      "cast_target": "caster",
+      "repeats": 1,
+      "cast_power": 1000,
+      "observe_source": "Meatsaw 578119 MaxAffectedTargets 5 with six enemies inside the 6 yd radius: five are struck, the primary and four more."
+    },
+    {
+      "spell": 520294,
+      "name": "Juggernaut (damage taken -30%)",
+      "kind": "taken_hit",
+      "variant": "damage_taken",
+      "label_suffix": "damage_taken",
+      "quote": "reducing all damage taken by $s1%",
+      "judge": "damage_ratio",
+      "expected": 0.7,
+      "strike_spell": 41394,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 10,
+      "strikes": 1,
+      "settle_ms": 200,
+      "arms": [
+        {
+          "name": "control",
+          "auras": [
+            [
+              800999,
+              1
+            ]
+          ]
+        },
+        {
+          "name": "treatment",
+          "auras": [
+            [
+              800999,
+              1
+            ]
+          ],
+          "casts": [
+            [
+              520294,
+              "caster"
+            ]
+          ]
+        }
+      ],
+      "observe_source": "Juggernaut 520294 Effect[0] SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN (87) MiscValue 127 (all schools), EffectBasePoints -31 + 1 = -30; physical strike 41394 at the caster with and without the cast."
+    },
+    {
+      "spell": 520295,
+      "name": "Burning Rage (usable while stunned)",
+      "kind": "metric_delta",
+      "variant": "usable_stunned",
+      "label_suffix": "usable_stunned",
+      "quote": "Usable while incapacitated, banished, or polymorphed.",
+      "expected": 1,
+      "before_expected": 0,
+      "trigger_spell": 520295,
+      "target": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 1000,
+      "after_auras": [
+        [
+          853,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_trigger_reads": [
+        {
+          "spell": 853,
+          "expected": 1,
+          "actor": "caster"
+        }
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 520295
+      },
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Burning Rage 520295 AttributesEx5 262152 (ALLOW_WHILE_STUNNED | ALLOW_WHILE_CONFUSED); cast with aura 853 on the caster, which must be present at the cast."
+    },
+    {
+      "spell": 520295,
+      "name": "Burning Rage (usable while incapacitated)",
+      "kind": "metric_delta",
+      "variant": "usable_incapacitated",
+      "label_suffix": "usable_incapacitated",
+      "quote": "Usable while incapacitated, banished, or polymorphed.",
+      "expected": 1,
+      "before_expected": 0,
+      "trigger_spell": 520295,
+      "target": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 1000,
+      "after_auras": [
+        [
+          6770,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_trigger_reads": [
+        {
+          "spell": 6770,
+          "expected": 1,
+          "actor": "caster"
+        }
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 520295
+      },
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Burning Rage 520295 AttributesEx5 262152 (ALLOW_WHILE_STUNNED | ALLOW_WHILE_CONFUSED) and Effect[0] immunity to Mechanic 30 (MECHANIC_SAPPED, the incapacitate mechanic); cast with Sap 6770 (Mechanic 30, aura 12) on the caster."
+    },
+    {
+      "spell": 520295,
+      "name": "Burning Rage (usable while banished)",
+      "kind": "metric_delta",
+      "variant": "usable_banished",
+      "label_suffix": "usable_banished",
+      "quote": "Usable while incapacitated, banished, or polymorphed.",
+      "expected": 1,
+      "before_expected": 0,
+      "trigger_spell": 520295,
+      "target": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 1000,
+      "after_auras": [
+        [
+          710,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_trigger_reads": [
+        {
+          "spell": 710,
+          "expected": 1,
+          "actor": "caster"
+        }
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 520295
+      },
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Burning Rage 520295 AttributesEx5 262152 (ALLOW_WHILE_STUNNED | ALLOW_WHILE_CONFUSED); cast with aura 710 on the caster, which must be present at the cast."
+    },
+    {
+      "spell": 520295,
+      "name": "Burning Rage (usable while polymorphed)",
+      "kind": "metric_delta",
+      "variant": "usable_polymorphed",
+      "label_suffix": "usable_polymorphed",
+      "quote": "Usable while incapacitated, banished, or polymorphed.",
+      "expected": 1,
+      "before_expected": 0,
+      "trigger_spell": 520295,
+      "target": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 1000,
+      "after_auras": [
+        [
+          118,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_trigger_reads": [
+        {
+          "spell": 118,
+          "expected": 1,
+          "actor": "caster"
+        }
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 520295
+      },
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Burning Rage 520295 AttributesEx5 262152 (ALLOW_WHILE_STUNNED | ALLOW_WHILE_CONFUSED); cast with aura 118 on the caster, which must be present at the cast."
+    },
+    {
+      "spell": 801063,
+      "name": "Suffuse (lasts 3 sec for each Demonfire consumed: 3 stacks = 9 sec)",
+      "kind": "metric_delta",
+      "variant": "duration_per_demonfire",
+      "label_suffix": "duration_per_demonfire",
+      "quote": "Lasts $/1000;500906s3 sec for each Demonfire consumed.",
+      "trigger_spell": 801063,
+      "target": "caster",
+      "cast_power": 1000,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 801064
+      },
+      "before_expected": 0,
+      "expected": 9000,
+      "tolerance": 300,
+      "wait_ms": 100,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Suffuse 801063 consumes the caster's Demonfire; the heal aura 801064 lasts Amount(500906 Effect[2]) = 3000 ms times the stacks (AscensionXorothAbilities.cpp OnCalcMaxDuration).",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          500906,
+          3,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 680216,
+      "name": "Hellbreaker (Unleash Pestilence removes slow)",
+      "kind": "metric_delta",
+      "variant": "removes_slow",
+      "label_suffix": "removes_slow",
+      "quote": "removes all active movement impairing effects from you.",
+      "trigger_spell": 801002,
+      "gate_spell": 680216,
+      "target": "caster",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          116,
+          1,
+          "caster",
+          "dummy"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 116
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Hellbreaker 680216 with Unleash Pestilence 801002: RemoveMovementImpairingAuras when 680216 is known; aura 116 set on the caster in both phases."
+    },
+    {
+      "spell": 680216,
+      "name": "Hellbreaker (Unleash Pestilence removes root)",
+      "kind": "metric_delta",
+      "variant": "removes_root",
+      "label_suffix": "removes_root",
+      "quote": "removes all active movement impairing effects from you.",
+      "trigger_spell": 801002,
+      "gate_spell": 680216,
+      "target": "caster",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          339,
+          1,
+          "caster",
+          "dummy"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 339
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Hellbreaker 680216 with Unleash Pestilence 801002: RemoveMovementImpairingAuras when 680216 is known; aura 339 set on the caster in both phases."
+    },
+    {
+      "spell": 801042,
+      "name": "Flay Corpse (refused in combat)",
+      "kind": "metric_delta",
+      "variant": "in_combat",
+      "label_suffix": "in_combat",
+      "quote": "Cannot be used in combat.",
+      "trigger_spell": 801042,
+      "target": "dummy",
+      "cast_in_before": false,
+      "setup_only_after": true,
+      "setup_casts": [
+        501505,
+        501505
+      ],
+      "setup_wait_ms": 1600,
+      "corpse": {
+        "entry": 6,
+        "health": 50,
+        "distance": 3
+      },
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 801042
+      },
+      "before_expected": 12,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Flay Corpse 801042 is refused with SPELL_FAILED_AFFECTING_COMBAT (1) while the caster is in combat (AscensionXorothAbilities.cpp:286); the caster kills the corpse with Sever, then hits the living dummy with a second Sever, and casts Flay Corpse. Before the Sever setup (no corpse, out of combat) the cast fails with BAD_TARGETS (12), the control reading.",
+      "setup_cast_targets": [
+        "corpse",
+        "dummy"
+      ]
+    },
+    {
+      "spell": 504581,
+      "name": "Annihilation (generates 4 Demonfire)",
+      "kind": "metric_delta",
+      "variant": "demonfire",
+      "label_suffix": "demonfire",
+      "quote": "and generating 4 Demonfire.",
+      "trigger_spell": 504581,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 500906
+      },
+      "before_expected": 0,
+      "expected": 4,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Annihilation 504581 tooltip 'generating 4 Demonfire'; exact stack count after one real cast from 0.",
+      "phase_auras": [
+        [
+          706502,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          712294,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 504581,
+      "name": "Annihilation (strikes up to 10 enemies in a frontal cone: the primary and 9 more)",
+      "kind": "fixed_count",
+      "variant": "targets",
+      "label_suffix": "targets",
+      "quote": "Annihilate up to $i enemies in a frontal cone,",
+      "expected": 9,
+      "radius": 8,
+      "radius_reason": "Annihilation 504581 Effect[0] and Effect[2] use TARGET_UNIT_CONE_ENEMY_54 (54) with EffectRadiusIndex 14 (SpellRadius RadiusMax 8.0 yd); MaxAffectedTargets 10.",
+      "metric": "spell_damage_count",
+      "cast_spell": 504581,
+      "repeats": 1,
+      "cast_power": 1000,
+      "auras": [
+        [
+          706502,
+          1
+        ],
+        [
+          712294,
+          1
+        ]
+      ],
+      "observe_source": "Annihilation 504581 MaxAffectedTargets 10 with eleven enemies in the cone: ten are struck, the primary and nine more.",
+      "behind_yd": 3.0,
+      "layout": "caster"
+    },
+    {
+      "spell": 805679,
+      "name": "Black Shield (1 Demon's Blood stack: absorbs (500 + 8 per level above 15) x (1 + 0.2 x 1) = 1032 at level 60)",
+      "kind": "taken_hit",
+      "variant": "absorb_1_stacks",
+      "label_suffix": "absorb_1_stacks",
+      "quote": "absorbs ${$805680m1+$805680ppl1} damage, increased by $800999s3% per Demon's Blood stack",
+      "judge": "absorb",
+      "strike_spell": 101350,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 6,
+      "strikes": 1,
+      "settle_ms": 500,
+      "arms": [
+        {
+          "name": "control",
+          "absorb": "none"
+        },
+        {
+          "name": "shield",
+          "auras": [
+            [
+              800999,
+              1
+            ]
+          ],
+          "casts": [
+            [
+              805679,
+              "caster"
+            ]
+          ],
+          "absorb": "formula"
+        }
+      ],
+      "observe_source": "Black Shield 805679 casts 805680: Effect[0] aura 69 SPELL_AURA_SCHOOL_ABSORB, EffectBasePoints 499 + 1 = 500 plus EffectRealPointsPerLevel 8.0 x (level 60 - BaseLevel 15) = 860 ($805680m1+$805680ppl1), scaled by 1 + 0.2 per consumed Demon's Blood stack (800999 Effect[2] 19 + 1 = 20%, AscensionXorothAuras.cpp:34-41): 1 stack(s) give 1032. Holy Nova 101350 (2000 Holy) exceeds the shield, so the absorbed amount of the strike is the shield amount. The absorb formula is the constant: its one term has coefficient 0 (the judge needs a term).",
+      "absorb_constant": 1032,
+      "absorb_terms": [
+        {
+          "coefficient": 0.0,
+          "reads": [
+            {
+              "metric": "attack_power"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "spell": 805679,
+      "name": "Black Shield (5 Demon's Blood stacks: absorb amount (500 + 8 per level above 15) x (1 + 0.2 x 5) = 1720 at level 60)",
+      "kind": "metric_delta",
+      "variant": "amount_5_stacks",
+      "label_suffix": "amount_5_stacks",
+      "quote": "absorbs ${$805680m1+$805680ppl1} damage, increased by $800999s3% per Demon's Blood stack",
+      "trigger_spell": 805679,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          800999,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 805680,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": 1720,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Black Shield 805680 Effect[0] 499 + 1 = 500 plus EffectRealPointsPerLevel 8.0 x (60 - BaseLevel 15) = 860, times 1 + 0.2 x 5 consumed Demon's Blood stacks (AscensionXorothAuras.cpp:34-41): 1720. The one-stack taken_hit variant absorbs 1032 = 860 x 1.2; the taken_hit arm cannot hold 5 stacks because the cast fixture resets 800999 to one stack."
+    },
+    {
+      "spell": 801067,
+      "kind": "metric_delta",
+      "trigger_spell": 801067,
+      "target": "dummy",
+      "target_entry": 3470,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "before_expected": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "quote": "Imprison a Demon for $d (6 sec vs players), banishing them",
+      "name": "Imprison (aura applied to a Demon)",
+      "variant": "applied",
+      "label_suffix": "applied",
+      "metric": "aura",
+      "fields": {
+        "spell": 801067,
+        "caster": "caster"
+      },
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "observe_source": "Imprison 801067 cast at Rathorian 3470 (Demon, level 15); its aura on the Demon after the cast time."
+    },
+    {
+      "spell": 801067,
+      "kind": "metric_delta",
+      "trigger_spell": 801067,
+      "target": "dummy",
+      "target_entry": 3470,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "before_expected": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "quote": "Imprison a Demon for $d (6 sec vs players), banishing them",
+      "name": "Imprison (lasts 30000 ms on a creature)",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 801067,
+        "caster": "caster"
+      },
+      "expected": 30000,
+      "tolerance": 1500,
+      "wait_ms": 1800,
+      "observe_source": "Imprison 801067 DurationIndex 9 = 30000 ms; remaining duration read shortly after the aura is applied to Rathorian 3470 (Demon, level 15), within 1500 ms of the full duration."
+    },
+    {
+      "spell": 804168,
+      "kind": "metric_delta",
+      "trigger_spell": 804168,
+      "target": "dummy",
+      "target_entry": 3470,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "before_expected": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "quote": "forcing it to do your bidding for $d (8 sec vs players).",
+      "name": "Hellbound Leash (aura applied to a Demon)",
+      "variant": "applied",
+      "label_suffix": "applied",
+      "metric": "aura",
+      "fields": {
+        "spell": 804168,
+        "caster": "caster"
+      },
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "observe_source": "Hellbound Leash 804168 cast at Rathorian 3470 (Demon, level 15); its aura on the Demon after the cast time."
+    },
+    {
+      "spell": 804168,
+      "kind": "metric_delta",
+      "trigger_spell": 804168,
+      "target": "dummy",
+      "target_entry": 3470,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "before_expected": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "quote": "forcing it to do your bidding for $d (8 sec vs players).",
+      "name": "Hellbound Leash (lasts 300000 ms on a creature)",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 804168,
+        "caster": "caster"
+      },
+      "expected": 300000,
+      "tolerance": 1500,
+      "wait_ms": 3300,
+      "observe_source": "Hellbound Leash 804168 DurationIndex 5 = 300000 ms; remaining duration read shortly after the aura is applied to Rathorian 3470 (Demon, level 15), within 1500 ms of the full duration."
+    },
+    {
       "kind": "metric_delta",
       "weapon_set": "War",
       "target": "dummy",
