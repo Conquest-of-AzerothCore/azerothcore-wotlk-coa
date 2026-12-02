@@ -4,8 +4,9 @@ import struct
 import tempfile
 import unittest
 
-from classes import (ClassSpell, DataSet, advancement_levels, class_skill_lines, class_spells, ranks_above_level,
-                     table_rows)
+from classes import (PROGRESSION_HEADER, ClassSpell, DataSet, advancement_levels, class_skill_lines, class_spells,
+                     dataset, progression_chains, ranks_above_level, reached_replacement_ranks, replacement_header_for,
+                     table_rows, talent_replacement_chains)
 from profile import load_fixture_class_file
 import schemas
 
@@ -37,6 +38,11 @@ CITATION = re.compile(r'^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d\.\d{3}, spell (\d+) (.+)
                       r'Ascension combat log, private archive$')
 TEMPLE_GUARDIAN = 801165
 TEMPLE_GUARDIAN_RANK_6 = 803796
+KNIGHT_OF_XOROTH_CLASS_ID = 17
+WARBRINGER_CHAIN = [(802582, 18), (802583, 28), (802584, 36), (802585, 44), (802586, 52)]
+SHIELDGORE_CHAIN = [(806869, 18), (806870, 26), (806871, 34), (806872, 42), (806873, 50), (806874, 58)]
+SINGLE_RANK_REPLACEMENT_CLASSES = (12, 14, 15, 20, 30, 32)
+FINISHED_CLASS_IDS = (13, 14, 15, 19, 21, 23, 25, 26, 27, 30, 31)
 
 
 def wdbc(rows, fields, size, strings):
@@ -95,6 +101,11 @@ def write_fixture(directory: Path, header: Path):
         '    { 19, 200, 201, 30 },', '    { 19, 200, 202, 58 },', '    { 19, 200, 203, 64 },',
         '    { 19, 999, 998, 12 },', '    { 20, 400, 401, 10 },', '    { 21, 600, 601, 20 },',
         '    { 21, 800, 801, 20 },', '}};', '']), encoding='utf-8')
+    replacement_header_for(header).write_text('\n'.join([
+        'inline constexpr std::array<TalentReplacement, 4> TalentReplacements =', '{{',
+        '    { 22, 7, 900, 400, {{', '        { 500, 0 }, { 501, 18 },', '        { 502, 52 }', '    }} },',
+        '    { 22, 7, 901, 300, {{ { 600, 0 } }} },', '    { 19, 5, 902, 100, {{ { 200, 0 }, { 204, 40 } }} },',
+        '    { 32, 0, 903, 101, {{ { 700, 0 }, { 701, 10 } }}, true, 3 }', '}};', '']), encoding='utf-8')
 
 
 class FixtureClassSpellTest(unittest.TestCase):
@@ -136,6 +147,27 @@ class FixtureClassSpellTest(unittest.TestCase):
         self.assertEqual(ranks_above_level(self.directory, 19, self.header, 64), set())
         self.assertEqual(ranks_above_level(self.directory, 19, self.header, 20), {201, 202, 203})
         self.assertEqual(ranks_above_level(self.directory, 20, self.header, 9), {401})
+
+    def test_multi_rank_talent_replacements_of_the_class_chain_from_their_first_rank(self):
+        replacements = replacement_header_for(self.header)
+        self.assertEqual(talent_replacement_chains(replacements, 22), {500: [(501, 18), (502, 52)]})
+        self.assertEqual(talent_replacement_chains(replacements, 32), {700: [(701, 10)]})
+        self.assertEqual(progression_chains(dataset(self.directory), self.header, 22), {500: [(501, 18), (502, 52)]})
+        self.assertEqual(progression_chains(dataset(self.directory), self.header, 20), {400: [(401, 10)]})
+
+    def test_a_progression_header_row_wins_over_a_replacement_chain_of_the_same_first_rank(self):
+        chains = progression_chains(dataset(self.directory), self.header, 19)
+        self.assertEqual(chains[200], [(201, 30), (202, 58), (203, 64)])
+
+    def test_a_missing_replacement_header_adds_no_chain(self):
+        replacement_header_for(self.header).unlink()
+        self.assertEqual(progression_chains(dataset(self.directory), self.header, 22), {})
+
+    def test_a_replaced_spell_resolves_to_the_rank_reached_at_the_caster_level(self):
+        self.assertEqual([reached_replacement_ranks(self.header, 22, level) for level in (17, 18, 52, 60)],
+                         [((500, 500),), ((500, 501),), ((500, 502),), ((500, 502),)])
+        self.assertEqual(reached_replacement_ranks(self.header, 21, 60), ())
+        self.assertEqual(reached_replacement_ranks(self.header, None, 60), ())
 
     def test_extra_spells_join_with_their_progression_ranks_and_base_level(self):
         spells = {spell.spell_id: spell for spell in class_spells(self.directory, 19, self.header,
@@ -274,3 +306,22 @@ def class_spells_of_class_type(class_type: int):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class TalentReplacementChainTest(unittest.TestCase):
+    def setUp(self):
+        self.header = replacement_header_for(PROGRESSION_HEADER)
+
+    def test_knight_of_xoroth_warbringer_and_shieldgore_chain_their_replacement_ranks(self):
+        self.assertEqual(talent_replacement_chains(self.header, KNIGHT_OF_XOROTH_CLASS_ID),
+                         {802581: WARBRINGER_CHAIN, 804353: SHIELDGORE_CHAIN})
+        self.assertEqual(reached_replacement_ranks(PROGRESSION_HEADER, KNIGHT_OF_XOROTH_CLASS_ID, 60),
+                         ((802581, 802586), (804353, 806874)))
+
+    def test_single_rank_replacements_never_chain(self):
+        for class_id in SINGLE_RANK_REPLACEMENT_CLASSES:
+            self.assertEqual(talent_replacement_chains(self.header, class_id), {}, class_id)
+
+    def test_no_finished_class_reads_a_replacement_chain(self):
+        for class_id in FINISHED_CLASS_IDS:
+            self.assertEqual(reached_replacement_ranks(PROGRESSION_HEADER, class_id, 60), (), class_id)

@@ -298,8 +298,8 @@ longer reads as an open gap.
    (D2: Grace of Aman'thul's effect 1 takes Sacred Swing, not Righteous Lunge; Final Prayer 705268's effect 0,
    `SPELLMOD_EFFECT1`, does not claim Testament of Faith 501606/801478 because effect 1, `MOD_HEALING_RECEIVED`
    and not itself a `P1` effect, already claims it — round 5's `705268 e0 * 501606` fix). Otherwise a named spell
-   resolves to its rank at the class level through the chains of `AscensionSpellProgressionData.h` and the chains
-   their cast ranks trigger ([spell sets](spell-sets.md))
+   resolves to its rank at the class level through the chains of `AscensionSpellProgressionData.h`, the multi-rank
+   talent replacements and the chains their cast ranks trigger ([spell sets](spell-sets.md))
    (Righteous Lunge → 570233, Argent Blade → 807268), else to every record of that name, outside the mask.
    `named_targets(records, family_name, text, level, in_mask, sibling_mask)` returns them; `sibling_mask` is built
    from every other effect index of the rank (`classify`'s `siblings`), regardless of that effect's own family. A
