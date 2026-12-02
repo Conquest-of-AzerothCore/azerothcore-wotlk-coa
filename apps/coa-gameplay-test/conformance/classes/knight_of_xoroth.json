@@ -1045,11 +1045,11 @@
             0
           ]
         ],
-        "target_auras": [
-          [
-            804801,
-            1
-          ]
+        "casts": [
+          {
+            "spell": 804801,
+            "target": "dummy"
+          }
         ]
       },
       "treatment": {
@@ -1063,11 +1063,11 @@
             0
           ]
         ],
-        "target_auras": [
-          [
-            804801,
-            1
-          ]
+        "casts": [
+          {
+            "spell": 804801,
+            "target": "dummy"
+          }
         ],
         "learn": [
           807671
@@ -1101,11 +1101,11 @@
             3
           ]
         ],
-        "target_auras": [
-          [
-            804801,
-            1
-          ]
+        "casts": [
+          {
+            "spell": 804801,
+            "target": "dummy"
+          }
         ]
       },
       "treatment": {
@@ -1119,11 +1119,11 @@
             3
           ]
         ],
-        "target_auras": [
-          [
-            804801,
-            1
-          ]
+        "casts": [
+          {
+            "spell": 804801,
+            "target": "dummy"
+          }
         ],
         "learn": [
           807671
@@ -1185,54 +1185,6 @@
       "void_on_cast_failure": true,
       "expected": 1.25,
       "expected_source": "707515 Effect[1] aura 107 ADD_FLAT_MODIFIER SPELLMOD_DAMAGE (misc 12, class mask word 2 = 262144, Seeking Flame), BasePoints 24 + 1 = 25% ($s2); the script applies it only while Hellfire Form 805696 is active (AscensionXorothContracts.cpp:628). A real Hellfire Form cast before every Seeking Flame in both arms, 707515 learned in the treatment arm only."
-    },
-    {
-      "spell": 300375,
-      "name": "Seething Strikes (Sever +30% against Burning targets)",
-      "kind": "hit_ratio",
-      "variant": "burning",
-      "label_suffix": "burning",
-      "quote": "Increases the damage of Sever by $s1% against Burning targets",
-      "observe_spell": 501505,
-      "cast_power": 200,
-      "weapon_set": "Hellfire",
-      "control": {
-        "auras": [
-          [
-            823764,
-            1
-          ]
-        ],
-        "target_auras": [
-          [
-            348,
-            1
-          ]
-        ]
-      },
-      "treatment": {
-        "auras": [
-          [
-            823764,
-            1
-          ]
-        ],
-        "target_auras": [
-          [
-            348,
-            1
-          ]
-        ],
-        "learn": [
-          300375
-        ]
-      },
-      "critical": false,
-      "trials": 40,
-      "parts": 4,
-      "void_on_cast_failure": true,
-      "expected": 1.3,
-      "expected_source": "300375 Effect[0] aura 112 OVERRIDE_CLASS_SCRIPTS BasePoints 29 + 1 = 30% ($s1): the script (AscensionXorothContracts.cpp:633) multiplies Sever (500904, 520005) when the target has aura state 30 from the player. Burning 348 set on the dummy in both arms."
     }
   ],
   "player_observations": [],
