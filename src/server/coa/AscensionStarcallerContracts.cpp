@@ -80,6 +80,8 @@ void ApplyContracts(SpellInfo* info)
                                                                                             : TARGET_UNIT_TARGET_ENEMY);
             info->Effects[0].TargetB = SpellImplicitTargetInfo();
         }
+    if (id == 807672)
+        info->AscensionInheritsResolvedAmount = true;
     if (id == 524781)
     {
         info->Effects[0].ApplyAuraName = SPELL_AURA_PERIODIC_DUMMY;
