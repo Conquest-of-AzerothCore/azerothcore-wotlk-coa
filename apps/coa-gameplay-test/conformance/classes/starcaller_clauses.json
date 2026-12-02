@@ -22,7 +22,11 @@
   {
     "spell": 92133,
     "clause": "Increases your haste rating by 8% of your Intellect.",
-    "labels": [],
+    "labels": [
+      "92133 behaviour_metric_delta haste_melee",
+      "92133 behaviour_metric_delta haste_ranged",
+      "92133 behaviour_metric_delta haste_spell"
+    ],
     "kind": "claim"
   },
   {
@@ -35,23 +39,33 @@
   {
     "spell": 92134,
     "clause": "Your Huntress Shot now has a Lunar Eclipse effect.",
-    "labels": [],
+    "labels": [
+      "92134 behaviour_metric_delta extra_stars",
+      "92134 behaviour_metric_delta without_passive"
+    ],
     "kind": "claim"
   },
   {
     "spell": 92134,
     "clause": "Huntress Shot: Applies 2 additional Scattered Stars.",
-    "labels": [],
+    "labels": [
+      "92134 behaviour_metric_delta extra_stars"
+    ],
     "kind": "claim"
   },
   {
     "spell": 300237,
     "clause": "Hand of Elune and Touch of Moonlight now heal for an additional ${($524703d*1000/$524703t1)*($m1)}% of their value over $524703d.",
     "labels": [
-      "300237 effect_value e0 #0",
-      "300237 spell_duration 524703 #1"
+      "300237 spell_duration 524703 #1",
+      "300237 behaviour_metric_delta favor_hand",
+      "300237 behaviour_metric_delta favor_touch"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "The value scenario reads the passive's own Effect[0] (10, the percent per tick) against the formula's 50 (the tooltip's ($524703d*1000/$524703t1)*$m1 is five ticks of 10 percent), so its alert compares two different quantities. The behaviour entries judge the delivered total: the periodic heal 524703 after one Hand of Elune or Touch of Moonlight heals half of that heal over its ten seconds.",
+    "dropped_labels": [
+      "300237 effect_value e0 #0"
+    ]
   },
   {
     "spell": 300249,
@@ -221,8 +235,11 @@
   {
     "spell": 500205,
     "clause": "Your Starfire Shot now has a Lunar Eclipse effect.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "500205 behaviour_metric_delta starfire_lunar_burn"
+    ],
+    "kind": "claim",
+    "reason": "S4 fixture of lot B: Lunar Eclipse then Starfire Shot 804469 with Lo'sho Amplification 500205 learned and one Scattered Star on the dummy (precondition): the aura 561122 (Starfire) on the dummy owned by the caster, uncast before 0, after 1. The burn duration and damage are not claimed here: fix-notes/starfire-burn-duration.md."
   },
   {
     "spell": 500205,
@@ -236,8 +253,12 @@
   {
     "spell": 500205,
     "clause": "Enemies affected by your Starfire cannot stealth.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "500205 behaviour_metric_delta stealth_control",
+      "500205 behaviour_metric_delta no_stealth"
+    ],
+    "kind": "claim",
+    "reason": "561122 carries dispel immunities 5 and 6 (stealth, invisibility); with the aura set on the unit the cast of Stealth 1784 leaves no aura (0), without it the aura is applied (1, stealth_control): Unit::IsImmunedToSpell refuses the Dispel 5 spell. The aura is set by the harness (precondition fixture); its real application by a Lunar Starfire Shot is the starfire_lunar_burn entry."
   },
   {
     "spell": 500206,
@@ -325,7 +346,7 @@
     "clause": "Moon Arrow now reduces the cast time of the next Hand of Elune within $503780d by $503780s%,",
     "labels": [
       "503779 spell_duration 503780 #0",
-      "503779 effect_value #2"
+      "503779 behaviour_metric_delta cast_time_cut"
     ],
     "kind": "claim"
   },
@@ -349,7 +370,9 @@
   {
     "spell": 504001,
     "clause": "In addition, Moonwell Splash now always heals you when you cast it on an ally.",
-    "labels": [],
+    "labels": [
+      "504001 behaviour_metric_delta splash_self"
+    ],
     "kind": "claim"
   },
   {
@@ -438,7 +461,9 @@
   {
     "spell": 504786,
     "clause": "Your critical strikes now generate a stack of Lunar Phase.",
-    "labels": [],
+    "labels": [
+      "504786 behaviour_metric_delta crit_stack"
+    ],
     "kind": "claim"
   },
   {
@@ -450,7 +475,10 @@
   {
     "spell": 504786,
     "clause": "In addition, gaining mana no longer generates threat.",
-    "labels": [],
+    "labels": [
+      "504786 behaviour_metric_delta mana_no_threat",
+      "504786 behaviour_metric_delta mana_threat_control"
+    ],
     "kind": "claim"
   },
   {
@@ -496,7 +524,8 @@
     "spell": 520739,
     "clause": "Drains $521450s1% Maximum Mana",
     "labels": [
-      "520739 effect_value 521450e0 #0"
+      "520739 effect_value 521450e0 #0",
+      "520739 behaviour_metric_delta drain_mana"
     ],
     "kind": "claim"
   },
@@ -515,30 +544,42 @@
   {
     "spell": 520739,
     "clause": "Consumes Scattered Stars",
-    "labels": [],
+    "labels": [
+      "520739 behaviour_metric_delta consumes_stars"
+    ],
     "kind": "claim"
   },
   {
     "spell": 520739,
     "clause": "Fire at your target and enemies near them, dealing Ranged Weapon Damage plus ${$POWER1*0.03+$spa*0.185+$562322m2} Arcane damage, scaling with maximum mana.",
     "labels": [
-      "520739 effect_value 562322e1 #1"
+      "520739 behaviour_metric_delta power1_total"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "The generated value label read another effect or spell than the formula total (cause and derivation in the entry observe_source). The entry reads the effect the server scales; metric spell_effect_value counts as data evidence, no real hit is measured here. Status 2 text-align (G-44, DBC before tooltip text): read 173 against the DBC derivation 173.92 (97 + 0.03 x 2564), the tooltip formula 171.92 omits the per-level 2 points of 562322 effect 1 (the T2 alert of 1.08).",
+    "dropped_labels": [
+      "520739 effect_value 562322e1 #1"
+    ]
   },
   {
     "spell": 520739,
     "clause": "Deals ${$804995m1+$SP*0.182183} Arcane Damage",
     "labels": [
-      "520739 effect_value 804995e0 #2"
+      "520739 behaviour_metric_delta star_damage",
+      "520739 behaviour_metric_delta star_damage_sp"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Mentor ruling M-2 (G-44, live logs then DBC then tooltip): Scattered Star 804995 keeps the DBC per-level points (EffectRealPointsPerLevel 1.13283, BaseLevel 1: 6 + 66 + the roll = 73 or 74 at level 60), so the server value, not the tooltip $804995m1 reading (7.5), is the expectation; the live logs (coa-history spell 804995, 4031 events) carry no level or spell power per event, so no slope fit contradicts it. Measured 73 or 74 at spell power 0 and 255 or 256 with +1000 spell power (coefficient 0.182183 agrees with the tooltip). Status 2 text-align: the client text is aligned in a separate change.",
+    "dropped_labels": [
+      "520739 effect_value 804995e0 #2"
+    ]
   },
   {
     "spell": 520739,
     "clause": "and restores $804994s2% maximum mana for each Scattered Star.",
     "labels": [
-      "520739 effect_value 804994e1 #3"
+      "520739 effect_value 804994e1 #3",
+      "520739 behaviour_metric_delta mana_per_star"
     ],
     "kind": "claim"
   },
@@ -562,7 +603,9 @@
     "spell": 524638,
     "clause": "In addition, the cast time of Moon Arrow and Huntress Shot is reduced by $s2%.",
     "labels": [
-      "524638 effect_value e1 #1"
+      "524638 effect_value e1 #1",
+      "524638 behaviour_metric_delta cast_time_huntress_shot",
+      "524638 behaviour_metric_delta cast_time_moon_arrow"
     ],
     "kind": "claim"
   },
@@ -652,7 +695,9 @@
   {
     "spell": 560539,
     "clause": "Does not stack with similar effects.",
-    "labels": [],
+    "labels": [
+      "560539 behaviour_group_stack_cap"
+    ],
     "kind": "claim"
   },
   {
@@ -740,15 +785,22 @@
     "spell": 561022,
     "clause": "In addition, Arcane damage dealt now has a $h% chance to cause your next Huntress Shot to consume no mana",
     "labels": [
-      "561022 effect_value #1"
+      "561022 behaviour_metric_delta hunters_sight_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "effect_value #0 is unmodelled for the $h token; the chance is proven by the flat_chance_rate entry hunters_sight_rate (a counted pair, between-part 99% interval inside the G-19 band, 5544 trials per run, residual flip probability at most 4e-4 per pair; the control without the talent read 0 events in 168 casts). The no-mana effect of Hunter's Sight 561046 (Effect[2], -100 percent cost) is not read: power_cost stays deferred (M-2-4).",
+    "dropped_labels": [
+      "561022 effect_value #1"
+    ]
   },
   {
     "spell": 561022,
     "clause": "and deal 25% increased damage.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "561022 behaviour_hit_ratio damage_bonus"
+    ],
+    "kind": "claim",
+    "reason": "behaviour_hit_ratio damage_bonus: +25.0% and +24.9% over 280 hits per arm (99% interval inside the band), Huntress Shot 680589 with the aura 561046 set against without."
   },
   {
     "spell": 561062,
@@ -762,7 +814,9 @@
     "spell": 561206,
     "clause": "Increases the critical strike chance of Lunar Lance and Starfire Shot by $s1%.",
     "labels": [
-      "561206 effect_value e0 #0"
+      "561206 effect_value e0 #0",
+      "561206 behaviour_metric_delta crit_lance",
+      "561206 behaviour_metric_delta crit_starfire"
     ],
     "kind": "claim"
   },
@@ -786,7 +840,9 @@
     "spell": 561344,
     "clause": "Increases the critical strike chance of Lunar Lance and Starfire Shot by $s1%.",
     "labels": [
-      "561344 effect_value e0 #0"
+      "561344 effect_value e0 #0",
+      "561344 behaviour_metric_delta crit_lance",
+      "561344 behaviour_metric_delta crit_starfire"
     ],
     "kind": "claim"
   },
@@ -824,7 +880,9 @@
   {
     "spell": 570124,
     "clause": "Grant the grace of the moon to nearby allies, allowing them to walk on water.",
-    "labels": [],
+    "labels": [
+      "570124 behaviour_aura_presence"
+    ],
     "kind": "claim"
   },
   {
@@ -838,7 +896,10 @@
   {
     "spell": 570124,
     "clause": "Damage taken will cancel this effect.",
-    "labels": [],
+    "labels": [
+      "570124 behaviour_metric_delta stays",
+      "570124 behaviour_metric_delta cancels"
+    ],
     "kind": "claim"
   },
   {
@@ -1095,7 +1156,12 @@
   {
     "spell": 574360,
     "clause": "While active, doubles the damage dealt and mana gained from consuming Scattered Stars.",
-    "labels": [],
+    "labels": [
+      "574360 behaviour_metric_delta star_damage",
+      "574360 behaviour_metric_delta aspect_damage",
+      "574360 behaviour_metric_delta base_mana",
+      "574360 behaviour_metric_delta aspect_mana"
+    ],
     "kind": "claim",
     "text_source": {
       "table": "coa_client_spell_description",
@@ -1112,7 +1178,7 @@
     "spell": 574360,
     "clause": "Deals ${$804995m1+$SP*0.182183} Arcane Damage",
     "labels": [
-      "574360 effect_value 804995e0 #0"
+      "574360 behaviour_metric_delta star_damage"
     ],
     "kind": "claim",
     "text_source": {
@@ -1124,7 +1190,11 @@
       "ruling": null,
       "spell": 574360,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "reason": "Mentor ruling M-2 (G-44, live logs then DBC then tooltip): Scattered Star 804995 keeps the DBC per-level points (EffectRealPointsPerLevel 1.13283, BaseLevel 1: 6 + 66 + the roll = 73 or 74 at level 60), so the server value, not the tooltip $804995m1 reading (7.5), is the expectation; the live logs (coa-history spell 804995, 4031 events, lot A 2026-12-01) carry no level or spell power per event, so no slope fit contradicts it. Measured 73 at spell power 0 (coefficient 0.182183 agrees with the tooltip and is proven on the lot A star_damage_sp entries). Status 2 text-align: the client text is aligned in a separate change.",
+    "dropped_labels": [
+      "574360 effect_value 804995e0 #0"
+    ]
   },
   {
     "spell": 574360,
@@ -1148,7 +1218,8 @@
     "spell": 574360,
     "clause": "@ext:Shares a cooldown with other Aspects.:ext@",
     "labels": [
-      "574360 effect_value #2"
+      "574360 behaviour_metric_delta shared_cooldown",
+      "574360 behaviour_metric_delta shared_refused"
     ],
     "kind": "claim",
     "text_source": {
@@ -1166,9 +1237,14 @@
     "spell": 575038,
     "clause": "Send forth moonwell waters to all nearby party and raid members, healing them for ${$m1+0+$BH*0.696)*((100+$887014ppl3)/100)}.",
     "labels": [
-      "575038 effect_value #3"
+      "575038 behaviour_metric_delta heal_base",
+      "575038 behaviour_metric_delta heal_bh"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "The tooltip formula ${$m1+0+$BH*0.696)*((100+$887014ppl3)/100)} has a stray closing parenthesis, so the reader cannot evaluate it (ADR 0994, unreadable verdict in every run). The two terms are judged by behaviour: the heal of Moonflow on the caster alone reads the DBC mean 833 (795 + roll 1..75, no level term at BaseLevel 60) and 1529 with +1000 bonus healing (0.696 x 1000), within three standard deviations of the roll.",
+    "dropped_labels": [
+      "575038 effect_value #3"
+    ]
   },
   {
     "spell": 575038,
@@ -1182,9 +1258,13 @@
     "spell": 575038,
     "clause": "Deals ${$804995m1+$SP*0.182183} Arcane Damage",
     "labels": [
-      "575038 effect_value 804995e0 #1"
+      "575038 behaviour_metric_delta star_damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Mentor ruling M-2 (G-44, live logs then DBC then tooltip): Scattered Star 804995 keeps the DBC per-level points (EffectRealPointsPerLevel 1.13283, BaseLevel 1: 6 + 66 + the roll = 73 or 74 at level 60), so the server value, not the tooltip $804995m1 reading (7.5), is the expectation; the live logs (coa-history spell 804995, 4031 events, lot A 2026-12-01) carry no level or spell power per event, so no slope fit contradicts it. Measured 73 at spell power 0 (coefficient 0.182183 agrees with the tooltip and is proven on the lot A star_damage_sp entries). Status 2 text-align: the client text is aligned in a separate change.",
+    "dropped_labels": [
+      "575038 effect_value 804995e0 #1"
+    ]
   },
   {
     "spell": 575038,
@@ -1243,7 +1323,8 @@
     "spell": 680589,
     "clause": "Drains $805553s1% Maximum Mana",
     "labels": [
-      "680589 effect_value 805553e0 #0"
+      "680589 effect_value 805553e0 #0",
+      "680589 behaviour_metric_delta drain_mana"
     ],
     "kind": "claim",
     "text_source": {
@@ -1260,7 +1341,9 @@
   {
     "spell": 680589,
     "clause": "Applies 1 Scattered Star",
-    "labels": [],
+    "labels": [
+      "680589 behaviour_metric_delta apply_star"
+    ],
     "kind": "claim",
     "text_source": {
       "table": "coa_client_spell_description",
@@ -1278,7 +1361,7 @@
     "clause": "Fire an enchanted arrow, dealing $s3% Ranged Weapon Damage plus ${$m2+$POWER1*0.0385+$spa*0.25} as Arcane damage, increased further based on your maximum mana.",
     "labels": [
       "680589 effect_value e2 #1",
-      "680589 effect_value e1 #2"
+      "680589 behaviour_metric_delta power1_total"
     ],
     "kind": "claim",
     "text_source": {
@@ -1290,12 +1373,15 @@
       "ruling": null,
       "spell": 680589,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "reason": "The generated value label read another effect or spell than the formula total (cause and derivation in the entry observe_source). The entry reads the effect the server scales; metric spell_effect_value counts as data evidence, no real hit is measured here. Read 100 against the DBC derivation 100.714 (the tooltip total 99.714); the 1-point text difference is within the tolerance of 1. The other label of the row (680589 effect_value e2 #1) is ok in the C0 compare: the integrator confirms it at the re-audit."
   },
   {
     "spell": 680589,
     "clause": "$?s92134[\r\n\r\nLunar Eclipse: Applies 2 additional Scattered Stars.][]",
-    "labels": [],
+    "labels": [
+      "680589 behaviour_metric_delta lunar_extra_stars"
+    ],
     "kind": "claim",
     "text_source": {
       "table": "coa_client_spell_description",
@@ -1306,7 +1392,8 @@
       "ruling": null,
       "spell": 680589,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "reason": "S4 fixture of lot B (s4-fixture.md): Lunar Phase 4 stacks, real Lunar Eclipse 800386, then Huntress Shot with Moon Priest 92134 learned: 3 Scattered Stars on the dummy (uncast before 0); apply_star reads 1 without the Eclipse."
   },
   {
     "spell": 680589,
@@ -1782,7 +1869,8 @@
     "spell": 680801,
     "clause": "Reduces the cast time of Starfire Shot by $/1000;S1 sec.",
     "labels": [
-      "680801 effect_value e0 #0"
+      "680801 effect_value e0 #0",
+      "680801 behaviour_metric_delta cast_time"
     ],
     "kind": "claim"
   },
@@ -1790,9 +1878,12 @@
     "spell": 680801,
     "clause": "Reduces the pushback suffered from damaging attacks while casting ranged abilities by $s2%.",
     "labels": [
-      "680801 effect_value e1 #1"
+      "680801 effect_value e1 #1",
+      "680801 behaviour_metric_delta pushback",
+      "680801 behaviour_metric_delta pushback_starfire"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "pushback_reduction with dummy_distance 20 and target_auras (lot T, ADR 1444): Moon Arrow 74.9% and 74.8%, Starfire Shot with a Scattered Star on the dummy 74.7% and 74.6% (band 71.25 to 78.75, 10 casts of each kind per run). The original data label is ok in the C0 compare (not rejudged here): the integrator confirms it at the re-audit."
   },
   {
     "spell": 680805,
@@ -1821,9 +1912,13 @@
     "spell": 680810,
     "clause": "Reduces the cooldown of Starcall by $s1%.",
     "labels": [
-      "680810 effect_value e0 #0"
+      "680810 effect_value e0 #0",
+      "680810 cost_gate 302569 without",
+      "680810 cost_gate 302569 with",
+      "680810 cost_gate 302569 beyond"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "cost_gate cooldown with cooldown_from_cast_end (lot T, ADR 1444): attempts refused at 8500 ms after the cast start without the passive, through with it, refused 7500 ms with it; Starcall 302569 12000 ms, -50% = 6000 ms after its 2000 ms cast. The original data label is ok in the C0 compare (not rejudged here): the integrator confirms it at the re-audit."
   },
   {
     "spell": 680812,
@@ -1888,7 +1983,8 @@
     "spell": 681330,
     "clause": "Increases your ranged critical strike rating by $s1% of your Intellect.",
     "labels": [
-      "681330 effect_value e0 #0"
+      "681330 effect_value e0 #0",
+      "681330 behaviour_metric_delta crit_rating_ranged"
     ],
     "kind": "claim"
   },
@@ -1924,7 +2020,10 @@
   {
     "spell": 704343,
     "clause": "Hand of Elune gains the following Full Moon and New Moon effects.",
-    "labels": [],
+    "labels": [
+      "704343 behaviour_metric_delta full_moon_heal",
+      "704343 behaviour_metric_delta new_moon_cost"
+    ],
     "kind": "claim"
   },
   {
@@ -2048,9 +2147,13 @@
     "spell": 704740,
     "clause": "Starfire Shot now has a $h% chance to fire a free Huntress Shot at the target.",
     "labels": [
-      "704740 effect_value #0"
+      "704740 behaviour_metric_delta sentinels_focus_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "effect_value #0 is unmodelled for the $h token; the chance is proven by the flat_chance_rate entry sentinels_focus_rate (a counted pair, between-part 99% interval inside the G-19 band, 18648 trials per run, residual flip probability at most 4e-4 per pair; the control without the talent read 0 events in 168 casts).",
+    "dropped_labels": [
+      "704740 effect_value #0"
+    ]
   },
   {
     "spell": 704741,
@@ -2254,7 +2357,9 @@
     "spell": 704783,
     "clause": "Increases your critical strike chance by $s1%.",
     "labels": [
-      "704783 effect_value e0 #0"
+      "704783 effect_value e0 #0",
+      "704783 behaviour_metric_delta crit_melee",
+      "704783 behaviour_metric_delta crit_spell"
     ],
     "kind": "claim"
   },
@@ -2416,9 +2521,13 @@
     "spell": 706230,
     "clause": "Dealing damage with Scattered Stars has a $h% chance to launch a Wisp at your target,",
     "labels": [
-      "706230 effect_value #0"
+      "706230 behaviour_metric_delta unleashed_wisps_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "effect_value #0 is unmodelled for the $h token; the chance is proven by the flat_chance_rate entry unleashed_wisps_rate (a counted pair, between-part 99% interval inside the G-19 band, 24528 trials per run, residual flip probability at most 4e-4 per pair; the control without the talent read 0 events in 168 casts).",
+    "dropped_labels": [
+      "706230 effect_value #0"
+    ]
   },
   {
     "spell": 706230,
@@ -2547,7 +2656,10 @@
   {
     "spell": 707637,
     "clause": "Casting Stellar Convergence now resets the cooldown of Prayer of Elune.",
-    "labels": [],
+    "labels": [
+      "707637 cost_gate 801987 reset without",
+      "707637 cost_gate 801987 reset with"
+    ],
     "kind": "claim"
   },
   {
@@ -2560,17 +2672,23 @@
   {
     "spell": 707638,
     "clause": "You now passively gain 1 stack of Lunar Phase 1 sec faster.",
-    "labels": [],
+    "labels": [
+      "707638 behaviour_metric_delta faster"
+    ],
     "kind": "claim"
   },
   {
     "spell": 707639,
     "clause": "Casting Starfire Shot now has a $h% chance to grant you Drawstring of Elune for $/1000;807673s1 sec.",
     "labels": [
-      "707639 effect_value #0",
+      "707639 behaviour_metric_delta starfire_power_rate",
       "707639 effect_value 807673e0 #1"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "effect_value #0 is unmodelled for the $h token; the chance is proven by the flat_chance_rate entry starfire_power_rate (a counted pair, between-part 99% interval inside the G-19 band, 18648 trials per run, residual flip probability at most 4e-4 per pair; the control without the talent read 0 events in 168 casts). The duration label 707639 effect_value 807673e0 #1 (5 s) is ok in the C0 compare, not rejudged in p26: the integrator confirms it at the re-audit.",
+    "dropped_labels": [
+      "707639 effect_value #0"
+    ]
   },
   {
     "spell": 707639,
@@ -2652,14 +2770,29 @@
   {
     "spell": 800386,
     "clause": "Activate this to cause your next Lunar Phase spell to trigger its Lunar effect.",
-    "labels": [],
+    "labels": [
+      "800386 behaviour_metric_delta activates_lunar"
+    ],
     "kind": "claim"
   },
   {
     "spell": 800386,
     "clause": "Can be used while casting or channeling another spell.",
-    "labels": [],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Can be used while casting",
+        "labels": [
+          "800386 behaviour_metric_delta while_casting"
+        ]
+      },
+      {
+        "claim": "or channeling another spell.",
+        "labels": [
+          "800386 behaviour_metric_delta while_channeling"
+        ]
+      }
+    ]
   },
   {
     "spell": 800474,
@@ -2672,7 +2805,8 @@
     "spell": 800474,
     "clause": "Increases your ranged attack power by $s1% of your Intellect",
     "labels": [
-      "800474 effect_value e0 #0"
+      "800474 effect_value e0 #0",
+      "800474 behaviour_metric_delta rap_from_int"
     ],
     "kind": "claim"
   },
@@ -2680,7 +2814,9 @@
     "spell": 800474,
     "clause": "and your hit rating by $s2% of your Intellect.",
     "labels": [
-      "800474 effect_value e1 #1"
+      "800474 effect_value e1 #1",
+      "800474 behaviour_metric_delta hit_ranged",
+      "800474 behaviour_metric_delta hit_spell"
     ],
     "kind": "claim"
   },
@@ -3083,7 +3219,9 @@
   {
     "spell": 502339,
     "clause": "Consumes Scattered Stars",
-    "labels": [],
+    "labels": [
+      "502339 behaviour_metric_delta consumes_stars"
+    ],
     "kind": "claim"
   },
   {
@@ -3098,15 +3236,21 @@
     "spell": 502339,
     "clause": "Deals ${$804995m1+$SP*0.182183} Arcane Damage",
     "labels": [
-      "502339 effect_value 804995e0 #1"
+      "502339 behaviour_metric_delta star_damage",
+      "502339 behaviour_metric_delta star_damage_sp"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Mentor ruling M-2 (G-44, live logs then DBC then tooltip): Scattered Star 804995 keeps the DBC per-level points (EffectRealPointsPerLevel 1.13283, BaseLevel 1: 6 + 66 + the roll = 73 or 74 at level 60), so the server value, not the tooltip $804995m1 reading (7.5), is the expectation; the live logs (coa-history spell 804995, 4031 events) carry no level or spell power per event, so no slope fit contradicts it. Measured 73 or 74 at spell power 0 and 255 or 256 with +1000 spell power (coefficient 0.182183 agrees with the tooltip). Status 2 text-align: the client text is aligned in a separate change.",
+    "dropped_labels": [
+      "502339 effect_value 804995e0 #1"
+    ]
   },
   {
     "spell": 502339,
     "clause": "and restores $804994s2% maximum mana for each Scattered Star.",
     "labels": [
-      "502339 effect_value 804994e1 #2"
+      "502339 effect_value 804994e1 #2",
+      "502339 behaviour_metric_delta mana_per_star"
     ],
     "kind": "claim"
   },
@@ -3121,7 +3265,10 @@
   {
     "spell": 801134,
     "clause": "Does not break on damage taken.",
-    "labels": [],
+    "labels": [
+      "801134 behaviour_metric_delta kept",
+      "801134 behaviour_metric_delta control"
+    ],
     "kind": "claim"
   },
   {
@@ -3165,7 +3312,10 @@
     "spell": 801146,
     "clause": "Reduces the cooldown of Huntress Saber by $/1000;s1 sec.",
     "labels": [
-      "801146 effect_value e0 #0"
+      "801146 effect_value e0 #0",
+      "801146 cost_gate 524643 without",
+      "801146 cost_gate 524643 with",
+      "801146 cost_gate 524643 beyond"
     ],
     "kind": "claim"
   },
@@ -3245,14 +3395,17 @@
     "spell": 803635,
     "clause": "and $q1 mana.",
     "labels": [
-      "803635 effect_value #1"
+      "803635 cast_combat revive mana after"
     ],
     "kind": "claim"
   },
   {
     "spell": 803635,
     "clause": "This spell is usable in combat.",
-    "labels": [],
+    "labels": [
+      "803635 cast_combat combat",
+      "803635 cast_combat cast_failure"
+    ],
     "kind": "claim"
   },
   {
@@ -3267,7 +3420,7 @@
     "spell": 803617,
     "clause": "and $q1 Mana.",
     "labels": [
-      "803617 effect_value #3"
+      "803617 behaviour_cast_combat peaceful mana"
     ],
     "kind": "claim"
   },
@@ -3284,7 +3437,9 @@
   {
     "spell": 803617,
     "clause": "Cannot be cast when in combat.",
-    "labels": [],
+    "labels": [
+      "803617 behaviour_cast_combat peaceful refusal"
+    ],
     "kind": "claim"
   },
   {
@@ -3316,7 +3471,8 @@
     "spell": 801975,
     "clause": "Huntress Shot and Starcall now apply an additional stack of Scattered Stars and your ranged ability attack range is increased to 50 yds for $d.",
     "labels": [
-      "801975 aura_duration_ms #0"
+      "801975 aura_duration_ms #0",
+      "801975 behaviour_metric_delta apply_extra_star"
     ],
     "kind": "claim"
   },
@@ -3331,7 +3487,9 @@
   {
     "spell": 804469,
     "clause": "Consumes Scattered Stars",
-    "labels": [],
+    "labels": [
+      "804469 behaviour_metric_delta consumes_stars"
+    ],
     "kind": "claim",
     "text_source": {
       "table": "coa_client_spell_description",
@@ -3349,7 +3507,7 @@
     "clause": "Fire an enchanted arrow, dealing $s2% Ranged Weapon Damage plus ${$801977m1+$801977ppl1+$POWER1*.09} Arcane damage, scaling further based on your maximum mana.",
     "labels": [
       "804469 effect_value e1 #0",
-      "804469 effect_value 801977e0 #1"
+      "804469 behaviour_metric_delta power1_total"
     ],
     "kind": "claim",
     "text_source": {
@@ -3361,7 +3519,8 @@
       "ruling": null,
       "spell": 804469,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "reason": "The generated value label read another effect or spell than the formula total (cause and derivation in the entry observe_source). The entry reads the effect the server scales; metric spell_effect_value counts as data evidence, no real hit is measured here. Read 358 against the tooltip total 358.76 (128 + 0.09 x 2564). The other label of the row (804469 effect_value e1 #0) is ok in the C0 compare: the integrator confirms it at the re-audit."
   },
   {
     "spell": 804469,
@@ -3383,7 +3542,8 @@
     "spell": 804469,
     "clause": "Deals ${$804995m1+$SP*0.182183} Arcane Damage",
     "labels": [
-      "804469 effect_value 804995e0 #2"
+      "804469 behaviour_metric_delta star_damage",
+      "804469 behaviour_metric_delta star_damage_sp"
     ],
     "kind": "claim",
     "text_source": {
@@ -3395,13 +3555,18 @@
       "ruling": null,
       "spell": 804469,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "reason": "Mentor ruling M-2 (G-44, live logs then DBC then tooltip): Scattered Star 804995 keeps the DBC per-level points (EffectRealPointsPerLevel 1.13283, BaseLevel 1: 6 + 66 + the roll = 73 or 74 at level 60), so the server value, not the tooltip $804995m1 reading (7.5), is the expectation; the live logs (coa-history spell 804995, 4031 events) carry no level or spell power per event, so no slope fit contradicts it. Measured 73 or 74 at spell power 0 and 255 or 256 with +1000 spell power (coefficient 0.182183 agrees with the tooltip). Status 2 text-align: the client text is aligned in a separate change.",
+    "dropped_labels": [
+      "804469 effect_value 804995e0 #2"
+    ]
   },
   {
     "spell": 804469,
     "clause": "and restores $804994s2% maximum mana for each Scattered Star.",
     "labels": [
-      "804469 effect_value 804994e1 #3"
+      "804469 effect_value 804994e1 #3",
+      "804469 behaviour_metric_delta mana_per_star"
     ],
     "kind": "claim",
     "text_source": {
@@ -3418,12 +3583,24 @@
   {
     "spell": 575334,
     "clause": "Say a prayer to Elune, healing up to $i allies within $a1 yds for ${($m1+0+$bh*0.275697)*((100+$887014ppl3)/100)},",
-    "labels": [
-      "575334 effect_value #0",
-      "575334 effect_radius e0 #1",
-      "575334 effect_value e0 #2"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "healing up to $i allies within $a1 yds for ${($m1+0+$bh*0.275697)*((100+$887014ppl3)/100)}",
+        "labels": [
+          "575334 effect_radius e0 #1",
+          "575334 effect_value e0 #2",
+          "575334 behaviour_metric_delta heal_base",
+          "575334 behaviour_metric_delta heal_bh"
+        ]
+      },
+      {
+        "claim": "healing up to $i allies (the number of allies)",
+        "labels": [
+          "575334 behaviour_metric_delta raid_cap"
+        ]
+      }
+    ]
   },
   {
     "spell": 575334,
@@ -3452,13 +3629,19 @@
   {
     "spell": 801990,
     "clause": "Envelop an ally in Elune's grace, healing them$?s704518[ for ${($m1*$<scalingbp>+$POWER1*0.15+$SP*0.476)*((100+$887014ppl3)/100)}][], scaling with maximum mana.",
-    "labels": [],
+    "labels": [
+      "801990 behaviour_metric_delta heal_base",
+      "801990 behaviour_metric_delta heal_bh"
+    ],
     "kind": "claim"
   },
   {
     "spell": 801990,
     "clause": "Usable while moving.",
-    "labels": [],
+    "labels": [
+      "801990 behaviour_metric_delta moving_cast",
+      "801990 behaviour_metric_delta moving_control"
+    ],
     "kind": "claim"
   },
   {
@@ -3512,17 +3695,30 @@
   {
     "spell": 802203,
     "clause": "In addition, consuming Scattered Stars now heals up to $801401i allies around the target for ${($801401m1+$801401ppl1+$bh*0.149749)*((100+$887014ppl3)/100)}.",
-    "labels": [
-      "802203 effect_value #1",
-      "802203 effect_value 801401e0 #2"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "heals up to $801401i allies around the target (the number of allies)",
+        "labels": [
+          "802203 effect_value #1"
+        ]
+      },
+      {
+        "claim": "heals for ${($801401m1+$801401ppl1+$bh*0.149749)*((100+$887014ppl3)/100)}",
+        "labels": [
+          "802203 effect_value 801401e0 #2",
+          "802203 behaviour_metric_delta heal_base",
+          "802203 behaviour_metric_delta heal_bh"
+        ]
+      }
+    ]
   },
   {
     "spell": 802203,
     "clause": "@ext:Shares a cooldown with other Aspects.:ext@",
     "labels": [
-      "802203 effect_value #3"
+      "802203 behaviour_metric_delta shared_cooldown",
+      "802203 behaviour_metric_delta shared_refused"
     ],
     "kind": "claim"
   },
@@ -3624,7 +3820,10 @@
   {
     "spell": 804733,
     "clause": "Dealing damage will consume a stack to heal you.",
-    "labels": [],
+    "labels": [
+      "804735 behaviour_metric_delta consumed",
+      "804735 behaviour_metric_delta no_damage"
+    ],
     "kind": "claim"
   },
   {
@@ -3663,11 +3862,15 @@
     "spell": 805356,
     "clause": "Melee and ranged auto attacks now have a $h% chance to drain the target's mana equal to $s1% of the damage dealt",
     "labels": [
-      "805356 effect_value #0",
+      "805356 behaviour_metric_delta aspect_huntress_rate",
       "805356 effect_value e0 #1",
       "805356 aura_amount e0 #1"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "effect_value #0 is unmodelled for the $h token; the chance is proven by the flat_chance_rate entry aspect_huntress_rate (a counted pair, between-part 99% interval inside the G-19 band, 28854 trials per run, residual flip probability at most 4e-4 per pair; the control without the talent read 0 events in 168 casts). The event is the cast of 805357 (Effect[0] SPELL_EFFECT_POWER_DRAIN) that Aspect() issues with damage / 4 (AscensionStarcaller.cpp:284); the dummy has no mana pool, so the drained amount is not read, only its data labels (25%, ok in the C0 compare, confirmed by the integrator at the re-audit).",
+    "dropped_labels": [
+      "805356 effect_value #0"
+    ]
   },
   {
     "spell": 805356,
@@ -3897,7 +4100,10 @@
   {
     "spell": 805546,
     "clause": "Damage dealt will end the effect.",
-    "labels": [],
+    "labels": [
+      "805546 behaviour_metric_delta holds",
+      "805546 behaviour_metric_delta damage_ends"
+    ],
     "kind": "claim"
   },
   {
