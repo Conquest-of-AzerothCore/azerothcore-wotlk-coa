@@ -5616,6 +5616,76 @@
       "parts": 8,
       "setup_wait_ms": 1000,
       "observe_source": "573066 Effect[0] aura 253 SPELL_AURA_MOD_BLOCK_CRIT_CHANCE BasePoints 29 + 1 = 30% ($s1) (Spell.dbc; Unit::isBlockCritical). The Defiance shield 2451 (block value 77) is verified in slot 16; ten stationary strikers (entry 36 rooted with haste and attack power fixtures, every hit above twice the block value, with the four attack power auras 35785, 35786, 35868 and 35866 on top of the root and haste fixtures) hit the caster in a control window without the passive and in treatment windows with it: the share of blocks that block for twice the amount is judged against 30%, and every critical block blocks exactly twice the normal amount."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "trigger_spell": 800168,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "spell": 704973,
+      "name": "Stoke the Flames (Skulltaker with 6 Demonfire refunds 2)",
+      "variant": "refund_skulltaker",
+      "label_suffix": "refund_skulltaker",
+      "quote": "Your Skulltaker and Melt used with 6 Demonfire now refund 2 Demonfire.",
+      "gate_spell": 704973,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 500906,
+        "caster": "caster"
+      },
+      "before_expected": 6,
+      "expected": 2,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "704973 'now refund 2 Demonfire' with 6 stacks: AscensionXorothAbilities.cpp:540-541 gains 2 Demonfire after a 800168 cast that consumed 6 (fire == 6, Skulltaker 800168 or Melt 803334). Demonfire 500906 set to 6 stacks on the caster before the cast in both phases (read 6 uncast), 2 stacks after it.",
+      "phase_auras": [
+        [
+          500906,
+          6,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "trigger_spell": 803334,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "spell": 704973,
+      "name": "Stoke the Flames (Melt with 6 Demonfire refunds 2)",
+      "variant": "refund_melt",
+      "label_suffix": "refund_melt",
+      "quote": "Your Skulltaker and Melt used with 6 Demonfire now refund 2 Demonfire.",
+      "gate_spell": 704973,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 500906,
+        "caster": "caster"
+      },
+      "before_expected": 6,
+      "expected": 2,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "704973 'now refund 2 Demonfire' with 6 stacks: AscensionXorothAbilities.cpp:540-541 gains 2 Demonfire after a 803334 cast that consumed 6 (fire == 6, Skulltaker 800168 or Melt 803334). Demonfire 500906 set to 6 stacks on the caster before the cast in both phases (read 6 uncast), 2 stacks after it.",
+      "phase_auras": [
+        [
+          500906,
+          6,
+          "caster",
+          "caster"
+        ]
+      ]
     }
   ],
   "player_observations": [],
