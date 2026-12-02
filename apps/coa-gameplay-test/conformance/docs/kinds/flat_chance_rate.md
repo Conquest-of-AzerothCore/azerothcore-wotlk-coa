@@ -29,6 +29,18 @@ War Falcon 50393); `event` is `spell_cast_count`,
 spaced by its cast time and global cooldown (`stack_chance_rate.minimum_wait_ms`), a costed cast names its power,
 and the talents are never learned up front.
 
+`charge_slots` (`{"spell", "spend", "power"}`, ADR 1447, provisional) counts restored charges of a spell with native
+charges as the events, for a chance to refresh a charge (Star-Guided Arrows 524642, Trueshot 520590). The `event` is
+then `spell_charges` of that spell and the layout holds one `charges` step before its `start` read: the harness
+`restore_charges`, then `spend` real casts of the spell at the dummy (each after a `set_power` to `power` when given,
+and a wait of its cast and global cooldown), then the step's `wait_ms`. The charge count and recovery come from
+`SpellCharges.dbc` and `SpellChargesCategory.dbc` (the server reads the same tables, `AscensionClassMechanics.cpp`
+`ClientSpellCharges`). Generation refuses a spell without a charge row, `spend` above the maximum or below
+`trials_per_cycle`, and a window from the spent charge to the `end` read that reaches the recovery time (a natural
+recovery would count as an event). The judge makes a part `unmeasured` when a cycle's `start` read is not the
+maximum minus `spend` or a cycle has more trials than open slots, and alerts when a cycle restores more charges than
+it had trials. An entry without `charge_slots` is unchanged.
+
 `player_ratings` (a map of the player fixture's rating fields, such as `ranged_crit_rating`, to non-negative integers)
 sets those ratings on the caster for both arms of every part, for a chance that a rating raises. With it,
 `rating_bonus` (`{"rating": CombatRating, "expected_pct": n, "tolerance": n}`) reads `combat_rating_bonus` of that
