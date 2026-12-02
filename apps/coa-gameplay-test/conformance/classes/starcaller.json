@@ -13963,6 +13963,44 @@
         ]
       },
       "cast_in_before": false
+    },
+    {
+      "spell": 804733,
+      "name": "Rippling Moonwater (stacks up to 5 times)",
+      "kind": "metric_delta",
+      "variant": "stack_cap",
+      "label_suffix": "stack_cap",
+      "quote": "Your healing effects now apply Moonwater to the target, stacking $804735u times.",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "wait_ms": 3000,
+      "tolerance": 0,
+      "observe_source": "Rippling Moonwater 804733 Effect[1] PROC_TRIGGER_SPELL 804735 (Moonwater, StackAmount 5, DurationIndex 4 = 120 s): each heal of the caster puts a stack of Moonwater on its target. Six real Hand of Elune casts (2000 ms cast, 2600 ms apart) at the caster, held at 50 percent health so the heals are effective, leave five stacks with 804733 known and none without it.",
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 801990,
+      "gate_spell": 804733,
+      "target": "caster",
+      "measure_actor": "caster",
+      "caster_health_pct": 50,
+      "cast_power": 2000,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "setup_casts": [
+        801990,
+        801990,
+        801990,
+        801990,
+        801990
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 2600,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804735
+      },
+      "before_expected": 0,
+      "expected": 5
     }
   ],
   "player_observations": [],
