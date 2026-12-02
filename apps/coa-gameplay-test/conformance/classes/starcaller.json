@@ -228,11 +228,6 @@
   ],
   "disabled_foreign_effects": [
     {
-      "spell": 520422,
-      "effect": 2,
-      "reason": "AscensionStarcallerContracts.cpp:284-287 copies the radius of effect 2 of Second Moon 520422 to effect 0 and sets info->Effects[2].Effect = 0 at load time; the value scenario of 300252 failed reading its radius (Spell effect does not exist)"
-    },
-    {
       "spell": 801129,
       "effect": 1,
       "reason": "AscensionStarcallerContracts.cpp:114-115 sets info->Effects[1].Effect = 0 for Aspect of the Warden 801129 at load time; the passive scenario of Moon Runner 301236 failed reading it (Spell effect does not exist)"
@@ -11760,6 +11755,7 @@
           -100
         ]
       ],
+      "swing_phase_aura_amounts": true,
       "metric": "spell_damage_max",
       "fields": {
         "spell": 800507,
@@ -11810,6 +11806,7 @@
           -100
         ]
       ],
+      "swing_phase_aura_amounts": true,
       "metric": "spell_damage_max",
       "fields": {
         "spell": 800507,
@@ -17605,6 +17602,7 @@
           -100
         ]
       ],
+      "swing_phase_aura_amounts": true,
       "metric": "spell_damage_max",
       "fields": {
         "spell": 800507,
@@ -22981,6 +22979,7 @@
           -100
         ]
       ],
+      "swing_phase_aura_amounts": true,
       "metric": "spell_damage_max",
       "fields": {
         "spell": 800507,
@@ -23040,6 +23039,7 @@
           -100
         ]
       ],
+      "swing_phase_aura_amounts": true,
       "metric": "spell_damage_max",
       "fields": {
         "spell": 800507,
@@ -25255,6 +25255,7 @@
           -100
         ]
       ],
+      "swing_phase_aura_amounts": true,
       "metric": "spell_damage_max",
       "fields": {
         "spell": 805006,
@@ -25265,7 +25266,7 @@
       "expected": 464.0,
       "after_at_least": 447,
       "after_at_most": 481,
-      "observe_source": "AscensionStarcallerAuras.cpp:57-65,124-128 and AscensionStarcallerEvents.cpp:257-264: a Shooting Star aura (the Named 800505 chain, 502297 here) on the caster records its start; removing it calls FinishCharge (distance moved, 0 for a caster that stands still, factor 1 + 0/100, AscensionStarcallerContracts.cpp:354-355) and, with 680215 known, arms the charge; the next automatic attack casts 805006 at the target. 805006 Effect[0] BasePoints 449 + 1..30 (DieSides 30) times the scaling base of level 60 (0.98743, AscensionScalingBase.cpp) = 444.3 to 473.0, plus StarcallerCoefficients {805006: spell power 0.2875, attack power 0.05} (AscensionStarcallerData.h:127) at 107 attack power = 5.35. The DBC carries the distance clause in the aura 804996 that 502297 triggers every 200 ms (Effect[1] PERIODIC_TRIGGER_SPELL, 6000 ms): Effect[1] ADD_PCT_MODIFIER +15 (BasePoints 14 + 1) on SPELLMOD_DAMAGE of the family 32 flag 0x01000000, which only 805006 carries, StackAmount 120, so n stacks give 1 + 0.15 n (mentor M15-1). Each phase sets Shooting Star and removes it at once (a sprint of 0 ms: the 200 ms tick never runs, the distance is 0) and then sets 804996 to exactly the arm's stack count (0 removes it), so no stack carries over from an earlier phase (the pass 3 reads of 6 to 7.5 times the formula came from stacks left by the sprints of both phases). 823764 and Thundering Strikes 16255 at -100% keep every hit plain; the reading is the per-hit maximum of the non-critical hits of 805006 on the dummy, 0 without 680215 and a value inside the stated range with it."
+      "observe_source": "AscensionStarcallerAuras.cpp:57-65,124-128 and AscensionStarcallerEvents.cpp:257-264: a Shooting Star aura (the Named 800505 chain, 502297 here) on the caster records its start; removing it calls FinishCharge (no distance factor in the class code since ADR 0020; the distance clause is 804996) and, with 680215 known, arms the charge; the next automatic attack casts 805006 at the target. 805006 Effect[0] BasePoints 449 + 1..30 (DieSides 30) times the scaling base of level 60 (0.98743, AscensionScalingBase.cpp) = 444.3 to 473.0, plus StarcallerCoefficients {805006: spell power 0.2875, attack power 0.05} (AscensionStarcallerData.h:127) at 107 attack power = 5.35. The DBC carries the distance clause in the aura 804996 that 502297 triggers every 200 ms (Effect[1] PERIODIC_TRIGGER_SPELL, 6000 ms): Effect[1] ADD_PCT_MODIFIER +15 (BasePoints 14 + 1) on SPELLMOD_DAMAGE of the family 32 flag 0x01000000, which only 805006 carries, StackAmount 120, so n stacks give 1 + 0.15 n (mentor M15-1). Each phase sets Shooting Star and removes it at once (a sprint of 0 ms: the 200 ms tick never runs, the distance is 0) and then sets 804996 to exactly the arm's stack count (0 removes it), so no stack carries over from an earlier phase (the pass 3 reads of 6 to 7.5 times the formula came from stacks left by the sprints of both phases). 823764 and Thundering Strikes 16255 at -100% keep every hit plain; the reading is the per-hit maximum of the non-critical hits of 805006 on the dummy, 0 without 680215 and a value inside the stated range with it."
     },
     {
       "kind": "metric_delta",
@@ -25323,6 +25324,7 @@
           -100
         ]
       ],
+      "swing_phase_aura_amounts": true,
       "metric": "spell_damage_max",
       "fields": {
         "spell": 805006,
@@ -25333,7 +25335,7 @@
       "expected": 6214.0,
       "after_at_least": 6197,
       "after_at_most": 6231,
-      "observe_source": "AscensionStarcallerAuras.cpp:57-65,124-128 and AscensionStarcallerEvents.cpp:257-264: a Shooting Star aura (the Named 800505 chain, 502297 here) on the caster records its start; removing it calls FinishCharge (distance moved, 0 for a caster that stands still, factor 1 + 0/100, AscensionStarcallerContracts.cpp:354-355) and, with 680215 known, arms the charge; the next automatic attack casts 805006 at the target. 805006 Effect[0] BasePoints 449 + 1..30 (DieSides 30) times the scaling base of level 60 (0.98743, AscensionScalingBase.cpp) = 444.3 to 473.0, plus StarcallerCoefficients {805006: spell power 0.2875, attack power 0.05} (AscensionStarcallerData.h:127) at 107 attack power = 5.35. The DBC carries the distance clause in the aura 804996 that 502297 triggers every 200 ms (Effect[1] PERIODIC_TRIGGER_SPELL, 6000 ms): Effect[1] ADD_PCT_MODIFIER +15 (BasePoints 14 + 1) on SPELLMOD_DAMAGE of the family 32 flag 0x01000000, which only 805006 carries, StackAmount 120, so n stacks give 1 + 0.15 n (mentor M15-1). Each phase sets Shooting Star and removes it at once (a sprint of 0 ms: the 200 ms tick never runs, the distance is 0) and then sets 804996 to exactly the arm's stack count (0 removes it), so no stack carries over from an earlier phase (the pass 3 reads of 6 to 7.5 times the formula came from stacks left by the sprints of both phases). 823764 and Thundering Strikes 16255 at -100% keep every hit plain; the reading is the per-hit maximum of the non-critical hits of 805006 on the dummy, 0 without 680215 and a value inside the stated range with it.",
+      "observe_source": "AscensionStarcallerAuras.cpp:57-65,124-128 and AscensionStarcallerEvents.cpp:257-264: a Shooting Star aura (the Named 800505 chain, 502297 here) on the caster records its start; removing it calls FinishCharge (no distance factor in the class code since ADR 0020; the distance clause is 804996) and, with 680215 known, arms the charge; the next automatic attack casts 805006 at the target. 805006 Effect[0] BasePoints 449 + 1..30 (DieSides 30) times the scaling base of level 60 (0.98743, AscensionScalingBase.cpp) = 444.3 to 473.0, plus StarcallerCoefficients {805006: spell power 0.2875, attack power 0.05} (AscensionStarcallerData.h:127) at 107 attack power = 5.35. The DBC carries the distance clause in the aura 804996 that 502297 triggers every 200 ms (Effect[1] PERIODIC_TRIGGER_SPELL, 6000 ms): Effect[1] ADD_PCT_MODIFIER +15 (BasePoints 14 + 1) on SPELLMOD_DAMAGE of the family 32 flag 0x01000000, which only 805006 carries, StackAmount 120, so n stacks give 1 + 0.15 n (mentor M15-1). Each phase sets Shooting Star and removes it at once (a sprint of 0 ms: the 200 ms tick never runs, the distance is 0) and then sets 804996 to exactly the arm's stack count (0 removes it), so no stack carries over from an earlier phase (the pass 3 reads of 6 to 7.5 times the formula came from stacks left by the sprints of both phases). 823764 and Thundering Strikes 16255 at -100% keep every hit plain; the reading is the per-hit maximum of the non-critical hits of 805006 on the dummy, 0 without 680215 and a value inside the stated range with it.",
       "player_spell_power": 20000
     },
     {
@@ -25392,6 +25394,7 @@
           -100
         ]
       ],
+      "swing_phase_aura_amounts": true,
       "metric": "spell_damage_max",
       "fields": {
         "spell": 805006,
@@ -25402,7 +25405,7 @@
       "expected": 15535.0,
       "after_at_least": 15497,
       "after_at_most": 15573,
-      "observe_source": "AscensionStarcallerAuras.cpp:57-65,124-128 and AscensionStarcallerEvents.cpp:257-264: a Shooting Star aura (the Named 800505 chain, 502297 here) on the caster records its start; removing it calls FinishCharge (distance moved, 0 for a caster that stands still, factor 1 + 0/100, AscensionStarcallerContracts.cpp:354-355) and, with 680215 known, arms the charge; the next automatic attack casts 805006 at the target. 805006 Effect[0] BasePoints 449 + 1..30 (DieSides 30) times the scaling base of level 60 (0.98743, AscensionScalingBase.cpp) = 444.3 to 473.0, plus StarcallerCoefficients {805006: spell power 0.2875, attack power 0.05} (AscensionStarcallerData.h:127) at 107 attack power = 5.35. The DBC carries the distance clause in the aura 804996 that 502297 triggers every 200 ms (Effect[1] PERIODIC_TRIGGER_SPELL, 6000 ms): Effect[1] ADD_PCT_MODIFIER +15 (BasePoints 14 + 1) on SPELLMOD_DAMAGE of the family 32 flag 0x01000000, which only 805006 carries, StackAmount 120, so n stacks give 1 + 0.15 n (mentor M15-1). Each phase sets Shooting Star and removes it at once (a sprint of 0 ms: the 200 ms tick never runs, the distance is 0) and then sets 804996 to exactly the arm's stack count (0 removes it), so no stack carries over from an earlier phase (the pass 3 reads of 6 to 7.5 times the formula came from stacks left by the sprints of both phases). 823764 and Thundering Strikes 16255 at -100% keep every hit plain; the reading is the per-hit maximum of the non-critical hits of 805006 on the dummy, 0 without 680215 and a value inside the stated range with it.",
+      "observe_source": "AscensionStarcallerAuras.cpp:57-65,124-128 and AscensionStarcallerEvents.cpp:257-264: a Shooting Star aura (the Named 800505 chain, 502297 here) on the caster records its start; removing it calls FinishCharge (no distance factor in the class code since ADR 0020; the distance clause is 804996) and, with 680215 known, arms the charge; the next automatic attack casts 805006 at the target. 805006 Effect[0] BasePoints 449 + 1..30 (DieSides 30) times the scaling base of level 60 (0.98743, AscensionScalingBase.cpp) = 444.3 to 473.0, plus StarcallerCoefficients {805006: spell power 0.2875, attack power 0.05} (AscensionStarcallerData.h:127) at 107 attack power = 5.35. The DBC carries the distance clause in the aura 804996 that 502297 triggers every 200 ms (Effect[1] PERIODIC_TRIGGER_SPELL, 6000 ms): Effect[1] ADD_PCT_MODIFIER +15 (BasePoints 14 + 1) on SPELLMOD_DAMAGE of the family 32 flag 0x01000000, which only 805006 carries, StackAmount 120, so n stacks give 1 + 0.15 n (mentor M15-1). Each phase sets Shooting Star and removes it at once (a sprint of 0 ms: the 200 ms tick never runs, the distance is 0) and then sets 804996 to exactly the arm's stack count (0 removes it), so no stack carries over from an earlier phase (the pass 3 reads of 6 to 7.5 times the formula came from stacks left by the sprints of both phases). 823764 and Thundering Strikes 16255 at -100% keep every hit plain; the reading is the per-hit maximum of the non-critical hits of 805006 on the dummy, 0 without 680215 and a value inside the stated range with it.",
       "player_spell_power": 20000
     },
     {
@@ -26548,106 +26551,6 @@
       },
       "expected": 8,
       "observe_source": "Precondition of the comet reads: the 2D distance from the area dummy to the target."
-    },
-    {
-      "kind": "metric_delta",
-      "spell": 300252,
-      "trigger_spell": 520422,
-      "target": "dummy",
-      "measure_actor": "caster",
-      "dummy_distance": 10,
-      "cast_in_before": false,
-      "void_on_cast_failure": true,
-      "expire_ms": 500,
-      "cast_power": 2000,
-      "weapon_set": "Sentinel",
-      "quote": "launches a comet at an enemy dealing ${$520422m1+$520422ppl1+$spa*0.3} Arcane damage",
-      "metric": "spell_damage_total",
-      "fields": {
-        "spell": 520422,
-        "target": "dummy"
-      },
-      "before_expected": 0,
-      "wait_ms": 1500,
-      "tolerance": 3,
-      "phase_auras": [
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          16255,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "phase_aura_amounts": [
-        [
-          16255,
-          0,
-          -100
-        ]
-      ],
-      "observe_source": "Second Moon 520422 Effect[0] SCHOOL_DAMAGE BasePoints 499 + 1 = 500 plus 2 per level above BaseLevel 58 at level 60 = 504 (SpellEffectInfo::CalcValue; the tooltip adds $ppl1 once), plus 0.3 x spell power ($spa*0.3 of the tooltip): one real cast of 520422 at the dummy, crits off, spell penetration 823764, spell damage read on the dummy. Measured at 0 spell power 504 and at 20000 spell power 6504, slope 0.3.",
-      "name": "Second Moon (comet damage at 0 spell power)",
-      "variant": "comet_dmg_sp0",
-      "label_suffix": "comet_dmg_sp0",
-      "expected": 504
-    },
-    {
-      "kind": "metric_delta",
-      "spell": 300252,
-      "trigger_spell": 520422,
-      "target": "dummy",
-      "measure_actor": "caster",
-      "dummy_distance": 10,
-      "cast_in_before": false,
-      "void_on_cast_failure": true,
-      "expire_ms": 500,
-      "cast_power": 2000,
-      "weapon_set": "Sentinel",
-      "quote": "launches a comet at an enemy dealing ${$520422m1+$520422ppl1+$spa*0.3} Arcane damage",
-      "metric": "spell_damage_total",
-      "fields": {
-        "spell": 520422,
-        "target": "dummy"
-      },
-      "before_expected": 0,
-      "wait_ms": 1500,
-      "tolerance": 3,
-      "phase_auras": [
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          16255,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "phase_aura_amounts": [
-        [
-          16255,
-          0,
-          -100
-        ]
-      ],
-      "observe_source": "Second Moon 520422 Effect[0] SCHOOL_DAMAGE BasePoints 499 + 1 = 500 plus 2 per level above BaseLevel 58 at level 60 = 504 (SpellEffectInfo::CalcValue; the tooltip adds $ppl1 once), plus 0.3 x spell power ($spa*0.3 of the tooltip): one real cast of 520422 at the dummy, crits off, spell penetration 823764, spell damage read on the dummy. Measured at 0 spell power 504 and at 20000 spell power 6504, slope 0.3.",
-      "name": "Second Moon (comet damage gains 0.3 per spell power: 20000 spell power)",
-      "variant": "comet_dmg_sp",
-      "label_suffix": "comet_dmg_sp",
-      "expected": 6504,
-      "player_spell_power": {
-        "amount": 20000,
-        "hit_arm": true
-      }
     },
     {
       "spell": 707751,
@@ -28932,6 +28835,871 @@
     },
     {
       "kind": "metric_delta",
+      "spell": 300252,
+      "trigger_spell": 520422,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 10,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_power": 2000,
+      "weapon_set": "Sentinel",
+      "quote": "launches a comet at an enemy dealing ${$520422m1+$520422ppl1+$spa*0.3} Arcane damage",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 520422,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "wait_ms": 1500,
+      "tolerance": 3,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "observe_source": "Second Moon 520422 has two damage effects (DBC): Effect[0] SCHOOL_DAMAGE on the target, BasePoints 499 + 1 = 500 plus 2 per level above BaseLevel 58, plus 0.3 x spell power (AscensionStarcallerData.h coefficient row of effect 0, the tooltip $spa*0.3); Effect[2] SCHOOL_DAMAGE on the target and TARGET_UNIT_DEST_AREA_ENEMY within 5 yd (radius index 8), BasePoints 199 + 1 = 200 plus 2 per level, no spell power term. At level 60: Effect[0] 504, Effect[2] 204. The primary takes both on one damage event, every other enemy in 5 yd takes Effect[2] only (live logs: two tiers; mentor M16-3, ADR 0015). One real cast of 520422 at the dummy 10 yd away, crits off (16255 -100), spell penetration 823764. Read: the spell damage of 520422 on the dummy at 0 spell power, 504 + 204.",
+      "name": "Second Moon (comet damage on the target at 0 spell power: Effect[0] + Effect[2])",
+      "variant": "comet_dmg_sp0",
+      "label_suffix": "comet_dmg_sp0",
+      "expected": 708
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 300252,
+      "trigger_spell": 520422,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 10,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_power": 2000,
+      "weapon_set": "Sentinel",
+      "quote": "launches a comet at an enemy dealing ${$520422m1+$520422ppl1+$spa*0.3} Arcane damage",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 520422,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "wait_ms": 1500,
+      "tolerance": 3,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "observe_source": "Second Moon 520422 has two damage effects (DBC): Effect[0] SCHOOL_DAMAGE on the target, BasePoints 499 + 1 = 500 plus 2 per level above BaseLevel 58, plus 0.3 x spell power (AscensionStarcallerData.h coefficient row of effect 0, the tooltip $spa*0.3); Effect[2] SCHOOL_DAMAGE on the target and TARGET_UNIT_DEST_AREA_ENEMY within 5 yd (radius index 8), BasePoints 199 + 1 = 200 plus 2 per level, no spell power term. At level 60: Effect[0] 504, Effect[2] 204. The primary takes both on one damage event, every other enemy in 5 yd takes Effect[2] only (live logs: two tiers; mentor M16-3, ADR 0015). One real cast of 520422 at the dummy 10 yd away, crits off (16255 -100), spell penetration 823764. Read: the spell damage of 520422 on the dummy at 20000 spell power, 504 + 0.3 x 20000 + 204.",
+      "name": "Second Moon (comet damage on the target gains 0.3 per spell power: 20000 spell power)",
+      "variant": "comet_dmg_sp",
+      "label_suffix": "comet_dmg_sp",
+      "expected": 6708,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804739,
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 804739,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "destination_unit": "caster",
+      "quote": "New Moon: Triggers a $/1000;800385s1 sec reduced cooldown.",
+      "name": "Moonwell (control with Full Moon: no cooldown cut, 120 s)",
+      "variant": "full_moon_cooldown",
+      "label_suffix": "full_moon_cooldown",
+      "phase_auras": [
+        [
+          800393,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 804739
+      },
+      "before_expected": 0,
+      "expected": 117400,
+      "tolerance": 700,
+      "wait_ms": 2600,
+      "observe_source": "Moonwell 804739 RecoveryTime 120000. Full Moon 800393 is set on the caster: Full Moon Hidden 800391 makes the cast instant and New Moon Hidden 800385 is absent, so the cooldown is not cut. The remaining cooldown is read 2600 ms after the instant cast: 120000 - 2600. Control of new_moon_cooldown."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804739,
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 804739,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "destination_unit": "caster",
+      "quote": "New Moon: Triggers a $/1000;800385s1 sec reduced cooldown.",
+      "name": "Moonwell (New Moon carries New Moon Hidden 800385, the cooldown cut)",
+      "variant": "new_moon_hidden",
+      "label_suffix": "new_moon_hidden",
+      "after_auras": [
+        [
+          800394,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 800385,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 600,
+      "observe_source": "New Moon Hidden 800385 (Effect[0] ADD_FLAT_MODIFIER SPELLMOD_COOLDOWN -30000 ms on the Moonwell mask, DurationIndex 21) is applied with New Moon 800394 and removed with it by the Starcaller aura lifecycle (AscensionStarcallerAuras.cpp, as Full Moon 800393 carries Full Moon Hidden 800391; ADR 0014). Read: the aura 800385 on the caster, before New Moon (0) and with it (1)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804739,
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 804739,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "destination_unit": "caster",
+      "quote": "New Moon: Triggers a $/1000;800385s1 sec reduced cooldown.",
+      "name": "Moonwell (control: Full Moon does not carry New Moon Hidden 800385)",
+      "variant": "new_moon_hidden_full_moon",
+      "label_suffix": "new_moon_hidden_full_moon",
+      "after_auras": [
+        [
+          800393,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 800385,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 600,
+      "observe_source": "New Moon Hidden 800385 (Effect[0] ADD_FLAT_MODIFIER SPELLMOD_COOLDOWN -30000 ms on the Moonwell mask, DurationIndex 21) is applied with New Moon 800394 and removed with it by the Starcaller aura lifecycle (AscensionStarcallerAuras.cpp, as Full Moon 800393 carries Full Moon Hidden 800391; ADR 0014). Read: the aura 800385 on the caster with Full Moon 800393 instead (0)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 300252,
+      "trigger_spell": 520422,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 10,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_power": 2000,
+      "tolerance": 3,
+      "weapon_set": "Sentinel",
+      "quote": "launches a comet at an enemy dealing ${$520422m1+$520422ppl1+$spa*0.3} Arcane damage to $520422i enemies within $520422a3 yds.",
+      "metric": "spell_damage_total",
+      "before_expected": 0,
+      "wait_ms": 1500,
+      "area_dummies": [
+        14,
+        18,
+        20
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Second Moon (an enemy 4 yd from the target takes Effect[2] only, no spell power: 204 at 20000 spell power)",
+      "variant": "comet_extra_dmg",
+      "label_suffix": "comet_extra_dmg",
+      "fields": {
+        "spell": 520422,
+        "target": "area1"
+      },
+      "expected": 204,
+      "observe_source": "Second Moon 520422 has two damage effects (DBC): Effect[0] SCHOOL_DAMAGE on the target, BasePoints 499 + 1 = 500 plus 2 per level above BaseLevel 58, plus 0.3 x spell power (AscensionStarcallerData.h coefficient row of effect 0, the tooltip $spa*0.3); Effect[2] SCHOOL_DAMAGE on the target and TARGET_UNIT_DEST_AREA_ENEMY within 5 yd (radius index 8), BasePoints 199 + 1 = 200 plus 2 per level, no spell power term. At level 60: Effect[0] 504, Effect[2] 204. The primary takes both on one damage event, every other enemy in 5 yd takes Effect[2] only (live logs: two tiers; mentor M16-3, ADR 0015). One real cast of 520422 at the dummy 10 yd away, crits off (16255 -100), spell penetration 823764. Area dummies 4, 8 and 10 yd beyond the target; read: the spell damage of 520422 on area1 (4 yd from the target) at 20000 spell power, 200 + 2 x (60 - 58).",
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 805828,
+      "name": "Lunar Combatant (weapon damage +1 per spell power point: +20000 minimum weapon damage)",
+      "variant": "weapon_sp_min",
+      "label_suffix": "weapon_sp_min",
+      "quote": "and your weapon damage is increased by your Spell Power.",
+      "trigger_spell": 60235,
+      "gate_spell": 805828,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "weapon_set": "Warden fixed",
+      "void_on_cast_failure": true,
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          10030,
+          20,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "weapon_damage_min",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 40,
+      "expected": 20040,
+      "expected_gain": 20000,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Lunar Combatant 805828 (owner ruling Q-sc-3 A, 2026-12-02; ADR 0018): a Starcaller with 805828 adds its Arcane spell power to the weapon base value one to one (StatSystem.cpp, Player::CalculateMinMaxDamage). Fixture weapon \"Warden fixed\" (staff 600071, 40-40, speed 3000, normalized 3.3); QA Test +1000 SP 10030 (Effect[0] aura 345 and Effect[1] aura 135, BasePoints 999 + 1, StackAmount 50) x 20 = +20000 spell power on the caster in both phases; Thundering Strikes 16255 at -100% crit and 823764 against resists; the before phase is without 805828, the after phase learns it. Read: the main hand minimum weapon damage field (UNIT_FIELD_MINDAMAGE) before and after the learn; the gain is 20000 x 1 with no percent modifier on the fixture (40 is the floor of the before reading, the weapon minimum alone)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 805828,
+      "name": "Lunar Combatant (each auto attack gains the spell power after armor: 20000 spell power)",
+      "variant": "weapon_sp",
+      "label_suffix": "weapon_sp",
+      "quote": "and your weapon damage is increased by your Spell Power.",
+      "trigger_spell": 60235,
+      "gate_spell": 805828,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "weapon_set": "Warden fixed",
+      "attack_swings": 4,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          10030,
+          20,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "melee_damage_total",
+      "fields": {
+        "critical": false,
+        "glancing": false
+      },
+      "ratio_to_metric": {
+        "metric": "melee_damage_count",
+        "fields": {
+          "critical": false,
+          "glancing": false
+        },
+        "increments": true
+      },
+      "before_expected": 40,
+      "expected": 18393,
+      "expected_gain": 18353,
+      "tolerance": 918,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "observe_source": "Lunar Combatant 805828 (owner ruling Q-sc-3 A, 2026-12-02; ADR 0018): a Starcaller with 805828 adds its Arcane spell power to the weapon base value one to one (StatSystem.cpp, Player::CalculateMinMaxDamage). Fixture weapon \"Warden fixed\" (staff 600071, 40-40, speed 3000, normalized 3.3); QA Test +1000 SP 10030 (Effect[0] aura 345 and Effect[1] aura 135, BasePoints 999 + 1, StackAmount 50) x 20 = +20000 spell power on the caster in both phases; 823764 against resists; the before phase is without 805828, the after phase learns it. Read: the damage of the plain auto attacks on the dummy per plain swing (melee_damage_total over melee_damage_count, both filtered to hits that are neither critical nor glancing, so no crit fixture is needed: phase_aura_amounts is not applied in a swing flow; 4 swings per phase). The per-swing gain is 20000 x (1 - the armor reduction of the level 60 dummy, 528 armor against a level 60 attacker: 0.08237, mitigation.py) = 18353, tolerance 5% (918)."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel fixed",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "cast_power": 2000,
+      "phase_power": [
+        0,
+        2000,
+        6000
+      ],
+      "measure_actor": "caster",
+      "expire_ms": 500,
+      "metric": "spell_damage_max",
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "after_auras": [
+        [
+          10040,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 589,
+      "spell": 804469,
+      "name": "Starfire Shot (the Arcane part is added after the 200% weapon percent: +900 for +10000 maximum mana)",
+      "variant": "power1_hit",
+      "label_suffix": "power1_hit",
+      "quote": "dealing $s2% Ranged Weapon Damage plus",
+      "trigger_spell": 804469,
+      "fields": {
+        "spell": 804469,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 4000,
+      "expected": 1489,
+      "expected_gain": 900.0,
+      "tolerance": 45.0,
+      "observe_source": "Starfire Shot 804469 (owner ruling Q-sc-5 A, 2026-12-02; ADR 0019): the 801978 family carries AscensionFlatAfterWeaponPercent, so Spell::EffectWeaponDmg applies the 200% (Effect[1] WEAPON_PERCENT_DAMAGE 199 + 1) to the weapon damage alone and adds the Effect[0] NORMALIZED_WEAPON_DMG amount after it. The class contract sets Effect[0] to 801977 (128 at level 60) plus 0.09 x maximum mana (AscensionStarcallerData.h). Fixture weapon chosen for determinism: the Sentinel main hand and Ogre Toothpick Shooter 18482 (bow, 106.607-106.607, speed 3000, normalized 2.8: W = 106.607 + 46 / 14 x 2.8 = 115.81). Thundering Strikes 16255 at -100% crit and 823764 in both phases; spell_damage_max of 804469 on the dummy; a star 804378 on the dummy in both phases meets the target aura state of Starfire Shot (as the star_damage entry). QA Test +10000 HP/MP 10040 (+10000 maximum mana) in the after phase only. Expected: 2 x 115.81 + 358 = 589.6 before (589 is the floor), and a gain of 0.09 x 10000 = 900 (the Arcane part outside the 200%; 1800 with it inside), tolerance 5% (45) for the steady 2.2% offset of the class shots (M13-3)."
+    },
+    {
+      "spell": 502292,
+      "kind": "hit_ratio",
+      "name": "Celestial Strike (the flat part is added after the 105% weapon percent)",
+      "variant": "flat_after_percent",
+      "label_suffix": "flat_after_percent",
+      "quote": "Strike an enemy for $s1% Weapon Damage plus",
+      "observe_spell": 502292,
+      "cast_power": 100,
+      "weapon_set": "Warden fixed",
+      "void_on_cast_failure": true,
+      "critical": false,
+      "trials": 60,
+      "learn": [
+        805828
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            16255,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            16255,
+            0,
+            -100
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            16255,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            16255,
+            0,
+            -100
+          ]
+        ]
+      },
+      "expected": 5.497,
+      "observe_source": "Celestial Strike 502292 (the level 60 rank of 800496; owner ruling Q-sc-5 A, 2026-12-02; ADR 0019): Effect[0] WEAPON_PERCENT_DAMAGE 104 + 1 = 105%, Effect[1] NORMALIZED_WEAPON_DMG 152 + 1..23 (DieSides 23). The 800496 family carries AscensionFlatAfterWeaponPercent: the hit is 1.05 x W + F, not 1.05 x (W + F). Fixture \"Warden fixed\" (staff 600071, 40-40, normalized 3.3), Lunar Combatant 805828 learned in both arms (ADR 0018: +1 weapon damage per spell power point), QA Test +1000 SP 10030 x 1 in the treatment arm only, so W grows by exactly 1000; 823764 and Thundering Strikes 16255 at -100% in both arms, non-critical hits. At 107 attack power W0 = 40 + 107 / 14 x 3.3 = 65.22; armor and every damage multiplier cancel in the ratio. F is 152 + 1..23, mean 165 (the control hits of the pre-fix pair spread over 21 points, the roll times 1.05 and the armor). Flag on: (1.05 x 1065.22 + 165) / (1.05 x 65.22 + 165) = 5.497; flag off 1 + 1000 / 230.22 = 5.344, inside the G-19 band of 5.497 (+-0.225): the entry proves the one-to-one weapon growth through the strike (pre-fix ratio 1.90 / 1.92, the 0.2 factor) and the order only together with the Starfire Shot and Moonblade reads of the same flag (ADR 0019)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 502292,
+      "name": "Celestial Strike (precondition of flat_after_percent: 107 attack power on the Warden fixed fixture)",
+      "variant": "flat_after_percent_ap",
+      "label_suffix": "flat_after_percent_ap",
+      "quote": "Strike an enemy for $s1% Weapon Damage plus",
+      "trigger_spell": 60235,
+      "gate_spell": 805828,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "weapon_set": "Warden fixed",
+      "void_on_cast_failure": true,
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 107,
+      "expected": 107,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Celestial Strike 502292 (the level 60 rank of 800496; owner ruling Q-sc-5 A, 2026-12-02; ADR 0019): Effect[0] WEAPON_PERCENT_DAMAGE 104 + 1 = 105%, Effect[1] NORMALIZED_WEAPON_DMG 152 + 1..23 (DieSides 23). The 800496 family carries AscensionFlatAfterWeaponPercent: the hit is 1.05 x W + F, not 1.05 x (W + F). Fixture \"Warden fixed\" (staff 600071, 40-40, normalized 3.3), Lunar Combatant 805828 learned in both arms (ADR 0018: +1 weapon damage per spell power point), QA Test +1000 SP 10030 x 1 in the treatment arm only, so W grows by exactly 1000; 823764 and Thundering Strikes 16255 at -100% in both arms, non-critical hits. At 107 attack power W0 = 40 + 107 / 14 x 3.3 = 65.22; armor and every damage multiplier cancel in the ratio. Read: the caster attack power without and with 805828 (107 both): the expected ratio of flat_after_percent holds at this attack power only."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 680215,
+      "name": "Lunar Charge (a 20 yd charge adds no distance factor: 100 stacks of 804996 only)",
+      "variant": "charge_distance_20",
+      "label_suffix": "charge_distance_20",
+      "quote": "increased based on distance travelled",
+      "weapon_set": "Warden",
+      "target": "dummy",
+      "dummy_distance": 43,
+      "measure_actor": "caster",
+      "expire_ms": 8000,
+      "cast_power": 2000,
+      "wait_ms": 4000,
+      "trigger_spell": 801127,
+      "gate_spell": 680215,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          502297,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804996,
+          100,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "player_spell_power": 20000,
+      "relocate_before_trigger": {
+        "dx": 20
+      },
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 805006,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 99424,
+      "after_at_least": 99194,
+      "after_at_most": 100589,
+      "tolerance": 0,
+      "observe_source": "Lunar Charge 680215 (owner ruling Q-sc-6 A, 2026-12-02; ADR 0020): 805006 takes its distance bonus from the Shooting Star damage aura 804996 (Effect[1] ADD_PCT_MODIFIER +15% per stack on 805006, StackAmount 120) only; the class code factor 1 + distance / 100 is removed. Layout of lot W pass 4 (dg6): Warden, caster at 20000 spell power, Shooting Star 502297 on until the hit, 804996 set to 100 stacks (x16), Starsunder 801127 cast at the dummy releases the charge; relocate_before_trigger dx 20 moves the caster 20 yd toward the dummy (placed 3 + 2 x 20 = 43 yd away) before each Starsunder, in both phases; only the after phase knows 680215. 823764 and Thundering Strikes 16255 at -100%. Expected: the distance 0 value, 16 x (444.3..473.0 + 0.05 x 107 + 0.2875 x 20000) = 99194 to 99654, the upper bound 100589 allowing one extra 200 ms tick (x 16.15 / 16); the removed factor read 117872 / 117840 (x1.185). Per-hit maximum of the non-critical 805006 hits; 0 without 680215."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 680215,
+      "name": "Lunar Charge (precondition of charge_distance_20: 804996 holds 100 stacks after the hit)",
+      "variant": "charge_distance_20_stacks",
+      "label_suffix": "charge_distance_20_stacks",
+      "quote": "increased based on distance travelled",
+      "weapon_set": "Warden",
+      "target": "dummy",
+      "dummy_distance": 43,
+      "measure_actor": "caster",
+      "expire_ms": 8000,
+      "cast_power": 2000,
+      "wait_ms": 4000,
+      "trigger_spell": 801127,
+      "gate_spell": 680215,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          502297,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804996,
+          100,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "player_spell_power": 20000,
+      "relocate_before_trigger": {
+        "dx": 20
+      },
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804996
+      },
+      "before_expected": 120,
+      "expected": 100,
+      "after_at_least": 100,
+      "after_at_most": 101,
+      "tolerance": 1,
+      "observe_source": "Lunar Charge 680215 (owner ruling Q-sc-6 A, 2026-12-02; ADR 0020): 805006 takes its distance bonus from the Shooting Star damage aura 804996 (Effect[1] ADD_PCT_MODIFIER +15% per stack on 805006, StackAmount 120) only; the class code factor 1 + distance / 100 is removed. Layout of lot W pass 4 (dg6): Warden, caster at 20000 spell power, Shooting Star 502297 on until the hit, 804996 set to 100 stacks (x16), Starsunder 801127 cast at the dummy releases the charge; relocate_before_trigger dx 20 moves the caster 20 yd toward the dummy (placed 3 + 2 x 20 = 43 yd away) before each Starsunder, in both phases; only the after phase knows 680215. 823764 and Thundering Strikes 16255 at -100%. Read: the stacks of 804996 on the caster after the hit, 100 (101 with one tick); without 680215 the sprint is not released by the hit and keeps ticking to the cap, 120."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "expire_ms": 31000,
+      "tolerance": 0,
+      "spell": 524642,
+      "name": "Star-Guided Arrows (a Scattered Star hit refreshes a spent Trueshot charge: the third cast goes through)",
+      "variant": "trueshot_refresh",
+      "label_suffix": "trueshot_refresh",
+      "quote": "chance to refresh a charge of Trueshot",
+      "trigger_spell": 520739,
+      "gate_spell": 524642,
+      "forced_roll": 524642,
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          804378,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          804378,
+          4,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 520739,
+          "target": "dummy",
+          "delay_ms": 2700,
+          "in_before": true,
+          "reset_cooldown": false
+        },
+        {
+          "spell": 520739,
+          "target": "dummy",
+          "delay_ms": 2700,
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 520739
+      },
+      "before_expected": 67,
+      "expected": 0,
+      "wait_ms": 1000,
+      "observe_source": "Trueshot 520739 has 2 charges and an 18000 ms recovery (category 66, SpellChargesCategory.dbc). 524642 is rolled on every damage event of the star hit 804995 (AscensionStarcallerEvents.cpp:92, shared condition with 706230); the roll is forced (+1000% chance modifier, forced_roll) so a star hit always refreshes a charge. Trueshot consumes the caster-owned stars on the dummy (one 804995 hit per star) and is refused without a star on its target, so one star owned by the dummy and four owned by the caster are set in each phase. Two real Trueshots 2700 ms apart spend both charges and a third is refused SPELL_FAILED_NOT_READY (67) without 524642; with it the star hits of the first cast refresh a charge and the third goes through (0). The control phase ends with both charges spent; expire_ms 31000 lets the pool recover (2 charges at 18000 ms each, recovered one after the other: both back 36000 ms after the first spend, the treatment's first cast comes 37400 ms after it) so the treatment starts from a full pool (M16-1). The ally arm counts the star hits 804995 (cumulative): 4 after the control phase, 8 after the treatment, which only a first treatment cast that went through can produce.",
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 804995,
+              "target": "dummy"
+            },
+            "before_expected": 4,
+            "expected": 8,
+            "tolerance": 0,
+            "source": "one star hit 804995 per caster-owned star consumed by the first Trueshot of each phase (4 stars set per phase); discovery of the control phase read 4"
+          }
+        ]
+      }
+    },
+    {
+      "spell": 524642,
+      "name": "Star-Guided Arrows (Trueshot charge rate)",
+      "kind": "flat_chance_rate",
+      "weapon_set": "Sentinel",
+      "label_suffix": "trueshot_charge_rate",
+      "quote": "chance to refresh a charge of Trueshot",
+      "chance_pct": 25,
+      "trigger_spell": 520739,
+      "trigger_target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 2000,
+      "layout": [
+        {
+          "do": "start"
+        },
+        {
+          "do": "charges",
+          "wait_ms": 1500
+        },
+        {
+          "do": "end"
+        }
+      ],
+      "charge_slots": {
+        "spell": 520739,
+        "spend": 1,
+        "power": 2000,
+        "target_auras": [
+          [
+            804378,
+            1
+          ]
+        ],
+        "own_trials": true
+      },
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 804995,
+        "target": "dummy"
+      },
+      "event": {
+        "metric": "spell_charges",
+        "spell": 520739
+      },
+      "cycles": 145,
+      "unlearned_cycles": 2,
+      "trials_per_cycle": 1,
+      "parts": 20,
+      "variant": "trueshot_charge_rate",
+      "expected_source": "524642 ProcChance 25 ($h): every damage event of the Scattered Star hit 804995 rolls Chance(player, 524642) (AscensionStarcallerEvents.cpp:89-92, shared condition with 706230) and a success calls RestoreSpellCharge(Highest(player, 520590)) (Events.cpp:168-170); Highest returns the learned rank 520739 and every rank shares the pool 520590 (M16-1). Trueshot 520739 has 2 charges with an 18000 ms recovery (SpellCharges.dbc, category 66). own_trials (ADR 1463): each cycle restores the charges, reads 2, spends ONE Trueshot on a dummy carrying a caster-owned Scattered Star (target_auras sets it right before the cast) and waits 1500 ms; the cast's own star hit 804995 is the trial and the restored charge count is the end read less the start read plus 1 (the window of 3900 ms stays under the 18000 ms recovery). Pilot (t01, one stream, a two-spend layout): the second Trueshot of every cycle is refused SPELL_FAILED_TARGET_AURASTATE (111), 175 refusals in 175 cycles, and the one landed Trueshot deals 2 star hits; cause not established (hypothesis: the star of the first cast is still present when the second star is set, so the set does not add one); the entry therefore spends once per cycle (t02, one stream, 300 trials): 1 star hit per cycle, no refused cast, 0 events in 50 control casts and 77 in 300 treatment casts (25.7 percent). Sized by the rule of the kind for 20 parts (Student t): 20295 trials, planned 145 x 7 x 20 = 20300; 20 parts keep each scenario under the 10000 step limit.",
+      "streams": 7,
+      "isolation": {
+        "reach_yd": 8.0,
+        "source": "Trueshot 520739 triggers 562322, whose damage effect lands at the destination of its target in an 8 yd area (EffectRadiusIndex 14, SpellRadius 8 yd, SpellRadius.dbc) and whose Effect[2] 572315 starts the star consumption on every unit it hits (Hit(), AscensionStarcallerAbilities.cpp); the Scattered Star hit 804995 is single target (EffectImplicitTargetA 6). Every cast is at the stream's own dummy by id, the streams are ungrouped and 100 / 6 yd apart."
+      }
+    },
+    {
+      "spell": 561022,
+      "name": "Hunter's Sight (Aspect of the Huntress: auto attack miss count)",
+      "kind": "metric_delta",
+      "variant": "miss_rate",
+      "label_suffix": "miss_rate",
+      "quote": "Aspect of the Huntress now increases your chance to hit by $s2%.",
+      "trigger_spell": 805356,
+      "gate_spell": 561022,
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "attack_swings": 768,
+      "phase_auras": [
+        [
+          805356,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "player_ratings": {
+        "melee_hit_rating": 0
+      },
+      "metric": "melee_misses_dealt",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 30.0,
+      "expected": 45.36,
+      "expected_gain": 15.36,
+      "tolerance": 15.0,
+      "wait_ms": 500,
+      "expire_ms": 1000,
+      "observe_source": "Hunter's Sight 561022 with Aspect of the Huntress 805356 (owner ruling Q-sc-2 A, 2026-12-02: the server keeps +3 hit): Refresh() runs every 250 ms and holds Coalesce Mana 561096 with amounts {3, 3} while the player has both 561022 and 805356 (AscensionStarcaller.cpp:338); AscensionStarcallerContracts.cpp:207-221 gives 561096 SPELL_AURA_MOD_HIT_CHANCE and SPELL_AURA_MOD_SPELL_HIT_CHANCE, BasePoints 2 + DieSides 1 = +3. Both phases set Aspect of the Huntress 805356 and run with melee_hit_rating 0 (this entry only, so the 10000 reference rating does not hide the hit chance); the talent is learned between the phases and the expire wait of 1000 ms covers four Refresh ticks. Reading: main-hand auto attack misses (melee_misses_dealt hand 0) of the Sentinel mace 2027 (2300 ms) against the level 60 dummy 36 at 3 yd: defense 300 against weapon skill 300 is a 5.0 percent miss chance, 2.0 percent with +3. The counter is cumulative over the scenario, so the judged value is the gain (the second phase's misses) with expected_gain = swings x 0.02; the before reading (the first phase's misses, expected swings x 0.05) is a floor only (before_expected 30 less the tolerance 15, against 38.4 expected). Pilot v01 (300 swings per phase, two runs, not evidence): 18 misses in the first phase in both runs (6.0 percent) and gains of 4 and 5 (1.3 and 1.7 percent). Size: 768 swings per phase is the most that the accelerated cap MAX_ACCELERATED_SCENARIO_MS 3600000 holds (waits 2 x 768 x 2300 + 7000 = 3539800 ms plus the 60000 ms margin); the 1500 of the mentor's brief would wait 6.9 million ms. Judgement band: gain 15.36 +- 15 (1 to 30 misses), exact binomial false-fail 0.025 percent per run of the gain and under 0.001 percent for the floor, 0.05 percent per pair of two runs; a talent that does nothing (5 percent in the second phase, mean 38.4) falls inside the band in 9.2 percent of the runs, 0.85 percent of the pairs."
+    },
+    {
+      "spell": 561022,
+      "name": "Hunter's Sight (Aspect of the Huntress: melee hit chance)",
+      "kind": "metric_delta",
+      "variant": "hit_chance",
+      "label_suffix": "hit_chance",
+      "quote": "Aspect of the Huntress now increases your chance to hit by $s2%.",
+      "trigger_spell": 805356,
+      "gate_spell": 561022,
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "attack_swings": 1,
+      "phase_auras": [
+        [
+          805356,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "player_ratings": {
+        "melee_hit_rating": 0
+      },
+      "metric": "melee_hit_chance",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 3,
+      "expected_gain": 3,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 1000,
+      "observe_source": "Hunter's Sight 561022 with Aspect of the Huntress 805356 (owner ruling Q-sc-2 A, 2026-12-02: the server keeps +3 hit): Refresh() runs every 250 ms and holds Coalesce Mana 561096 with amounts {3, 3} while the player has both 561022 and 805356 (AscensionStarcaller.cpp:338); AscensionStarcallerContracts.cpp:207-221 gives 561096 SPELL_AURA_MOD_HIT_CHANCE and SPELL_AURA_MOD_SPELL_HIT_CHANCE, BasePoints 2 + DieSides 1 = +3. Both phases set Aspect of the Huntress 805356 and run with melee_hit_rating 0 (this entry only, so the 10000 reference rating does not hide the hit chance); the talent is learned between the phases and the expire wait of 1000 ms covers four Refresh ticks. Reading: m_modMeleeHitChance (melee_hit_chance) after one swing interval of each phase: 0 without the talent (rating 0, no other hit source) and +3 with it, which also proves that no other hit source survives the override (Asteroid Belt Intellect hit rating included). Tolerance 0.01."
+    },
+    {
+      "kind": "metric_delta",
       "spell": 806816,
       "quote": "Attack with celestial fervor, dealing $s2% Weapon Damage",
       "trigger_spell": 806816,
@@ -29046,6 +29814,146 @@
       "expected": 528,
       "tolerance": 1,
       "observe_source": "Precondition read of weapon_damage: the armor of the creature dummy (entry 36), 528 (mitigation.REFERENCE_TARGET)."
+    },
+    {
+      "spell": 504786,
+      "kind": "metric_delta",
+      "quote": "Can only occur once per sec.",
+      "trigger_spell": 680589,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "weapon_set": "Sentinel",
+      "force_crit": "ranged",
+      "cast_power": 2000,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "variant": "once_per_sec",
+      "label_suffix": "once_per_sec",
+      "name": "Moon Gazing (two critical hits in one instant give one Lunar Phase stack)",
+      "gate_spell": 504786,
+      "setup_casts": [
+        520481
+      ],
+      "setup_wait_ms": 1300,
+      "area_dummies": [
+        22
+      ],
+      "phase_auras": [
+        [
+          802985,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          524781,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          524781,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 802985
+      },
+      "before_expected": 1,
+      "expected": 2,
+      "wait_ms": 4500,
+      "observe_source": "AscensionStarcallerEvents.cpp:87 (case 504786: crit and Chance(player, 504786, 1000)): Chance schedules a 1000 ms timer on the first proc and refuses every later proc while it runs (AscensionStarcaller.cpp:185-196); the proc calls GainPhase (one Lunar Phase 802985 stack, AscensionStarcaller.cpp:197-207). Arrows In The Night 520481, cast as a setup in both phases, makes one Huntress Shot 680589 strike a second enemy (ExtraTargets, AscensionStarcallerAbilities.cpp:197-198; area dummy 22 yd from the caster, 2 yd behind the dummy at 20 yd); with the forced ranged crit both enemies are struck critically by the same missile (speed 60, about 33 ms apart), two critical damage proc events inside one second (two_crit_events, same fixture). Lunar Phase is removed and the driver 524781 set again at the start of each phase; the setup wait 1300 ms (Huntress Shot cast 2500 ms) and the wait 4500 ms put the read 5800 ms after the driver reset, so exactly one driver tick (4000 ms period) falls in each phase. Lunar Phase reads 1 without Moon Gazing (the tick) and 2 with it: one stack from the two critical hits, not two."
+    },
+    {
+      "spell": 504786,
+      "kind": "metric_delta",
+      "quote": "Can only occur once per sec.",
+      "trigger_spell": 680589,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "weapon_set": "Sentinel",
+      "force_crit": "ranged",
+      "cast_power": 2000,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "variant": "two_crit_events",
+      "label_suffix": "two_crit_events",
+      "name": "Moon Gazing (control: the two-enemy Huntress Shot raises two critical proc events)",
+      "gate_spell": 706575,
+      "setup_casts": [
+        520481
+      ],
+      "setup_wait_ms": 1300,
+      "area_dummies": [
+        22
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 680821
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "wait_ms": 4500,
+      "observe_source": "Control of once_per_sec, same fixture (forced ranged crit, Arrows In The Night 520481 setup, area dummy at 22 yd, same timing), Moon Gazing not learned. Star Pupil 706575 (learned as the gate) has the same spell_proc row and the same Starcaller proc script as Moon Gazing (rev_20260909_06_starcaller_completion.sql) and the same critical damage condition without a timer (AscensionStarcallerEvents.cpp:105-106 damage and crit) and gives one Star Pupil 680821 stack to the caster per event (:253-254, StackAmount 4). 680821 reads 0 without 706575 and 2 with it: the one Huntress Shot raises a critical damage proc event on each enemy, so without the one-second limit Moon Gazing would give 2 stacks there."
+    },
+    {
+      "spell": 504786,
+      "kind": "metric_delta",
+      "quote": "Can only occur once per sec.",
+      "trigger_spell": 680589,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "weapon_set": "Sentinel",
+      "force_crit": "ranged",
+      "cast_power": 2000,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "variant": "spaced_crits",
+      "label_suffix": "spaced_crits",
+      "name": "Moon Gazing (control: two critical Huntress Shots 1.6 s apart give two stacks)",
+      "gate_spell": 504786,
+      "phase_auras": [
+        [
+          802985,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          524781,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          524781,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 680589,
+          "target": "dummy",
+          "delay_ms": 2800,
+          "in_before": true
+        }
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 802985
+      },
+      "before_expected": 1,
+      "expected": 3,
+      "wait_ms": 3600,
+      "observe_source": "Control of once_per_sec: the limit ends. Two Huntress Shots 680589 at the dummy (20 yd, forced ranged crit, one enemy, cast time 2500 ms), the second cast 2800 ms after the first, so the two critical hits land about 2.8 s apart; Lunar Phase removed and the driver 524781 set again at the start of each phase, read 6400 ms after it (one driver tick at 4000 ms in each phase). Lunar Phase 802985 reads 1 without Moon Gazing (the tick) and 3 with it (the tick and one stack per critical hit): the second critical hit falls after the 1000 ms timer of the first (AscensionStarcaller.cpp:185-196)."
     }
   ],
   "player_observations": [],

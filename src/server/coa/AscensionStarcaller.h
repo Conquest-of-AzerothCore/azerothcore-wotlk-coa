@@ -21,7 +21,6 @@ struct StarcallerState
     double spentPercent = 0;
     uint32 secondMoon = 0, cascade = 0;
     bool event = false, refreshing = false;
-    float chargeDistance = 0, chargeX = 0, chargeY = 0;
     uint32 chargeAura = 0;
     bool chargeReady = false;
     uint64 stagger = 0;

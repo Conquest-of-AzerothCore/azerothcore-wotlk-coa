@@ -272,6 +272,8 @@ void ApplyContracts(SpellInfo* info)
     }
     if (Named(info, 801978))
         info->TargetAuraSpell = 0;
+    if (Any(info, {801978, 801125, 800496}))
+        info->AscensionFlatAfterWeaponPercent = true;
     if (id == 680213 || id == 300256)
     {
         info->Effects[0].ApplyAuraName = SPELL_AURA_PERIODIC_DUMMY;
@@ -282,13 +284,6 @@ void ApplyContracts(SpellInfo* info)
         dummy(0), dummy(1);
     if (id == 560634)
         dummy(0), dummy(1), dummy(2);
-    if (id == 520422)
-    {
-        info->Effects[0].TargetA = SpellImplicitTargetInfo(TARGET_DEST_TARGET_ENEMY);
-        info->Effects[0].TargetB = SpellImplicitTargetInfo(TARGET_UNIT_DEST_AREA_ENEMY);
-        info->Effects[0].RadiusEntry = info->Effects[2].RadiusEntry;
-        info->Effects[2].Effect = 0;
-    }
     if (id == 563725)
         for (uint8 slot = EFFECT_0; slot <= EFFECT_2; ++slot)
             if (info->Effects[slot].RadiusEntry)
@@ -351,8 +346,6 @@ class starcaller_scaling : public UnitScript
             value += player->GetStat(STAT_INTELLECT) * .1f;
         if (info->Id == 801996 && !index)
             value += player->GetShieldBlockValue() * .5f;
-        if (info->Id == 805006 && !index)
-            value *= 1 + State(player).chargeDistance / 100.0f;
         value = std::clamp(value, float(INT32_MIN / 2), float(INT32_MAX / 2));
     }
     float Factor(Unit* target, Unit* caster, SpellInfo const* info)
