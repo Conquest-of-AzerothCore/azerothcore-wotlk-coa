@@ -13246,6 +13246,170 @@
       },
       "before_expected": 0,
       "expected": 1817.5
+    },
+    {
+      "kind": "cost_gate",
+      "name": "704732 cooldown of 572784 reduced by 30000 ms",
+      "spell": 704732,
+      "quote": "Reduces the cooldown of Stellar Convergence by $/1000;s1 sec.",
+      "gated_spell": 572784,
+      "resource": "cooldown",
+      "reduction": 30000,
+      "target": "caster",
+      "weapon_set": "Moon Priest",
+      "margin_ms": 500
+    },
+    {
+      "kind": "cost_gate",
+      "name": "680812 cooldown of 801134 reduced by 60000 ms",
+      "spell": 680812,
+      "quote": "Cosmic Shift now dispels all harmful effects from the target and its cooldown is reduced by $/1000;s1 sec.",
+      "gated_spell": 801134,
+      "resource": "cooldown",
+      "reduction": 60000,
+      "target": "caster",
+      "weapon_set": "Moon Priest",
+      "margin_ms": 500
+    },
+    {
+      "kind": "cost_gate",
+      "name": "704764 cooldown of 801987 reduced by 3000 ms",
+      "spell": 704764,
+      "quote": "Casting Moon Arrow now reduces the cooldown of Prayer of Elune by $/1000;804072s1 sec",
+      "gated_spell": 801987,
+      "resource": "cooldown",
+      "reduction": 3000,
+      "target": "dummy",
+      "weapon_set": "Sentinel",
+      "margin_ms": 2000,
+      "variant": "prayer",
+      "label_suffix": "prayer",
+      "dummy_distance": 20,
+      "after_casts": [
+        [
+          803925,
+          "dummy"
+        ]
+      ],
+      "after_wait_ms": 1600
+    },
+    {
+      "kind": "cost_gate",
+      "name": "704764 cooldown of 575038 reduced by 2000 ms",
+      "spell": 704764,
+      "quote": "and Moonflow and Celestial Form by $/1000;804072s2 sec.",
+      "gated_spell": 575038,
+      "resource": "cooldown",
+      "reduction": 2000,
+      "target": "dummy",
+      "weapon_set": "Sentinel",
+      "margin_ms": 500,
+      "variant": "moonflow",
+      "label_suffix": "moonflow",
+      "dummy_distance": 20,
+      "after_casts": [
+        [
+          803925,
+          "dummy"
+        ]
+      ],
+      "after_wait_ms": 1600
+    },
+    {
+      "kind": "cost_gate",
+      "name": "704764 cooldown of 801231 reduced by 2000 ms",
+      "spell": 704764,
+      "quote": "and Moonflow and Celestial Form by $/1000;804072s2 sec.",
+      "gated_spell": 801231,
+      "resource": "cooldown",
+      "reduction": 2000,
+      "target": "dummy",
+      "weapon_set": "Sentinel",
+      "margin_ms": 500,
+      "variant": "celestial_form",
+      "label_suffix": "celestial_form",
+      "dummy_distance": 20,
+      "after_casts": [
+        [
+          803925,
+          "dummy"
+        ]
+      ],
+      "after_wait_ms": 1600
+    },
+    {
+      "kind": "pushback_reduction",
+      "name": "704755 pushback reduced by 35 percent",
+      "spell": 704755,
+      "variant": "pushback",
+      "label_suffix": "pushback",
+      "quote": "and reduces spell pushback suffered from damaging attacks by $s2%.",
+      "weapon_set": "Sentinel",
+      "cast_spell": 803925,
+      "cast_power": 100,
+      "reducer_spell": 704755,
+      "reducer_learn": true,
+      "reducer_wait_ms": 500,
+      "strike_spell": 41394,
+      "strike_at_ms": 1000,
+      "windows": [
+        [
+          2440,
+          2480
+        ],
+        [
+          2930,
+          2970
+        ],
+        [
+          2440,
+          2480
+        ],
+        [
+          2730,
+          2800
+        ]
+      ],
+      "expected_pct": 35,
+      "repeats": 10,
+      "dummy_distance": 20
+    },
+    {
+      "kind": "pushback_reduction",
+      "name": "707893 pushback reduced by 70 percent",
+      "spell": 707893,
+      "variant": "pushback",
+      "label_suffix": "pushback",
+      "quote": "and reduces spell pushback suffered from damaging attacks by $s2%.",
+      "weapon_set": "Sentinel",
+      "cast_spell": 803925,
+      "cast_power": 100,
+      "reducer_spell": 707893,
+      "reducer_learn": true,
+      "reducer_wait_ms": 500,
+      "strike_spell": 41394,
+      "strike_at_ms": 1000,
+      "windows": [
+        [
+          2440,
+          2480
+        ],
+        [
+          2930,
+          2970
+        ],
+        [
+          2440,
+          2480
+        ],
+        [
+          2560,
+          2630
+        ]
+      ],
+      "expected_pct": 70,
+      "repeats": 10,
+      "dummy_distance": 20
     }
   ],
   "player_observations": [],
