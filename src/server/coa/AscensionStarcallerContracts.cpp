@@ -159,6 +159,7 @@ void ApplyContracts(SpellInfo* info)
     {
         info->Effects[1].ApplyAuraName = SPELL_AURA_MOD_TOTAL_STAT_PERCENTAGE;
         info->Effects[2].Effect = 0;
+        info->Targets |= TARGET_FLAG_UNIT;
     }
     if (id == 680847)
         dummy(0);
@@ -181,6 +182,8 @@ void ApplyContracts(SpellInfo* info)
     }
     if (id == 805546)
         info->AuraInterruptFlags |= AURA_INTERRUPT_FLAG_TAKE_DAMAGE;
+    if (id == 805547)
+        info->AttributesEx4 |= SPELL_ATTR4_DAMAGE_DOESNT_BREAK_AURAS;
     if (id == 680705)
     {
         info->Effects[0].ApplyAuraName = SPELL_AURA_PERIODIC_DUMMY;
@@ -265,8 +268,6 @@ void ApplyContracts(SpellInfo* info)
         info->AttributesEx2 |= SPELL_ATTR2_CANT_CRIT;
         info->AttributesEx3 |= SPELL_ATTR3_IGNORE_CASTER_MODIFIERS;
     }
-    if (id == 561122)
-        info->DurationEntry = sSpellDurationStore.LookupEntry(1);
     if (Named(info, 801978))
         info->TargetAuraSpell = 0;
     if (id == 680213 || id == 300256)
