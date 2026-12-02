@@ -18,9 +18,10 @@
     "Horde flight master Devrak) gives the High-Risk Orc the aura and unflags it again. In Gadgetzan (area 976,",
     "flight masters for both factions) a Mercenary Orc and the War Mode Human both get the aura; when it runs out",
     "the Mercenary is neither free-for-all nor flagged and the Human cannot attack it, and in open Tanaris the",
-    "Mercenary is both again. By ruling the starter towns count too: Razor Hill (area 362) unflags the High-Risk",
-    "Orc and Goldshire (area 87) the War Mode Human through Entering Town, and switching PvP on by hand in",
-    "Goldshire starts it again."
+    "Mercenary is both again. Sanctuaries are left alone by ruling: in Ratchet (area 392, sanctuary) the",
+    "Mercenary gets no Entering Town and keeps its flag. By ruling the starter towns count too: Razor Hill (area",
+    "362) unflags the High-Risk Orc and Goldshire (area 87) the War Mode Human through Entering Town, and",
+    "switching PvP on by hand in Goldshire starts it again."
   ],
   "timeout_ms": 240000,
   "location": {
@@ -690,6 +691,36 @@
       "metric": "pvp_flagged",
       "equals": 1,
       "within_ms": 3000
+    },
+    {
+      "action": "teleport",
+      "actor": "merc",
+      "map": 1,
+      "x": -956.664,
+      "y": -3754.71,
+      "z": 5.33239,
+      "o": 0,
+      "label": "The Mercenary enters Ratchet, a flight-master town that is also a sanctuary"
+    },
+    {
+      "action": "wait",
+      "label": "Give Entering Town time to start and run out",
+      "ms": 7000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: sanctuaries do not use Entering Town",
+      "actor": "merc",
+      "metric": "aura",
+      "equals": 0,
+      "spell": 999119
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: and leave the PvP flag as the core sets it",
+      "actor": "merc",
+      "metric": "pvp_flagged",
+      "equals": 1
     },
     {
       "action": "teleport",

@@ -111,8 +111,21 @@ void KeepSafe(Player* player)
     player->ForceValuesUpdateAtIndex(UNIT_FIELD_BYTES_2);
 }
 
+bool InSanctuary(Player const* player)
+{
+    AreaTableEntry const* area = sAreaTableStore.LookupEntry(player->GetAreaId());
+    return area && area->IsSanctuary();
+}
+
 void SyncEnteringTown(Player* player, SyncReason reason)
 {
+    if (InSanctuary(player))
+    {
+        EndSafe(player);
+        player->RemoveAurasDueToSpell(SPELL_ENTERING_TOWN);
+        return;
+    }
+
     if (!EligibleForEnteringTown(player))
     {
         EndSafe(player);
@@ -145,7 +158,7 @@ void SyncAfterUpdate(Player* player, SyncReason reason = SyncReason::StateChange
 
 void LeaveTownFlag(Player* player)
 {
-    if (EligibleForEnteringTown(player))
+    if (EligibleForEnteringTown(player) && !InSanctuary(player))
         MakeSafe(player);
 }
 
