@@ -13278,6 +13278,133 @@
       "trigger_spell": 680705,
       "observe_source": "One real cast at the dummy, 823764 on the caster (no resist) and Thundering Strikes 16255 at -100% (no critical strike) in both phases, nothing cast in the before phase (0). The tether (8 s) expires and grips the target back: 680707 Effect[0] 74 + 6.2 per level over 59 levels = 440.8 (the c-val read of the data label) plus the spell power coefficient 1.2 x 20000 = 24000: 24440.8, within 1%. Read 9500 ms after the cast.",
       "player_spell_power": 20000
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Warden",
+      "target": "dummy",
+      "dummy_distance": 3,
+      "expire_ms": 1600,
+      "tolerance": 0,
+      "cast_power": 2000,
+      "spell": 680822,
+      "trigger_spell": 805563,
+      "gate_spell": 680822,
+      "measure_actor": "caster",
+      "setup_casts": [
+        680822
+      ],
+      "setup_target": "dummy",
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "relocate_before_trigger": {
+        "dx": -20
+      },
+      "wait_ms": 1500,
+      "quote": "For the duration, the range of Astral Blade is increased by $680847s2 yards and will teleport you to your target.",
+      "name": "Avatar of Vengeance (Astral Blade reaches an enemy 23 yd away)",
+      "variant": "range_30",
+      "label_suffix": "range_30",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 805563
+      },
+      "before_expected": 97,
+      "expected": 0,
+      "observe_source": "680847 Avatar of Vengeance aura (680822 cast): Effect[1] aura 107 SPELLMOD_RANGE (misc 5), BasePoints 29 + 1 = 30 yd ($680847s2), class mask word 2 = 2097152 (Astral Blade, Combat Range 0-5 yd). The Avatar is cast only in the after phase (setup_only_after; the cast teleports the caster to the dummy), then the caster is moved 20 yd away from the dummy (relocate_before_trigger), 23 yd, before each Astral Blade. Without the Avatar the Astral Blade is refused with SPELL_FAILED_OUT_OF_RANGE (97, SharedDefines.h:1147); under the Avatar it goes through (0)."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Warden",
+      "target": "dummy",
+      "dummy_distance": 3,
+      "expire_ms": 1600,
+      "tolerance": 0.3,
+      "cast_power": 2000,
+      "spell": 680822,
+      "trigger_spell": 805563,
+      "gate_spell": 680822,
+      "measure_actor": "caster",
+      "setup_casts": [
+        680822
+      ],
+      "setup_target": "dummy",
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "relocate_before_trigger": {
+        "dx": -20
+      },
+      "wait_ms": 1500,
+      "quote": "For the duration, the range of Astral Blade is increased by $680847s2 yards and will teleport you to your target.",
+      "name": "Avatar of Vengeance (Astral Blade teleports the caster to its target)",
+      "variant": "blade_teleports",
+      "label_suffix": "blade_teleports",
+      "void_on_cast_failure": {
+        "except": [
+          [
+            805563,
+            97
+          ]
+        ]
+      },
+      "metric": "nearest_creature_distance",
+      "fields": {
+        "entry": 36
+      },
+      "before_expected": 23,
+      "expected": 2.8,
+      "observe_source": "680847 Avatar of Vengeance aura (680822 cast): Effect[1] aura 107 SPELLMOD_RANGE (misc 5), BasePoints 29 + 1 = 30 yd ($680847s2), class mask word 2 = 2097152 (Astral Blade, Combat Range 0-5 yd). The Avatar is cast only in the after phase (setup_only_after; the cast teleports the caster to the dummy), then the caster is moved 20 yd away from the dummy (relocate_before_trigger), 23 yd, before each Astral Blade. The distance to the dummy (creature entry 36) after the Astral Blade is read: 23 yd without the Avatar (the cast is out of range and refused), 2.8 yd with it (the teleport of the Avatar entry reads 2.8 yd)."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Warden",
+      "target": "dummy",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 180,
+      "cast_power": 2000,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 802473,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 12250,
+      "wait_ms": 2500,
+      "spell": 802473,
+      "name": "Starsunder (damage with 40000 spell power)",
+      "variant": "damage_sp",
+      "label_suffix": "damage_sp",
+      "quote": "Strike an enemy for $s3% Weapon Damage plus ${$m2+$POWER1*0.042+$spa*0.3} Arcane Damage, increased further based on your maximum mana.",
+      "trigger_spell": 802473,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "player_spell_power": {
+        "amount": 40000,
+        "hit_arm": true
+      },
+      "observe_source": "One real Starsunder at the dummy, 823764 and Thundering Strikes 16255 at -100% in both phases, nothing cast in the before phase. The hit is the weapon part ($s3 = 90% of the weapon damage, about 130 at the reference weapon: 252 total read at no spell power) plus the Arcane part (122.69 at the reference stats, the c-val read of the data label) plus the spell power coefficient 0.3 x 40000 = 12000: about 12250, within 1.5% (the weapon part is not derived from the DBC here; the spell power term decides)."
     }
   ],
   "player_observations": [],
