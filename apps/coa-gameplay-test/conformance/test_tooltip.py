@@ -929,7 +929,8 @@ class ReplacementRankTooltipTest(unittest.TestCase):
         cls.dbc = DataSet(DBC_DIR)
 
     def read(self, spell_id, replacement_ranks=()):
-        values = read_tooltip(self.dbc, spell_id, replace(LEVEL_60_TEMPLAR, replacement_ranks=replacement_ranks)).values
+        caster = replace(LEVEL_60_TEMPLAR, ap=0.0, replacement_ranks=replacement_ranks)
+        values = read_tooltip(self.dbc, spell_id, caster).values
         return [(value.text, value.value, value.spell_id) for value in values]
 
     def test_an_embedded_replacement_reads_the_rank_reached_at_the_caster_level(self):
