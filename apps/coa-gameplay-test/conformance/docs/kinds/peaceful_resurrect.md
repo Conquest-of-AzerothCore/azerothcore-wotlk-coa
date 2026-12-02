@@ -23,3 +23,17 @@ accepts effect 18 (`RESURRECT_EFFECTS = frozenset({18, 113})` in `behaviours.py`
 oversized DBC percentage values (such as Vampyr Bite 803585's 820%) alert honestly instead of false-passing at full
 health/mana. A zero maximum pool (for example mana on a non-mana ally) returns `unmeasured`; optional `ally_class`
 (12..32) selects a CoA class for `ALLY`. Effect 113 scenarios remain byte-identical.
+
+`aura` claim (ADR 1446, provisional): a resurrection that also applies an aura to the revived ally (Starcaller
+Celestial Awakening 803617, effect 1 `SPELL_AURA_MOD_POWER_REGEN_PERCENT` at the friendly target) lists
+`{"claim": "aura"}` and names the effect in `aura_effect` (0 to 2; the field and the claim go together). After the
+accepted out-of-combat resurrection the scenario reads `aura` and `aura_amount` (that effect) of the spell on `ALLY`
+from the caster; the claim is judged exactly on the control, the cast, alive 1, aura 1 and the amount, the effect's
+`Spell.dbc` points at the class level. Generation refuses an effect that is not `SPELL_EFFECT_APPLY_AURA` on a
+friendly target (21, 57) or whose points roll. An entry without the claim reads no aura and generates unchanged.
+
+Remaining duration (ADR 1468, provisional): with the `aura` claim the scenario also reads `aura_duration_ms` of the
+spell on `ALLY` from the caster (`aura_duration_peaceful`) right after the amount. The claim passes only when that
+read lies between the spell's SpellDuration.dbc duration and the same less the time elapsed since the cast ended
+(`compare.elapsed_bound` from the cast step, less the spell's cast time), so an absent, permanent, halved or longer
+aura alerts. A spell without a fixed duration is refused at generation.

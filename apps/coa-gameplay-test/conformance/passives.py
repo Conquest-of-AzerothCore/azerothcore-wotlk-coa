@@ -12,7 +12,8 @@ from stack import class_mask, family_flags
 from tooltip import COLOR_CODE, Displayed, Records, Unreadable, read_tooltip
 from triggers import (COOLDOWN_DELTA_KIND, DURATION_DELTA_KIND, cooldown_label, duration_label,
                       shares_cooldown_aura, trigger_label)
-from values import EFFECT_KINDS, EFFECTS, TARGET, Expectation, armed_for, dataset, facts_of, structure_stats
+from values import (EFFECT_KINDS, EFFECTS, TARGET, Expectation, armed_for, dataset, disabled_foreign_effects,
+                    facts_of, structure_stats)
 
 UNMODELLED = 'unmodelled: '
 CLOSED = 'closed: '
@@ -92,6 +93,7 @@ BEHAVIOUR_LABELS = {
     'health_ratio': lambda entry: [f"{entry['spell']} {pct} behaviour_ratio" for pct, _ in entry['levels']],
     'crit_guarantee': lambda entry: [f"{entry['spell']} behaviour_crit_guarantee {entry['trial_spell']}"],
     'aura_grant': lambda entry: [f"{entry['spell']} behaviour_aura_grant"],
+    'group_stack_cap': lambda entry: [f"{entry['spell']} behaviour_group_stack_cap"],
     'oath_consumption': lambda entry: [f"{entry['spell']} behaviour_oath_consumption"],
     'oath_consumption_removal': lambda entry: [f"{entry['spell']} behaviour_oath_consumption_removal"],
     'internal_cooldown_gate': lambda entry: [f"{entry['spell']} behaviour_internal_cooldown_gate"],
@@ -869,9 +871,13 @@ def plan_probes(class_file: dict, records: Records, effect: PassiveEffect, plan:
         return [probe(None)]
     if effect.targets:
         probes = []
+        disabled = disabled_foreign_effects(class_file)
         for target in effect.targets:
             reason = ''
-            if plan.metric == 'spell_effect_value' and not records.field(
+            if plan.metric == 'spell_effect_value' and (target.spell_id, plan.fields['effect']) in disabled:
+                reason = UNMODELLED + (f'effect {plan.fields["effect"]} of target {target.spell_id} is disabled by a '
+                                       'server correction (class file disabled_foreign_effects)')
+            elif plan.metric == 'spell_effect_value' and not records.field(
                     'Spell', target.spell_id, f'Effect[{plan.fields["effect"]}]'):
                 reason = UNMODELLED + f'target {target.spell_id} has no effect {plan.fields["effect"]}'
             elif plan.metric == 'spell_power_cost':

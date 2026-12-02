@@ -127,7 +127,6 @@ void PayDelayedDamage(Player* player, uint32 ticks)
 void FinishCharge(Player* player)
 {
     auto& state = State(player);
-    state.chargeDistance = std::min(50.0f, player->GetDistance2d(state.chargeX, state.chargeY));
     state.chargeReady = player->HasAura(680215);
     state.chargeAura = 0;
 }
@@ -182,12 +181,12 @@ void Replace(Player* player, uint32 root, uint32 replacement)
         if (player->HasSpell(pair.first) && Named(sSpellMgr->GetSpellInfo(pair.first), root))
             player->SetTemporarySpellReplacement(pair.first, replacement);
 }
-bool Chance(Player* player, uint32 id, uint32 cooldown, float bonus)
+bool Chance(Player* player, uint32 id, uint32 cooldown)
 {
     SpellInfo const* info = sSpellMgr->GetSpellInfo(id);
     if (!player->HasAura(id) || !info || State(player).timers.HasTimeUntilEvent(id))
         return false;
-    float chance = float(info->ProcChance) + bonus;
+    float chance = float(info->ProcChance);
     player->ApplySpellMod(id, SPELLMOD_CHANCE_OF_SUCCESS, chance);
     if (!roll_chance_f(std::clamp(chance, 0.0f, 100.0f)))
         return false;
@@ -230,7 +229,8 @@ bool Consume(Player* player, Unit* target)
     float effectiveness = (player->HasAura(807659) ? 1.5f : 1) * (player->HasAura(805524) ? 1.5f : 1);
     if (player->HasAura(574348))
         effectiveness *= 1.0f + Amount(574348, 1, player) / 100.0f;
-    Mana(player, uint32(player->GetMaxPower(POWER_MANA) * .08f * effectiveness * (player->HasAura(574360) ? 2 : 1)));
+    float moonwell = player->HasAura(574360) ? 1.0f + Amount(574360, EFFECT_1, player) / 100.0f : 1.0f;
+    Mana(player, uint32(player->GetMaxPower(POWER_MANA) * .08f * effectiveness * moonwell));
     for (uint32 helper : {804994, 504024, 706573})
         if (SpellInfo const* info = sSpellMgr->GetSpellInfo(helper))
             for (auto const& effect : info->Effects)
@@ -264,10 +264,9 @@ void MarkedHeal(Player* player)
 }
 void Aspect(Player* player, Unit* target, uint32 damage, bool forced)
 {
-    float bonus = player->HasAura(806739) ? float(Amount(806739)) : 0.0f;
     for (uint32 id : {801128, 805356, 801123, 800510, 803887, 803888})
     {
-        if (!player->HasAura(id) || (!forced && !Chance(player, id, 0, id == 801128 ? bonus : 0)))
+        if (!player->HasAura(id) || (!forced && !Chance(player, id)))
             continue;
         Stars(player, target);
         if (id == 801128)

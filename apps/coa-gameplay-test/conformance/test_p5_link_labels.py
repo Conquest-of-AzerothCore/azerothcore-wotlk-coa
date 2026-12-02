@@ -51,6 +51,16 @@ class P5LinkLabelTests(unittest.TestCase):
         self.assertEqual(BEHAVIOUR_LABELS['cast_leech_ratio'](argent_blade),
                          [f'{ARGENT_BLADE_CAST} {ARGENT_BLADE_HEAL} behaviour_ratio'])
 
+    def test_a_group_stack_cap_link_names_the_label_its_scenario_writes(self):
+        entries = [entry for entry in load_fixture_class_file(TEMPLAR)['behaviours']
+                   if entry['kind'] == 'group_stack_cap']
+        self.assertTrue(entries)
+        for entry in entries:
+            with self.subTest(spell=entry['spell']):
+                self.assertEqual(behaviour_label(entry), self.labels(entry, TEMPLAR))
+        self.assertEqual(BEHAVIOUR_LABELS['group_stack_cap']({'spell': 560539, 'kind': 'group_stack_cap'}),
+                         ['560539 behaviour_group_stack_cap'])
+
     def test_a_kind_without_a_format_is_still_refused(self):
         with self.assertRaisesRegex(ValueError, "behaviour kind 'seeded_kind' has no known label format"):
             behaviour_label({'spell': 1, 'kind': 'seeded_kind'})

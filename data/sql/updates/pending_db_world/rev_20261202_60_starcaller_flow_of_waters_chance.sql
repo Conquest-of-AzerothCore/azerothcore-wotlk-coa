@@ -1,0 +1,11 @@
+-- Flow of Waters 560539: "critical strikes with Moon Arrow increase the maximum mana ... of a nearby ally".
+-- Live sends the Owl 560634 on every critical Moon Arrow 803925 and on no normal hit: combat logs 169, 170 and
+-- 171 (2026-08-23, one Starcaller) hold 15 critical hits followed by 15 applications of 560634, two of them
+-- 1.16 s apart, and 12 normal hits with none (mentor M12-1). Spell.dbc ProcChance is 35.
+-- rev_20260919_20 set spell_proc.Chance to 0 for 560539, which SpellMgr::LoadSpellProcs replaces with that
+-- ProcChance, so the server rolled 35%. Chance 100 makes every critical Moon Arrow that the aura script accepts
+-- send the Owl. Tools/Generate-CoAProcChances.py, which wrote rev_20260919_20, is not in the tree: a regeneration
+-- must keep 560539 at 100.
+-- The row keeps the ProcFlags, masks and hit mask rev_20260909_06 wrote; only Chance changes, and the UPDATE
+-- is idempotent. This file sorts after rev_20260919_20, so its value is the one that stays.
+UPDATE `spell_proc` SET `Chance` = 100 WHERE `SpellId` = 560539;
