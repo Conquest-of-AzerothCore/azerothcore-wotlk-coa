@@ -249,6 +249,11 @@
       "reason": "AscensionXorothContracts.cpp:299-312 rewrites Chop Shop effect 0 into a crit chance flat modifier and sets Effects[1] and Effects[2].Effect = 0; AscensionXoroth.cpp:218-219 sets the effect 0 amount to the Demonfire count. The value scenario stopped reading $s2 (Spell effect does not exist, M-2-2)"
     },
     {
+      "spell": 704954,
+      "effect": 1,
+      "reason": "AscensionXorothContracts.cpp:468-472 sets Boundless Fury Effects[1].Effect = 0. The passive scenario read the DBC spell modifier of this effect (C-10, M-3-C T3d)"
+    },
+    {
       "spell": 704980,
       "effect": 1,
       "reason": "AscensionXorothContracts.cpp:497-498 sets Darkrider Effects[1].Effect = 0; AscensionXorothAbilities.cpp:313-314 still reads its points (Amount(704980, 1), Mark duration). The value scenario stopped reading $s2 (Spell effect does not exist, M-2-2)"
@@ -257,7 +262,13 @@
   "foreign_aura_grants": [],
   "effect_overrides": [],
   "item_armor_subclass_effects": [],
-  "unmodelled_effects": [],
+  "unmodelled_effects": [
+    {
+      "spell": 704954,
+      "effect": 0,
+      "reason": "AscensionXorothContracts.cpp:468-472 turns the Boundless Fury effect 0 aura into SPELL_AURA_DUMMY, so the DBC spell modifier on Unleash Death 801054 is not applied; AscensionXoroth.cpp:302-303 multiplies the unleash strength by 1 + Amount(704954) / 100 when 801055 is unleashed. The 30% is a behaviour claim, not a passive spell modifier (C-10, M-3-C T3d)"
+    }
+  ],
   "literal_tokens": [],
   "effect_notes": [],
   "passive_targets": [],
