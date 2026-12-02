@@ -118,17 +118,26 @@
     "spell": 300376,
     "clause": "Your critical strikes now enrage you, increasing your melee attack speed by $805799s1%.",
     "labels": [
-      "300376 effect_value 805799e0 #0"
+      "300376 effect_value 805799e0 #0",
+      "300376 behaviour_metric_delta enrage_haste"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "q02"
   },
   {
     "spell": 300382,
     "clause": "Increases your Strength and Intellect by $s1%.",
     "labels": [
-      "300382 effect_value e0 #0"
+      "300382 effect_value e0 #0",
+      "300382 behaviour_metric_delta strength",
+      "300382 behaviour_metric_delta intellect"
     ],
     "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "q01",
     "text_source": {
       "table": "coa_client_spell_description",
       "file": "rev_20261113_11_knight_xorothian_strength_intellect.sql",
@@ -144,25 +153,38 @@
     "spell": 300384,
     "clause": "Increases your maximum Rage by $/10;s1",
     "labels": [
-      "300384 effect_value e0 #0"
+      "300384 effect_value e0 #0",
+      "300384 behaviour_metric_delta max_rage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "q03"
   },
   {
     "spell": 300384,
     "clause": "and reduces the duration of disarm effects against you by $s2%.",
     "labels": [
-      "300384 effect_value e1 #1"
+      "300384 effect_value e1 #1",
+      "300384 behaviour_duration_ratio disarm",
+      "300384 behaviour_expiry disarm"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "q03"
   },
   {
     "spell": 300385,
     "clause": "Increases your chance to parry by $s1%.",
     "labels": [
-      "300385 effect_value e0 #0"
+      "300385 effect_value e0 #0",
+      "300385 behaviour_metric_delta parry"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "q01"
   },
   {
     "spell": 300386,
@@ -297,7 +319,8 @@
     "clause": "and regenerates ${$m2+$ppl2} of its mana every $t2 sec.",
     "labels": [
       "300398 effect_value 806962e1 #1",
-      "300398 aura_amplitude_ms #2"
+      "300398 aura_amplitude_ms #2",
+      "300398 behaviour_metric_delta lesser_interval"
     ],
     "kind": "claim"
   },
@@ -394,17 +417,26 @@
     "spell": 301356,
     "clause": "Increases your maximum Rage by $/10;s1",
     "labels": [
-      "301356 effect_value e0 #0"
+      "301356 effect_value e0 #0",
+      "301356 behaviour_metric_delta max_rage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "q03"
   },
   {
     "spell": 301356,
     "clause": "and reduces the duration of disarm effects against you by $s2%.",
     "labels": [
-      "301356 effect_value e1 #1"
+      "301356 effect_value e1 #1",
+      "301356 behaviour_duration_ratio disarm",
+      "301356 behaviour_expiry disarm"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "q03"
   },
   {
     "spell": 301357,
@@ -454,17 +486,25 @@
     "spell": 302549,
     "clause": "Reduces your damage taken by $s1%",
     "labels": [
-      "302549 effect_value e0 #0"
+      "302549 effect_value e0 #0",
+      "302549 behaviour_metric_delta taken"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "q01"
   },
   {
     "spell": 302549,
     "clause": "and increases your Stamina by $s2%.",
     "labels": [
-      "302549 effect_value e1 #1"
+      "302549 effect_value e1 #1",
+      "302549 behaviour_metric_delta stamina"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "q01"
   },
   {
     "spell": 302581,
@@ -479,9 +519,15 @@
     "clause": "Increases your critical strike chance by $s2% plus an additional $s1% against Demons.",
     "labels": [
       "500003 effect_value e1 #0",
-      "500003 effect_value e0 #1"
+      "500003 effect_value e0 #1",
+      "500003 behaviour_metric_delta crit_all",
+      "500003 behaviour_metric_delta crit_demon",
+      "500003 behaviour_metric_delta crit_other_type"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "q01"
   },
   {
     "spell": 500004,
@@ -625,12 +671,14 @@
     "labels": [
       "520294 aura_amplitude_ms #2",
       "520294 behaviour_metric_delta heal_1_stack",
-      "520294 behaviour_metric_delta heal_5_stacks"
+      "520294 behaviour_metric_delta heal_5_stacks",
+      "520294 behaviour_metric_delta heal_event_1",
+      "520294 behaviour_metric_delta heal_event_5"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p12",
+    "source_prove": "q07",
     "dropped_labels": [
       "520294 effect_value e1 #3",
       "520294 aura_amount e1 #3"
@@ -641,18 +689,29 @@
     "spell": 520295,
     "clause": "Enrage, generating $/10;520752s1 Rage every $520752T1 sec",
     "labels": [
+      "520295 behaviour_metric_delta rage"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "q05",
+    "dropped_labels": [
       "520295 effect_value 520752e0 #0",
       "520295 aura_amplitude_ms #1"
     ],
-    "kind": "claim"
+    "reason": "the amount (15 Rage) and the period (1000 ms, three ticks in 3500 ms read as 450 raw) are read by the rage entry on real energize events"
   },
   {
     "spell": 520295,
     "clause": "and making you immune to incapacitate, banish, and polymorph effects for $d.",
     "labels": [
-      "520295 aura_duration_ms #2"
+      "520295 aura_duration_ms #2",
+      "520295 behaviour_metric_delta immune_lasts"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "q05"
   },
   {
     "spell": 520295,
@@ -732,9 +791,12 @@
     "spell": 524897,
     "clause": "beckoning Hellfire Imps to aid you in battle for $d,",
     "labels": [
-      "524897 aura_duration_ms #1"
+      "524897 behaviour_metric_delta imps_last"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "e10"
   },
   {
     "spell": 524897,
@@ -744,15 +806,20 @@
     ],
     "kind": "claim",
     "evidence": "behaviour",
-    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "e10"
   },
   {
     "spell": 524897,
     "clause": "Deals increased damage and increases the amount of imps summoned by $704217s2 for each Demonfire consumed.",
     "labels": [
-      "524897 effect_value 704217e1 #3"
+      "524897 behaviour_metric_delta imps_fire1",
+      "524897 behaviour_metric_delta imps_fire3"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "e10"
   },
   {
     "spell": 524913,
@@ -830,9 +897,13 @@
     "spell": 524922,
     "clause": "Generating Demon's Blood stacks now generates $/10;s1 additional Rage.",
     "labels": [
-      "524922 effect_value e0 #0"
+      "524922 effect_value e0 #0",
+      "524922 behaviour_metric_delta extra_rage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "q03"
   },
   {
     "spell": 560546,
@@ -900,9 +971,14 @@
     "spell": 570100,
     "clause": "Increases your Strength and Intellect by $s1%.",
     "labels": [
-      "570100 effect_value e0 #0"
+      "570100 effect_value e0 #0",
+      "570100 behaviour_metric_delta strength",
+      "570100 behaviour_metric_delta intellect"
     ],
     "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "q01",
     "text_source": {
       "table": "coa_client_spell_description",
       "file": "rev_20261113_11_knight_xorothian_strength_intellect.sql",
@@ -1023,9 +1099,16 @@
     "spell": 573066,
     "clause": "Chance to trigger is increased by $805916s3% for each Hellfire Imp you have active.",
     "labels": [
+      "573066 behaviour_metric_delta crit_block_rate_imps"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "t4-4",
+    "dropped_labels": [
       "573066 effect_value 805916e2 #1"
     ],
-    "kind": "claim"
+    "reason": "the +3% per active Hellfire Imp is read by the crit_block_rate_imps entry (30 + 2 x 3 = 36% with two real imps)"
   },
   {
     "spell": 680199,
@@ -1153,9 +1236,15 @@
     "spell": 680723,
     "clause": "and increases the range of Flesh Hook, Chains of Malice, and Chainwhip by $s2 yds.",
     "labels": [
-      "680723 effect_value e1 #1"
+      "680723 effect_value e1 #1",
+      "680723 behaviour_metric_delta range_501490",
+      "680723 behaviour_metric_delta range_803185",
+      "680723 behaviour_metric_delta range_503365"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "q09"
   },
   {
     "spell": 680900,
@@ -1226,17 +1315,27 @@
     "spell": 704185,
     "clause": "Reduces the cooldown of Chains of Malice$?s706935[and Chains of Xoroth,][] by $/1000;s3 sec,",
     "labels": [
-      "704185 effect_value e2 #0"
+      "704185 effect_value e2 #0",
+      "704185 cost_gate 803185 cooldown_gate without",
+      "704185 cost_gate 803185 cooldown_gate with",
+      "704185 cost_gate 803185 cooldown_gate beyond"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "q14"
   },
   {
     "spell": 704185,
     "clause": "and allows Flesh Hook and Chainwhip to strike up to $s2 additional enemies near your primary target.",
     "labels": [
-      "704185 effect_value e1 #1"
+      "704185 effect_value e1 #1",
+      "704185 behaviour_count"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "q14"
   },
   {
     "spell": 704186,
@@ -1351,9 +1450,13 @@
     "spell": 704956,
     "clause": "Allows Demon's Blood to stack $s1 additional times.",
     "labels": [
-      "704956 effect_value e0 #0"
+      "704956 effect_value e0 #0",
+      "704956 behaviour_metric_delta stacks_real"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "q05"
   },
   {
     "spell": 704957,
@@ -1476,17 +1579,25 @@
     "spell": 704966,
     "clause": "Reduces your damage taken by $s1%",
     "labels": [
-      "704966 effect_value e0 #0"
+      "704966 effect_value e0 #0",
+      "704966 behaviour_metric_delta taken"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "q01"
   },
   {
     "spell": 704966,
     "clause": "and increases your Stamina by $s2%.",
     "labels": [
-      "704966 effect_value e1 #1"
+      "704966 effect_value e1 #1",
+      "704966 behaviour_metric_delta stamina"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "q01"
   },
   {
     "spell": 704971,
@@ -1531,15 +1642,19 @@
     ],
     "kind": "claim",
     "evidence": "behaviour",
-    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "e1"
   },
   {
     "spell": 704973,
     "clause": "Skulltaker used with 6 Demonfire now deals an additional $s1% Fire damage.",
     "labels": [
-      "704973 effect_value e0 #0"
+      "704973 behaviour_metric_delta fire_copy"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "e1"
   },
   {
     "spell": 704975,
@@ -1647,23 +1762,25 @@
     "clause": "Direct critical strikes now increase the duration of Hellrider on you by $/1000;680727s1 sec.",
     "labels": [
       "704991 effect_value 680727e0 #0",
-      "704991 behaviour_metric_delta crit_extends"
+      "704991 behaviour_metric_delta crit_extends",
+      "704991 behaviour_metric_delta crit_extends_presence"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p15"
+    "source_prove": "q08"
   },
   {
     "spell": 704991,
     "clause": "@ext:Duration cannot exceed maximum duration.:ext@",
     "labels": [
-      "704991 behaviour_metric_delta cap_max"
+      "704991 behaviour_metric_delta cap_max",
+      "704991 behaviour_metric_delta cap_presence"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p15",
+    "source_prove": "q08",
     "dropped_labels": [
       "704991 effect_value #1"
     ],
@@ -2029,9 +2146,13 @@
     "spell": 706566,
     "clause": "Increases the duration of Suffuse by $/1000;s1 sec for each Demonfire consumed.",
     "labels": [
-      "706566 effect_value e0 #0"
+      "706566 effect_value e0 #0",
+      "706566 behaviour_metric_delta suffuse_plus"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "q15"
   },
   {
     "spell": 706569,
@@ -2120,47 +2241,63 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "t3a-1"
+    "source_prove": "e9"
   },
   {
     "spell": 706755,
     "clause": "Your $?s301302[Shieldgore][Infernal Strike] now summons a Hellfire Imp to aid you in combat for $807699d,",
     "labels": [
-      "706755 spell_duration 807699 #0"
+      "706755 behaviour_metric_delta imp_lasts"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "e9"
   },
   {
     "spell": 706755,
     "clause": "but its Rage cost is increased by $/10;706755s2.",
     "labels": [
-      "706755 effect_value #1"
+      "706755 behaviour_metric_delta cost"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "e9"
   },
   {
     "spell": 706755,
     "clause": "In addition, the maximum health of your imps is increased by $s1%.",
     "labels": [
-      "706755 effect_value 707666e0 #2"
+      "706755 behaviour_metric_delta imp_health"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "e9"
   },
   {
     "spell": 706756,
     "clause": "Create demonic chains at target location that slow enemies inside by $s2% for $d.",
     "labels": [
-      "706756 effect_value e1 #0",
-      "706756 aura_amount e1 #0",
-      "706756 aura_duration_ms #1"
+      "706756 behaviour_metric_delta slow",
+      "706756 behaviour_metric_delta chains_last"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "e11"
   },
   {
     "spell": 706756,
     "clause": "At the end of the duration, it pulls all affected enemies to it.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "706756 behaviour_metric_delta pull"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "e11"
   },
   {
     "spell": 706758,
@@ -2479,12 +2616,13 @@
     "spell": 503365,
     "clause": "and silencing them for $d, generating a large amount of threat.",
     "labels": [
-      "503365 behaviour_metric_delta silence"
+      "503365 behaviour_metric_delta silence",
+      "503365 behaviour_metric_delta silence_presence"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p16",
+    "source_prove": "q06",
     "dropped_labels": [
       "503365 aura_duration_ms #1"
     ],
@@ -2722,12 +2860,14 @@
       "801042 effect_value e1 #0",
       "801042 behaviour_metric_delta heal_amount",
       "801042 behaviour_metric_delta heal_period",
-      "801042 behaviour_metric_delta heal_duration"
+      "801042 behaviour_metric_delta heal_duration",
+      "801042 behaviour_metric_delta heal_event_total",
+      "801042 behaviour_metric_delta heal_event_count"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p14",
+    "source_prove": "q07",
     "dropped_labels": [
       "801042 aura_amount e1 #0",
       "801042 aura_amplitude_ms #1",
@@ -2862,12 +3002,13 @@
     "clause": "Embrace your mortal body, restoring ${$801064m1*$<scalingbp>+$STA*0.1+$AP*0.05} health every $801064t1 sec, scaling with Stamina and defense rating.",
     "labels": [
       "801063 behaviour_metric_delta heal_amount",
-      "801063 behaviour_metric_delta heal_period"
+      "801063 behaviour_metric_delta heal_period",
+      "801063 behaviour_metric_delta heal_event"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p18",
+    "source_prove": "q06",
     "dropped_labels": [
       "801063 effect_value 801064e0 #0",
       "801063 aura_amplitude_ms #1"
@@ -2878,12 +3019,13 @@
     "spell": 801063,
     "clause": "Lasts $/1000;500906s3 sec for each Demonfire consumed.",
     "labels": [
-      "801063 behaviour_metric_delta duration_per_demonfire"
+      "801063 behaviour_metric_delta duration_per_demonfire",
+      "801063 behaviour_metric_delta suffuse_lasts"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p09",
+    "source_prove": "q06",
     "dropped_labels": [
       "801063 effect_value 500906e2 #2"
     ],
@@ -2912,16 +3054,17 @@
     "clause": "Imprison a Demon for $d (6 sec vs players), banishing them, preventing all action, and making them invulnerable to all spells and attacks.",
     "labels": [
       "801067 behaviour_metric_delta applied",
-      "801067 behaviour_metric_delta duration"
+      "801067 behaviour_metric_delta duration",
+      "801067 behaviour_metric_delta duration_player"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p11",
+    "source_prove": "f3a",
     "dropped_labels": [
       "801067 aura_duration_ms #0"
     ],
-    "reason": "unmodelled for the two-part 'for $d (6 sec vs players)' clause; the creature duration is read by the duration entry (30000 ms within 1500 ms on a level 15 Demon) and the application by the applied entry. The 6 s against players is not read."
+    "reason": "unmodelled for the two-part 'for $d (6 sec vs players)' clause; the creature duration is read by the duration entry (30000 ms within 1500 ms on a level 15 Demon) and the application by the applied entry. The 6 s against players is not read. ; the 6 sec player duration is read by the duration_player entry on an enemy Warlock player in Metamorphosis (5216/5204 ms remaining 1800 ms after the cast start, expected 6000 within 1500, fix ADR 0008); the creature duration by the duration entry (30000 ms)"
   },
   {
     "spell": 801067,
@@ -3161,17 +3304,26 @@
     "spell": 803185,
     "clause": "Lock an enemy down with magical chains, stunning them and dragging them with you for $d.",
     "labels": [
-      "803185 aura_duration_ms #0"
+      "803185 aura_duration_ms #0",
+      "803185 behaviour_metric_delta stun_lasts"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "q16"
   },
   {
     "spell": 803185,
     "clause": "Every $t1 sec,",
     "labels": [
-      "803185 aura_amplitude_ms #1"
+      "803185 aura_amplitude_ms #1",
+      "803185 behaviour_metric_delta ticks_2550",
+      "803185 behaviour_metric_delta ticks_3550"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "q16"
   },
   {
     "spell": 803185,
@@ -3190,9 +3342,9 @@
       "803185 behaviour_metric_delta drag_immune"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p21"
+    "source_prove": "t4-1"
   },
   {
     "spell": 803334,
@@ -3432,15 +3584,19 @@
     ],
     "kind": "claim",
     "evidence": "behaviour",
-    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "e1"
   },
   {
     "spell": 804013,
     "clause": "and Implosion by $/1000;804012s2 sec.",
     "labels": [
-      "804013 effect_value 804012e1 #1"
+      "804013 behaviour_metric_delta implosion_cut"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "e1"
   },
   {
     "spell": 804014,
@@ -3485,16 +3641,17 @@
     "clause": "forcing it to do your bidding for $d (8 sec vs players).",
     "labels": [
       "804168 behaviour_metric_delta applied",
-      "804168 behaviour_metric_delta duration"
+      "804168 behaviour_metric_delta duration",
+      "804168 behaviour_metric_delta duration_player"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p11",
+    "source_prove": "f3a",
     "dropped_labels": [
       "804168 aura_duration_ms #1"
     ],
-    "reason": "unmodelled for the two-part 'for $d (8 sec vs players)' clause; the creature duration is read by the duration entry (300000 ms within 1500 ms on a level 15 Demon) and the application by the applied entry. The 8 s against players is not read."
+    "reason": "unmodelled for the two-part 'for $d (8 sec vs players)' clause; the creature duration is read by the duration entry (300000 ms within 1500 ms on a level 15 Demon) and the application by the applied entry. The 8 s against players is not read. ; the 8 sec player duration is read by the duration_player entry on an enemy Warlock player in Metamorphosis (7697/7694 ms remaining 3300 ms after the cast start, expected 8000 within 1500, fix ADR 0008); the creature duration by the duration entry (300000 ms)"
   },
   {
     "spell": 804168,
@@ -3516,9 +3673,12 @@
     "spell": 804169,
     "clause": "Curse an enemy for $d,",
     "labels": [
-      "804169 aura_duration_ms #0"
+      "804169 behaviour_metric_delta curse_lasts"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "e10"
   },
   {
     "spell": 804169,
@@ -3533,9 +3693,13 @@
     "spell": 804169,
     "clause": "Your next Shieldgore within $680729d grants you Black Shield,",
     "labels": [
-      "804169 spell_duration 680729 #3"
+      "804169 behaviour_metric_delta shield_in",
+      "804169 behaviour_metric_delta shield_out"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "e10"
   },
   {
     "spell": 804169,
@@ -3578,8 +3742,13 @@
   {
     "spell": 804345,
     "clause": "You are a demon.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "804345 behaviour_metric_delta demon_type"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "t4-2"
   },
   {
     "spell": 804345,
@@ -3594,20 +3763,25 @@
     "spell": 804345,
     "clause": "and grant Demon's Blood for $800999d.",
     "labels": [
-      "804345 spell_duration 800999 #2"
+      "804345 spell_duration 800999 #2",
+      "804345 behaviour_metric_delta blood_lasts"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "q03"
   },
   {
     "spell": 804345,
     "clause": "Embrace your inner demon, increasing healing received by $s1%$?s302581[ and Armor by $302581s1%][],",
     "labels": [
-      "800999 behaviour_metric_delta healing_received"
+      "800999 behaviour_metric_delta healing_received",
+      "800999 behaviour_metric_delta heal_event"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p12",
+    "source_prove": "q06",
     "dropped_labels": [
       "804345 effect_value 800999e0 #3"
     ],
@@ -3617,9 +3791,13 @@
     "spell": 804345,
     "clause": "stacking up to $u times.",
     "labels": [
-      "804345 max_stacks 800999 #4"
+      "804345 max_stacks 800999 #4",
+      "800999 behaviour_metric_delta stack_cap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "q06"
   },
   {
     "spell": 804354,
@@ -3894,10 +4072,13 @@
     "spell": 804879,
     "clause": "Emanate an aura to all party and raid members within $a1 yds for $d,",
     "labels": [
-      "804879 effect_radius e0 #0",
-      "804879 aura_duration_ms #1"
+      "804879 behaviour_metric_delta radius",
+      "804879 behaviour_metric_delta lasts"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "e17"
   },
   {
     "spell": 804879,
@@ -3907,7 +4088,8 @@
     ],
     "kind": "claim",
     "evidence": "behaviour",
-    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "e17"
   },
   {
     "spell": 804879,
@@ -3926,7 +4108,8 @@
     ],
     "kind": "claim",
     "evidence": "behaviour",
-    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "e17"
   },
   {
     "spell": 804883,
@@ -3936,7 +4119,8 @@
     ],
     "kind": "claim",
     "evidence": "behaviour",
-    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "e15"
   },
   {
     "spell": 804883,
@@ -3946,7 +4130,8 @@
     ],
     "kind": "claim",
     "evidence": "behaviour",
-    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "e15"
   },
   {
     "spell": 804883,
@@ -3956,13 +4141,20 @@
     ],
     "kind": "claim",
     "evidence": "behaviour",
-    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "e15"
   },
   {
     "spell": 804883,
     "clause": "Threat generated by Hellfire Imps is transferred to you.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "804883 behaviour_metric_delta threat_redirect",
+      "804883 behaviour_metric_delta owner_threat"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "e15"
   },
   {
     "spell": 804947,
@@ -3992,9 +4184,12 @@
     "spell": 805074,
     "clause": "The abyssal remains to aid you in battle for $704247d",
     "labels": [
-      "805074 spell_duration 704247 #2"
+      "805074 behaviour_metric_delta abyssal_lasts"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "e10"
   },
   {
     "spell": 805074,
@@ -4014,7 +4209,8 @@
     ],
     "kind": "claim",
     "evidence": "behaviour",
-    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "e10"
   },
   {
     "spell": 680944,
@@ -4073,9 +4269,13 @@
     "spell": 805669,
     "clause": "and $/10;s2 Rage.",
     "labels": [
-      "805669 effect_value e1 #0"
+      "805669 effect_value e1 #0",
+      "805669 behaviour_metric_delta rage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "q09"
   },
   {
     "spell": 560668,
@@ -4112,7 +4312,8 @@
     ],
     "kind": "claim",
     "evidence": "behaviour",
-    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "e16"
   },
   {
     "spell": 805677,
@@ -4123,13 +4324,18 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "t3c-1"
+    "source_prove": "e16"
   },
   {
     "spell": 805677,
     "clause": "Hellfire Imps sacrificed in this way leave behind corpses.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "805677 behaviour_metric_delta corpse"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "e16"
   },
   {
     "spell": 805678,
@@ -4184,9 +4390,13 @@
     "spell": 805679,
     "clause": "for $805680d.",
     "labels": [
-      "805679 spell_duration 805680 #2"
+      "805679 spell_duration 805680 #2",
+      "805679 behaviour_metric_delta shield_lasts"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "q05"
   },
   {
     "spell": 805693,
@@ -4324,9 +4534,13 @@
     "spell": 807144,
     "clause": "Damage dealt by Stoke the Flames now reduces the cooldown of Sever and Juggernaut by $/1000;807165s1 sec.",
     "labels": [
-      "807144 effect_value 807165e0 #0"
+      "807144 behaviour_metric_delta juggernaut_cut",
+      "807144 behaviour_metric_delta sever_cut"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "e4"
   },
   {
     "spell": 807247,
@@ -4375,8 +4589,14 @@
   {
     "spell": 807247,
     "clause": "Usable while indoors, but you cannot use your Mounted Combat abilities while riding your Warsteed in this way.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "807247 behaviour_metric_delta blocks_mounted_combat"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f3a",
+    "reason": "the refusal half is read by the blocks_mounted_combat entry (Dreadrider's Stomp accepted 0 with the Warsteed, refused 22 with the ride aura 807248 set, both runs); the ride aura is a fixture because a real Charge is refused while the Warsteed is up (64) and adds 807248 when cast unmounted (lane F3 diagnosis). The 'Usable while indoors' half is not read (no indoor map; status 4 candidate per M-5-A2)"
   },
   {
     "spell": 807336,
@@ -4406,7 +4626,8 @@
     ],
     "kind": "claim",
     "evidence": "behaviour",
-    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "e8"
   },
   {
     "spell": 807587,
@@ -4421,17 +4642,24 @@
     "spell": 807587,
     "clause": "and reducing the cooldown of Chains of Xoroth by $/1000;704541S1 sec per enemy hit.",
     "labels": [
-      "807587 effect_value 704541e0 #2"
+      "807587 behaviour_metric_delta chains_cut"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "e8"
   },
   {
     "spell": 807587,
     "clause": "Cooldown is reduced by $/1000;704195s3 sec for each Demonfire consumed.",
     "labels": [
-      "807587 effect_value 704195e2 #3"
+      "807587 behaviour_metric_delta own_cut_one",
+      "807587 behaviour_metric_delta own_cut_two"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "e8"
   },
   {
     "spell": 807669,
@@ -4472,9 +4700,13 @@
     "clause": "Your inner demon radiates from within, increasing your threat generated by $s1%,",
     "labels": [
       "807730 effect_value e0 #0",
-      "807730 aura_amount e0 #0"
+      "807730 aura_amount e0 #0",
+      "807730 behaviour_metric_delta threat_physical"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "q14"
   },
   {
     "spell": 807730,
