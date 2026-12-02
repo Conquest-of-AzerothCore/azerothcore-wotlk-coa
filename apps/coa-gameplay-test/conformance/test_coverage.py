@@ -2410,6 +2410,21 @@ class GeneratedMetricEvidenceTests(unittest.TestCase):
         self.assertEqual(METRIC_EVIDENCE['spell_charges'], READBACK)
         self.assertEqual(METRIC_EVIDENCE['spell_charges'], METRIC_EVIDENCE['cooldown_ms'])
 
+    def test_a_pet_aura_amplitude_reads_back_like_an_aura_amplitude(self):
+        self.assertEqual(METRIC_EVIDENCE['pet_aura_amplitude_ms'], READBACK)
+        self.assertEqual(METRIC_EVIDENCE['pet_aura_amplitude_ms'], METRIC_EVIDENCE['aura_amplitude_ms'])
+        coverage_module.require_generated_metric_evidence(
+            [self.expectation(BEHAVIOUR_METRIC_DELTA, metric='pet_aura_amplitude_ms')])
+        label = '300398 behaviour_metric_delta lesser_interval'
+        learned = judged(label, BEHAVIOUR_METRIC_DELTA, 'pet_aura_amplitude_ms', contrast=LEARNED_CONTRAST)
+        clause = claim('and regenerates ${$m2+$ppl2} of its mana every $t2 sec.', label)
+        self.assertEqual(evidence_of([clause], [learned])[0], [DATA])
+        unclassed = {key: kind for key, kind in METRIC_EVIDENCE.items() if key != 'pet_aura_amplitude_ms'}
+        with mock.patch.dict(METRIC_EVIDENCE, unclassed, clear=True), \
+                self.assertRaisesRegex(EvidenceError, "metric 'pet_aura_amplitude_ms' has no evidence class"):
+            coverage_module.require_generated_metric_evidence(
+                [self.expectation(BEHAVIOUR_METRIC_DELTA, metric='pet_aura_amplitude_ms')])
+
     def test_a_judged_metric_without_an_evidence_class_is_refused_at_generation(self):
         with self.assertRaisesRegex(EvidenceError, "metric 'no_such_metric' has no evidence class"):
             coverage_module.require_generated_metric_evidence(

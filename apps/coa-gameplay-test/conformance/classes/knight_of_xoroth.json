@@ -7693,6 +7693,55 @@
       "kind": "metric_delta",
       "weapon_set": "Hellfire",
       "target": "caster",
+      "trigger_spell": 804786,
+      "wait_ms": 500,
+      "expire_ms": 2500,
+      "spell": 300398,
+      "name": "Lesser Pestilence (the imp's Lesser Pestilence restores mana every 5 sec)",
+      "variant": "lesser_interval",
+      "label_suffix": "lesser_interval",
+      "quote": "Using a Pestilence now applies a Lesser Pestilence to your pet.",
+      "gate_spell": 300398,
+      "metric": "pet_aura_amplitude_ms",
+      "fields": {
+        "spell": 806962,
+        "effect": 1
+      },
+      "before_expected": 0,
+      "expected": 5000,
+      "tolerance": 0,
+      "observe_source": "AscensionXorothAbilities.cpp:599-606: casting Pestilence of Apocalypse 804786 with 300398 known and the Greater Imp (pet entry 510100) present casts Lesser Pestilence 806962 on the imp (Effect[0] aura 79 MOD_DAMAGE_PERCENT_DONE BasePoints 9 + 1 = 10% ($s1); Effect[1] aura 24 PERIODIC_ENERGIZE BasePoints 144 + 1, RealPointsPerLevel 10, amplitude 5000 ms ($t2)). The imp is summoned (10 s cast) in both phases; Pestilence of Apocalypse is the trigger, read on the pet after it, absent without 300398. The tick interval is read as the amplitude of effect 1 on the imp's aura: 0 without the aura, 5000 ms with it.",
+      "learn": [
+        92101,
+        520661,
+        804786
+      ],
+      "setup_casts": [
+        520661
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 10500,
+      "phase_auras": [
+        [
+          92101,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": {
+        "except": [
+          [
+            520661,
+            7
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "caster",
       "trigger_spell": 520661,
       "wait_ms": 10500,
       "expire_ms": 500,
