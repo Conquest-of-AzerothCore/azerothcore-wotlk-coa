@@ -257,6 +257,11 @@
       "spell": 704980,
       "effect": 1,
       "reason": "AscensionXorothContracts.cpp:497-498 sets Darkrider Effects[1].Effect = 0; AscensionXorothAbilities.cpp:313-314 still reads its points (Amount(704980, 1), Mark duration). The value scenario stopped reading $s2 (Spell effect does not exist, M-2-2)"
+    },
+    {
+      "spell": 802855,
+      "effect": 2,
+      "reason": "AscensionXorothContracts.cpp:230-231 zeroes Pestilence of War leech spell 802855 Effects[2] (HEAL_PCT, BasePoints 4 + 1 = 5); AscensionXoroth.cpp:313-318 heals .05f * strength of max health. The tooltip reads $802855s3 (5), the value scenario stopped reading it (Spell effect does not exist, M-4-C1)"
     }
   ],
   "foreign_aura_grants": [],
@@ -7801,6 +7806,316 @@
       "void_on_cast_failure": true,
       "cast_power": 0,
       "observe_source": "Burning Rage 520295 applies 520752 (Effect[0] aura 24 PERIODIC_ENERGIZE Rage BasePoints 149 = 150 raw = 15 Rage, EffectAmplitude 1000 ms, DurationIndex 21 infinite); three ticks in the 3500 ms wait read as 450 raw. Rage is set to 0 before the cast: 520752 is a permanent aura, so the engine skips its tick at full Rage (SpellAuraEffects.cpp HandlePeriodicEnergizeAuraTick), which made a fixture starting near full Rage read one tick every 2 s (lane F2 diagnosis)."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "dummy",
+      "trigger_spell": 801002,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "spell": 801054,
+      "name": "Pestilence of Death (Unleash Pestilence casts Unleash Death on the enemies in range)",
+      "variant": "unleash_death",
+      "label_suffix": "unleash_death",
+      "quote": "Unleash: Deals",
+      "gate_spell": 801054,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 801055
+      },
+      "phase_auras": [
+        [
+          801054,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionXoroth.cpp:285-290, 278-306: Unleash(player, player) casts the unleash spell of the active Pestilence (Pestilence of Death 801054 -> Unleash Death 801055) at every enemy within 10 yd. Unleash Pestilence 801002 cast with Pestilence of Death set on the caster: the cast count of 801055 is 1 with the dummy in range, 0 before (801002 cast without the Pestilence)."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "dummy",
+      "trigger_spell": 801002,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "spell": 801053,
+      "name": "Pestilence of Conquest (Unleash Pestilence casts Unleash Conquest on the enemies in range)",
+      "variant": "unleash_conquest",
+      "label_suffix": "unleash_conquest",
+      "quote": "Unleash: Interrupts all enemy casts",
+      "gate_spell": 801053,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 802857
+      },
+      "phase_auras": [
+        [
+          801053,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionXoroth.cpp:285-290: Unleash(player, player) casts Unleash Conquest 802857 (Effect[1] SPELL_EFFECT_INTERRUPT_CAST) for the active Pestilence 801053 at every enemy within 10 yd. Unleash Pestilence 801002 cast with 801053 set on the caster: 1 cast of 802857 with the dummy in range, 0 before."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "dummy",
+      "trigger_spell": 801002,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "spell": 802344,
+      "name": "Pestilence of Famine (Unleash Pestilence slows the enemies in range with Atrophy)",
+      "variant": "unleash_famine",
+      "label_suffix": "unleash_famine",
+      "quote": "Unleash: Reduces enemies",
+      "gate_spell": 802344,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 801052,
+        "caster": "caster"
+      },
+      "phase_auras": [
+        [
+          802344,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionXoroth.cpp:285-290: Unleash(player, player) casts Unleash Famine 802856 (SPELL_EFFECT_TRIGGER_SPELL, DieSides 7) for the active Pestilence 802344 at every enemy within 10 yd, which applies Atrophy 801052 (SPELL_EFFECT_APPLY_AURA). Unleash Pestilence 801002 cast with 802344 set on the caster: the aura 801052 of the caster on the dummy is present after, absent before."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "dummy",
+      "trigger_spell": 801002,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "spell": 804786,
+      "name": "Pestilence of Apocalypse (Unleash Pestilence applies Unleash Apocalypse to the enemies in range)",
+      "variant": "unleash_apocalypse",
+      "label_suffix": "unleash_apocalypse",
+      "quote": "Unleash: Deal",
+      "gate_spell": 804786,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 560817,
+        "caster": "caster"
+      },
+      "phase_auras": [
+        [
+          804786,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionXoroth.cpp:285-290: Unleash(player, player) casts Unleash Apocalypse 560817 (SPELL_EFFECT_SCHOOL_DAMAGE and a periodic SPELL_EFFECT_APPLY_AURA) for the active Pestilence 804786 at every enemy within 10 yd. Unleash Pestilence 801002 cast with 804786 set on the caster: the aura 560817 of the caster on the dummy is present after, absent before."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "dummy",
+      "trigger_spell": 801002,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "spell": 802345,
+      "name": "Pestilence of War (Unleash Pestilence casts Unleash War, leeching health, on the enemies in range)",
+      "variant": "unleash_war",
+      "label_suffix": "unleash_war",
+      "quote": "Unleash: Leeches",
+      "gate_spell": 802345,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 802855
+      },
+      "phase_auras": [
+        [
+          802345,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionXoroth.cpp:285-290: Unleash(player, player) casts Unleash War 802855 (Effect[0] SPELL_EFFECT_HEALTH_LEECH) for the active Pestilence 802345 at every enemy within 10 yd. Unleash Pestilence 801002 cast with 802345 set on the caster: 1 cast of 802855 with the dummy in range, 0 before."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "caster",
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "metric": "spell_heal_total",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "void_on_cast_failure": true,
+      "before_expected": 0,
+      "tolerance": 0.002,
+      "caster_health_pct": 50,
+      "disable_regeneration": true,
+      "ratio_to_metric": {
+        "metric": "max_health",
+        "fields": {}
+      },
+      "spell": 802345,
+      "name": "Pestilence of War (Unleash Pestilence restores 5% of the maximum health)",
+      "variant": "unleash_war_heal",
+      "label_suffix": "unleash_war_heal",
+      "quote": "restores $802855s3% of your maximum health",
+      "trigger_spell": 801002,
+      "gate_spell": 802345,
+      "fields": {
+        "spell": 802855
+      },
+      "expected": 0.05,
+      "phase_auras": [
+        [
+          802345,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "AscensionXoroth.cpp:314-318: with Pestilence of War 802345 active, Unleash heals the caster with HealBySpell(802855) for uint32(maxHealth * .05f * strength), strength 1 on a direct Unleash Pestilence 801002 cast (Spell.dbc 802855 Effect[2] SPELL_EFFECT_HEAL_PCT, BasePoints 4 + 1 = 5, $802855s3). No enemy is in range, so no leech heal of 802855 mixes in: the heals of 802855 over the maximum health read before the cast, caster at 50 percent health."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "dummy",
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "metric": "spell_heal_total",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "void_on_cast_failure": true,
+      "before_expected": 0,
+      "tolerance": 0.002,
+      "caster_health_pct": 50,
+      "disable_regeneration": true,
+      "ratio_to_metric": {
+        "metric": "max_health",
+        "fields": {}
+      },
+      "spell": 802345,
+      "name": "Pestilence of War (each Demonfire spent heals 1% of the maximum health)",
+      "variant": "demonfire_heal",
+      "label_suffix": "demonfire_heal",
+      "quote": "causing each Demonfire spent to heal for",
+      "trigger_spell": 800168,
+      "gate_spell": 802345,
+      "fields": {
+        "spell": 800168
+      },
+      "expected": 0.04,
+      "phase_auras": [
+        [
+          802345,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500906,
+          4,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "AscensionXorothAbilities.cpp:543-552: a Demonfire spender (Skulltaker 800168) with Pestilence of War 802345 active heals the caster for maxHealth * fire * 0.01 (0.015 with 704182), fire being the Demonfire spent. Skulltaker cast with 4 Demonfire: the heals of 800168 over the maximum health, caster at 50 percent health."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "dummy",
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "metric": "spell_heal_total",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "void_on_cast_failure": true,
+      "before_expected": 0,
+      "tolerance": 0.002,
+      "caster_health_pct": 50,
+      "disable_regeneration": true,
+      "ratio_to_metric": {
+        "metric": "max_health",
+        "fields": {}
+      },
+      "spell": 802345,
+      "name": "Pestilence of War (with Harbinger of Pestilence 704182 each Demonfire spent heals 1.5%)",
+      "variant": "demonfire_heal_704182",
+      "label_suffix": "demonfire_heal_704182",
+      "quote": "heal for $?s704182[1.5%][1%] of your maximum health",
+      "trigger_spell": 800168,
+      "gate_spell": 802345,
+      "fields": {
+        "spell": 800168
+      },
+      "expected": 0.06,
+      "phase_auras": [
+        [
+          802345,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500906,
+          4,
+          "caster",
+          "caster"
+        ],
+        [
+          704182,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "AscensionXorothAbilities.cpp:543-552: the same Skulltaker cast with 4 Demonfire and the aura 704182 set on the caster heals maxHealth * 4 * 0.015."
     }
   ],
   "player_observations": [],
