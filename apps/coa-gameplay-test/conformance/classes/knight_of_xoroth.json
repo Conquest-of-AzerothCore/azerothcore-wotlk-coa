@@ -5754,6 +5754,40 @@
       "before_expected": 0,
       "expected": 1,
       "observe_source": "AscensionXorothAbilities.cpp:468-470: a critical Shieldgore 804353 with 706563 known casts 804886 (SPELL_EFFECT_SCHOOL_DAMAGE Fire, area 13). Melee crit forced: no damage event of 804886 at the dummy without 706563, one with it."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 560546,
+      "name": "Demon King (a blocked attack raises the parry chance by 10%)",
+      "variant": "parry_block",
+      "label_suffix": "parry_block",
+      "quote": "Blocking an attack now increases your chance to parry by $560630s1% until you parry an attack.",
+      "trigger_spell": 60235,
+      "gate_spell": 560546,
+      "target": "caster",
+      "cast_in_before": false,
+      "strike": {
+        "spell": 2118233,
+        "health": 50000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 300,
+        "reaction": 0,
+        "in_before": true
+      },
+      "caster_avoidance": {
+        "block": 100
+      },
+      "metric": "parry_chance",
+      "fields": {},
+      "before_expected": 5,
+      "expected": 15,
+      "expected_gain": 10,
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "560546 Effect[0] aura 42 trigger 560630; AscensionXorothEvents.cpp:143-144 casts 560630 on the caster when a block is received; 560630 Effect[0] aura 47 SPELL_AURA_MOD_PARRY_PERCENT BasePoints 9 + 1 = 10 ($560630s1), 30 s. Speed Slash 2118233 (melee class) cast by the passive striker at the caster with the block chance forced to 100%: the caster's parry chance after the blocked hit, before and after a real learn of 560546."
     }
   ],
   "player_observations": [],
