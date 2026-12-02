@@ -1211,7 +1211,7 @@ def stream_proc_scenario(class_file: dict, entry: dict, scenario: dict, model: d
     isolation_steps = placement_steps(isolation, streams, mark)
     crossing = crossing_steps(isolation, streams, mark, damage, ())
     scenario['steps'] = stream_base_steps(class_file, streams) + isolation_steps + body + crossing
-    scenario = stream_scenario(scenario, class_file, isolation, streams)
+    scenario = stream_scenario(scenario, isolation, streams)
     model[STREAMS_FIELD] = isolation.streams
     model['stream_suffixes'] = [stream.suffix for stream in streams]
     model['summed_labels'] = list(dict.fromkeys(step['label'] for step in steps if step['action'] == 'assert'))
