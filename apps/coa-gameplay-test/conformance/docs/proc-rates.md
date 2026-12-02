@@ -467,7 +467,7 @@ modifier to the aura, so `compare` reads the token again from the aura's tooltip
 while active (not a learned passive) also needs `attempt_auras`. Witch Hunter: Flames of the Sinned 560207 with
 Flames of Sin 803422 (`$803422s3` = 10, judged at 35%, claim 97.0; 803422 set before every Smite Evil cast).
 
-### A chance modifier cast for real (ADR 1417, provisional)
+### A chance modifier cast for real (ADR 1456, provisional)
 
 `modifier_casts` (`{"spell", "power", "source"}`, a `cast` trigger without `critical_trials`) names one of the
 entry's `chance_modifiers` that is an active spell with a duration, held while active: harness `set_aura` of it would
@@ -479,7 +479,7 @@ power type, its CasterAuraSpell set as for any cast. After every block an assert
 Venomancer: Blight Venom 805776 with Noxious Empowerment 804964 (`$s1` = 50, flat SPELLMOD_CHANCE_OF_SUCCESS on
 SpellFamilyFlags[2] of the Venoms, judged at 30 + 50 = 80%; claim 436.0).
 
-### A held cast and crit-free swings of an attack proc (ADR 1416, provisional)
+### A held cast and crit-free swings of an attack proc (ADR 1455, provisional)
 
 `held_casts` (a list of `{"spell", "power", "source"}`, `attack` trigger only, never the proc aura) learns each spell
 and casts it for real at the caster before the swings of every part, before the baseline swings in part 1, so the

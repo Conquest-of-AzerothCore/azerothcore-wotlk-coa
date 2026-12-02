@@ -1,4 +1,4 @@
-# 1422. The harness counts hover, mirror timer and force root orders
+# 1461. The harness counts hover, mirror timer and force root orders
 
 - Status: proposed (provisional number, renumbered at merge)
 - Date: 2026-12-01

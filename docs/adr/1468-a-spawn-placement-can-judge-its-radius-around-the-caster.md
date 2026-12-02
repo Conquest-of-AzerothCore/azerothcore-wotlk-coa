@@ -1,8 +1,8 @@
-# 1429. A spawn placement can judge its radius around the caster
+# 1468. A spawn placement can judge its radius around the caster
 
 - Status: proposed (provisional number, renumbered at merge)
 - Date: 2026-12-01
-- Rulings: ADR 1404 (spawn placement), guide 9.7
+- Rulings: ADR 1447 (spawn placement), guide 9.7
 
 ## Context
 

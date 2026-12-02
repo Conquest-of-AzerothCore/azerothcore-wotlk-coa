@@ -1,4 +1,4 @@
-# 1426. A pushback reduction can cast its reducer before every repeat
+# 1465. A pushback reduction can cast its reducer before every repeat
 
 - Status: proposed (provisional number, renumbered at merge)
 - Date: 2026-12-01

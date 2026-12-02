@@ -1,4 +1,4 @@
-# Spawn placement (`behaviour_metric_delta`, `kind: "spawn_placement"`, ADR 1404, provisional)
+# Spawn placement (`behaviour_metric_delta`, `kind: "spawn_placement"`, ADR 1447, provisional)
 
 A cast, a talent or a kill summons owned creatures: how many, where they stand against the target, and whether they
 attack it. Every read is an existing harness metric: the cumulative `owned_creature_summon_count` of `entry` around
@@ -39,7 +39,7 @@ Fields: `spell`, `name`, `quote`, `trigger_spell`, `entry`, `copies`, `dummy_dis
 `radius_effect` (0), `victim`, `kill`, `no_xp_entry`, `cast_power`, `weapon_set`, `observe_source`. An unknown field
 is refused.
 
-## Caster-centred placement (ADR 1429, provisional)
+## Caster-centred placement (ADR 1468, provisional)
 
 `centre: "caster"` (default `"dummy"`), with a `radius_spell` and no `kill` or `victim`: the treatment reads the
 caster's `position_x` / `_y` instead of the dummy's, and every copy must lie within the radius of the caster. The

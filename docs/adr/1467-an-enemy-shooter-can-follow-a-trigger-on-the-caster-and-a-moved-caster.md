@@ -1,4 +1,4 @@
-# 1428. An enemy shooter can follow a trigger on the caster and a moved caster
+# 1467. An enemy shooter can follow a trigger on the caster and a moved caster
 
 - Status: proposed (provisional number, renumbered at merge)
 - Date: 2026-12-01

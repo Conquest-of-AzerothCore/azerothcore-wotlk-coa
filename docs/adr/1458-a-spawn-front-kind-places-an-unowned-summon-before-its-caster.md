@@ -1,4 +1,4 @@
-# 1419. A spawn front kind places an unowned summon before its caster
+# 1458. A spawn front kind places an unowned summon before its caster
 
 - Status: proposed (provisional number, renumbered at merge)
 - Date: 2026-12-01

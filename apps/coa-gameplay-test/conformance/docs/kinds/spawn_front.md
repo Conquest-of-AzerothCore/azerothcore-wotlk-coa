@@ -1,4 +1,4 @@
-# Spawn front (`behaviour_metric_delta`, `kind: "spawn_front"`, ADR 1419, provisional)
+# Spawn front (`behaviour_metric_delta`, `kind: "spawn_front"`, ADR 1458, provisional)
 
 A cast at the caster summons one creature "in front of you" whose owner GUID is empty (a summoner-only TempSummon), so
 the owned-creature reads of `spawn_placement` refuse it. Every read is an existing harness metric or step:

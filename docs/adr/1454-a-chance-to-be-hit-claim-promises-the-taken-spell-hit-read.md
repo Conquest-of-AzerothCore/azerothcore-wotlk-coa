@@ -1,4 +1,4 @@
-# 1415. A "chance to be hit" claim promises the taken spell hit read
+# 1454. A "chance to be hit" claim promises the taken spell hit read
 
 - Status: proposed (provisional number, renumbered at merge)
 - Date: 2026-12-01

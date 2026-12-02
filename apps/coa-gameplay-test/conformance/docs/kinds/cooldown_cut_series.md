@@ -31,7 +31,7 @@ For two reads a and b, the excess e = (before_a - after_b) - (time_b - time_a) i
   `expected_period_ms` +- b, and no gap between two ticks may lie wholly outside the band;
 - fewer than `min_ticks` (default 3) ticks: none alerts, some are `unmeasured`.
 
-A flat cut per tick ("every 1 sec you reduce the cooldown of Burrow by 1 sec", ADR 1412, provisional) states
+A flat cut per tick ("every 1 sec you reduce the cooldown of Burrow by 1 sec", ADR 1452, provisional) states
 `expected_cut_ms` instead of `expected_pct`, with an optional `cut_source` (`[spell, effect]`, its points must equal
 the cut); both targets at once, or `pct_source` with a flat cut, are refused. The `amount` judge then brackets each
 tick's excess in `[e - jitter, e + jitter]` against `expected_cut_ms` +- b (b the G-19 band, 5% of the value), and a

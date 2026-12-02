@@ -1,13 +1,13 @@
-# 1425. A ratio to metric can divide by a sum of two reads
+# 1464. A ratio to metric can divide by a sum of two reads
 
 - Status: proposed (provisional number, renumbered at merge)
 - Date: 2026-12-01
-- Rulings: ADR 1030 (ratio_to_metric), ADR 1396 (the `$q` misc value read, unmodelled as a value)
+- Rulings: ADR 1030 (ratio_to_metric), ADR 1442 (the `$q` misc value read, unmodelled as a value)
 
 ## Context
 
 Beetle Form 803183: "and your maximum health by $803216q2% of your Intellect and Agility" (Venomancer claim 381.0).
-`$803216q2` is EffectMiscValue[1] = 500 (ADR 1396 reads it as `misc_value`, which a value scenario cannot compare), and
+`$803216q2` is EffectMiscValue[1] = 500 (ADR 1442 reads it as `misc_value`, which a value scenario cannot compare), and
 the server adds int32(5 x (Intellect + Agility)) to the maximum health (AscensionVenomancerAuras.cpp:146-147). The
 stated share is of a sum of two stats; `ratio_to_metric` divides by one read.
 
