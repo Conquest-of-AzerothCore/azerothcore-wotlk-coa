@@ -1082,6 +1082,157 @@
       "setup_wait_ms": 2500,
       "caster_health_pct": 50,
       "disable_regeneration": true
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 704986,
+      "name": "Warden of Hellfire (Meatsaw +30%)",
+      "variant": "meatsaw",
+      "label_suffix": "meatsaw",
+      "quote": "Increases the damage dealt by Skulltaker, Flames of Xoroth, and Meatsaw by $s1%.",
+      "expected": 1.3,
+      "observe_spell": 800340,
+      "cast_power": 1000,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          704986
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "void_on_cast_failure": true,
+      "expected_source": "704986 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_DAMAGE BasePoints 29 + 1 = +30% ($s1), EffectSpellClassMask[1] 8388611 = Skulltaker (SpellFamilyFlags[1] 1), Flames of Xoroth (2) and Meatsaw (8388608). Non-critical hits of Meatsaw 800340 at the dummy without (control) and with 704986 learned: ratio 1.30 (band 5% of the value, 2 points at least).",
+      "trials": 40,
+      "parts": 2,
+      "fixture": {
+        "attack_power": 20000
+      }
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 704986,
+      "name": "Warden of Hellfire (Skulltaker +30%)",
+      "variant": "skulltaker",
+      "label_suffix": "skulltaker",
+      "quote": "Increases the damage dealt by Skulltaker, Flames of Xoroth, and Meatsaw by $s1%.",
+      "expected": 1.3,
+      "observe_spell": 800168,
+      "cast_power": 1000,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          704986
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "void_on_cast_failure": true,
+      "expected_source": "704986 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_DAMAGE BasePoints 29 + 1 = +30% ($s1), EffectSpellClassMask[1] 8388611 = Skulltaker (SpellFamilyFlags[1] 1), Flames of Xoroth (2) and Meatsaw (8388608). Non-critical hits of Skulltaker 800168 at the dummy without (control) and with 704986 learned: ratio 1.30 (band 5% of the value, 2 points at least).",
+      "trials": 40,
+      "parts": 2,
+      "fixture": {
+        "attack_power": 20000
+      }
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 704986,
+      "name": "Warden of Hellfire (Flames of Xoroth +30%)",
+      "variant": "flames",
+      "label_suffix": "flames",
+      "quote": "Increases the damage dealt by Skulltaker, Flames of Xoroth, and Meatsaw by $s1%.",
+      "expected": 1.3,
+      "observe_spell": 801059,
+      "cast_power": 1000,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          704986
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "void_on_cast_failure": true,
+      "expected_source": "704986 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_DAMAGE BasePoints 29 + 1 = +30% ($s1), EffectSpellClassMask[1] 8388611 = Skulltaker (SpellFamilyFlags[1] 1), Flames of Xoroth (2) and Meatsaw (8388608). Non-critical hits of Flames of Xoroth 801059 at the dummy without (control) and with 704986 learned: ratio 1.30 (band 5% of the value, 2 points at least).",
+      "trials": 40,
+      "parts": 2,
+      "fixture": {
+        "attack_power": 20000
+      }
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 804354,
+      "name": "Black Skull Shield (Shieldgore +25%)",
+      "variant": "damage",
+      "label_suffix": "damage",
+      "quote": "and increases its damage by $s1%.",
+      "expected": 1.25,
+      "observe_spell": 804353,
+      "cast_power": 1000,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          804354
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "void_on_cast_failure": true,
+      "expected_source": "804354 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_DAMAGE BasePoints 24 + 1 = +25% ($s1), EffectSpellClassMask[1] 256 = Shieldgore (cast spell 804353). Non-critical hits of Shieldgore at the dummy without and with 804354 learned: ratio 1.25.",
+      "learn": [
+        804353
+      ],
+      "trials": 40
     }
   ],
   "player_observations": [],
