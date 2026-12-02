@@ -2072,7 +2072,7 @@
       "wait_ms": 500,
       "expire_ms": 10000,
       "void_on_cast_failure": true,
-      "observe_source": "560828 Effect[0] aura 112 BasePoints 99 + 1 = 100% (doubles) on Black Shield 805679; the shield aura 805680 amount read after a cast at 30% health (fixture 10000 maximum), before and after a real learn: ratio 2.0.",
+      "observe_source": "560828 Effect[0] aura 112 BasePoints 99 + 1 = 100% (doubles) on Black Shield 805679; the shield aura 805680 amount read after a cast with the caster at 800 of 2714 health (the natural maximum, 30% nominal), before and after a real learn: ratio 2.0.",
       "trigger_spell": 805679,
       "gate_spell": 560828,
       "learn": [
@@ -2086,9 +2086,12 @@
           "caster"
         ]
       ],
-      "caster_health_pct": 30,
       "disable_regeneration": true,
-      "expected_ratio": 2.0
+      "expected_ratio": 2.0,
+      "caster_health": [
+        800,
+        2714
+      ]
     },
     {
       "kind": "metric_delta",
@@ -2109,7 +2112,7 @@
       "wait_ms": 500,
       "expire_ms": 10000,
       "void_on_cast_failure": true,
-      "observe_source": "560828 Effect[0] aura 112 BasePoints 99 + 1 = 100% (doubles) on Black Shield 805679; the shield aura 805680 amount read after a cast at 50% health (fixture 10000 maximum), before and after a real learn: ratio 1.0.",
+      "observe_source": "560828 Effect[0] aura 112 BasePoints 99 + 1 = 100% (doubles) on Black Shield 805679; the shield aura 805680 amount read after a cast with the caster at 1357 of 2714 health (the natural maximum, 50% nominal), before and after a real learn: ratio 1.0.",
       "trigger_spell": 805679,
       "gate_spell": 560828,
       "learn": [
@@ -2123,9 +2126,12 @@
           "caster"
         ]
       ],
-      "caster_health_pct": 50,
       "disable_regeneration": true,
-      "expected_ratio": 1.0
+      "expected_ratio": 1.0,
+      "caster_health": [
+        1357,
+        2714
+      ]
     },
     {
       "kind": "metric_delta",
@@ -7801,6 +7807,694 @@
       "void_on_cast_failure": true,
       "cast_power": 0,
       "observe_source": "Burning Rage 520295 applies 520752 (Effect[0] aura 24 PERIODIC_ENERGIZE Rage BasePoints 149 = 150 raw = 15 Rage, EffectAmplitude 1000 ms, DurationIndex 21 infinite); three ticks in the 3500 ms wait read as 450 raw. Rage is set to 0 before the cast: 520752 is a permanent aura, so the engine skips its tick at full Rage (SpellAuraEffects.cpp HandlePeriodicEnergizeAuraTick), which made a fixture starting near full Rage read one tick every 2 s (lane F2 diagnosis)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 560828,
+      "name": "Hellfire Sieger (Black Shield at 30% health)",
+      "variant": "absorb_below",
+      "label_suffix": "absorb_below",
+      "quote": "Doubles the absorption of Black Shield while below 35% health.",
+      "target": "caster",
+      "metric": "spell_absorb_total",
+      "fields": {
+        "spell": 41394,
+        "caster": "striker",
+        "target": "caster"
+      },
+      "before_expected": 1,
+      "expected": 2.0,
+      "tolerance": 0.002,
+      "wait_ms": 500,
+      "expire_ms": 10000,
+      "void_on_cast_failure": true,
+      "observe_source": "560828 Effect[0] aura 112 BasePoints 99 + 1 = 100% (doubles) on Black Shield 805679; the damage the shield 805680 absorbs from seven Light of the Naaru 41394 hits (1100 Holy each, 7700 in all, above the largest shield 5160) cast by the striker 200 ms after the cast, with the caster at 800 of 2714 health when the shield is computed and 20000 after it, read per phase before and after a real learn: ratio 2.0.",
+      "trigger_spell": 805679,
+      "gate_spell": 560828,
+      "learn": [
+        805679
+      ],
+      "phase_auras": [
+        [
+          800999,
+          10,
+          "caster",
+          "caster"
+        ]
+      ],
+      "disable_regeneration": true,
+      "expected_ratio": 2.0,
+      "caster_health": [
+        800,
+        2714
+      ],
+      "strike": {
+        "spell": 41394,
+        "health": 20000,
+        "max_health": 20000,
+        "count": 7,
+        "wait_ms": 200,
+        "after_trigger_ms": 200
+      },
+      "phase_since": true
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 560828,
+      "name": "Hellfire Sieger (Black Shield at 50% health)",
+      "variant": "absorb_above",
+      "label_suffix": "absorb_above",
+      "quote": "Doubles the absorption of Black Shield while below 35% health.",
+      "target": "caster",
+      "metric": "spell_absorb_total",
+      "fields": {
+        "spell": 41394,
+        "caster": "striker",
+        "target": "caster"
+      },
+      "before_expected": 1,
+      "expected": 1.0,
+      "tolerance": 0.002,
+      "wait_ms": 500,
+      "expire_ms": 10000,
+      "void_on_cast_failure": true,
+      "observe_source": "560828 Effect[0] aura 112 BasePoints 99 + 1 = 100% (doubles) on Black Shield 805679; the damage the shield 805680 absorbs from seven Light of the Naaru 41394 hits (1100 Holy each, 7700 in all, above the largest shield 5160) cast by the striker 200 ms after the cast, with the caster at 1357 of 2714 health when the shield is computed and 20000 after it, read per phase before and after a real learn: ratio 1.0.",
+      "trigger_spell": 805679,
+      "gate_spell": 560828,
+      "learn": [
+        805679
+      ],
+      "phase_auras": [
+        [
+          800999,
+          10,
+          "caster",
+          "caster"
+        ]
+      ],
+      "disable_regeneration": true,
+      "expected_ratio": 1.0,
+      "caster_health": [
+        1357,
+        2714
+      ],
+      "strike": {
+        "spell": 41394,
+        "health": 20000,
+        "max_health": 20000,
+        "count": 7,
+        "wait_ms": 200,
+        "after_trigger_ms": 200
+      },
+      "phase_since": true
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804014,
+      "name": "Hellwrath (Black Shield absorb per Demon's Blood stack)",
+      "variant": "shield_absorb",
+      "label_suffix": "shield_absorb",
+      "quote": "and each stack now increases the absorption amount of Black Shield by $s2%.",
+      "target": "caster",
+      "metric": "spell_absorb_total",
+      "fields": {
+        "spell": 41394,
+        "caster": "striker",
+        "target": "caster"
+      },
+      "before_expected": 1,
+      "expected": 1.0333333333333334,
+      "tolerance": 0.002,
+      "wait_ms": 500,
+      "expire_ms": 10000,
+      "void_on_cast_failure": true,
+      "observe_source": "804014 Effect[1] SPELLMOD_EFFECT1 BasePoints 0 + 1 = 1 ($s2); Black Shield 805679 'increased by $800999s3% per Demon's Blood stack' (800999 Effect[2] BasePoints 19 + 1 = 20% per stack): ten stacks consumed, the damage the shield 805680 absorbs from seven Light of the Naaru 41394 hits (1100 Holy each, 7700 in all, above the largest shield) cast by the striker 200 ms after the cast: base x (1 + 10 x 0.20) before and base x (1 + 10 x 0.21) after the learn, ratio 3.1 / 3.0.",
+      "trigger_spell": 805679,
+      "gate_spell": 804014,
+      "learn": [
+        805679
+      ],
+      "phase_auras": [
+        [
+          800999,
+          10,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expected_ratio": 1.0333333333333334,
+      "phase_since": true,
+      "strike": {
+        "spell": 41394,
+        "health": 20000,
+        "max_health": 20000,
+        "count": 7,
+        "wait_ms": 200,
+        "after_trigger_ms": 200
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 706758,
+      "name": "Soul Furnace (shield of 15% of the destroyed imp's health)",
+      "variant": "shield_absorb",
+      "label_suffix": "shield_absorb",
+      "quote": "Sacrificial Circle now grants you a damage absorption shield equal to 15% of the total health of each destroyed imp for $/1000;s1 sec.",
+      "metric": "spell_absorb_total",
+      "fields": {
+        "spell": 41394,
+        "caster": "striker",
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0.15,
+      "gate_spell": 706758,
+      "cast_in_before": true,
+      "observe_source": "706758 tooltip literal 15% of the total health of each destroyed imp; with 706758 the server casts Soul Furnace 706759 on the caster with BasePoints[2] = int32(CountPctFromMaxHealth(15)) of the sacrificed imp (AscensionXorothSummons.cpp:293-297); 706759 Effect[2] aura 69 SPELL_AURA_SCHOOL_ABSORB. The damage that shield absorbs from one Light of the Naaru 41394 hit (1100 Holy) cast by the striker 300 ms after a Sacrificial Circle without (before) and with (after) a real learn of 706758, over the imp's maximum health read right before each cast (the imp dies in it).",
+      "ratio_to_metric": {
+        "metric": "owned_creature_max_health",
+        "fields": {
+          "entry": 50301
+        },
+        "before_trigger": true
+      },
+      "trigger_spell": 805677,
+      "learn": [
+        805677,
+        804883
+      ],
+      "setup_casts": [
+        804883
+      ],
+      "setup_wait_ms": 2500,
+      "caster_health_pct": 50,
+      "disable_regeneration": true,
+      "void_on_cast_failure": true,
+      "wait_ms": 1000,
+      "expire_ms": 13000,
+      "tolerance": 0.002,
+      "target": "caster",
+      "strike": {
+        "spell": 41394,
+        "health": 20000,
+        "max_health": 20000,
+        "count": 1,
+        "wait_ms": 200,
+        "after_trigger_ms": 300
+      }
+    },
+    {
+      "kind": "cost_gate",
+      "spell": 707028,
+      "name": "Demonfire Command (Implosion cooldown -10 sec)",
+      "variant": "cooldown_gate",
+      "label_suffix": "cooldown_gate",
+      "quote": "Reduces the cooldown of Implosion by $/1000;s1 sec.",
+      "gated_spell": 524897,
+      "resource": "cooldown",
+      "reduction": 10000,
+      "margin_ms": 500,
+      "target": "caster",
+      "cast_auras": [
+        {
+          "spell": 524897,
+          "auras": [
+            500906
+          ],
+          "reason": "Implosion 524897 has CasterAuraSpell 500906 (Demonfire); one stack is a precondition of every cast, not the subject"
+        }
+      ],
+      "observe_source": "707028 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER SPELLMOD_COOLDOWN (misc 11) BasePoints -10001 + 1 = -10000 ms ($/1000;s1 = 10 sec), class mask word 0 = 268435456 = SpellFamilyFlags[0] of Implosion 524897 (RecoveryTime 40000 ms, Spell.dbc). Arms timed from a priming cast: an attempt 30500 ms later without the passive (refused), 30500 ms later with it (goes through), 29500 ms later with it (refused)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804014,
+      "name": "Hellwrath (Demon's Blood grows to 15 stacks from real melee hits)",
+      "variant": "stacks_real",
+      "label_suffix": "stacks_real",
+      "quote": "Your Demon's Blood can now stack $s1 additional times",
+      "trigger_spell": 804014,
+      "gate_spell": 804014,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "attack_swings": 17,
+      "learn": [
+        800997
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 800999
+      },
+      "before_expected": 10,
+      "expected": 15,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 61000,
+      "observe_source": "804014 Effect[0] aura 107 SPELLMOD_MAX_AURA_STACKS (misc 31) BasePoints 4 + 1 = 5 ($s1) on Demon's Blood 800999 (StackAmount 10) (Spell.dbc). Bloodied Blade 800997 (100% proc, melee Physical damage dealt, AscensionXorothEvents.cpp case 800997) adds one stack of 800999 per swing (AscensionXoroth.cpp Blood, capped by ApplySpellMod SPELLMOD_MAX_AURA_STACKS): 17 auto-attack swings at the dummy read 10 stacks without 804014 and 15 with it, the 60 s aura expiring between the phases."
+    },
+    {
+      "kind": "cost_gate",
+      "spell": 300390,
+      "name": "A Gift from Hell (Infernal Strike Rage cost -10)",
+      "variant": "infernal_strike",
+      "label_suffix": "infernal_strike",
+      "quote": "Reduces the Rage cost of $?s301302[Shieldgore][Infernal Strike], Meatsaw, and Melt by $/10;s1.",
+      "gated_spell": 501518,
+      "resource": "power",
+      "reduction": 100,
+      "target": "dummy",
+      "observe_source": "300390 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER SPELLMOD_COST (misc 14), BasePoints -101 + 1 = -100 tenths ($/10;s1 = 10 Rage), class mask word 1 8389376 and word 2 4 match Infernal Strike (word 1 512) 501518 ManaCost 400 tenths of Rage (Spell.dbc): 300 allowed, 299 beyond. Arms: 300 Rage tenths without the passive (refused, SPELL_FAILED_NO_POWER 85, the control), with it (through), and one tenth below with it (refused)."
+    },
+    {
+      "kind": "cost_gate",
+      "spell": 300390,
+      "name": "A Gift from Hell (Meatsaw Rage cost -10)",
+      "variant": "meatsaw",
+      "label_suffix": "meatsaw",
+      "quote": "Reduces the Rage cost of $?s301302[Shieldgore][Infernal Strike], Meatsaw, and Melt by $/10;s1.",
+      "gated_spell": 800340,
+      "resource": "power",
+      "reduction": 100,
+      "target": "dummy",
+      "observe_source": "300390 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER SPELLMOD_COST (misc 14), BasePoints -101 + 1 = -100 tenths ($/10;s1 = 10 Rage), class mask word 1 8389376 and word 2 4 match Meatsaw (word 1 8388608) 800340 ManaCost 450 tenths of Rage (Spell.dbc): 350 allowed, 349 beyond. Arms: 350 Rage tenths without the passive (refused, SPELL_FAILED_NO_POWER 85, the control), with it (through), and one tenth below with it (refused)."
+    },
+    {
+      "kind": "cost_gate",
+      "spell": 300390,
+      "name": "A Gift from Hell (Melt Rage cost -10)",
+      "variant": "melt",
+      "label_suffix": "melt",
+      "quote": "Reduces the Rage cost of $?s301302[Shieldgore][Infernal Strike], Meatsaw, and Melt by $/10;s1.",
+      "gated_spell": 803334,
+      "resource": "power",
+      "reduction": 100,
+      "target": "dummy",
+      "observe_source": "300390 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER SPELLMOD_COST (misc 14), BasePoints -101 + 1 = -100 tenths ($/10;s1 = 10 Rage), class mask word 1 8389376 and word 2 4 match Melt (word 2 4) 803334 ManaCost 200 tenths of Rage (Spell.dbc): 100 allowed, 99 beyond. Arms: 100 Rage tenths without the passive (refused, SPELL_FAILED_NO_POWER 85, the control), with it (through), and one tenth below with it (refused).",
+      "cast_auras": [
+        {
+          "spell": 803334,
+          "auras": [
+            500906
+          ],
+          "reason": "Melt 803334 has CasterAuraSpell 500906 (Demonfire); one stack is a precondition of every attempt, the claim is the Rage cost"
+        }
+      ]
+    },
+    {
+      "kind": "cost_gate",
+      "spell": 804354,
+      "name": "Black Skull Shield (Shieldgore Rage cost -5)",
+      "variant": "shieldgore_cost",
+      "label_suffix": "shieldgore_cost",
+      "quote": "Reduces the Rage cost of Shieldgore by $/10;s2",
+      "gated_spell": 804353,
+      "resource": "power",
+      "reduction": 50,
+      "target": "dummy",
+      "observe_source": "804354 Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER SPELLMOD_COST (misc 14), BasePoints -51 + 1 = -50 tenths ($/10;s2 = 5 Rage), class mask word 1 256 = Shieldgore 804353 ManaCost 350 tenths of Rage (Spell.dbc): 300 allowed, 299 beyond. Arms: 300 Rage tenths without the passive (refused, SPELL_FAILED_NO_POWER 85, the control), with it (through), and one tenth below with it (refused)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804340,
+      "name": "Imp Guards (1 imp: damage taken)",
+      "variant": "taken1",
+      "label_suffix": "taken1",
+      "quote": "Each Hellfire Imp now reduces your damage taken by $302574s1%",
+      "trigger_spell": 60235,
+      "gate_spell": 804340,
+      "target": "caster",
+      "cast_in_before": false,
+      "learn": [
+        804883
+      ],
+      "setup_casts": [
+        804883
+      ],
+      "setup_in_before": true,
+      "setup_wait_ms": 1600,
+      "strike": {
+        "spell": 41394,
+        "health": 20000,
+        "max_health": 20000,
+        "count": 1,
+        "wait_ms": 200,
+        "in_before": true
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 41394,
+        "caster": "striker",
+        "target": "caster"
+      },
+      "before_expected": 1100,
+      "expected": 2189,
+      "tolerance": 1.5,
+      "wait_ms": 500,
+      "expire_ms": 13000,
+      "void_on_cast_failure": true,
+      "observe_source": "804340 Effect[0] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN (misc 127), BasePoints -1 + 1 = 0, SPELLMOD_EFFECT1 of Emerging Power 302574 Effect[0] (aura 107, misc 3, BasePoints 0 + 1 = 1 = $302574s1) per Hellfire Imp from Call: Hellfire Imp 804883, 1 imp(s). The 1100 Holy hit of Light of the Naaru 41394 cast by the striker at the caster reads 1100 without 804340 learned; the after reading is the running total of both phases, 1100 plus 1100 less 1%."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804340,
+      "name": "Imp Guards (2 imps: damage taken)",
+      "variant": "taken2",
+      "label_suffix": "taken2",
+      "quote": "Each Hellfire Imp now reduces your damage taken by $302574s1%",
+      "trigger_spell": 60235,
+      "gate_spell": 804340,
+      "target": "caster",
+      "cast_in_before": false,
+      "learn": [
+        804883
+      ],
+      "setup_casts": [
+        804883,
+        804883
+      ],
+      "setup_in_before": true,
+      "setup_wait_ms": 1600,
+      "strike": {
+        "spell": 41394,
+        "health": 20000,
+        "max_health": 20000,
+        "count": 1,
+        "wait_ms": 200,
+        "in_before": true
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 41394,
+        "caster": "striker",
+        "target": "caster"
+      },
+      "before_expected": 1100,
+      "expected": 2178,
+      "tolerance": 1.5,
+      "wait_ms": 500,
+      "expire_ms": 13000,
+      "void_on_cast_failure": true,
+      "observe_source": "804340 Effect[0] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN (misc 127), BasePoints -1 + 1 = 0, SPELLMOD_EFFECT1 of Emerging Power 302574 Effect[0] (aura 107, misc 3, BasePoints 0 + 1 = 1 = $302574s1) per Hellfire Imp from Call: Hellfire Imp 804883, 2 imp(s). The 1100 Holy hit of Light of the Naaru 41394 cast by the striker at the caster reads 1100 without 804340 learned; the after reading is the running total of both phases, 1100 plus 1100 less 2%."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 706564,
+      "name": "Infernal Bulwark (blocked attacks: 20% of the damage absorbed)",
+      "variant": "blocked",
+      "label_suffix": "blocked",
+      "quote": "and empowers your shield to further reduce damage taken by blocked attacks by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 706564,
+      "target": "caster",
+      "cast_in_before": false,
+      "strike": {
+        "spell": 2118233,
+        "health": 50000,
+        "max_health": 100000,
+        "count": 3,
+        "wait_ms": 300,
+        "reaction": 0,
+        "in_before": true
+      },
+      "caster_avoidance": {
+        "block": 100
+      },
+      "metric": "spell_absorb_total",
+      "fields": {
+        "spell": 2118233,
+        "caster": "striker",
+        "target": "caster"
+      },
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 2118233,
+          "caster": "striker",
+          "target": "caster"
+        },
+        "increments": true
+      },
+      "before_expected": 0,
+      "expected": 0.25,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "706564 Effect[0] aura 69 SPELL_AURA_SCHOOL_ABSORB (misc 127) BasePoints 19 + 1 = 20 ($s1); aura_ascension_xoroth_block (AscensionXorothAuras.cpp:185-193) sets the amount to 20% of a blocked hit's damage. Speed Slash 2118233 (Physical, melee class) cast by the passive striker at the caster with the block chance forced to 100%: the absorbed amount is 20% of the blocked damage and the landed damage the other 80%, so absorbed over landed reads 0.25, and 0 before the learn."
+    },
+    {
+      "kind": "critical_block_rate",
+      "spell": 573066,
+      "name": "Demonic Bulwark (30% critical block rate)",
+      "variant": "crit_block_rate",
+      "label_suffix": "crit_block_rate",
+      "quote": "Your successful blocks now have a $s1% chance to critically block for twice the normal amount.",
+      "gate_spell": 573066,
+      "expected_pct": 30,
+      "shield_item": 2451,
+      "striker_entry": 36,
+      "strikers": 10,
+      "striker_auras": [
+        42716,
+        62531,
+        2116852,
+        35785,
+        35786,
+        35868,
+        35866
+      ],
+      "window_ms": 10000,
+      "control_windows": 1,
+      "treatment_windows": 15,
+      "parts": 8,
+      "setup_wait_ms": 1000,
+      "observe_source": "573066 Effect[0] aura 253 SPELL_AURA_MOD_BLOCK_CRIT_CHANCE BasePoints 29 + 1 = 30% ($s1) (Spell.dbc; Unit::isBlockCritical). The Defiance shield 2451 (block value 77) is verified in slot 16; ten stationary strikers (entry 36 rooted with haste and attack power fixtures, every hit above twice the block value, with the four attack power auras 35785, 35786, 35868 and 35866 on top of the root and haste fixtures) hit the caster in a control window without the passive and in treatment windows with it: the share of blocks that block for twice the amount is judged against 30%, and every critical block blocks exactly twice the normal amount."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "trigger_spell": 800168,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "spell": 704973,
+      "name": "Stoke the Flames (Skulltaker with 6 Demonfire refunds 2)",
+      "variant": "refund_skulltaker",
+      "label_suffix": "refund_skulltaker",
+      "quote": "Your Skulltaker and Melt used with 6 Demonfire now refund 2 Demonfire.",
+      "gate_spell": 704973,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 500906,
+        "caster": "caster"
+      },
+      "before_expected": 6,
+      "expected": 2,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "704973 'now refund 2 Demonfire' with 6 stacks: AscensionXorothAbilities.cpp:540-541 gains 2 Demonfire after a 800168 cast that consumed 6 (fire == 6, Skulltaker 800168 or Melt 803334). Demonfire 500906 set to 6 stacks on the caster before the cast in both phases (read 6 uncast), 2 stacks after it.",
+      "phase_auras": [
+        [
+          500906,
+          6,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "trigger_spell": 803334,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "spell": 704973,
+      "name": "Stoke the Flames (Melt with 6 Demonfire refunds 2)",
+      "variant": "refund_melt",
+      "label_suffix": "refund_melt",
+      "quote": "Your Skulltaker and Melt used with 6 Demonfire now refund 2 Demonfire.",
+      "gate_spell": 704973,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 500906,
+        "caster": "caster"
+      },
+      "before_expected": 6,
+      "expected": 2,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "704973 'now refund 2 Demonfire' with 6 stacks: AscensionXorothAbilities.cpp:540-541 gains 2 Demonfire after a 803334 cast that consumed 6 (fire == 6, Skulltaker 800168 or Melt 803334). Demonfire 500906 set to 6 stacks on the caster before the cast in both phases (read 6 uncast), 2 stacks after it.",
+      "phase_auras": [
+        [
+          500906,
+          6,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Defiance",
+      "target": "dummy",
+      "trigger_spell": 804353,
+      "wait_ms": 500,
+      "expire_ms": 4000,
+      "spell": 706563,
+      "gate_spell": 706563,
+      "force_crit": "melee",
+      "measure_actor": "caster",
+      "void_on_cast_failure": true,
+      "tolerance": 0,
+      "phase_auras": [
+        [
+          500906,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Demon's Breath (a critical Shieldgore generates 1 additional Demonfire)",
+      "variant": "demonfire_extra",
+      "label_suffix": "demonfire_extra",
+      "quote": "and generating 1 additional Demonfire.",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 500906,
+        "caster": "caster"
+      },
+      "before_expected": 2,
+      "expected": 3,
+      "observe_source": "AscensionXorothAbilities.cpp:468-472: a critical Shieldgore 804353 with 706563 known casts 804886 and gains 1 Demonfire; Shieldgore itself generates 2 (claim 35). Melee crit forced: 2 stacks of Demonfire 500906 without 706563, 3 with it."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Defiance",
+      "target": "dummy",
+      "trigger_spell": 804353,
+      "wait_ms": 500,
+      "expire_ms": 4000,
+      "spell": 706563,
+      "gate_spell": 706563,
+      "force_crit": "melee",
+      "measure_actor": "caster",
+      "void_on_cast_failure": true,
+      "tolerance": 0,
+      "phase_auras": [
+        [
+          500906,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Demon's Breath (a critical Shieldgore unleashes an eruption of Fire damage)",
+      "variant": "eruption",
+      "label_suffix": "eruption",
+      "quote": "Critical strikes with Shieldgore now unleash an eruption of hellfire,",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 804886,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "AscensionXorothAbilities.cpp:468-470: a critical Shieldgore 804353 with 706563 known casts 804886 (SPELL_EFFECT_SCHOOL_DAMAGE Fire, area 13). Melee crit forced: no damage event of 804886 at the dummy without 706563, one with it."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 560546,
+      "name": "Demon King (a blocked attack raises the parry chance by 10%)",
+      "variant": "parry_block",
+      "label_suffix": "parry_block",
+      "quote": "Blocking an attack now increases your chance to parry by $560630s1% until you parry an attack.",
+      "trigger_spell": 60235,
+      "gate_spell": 560546,
+      "target": "caster",
+      "cast_in_before": false,
+      "strike": {
+        "spell": 2118233,
+        "health": 50000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 300,
+        "reaction": 0,
+        "in_before": true
+      },
+      "caster_avoidance": {
+        "block": 100
+      },
+      "metric": "parry_chance",
+      "fields": {},
+      "before_expected": 5,
+      "expected": 15,
+      "expected_gain": 10,
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "560546 Effect[0] aura 42 trigger 560630; AscensionXorothEvents.cpp:143-144 casts 560630 on the caster when a block is received; 560630 Effect[0] aura 47 SPELL_AURA_MOD_PARRY_PERCENT BasePoints 9 + 1 = 10 ($560630s1), 30 s. Speed Slash 2118233 (melee class) cast by the passive striker at the caster with the block chance forced to 100%: the caster's parry chance after the blocked hit, before and after a real learn of 560546."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Defiance",
+      "spell": 807336,
+      "gate_spell": 807336,
+      "target": "dummy",
+      "trigger_spell": 501490,
+      "cast_in_before": false,
+      "cast_power": 300,
+      "wait_ms": 300,
+      "expire_ms": 4500,
+      "void_on_cast_failure": true,
+      "tolerance": 0,
+      "dummy_distance": 12,
+      "name": "Demolisher (Flesh Hook taunts the target)",
+      "variant": "taunt",
+      "label_suffix": "taunt",
+      "quote": "Casting Flesh Hook or Chainwhip now taunts the target for $807522d",
+      "measure_actor": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807522
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "807336 Effect[0] aura 42 trigger 807522 (Demolished, aura 11 SPELL_AURA_MOD_TAUNT, DurationIndex 39 = 2 s); AscensionXorothAbilities.cpp:648-651 casts 807522 at the target of Flesh Hook 501490 with 807336 known. Aura 807522 on the dummy 300 ms after a Flesh Hook cast, before and after a real learn."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Defiance",
+      "spell": 807336,
+      "gate_spell": 807336,
+      "target": "dummy",
+      "trigger_spell": 501490,
+      "cast_in_before": false,
+      "cast_power": 300,
+      "wait_ms": 300,
+      "expire_ms": 4500,
+      "void_on_cast_failure": true,
+      "tolerance": 0,
+      "dummy_distance": 12,
+      "name": "Demolisher (Flesh Hook reduces Physical damage taken)",
+      "variant": "reduction",
+      "label_suffix": "reduction",
+      "quote": "and reduces your Physical damage taken by $808007s1% for $808007d.",
+      "measure_actor": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 808007
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "807336 Effect[1] aura 42 trigger 808007 (Demolisher, aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN misc 1 Physical, BasePoints -6 + 1 = -5 = $808007s1); AscensionXorothAbilities.cpp:648-651 casts 808007 on the caster after Flesh Hook 501490 with 807336 known. Aura 808007 on the caster 300 ms after the cast, before and after a real learn."
     }
   ],
   "player_observations": [],
