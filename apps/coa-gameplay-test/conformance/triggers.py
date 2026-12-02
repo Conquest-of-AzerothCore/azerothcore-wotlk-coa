@@ -121,6 +121,9 @@ def checked_minion_cooldown_entry(entry: dict) -> dict:
 def checked_cooldown_entry(entry: dict) -> dict:
     aura = entry['aura']
     trigger = entry['trigger']
+    if 'stop_attack' in entry and (type(entry['stop_attack']) is not bool or trigger['action'] != CAST):
+        raise ValueError(f'Cooldown-delta trigger {aura} stop_attack is true or false and stops the auto attack after '
+                         f'the casts of a cast trigger')
     if trigger['action'] == MINION:
         return checked_minion_cooldown_entry(entry)
     if trigger['action'] != CAST:
@@ -1042,17 +1045,18 @@ def cooldown_trial_steps(class_file: dict, entry: dict, count: int, phase: str) 
     trigger_target = trigger['target'] if trigger['target'] in (TARGET, ALLY) else None
     observe_target = entry.get('observe_target')
     observe_target = observe_target if observe_target in (TARGET, ALLY) else None
+    stopped = [{'action': 'stop_attack', 'actor': CASTER}] if entry.get('stop_attack') else []
     steps = []
     for index in range(count):
         for setup_spell, facts, interval in zip(setup_spells, setup_facts, setup_intervals):
             if phase == 'baseline' and setup_spell == aura:
                 continue
             steps += cast_steps(facts, setup_spell, None, interval, 1)
-        steps += cast_steps(observe_facts, entry['observe_spell'], observe_target, 0, 1)
+        steps += cast_steps(observe_facts, entry['observe_spell'], observe_target, 0, 1) + stopped
         steps.append(measurement(cooldown_trial_label(aura, phase, index, 'before'), CASTER, 'cooldown_ms',
                                  spell=entry['observe_spell']))
         steps.append({'action': 'wait', 'ms': observe_interval})
-        steps += cast_steps(trigger_facts, trigger['spell'], trigger_target, 0, 1)
+        steps += cast_steps(trigger_facts, trigger['spell'], trigger_target, 0, 1) + stopped
         steps.append(measurement(cooldown_trial_label(aura, phase, index, 'after'), CASTER, 'cooldown_ms',
                                  spell=entry['observe_spell']))
         steps.append({'action': 'wait', 'label': f'{phase}spacing', 'ms': observe_interval + trigger_interval})
@@ -1171,6 +1175,9 @@ def cooldown_trigger_rule(entry: dict) -> str:
                        for spell in entry.get('setup_casts', []))
     if entry.get('observe_target'):
         fixtures += f'; {entry["observe_spell"]} cast at {entry["observe_target"]}, not self'
+    if entry.get('stop_attack'):
+        fixtures += (f'; the auto attack is stopped right after each cast of {entry["observe_spell"]} and '
+                     f'{entry["trigger"]["spell"]}, before each cooldown read')
     return (f'baseline delta 0 ms over {BASELINE_ATTEMPTS} attempts without the passive; measured delta of '
             f'{entry["observe_metric"]} of {entry["observe_spell"]} between a cast of {entry["observe_spell"]} and '
             f'a cast of {entry["trigger"]["spell"]} matches {entry["expected_delta_ms"]:g} ms within '
