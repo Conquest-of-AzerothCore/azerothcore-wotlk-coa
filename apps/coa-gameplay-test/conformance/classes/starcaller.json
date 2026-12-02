@@ -11475,8 +11475,9 @@
       "applied_aura": 804378,
       "cast_spell": 680589,
       "cast_target": "dummy",
-      "read_after_ms": 2900,
-      "observe_source": "Scattered Stars 804378: DurationIndex 9 = 30000 ms (SpellDuration.dbc, $804378d), StackAmount 4 ($804378u), applied to the target by Stars() through a cast of 804378 (AscensionStarcaller.cpp:209-215). Huntress Shot 680589 applies one star on its hit (Abilities.cpp:280-281). A real cast at the dummy; the aura is read absent before the cast and the expiry pair is timed from it around 30000 ms."
+      "read_after_ms": 3450,
+      "observe_source": "Scattered Stars 804378: DurationIndex 9 = 30000 ms (SpellDuration.dbc, $804378d), StackAmount 4 ($804378u), applied to the target by Stars() through a cast of 804378 (AscensionStarcaller.cpp:209-215). Huntress Shot 680589 applies one star on its hit (Abilities.cpp:280-281). A real cast at the dummy; the aura is read absent before the cast and the expiry pair is timed from it around 30000 ms. T4-1 (ADR 1453): read_after_ms 3450 = ranged-slot cast (3000 ms incl. +500 CalcCastTime) + travel (20 yd at Speed 60, about 333 ms) + about 117 ms, below the bound 3500.",
+      "ranged_slot_cast": true
     },
     {
       "kind": "metric_delta",
@@ -12866,8 +12867,9 @@
       "caster_auras": [
         504004
       ],
-      "read_after_ms": 2200,
-      "observe_source": "504005 DurationIndex 29 = 12000 ms ($504005d), applied to the target by a Moon Arrow hit while 504004 is on the caster (Abilities.cpp, Named 801972 with 504004: Cast(player, target, 504005)); 504004 is set on the caster as the precondition fixture; a real Moon Arrow 803925 at the dummy; the debuff is read absent before the cast and the expiry pair times it from the cast."
+      "read_after_ms": 2900,
+      "observe_source": "504005 DurationIndex 29 = 12000 ms ($504005d), applied to the target by a Moon Arrow hit while 504004 is on the caster (Abilities.cpp, Named 801972 with 504004: Cast(player, target, 504005)); 504004 is set on the caster as the precondition fixture; a real Moon Arrow 803925 at the dummy; the debuff is read absent before the cast and the expiry pair times it from the cast. T4-1 (ADR 1453): read_after_ms 2900 = ranged-slot cast (2500 ms incl. +500 CalcCastTime) + travel (15 yd at Speed 60, about 250 ms) + about 150 ms, below the bound 3000.",
+      "ranged_slot_cast": true
     },
     {
       "kind": "metric_delta",
@@ -17400,6 +17402,592 @@
       "cast_target": "dummy",
       "observe_source": "712461 DurationIndex 28 = 5000 ms ($712461d), applied to the dummy by the line of Starshatter 801135 (periodic 707724 every 250 ms along the line): read on the dummy.",
       "read_after_ms": 450
+    },
+    {
+      "kind": "cast_applies_aura",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 504006,
+      "name": "On The Hunt (the Huntress Shot damage-taken debuff lasts 8 sec)",
+      "variant": "hunt_duration_expiry",
+      "label_suffix": "hunt_duration",
+      "quote": "for $680811d",
+      "expected_ms": 8000,
+      "applied_aura": 680811,
+      "cast_spell": 804469,
+      "cast_target": "dummy",
+      "read_after_ms": 3950,
+      "target_auras": [
+        [
+          804378,
+          1
+        ]
+      ],
+      "observe_source": "680811 DurationIndex = 8000 ms ($680811d). Abilities.cpp casts 680811 on the target at a Starfire Shot 804469 hit when the target carries a Scattered Star 804378 (lot S f01: without the star no 680811). T4-2 (ADR 1454): target_auras sets one caster-owned star on the dummy right before the cast. T4-1 (ADR 1453): read_after_ms 3950 = 3500 ms ranged-slot cast + about 333 ms travel (20 yd, Speed 60) + about 117 ms, below the 4000 ms bound.",
+      "ranged_slot_cast": true
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 520739,
+      "name": "Trueshot (2 charges: the first cast leaves 1)",
+      "variant": "charges_max",
+      "label_suffix": "charges_max",
+      "quote": "2 Charges,",
+      "trigger_spell": 520739,
+      "cast_power": 2000,
+      "measure_actor": "caster",
+      "metric": "spell_charges",
+      "fields": {
+        "spell": 520739
+      },
+      "phase_auras": [
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 2,
+      "expected": 1,
+      "wait_ms": 3000,
+      "cast_in_before": false,
+      "observe_source": "Trueshot 520739: SpellCharges row 520739 -> category 66 (2 charges, 18000 ms recovery, SpellCharges.dbc and SpellChargesCategory.dbc, the tables the server reads, AscensionClassMechanics.cpp ClientSpellCharges); Trueshot is refused without a Scattered Star on its target (TargetAuraState), so one star is set on the dummy as the precondition fixture. Charges read 2 before the first cast (a fresh caster holds the maximum) and 1 at 3000 ms after the cast step (cast time 1800 ms)."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 520739,
+      "name": "Trueshot (no charge back before 18 sec)",
+      "variant": "charge_recharge_early",
+      "label_suffix": "charge_recharge_early",
+      "quote": "18 sec recharge",
+      "trigger_spell": 520739,
+      "cast_power": 2000,
+      "measure_actor": "caster",
+      "metric": "spell_charges",
+      "fields": {
+        "spell": 520739
+      },
+      "phase_auras": [
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 2,
+      "expected": 1,
+      "wait_ms": 17500,
+      "cast_in_before": false,
+      "observe_source": "Trueshot 520739: SpellCharges row 520739 -> category 66 (2 charges, 18000 ms recovery, SpellCharges.dbc and SpellChargesCategory.dbc, the tables the server reads, AscensionClassMechanics.cpp ClientSpellCharges); Trueshot is refused without a Scattered Star on its target (TargetAuraState), so one star is set on the dummy as the precondition fixture. One cast (cast time 1800 ms, SpellCastTimes 23); at 17500 ms after the cast step the spent charge is still not back (1 charge, before 18000 ms from the cast start)."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 520739,
+      "name": "Trueshot (the spent charge returns after 18 sec)",
+      "variant": "charge_recharge_late",
+      "label_suffix": "charge_recharge_late",
+      "quote": "18 sec recharge",
+      "trigger_spell": 520739,
+      "cast_power": 2000,
+      "measure_actor": "caster",
+      "metric": "spell_charges",
+      "fields": {
+        "spell": 520739
+      },
+      "phase_auras": [
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 2,
+      "expected": 2,
+      "wait_ms": 21500,
+      "cast_in_before": false,
+      "observe_source": "Trueshot 520739: SpellCharges row 520739 -> category 66 (2 charges, 18000 ms recovery, SpellCharges.dbc and SpellChargesCategory.dbc, the tables the server reads, AscensionClassMechanics.cpp ClientSpellCharges); Trueshot is refused without a Scattered Star on its target (TargetAuraState), so one star is set on the dummy as the precondition fixture. One cast (cast time 1800 ms); at 21500 ms after the cast step the spent charge is back (2 charges, after 18000 ms from the cast end at about 1800 ms)."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 1,
+      "spell": 803925,
+      "name": "Moon Arrow (restores 10% of maximum mana)",
+      "variant": "mana_pct",
+      "label_suffix": "mana_pct",
+      "quote": "restoring $s2% of your maximum mana plus $s3",
+      "trigger_spell": 803925,
+      "cast_power": 100,
+      "measure_actor": "caster",
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 804096,
+        "power": 0
+      },
+      "before_expected": 0,
+      "expected": 256,
+      "wait_ms": 5000,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Moon Arrow 803925 Effect[1] TRIGGER_SPELL_WITH_VALUE 804096 (ENERGIZE_PCT) with BasePoints 9 + 1 = 10 percent ($s2) and Effect[2] 804155 (ENERGIZE) with BasePoints 80 + 1 = 81 ($s3) (DBC); reference character maximum mana 2564 (max_power read in the value scenario of the class, prove p05): 10 percent = 256.4. The energize of the triggered spell read on the caster over one cast at the dummy, Moon Arrow costs energy (PowerType 3, 40), energy set to its 100 maximum. Expected 10 percent of 2564 (256.4 truncated or rounded, tolerance 1)."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 803925,
+      "name": "Moon Arrow (restores a flat 81 mana)",
+      "variant": "mana_flat",
+      "label_suffix": "mana_flat",
+      "quote": "restoring $s2% of your maximum mana plus $s3",
+      "trigger_spell": 803925,
+      "cast_power": 100,
+      "measure_actor": "caster",
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 804155,
+        "power": 0
+      },
+      "before_expected": 0,
+      "expected": 81,
+      "wait_ms": 5000,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Moon Arrow 803925 Effect[1] TRIGGER_SPELL_WITH_VALUE 804096 (ENERGIZE_PCT) with BasePoints 9 + 1 = 10 percent ($s2) and Effect[2] 804155 (ENERGIZE) with BasePoints 80 + 1 = 81 ($s3) (DBC); reference character maximum mana 2564 (max_power read in the value scenario of the class, prove p05): 10 percent = 256.4. The energize of the triggered spell read on the caster over one cast at the dummy, Moon Arrow costs energy (PowerType 3, 40), energy set to its 100 maximum. Expected 80 + 1 = 81."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 520481,
+      "name": "Arrows In The Night (Huntress Shots strike 2 additional enemies)",
+      "variant": "extra_targets",
+      "label_suffix": "extra_targets",
+      "quote": "Your Huntress Shots now strike ${$m1-1} additional enemies",
+      "trigger_spell": 680589,
+      "setup_casts": [
+        520481
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1500,
+      "cast_power": 2000,
+      "measure_actor": "caster",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 680589,
+        "target": "dummy"
+      },
+      "area_dummies": [
+        22,
+        24,
+        26
+      ],
+      "area_sum": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 1,
+      "expected": 5,
+      "wait_ms": 4000,
+      "observe_source": "Arrows In The Night 520481 Effect[0] aura 107 ADD_FLAT_MODIFIER BasePoints 3 (3 - 1 = 2 additional enemies, $m1-1); ExtraTargets(player, spell, Amount(520481) - 1) adds up to that many enemies within 10 yd of the target to a Huntress Shot while 520481 is on the caster (AscensionStarcallerAbilities.cpp, OnBeforeEffects). Four enemies stand in a line 20, 22, 24 and 26 yd from the caster (the dummy and three area dummies, all within 10 yd of the target). Damage events of Huntress Shot 680589 over the four: 1 before the buff (the target alone). Each extra enemy logs 2 events (the counterpart entry extra_target_one reads 3 with one candidate: 1 + 2), so 5 = the target and exactly two more, not all three (7)."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 520482,
+      "name": "Omnipresent Moon (Lunar Lance strikes one additional enemy)",
+      "variant": "extra_target",
+      "label_suffix": "extra_target",
+      "quote": "Your Lunar Lances now strikes an additional nearby enemy.",
+      "trigger_spell": 502339,
+      "cast_power": 2000,
+      "measure_actor": "caster",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 502339,
+        "target": "dummy"
+      },
+      "area_dummies": [
+        22,
+        24
+      ],
+      "area_sum": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "before_expected": 1,
+      "expected": 2,
+      "wait_ms": 4000,
+      "observe_source": "Omnipresent Moon 520482: ExtraTargets(player, spell, 1) adds one enemy within 10 yd of the target to a Lunar Lance (AscensionStarcallerAbilities.cpp:195-196). Three enemies stand in a line 20, 22 and 24 yd from the caster; the Lance needs a Scattered Star on the target (TargetAuraState), set on the dummy as the precondition fixture. Damage events of Lunar Lance 502339 over the three: 1 before 520482 is learned and 2 after (the target and exactly one more, not both)."
+    },
+    {
+      "kind": "cast_time_cut",
+      "weapon_set": "Sentinel",
+      "spell": 524638,
+      "repeats": 3,
+      "treatment_learn": [
+        524638
+      ],
+      "name": "Ishnu-alah (Moon Arrow cast time -10%)",
+      "variant": "cast_end_moon_arrow",
+      "label_suffix": "cast_end_moon_arrow",
+      "quote": "the cast time of Moon Arrow and Huntress Shot is reduced by $s2%",
+      "cast_spell": 803925,
+      "cast_target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 100,
+      "expected_pct": 10,
+      "windows": [
+        [
+          2400,
+          2650
+        ],
+        [
+          2150,
+          2400
+        ]
+      ],
+      "observe_source": "Ishnu-alah 524638 Effect[1] aura 108 ADD_PCT_MODIFIER MiscValue 10 (SPELLMOD_CASTING_TIME) BasePoints -11 + 1 = -10% ($s2), class mask words 4 / 512 (Moon Arrow, Huntress Shot). SpellInfo::CalcCastTime adds 500 ms to a ranged-slot spell and then applies the caster's cast-time modifiers (SpellInfo.cpp:3151-3157). Moon Arrow 803925: CastingTimeIndex 5 = 2000 ms + 500 = 2500 ms; with 524638 known 2500 x 0.9 = 2250 ms (a 10 percent cut of the whole cast). Cast ends read by polling the casting state every millisecond (ADR 1457)."
+    },
+    {
+      "kind": "cast_time_cut",
+      "weapon_set": "Sentinel",
+      "spell": 524638,
+      "repeats": 3,
+      "treatment_learn": [
+        524638
+      ],
+      "name": "Ishnu-alah (Huntress Shot cast time -10%)",
+      "variant": "cast_end_huntress_shot",
+      "label_suffix": "cast_end_huntress_shot",
+      "quote": "the cast time of Moon Arrow and Huntress Shot is reduced by $s2%",
+      "cast_spell": 680589,
+      "cast_target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 2000,
+      "expected_pct": 10,
+      "windows": [
+        [
+          2900,
+          3150
+        ],
+        [
+          2600,
+          2850
+        ]
+      ],
+      "observe_source": "Ishnu-alah 524638 Effect[1] aura 108 ADD_PCT_MODIFIER MiscValue 10 (SPELLMOD_CASTING_TIME) BasePoints -11 + 1 = -10% ($s2), class mask words 4 / 512 (Moon Arrow, Huntress Shot). SpellInfo::CalcCastTime adds 500 ms to a ranged-slot spell and then applies the caster's cast-time modifiers (SpellInfo.cpp:3151-3157). Huntress Shot 680589: CastingTimeIndex 19 = 2500 ms + 500 = 3000 ms; with 524638 known 3000 x 0.9 = 2700 ms. Cast ends read by polling the casting state every millisecond (ADR 1457)."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 1,
+      "spell": 524638,
+      "name": "Ishnu-alah (Moon Arrow restores an additional 4% of maximum mana)",
+      "variant": "mana_extra",
+      "label_suffix": "mana_extra",
+      "quote": "Moon Arrow restores an additional $s1% of your maximum mana",
+      "trigger_spell": 803925,
+      "cast_power": 100,
+      "measure_actor": "caster",
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 804096,
+        "power": 0
+      },
+      "before_expected": 0,
+      "expected": 358,
+      "wait_ms": 5000,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Ishnu-alah 524638 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 23 BasePoints 3 + 1 = 4 percent ($s1). Moon Arrow 803925 restores 10 percent of maximum mana through 804096 (BasePoints 9 + 1); with 524638 known 14 percent of the reference character's 2564 maximum mana (358.96, tolerance 1; the plain 10 percent, 256, is the mana_pct entry of 803925). Energize of 804096 over one cast at the dummy after the passive is learned, none before."
+    },
+    {
+      "kind": "hit_ratio",
+      "weapon_set": "Sentinel",
+      "spell": 805356,
+      "name": "Aspect of the Huntress (damage reduced by 25%)",
+      "variant": "damage_reduction",
+      "label_suffix": "damage_reduction",
+      "quote": "but your damage is reduced by $s3% while this is active",
+      "observe_spell": 680589,
+      "dummy_distance": 20,
+      "cast_wait_ms": 3500,
+      "void_on_cast_failure": true,
+      "cast_power": 2000,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            805356,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 35,
+      "parts": 12,
+      "expected": 0.75,
+      "expected_source": "805356 Effect[2] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE MiscValue 127 (all schools) BasePoints -26 + 1 = -25 ($s3): damage done x 0.75. Huntress Shot 680589 hits (non-critical) with 805356 set on the caster against hits without it; 823764 removes resists in both arms."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 520481,
+      "name": "Arrows In The Night (one candidate: the extra enemy logs 2 events)",
+      "variant": "extra_target_one",
+      "label_suffix": "extra_target_one",
+      "quote": "Your Huntress Shots now strike ${$m1-1} additional enemies",
+      "trigger_spell": 680589,
+      "setup_casts": [
+        520481
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1500,
+      "cast_power": 2000,
+      "measure_actor": "caster",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 680589,
+        "target": "dummy"
+      },
+      "area_dummies": [
+        22
+      ],
+      "area_sum": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 1,
+      "expected": 3,
+      "wait_ms": 4000,
+      "observe_source": "Control of extra_targets: one enemy 22 yd from the caster, 2 yd behind the target. With 520481 the Huntress Shot logs 3 damage events over the two enemies (the target 1, the extra enemy 2) against 1 without it."
+    },
+    {
+      "kind": "party_stat_ratio",
+      "spell": 300876,
+      "variant": "party_haste",
+      "name": "Elune's Blessing (party melee haste)",
+      "quote": "Increases party and raid member's melee and ranged haste by $s1%.",
+      "expected": 0.9090909090909091,
+      "metric": "attack_time_ms",
+      "radius": 100.0,
+      "radius_reason": "300876 Effect[0] 65 SPELL_EFFECT_APPLY_AREA_AURA_RAID, aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE, BasePoints 9 + 1 = 10 ($s1), EffectRadiusIndex 287 = SpellRadius.dbc 100 yd. The grouped ally 3 yd from the caster reads its main-hand attack time before and after the learn (x 1/1.10); a second grouped ally 115 yd away must show no change. One aura 192 effect holds the melee and the ranged haste (AuraEffect::HandleModMeleeRangedSpeedPct applies one amount to the base, off-hand and ranged attack times). Same shape as Monster Hunting 300872 (Witch Hunter)."
+    },
+    {
+      "kind": "party_stat_ratio",
+      "spell": 300876,
+      "variant": "party_haste_ranged",
+      "name": "Elune's Blessing (party ranged haste)",
+      "quote": "Increases party and raid member's melee and ranged haste by $s1%.",
+      "expected": 0.9090909090909091,
+      "metric": "attack_time_ms",
+      "radius": 100.0,
+      "radius_reason": "300876 Effect[0] 65 SPELL_EFFECT_APPLY_AREA_AURA_RAID, aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE, BasePoints 9 + 1 = 10 ($s1), EffectRadiusIndex 287 = SpellRadius.dbc 100 yd. The grouped ally 3 yd from the caster reads its ranged attack time before and after the learn (x 1/1.10); a second grouped ally 115 yd away must show no change. One aura 192 effect holds the melee and the ranged haste (AuraEffect::HandleModMeleeRangedSpeedPct applies one amount to the base, off-hand and ranged attack times). Same shape as Monster Hunting 300872 (Witch Hunter).",
+      "metric_fields": {
+        "hand": 2
+      },
+      "label_suffix": "ranged"
+    },
+    {
+      "kind": "group_stack_cap",
+      "spell": 300876,
+      "variant": "group_cap",
+      "name": "Elune's Blessing group stack cap (with Monster Hunting 300872)",
+      "quote": "Does not stack with similar effects.",
+      "effect": 0,
+      "partner": 300872,
+      "partner_effect": 0,
+      "metric": "event_interval_median_ms",
+      "fields": {
+        "stream": "melee_hit",
+        "hand": 0,
+        "since_spell": 802277
+      },
+      "marker_spell": 802277,
+      "swing_ms": 30000,
+      "wait_ms": 2000,
+      "tolerance": 50,
+      "observe_source": "data/sql/updates/pending_db_world/rev_20260908_05_guardian_completion.sql spell_group 2000182, stack_rule 3 (SPELL_GROUP_STACK_RULE_EXCLUSIVE_SAME_EFFECT) lists Elune's Blessing 300876 and Monster Hunting 300872; both are Effect[0] aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE, EffectBasePoints[0] 9 (+10%), and Effect[0] 65 reaches the caster. The caster swings at the dummy for 30 s in each phase, after a cast of Pyro Tonic 802277 (marker only: Effect[0] aura 79 Fire damage, no attack speed) that marks the phase start; the median main-hand swing interval since that cast reads the base with neither, base / 1.10 with 300876, and stays base / 1.10 with 300872 learned too, not base / 1.21. Same shape as the Witch Hunter entry of 300872 with the partner reversed."
+    },
+    {
+      "spell": 805356,
+      "name": "Aspect of the Huntress (shared cooldown read on the other Aspect)",
+      "kind": "metric_delta",
+      "variant": "shared_cooldown",
+      "label_suffix": "shared_cooldown",
+      "quote": "@ext:Shares a cooldown with other Aspects.:ext@",
+      "trigger_spell": 805356,
+      "learn": [
+        805356,
+        574360
+      ],
+      "target": "caster",
+      "cast_in_before": false,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "cast_power": 2000,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 574360
+      },
+      "before_expected": 0,
+      "expected": 9500,
+      "tolerance": 1500,
+      "void_on_cast_failure": true,
+      "observe_source": "805356 and 574360 (Aspect of the Moonwell) both carry Category 235 with CategoryRecoveryTime 10000 (Spell.dbc), the Aspects' shared category (803888 and 801123 shape, lots A and C). One cast of 805356 then, 500 ms later, a read of the remaining cooldown of 574360, never cast: 0 before, 10000 less the elapsed time after."
+    },
+    {
+      "spell": 805356,
+      "name": "Aspect of the Huntress (other Aspect refused after the cast)",
+      "kind": "metric_delta",
+      "variant": "shared_refused",
+      "label_suffix": "shared_refused",
+      "quote": "@ext:Shares a cooldown with other Aspects.:ext@",
+      "trigger_spell": 574360,
+      "learn": [
+        805356,
+        574360
+      ],
+      "target": "caster",
+      "cast_power": 2000,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 574360
+      },
+      "before_expected": 0,
+      "expected": 67,
+      "setup_casts": [
+        805356
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "observe_source": "805356 and 574360 (Aspect of the Moonwell) both carry Category 235 with CategoryRecoveryTime 10000 (Spell.dbc), the Aspects' shared category (803888 and 801123 shape, lots A and C). Without a cast of 805356 the cast of 574360 goes through (0, the control); after a real cast of 805356 1600 ms earlier it is refused with SPELL_FAILED_NOT_READY (67)."
     }
   ],
   "player_observations": [],
