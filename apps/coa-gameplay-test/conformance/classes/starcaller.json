@@ -6396,6 +6396,280 @@
       "kind": "metric_delta",
       "label_suffix": "shared_refused",
       "tolerance": 0
+    },
+    {
+      "spell": 570221,
+      "name": "Eclipse of Fury (enemy attack power -142)",
+      "variant": "ap_drop",
+      "quote": "Shrouds the area in lunar shadow, reducing enemy attack power by $s1 for $d",
+      "trigger_spell": 570221,
+      "cast_in_before": false,
+      "target": "caster",
+      "measure_actor": "dummy",
+      "metric": "attack_power",
+      "fields": {},
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          56412,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "before_expected": 800,
+      "expected": 654,
+      "expected_gain": -146,
+      "wait_ms": 1000,
+      "observe_source": "570221 Effect[0] aura 344 area (target 22/15, radius index 13 = 10 yd), BasePoints -141 + 1 and EffectRealPointsPerLevel -1.0 x 6 levels above BaseLevel 54 = -146 attack power on the dummy (AP Test 56412 lifts the dummy to about 840 so the floor of 0 cannot hide the drop; the base reads 839 to 843 between runs, so the gain is judged)",
+      "kind": "metric_delta",
+      "label_suffix": "ap_drop",
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 704793,
+      "name": "Improved Eclipse of Fury (+40% effectiveness)",
+      "variant": "effectiveness",
+      "quote": "Increases the effectiveness of Eclipse of Fury",
+      "trigger_spell": 570221,
+      "gate_spell": 704793,
+      "cast_in_before": false,
+      "target": "caster",
+      "measure_actor": "dummy",
+      "metric": "attack_power",
+      "fields": {},
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          56412,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "before_expected": 800,
+      "expected": 596,
+      "expected_gain": -204,
+      "tolerance": 1,
+      "wait_ms": 1000,
+      "observe_source": "704793 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER misc 8 (all effects), BasePoints 39 + 1 = 40% ($s1) on Eclipse of Fury.",
+      "kind": "metric_delta",
+      "label_suffix": "effectiveness",
+      "expire_ms": 500,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 807659,
+      "name": "Dancing in the Moonlight (consuming stars restores 1.5x mana)",
+      "variant": "stars_mana",
+      "quote": "In addition, increases the effectiveness of consuming",
+      "trigger_spell": 806811,
+      "gate_spell": 807659,
+      "cast_in_before": true,
+      "measure_actor": "caster",
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 804994
+      },
+      "phase_auras": [
+        [
+          804378,
+          2,
+          "dummy",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "disable_regeneration": true,
+      "phase_power": [
+        0,
+        1000,
+        1000
+      ],
+      "before_expected": 410,
+      "expected": 1024,
+      "wait_ms": 1000,
+      "observe_source": "AscensionStarcaller.cpp:230-236: effectiveness 1.5 with 807659 (Effect[0] aura 108 BasePoints 49 + 1 = 50%); mana per star uint32(2564 x 0.08 x 1.5) = 307, two stars 614 on top of the 410 of the before phase (cumulative 1024).",
+      "kind": "metric_delta",
+      "label_suffix": "stars_mana",
+      "target": "dummy",
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 807659,
+      "name": "Dancing in the Moonlight (a consumed star hits 1.5x)",
+      "variant": "stars_damage",
+      "quote": "In addition, increases the effectiveness of consuming",
+      "trigger_spell": 806811,
+      "gate_spell": 807659,
+      "cast_in_before": true,
+      "measure_actor": "caster",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 804995,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          804378,
+          2,
+          "dummy",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "before_expected": 147,
+      "expected": 367.5,
+      "tolerance": 3,
+      "wait_ms": 1000,
+      "observe_source": "AscensionStarcallerAbilities.cpp:234-235 multiplies the 804995 hit by 1.5 with 807659: two stars 147 before, 220.5 after, cumulative 367.5.",
+      "kind": "metric_delta",
+      "label_suffix": "stars_damage",
+      "target": "dummy",
+      "expire_ms": 500,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 802680,
+      "name": "Blade of the Moon (Moonblade regenerates 15% missing mana)",
+      "variant": "moonblade_mana",
+      "quote": "@s:801125:0@",
+      "trigger_spell": 801125,
+      "learn": [
+        801125
+      ],
+      "cast_in_before": false,
+      "measure_actor": "caster",
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 570184
+      },
+      "phase_auras": [
+        [
+          802681,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "disable_regeneration": true,
+      "phase_power": [
+        0,
+        1000,
+        1000
+      ],
+      "before_expected": 0,
+      "expected": 234,
+      "tolerance": 1,
+      "wait_ms": 1000,
+      "observe_source": "801125 Moonblade Effect[2] triggers 570184 SPELL_EFFECT_ENERGIZE_PCT BasePoints 14 + 1 = 15% of the missing mana: (2564 - 1000) x 0.15 = 234.6.",
+      "kind": "metric_delta",
+      "label_suffix": "moonblade_mana",
+      "target": "dummy",
+      "expire_ms": 500,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 802680,
+      "kind": "flat_chance_rate",
+      "variant": "transform_rate",
+      "label_suffix": "transform_rate",
+      "name": "Blade of the Moon (consuming Scattered Stars transforms Celestial Strike 15% of the time)",
+      "quote": "Consuming Scattered Stars now has a $h% chance to transform",
+      "chance_pct": 15,
+      "trigger_spell": 806811,
+      "trigger_target": "dummy",
+      "learn": [
+        801996,
+        806811
+      ],
+      "cast_wait_ms": 1600,
+      "cast_power": 2000,
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 804995,
+        "target": "dummy"
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 802681
+      },
+      "cycles": 180,
+      "unlearned_cycles": 2,
+      "trials_per_cycle": 1,
+      "parts": 12,
+      "streams": 7,
+      "isolation": {
+        "reach_yd": 10.0,
+        "source": "Starburst 801996 is a 5 yd area (SpellRadius 8) and Starsweep 806811 an 8 yd area (SpellRadius 14) around the dummy; every cast is at the stream's own dummy by id and the streams are ungrouped."
+      },
+      "setup": {
+        "spell": 801996,
+        "target": "dummy",
+        "power": 2000,
+        "every": 1
+      },
+      "setup_wait_ms": 1600,
+      "observe_source": "AscensionStarcaller.cpp:244-245 Chance(player, 802680) after a consumed star (ProcChance 15, Spell.dbc), then Cast(player, player, 802681). Each cycle: a real Starburst applies one star, a real Starsweep consumes it (the 804995 hit is the trial) and the Blade of the Moon aura cast 802681 is the event."
     }
   ],
   "player_observations": [],
