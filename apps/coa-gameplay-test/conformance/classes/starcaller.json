@@ -17400,6 +17400,270 @@
       "cast_target": "dummy",
       "observe_source": "712461 DurationIndex 28 = 5000 ms ($712461d), applied to the dummy by the line of Starshatter 801135 (periodic 707724 every 250 ms along the line): read on the dummy.",
       "read_after_ms": 450
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Warden",
+      "target": "dummy",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 99,
+      "cast_power": 2000,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 574165,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 4938.54,
+      "wait_ms": 2500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "spell": 681565,
+      "name": "Umbral Blade (damage with 20000 attack power)",
+      "variant": "damage_ap",
+      "label_suffix": "damage_ap",
+      "quote": "Slash an enemy, dealing ${$m1+0+$spa*0.635+$AP*0.22} Arcane damage to them and nearby enemies.",
+      "trigger_spell": 681565,
+      "observe_source": "One real cast at the dummy, 823764 on the caster (no resist) and Thundering Strikes 16255 at -100% (no critical strike) in both phases, nothing cast in the before phase (0). A Scattered Star on the dummy (TargetAuraSpell 804378). Rank 5 681565 (learned at 54) Effect[0] TRIGGER_SPELL_WITH_VALUE of 574165: roll 478..501 + 4.25 x 6 levels (mean 515) plus $AP*0.22 of the rank 5 text at 20107 attack power (107 + the 20000 fixture): 515 + 4423.54 = 4938.54 at spell power 0. The hit also carries the stock engine excess of the trigger-with-value hand-off (M9-1: BASE_POINT0 through CalcBaseValue -1, then 574165's own 1.25 x 15 = 18 per-level term and its 1..24 roll), 6.5..52.5 over the carrier's mean, so the band is 2% of the stated value; the 0.20 / 0.22 alternative differs by 402.",
+      "player_attack_power": 20000
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Warden",
+      "target": "dummy",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 83,
+      "cast_power": 2000,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 574165,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 4147.9,
+      "wait_ms": 2500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "spell": 680704,
+      "name": "Umbral Blade rank 1 (damage with 20000 attack power, control of the rank 5 coefficient)",
+      "variant": "damage_ap",
+      "label_suffix": "damage_ap",
+      "quote": "Slash an enemy, dealing ${$m1+0+$spa*0.635+$AP*0.2} Arcane damage to them and nearby enemies.",
+      "trigger_spell": 680704,
+      "observe_source": "One real cast at the dummy, 823764 on the caster (no resist) and Thundering Strikes 16255 at -100% (no critical strike) in both phases, nothing cast in the before phase (0). A Scattered Star on the dummy (TargetAuraSpell 804378). Rank 1 680704 (BaseLevel 15, MaxLevel 30) Effect[0] TRIGGER_SPELL_WITH_VALUE of 574165: BasePoints 96 + int(1.25 x 15) = 18 + roll 1..24 (mean 126.5) plus $AP*0.2 of the rank 1 text at 20107 attack power: 126.5 + 4021.4 = 4147.9 at spell power 0. Control of the rank 5 damage_ap entry: the same hit at the same attack power reads the 0.20 coefficient for rank 1. The hit also carries the stock engine excess of the trigger-with-value hand-off (M9-1: BASE_POINT0 through CalcBaseValue -1, then 574165's own 1.25 x 15 = 18 per-level term and its 1..24 roll), 6.5..52.5 over the carrier's mean, so the band is 2% of the stated value; the 0.20 / 0.22 alternative differs by 402.",
+      "player_attack_power": 20000
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Warden",
+      "target": "dummy",
+      "void_on_cast_failure": true,
+      "expire_ms": 1600,
+      "tolerance": 0.005,
+      "cast_power": 2000,
+      "wait_ms": 2000,
+      "spell": 707635,
+      "name": "Maiev's Guard (the two extra strikes together deal 60% of the critical Astral Blade damage)",
+      "variant": "strikes_share",
+      "label_suffix": "strikes_share",
+      "quote": "one for $s1% of the damage dealt",
+      "trigger_spell": 805563,
+      "gate_spell": 707635,
+      "measure_actor": "caster",
+      "force_crit": "melee",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 807672,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0.6,
+      "observe_source": "707635 Effect[0] BasePoints 39 + 1 = 40% ($s1) and Effect[1] BasePoints 19 + 1 = 20% ($s2) of the damage the critical Astral Blade dealt (AscensionStarcallerAbilities.cpp:324-327, two Copy casts of 807672). One forced-critical Astral Blade 805563 per phase, 823764 on the caster (no resist). The increase of the 807672 damage on the dummy over the after phase is divided by the increase of the 805563 damage over the same phase (ratio_to_metric increments, so the control cast of the before phase is not in the base): 0 without the passive, 0.40 + 0.20 = 0.60 with it (live log 178: 0.39993 and 0.19980 of a critical Astral Blade). Tolerance 0.005: two truncations over a hit of about 1900.",
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 805563,
+          "target": "dummy"
+        },
+        "increments": true
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "flat_chance_rate",
+      "spell": 806738,
+      "name": "Scattering Blades (Aspect of the Warden procs 20% of the time with the aura)",
+      "variant": "blades_chance_rate",
+      "label_suffix": "blades_chance_rate",
+      "quote": "Your Warden's Blade now increases the chance to trigger Aspect of the Warden by $806739s1% for $806739d.",
+      "chance_pct": 20,
+      "trigger_spell": 75,
+      "trigger_target": "dummy",
+      "dummy_distance": 20,
+      "learn": [
+        302569,
+        801128
+      ],
+      "cast_wait_ms": 2600,
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 75,
+        "target": "dummy"
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 801129
+      },
+      "events_per_proc": 3,
+      "cycles": 225,
+      "unlearned_cycles": 2,
+      "trials_per_cycle": 1,
+      "parts": 12,
+      "streams": 7,
+      "isolation": {
+        "reach_yd": 10.0,
+        "source": "Auto Shot 75 is a single-target ranged attack at the stream's own dummy by id; the control arm casts Starcall 302569 once per stream and part (a 10 yd area) instead of the Aspect; the streams are ungrouped."
+      },
+      "observe_source": "806739 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER SPELLMOD_CHANCE_OF_SUCCESS (misc 18), BasePoints 9 + 1 = 10 ($806739s1), class mask word 2 = 262144 = Aspect of the Warden 801128; 801128 ProcChance 10, so 10 + 10 = 20% while the aura is on the caster. The Aspect is cast once per arm (every 100000 cycles) with the power refilled; the aura 806739 is set before every Auto Shot trial; the trial is the Auto Shot damage count on the dummy, the event the cast count of Copy 801129, 3 per proc. The control arm (unlearned) casts Starcall 302569 instead of the Aspect, so any event alerts.",
+      "setup": {
+        "spell": 801128,
+        "target": "dummy",
+        "power": 2000,
+        "every": 100000
+      },
+      "setup_wait_ms": 2300,
+      "cast_power": 0,
+      "unlearned": {
+        "setup": {
+          "spell": 302569,
+          "target": "dummy",
+          "power": 2000,
+          "every": 100000
+        }
+      },
+      "attempt_auras": [
+        {
+          "spell": 806739,
+          "stacks": 1,
+          "source": "Scattering Blades 806739 is granted by a real Warden's Blade (the blades_duration entry); its aura is set on the caster before every Auto Shot so each trial reads the +10 chance present"
+        }
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 803888,
+      "quote": "and deal ${$m2+0+0.1*$spa+0.07*$AP} Arcane damage.",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 20,
+      "cast_power": 2000,
+      "wait_ms": 1000,
+      "trigger_spell": 800507,
+      "gate_spell": 803888,
+      "gate_cast": true,
+      "attack_swings": 1,
+      "forced_roll": 803888,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 800507,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "name": "Aspect of the Stars (the strike gains 0.10 per spell power)",
+      "variant": "strike_damage_sp",
+      "label_suffix": "strike_damage_sp",
+      "expected": 2038.49,
+      "observe_source": "Aspect of the Stars 803888 Effect[1] aura 231 BasePoints 30, DieSides 1: $m2 = 31. AscensionStarcaller.cpp Aspect(): a successful roll casts Copy(player, target, 800507, Amount(803888, 1, player)), and starcaller_scaling adds the StarcallerCoefficients row {800507, effect 0, spell power 0.10, attack power 0.07} (AscensionStarcallerData.h). One melee swing at the dummy with the Aspect cast at the caster and the roll forced by the +1000% chance modifier of the forced_roll fixture; 823764 on the caster (no resist) and Thundering Strikes 16255 at -100% (no critical strike) in both phases. With the caster holding 20000 Arcane spell power (player_spell_power hit arm) the damage of 800507 on the dummy is 0 for the swing without the Aspect and 31 + 0.1 x 20000 + 0.07 x 107 = 2038.49 with it (tolerance 1%).",
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      }
     }
   ],
   "player_observations": [],
