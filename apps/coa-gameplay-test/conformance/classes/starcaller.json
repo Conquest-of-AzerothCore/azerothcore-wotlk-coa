@@ -12056,6 +12056,246 @@
       "observe_source": "Thundering Strikes 16255 is held at -100 percent crit (phase_aura_amounts) so no heal is critical (Ranger 524600 shape). The caster's spell power fixture is 20000 (player_spell_power), which the server counts as 20000 healing power too (a measured read of Prayer of Elune read 6056 and 6019, the mean 521 + 0.275697 x 20000 = 6035), so the bonus terms dwarf the roll of the heal and the ratio is exact to a few per mille. Control arm of low_health: the caster is held at 50 percent of its health, so the heal is unchanged by 801989. ",
       "player_spell_power": 20000,
       "caster_health_pct": 50
+    },
+    {
+      "spell": 500582,
+      "name": "Goddess Watch Over (Aspect of the Goddess is 25% more effective)",
+      "kind": "metric_delta",
+      "variant": "aspect_effect",
+      "label_suffix": "aspect_effect",
+      "quote": "Increases the effectiveness of Aspect of the Goddess by $s1%.",
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 801990,
+      "gate_spell": 500582,
+      "target": "caster",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          802203,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 801990,
+        "target": "caster"
+      },
+      "before_expected": 9000.0,
+      "expected": 9184.5,
+      "expected_ratio": 1.0205,
+      "tolerance": 0.0035,
+      "phase_since": true,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Thundering Strikes 16255 is held at -100 percent crit (phase_aura_amounts) so no heal is critical (Ranger 524600 shape). The caster's spell power fixture is 20000 (player_spell_power), which the server counts as 20000 healing power too (a measured read of Prayer of Elune read 6056 and 6019, the mean 521 + 0.275697 x 20000 = 6035), so the bonus terms dwarf the roll of the heal and the ratio is exact to a few per mille. Aspect of the Goddess 802203 Effect[0] aura 136 MOD_HEALING_DONE_PERCENT misc 127 BasePoints 9 + 1 = +10 percent healing done. Goddess Watch Over 500582 Effect[0] aura 108 ADD_PCT_MODIFIER misc 8 (SPELLMOD_ALL_EFFECTS) BasePoints 24 + 1 = 25 percent on the Aspect (EffectSpellClassMask[0] 4 = SpellFamilyFlags[0] 4): the +10 percent reads 12 or 12.5 (integer aura amounts: 12), so Hand of Elune heals 1.12 to 1.125 over 1.10 with the Aspect on the caster in both phases (set_aura on the caster each phase recomputes the amount, Aura::SetStackAmount): ratio 1.018 to 1.023. ",
+      "player_spell_power": 20000
+    },
+    {
+      "spell": 802203,
+      "name": "Aspect of the Goddess (healing done +10%)",
+      "kind": "metric_delta",
+      "variant": "aspect_heal",
+      "label_suffix": "aspect_heal",
+      "quote": "While active, your healing done is increased by $s1%",
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 801990,
+      "gate_spell": 802203,
+      "target": "caster",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 801990,
+        "target": "caster"
+      },
+      "before_expected": 9000.0,
+      "expected": 9900.0,
+      "expected_ratio": 1.1,
+      "tolerance": 0.006,
+      "phase_since": true,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Thundering Strikes 16255 is held at -100 percent crit (phase_aura_amounts) so no heal is critical (Ranger 524600 shape). The caster's spell power fixture is 20000 (player_spell_power), which the server counts as 20000 healing power too (a measured read of Prayer of Elune read 6056 and 6019, the mean 521 + 0.275697 x 20000 = 6035), so the bonus terms dwarf the roll of the heal and the ratio is exact to a few per mille. Aspect of the Goddess 802203 Effect[0] aura 136 MOD_HEALING_DONE_PERCENT misc 127 BasePoints 9 + 1 = +10 percent healing done. The Aspect is cast for real before the Hand of Elune of the after phase only (setup_only_after) and not before that of the before phase. ",
+      "player_spell_power": 20000,
+      "setup_casts": [
+        802203
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1500
+    },
+    {
+      "spell": 801990,
+      "name": "Hand of Elune (drains 20% maximum mana)",
+      "kind": "metric_delta",
+      "variant": "drain_mana",
+      "label_suffix": "drain_mana",
+      "quote": "Drains $704518s1% Maximum Mana",
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 801990,
+      "target": "caster",
+      "measure_actor": "caster",
+      "disable_regeneration": true,
+      "cast_power": 2000,
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 2564,
+      "expected": 1488,
+      "tolerance": 1.0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Hand of Elune 801990 has no ManaCost of its own; its cost is the flat modifier 704518 Effect[0] aura 107 misc 14 (SPELLMOD_COST) BasePoints 19 + 1 = 20 on Hand of Elune (SpellFamilyFlags[1] 262144), the share of the maximum mana of the reference character (2564): the mana is set to 2000 before the cast and reads 2000 - 0.2 x 2564 = 1487.2 after it (the Huntress Shot 805553 shape: 1488). ",
+      "cast_in_before": false,
+      "phase_auras": []
+    },
+    {
+      "spell": 704343,
+      "name": "Full Cycle (Hand of Elune costs 10% less in the New Moon phase, read on the mana)",
+      "kind": "metric_delta",
+      "variant": "new_moon_cost_power",
+      "label_suffix": "new_moon_cost_power",
+      "quote": "New Moon: Cost reduced by $s3%.",
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 801990,
+      "target": "caster",
+      "measure_actor": "caster",
+      "disable_regeneration": true,
+      "cast_power": 2000,
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 1488,
+      "expected": 1538.5,
+      "tolerance": 2.0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "New Moon 800394 is set on the caster in both phases, the mana is set to 2000 before each Hand of Elune cast and 704343 is learned between them: the cost is 20 percent of 2564 = 512.8 without the passive (reads 1488 after), and 10 percent less is 461.5 (2000 - 461.5 = 1538.5 if the percent applies to the cost) or 256.4 (1743.6 if it is ten points of the 20 percent share). ",
+      "gate_spell": 704343,
+      "cast_in_before": true
+    },
+    {
+      "spell": 504003,
+      "name": "Enchanted Stream (Hand of Elune critical heal +15%)",
+      "kind": "metric_delta",
+      "variant": "crit_heal_hand",
+      "label_suffix": "crit_heal_hand",
+      "quote": "Increases the critical healing of Hand of Elune and Moonflow by $s1%.",
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 801990,
+      "gate_spell": 504003,
+      "target": "caster",
+      "measure_actor": "caster",
+      "phase_auras": [],
+      "phase_aura_amounts": [],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 801990,
+        "target": "caster"
+      },
+      "before_expected": 12000.0,
+      "expected": 13800.0,
+      "expected_ratio": 1.15,
+      "tolerance": 0.01,
+      "phase_since": true,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Thundering Strikes 16255 is held at -100 percent crit (phase_aura_amounts) so no heal is critical (Ranger 524600 shape). The caster's spell power fixture is 20000 (player_spell_power), which the server counts as 20000 healing power too (a measured read of Prayer of Elune read 6056 and 6019, the mean 521 + 0.275697 x 20000 = 6035), so the bonus terms dwarf the roll of the heal and the ratio is exact to a few per mille. Enchanted Stream 504003 Effect[0] aura 108 ADD_PCT_MODIFIER misc 37 BasePoints 14 + 1 = 15 percent on Hand of Elune (EffectSpellClassMask[1] 262144) and Moonflow: the critical heal itself is 15 percent larger (a first run read a ratio of 1.150 at 20000 spell power on both spells; the tooltip says the critical healing is increased by 15 percent). Every cast is a critical heal (force_crit spell). ",
+      "player_spell_power": 20000,
+      "force_crit": "spell"
+    },
+    {
+      "spell": 504003,
+      "name": "Enchanted Stream (Moonflow critical heal +15%)",
+      "kind": "metric_delta",
+      "variant": "crit_heal_moonflow",
+      "label_suffix": "crit_heal_moonflow",
+      "quote": "Increases the critical healing of Hand of Elune and Moonflow by $s1%.",
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 575038,
+      "gate_spell": 504003,
+      "target": "caster",
+      "measure_actor": "caster",
+      "phase_auras": [],
+      "phase_aura_amounts": [],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 575038,
+        "target": "caster"
+      },
+      "before_expected": 12000.0,
+      "expected": 13800.0,
+      "expected_ratio": 1.15,
+      "tolerance": 0.01,
+      "phase_since": true,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Thundering Strikes 16255 is held at -100 percent crit (phase_aura_amounts) so no heal is critical (Ranger 524600 shape). The caster's spell power fixture is 20000 (player_spell_power), which the server counts as 20000 healing power too (a measured read of Prayer of Elune read 6056 and 6019, the mean 521 + 0.275697 x 20000 = 6035), so the bonus terms dwarf the roll of the heal and the ratio is exact to a few per mille. Same passive on Moonflow (EffectSpellClassMask[0] 131072 = SpellFamilyFlags[0]). Every cast is a critical heal (force_crit spell). ",
+      "player_spell_power": 20000,
+      "force_crit": "spell"
+    },
+    {
+      "spell": 704343,
+      "name": "Full Cycle (control: no cost change without the New Moon aura)",
+      "kind": "metric_delta",
+      "variant": "new_moon_control",
+      "label_suffix": "new_moon_control",
+      "quote": "New Moon: Cost reduced by $s3%.",
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 801990,
+      "target": "caster",
+      "measure_actor": "caster",
+      "disable_regeneration": true,
+      "cast_power": 2000,
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 1488,
+      "expected": 1488,
+      "tolerance": 2.0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "New Moon 800394 is set on the caster in both phases, the mana is set to 2000 before each Hand of Elune cast and 704343 is learned between them: the cost is 20 percent of 2564 = 512.8 without the passive (reads 1488 after), and 10 percent less is 461.5 (2000 - 461.5 = 1538.5 if the percent applies to the cost) or 256.4 (1743.6 if it is ten points of the 20 percent share). ",
+      "gate_spell": 704343,
+      "cast_in_before": true
     }
   ],
   "player_observations": [],
