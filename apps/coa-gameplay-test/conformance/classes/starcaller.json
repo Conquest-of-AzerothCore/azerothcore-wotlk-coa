@@ -11359,8 +11359,9 @@
       "applied_aura": 804378,
       "cast_spell": 563725,
       "cast_target": "dummy",
-      "read_after_ms": 2400,
-      "observe_source": "Scattered Stars 804378: DurationIndex 9 = 30000 ms (SpellDuration.dbc, $804378d), StackAmount 4 ($804378u), applied to the target by Stars() through a cast of 804378 (AscensionStarcaller.cpp:209-215). Arrow of the Goddess 563725 (2000 ms cast, Speed 60, RecoveryTime 60000, reset before each cast) applies one star per enemy hit (Abilities.cpp OnSpellHitResult star roots). A real cast at the dummy 10 yd away (about 167 ms of travel after the 2000 ms cast); the aura is read absent before the cast and the expiry pair is timed from it around 30000 ms."
+      "read_after_ms": 2800,
+      "observe_source": "Scattered Stars 804378: DurationIndex 9 = 30000 ms (SpellDuration.dbc, $804378d), StackAmount 4 ($804378u), applied to the target by Stars() through a cast of 804378 (AscensionStarcaller.cpp:209-215). Arrow of the Goddess 563725 (2000 ms cast, Speed 60, RecoveryTime 60000, reset before each cast) applies one star per enemy hit (Abilities.cpp OnSpellHitResult star roots). A real cast at the dummy 10 yd away (about 167 ms of travel after the 2000 ms cast); T4-1 (ADR 1453): read_after_ms 2800 = ranged-slot cast (2500 ms incl. +500 CalcCastTime, USES_RANGED_SLOT) + travel (10 yd at Speed 60, about 167 ms) + about 133 ms, below the bound 3000; the aura is read absent before the cast and the expiry pair is timed from it around 30000 ms.",
+      "ranged_slot_cast": true
     },
     {
       "kind": "metric_delta",
@@ -24437,6 +24438,819 @@
       "learn": [
         802682
       ]
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel fixed",
+      "target": "dummy",
+      "target_entry": 26222,
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 805356,
+      "name": "Aspect of the Huntress (the Auto Shot that procs the drain deals this damage)",
+      "variant": "drain_swing",
+      "label_suffix": "drain_swing",
+      "quote": "drain the target's mana equal to $s1% of the damage dealt",
+      "trigger_spell": 75,
+      "cast_in_before": false,
+      "measure_actor": "caster",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 75,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          805356,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "forced_roll": 805356,
+      "player_ranged_attack_power": 20000,
+      "before_expected": 0,
+      "expected": 1960,
+      "wait_ms": 1700,
+      "observe_source": "Aspect of the Huntress 805356 Effect[0] aura 354 ASCENSION_PROC_PERCENT_EVENT BasePoints 24 + 1 = 25 ($s1), Effect[1] aura 42 PROC_TRIGGER_SPELL 804378, Effect[2] MOD_DAMAGE_PERCENT_DONE -25 ($s3); Aspect() (AscensionStarcaller.cpp:263-285) issues Copy(805357, damage / 4) on an auto attack proc, 805357 being a SPELL_EFFECT_POWER_DRAIN on TARGET_UNIT_TARGET_ENEMY. Sister of drain_amount: the same configuration (Sentinel fixed bow 18482 106.607-106.607, ranged attack power fixture 20000, 823764 and Thundering Strikes 16255 held at -100 percent, Twilight Cryomancer 26222, Aspect aura set on the caster with its roll forced) reads the damage of the one Auto Shot 75 hit after the Aspect applies its -25 percent: 1960."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel fixed",
+      "target": "dummy",
+      "target_entry": 26222,
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 25,
+      "spell": 805356,
+      "name": "Aspect of the Huntress (the proc drains a quarter of the damage dealt from the target mana)",
+      "variant": "drain_amount",
+      "label_suffix": "drain_amount",
+      "quote": "drain the target's mana equal to $s1% of the damage dealt",
+      "trigger_spell": 75,
+      "cast_in_before": false,
+      "measure_actor": "dummy",
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          805356,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "forced_roll": 805356,
+      "player_ranged_attack_power": 20000,
+      "before_expected": 6229,
+      "expected": 5739,
+      "wait_ms": 1700,
+      "observe_source": "Aspect of the Huntress 805356 Effect[0] aura 354 ASCENSION_PROC_PERCENT_EVENT BasePoints 24 + 1 = 25 ($s1), Effect[1] aura 42 PROC_TRIGGER_SPELL 804378, Effect[2] MOD_DAMAGE_PERCENT_DONE -25 ($s3); Aspect() (AscensionStarcaller.cpp:263-285) issues Copy(805357, damage / 4) on an auto attack proc, 805357 being a SPELL_EFFECT_POWER_DRAIN on TARGET_UNIT_TARGET_ENEMY. The target is Twilight Cryomancer 26222 (6229 mana). Same configuration as drain_swing, whose Auto Shot hit deals 1960: the drain is floor(1960 / 4) = 490, so the target reads 6229 before and 5739 after, within the creature regeneration of the wait."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel fixed",
+      "target": "dummy",
+      "target_entry": 26222,
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 805356,
+      "name": "Aspect of the Huntress (one Auto Shot proc casts exactly one drain)",
+      "variant": "drain_count",
+      "label_suffix": "drain_count",
+      "quote": "drain the target's mana equal to $s1% of the damage dealt",
+      "trigger_spell": 75,
+      "cast_in_before": false,
+      "measure_actor": "caster",
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 805357
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          805356,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "forced_roll": 805356,
+      "player_ranged_attack_power": 20000,
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1700,
+      "observe_source": "Aspect of the Huntress 805356 Effect[0] aura 354 ASCENSION_PROC_PERCENT_EVENT BasePoints 24 + 1 = 25 ($s1), Effect[1] aura 42 PROC_TRIGGER_SPELL 804378, Effect[2] MOD_DAMAGE_PERCENT_DONE -25 ($s3); Aspect() (AscensionStarcaller.cpp:263-285) issues Copy(805357, damage / 4) on an auto attack proc, 805357 being a SPELL_EFFECT_POWER_DRAIN on TARGET_UNIT_TARGET_ENEMY. Same configuration as drain_swing: exactly one cast of 805357 for the one forced Auto Shot proc."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 805356,
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "void_on_cast_failure": true,
+      "tolerance": 0,
+      "cast_power": 2000,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "trigger_spell": 805357,
+      "gate_spell": 805356,
+      "gate_cast": true,
+      "attack_swings": 1,
+      "forced_roll": 805356,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "name": "Aspect of the Huntress (a proc applies one Scattered Star)",
+      "variant": "star_applied",
+      "label_suffix": "star_applied",
+      "quote": "and apply Scattered Stars",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804378,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "Aspect of the Huntress 805356 Effect[1] aura 42 PROC_TRIGGER_SPELL 804378 and Aspect() (AscensionStarcaller.cpp:263-285) apply one Scattered Star 804378 owned by the caster to the target on each proc. The Aspect aura is cast by the harness (gate_cast), its chance forced (forced_roll, +1000% on the chance modifier), one auto attack swing at the dummy. Stacks of 804378 on the dummy read 0 in the control phase (no Aspect cast) and 1 after one proc."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 707639,
+      "name": "Starfire Power (Huntress Shot applies two Scattered Stars under Drawstring of Elune)",
+      "variant": "extra_star_huntress",
+      "label_suffix": "extra_star_huntress",
+      "quote": "@s:803573:0@",
+      "trigger_spell": 680589,
+      "cast_power": 2000,
+      "after_auras": [
+        [
+          801975,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 4000,
+      "measure_actor": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804378,
+        "caster": "caster"
+      },
+      "cast_in_before": false,
+      "before_expected": 0,
+      "expected": 2,
+      "observe_source": "Drawstring of Elune 801975 (the aura Starfire Power 707639 grants through 807673 on a Starfire Shot proc, 20 percent; the grant itself is judged by starfire_power_rate) is set on the caster as the precondition. AscensionStarcallerAbilities.cpp:320-321: while 801975 is on the caster a hit of a Huntress Shot or Starcall (680220 / 800497 families) calls Stars(player, target) once more; Effect[1] aura 107 ADD_FLAT_MODIFIER SPELLMOD_RANGE (misc 5) BasePoints 4 + 1 = +5 yd on the class mask of the ranged abilities. One real Huntress Shot 680589 at the dummy: 0 stars before (no cast), 2 after with the aura (the 1 star of the plain hit, proven by apply_star of 680589, plus the additional one).",
+      "void_on_cast_failure": true
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 707639,
+      "name": "Starfire Power (Starcall applies two Scattered Stars under Drawstring of Elune)",
+      "variant": "extra_star_starcall",
+      "label_suffix": "extra_star_starcall",
+      "quote": "@s:803573:0@",
+      "trigger_spell": 302569,
+      "cast_power": 2000,
+      "after_auras": [
+        [
+          801975,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 3200,
+      "measure_actor": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804378,
+        "caster": "caster"
+      },
+      "cast_in_before": false,
+      "before_expected": 0,
+      "expected": 2,
+      "observe_source": "Drawstring of Elune 801975 (the aura Starfire Power 707639 grants through 807673 on a Starfire Shot proc, 20 percent; the grant itself is judged by starfire_power_rate) is set on the caster as the precondition. AscensionStarcallerAbilities.cpp:320-321: while 801975 is on the caster a hit of a Huntress Shot or Starcall (680220 / 800497 families) calls Stars(player, target) once more; Effect[1] aura 107 ADD_FLAT_MODIFIER SPELLMOD_RANGE (misc 5) BasePoints 4 + 1 = +5 yd on the class mask of the ranged abilities. One real Starcall 302569 at the dummy (the star lands about 2000 ms after the cast): 0 stars before (no cast), 2 after with the aura (1 plain star, proven by star_cap_below of 302569, plus the additional one).",
+      "void_on_cast_failure": true
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 50,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 707639,
+      "name": "Starfire Power (Huntress Shot at 50 yd is out of range without Drawstring of Elune and in range with it)",
+      "variant": "range_extended",
+      "label_suffix": "range_extended",
+      "quote": "@s:803573:0@",
+      "trigger_spell": 680589,
+      "cast_power": 2000,
+      "after_auras": [
+        [
+          801975,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "caster",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 680589
+      },
+      "wait_ms": 4000,
+      "before_expected": 97,
+      "expected": 0,
+      "observe_source": "Drawstring of Elune 801975 (the aura Starfire Power 707639 grants through 807673 on a Starfire Shot proc, 20 percent; the grant itself is judged by starfire_power_rate) is set on the caster as the precondition. AscensionStarcallerAbilities.cpp:320-321: while 801975 is on the caster a hit of a Huntress Shot or Starcall (680220 / 800497 families) calls Stars(player, target) once more; Effect[1] aura 107 ADD_FLAT_MODIFIER SPELLMOD_RANGE (misc 5) BasePoints 4 + 1 = +5 yd on the class mask of the ranged abilities. Huntress Shot 680589 (RangeIndex 113, Hunter Range 30 yd, +15 yd from Starcaller Range Passive 805527 learned at login) at the dummy 50 yd away: SPELL_FAILED_OUT_OF_RANGE (97) without the aura; with it the cast goes through (0). Probe of the bracket (discovery q03): at 47 yd no refusal either way, at 49 and 51 yd refused without and accepted with, at 53 yd refused with and without."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 55,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 707639,
+      "name": "Starfire Power (Huntress Shot at 55 yd stays out of range with Drawstring of Elune)",
+      "variant": "range_capped",
+      "label_suffix": "range_capped",
+      "quote": "@s:803573:0@",
+      "trigger_spell": 680589,
+      "cast_power": 2000,
+      "after_auras": [
+        [
+          801975,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "caster",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 680589
+      },
+      "wait_ms": 4000,
+      "before_expected": 97,
+      "expected": 97,
+      "observe_source": "Drawstring of Elune 801975 (the aura Starfire Power 707639 grants through 807673 on a Starfire Shot proc, 20 percent; the grant itself is judged by starfire_power_rate) is set on the caster as the precondition. AscensionStarcallerAbilities.cpp:320-321: while 801975 is on the caster a hit of a Huntress Shot or Starcall (680220 / 800497 families) calls Stars(player, target) once more; Effect[1] aura 107 ADD_FLAT_MODIFIER SPELLMOD_RANGE (misc 5) BasePoints 4 + 1 = +5 yd on the class mask of the ranged abilities. Huntress Shot 680589 (RangeIndex 113, Hunter Range 30 yd, +15 yd from Starcaller Range Passive 805527 learned at login) at the dummy 55 yd away: SPELL_FAILED_OUT_OF_RANGE (97) without the aura; with it the cast is still refused (97), the extension is no larger than stated. Probe of the bracket (discovery q03): at 47 yd no refusal either way, at 49 and 51 yd refused without and accepted with, at 53 yd refused with and without."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 3,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0.02,
+      "spell": 800501,
+      "name": "Stellar Drift (nearby enemies are slowed by 50 percent)",
+      "variant": "slow_rate",
+      "label_suffix": "slow_rate",
+      "quote": "slowing the movement speed of all nearby enemies by $802773s1%",
+      "trigger_spell": 800501,
+      "cast_power": 2000,
+      "cast_in_before": false,
+      "measure_actor": "dummy",
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.142857,
+      "expected": 0.571429,
+      "wait_ms": 1000,
+      "observe_source": "Stellar Drift 800501: Effect[0] aura 23 PERIODIC_TRIGGER_SPELL 800500 with amplitude 3000 ms (DurationIndex 27 = 3000 ms, $d), Effect[1] TRIGGER_SPELL 802773 on TARGET_SRC_CASTER (radius index 14, 8 yd): 802773 Effect[0] aura 33 MOD_DECREASE_SPEED BasePoints -51 + 1 = -50 percent ($802773s1), DurationIndex 27 (3000 ms); 800500 is SPELL_EFFECT_KNOCK_BACK 98 (EffectBasePoints 99, MiscValue 240) on the same targeting, cast by the periodic tick at the expiry of the aura. A hostile creature 3 yd from the caster: its run speed rate reads 1.142857 before (the creature_template speed_run default) and half of it one second after a real cast of 800501."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 3,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 800501,
+      "name": "Stellar Drift (the slow is on the enemy 2.5 sec after the cast)",
+      "variant": "slow_present",
+      "label_suffix": "slow_present",
+      "quote": "for $d.",
+      "trigger_spell": 800501,
+      "cast_power": 2000,
+      "cast_in_before": false,
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 802773
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 2500,
+      "observe_source": "Stellar Drift 800501: Effect[0] aura 23 PERIODIC_TRIGGER_SPELL 800500 with amplitude 3000 ms (DurationIndex 27 = 3000 ms, $d), Effect[1] TRIGGER_SPELL 802773 on TARGET_SRC_CASTER (radius index 14, 8 yd): 802773 Effect[0] aura 33 MOD_DECREASE_SPEED BasePoints -51 + 1 = -50 percent ($802773s1), DurationIndex 27 (3000 ms); 800500 is SPELL_EFFECT_KNOCK_BACK 98 (EffectBasePoints 99, MiscValue 240) on the same targeting, cast by the periodic tick at the expiry of the aura. The slow 802773 on the dummy 2500 ms after a real cast of 800501 (the cast starts it within about 100 ms): present, the 3000 ms of $d not yet elapsed."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 3,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 800501,
+      "name": "Stellar Drift (the slow is gone from the enemy 3.6 sec after the cast)",
+      "variant": "slow_gone",
+      "label_suffix": "slow_gone",
+      "quote": "for $d.",
+      "trigger_spell": 800501,
+      "cast_power": 2000,
+      "cast_in_before": false,
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 802773
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 3600,
+      "observe_source": "Stellar Drift 800501: Effect[0] aura 23 PERIODIC_TRIGGER_SPELL 800500 with amplitude 3000 ms (DurationIndex 27 = 3000 ms, $d), Effect[1] TRIGGER_SPELL 802773 on TARGET_SRC_CASTER (radius index 14, 8 yd): 802773 Effect[0] aura 33 MOD_DECREASE_SPEED BasePoints -51 + 1 = -50 percent ($802773s1), DurationIndex 27 (3000 ms); 800500 is SPELL_EFFECT_KNOCK_BACK 98 (EffectBasePoints 99, MiscValue 240) on the same targeting, cast by the periodic tick at the expiry of the aura. The slow 802773 on the dummy 3600 ms after a real cast of 800501: gone, the 3000 ms of $d elapsed. Paired with slow_present, which reads it present at 2500 ms."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 3,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 800501,
+      "name": "Stellar Drift (the knockback is not cast before the slow ends)",
+      "variant": "knock_early",
+      "label_suffix": "knock_early",
+      "quote": "you knock back all nearby enemies a great distance",
+      "trigger_spell": 800501,
+      "cast_power": 2000,
+      "cast_in_before": false,
+      "measure_actor": "caster",
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 800500
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 2500,
+      "observe_source": "Stellar Drift 800501: Effect[0] aura 23 PERIODIC_TRIGGER_SPELL 800500 with amplitude 3000 ms (DurationIndex 27 = 3000 ms, $d), Effect[1] TRIGGER_SPELL 802773 on TARGET_SRC_CASTER (radius index 14, 8 yd): 802773 Effect[0] aura 33 MOD_DECREASE_SPEED BasePoints -51 + 1 = -50 percent ($802773s1), DurationIndex 27 (3000 ms); 800500 is SPELL_EFFECT_KNOCK_BACK 98 (EffectBasePoints 99, MiscValue 240) on the same targeting, cast by the periodic tick at the expiry of the aura. Casts of the knockback 800500 by the caster 2500 ms after a real cast of 800501: none, the periodic tick (3000 ms) has not fired."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 3,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 800501,
+      "name": "Stellar Drift (the knockback is cast when the slow ends)",
+      "variant": "knock_cast",
+      "label_suffix": "knock_cast",
+      "quote": "you knock back all nearby enemies a great distance",
+      "trigger_spell": 800501,
+      "cast_power": 2000,
+      "cast_in_before": false,
+      "measure_actor": "caster",
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 800500
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 3600,
+      "observe_source": "Stellar Drift 800501: Effect[0] aura 23 PERIODIC_TRIGGER_SPELL 800500 with amplitude 3000 ms (DurationIndex 27 = 3000 ms, $d), Effect[1] TRIGGER_SPELL 802773 on TARGET_SRC_CASTER (radius index 14, 8 yd): 802773 Effect[0] aura 33 MOD_DECREASE_SPEED BasePoints -51 + 1 = -50 percent ($802773s1), DurationIndex 27 (3000 ms); 800500 is SPELL_EFFECT_KNOCK_BACK 98 (EffectBasePoints 99, MiscValue 240) on the same targeting, cast by the periodic tick at the expiry of the aura. Casts of the knockback 800500 by the caster 3600 ms after a real cast of 800501: exactly one, after the 3000 ms of $d."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 3,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 10.0,
+      "spell": 800501,
+      "name": "Stellar Drift (the enemy ends up far from the caster)",
+      "variant": "knock_distance",
+      "label_suffix": "knock_distance",
+      "quote": "you knock back all nearby enemies a great distance",
+      "trigger_spell": 800501,
+      "cast_power": 2000,
+      "cast_in_before": false,
+      "measure_actor": "caster",
+      "metric": "distance_2d",
+      "fields": {
+        "target": "dummy"
+      },
+      "before_expected": 3.0,
+      "expected": 27.9,
+      "wait_ms": 6000,
+      "after_at_least": 18,
+      "observe_source": "Stellar Drift 800501: Effect[0] aura 23 PERIODIC_TRIGGER_SPELL 800500 with amplitude 3000 ms (DurationIndex 27 = 3000 ms, $d), Effect[1] TRIGGER_SPELL 802773 on TARGET_SRC_CASTER (radius index 14, 8 yd): 802773 Effect[0] aura 33 MOD_DECREASE_SPEED BasePoints -51 + 1 = -50 percent ($802773s1), DurationIndex 27 (3000 ms); 800500 is SPELL_EFFECT_KNOCK_BACK 98 (EffectBasePoints 99, MiscValue 240) on the same targeting, cast by the periodic tick at the expiry of the aura. The knockback derives speedXY 24 and speedZ 10 from MiscValue 240 (Spell::EffectKnockBack), an arc of about 24.9 yd (the merged scenario starcaller-stellar-drift-knockback.json). The 2D distance between the caster and the dummy reads 3 before the cast and at least 18 yd 6000 ms after it."
+    },
+    {
+      "spell": 706572,
+      "kind": "hit_ratio",
+      "name": "Tyrande's Guidance (the critical damage bonus reaches Starfire Barrage)",
+      "variant": "crit_barrage",
+      "label_suffix": "crit_barrage",
+      "quote": "Increases the critical damage dealt by Starfire Shot and Lunar Lance by $s1%.",
+      "observe_spell": 802682,
+      "cast_power": 2000,
+      "weapon_set": "Sentinel",
+      "dummy_distance": 20,
+      "cast_wait_ms": 3500,
+      "void_on_cast_failure": true,
+      "target_auras": [
+        [
+          804378,
+          1
+        ]
+      ],
+      "force_crit": "weapon",
+      "critical": true,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            572319,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            706572,
+            1
+          ],
+          [
+            572319,
+            1
+          ]
+        ]
+      },
+      "trials": 40,
+      "parts": 8,
+      "expected": 1.075,
+      "expected_source": "706572 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 15 (SPELLMOD_CRIT_DAMAGE_BONUS) BasePoints 14 + 1 = 15% ($s1), class mask words 2048 / 33554432 (Starfire Shot, Lunar Lance). Expected 1.075 = the engine reading of owner ruling Q-r1b-1 (Templar Legacy of the Silver Hand 806522, same aura 108 op 15, applied by every finished class; mentor M11-1): the modifier grows the critical bonus (crit_bonus = crit_damage - damage, Unit.cpp:1834-1838, int32 at Unit.cpp:1815) by 15%, so a x2 critical hit becomes x2.15, a ratio of 1.075 of the whole critical hit. The other reading, the whole critical hit +15% (ratio 1.15, the Ranger ruling Q-rg-9 whole_crit on Dastardly 706483, a whole-total mechanism), is not the one judged here. Lunar Lance 801132 and Starfire Shot 804469 are DmgClass 3: force_crit 'weapon' (T4-4, ADR 1456) forces the melee and ranged crit. A star on the dummy before every cast; critical hits only.",
+      "learn": [
+        802682
+      ],
+      "observe_source": "Starfire Barrage 802682 (SpellFamilyFlags 2048 / 512 / 0) shares the Starfire Shot flag 2048 (SpellFamilyFlags 2048 / 0 / 0): every aura 107 / 108 modifier of Starfire Shot whose class mask holds 2048 reaches it, among them Tyrande's Guidance 706572 (Effect[0] aura 108 SPELLMOD_CRIT_DAMAGE_BONUS 15 percent, class mask 2048 / 33554432), Celestial Prowess 561206 (critical chance), Tyrande's Vigilance 680801 (cast time) and the range passives 805527 / 807965. The text 'Scales with modifiers to Starfire Shot' is read through the critical damage modifier: forced weapon critical hits of Starfire Barrage with 706572 against without it, judged at the engine reading 1.075 of Q-r1b-1 (crit_starfire). Barrage needs Starfire Barrage 572319 on the caster (AscensionStarcallerAbilities.cpp:167), set in both arms with its spell learned."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 520739,
+      "name": "Trueshot (restores 8% maximum mana per star, energize events)",
+      "variant": "mana_per_star_count",
+      "label_suffix": "mana_per_star_count",
+      "quote": "Consumes Scattered Stars",
+      "trigger_spell": 520739,
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          804378,
+          3,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "metric": "spell_energize_count",
+      "fields": {
+        "spell": 804994,
+        "power": 0
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "wait_ms": 5000,
+      "cast_in_before": false,
+      "observe_source": "Trueshot 520739 carries the Consume clause of the tooltip. Clause \"restores $804994s2% maximum mana for each Scattered Star\" (embedded @s:804716:0@); quote shortened to a tooltip substring. Consume() energizes floor(maxMana x 0.08f) per star under 804994 (AscensionStarcaller.cpp:233); Reference character maximum mana 2564 (max_power read in the same fixture, prove p05). floor(2564 x 0.08f) = 205, three stars = 615. Event count variant (G4 of M-15): the number of energizes of 804994 is read as spell_energize_count, 3 expected from the DBC and the code for the one cast."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 804469,
+      "name": "Starfire Shot (restores 8% maximum mana per star, energize events)",
+      "variant": "mana_per_star_count",
+      "label_suffix": "mana_per_star_count",
+      "quote": "Consumes Scattered Stars",
+      "trigger_spell": 804469,
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          804378,
+          3,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "metric": "spell_energize_count",
+      "fields": {
+        "spell": 804994,
+        "power": 0
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "wait_ms": 5000,
+      "cast_in_before": false,
+      "observe_source": "Starfire Shot 804469 starts Consume Scattered Stars 804716. Clause \"restores $804994s2% maximum mana for each Scattered Star\" (embedded @s:804716:0@); quote shortened to a tooltip substring. Consume() energizes floor(maxMana x 0.08f) per star under 804994 (AscensionStarcaller.cpp:233); Reference character maximum mana 2564 (max_power read in the same fixture, prove p05). floor(2564 x 0.08f) = 205, three stars = 615. Event count variant (G4 of M-15): the number of energizes of 804994 is read as spell_energize_count, 3 expected from the DBC and the code for the one cast."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 502339,
+      "name": "Lunar Lance (restores 8% maximum mana per star, energize events)",
+      "variant": "mana_per_star_count",
+      "label_suffix": "mana_per_star_count",
+      "quote": "Consumes Scattered Stars",
+      "trigger_spell": 502339,
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          804378,
+          3,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "metric": "spell_energize_count",
+      "fields": {
+        "spell": 804994,
+        "power": 0
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "wait_ms": 5000,
+      "cast_in_before": false,
+      "observe_source": "Lunar Lance 502339 carries the Consume clause of the tooltip. Clause \"restores $804994s2% maximum mana for each Scattered Star\" (embedded @s:804716:0@); quote shortened to a tooltip substring. Consume() energizes floor(maxMana x 0.08f) per star under 804994 (AscensionStarcaller.cpp:233); Reference character maximum mana 2564 (max_power read in the same fixture, prove p05). floor(2564 x 0.08f) = 205, three stars = 615. Event count variant (G4 of M-15): the number of energizes of 804994 is read as spell_energize_count, 3 expected from the DBC and the code for the one cast."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 574348,
+      "name": "Celestial Shot (consuming a star restores 40% more mana, energize events)",
+      "variant": "mana_effectiveness_count",
+      "label_suffix": "mana_effectiveness_count",
+      "quote": "Increases the effectiveness of consuming",
+      "trigger_spell": 804469,
+      "gate_spell": 574348,
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "metric": "spell_energize_count",
+      "fields": {
+        "spell": 804994,
+        "power": 0
+      },
+      "before_expected": 1,
+      "expected": 2,
+      "wait_ms": 5000,
+      "cast_power": 2000,
+      "observe_source": "574348 Effect[1] aura 108 BasePoints 39 + 1 = 40% ($s2). Consume() multiplies the star's mana by 1 + Amount(574348, effect 1) / 100 (AscensionStarcaller.cpp:Consume): one star consumed by a real Starfire Shot gives floor(2564 x 0.08f) = 205 mana without the passive (reference maximum mana 2564) and floor(2564 x 0.08f x 1.4) = 287 with it; the energize total of 804994 is cumulative: 205 before the learn, 205 + 287 = 492 after. One star is set on the dummy before each cast (precondition fixture). Event count variant (G4 of M-15): the number of energizes of 804994 is read as spell_energize_count, 2 expected from the DBC and the code (cumulative over the two casts of the entry: 1 event before the learn, 1 more after it)."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 803925,
+      "name": "Moon Arrow (restores 10% of maximum mana, energize events)",
+      "variant": "mana_pct_count",
+      "label_suffix": "mana_pct_count",
+      "quote": "restoring $s2% of your maximum mana plus $s3",
+      "trigger_spell": 803925,
+      "cast_power": 100,
+      "measure_actor": "caster",
+      "metric": "spell_energize_count",
+      "fields": {
+        "spell": 804096,
+        "power": 0
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 5000,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Moon Arrow 803925 Effect[1] TRIGGER_SPELL_WITH_VALUE 804096 (ENERGIZE_PCT) with BasePoints 9 + 1 = 10 percent ($s2) and Effect[2] 804155 (ENERGIZE) with BasePoints 80 + 1 = 81 ($s3) (DBC); reference character maximum mana 2564 (max_power read in the value scenario of the class, prove p05): 10 percent = 256.4. The energize of the triggered spell read on the caster over one cast at the dummy, Moon Arrow costs energy (PowerType 3, 40), energy set to its 100 maximum. Expected 10 percent of 2564 (256.4 truncated or rounded, tolerance 1). Event count variant (G4 of M-15): the number of energizes of 804096 is read as spell_energize_count, 1 expected from the DBC and the code for the one cast."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 803925,
+      "name": "Moon Arrow (restores a flat 81 mana, energize events)",
+      "variant": "mana_flat_count",
+      "label_suffix": "mana_flat_count",
+      "quote": "restoring $s2% of your maximum mana plus $s3",
+      "trigger_spell": 803925,
+      "cast_power": 100,
+      "measure_actor": "caster",
+      "metric": "spell_energize_count",
+      "fields": {
+        "spell": 804155,
+        "power": 0
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 5000,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Moon Arrow 803925 Effect[1] TRIGGER_SPELL_WITH_VALUE 804096 (ENERGIZE_PCT) with BasePoints 9 + 1 = 10 percent ($s2) and Effect[2] 804155 (ENERGIZE) with BasePoints 80 + 1 = 81 ($s3) (DBC); reference character maximum mana 2564 (max_power read in the value scenario of the class, prove p05): 10 percent = 256.4. The energize of the triggered spell read on the caster over one cast at the dummy, Moon Arrow costs energy (PowerType 3, 40), energy set to its 100 maximum. Expected 80 + 1 = 81. Event count variant (G4 of M-15): the number of energizes of 804155 is read as spell_energize_count, 1 expected from the DBC and the code for the one cast."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 524638,
+      "name": "Ishnu-alah (Moon Arrow restores an additional 4% of maximum mana, energize events)",
+      "variant": "mana_extra_count",
+      "label_suffix": "mana_extra_count",
+      "quote": "Moon Arrow restores an additional $s1% of your maximum mana",
+      "trigger_spell": 803925,
+      "cast_power": 100,
+      "measure_actor": "caster",
+      "metric": "spell_energize_count",
+      "fields": {
+        "spell": 804096,
+        "power": 0
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 5000,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Ishnu-alah 524638 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 23 BasePoints 3 + 1 = 4 percent ($s1). Moon Arrow 803925 restores 10 percent of maximum mana through 804096 (BasePoints 9 + 1); with 524638 known 14 percent of the reference character's 2564 maximum mana (358.96, tolerance 1; the plain 10 percent, 256, is the mana_pct entry of 803925). Energize of 804096 over one cast at the dummy after the passive is learned, none before. Event count variant (G4 of M-15): the number of energizes of 804096 is read as spell_energize_count, 1 expected from the DBC and the code for the one cast."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 704739,
+      "name": "Starfire Barrage (the extra damage applies a Scattered Star on each of its 6 ticks)",
+      "variant": "barrage_star_count",
+      "label_suffix": "barrage_star_count",
+      "quote": "@s:802682:0@",
+      "trigger_spell": 802682,
+      "learn": [
+        802682
+      ],
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "measure_actor": "dummy",
+      "metric": "aura_apply_count",
+      "fields": {
+        "spell": 804378
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          572319,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 6,
+      "wait_ms": 6500,
+      "observe_source": "Starfire Barrage 802682 Effect[2] TRIGGER_SPELL 803264 (aura 3 PERIODIC_DAMAGE, EffectAmplitude 500 ms, DurationIndex 27 = 3000 ms: 6 ticks); every tick casts Stars(player, target) (AscensionStarcallerMechanics.cpp:33-39). 802682 has no TargetAuraSpell and no cost; the class script allows it only while Starfire Barrage 572319 is on the caster (AscensionStarcallerAbilities.cpp:167), so 572319 is set on the caster as the precondition fixture in both phases. One real Barrage at the dummy with 823764 on the caster: the number of applications of Scattered Stars 804378 on the dummy over the whole 3000 ms of 803264 is 6, one per 500 ms tick and none from the impact, none in the phase that casts nothing."
     }
   ],
   "player_observations": [],
