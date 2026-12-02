@@ -34,6 +34,7 @@ CHARGE_LINK = ('SpellCharges', (2, 8), struct.Struct('<2I'))
 CHARGE_CATEGORY = ('SpellChargesCategory', (3, 12), struct.Struct('<3I'))
 OWNED_METRICS = ('owned_creature_spell_cast_count', *CREATURE_MELEE_METRICS)
 ENTRY_ONLY_METRICS = ('owned_creature_summon_count', *CREATURE_MELEE_METRICS)
+SUMMED_TRIAL_METRIC = 'spell_damage_count'
 TARGETS = (TARGET, CASTER)
 EDGES = ('start trials', 'start events', 'end trials', 'end events')
 RATING_FIXTURES = ('spell_hit_rating', 'spell_crit_rating', 'melee_crit_rating', 'ranged_crit_rating',
@@ -53,6 +54,7 @@ class Read:
     entry: int | None
     target: str | None
     periodic: bool | None
+    also_spells: tuple[int, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -74,6 +76,7 @@ class ChargeSlots:
     spell: int
     spend: int
     power: int | None
+    target_auras: tuple[tuple[int, int], ...] = ()
 
 
 @dataclass(frozen=True)
@@ -215,19 +218,42 @@ def read_of(entry: dict, allowed: tuple[str, ...], role: str, spell: int) -> Rea
         raise ValueError(f'{spell} {KIND} {role} metric {metric} needs the owned creature entry')
     if read.periodic is not None and metric != 'spell_damage_count':
         raise ValueError(f'{spell} {KIND} {role} filters periodic events of spell_damage_count only')
+    if 'also_spells' in entry:
+        return replace(read, also_spells=also_spells_of(entry['also_spells'], read, role, spell))
     return read
+
+
+def also_spells_of(raw, read: Read, role: str, spell: int) -> tuple[int, ...]:
+    if (role != 'trial' or read.metric != SUMMED_TRIAL_METRIC or not isinstance(raw, list) or not raw
+            or any(type(item) is not int or item < 1 for item in raw) or len(set(raw)) != len(raw)
+            or read.spell in raw):
+        raise ValueError(f'{spell} {KIND} {role} also_spells is a list of other distinct spell ids summed into a '
+                         f'{SUMMED_TRIAL_METRIC} trial read, not {raw!r}')
+    return tuple(raw)
+
+
+def also_label(label: str, spell: int) -> str:
+    return f'{label} {spell}'
+
+
+def also_key(edge: str) -> str:
+    return f'{edge} also trials'
 
 
 def charge_slots_of(entry: dict) -> ChargeSlots | None:
     raw = entry.get('charge_slots')
     if raw is None:
         return None
-    if set(raw) - {'spell', 'spend', 'power'} or any(
+    auras = raw.get('target_auras', [])
+    if set(raw) - {'spell', 'spend', 'power', 'target_auras'} or any(
             type(raw.get(key)) is not int or raw[key] < 1 for key in ('spell', 'spend')) or (
-            raw.get('power') is not None and (type(raw['power']) is not int or raw['power'] < 0)):
-        raise ValueError(f'{entry["spell"]} {KIND} charge_slots is {{"spell", "spend" (positive), "power" (optional)}}, '
-                         f'not {raw!r}')
-    return ChargeSlots(raw['spell'], raw['spend'], raw.get('power'))
+            raw.get('power') is not None and (type(raw['power']) is not int or raw['power'] < 0)) or (
+            not isinstance(auras, list) or any(not isinstance(item, list) or len(item) != 2
+                                               or any(type(value) is not int or value < 1 for value in item)
+                                               for item in auras)):
+        raise ValueError(f'{entry["spell"]} {KIND} charge_slots is {{"spell", "spend" (positive), "power" (optional), '
+                         f'"target_auras" (optional [[aura, stacks], ...])}}, not {raw!r}')
+    return ChargeSlots(raw['spell'], raw['spend'], raw.get('power'), tuple((aura, stacks) for aura, stacks in auras))
 
 
 def charge_record(records: Records, spell: int) -> tuple[int, int]:
@@ -315,6 +341,9 @@ def flat_chance_spec(entry: dict) -> FlatChanceSpec:
                     or spec.trials_per_cycle > spec.charge_slots.spend):
         raise ValueError(f'{spell} {KIND} charge_slots spends {spec.charge_slots.spend} charge(s) of the event spell '
                          f'once per cycle before its start read, at least trials_per_cycle')
+    if spec.trial.also_spells and spec.charge_slots is not None:
+        raise ValueError(f'{spell} {KIND} sums also_spells into the trials, which charge_slots compare with the open '
+                         f'slots of one trial spell')
     if spec.rating_bonus is not None and not spec.player_ratings:
         raise ValueError(f'{spell} {KIND} reads a rating bonus without a player_ratings fixture')
     if (spec.unlearned_setup is not None or spec.unlearned_entry is not None) and spec.setup is None:
@@ -404,6 +433,8 @@ def charge_steps(records: Records, slots: ChargeSlots, wait_ms: int) -> list[dic
     facts = facts_of(records, slots.spell)
     spend = [{'action': 'set_power', 'actor': CASTER, 'power': facts.power_type, 'value': slots.power}] \
         if slots.power is not None else []
+    spend += [{'action': 'set_aura', 'actor': CASTER, 'spell': aura, 'stacks': stacks, 'target': TARGET,
+               'caster': CASTER} for aura, stacks in slots.target_auras]
     spend += [{'action': 'cast', 'actor': CASTER, 'spell': slots.spell, 'target': TARGET},
               {'action': 'wait', 'label': 'charge', 'ms': minimum_wait_ms(records, slots.spell)}]
     return ([{'action': 'restore_charges', 'actor': CASTER, 'spell': slots.spell}] + spend * slots.spend
@@ -490,12 +521,17 @@ def arm_plan(records: Records, spec: FlatChanceSpec, role: str, cycles: int, str
             name = (role if index is None else f'{role} c{index}') + stream.suffix
             segment = {f'{edge} trials': chance_mark(spec, f'{name} {edge} trials'),
                        f'{edge} events': chance_mark(spec, f'{name} {edge} events')}
+            added = [also_label(segment[f'{edge} trials'], spell) for spell in spec.trial.also_spells]
+            if added:
+                segment[also_key(edge)] = added
             if edge == START:
                 segments.append(segment)
             else:
                 segments[position - len(streams)].update(segment)
-            out += [read_step(segment[f'{edge} trials'], spec.trial, wards.entry, stream),
-                    read_step(segment[f'{edge} events'], spec.event, wards.entry, stream)]
+            out += ([read_step(segment[f'{edge} trials'], spec.trial, wards.entry, stream)]
+                    + [read_step(label, replace(spec.trial, spell=spell), wards.entry, stream)
+                       for label, spell in zip(added, spec.trial.also_spells)]
+                    + [read_step(segment[f'{edge} events'], spec.event, wards.entry, stream)])
         if edge == END and index is not None:
             out += wards.hits(f'{role} c{index}') + wards.placement(index)
         return out
@@ -551,7 +587,7 @@ def flat_chance_scenario(class_file: dict, spec: FlatChanceSpec) -> tuple[dict, 
     healing = spec.trial.metric == 'spell_heal_count'
     damage = () if healing else tuple(dict.fromkeys(
         (spec.trigger_spell, *triggered_spells(records, spec.trigger_spell),
-         *((spec.trial.spell,) if spec.trial.metric == 'spell_damage_count' else ()))))
+         *((spec.trial.spell, *spec.trial.also_spells) if spec.trial.metric == 'spell_damage_count' else ()))))
     steps += crossing_steps(spec.isolation, streams, lambda text: chance_mark(spec, text), damage,
                             (spec.trial.spell,) if healing else ())
     if len(steps) > MAX_SCENARIO_STEPS:
@@ -578,7 +614,11 @@ def flat_chance_scenario(class_file: dict, spec: FlatChanceSpec) -> tuple[dict, 
         'contract': (f'{spec.trigger_spell} is cast at the {spec.trigger_target} in cycles '
                      f'{[step.token for step in spec.layout]}; {spec.unlearned_cycles} cycles before '
                      f'{list(spec.talents)} are learned (the unlearned control: no event) and {spec.cycles} after; a '
-                     f'trial is a {spec.trial.metric} of {spec.trial.spell}, an event a {spec.event.metric} of '
+                     f'trial is a {spec.trial.metric} of {spec.trial.spell}'
+                     + (f' or of {list(spec.trial.also_spells)} (summed trial read: a chained hit of these spells '
+                        f'rolls the chance again, so the events are judged over every landed hit)'
+                        if spec.trial.also_spells else '')
+                     + f', an event a {spec.event.metric} of '
                      f'{spec.event.spell or spec.event.entry} ({spec.events_per_proc} per proc), and the rate must '
                      f'hold {spec.chance_pct:g}% in a {interval_name(spec.parts)} inside its G-19 band'
                      + (f'; fixtures: {fixtures}' if fixtures else '')),
@@ -611,6 +651,8 @@ def flat_chance_scenario(class_file: dict, spec: FlatChanceSpec) -> tuple[dict, 
         scenario['contract'] += (f'; the caster\'s attack time of hand {spec.attack_time.hand} is read at the end of '
                                  f'the treatment arm and must be {spec.attack_time.expected_ms:g} ms within '
                                  f'{spec.attack_time.tolerance_ms:g}, else the part is not the stated arm')
+    if spec.trial.also_spells:
+        model['trial_spells'] = [spec.trial.spell, *spec.trial.also_spells]
     if spec.isolation.streams > 1:
         model.update(streams=spec.isolation.streams, isolation=isolation_bounds(steps))
     if spec.out_of_combat_control:
@@ -624,6 +666,10 @@ def flat_chance_scenario(class_file: dict, spec: FlatChanceSpec) -> tuple[dict, 
                                  f'{CHARGE_METRIC} at its start and end, within the recovery; a start read off '
                                  f'{maximum - spec.charge_slots.spend} or more trials than open slots in a cycle '
                                  f'make the part unmeasured, more restores than trials alert')
+        if spec.charge_slots.target_auras:
+            scenario['contract'] += (f'; before each spending cast the caster sets '
+                                     f'{[list(aura) for aura in spec.charge_slots.target_auras]} (spell, stacks) on '
+                                     f'the dummy, a state the spending cast needs on its target')
     expectation = Expectation(chance_mark(spec, ''), BEHAVIOUR_METRIC_DELTA, spec.spell, spec.trigger_spell, None,
                               f'{spec.chance_pct:g}% per trial', prose_rule(entry.quote, spec.spell), model)
     return timed(scenario, waited_ms(steps), MAX_ACCELERATED_SCENARIO_MS), [expectation]
@@ -640,6 +686,12 @@ def arm_counts(runs: list[Run], arm: dict, per_proc: int) -> list[tuple[float, f
                 return missing_measurement(run, segment[missing])
             trials += values['end trials'] - values['start trials']
             events += values['end events'] - values['start events']
+            for start, end in zip(segment.get(also_key('start'), ()), segment.get(also_key('end'), ())):
+                added = {label: run.values.get(label) for label in (start, end)}
+                missing = next((label for label, value in added.items() if value is None), None)
+                if missing:
+                    return missing_measurement(run, missing)
+                trials += added[end] - added[start]
         parts.append((events / per_proc, trials))
     return parts
 
