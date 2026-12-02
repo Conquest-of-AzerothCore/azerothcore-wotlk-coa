@@ -8162,6 +8162,98 @@
       "expire_ms": 500,
       "observe_source": "Warsteed 804703 Effect[2] aura 23 periodic, EffectAmplitude 3000 ms ($t3); the stacks of Path of Hellfire 804787 are read after 20000 ms of idling on the mount (the caster neither deals nor takes damage).",
       "caster_level": 20
+    },
+    {
+      "spell": 803889,
+      "name": "Hellrider (1 Demonfire: lasts 12 s)",
+      "kind": "metric_delta",
+      "variant": "duration_1_demonfire",
+      "label_suffix": "duration_1_demonfire",
+      "quote": "Increases your melee haste, movement speed, and mounted movement speed by $s1% for $d.",
+      "trigger_spell": 803889,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 803889
+      },
+      "before_expected": 0,
+      "expected": 12000,
+      "tolerance": 300,
+      "wait_ms": 100,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          500906,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Hellrider 803889 is a Demonfire spender: AscensionXorothAbilities.cpp:273-274 refuses it with SPELL_FAILED_NO_POWER without a Demonfire 500906 stack, so the lowest cast spends 1 stack (+20% per Demonfire, AscensionXorothAuras.cpp:41-42 and AscensionXorothAbilities.cpp:306-307). Hellrider DurationIndex 1 = 10000 ms; 1 Demonfire gives x1.2 = 12000 ms, read right after the cast."
+    },
+    {
+      "spell": 803889,
+      "name": "Hellrider (1 Demonfire: effect 0 reads 12 percent)",
+      "kind": "metric_delta",
+      "variant": "amount_1_demonfire",
+      "label_suffix": "amount_1_demonfire",
+      "quote": "Increases your melee haste, movement speed, and mounted movement speed by $s1% for $d.",
+      "trigger_spell": 803889,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 803889,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": 12,
+      "tolerance": 0.5,
+      "wait_ms": 100,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          500906,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Hellrider 803889 is a Demonfire spender: AscensionXorothAbilities.cpp:273-274 refuses it with SPELL_FAILED_NO_POWER without a Demonfire 500906 stack, so the lowest cast spends 1 stack (+20% per Demonfire, AscensionXorothAuras.cpp:41-42 and AscensionXorothAbilities.cpp:306-307). Hellrider Effect[0] aura 31 BasePoints 9 + 1 = 10 percent; 1 Demonfire gives x1.2 = 12."
+    },
+    {
+      "spell": 803889,
+      "name": "Hellrider (1 Demonfire: run speed rate 1.12)",
+      "kind": "metric_delta",
+      "variant": "speed_1_demonfire",
+      "label_suffix": "speed_1_demonfire",
+      "quote": "Increases your melee haste, movement speed, and mounted movement speed by $s1% for $d.",
+      "trigger_spell": 803889,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.12,
+      "tolerance": 0.005,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          500906,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Hellrider 803889 is a Demonfire spender: AscensionXorothAbilities.cpp:273-274 refuses it with SPELL_FAILED_NO_POWER without a Demonfire 500906 stack, so the lowest cast spends 1 stack (+20% per Demonfire, AscensionXorothAuras.cpp:41-42 and AscensionXorothAbilities.cpp:306-307). Hellrider Effect[0] aura 31 SPELL_AURA_MOD_INCREASE_SPEED 10 percent x1.2 = 12 percent: the run speed rate of the unmounted caster reads 1.12."
     }
   ],
   "player_observations": [],
