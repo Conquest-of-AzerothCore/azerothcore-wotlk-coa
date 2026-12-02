@@ -5835,6 +5835,10 @@
       "control": {
         "auras": [
           [
+            800841,
+            1
+          ],
+          [
             823764,
             1
           ]
@@ -5849,6 +5853,10 @@
       },
       "treatment": {
         "auras": [
+          [
+            800841,
+            1
+          ],
           [
             823764,
             1
@@ -5890,6 +5898,10 @@
       "count_primary": false,
       "auras": [
         [
+          800841,
+          1
+        ],
+        [
           823764,
           1
         ]
@@ -5898,6 +5910,10 @@
         630934
       ],
       "setup_casts": [
+        [
+          800841,
+          "caster"
+        ],
         [
           800871,
           "primary"
@@ -7057,6 +7073,12 @@
       "disable_regeneration": true,
       "phase_auras": [
         [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
           804972,
           5,
           "caster",
@@ -7087,6 +7109,12 @@
       "cast_power": 60,
       "disable_regeneration": true,
       "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
         [
           804972,
           4,
@@ -7530,6 +7558,10 @@
       "control": {
         "auras": [
           [
+            800841,
+            1
+          ],
+          [
             804972,
             1
           ],
@@ -7542,6 +7574,10 @@
       },
       "treatment": {
         "auras": [
+          [
+            800841,
+            1
+          ],
           [
             804972,
             1
@@ -7578,6 +7614,10 @@
       "control": {
         "auras": [
           [
+            800841,
+            1
+          ],
+          [
             804972,
             1
           ],
@@ -7590,6 +7630,10 @@
       },
       "treatment": {
         "auras": [
+          [
+            800841,
+            1
+          ],
           [
             804972,
             1
@@ -7621,6 +7665,10 @@
       "control": {
         "auras": [
           [
+            800841,
+            1
+          ],
+          [
             804972,
             1
           ],
@@ -7633,6 +7681,10 @@
       },
       "treatment": {
         "auras": [
+          [
+            800841,
+            1
+          ],
           [
             804972,
             1
@@ -7665,6 +7717,10 @@
       "control": {
         "auras": [
           [
+            800841,
+            1
+          ],
+          [
             804972,
             1
           ],
@@ -7677,6 +7733,10 @@
       },
       "treatment": {
         "auras": [
+          [
+            800841,
+            1
+          ],
           [
             804972,
             1
@@ -7887,7 +7947,15 @@
       "expire_ms": 25000,
       "void_on_cast_failure": true,
       "cast_power": 100,
-      "observe_source": "807601 Effect[1] aura 234 SPELL_AURA_ABILITY_PERIODIC_CRIT with a class mask on Rotfang 804977 (SpellFamilyFlags[1] 1048576; Spell.dbc). AuraEffect::CalcPeriodicCritChance gives a periodic effect a crit chance only through such an aura when the aura is applied (Ranger Lacerations 573044 precedent, SpellAuraEffects.cpp). Rotfang 804977 Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectAmplitude 3000, DurationIndex 106 = 24000 ms; 807601 Effect[0] aura 108 SPELLMOD_ACTIVATION_TIME BasePoints -21 + 1 = -20% makes the period 2400 ms, so the ticks after the learn land at 2.4, 4.8 and 7.2 s: the read 8400 ms after the cast holds 3 (a tick 9.6 s and a period 5% off read 4 or 2 at the margins). The caster's spell crit rating is forced (force_crit spell), so with the passive known when the aura is applied every tick is critical: 3 critical ticks; before the learn (control) the same forced rating gives 0 critical ticks (2 plain ticks at 3 and 6 s). expire_ms 25000 ends the first Rotfang (24000 ms) before the second cast. The caster aura Brood Mark 804972 (CasterAuraSpell of Rotfang) is set by the harness as the cast precondition. Reference search 2026-11-30 (coa-history spell, 186 logs): 807601: 0 events (passive); bindmysoul snapshot (fetched 2026-09-18, lowest trust) agrees with the tooltip; installed /srv/coa/server-data/dbc Spell.dbc governs."
+      "observe_source": "807601 Effect[1] aura 234 SPELL_AURA_ABILITY_PERIODIC_CRIT with a class mask on Rotfang 804977 (SpellFamilyFlags[1] 1048576; Spell.dbc). AuraEffect::CalcPeriodicCritChance gives a periodic effect a crit chance only through such an aura when the aura is applied (Ranger Lacerations 573044 precedent, SpellAuraEffects.cpp). Rotfang 804977 Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectAmplitude 3000, DurationIndex 106 = 24000 ms; 807601 Effect[0] aura 108 SPELLMOD_ACTIVATION_TIME BasePoints -21 + 1 = -20% makes the period 2400 ms, so the ticks after the learn land at 2.4, 4.8 and 7.2 s: the read 8400 ms after the cast holds 3 (a tick 9.6 s and a period 5% off read 4 or 2 at the margins). The caster's spell crit rating is forced (force_crit spell), so with the passive known when the aura is applied every tick is critical: 3 critical ticks; before the learn (control) the same forced rating gives 0 critical ticks (2 plain ticks at 3 and 6 s). expire_ms 25000 ends the first Rotfang (24000 ms) before the second cast. The caster aura Brood Mark 804972 (CasterAuraSpell of Rotfang) is set by the harness as the cast precondition. Reference search 2026-11-30 (coa-history spell, 186 logs): 807601: 0 events (passive); bindmysoul snapshot (fetched 2026-09-18, lowest trust) agrees with the tooltip; installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
     },
     {
       "spell": 804984,
@@ -8375,6 +8443,10 @@
       "control": {
         "auras": [
           [
+            800841,
+            1
+          ],
+          [
             823764,
             1
           ]
@@ -8382,6 +8454,10 @@
       },
       "treatment": {
         "auras": [
+          [
+            800841,
+            1
+          ],
           [
             823764,
             1
@@ -16588,7 +16664,15 @@
       "wait_ms": 22000,
       "expire_ms": 1000,
       "void_on_cast_failure": true,
-      "observe_source": "Shadra's Seance 300678 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 19 (SPELLMOD_ACTIVATION_TIME), BasePoints -21 + 1 = -20 ($s2 = 20), class mask on Facemelter 800871 (Effect[0] aura 3 PERIODIC_DAMAGE, EffectAmplitude 3000, DurationIndex 8 = 15000 ms). One real Facemelter cast at the dummy (Brood Mark 804972 as the spell's CasterAuraSpell, set by the harness), the median interval between its stamped damage events read 22000 ms later: 3000 ms before the talent is learned (five ticks of the unmodified spell, 15000 ms) and 2400 ms after it (3000 x 0.8; eight ticks over the lengthened 21000 ms), band +-100 ms, so a 10% faster period (2160 ms with 2700) or no change fails. Reference search 2026-12-01: coa-history spell 300678 and 800871 (186 logs): 0 events (no cast in the logs); ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust) agrees with the tooltip where quoted below; the installed /srv/coa/server-data/dbc Spell.dbc governs. Shadra's Seance 29-77-0-6 'ticks -20% faster' (older state, the same value)."
+      "observe_source": "Shadra's Seance 300678 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 19 (SPELLMOD_ACTIVATION_TIME), BasePoints -21 + 1 = -20 ($s2 = 20), class mask on Facemelter 800871 (Effect[0] aura 3 PERIODIC_DAMAGE, EffectAmplitude 3000, DurationIndex 8 = 15000 ms). One real Facemelter cast at the dummy (Brood Mark 804972 as the spell's CasterAuraSpell, set by the harness), the median interval between its stamped damage events read 22000 ms later: 3000 ms before the talent is learned (five ticks of the unmodified spell, 15000 ms) and 2400 ms after it (3000 x 0.8; eight ticks over the lengthened 21000 ms), band +-100 ms, so a 10% faster period (2160 ms with 2700) or no change fails. Reference search 2026-12-01: coa-history spell 300678 and 800871 (186 logs): 0 events (no cast in the logs); ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust) agrees with the tooltip where quoted below; the installed /srv/coa/server-data/dbc Spell.dbc governs. Shadra's Seance 29-77-0-6 'ticks -20% faster' (older state, the same value).",
+      "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
     },
     {
       "spell": 300678,
@@ -16626,7 +16710,15 @@
         ]
       },
       "observe_source": "Shadra's Seance 300678 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, MiscValue 1 (SPELLMOD_DURATION), BasePoints 5999 + 1 = +6000 ms ($/1000;s1 = 6 sec), class mask on Facemelter 800871 (DurationIndex 8 = 15000 ms): 21000 ms. With the talent learned at the start the Facemelter aura from the caster on the dummy is present when read 20300 to 20800 ms after the real cast (game time; 20300 is 3% under 21000, and the unmodified 15000 ms would have ended long before) and gone when read 21400 to 21900 ms after it (21400 is above 21000, and 10% over is 23100, +12 s is 27000); the before phase withholds the cast (control: 0). Reference search 2026-12-01: coa-history spell 300678 and 800871 (186 logs): 0 events (no cast in the logs); ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust) agrees with the tooltip where quoted below; the installed /srv/coa/server-data/dbc Spell.dbc governs. Shadra's Seance 29-77-0-6 'the duration is increased by 6 sec' (older state).",
-      "gate_spell": 300678
+      "gate_spell": 300678,
+      "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
     },
     {
       "spell": 503851,
@@ -16835,7 +16927,15 @@
         ]
       },
       "observe_source": "Corrosive Bite 631226 (DurationIndex 8 = 15000 ms, $631226d) is cast on the caster by Corrosive Bile 630934 after a Facemelter cast (AscensionVenomancerAbilities.cpp:205-206). With Corrosive Bile learned at the start the aura 631226 is present on the caster when read 14300 to 14800 ms after a real Facemelter cast at the dummy (game time; 13500 is 10% under) and gone when read 15400 to 15900 ms after it (16500 is 10% over); no Widowmaker is cast, so nothing consumes it; the before phase withholds the cast (control: 0). Reference search 2026-12-01: coa-history spell 630934 and 631226 (186 logs): 0 events (no cast in the logs); ~/CoaServer/reference bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust) agrees with the tooltip where quoted below; the installed /srv/coa/server-data/dbc Spell.dbc governs. Corrosive Bile 29-77-0-7 'within 15 seconds'.",
-      "gate_spell": 630934
+      "gate_spell": 630934,
+      "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
     },
     {
       "spell": 706271,
@@ -17782,6 +17882,10 @@
       ],
       "fixtures": [
         [
+          800841,
+          "caster"
+        ],
+        [
           804972,
           "caster"
         ],
@@ -17811,6 +17915,10 @@
         9600
       ],
       "fixtures": [
+        [
+          800841,
+          "caster"
+        ],
         [
           804972,
           "caster"
@@ -18189,6 +18297,10 @@
       "control": {
         "auras": [
           [
+            800841,
+            1
+          ],
+          [
             804972,
             1
           ],
@@ -18200,6 +18312,10 @@
       },
       "treatment": {
         "auras": [
+          [
+            800841,
+            1
+          ],
           [
             804972,
             1
@@ -18615,6 +18731,12 @@
       "cast_power": 100,
       "phase_auras": [
         [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
           804972,
           3,
           "caster",
@@ -18647,6 +18769,12 @@
       "measure_actor": "dummy",
       "cast_power": 100,
       "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
         [
           804972,
           1,
@@ -18697,6 +18825,12 @@
       "cast_power": 100,
       "phase_auras": [
         [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
           804972,
           1,
           "caster",
@@ -18736,6 +18870,12 @@
       "cast_in_before": false,
       "cast_power": 100,
       "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
         [
           804972,
           2,
@@ -18777,6 +18917,12 @@
       "cast_power": 100,
       "phase_auras": [
         [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
           804972,
           3,
           "caster",
@@ -18817,6 +18963,12 @@
       "cast_power": 100,
       "phase_auras": [
         [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
           804972,
           4,
           "caster",
@@ -18856,6 +19008,12 @@
       "cast_in_before": false,
       "cast_power": 100,
       "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
         [
           804972,
           5,
@@ -18902,6 +19060,12 @@
       "cast_power": 100,
       "phase_auras": [
         [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
           804972,
           1,
           "caster",
@@ -18945,6 +19109,12 @@
       "cast_power": 100,
       "phase_auras": [
         [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
           804972,
           1,
           "caster",
@@ -18984,6 +19154,12 @@
       "cast_power": 100,
       "phase_auras": [
         [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
           804972,
           3,
           "caster",
@@ -19016,6 +19192,12 @@
       "measure_actor": "dummy",
       "cast_power": 100,
       "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
         [
           804972,
           1,
@@ -19067,6 +19249,12 @@
       "cast_power": 100,
       "phase_auras": [
         [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
           804972,
           1,
           "caster",
@@ -19105,6 +19293,12 @@
       "cast_power": 100,
       "phase_auras": [
         [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
           804972,
           1,
           "caster",
@@ -19142,6 +19336,12 @@
       "cast_in_before": false,
       "cast_power": 100,
       "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
         [
           804972,
           1,
@@ -19183,6 +19383,12 @@
       "cast_power": 100,
       "phase_auras": [
         [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
           804972,
           2,
           "caster",
@@ -19222,6 +19428,12 @@
       "cast_in_before": false,
       "cast_power": 100,
       "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
         [
           804972,
           3,
@@ -19263,6 +19475,12 @@
       "cast_power": 100,
       "phase_auras": [
         [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
           804972,
           4,
           "caster",
@@ -19302,6 +19520,12 @@
       "cast_in_before": false,
       "cast_power": 100,
       "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
         [
           804972,
           5,
@@ -19343,6 +19567,10 @@
       "control": {
         "auras": [
           [
+            800841,
+            1
+          ],
+          [
             804972,
             5
           ],
@@ -19354,6 +19582,10 @@
       },
       "treatment": {
         "auras": [
+          [
+            800841,
+            1
+          ],
           [
             804972,
             5
@@ -19467,6 +19699,12 @@
       "enemy_casts_in_before": true,
       "cast_power": 100,
       "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
         [
           804972,
           1,
@@ -36807,7 +37045,7 @@
       "expire_ms": 20500,
       "void_on_cast_failure": true,
       "player_spell_power": 20000,
-      "observe_source": "Clause \"and increases their Nature Damage taken from you by $s3%\" (the 804979 tooltip that 573307 embeds as @s:804979:0@; the entry quotes the 573307 text because the quote must be in its own tooltip). Lethargy 804979 Effect[2] SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN (aura 271) misc 8 (Nature), BasePoints 4 + DieSides 1 = 5 ($s3, read as aura_amount 5 on a real application), taken from the applying caster only (Unit::SpellDamageBonusTaken, Unit.cpp:10214-10222, AuraEffect::IsAffectedOnSpell). Lethargy 573307 applies it on a Wilt 804982 tick (first tick 3000 ms after the cast), so Wilt is a real setup cast at the dummy in both phases, 3600 ms before one Serpent's Fang 552783 (instant Nature, [775, 860] + 1.3 x 20000 spell power = [26775, 26860] unmodified, entry 552783 dmg_sp20000); the 984954 aura (-1000% spell crit) prevents critical hits. The read is spell_damage_with_resist_total divided by spell_damage_count of the same hit (ratio_to_metric increments): the Nature resist of the level 60 dummy (12% on average, 10% steps) takes 10 to 30% off a single landed hit, so the landed amount alone is a random draw; landed plus resisted is the unresisted hit. Control (talent unknown, Wilt cast the same way): [26775, 26860]; with Lethargy [26775, 26860] x 1.05 = [28113, 28203] (expected 28158 +- 45, which also covers the control: 26817.5 +- 45); no effect reads the control range, 5% applied twice 29500 to 29600, and a 3.9% effect (T2 measure) reads at most 27906. Known open point: every application of Lethargy also casts Sporelord 804990 on the caster (804979 Effect[1] SPELL_EFFECT_TRIGGER_SPELL; aura 79 +10% damage done per stack, all schools), so the treatment reads about x1.155 (1.05 x 1.10 after one tick) until the owner rules on it (card Q-v-14, rootcause/c11.md): pending Q-v-14, the expectation is not tuned to it. Reference search 2026-12-01 (coa-history, 186 logs): 804979 138 SPELL_AURA_APPLIED and 493 SPELL_AURA_REFRESH events, 804990 0 events; ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs. Class tuning aura 887017 has 0 points."
+      "observe_source": "Clause \"and increases their Nature Damage taken from you by $s3%\" (the 804979 tooltip that 573307 embeds as @s:804979:0@; the entry quotes the 573307 text because the quote must be in its own tooltip). Lethargy 804979 Effect[2] SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN (aura 271) misc 8 (Nature), BasePoints 4 + DieSides 1 = 5 ($s3, read as aura_amount 5 on a real application), taken from the applying caster only (Unit::SpellDamageBonusTaken, Unit.cpp:10214-10222, AuraEffect::IsAffectedOnSpell). Lethargy 573307 applies it on a Wilt 804982 tick (first tick 3000 ms after the cast), so Wilt is a real setup cast at the dummy in both phases, 3600 ms before one Serpent's Fang 552783 (instant Nature, [775, 860] + 1.3 x 20000 spell power = [26775, 26860] unmodified, entry 552783 dmg_sp20000); the 984954 aura (-1000% spell crit) prevents critical hits. The read is spell_damage_with_resist_total divided by spell_damage_count of the same hit (ratio_to_metric increments): the Nature resist of the level 60 dummy (12% on average, 10% steps) takes 10 to 30% off a single landed hit, so the landed amount alone is a random draw; landed plus resisted is the unresisted hit. Control (talent unknown, Wilt cast the same way): [26775, 26860]; with Lethargy [26775, 26860] x 1.05 = [28113, 28203] (expected 28158 +- 45, which also covers the control: 26817.5 +- 45); no effect reads the control range, 5% applied twice 29500 to 29600, and a 3.9% effect (T2 measure) reads at most 27906. Owner ruling O-22 (Q-v-14, Venomancer ADR 0032): AscensionVenomancerContracts.cpp clears 804979 Effect[1] and its TriggerSpell 804990, so Lethargy no longer applies Sporelord 804990 (+10% damage done) to the caster while keeping Effect[0] (hit chance) and Effect[2] (+5% Nature taken). Reference search 2026-12-01 (coa-history, 186 logs): 804979 138 SPELL_AURA_APPLIED and 493 SPELL_AURA_REFRESH events, 804990 0 events; ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs. Class tuning aura 887017 has 0 points."
     },
     {
       "spell": 552783,
@@ -37162,7 +37400,7 @@
       "tolerance": 0,
       "wait_ms": 800,
       "expire_ms": 500,
-      "observe_source": "Facemelter 572901 tooltip line $?a800841[][]Requires Spider Form is shown red outside Spider Form 800841 (Spell.dbc Description). Control (before): no Spider Form on the caster, the Brood Mark 804972 its CasterAuraSpell names set by the harness, one real cast at the dummy; the casts of 572901 counted over that phase alone (phase_since) must be 0 if the form is required. Treatment (after): Spider Form 800841 set on the caster, the same cast goes through (1). The first prove pair (prove-x1, cast_failure metric) read cast_failure 0 in the control phase as well. Reference search 2026-12-02 (coa-history spell 572901, 186 logs): 0 events (not cast in the logs); ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "observe_source": "Facemelter 572901 tooltip line $?a800841[][]Requires Spider Form is shown red outside Spider Form 800841 (Spell.dbc Description). Control (before): no Spider Form on the caster, the Brood Mark 804972 its CasterAuraSpell names set by the harness, one real cast at the dummy; the casts of 572901 counted over that phase alone (phase_since) must be 0 if the form is required. Treatment (after): Spider Form 800841 set on the caster, the same cast goes through (1). Owner ruling O-23 (Q-v-15, Venomancer ADR 0033): AscensionVenomancerAbilities.cpp OnSpellCheckCast refuses Spender(info) without Spider Form 800841 with SPELL_FAILED_ONLY_SHAPESHIFT. Reference search 2026-12-02 (coa-history spell 572901, 186 logs): 0 events (not cast in the logs); ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs.",
       "phase_since": true
     },
     {
@@ -37193,7 +37431,7 @@
       "tolerance": 0,
       "wait_ms": 800,
       "expire_ms": 500,
-      "observe_source": "Widowmaker 573342 tooltip line $?a800841[][]Requires Spider Form is shown red outside Spider Form 800841 (Spell.dbc Description). Control (before): no Spider Form on the caster, the Brood Mark 804972 its CasterAuraSpell names set by the harness, one real cast at the dummy; the casts of 573342 counted over that phase alone (phase_since) must be 0 if the form is required. Treatment (after): Spider Form 800841 set on the caster, the same cast goes through (1). The first prove pair (prove-x1, cast_failure metric) read cast_failure 0 in the control phase as well. Reference search 2026-12-02 (coa-history spell 573342, 186 logs): 0 events (not cast in the logs); ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "observe_source": "Widowmaker 573342 tooltip line $?a800841[][]Requires Spider Form is shown red outside Spider Form 800841 (Spell.dbc Description). Control (before): no Spider Form on the caster, the Brood Mark 804972 its CasterAuraSpell names set by the harness, one real cast at the dummy; the casts of 573342 counted over that phase alone (phase_since) must be 0 if the form is required. Treatment (after): Spider Form 800841 set on the caster, the same cast goes through (1). Owner ruling O-23 (Q-v-15, Venomancer ADR 0033): AscensionVenomancerAbilities.cpp OnSpellCheckCast refuses Spender(info) without Spider Form 800841 with SPELL_FAILED_ONLY_SHAPESHIFT. Reference search 2026-12-02 (coa-history spell 573342, 186 logs): 0 events (not cast in the logs); ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs.",
       "phase_since": true
     },
     {
@@ -37224,7 +37462,7 @@
       "tolerance": 0,
       "wait_ms": 800,
       "expire_ms": 500,
-      "observe_source": "Rotfang 807605 tooltip line $?a800841[][]Requires Spider Form is shown red outside Spider Form 800841 (Spell.dbc Description). Control (before): no Spider Form on the caster, the Brood Mark 804972 its CasterAuraSpell names set by the harness, one real cast at the dummy; the casts of 807605 counted over that phase alone (phase_since) must be 0 if the form is required. Treatment (after): Spider Form 800841 set on the caster, the same cast goes through (1). The first prove pair (prove-x1, cast_failure metric) read cast_failure 0 in the control phase as well. Reference search 2026-12-02 (coa-history spell 807605, 186 logs): 0 events (not cast in the logs); ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "observe_source": "Rotfang 807605 tooltip line $?a800841[][]Requires Spider Form is shown red outside Spider Form 800841 (Spell.dbc Description). Control (before): no Spider Form on the caster, the Brood Mark 804972 its CasterAuraSpell names set by the harness, one real cast at the dummy; the casts of 807605 counted over that phase alone (phase_since) must be 0 if the form is required. Treatment (after): Spider Form 800841 set on the caster, the same cast goes through (1). Owner ruling O-23 (Q-v-15, Venomancer ADR 0033): AscensionVenomancerAbilities.cpp OnSpellCheckCast refuses Spender(info) without Spider Form 800841 with SPELL_FAILED_ONLY_SHAPESHIFT. Reference search 2026-12-02 (coa-history spell 807605, 186 logs): 0 events (not cast in the logs); ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs.",
       "phase_since": true
     },
     {
@@ -37388,6 +37626,199 @@
         ]
       },
       "observe_source": "Suffocating Coil 707234 ends 4000 ms after it lands (DurationIndex 35) and drops the Mushroom 506018 below a target that carries the caster's Spore (AscensionVenomancerAuras.cpp:187-194); the Mushroom schedules Detonate at 2000 ms on spawn (AscensionVenomancerSummons.cpp:161-162), then the owner casts 504543 at the enemies in range and it despawns. A real Spore 572869 is cast 2000 ms before the Coil; the owned Mushroom count reads 0 before the Coil (the before phase makes no cast), 1 at 5850-5950 ms after the Coil cast (about 1.9 s old: a fuse 10% short, 1.8 s, would be gone) and 0 at 6050-6150 ms (about 2.1 s old: a fuse 10% long, 2.2 s, would still be there). Reference search 2026-12-02 (coa-history spell 707233, 707234 and 572869, 186 logs): 707233: 0 events (passive); 707234: 22 aura applications and 22 removals in 1 log, no Mushroom event; ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 504375,
+      "name": "Deadly Neurotoxins (two forced critical Venom Fangs extend Rotfang from 24 s to 26 s)",
+      "kind": "metric_delta",
+      "variant": "rotfang_extend",
+      "label_suffix": "rotfang_extend",
+      "quote": "to extend the duration of Rotfang by $/1000;504795s1 sec.",
+      "trigger_spell": 502903,
+      "gate_spell": 504375,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "setup_casts": [
+        804977
+      ],
+      "setup_wait_ms": 1600,
+      "after_trigger_casts": [
+        {
+          "spell": 502903,
+          "target": "dummy",
+          "delay_ms": 4500
+        }
+      ],
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 100,
+      "force_crit": "spell",
+      "forced_roll": 504375,
+      "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804972,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 804977,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 19750,
+      "expiry_wait_ms": 300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          19700,
+          19860
+        ],
+        "expired": [
+          20000,
+          20160
+        ]
+      },
+      "game_time_anchor": {
+        "setup_spell": 804977,
+        "after": [
+          25810,
+          25950
+        ],
+        "expired": [
+          26110,
+          26250
+        ],
+        "source": "Rotfang 804977 DurationIndex 106 = 24000 ms plus two forced Deadly Neurotoxins 504375 extensions of $/1000;504795s1 = 1000 ms each (504795 Effect[0] BasePoints 999 + DieSides 1) from two critical Venom Fang 502903 casts at 1600 ms and 6100 ms (4500 ms gap lets Energy regenerate from 0 to >= 35): the aura ends 26000 ms after the Rotfang cast; held at 25810-25950 ms (at least 905 ms per crit, excluding 10% low) and gone at 26110-26250 ms (at most 1125 ms per crit, excluding 10% high and double application)."
+      },
+      "observe_source": "Owner ruling O-21 (Q-v-13, Venomancer ADR 0031): AscensionVenomancerEvents.cpp:188 rolls 504375 ProcChance 40 through AscensionVenomancer::Roll (applying SPELLMOD_CHANCE_OF_SUCCESS) and extends Rotfang 804977 by std::abs(Amount(504795)) = 1000 ms per critical Venom Fang. forced_roll 504375 raises 40% x 11 to 100% (removed and read gone at the end). Two critical Venom Fang 502903 casts after a real Rotfang 804977 (with Spider Form 800841, 1 Brood Mark 804972, and no-resist 823764 fixtures) extend Rotfang from 24000 ms to 26000 ms: present at 25810-25950 ms and gone at 26110-26250 ms after Rotfang (anchored to setup_spell 804977). Proves the extension effect and amount; the 40% probability is not claimed from a forced roll. Reference search 2026-12-01 (coa-history, 186 logs): 504375 0 events (passive); /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 704264,
+      "name": "Spider Lord (forced melee auto attacks in Beetle Form summon Scarabs)",
+      "kind": "metric_delta",
+      "variant": "scarab_melee",
+      "label_suffix": "scarab_melee",
+      "quote": "to summon 1 Scarab to aid you in combat",
+      "trigger_spell": 60235,
+      "gate_spell": 704264,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "attack_swings": 2,
+      "post_swing_wait_ms": 400,
+      "phase_auras": [
+        [
+          803183,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "forced_roll": 560988,
+      "metric": "owned_creature_summon_count",
+      "fields": {
+        "entry": 999299
+      },
+      "ratio_to_metric": {
+        "metric": "melee_damage_count",
+        "fields": {
+          "target": "dummy"
+        },
+        "increments": true
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Owner ruling O-21 (Q-v-13, Venomancer ADR 0031): AscensionVenomancerEvents.cpp:91-92 checks damage && automatic && player->HasAura(Beetle) && AscensionVenomancer::Roll(player, 560988) (ProcChance 15) and summons Scarab 560989 (creature 999299) at :211. forced_roll 560988 raises 15% x 11 to 100% (removed and read gone at the end). In Beetle Form 803183, 2 auto-attack swing intervals at the dummy (Fortitude 2H mace 2533) summon 0 Scarabs per landed melee hit before 704264 is learned and 1.0 Scarab per landed melee hit after (owned_creature_summon_count / melee_damage_count increments). Proves the melee auto-attack summon route and gate; the 15% probability is not claimed from a forced roll. Reference search 2026-12-01 (coa-history, 186 logs): 560989 SPELL_SUMMON 12834 events in 72 logs; /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 573307,
+      "name": "Lethargy (a Wilt tick with Lethargy learned leaves no Sporelord 804990 on the caster)",
+      "kind": "metric_delta",
+      "variant": "no_sporelord",
+      "label_suffix": "no_sporelord",
+      "quote": "Damage dealt by your Wilt now applies Lethargy to affected enemies.",
+      "trigger_spell": 804982,
+      "gate_spell": 573307,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804990
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 3600,
+      "expire_ms": 20500,
+      "void_on_cast_failure": true,
+      "observe_source": "Owner ruling O-22 (Q-v-14, Venomancer ADR 0032): AscensionVenomancerContracts.cpp clears Lethargy 804979 Effect[1] (SPELL_EFFECT_TRIGGER_SPELL 804990 Sporelord). Wilt 804982 is cast at the dummy with no-resist fixture 823764 before and after 573307 is learned; 3600 ms later (past Wilt's 3000 ms first tick, when 573307 applies proves Lethargy 804979 is on the dummy), Sporelord 804990 stacks on the caster read 0 in both phases (previously 1 stack = +10% damage done). Reference search 2026-12-01 (coa-history, 186 logs): 804979 631 apply/refresh events, 804990 0 events; /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 805517,
+      "name": "Widowmaker rank 6 (Requires Spider Form: refused with ONLY_SHAPESHIFT in Beetle Form, works in Spider Form)",
+      "kind": "metric_delta",
+      "variant": "spider_form_gate",
+      "label_suffix": "spider_form_gate",
+      "quote": "Requires Spider Form",
+      "trigger_spell": 805517,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 100,
+      "before_auras": [
+        [
+          803183,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 805517
+      },
+      "before_expected": 94,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "observe_source": "Owner ruling O-23 (Q-v-15, Venomancer ADR 0033): Widowmaker rank 6 (805517, trainer-learned at level 40 in chain 804961) displays Requires Spider Form. AscensionVenomancerAbilities.cpp OnSpellCheckCast refuses Spender(info) without Spider Form 800841 with SPELL_FAILED_ONLY_SHAPESHIFT (94); Beetle Form 803183 does not satisfy it. Control (before): Beetle Form 803183 + Brood Mark 804972 -> cast_failure 94. Treatment (after): Spider Form 800841 + Brood Mark 804972 -> cast_failure 0. Reference search 2026-12-02 (coa-history, 186 logs): 805517 1 cast (Gaarych, 2026-08-02 21:03:23, in Spider Form); /srv/coa/server-data/dbc Spell.dbc governs."
     }
   ],
   "player_observations": [],
@@ -37410,7 +37841,127 @@
   "dual_target_effects": [],
   "target_aura_gates": [],
   "learned_hits": [],
-  "cast_auras": [],
+  "cast_auras": [
+    {
+      "spell": 800871,
+      "auras": [
+        800841
+      ],
+      "reason": "Owner ruling O-23 (Venomancer ADR 0033): AscensionVenomancerAbilities.cpp OnSpellCheckCast refuses Facemelter (800871) outside Spider Form 800841 with SPELL_FAILED_ONLY_SHAPESHIFT; setting 800841 satisfies the form precondition for generic value checks."
+    },
+    {
+      "spell": 502877,
+      "auras": [
+        800841
+      ],
+      "reason": "Owner ruling O-23 (Venomancer ADR 0033): AscensionVenomancerAbilities.cpp OnSpellCheckCast refuses Facemelter (502877) outside Spider Form 800841 with SPELL_FAILED_ONLY_SHAPESHIFT; setting 800841 satisfies the form precondition for generic value checks."
+    },
+    {
+      "spell": 502878,
+      "auras": [
+        800841
+      ],
+      "reason": "Owner ruling O-23 (Venomancer ADR 0033): AscensionVenomancerAbilities.cpp OnSpellCheckCast refuses Facemelter (502878) outside Spider Form 800841 with SPELL_FAILED_ONLY_SHAPESHIFT; setting 800841 satisfies the form precondition for generic value checks."
+    },
+    {
+      "spell": 502879,
+      "auras": [
+        800841
+      ],
+      "reason": "Owner ruling O-23 (Venomancer ADR 0033): AscensionVenomancerAbilities.cpp OnSpellCheckCast refuses Facemelter (502879) outside Spider Form 800841 with SPELL_FAILED_ONLY_SHAPESHIFT; setting 800841 satisfies the form precondition for generic value checks."
+    },
+    {
+      "spell": 502880,
+      "auras": [
+        800841
+      ],
+      "reason": "Owner ruling O-23 (Venomancer ADR 0033): AscensionVenomancerAbilities.cpp OnSpellCheckCast refuses Facemelter (502880) outside Spider Form 800841 with SPELL_FAILED_ONLY_SHAPESHIFT; setting 800841 satisfies the form precondition for generic value checks."
+    },
+    {
+      "spell": 572900,
+      "auras": [
+        800841
+      ],
+      "reason": "Owner ruling O-23 (Venomancer ADR 0033): AscensionVenomancerAbilities.cpp OnSpellCheckCast refuses Facemelter (572900) outside Spider Form 800841 with SPELL_FAILED_ONLY_SHAPESHIFT; setting 800841 satisfies the form precondition for generic value checks."
+    },
+    {
+      "spell": 572901,
+      "auras": [
+        800841
+      ],
+      "reason": "Owner ruling O-23 (Venomancer ADR 0033): AscensionVenomancerAbilities.cpp OnSpellCheckCast refuses Facemelter (572901) outside Spider Form 800841 with SPELL_FAILED_ONLY_SHAPESHIFT; setting 800841 satisfies the form precondition for generic value checks."
+    },
+    {
+      "spell": 572902,
+      "auras": [
+        800841
+      ],
+      "reason": "Owner ruling O-23 (Venomancer ADR 0033): AscensionVenomancerAbilities.cpp OnSpellCheckCast refuses Facemelter (572902) outside Spider Form 800841 with SPELL_FAILED_ONLY_SHAPESHIFT; setting 800841 satisfies the form precondition for generic value checks."
+    },
+    {
+      "spell": 804977,
+      "auras": [
+        800841
+      ],
+      "reason": "Owner ruling O-23 (Venomancer ADR 0033): AscensionVenomancerAbilities.cpp OnSpellCheckCast refuses Rotfang (804977) outside Spider Form 800841 with SPELL_FAILED_ONLY_SHAPESHIFT; setting 800841 satisfies the form precondition for generic value checks."
+    },
+    {
+      "spell": 807602,
+      "auras": [
+        800841
+      ],
+      "reason": "Owner ruling O-23 (Venomancer ADR 0033): AscensionVenomancerAbilities.cpp OnSpellCheckCast refuses Rotfang (807602) outside Spider Form 800841 with SPELL_FAILED_ONLY_SHAPESHIFT; setting 800841 satisfies the form precondition for generic value checks."
+    },
+    {
+      "spell": 807603,
+      "auras": [
+        800841
+      ],
+      "reason": "Owner ruling O-23 (Venomancer ADR 0033): AscensionVenomancerAbilities.cpp OnSpellCheckCast refuses Rotfang (807603) outside Spider Form 800841 with SPELL_FAILED_ONLY_SHAPESHIFT; setting 800841 satisfies the form precondition for generic value checks."
+    },
+    {
+      "spell": 807604,
+      "auras": [
+        800841
+      ],
+      "reason": "Owner ruling O-23 (Venomancer ADR 0033): AscensionVenomancerAbilities.cpp OnSpellCheckCast refuses Rotfang (807604) outside Spider Form 800841 with SPELL_FAILED_ONLY_SHAPESHIFT; setting 800841 satisfies the form precondition for generic value checks."
+    },
+    {
+      "spell": 807605,
+      "auras": [
+        800841
+      ],
+      "reason": "Owner ruling O-23 (Venomancer ADR 0033): AscensionVenomancerAbilities.cpp OnSpellCheckCast refuses Rotfang (807605) outside Spider Form 800841 with SPELL_FAILED_ONLY_SHAPESHIFT; setting 800841 satisfies the form precondition for generic value checks."
+    },
+    {
+      "spell": 807606,
+      "auras": [
+        800841
+      ],
+      "reason": "Owner ruling O-23 (Venomancer ADR 0033): AscensionVenomancerAbilities.cpp OnSpellCheckCast refuses Rotfang (807606) outside Spider Form 800841 with SPELL_FAILED_ONLY_SHAPESHIFT; setting 800841 satisfies the form precondition for generic value checks."
+    },
+    {
+      "spell": 807607,
+      "auras": [
+        800841
+      ],
+      "reason": "Owner ruling O-23 (Venomancer ADR 0033): AscensionVenomancerAbilities.cpp OnSpellCheckCast refuses Rotfang (807607) outside Spider Form 800841 with SPELL_FAILED_ONLY_SHAPESHIFT; setting 800841 satisfies the form precondition for generic value checks."
+    },
+    {
+      "spell": 578342,
+      "auras": [
+        800841
+      ],
+      "reason": "Owner ruling O-23 (Venomancer ADR 0033): AscensionVenomancerAbilities.cpp OnSpellCheckCast refuses Rotfang (578342) outside Spider Form 800841 with SPELL_FAILED_ONLY_SHAPESHIFT; setting 800841 satisfies the form precondition for generic value checks."
+    },
+    {
+      "spell": 578343,
+      "auras": [
+        800841
+      ],
+      "reason": "Owner ruling O-23 (Venomancer ADR 0033): AscensionVenomancerAbilities.cpp OnSpellCheckCast refuses Rotfang (578343) outside Spider Form 800841 with SPELL_FAILED_ONLY_SHAPESHIFT; setting 800841 satisfies the form precondition for generic value checks."
+    }
+  ],
   "hit_casts": [],
   "excluded_extra_spells": [
     {

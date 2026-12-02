@@ -89,7 +89,7 @@ class aura_ascension_venomancer_event : public AuraScript
                 !(event.GetTypeMask() & TAKEN_HIT_PROC_FLAG_MASK) && Named(info,504342);
             case 680800: return healing && info && info->Id == 560202;
             case 704264: return damage && automatic && player->HasAura(Beetle) &&
-                roll_chance_i(sSpellMgr->GetSpellInfo(560988)->ProcChance);
+                AscensionVenomancer::Roll(player, sSpellMgr->GetSpellInfo(560988));
             case 705959: return damage && Named(info,803193);
             case 705980: return damage && Named(info,803570);
             case 705982: return damage && critical && Any(info,{803570,803199,803193});
@@ -185,7 +185,7 @@ class aura_ascension_venomancer_event : public AuraScript
             case 504361: ExtendOwned(player,target,804982,std::abs(Amount(504360))); break;
             case 504375:
                 Copy(player,target,504794,CalculatePct(damage,Amount(504375)));
-                if (roll_chance_i(GetSpellInfo()->ProcChance))
+                if (AscensionVenomancer::Roll(player, GetSpellInfo()))
                     ExtendOwned(player,target,804977,std::abs(Amount(504795)));
                 break;
             case 504402: case 705982: Cast(player,target,705985); break;

@@ -352,6 +352,9 @@ void ApplyContracts(SpellInfo* info)
     constexpr uint32 Lethargy = 804979;
     constexpr uint32 LethargyHitChance = 503952;
     if (id == Lethargy)
+    {
+        info->Effects[EFFECT_1].Effect = 0;
+        info->Effects[EFFECT_1].TriggerSpell = 0;
         if (SpellInfo const* hit = sSpellMgr->GetSpellInfo(LethargyHitChance))
         {
             auto& effect = info->Effects[0];
@@ -359,6 +362,7 @@ void ApplyContracts(SpellInfo* info)
             effect.BasePoints = hit->Effects[0].BasePoints;
             effect.DieSides = hit->Effects[0].DieSides;
         }
+    }
     if (Named(info,804977))
         info->AttributesEx4 |= SPELL_ATTR4_NO_CAST_LOG;
     info->_InitializeExplicitTargetMask();

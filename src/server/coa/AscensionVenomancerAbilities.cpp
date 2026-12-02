@@ -87,6 +87,8 @@ public:
             result = SPELL_FAILED_AFFECTING_COMBAT;
         if (info->Id == 804968 && !player->HasAura(Spider) && !player->HasAura(Beetle))
             result = SPELL_FAILED_ONLY_SHAPESHIFT;
+        if (Spender(info) && !player->HasAura(Spider))
+            result = SPELL_FAILED_ONLY_SHAPESHIFT;
     }
     void OnSpellBeforeEffects(Spell* spell, Unit* caster, SpellInfo const* info) override
     {
