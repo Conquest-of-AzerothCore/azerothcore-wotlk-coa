@@ -29954,6 +29954,94 @@
       "expected": 3,
       "wait_ms": 3600,
       "observe_source": "Control of once_per_sec: the limit ends. Two Huntress Shots 680589 at the dummy (20 yd, forced ranged crit, one enemy, cast time 2500 ms), the second cast 2800 ms after the first, so the two critical hits land about 2.8 s apart; Lunar Phase removed and the driver 524781 set again at the start of each phase, read 6400 ms after it (one driver tick at 4000 ms in each phase). Lunar Phase 802985 reads 1 without Moon Gazing (the tick) and 3 with it (the tick and one stack per critical hit): the second critical hit falls after the 1000 ms timer of the first (AscensionStarcaller.cpp:185-196)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 803617,
+      "name": "Celestial Awakening (the aura it applies triples the target's mana regeneration)",
+      "variant": "regen_x3",
+      "label_suffix": "regen_x3",
+      "quote": "The target gains $s2% increased Mana regeneration for $d.",
+      "trigger_spell": 60235,
+      "gate_spell": 803617,
+      "target": "caster",
+      "measure_actor": "caster",
+      "weapon_set": "Moon Priest",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "wait_ms": 1500,
+      "after_auras": [
+        [
+          803617,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "mana_regen",
+      "fields": {},
+      "before_expected": 17.0,
+      "expected": 51.0,
+      "expected_ratio": 3.0,
+      "tolerance": 0.01,
+      "observe_source": "Celestial Awakening 803617 Effect[1] SPELL_AURA_MOD_POWER_REGEN_PERCENT (110) on the friendly target, EffectBasePoints 199 + 1 = 200 ($s2): Player::UpdateManaRegen multiplies the Spirit based regeneration by 1 + 200/100 = 3 (StatSystem.cpp, GetTotalAuraMultiplierByMiscValue). The aura is set at the start of the after phase only (after_auras, harness set_aura) and mana_regen reads UNIT_FIELD_POWER_REGEN_FLAT_MODIFIER of that player (a floor of 17 for the before read, 17.4992 measured in the pair e1, 52.4977 after; the judged value is the ratio). The resurrection that applies the aura to the revived ally and its amount 200 and duration are judged by the peaceful_resurrect aura claim (803617 behaviour_cast_combat peaceful aura)."
+    },
+    {
+      "spell": 806811,
+      "name": "Starsweep (restores mana for each consumed star: two energize events for two stars)",
+      "variant": "mana_per_star_count",
+      "quote": "@s:804716:0@",
+      "trigger_spell": 806811,
+      "measure_actor": "caster",
+      "metric": "spell_energize_count",
+      "fields": {
+        "spell": 804994,
+        "power": 0
+      },
+      "phase_auras": [
+        [
+          804378,
+          2,
+          "dummy",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "disable_regeneration": true,
+      "phase_power": [
+        0,
+        1000,
+        1000
+      ],
+      "before_expected": 0,
+      "expected": 2,
+      "observe_source": "804994 Effect[1] SPELL_EFFECT_ENERGIZE_PCT, one gain per consumed Scattered Star; two stars are on the dummy, so the cast makes two energize events of 804994 (the total of 410 of mana_per_star equals one gain of floor(2 x 2564 x 0.08) too, so only the count separates one gain from two).",
+      "kind": "metric_delta",
+      "label_suffix": "mana_per_star_count",
+      "target": "dummy",
+      "tolerance": 0,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false
     }
   ],
   "player_observations": [],
