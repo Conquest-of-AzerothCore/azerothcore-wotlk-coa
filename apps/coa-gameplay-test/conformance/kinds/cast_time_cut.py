@@ -45,6 +45,7 @@ class CastTimeCutSpec:
     treatment_casts: tuple[PriorCast, ...] = ()
     label_suffix: str = ''
     dummy_distance: float | None = None
+    target_auras: tuple[tuple[int, int], ...] = ()
 
 
 def cast_time_label(spec: CastTimeCutSpec) -> str:
@@ -73,6 +74,11 @@ def cast_time_cut_validate(records: Records, spec: CastTimeCutSpec) -> int:
         raise ValueError(f'{spec.spell} {KIND} treatment needs learn, auras or casts')
     if any(stacks < 1 for _, stacks in spec.treatment_auras) or any(cast.wait_ms < 0 for cast in spec.treatment_casts):
         raise ValueError(f'{spec.spell} {KIND} sets treatment auras at one stack or more and waits 0 ms or more')
+    if any(stacks < 1 for _, stacks in spec.target_auras):
+        raise ValueError(f'{spec.spell} {KIND} sets target auras at one stack or more')
+    if spec.target_auras and spec.cast_target != TARGET:
+        raise ValueError(f'{spec.spell} {KIND} sets target auras on the {TARGET}, so {spec.cast_spell} needs the '
+                         f'{TARGET} as its target, not {spec.cast_target!r}')
     ends = (full_ms, full_ms * (1 - spec.expected_pct / 100))
     for (low, high), end in zip(spec.windows, ends):
         if not 0 < low < end < high:
@@ -98,6 +104,8 @@ def cast_time_cut_scenario(class_file: dict, spec: CastTimeCutSpec) -> tuple[dic
                 steps.append({'action': 'wait', 'label': f'{name} after {prior.spell}', 'ms': prior.wait_ms})
             steps += [{'action': 'set_aura', 'actor': CASTER, 'spell': aura, 'stacks': stacks}
                       for aura, stacks in spec.treatment_auras]
+        steps += [{'action': 'set_aura', 'actor': CASTER, 'spell': aura, 'stacks': stacks, 'target': TARGET,
+                   'caster': CASTER} for aura, stacks in spec.target_auras]
         prepared = hit_ratio_cast(records, spec.cast_spell, CASTER, spec.cast_target, spec.cast_power)[:-1]
         steps += prepared[:-1] + [measurement(cast_time_mark(spec, name, 'start'), CASTER, 'game_time_ms'),
                                   prepared[-1], {'action': 'wait', 'label': f'{name} to the window', 'ms': low}]
@@ -132,7 +140,7 @@ def cast_time_cut_scenario(class_file: dict, spec: CastTimeCutSpec) -> tuple[dic
                      f'every poll of the caster\'s casting state are stamped in game time; a cast ends between its '
                      f'last casting and its first idle poll. The mean treatment end over the mean control end '
                      f'(bracket middles) must cut the cast time by {spec.expected_pct:g}% within the G-19 band, '
-                     f'judged on its 99% interval.') + dummy_placement_text(distance),
+                     f'judged on its 99% interval.') + target_auras_text(spec) + dummy_placement_text(distance),
         'players': [player_fixture(class_file)],
         'creatures': [creature_fixture(class_file, distance)],
         'steps': steps}
@@ -144,6 +152,23 @@ def cast_time_cut_scenario(class_file: dict, spec: CastTimeCutSpec) -> tuple[dic
     expectation = Expectation(cast_time_label(spec), BEHAVIOUR_METRIC_DELTA, spec.spell, spec.cast_spell, None,
                               str(spec.expected_pct), prose_rule(entry.quote, spec.spell), model)
     return timed(scenario, waited_ms(steps)), [expectation]
+
+
+def target_auras_text(spec: CastTimeCutSpec) -> str:
+    if not spec.target_auras:
+        return ''
+    return (f' In both arms the caster sets {[list(aura) for aura in spec.target_auras]} (spell, stacks) on the '
+            f'{TARGET} right before every cast of {spec.cast_spell}, so a cast that needs that state on its target is '
+            f'not refused.')
+
+
+def target_auras_of(entry: dict) -> tuple[tuple[int, int], ...]:
+    raw = entry.get('target_auras', ())
+    if (not isinstance(raw, (list, tuple))
+            or any(not isinstance(item, (list, tuple)) or len(item) != 2
+                   or any(type(value) is not int for value in item) for item in raw)):
+        raise ValueError(f'{entry["spell"]} {KIND} target_auras are [aura, stacks] pairs of whole numbers, not {raw!r}')
+    return tuple((aura, stacks) for aura, stacks in raw)
 
 
 def prior_cast_of(raw) -> PriorCast:
@@ -165,7 +190,8 @@ def cast_time_cut_spec(entry: dict) -> CastTimeCutSpec:
                            tuple((int(spell), int(stacks)) for spell, stacks in entry.get('treatment_auras', ())),
                            tuple(prior_cast_of(raw) for raw in entry.get('treatment_casts', ())),
                            entry.get('label_suffix', ''),
-                           None if entry.get('dummy_distance') is None else float(entry['dummy_distance']))
+                           None if entry.get('dummy_distance') is None else float(entry['dummy_distance']),
+                           target_auras_of(entry))
 
 
 def cast_end_bounds(run: Run, phase: dict) -> tuple[float | None, float | None] | str:

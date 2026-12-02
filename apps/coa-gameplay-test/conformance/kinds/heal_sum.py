@@ -2,12 +2,12 @@ from dataclasses import dataclass, replace
 from pathlib import Path
 
 from behaviours import BEHAVIOUR_METRIC_DELTA, behaviour_entry, prose_rule, waited_ms
-from hits import timed
+from hits import creature_fixture as dummy_fixture, timed
 from kinds.ally_heal_reach import (ReachAlly, ReachCast, cast_steps, health_steps, position_steps, reach_ally,
                                    reach_cast, required_aura_text)
 from profile import CASTER, DBC_DIR, base_steps, measurement, player_fixture
 from tooltip import Records
-from values import Expectation, dataset
+from values import TARGET, Expectation, dataset
 
 KIND = 'heal_sum'
 ORDER = 47
@@ -15,7 +15,9 @@ ORDER = 47
 READ_METRICS = {'count': 'spell_heal_count', 'total': 'spell_heal_total', 'effective': 'spell_effective_heal_total'}
 JUDGES_BY_NAME = ('cap', 'pair')
 WITNESS_PHASES = ('control', 'treatment')
+EITHER = 'either'
 CONTROL, TREATMENT = 'control', 'treatment'
+MAXIMUM_DUMMY_DISTANCE = 40
 MAXIMUM_ALLIES = 7
 MAXIMUM_CREATURES = 8
 FRIENDLY_FACTION = 35
@@ -60,6 +62,10 @@ class HealSumSpec:
     gate_spell: int | None = None
     learn: tuple[int, ...] = ()
     caster_health: tuple[int, int] | None = None
+    dummy: float | None = None
+    phase_auras: tuple[tuple[int, int, str], ...] = ()
+    setup_casts: tuple[ReachCast, ...] = ()
+    joins: tuple[str, ...] = ()
 
 
 def sum_creature(raw: dict) -> SumCreature:
@@ -78,13 +84,35 @@ def sum_check(raw: dict, quote: str) -> SumCheck:
                     None if at_least is None else int(at_least), None if at_most is None else int(at_most))
 
 
+def phase_aura(raw) -> tuple[int, int, str]:
+    if (not isinstance(raw, (list, tuple)) or len(raw) != 3 or any(type(value) is not int for value in raw[:2])
+            or not isinstance(raw[2], str)):
+        raise ValueError(f'{KIND} phase_auras are [aura, stacks, unit] with whole numbers, not {raw!r}')
+    return int(raw[0]), int(raw[1]), raw[2]
+
+
+def joining_allies(entry: dict) -> tuple[str, ...]:
+    joins = []
+    for raw in entry.get('allies', ()):
+        if 'joins' in raw:
+            if raw['joins'] != TREATMENT or raw.get('grouped', True) is not True:
+                raise ValueError(f'{entry["spell"]} {KIND} ally {raw["id"]!r} joins the group only before the '
+                                 f'{TREATMENT!r} phase, and only as a grouped ally')
+            joins.append(raw['id'])
+    return tuple(joins)
+
+
 def heal_sum_spec(entry: dict) -> HealSumSpec:
+    dummy = entry.get('dummy')
     spec = HealSumSpec(entry['spell'], entry['name'], entry['quote'],
                        tuple(reach_ally(raw) for raw in entry.get('allies', ())),
                        tuple(sum_creature(raw) for raw in entry.get('creatures', ())),
                        tuple(reach_cast(raw) for raw in entry['casts']),
                        tuple(sum_check(raw, entry['quote']) for raw in entry['checks']),
-                       entry.get('gate_spell'), tuple(int(spell) for spell in entry.get('learn', ())))
+                       entry.get('gate_spell'), tuple(int(spell) for spell in entry.get('learn', ())),
+                       None, None if dummy is None else float(dummy),
+                       tuple(phase_aura(raw) for raw in entry.get('phase_auras', ())),
+                       tuple(reach_cast(raw) for raw in entry.get('setup_casts', ())), joining_allies(entry))
     validate(spec)
     return spec
 
@@ -112,10 +140,20 @@ def validate(spec: HealSumSpec) -> None:
         raise ValueError(f'{spec.spell} {KIND} learns its gate spell {spec.gate_spell} before the control phase')
     if not spec.casts:
         raise ValueError(f'{spec.spell} {KIND} needs at least one cast')
-    for cast in spec.casts:
-        if cast.target not in ids[:1 + len(spec.allies)]:
-            raise ValueError(f'{spec.spell} {KIND} cast {cast.spell} targets {cast.target!r}, not the caster or an '
-                             f'ally')
+    if spec.dummy is not None and (TARGET in ids or not 0 < spec.dummy <= MAXIMUM_DUMMY_DISTANCE):
+        raise ValueError(f'{spec.spell} {KIND} dummy stands in (0, {MAXIMUM_DUMMY_DISTANCE}] yd from the caster and '
+                         f'no unit is named {TARGET!r}')
+    targets = ids[:1 + len(spec.allies)] + ([TARGET] if spec.dummy is not None else [])
+    for aura, stacks, unit in spec.phase_auras:
+        if stacks < 1 or unit not in targets:
+            raise ValueError(f'{spec.spell} {KIND} phase aura {aura} needs one stack or more on one of {targets}')
+    for cast in spec.setup_casts:
+        if cast.probes or cast.power_reads or cast.end_ms:
+            raise ValueError(f'{spec.spell} {KIND} setup cast {cast.spell} takes no probes, power reads or end wait')
+    for cast in (*spec.setup_casts, *spec.casts):
+        if cast.target not in targets:
+            raise ValueError(f'{spec.spell} {KIND} cast {cast.spell} targets {cast.target!r}, not the caster, an '
+                             f'ally' + (' or the dummy' if spec.dummy is not None else ''))
         if cast.watch_ms <= 0 or cast.poll_ms < 25 or cast.watch_ms % cast.poll_ms:
             raise ValueError(f'{spec.spell} {KIND} cast {cast.spell} watches a positive whole number of polls of at '
                              f'least 25 ms')
@@ -126,14 +164,15 @@ def validate(spec: HealSumSpec) -> None:
         if check.judge not in JUDGES_BY_NAME:
             raise ValueError(f'{spec.spell} {KIND} check {check.name} judge {check.judge!r} is not one of '
                              f'{JUDGES_BY_NAME}')
-        if (check.control_expected is not None) != (spec.gate_spell is not None and check.judge == 'cap'):
+        controlled = CONTROL in phases(spec)
+        if (check.control_expected is not None) != (controlled and check.judge == 'cap'):
             raise ValueError(f'{spec.spell} {KIND} check {check.name} states a control total exactly when a cap '
-                             f'check has a gate')
-        if check.judge == 'cap' and (check.witness not in WITNESS_PHASES or check.expected < 0 or
+                             f'check has a control phase (a gate or a joining ally)')
+        if check.judge == 'cap' and (check.witness not in (*WITNESS_PHASES, EITHER) or check.expected < 0 or
                                      check.expected != int(check.expected) or
-                                     (check.witness == CONTROL and spec.gate_spell is None)):
+                                     (check.witness in (CONTROL, EITHER) and not controlled)):
             raise ValueError(f'{spec.spell} {KIND} check {check.name} needs a whole expected total and a witness '
-                             f'phase of {WITNESS_PHASES} that the entry runs')
+                             f'phase of {(*WITNESS_PHASES, EITHER)} that the entry runs')
         if (check.at_least is None) != (check.at_most is None):
             raise ValueError(f'{spec.spell} {KIND} check {check.name} sets at_least and at_most together')
         if check.at_least is not None and (check.judge != 'cap' or
@@ -148,7 +187,7 @@ def validate(spec: HealSumSpec) -> None:
 
 
 def phases(spec: HealSumSpec) -> tuple[str, ...]:
-    return (CONTROL, TREATMENT) if spec.gate_spell is not None else (TREATMENT,)
+    return (CONTROL, TREATMENT) if spec.gate_spell is not None or spec.joins else (TREATMENT,)
 
 
 def read_spells(spec: HealSumSpec) -> tuple[int, ...]:
@@ -193,13 +232,21 @@ def heal_sum_scenario(class_file: dict, spec: HealSumSpec) -> tuple[dict, list[E
     steps = base_steps(class_file)
     for ally in spec.allies:
         steps += position_steps(ally)
-        if ally.grouped:
+        if ally.grouped and ally.id not in spec.joins:
             steps.append({'action': 'group', 'actor': CASTER, 'target': ally.id})
-    for spell in dict.fromkeys([*spec.learn, *(cast.spell for cast in spec.casts)]):
+    if spec.dummy is not None:
+        steps.append({'action': 'select', 'actor': CASTER, 'target': TARGET})
+    for spell in dict.fromkeys([*spec.learn, *(cast.spell for cast in (*spec.setup_casts, *spec.casts))]):
         steps.append({'action': 'learn', 'actor': CASTER, 'spell': spell})
     for phase in phases(spec):
         if phase == TREATMENT and spec.gate_spell is not None:
             steps.append({'action': 'learn', 'actor': CASTER, 'spell': spec.gate_spell})
+        if phase == TREATMENT:
+            steps += [{'action': 'group', 'actor': CASTER, 'target': ally} for ally in spec.joins]
+        steps += [{'action': 'set_aura', 'actor': CASTER, 'spell': aura, 'stacks': stacks, 'target': unit,
+                   'caster': CASTER} for aura, stacks, unit in spec.phase_auras]
+        for cast in spec.setup_casts:
+            steps += cast_steps(class_file, records, cast, spec, phase, 0)
         steps += health_steps(spec) + read_steps(spec, phase, 'start')
         for index, cast in enumerate(spec.casts):
             steps += cast_steps(class_file, records, cast, spec, phase, index)
@@ -214,7 +261,10 @@ def heal_sum_scenario(class_file: dict, spec: HealSumSpec) -> tuple[dict, list[E
                         f'yd along x' for creature in spec.creatures])
     casts = '; '.join(f'{cast.spell} at {cast.target}, watched {cast.watch_ms} ms' for cast in spec.casts)
     gate = (f' The control phase runs without {spec.gate_spell}; it is learned before the treatment phase.'
-            if spec.gate_spell is not None else ' One treatment phase, no gate.')
+            if spec.gate_spell is not None else '' if spec.joins else ' One treatment phase, no gate.')
+    gate += (f' {list(spec.joins)} stay out of the group in the control phase and join it before the treatment phase.'
+             if spec.joins else '')
+    gate += prepared_text(spec)
     scenario = {
         'schema': 1,
         'name': f'Conformance {class_file["name"]} {spec.name} {spec.spell} behaviour heal sum',
@@ -225,14 +275,30 @@ def heal_sum_scenario(class_file: dict, spec: HealSumSpec) -> tuple[dict, list[E
                      f'{required_aura_text(records, spec)}'),
         'players': [player_fixture(class_file)] + allies,
         'steps': steps}
-    if spec.creatures:
-        scenario['creatures'] = [creature_fixture(creature) for creature in spec.creatures]
+    if spec.creatures or spec.dummy is not None:
+        scenario['creatures'] = ([creature_fixture(creature) for creature in spec.creatures]
+                                 + ([dummy_fixture(class_file, spec.dummy)] if spec.dummy is not None else []))
     reads = reads_model(spec)
     expectations = [Expectation(check_label(spec, check), BEHAVIOUR_METRIC_DELTA, spec.spell, check.spell, None,
                                 f'{check.expected:g}', prose_rule(check.quote, spec.spell),
                                 check_model(spec, check, reads))
                     for check in spec.checks]
     return timed(scenario, waited_ms(steps)), expectations
+
+
+def prepared_text(spec: HealSumSpec) -> str:
+    parts = []
+    if spec.dummy is not None:
+        parts.append(f'a target dummy stands {spec.dummy:g} yd along x and the caster selects it; it is not a read '
+                     f'unit')
+    if spec.phase_auras:
+        parts.append(f'at the start of each phase the caster sets {[list(aura) for aura in spec.phase_auras]} '
+                     f'(spell, stacks, unit)')
+    if spec.setup_casts:
+        parts.append('each phase then makes the real setup casts '
+                     + ', '.join(f'{cast.spell} at {cast.target} ({cast.watch_ms} ms)' for cast in spec.setup_casts)
+                     + ' before its start reads')
+    return ''.join(f' {part[0].upper()}{part[1:]}.' for part in parts)
 
 
 def check_label(spec: HealSumSpec, check: SumCheck) -> str:
@@ -284,11 +350,12 @@ def cap_verdict(base, run, model: dict):
     control = increments(run, model, CONTROL, spell) if CONTROL in model['phases'] else None
     if isinstance(control, str):
         return replace(base, explanation=control)
-    witnessed = control if model['witness'] == CONTROL else treatment
+    witnessed = (control if model['witness'] == CONTROL else treatment if model['witness'] == TREATMENT
+                 else {unit: control[unit] + treatment[unit] for unit in treatment})
     unreached = [unit for unit, value in witnessed.items() if value < 1]
     if unreached:
         return replace(base, status='unmeasured',
-                       explanation=f'{unreached} took no {spell} heal in the {model["witness"]} window ('
+                       explanation=f'{unreached} took no {spell} heal in the {witness_text(model)} ('
                                    f'{listed(witnessed)}): a unit no heal reaches does not show a cap')
     total = sum(treatment.values())
     control_total = None if control is None else sum(control.values())
@@ -304,7 +371,11 @@ def cap_verdict(base, run, model: dict):
     return replace(base, status=status, measured=total, expected=model['expected'], low=low, high=high,
                    explanation=f'treatment heals of {spell}: {total:g} ({listed(treatment)}), expected '
                                f'{range_note}{control_text}; every unit took a heal in the '
-                               f'{model["witness"]} window, so each was a candidate; counts are compared {compare_note}')
+                               f'{witness_text(model)}, so each was a candidate; counts are compared {compare_note}')
+
+
+def witness_text(model: dict) -> str:
+    return 'control or the treatment window' if model['witness'] == EITHER else f'{model["witness"]} window'
 
 
 def pair_verdict(base, run, model: dict):

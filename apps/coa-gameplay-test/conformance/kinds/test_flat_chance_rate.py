@@ -655,6 +655,78 @@ class FlatChanceChargeSlotTests(unittest.TestCase):
 
 
 
+OWN_TRIALS = {
+    **{key: value for key, value in STAR_GUIDED_ARROWS.items() if key not in ('setup', 'learn')},
+    'trigger_spell': TRUESHOT, 'cast_power': 2000,
+    'layout': [{'do': 'start'}, {'do': 'charges', 'wait_ms': 1500}, {'do': 'end'}],
+    'charge_slots': {'spell': TRUESHOT, 'spend': 2, 'power': 2000, 'target_auras': [[804378, 1]], 'own_trials': True},
+    'trials_per_cycle': 2}
+
+
+def own_trials_run(expectation, per_cycle: dict) -> FakeRun:
+    values = {}
+    for arm in expectation.model['arms']:
+        for index, segment in enumerate(arm['segments']):
+            start, trials, restored = per_cycle.get((arm['name'], index), (2, 2, 0))
+            values.update({segment['start trials']: 10.0 * index, segment['end trials']: 10.0 * index + trials,
+                           segment['start events']: start, segment['end events']: start - 2 + restored})
+    return FakeRun(values)
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class FlatChanceOwnTrialsTests(unittest.TestCase):
+    def built(self, **changes):
+        entry = {key: value for key, value in {**OWN_TRIALS, **changes}.items() if value is not None}
+        return behaviour_scenario(load_class_file(26), entry)
+
+    def judged(self, per_cycle: dict):
+        _, [expectation] = self.built()
+        return flat_chance_verdict(base_verdict(expectation), own_trials_run(expectation, per_cycle),
+                                   expectation.model)
+
+    def test_the_charges_are_restored_before_the_start_read_and_both_spends_fall_inside_the_window(self):
+        scenario, [expectation] = self.built()
+        steps = run.validate(scenario, run.SIMULATED_CLOCK)['steps']
+        restore = next(index for index, step in enumerate(steps) if step['action'] == 'restore_charges')
+        self.assertTrue(steps[restore + 1]['label'].endswith('unlearned c0 start trials'))
+        self.assertTrue(steps[restore + 2]['label'].endswith('unlearned c0 start events'))
+        end = next(index for index, step in enumerate(steps)
+                   if step.get('label', '').endswith('unlearned c0 end trials'))
+        spends = [step for step in steps[restore:end] if step['action'] == 'cast']
+        self.assertEqual([step['spell'] for step in spends], [TRUESHOT, TRUESHOT])
+        self.assertEqual(sum(1 for step in steps if step['action'] == 'restore_charges'), 350)
+        self.assertEqual(expectation.model['charges'], {'spell': TRUESHOT, 'maximum': 2, 'spend': 2,
+                                                         'own_trials': True})
+        self.assertIn('their own hits are the trials', scenario['contract'])
+        self.assertIn('a start read off 2 or more trials', scenario['contract'])
+
+    def test_seeded_restores_count_from_the_full_start_and_a_restore_without_a_trial_alerts(self):
+        restored = {('treatment', index): (2, 2, 1) for index in range(0, 300, 2)}
+        verdict = self.judged(restored)
+        self.assertEqual([arm['procs'] for arm in verdict.detail['arms']], [0, 150])
+        self.assertEqual([arm['trials'] for arm in verdict.detail['arms']], [100, 600])
+        leaked = self.judged({('treatment', 3): (2, 2, 3)})
+        self.assertEqual(leaked.status, 'alert')
+        self.assertIn('leaked into the window', leaked.explanation)
+
+    def test_a_start_read_below_the_maximum_is_unmeasured(self):
+        verdict = self.judged({('treatment', 3): (1, 2, 0)})
+        self.assertEqual(verdict.status, 'unmeasured')
+        self.assertIn('not the 2 restored before the spends', verdict.explanation)
+
+    def test_mutant_without_own_trials_the_same_layout_is_refused_and_a_trigger_is_refused_with_it(self):
+        slots = {key: value for key, value in OWN_TRIALS['charge_slots'].items() if key != 'own_trials'}
+        with self.assertRaises(ValueError):
+            self.built(charge_slots=slots)
+        with self.assertRaises(ValueError):
+            self.built(layout=[*OWN_TRIALS['layout'][:2], {'do': 'trigger', 'wait_ms': 2400},
+                               OWN_TRIALS['layout'][2]])
+        with self.assertRaises(ValueError):
+            self.built(layout=[OWN_TRIALS['layout'][1], OWN_TRIALS['layout'][0], OWN_TRIALS['layout'][2]])
+        with self.assertRaises(ValueError):
+            self.built(charge_slots={**OWN_TRIALS['charge_slots'], 'own_trials': 1})
+
+
 GLAIVE = 800506
 BLADE = 805508
 MANDATE = {
