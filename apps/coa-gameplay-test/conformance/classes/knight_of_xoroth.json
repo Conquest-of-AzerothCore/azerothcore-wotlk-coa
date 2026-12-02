@@ -8116,6 +8116,52 @@
         ]
       ],
       "observe_source": "AscensionXorothAbilities.cpp:543-552: the same Skulltaker cast with 4 Demonfire and the aura 704182 set on the caster heals maxHealth * 4 * 0.015."
+    },
+    {
+      "spell": 804703,
+      "name": "Warsteed (Path of Hellfire caps at 3 stacks at level 30)",
+      "kind": "metric_delta",
+      "variant": "path_cap_l30",
+      "label_suffix": "path_cap_l30",
+      "quote": "stacking up to 2 times. This increases to 3 times at level 30 and 5 times at level 40.",
+      "trigger_spell": 804703,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804787
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 20000,
+      "expire_ms": 500,
+      "observe_source": "Warsteed 804703 Effect[2] aura 23 periodic, EffectAmplitude 3000 ms ($t3); the stacks of Path of Hellfire 804787 are read after 20000 ms of idling on the mount (the caster neither deals nor takes damage).",
+      "caster_level": 30
+    },
+    {
+      "spell": 804703,
+      "name": "Warsteed (Path of Hellfire caps at 2 stacks below level 30)",
+      "kind": "metric_delta",
+      "variant": "path_cap_l20",
+      "label_suffix": "path_cap_l20",
+      "quote": "stacking up to 2 times. This increases to 3 times at level 30 and 5 times at level 40.",
+      "trigger_spell": 804703,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804787
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 20000,
+      "expire_ms": 500,
+      "observe_source": "Warsteed 804703 Effect[2] aura 23 periodic, EffectAmplitude 3000 ms ($t3); the stacks of Path of Hellfire 804787 are read after 20000 ms of idling on the mount (the caster neither deals nor takes damage).",
+      "caster_level": 20
     }
   ],
   "player_observations": [],
@@ -8204,6 +8250,21 @@
         "normalized_speed": null,
         "skill_line": 433
       },
+      "ranged": null
+    },
+    "LowLevel": {
+      "main_hand": {
+        "item": 52876,
+        "slot": 15,
+        "subclass": 1,
+        "min_damage": 4.59,
+        "max_damage": 7.65,
+        "speed_ms": 3400,
+        "inventory_type": 17,
+        "normalized_speed": 3.3,
+        "skill_line": 172
+      },
+      "off_hand": null,
       "ranged": null
     }
   },
@@ -8362,6 +8423,7 @@
     "807898": "Defiance",
     "807899": "Hellfire",
     "807900": "War",
-    "807913": "War"
+    "807913": "War",
+    "804703": "LowLevel"
   }
 }
