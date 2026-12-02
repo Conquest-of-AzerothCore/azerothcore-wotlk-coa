@@ -3848,7 +3848,15 @@
       "expected": 1,
       "tolerance": 0,
       "wait_ms": 3500,
-      "observe_source": "Imprison 801067 cast at Rathorian 3470 (Demon, level 15); its aura on the Demon after the cast time."
+      "observe_source": "Imprison 801067 cast at Rathorian 3470 (Demon, level 15); its aura on the Demon after the cast time.",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
     },
     {
       "spell": 801067,
@@ -3874,7 +3882,15 @@
       "expected": 30000,
       "tolerance": 1500,
       "wait_ms": 1800,
-      "observe_source": "Imprison 801067 DurationIndex 9 = 30000 ms; remaining duration read shortly after the aura is applied to Rathorian 3470 (Demon, level 15), within 1500 ms of the full duration."
+      "observe_source": "Imprison 801067 DurationIndex 9 = 30000 ms; remaining duration read shortly after the aura is applied to Rathorian 3470 (Demon, level 15), within 1500 ms of the full duration.",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
     },
     {
       "spell": 804168,
@@ -3900,7 +3916,15 @@
       "expected": 1,
       "tolerance": 0,
       "wait_ms": 3500,
-      "observe_source": "Hellbound Leash 804168 cast at Rathorian 3470 (Demon, level 15); its aura on the Demon after the cast time."
+      "observe_source": "Hellbound Leash 804168 cast at Rathorian 3470 (Demon, level 15); its aura on the Demon after the cast time.",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
     },
     {
       "spell": 804168,
@@ -3926,7 +3950,15 @@
       "expected": 300000,
       "tolerance": 1500,
       "wait_ms": 3300,
-      "observe_source": "Hellbound Leash 804168 DurationIndex 5 = 300000 ms; remaining duration read shortly after the aura is applied to Rathorian 3470 (Demon, level 15), within 1500 ms of the full duration."
+      "observe_source": "Hellbound Leash 804168 DurationIndex 5 = 300000 ms; remaining duration read shortly after the aura is applied to Rathorian 3470 (Demon, level 15), within 1500 ms of the full duration.",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
     },
     {
       "kind": "metric_delta",
@@ -5384,6 +5416,147 @@
       "wait_ms": 500,
       "expire_ms": 500,
       "observe_source": "800999 Effect[0] aura 118 MOD_HEALING_PCT, EffectBasePoints 0 + 1 = 1 ($s1) per stack, ten stacks. SpellHealingBonusTaken of a 1000 Greater Heal 2050 on the caster reads 1000 without the aura and 1100 with ten stacks set after the trigger cast."
+    },
+    {
+      "spell": 704991,
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "dummy",
+      "trigger_spell": 680944,
+      "name": "Hellstriker (a critical Gore adds 2 sec to Hellrider)",
+      "variant": "crit_extends",
+      "label_suffix": "crit_extends",
+      "quote": "Direct critical strikes now increase the duration of Hellrider on you by $/1000;680727s1 sec.",
+      "gate_spell": 704991,
+      "force_crit": "melee",
+      "measure_actor": "caster",
+      "setup_casts": [
+        803889
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 3000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500906,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 803889
+      },
+      "before_expected": 4000,
+      "expected": 6000,
+      "tolerance": 150,
+      "wait_ms": 300,
+      "expire_ms": 14000,
+      "void_on_cast_failure": true,
+      "observe_source": "Hellstriker 704991 Effect[0] aura 42 PROC_TRIGGER_SPELL 680727 (Effect[0] SPELL_EFFECT_ASCENSION_MODIFY_AURA_DURATION on Hellrider 803889, BasePoints 1999 + 1 = 2000 ms, $680727s1). Hellrider is cast 3000 ms before a forced-critical Gore 680944 at the dummy; the remaining duration read 300 ms later gains 2000 ms with the passive (unlearned in the before phase, learned in the after phase: it is a starting passive of the class). Hellrider's own duration reads 12000 ms in this fixture (10000 x 1.2: a Demonfire stack is consumed by the cast although the fixture clears it, the open C2 stray stack), so the entry judges the gain between the phases, not the absolute duration.",
+      "unlearn_before": [
+        704991
+      ],
+      "expected_gain": 2000
+    },
+    {
+      "spell": 801067,
+      "kind": "metric_delta",
+      "name": "Imprison (a second Demon imprisoned takes the first one's Imprison away)",
+      "variant": "one_at_a_time",
+      "label_suffix": "one_at_a_time",
+      "quote": "Can only affect 1 enemy at a time.",
+      "trigger_spell": 801067,
+      "target": "enemy",
+      "target_entry": 3470,
+      "measure_actor": "dummy",
+      "enemy_player_race": 2,
+      "enemy_player_class": 9,
+      "enemy_casts_before": [
+        47241
+      ],
+      "cast_in_before": false,
+      "setup_casts": [
+        801067
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 3500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 801067,
+        "caster": "caster"
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 3000,
+      "select_dummy": true,
+      "observe_source": "Imprison 801067 AttributesEx5 SPELL_ATTR5_LIMIT_N (32): a caster keeps at most one such aura, a new application removes the older one. The first Demon is Rathorian 3470 (Demon, level 15) imprisoned by a setup cast; the second is an enemy player Warlock in Metamorphosis 47241 (creature type Demon) imprisoned by the trigger cast in the after phase. The aura on the first Demon reads 1 before and 0 after, the enemy's reads 0 then 1.",
+      "void_on_cast_failure": true,
+      "setup_in_before": true
+    },
+    {
+      "spell": 704991,
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "dummy",
+      "trigger_spell": 680944,
+      "name": "Hellstriker (the duration of Hellrider cannot exceed its maximum)",
+      "variant": "cap_max",
+      "label_suffix": "cap_max",
+      "quote": "@ext:Duration cannot exceed maximum duration.:ext@",
+      "gate_spell": 704991,
+      "unlearn_before": [
+        704991
+      ],
+      "force_crit": "melee",
+      "measure_actor": "caster",
+      "setup_casts": [
+        803889
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500906,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 803889
+      },
+      "before_expected": 8000,
+      "expected": 8500,
+      "expected_gain": 500,
+      "tolerance": 150,
+      "wait_ms": 300,
+      "expire_ms": 14000,
+      "void_on_cast_failure": true,
+      "observe_source": "A forced-critical Gore 680944 comes 500 ms after the Hellrider cast, with less than 2000 ms of the duration used. Hellstriker 704991 would add 2000 ms (680727 BasePoints 1999 + 1) but the duration cannot exceed the maximum: the reading of the phase with the passive exceeds the phase without it only by the 500 ms the first phase had used before the Gore, never by 2000 ms. Hellrider's own duration reads 12000 ms in this fixture (10000 x 1.2: a Demonfire stack is consumed by the cast although the fixture clears it, the open C2 stray stack), so the entry judges the gain between the phases, not the absolute duration."
     }
   ],
   "player_observations": [],
