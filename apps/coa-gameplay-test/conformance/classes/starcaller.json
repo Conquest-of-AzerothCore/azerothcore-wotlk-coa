@@ -10910,7 +10910,7 @@
         ]
       },
       "critical": false,
-      "trials": 33,
+      "trials": 52,
       "parts": 8,
       "expected": 1.5,
       "expected_source": "300989 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER BasePoints 49 + 1 = 50% ($s1), EffectSpellClassMask[1] 33554432 = SpellFamilyFlags[1] of Lunar Lance 801132: ratio 1.5 of the direct hit with the passive set in the treatment arm only. Lunar Lance 801132 (Spell.dbc): Effect[0] SCHOOL_DAMAGE, TargetAuraSpell 804378 (Scattered Stars on the target, set on the dummy before every cast: target_auras), Effect[2] consumes the stars (AscensionStarcallerAbilities.cpp:196). 823764 removes resists in both arms; non-critical hits only."
@@ -10955,7 +10955,7 @@
         ]
       },
       "critical": false,
-      "trials": 33,
+      "trials": 52,
       "parts": 8,
       "expected": 1.25,
       "expected_source": "806816 casts Star Sear 805510 under Aspect of the Stars (AscensionStarcallerAbilities.cpp:132); 805510 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER BasePoints 24 + 1 = 25% ($s1), EffectSpellClassMask[1] 33554432 (Lunar Lance): ratio 1.25 with 805510 set in the treatment arm only (the 561022 shape; the Warden's Blade cast that grants it is not part of this read). Lunar Lance 801132 (Spell.dbc): Effect[0] SCHOOL_DAMAGE, TargetAuraSpell 804378 (Scattered Stars on the target, set on the dummy before every cast: target_auras), Effect[2] consumes the stars (AscensionStarcallerAbilities.cpp:196). 823764 removes resists in both arms; non-critical hits only."
@@ -11163,7 +11163,7 @@
           ]
         ]
       },
-      "trials": 33,
+      "trials": 52,
       "parts": 8,
       "expected": 1.1,
       "expected_source": "Pouch of Stardust 504694 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 15 (critical damage bonus) BasePoints 9 + 1 = 10 percent ($s1); the server multiplies a critical Scattered Star hit 804995 by 1.1 while 504694 is known (AscensionStarcallerAbilities.cpp:241-242). Lunar Lance 801132 (the Scattered Stars on the dummy are set before every cast: target_auras) starts the consume that casts 804995; the spell critical strike is forced in both arms and only critical hits count; 504694 set in the treatment arm only. 823764 removes resists in both arms. The critical strike chance half of the clause (Effect[1] SPELLMOD_CRITICAL_CHANCE +10) is not read here: crit_rate refuses another cast spell and a prepared target, so no rate arm exists for a hit of 804995."
