@@ -1522,6 +1522,458 @@
       "label_suffix": "no_heal_after_three",
       "target": "caster",
       "void_on_cast_failure": true
+    },
+    {
+      "spell": 806811,
+      "name": "Starsweep (consumes the Scattered Stars)",
+      "variant": "consumes",
+      "quote": "Consumes Scattered Stars",
+      "trigger_spell": 806811,
+      "measure_actor": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804378,
+        "caster": "caster"
+      },
+      "phase_auras": [
+        [
+          804378,
+          3,
+          "dummy",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "before_expected": 3,
+      "expected": 0,
+      "observe_source": "806811 TargetAuraSpell 804378; Effect[1] triggers 573282 (consumes). Three stars on the dummy before and after; the cast leaves none.",
+      "kind": "metric_delta",
+      "label_suffix": "consumes",
+      "target": "dummy",
+      "tolerance": 0,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false
+    },
+    {
+      "spell": 806811,
+      "name": "Starsweep (strike damage)",
+      "variant": "strike_damage",
+      "quote": "Sweep an enemy and all nearby enemies with your astral blade, dealing ${$m1+0+$AP*0.3+$SP*0.35)} Arcane damage.",
+      "trigger_spell": 806811,
+      "measure_actor": "caster",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 806811,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 261.6,
+      "tolerance": 2.5,
+      "observe_source": "806811 Effect[0] SCHOOL_DAMAGE BasePoints 225 + die 4 (226..229) + EffectRealPointsPerLevel 1.0 x (60 - BaseLevel 58) = 228..231, plus Attack Power 107 x 0.3 = 32.1 (AscensionStarcallerData.h:134 coefficients 0.35 SP, 0.30 AP) = 260.1..263.1, mean 261.6. The tooltip token $m1 reads the roll without the per-level points (C0 alert 262 vs 259.6): status 2 text-align (G-44, DBC before text).",
+      "kind": "metric_delta",
+      "label_suffix": "strike_damage",
+      "target": "dummy",
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false
+    },
+    {
+      "spell": 806811,
+      "name": "Starsweep (damage of the consumed star)",
+      "variant": "star_damage",
+      "quote": "@s:804716:0@",
+      "trigger_spell": 806811,
+      "measure_actor": "caster",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 804995,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 73.5,
+      "tolerance": 0.5,
+      "observe_source": "Scattered Star 804995: 6 + roll 0..1 + 1.13283 x 59 per-level points = 73 or 74 at level 60 and spell power 0 (lot A p29; G-44 status 2 text-align: the tooltip $804995m1 reads 7.5).",
+      "kind": "metric_delta",
+      "label_suffix": "star_damage",
+      "target": "dummy",
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false
+    },
+    {
+      "spell": 806811,
+      "name": "Starsweep (mana per consumed star)",
+      "variant": "mana_per_star",
+      "quote": "@s:804716:0@",
+      "trigger_spell": 806811,
+      "measure_actor": "caster",
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 804994
+      },
+      "phase_auras": [
+        [
+          804378,
+          2,
+          "dummy",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "disable_regeneration": true,
+      "phase_power": [
+        0,
+        1000,
+        1000
+      ],
+      "before_expected": 0,
+      "expected": 410,
+      "observe_source": "804994 Effect[1] SPELL_EFFECT_ENERGIZE_PCT BasePoints 7 + 1 = 8% ($s2) of the maximum mana 2564 = 205 per star; two stars consumed: 410.",
+      "kind": "metric_delta",
+      "label_suffix": "mana_per_star",
+      "target": "dummy",
+      "tolerance": 0,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false
+    },
+    {
+      "spell": 806811,
+      "name": "Starsweep (cooldown cut per consumed star)",
+      "variant": "cooldown_cut",
+      "quote": "Every Scattered Star consumed reduces the cooldown of this spell by $/1000;706573s3 sec.",
+      "trigger_spell": 806811,
+      "measure_actor": "caster",
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 806811
+      },
+      "phase_auras": [
+        [
+          804378,
+          2,
+          "dummy",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 13500,
+      "tolerance": 150,
+      "wait_ms": 500,
+      "observe_source": "806811 recovery 20000 ms; 706573 Effect[2] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN BasePoints -3001 on the Starsweep ids: 3 s per consumed star, two stars: 14000 ms less the 500 ms wait before the read = 13500 (measured 13494).",
+      "kind": "metric_delta",
+      "label_suffix": "cooldown_cut",
+      "target": "dummy",
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false
+    },
+    {
+      "spell": 801996,
+      "name": "Starburst (applies 1 Scattered Star per hit)",
+      "variant": "apply_star",
+      "quote": "Applies 1 Scattered Star Per Hit",
+      "trigger_spell": 801996,
+      "measure_actor": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804378,
+        "caster": "caster"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "801996 Effect[1] triggers 804378 on every target of the area strike (tgt 22/15 radius 8).",
+      "kind": "metric_delta",
+      "label_suffix": "apply_star",
+      "target": "dummy",
+      "tolerance": 0,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false
+    },
+    {
+      "spell": 801996,
+      "name": "Starburst (smashes up to 8 enemies)",
+      "variant": "targets",
+      "quote": "Smash up to $i enemies,",
+      "trigger_spell": 801996,
+      "measure_actor": "caster",
+      "dummy_distance": 3,
+      "area_dummies": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 801996,
+        "target": "dummy"
+      },
+      "area_sum": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 8,
+      "observe_source": "801996 MaxAffectedTargets 8 ($i). The dummy and ten area dummies stand within the 8 yd radius; the hits of 801996 summed over all eleven read 8.",
+      "kind": "metric_delta",
+      "label_suffix": "targets",
+      "target": "dummy",
+      "tolerance": 0,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false
+    },
+    {
+      "spell": 801996,
+      "name": "Starburst (strike damage)",
+      "variant": "strike_damage",
+      "quote": "dealing ${$m1+$spa*0.3+$AP*0.15+0} Arcane damage,",
+      "trigger_spell": 801996,
+      "measure_actor": "caster",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 801996,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 82.3,
+      "tolerance": 2.0,
+      "observe_source": "801996 Effect[0] BasePoints 1 + die 1 = 2 + Attack Power 107 x 0.15 = 16.05 + Spell Power 0 x 0.3 + block value 26 x 0.5 (AscensionStarcallerContracts.cpp:349-350) + maximum mana 2564 x 0.02 = 51.28 (AscensionStarcallerData.h:100) = 82.3. The tooltip names block value and maximum mana in its prose without a coefficient: status 2 text-align candidate, see questions.md.",
+      "kind": "metric_delta",
+      "label_suffix": "strike_damage",
+      "target": "dummy",
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false
+    },
+    {
+      "spell": 801996,
+      "name": "Starburst (attack speed slow)",
+      "variant": "slow",
+      "quote": "scaling with block value and maximum mana and reducing their attack speed by $704796s1% for $704796d.",
+      "trigger_spell": 801996,
+      "measure_actor": "dummy",
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "before_expected": 2000,
+      "expected": 2400,
+      "tolerance": 1,
+      "wait_ms": 1000,
+      "observe_source": "704796 Effect[0] aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE BasePoints -21 + 1 = -20% ($704796s1): the dummy's melee swing time grows by 1 / 0.8.",
+      "kind": "metric_delta",
+      "label_suffix": "slow",
+      "target": "dummy",
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false
     }
   ],
   "player_observations": [],
