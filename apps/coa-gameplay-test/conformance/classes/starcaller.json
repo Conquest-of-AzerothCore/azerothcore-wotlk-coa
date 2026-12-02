@@ -5006,6 +5006,304 @@
       ],
       "weapon_set": "Sentinel",
       "observe_source": "502297 Shooting Star (Effect[0] aura 31 SPELL_AURA_MOD_INCREASE_SPEED, Effect[1] aura 23 triggering 804996 every 200 ms, DurationIndex 32): the claim names slows. The fixture Piercing Howl 12323 (aura 33 MOD_DECREASE_SPEED, Mechanic 11 snare; the Sun Cleric 680700 precedent) is cast at the caster by the dummy while Shooting Star is on it: no aura lands; the control before the cast and after the expiry lands."
+    },
+    {
+      "spell": 300989,
+      "kind": "hit_ratio",
+      "name": "Lunar Anomaly (Lunar Lance deals 50% increased damage)",
+      "variant": "lance_damage",
+      "label_suffix": "lance_damage",
+      "quote": "Increases the damage of Lunar Lance by $s1%.",
+      "observe_spell": 801132,
+      "cast_power": 2000,
+      "weapon_set": "Sentinel",
+      "dummy_distance": 20,
+      "cast_wait_ms": 3500,
+      "void_on_cast_failure": true,
+      "target_auras": [
+        [
+          804378,
+          1
+        ]
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            300989,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 33,
+      "parts": 8,
+      "expected": 1.5,
+      "expected_source": "300989 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER BasePoints 49 + 1 = 50% ($s1), EffectSpellClassMask[1] 33554432 = SpellFamilyFlags[1] of Lunar Lance 801132: ratio 1.5 of the direct hit with the passive set in the treatment arm only. Lunar Lance 801132 (Spell.dbc): Effect[0] SCHOOL_DAMAGE, TargetAuraSpell 804378 (Scattered Stars on the target, set on the dummy before every cast: target_auras), Effect[2] consumes the stars (AscensionStarcallerAbilities.cpp:196). 823764 removes resists in both arms; non-critical hits only."
+    },
+    {
+      "spell": 805510,
+      "kind": "hit_ratio",
+      "name": "Star Sear (Lunar Lance deals 25% increased damage)",
+      "variant": "lance_damage",
+      "label_suffix": "lance_damage",
+      "quote": "Increases the damage of your Lunar Lance by $s1%.",
+      "observe_spell": 801132,
+      "cast_power": 2000,
+      "weapon_set": "Sentinel",
+      "dummy_distance": 20,
+      "cast_wait_ms": 3500,
+      "void_on_cast_failure": true,
+      "target_auras": [
+        [
+          804378,
+          1
+        ]
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            805510,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 33,
+      "parts": 8,
+      "expected": 1.25,
+      "expected_source": "806816 casts Star Sear 805510 under Aspect of the Stars (AscensionStarcallerAbilities.cpp:132); 805510 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER BasePoints 24 + 1 = 25% ($s1), EffectSpellClassMask[1] 33554432 (Lunar Lance): ratio 1.25 with 805510 set in the treatment arm only (the 561022 shape; the Warden's Blade cast that grants it is not part of this read). Lunar Lance 801132 (Spell.dbc): Effect[0] SCHOOL_DAMAGE, TargetAuraSpell 804378 (Scattered Stars on the target, set on the dummy before every cast: target_auras), Effect[2] consumes the stars (AscensionStarcallerAbilities.cpp:196). 823764 removes resists in both arms; non-critical hits only."
+    },
+    {
+      "spell": 560662,
+      "kind": "metric_delta",
+      "name": "Moonlit Lancer (Lunar Lance burns the target for 20 sec)",
+      "variant": "lance_burn",
+      "label_suffix": "lance_burn",
+      "quote": "Your Lunar Lance now Burns the target for additional Spellfire damage over $/1000;s1 sec.",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "trigger_spell": 801132,
+      "gate_spell": 560662,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 801132,
+        "periodic": true
+      },
+      "phase_auras": [
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "cast_power": 2000,
+      "before_expected": 0,
+      "expected": 6,
+      "tolerance": 0,
+      "wait_ms": 24000,
+      "expire_ms": 500,
+      "observe_source": "Lunar Lance 801132 (Spell.dbc): Effect[0] SCHOOL_DAMAGE, TargetAuraSpell 804378 (Scattered Stars on the target, set on the dummy before every cast: target_auras), Effect[2] consumes the stars (AscensionStarcallerAbilities.cpp:196). 823764 removes resists in both arms; non-critical hits only. 560662 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 1 (SPELLMOD_DURATION) BasePoints 19999 + 1 = +20000 ms ($/1000;s1 = 20 s) on Lunar Lance (EffectSpellClassMask[1] 33554432); Lunar Lance Effect[1] SPELL_AURA_PERIODIC_DAMAGE EffectAmplitude 3000 has DurationIndex 0, and AscensionStarcallerAbilities.cpp:508 prevents it unless 560662 is known. Periodic damage events of 801132 on the dummy 24 s after one cast: none without the passive, 20000 / 3000 = 6 ticks with it."
+    },
+    {
+      "spell": 570231,
+      "kind": "metric_delta",
+      "name": "Reverse Magic (mana drained from the reflected attacker, 600 + 0.2 x 2000 spell power)",
+      "variant": "reflect_drain",
+      "label_suffix": "reflect_drain",
+      "quote": "drains ${$806233m1+$806233ppl1+$SP*.2} of the attacker's mana.",
+      "trigger_spell": 570231,
+      "target": "caster",
+      "measure_actor": "striker",
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "cast_power": 2000,
+      "player_spell_power": 2000,
+      "void_on_cast_failure": true,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "tolerance": 2,
+      "strike": {
+        "spell": 101423,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 300,
+        "after_trigger_ms": 500,
+        "reaction": 0,
+        "striker_entry": 26222
+      },
+      "cast_in_before": false,
+      "before_expected": 1100,
+      "expected_gain": -1000,
+      "expected": 100,
+      "observe_source": "Reverse Magic 570231 Effect[0] aura 28 SPELL_AURA_REFLECT_SPELLS (BasePoints 99 + 1 = 100%), Effect[1] turned into a dummy (AscensionStarcallerContracts.cpp:256); starcaller_reflect (AscensionStarcallerMechanics.cpp:21-26) casts Reverse Magic 806233 at the caster of a spell with SPELL_MISS_REFLECT and removes 570231. 806233 Effect[0] SPELL_EFFECT_POWER_DRAIN (MiscValue 0, mana) EffectBasePoints 149 + 1 = 150, EffectRealPointsPerLevel 15, SpellLevel 30, MaxLevel 0 (SpellEffectInfo::CalcValue, SpellInfo.cpp:478-518): 150 + 15 x 30 = 600 at level 60 (the C0 value read), plus the spell power term of the tooltip $SP*.2: AscensionStarcallerData.h:128 gives 806233 a spell power coefficient 0.2 (spell_bonus_data holds 0), applied at the hit by Spell::EffectPowerDrain through SpellDamageBonusDone (SpellEffects.cpp:2395); level penalty 1.0 (MaxLevel 0). Real reflected cast: the striker (Twilight Cryomancer 26222, a mana creature owned by the caster, passive, 6229 mana in every counted and discovery read of the uncast before phase; the before reading must hold the drain: floor 1100) casts Arcane Volley 101423 (DmgClass magic, Arcane, 1000 damage, not an ability) at the caster 500 ms after Reverse Magic and the striker's mana is read 1000 ms later. The before phase casts nothing (cast_in_before false): a first design that cast in both phases read a drained pool in the before phase too. The drain reads exact in the discovery pair (-1000 at 2000 spell power, -600 at none), so the tolerance of 2 points is rounding; without the 0.2 coefficient the 2000 spell power entry would read -600. Expected: 600 + 0.2 x 2000 spell power = 1000 drained."
+    },
+    {
+      "spell": 570231,
+      "kind": "metric_delta",
+      "name": "Reverse Magic (mana drained from the reflected attacker, no spell power)",
+      "variant": "reflect_drain_base",
+      "label_suffix": "reflect_drain_base",
+      "quote": "drains ${$806233m1+$806233ppl1+$SP*.2} of the attacker's mana.",
+      "trigger_spell": 570231,
+      "target": "caster",
+      "measure_actor": "striker",
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "cast_power": 2000,
+      "void_on_cast_failure": true,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "tolerance": 2,
+      "strike": {
+        "spell": 101423,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 300,
+        "after_trigger_ms": 500,
+        "reaction": 0,
+        "striker_entry": 26222
+      },
+      "cast_in_before": false,
+      "before_expected": 1100,
+      "expected_gain": -600,
+      "expected": 500,
+      "observe_source": "Reverse Magic 570231 Effect[0] aura 28 SPELL_AURA_REFLECT_SPELLS (BasePoints 99 + 1 = 100%), Effect[1] turned into a dummy (AscensionStarcallerContracts.cpp:256); starcaller_reflect (AscensionStarcallerMechanics.cpp:21-26) casts Reverse Magic 806233 at the caster of a spell with SPELL_MISS_REFLECT and removes 570231. 806233 Effect[0] SPELL_EFFECT_POWER_DRAIN (MiscValue 0, mana) EffectBasePoints 149 + 1 = 150, EffectRealPointsPerLevel 15, SpellLevel 30, MaxLevel 0 (SpellEffectInfo::CalcValue, SpellInfo.cpp:478-518): 150 + 15 x 30 = 600 at level 60 (the C0 value read), plus the spell power term of the tooltip $SP*.2: AscensionStarcallerData.h:128 gives 806233 a spell power coefficient 0.2 (spell_bonus_data holds 0), applied at the hit by Spell::EffectPowerDrain through SpellDamageBonusDone (SpellEffects.cpp:2395); level penalty 1.0 (MaxLevel 0). Real reflected cast: the striker (Twilight Cryomancer 26222, a mana creature owned by the caster, passive, 6229 mana in every counted and discovery read of the uncast before phase; the before reading must hold the drain: floor 1100) casts Arcane Volley 101423 (DmgClass magic, Arcane, 1000 damage, not an ability) at the caster 500 ms after Reverse Magic and the striker's mana is read 1000 ms later. The before phase casts nothing (cast_in_before false): a first design that cast in both phases read a drained pool in the before phase too. The drain reads exact in the discovery pair (-1000 at 2000 spell power, -600 at none), so the tolerance of 2 points is rounding; without the 0.2 coefficient the 2000 spell power entry would read -600. Expected: 600 drained at no spell power (the control of the spell power term)."
+    },
+    {
+      "spell": 801226,
+      "kind": "metric_delta",
+      "name": "Bright Moon (Lunar Phase stacks 4 additional times)",
+      "variant": "phase_cap",
+      "label_suffix": "phase_cap",
+      "quote": "Allows Lunar Phase to stack $s1 additional times.",
+      "trigger_spell": 60235,
+      "gate_spell": 801226,
+      "target": "caster",
+      "learn": [
+        800386
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 802985,
+        "caster": "caster"
+      },
+      "phase_auras": [
+        [
+          802985,
+          4,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 4,
+      "expected": 8,
+      "tolerance": 0,
+      "wait_ms": 21000,
+      "expire_ms": 500,
+      "observe_source": "801226 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 31 (max stacks), BasePoints 3 + 1 = +4 ($s1) on EffectSpellClassMask[1] 1 = SpellFamilyFlags[1] of Lunar Phase 802985 (StackAmount 4); AscensionStarcaller.cpp:70-74 reads the cap through CalcMaxAuraStacks and GainPhase (:198-207) raises 802985 by one on every tick of the driver 524781 (Amplitude 4000, started by Refresh while Lunar Eclipse 800386 is known, :301-303). Lunar Eclipse 800386 is learned in both phases; 802985 is set to its base cap of 4 stacks in both phases (set_aura refuses more than the cap, SpellInfo::CalcMaxAuraStacks); 21000 ms later (five ticks): 4 without the passive, 4 + 4 = 8 with it (the fifth tick finds the cap)."
+    },
+    {
+      "spell": 503583,
+      "kind": "metric_delta",
+      "name": "Moonlight Ripple (Celestial Aegis mana cost -10%)",
+      "variant": "aegis_cost",
+      "label_suffix": "aegis_cost",
+      "quote": "Reduces the mana cost of your Aegis spells by $s2%.",
+      "trigger_spell": 801126,
+      "gate_spell": 503583,
+      "target": "caster",
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "before_expected": 1231,
+      "expected": 1308,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Celestial Aegis 801126 costs 30 percent of the maximum mana (StarcallerCosts 801126 30, AscensionStarcallerData.h:154, UsesMaxManaForCost, Contracts.cpp:59-66); 503583 Effect[1] is rewritten to SPELL_AURA_ADD_PCT_MODIFIER -10 on SPELLMOD_COST for the Aegis family flag 268435456 (Contracts.cpp:98-101), the tooltip's $s2 = 10 percent. Reference character maximum mana 2564 (the Trueshot drain_mana entry's read): 30 percent = 769.2 -> 769, after the modifier 692.28 -> 692. Mana set to 2000 with regeneration off before each cast of Celestial Aegis, read 500 ms later: 2000 - 769 = 1231 before the learn, 2000 - 692 = 1308 after (read 1231 and 1308 in both runs of the discovery pair)."
+    },
+    {
+      "spell": 504694,
+      "kind": "hit_ratio",
+      "name": "Pouch of Stardust (consumed Scattered Star critical damage +10%)",
+      "variant": "star_crit_damage",
+      "label_suffix": "star_crit_damage",
+      "quote": "Increases the critical strike chance and critical damage of consumed Scattered Stars by $s1%.",
+      "observe_spell": 804995,
+      "cast_spell": 801132,
+      "cast_power": 2000,
+      "weapon_set": "Sentinel",
+      "dummy_distance": 20,
+      "cast_wait_ms": 3500,
+      "void_on_cast_failure": true,
+      "target_auras": [
+        [
+          804378,
+          1
+        ]
+      ],
+      "force_crit": "spell",
+      "critical": true,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            504694,
+            1
+          ]
+        ]
+      },
+      "trials": 33,
+      "parts": 8,
+      "expected": 1.1,
+      "expected_source": "Pouch of Stardust 504694 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 15 (critical damage bonus) BasePoints 9 + 1 = 10 percent ($s1); the server multiplies a critical Scattered Star hit 804995 by 1.1 while 504694 is known (AscensionStarcallerAbilities.cpp:241-242). Lunar Lance 801132 (the Scattered Stars on the dummy are set before every cast: target_auras) starts the consume that casts 804995; the spell critical strike is forced in both arms and only critical hits count; 504694 set in the treatment arm only. 823764 removes resists in both arms. The critical strike chance half of the clause (Effect[1] SPELLMOD_CRITICAL_CHANCE +10) is not read here: crit_rate refuses another cast spell and a prepared target, so no rate arm exists for a hit of 804995."
     }
   ],
   "player_observations": [],
