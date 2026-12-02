@@ -1,15 +1,19 @@
 # Venomancer (class 29) conformance report
 
 Written 2026-12-02 from the working record in `.agents/plans/venomancer-conformance` (P, gitignored, not in the
-repository), on the class branch `feat/coa-venomancer-conformance`, head `226399b40b` (after wave H5) plus the DOC
-renumbering and report wave. Stacked on Ranger PR #14395 head `cd5adf8984` (D-1); merged `origin/main` (`a307b9c6e2`,
-then `8b5d27f880` at `origin/main` `538faa963f`) and PR #14551 (`ffd4d0876e`, owner go O-6, now in `origin/main`).
+repository), on the class branch `feat/coa-venomancer-conformance`, head `12a4e00a4d` (after wave TX2, `Merge branch
+'venom/tx2'`) plus wave FIN finalization. Stacked on Ranger PR #14395 head `cd5adf8984` (D-1); merged `origin/main`
+(`a307b9c6e2`, then `8b5d27f880` at `origin/main` `538faa963f`) and PR #14551 (`ffd4d0876e`, owner go O-6, now in
+`origin/main`). Main controller session: Claude Code (`claude-opus-5-5`); subagents: Claude Opus 5.5 and Sonnet 5.5 in
+earlier waves (O-1, O-2), switching to Gemini 4 Neon (medium/high) from post-pair waves onward (O-19, O-24).
+
 The class-end pair ran at `fdb123472c` on worldserver `d389b146...ade8a`; waves H1 to H4 (`5f42cda37e`, `c2bc4d80d9`,
 `c0c9831f87`, `2fd549a3d0`) and the 337-scenario delta run ran on that same binary; the finished-class long rerun
-relinked `GitRevision.cpp.o` only (`2fd549a3d033`) to `b374f965...574b`, and wave H5 (`226399b40b`) ran its focused
-two-run prove pair on `b374f965...574b`. Count of record: **815 behaviour / 10 data / 4 alert / 3 open of 832** slots
-(strict pair intersection **814 / 10 / 4 / 4 of 832**; section 2.1). Sections follow `docs/adr/conformance/ranger/report.md`
-and `docs/coa/class-conformance.md` section 9.9. Publication (push, PR) needs the owner's go.
+relinked `GitRevision.cpp.o` only (`2fd549a3d033`) to `b374f965...574b`; wave H5 (`226399b40b`), wave TX2
+(`12a4e00a4d`), and wave FIN's 147-scenario delta run (`12a4e00a4d`) ran on `b374f965...574b`. Count of record: **815
+behaviour / 14 data / 0 alert / 3 open of 832** slots (strict pair intersection **814 / 14 / 0 / 4 of 832**; section
+2.1). Sections follow `docs/adr/conformance/ranger/report.md` and `docs/coa/class-conformance.md` section 9.9. Owner
+ruling O-26 approved pushing the branch and opening the PR once finalization checks pass.
 
 Source key (paths are relative to P unless they start with `docs/`, `src/`, `data/`, or `apps/`):
 
@@ -21,6 +25,8 @@ Source key (paths are relative to P unless they start with `docs/`, `src/`, `dat
 | FINAL | `final/report.md` (337-scenario delta, combined tally, source stage, finished-class rerun and 5x flags) |
 | FX10 | `fixes/FX10/notes.md` (O-21 to O-23 server fixes, ADRs 0031 to 0033) |
 | H1 to H5 | `fixes/H1/notes.md` to `fixes/H5/notes.md` and `verdicts/H5/` (post-pair focused waves and review fixes) |
+| TX2 | `fixes/TX2/notes.md` and `verdicts/TX2/` (O-25 client texts, lab client renders, ADR 0034) |
+| FIN | `fin/tally-fin.json` and `fin/delta-compare/` in the verdict archive (147-scenario delta, snapshots, final tally) |
 | RENUM | `adr-renumber-plan.md` (shared ADR collision audit and mapping `1441` to `1469`) |
 | ADR n | `docs/adr/conformance/venomancer/n-*.md` (class) or `docs/adr/n-*.md` (shared, `1441` to `1469`) |
 
@@ -29,16 +35,16 @@ Source key (paths are relative to P unless they start with `docs/`, `src/`, `dat
 - The class: Venomancer (class 29; specs 54 Venom, 53 Stalking, 52 Fortitude, 101 Vizier). Ledger
   `apps/coa-gameplay-test/conformance/classes/venomancer_clauses.json`: 576 rows (554 `claim` rows and 22 `no_claim`
   rows); the class slot tally counts **832** claim slots keyed by `index.k` (`pair/tally_pair.py`, identical slot
-  universe to `batch4` with 0 key or clause-text changes) [PAIR; FINAL].
+  universe from `batch4` through `FIN`) [PAIR; FINAL; FIN].
 - Base spells and weapon sets: 43 `extra_spells`, 1 excluded (552011 Resilient Constitution), 0 unaccounted [D-2;
   ADR 0001]. Reference weapon sets per owner ruling O-4 [ADR 0002]: Fortitude 2H mace 2533 (War Maul); Venom staff
   2535 (War Staff) + wand 5239 (Blackbone Wand); Stalking dual daggers 2534 (Rondel, default) and staff 2535; Vizier
   staff 2535.
 - DBC set used for every verdict: the server DBC set (`Spell.dbc` sha256
-  `4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7`) [H5 `prove/summary.json`; DRAFT].
+  `4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7`) [H5 `prove/summary.json`; TX2; FIN].
 - Branch base against `origin/main` (`538faa963f`, which includes Ranger PR #14395, PR #14550, and PR #14551):
-  - **5 pending SQL files** (all new `A` in `data/sql/updates/pending_db_world/`): `rev_20261201_29`, `_30`, `_31`,
-    `_32`, and `_40` (section 3.2).
+  - **6 pending SQL files** (all new `A` in `data/sql/updates/pending_db_world/`): `rev_20261201_29`, `_30`, `_31`,
+    `_32`, `_40`, and `rev_20261202_40` (section 3.2).
   - **11 C++ files**, all under `src/server/coa/`: 10 Venomancer class files (`AscensionVenomancer.{h,cpp}`,
     `AscensionVenomancerAbilities.cpp`, `AscensionVenomancerAuras.cpp`, `AscensionVenomancerContracts.cpp`,
     `AscensionVenomancerData.h`, `AscensionVenomancerEvents.cpp`, `AscensionVenomancerSummons.cpp`,
@@ -46,9 +52,10 @@ Source key (paths are relative to P unless they start with `docs/`, `src/`, `dat
     **0 engine files under `src/server/game/`** are changed by Venomancer against `origin/main`.
   - **1 scenario file** under `apps/coa-gameplay-test/scenarios/`: `venomancer-7591-protraction-weaver-form.json`
     (learns 706940 before 804980, D-19).
-  - **72 files** under `apps/coa-gameplay-test/conformance/` (class file, ledger, additive Python extensions, tests,
-    and docs).
-  - **33 Venomancer class ADRs** (`docs/adr/conformance/venomancer/0001` to `0033`), plus `README.md` and this report.
+  - **75 files** under `apps/coa-gameplay-test/conformance/` (class file, ledger, additive Python extensions, tests,
+    docs, `snapshots.py`, `snapshots/venomancer.json`, and unfinished-class fixture update in `test_rerun.py`), plus
+    `tools/test_source.py` (unfinished-class fixture updated from Venomancer 29 to Tinker 28).
+  - **34 Venomancer class ADRs** (`docs/adr/conformance/venomancer/0001` to `0034`), plus `README.md` and this report.
   - **29 shared conformance ADRs** (`docs/adr/1441` to `1469`, none on `origin/main`, renumbered from provisional
     numbers before publication; section 5.1).
 
@@ -67,8 +74,10 @@ place the remaining non-behaviour slots in status 2 or status 4 (section 2.3).
 | `pair/run2` (3,760 scenarios) | `fdb123472c` | 803 | 10 | 4 | 15 | 832 |
 | `pair` strict (both-run intersection) | `fdb123472c` | 802 | 10 | 5 | 15 | 832 |
 | `pair` 5x-resolved (`pair` + 3 flips 5/5 `ok`) | `fdb123472c` | 805 | 10 | 4 | 13 | 832 |
-| Final strict (`pair_strict` + H1 to H4 delta + H5) | `226399b40b` | **814** | **10** | **4** | **4** | **832** |
-| **Count of record (`pair_5x` + H1 to H4 delta + H5)** | **`226399b40b`** | **815** | **10** | **4** | **3** | **832** |
+| Pre-TX2 strict (`pair_strict` + H1 to H4 delta + H5) | `226399b40b` | 814 | 10 | 4 | 4 | 832 |
+| Pre-TX2 5x-resolved (`pair_5x` + H1 to H4 delta + H5) | `226399b40b` | 815 | 10 | 4 | 3 | 832 |
+| Final strict (`pair_strict` + H1 to H5 + TX2 + FIN) | `12a4e00a4d` | **814** | **14** | **0** | **4** | **832** |
+| **Count of record (`pair_5x` + H1 to H5 + TX2 + FIN)** | **`12a4e00a4d`** | **815** | **14** | **0** | **3** | **832** |
 
 Difference between strict (**814 behaviour / 4 open**) and 5x-resolved (**815 behaviour / 3 open**):
 
@@ -77,7 +86,7 @@ Difference between strict (**814 behaviour / 4 open**) and 5x-resolved (**815 be
   expected `70.0 [66.5, 73.5]`, strikes 1010 to 1018 ms) and `run2` read `unmeasured` (strikes landed 1007 to 1018 ms
   into their casts, an 11 ms spread exceeding the 10 ms poll bracket). Its focused 5x rerun (`pair/flips-1..5`, same
   binary `d389b146...ade8a`) passed **5/5 `ok`** (`70.71%` in all 5 runs: `unhit 2504.00, hit 2999.00, reduced 2649.00`
-  ms) [PAIR s5]. Because its scenario was not modified in H1 to H5, strict both-run intersection keeps slot `265.0` as
+  ms) [PAIR s5]. Because its scenario was not modified in H1 to FIN, strict both-run intersection keeps slot `265.0` as
   `open` (814 / 4 open), while admitting the 5/5 `ok` flip resolution counts it as `behaviour` (815 / 3 open).
 - The other two pair flips (`424.0` and `131.0`) passed 5/5 `ok` in `flips-1..5` AND were subsequently hardened and
   re-proved 2/2 `ok` in H2 and H1 plus `ok` in the Step 1 delta run, so both are `behaviour` even under the strict
@@ -86,8 +95,11 @@ Difference between strict (**814 behaviour / 4 open**) and 5x-resolved (**815 be
   flagged as review finding Critical #1 (`H-review.md`), and was replaced in wave H5 (`226399b40b`) with real
   `spell_charges` (`504342`) measurements on both triggers (`refresh_rate` Green Salve and `fang_refresh_rate` Serpent's
   Fang, 28,800 treatment trials each) plus deterministic charge-restoration castability checks (`salve_charge_back`,
-  `fang_charge_back`, `cast_failure 67 -> 0`). All four labels passed 2/2 `ok` in H5's counted pair, so `504339` is
-  `behaviour` again after H5 and the final tally remains 815 / 10 / 4 / 3 (strict 814 / 10 / 4 / 4) [H5].
+  `fang_charge_back`, `cast_failure 67 -> 0`). All four labels passed 2/2 `ok` in H5's counted pair and `ok` in wave
+  FIN's delta run, so `504339` is `behaviour` [H5; FIN].
+- All **4** formerly standing `alert` slots (`282.0` and `282.1` `707233`, `359.0` `800910`, `543.0` `807600`) passed
+  `ok` (`data`) in wave TX2's counted pair and wave FIN's delta run after TX2 streamed the five O-25 client texts (ADR
+  0034), bringing `alert` to **0** and `data` to **14** [TX2; FIN].
 
 Evidence by wave:
 
@@ -155,6 +167,25 @@ Evidence by wave:
   runs (all 4 `504339` labels `ok`, `504339` `claim_evidence = behaviour` 2/2). Source stage `20261202-121749`:
   `VERIFY ALL: PASSED` (68 passed, 0 failed, 140.5 s). All 11 finished classes byte-identical (`34,853 / 34,853` files)
   [H5].
+- **Wave TX2 (`12a4e00a4d`, O-25 client texts & lab renders, ADR 0034)**: added
+  `data/sql/updates/pending_db_world/rev_20261202_40_venomancer_client_texts_2.sql` (5 `coa_client_spell_description`
+  rows: `504705`, `706000`, `707234`, `800910`, `807243`; 0 gameplay changes), verified all 10 streamed client texts
+  (ADR 0026 + ADR 0034) and their `@s:` pulls in the lab client on slot 3 (`226399b40b` + draft SQL; section 4.2), and
+  updated `venomancer.json` (`807243` quotes) and `venomancer_clauses.json` (5 affected clauses, preserving
+  `dbc_clause`). Counted pair on the 5 value scenarios (`verdicts/TX2/value_pair/run{1,2}`, stamps `20261202-125729`
+  and `20261202-125829`, 0 alerts, 0 flips): `707233`, `800910`, `807600`, `807243` `ok` 2/2 (`707233`, `800910`,
+  `807600` `claim_evidence = data`); `704235` `ambiguous_tooltip` 2/2 (`+234.20` vs `-234.0`, negated sign under D-8).
+  Counted pair for `807243` behaviour (`verdicts/TX2/prove_807243`, stamps `20261202-130012` and `20261202-130043`):
+  `2/2 ok` (`end_damage`, `end_damage_sp`, `claim_evidence = behaviour` 2/2). Source stage `20261202-130257`: `VERIFY
+  ALL: PASSED` (`73 passed, 0 failed`) [TX2].
+- **Wave FIN (`12a4e00a4d`, finalization)**: regenerated class 29 (`4,140` scenarios, 191 entries without a scenario;
+  SHA-256 + manifest diff vs `P/final/gen` 4,077: **63 added, 78 changed, 6 manifest-only, 0 removed, 3,993
+  unchanged** = **147 delta scenarios** covering all H5, TX2, and DOC changes). Ran all 147 scenarios on
+  `b374f965...574b` (`fin/delta-verify/report.json`): `VERIFY ALL: INCOMPLETE` (rc=3, exploratory scenarios only),
+  **147 passed, 0 failed, 0 not_run**, 271.6 s; compare `ok=22 tolerated=0 alert=0 unreadable=2 unmodelled=2
+  ambiguous_tooltip=1 insufficient_trials=0 unmeasured=2 measured=0 closed=0 not_measured=1` (`0 refused`). Every
+  slot touched by H5 or TX2 passed both its wave's 2/2 counted pair and the FIN delta (`gate_fail = []`), settling the
+  final tally at **815 / 14 / 0 / 3** (strict **814 / 14 / 0 / 4**) [FIN].
 
 ### 2.2 History (provisional exploratory runs, not counts of record)
 
@@ -166,20 +197,24 @@ Evidence by wave:
 | batch3 | `ffd4d0876e` | 3,556 (3,554 passed) | 718 | 25 | 16 | 75 | 834 | DRAFT |
 | batch4 | `19acea4fb5` | 3,691 (all passed) | 778 | 12 | 9 | 33 | 832 | DRAFT; PAIR |
 | pair (strict / 5x) | `fdb123472c` | 3,760 (r1: 3,759/1; r2: 3,760/0) | 802 / 805 | 10 | 5 / 4 | 15 / 13 | 832 | PAIR |
-| **final + H5 (strict / 5x)** | **`226399b40b`** | **4,077** (at `2fd549a3d0`; H5 focused 170) | **814 / 815** | **10** | **4** | **4 / 3** | **832** | FINAL; H5 |
+| final + H5 (strict / 5x) | `226399b40b` | 4,077 (at `2fd549a3d0`; H5 focused 170) | 814 / 815 | 10 | 4 | 4 / 3 | 832 | FINAL; H5 |
+| **TX2 + FIN (strict / 5x)** | **`12a4e00a4d`** | **4,140** (FIN focused delta 147) | **814 / 815** | **14** | **0** | **4 / 3** | **832** | TX2; FIN |
 
-Slot keys changed between early batches (clause renumbering): only `batch3`, `batch4`, `pair`, and `final` share
-directly comparable slot keys (0 key or clause-text changes from `batch4` onward) [DRAFT; PAIR s7].
+Slot keys changed between early batches (clause renumbering): only `batch3`, `batch4`, `pair`, `final`, and `FIN`
+share directly comparable slot keys (0 slot-key changes from `batch4` onward) [DRAFT; PAIR s7; FIN].
 
 ### 2.3 Remaining non-behaviour slots and rulings
 
-#### Data slots (10)
+#### Data slots (14)
 
 | Slot | Spell | Label | Reason |
 |---|---|---|---|
 | `96.0` | 504855 | `504855 effect_value 504543e0 #0` (`ok`) | Owner ruling O-15 (Q-v-9, ADR 0026): server keeps Mushroom coefficient `.25`; pulled text `504543` streamed with `$SP*.25` (`rev_20261201_40`). |
 | `134.0` | 630868 | `630868 behaviour_metric_delta duration_remaining` (`ok`) | `no_behaviour_route` (2 attempts: B1, c5-R0A1): 7,200,000 ms duration exceeds `hits.MAX_ACCELERATED_SCENARIO_MS` (3,600,000 ms); reads remaining duration after real cast (data class). |
 | `244.0` | 706030 | `706030 behaviour_metric_delta cut_assailant` (`ok`) | Ledger note (B6): needs a new kind reading `SMSG_MODIFY_COOLDOWN` delta for a random 20% remaining-cooldown cut (chance claim is behaviour-proven by `706030 proc_rate`). |
+| `282.0` | 707233 | `707233 effect_value 504543e0 #4` (`ok`) | Owner rulings O-11 & O-25 (ADR 0027, ADR 0034): Suffocating Coil `707234` aligned to `$504543m1*$<scalingbp>+$spn*.125` (`rev_20261202_40`); FIN `320.17` vs `321.41 [317.20, 324.61]`. |
+| `282.1` | 707233 | `707233 effect_value 504543e0 #4`, `effect_radius 504543e0 #5` (`ok`) | Same row as `282.0` (O-11 & O-25, ADR 0034); radius `5.0` vs `5.0 [4.0, 6.0]`. |
+| `359.0` | 800910 | `800910 effect_value 504543e0 #1` (`ok`) | Owner rulings O-11 & O-25 (ADR 0027, ADR 0034): Decay `800910` aligned with inlined ID 182 `$pl` curve (`rev_20261202_40`); FIN `321.28` vs `321.41 [317.20, 324.61]`. |
 | `459.0` | 572869 | `572869 effect_value 504543e0 #3` (`ok`) | Mushroom `504543` damage value checked via `effect_value` (`ok`, data class). |
 | `497.0` | 805238 | `805238 effect_value 504543e0 #6` (`ok`) | Owner ruling O-15 (Q-v-9, ADR 0026): empty `@ext::ext@` pulls Mushroom text `@s:504543:0@` streamed with `$SP*.25`. |
 | `502.0` | 805731 | `805731 behaviour_metric_delta duration_remaining` (`ok`) | `no_behaviour_route` (B1, c5-R0A1): 7,200,000 ms duration exceeds 3,600,000 ms accelerated cap; remaining duration read after real cast. |
@@ -187,22 +222,19 @@ directly comparable slot keys (0 key or clause-text changes from `batch4` onward
 | `510.0` | 805776 | `805776 behaviour_metric_delta duration_remaining` (`ok`) | Same 7,200,000 ms cap as `502.0`. |
 | `513.0` | 805777 | `805777 behaviour_metric_delta duration_remaining` (`ok`) | Same 7,200,000 ms cap as `502.0`. |
 | `516.0` | 805778 | `805778 behaviour_metric_delta duration_remaining` (`ok`) | Same 7,200,000 ms cap as `502.0`. |
+| `543.0` | 807600 | `807600 effect_value 504705e0 #0` (`ok`) | Owner rulings O-7 & O-25 (ADR 0027, ADR 0034): Widow's Kiss `504705` aligned to `${$m1+$ppl1+$sps*.5+$AP*0.3}` (`rev_20261202_40`); FIN `442.0` vs `442.40 [440.19, 444.61]`. |
 
-#### Alert slots (4 slots, 3 distinct labels — all standing owner-ruled status 2)
+#### Alert slots (0)
 
-| Slot | Spell | Label | `run1` / `run2` vs expected `[low, high]` | Ruling |
-|---|---|---|---|---|
-| `282.0` | 707233 | `707233 effect_value 504543e0 #4` | `320.17` / `319.59` vs `325.5` `[321.25, 328.75]` | Owner ruling O-11 (Q-v-5, ADR 0027): server keeps CoA level curve (`c(60) = 0.98743`, mean `321.41`); conformant by ruling (status 2), client text aligned on owner go. |
-| `282.1` | 707233 | `707233 effect_value 504543e0 #4` | same label as `282.0` | Same row alert as `282.0` (O-11, status 2). |
-| `359.0` | 800910 | `800910 effect_value 504543e0 #1` | `321.85` / `323.25` vs `325.5` `[321.25, 328.75]` | Owner ruling O-11 (Q-v-5, ADR 0027): same CoA level curve on Mushroom `504543` (status 2). |
-| `543.0` | 807600 | `807600 effect_value 504705e0 #0` | `442.0` / `442.0` vs `162.4` `[161.4, 163.4]` | Owner ruling O-7 (Q-v-1, ADR 0027): copied spell lacks `SkillLineAbility`, text prints base `162` while server adds `5.6/lvl = 442`; conformant by ruling (status 2). |
+None (0 slots). All 4 previously standing owner-ruled `alert` slots (`282.0`, `282.1`, `359.0`, `543.0`) passed `ok`
+(`data`) after wave TX2 aligned the five client texts under O-25 (ADR 0034) [TX2; FIN].
 
 #### Open slots (3 in count of record, 4 in strict pair)
 
 | Slot | Spell | Strict / 5x | Label status | Disposition |
 |---|---|---|---|---|
 | `104.0` | 520307 | open / open | `{}` (no label) | `"While falling, you can control your direction and will slowly descend downwards."` — client-controlled falling steering; not observable on the server (status 4 candidate; `hover_order` `SMSG_MOVE_SET_HOVER` 244 and `feather_fall_order` `SMSG_MOVE_FEATHER_FALL` 242 are already proven on row `[111]`) [H2 s4; FINAL s2]. |
-| `181.0` | 704235 | open / open | `704235 effect_value 706000e0 #3: ambiguous_tooltip` | Owner ruling O-7 (Q-v-1, ADR 0027): text prints base `23`, server adds `-4.4/lvl = 234` (measured `-234.0`); conformant by ruling (status 2) [H2 s5; FINAL s2]. |
+| `181.0` | 704235 | open / open | `704235 effect_value 706000e0 #3: ambiguous_tooltip` | Owner rulings O-7 & O-25 (ADR 0027, ADR 0034): Weakening Venom `706000` text aligned to `${-($706000ppl1+$706000m1)}` (renders `234` in lab client); value check reads `-234.0` vs `+234.20` (`ambiguous_tooltip`, negated reduction sign under D-8; conformant by O-7, status 2) [TX2; FIN]. |
 | `481.0` | 805104 | open / open | `{}` (no label) | Owner ruling O-16 (Q-v-10, ADR 0027): Serpent Lord leaves Spider Form abilities instant (no ability list, 0 live cast starts); conformant by ruling (status 2) [H2 s5; FINAL s2]. |
 | `265.0` | 706940 | **open / behaviour** | `804980 behaviour_metric_delta pushback_game_time`: `ok` (r1) / `unmeasured` (r2) | Unchanged since `P/pair`; `run2` strike timing spread 11 ms > 10 ms poll bracket; resolved **5/5 `ok`** (`70.71%`) in `pair/flips-1..5` [PAIR s5; FINAL s2]. |
 
@@ -228,11 +260,11 @@ in `pair/flips-1..5`.
 ## 3. Server fixes and their evidence
 
 28 server fixes are recorded as Venomancer ADRs (`0003` to `0009`, `0011` to `0025`, and `0028` to `0033`; ADRs `0028`
-and `0031` are inert-in-play roll helpers allowing conformance forcing fixtures without changing gameplay odds). Five
+and `0031` are inert-in-play roll helpers allowing conformance forcing fixtures without changing gameplay odds). Six
 more ADRs carry no server fix: `0001` and `0002` (base data and weapon sets), `0010` (class opt-in reader key
-`per_level_max_level`, shared ADR 1448), `0026` (client texts, 5 SQL rows), and `0027` (owner rulings in the ledger).
-Every server fix had its root cause established first (`rootcause/c2` to `c13`) under guide section 7 and standing SQL
-authorization O-3.
+`per_level_max_level`, shared ADR 1448), `0026` (client texts, 5 SQL rows), `0027` (owner rulings in the ledger), and
+`0034` (O-25 client texts, 5 SQL rows, and lab render verification). Every server fix had its root cause established
+first (`rootcause/c2` to `c13`) under guide section 7 and standing SQL authorization O-3.
 
 ### 3.1 Table
 
@@ -284,10 +316,10 @@ Evidence stamps for the final server binary:
 
 ### 3.2 SQL files
 
-All 5 files are new (`A`) in `data/sql/updates/pending_db_world/` against `origin/main`; none edits an existing file.
+All 6 files are new (`A`) in `data/sql/updates/pending_db_world/` against `origin/main`; none edits an existing file.
 The PR needs the maintainer's `sql-change-authorized` label. Authorization recorded: standing SQL authorization O-3
-(proc/binding/link rows for fixes meeting guide section 7; new pending files only) and owner rulings O-10, O-14, and
-O-15 for the client-text file.
+(proc/binding/link rows for fixes meeting guide section 7; new pending files only) and owner rulings O-10, O-14, O-15,
+and O-25 for the two client-text files.
 
 | File | Content | ADR |
 |---|---|---|
@@ -296,6 +328,7 @@ O-15 for the client-text file.
 | `rev_20261201_31_venomancer_toxic_expulsion_target_cap.sql` | Toxic Expulsion 803202 target-select binding | 0023 |
 | `rev_20261201_32_venomancer_lethargy_dispel.sql` | Lethargy 804979 dispel handler binding | 0024 |
 | `rev_20261201_40_venomancer_client_texts.sql` | `coa_client_spell_description` 502981, 504543, 573341, 573342, 805431 | 0026 |
+| `rev_20261202_40_venomancer_client_texts_2.sql` | `coa_client_spell_description` 504705, 706000, 707234, 800910, 807243 | 0034 |
 
 ### 3.3 Shared engine change and the rerun of the finished classes
 
@@ -363,9 +396,9 @@ Breakdown of the **302** listed diffs across the 10 diffed generations [FINAL s4
 
 ## 4. Owner questions
 
-### 4.1 Owner rulings O-1 to O-24
+### 4.1 Owner rulings O-1 to O-26
 
-No owner question remains open. All 15 cards (`Q-v-1` to `Q-v-15`) and all process/scope rulings (`O-1` to `O-24`) are
+No owner question remains open. All 15 cards (`Q-v-1` to `Q-v-15`) and all process/scope rulings (`O-1` to `O-26`) are
 recorded in `mentor-decisions.md` [DEC]:
 
 | Ruling | Card / Date | Subject | Outcome / Consequence |
@@ -394,11 +427,15 @@ recorded in `mentor-decisions.md` [DEC]:
 | O-22 | Q-v-14 (2026-12-02) | Lethargy 804979 triggering Sporelord 804990 | `drop_trigger`: clear `Effect[1]` and `TriggerSpell` in 804979 contract (ADR 0032, FX10) |
 | O-23 | Q-v-15 (2026-12-02) | Brood Mark spenders `"Requires Spider Form"` | `require_spider_form`: Facemelter, Widowmaker, Rotfang (all ranks) refuse outside Spider Form with `SPELL_FAILED_ONLY_SHAPESHIFT` (ADR 0033, FX10) |
 | O-24 | 2026-12-02 | Post-pair subagent routing | Subagents run on Gemini 4 Neon (medium or high); controller handles commits |
+| O-25 | 2026-12-02 | Remaining client texts + lab render check | Approved streaming `504705`, `706000`, `800910`, `707234`, `807243`; keep only those verified to render in the game client; Widowmaker text left as is; render check ADR 0026's 5 streamed rows too (ADR 0034, TX2) |
+| O-26 | 2026-12-02 | Publication go | Push the branch and open the PR when finalization is ready |
 
 ### 4.2 Client texts
 
-Streamed in `data/sql/updates/pending_db_world/rev_20261201_40_venomancer_client_texts.sql` (ADR 0026; 5
-`coa_client_spell_description` rows):
+Ten `coa_client_spell_description` rows are streamed across two pending SQL files (`ToolTip` unchanged as `NULL` on all
+5 rows of `rev_20261202_40`):
+
+1. `data/sql/updates/pending_db_world/rev_20261201_40_venomancer_client_texts.sql` (ADR 0026; 5 rows):
 
 | Spell | Change | Basis |
 |---|---|---|
@@ -408,19 +445,44 @@ Streamed in `data/sql/updates/pending_db_world/rev_20261201_40_venomancer_client
 | 573341 Widowmaker (rank 8) | literal `35` -> rank base `379` | O-14 (Q-v-8) |
 | 573342 Widowmaker (rank 9) | literal `35` -> rank base `605` | O-14 (Q-v-8) |
 
-Deferred client texts (not streamed; each awaits a separate owner go and a lab-client render check) [DRAFT
-`client-texts.md`]:
+2. `data/sql/updates/pending_db_world/rev_20261202_40_venomancer_client_texts_2.sql` (ADR 0034; 5 rows, O-25):
 
-- O-7 Widow's Kiss `807600` / `504705` (per-level term `5.6/lvl`, server `442` vs printed `162.4`; candidate `$ppl1`,
-  unverified on client).
-- O-7 Pinch `704235` / `706000` (per-level `-4.4/lvl`, server `234` vs printed `23`; candidate
-  `${-($706000ppl1+$706000m1)}`).
-- O-11 Mushroom level curve on Decay `800910` and Suffocating Coil `707234` (candidate `$504543m1*$<scalingbp>`,
-  unverified cross-spell binding).
-- O-14 / D-28 Widowmaker `573341` / `573342` unprinted per-level points (`6.98 x 2` at rank 9; die `1-43` cannot be
-  printed).
-- O-20 Corrosive Toxin `807243` (`$807242m1` -> `$807342m1`, awaiting separate owner go).
-- Render check owed for the 5 streamed rows of ADR 0026 (lab client not driven; section 7).
+| Spell | Pulls | Old token | New token |
+|---|---|---|---|
+| 504705 Widow's Kiss | `807600` (`@s:504705:0@`) | `${$m1+0+$sps*.5+$AP*0.3}` | `${$m1+$ppl1+$sps*.5+$AP*0.3}` |
+| 706000 Weakening Venom | `704235` (`@s:706000:0@`) | `${-($m1+0)}` | `${-($706000ppl1+$706000m1)}` |
+| 707234 Suffocating Coil | `707233` (`@s:707234:0@`) | `${$504543m1+$504543ppl1+$spn*.125}` | `${$504543m1*$<scalingbp>+$spn*.125}` |
+| 800910 Decay | `706020` (`@s:800910:0@`) | `${$504543m1+$504543ppl1+$spn*.25}` | `${$504543m1*(0.0267291844060354+0.0048541098014737*$pl+0.0001859597762293*$pl*$pl)+$spn*.25}` |
+| 807243 Corrosive Toxin | none | `${$807242m1*$<scalingbp>+$sps*0.725}` | `${$807342m1*$<scalingbp>+$sps*0.725}` |
+
+On Decay `800910`, an initial try with `${$504543m1*$<scalingbp>+$spn*.25}` rendered `0 Nature damage` on both `800910`
+and `706020` because `800910` has `SpellDescriptionVariableID = 0` and the client resolves `$<scalingbp>` against the
+outer spell; try 2 inlined `SpellDescriptionVariables.dbc` ID 182 with `$pl` (the precedent in
+`rev_20261115_16_witch_hunter_lesser_shadow_hound_scaled_text.sql`) and rendered the expected values [TX2; ADR 0034].
+
+#### Lab client render verification (TX2, 2026-12-02)
+
+Verified on slot 3 (`226399b40b` + draft `rev_20261202_40`, level 60 Human Venomancer, naked `AP 238 / SP 0` and item
+`19879` `AP 238 / SP 840 / BH 840`, without `805238`). Lab client matched `/mnt/steam/Games/CoA` (`Ascension.exe`,
+`Extensions.dll`, `Data/patch-{B,I,M,S,T,ZG}.MPQ`, `0` drift in `coa-client-lab links-check`); preflight passed
+`server`, `db`, and `client_dbc` (13 unrelated client DBC tables newer than `/srv/coa/server-data/dbc`, 0 Venomancer
+spells among the 75 `Spell.dbc` text diffs) [TX2; ADR 0034]:
+
+- `504705` and `807600`: `442` (SP 0, expected `442.4`), `862` (SP 840, expected `862.4`).
+- `706000`, `704235`, and `805778`: `234` (expected `234.2`).
+- `707234` and `707233`: `299` (SP 0, expected `299.19`; `448` with `805238`), `404` (SP 840, expected `404.19`).
+- `800910` and `706020` (try 2 inline `$pl`): `299` (SP 0, expected `299.19`), `509` (SP 840, expected `509.19`).
+- `807243`: `489` (SP 0, expected `488.78`), `1098` (SP 840, expected `1097.78`).
+- `805431` (ADR 0026): Description rendered `30%` attack speed; buff-frame `ToolTip` was **not separately read**
+  because the 6 s aura expired during the reload-path `eval`.
+- `502981` (ADR 0026): `188` (BH 0), `393` (BH 840, expected `393.44`).
+- `504543` and pulls `504855`, `804989`, `681056`, `805238` (ADR 0026): `299` (SP 0), `509` (SP 840, proving `.25` vs
+  `.35` = `593`).
+- `573341` (ADR 0026): `474 / 606 / 777 / 985 / 1327` (SP 0), `946 / 1211 / 1552 / 1968 / 2650` (SP 840).
+- `573342` (ADR 0026): `756 / 968 / 1240 / 1573 / 2118` (SP 0), `1229 / 1573 / 2015 / 2556 / 3441` (SP 840).
+
+Texts left untouched under O-25: Widowmaker `573341` / `573342` unprinted per-level points (`6.98 x 2` at rank 9) and
+`1-43` die remain as is (owner ruling O-25 explicitly left Widowmaker text unchanged) [DEC O-25].
 
 ## 5. Tool gaps and shared tool changes
 
@@ -520,12 +582,13 @@ Recorded scenario counts and measured run wall times:
   - H3 prove (271 scenarios/run): **845.0 s** / **488.3 s**; source **132.1 s** [H3].
   - H4 prove (6 scenarios/run): duration not recorded; source **138.2 s** [H4].
   - H5 prove (170 scenarios/run): **898.3 s** / **1,103.2 s**; source **140.5 s** [H5 `prove/summary.json`; H5].
-- **Final delta & finished-class rerun (`2fd549a3d0`)**: 337-scenario delta **322.9 s**; source **131.8 s**;
-  finished-class long rerun (30,864 cases across 11 generations) **3,679.5 s** (61.3 min; 1.87 min per 1,000 cases)
-  [FINAL s1, s3, s4].
+- **Final delta, finished-class rerun, TX2 & FIN**: 337-scenario delta (`2fd549a3d0`) **322.9 s**; source **131.8 s**;
+  finished-class long rerun (30,864 cases across 11 generations) **3,679.5 s** (61.3 min; 1.87 min per 1,000 cases);
+  TX2 source stage `73/0` (`20261202-130257`); FIN 147-scenario delta (`12a4e00a4d`) **271.6 s**; FIN source stage
+  `84/0` **164.3 s** [FINAL s1, s3, s4; TX2; FIN].
 - **Operational constraints recorded**: MySQL tmpfs (48G) hit the 8G free stop line with 4 concurrent gameplay authors
   and held worktrees, so D-20 capped concurrent gameplay authors at 3 (tmpfs stayed at 28G to 40G free across `pair`,
-  `H1` to `H5`, and `final`); no real-pace rerun was needed [DEC D-20; PAIR; FINAL].
+  `H1` to `H5`, `final`, `TX2`, and `FIN`); no real-pace rerun was needed [DEC D-20; PAIR; FINAL; FIN].
 
 ## 7. What could not be verified
 
@@ -533,21 +596,23 @@ Recorded scenario counts and measured run wall times:
   (`SMSG_MOVE_SET_HOVER` 244 and `SMSG_MOVE_FEATHER_FALL` 242) are proven on row `[111]`, but directional steering
   while falling is client movement physics (`MSG_MOVE_*` sent by the client) and cannot be observed by a server
   scenario (status 4 candidate) [H2 s4].
-- **Rendered client texts**: the 5 `coa_client_spell_description` rows streamed in
-  `rev_20261201_40_venomancer_client_texts.sql` (ADR 0026: `805431`, `502981`, `504543`, `573341`, `573342`, plus
-  `@s:504543:0@` pulls on `804989`, `504855`, `681056`, `805238`) have not been rendered in a lab client; the deferred
-  client texts (`O-7`, `O-11`, `O-14/D-28`, `O-20`) await a separate owner go and render check [DRAFT s4.3,
-  `client-texts.md`].
-- **Count of record composed across mixed builds and stamps**: no second full 4,077-scenario class-end pair was run
-  after waves H1 to H5 (following the one-full-pair-per-class rule). Specifically:
+- **Rendered client text gaps**: all 10 streamed `coa_client_spell_description` rows (ADR 0026 and ADR 0034) and their
+  `@s:` pulls rendered the expected numbers in the lab client (`P/fixes/TX2/notes.md`), with two explicit bounds:
+  - `805431` Venoxis Rage buff-frame `ToolTip` was **not separately read** because the 6 s aura expired during the
+    reload-path `eval` (its `Description` rendered `30%` attack speed) [TX2].
+  - Widowmaker `573341` / `573342` unprinted per-level points and `1-43` die were left untouched under owner ruling
+    O-25 [DEC O-25].
+- **Count of record composed across mixed builds and stamps**: no second full 4,140-scenario class-end pair was run
+  after waves H1 to FIN (following the one-full-pair-per-class rule). Specifically:
   - The full 3,760-scenario class-end pair (`pair/run1`, `pair/run2`) and `flips-1..5` ran on commit `fdb123472c`,
     worldserver sha256 `d389b14651118c7765670167dfa314b0ee68b96161338b22dc99604a601ade8a`.
   - Waves H1 to H4 (focused 2-run prove pairs) and the 337-scenario delta run (`final/delta-verify`) ran on that same
-    binary `d389b146...ade8a` (0 C++ and 0 SQL changes between `fdb123472c` and `226399b40b`).
+    binary `d389b146...ade8a` (0 C++ and 0 SQL gameplay changes between `fdb123472c` and `12a4e00a4d`).
   - The finished-class long rerun invoked `verify_all.py --stages build,gameplay` on `2fd549a3d0`, recompiling only
     `GitRevision.cpp.o` (2.6 s, zero source changes) to worldserver sha256
-    `b374f9657b9f0163f2f627664d73dd9f8c4815f2b9700233565d5b9543af574b`; wave H5 then ran its focused 170-scenario
-    two-run prove pair (`20261202-113831`, `20261202-115345`) on `b374f965...574b`.
+    `b374f9657b9f0163f2f627664d73dd9f8c4815f2b9700233565d5b9543af574b`; wave H5 (`20261202-113831`, `-115345`), wave TX2
+    (`20261202-125729`/`-125829` and `20261202-130012`/`-130043`), and wave FIN's 147-scenario delta run then ran on
+    `b374f965...574b`.
 - **`reaper-all` finished-class diff**: `reaper-all` ran and compared in full (1,757 scenarios, 0 failed, 0 missing;
   `ok=1736, alert=25, closed=43, measured=86, tolerated=3, unmeasured=5, insufficient_trials=1, not_measured=30,
   ambiguous_tooltip=38, unmodelled=194, unreadable=46`), but ended `no_record` because no Reaper count-of-record
@@ -587,30 +652,41 @@ Per "fix only what the report describes", these were recorded during the pass an
 
 ### 9.1 Re-auditable verdict set
 
-The verdict outputs of the class-end pair (`pair/run1-compare`, `pair/run2-compare`, `pair/flips-{1..5}-compare`,
-`pair/audit-run{1,2}.json`, `pair/gen/manifest.json`), the final delta (`final/delta-compare`,
-`final/audit-run{1,2}-merged.json`, `final/gen/manifest.json`, `final/tally-final.json`), and the post-pair focused
-waves (`verdicts/H1` to `verdicts/H5`) currently live in the gitignored working plan folder
-`.agents/plans/venomancer-conformance/` and are **not committed in the repository**. No off-repository `.tar.zst`
-archive has been packed yet; where the final archive is kept (and which compare output enters the rerun records map,
-guide 9.9 and ADR 1438) is the owner's call.
+The re-auditable verdict set (guide 9.9) is archived off-repository at
+`~/Projects/coa-batch-archive/venomancer-conformance/venomancer-verdict-set.tar.zst` (`8,676,489` bytes, SHA-256
+`122c96c9cdb0880a8effce84292a8b4a1441bc59ce95995a68d25e70bfde61c2`, verified with its `.sha256` sidecar). It packs
+`BUILD.txt`, the final class files at `12a4e00a4d`, `mentor-decisions.md`, `pair/` (both compare outputs,
+`flips-{1..5}-compare`, `fx10-compare`, audits, manifests, verify_all `report.json` stamps, tally, report), `final/`
+(`delta-compare`, merged audits, manifests, `rerun.json`, `flags-run-{1..5}-compare`, `flags-5x-summary.json`,
+`source/report.json`, tally, report), `fin/` (`delta-compare`, `delta-verify/report.json`, manifests, audits,
+`tally-fin.json`), and `verdicts/` (all wave compare/audit/prove summaries and TX2 lab-client render answers, without
+raw scenario trees or DBs).
 
-`apps/coa-gameplay-test/conformance/snapshots/venomancer.json` and the class 29 entry in `FINISHED_CLASSES` of
-`apps/coa-gameplay-test/conformance/snapshots.py` are not committed yet; they belong in the finalization commit that
-freezes the count of record (guide 9.9, ADR 0590).
+Records map candidate for `venomancer/all` (guide 9.9, step 13, ADR 1438): `venomancer-record/pair/run2-compare/`
+(3,760 scenarios, 0 failed, build `d389b146`), or a full-generation single-build compare output of all 4,140 scenarios
+on the merged head (owner's call; no external repository's map was edited).
 
-### 9.2 Checklist before publication
+Class 29 is registered in `FINISHED_CLASSES` and `GENERATIONS` of `apps/coa-gameplay-test/conformance/snapshots.py`
+with its digest file committed in `apps/coa-gameplay-test/conformance/snapshots/venomancer.json` (`4,141` files:
+`4,140` scenarios plus `manifest.json`; ADR 0590).
+
+### 9.2 Completed finalization checks
 
 - Shared conformance ADRs renumbered (`1441` to `1469`, zero collisions with `origin/main` `538faa963f`) and all
   citations updated (wave DOC).
-- Class report (`report.md`) and ADR index (`README.md`, 0001 to 0033) written (wave DOC).
-- Source stage owed on the final integrated head: `coa-verify --ram --stages source --base origin/main` (must report
-  `VERIFY ALL: PASSED`).
-- Codestyle check owed on the 11 changed C++ files (`apps/codestyle/codestyle-cpp.py --files`) and the 5 pending SQL
-  files (`apps/codestyle/codestyle-sql.py --files`).
-- Add class 29 to `FINISHED_CLASSES` / `GENERATIONS` in `apps/coa-gameplay-test/conformance/snapshots.py` and commit
-  `apps/coa-gameplay-test/conformance/snapshots/venomancer.json` (`snapshots.py write --class 29`).
-- Pack and store the re-auditable verdict archive off-repository per the owner's archive decision, and update the
-  location note in `docs/adr/conformance/venomancer/README.md` if an off-repository archive path/SHA-256 is finalized.
-- PR carries the `sql-change-authorized` label request for the 5 pending SQL files (`rev_20261201_29` to `_32`, `_40`).
-- Publication (push, PR) needs the owner's go.
+- Class report (`report.md`) and ADR index (`README.md`, `0001` to `0034`) updated to the final count of record
+  (**815 / 14 / 0 / 3 of 832**; strict **814 / 14 / 0 / 4**), TX2 lab renders, and verdict archive (wave FIN).
+- Class 29 added to `FINISHED_CLASSES` / `GENERATIONS` in `apps/coa-gameplay-test/conformance/snapshots.py` and
+  `apps/coa-gameplay-test/conformance/snapshots/venomancer.json` written and verified (`4,141` files; all other
+  finished classes unchanged).
+- Re-auditable verdict archive packed off-repository to
+  `~/Projects/coa-batch-archive/venomancer-conformance/venomancer-verdict-set.tar.zst` with `.sha256` verified.
+- Codestyle linters passed on all 11 changed C++ files (`apps/codestyle/codestyle-cpp.py --files`) and all 6 pending
+  SQL files (`apps/codestyle/codestyle-sql.py --files`).
+- Source stage passed on the finalized tree (`coa-verify --ram --stages source --base origin/main`, wave FIN):
+  **`VERIFY ALL: PASSED` (`84 passed, 0 failed`, `164.3 s`)**, including `test_class_files.py` (`8/8`, zero foreign
+  files naming Venomancer) and all 11 finished-class `snapshots.py check` runs (`13, 14, 15, 19, 21, 23, 25, 27, 29,
+  30, 31`). Two unfinished-class test fixtures (`tools/test_source.py` and `test_rerun.py`) were switched from
+  Venomancer (29) to Tinker (28).
+- PR carries the `sql-change-authorized` label request for the 6 pending SQL files (`rev_20261201_29` to `_32`, `_40`,
+  and `rev_20261202_40`). Owner ruling O-26 approved pushing and opening the PR.
