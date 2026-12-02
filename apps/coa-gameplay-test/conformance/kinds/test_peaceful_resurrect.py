@@ -162,5 +162,58 @@ class PeacefulResurrectTests(unittest.TestCase):
         self.assertEqual(short_hp.status, 'alert')
 
 
+
+CELESTIAL_AWAKENING = {
+    'spell': 803617, 'kind': 'peaceful_resurrect', 'variant': 'peaceful', 'name': 'Celestial Awakening',
+    'quote': 'The target gains $s2% increased Mana regeneration for $d.', 'label_suffix': 'peaceful',
+    'aura_effect': 1, 'claims': [{'claim': 'aura'}]}
+AWAKENED = {'alive_unoffered': 0, 'combat_peaceful': 0, 'cast_failure_peaceful': 0, 'alive_peaceful': 1,
+            'aura_peaceful': 1, 'aura_amount_peaceful': 200}
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class PeacefulResurrectAuraTests(unittest.TestCase):
+    def setUp(self):
+        self.scenario, (self.expectation,) = behaviour_scenario(load_class_file(26), CELESTIAL_AWAKENING)
+
+    def judged(self, **changes):
+        values = {f'803617 peaceful_resurrect peaceful {name}': float(value)
+                  for name, value in {**AWAKENED, **changes}.items()}
+        return judge_behaviour(base_verdict(self.expectation), FakeRun(values), self.expectation)
+
+    def test_the_aura_of_the_cast_is_read_on_the_revived_ally(self):
+        run.validate(self.scenario)
+        steps = self.scenario['steps']
+        alive = steps.index(next(step for step in steps
+                                 if step.get('label') == '803617 peaceful_resurrect peaceful alive_peaceful'))
+        self.assertEqual(steps[alive + 3:alive + 5], [
+            {**steps[alive + 3], 'label': '803617 peaceful_resurrect peaceful aura_peaceful', 'actor': ALLY,
+             'metric': 'aura', 'spell': 803617, 'caster': CASTER},
+            {**steps[alive + 4], 'label': '803617 peaceful_resurrect peaceful aura_amount_peaceful', 'actor': ALLY,
+             'metric': 'aura_amount', 'spell': 803617, 'effect': 1, 'caster': CASTER}])
+        self.assertEqual((self.expectation.label, self.expectation.displayed),
+                         ('803617 behaviour_cast_combat peaceful aura', '200'))
+
+    def test_the_aura_claim_passes_on_the_stated_amount_and_alerts_otherwise(self):
+        self.assertEqual(self.judged().status, 'ok')
+        self.assertEqual(self.judged(aura_amount_peaceful=0, aura_peaceful=0).status, 'alert')
+        self.assertEqual(self.judged(aura_amount_peaceful=199).status, 'alert')
+        self.assertEqual(self.judged(alive_peaceful=0).status, 'alert')
+
+    def test_an_entry_without_the_aura_claim_reads_no_aura(self):
+        scenario, _ = behaviour_scenario(load_class_file(13), ENTRY)
+        self.assertFalse([step for step in scenario['steps'] if str(step.get('metric', '')).startswith('aura')])
+
+    def test_a_malformed_aura_claim_is_refused(self):
+        without_claim = {**CELESTIAL_AWAKENING, 'claims': [{'claim': 'health'}]}
+        without_effect = {key: value for key, value in CELESTIAL_AWAKENING.items() if key != 'aura_effect'}
+        for entry in (without_claim, without_effect, {**CELESTIAL_AWAKENING, 'aura_effect': 3},
+                      {**CELESTIAL_AWAKENING, 'aura_effect': True}):
+            with self.subTest(entry=entry), self.assertRaisesRegex(ValueError, 'aura'):
+                peaceful_resurrect_spec(entry)
+        with self.assertRaisesRegex(ValueError, 'no SPELL_EFFECT_APPLY_AURA'):
+            behaviour_scenario(load_class_file(26), {**CELESTIAL_AWAKENING, 'aura_effect': 0})
+
+
 if __name__ == '__main__':
     unittest.main()
