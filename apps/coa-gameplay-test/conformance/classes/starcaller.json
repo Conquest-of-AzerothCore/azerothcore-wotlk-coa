@@ -3926,34 +3926,6 @@
     },
     {
       "kind": "metric_delta",
-      "spell": 560951,
-      "name": "Moonwell Tides (Vial of Moonwell Water heals 25% of current mana)",
-      "variant": "vial_heal",
-      "label_suffix": "vial_heal",
-      "quote": "Casting Vial of Moonwell Water now additionally heals you equal to 25% of your current mana.",
-      "trigger_spell": 804652,
-      "gate_spell": 560951,
-      "target": "caster",
-      "weapon_set": "Moon Priest",
-      "cast_power": 2000,
-      "caster_health": [
-        5000,
-        10000
-      ],
-      "metric": "spell_heal_total",
-      "fields": {
-        "spell": 574327
-      },
-      "before_expected": 0,
-      "expected": 372,
-      "tolerance": 2,
-      "disable_regeneration": true,
-      "wait_ms": 1500,
-      "expire_ms": 1500,
-      "observe_source": "560951 Effect[1] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL (574327) on a cast of Vial of Moonwell Water 804652; 574327 heals 25% of the caster's current mana (AscensionStarcallerContracts.cpp:343-344, GetPower x .25). Mana set to 2000 with regeneration off; the Vial costs ManaCostPercentage 40 of the base mana 1280 = 512 (the 804652 row is not in StarcallerCosts), leaving 1488, so the heal is 372 (floor); read from the SMSG_SPELLHEALLOG of 574327. Before the learn no such heal (0)."
-    },
-    {
-      "kind": "metric_delta",
       "spell": 680758,
       "name": "Flow of Mana (intellect +10%)",
       "variant": "intellect",
@@ -4539,6 +4511,414 @@
       "expire_ms": 3000,
       "hour": 12,
       "observe_source": "300256 is made a 1000 ms SPELL_AURA_PERIODIC_DUMMY by AscensionStarcallerContracts.cpp:272-277; its tick applies Moonwalk 301328 (Effect[0] aura 171 SPELL_AURA_MOD_SPEED_ALWAYS BasePoints 19 + 1 = +20%, $301328s1) at night. Run speed read before the learn (1.0) and 3000 ms after (1.2 at night, 1.0 by day)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 560951,
+      "name": "Moonwell Tides (Vial of Moonwell Water heals 25% of current mana)",
+      "variant": "vial_heal",
+      "label_suffix": "vial_heal",
+      "quote": "Casting Vial of Moonwell Water now additionally heals you equal to 25% of your current mana.",
+      "trigger_spell": 804652,
+      "gate_spell": 560951,
+      "target": "caster",
+      "weapon_set": "Moon Priest",
+      "cast_power": 2000,
+      "caster_health": [
+        5000,
+        10000
+      ],
+      "force_crit": "spell",
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 574327
+      },
+      "before_expected": 0,
+      "expected": 558,
+      "tolerance": 3,
+      "disable_regeneration": true,
+      "wait_ms": 1500,
+      "expire_ms": 1500,
+      "observe_source": "560951 Effect[1] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL (574327) on a cast of Vial of Moonwell Water 804652; 574327 (Effect[0] SCHOOL_DAMAGE-class heal, no spell_bonus_data) heals 25% of the caster's current mana (AscensionStarcallerContracts.cpp:343-344, GetPower x .25). Mana set to 2000 with regeneration off; the Vial costs ManaCostPercentage 40 of the base mana, so about 1488 remain and the plain heal reads 372 or 373. The heal is a SchoolMask spell heal and can critical-strike: Unit::SpellCriticalHealingBonus adds half (373 + 186 = 559), which is the 559 of the first counted pair (373 in the other run, no crit forced). This entry forces the spell crit (spell_crit_rating 100000, every cast of both phases is critical) so both runs read the same value: 372 x 1.5 = 558, tolerance 3. Before the learn no such heal (0)."
+    },
+    {
+      "kind": "taken_hit",
+      "spell": 300259,
+      "name": "Constellation Barrier (Magic damage taken -5%)",
+      "variant": "magic_taken",
+      "label_suffix": "magic_taken",
+      "judge": "damage_ratio",
+      "expected": 0.95,
+      "quote": "Reduces all Magic damage taken by $s1%.",
+      "strike_spell": 41394,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 10,
+      "strikes": 1,
+      "settle_ms": 200,
+      "arms": [
+        {
+          "name": "control",
+          "unlearn": [
+            300259
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 300259,
+              "equals": 0
+            }
+          ],
+          "auras": [
+            [
+              33143,
+              1
+            ]
+          ]
+        },
+        {
+          "name": "treatment",
+          "learn": [
+            300259
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 300259,
+              "equals": 1
+            }
+          ],
+          "auras": [
+            [
+              33143,
+              1
+            ]
+          ]
+        }
+      ],
+      "observe_source": "300259 Effect[0] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN, MiscValue 126 (all non-Physical schools), BasePoints -6 + DieSides 0 + 1 = -5% ($s1, C0 compare: -5). Light of the Naaru 41394 (1100 fixed Holy magic, striker_spell_hit true, fixture 33143 -1000% crit taken on both arms) strikes the caster 10 times per arm: control without the passive (real unlearn) against treatment with it (real learn): expected ratio 0.95.",
+      "striker_spell_hit": true
+    },
+    {
+      "kind": "taken_hit",
+      "spell": 300259,
+      "name": "Constellation Barrier (Physical damage taken unchanged)",
+      "variant": "physical_unchanged",
+      "label_suffix": "physical_unchanged",
+      "judge": "damage_ratio",
+      "expected": 1.0,
+      "quote": "Reduces all Magic damage taken by $s1%.",
+      "strike_spell": 92559,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 10,
+      "strikes": 1,
+      "settle_ms": 200,
+      "arms": [
+        {
+          "name": "control",
+          "unlearn": [
+            300259
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 300259,
+              "equals": 0
+            }
+          ]
+        },
+        {
+          "name": "treatment",
+          "learn": [
+            300259
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 300259,
+              "equals": 1
+            }
+          ]
+        }
+      ],
+      "observe_source": "School-scope control for 300259 (MiscValue 126 excludes Physical SchoolMask 1): Void Zone 92559 (1000 fixed Physical, DmgClass 0, it neither misses nor crits) reads ratio 1.00 with the passive learned."
+    },
+    {
+      "kind": "taken_hit",
+      "spell": 704774,
+      "name": "Mu'sha's Resilience (Arcane damage taken -15%)",
+      "variant": "arcane_taken",
+      "label_suffix": "arcane_taken",
+      "judge": "damage_ratio",
+      "expected": 0.85,
+      "quote": "Reduces Arcane damage taken by $s1%.",
+      "strike_spell": 101423,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 10,
+      "strikes": 1,
+      "settle_ms": 200,
+      "arms": [
+        {
+          "name": "control",
+          "unlearn": [
+            704774
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 704774,
+              "equals": 0
+            }
+          ],
+          "auras": [
+            [
+              33143,
+              1
+            ]
+          ]
+        },
+        {
+          "name": "treatment",
+          "learn": [
+            704774
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 704774,
+              "equals": 1
+            }
+          ],
+          "auras": [
+            [
+              33143,
+              1
+            ]
+          ]
+        }
+      ],
+      "observe_source": "704774 Effect[0] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN, MiscValue 64 (Arcane), BasePoints -16 + DieSides 0 + 1 = -15% ($s1, C0 compare: -15). Arcane Volley 101423 (SchoolMask 64, DmgClass 1, 1000 fixed Arcane damage, instant, Effect[0] target enemy, no other effect; the only fixed-damage instant Arcane spell with 13-range in the DBC used here) strikes the caster 10 times per arm, striker_spell_hit true, fixture 33143 -1000% crit taken on both arms: control without 704774 (real unlearn) against treatment with it (real learn): expected ratio 0.85.",
+      "striker_spell_hit": true
+    },
+    {
+      "kind": "taken_hit",
+      "spell": 704774,
+      "name": "Mu'sha's Resilience (Holy damage taken unchanged)",
+      "variant": "holy_unchanged",
+      "label_suffix": "holy_unchanged",
+      "judge": "damage_ratio",
+      "expected": 1.0,
+      "quote": "Reduces Arcane damage taken by $s1%.",
+      "strike_spell": 41394,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 10,
+      "strikes": 1,
+      "settle_ms": 200,
+      "arms": [
+        {
+          "name": "control",
+          "unlearn": [
+            704774
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 704774,
+              "equals": 0
+            }
+          ],
+          "auras": [
+            [
+              33143,
+              1
+            ]
+          ]
+        },
+        {
+          "name": "treatment",
+          "learn": [
+            704774
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 704774,
+              "equals": 1
+            }
+          ],
+          "auras": [
+            [
+              33143,
+              1
+            ]
+          ]
+        }
+      ],
+      "observe_source": "School-scope control for 704774 (MiscValue 64 Arcane only): Light of the Naaru 41394 (1100 fixed Holy magic, striker_spell_hit true, fixture 33143 -1000% crit taken on both arms) strikes the caster 10 times per arm: control without the passive (real unlearn) against treatment with it (real learn) reads ratio 1.00 (excludes 0.85).",
+      "striker_spell_hit": true
+    },
+    {
+      "kind": "taken_hit",
+      "spell": 680789,
+      "name": "Nightborne Armaments (damage taken -10% below 35% health)",
+      "variant": "below_35",
+      "label_suffix": "below_35",
+      "judge": "damage_ratio",
+      "expected": 0.9,
+      "quote": "your damage taken is reduced by $680790s1%.",
+      "strike_spell": 41394,
+      "caster_health_pct": 20,
+      "caster_max_health": 100000,
+      "trials": 10,
+      "strikes": 1,
+      "settle_ms": 1200,
+      "arms": [
+        {
+          "name": "control",
+          "unlearn": [
+            680789
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 680789,
+              "equals": 0
+            }
+          ],
+          "auras": [
+            [
+              33143,
+              1
+            ]
+          ]
+        },
+        {
+          "name": "treatment",
+          "learn": [
+            680789
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 680789,
+              "equals": 1
+            }
+          ],
+          "auras": [
+            [
+              33143,
+              1
+            ]
+          ]
+        }
+      ],
+      "observe_source": "680789 Nightborne Armaments (a passive made a dummy by AscensionStarcallerContracts.cpp:137; AscensionStarcaller.cpp:336 scale(680790) holds 680790 Effect[0] aura 87 MOD_DAMAGE_PERCENT_TAKEN MiscValue 127 at -10 while 680789 is known and health is below 35%). Light of the Naaru 41394 (1100 fixed Holy magic, striker_spell_hit true, fixture 33143 -1000% crit taken on both arms) strikes the caster 10 times per arm: control without the passive (real unlearn) against treatment with it (real learn), the arm opens with the caster at 60% of 100000 health for 1000 ms (the 250 ms refresh of AscensionStarcaller.cpp:397-399 would otherwise lag the first strike) and then at 20% before every strike: expected ratio 0.90.",
+      "striker_spell_hit": true,
+      "caster_health_from_pct": 60
+    },
+    {
+      "kind": "taken_hit",
+      "spell": 680789,
+      "name": "Nightborne Armaments (damage taken unchanged at 60% health)",
+      "variant": "above_35",
+      "label_suffix": "above_35",
+      "judge": "damage_ratio",
+      "expected": 1.0,
+      "quote": "While below 35% health,",
+      "strike_spell": 41394,
+      "caster_health_pct": 60,
+      "caster_max_health": 100000,
+      "trials": 10,
+      "strikes": 1,
+      "settle_ms": 1200,
+      "arms": [
+        {
+          "name": "control",
+          "unlearn": [
+            680789
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 680789,
+              "equals": 0
+            }
+          ],
+          "auras": [
+            [
+              33143,
+              1
+            ]
+          ]
+        },
+        {
+          "name": "treatment",
+          "learn": [
+            680789
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 680789,
+              "equals": 1
+            }
+          ],
+          "auras": [
+            [
+              33143,
+              1
+            ]
+          ]
+        }
+      ],
+      "observe_source": "Threshold control for 680789: Light of the Naaru 41394 (1100 fixed Holy magic, striker_spell_hit true, fixture 33143 -1000% crit taken on both arms) strikes the caster 10 times per arm: control without the passive (real unlearn) against treatment with it (real learn), the caster held at 60% of 100000 health (above 35%) before every strike: ratio 1.00.",
+      "striker_spell_hit": true,
+      "caster_health_from_pct": 20
+    },
+    {
+      "kind": "duration_ratio",
+      "spell": 801976,
+      "name": "Way of the Goddess (harmful magic effect duration -25%)",
+      "variant": "magic",
+      "label_suffix": "magic",
+      "quote": "Reduces the duration of harmful magic effects on you by $s1%.",
+      "expected_ratio": 0.75,
+      "vehicle_spell": 29991,
+      "striker_entry": 36,
+      "attempts": 1,
+      "margin_ms": 50,
+      "observe_source": "801976 Effect[0] aura 245 SPELL_AURA_MOD_AURA_DURATION_BY_DISPEL, MiscValue 1 (DISPEL_MAGIC), BasePoints -26 + 1 = -25% ($s1), consumed by Unit::ModSpellDuration (Unit.cpp:13168). Vehicle Chains of Ice 29991 (Dispel 1 Magic, Mechanic 7 root, DurationIndex 1 = 10000 ms) cast once per phase by the striker 36 at the caster before (control: 801976 not learned) and after a real learn: 7500 ms expected; the generated expiry read holds and releases the aura around both ends."
+    },
+    {
+      "kind": "duration_ratio",
+      "spell": 300258,
+      "name": "Protected by the Stars (stun duration -25%)",
+      "variant": "stun",
+      "label_suffix": "stun",
+      "quote": "and reduces the duration of stuns and disarms against you by $s3%.",
+      "expected_ratio": 0.75,
+      "vehicle_spell": 2880,
+      "striker_entry": 36,
+      "attempts": 1,
+      "margin_ms": 50,
+      "observe_source": "300258 Effect[2] aura 232 SPELL_AURA_MECHANIC_DURATION_MOD MiscValue 12 (MECHANIC_STUN), BasePoints -26 + 1 = -25% ($s3). Vehicle Stun 2880 (Mechanic 12, DurationIndex 1 = 10000 ms; the Solar Guardian 704581 precedent) cast once per phase by the striker 36 at the caster: 7500 ms expected."
+    },
+    {
+      "kind": "duration_ratio",
+      "spell": 300258,
+      "name": "Protected by the Stars (disarm duration -25%)",
+      "variant": "disarm",
+      "label_suffix": "disarm",
+      "quote": "and reduces the duration of stuns and disarms against you by $s3%.",
+      "expected_ratio": 0.75,
+      "vehicle_spell": 13534,
+      "striker_entry": 36,
+      "attempts": 1,
+      "margin_ms": 50,
+      "observe_source": "300258 Effect[1] aura 232 SPELL_AURA_MECHANIC_DURATION_MOD MiscValue 3 (MECHANIC_DISARM), BasePoints -26 + 1 = -25% ($s3). Vehicle Disarm 13534 (Mechanic 3, DurationIndex 1 = 10000 ms; the Templar 705271 and Sun Cleric 807507 precedent) cast once per phase by the striker 36 at the caster: 7500 ms expected."
     }
   ],
   "player_observations": [],
