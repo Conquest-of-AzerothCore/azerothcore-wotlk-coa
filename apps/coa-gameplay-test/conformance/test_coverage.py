@@ -531,7 +531,8 @@ class EvidenceStatusTest(unittest.TestCase):
 
     def test_the_point_distance_rows_leave_the_unit_distance_rows_alone(self):
         self.assertEqual(STATE_PROMISES['distance_2d'],
-                         r'location|hook\w*|pull\w*|knock(?:s|ed|ing)?(?: \w+){0,3} back|knockback\w*')
+                         r'location|hook\w*|pull\w*|knock(?:s|ed|ing)?(?: \w+){0,3} back|knockback\w*'
+                         r'|drag(?:s|ged|ging)?')
 
     def test_teleport_coordinates_and_viewpoint_entry_are_promised_states(self):
         for metric in ('position_y', 'position_z'):
@@ -917,6 +918,25 @@ class EvidenceStatusTest(unittest.TestCase):
         condition = judged(label, BEHAVIOUR_METRIC_DELTA, 'distance_2d', contrast='condition')
         self.assertEqual(evidence_of([claim('After $d, you knock back all nearby enemies.', label)], [condition])[0],
                          [DATA])
+
+    def test_a_distance_is_a_state_read_where_the_clause_promises_a_drag(self):
+        label = '803185 behaviour_metric_delta drag_control'
+        own = judged(label, BEHAVIOUR_METRIC_DELTA, 'distance_2d', contrast=OWN_CAST_CONTRAST)
+        for words in ('Enemies that cannot be stunned or rooted cannot be dragged.',
+                      'Lock an enemy down with magical chains, stunning them and dragging them with you for $d.',
+                      'Your chains drag the enemy to you.', 'Each strike drags its target 3 yards.'):
+            with self.subTest(words=words):
+                self.assertEqual(evidence_of([claim(words, label)], [own])[0], [BEHAVIOUR])
+        for words in ('Increases your damage against Beasts and Dragonkin by $s1%',
+                      'Your War Falcons and Dragonhawks now grant you a stack of Coordination.',
+                      'Lock an enemy down with magical chains, stunning them for $d.'):
+            with self.subTest(words=words):
+                self.assertEqual(evidence_of([claim(words, label)], [own])[0], [DATA])
+        condition = judged(label, BEHAVIOUR_METRIC_DELTA, 'distance_2d', contrast='condition')
+        self.assertEqual(evidence_of([claim('Enemies that cannot be stunned or rooted cannot be dragged.', label)],
+                                     [condition])[0], [DATA])
+        with mock.patch.dict(STATE_PROMISES, {'distance_2d': r'location|hook\w*|pull\w*'}):
+            self.assertEqual(evidence_of([claim('Your chains drag the enemy to you.', label)], [own])[0], [DATA])
 
     def test_a_minion_maximum_health_is_a_state_read_where_the_clause_promises_it(self):
         label = '1 behaviour_metric_delta'
