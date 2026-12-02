@@ -127,7 +127,6 @@ void PayDelayedDamage(Player* player, uint32 ticks)
 void FinishCharge(Player* player)
 {
     auto& state = State(player);
-    state.chargeDistance = std::min(50.0f, player->GetDistance2d(state.chargeX, state.chargeY));
     state.chargeReady = player->HasAura(680215);
     state.chargeAura = 0;
 }
