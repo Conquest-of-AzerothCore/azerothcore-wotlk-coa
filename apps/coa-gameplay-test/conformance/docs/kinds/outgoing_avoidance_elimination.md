@@ -39,7 +39,7 @@ facing target, contrasted against an unlearned control arm where all three outco
 
 Cultist: Shadow Training `805607` row 408 (`min_swings: 200`, `window_ms: 180000`, `haste_auras: [62531, 2116852]`).
 
-## Selected outcomes and a held form (ADR 1431, provisional)
+## Selected outcomes and a held form (ADR 1469, provisional)
 
 - `outcomes` (default all three): a non-empty list among `misses`, `dodges`, `parries`. Only those are judged: the
   control must record at least 1 of each, the treatment 0 of each; the other outcomes are still counted, allowed, and

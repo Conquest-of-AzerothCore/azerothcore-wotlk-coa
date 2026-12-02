@@ -17,7 +17,7 @@ by $s1%."; and the clause or row carries a promise word (cast time: `cast time|i
 
 Sun Cleric: Sunbeams 807874 `cast_time` (Radiant Cascade 2500 ms before the learn, 2125 ms after).
 
-A class file may set `use_time_plain_cost: true` (ADR 1421 provisional). Its opted-in `spell_power_cost` entries then
+A class file may set `use_time_plain_cost: true` (ADR 1460 provisional). Its opted-in `spell_power_cost` entries then
 carry `plain_cost: true` in the model and the verdict detail, and coverage also accepts the unconditional sentence
 "Reduces the cost of all spells and abilities by $s1%." without a zero-gain arm, which such a sentence cannot honestly
 have. Every named arm still needs a measured, non-zero gain; the reviewer checks that the arms sample each power type

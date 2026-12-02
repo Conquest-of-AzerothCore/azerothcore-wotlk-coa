@@ -1,4 +1,4 @@
-# 1410. A class can set its forms before the power fixture
+# 1450. A class can set its forms before the power fixture
 
 - Status: proposed (provisional number, renumbered at merge)
 - Date: 2026-12-01

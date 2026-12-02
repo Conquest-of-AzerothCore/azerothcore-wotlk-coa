@@ -11,7 +11,7 @@ mutant alerts.
 
 Necromancer: Muck Summoner 806086, Rotlings 50133 casting 500585 after $807640t2 = 5 sec (claim 279.0).
 
-## Owner fuse, talent-less and anchored forms (ADR 1418, provisional)
+## Owner fuse, talent-less and anchored forms (ADR 1457, provisional)
 
 - `fuse_caster: "owner"` (default `"creature"`): the fuse read drops `source_entry`, for a creature whose detonation
   the owner casts (Venomancer Mushroom 506018: the player casts 504543 at every enemy in range when the Mushroom's
@@ -27,7 +27,7 @@ Necromancer: Muck Summoner 806086, Rotlings 50133 casting 500585 after $807640t2
 Venomancer: Sporelord 804989 (Mushroom 504543 text, `sporelord_fuse`), Decay 800910 `mushroom_fuse`, Spore 572869
 `spore_fuse` and `spore_delay`.
 
-## Kill arms (ADR 1427, provisional)
+## Kill arms (ADR 1466, provisional)
 
 `kill: true` (with a `talent`, one control cast and one treatment cast) is for a creature that a kill spawns: the
 control casts `trigger_spell` at its own creature `fuse_control` (12 yd aside of the dummy) and the treatment at the

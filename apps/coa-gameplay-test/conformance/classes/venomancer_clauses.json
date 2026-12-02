@@ -1490,7 +1490,7 @@
       "520848 behaviour_cast_combat peaceful mana"
     ],
     "kind": "claim",
-    "reason": "C-token-1: \"520848 behaviour_cast_combat peaceful mana\" (peaceful_resurrect, counted pair 2/2 ok) reads the accepted ally's mana at 1030 = EffectMiscValue[0] ($q1, ADR 1396 misc_value read), regeneration off, with the no-offer control. The value label \"520848 effect_value #1\" (unmodelled misc_value token) is dropped for this measuring label."
+    "reason": "C-token-1: \"520848 behaviour_cast_combat peaceful mana\" (peaceful_resurrect, counted pair 2/2 ok) reads the accepted ally's mana at 1030 = EffectMiscValue[0] ($q1, ADR 1442 misc_value read), regeneration off, with the no-offer control. The value label \"520848 effect_value #1\" (unmodelled misc_value token) is dropped for this measuring label."
   },
   {
     "spell": 520848,
@@ -5331,7 +5331,7 @@
     "dropped_labels": [
       "803183 effect_value #1"
     ],
-    "reason": "T1: 803183 effect_value #1 is dropped: $803216q2 is EffectMiscValue[1] (500), which ADR 1396 reads as misc_value and a value scenario cannot compare (unmodelled); the claim is proven by max_health_stats, maximum health over Intellect plus Agility gaining 5 on a real cast."
+    "reason": "T1: 803183 effect_value #1 is dropped: $803216q2 is EffectMiscValue[1] (500), which ADR 1442 reads as misc_value and a value scenario cannot compare (unmodelled); the claim is proven by max_health_stats, maximum health over Intellect plus Agility gaining 5 on a real cast."
   },
   {
     "spell": 803183,
@@ -5517,7 +5517,7 @@
       "503172 behaviour_fixed_count"
     ],
     "kind": "claim",
-    "reason": "C-token-1: \"503172 behaviour_fixed_count\" (fixed_count, counted pair 2/2 ok) strikes the primary and exactly 2 of 3 extra dummies within 10 yd, none beyond: EffectChainTarget[0] 3 ($x, read as effect 1 by the ADR 1396 first_effect and chain_targets reads) counts the primary. Live logs never show more than 3 targets per cast (826 casts with 3). The value label \"503172 effect_value #0\" ($x, unmodelled: count token without a no-combat metric) is dropped for this measuring label."
+    "reason": "C-token-1: \"503172 behaviour_fixed_count\" (fixed_count, counted pair 2/2 ok) strikes the primary and exactly 2 of 3 extra dummies within 10 yd, none beyond: EffectChainTarget[0] 3 ($x, read as effect 1 by the ADR 1442 first_effect and chain_targets reads) counts the primary. Live logs never show more than 3 targets per cast (826 casts with 3). The value label \"503172 effect_value #0\" ($x, unmodelled: count token without a no-combat metric) is dropped for this measuring label."
   },
   {
     "spell": 503172,
@@ -6867,7 +6867,7 @@
     "dropped_labels": [
       "805104 effect_value #8"
     ],
-    "reason": "T1: 805104 effect_value #8 is dropped: $b (EffectPointsPerComboPoint[0] = 10.0) is unreadable as a value (ADR 1396 leaves $b unread); the 10 yd threshold is proven by the edge_far and edge_near hit ratios at 10.725 and 9.325 yd body to body."
+    "reason": "T1: 805104 effect_value #8 is dropped: $b (EffectPointsPerComboPoint[0] = 10.0) is unreadable as a value (ADR 1442 leaves $b unread); the 10 yd threshold is proven by the edge_far and edge_near hit ratios at 10.725 and 9.325 yd body to body."
   },
   {
     "spell": 805104,
@@ -7128,7 +7128,7 @@
       "807675 cast_combat revive mana after"
     ],
     "kind": "claim",
-    "reason": "C-token-1: \"807675 cast_combat revive mana after\" (cast_combat revive with resurrect_amounts, counted pair 2/2 ok) reads the accepted ally's mana at 1030 = EffectMiscValue[0] ($q1, ADR 1396 misc_value read) after an in-combat cast. The value label \"807675 effect_value #1\" (unmodelled misc_value token) is dropped for this measuring label."
+    "reason": "C-token-1: \"807675 cast_combat revive mana after\" (cast_combat revive with resurrect_amounts, counted pair 2/2 ok) reads the accepted ally's mana at 1030 = EffectMiscValue[0] ($q1, ADR 1442 misc_value read) after an in-combat cast. The value label \"807675 effect_value #1\" (unmodelled misc_value token) is dropped for this measuring label."
   },
   {
     "spell": 807675,

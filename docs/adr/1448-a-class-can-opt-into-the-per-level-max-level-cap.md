@@ -1,8 +1,8 @@
-# 1408. A class can opt into the per-level MaxLevel cap
+# 1448. A class can opt into the per-level MaxLevel cap
 
 - Status: proposed (provisional number, renumbered at merge)
 - Date: 2026-11-30
-- Amends: [ADR 1396](1396-a-class-can-opt-into-client-token-reads.md) (adds one `token_reads` name) and the
+- Amends: [ADR 1442](1442-a-class-can-opt-into-client-token-reads.md) (adds one `token_reads` name) and the
   `$pplN` reading of [ADR 0031](0031-ppl-tokens-scale-by-actual-level-not-skill-rank.md)
 
 ## Context

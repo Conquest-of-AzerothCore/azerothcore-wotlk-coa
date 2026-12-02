@@ -1,4 +1,4 @@
-# 1413. A cost gate can force the crit of its after casts
+# 1453. A cost gate can force the crit of its after casts
 
 - Status: proposed (provisional number, renumbered at merge)
 - Date: 2026-12-01

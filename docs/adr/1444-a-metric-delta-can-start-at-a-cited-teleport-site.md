@@ -1,4 +1,4 @@
-# 1400. A metric delta can start at a cited teleport site
+# 1444. A metric delta can start at a cited teleport site
 
 - Status: proposed (provisional number, renumbered at merge)
 - Date: 2026-11-30

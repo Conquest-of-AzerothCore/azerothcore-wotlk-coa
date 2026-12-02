@@ -1,4 +1,4 @@
-# 1420. A dummy cast at the caster can be forced to hit
+# 1459. A dummy cast at the caster can be forced to hit
 
 - Status: proposed (provisional number, renumbered at merge)
 - Date: 2026-12-01

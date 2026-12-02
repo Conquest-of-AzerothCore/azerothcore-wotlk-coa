@@ -1,4 +1,4 @@
-# 1416. An attack proc can hold a cast condition and swing without crits
+# 1455. An attack proc can hold a cast condition and swing without crits
 
 - Status: proposed (provisional number, renumbered at merge)
 - Date: 2026-12-01

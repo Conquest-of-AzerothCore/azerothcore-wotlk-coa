@@ -1,4 +1,4 @@
-# 1409. A pushback reduction entry can co-learn spells
+# 1449. A pushback reduction entry can co-learn spells
 
 - Status: proposed (provisional number, renumbered at merge)
 - Date: 2026-12-01

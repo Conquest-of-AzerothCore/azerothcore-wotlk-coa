@@ -19,7 +19,7 @@ increase of the reading over the after phase divided by the increase of the base
 plain ratio. Witch Doctor: Voodoo Strings 705910 `strike_share`, Master of Concoctions 801690 `master_share`, Malefic
 Arrow 707854 `arrow_heal`.
 
-`sum_fields` (ADR 1425, provisional): the fields of a second read of the base metric, read right after the base and
+`sum_fields` (ADR 1464, provisional): the fields of a second read of the base metric, read right after the base and
 added to it, so each judged reading is divided by the sum of the two reads (`<reading> ratio base part`). Refused with
 `increments`, or when it names the base read itself or the measured reading. Venomancer: Beetle Form 803183
 `max_health_stats` (maximum health over Intellect plus Agility gains `$803216q2` / 100 = 5 on a real cast).

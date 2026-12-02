@@ -1,4 +1,4 @@
-# 1431. An outgoing avoidance elimination can judge selected outcomes in a form
+# 1469. An outgoing avoidance elimination can judge selected outcomes in a form
 
 - Status: proposed (provisional number, renumbered at merge)
 - Date: 2026-12-01

@@ -1,4 +1,4 @@
-# 1396. A class can opt into client token reads
+# 1442. A class can opt into client token reads
 
 - Status: proposed (provisional number, renumbered at merge)
 - Date: 2026-11-30
