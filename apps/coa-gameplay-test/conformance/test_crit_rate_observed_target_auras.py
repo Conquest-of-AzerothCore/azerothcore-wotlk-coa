@@ -1,10 +1,9 @@
 import unittest
 
 from behaviours import behaviour_scenario
-from compare import judge_behaviour
+from compare import Verdict, judge_behaviour
 from profile import DBC_DIR, load_class_file
 import run
-from test_behaviours import FakeRun, base_verdict
 
 LUNAR_LANCE = 801132
 IMMOLATE = 348
@@ -19,6 +18,22 @@ ENTRY = {'spell': CRUSHING_LANCE, 'kind': 'crit_rate', 'name': 'Lunar Lance crit
          'dummy_distance': 5, 'target_auras': [[IMMOLATE, 1]],
          'control': {'auras': [[SPELL_PENETRATION, 1]]},
          'treatment': {'auras': [[SPELL_PENETRATION, 1], [CRUSHING_LANCE, 1]]}, 'trials': TRIALS}
+
+
+class FakeRun:
+    def __init__(self, values: dict):
+        self.values = values
+        self.key = 'fake'
+        self.status = 'completed'
+        self.message = ''
+        self.steps = []
+        self.max_step_ms = None
+        self.cast_failures = {}
+
+
+def base_verdict(expectation) -> Verdict:
+    return Verdict(expectation.label, 'alert', None, None, None, None, '', 'fake-key', expectation.spell_id,
+                   expectation.rank_id, expectation.check)
 
 
 @unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')

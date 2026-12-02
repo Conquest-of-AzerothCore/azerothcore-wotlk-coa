@@ -1,11 +1,10 @@
 import unittest
 
 from behaviours import BEHAVIOUR_METRIC_DELTA, behaviour_scenario
-from compare import judge_behaviour
+from compare import Verdict, judge_behaviour
 from coverage import BEHAVIOUR, EVENT, LEARNED_CONTRAST, UNPROVEN, metric_class, metric_evidence
 from profile import DBC_DIR, load_class_file
 import run
-from test_behaviours import FakeRun, base_verdict
 from test_coverage import claim, evidence_of, judged
 
 EXTREMA = ('spell_damage_min', 'spell_damage_max', 'spell_heal_min', 'spell_heal_max')
@@ -20,6 +19,22 @@ ASPECT_STRIKE = {'kind': 'metric_delta', 'spell': 803888, 'quote': 'and deal ${$
                  'fields': {'spell': STRIKE, 'target': 'dummy'}, 'before_expected': 0,
                  'name': 'Aspect of the Stars (the melee strike deals the formula damage)',
                  'variant': 'strike_damage', 'label_suffix': 'strike_damage', 'expected': ONE_STRIKE}
+
+
+class FakeRun:
+    def __init__(self, values: dict):
+        self.values = values
+        self.key = 'fake'
+        self.status = 'completed'
+        self.message = ''
+        self.steps = []
+        self.max_step_ms = None
+        self.cast_failures = {}
+
+
+def base_verdict(expectation) -> Verdict:
+    return Verdict(expectation.label, 'alert', None, None, None, None, '', 'fake-key', expectation.spell_id,
+                   expectation.rank_id, expectation.check)
 
 
 class SpellExtremumEvidenceTests(unittest.TestCase):
