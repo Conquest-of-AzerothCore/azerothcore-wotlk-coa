@@ -13885,6 +13885,84 @@
       "before_expected": 0.0,
       "expected": 4.0,
       "expected_gain": 4.0
+    },
+    {
+      "spell": 503779,
+      "name": "Lunar Swiftness (stacks up to 5 times)",
+      "kind": "metric_delta",
+      "variant": "stack_cap",
+      "label_suffix": "stack_cap",
+      "quote": "stacking $503780u times.",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "wait_ms": 3000,
+      "tolerance": 0,
+      "observe_source": "503780 StackAmount 5: six real Moon Arrows 803925 (2000 ms cast, 2800 ms apart, each hit refreshes the 15 s buff and adds a stack) leave five stacks on the caster with 503779 known and none without it.",
+      "weapon_set": "Sentinel",
+      "trigger_spell": 803925,
+      "gate_spell": 503779,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "measure_actor": "caster",
+      "setup_casts": [
+        803925,
+        803925,
+        803925,
+        803925,
+        803925
+      ],
+      "setup_cast_targets": [
+        "dummy",
+        "dummy",
+        "dummy",
+        "dummy",
+        "dummy"
+      ],
+      "setup_wait_ms": 2800,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 503780
+      },
+      "before_expected": 0,
+      "expected": 5
+    },
+    {
+      "spell": 570124,
+      "name": "Grace of the Moon (lasts 30 minutes)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Lasts for $d.",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "wait_ms": 1780000,
+      "tolerance": 0,
+      "observe_source": "Grace of the Moon 570124 DurationIndex 30 = 1800000 ms: the aura on the caster is present 1780 s after the cast and gone 1820 s after it (game-time bands of 10 s around 1780 s and 1820 s, the long-duration shape of bloodmage 804849).",
+      "trigger_spell": 570124,
+      "gate_spell": 570124,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 570124
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "expiry_wait_ms": 40000,
+      "game_time": {
+        "after": [
+          1775000,
+          1785000
+        ],
+        "expired": [
+          1815000,
+          1825000
+        ]
+      },
+      "cast_in_before": false
     }
   ],
   "player_observations": [],
