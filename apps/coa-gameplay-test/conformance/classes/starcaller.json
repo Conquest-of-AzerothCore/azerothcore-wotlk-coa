@@ -13622,6 +13622,77 @@
       },
       "setup_wait_ms": 1500,
       "observe_source": "805439 ProcChance 40 ($h), Effect[2] aura 42 PROC_TRIGGER_SPELL -> Warden's Blade 805508; AscensionStarcallerEvents.cpp case 805439: damage && crit && Chance(player, id), then Cast(player, target, Highest(player, 805508)). Every damaging critical strike rolls, the triggered Warden's Blade hits included (805508 Effect[0] 121 + Effect[1] 31, DmgClass 2 melee, Speed 50: one damage event per cast), so a trial is every landed hit of Sentinel Glaive 800506 or Warden's Blade 805508 at the dummy (summed trial read, flat_chance_rate also_spells) and an event a cast of 805508. melee_crit_rating 100000 makes the hits critical. Lot C pilot without the sum: 0.679 and 0.693 Blade casts per Glaive hit, q/(1-q) = 0.667 for q 0.40."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Warden",
+      "target": "dummy",
+      "void_on_cast_failure": true,
+      "expire_ms": 1600,
+      "tolerance": 0,
+      "cast_power": 2000,
+      "wait_ms": 1000,
+      "spell": 805437,
+      "gate_spell": 805437,
+      "measure_actor": "caster",
+      "quote": "@s:704171:0@",
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "setup_wait_ms": 1700,
+      "trigger_spell": 802473,
+      "name": "Pulverizing Blade (four Starsunders stack Pulverizing 4 times)",
+      "variant": "stacks_four",
+      "label_suffix": "stacks_four",
+      "setup_casts": [
+        805508,
+        802473,
+        802473,
+        802473
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 805436
+      },
+      "before_expected": 0,
+      "expected": 4,
+      "observe_source": "805437 Effect[1] script: a Warden's Blade 805508 grants Pulverizing Blade 704171 with 5 uses (AscensionStarcallerAuras.cpp:79-80); every Starsunder casts Pulverizing 805436 (StackAmount 5, $805436u) and spends one use, and the fifth use removes 704171 and with it 805436 (AscensionStarcallerAbilities.cpp:336-342, Auras.cpp:144-145). A real Warden's Blade and four real Starsunders (the last is the trigger): 4 stacks of 805436 with the passive learned, none without it (no Pulverizing Blade is granted)."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Warden",
+      "target": "dummy",
+      "void_on_cast_failure": true,
+      "expire_ms": 1600,
+      "tolerance": 0,
+      "cast_power": 2000,
+      "wait_ms": 1000,
+      "spell": 805437,
+      "gate_spell": 805437,
+      "measure_actor": "caster",
+      "quote": "@s:704171:0@",
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "setup_wait_ms": 1700,
+      "trigger_spell": 802473,
+      "name": "Pulverizing Blade (five Starsunders apply Pulverizing 5 times)",
+      "variant": "applies_five",
+      "label_suffix": "applies_five",
+      "setup_casts": [
+        805508,
+        802473,
+        802473,
+        802473,
+        802473
+      ],
+      "metric": "aura_apply_count",
+      "fields": {
+        "spell": 805436
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "observe_source": "805437 Effect[1] script: a Warden's Blade 805508 grants Pulverizing Blade 704171 with 5 uses (AscensionStarcallerAuras.cpp:79-80); every Starsunder casts Pulverizing 805436 (StackAmount 5, $805436u) and spends one use, and the fifth use removes 704171 and with it 805436 (AscensionStarcallerAbilities.cpp:336-342, Auras.cpp:144-145). A real Warden's Blade and five real Starsunders: 805436 is applied 5 times (the count of apply and refresh events of the aura on the caster) with the passive learned, 0 times without it; the fifth use removes the aura, so the stack count itself is read after the fourth use (stacks_four)."
     }
   ],
   "player_observations": [],
