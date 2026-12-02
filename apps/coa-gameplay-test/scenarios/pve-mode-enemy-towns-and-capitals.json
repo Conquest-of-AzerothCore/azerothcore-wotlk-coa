@@ -6,11 +6,11 @@
     "without risk: a PvE Mode 9931032 player is PvP flagged and attackable only in an enemy capital, in an",
     "AREA_FLAG_TOWN subzone whose parent zone's AreaTable team is the enemy's, or in a free-for-all area, and the",
     "flag drops as soon as they leave instead of after the usual five minutes. A PvE Orc in Sentinel Hill (area",
-    "108, Westfall 40 team Alliance) is flagged within 3 s, stays flagged 8 s later, and fights a War Mode Human",
-    "in both directions; in open Westfall the flag is gone within 3 s and the Human cannot attack. A PvE Human in",
-    "Stonard (area 75, Swamp of Sorrows team 0) is not flagged; in Orgrimmar it is, and it is unflagged within 3",
-    "s of stepping into Durotar. On the Gurubashi Arena floor (area 2177, AREA_FLAG_ARENA) two PvE players can",
-    "attack each other."
+    "108, Westfall 40 team Alliance) is flagged within 3 s and stays flagged 8 s later. A War Mode Human,",
+    "unflagged there by its own Entering Town, can attack it, and once it does the Orc can fight back; in open",
+    "Westfall the flag is gone within 3 s and the Human cannot attack. A PvE Human in Stonard (area 75, Swamp of",
+    "Sorrows team 0) is not flagged; in Orgrimmar it is, and it is unflagged within 3 s of stepping into Durotar.",
+    "On the Gurubashi Arena floor (area 2177, AREA_FLAG_ARENA) two PvE players can attack each other."
   ],
   "timeout_ms": 150000,
   "location": {
@@ -153,6 +153,20 @@
       "equals": 1
     },
     {
+      "action": "attack",
+      "label": "The Human, unflagged by Entering Town in its own town, attacks the Orc",
+      "actor": "war_ally",
+      "target": "pve_horde"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: attacking flags the Human again",
+      "actor": "war_ally",
+      "metric": "pvp_flagged",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
       "action": "assert",
       "label": "DISCRIMINATING: and the PvE Orc can fight back",
       "actor": "pve_horde",
@@ -171,6 +185,14 @@
       "label": "The PvE Orc leaves for open Westfall"
     },
     {
+      "action": "assert",
+      "label": "DISCRIMINATING: the flag drops at once outside the town",
+      "actor": "pve_horde",
+      "metric": "pvp_flagged",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
       "action": "teleport",
       "actor": "war_ally",
       "map": 0,
@@ -181,10 +203,10 @@
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: the flag drops at once outside the town",
-      "actor": "pve_horde",
+      "label": "SETUP: the War Mode Human is flagged in open Westfall",
+      "actor": "war_ally",
       "metric": "pvp_flagged",
-      "equals": 0,
+      "equals": 1,
       "within_ms": 3000
     },
     {
