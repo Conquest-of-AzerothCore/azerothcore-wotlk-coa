@@ -7696,6 +7696,55 @@
       "kind": "metric_delta",
       "weapon_set": "Hellfire",
       "target": "caster",
+      "trigger_spell": 804786,
+      "wait_ms": 500,
+      "expire_ms": 2500,
+      "spell": 300398,
+      "name": "Lesser Pestilence (the imp's Lesser Pestilence restores mana every 5 sec)",
+      "variant": "lesser_interval",
+      "label_suffix": "lesser_interval",
+      "quote": "Using a Pestilence now applies a Lesser Pestilence to your pet.",
+      "gate_spell": 300398,
+      "metric": "pet_aura_amplitude_ms",
+      "fields": {
+        "spell": 806962,
+        "effect": 1
+      },
+      "before_expected": 0,
+      "expected": 5000,
+      "tolerance": 0,
+      "observe_source": "AscensionXorothAbilities.cpp:599-606: casting Pestilence of Apocalypse 804786 with 300398 known and the Greater Imp (pet entry 510100) present casts Lesser Pestilence 806962 on the imp (Effect[0] aura 79 MOD_DAMAGE_PERCENT_DONE BasePoints 9 + 1 = 10% ($s1); Effect[1] aura 24 PERIODIC_ENERGIZE BasePoints 144 + 1, RealPointsPerLevel 10, amplitude 5000 ms ($t2)). The imp is summoned (10 s cast) in both phases; Pestilence of Apocalypse is the trigger, read on the pet after it, absent without 300398. The tick interval is read as the amplitude of effect 1 on the imp's aura: 0 without the aura, 5000 ms with it.",
+      "learn": [
+        92101,
+        520661,
+        804786
+      ],
+      "setup_casts": [
+        520661
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 10500,
+      "phase_auras": [
+        [
+          92101,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": {
+        "except": [
+          [
+            520661,
+            7
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "caster",
       "trigger_spell": 520661,
       "wait_ms": 10500,
       "expire_ms": 500,
@@ -8311,6 +8360,46 @@
       "observe_source": "573066 Effect[0] aura 253 SPELL_AURA_MOD_BLOCK_CRIT_CHANCE BasePoints 29 + 1 = 30% ($s1) (Spell.dbc; Unit::isBlockCritical). The Defiance shield 2451 (block value 77) is verified in slot 16; ten stationary strikers (entry 36 rooted with haste and attack power fixtures, every hit above twice the block value, with the four attack power auras 35785, 35786, 35868 and 35866 on top of the root and haste fixtures) hit the caster in a control window without the passive and in treatment windows with it: the share of blocks that block for twice the amount is judged against 30%, and every critical block blocks exactly twice the normal amount."
     },
     {
+      "kind": "critical_block_rate",
+      "spell": 573066,
+      "name": "Demonic Bulwark (36% critical block rate with two Hellfire Imps active)",
+      "variant": "crit_block_rate_imps",
+      "label_suffix": "crit_block_rate_imps",
+      "quote": "Chance to trigger is increased by $805916s3% for each Hellfire Imp you have active.",
+      "gate_spell": 573066,
+      "expected_pct": 36,
+      "shield_item": 2451,
+      "striker_entry": 36,
+      "strikers": 10,
+      "striker_auras": [
+        42716,
+        62531,
+        2116852,
+        35785,
+        35786,
+        35868,
+        35866
+      ],
+      "window_ms": 6000,
+      "control_windows": 1,
+      "treatment_windows": 30,
+      "parts": 8,
+      "setup_wait_ms": 1000,
+      "setup_casts": {
+        "spells": [
+          804883,
+          804883
+        ],
+        "wait_ms": 1600,
+        "creature": {
+          "entry": 50301,
+          "count": 2
+        },
+        "gap_ms": 3000
+      },
+      "observe_source": "573066 Effect[0] aura 253 SPELL_AURA_MOD_BLOCK_CRIT_CHANCE BasePoints 29 + 1 = 30% ($s1); Hellfire Imp 805916 Effect[2] BasePoints 2 + 1 = 3% ($805916s3) per imp: the aura amount is 30 + 3 x the caster's live Hellfire Imps (AscensionXorothContracts.cpp:588-589 at application, AscensionXoroth.cpp:212-213 every 250 ms refresh). Two Call: Hellfire Imp 804883 casts (one imp each, entry 50301, 12 s lifetime, SpellDuration 29) before every 6 s window, 3 s after the previous window so the earlier imps are gone; the imp count reads 2 before and after every window. Same striker fixture as crit_block_rate: the share of critical blocks is judged against 30 + 2 x 3 = 36%, 0 critical blocks before the learn, every critical block exactly twice the normal amount."
+    },
+    {
       "kind": "metric_delta",
       "weapon_set": "Hellfire",
       "target": "dummy",
@@ -8751,6 +8840,28 @@
       "wait_ms": 500,
       "expire_ms": 500,
       "observe_source": "800999 Effect[0] aura 118 MOD_HEALING_PCT, EffectBasePoints 0 + 1 = 1 ($s1) per stack, ten stacks. SpellHealingBonusTaken of a 1000 Greater Heal 2050 on the caster reads 1000 without the aura and 1100 with ten stacks set after the trigger cast."
+    },
+    {
+      "spell": 804345,
+      "kind": "metric_delta",
+      "name": "Demon's Blood (the Knight's creature type is Demon while it is known)",
+      "variant": "demon_type",
+      "label_suffix": "demon_type",
+      "quote": "You are a demon.",
+      "trigger_spell": 60235,
+      "gate_spell": 804345,
+      "target": "caster",
+      "unlearn_before": [
+        804345
+      ],
+      "metric": "creature_type",
+      "fields": {},
+      "before_expected": 7,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Unit::GetCreatureType (Unit.cpp:13496-13497): a class 17 player with the aura of Demon's Blood 804345 reads CREATURE_TYPE_DEMON (3), otherwise CREATURE_TYPE_HUMANOID (7) without a shapeshift form. 804345 is a class starting spell (level 6): it is unlearned at the start of the before phase and learned again between the phases; the caster's creature type reads 7 without it and 3 with it."
     },
     {
       "spell": 704991,

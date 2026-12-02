@@ -281,7 +281,8 @@ not in the table fails the whole run (`EvidenceError`, no default):
   `event` (hits, heals, energizes, casts, procs, auras on a unit including `water_walk`, which reads
   `HasAuraType(SPELL_AURA_WATER_WALK)`, owned creatures, timeline events, the event times of ADR 0119, the server
   packet reads `server_packets`, `server_packet_u32` and `server_packet_float`, ADR 1384) is behaviour;
-  `readback` (spell definitions, live aura values, cooldowns and the charge count `spell_charges`, ADR 1411, and the
+  `readback` (spell definitions, live aura values including the tick interval of a pet's aura
+  `pet_aura_amplitude_ms`, ADR 1479, cooldowns and the charge count `spell_charges`, ADR 1411, and the
   in-process damage, healing and crit probes such as `spell_damage_done`, `aoe_damage_taken`, `spell_damage_taken`
   or `melee_damage_taken`) is data. An internal damage read is behaviour only when its value comes from a damage
   event applied in the run (the amount a unit lost,
@@ -330,9 +331,11 @@ not in the table fails the whole run (`EvidenceError`, no default):
   condition, set up by a real killing cast on a corpse fixture, ADR 1413); the effect claim of the same sentence
   still needs its own promised read. `distance_2d` (the distance between two actors) is a state read too: behaviour
   under a learned or own-cast contrast for a clause that promises the move ("location", "hook", "pull", ADR 0584;
-  "knock back", "knockback", ADR 1469).
+  "knock back", "knockback", ADR 1469; "drag", "drags", "dragged", "dragging", ADR 1477).
   `point_distance_2d` (the distance from a unit to a fixed point) is one as well, for a clause that promises a leap
   or a range ("leap", "range", "yd", ADR 0708).
+  `creature_type` (`Unit::GetCreatureType` of the read actor) is a state read for a clause that promises the type
+  ("demon", "demons", "creature type", ADR 1478).
   A stat read as a
   proxy for another effect stays data. A conformant verdict with `detail['data_only']` (a `passive_delta` the integer floor alone accepted, or
   whose integer stat did not move; ADR 0124) is data whatever its metric.
