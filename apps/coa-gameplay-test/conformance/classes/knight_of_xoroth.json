@@ -266,11 +266,480 @@
   "talent_modifiers": [],
   "rotation": [],
   "stack": [],
-  "behaviours": [],
+  "behaviours": [
+    {
+      "spell": 680300,
+      "name": "Greater Mark of Korth’azz (stat 0 +77 on nearby allies)",
+      "kind": "metric_delta",
+      "variant": "stat0",
+      "label_suffix": "stat0",
+      "quote": "increasing their Strength by $s2",
+      "trigger_spell": 680300,
+      "target": "caster",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "stat",
+      "fields": {
+        "stat": 0
+      },
+      "before_expected": 128,
+      "expected": 205,
+      "expected_gain": 77,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "tolerance": 0.01,
+      "observe_source": "680300 Effect[1] SPELL_AURA_MOD_STAT (29) stat 0, BasePoints 76 + DieSides 1 = 77 (Spell.dbc). Real cast, the grouped ally (a player of the class) is read before the uncast control and after the cast."
+    },
+    {
+      "spell": 680300,
+      "name": "Greater Mark of Korth’azz (resistance school 2 +60 on nearby allies)",
+      "kind": "metric_delta",
+      "variant": "resist",
+      "label_suffix": "resist",
+      "quote": "and Fire Resistance by $s1 for $d.",
+      "trigger_spell": 680300,
+      "target": "caster",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "resistance",
+      "fields": {
+        "school": 2
+      },
+      "before_expected": 0,
+      "expected": 60,
+      "expected_gain": 60,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "tolerance": 0.01,
+      "observe_source": "680300 Effect[0] SPELL_AURA_MOD_RESISTANCE_EXCLUSIVE (143), school 2, BasePoints 59 + DieSides 1 = 60 (Spell.dbc). Real cast, ally resistance read before the uncast control and after the cast."
+    },
+    {
+      "spell": 680300,
+      "name": "Greater Mark of Korth’azz (duration 30 min on ally)",
+      "kind": "cast_applies_aura",
+      "label_suffix": "duration",
+      "quote": "and Fire Resistance by $s1 for $d.",
+      "expected_ms": 1800000,
+      "applied_aura": 680300,
+      "target": "ally",
+      "cast_spell": 680300,
+      "cast_target": "ally",
+      "observe_source": "680300 DurationIndex 30 = 1800000 ms ($d; Spell.dbc). Real cast on the grouped ally: aura absent before, present right after, expiry pair brackets 1800000 ms."
+    },
+    {
+      "spell": 707345,
+      "name": "Mark of Korth’azz (stat 0 +77 on ally)",
+      "kind": "metric_delta",
+      "variant": "stat0",
+      "label_suffix": "stat0",
+      "quote": "increasing Strength by $s2",
+      "trigger_spell": 707345,
+      "target": "ally",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "stat",
+      "fields": {
+        "stat": 0
+      },
+      "before_expected": 128,
+      "expected": 205,
+      "expected_gain": 77,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "tolerance": 0.01,
+      "observe_source": "707345 Effect[1] SPELL_AURA_MOD_STAT (29) stat 0, BasePoints 76 + DieSides 1 = 77 (Spell.dbc). Real cast, the grouped ally (a player of the class) is read before the uncast control and after the cast."
+    },
+    {
+      "spell": 707345,
+      "name": "Mark of Korth’azz (resistance school 2 +54 on ally)",
+      "kind": "metric_delta",
+      "variant": "resist",
+      "label_suffix": "resist",
+      "quote": "and Fire Resistance by $s1 for $d.",
+      "trigger_spell": 707345,
+      "target": "ally",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "resistance",
+      "fields": {
+        "school": 2
+      },
+      "before_expected": 0,
+      "expected": 54,
+      "expected_gain": 54,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "tolerance": 0.01,
+      "observe_source": "707345 Effect[0] SPELL_AURA_MOD_RESISTANCE_EXCLUSIVE (143), school 2, BasePoints 53 + DieSides 1 = 54 (Spell.dbc). Real cast, ally resistance read before the uncast control and after the cast."
+    },
+    {
+      "spell": 707345,
+      "name": "Mark of Korth’azz (duration 30 min on ally)",
+      "kind": "cast_applies_aura",
+      "label_suffix": "duration",
+      "quote": "and Fire Resistance by $s1 for $d.",
+      "expected_ms": 1800000,
+      "applied_aura": 707345,
+      "target": "ally",
+      "cast_spell": 707345,
+      "cast_target": "ally",
+      "observe_source": "707345 DurationIndex 30 = 1800000 ms ($d; Spell.dbc). Real cast on the grouped ally: aura absent before, present right after, expiry pair brackets 1800000 ms."
+    },
+    {
+      "spell": 707696,
+      "name": "Mark of Blaumeux (spell power +49 on ally)",
+      "kind": "metric_delta",
+      "variant": "spell_power",
+      "label_suffix": "spell_power",
+      "quote": "increasing their spell power by $s1",
+      "trigger_spell": 707696,
+      "target": "ally",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "spell_power",
+      "fields": {
+        "school": 2
+      },
+      "before_expected": 0,
+      "expected": 49,
+      "expected_gain": 49,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "tolerance": 0.01,
+      "observe_source": "707696 Effect[0] SPELL_AURA_ASCENSION_MOD_SPELL_POWER_FLAT (345) MiscValue 127, BasePoints 48 + DieSides 1 = 49 (Spell.dbc). Real cast, the ally read on school 2 before the uncast control and after the cast."
+    },
+    {
+      "spell": 707696,
+      "name": "Mark of Blaumeux (resistance school 5 +60 on ally)",
+      "kind": "metric_delta",
+      "variant": "resist",
+      "label_suffix": "resist",
+      "quote": "and Shadow Resist by $s2 for $d.",
+      "trigger_spell": 707696,
+      "target": "ally",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "resistance",
+      "fields": {
+        "school": 5
+      },
+      "before_expected": 0,
+      "expected": 60,
+      "expected_gain": 60,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "tolerance": 0.01,
+      "observe_source": "707696 Effect[1] SPELL_AURA_MOD_RESISTANCE_EXCLUSIVE (143), school 5, BasePoints 59 + DieSides 1 = 60 (Spell.dbc). Real cast, ally resistance read before the uncast control and after the cast."
+    },
+    {
+      "spell": 707696,
+      "name": "Mark of Blaumeux (duration 30 min on ally)",
+      "kind": "cast_applies_aura",
+      "label_suffix": "duration",
+      "quote": "and Shadow Resist by $s2 for $d.",
+      "expected_ms": 1800000,
+      "applied_aura": 707696,
+      "target": "ally",
+      "cast_spell": 707696,
+      "cast_target": "ally",
+      "observe_source": "707696 DurationIndex 30 = 1800000 ms ($d; Spell.dbc). Real cast on the grouped ally: aura absent before, present right after, expiry pair brackets 1800000 ms."
+    },
+    {
+      "spell": 712460,
+      "name": "Greater Mark of Blaumeux (spell power +62 on nearby allies)",
+      "kind": "metric_delta",
+      "variant": "spell_power",
+      "label_suffix": "spell_power",
+      "quote": "increasing their spell power by $s1.",
+      "trigger_spell": 712460,
+      "target": "caster",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "spell_power",
+      "fields": {
+        "school": 2
+      },
+      "before_expected": 0,
+      "expected": 62,
+      "expected_gain": 62,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "tolerance": 0.01,
+      "observe_source": "712460 Effect[0] SPELL_AURA_ASCENSION_MOD_SPELL_POWER_FLAT (345) MiscValue 127, BasePoints 61 + DieSides 1 = 62 (Spell.dbc). Real cast, the ally read on school 2 before the uncast control and after the cast."
+    },
+    {
+      "spell": 803670,
+      "name": "Mark of Rivendare (stat 2 +54 on ally)",
+      "kind": "metric_delta",
+      "variant": "stat2",
+      "label_suffix": "stat2",
+      "quote": "increasing their Stamina by $s1",
+      "trigger_spell": 803670,
+      "target": "ally",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "stat",
+      "fields": {
+        "stat": 2
+      },
+      "before_expected": 116,
+      "expected": 170,
+      "expected_gain": 54,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "tolerance": 0.01,
+      "observe_source": "803670 Effect[0] SPELL_AURA_MOD_STAT (29) stat 2, BasePoints 53 + DieSides 1 = 54 (Spell.dbc). Real cast, the grouped ally (a player of the class) is read before the uncast control and after the cast."
+    },
+    {
+      "spell": 803670,
+      "name": "Mark of Rivendare (resistance school 4 +60 on ally)",
+      "kind": "metric_delta",
+      "variant": "resist",
+      "label_suffix": "resist",
+      "quote": "and Frost Resistance by $s2 for $d.",
+      "trigger_spell": 803670,
+      "target": "ally",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "resistance",
+      "fields": {
+        "school": 4
+      },
+      "before_expected": 0,
+      "expected": 60,
+      "expected_gain": 60,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "tolerance": 0.01,
+      "observe_source": "803670 Effect[1] SPELL_AURA_MOD_RESISTANCE_EXCLUSIVE (143), school 4, BasePoints 59 + DieSides 1 = 60 (Spell.dbc). Real cast, ally resistance read before the uncast control and after the cast."
+    },
+    {
+      "spell": 803670,
+      "name": "Mark of Rivendare (duration 30 min on ally)",
+      "kind": "cast_applies_aura",
+      "label_suffix": "duration",
+      "quote": "and Frost Resistance by $s2 for $d.",
+      "expected_ms": 1800000,
+      "applied_aura": 803670,
+      "target": "ally",
+      "cast_spell": 803670,
+      "cast_target": "ally",
+      "observe_source": "803670 DurationIndex 30 = 1800000 ms ($d; Spell.dbc). Real cast on the grouped ally: aura absent before, present right after, expiry pair brackets 1800000 ms."
+    },
+    {
+      "spell": 803730,
+      "name": "Greater Mark of Rivendare (stat 2 +54 on nearby allies)",
+      "kind": "metric_delta",
+      "variant": "stat2",
+      "label_suffix": "stat2",
+      "quote": "increasing their Stamina by $s1",
+      "trigger_spell": 803730,
+      "target": "caster",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "stat",
+      "fields": {
+        "stat": 2
+      },
+      "before_expected": 116,
+      "expected": 170,
+      "expected_gain": 54,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "tolerance": 0.01,
+      "observe_source": "803730 Effect[0] SPELL_AURA_MOD_STAT (29) stat 2, BasePoints 53 + DieSides 1 = 54 (Spell.dbc). Real cast, the grouped ally (a player of the class) is read before the uncast control and after the cast."
+    },
+    {
+      "spell": 803730,
+      "name": "Greater Mark of Rivendare (resistance school 4 +60 on nearby allies)",
+      "kind": "metric_delta",
+      "variant": "resist",
+      "label_suffix": "resist",
+      "quote": "and Frost Resistance by $s2 for $d.",
+      "trigger_spell": 803730,
+      "target": "caster",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "resistance",
+      "fields": {
+        "school": 4
+      },
+      "before_expected": 0,
+      "expected": 60,
+      "expected_gain": 60,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "tolerance": 0.01,
+      "observe_source": "803730 Effect[1] SPELL_AURA_MOD_RESISTANCE_EXCLUSIVE (143), school 4, BasePoints 59 + DieSides 1 = 60 (Spell.dbc). Real cast, ally resistance read before the uncast control and after the cast."
+    },
+    {
+      "spell": 803730,
+      "name": "Greater Mark of Rivendare (duration 30 min on ally)",
+      "kind": "cast_applies_aura",
+      "label_suffix": "duration",
+      "quote": "and Frost Resistance by $s2 for $d.",
+      "expected_ms": 1800000,
+      "applied_aura": 803730,
+      "target": "ally",
+      "cast_spell": 803730,
+      "cast_target": "ally",
+      "observe_source": "803730 DurationIndex 30 = 1800000 ms ($d; Spell.dbc). Real cast on the grouped ally: aura absent before, present right after, expiry pair brackets 1800000 ms."
+    },
+    {
+      "spell": 803671,
+      "name": "Mark of Zeliek (resistance school 6 +60 on ally)",
+      "kind": "metric_delta",
+      "variant": "resist",
+      "label_suffix": "resist",
+      "quote": "and increasing their Arcane Resistance by $s3.",
+      "trigger_spell": 803671,
+      "target": "ally",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "resistance",
+      "fields": {
+        "school": 6
+      },
+      "before_expected": 0,
+      "expected": 60,
+      "expected_gain": 60,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "tolerance": 0.01,
+      "observe_source": "803671 Effect[2] SPELL_AURA_MOD_RESISTANCE_EXCLUSIVE (143), school 6, BasePoints 59 + DieSides 1 = 60 (Spell.dbc). Real cast, ally resistance read before the uncast control and after the cast."
+    },
+    {
+      "spell": 803671,
+      "name": "Mark of Zeliek (duration 30 min on ally)",
+      "kind": "cast_applies_aura",
+      "label_suffix": "duration",
+      "quote": "and increasing their Arcane Resistance by $s3.",
+      "expected_ms": 1800000,
+      "applied_aura": 803671,
+      "target": "ally",
+      "cast_spell": 803671,
+      "cast_target": "ally",
+      "observe_source": "803671 DurationIndex 30 = 1800000 ms ($d; Spell.dbc). Real cast on the grouped ally: aura absent before, present right after, expiry pair brackets 1800000 ms."
+    },
+    {
+      "spell": 803731,
+      "name": "Greater Mark of Zeliek (resistance school 6 +60 on nearby allies)",
+      "kind": "metric_delta",
+      "variant": "resist",
+      "label_suffix": "resist",
+      "quote": "and increasing their Arcane Resistance by $s3.",
+      "trigger_spell": 803731,
+      "target": "caster",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "resistance",
+      "fields": {
+        "school": 6
+      },
+      "before_expected": 0,
+      "expected": 60,
+      "expected_gain": 60,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "tolerance": 0.01,
+      "observe_source": "803731 Effect[2] SPELL_AURA_MOD_RESISTANCE_EXCLUSIVE (143), school 6, BasePoints 59 + DieSides 1 = 60 (Spell.dbc). Real cast, ally resistance read before the uncast control and after the cast."
+    },
+    {
+      "spell": 803731,
+      "name": "Greater Mark of Zeliek (duration 30 min on ally)",
+      "kind": "cast_applies_aura",
+      "label_suffix": "duration",
+      "quote": "and increasing their Arcane Resistance by $s3.",
+      "expected_ms": 1800000,
+      "applied_aura": 803731,
+      "target": "ally",
+      "cast_spell": 803731,
+      "cast_target": "ally",
+      "observe_source": "803731 DurationIndex 30 = 1800000 ms ($d; Spell.dbc). Real cast on the grouped ally: aura absent before, present right after, expiry pair brackets 1800000 ms."
+    }
+  ],
   "player_observations": [],
   "player_tooltip_readings": [],
   "hit_notes": [],
-  "conditional_spells": [],
+  "conditional_spells": [
+    {
+      "spell": 801053,
+      "learn": 801002,
+      "reason": "$?s801002 true branch names Unleash tokens of spells 802857 and 801071, static values independent of caster state"
+    },
+    {
+      "spell": 801054,
+      "learn": 801002,
+      "reason": "$?s801002 true branch names Unleash tokens of spells 801055 and 802858, static values independent of caster state"
+    },
+    {
+      "spell": 802344,
+      "learn": 801002,
+      "reason": "$?s801002 true branch names Unleash tokens of spell 801052, static values independent of caster state"
+    },
+    {
+      "spell": 802345,
+      "learn": 801002,
+      "reason": "$?s801002 true branch names Unleash tokens of spell 802855, static values independent of caster state"
+    },
+    {
+      "spell": 804786,
+      "learn": 801002,
+      "reason": "$?s801002 true branch names Unleash tokens of spell 560817, static values independent of caster state"
+    }
+  ],
   "weapon_percent_before_flat": [],
   "self_stack_bonus": [],
   "dual_target_effects": [],
