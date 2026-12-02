@@ -25427,6 +25427,216 @@
       "after_at_most": 15573,
       "observe_source": "AscensionStarcallerAuras.cpp:57-65,124-128 and AscensionStarcallerEvents.cpp:257-264: a Shooting Star aura (the Named 800505 chain, 502297 here) on the caster records its start; removing it calls FinishCharge (distance moved, 0 for a caster that stands still, factor 1 + 0/100, AscensionStarcallerContracts.cpp:354-355) and, with 680215 known, arms the charge; the next automatic attack casts 805006 at the target. 805006 Effect[0] BasePoints 449 + 1..30 (DieSides 30) times the scaling base of level 60 (0.98743, AscensionScalingBase.cpp) = 444.3 to 473.0, plus StarcallerCoefficients {805006: spell power 0.2875, attack power 0.05} (AscensionStarcallerData.h:127) at 107 attack power = 5.35. The DBC carries the distance clause in the aura 804996 that 502297 triggers every 200 ms (Effect[1] PERIODIC_TRIGGER_SPELL, 6000 ms): Effect[1] ADD_PCT_MODIFIER +15 (BasePoints 14 + 1) on SPELLMOD_DAMAGE of the family 32 flag 0x01000000, which only 805006 carries, StackAmount 120, so n stacks give 1 + 0.15 n (mentor M15-1). Each phase sets Shooting Star and removes it at once (a sprint of 0 ms: the 200 ms tick never runs, the distance is 0) and then sets 804996 to exactly the arm's stack count (0 removes it), so no stack carries over from an earlier phase (the pass 3 reads of 6 to 7.5 times the formula came from stacks left by the sprints of both phases). 823764 and Thundering Strikes 16255 at -100% keep every hit plain; the reading is the per-hit maximum of the non-critical hits of 805006 on the dummy, 0 without 680215 and a value inside the stated range with it.",
       "player_spell_power": 20000
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 803888,
+      "target": "dummy",
+      "void_on_cast_failure": true,
+      "tolerance": 0,
+      "cast_power": 2000,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "trigger_spell": 800507,
+      "gate_spell": 803888,
+      "gate_cast": true,
+      "attack_swings": 1,
+      "forced_roll": 803888,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "name": "Aspect of the Stars (a proc applies one Scattered Star)",
+      "variant": "star_applied",
+      "label_suffix": "star_applied",
+      "quote": "@s:804378:0@",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804378,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "The Aspect aura is cast by the harness (gate_cast), its chance forced (forced_roll, +1000% on the chance modifier), one auto attack swing at the dummy: the strike of the Aspect applies the Scattered Star 804378 owned by the caster to the dummy. Stacks of 804378 on the dummy read 0 in the control phase (no Aspect cast) and 1 after one proc."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 801128,
+      "target": "dummy",
+      "void_on_cast_failure": true,
+      "tolerance": 0,
+      "cast_power": 2000,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "trigger_spell": 801129,
+      "gate_spell": 801128,
+      "gate_cast": true,
+      "attack_swings": 1,
+      "forced_roll": 801128,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "name": "Aspect of the Warden (a proc applies one Scattered Star)",
+      "variant": "star_applied",
+      "label_suffix": "star_applied",
+      "quote": "@s:804378:0@",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804378,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "The Aspect aura is cast by the harness (gate_cast), its chance forced (forced_roll, +1000% on the chance modifier), one auto attack swing at the dummy: the strike of the Aspect applies the Scattered Star 804378 owned by the caster to the dummy. Stacks of 804378 on the dummy read 0 in the control phase (no Aspect cast) and 1 after one proc."
+    },
+    {
+      "spell": 802437,
+      "name": "Celestial Cleave (one mana energize per enemy struck: 3 events for 3 enemies)",
+      "variant": "mana_events",
+      "quote": "Regenerates $805989s2% maximum mana for each enemy struck.",
+      "trigger_spell": 802437,
+      "measure_actor": "caster",
+      "area_dummies": [
+        3,
+        3
+      ],
+      "metric": "spell_energize_count",
+      "fields": {
+        "spell": 805989
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "disable_regeneration": true,
+      "phase_power": [
+        0,
+        1000,
+        1000
+      ],
+      "before_expected": 0,
+      "expected": 3,
+      "observe_source": "805989 Effect[1] SPELL_EFFECT_ENERGIZE_PCT (BasePoints 1 + 1 = 2%) once per enemy struck: three dummies in the cone, three energize events of 805989 (G4, mentor M15-2: the number of gains beside the total of 153 = 3 x 51).",
+      "kind": "metric_delta",
+      "label_suffix": "mana_events",
+      "target": "dummy",
+      "tolerance": 0,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false
+    },
+    {
+      "trigger_spell": 806816,
+      "target": "dummy",
+      "weapon_set": "Warden",
+      "cast_power": 2000,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "wait_ms": 1500,
+      "tolerance": 0,
+      "kind": "metric_delta",
+      "spell": 805512,
+      "name": "Warden's Blade (Aspect of the Moonwell regenerates the mana once)",
+      "variant": "moonwell_events",
+      "label_suffix": "moonwell_events",
+      "quote": "Regenerates $s1% of your maximum mana.",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          574360,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_energize_count",
+      "fields": {
+        "spell": 805512
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "805512 has the single Effect[0] SPELL_EFFECT_ENERGIZE_PCT (BasePoints 29 + 1 = 30%): one energize event per Warden's Blade cast (G4, mentor M15-2: the number of gains beside the total of 769)."
+    },
+    {
+      "trigger_spell": 806816,
+      "target": "dummy",
+      "weapon_set": "Warden",
+      "cast_power": 2000,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "wait_ms": 1500,
+      "tolerance": 0,
+      "kind": "metric_delta",
+      "spell": 807816,
+      "name": "Warden's Blade (Aspect of the Huntress gives the caster the drained mana once)",
+      "variant": "huntress_events",
+      "label_suffix": "huntress_events",
+      "quote": "Drains 10% maximum mana from the target.",
+      "measure_actor": "caster",
+      "target_entry": 26222,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          805356,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_energize_count",
+      "fields": {
+        "spell": 807816
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "The drained mana is given to the caster by one energize of 807816 (AscensionStarcallerAbilities.cpp Warden()): one event per Warden's Blade cast (G4, mentor M15-2: the number of gains beside the total of 622)."
     }
   ],
   "player_observations": [],
