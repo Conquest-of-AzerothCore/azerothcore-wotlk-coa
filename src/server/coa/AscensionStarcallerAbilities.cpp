@@ -400,7 +400,8 @@ class starcaller_spells : public AllSpellScript
             if (Named(info, 575030))
             {
                 Reduce(player, 575030, INT32_MAX);
-                for (Unit* enemy : Nearby(player, 30))
+                float const radius = sSpellMgr->AssertSpellInfo(680803)->Effects[EFFECT_0].CalcRadius(player);
+                for (Unit* enemy : Nearby(player, radius))
                     if (player->IsValidAttackTarget(enemy) && player->IsInCombatWith(enemy))
                         StartConsume(player, enemy);
             }
