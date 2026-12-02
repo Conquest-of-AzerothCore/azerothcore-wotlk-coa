@@ -19,7 +19,8 @@
     "flight masters for both factions) a Mercenary Orc and the War Mode Human both get the aura; when it runs out",
     "the Mercenary is neither free-for-all nor flagged and the Human cannot attack it, and in open Tanaris the",
     "Mercenary is both again. By ruling the starter towns count too: Razor Hill (area 362) unflags the High-Risk",
-    "Orc and Goldshire (area 87) the War Mode Human through Entering Town."
+    "Orc and Goldshire (area 87) the War Mode Human through Entering Town, and switching PvP on by hand in",
+    "Goldshire starts it again."
   ],
   "timeout_ms": 240000,
   "location": {
@@ -775,6 +776,29 @@
     {
       "action": "assert",
       "label": "DISCRIMINATING: and unflags the Human",
+      "actor": "foe",
+      "metric": "pvp_flagged",
+      "equals": 0,
+      "within_ms": 7000
+    },
+    {
+      "action": "pvp",
+      "label": "The Human turns PvP on by hand while standing in Goldshire",
+      "actor": "foe",
+      "enabled": true
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: switching PvP on in a safe town starts Entering Town",
+      "actor": "foe",
+      "metric": "aura",
+      "equals": 1,
+      "spell": 999119,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: which unflags the Human again",
       "actor": "foe",
       "metric": "pvp_flagged",
       "equals": 0,

@@ -95,7 +95,23 @@ void StartEnteringTown(Player* player)
     }
 }
 
-void SyncEnteringTown(Player* player)
+enum class SyncReason
+{
+    Arrival,
+    StateChange
+};
+
+void KeepSafe(Player* player)
+{
+    SafeTown const* state = player->CustomData.Get<SafeTown>(SafeTownKey);
+    if (!state || !state->Safe || player->pvpInfo.IsInNoPvPArea)
+        return;
+    player->pvpInfo.IsInNoPvPArea = true;
+    player->UpdateFFAPvPState();
+    player->ForceValuesUpdateAtIndex(UNIT_FIELD_BYTES_2);
+}
+
+void SyncEnteringTown(Player* player, SyncReason reason)
 {
     if (!EligibleForEnteringTown(player))
     {
@@ -106,17 +122,24 @@ void SyncEnteringTown(Player* player)
         return;
     }
 
-    if (player->IsPvP() && !player->HasAura(SPELL_ENTERING_TOWN) && !player->GetCombatManager().HasPvPCombat())
+    if (!player->IsPvP())
+    {
+        KeepSafe(player);
+        return;
+    }
+
+    if (!player->HasAura(SPELL_ENTERING_TOWN)
+        && (reason == SyncReason::Arrival || !player->GetCombatManager().HasPvPCombat()))
         StartEnteringTown(player);
 }
 
-void SyncAfterUpdate(Player* player)
+void SyncAfterUpdate(Player* player, SyncReason reason = SyncReason::StateChange)
 {
     ObjectGuid const guid = player->GetGUID();
-    player->m_Events.AddEventAtOffset([guid]()
+    player->m_Events.AddEventAtOffset([guid, reason]()
     {
         if (Player* player = ObjectAccessor::FindPlayer(guid); player && player->IsInWorld())
-            SyncEnteringTown(player);
+            SyncEnteringTown(player, reason);
     }, 0ms);
 }
 
@@ -171,11 +194,18 @@ public:
 class AscensionEnteringTownPlayer final : public PlayerScript
 {
 public:
-    AscensionEnteringTownPlayer() : PlayerScript("AscensionEnteringTownPlayer", {PLAYERHOOK_ON_UPDATE_AREA}) { }
+    AscensionEnteringTownPlayer() : PlayerScript("AscensionEnteringTownPlayer",
+        {PLAYERHOOK_ON_UPDATE_AREA, PLAYERHOOK_ON_PLAYER_PVP_FLAG_CHANGE}) { }
 
     void OnPlayerUpdateArea(Player* player, uint32, uint32) override
     {
-        SyncAfterUpdate(player);
+        SyncAfterUpdate(player, SyncReason::Arrival);
+    }
+
+    void OnPlayerPVPFlagChange(Player* player, bool state) override
+    {
+        if (state)
+            SyncAfterUpdate(player);
     }
 };
 }
