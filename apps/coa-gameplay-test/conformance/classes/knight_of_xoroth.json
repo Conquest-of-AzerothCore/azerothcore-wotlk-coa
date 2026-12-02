@@ -10980,6 +10980,128 @@
       "expire_ms": 13000,
       "void_on_cast_failure": true,
       "observe_source": "804013 Effect[0] aura 4 trigger 804012 (Fiery Retribution CD) Effect[1] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN BasePoints -1001 + 1 = -1000 ms ($/1000;804012s2 = 1 sec) on Implosion 524897 (RecoveryTime 40000 ms); every imp that dies (the Sacrificial Circle 805677 sacrifices them) cuts it (AscensionXorothSummons.cpp Reduce). Call: Hellfire Imp and then Implosion (Demonfire 500906 set) are cast first in both phases, so Implosion's cooldown runs; the change word of the SMSG_MODIFY_COOLDOWN packet for 524897: none before the learn of 804013 (-1), -1000 = 4294966296 after."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 807587,
+      "name": "Hellfire Bellows (one enemy hit cuts the Chains of Xoroth cooldown by 4 sec)",
+      "variant": "chains_cut",
+      "label_suffix": "chains_cut",
+      "quote": "@s:520292:0@",
+      "target": "dummy",
+      "trigger_spell": 520292,
+      "gate_spell": 807587,
+      "learn": [
+        520292,
+        706756
+      ],
+      "phase_auras": [
+        [
+          500906,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "metric": "server_packet_u32",
+      "fields": {
+        "opcode": 1169,
+        "row": 706756,
+        "index": 3
+      },
+      "before_expected": 4294963296,
+      "expected": 4294963296,
+      "tolerance": 0,
+      "cast_power": 1000,
+      "measure_actor": "caster",
+      "refill_power_after_setup_casts": {
+        "power": 1
+      },
+      "setup_casts": [
+        706756
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 1600,
+      "observe_source": "807587 Effect[0] aura 42 trigger 704541 (Hellfire Bellows2); the replacement of Flames of Xoroth 801059 by Hellfire Bellows 520292 is read by another entry (transform). AscensionXorothAbilities.cpp OnSpellHitResult: Reduce(706756, abs(Amount(704541))) per enemy hit by 520292 or 520857; script: Reduce(id, abs(Amount(704195, EFFECT_2)) * fire) for Demonfire consumed (704195 Effect[2] BasePoints -3001 + 1 = -3000 ms). Player::ModifySpellCooldown sends SMSG_MODIFY_COOLDOWN (1169: spell u32, caster guid, the signed change in ms) when the remaining cooldown exceeds the change. Chains of Xoroth 706756 (RecoveryTime 90000 ms) is cast first in both phases (a setup cast); Hellfire Bellows 520292 (learned in both phases: the server sets its cost to 200 tenths and RecoveryTime 15000 in code, so the generated power fixture of the trigger is the refilled Rage) follows at the dummy (Bellows after the learn of 807587, Flames before it). 704541 Effect[0] BasePoints -4001 + 1 = -4000 ms ($/1000;704541S1 = 4 sec); the dummy is one enemy hit: the change word of the packet for 706756 reads -4000 = 4294963296 in both phases (the replacement of Flames by Bellows is another entry's claim: this one reads what a Bellows hit does to Chains of Xoroth)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 807587,
+      "name": "Hellfire Bellows (cooldown cut by 3 sec per Demonfire consumed, 1)",
+      "variant": "own_cut_one",
+      "label_suffix": "own_cut_one",
+      "quote": "@s:520292:0@",
+      "target": "dummy",
+      "trigger_spell": 801059,
+      "gate_spell": 807587,
+      "specialization": 17,
+      "learn": [
+        801059
+      ],
+      "phase_auras": [
+        [
+          500906,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "metric": "server_packet_u32",
+      "fields": {
+        "opcode": 1169,
+        "row": 520292,
+        "index": 3
+      },
+      "before_expected": -1,
+      "expected": 4294964296,
+      "tolerance": 0,
+      "cast_power": 1000,
+      "measure_actor": "caster",
+      "observe_source": "807587 Effect[0] aura 42 trigger 704541 (Hellfire Bellows2); the replacement of Flames of Xoroth 801059 by Hellfire Bellows 520292 is read by another entry (transform). AscensionXorothAbilities.cpp OnSpellHitResult: Reduce(706756, abs(Amount(704541))) per enemy hit by 520292 or 520857; script: Reduce(id, abs(Amount(704195, EFFECT_2)) * fire) for Demonfire consumed (704195 Effect[2] BasePoints -3001 + 1 = -3000 ms). Player::ModifySpellCooldown sends SMSG_MODIFY_COOLDOWN (1169: spell u32, caster guid, the signed change in ms) when the remaining cooldown exceeds the change. Demonfire 500906 set to 1 stacks before the cast in both phases; the change word of the packet for 520292: none before the learn (-1), -3000 = 4294964296 after."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 807587,
+      "name": "Hellfire Bellows (cooldown cut by 3 sec per Demonfire consumed, 2)",
+      "variant": "own_cut_two",
+      "label_suffix": "own_cut_two",
+      "quote": "@s:520292:0@",
+      "target": "dummy",
+      "trigger_spell": 801059,
+      "gate_spell": 807587,
+      "specialization": 17,
+      "learn": [
+        801059
+      ],
+      "phase_auras": [
+        [
+          500906,
+          2,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "metric": "server_packet_u32",
+      "fields": {
+        "opcode": 1169,
+        "row": 520292,
+        "index": 3
+      },
+      "before_expected": -1,
+      "expected": 4294961296,
+      "tolerance": 0,
+      "cast_power": 1000,
+      "measure_actor": "caster",
+      "observe_source": "807587 Effect[0] aura 42 trigger 704541 (Hellfire Bellows2); the replacement of Flames of Xoroth 801059 by Hellfire Bellows 520292 is read by another entry (transform). AscensionXorothAbilities.cpp OnSpellHitResult: Reduce(706756, abs(Amount(704541))) per enemy hit by 520292 or 520857; script: Reduce(id, abs(Amount(704195, EFFECT_2)) * fire) for Demonfire consumed (704195 Effect[2] BasePoints -3001 + 1 = -3000 ms). Player::ModifySpellCooldown sends SMSG_MODIFY_COOLDOWN (1169: spell u32, caster guid, the signed change in ms) when the remaining cooldown exceeds the change. Demonfire 500906 set to 2 stacks before the cast in both phases; the change word of the packet for 520292: none before the learn (-1), -6000 = 4294961296 after."
     }
   ],
   "player_observations": [],
