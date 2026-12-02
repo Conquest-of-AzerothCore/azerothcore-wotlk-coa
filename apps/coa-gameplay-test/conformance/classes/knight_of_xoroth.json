@@ -266,7 +266,480 @@
   "talent_modifiers": [],
   "rotation": [],
   "stack": [],
-  "behaviours": [],
+  "behaviours": [
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "dummy",
+      "trigger_spell": 680944,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "spell": 680944,
+      "name": "Gore (generates 1 Demonfire)",
+      "variant": "generates_demonfire",
+      "label_suffix": "generates_demonfire",
+      "quote": "Generates 1 Demonfire",
+      "cast_in_before": false,
+      "measure_actor": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 500906,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "Gore 680944 header 'Generates 1 Demonfire' (M-2-5 W row): Demonfire 500906 (StackAmount 6) read 0 uncast and 1 after one real cast, no Demonfire set before."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "dummy",
+      "trigger_spell": 520005,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "spell": 520005,
+      "name": "Brimstone Bludgeon (generates 1 Demonfire)",
+      "variant": "generates_demonfire",
+      "label_suffix": "generates_demonfire",
+      "quote": "Generates 1 Demonfire",
+      "gate_spell": 800710,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 500906,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "Brimstone Bludgeon 520005 (the spell 800710 transforms Sever into) header 'Generates 1 Demonfire' (M-2-5 W row): Demonfire 500906 read 0 uncast and 1 after one real cast of 520005 with 800710 learned."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "caster",
+      "trigger_spell": 60235,
+      "wait_ms": 1000,
+      "expire_ms": 1000,
+      "spell": 800710,
+      "name": "Brimstone Bludgeon (transforms Sever)",
+      "variant": "transform",
+      "label_suffix": "transform",
+      "quote": "Transforms your Sever into Brimstone Bludgeon.",
+      "gate_spell": 800710,
+      "learn": [
+        501505
+      ],
+      "cast_in_before": false,
+      "measure_actor": "caster",
+      "metric": "temporary_spell_replacement",
+      "fields": {
+        "spell": 501505
+      },
+      "before_expected": 501505,
+      "expected": 520005,
+      "tolerance": 0,
+      "observe_source": "AscensionXoroth.cpp:238 (Refresh): with 800710 known, Replace(player, 500904, 520005) sets the temporary replacement of every known Sever rank to Brimstone Bludgeon 520005 (the description token @s:520005:0@). Sever rank 8 501505 learned; temporary_spell_replacement(501505) read 501505 before and 520005 after the learn of 800710."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "caster",
+      "trigger_spell": 60235,
+      "wait_ms": 1000,
+      "expire_ms": 1000,
+      "spell": 570727,
+      "name": "Warbringer (transforms Flames of Xoroth)",
+      "variant": "transform",
+      "label_suffix": "transform",
+      "quote": "Transforms your Flames of Xoroth into Warbringer.",
+      "gate_spell": 570727,
+      "learn": [
+        801059
+      ],
+      "specialization": 18,
+      "unlearn_after_specialization": [
+        570727,
+        802586
+      ],
+      "cast_in_before": false,
+      "measure_actor": "caster",
+      "metric": "temporary_spell_replacement",
+      "fields": {
+        "spell": 801059
+      },
+      "before_expected": 801059,
+      "expected": 802586,
+      "tolerance": 0,
+      "observe_source": "AscensionXoroth.cpp:239 (Refresh): with 570727 known, Replace(player, 801059, 802581) sets the temporary replacement of Flames of Xoroth 801059 to the highest known Warbringer rank (the description token @s:802581:0@; the rank at level 60 is 802586, T1 / C-10). temporary_spell_replacement(801059) read 801059 before and 802586 after the learn of 570727."
+    },
+    {
+      "spell": 680944,
+      "name": "Gore (2 charges, 8 sec recharge)",
+      "kind": "charge_recharge",
+      "quote": "2 Charges, 8 sec recharge",
+      "max_charges": 2,
+      "recharge_ms": 8000,
+      "target": "dummy",
+      "weapon_set": "War",
+      "observe_source": "SpellCharges.dbc row 680944 -> SpellChargesCategory.dbc row 46 (MaxCharges 2, RecoveryTime 8000 ms). Spends both charges casting 680944 at the dummy, confirms the third cast refused at 0 charges, and brackets the recharge at 5% (7600 ms still 0, 8400 ms back to 1)."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "dummy",
+      "trigger_spell": 501505,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "spell": 705005,
+      "name": "Fiend (Sever grants a free Infernal Strike)",
+      "variant": "free_strike",
+      "label_suffix": "free_strike",
+      "quote": "now removes the cost of your next",
+      "gate_spell": 705005,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 680197,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionXorothAbilities.cpp:618-619: a Sever cast with 705005 known casts Fiend 680197 (Effect[0] aura 107 SPELLMOD_COST -500 on Infernal Strike, DurationIndex 3) on the caster. A real Sever 501505 at the dummy after learning 705005; the stacks of 680197 are read on the caster, 0 before."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "dummy",
+      "trigger_spell": 800168,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "spell": 520008,
+      "name": "Blood Frenzy (Skulltaker at 4 Demonfire refunds 1)",
+      "variant": "refund_4",
+      "label_suffix": "refund_4",
+      "quote": "now refund 1",
+      "gate_spell": 520008,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 500906,
+        "caster": "caster"
+      },
+      "before_expected": 4,
+      "expected": 1,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionXorothAbilities.cpp:539-540: a Skulltaker 800168 cast with 4 Demonfire stacks and 520008 known gains 1 Demonfire; the cast consumes the 4 stacks (BeginResources removes 500906 at the cast). Demonfire 500906 set to 4 stacks before the cast in both phases (read 4 uncast), 1 stack after it.",
+      "phase_auras": [
+        [
+          500906,
+          4,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "dummy",
+      "trigger_spell": 800168,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "spell": 520008,
+      "name": "Blood Frenzy (Skulltaker at 3 Demonfire refunds nothing)",
+      "variant": "refund_3",
+      "label_suffix": "refund_3",
+      "quote": "now refund 1",
+      "gate_spell": 520008,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 500906,
+        "caster": "caster"
+      },
+      "before_expected": 3,
+      "expected": 0,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionXorothAbilities.cpp:539: the refund needs fire >= 4. Control arm: Demonfire 500906 at 3 stacks before the cast (read 3 uncast); the cast consumes them and nothing is refunded, 0 after.",
+      "phase_auras": [
+        [
+          500906,
+          3,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "dummy",
+      "trigger_spell": 800168,
+      "wait_ms": 300,
+      "expire_ms": 8700,
+      "spell": 706331,
+      "name": "Ripper (a Demonfire spender refreshes a Gore charge)",
+      "variant": "gore_charge",
+      "label_suffix": "gore_charge",
+      "quote": "now refresh a charge of",
+      "gate_spell": 706331,
+      "cast_in_before": false,
+      "learn": [
+        680944
+      ],
+      "setup_casts": [
+        680944
+      ],
+      "setup_in_before": true,
+      "setup_wait_ms": 1500,
+      "phase_auras": [
+        [
+          500906,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_charges",
+      "fields": {
+        "spell": 680944
+      },
+      "before_expected": 1,
+      "expected": 2,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionXorothAbilities.cpp:505-508: the first hit of a Demonfire spender with 706331 known calls RestoreSpellCharge on the highest Gore rank. Gore 680944 (2 charges, SpellChargesCategory 46, recharge 8000 ms) is cast once in both phases (one charge spent, 1 left), then Skulltaker 800168 with 3 Demonfire at the dummy: 1 charge without the passive, 2 with it (the 8 s recharge cannot have run in the 0.6 s between)."
+    },
+    {
+      "spell": 520296,
+      "name": "Knight of the Apocalypse (the first Unleash Pestilence has no cooldown)",
+      "variant": "first_use",
+      "label_suffix": "first_use",
+      "quote": "now triggers no cooldown on it's first use",
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "trigger_spell": 801002,
+      "gate_spell": 520296,
+      "target": "caster",
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 801002
+      },
+      "before_expected": 44000,
+      "expected": 0,
+      "tolerance": 2500,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionXorothAbilities.cpp:594-595: an Unleash Pestilence 801002 cast with 520296 known (ProcChance 100) removes its cooldown (RecoveryTime 45000 ms). The remaining cooldown of 801002 is read 500 ms after a real cast, before the learn (about 45000 less the harness clock, within 2500) and after it (0)."
+    },
+    {
+      "spell": 520296,
+      "name": "Knight of the Apocalypse (a second Unleash Pestilence within 30 sec keeps its cooldown)",
+      "variant": "once_per_30",
+      "label_suffix": "once_per_30",
+      "quote": "can only be reset this way once every 30 sec",
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "trigger_spell": 801002,
+      "gate_spell": 520296,
+      "target": "caster",
+      "cast_in_before": false,
+      "setup_casts": [
+        801002
+      ],
+      "setup_in_before": true,
+      "setup_wait_ms": 1500,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 801002
+      },
+      "before_expected": 44000,
+      "expected": 44000,
+      "tolerance": 2500,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionXorothAbilities.cpp:594-595 (Chance with a 30000 ms cooldown): with 520296 known a first Unleash Pestilence cast (the setup) resets the cooldown and starts the 30 s lock; a second real cast 0.3 s later (the harness clears the cooldown before it) is not reset, so about 44500 ms remain after 500 ms. Without the passive the same two casts leave the same cooldown, so the pair excludes a second reset (0)."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "dummy",
+      "trigger_spell": 501505,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "spell": 800702,
+      "name": "Hellknight (direct Physical damage above 75% health grants a stack)",
+      "variant": "stack_high",
+      "label_suffix": "stack_high",
+      "quote": "all direct Physical damage dealt will grant a stack of",
+      "gate_spell": 800702,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 800703,
+        "caster": "caster"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionXorothEvents.cpp:99-104,192-193: with 800702 known a non-periodic Physical damage event while the caster is above 75% health casts Hellknight 800703 (StackAmount 5) on the caster. One Sever 501505 (one weapon damage hit) at the dummy with the caster at full health: 1 stack."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "dummy",
+      "trigger_spell": 501505,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "spell": 800702,
+      "name": "Hellknight (no stack at or below 75% health)",
+      "variant": "stack_low",
+      "label_suffix": "stack_low",
+      "quote": "While above 75% health",
+      "gate_spell": 800702,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 800703,
+        "caster": "caster"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "caster_health_pct": 70,
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionXorothEvents.cpp:104: the proc needs GetHealthPct() > 75. Control arm: the caster is held at 70% health before the Sever, so no stack of 800703 appears (0)."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "dummy",
+      "trigger_spell": 680944,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "spell": 707390,
+      "name": "Carver (a critical Gore generates 1 additional Demonfire)",
+      "variant": "crit_gore",
+      "label_suffix": "crit_gore",
+      "quote": "now generate 1 additional",
+      "gate_spell": 707390,
+      "force_crit": "melee",
+      "cast_in_before": false,
+      "measure_actor": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 500906,
+        "caster": "caster"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500906,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "707390 (Level 30 passive of the War specialization, known from creation) Effect[0] aura 42 PROC_TRIGGER_SPELL 524912 (SPELL_EFFECT_ASCENSION_MODIFY_AURA_STACKS on Demonfire 500906, +1). A forced-critical Gore 680944 at the dummy generates 1 Demonfire (the claim of 680944) plus the additional 1: 2 stacks after one cast, Demonfire set to 0 before. Control arm crit_gore_plain: a non-critical Gore leaves 1."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "dummy",
+      "trigger_spell": 680944,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "spell": 707390,
+      "name": "Carver (without it a critical Gore generates only 1 Demonfire)",
+      "variant": "plain_gore",
+      "label_suffix": "plain_gore",
+      "quote": "now generate 1 additional",
+      "gate_spell": 60235,
+      "unlearn_before": [
+        707390
+      ],
+      "force_crit": "melee",
+      "measure_actor": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 500906,
+        "caster": "caster"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500906,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "Control arm of crit_gore: Carver 707390 is unlearned at the start of the before phase and not learned again; a forced-critical Gore 680944 at the dummy leaves 1 Demonfire in both phases (the claim of 680944), so the additional Demonfire of crit_gore comes from Carver."
+    }
+  ],
   "player_observations": [],
   "player_tooltip_readings": [],
   "hit_notes": [],
