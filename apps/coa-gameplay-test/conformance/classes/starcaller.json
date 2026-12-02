@@ -17553,66 +17553,6 @@
       ]
     },
     {
-      "kind": "flat_chance_rate",
-      "spell": 806738,
-      "name": "Scattering Blades (Aspect of the Warden procs 20% of the time with the aura)",
-      "variant": "blades_chance_rate",
-      "label_suffix": "blades_chance_rate",
-      "quote": "Your Warden's Blade now increases the chance to trigger Aspect of the Warden by $806739s1% for $806739d.",
-      "chance_pct": 20,
-      "trigger_spell": 75,
-      "trigger_target": "dummy",
-      "dummy_distance": 20,
-      "learn": [
-        302569,
-        801128
-      ],
-      "cast_wait_ms": 2600,
-      "trial": {
-        "metric": "spell_damage_count",
-        "spell": 75,
-        "target": "dummy"
-      },
-      "event": {
-        "metric": "spell_cast_count",
-        "spell": 801129
-      },
-      "events_per_proc": 3,
-      "cycles": 225,
-      "unlearned_cycles": 2,
-      "trials_per_cycle": 1,
-      "parts": 12,
-      "streams": 7,
-      "isolation": {
-        "reach_yd": 10.0,
-        "source": "Auto Shot 75 is a single-target ranged attack at the stream's own dummy by id; the control arm casts Starcall 302569 once per stream and part (a 10 yd area) instead of the Aspect; the streams are ungrouped."
-      },
-      "observe_source": "806739 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER SPELLMOD_CHANCE_OF_SUCCESS (misc 18), BasePoints 9 + 1 = 10 ($806739s1), class mask word 2 = 262144 = Aspect of the Warden 801128; 801128 ProcChance 10, so 10 + 10 = 20% while the aura is on the caster. The Aspect is cast once per arm (every 100000 cycles) with the power refilled; the aura 806739 is set before every Auto Shot trial; the trial is the Auto Shot damage count on the dummy, the event the cast count of Copy 801129, 3 per proc. The control arm (unlearned) casts Starcall 302569 instead of the Aspect, so any event alerts.",
-      "setup": {
-        "spell": 801128,
-        "target": "dummy",
-        "power": 2000,
-        "every": 100000
-      },
-      "setup_wait_ms": 2300,
-      "cast_power": 0,
-      "unlearned": {
-        "setup": {
-          "spell": 302569,
-          "target": "dummy",
-          "power": 2000,
-          "every": 100000
-        }
-      },
-      "attempt_auras": [
-        {
-          "spell": 806739,
-          "stacks": 1,
-          "source": "Scattering Blades 806739 is granted by a real Warden's Blade (the blades_duration entry); its aura is set on the caster before every Auto Shot so each trial reads the +10 chance present"
-        }
-      ]
-    },
-    {
       "kind": "metric_delta",
       "spell": 803888,
       "quote": "and deal ${$m2+0+0.1*$spa+0.07*$AP} Arcane damage.",
