@@ -3057,11 +3057,14 @@
     "clause": "and regenerate $562714s1% of your maximum mana plus $562714m2.",
     "labels": [
       "502292 effect_value 562714e0 #2",
-      "502292 effect_value 562714e1 #3",
       "502292 behaviour_metric_delta mana_regen",
       "502292 behaviour_metric_delta mana_regen_events"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "dropped_labels": [
+      "502292 effect_value 562714e1 #3"
+    ],
+    "reason": "Status 2 text-align (C-26, G-44 DBC before tooltip text): the data label 502292 effect_value 562714e1 #3 alerts because $562714m2 is shown unsigned from the Spell.dbc points 20 while the server delivers 20 + (60 - 1) = 79 at level 60 (562714 Effect[1] BasePoints 19 + DieSides 1, RealPointsPerLevel 1.0, SpellEffectInfo::CalcValue; lane F ADR 0005). The behaviour labels mana_regen (335 = 256 + 79) and mana_regen_events (2 events, the percent part and the flat part) measure the delivered amount, as live (coa-history, Skzz 502292 at 60: 1173 + 79, mentor M4-1). The client rendering of $562714m2 is not checked (text-align.md)."
   },
   {
     "spell": 302569,
@@ -3163,7 +3166,8 @@
     "labels": [
       "800506 effect_value e1 #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Status 2 align_to_server (mentor M6-2, G-44): the description names a maximum-mana term without a coefficient; the server row {800506, effect 1, mana 0.03} (AscensionStarcallerData.h:89) adds 0.03 x 2564 = 76.9, so the expected value is 280.4 (271.9 to 288.9) and the 44 reads of the value compare average 279.045. The label 800506 effect_value e1 #0 keeps alerting against the $m2 mean 203.5: the claim counts at status 2 through the ruling, not through this label. Server coefficient, no live source (coa-history has no event of 800506); reopened as an owner question if Starburst Q-sc-1 goes to option A (text-align.md)."
   },
   {
     "spell": 800506,
@@ -3213,8 +3217,8 @@
     "spell": 803888,
     "clause": "and deal ${$m2+0+0.1*$spa+0.07*$AP} Arcane damage.",
     "labels": [
-      "803888 effect_value e1 #1",
-      "803888 aura_amount e1 #1"
+      "803888 behaviour_metric_delta strike_damage",
+      "803888 behaviour_metric_delta strike_damage_ap"
     ],
     "kind": "claim",
     "text_source": {
