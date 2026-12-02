@@ -3834,7 +3834,15 @@
       "expected": 1,
       "tolerance": 0,
       "wait_ms": 3500,
-      "observe_source": "Imprison 801067 cast at Rathorian 3470 (Demon, level 15); its aura on the Demon after the cast time."
+      "observe_source": "Imprison 801067 cast at Rathorian 3470 (Demon, level 15); its aura on the Demon after the cast time.",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
     },
     {
       "spell": 801067,
@@ -3860,7 +3868,15 @@
       "expected": 30000,
       "tolerance": 1500,
       "wait_ms": 1800,
-      "observe_source": "Imprison 801067 DurationIndex 9 = 30000 ms; remaining duration read shortly after the aura is applied to Rathorian 3470 (Demon, level 15), within 1500 ms of the full duration."
+      "observe_source": "Imprison 801067 DurationIndex 9 = 30000 ms; remaining duration read shortly after the aura is applied to Rathorian 3470 (Demon, level 15), within 1500 ms of the full duration.",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
     },
     {
       "spell": 804168,
@@ -3886,7 +3902,15 @@
       "expected": 1,
       "tolerance": 0,
       "wait_ms": 3500,
-      "observe_source": "Hellbound Leash 804168 cast at Rathorian 3470 (Demon, level 15); its aura on the Demon after the cast time."
+      "observe_source": "Hellbound Leash 804168 cast at Rathorian 3470 (Demon, level 15); its aura on the Demon after the cast time.",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
     },
     {
       "spell": 804168,
@@ -3912,7 +3936,15 @@
       "expected": 300000,
       "tolerance": 1500,
       "wait_ms": 3300,
-      "observe_source": "Hellbound Leash 804168 DurationIndex 5 = 300000 ms; remaining duration read shortly after the aura is applied to Rathorian 3470 (Demon, level 15), within 1500 ms of the full duration."
+      "observe_source": "Hellbound Leash 804168 DurationIndex 5 = 300000 ms; remaining duration read shortly after the aura is applied to Rathorian 3470 (Demon, level 15), within 1500 ms of the full duration.",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
     },
     {
       "kind": "metric_delta",
@@ -8495,6 +8527,602 @@
       "before_expected": 0,
       "expected": 1,
       "observe_source": "807336 Effect[1] aura 42 trigger 808007 (Demolisher, aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN misc 1 Physical, BasePoints -6 + 1 = -5 = $808007s1); AscensionXorothAbilities.cpp:648-651 casts 808007 on the caster after Flesh Hook 501490 with 807336 known. Aura 808007 on the caster 300 ms after the cast, before and after a real learn."
+    },
+    {
+      "spell": 520294,
+      "kind": "metric_delta",
+      "name": "Juggernaut (heal per tick with 1 Demon's Blood stack: (6 + AP x 0.1) x 1.2)",
+      "variant": "heal_1_stack",
+      "label_suffix": "heal_1_stack",
+      "quote": "you heal every $T2 sec for ${$m2+0+$AP*.1}, increased per Demon's Blood stack consumed.",
+      "trigger_spell": 520294,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          800999,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 520294,
+        "effect": 1
+      },
+      "before_expected": 0,
+      "expected": 57.12,
+      "tolerance": 1.5,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Juggernaut 520294 Effect[1] aura 8 PERIODIC_HEAL, EffectBasePoints 5 + 1 = 6 ($m2) plus 10% of attack power 416 (the value scenario's read, $AP*.1 = 41.6) = 47.6, times 1 + 0.2 x 1 consumed Demon's Blood stack (800999 Effect[2] 19 + 1 = 20% per stack, the same per-stack rate as Black Shield): 57.12; the aura amount is an integer, so up to 1.5 below the formula is truncation."
+    },
+    {
+      "spell": 520294,
+      "kind": "metric_delta",
+      "name": "Juggernaut (heal per tick with 5 Demon's Blood stacks: (6 + AP x 0.1) x 2.0)",
+      "variant": "heal_5_stacks",
+      "label_suffix": "heal_5_stacks",
+      "quote": "you heal every $T2 sec for ${$m2+0+$AP*.1}, increased per Demon's Blood stack consumed.",
+      "trigger_spell": 520294,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          800999,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 520294,
+        "effect": 1
+      },
+      "before_expected": 0,
+      "expected": 95.2,
+      "tolerance": 1.5,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Juggernaut 520294 Effect[1] aura 8 PERIODIC_HEAL, 6 + 41.6 = 47.6 per tick before the stack term, times 1 + 0.2 x 5 consumed Demon's Blood stacks: 95.2; the aura amount is an integer, so up to 1.5 below the formula is truncation."
+    },
+    {
+      "spell": 801042,
+      "kind": "metric_delta",
+      "trigger_spell": 801042,
+      "target": "caster",
+      "cast_in_before": false,
+      "setup_target": "corpse",
+      "setup_only_after": true,
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 801042,
+        "effect": 1
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "name": "Flay Corpse (heals 4% maximum health per tick)",
+      "variant": "heal_amount",
+      "label_suffix": "heal_amount",
+      "quote": "and then healing you and your summons for $s2% maximum health every $t2 sec for $d.",
+      "setup_casts": [
+        501505
+      ],
+      "corpse": {
+        "entry": 6,
+        "health": 50,
+        "distance": 3
+      },
+      "expected": 4,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            801042,
+            12
+          ]
+        ]
+      },
+      "observe_source": "Flay Corpse 801042 Effect[1] aura 20 OBS_MOD_HEALTH, EffectBasePoints 3 + 1 = 4 ($s2), applied to the caster after the corpse is consumed; the control phase has no corpse and no aura.",
+      "setup_wait_ms": 12000
+    },
+    {
+      "spell": 801042,
+      "kind": "metric_delta",
+      "trigger_spell": 801042,
+      "target": "caster",
+      "cast_in_before": false,
+      "setup_target": "corpse",
+      "setup_only_after": true,
+      "metric": "aura_amplitude_ms",
+      "fields": {
+        "spell": 801042,
+        "effect": 1
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "name": "Flay Corpse (heals every 1 sec)",
+      "variant": "heal_period",
+      "label_suffix": "heal_period",
+      "quote": "and then healing you and your summons for $s2% maximum health every $t2 sec for $d.",
+      "setup_casts": [
+        501505
+      ],
+      "corpse": {
+        "entry": 6,
+        "health": 50,
+        "distance": 3
+      },
+      "expected": 1000,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            801042,
+            12
+          ]
+        ]
+      },
+      "observe_source": "Flay Corpse 801042 Effect[1] EffectAmplitude 1000 ms ($t2), read as the amplitude of the aura on the caster after the corpse is consumed.",
+      "setup_wait_ms": 12000
+    },
+    {
+      "spell": 801042,
+      "kind": "metric_delta",
+      "trigger_spell": 801042,
+      "target": "caster",
+      "cast_in_before": false,
+      "setup_target": "corpse",
+      "setup_only_after": true,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 801042
+      },
+      "before_expected": 0,
+      "tolerance": 800,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "name": "Flay Corpse (heal lasts 5 sec)",
+      "variant": "heal_duration",
+      "label_suffix": "heal_duration",
+      "quote": "and then healing you and your summons for $s2% maximum health every $t2 sec for $d.",
+      "setup_casts": [
+        501505
+      ],
+      "corpse": {
+        "entry": 6,
+        "health": 50,
+        "distance": 3
+      },
+      "expected": 5000,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            801042,
+            12
+          ]
+        ]
+      },
+      "observe_source": "Flay Corpse 801042 DurationIndex 28 = 5000 ms ($d), read as the remaining duration of the aura on the caster shortly after the corpse is consumed, within 800 ms of the full duration.",
+      "setup_wait_ms": 12000
+    },
+    {
+      "spell": 800999,
+      "kind": "metric_delta",
+      "name": "Demon's Blood (10 stacks of 800999 raise healing received by 10%)",
+      "variant": "healing_received",
+      "label_suffix": "healing_received",
+      "quote": "Embrace your inner demon, increasing healing received by $s1%$?s302581[ and Armor by $302581s1%][], stacking up to $u times.",
+      "trigger_spell": 520295,
+      "target": "caster",
+      "cast_in_before": false,
+      "after_trigger_auras": [
+        [
+          800999,
+          10,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_healing_taken",
+      "fields": {
+        "spell": 2050,
+        "target": "caster"
+      },
+      "before_expected": 1000,
+      "expected": 1100,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "800999 Effect[0] aura 118 MOD_HEALING_PCT, EffectBasePoints 0 + 1 = 1 ($s1) per stack, ten stacks. SpellHealingBonusTaken of a 1000 Greater Heal 2050 on the caster reads 1000 without the aura and 1100 with ten stacks set after the trigger cast."
+    },
+    {
+      "spell": 704991,
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "dummy",
+      "trigger_spell": 680944,
+      "name": "Hellstriker (a critical Gore adds 2 sec to Hellrider)",
+      "variant": "crit_extends",
+      "label_suffix": "crit_extends",
+      "quote": "Direct critical strikes now increase the duration of Hellrider on you by $/1000;680727s1 sec.",
+      "gate_spell": 704991,
+      "force_crit": "melee",
+      "measure_actor": "caster",
+      "setup_casts": [
+        803889
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 3000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500906,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 803889
+      },
+      "before_expected": 4000,
+      "expected": 6000,
+      "tolerance": 150,
+      "wait_ms": 300,
+      "expire_ms": 14000,
+      "void_on_cast_failure": true,
+      "observe_source": "Hellstriker 704991 Effect[0] aura 42 PROC_TRIGGER_SPELL 680727 (Effect[0] SPELL_EFFECT_ASCENSION_MODIFY_AURA_DURATION on Hellrider 803889, BasePoints 1999 + 1 = 2000 ms, $680727s1). Hellrider is cast 3000 ms before a forced-critical Gore 680944 at the dummy; the remaining duration read 300 ms later gains 2000 ms with the passive (unlearned in the before phase, learned in the after phase: it is a starting passive of the class). Hellrider's own duration reads 12000 ms in this fixture (10000 x 1.2: a Demonfire stack is consumed by the cast although the fixture clears it, the open C2 stray stack), so the entry judges the gain between the phases, not the absolute duration.",
+      "unlearn_before": [
+        704991
+      ],
+      "expected_gain": 2000
+    },
+    {
+      "spell": 801067,
+      "kind": "metric_delta",
+      "name": "Imprison (a second Demon imprisoned takes the first one's Imprison away)",
+      "variant": "one_at_a_time",
+      "label_suffix": "one_at_a_time",
+      "quote": "Can only affect 1 enemy at a time.",
+      "trigger_spell": 801067,
+      "target": "enemy",
+      "target_entry": 3470,
+      "measure_actor": "dummy",
+      "enemy_player_race": 2,
+      "enemy_player_class": 9,
+      "enemy_casts_before": [
+        47241
+      ],
+      "cast_in_before": false,
+      "setup_casts": [
+        801067
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 3500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 801067,
+        "caster": "caster"
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 3000,
+      "select_dummy": true,
+      "observe_source": "Imprison 801067 AttributesEx5 SPELL_ATTR5_LIMIT_N (32): a caster keeps at most one such aura, a new application removes the older one. The first Demon is Rathorian 3470 (Demon, level 15) imprisoned by a setup cast; the second is an enemy player Warlock in Metamorphosis 47241 (creature type Demon) imprisoned by the trigger cast in the after phase. The aura on the first Demon reads 1 before and 0 after, the enemy's reads 0 then 1.",
+      "void_on_cast_failure": true,
+      "setup_in_before": true
+    },
+    {
+      "spell": 704991,
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "dummy",
+      "trigger_spell": 680944,
+      "name": "Hellstriker (the duration of Hellrider cannot exceed its maximum)",
+      "variant": "cap_max",
+      "label_suffix": "cap_max",
+      "quote": "@ext:Duration cannot exceed maximum duration.:ext@",
+      "gate_spell": 704991,
+      "unlearn_before": [
+        704991
+      ],
+      "force_crit": "melee",
+      "measure_actor": "caster",
+      "setup_casts": [
+        803889
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500906,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 803889
+      },
+      "before_expected": 8000,
+      "expected": 8500,
+      "expected_gain": 500,
+      "tolerance": 150,
+      "wait_ms": 300,
+      "expire_ms": 14000,
+      "void_on_cast_failure": true,
+      "observe_source": "A forced-critical Gore 680944 comes 500 ms after the Hellrider cast, with less than 2000 ms of the duration used. Hellstriker 704991 would add 2000 ms (680727 BasePoints 1999 + 1) but the duration cannot exceed the maximum: the reading of the phase with the passive exceeds the phase without it only by the 500 ms the first phase had used before the Gore, never by 2000 ms. Hellrider's own duration reads 12000 ms in this fixture (10000 x 1.2: a Demonfire stack is consumed by the cast although the fixture clears it, the open C2 stray stack), so the entry judges the gain between the phases, not the absolute duration."
+    },
+    {
+      "spell": 503365,
+      "kind": "metric_delta",
+      "name": "Chainwhip (silences a Humanoid for 2 sec)",
+      "variant": "silence",
+      "label_suffix": "silence",
+      "quote": "and silencing them for $d, generating a large amount of threat.",
+      "trigger_spell": 503365,
+      "target": "dummy",
+      "target_entry": 6,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 503365,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1800,
+      "tolerance": 400,
+      "wait_ms": 400,
+      "expire_ms": 2500,
+      "void_on_cast_failure": true,
+      "observe_source": "Chainwhip 503365 Effect[2] aura 27 MOD_SILENCE, DurationIndex 39 = 2000 ms ($d), read as the remaining duration of the aura on a Kobold Vermin 6 (a Humanoid; the Harvest Golem 36 of the value scenario read no aura) 400 ms after the cast: the strike lands about 200 ms after the cast, so about 1800 ms remain. A read 100 ms after the cast finds no aura yet (the value scenario read, an alert of its timing)."
+    },
+    {
+      "spell": 804168,
+      "kind": "metric_delta",
+      "trigger_spell": 804168,
+      "target": "dummy",
+      "target_entry": 19284,
+      "measure_actor": "dummy",
+      "cast_power": 1000,
+      "before_expected": 0,
+      "expire_ms": 500,
+      "phase_caster_level": [
+        59,
+        60
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "quote": "Bind an enemy Demon up to level ${$m1+$ppl1},",
+      "name": "Hellbound Leash (a level 59 caster cannot bind a level 60 Demon, a level 60 caster can)",
+      "variant": "level_gate",
+      "label_suffix": "level_gate",
+      "metric": "aura",
+      "fields": {
+        "spell": 804168,
+        "caster": "caster"
+      },
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "observe_source": "Hellbound Leash 804168 Effect[0] SPELL_AURA_MOD_CHARM, BasePoints 41 + 1 = 42 plus EffectRealPointsPerLevel 1.0 x (caster level - BaseLevel 42): the highest level Spell::CheckCast accepts (Spell.cpp:6912-6914) equals the caster level. The Demon is a creature of the harness (level 60, Invading Felguard 19284): refused with the caster at level 59 (aura 0), bound at level 60 (aura 1). The level is a scenario fixture (phase_caster_level) because the harness fixes every dummy at the class level."
+    },
+    {
+      "spell": 801063,
+      "kind": "metric_delta",
+      "quote": "Embrace your mortal body, restoring ${$801064m1*$<scalingbp>+$STA*0.1+$AP*0.05} health every $801064t1 sec, scaling with Stamina and defense rating.",
+      "trigger_spell": 801063,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          500906,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Suffuse (heals 230 per tick: 801064 base 200 to 201 plus Stamina x 0.1 and attack power x 0.05)",
+      "variant": "heal_amount",
+      "label_suffix": "heal_amount",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 801064,
+        "effect": 0
+      },
+      "expected": 230.38,
+      "tolerance": 1.5,
+      "observe_source": "Suffuse 801064 Effect[0] aura 8 PERIODIC_HEAL, EffectBasePoints 199 + die 2 = 200 to 201 scaled by $<scalingbp> plus Stamina 116 x 0.1 plus attack power 416 x 0.05 = 230.38 (the value scenario's evaluation of the tooltip with the reference stats); the defense rating term the tooltip names without a coefficient is 0 for the reference character (no defense rating in the class file). Read as the aura amount after a real cast with 3 Demonfire."
+    },
+    {
+      "spell": 801063,
+      "kind": "metric_delta",
+      "quote": "Embrace your mortal body, restoring ${$801064m1*$<scalingbp>+$STA*0.1+$AP*0.05} health every $801064t1 sec, scaling with Stamina and defense rating.",
+      "trigger_spell": 801063,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          500906,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Suffuse (heals every 3 sec)",
+      "variant": "heal_period",
+      "label_suffix": "heal_period",
+      "metric": "aura_amplitude_ms",
+      "fields": {
+        "spell": 801064,
+        "effect": 0
+      },
+      "expected": 3000,
+      "tolerance": 0,
+      "observe_source": "Suffuse 801064 Effect[0] EffectAmplitude 3000 ms ($801064t1 = 3 sec), read as the amplitude of the aura after a real cast with 3 Demonfire."
+    },
+    {
+      "spell": 804168,
+      "kind": "metric_delta",
+      "trigger_spell": 804168,
+      "target": "dummy",
+      "target_entry": 3470,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "before_expected": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "quote": "While active, $s2% of all damage it takes is redirected to you.",
+      "name": "Hellbound Leash (20% of the damage the Demon takes is redirected: aura amount)",
+      "variant": "redirect_amount",
+      "label_suffix": "redirect_amount",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 804168,
+        "effect": 1
+      },
+      "expected": 20,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "observe_source": "Hellbound Leash 804168 Effect[1] aura 81 SPLIT_DAMAGE_PCT, EffectBasePoints 19 + 1 = 20 ($s2), read as the aura amount on Rathorian 3470 (Demon) after a real cast. The redirected damage itself is not read: no actor of the harness can damage a charmed creature (observation, tool gap)."
+    },
+    {
+      "spell": 803185,
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "trigger_spell": 803185,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "dummy_distance": 8.0,
+      "metric": "distance_2d",
+      "fields": {
+        "target": "caster"
+      },
+      "before_expected": 8.0,
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "quote": "Enemies that cannot be stunned or rooted cannot be dragged.",
+      "name": "Chains of Malice (a stunnable enemy is dragged to the caster)",
+      "variant": "drag_control",
+      "label_suffix": "drag_control",
+      "expected": 3.0,
+      "after_at_least": 0.0,
+      "after_at_most": 6.0,
+      "tolerance": 0.01,
+      "observe_source": "Chains of Malice 803185 Effect[1] periodic trigger of 803186 Claw Grab (PULL_TOWARDS_DEST, mechanic 6) and Effect[2] MOD_STUN; the dummy (Harvest Golem 36, no stun or root immunity) placed 8.0 yd from the Knight reads 8 yd before the cast and 3 yd after it (distance_2d to the caster)."
+    },
+    {
+      "spell": 803185,
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "trigger_spell": 803185,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "dummy_distance": 8.0,
+      "metric": "distance_2d",
+      "fields": {
+        "target": "caster"
+      },
+      "before_expected": 8.0,
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "quote": "Enemies that cannot be stunned or rooted cannot be dragged.",
+      "name": "Chains of Malice (an enemy immune to stun and root is not dragged)",
+      "variant": "drag_immune",
+      "label_suffix": "drag_immune",
+      "target_entry": 15725,
+      "expected": 8.0,
+      "tolerance": 0.5,
+      "observe_source": "Same cast on Claw Tentacle 15725, whose creature_immunities row -160 has the STUN (2048), ROOT (64) and GRIP (32) mechanic bits set: it stays at 8 yd. The fixture is immune to all three mechanics at once, so the read does not separate which of stun, root or grip immunity blocks the drag; the claim names stun and root."
     }
   ],
   "player_observations": [],
