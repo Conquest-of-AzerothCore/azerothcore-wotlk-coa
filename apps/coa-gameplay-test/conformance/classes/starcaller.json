@@ -11315,64 +11315,6 @@
       "observe_source": "Aspect of the Stars 803888 Effect[1] aura 231 BasePoints 30, DieSides 1: $m2 = 31. AscensionStarcaller.cpp Aspect(): a successful roll casts Copy(player, target, 800507, Amount(803888, 1, player)), and starcaller_scaling adds the StarcallerCoefficients row {800507, effect 0, spell power 0.10, attack power 0.07} (AscensionStarcallerData.h). One melee swing at the dummy with the Aspect cast at the caster and the roll forced by the +1000% chance modifier of the forced_roll fixture; 823764 on the caster (no resist) and Thundering Strikes 16255 at -100% (no critical strike) in both phases. The damage of 800507 on the dummy is 0 for the swing without the Aspect and, with the caster holding 1000 more attack power (player_attack_power fixture), 31 + 0.07 x 1107 = 108.49 with it: 70 more than strike_damage at the reference attack power 107."
     },
     {
-      "kind": "metric_delta",
-      "spell": 704389,
-      "quote": "Increases the effectiveness of your Aspects by $s1%",
-      "target": "dummy",
-      "measure_actor": "caster",
-      "void_on_cast_failure": true,
-      "expire_ms": 500,
-      "tolerance": 1000,
-      "cast_power": 2000,
-      "wait_ms": 1000,
-      "trigger_spell": 800507,
-      "gate_spell": 704389,
-      "attack_swings": 1,
-      "forced_roll": 803888,
-      "phase_auras": [
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          16255,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          803888,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "phase_aura_amounts": [
-        [
-          16255,
-          0,
-          -100
-        ]
-      ],
-      "metric": "spell_damage_count",
-      "fields": {
-        "spell": 800507,
-        "target": "dummy"
-      },
-      "before_expected": 1,
-      "name": "diag",
-      "variant": "diag_count",
-      "label_suffix": "diag_count",
-      "expected": 1,
-      "observe_source": "diagnostic",
-      "learn": [
-        803888
-      ],
-      "weapon_set": "Moon Guard"
-    },
-    {
       "kind": "cast_applies_aura",
       "spell": 680705,
       "name": "Bonds of Justice (the tether lasts 8 sec)",
