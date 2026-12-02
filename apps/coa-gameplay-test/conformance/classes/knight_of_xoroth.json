@@ -11465,6 +11465,101 @@
       "expire_ms": 13000,
       "void_on_cast_failure": true,
       "observe_source": "804169 Curse of Xoroth tooltip: next Shieldgore within $680729d (680729 SpellDuration index 29 = 12000 ms) grants Black Shield 805680 (AscensionXorothAbilities.cpp: a Curse cast gives the caster the 680729 window aura, Shieldgore 804353 within it casts 805680). The Curse is cast first (after the learn only), Shieldgore 13 s later: Black Shield on the caster reads 0 (0 before: no Curse, no shield)."
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "trigger_spell": 706756,
+      "spell": 706756,
+      "name": "Chains of Xoroth (enemies inside are slowed by 80%)",
+      "variant": "slow",
+      "label_suffix": "slow",
+      "quote": "Create demonic chains at target location that slow enemies inside by $s2% for $d.",
+      "gate_spell": 706756,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "dummy",
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 0.2,
+      "expected_ratio": 0.2,
+      "tolerance": 0.01,
+      "wait_ms": 1500,
+      "expire_ms": 6500,
+      "cast_power": 1000,
+      "void_on_cast_failure": true,
+      "observe_source": "706756 Chains of Xoroth: Effect[0] SPELL_EFFECT_SUMMON of 51323 at the target location, Effect[1] SPELL_EFFECT_PERSISTENT_AREA_AURA 33 SPELL_AURA_MOD_DECREASE_SPEED BasePoints -81 + 1 = -80 ($s2 with sign dropped), radius index 8 = 5 yd, SpellDuration index 28 = 5000 ms ($d); AscensionXorothSummons.cpp UpdateAI: the chain (51323, lifetime duration + 500 ms) pulls every valid attack target within 10 yd to itself with MoveJump when its remaining time (the spell's duration) runs out. Run speed rate of the dummy before the cast (not cast before the spell is learned) and 1500 ms after it inside the chains: ratio 0.2 (1 - 0.8)."
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "trigger_spell": 706756,
+      "spell": 706756,
+      "name": "Chains of Xoroth (the chains last 5 sec)",
+      "variant": "chains_last",
+      "label_suffix": "chains_last",
+      "quote": "Create demonic chains at target location that slow enemies inside by $s2% for $d.",
+      "gate_spell": 706756,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 706756,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 4200,
+      "expire_ms": 500,
+      "expiry_wait_ms": 1700,
+      "game_time": {
+        "after": [
+          4050,
+          4400
+        ],
+        "expired": [
+          5800,
+          6200
+        ]
+      },
+      "cast_power": 1000,
+      "void_on_cast_failure": true,
+      "observe_source": "706756 Chains of Xoroth: Effect[0] SPELL_EFFECT_SUMMON of 51323 at the target location, Effect[1] SPELL_EFFECT_PERSISTENT_AREA_AURA 33 SPELL_AURA_MOD_DECREASE_SPEED BasePoints -81 + 1 = -80 ($s2 with sign dropped), radius index 8 = 5 yd, SpellDuration index 28 = 5000 ms ($d); AscensionXorothSummons.cpp UpdateAI: the chain (51323, lifetime duration + 500 ms) pulls every valid attack target within 10 yd to itself with MoveJump when its remaining time (the spell's duration) runs out. The aura 706756 of the caster on the dummy inside the chains reads 1 at 4.2 s and 0 at 5.9 s after the cast, 0 before the spell is learned."
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "trigger_spell": 706756,
+      "spell": 706756,
+      "name": "Chains of Xoroth (at the end the enemy is pulled back to the chains)",
+      "variant": "pull",
+      "label_suffix": "pull",
+      "quote": "At the end of the duration, it pulls all affected enemies to it.",
+      "gate_spell": 706756,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "metric": "distance_2d",
+      "fields": {
+        "target": "dummy"
+      },
+      "dummy_distance": 8.0,
+      "dummy_walk_out": {
+        "dx": 6.0,
+        "walk_ms": 1500
+      },
+      "before_expected": 14.0,
+      "expected": 8.0,
+      "tolerance": 1.5,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "cast_power": 1000,
+      "void_on_cast_failure": true,
+      "observe_source": "706756 Chains of Xoroth: Effect[0] SPELL_EFFECT_SUMMON of 51323 at the target location, Effect[1] SPELL_EFFECT_PERSISTENT_AREA_AURA 33 SPELL_AURA_MOD_DECREASE_SPEED BasePoints -81 + 1 = -80 ($s2 with sign dropped), radius index 8 = 5 yd, SpellDuration index 28 = 5000 ms ($d); AscensionXorothSummons.cpp UpdateAI: the chain (51323, lifetime duration + 500 ms) pulls every valid attack target within 10 yd to itself with MoveJump when its remaining time (the spell's duration) runs out. The dummy stands 8 yd from the caster and is run out 6 yd (14 yd) after the cast without the pull (before the learn: no cast in the control) and, with the chains cast at its first position, is pulled back to them when they end: 8 yd, judged within 1.5 yd."
     }
   ],
   "player_observations": [],
