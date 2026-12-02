@@ -149,7 +149,37 @@ namespace CoAChallenges
             return clock.curse->damagePct;
         }
 
-        void InitialiseLanes(Player* player, CursedState& state)
+        std::vector<uint32> DisplacedCurseAuras(Player* player, CursedState const& state)
+        {
+            std::vector<uint32> displaced;
+            for (CoACurses::Curse const& curse : CoACurses::Pool())
+            {
+                CoACurses::LaneClock const& clock = state.lanes[LaneIndex(CoACurses::LaneOf(curse.tier))];
+                if (clock.phase != CoACurses::Phase::Active || !clock.curse || clock.curse == &curse)
+                    continue;
+                auto const claimed = [&](uint32 spell)
+                {
+                    for (CoACurses::LaneClock const& lane : state.lanes)
+                    {
+                        bool const active = lane.phase == CoACurses::Phase::Active && lane.curse;
+                        if (active && CoACurses::InFamily(*lane.curse, spell))
+                            return true;
+                    }
+                    return false;
+                };
+                auto const displace = [&](uint32 spell)
+                {
+                    if (spell && !claimed(spell) && player->GetAura(spell, player->GetGUID()))
+                        displaced.push_back(spell);
+                };
+                displace(curse.spell);
+                for (uint32 helper : curse.helpers)
+                    displace(helper);
+            }
+            return displaced;
+        }
+
+        std::vector<uint32> InitialiseLanes(Player* player, CursedState& state)
         {
             for (size_t index = 0; index < state.lanes.size(); ++index)
                 state.lanes[index].StartGap(GapMs(player));
@@ -172,6 +202,7 @@ namespace CoAChallenges
                 }
             }
             state.initialised = true;
+            return DisplacedCurseAuras(player, state);
         }
 
         CoACurses::Curse const* RollCurse(Player* player, CursedState& state, size_t index)
@@ -470,13 +501,14 @@ namespace CoAChallenges
 
         std::vector<CurseAction> actions;
         std::vector<int32> reflections;
+        std::vector<uint32> displaced;
         {
             std::lock_guard<std::mutex> lock(CursesMutex);
             CursedState& state = CursesStates[guid];
             CursesStateCount.store(CursesStates.size(), std::memory_order_relaxed);
             if (!state.initialised)
             {
-                InitialiseLanes(player, state);
+                displaced = InitialiseLanes(player, state);
                 state.mapId = player->GetMapId();
                 state.instanceId = player->GetInstanceId();
             }
@@ -523,6 +555,8 @@ namespace CoAChallenges
             if (state.absentForDamage)
                 reflections.clear();
         }
+        for (uint32 spell : displaced)
+            player->RemoveAurasDueToSpell(spell, player->GetGUID());
         std::vector<AnnouncementSent> const announced = Execute(player, actions);
         if (!announced.empty())
         {
