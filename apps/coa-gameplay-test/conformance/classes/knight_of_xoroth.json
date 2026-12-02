@@ -5459,6 +5459,135 @@
       "reduction": 50,
       "target": "dummy",
       "observe_source": "804354 Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER SPELLMOD_COST (misc 14), BasePoints -51 + 1 = -50 tenths ($/10;s2 = 5 Rage), class mask word 1 256 = Shieldgore 804353 ManaCost 350 tenths of Rage (Spell.dbc): 300 allowed, 299 beyond. Arms: 300 Rage tenths without the passive (refused, SPELL_FAILED_NO_POWER 85, the control), with it (through), and one tenth below with it (refused)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804340,
+      "name": "Imp Guards (1 imp: damage taken)",
+      "variant": "taken1",
+      "label_suffix": "taken1",
+      "quote": "Each Hellfire Imp now reduces your damage taken by $302574s1%",
+      "trigger_spell": 60235,
+      "gate_spell": 804340,
+      "target": "caster",
+      "cast_in_before": false,
+      "learn": [
+        804883
+      ],
+      "setup_casts": [
+        804883
+      ],
+      "setup_in_before": true,
+      "setup_wait_ms": 1600,
+      "strike": {
+        "spell": 41394,
+        "health": 20000,
+        "max_health": 20000,
+        "count": 1,
+        "wait_ms": 200,
+        "in_before": true
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 41394,
+        "caster": "striker",
+        "target": "caster"
+      },
+      "before_expected": 1100,
+      "expected": 2189,
+      "tolerance": 1.5,
+      "wait_ms": 500,
+      "expire_ms": 13000,
+      "void_on_cast_failure": true,
+      "observe_source": "804340 Effect[0] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN (misc 127), BasePoints -1 + 1 = 0, SPELLMOD_EFFECT1 of Emerging Power 302574 Effect[0] (aura 107, misc 3, BasePoints 0 + 1 = 1 = $302574s1) per Hellfire Imp from Call: Hellfire Imp 804883, 1 imp(s). The 1100 Holy hit of Light of the Naaru 41394 cast by the striker at the caster reads 1100 without 804340 learned; the after reading is the running total of both phases, 1100 plus 1100 less 1%."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804340,
+      "name": "Imp Guards (2 imps: damage taken)",
+      "variant": "taken2",
+      "label_suffix": "taken2",
+      "quote": "Each Hellfire Imp now reduces your damage taken by $302574s1%",
+      "trigger_spell": 60235,
+      "gate_spell": 804340,
+      "target": "caster",
+      "cast_in_before": false,
+      "learn": [
+        804883
+      ],
+      "setup_casts": [
+        804883,
+        804883
+      ],
+      "setup_in_before": true,
+      "setup_wait_ms": 1600,
+      "strike": {
+        "spell": 41394,
+        "health": 20000,
+        "max_health": 20000,
+        "count": 1,
+        "wait_ms": 200,
+        "in_before": true
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 41394,
+        "caster": "striker",
+        "target": "caster"
+      },
+      "before_expected": 1100,
+      "expected": 2178,
+      "tolerance": 1.5,
+      "wait_ms": 500,
+      "expire_ms": 13000,
+      "void_on_cast_failure": true,
+      "observe_source": "804340 Effect[0] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN (misc 127), BasePoints -1 + 1 = 0, SPELLMOD_EFFECT1 of Emerging Power 302574 Effect[0] (aura 107, misc 3, BasePoints 0 + 1 = 1 = $302574s1) per Hellfire Imp from Call: Hellfire Imp 804883, 2 imp(s). The 1100 Holy hit of Light of the Naaru 41394 cast by the striker at the caster reads 1100 without 804340 learned; the after reading is the running total of both phases, 1100 plus 1100 less 2%."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 706564,
+      "name": "Infernal Bulwark (blocked attacks: 20% of the damage absorbed)",
+      "variant": "blocked",
+      "label_suffix": "blocked",
+      "quote": "and empowers your shield to further reduce damage taken by blocked attacks by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 706564,
+      "target": "caster",
+      "cast_in_before": false,
+      "strike": {
+        "spell": 2118233,
+        "health": 50000,
+        "max_health": 100000,
+        "count": 3,
+        "wait_ms": 300,
+        "reaction": 0,
+        "in_before": true
+      },
+      "caster_avoidance": {
+        "block": 100
+      },
+      "metric": "spell_absorb_total",
+      "fields": {
+        "spell": 2118233,
+        "caster": "striker",
+        "target": "caster"
+      },
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 2118233,
+          "caster": "striker",
+          "target": "caster"
+        },
+        "increments": true
+      },
+      "before_expected": 0,
+      "expected": 0.25,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "706564 Effect[0] aura 69 SPELL_AURA_SCHOOL_ABSORB (misc 127) BasePoints 19 + 1 = 20 ($s1); aura_ascension_xoroth_block (AscensionXorothAuras.cpp:185-193) sets the amount to 20% of a blocked hit's damage. Speed Slash 2118233 (Physical, melee class) cast by the passive striker at the caster with the block chance forced to 100%: the absorbed amount is 20% of the blocked damage and the landed damage the other 80%, so absorbed over landed reads 0.25, and 0 before the learn."
     }
   ],
   "player_observations": [],
