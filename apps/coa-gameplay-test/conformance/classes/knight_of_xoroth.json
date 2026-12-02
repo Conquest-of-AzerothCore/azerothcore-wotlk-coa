@@ -5398,6 +5398,67 @@
       "wait_ms": 500,
       "expire_ms": 61000,
       "observe_source": "804014 Effect[0] aura 107 SPELLMOD_MAX_AURA_STACKS (misc 31) BasePoints 4 + 1 = 5 ($s1) on Demon's Blood 800999 (StackAmount 10) (Spell.dbc). Bloodied Blade 800997 (100% proc, melee Physical damage dealt, AscensionXorothEvents.cpp case 800997) adds one stack of 800999 per swing (AscensionXoroth.cpp Blood, capped by ApplySpellMod SPELLMOD_MAX_AURA_STACKS): 17 auto-attack swings at the dummy read 10 stacks without 804014 and 15 with it, the 60 s aura expiring between the phases."
+    },
+    {
+      "kind": "cost_gate",
+      "spell": 300390,
+      "name": "A Gift from Hell (Infernal Strike Rage cost -10)",
+      "variant": "infernal_strike",
+      "label_suffix": "infernal_strike",
+      "quote": "Reduces the Rage cost of $?s301302[Shieldgore][Infernal Strike], Meatsaw, and Melt by $/10;s1.",
+      "gated_spell": 501518,
+      "resource": "power",
+      "reduction": 100,
+      "target": "dummy",
+      "observe_source": "300390 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER SPELLMOD_COST (misc 14), BasePoints -101 + 1 = -100 tenths ($/10;s1 = 10 Rage), class mask word 1 8389376 and word 2 4 match Infernal Strike (word 1 512) 501518 ManaCost 400 tenths of Rage (Spell.dbc): 300 allowed, 299 beyond. Arms: 300 Rage tenths without the passive (refused, SPELL_FAILED_NO_POWER 85, the control), with it (through), and one tenth below with it (refused)."
+    },
+    {
+      "kind": "cost_gate",
+      "spell": 300390,
+      "name": "A Gift from Hell (Meatsaw Rage cost -10)",
+      "variant": "meatsaw",
+      "label_suffix": "meatsaw",
+      "quote": "Reduces the Rage cost of $?s301302[Shieldgore][Infernal Strike], Meatsaw, and Melt by $/10;s1.",
+      "gated_spell": 800340,
+      "resource": "power",
+      "reduction": 100,
+      "target": "dummy",
+      "observe_source": "300390 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER SPELLMOD_COST (misc 14), BasePoints -101 + 1 = -100 tenths ($/10;s1 = 10 Rage), class mask word 1 8389376 and word 2 4 match Meatsaw (word 1 8388608) 800340 ManaCost 450 tenths of Rage (Spell.dbc): 350 allowed, 349 beyond. Arms: 350 Rage tenths without the passive (refused, SPELL_FAILED_NO_POWER 85, the control), with it (through), and one tenth below with it (refused)."
+    },
+    {
+      "kind": "cost_gate",
+      "spell": 300390,
+      "name": "A Gift from Hell (Melt Rage cost -10)",
+      "variant": "melt",
+      "label_suffix": "melt",
+      "quote": "Reduces the Rage cost of $?s301302[Shieldgore][Infernal Strike], Meatsaw, and Melt by $/10;s1.",
+      "gated_spell": 803334,
+      "resource": "power",
+      "reduction": 100,
+      "target": "dummy",
+      "observe_source": "300390 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER SPELLMOD_COST (misc 14), BasePoints -101 + 1 = -100 tenths ($/10;s1 = 10 Rage), class mask word 1 8389376 and word 2 4 match Melt (word 2 4) 803334 ManaCost 200 tenths of Rage (Spell.dbc): 100 allowed, 99 beyond. Arms: 100 Rage tenths without the passive (refused, SPELL_FAILED_NO_POWER 85, the control), with it (through), and one tenth below with it (refused).",
+      "cast_auras": [
+        {
+          "spell": 803334,
+          "auras": [
+            500906
+          ],
+          "reason": "Melt 803334 has CasterAuraSpell 500906 (Demonfire); one stack is a precondition of every attempt, the claim is the Rage cost"
+        }
+      ]
+    },
+    {
+      "kind": "cost_gate",
+      "spell": 804354,
+      "name": "Black Skull Shield (Shieldgore Rage cost -5)",
+      "variant": "shieldgore_cost",
+      "label_suffix": "shieldgore_cost",
+      "quote": "Reduces the Rage cost of Shieldgore by $/10;s2",
+      "gated_spell": 804353,
+      "resource": "power",
+      "reduction": 50,
+      "target": "dummy",
+      "observe_source": "804354 Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER SPELLMOD_COST (misc 14), BasePoints -51 + 1 = -50 tenths ($/10;s2 = 5 Rage), class mask word 1 256 = Shieldgore 804353 ManaCost 350 tenths of Rage (Spell.dbc): 300 allowed, 299 beyond. Arms: 300 Rage tenths without the passive (refused, SPELL_FAILED_NO_POWER 85, the control), with it (through), and one tenth below with it (refused)."
     }
   ],
   "player_observations": [],
