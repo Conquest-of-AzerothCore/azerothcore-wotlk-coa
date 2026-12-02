@@ -349,7 +349,7 @@ void ApplyContracts(SpellInfo* info)
         SpellEffectInfo& crit = info->Effects[EFFECT_0];
         crit.Effect = SPELL_EFFECT_APPLY_AURA;
         crit.ApplyAuraName = SPELL_AURA_ADD_FLAT_MODIFIER;
-        crit.BasePoints = 25;
+        crit.BasePoints = 30;
         crit.DieSides = 0;
         crit.MiscValue = SPELLMOD_CRITICAL_CHANCE;
         crit.SpellClassMask = flag96(0, 64, 0);
