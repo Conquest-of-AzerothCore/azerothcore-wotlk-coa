@@ -12127,6 +12127,1031 @@
       "expected": 4,
       "wait_ms": 3550,
       "observe_source": "Chains of Malice 803185 Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectAmplitude 1000 ms ($t1 = 1 sec). The damage events of 803185 on the dummy 3550 ms after the cast, read at two times 1000 ms apart: the count rises by one per second (a 2000 ms period would add one per two seconds, a 500 ms period two per second); the uncast before phase reads 0."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "trigger_spell": 800168,
+      "wait_ms": 300,
+      "expire_ms": 4000,
+      "spell": 704973,
+      "name": "Stoke the Flames (Skulltaker with 6 Demonfire deals 30% more Fire damage)",
+      "variant": "fire_copy",
+      "label_suffix": "fire_copy",
+      "quote": "Skulltaker used with 6 Demonfire now deals an additional $s1% Fire damage.",
+      "gate_spell": 704973,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 704974,
+        "target": "dummy"
+      },
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 800168,
+          "target": "dummy"
+        },
+        "increments": true
+      },
+      "before_expected": 0,
+      "expected": 0.324,
+      "tolerance": 0.0162,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          500906,
+          6,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          984954,
+          0,
+          -1000
+        ]
+      ],
+      "observe_source": "704973 Effect[0] aura 354 BasePoints 29 + 1 = 30 ($s1); AscensionXorothAbilities.cpp copies damage * 30 / 100 of a Skulltaker 800168 cast that consumed 6 Demonfire as the Fire hit 704974 (Copy, base points). 704974 has SPELL_ATTR3_IGNORE_CASTER_MODIFIERS and cannot crit, so only the target's taken modifiers apply; Skulltaker 800168 Effect[1] aura 271 SPELL_AURA_MOD_DAMAGE_FROM_CASTER BasePoints 7 + 1 = +8% damage taken from the caster, applied by the Skulltaker hit itself: the copy is cast after it and receives it, the Skulltaker hit that carries it did not (mentor ruling M-5-A3). Expected copy over the Skulltaker hit 0.30 x 1.08 = 0.324, band 5% of the value. Spell penetration 823764 and a crit lock (984954 -1000) in both phases; 0 before the learn.",
+      "observe_note": "ratio of the increase of the 704974 total to the increase of the 800168 total over the after phase"
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "trigger_spell": 800168,
+      "wait_ms": 500,
+      "expire_ms": 2500,
+      "spell": 807144,
+      "name": "Brimstone Striker (Stoke the Flames cuts the Juggernaut cooldown by 4 sec)",
+      "variant": "juggernaut_cut",
+      "label_suffix": "juggernaut_cut",
+      "quote": "Damage dealt by Stoke the Flames now reduces the cooldown of Sever and Juggernaut by $/1000;807165s1 sec.",
+      "gate_spell": 807144,
+      "learn": [
+        800168,
+        704973,
+        520294
+      ],
+      "setup_casts": [
+        520294
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          500906,
+          6,
+          "caster",
+          "caster"
+        ],
+        [
+          800999,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "server_packet_u32",
+      "fields": {
+        "opcode": 1169,
+        "row": 520294,
+        "index": 3
+      },
+      "before_expected": -1,
+      "expected": 4294963296,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "807144 Effect[0] aura 42 trigger 807165 (Brimstone Imps) Effect[0] and Effect[1] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN BasePoints -4001 + 1 = -4000 ms ($/1000;807165s1 = 4 sec) on Sever 500904 (misc) and Juggernaut 520294; AscensionXorothAbilities.cpp: Skulltaker 800168 that consumed 6 Demonfire with 704973 known calls Reduce on both (Player::ModifySpellCooldown, which sends SMSG_MODIFY_COOLDOWN with the signed change when the remaining cooldown exceeds it, and clears the cooldown otherwise). Juggernaut 520294 (RecoveryTime 120000 ms) is cast first in both phases so its cooldown runs; Skulltaker with 6 Demonfire follows. The change word of the SMSG_MODIFY_COOLDOWN packet for 520294 (word 3, the signed value as u32): none before the learn of 807144 (-1), -4000 = 4294963296 after (Witch Doctor 705912 hex_cut precedent for the read)."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "trigger_spell": 800168,
+      "wait_ms": 500,
+      "expire_ms": 2500,
+      "spell": 807144,
+      "name": "Brimstone Striker (Stoke the Flames clears the Sever cooldown within its 4 sec)",
+      "variant": "sever_cut",
+      "label_suffix": "sever_cut",
+      "quote": "Damage dealt by Stoke the Flames now reduces the cooldown of Sever and Juggernaut by $/1000;807165s1 sec.",
+      "gate_spell": 807144,
+      "learn": [
+        800168,
+        704973,
+        500904
+      ],
+      "setup_casts": [
+        500904
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 1600,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          500906,
+          6,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "server_packets",
+      "fields": {
+        "opcode": 478,
+        "row": 500904
+      },
+      "before_expected": 1,
+      "expected": 3,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "807144 Effect[0] aura 42 trigger 807165 (Brimstone Imps) Effect[0] and Effect[1] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN BasePoints -4001 + 1 = -4000 ms ($/1000;807165s1 = 4 sec) on Sever 500904 (misc) and Juggernaut 520294; AscensionXorothAbilities.cpp: Skulltaker 800168 that consumed 6 Demonfire with 704973 known calls Reduce on both (Player::ModifySpellCooldown, which sends SMSG_MODIFY_COOLDOWN with the signed change when the remaining cooldown exceeds it, and clears the cooldown otherwise). Sever 500904 has RecoveryTime 4000 ms, so a 4000 ms cut always meets or exceeds its remaining cooldown, and ModifySpellCooldown then removes the cooldown (RemoveSpellCooldown with update: SMSG_CLEAR_COOLDOWN 478, first field the spell). Sever is cast first in both phases; the clear packets of row 500904: one before the learn of 807144 (the harness's cooldown reset before the setup cast, which sends one clear packet per phase; the Skulltaker without the passive adds none), three after it (the reset of the second phase, and the clear the cut of the 4 sec cooldown sends)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804013,
+      "name": "Fiery Retribution (1 imp dies: Implosion cooldown -1 sec)",
+      "variant": "implosion_cut",
+      "label_suffix": "implosion_cut",
+      "target": "caster",
+      "quote": "and Implosion by $/1000;804012s2 sec.",
+      "trigger_spell": 805677,
+      "gate_spell": 804013,
+      "learn": [
+        805677,
+        804883,
+        524897
+      ],
+      "setup_casts": [
+        804883,
+        524897
+      ],
+      "setup_wait_ms": 2500,
+      "phase_auras": [
+        [
+          500906,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "caster_health_pct": 50,
+      "disable_regeneration": true,
+      "metric": "server_packet_u32",
+      "fields": {
+        "opcode": 1169,
+        "row": 524897,
+        "index": 3
+      },
+      "before_expected": -1,
+      "expected": 4294966296,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 13000,
+      "void_on_cast_failure": true,
+      "observe_source": "804013 Effect[0] aura 4 trigger 804012 (Fiery Retribution CD) Effect[1] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN BasePoints -1001 + 1 = -1000 ms ($/1000;804012s2 = 1 sec) on Implosion 524897 (RecoveryTime 40000 ms); every imp that dies (the Sacrificial Circle 805677 sacrifices them) cuts it (AscensionXorothSummons.cpp Reduce). Call: Hellfire Imp and then Implosion (Demonfire 500906 set) are cast first in both phases, so Implosion's cooldown runs; the change word of the SMSG_MODIFY_COOLDOWN packet for 524897: none before the learn of 804013 (-1), -1000 = 4294966296 after."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 807587,
+      "name": "Hellfire Bellows (one enemy hit cuts the Chains of Xoroth cooldown by 4 sec)",
+      "variant": "chains_cut",
+      "label_suffix": "chains_cut",
+      "quote": "@s:520292:0@",
+      "target": "dummy",
+      "trigger_spell": 520292,
+      "gate_spell": 807587,
+      "learn": [
+        520292,
+        706756
+      ],
+      "phase_auras": [
+        [
+          500906,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "metric": "server_packet_u32",
+      "fields": {
+        "opcode": 1169,
+        "row": 706756,
+        "index": 3
+      },
+      "before_expected": 4294963296,
+      "expected": 4294963296,
+      "tolerance": 0,
+      "cast_power": 1000,
+      "measure_actor": "caster",
+      "refill_power_after_setup_casts": {
+        "power": 1
+      },
+      "setup_casts": [
+        706756
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 1600,
+      "observe_source": "807587 Effect[0] aura 42 trigger 704541 (Hellfire Bellows2); the replacement of Flames of Xoroth 801059 by Hellfire Bellows 520292 is read by another entry (transform). AscensionXorothAbilities.cpp OnSpellHitResult: Reduce(706756, abs(Amount(704541))) per enemy hit by 520292 or 520857; script: Reduce(id, abs(Amount(704195, EFFECT_2)) * fire) for Demonfire consumed (704195 Effect[2] BasePoints -3001 + 1 = -3000 ms). Player::ModifySpellCooldown sends SMSG_MODIFY_COOLDOWN (1169: spell u32, caster guid, the signed change in ms) when the remaining cooldown exceeds the change. Chains of Xoroth 706756 (RecoveryTime 90000 ms) is cast first in both phases (a setup cast); Hellfire Bellows 520292 (learned in both phases: the server sets its cost to 200 tenths and RecoveryTime 15000 in code, so the generated power fixture of the trigger is the refilled Rage) follows at the dummy (Bellows after the learn of 807587, Flames before it). 704541 Effect[0] BasePoints -4001 + 1 = -4000 ms ($/1000;704541S1 = 4 sec); the dummy is one enemy hit: the change word of the packet for 706756 reads -4000 = 4294963296 in both phases (the replacement of Flames by Bellows is another entry's claim: this one reads what a Bellows hit does to Chains of Xoroth)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 807587,
+      "name": "Hellfire Bellows (cooldown cut by 3 sec per Demonfire consumed, 1)",
+      "variant": "own_cut_one",
+      "label_suffix": "own_cut_one",
+      "quote": "@s:520292:0@",
+      "target": "dummy",
+      "trigger_spell": 801059,
+      "gate_spell": 807587,
+      "specialization": 17,
+      "learn": [
+        801059
+      ],
+      "phase_auras": [
+        [
+          500906,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "metric": "server_packet_u32",
+      "fields": {
+        "opcode": 1169,
+        "row": 520292,
+        "index": 3
+      },
+      "before_expected": -1,
+      "expected": 4294964296,
+      "tolerance": 0,
+      "cast_power": 1000,
+      "measure_actor": "caster",
+      "observe_source": "807587 Effect[0] aura 42 trigger 704541 (Hellfire Bellows2); the replacement of Flames of Xoroth 801059 by Hellfire Bellows 520292 is read by another entry (transform). AscensionXorothAbilities.cpp OnSpellHitResult: Reduce(706756, abs(Amount(704541))) per enemy hit by 520292 or 520857; script: Reduce(id, abs(Amount(704195, EFFECT_2)) * fire) for Demonfire consumed (704195 Effect[2] BasePoints -3001 + 1 = -3000 ms). Player::ModifySpellCooldown sends SMSG_MODIFY_COOLDOWN (1169: spell u32, caster guid, the signed change in ms) when the remaining cooldown exceeds the change. Demonfire 500906 set to 1 stacks before the cast in both phases; the change word of the packet for 520292: none before the learn (-1), -3000 = 4294964296 after."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 807587,
+      "name": "Hellfire Bellows (cooldown cut by 3 sec per Demonfire consumed, 2)",
+      "variant": "own_cut_two",
+      "label_suffix": "own_cut_two",
+      "quote": "@s:520292:0@",
+      "target": "dummy",
+      "trigger_spell": 801059,
+      "gate_spell": 807587,
+      "specialization": 17,
+      "learn": [
+        801059
+      ],
+      "phase_auras": [
+        [
+          500906,
+          2,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "metric": "server_packet_u32",
+      "fields": {
+        "opcode": 1169,
+        "row": 520292,
+        "index": 3
+      },
+      "before_expected": -1,
+      "expected": 4294961296,
+      "tolerance": 0,
+      "cast_power": 1000,
+      "measure_actor": "caster",
+      "observe_source": "807587 Effect[0] aura 42 trigger 704541 (Hellfire Bellows2); the replacement of Flames of Xoroth 801059 by Hellfire Bellows 520292 is read by another entry (transform). AscensionXorothAbilities.cpp OnSpellHitResult: Reduce(706756, abs(Amount(704541))) per enemy hit by 520292 or 520857; script: Reduce(id, abs(Amount(704195, EFFECT_2)) * fire) for Demonfire consumed (704195 Effect[2] BasePoints -3001 + 1 = -3000 ms). Player::ModifySpellCooldown sends SMSG_MODIFY_COOLDOWN (1169: spell u32, caster guid, the signed change in ms) when the remaining cooldown exceeds the change. Demonfire 500906 set to 2 stacks before the cast in both phases; the change word of the packet for 520292: none before the learn (-1), -6000 = 4294961296 after."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "trigger_spell": 501518,
+      "spell": 706755,
+      "name": "Impcaller (Infernal Strike summons a Hellfire Imp for 10 sec)",
+      "variant": "imp_lasts",
+      "label_suffix": "imp_lasts",
+      "quote": "Transforms your Call: Hellfire Imp into Impcaller.@s:707666:0@",
+      "gate_spell": 706755,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "learn": [
+        501518
+      ],
+      "cast_power": 1000,
+      "measure_actor": "caster",
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 50301
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 9200,
+      "expire_ms": 500,
+      "expiry_wait_ms": 1700,
+      "game_time": {
+        "after": [
+          9050,
+          9400
+        ],
+        "expired": [
+          10800,
+          11200
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "706755 Impcaller (talent of the Defiance/Hellfire imp line): Effect[0] aura 42 trigger 807699 (Hellfire Imp, SPELL_EFFECT_SUMMON of 50301, SpellDuration index 1 = 10000 ms), Effect[1] aura 107 SPELLMOD_COST (misc 14) BasePoints 99 + 1 = +100 tenths = 10 Rage ($/10;706755s2) on class mask word 1 768 (Shieldgore 256, Infernal Strike 512); AscensionXorothAbilities.cpp: Infernal(info) with 706755 known summons an imp (Summon, duration of 807699). An Infernal Strike 501518 at the dummy with Rage 1000 tenths (cost 400 + 100 tenths, no imp without the talent): the owned Hellfire Imps 50301 read 0 before the learn, 1 at 9.2 s and 0 at 10.9 s after the cast (the 10 s lifetime of 807699)."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "trigger_spell": 501518,
+      "spell": 706755,
+      "name": "Impcaller (Infernal Strike Rage cost +10)",
+      "variant": "cost",
+      "label_suffix": "cost",
+      "quote": "Transforms your Call: Hellfire Imp into Impcaller.@s:707666:0@",
+      "gate_spell": 706755,
+      "learn": [
+        501518
+      ],
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "measure_actor": "caster",
+      "metric": "power",
+      "fields": {
+        "power": 1
+      },
+      "before_expected": 600,
+      "expected": 500,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 13000,
+      "void_on_cast_failure": true,
+      "observe_source": "706755 Impcaller (talent of the Defiance/Hellfire imp line): Effect[0] aura 42 trigger 807699 (Hellfire Imp, SPELL_EFFECT_SUMMON of 50301, SpellDuration index 1 = 10000 ms), Effect[1] aura 107 SPELLMOD_COST (misc 14) BasePoints 99 + 1 = +100 tenths = 10 Rage ($/10;706755s2) on class mask word 1 768 (Shieldgore 256, Infernal Strike 512); AscensionXorothAbilities.cpp: Infernal(info) with 706755 known summons an imp (Summon, duration of 807699). Infernal Strike 501518 costs 400 tenths of Rage (Spell.dbc); a real cast with 1000 tenths fixed leaves 600 before the learn and 500 after it (cost 500); regeneration is off."
+    },
+    {
+      "kind": "metric_delta",
+      "target": "caster",
+      "trigger_spell": 60235,
+      "spell": 706755,
+      "name": "Impcaller (maximum health of imps +30%)",
+      "variant": "imp_health",
+      "label_suffix": "imp_health",
+      "quote": "Transforms your Call: Hellfire Imp into Impcaller.@s:707666:0@",
+      "gate_spell": 706755,
+      "learn": [
+        804883
+      ],
+      "setup_casts": [
+        804883
+      ],
+      "setup_wait_ms": 3000,
+      "metric": "owned_creature_max_health",
+      "fields": {
+        "entry": 50301
+      },
+      "before_expected": 1,
+      "expected": 1.3,
+      "expected_ratio": 1.3,
+      "tolerance": 0.002,
+      "wait_ms": 500,
+      "expire_ms": 13000,
+      "void_on_cast_failure": true,
+      "observe_source": "707666 (Impcaller aura) Effect[0] SPELL_EFFECT_ASCENSION_APPLY_AURA_TO_SUMMONS aura 133 BasePoints 29 + 1 = 30% ($s1); AscensionXorothSummons.cpp Scale: imp maximum health x 1.3 with 706755. Maximum health of one imp from Call: Hellfire Imp 3000 ms after its cast, before the learn and after it: ratio 1.3."
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "trigger_spell": 524897,
+      "spell": 524897,
+      "name": "Implosion (the imps remain 12 sec)",
+      "variant": "imps_last",
+      "label_suffix": "imps_last",
+      "quote": "beckoning Hellfire Imps to aid you in battle for $d,",
+      "gate_spell": 524897,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 50301
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "after_expiry_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 11200,
+      "expire_ms": 500,
+      "expiry_wait_ms": 1700,
+      "game_time": {
+        "after": [
+          11050,
+          11400
+        ],
+        "expired": [
+          12800,
+          13200
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "524897 Implosion: Effect[0] SPELL_EFFECT_SUMMON of Hellfire Imps 50301, SpellDuration index 29 = 12000 ms ($d); AscensionXorothAbilities.cpp summons 1 + Demonfire consumed imps (704217 Effect[1] aura 107 SPELLMOD_EFFECT1 BasePoints 0 + 1 = 1 per Demonfire, $704217s2), at most 12; Demonfire 500906 is the cast's CasterAuraSpell. Implosion cast at the dummy with 1 Demonfire: 2 imps are owned at 11.2 s and none at 12.9 s after the cast (none before the learn of the spell).",
+      "phase_auras": [
+        [
+          500906,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 0,
+      "learn": []
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "trigger_spell": 524897,
+      "spell": 524897,
+      "name": "Implosion (1 Demonfire consumed: 2 imps)",
+      "variant": "imps_fire1",
+      "label_suffix": "imps_fire1",
+      "quote": "Deals increased damage and increases the amount of imps summoned by $704217s2 for each Demonfire consumed.",
+      "gate_spell": 524897,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 50301
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 13000,
+      "phase_auras": [
+        [
+          500906,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "524897 Implosion: Effect[0] SPELL_EFFECT_SUMMON of Hellfire Imps 50301, SpellDuration index 29 = 12000 ms ($d); AscensionXorothAbilities.cpp summons 1 + Demonfire consumed imps (704217 Effect[1] aura 107 SPELLMOD_EFFECT1 BasePoints 0 + 1 = 1 per Demonfire, $704217s2), at most 12; Demonfire 500906 is the cast's CasterAuraSpell. Demonfire fixture 1 stacks before the cast: 2 imps (1 + 1 x 1), read 800 ms after; none before the spell is learned."
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "trigger_spell": 524897,
+      "spell": 524897,
+      "name": "Implosion (3 Demonfire consumed: 4 imps)",
+      "variant": "imps_fire3",
+      "label_suffix": "imps_fire3",
+      "quote": "Deals increased damage and increases the amount of imps summoned by $704217s2 for each Demonfire consumed.",
+      "gate_spell": 524897,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 50301
+      },
+      "before_expected": 0,
+      "expected": 4,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 13000,
+      "phase_auras": [
+        [
+          500906,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "524897 Implosion: Effect[0] SPELL_EFFECT_SUMMON of Hellfire Imps 50301, SpellDuration index 29 = 12000 ms ($d); AscensionXorothAbilities.cpp summons 1 + Demonfire consumed imps (704217 Effect[1] aura 107 SPELLMOD_EFFECT1 BasePoints 0 + 1 = 1 per Demonfire, $704217s2), at most 12; Demonfire 500906 is the cast's CasterAuraSpell. Demonfire fixture 3 stacks before the cast: 4 imps (1 + 3 x 1), read 800 ms after; none before the spell is learned."
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "trigger_spell": 805074,
+      "spell": 805074,
+      "name": "Call: Hellfire Abyssal (the abyssal remains 15 sec)",
+      "variant": "abyssal_lasts",
+      "label_suffix": "abyssal_lasts",
+      "quote": "The abyssal remains to aid you in battle for $704247d",
+      "gate_spell": 805074,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 50375
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 14200,
+      "expire_ms": 500,
+      "expiry_wait_ms": 1700,
+      "game_time": {
+        "after": [
+          14050,
+          14400
+        ],
+        "expired": [
+          15800,
+          16200
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "805074 Effect[0] SPELL_EFFECT_TRIGGER_SPELL 704247 (Hellfire Abyssal, SPELL_EFFECT_SUMMON of 50375, SpellDuration index 8 = 15000 ms, $704247d); AscensionXorothAbilities.cpp summons it for the spell's duration. The owned Abyssal 50375 reads 1 at 14.2 s and 0 at 15.9 s after the cast (none before the spell is learned). Rage 1000 tenths covers its cost.",
+      "cast_power": 1000,
+      "learn": []
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "trigger_spell": 804169,
+      "spell": 804169,
+      "name": "Curse of Xoroth (the curse lasts 15 sec)",
+      "variant": "curse_lasts",
+      "label_suffix": "curse_lasts",
+      "quote": "Curse an enemy for $d,",
+      "gate_spell": 804169,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 804169,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 14200,
+      "expire_ms": 500,
+      "expiry_wait_ms": 1700,
+      "game_time": {
+        "after": [
+          14050,
+          14400
+        ],
+        "expired": [
+          15800,
+          16200
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "804169 Effect[0] SPELL_EFFECT_APPLY_AURA 3 (periodic damage, amplitude 3000), SpellDuration index 8 = 15000 ms ($d). The aura 804169 of the caster on the dummy reads 1 at 14.2 s and 0 at 15.9 s after the cast, 0 before the spell is learned.",
+      "cast_power": 1000,
+      "learn": []
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "trigger_spell": 804353,
+      "spell": 804169,
+      "name": "Curse of Xoroth (Shieldgore inside the window (11 s) grants Black Shield: 1)",
+      "variant": "shield_in",
+      "label_suffix": "shield_in",
+      "quote": "Your next Shieldgore within $680729d grants you Black Shield,",
+      "gate_spell": 804169,
+      "gate_timing": "start",
+      "learn": [
+        804353
+      ],
+      "setup_casts": [
+        804169
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 11000,
+      "setup_only_after": true,
+      "cast_power": 1000,
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 805680,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 13000,
+      "void_on_cast_failure": true,
+      "observe_source": "804169 Curse of Xoroth tooltip: next Shieldgore within $680729d (680729 SpellDuration index 29 = 12000 ms) grants Black Shield 805680 (AscensionXorothAbilities.cpp: a Curse cast gives the caster the 680729 window aura, Shieldgore 804353 within it casts 805680). The Curse is cast first (after the learn only), Shieldgore 11 s later: Black Shield on the caster reads 1 (0 before: no Curse, no shield)."
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "trigger_spell": 804353,
+      "spell": 804169,
+      "name": "Curse of Xoroth (Shieldgore after the window (13 s) grants Black Shield: 0)",
+      "variant": "shield_out",
+      "label_suffix": "shield_out",
+      "quote": "Your next Shieldgore within $680729d grants you Black Shield,",
+      "gate_spell": 804169,
+      "gate_timing": "start",
+      "learn": [
+        804353
+      ],
+      "setup_casts": [
+        804169
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 13000,
+      "setup_only_after": true,
+      "cast_power": 1000,
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 805680,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 13000,
+      "void_on_cast_failure": true,
+      "observe_source": "804169 Curse of Xoroth tooltip: next Shieldgore within $680729d (680729 SpellDuration index 29 = 12000 ms) grants Black Shield 805680 (AscensionXorothAbilities.cpp: a Curse cast gives the caster the 680729 window aura, Shieldgore 804353 within it casts 805680). The Curse is cast first (after the learn only), Shieldgore 13 s later: Black Shield on the caster reads 0 (0 before: no Curse, no shield)."
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "trigger_spell": 706756,
+      "spell": 706756,
+      "name": "Chains of Xoroth (enemies inside are slowed by 80%)",
+      "variant": "slow",
+      "label_suffix": "slow",
+      "quote": "Create demonic chains at target location that slow enemies inside by $s2% for $d.",
+      "gate_spell": 706756,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "dummy",
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 0.2,
+      "expected_ratio": 0.2,
+      "tolerance": 0.01,
+      "wait_ms": 1500,
+      "expire_ms": 6500,
+      "cast_power": 1000,
+      "void_on_cast_failure": true,
+      "observe_source": "706756 Chains of Xoroth: Effect[0] SPELL_EFFECT_SUMMON of 51323 at the target location, Effect[1] SPELL_EFFECT_PERSISTENT_AREA_AURA 33 SPELL_AURA_MOD_DECREASE_SPEED BasePoints -81 + 1 = -80 ($s2 with sign dropped), radius index 8 = 5 yd, SpellDuration index 28 = 5000 ms ($d); AscensionXorothSummons.cpp UpdateAI: the chain (51323, lifetime duration + 500 ms) pulls every valid attack target within 10 yd to itself with MoveJump when its remaining time (the spell's duration) runs out. Run speed rate of the dummy before the cast (not cast before the spell is learned) and 1500 ms after it inside the chains: ratio 0.2 (1 - 0.8)."
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "trigger_spell": 706756,
+      "spell": 706756,
+      "name": "Chains of Xoroth (the chains last 5 sec)",
+      "variant": "chains_last",
+      "label_suffix": "chains_last",
+      "quote": "Create demonic chains at target location that slow enemies inside by $s2% for $d.",
+      "gate_spell": 706756,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 706756,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 4200,
+      "expire_ms": 500,
+      "expiry_wait_ms": 1700,
+      "game_time": {
+        "after": [
+          4050,
+          4400
+        ],
+        "expired": [
+          5800,
+          6200
+        ]
+      },
+      "cast_power": 1000,
+      "void_on_cast_failure": true,
+      "observe_source": "706756 Chains of Xoroth: Effect[0] SPELL_EFFECT_SUMMON of 51323 at the target location, Effect[1] SPELL_EFFECT_PERSISTENT_AREA_AURA 33 SPELL_AURA_MOD_DECREASE_SPEED BasePoints -81 + 1 = -80 ($s2 with sign dropped), radius index 8 = 5 yd, SpellDuration index 28 = 5000 ms ($d); AscensionXorothSummons.cpp UpdateAI: the chain (51323, lifetime duration + 500 ms) pulls every valid attack target within 10 yd to itself with MoveJump when its remaining time (the spell's duration) runs out. The aura 706756 of the caster on the dummy inside the chains reads 1 at 4.2 s and 0 at 5.9 s after the cast, 0 before the spell is learned."
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "trigger_spell": 706756,
+      "spell": 706756,
+      "name": "Chains of Xoroth (at the end the enemy is pulled back to the chains)",
+      "variant": "pull",
+      "label_suffix": "pull",
+      "quote": "At the end of the duration, it pulls all affected enemies to it.",
+      "gate_spell": 706756,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "metric": "distance_2d",
+      "fields": {
+        "target": "dummy"
+      },
+      "dummy_distance": 8.0,
+      "dummy_walk_out": {
+        "dx": 6.0,
+        "walk_ms": 1500
+      },
+      "before_expected": 14.0,
+      "expected": 8.0,
+      "tolerance": 1.5,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "cast_power": 1000,
+      "void_on_cast_failure": true,
+      "observe_source": "706756 Chains of Xoroth: Effect[0] SPELL_EFFECT_SUMMON of 51323 at the target location, Effect[1] SPELL_EFFECT_PERSISTENT_AREA_AURA 33 SPELL_AURA_MOD_DECREASE_SPEED BasePoints -81 + 1 = -80 ($s2 with sign dropped), radius index 8 = 5 yd, SpellDuration index 28 = 5000 ms ($d); AscensionXorothSummons.cpp UpdateAI: the chain (51323, lifetime duration + 500 ms) pulls every valid attack target within 10 yd to itself with MoveJump when its remaining time (the spell's duration) runs out. The dummy stands 8 yd from the caster and is run out 6 yd (14 yd) after the cast without the pull (before the learn: no cast in the control) and, with the chains cast at its first position, is pulled back to them when they end: 8 yd, judged within 1.5 yd."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804883,
+      "name": "Call: Hellfire Imp (the dummy holds no threat on an imp that hit it)",
+      "variant": "threat_redirect",
+      "label_suffix": "threat_redirect",
+      "quote": "Threat generated by Hellfire Imps is transferred to you.",
+      "trigger_spell": 804883,
+      "target": "dummy",
+      "learn": [
+        804883
+      ],
+      "dummy_casts_at_caster": {
+        "spell": 2653,
+        "casts": 2,
+        "gap_ms": 1000,
+        "lead_ms": 1000
+      },
+      "metric": "owned_creature_threat",
+      "fields": {
+        "entry": 50301,
+        "target": "dummy"
+      },
+      "owned_damage_landed": {
+        "entry": 50301,
+        "least": 1
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 4000,
+      "expire_ms": 13000,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionXorothSummons.cpp: every Hellfire Imp 50301 registers GetThreatMgr().RegisterRedirectThreat(706571, owner, 100) at summon (100% of its threat goes to the owner). Reaper threat_redirect precedent (ADR 1401 shape). owned_creature_threat reads the dummy's threat on the first living imp the caster owns; an imp whose threat went to the owner leaves 0, and owned_damage_landed requires at least 1 damage from the imps between the readings (else unmeasured). Both phases cast the summon; the imp of the before phase expires (12000 ms) before the after cast."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804883,
+      "name": "Call: Hellfire Imp (the owner gains the threat of an imp that hit the dummy)",
+      "variant": "owner_threat",
+      "label_suffix": "owner_threat",
+      "quote": "Threat generated by Hellfire Imps is transferred to you.",
+      "trigger_spell": 804883,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "learn": [
+        804883
+      ],
+      "dummy_casts_at_caster": {
+        "spell": 2653,
+        "casts": 2,
+        "gap_ms": 1000,
+        "lead_ms": 1000
+      },
+      "metric": "threat",
+      "fields": {
+        "target": "caster"
+      },
+      "owned_damage_landed": {
+        "entry": 50301,
+        "least": 1
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_at_least": 1,
+      "tolerance": 0,
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionXorothSummons.cpp: every Hellfire Imp 50301 registers GetThreatMgr().RegisterRedirectThreat(706571, owner, 100) at summon (100% of its threat goes to the owner). Reaper threat_redirect precedent (ADR 1401 shape). Control phase: no imp, the dummy's threat on the caster reads 0. Treatment: one real imp; after the casts and 4000 ms, with imp damage landed (owned_damage_landed least 1), the dummy's threat on the caster is at least 1."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 805677,
+      "name": "Sacrificial Circle (a sacrificed imp leaves a corpse)",
+      "variant": "corpse",
+      "label_suffix": "corpse",
+      "quote": "Hellfire Imps sacrificed in this way leave behind corpses.",
+      "target": "caster",
+      "trigger_spell": 805677,
+      "cast_in_before": false,
+      "learn": [
+        805677,
+        804883
+      ],
+      "setup_casts": [
+        804883
+      ],
+      "setup_in_before": true,
+      "setup_wait_ms": 2500,
+      "caster_health_pct": 50,
+      "disable_regeneration": true,
+      "metric": "nearby_creature_count",
+      "fields": {
+        "entry": 50301,
+        "dead": true
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 13000,
+      "void_on_cast_failure": true,
+      "observe_source": "805677 Effect[0] SPELL_EFFECT_TRIGGER_SPELL 706752 on every owned Hellfire Imp 50301 within the radius (AscensionXorothSummons.cpp Sacrifice: the imp is killed by the cast and stays in the world as a creature corpse). The dead creatures of entry 50301 near the caster read 0 before the cast (the imp of the before phase is alive, then gone at its 12 s expiry) and 1 after the sacrifice of one imp."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804879,
+      "name": "Legion's Presence (the aura reaches an ally at 27.5 yd, not one at 28.5 yd)",
+      "variant": "radius",
+      "label_suffix": "radius",
+      "quote": "Emanate an aura to all party and raid members within $a1 yds for $d,",
+      "trigger_spell": 804879,
+      "gate_spell": 804879,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "ally",
+      "metric": "aura",
+      "fields": {
+        "spell": 804879
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 2,
+        "arms": [
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "aura",
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "ally2 stands 28.5 yd from the caster, 0.5 yd beyond the edge 25 + 1.5 + 1.5 = 28 yd (IsWithinDistInMap with both object sizes, AnyGroupedUnitInObjectRangeCheck, SpellAuras.cpp:2938 and GridNotifiers.h:1051); a radius 10% high (27.5 yd, edge 30.5) would reach it",
+            "fields": {
+              "spell": 804879
+            }
+          },
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "distance_2d",
+            "before_expected": 27.5,
+            "expected": 27.5,
+            "tolerance": 0.25,
+            "source": "ally_offsets moves ally 27.5 yd along x from the shared spawn, dz 0; the caster stays",
+            "fields": {
+              "target": "caster"
+            }
+          },
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "distance_2d",
+            "before_expected": 28.5,
+            "expected": 28.5,
+            "tolerance": 0.25,
+            "source": "ally_offsets moves ally2 28.5 yd along x from the shared spawn, dz 0; the caster stays",
+            "fields": {
+              "target": "caster"
+            }
+          },
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "combat_reach",
+            "before_expected": 1.5,
+            "expected": 1.5,
+            "tolerance": 0.01,
+            "source": "the ally's combat reach, an object size term of the edge (GetObjectSize = UNIT_FIELD_COMBATREACH, Player.h:1110): 1.5; a read off 1.5 voids the trial",
+            "precondition": true
+          },
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "combat_reach",
+            "before_expected": 1.5,
+            "expected": 1.5,
+            "tolerance": 0.01,
+            "source": "the ally2's combat reach, an object size term of the edge: 1.5; a read off 1.5 voids the trial",
+            "precondition": true
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "combat_reach",
+            "before_expected": 1.5,
+            "expected": 1.5,
+            "tolerance": 0.01,
+            "source": "the caster's combat reach, the other object size term of the edge: 1.5; a read off 1.5 voids the trial",
+            "precondition": true
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 27.5,
+        "ally2": 28.5
+      },
+      "observe_source": "804879 Legion's Presence: Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_RAID aura 136 with SpellRadius index 20 = 25 yd ($a1), SpellDuration index 8 = 15000 ms ($d). The aura 804879 is read on ally (27.5 yd) before the learn (no cast in the control) and after it, and on ally2 (28.5 yd): absent. Edge 25 + 1.5 + 1.5 = 28 yd (the AreaAura search: IsWithinDistInMap adds both combat reaches); a radius 10% low (22.5 yd, edge 25.5) would miss the ally at 27.5 yd, one 10% high (27.5 yd, edge 30.5) would reach the ally2 at 28.5 yd."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804879,
+      "name": "Legion's Presence (the aura lasts 15 sec)",
+      "variant": "lasts",
+      "label_suffix": "lasts",
+      "quote": "Emanate an aura to all party and raid members within $a1 yds for $d,",
+      "trigger_spell": 804879,
+      "gate_spell": 804879,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 804879
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 14200,
+      "expire_ms": 500,
+      "expiry_wait_ms": 1700,
+      "game_time": {
+        "after": [
+          14050,
+          14400
+        ],
+        "expired": [
+          15800,
+          16200
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "804879 Legion's Presence: Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_RAID aura 136 with SpellRadius index 20 = 25 yd ($a1), SpellDuration index 8 = 15000 ms ($d). The aura 804879 on the caster reads 1 at 14.2 s and 0 at 15.9 s after the cast, 0 before the spell is learned."
     }
   ],
   "player_observations": [],
