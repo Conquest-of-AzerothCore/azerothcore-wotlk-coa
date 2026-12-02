@@ -828,6 +828,200 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "Burning Rage 520295 AttributesEx5 262152 (ALLOW_WHILE_STUNNED | ALLOW_WHILE_CONFUSED); cast with aura 118 on the caster, which must be present at the cast."
+    },
+    {
+      "spell": 801063,
+      "name": "Suffuse (lasts 3 sec for each Demonfire consumed: 3 stacks = 9 sec)",
+      "kind": "metric_delta",
+      "variant": "duration_per_demonfire",
+      "label_suffix": "duration_per_demonfire",
+      "quote": "Lasts $/1000;500906s3 sec for each Demonfire consumed.",
+      "trigger_spell": 801063,
+      "target": "caster",
+      "cast_power": 1000,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 801064
+      },
+      "before_expected": 0,
+      "expected": 9000,
+      "tolerance": 300,
+      "wait_ms": 100,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Suffuse 801063 consumes the caster's Demonfire; the heal aura 801064 lasts Amount(500906 Effect[2]) = 3000 ms times the stacks (AscensionXorothAbilities.cpp OnCalcMaxDuration).",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          500906,
+          3,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 680216,
+      "name": "Hellbreaker (Unleash Pestilence removes slow)",
+      "kind": "metric_delta",
+      "variant": "removes_slow",
+      "label_suffix": "removes_slow",
+      "quote": "removes all active movement impairing effects from you.",
+      "trigger_spell": 801002,
+      "gate_spell": 680216,
+      "target": "caster",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          116,
+          1,
+          "caster",
+          "dummy"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 116
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Hellbreaker 680216 with Unleash Pestilence 801002: RemoveMovementImpairingAuras when 680216 is known; aura 116 set on the caster in both phases."
+    },
+    {
+      "spell": 680216,
+      "name": "Hellbreaker (Unleash Pestilence removes root)",
+      "kind": "metric_delta",
+      "variant": "removes_root",
+      "label_suffix": "removes_root",
+      "quote": "removes all active movement impairing effects from you.",
+      "trigger_spell": 801002,
+      "gate_spell": 680216,
+      "target": "caster",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          339,
+          1,
+          "caster",
+          "dummy"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 339
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Hellbreaker 680216 with Unleash Pestilence 801002: RemoveMovementImpairingAuras when 680216 is known; aura 339 set on the caster in both phases."
+    },
+    {
+      "spell": 801042,
+      "name": "Flay Corpse (refused in combat)",
+      "kind": "metric_delta",
+      "variant": "in_combat",
+      "label_suffix": "in_combat",
+      "quote": "Cannot be used in combat.",
+      "trigger_spell": 801042,
+      "target": "dummy",
+      "cast_in_before": false,
+      "setup_only_after": true,
+      "setup_casts": [
+        501505,
+        501505
+      ],
+      "setup_wait_ms": 1600,
+      "corpse": {
+        "entry": 6,
+        "health": 50,
+        "distance": 3
+      },
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 801042
+      },
+      "before_expected": 12,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Flay Corpse 801042 is refused with SPELL_FAILED_AFFECTING_COMBAT (1) while the caster is in combat (AscensionXorothAbilities.cpp:286); the caster kills the corpse with Sever, then hits the living dummy with a second Sever, and casts Flay Corpse. Before the Sever setup (no corpse, out of combat) the cast fails with BAD_TARGETS (12), the control reading.",
+      "setup_cast_targets": [
+        "corpse",
+        "dummy"
+      ]
+    },
+    {
+      "spell": 504581,
+      "name": "Annihilation (generates 4 Demonfire)",
+      "kind": "metric_delta",
+      "variant": "demonfire",
+      "label_suffix": "demonfire",
+      "quote": "and generating 4 Demonfire.",
+      "trigger_spell": 504581,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 500906
+      },
+      "before_expected": 0,
+      "expected": 4,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Annihilation 504581 tooltip 'generating 4 Demonfire'; exact stack count after one real cast from 0.",
+      "phase_auras": [
+        [
+          706502,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          712294,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 504581,
+      "name": "Annihilation (strikes up to 10 enemies in a frontal cone: the primary and 9 more)",
+      "kind": "fixed_count",
+      "variant": "targets",
+      "label_suffix": "targets",
+      "quote": "Annihilate up to $i enemies in a frontal cone,",
+      "expected": 9,
+      "radius": 8,
+      "radius_reason": "Annihilation 504581 Effect[0] and Effect[2] use TARGET_UNIT_CONE_ENEMY_54 (54) with EffectRadiusIndex 14 (SpellRadius RadiusMax 8.0 yd); MaxAffectedTargets 10.",
+      "metric": "spell_damage_count",
+      "cast_spell": 504581,
+      "repeats": 1,
+      "cast_power": 1000,
+      "auras": [
+        [
+          706502,
+          1
+        ],
+        [
+          712294,
+          1
+        ]
+      ],
+      "observe_source": "Annihilation 504581 MaxAffectedTargets 10 with eleven enemies in the cone: ten are struck, the primary and nine more.",
+      "behind_yd": 3.0,
+      "layout": "caster"
     }
   ],
   "player_observations": [],
