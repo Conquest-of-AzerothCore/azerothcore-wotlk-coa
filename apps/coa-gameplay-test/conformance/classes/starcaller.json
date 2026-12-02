@@ -12886,6 +12886,113 @@
           "every": 100000
         }
       }
+    },
+    {
+      "spell": 680711,
+      "kind": "hit_ratio",
+      "name": "Spirit of Vengeance (Astral Blade deals 30% more damage to a marked enemy)",
+      "variant": "vengeance_damage_ratio",
+      "label_suffix": "vengeance_damage_ratio",
+      "quote": "Casting Astral Blade on a marked enemy causes it to deal $680710s1% more damage.",
+      "observe_spell": 805563,
+      "cast_power": 2000,
+      "weapon_set": "Warden",
+      "void_on_cast_failure": true,
+      "critical": false,
+      "trials": 20,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 681545,
+            "target": "dummy",
+            "power": 2000
+          }
+        ]
+      },
+      "treatment": {
+        "learn": [
+          680711
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 681545,
+            "target": "dummy",
+            "power": 2000
+          }
+        ]
+      },
+      "expected": 1.3,
+      "observe_source": "680711 makes Fan of Knives 681545 mark the enemies it hits with Vengeance 680710 (10 s); 680710 Effect[0] aura 271 SPELL_AURA_MOD_DAMAGE_FROM_CASTER, BasePoints 29 + 1 = 30% ($680710s1), class mask word 2 = 2097152 (Astral Blade). A real Fan of Knives is cast before every Astral Blade in both arms; the hits of Astral Blade 805563 at the dummy against the control arm (680711 unknown, no mark), treatment with 680711 learned. 823764 removes resists in both arms; stat fixtures of 20000; non-critical hits only; the casts wait 5600 ms so the 5 s debuff of Astral Blade does not carry over.",
+      "fixture": {
+        "spell_power": 20000,
+        "attack_power": 20000
+      },
+      "cast_wait_ms": 5600
+    },
+    {
+      "spell": 805563,
+      "kind": "hit_ratio",
+      "name": "Astral Blade (the enemy takes 15% more damage from the caster)",
+      "variant": "debuff_ratio",
+      "label_suffix": "debuff_ratio",
+      "quote": "Increases your dealt to the enemy by $s2% for $d.",
+      "observe_spell": 574165,
+      "cast_power": 2000,
+      "weapon_set": "Warden",
+      "void_on_cast_failure": true,
+      "critical": false,
+      "trials": 20,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          805563
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 805563,
+            "target": "dummy",
+            "power": 2000
+          }
+        ]
+      },
+      "expected": 1.15,
+      "observe_source": "805563 Effect[1] (the debuff on the enemy for 5 s, amount 15 read by debuff_amount): the hits of Umbral Blade 681565 (damage spell 574165, a Scattered Star on the dummy before every cast) at the dummy with a real Astral Blade cast before every trial in the treatment arm against the control arm without it. 823764 removes resists in both arms; stat fixtures of 20000; non-critical hits only.",
+      "cast_spell": 681565,
+      "fixture": {
+        "spell_power": 20000,
+        "attack_power": 20000
+      },
+      "target_auras": [
+        [
+          804378,
+          1
+        ]
+      ]
     }
   ],
   "player_observations": [],
