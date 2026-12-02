@@ -65,8 +65,9 @@ A `procs` entry of the class file describes one proc aura:
 | | Frost stun without interrupt flags, keeps the dummy Frozen through the damage, ADR 0491) |
 | | or, for an `avoided` trigger (ADR 1261, provisional), set on the caster before every swing interval and every |
 | | engage, for a condition the handler needs while strikers swing (Demonic Fortitude 805245: Demonic Will 800209) |
-| | or, for a `taken_hit` trigger with `aura_stacks` events only (ADR 1279, provisional), set on the caster before |
-| | every strike (Demonic Fortitude 805245 damage taken: Felfury 800058 at 0, Demonic Will 800209 held) |
+| | or, for a `taken_hit` trigger (ADR 1279, provisional), set on the caster before every strike (Demonic Fortitude |
+| | 805245 damage taken with `aura_stacks`: Felfury 800058 at 0, Demonic Will 800209 held; Regenerative Properties |
+| | 803210 with `spell_cast_count`: shattered state 803211 cleared to 0 so every strike rolls independently) |
 | `applied_by` | `{"spell", "source"}`: the aura is not learned but granted by a cast of `spell` (an Oath), so the |
 | | scenario sets it (`set_aura`, 1 stack) instead of learning it, and the chance is the aura's own `$<aura>s1` |
 | | percent token in the tooltip of `spell`, which `tooltip` then copies (ADR 0151) |
@@ -434,7 +435,8 @@ damage taken leg (0, 0, cap 6, 1 per proc, Light of the Naaru 41394 from creatur
 A proc whose event is a creature the code spawns directly (no spell event; Unrelenting Army 705747/707880, Muck
 Summoner 806086) counts it with `event_metric: "owned_creature_summon_count"` and `event_entry`, the creature entry:
 the harness's running count of creatures of that entry that entered the world with the player as owner, summoner or
-creator. It needs a cast trigger; `events_per_proc` is the creatures per proc (2 Rotlings). `baseline: true` on a cast
+creator. It takes a `cast` or `attack` trigger (with no `event_actor` or `extra_event_terms`); `events_per_proc` is
+the creatures per proc (2 Rotlings, 1 Scarab on Spider Lord 704264 melee auto attacks). `baseline: true` on a cast
 trigger casts the trigger `max(20, ceil(log 0.01 / log(1 - p)))` times before the passive is learned (part 1 only):
 any summon there is an alert. `trials_per_attempt` divides the scheduled casts when each cast yields several trials
 (Harvest Plague's leech ticks: two per attempt, since aura 53 now counts in the tick spacing like aura 3).

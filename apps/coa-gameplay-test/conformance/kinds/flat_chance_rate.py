@@ -27,9 +27,10 @@ CREATURE_MELEE_METRICS = ('pet_melee_hits', 'pet_melee_swings')
 TRIAL_METRICS = ('spell_damage_count', 'spell_heal_count', 'spell_cast_count', 'owned_creature_spell_cast_count',
                  *CREATURE_MELEE_METRICS)
 EVENT_METRICS = ('spell_cast_count', 'owned_creature_summon_count', 'owned_creature_spell_cast_count',
-                 'spell_cooldown_modify_count')
+                 'spell_cooldown_modify_count', 'spell_energize_count', 'server_packets', 'aura')
 OWNED_METRICS = ('owned_creature_spell_cast_count', *CREATURE_MELEE_METRICS)
 ENTRY_ONLY_METRICS = ('owned_creature_summon_count', *CREATURE_MELEE_METRICS)
+OPCODE_METRICS = ('server_packets',)
 TARGETS = (TARGET, CASTER)
 EDGES = ('start trials', 'start events', 'end trials', 'end events')
 RATING_FIXTURES = ('spell_hit_rating', 'spell_crit_rating', 'melee_crit_rating', 'ranged_crit_rating',
@@ -49,6 +50,8 @@ class Read:
     entry: int | None
     target: str | None
     periodic: bool | None
+    opcode: int | None = None
+    critical: bool | None = None
 
 
 @dataclass(frozen=True)
@@ -57,6 +60,8 @@ class Setup:
     target: str
     power: int | None
     every: int
+    auras: tuple['AttemptAura', ...] = ()
+    stop_aura: bool = False
 
 
 @dataclass(frozen=True)
@@ -191,9 +196,22 @@ def read_of(entry: dict, allowed: tuple[str, ...], role: str, spell: int) -> Rea
     target = entry.get('target')
     if target is not None and target not in TARGETS:
         raise ValueError(f'{spell} {KIND} {role} target {target!r} is not one of {TARGETS}')
+    raw_opcode = entry.get('opcode')
+    if raw_opcode is not None and (type(raw_opcode) is not int or raw_opcode <= 0):
+        raise ValueError(f'{spell} {KIND} {role} opcode must be a positive integer, not {raw_opcode!r}')
+    raw_critical = entry.get('critical')
+    if raw_critical is not None and type(raw_critical) is not bool:
+        raise ValueError(f'{spell} {KIND} {role} critical must be a boolean, not {raw_critical!r}')
     read = Read(metric, int(entry['spell']) if entry.get('spell') is not None else None,
                 int(entry['entry']) if entry.get('entry') is not None else None, target,
-                bool(entry['periodic']) if entry.get('periodic') is not None else None)
+                bool(entry['periodic']) if entry.get('periodic') is not None else None, raw_opcode, raw_critical)
+    if metric in OPCODE_METRICS:
+        if read.opcode is None or read.spell is not None or read.entry is not None or read.target is not None or \
+                read.periodic is not None or read.critical is not None:
+            raise ValueError(f'{spell} {KIND} {role} metric {metric} takes a positive opcode and no other filter')
+        return read
+    if read.opcode is not None:
+        raise ValueError(f'{spell} {KIND} {role} opcode is allowed on {OPCODE_METRICS} only')
     if metric in ENTRY_ONLY_METRICS and (read.entry is None or read.spell is not None):
         raise ValueError(f'{spell} {KIND} {role} metric {metric} counts the events of one creature entry and names no '
                          f'spell')
@@ -203,14 +221,21 @@ def read_of(entry: dict, allowed: tuple[str, ...], role: str, spell: int) -> Rea
         raise ValueError(f'{spell} {KIND} {role} metric {metric} needs the owned creature entry')
     if read.periodic is not None and metric != 'spell_damage_count':
         raise ValueError(f'{spell} {KIND} {role} filters periodic events of spell_damage_count only')
+    if read.critical is not None and metric != 'spell_damage_count':
+        raise ValueError(f'{spell} {KIND} {role} filters critical events of spell_damage_count only')
     return read
 
 
 def setup_of(entry: dict | None) -> Setup | None:
     if entry is None:
         return None
+    auras = attempt_auras_of({'spell': entry['spell'], 'attempt_auras': entry.get('auras', ())})
+    stop_aura = entry.get('stop_aura', False)
+    if type(stop_aura) is not bool:
+        raise ValueError(f'setup {entry!r} stop_aura must be a boolean')
     setup = Setup(int(entry['spell']), entry.get('target', CASTER),
-                  int(entry['power']) if entry.get('power') is not None else None, int(entry.get('every', 1)))
+                  int(entry['power']) if entry.get('power') is not None else None, int(entry.get('every', 1)),
+                  auras, stop_aura)
     if setup.target not in TARGETS or setup.every < 1:
         raise ValueError(f'setup {entry!r} needs a target of {TARGETS} and a positive every')
     return setup
@@ -284,6 +309,8 @@ def flat_chance_spec(entry: dict) -> FlatChanceSpec:
                          f'stream(s), fewer than the {needed} flip-proof trials the band of {spec.chance_pct:g}% needs')
     if spec.unlearned_cycles * spec.trials_per_cycle * spec.parts * streams < CONTROL_MINIMUM_TRIALS:
         raise ValueError(f'{spell} {KIND} unlearned arm plans fewer than {CONTROL_MINIMUM_TRIALS} trials')
+    if spec.event.metric == 'aura' and not per_cycle(spec):
+        raise ValueError(f'{spell} {KIND} aura events are read per cycle: include start and end in layout')
     if any(ward.spells for ward in spec.isolation.wards) and not per_cycle(spec):
         if spec.setup is None or spec.unlearned_entry is not None:
             raise ValueError(f'{spell} {KIND} reads ward hits only at a cycle end read or before a setup recast '
@@ -296,6 +323,12 @@ def chance_mark(spec: FlatChanceSpec, mark: str) -> str:
 
 
 def read_step(label: str, read: Read, entry: int | None, stream: Stream) -> dict:
+    if read.metric == 'aura':
+        actor = read.target or CASTER
+        fields = {'spell': read.spell}
+        if actor != CASTER:
+            fields['caster'] = CASTER
+        return on_stream(measurement(label, actor, read.metric, **fields), stream)
     fields = {}
     if read.spell is not None:
         fields['spell'] = read.spell
@@ -305,6 +338,10 @@ def read_step(label: str, read: Read, entry: int | None, stream: Stream) -> dict
         fields['target'] = read.target
     if read.periodic is not None:
         fields['periodic'] = read.periodic
+    if read.opcode is not None:
+        fields['opcode'] = read.opcode
+    if read.critical is not None:
+        fields['critical'] = read.critical
     return on_stream(measurement(label, CASTER, read.metric, **fields), stream)
 
 
@@ -356,7 +393,9 @@ def cycle_steps(records: Records, spec: FlatChanceSpec, setup: Setup | None, ind
         if step.token == SETUP:
             if setup is not None and index % setup.every == 0:
                 steps += wards.before_setup(index)
-                steps += each_stream(cast_steps(records, setup.spell, setup.target, setup.power), streams)
+                one = [attempt_aura_step(aura) for aura in setup.auras]
+                one += cast_steps(records, setup.spell, setup.target, setup.power)
+                steps += each_stream(one, streams)
                 steps.append({'action': 'wait', 'label': 'setup', 'ms': step.wait_ms})
             continue
         if step.token == TRIGGER:
@@ -374,6 +413,11 @@ def cycle_steps(records: Records, spec: FlatChanceSpec, setup: Setup | None, ind
             steps += reads(index, step.token)
             continue
         steps.append({'action': 'wait', 'label': 'cycle', 'ms': step.wait_ms})
+    if setup is not None and setup.stop_aura:
+        clear = {'action': 'set_aura', 'actor': CASTER, 'spell': setup.spell, 'stacks': 0}
+        if setup.target != CASTER:
+            clear['target'] = setup.target
+        steps += each_stream([clear], streams)
     return steps + wards.after_cycle(index)
 
 
@@ -492,13 +536,19 @@ def flat_chance_scenario(class_file: dict, spec: FlatChanceSpec) -> tuple[dict, 
     dummy = creature_fixture(armed)
     if spec.dummy_distance is not None:
         dummy['distance'] = spec.dummy_distance
+    setup_auras = spec.setup.auras if spec.setup is not None else ()
+    stop_setup = spec.setup is not None and spec.setup.stop_aura
     fixtures = '; '.join([attempt_aura_text(aura) for aura in spec.attempt_auras]
+                         + [attempt_aura_text(aura) for aura in setup_auras]
                          + ([f'the caster held at {spec.caster_health_pct}% of the 10000 health fixture before every '
                              f'trigger cast'] if spec.caster_health_pct is not None else [])
                          + ([f'{spec.trigger_spell} removed from the dummy after each cast wait (harness set_aura 0)']
                             if spec.stop_trigger_aura else [])
+                         + ([f'{spec.setup.spell} removed from the {spec.setup.target} after each cycle '
+                             f'(harness set_aura 0)'] if stop_setup else [])
                          + ([f'player ratings {dict(spec.player_ratings)} on the caster for both arms']
                             if spec.player_ratings else []))
+    event_id = spec.event.spell or spec.event.entry or f'opcode {spec.event.opcode}'
     scenario = {
         'schema': 1,
         'name': f'Conformance {class_file["name"]} {spec.name} {spec.spell} behaviour flat chance rate',
@@ -506,13 +556,15 @@ def flat_chance_scenario(class_file: dict, spec: FlatChanceSpec) -> tuple[dict, 
                      f'{[step.token for step in spec.layout]}; {spec.unlearned_cycles} cycles before '
                      f'{list(spec.talents)} are learned (the unlearned control: no event) and {spec.cycles} after; a '
                      f'trial is a {spec.trial.metric} of {spec.trial.spell}, an event a {spec.event.metric} of '
-                     f'{spec.event.spell or spec.event.entry} ({spec.events_per_proc} per proc), and the rate must '
+                     f'{event_id} ({spec.events_per_proc} per proc), and the rate must '
                      f'hold {spec.chance_pct:g}% in a {interval_name(spec.parts)} inside its G-19 band'
                      + (f'; fixtures: {fixtures}' if fixtures else '')),
         'players': [{**player_fixture(armed), **dict(spec.player_ratings)}],
         'creatures': [dummy],
         'steps': steps}
     scenario = stream_scenario(scenario, armed, spec.isolation, streams)
+    if spec.player_ratings and spec.isolation.streams > 1:
+        scenario['players'] = [{**player, **dict(spec.player_ratings)} for player in scenario['players']]
     if spec.out_of_combat_control:
         scenario['players'] = [{**player, 'security': COMMAND_SECURITY} for player in scenario['players']]
         scenario['contract'] += (f'; out_of_combat_control: {list(spec.talents)} are learned before the control '

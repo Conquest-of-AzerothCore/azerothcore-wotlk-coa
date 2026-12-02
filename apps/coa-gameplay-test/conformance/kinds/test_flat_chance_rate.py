@@ -525,5 +525,63 @@ class FlatChanceCreatureMeleeTrialTests(unittest.TestCase):
     def test_mutant_a_proc_rolled_twice_per_creature_hit_alerts(self):
         self.assertEqual(self.pooled({'unlearned': (27, 0), 'treatment': (1404, 505)}).status, 'alert')
 
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class FlatChanceAdditiveMetricsTests(unittest.TestCase):
+    def built(self, entry, **changes):
+        return behaviour_scenario(CLASS_FILE, {**entry, **changes})
+
+    def test_an_event_can_count_energize_and_server_packets_with_opcode(self):
+        energize, [exp_e] = self.built(TICK, event={'metric': 'spell_energize_count', 'spell': SPIRIT})
+        run.validate(energize, run.SIMULATED_CLOCK)
+        reads = [step for step in energize['steps'] if step.get('metric') == 'spell_energize_count']
+        self.assertEqual(len(reads), 4)
+        self.assertTrue(all(step['spell'] == SPIRIT for step in reads))
+        self.assertEqual(exp_e.model['event'], 'spell_energize_count')
+
+        packets, [exp_p] = self.built(TICK_STREAMS, event={'metric': 'server_packets', 'opcode': 2501})
+        run.validate(packets, run.SIMULATED_CLOCK)
+        p_reads = [step for step in packets['steps'] if step.get('metric') == 'server_packets']
+        self.assertEqual(len(p_reads), 8 * 4)
+        self.assertTrue(all(step['opcode'] == 2501 and 'spell' not in step for step in p_reads))
+        self.assertEqual(exp_p.model['event'], 'server_packets')
+        self.assertIn('opcode 2501', packets['contract'])
+        for bad in ({'metric': 'server_packets'}, {'metric': 'server_packets', 'opcode': 0},
+                    {'metric': 'server_packets', 'opcode': 2501, 'spell': SPIRIT},
+                    {'metric': 'spell_cast_count', 'spell': SPIRIT, 'opcode': 2501}):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                self.built(TICK, event=bad)
+
+    def test_per_cycle_aura_event_setup_auras_stop_aura_critical_trial_and_stream_ratings(self):
+        entry = {**TICK_STREAMS, 'streams': 4, 'cycles': 60, 'unlearned_cycles': 2, 'parts': 80,
+                 'setup': {'spell': HEX, 'target': 'dummy', 'power': 1400, 'every': 1,
+                           'auras': [RESIST], 'stop_aura': True},
+                 'layout': [{'do': 'start'}, {'do': 'setup', 'wait_ms': 1600},
+                            {'do': 'trigger', 'wait_ms': 1600}, {'do': 'end'}],
+                 'stop_trigger_aura': False,
+                 'player_ratings': {'spell_crit_rating': 2800, 'spell_hit_rating': 1600},
+                 'trial': {'metric': 'spell_damage_count', 'spell': HEX, 'target': 'dummy', 'critical': True},
+                 'event': {'metric': 'aura', 'spell': HEX, 'target': 'dummy'}}
+        scenario, [expectation] = self.built(entry)
+        run.validate(scenario, run.SIMULATED_CLOCK)
+        self.assertTrue(all(p.get('spell_crit_rating') == 2800 and p.get('spell_hit_rating') == 1600
+                            for p in scenario['players']))
+        aura_reads = [step for step in scenario['steps'] if step.get('metric') == 'aura']
+        self.assertEqual(len(aura_reads), 4 * 62 * 2)
+        self.assertTrue(all(step['actor'] == own_dummy(step['caster']) and step['spell'] == HEX
+                            for step in aura_reads))
+        trial_reads = [step for step in scenario['steps']
+                       if step.get('metric') == 'spell_damage_count' and step.get('critical') is True]
+        self.assertEqual(len(trial_reads), 4 * 62 * 2)
+        clears = [step for step in scenario['steps']
+                  if step['action'] == 'set_aura' and step['spell'] == HEX and step['stacks'] == 0]
+        self.assertEqual(len(clears), 4 * 62)
+        self.assertEqual(expectation.model['event'], 'aura')
+        with self.assertRaisesRegex(ValueError, 'aura events are read per cycle'):
+            self.built(TICK, event={'metric': 'aura', 'spell': HEX, 'target': 'dummy'})
+        with self.assertRaisesRegex(ValueError, 'critical events of spell_damage_count only'):
+            self.built(TICK, trial={'metric': 'spell_cast_count', 'spell': HEX, 'critical': True})
+
+
 if __name__ == '__main__':
     unittest.main()
