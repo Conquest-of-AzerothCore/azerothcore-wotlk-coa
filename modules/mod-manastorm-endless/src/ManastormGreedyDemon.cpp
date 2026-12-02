@@ -5,8 +5,11 @@
 #include "DatabaseEnv.h"
 #include "Field.h"
 #include "GameObject.h"
+#include "ItemTemplate.h"
 #include "Log.h"
 #include "ManastormMgr.h"
+#include "ManastormModuleConfig.h"
+#include "ManastormReleaseStage.h"
 #include "ManastormRewards.h"
 #include "ManastormRun.h"
 #include "Map.h"
@@ -106,6 +109,26 @@ namespace
         return std::size_t(
             quality -
             GREEDY_ITEM_QUALITY_UNCOMMON);
+    }
+
+    bool IsCandidateAllowedForReleaseStage(uint32 itemEntry, uint32 releasedStage)
+    {
+        if (releasedStage >= RaidRelease::AllReleased)
+            return true;
+
+        ItemTemplate const* proto = sObjectMgr->GetItemTemplate(itemEntry);
+        if (!proto)
+            return true;
+
+        return ManastormReleaseStage::IsClassicItemAllowedForStage(
+            itemEntry,
+            proto->Description,
+            proto->Class,
+            proto->InventoryType,
+            proto->Quality,
+            proto->RequiredLevel,
+            proto->ItemLevel,
+            releasedStage);
     }
 }
 
@@ -863,6 +886,9 @@ uint32 ManastormGreedyDemon::SelectLootItem(
         ManastormRewards::Instance()
             .GetReleasedItemLevelCap();
 
+    uint32 const releaseStage =
+        ManastormModuleConfig::ReleaseStage();
+
     auto const inLevelWindow =
         [playerLevel](ManastormGreedyLootCandidate const& candidate)
         {
@@ -878,6 +904,7 @@ uint32 ManastormGreedyDemon::SelectLootItem(
         pool)
     {
         if (candidate.ItemLevel <= itemLevelCap &&
+            IsCandidateAllowedForReleaseStage(candidate.ItemEntry, releaseStage) &&
             inLevelWindow(candidate))
         {
             eligibleWeight +=
@@ -893,7 +920,8 @@ uint32 ManastormGreedyDemon::SelectLootItem(
         for (ManastormGreedyLootCandidate const& candidate :
             pool)
         {
-            if (candidate.ItemLevel <= itemLevelCap)
+            if (candidate.ItemLevel <= itemLevelCap &&
+                IsCandidateAllowedForReleaseStage(candidate.ItemEntry, releaseStage))
             {
                 eligibleWeight +=
                     candidate.Weight;
@@ -918,6 +946,7 @@ uint32 ManastormGreedyDemon::SelectLootItem(
         pool)
     {
         if (candidate.ItemLevel > itemLevelCap ||
+            !IsCandidateAllowedForReleaseStage(candidate.ItemEntry, releaseStage) ||
             (useLevelWindow &&
              !inLevelWindow(candidate)))
         {

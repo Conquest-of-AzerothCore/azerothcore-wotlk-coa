@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Brute Strength raises Physical crit damage and Flesh Hook/Chains of Malice/Chainwhip range (#1092)",
-  "contract": "Brute Strength 680723 reads 'Increases your critical damage dealt with Physical attacks by 10% and increases the range of Flesh Hook, Chains of Malice, and Chainwhip by 5 yds' (bindmysoul.com/conquest/talents.normalized.json, fetchedAt 2026-07-22T23:10:31.369Z). Effect 0 is the native aura 163 (SPELL_AURA_MOD_CRIT_DAMAGE_BONUS), MiscValue 1 (SPELL_SCHOOL_MASK_NORMAL), BasePoints 10. Unit::SpellCriticalDamageBonus (Unit.cpp) doubles a melee-class spell's base damage into crit_bonus, applies the 10% via AddPct(crit_bonus, crit_mod) on that doubled total, then unconditionally subtracts and re-adds the base damage around the unrelated SPELLMOD_CRIT_DAMAGE_BONUS ApplySpellMod call before returning crit_bonus itself (not crit_bonus-damage) - so a probe of 1000 base damage returns 2000 at baseline (2x1000, no crit_mod) and 2200 with the 10% bonus (2000*1.10), a 1.10 ratio on the raw metric (CoAGameplayTest.cpp's spell_critical_damage metric returns this value directly). Effect 1 is aura 107 (SPELL_AURA_ADD_FLAT_MODIFIER), MiscValue 5 (SPELLMOD_RANGE), BasePoints 5, classmask (4718592,0,1) combining Flesh Hook's (500020) dword2 bit0, Chains of Malice's (803185) dword0 bit22, and Chainwhip's (800081) dword0 bit19. At level 60 the owned Flesh Hook rank is 501490, the owned Chainwhip rank is 503365, and Chains of Malice (803185) and Infernal Strike's owned rank 501518 have no level-scaled chain (AscensionSpellProgressionData.h).",
+  "contract": "Brute Strength 680723 reads 'Increases your critical damage dealt with Physical attacks by 10% and increases the range of Flesh Hook, Chains of Malice, and Chainwhip by 5 yds' (bindmysoul.com/conquest/talents.normalized.json, fetchedAt 2026-07-22T23:10:31.369Z). Effect 0 is the native aura 163 (SPELL_AURA_MOD_CRIT_DAMAGE_BONUS), MiscValue 1 (SPELL_SCHOOL_MASK_NORMAL), BasePoints 10. Unit::SpellCriticalDamageBonus scales only the 100% critical bonus portion of a melee-class spell (1000 on a 1000 base) by +10% (to 1100), returning 2000 at baseline and 2100 with the 10% bonus (a 1.05 ratio on spell_critical_damage). Effect 1 is aura 107 (SPELL_AURA_ADD_FLAT_MODIFIER), MiscValue 5 (SPELLMOD_RANGE), BasePoints 5, classmask (4718592,0,1) combining Flesh Hook's (500020) dword2 bit0, Chains of Malice's (803185) dword0 bit22, and Chainwhip's (800081) dword0 bit19. At level 60 the owned Flesh Hook rank is 501490, the owned Chainwhip rank is 503365, and Chains of Malice (803185) and Infernal Strike's owned rank 501518 have no level-scaled chain (AscensionSpellProgressionData.h).",
   "timeout_ms": 90000,
   "players": [
     {
@@ -39,9 +39,9 @@
       "actor": "knight", "metric": "aura", "spell": 680723, "equals": 1
     },
     {
-      "action": "assert", "label": "CONTRACT: Sever's crit-damage bonus scales as +10% of the doubled crit total",
+      "action": "assert", "label": "CONTRACT: Sever's crit-damage scales the 100% crit bonus by +10% (2000 -> 2100)",
       "actor": "knight", "metric": "spell_critical_damage", "spell": 501505, "target": "dummy",
-      "ratio_to": "critdmg_before", "min": 1.08, "max": 1.12
+      "ratio_to": "critdmg_before", "min": 1.04, "max": 1.06
     },
     {
       "action": "assert", "label": "CONTRACT: Flesh Hook's range rises by 5 yds",

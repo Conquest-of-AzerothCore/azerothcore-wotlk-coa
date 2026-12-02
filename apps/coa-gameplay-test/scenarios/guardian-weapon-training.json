@@ -147,7 +147,7 @@
       "spell": 800311,
       "target": "enemy",
       "ratio_to": "s704515_critical",
-      "equals": 1.05
+      "equals": 1.025
     },
     {
       "action": "equip",
@@ -233,7 +233,7 @@
       "spell": 800311,
       "target": "enemy",
       "ratio_to": "s704515_critical",
-      "equals": 1.05
+      "equals": 1.025
     },
     {
       "action": "unlearn",
@@ -369,7 +369,7 @@
       "spell": 800311,
       "target": "enemy",
       "ratio_to": "s707818_critical",
-      "equals": 1.1
+      "equals": 1.05
     },
     {
       "action": "equip",
@@ -455,7 +455,7 @@
       "spell": 800311,
       "target": "enemy",
       "ratio_to": "s707818_critical",
-      "equals": 1.1
+      "equals": 1.05
     },
     {
       "action": "unlearn",
@@ -591,7 +591,7 @@
       "spell": 800311,
       "target": "enemy",
       "ratio_to": "s712474_critical",
-      "equals": 1.15
+      "equals": 1.075
     },
     {
       "action": "equip",
@@ -677,7 +677,7 @@
       "spell": 800311,
       "target": "enemy",
       "ratio_to": "s712474_critical",
-      "equals": 1.15
+      "equals": 1.075
     },
     {
       "action": "unlearn",

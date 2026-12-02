@@ -2,9 +2,11 @@ from functools import lru_cache
 import hashlib
 import json
 from pathlib import Path
+import re
 from typing import Mapping
 
-from tooltip import BONUS_HEALING, SKILL_PER_LEVEL, TOKEN_READS, CasterStats
+from tooltip import (BONUS_HEALING, BONUS_HEALING_READER, DAMAGE_MULTIPLIER_READER, MAX_MANA_VARIABLE,
+                     SKILL_PER_LEVEL, TOKEN_READS, CasterStats)
 
 CLASSES_DIR = Path(__file__).resolve().parent / 'classes'
 FIXTURE_CLASSES_DIR = Path(__file__).resolve().parent / 'fixtures' / 'classes'
@@ -15,6 +17,11 @@ UNBOUNDED = 10**15
 SPELL_POWER_SCHOOLS = range(1, 7)
 STATS = range(5)
 CASTER = 'caster'
+POWER_MANA = 0
+MAX_MANA_LABEL = 'max_power 0'
+MAX_MANA_TOKEN = re.compile(r'\$' + MAX_MANA_VARIABLE + r'(?![0-9])')
+BONUS_HEALING_TOKEN = re.compile(r'\$(?:BH|bh)(?![0-9A-Za-z])')
+TOOLTIP_READERS = (BONUS_HEALING_READER, DAMAGE_MULTIPLIER_READER)
 DISPEL_TYPE_NAMES = {1: 'magic', 2: 'curse', 3: 'disease', 4: 'poison'}
 EQUIPMENT_SLOT_MAIN_HAND = 15
 EQUIPMENT_SLOT_OFF_HAND = 16
@@ -466,15 +473,33 @@ def healing_power_steps(class_file: dict) -> list[dict]:
 
 def measured_bonus_healing(measured: Mapping[str, float], class_file: dict) -> float | None:
     if BONUS_HEALING not in token_reads(class_file):
-        return None
+        return measured.get(bonus_healing_label(class_file))
     reads = {measured.get(healing_power_label(school)) for school in SPELL_POWER_SCHOOLS}
     return None if None in reads or len(reads) != 1 else float(reads.pop())
+
+
+def tooltip_readers(class_file: dict) -> dict[str, dict]:
+    readers = {}
+    for entry in class_file.get('tooltip_readers', []):
+        token = entry.get('token')
+        if token not in TOOLTIP_READERS or token in readers:
+            raise ValueError(f'tooltip_readers: token {token!r} is not one of {TOOLTIP_READERS} or is listed twice')
+        if token == BONUS_HEALING_READER and entry.get('school') not in SPELL_POWER_SCHOOLS:
+            raise ValueError(f'tooltip_readers: {BONUS_HEALING_READER} needs a school from 1 to 6, '
+                             f'not {entry.get("school")!r}')
+        readers[token] = entry
+    return readers
+
+
+def bonus_healing_label(class_file: dict) -> str | None:
+    entry = tooltip_readers(class_file).get(BONUS_HEALING_READER)
+    return None if entry is None else f'healing_power {entry["school"]}'
 
 
 def character_of(class_file: dict, skills: dict[int, float]) -> dict:
     return {'level': class_file['level'], 'skills': skills, 'weapon_subclass': weapon_subclass(class_file),
             'race': class_file.get('race'), 'class_id': class_file.get('class_id'),
-            'token_reads': token_reads(class_file)}
+            'token_reads': token_reads(class_file), 'readers': frozenset(tooltip_readers(class_file))}
 
 
 def caster_stats_from(measured: Mapping[str, float], class_file: dict,
@@ -487,5 +512,20 @@ def caster_stats_from(measured: Mapping[str, float], class_file: dict,
         sp_by_school={school: measured[spell_power_label(school)] for school in SPELL_POWER_SCHOOLS},
         stats={stat: measured[stat_label(stat)] for stat in STATS},
         known_spells=known_spells,
+        max_mana=measured.get(MAX_MANA_LABEL),
         bonus_healing=measured_bonus_healing(measured, class_file),
         **character_of(class_file, skills))
+
+
+def max_mana_steps(texts) -> list[dict]:
+    if not any(MAX_MANA_TOKEN.search(text) for text in texts):
+        return []
+    return [measurement(MAX_MANA_LABEL, CASTER, 'max_power', power=POWER_MANA)]
+
+
+def bonus_healing_steps(class_file: dict, texts) -> list[dict]:
+    label = bonus_healing_label(class_file)
+    if label is None or not any(BONUS_HEALING_TOKEN.search(text) for text in texts):
+        return []
+    school = tooltip_readers(class_file)[BONUS_HEALING_READER]['school']
+    return [measurement(label, CASTER, 'healing_power', school=school)]

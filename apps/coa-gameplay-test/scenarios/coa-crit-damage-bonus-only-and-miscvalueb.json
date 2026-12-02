@@ -1,0 +1,891 @@
+{
+  "schema": 1,
+  "name": "Crit damage scales bonus only, stacks additively across paths, and honors Aura 163 EffectMiscValueB",
+  "contract": [
+    "Verifies the seven core critical-damage invariants across SpellCriticalDamageBonus, CalculateSpellDamageTaken, and CalculateMeleeDamage:",
+    "1. Magic Aura 163 scales only the 50% bonus portion and stacks additively (Fel Fireball 801312 + Man'ari Teachings 705150 +100% + Elemental Bane 704607 +10%: 1500 -> 2000 -> 2050).",
+    "2. Melee spell Aura 163 scales only the 100% bonus portion and stacks additively (Carve 803715 + 705150 + 704607: 2000 -> 3100).",
+    "3. Conditional crit damage (ASCENSION_CONDITIONAL_CRIT_DAMAGE) stacks additively with Aura 163 (You Cheat, Gul'dan! 705127 +50% above 75% HP + 705150 +100% on Magic 801312: 1500 -> 2250).",
+    "4. Aura 163 EffectMiscValueB (1 << SpellDmgClass) filters strictly: mB=2 (Pious 300943 +150%) affects Magic 801312 (2250) and ignores Melee 803715 (2000) / Ranged 804179 (2000); mB=8 (Heartless 680327 +50%) affects Ranged 804179 (2500) and ignores Melee/Magic; mB=4 (Pestilence of Death 801054 +10%) affects Melee 803715 (2100) and ignores Magic/Ranged.",
+    "5. White melee auto-attacks (CalculateMeleeDamage) use bonus-only additive scaling (705150 + 704607 => 3.10x / 2.00x = 1.55x control) and honor EffectMiscValueB (Pious mB=2 leaves white melee crits at 1.00x).",
+    "6. SPELLMOD_CRIT_DAMAGE_BONUS (Aura 108/15) continues to scale crit_bonus after Aura 163 (Crimson Wraith 504880 +20% + Genocide 560924 +10% on Slaughter 500434: 1000 + 1000 * 1.20 * 1.10 = 2320).",
+    "7. Real forced-crit Slaughter 500434 (DmgClass 2) casts exercise Unit::CalculateSpellDamageTaken's inline melee crit path directly: Pious mB=2 leaves Slaughter crits at 1.00x, 705150 + 704607 stack additively on the 100% bonus to 3.10x / 2.00x = 1.55x, and 504880 + 560924 yield 2.32x / 2.00x = 1.16x."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -8917.41,
+    "y": -115.853,
+    "z": 82.3711,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "felsworn",
+      "race": 1,
+      "class": 14,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "reaper",
+      "race": 1,
+      "class": 30,
+      "level": 60,
+      "allow_regeneration": false,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "melee_crit_rating": 100000,
+      "attack_power": 20000
+    },
+    {
+      "id": "ctrl_melee",
+      "race": 1,
+      "class": 14,
+      "level": 60,
+      "allow_regeneration": false,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "melee_crit_rating": 100000,
+      "attack_power": 10000
+    },
+    {
+      "id": "stacked_melee",
+      "race": 1,
+      "class": 14,
+      "level": 60,
+      "allow_regeneration": false,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "melee_crit_rating": 100000,
+      "attack_power": 10000
+    },
+    {
+      "id": "magic_only_melee",
+      "race": 1,
+      "class": 14,
+      "level": 60,
+      "allow_regeneration": false,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "melee_crit_rating": 100000,
+      "attack_power": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "felsworn",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "d_reaper",
+      "owner": "reaper",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "d_ctrl",
+      "owner": "ctrl_melee",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "d_stack",
+      "owner": "stacked_melee",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "d_magic",
+      "owner": "magic_only_melee",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let actors and scaling settle",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Baseline Magic crit on 1000 base is 1500",
+      "actor": "felsworn",
+      "metric": "spell_critical_damage",
+      "spell": 801312,
+      "target": "dummy",
+      "equals": 1500
+    },
+    {
+      "action": "assert",
+      "label": "Baseline Melee crit on 1000 base is 2000",
+      "actor": "felsworn",
+      "metric": "spell_critical_damage",
+      "spell": 803715,
+      "target": "dummy",
+      "equals": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Baseline Ranged crit on 1000 base is 2000",
+      "actor": "felsworn",
+      "metric": "spell_critical_damage",
+      "spell": 804179,
+      "target": "dummy",
+      "equals": 2000
+    },
+    {
+      "action": "learn",
+      "actor": "felsworn",
+      "spell": 705150
+    },
+    {
+      "action": "assert",
+      "label": "1. Man'ari Teachings (+100% Aura 163) scales Magic crit bonus only (1500 -> 2000)",
+      "actor": "felsworn",
+      "metric": "spell_critical_damage",
+      "spell": 801312,
+      "target": "dummy",
+      "min": 1999,
+      "max": 2001
+    },
+    {
+      "action": "learn",
+      "actor": "felsworn",
+      "spell": 704607
+    },
+    {
+      "action": "assert",
+      "label": "1. Adding Elemental Bane (+10% Aura 163) stacks additively on Magic bonus (1500 -> 2050)",
+      "actor": "felsworn",
+      "metric": "spell_critical_damage",
+      "spell": 801312,
+      "target": "dummy",
+      "min": 2049,
+      "max": 2051
+    },
+    {
+      "action": "assert",
+      "label": "2. Man'ari Teachings + Elemental Bane (+110%) stack additively on Melee bonus (2000 -> 3100)",
+      "actor": "felsworn",
+      "metric": "spell_critical_damage",
+      "spell": 803715,
+      "target": "dummy",
+      "min": 3099,
+      "max": 3101
+    },
+    {
+      "action": "unlearn",
+      "actor": "felsworn",
+      "spell": 704607
+    },
+    {
+      "action": "learn",
+      "actor": "felsworn",
+      "spell": 705127
+    },
+    {
+      "action": "assert",
+      "label": "3. Conditional crit damage (+50% above 75% HP) adds linearly with Aura 163 (+100%) on Magic (2250)",
+      "actor": "felsworn",
+      "metric": "spell_critical_damage",
+      "spell": 801312,
+      "target": "dummy",
+      "min": 2249,
+      "max": 2251
+    },
+    {
+      "action": "unlearn",
+      "actor": "felsworn",
+      "spell": 705127
+    },
+    {
+      "action": "unlearn",
+      "actor": "felsworn",
+      "spell": 705150
+    },
+    {
+      "action": "assert",
+      "label": "Unlearning restores Magic baseline 1500",
+      "actor": "felsworn",
+      "metric": "spell_critical_damage",
+      "spell": 801312,
+      "target": "dummy",
+      "equals": 1500
+    },
+    {
+      "action": "set_aura",
+      "actor": "felsworn",
+      "spell": 300943,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "4a. Pious (mB=2, Magic-only +150%) boosts Magic spell 801312 to 2250",
+      "actor": "felsworn",
+      "metric": "spell_critical_damage",
+      "spell": 801312,
+      "target": "dummy",
+      "min": 2249,
+      "max": 2251
+    },
+    {
+      "action": "assert",
+      "label": "4a. Pious (mB=2) leaves Melee spell 803715 at 2000",
+      "actor": "felsworn",
+      "metric": "spell_critical_damage",
+      "spell": 803715,
+      "target": "dummy",
+      "equals": 2000
+    },
+    {
+      "action": "assert",
+      "label": "4a. Pious (mB=2) leaves Ranged spell 804179 at 2000",
+      "actor": "felsworn",
+      "metric": "spell_critical_damage",
+      "spell": 804179,
+      "target": "dummy",
+      "equals": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "felsworn",
+      "spell": 300943,
+      "stacks": 0
+    },
+    {
+      "action": "learn",
+      "actor": "felsworn",
+      "spell": 680327
+    },
+    {
+      "action": "assert",
+      "label": "4b. Heartless (mB=8, Ranged-only +50%) boosts Ranged spell 804179 to 2500",
+      "actor": "felsworn",
+      "metric": "spell_critical_damage",
+      "spell": 804179,
+      "target": "dummy",
+      "min": 2499,
+      "max": 2501
+    },
+    {
+      "action": "assert",
+      "label": "4b. Heartless (mB=8) leaves Melee spell 803715 at 2000",
+      "actor": "felsworn",
+      "metric": "spell_critical_damage",
+      "spell": 803715,
+      "target": "dummy",
+      "equals": 2000
+    },
+    {
+      "action": "assert",
+      "label": "4b. Heartless (mB=8) leaves Magic spell 801312 at 1500",
+      "actor": "felsworn",
+      "metric": "spell_critical_damage",
+      "spell": 801312,
+      "target": "dummy",
+      "equals": 1500
+    },
+    {
+      "action": "unlearn",
+      "actor": "felsworn",
+      "spell": 680327
+    },
+    {
+      "action": "set_aura",
+      "actor": "felsworn",
+      "spell": 801054,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "4c. Pestilence of Death (mB=4, Melee-only +10%) boosts Melee spell 803715 to 2100",
+      "actor": "felsworn",
+      "metric": "spell_critical_damage",
+      "spell": 803715,
+      "target": "dummy",
+      "min": 2099,
+      "max": 2101
+    },
+    {
+      "action": "assert",
+      "label": "4c. Pestilence of Death (mB=4) leaves Magic spell 801312 at 1500",
+      "actor": "felsworn",
+      "metric": "spell_critical_damage",
+      "spell": 801312,
+      "target": "dummy",
+      "equals": 1500
+    },
+    {
+      "action": "assert",
+      "label": "4c. Pestilence of Death (mB=4) leaves Ranged spell 804179 at 2000",
+      "actor": "felsworn",
+      "metric": "spell_critical_damage",
+      "spell": 804179,
+      "target": "dummy",
+      "equals": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "felsworn",
+      "spell": 801054,
+      "stacks": 0
+    },
+    {
+      "action": "set_skill",
+      "actor": "reaper",
+      "skill": 229,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "add_item",
+      "actor": "reaper",
+      "item": 15811
+    },
+    {
+      "action": "equip",
+      "actor": "reaper",
+      "item": 15811,
+      "slot": 15
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 500434
+    },
+    {
+      "action": "set_health",
+      "actor": "d_reaper",
+      "value": 5000000
+    },
+    {
+      "action": "wait",
+      "label": "Let reaper weapon and execute health aura state settle",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "6. Baseline Slaughter crit on Reaper is 2000",
+      "actor": "reaper",
+      "metric": "spell_critical_damage",
+      "spell": 500434,
+      "target": "dummy",
+      "equals": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 500363,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 504034,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500434,
+      "target": "d_reaper",
+      "label": "7a. Baseline forced-crit Slaughter cast through CalculateSpellDamageTaken"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "7a. Baseline Slaughter landed as critical hit",
+      "actor": "reaper",
+      "metric": "spell_damage_count",
+      "spell": 500434,
+      "target": "d_reaper",
+      "critical": true,
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "reaper",
+      "metric": "spell_damage_total",
+      "spell": 500434,
+      "target": "d_reaper",
+      "critical": true,
+      "save_as": "slaughter_ctrl"
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 300943,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 500363,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 504034,
+      "stacks": 0
+    },
+    {
+      "action": "set_health",
+      "actor": "d_reaper",
+      "value": 5000000
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500434,
+      "target": "d_reaper",
+      "label": "7b. Slaughter with Pious (mB=2 Magic-only) through CalculateSpellDamageTaken"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "7b. Pious Slaughter hit landed as critical hit",
+      "actor": "reaper",
+      "metric": "spell_damage_count",
+      "spell": 500434,
+      "target": "d_reaper",
+      "critical": true,
+      "equals": 2
+    },
+    {
+      "action": "assert",
+      "label": "7b. Pious (mB=2) leaves Slaughter crit at 1.00x in CalculateSpellDamageTaken",
+      "actor": "reaper",
+      "metric": "spell_damage_total",
+      "spell": 500434,
+      "target": "d_reaper",
+      "critical": true,
+      "relative_to": "slaughter_ctrl",
+      "ratio_to": "slaughter_ctrl",
+      "min": 0.97,
+      "max": 1.03
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 300943,
+      "stacks": 0
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 705150
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 704607
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 500363,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 504034,
+      "stacks": 0
+    },
+    {
+      "action": "set_health",
+      "actor": "d_reaper",
+      "value": 5000000
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "snapshot",
+      "actor": "reaper",
+      "metric": "spell_damage_total",
+      "spell": 500434,
+      "target": "d_reaper",
+      "critical": true,
+      "save_as": "slaughter_before_stack"
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500434,
+      "target": "d_reaper",
+      "label": "7c. Slaughter with 705150 + 704607 (+110% Aura 163) through CalculateSpellDamageTaken"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "7c. Stacked Aura 163 Slaughter hit landed as critical hit",
+      "actor": "reaper",
+      "metric": "spell_damage_count",
+      "spell": 500434,
+      "target": "d_reaper",
+      "critical": true,
+      "equals": 3
+    },
+    {
+      "action": "assert",
+      "label": "7c. Additive Aura 163 (+110%) yields 3.10x/2.00x = 1.55x in CalculateSpellDamageTaken",
+      "actor": "reaper",
+      "metric": "spell_damage_total",
+      "spell": 500434,
+      "target": "d_reaper",
+      "critical": true,
+      "relative_to": "slaughter_before_stack",
+      "ratio_to": "slaughter_ctrl",
+      "min": 1.52,
+      "max": 1.58
+    },
+    {
+      "action": "unlearn",
+      "actor": "reaper",
+      "spell": 705150
+    },
+    {
+      "action": "unlearn",
+      "actor": "reaper",
+      "spell": 704607
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 705150,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 704607,
+      "stacks": 0
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "7c. Unlearning 705150/704607 restores Slaughter crit bonus baseline 2000",
+      "actor": "reaper",
+      "metric": "spell_critical_damage",
+      "spell": 500434,
+      "target": "dummy",
+      "equals": 2000
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 504880
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 560924
+    },
+    {
+      "action": "assert",
+      "label": "6. Crimson Wraith (+20% Aura 163) + Genocide (+10% Aura 108/15) on Slaughter gives 2320",
+      "actor": "reaper",
+      "metric": "spell_critical_damage",
+      "spell": 500434,
+      "target": "dummy",
+      "min": 2319,
+      "max": 2321
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 500363,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 504034,
+      "stacks": 0
+    },
+    {
+      "action": "set_health",
+      "actor": "d_reaper",
+      "value": 5000000
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "snapshot",
+      "actor": "reaper",
+      "metric": "spell_damage_total",
+      "spell": 500434,
+      "target": "d_reaper",
+      "critical": true,
+      "save_as": "slaughter_before_mod"
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500434,
+      "target": "d_reaper",
+      "label": "7d. Slaughter with 504880 (+20% Aura 163) + 560924 (+10% Aura 108/15) through CalculateSpellDamageTaken"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "7d. Post-aura SPELLMOD_CRIT_DAMAGE_BONUS Slaughter hit landed as critical hit",
+      "actor": "reaper",
+      "metric": "spell_damage_count",
+      "spell": 500434,
+      "target": "d_reaper",
+      "critical": true,
+      "equals": 4
+    },
+    {
+      "action": "assert",
+      "label": "7d. 504880 + 560924 give 2.32x/2.00x = 1.16x in CalculateSpellDamageTaken",
+      "actor": "reaper",
+      "metric": "spell_damage_total",
+      "spell": 500434,
+      "target": "d_reaper",
+      "critical": true,
+      "relative_to": "slaughter_before_mod",
+      "ratio_to": "slaughter_ctrl",
+      "min": 1.14,
+      "max": 1.18
+    },
+    {
+      "action": "set_skill",
+      "actor": "ctrl_melee",
+      "skill": 43,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "add_item",
+      "actor": "ctrl_melee",
+      "item": 601001
+    },
+    {
+      "action": "equip",
+      "actor": "ctrl_melee",
+      "item": 601001,
+      "slot": 15
+    },
+    {
+      "action": "set_skill",
+      "actor": "stacked_melee",
+      "skill": 43,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "add_item",
+      "actor": "stacked_melee",
+      "item": 601001
+    },
+    {
+      "action": "equip",
+      "actor": "stacked_melee",
+      "item": 601001,
+      "slot": 15
+    },
+    {
+      "action": "set_skill",
+      "actor": "magic_only_melee",
+      "skill": 43,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "add_item",
+      "actor": "magic_only_melee",
+      "item": 601001
+    },
+    {
+      "action": "equip",
+      "actor": "magic_only_melee",
+      "item": 601001,
+      "slot": 15
+    },
+    {
+      "action": "learn",
+      "actor": "stacked_melee",
+      "spell": 705150
+    },
+    {
+      "action": "learn",
+      "actor": "stacked_melee",
+      "spell": 704607
+    },
+    {
+      "action": "set_aura",
+      "actor": "magic_only_melee",
+      "spell": 300943,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "label": "Let equipped weapons and auras settle",
+      "ms": 1500
+    },
+    {
+      "action": "attack_until_swings",
+      "actor": "ctrl_melee",
+      "target": "d_ctrl",
+      "swings": 3,
+      "timeout_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "5. Control swings all landed as non-glancing critical hits",
+      "actor": "ctrl_melee",
+      "metric": "melee_damage_count",
+      "hand": 0,
+      "critical": true,
+      "glancing": false,
+      "blocked": false,
+      "equals": 3
+    },
+    {
+      "action": "snapshot",
+      "actor": "ctrl_melee",
+      "metric": "melee_damage_total",
+      "hand": 0,
+      "critical": true,
+      "glancing": false,
+      "blocked": false,
+      "save_as": "ctrl_swing_crits"
+    },
+    {
+      "action": "attack_until_swings",
+      "actor": "stacked_melee",
+      "target": "d_stack",
+      "swings": 3,
+      "timeout_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "5. Stacked swings all landed as non-glancing critical hits",
+      "actor": "stacked_melee",
+      "metric": "melee_damage_count",
+      "hand": 0,
+      "critical": true,
+      "glancing": false,
+      "blocked": false,
+      "equals": 3
+    },
+    {
+      "action": "assert",
+      "label": "5a. White melee crits with 705150 (+100%) + 704607 (+10%) deal 3.10/2.00 = 1.55x control",
+      "actor": "stacked_melee",
+      "metric": "melee_damage_total",
+      "hand": 0,
+      "critical": true,
+      "glancing": false,
+      "blocked": false,
+      "ratio_to": "ctrl_swing_crits",
+      "min": 1.53,
+      "max": 1.57
+    },
+    {
+      "action": "attack_until_swings",
+      "actor": "magic_only_melee",
+      "target": "d_magic",
+      "swings": 3,
+      "timeout_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "5. Pious-buffed swings all landed as non-glancing critical hits",
+      "actor": "magic_only_melee",
+      "metric": "melee_damage_count",
+      "hand": 0,
+      "critical": true,
+      "glancing": false,
+      "blocked": false,
+      "equals": 3
+    },
+    {
+      "action": "assert",
+      "label": "5b. Pious (mB=2, Magic-only) leaves white melee crits at 1.00x control",
+      "actor": "magic_only_melee",
+      "metric": "melee_damage_total",
+      "hand": 0,
+      "critical": true,
+      "glancing": false,
+      "blocked": false,
+      "ratio_to": "ctrl_swing_crits",
+      "min": 0.98,
+      "max": 1.02
+    }
+  ]
+}

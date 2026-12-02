@@ -6,7 +6,8 @@ from behaviours import (CAST_SETTLE_MS, MECHANIC_DR_RESET_MS, MECHANIC_GAP_MARGI
                         STRIKER_HEALTH, CastAppliesAuraSpec, NotModelled, ally_group_steps, ally_players,
                         behaviour_entry, cast_applies_aura_creature, cast_applies_aura_distance,
                         cast_applies_aura_entry_text, cast_applies_aura_player, cast_applies_aura_spec,
-                        cast_gate_power_step, cast_applies_aura_steps, duration_refresh_spec, duration_spec,
+                        cast_applies_aura_target_auras_text, cast_gate_power_step, cast_applies_aura_steps,
+                        duration_refresh_spec, duration_spec,
                         extra_cast_setup, extra_cast_steps, dummy_placement_text, mechanic_duration_spec, prose_rule)
 from hits import MAIN_HAND, MAX_ACCELERATED_SCENARIO_MS, UNMODELLED, creature_fixture, records_of, timed
 from procs import swing_interval
@@ -320,6 +321,7 @@ def cast_applies_aura_expiry(class_file: dict, entry: dict) -> tuple[dict, list[
                     f'absent {arms[0].after_margin_ms} ms after it; cast again {changed}, it is '
                     f'present {arms[1].before_margin_ms} ms before the stated {spec.expected_ms:g} ms end and absent '
                     f'{arms[1].after_margin_ms} ms after it, each timed from its cast.')
+    contract += cast_applies_aura_target_auras_text(spec)
     scenario = expiry_scenario_shell(
         class_file, f'Conformance {class_file["name"]} {spec.name} {spec.spell} behaviour expiry', contract, steps)
     scenario['players'] = [cast_applies_aura_player(class_file, spec)] + ally_players(class_file, {spec.cast_target})

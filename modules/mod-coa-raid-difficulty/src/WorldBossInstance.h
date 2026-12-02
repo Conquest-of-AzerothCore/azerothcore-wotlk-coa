@@ -152,7 +152,10 @@ namespace coa_world_boss_instance
             Creature* boss = unit->ToCreature();
             if (!boss || boss->GetEntry() != _config.bossEntry || boss->GetMapId() != _config.bossMap)
                 return;
-            uint32 const raid = boss->GetMap()->GetPlayersCountExceptGMs();
+            Map* map = boss->FindMap();
+            if (!map || map->IsScriptedPrivateInstance())
+                return;
+            uint32 const raid = map->GetPlayersCountExceptGMs();
             if (LootTemplate const* loot = LootTemplates_Creature.GetLootFor(boss->GetCreatureTemplate()->lootid))
             {
                 Player const* looter = boss->GetLootRecipient();
@@ -160,9 +163,9 @@ namespace coa_world_boss_instance
                     loot->Process(boss->loot, LootTemplates_Creature, boss->GetLootMode(), looter, NORMAL_GROUP);
             }
             std::string const sender = _config.boss;
-            InstanceMap* instance = boss->GetMap()->ToInstanceMap();
+            InstanceMap* instance = map->ToInstanceMap();
             InstanceSave* save = instance ? sInstanceSaveMgr->GetInstanceSave(instance->GetInstanceId()) : nullptr;
-            boss->GetMap()->DoForAllPlayers([&sender, save](Player* player)
+            map->DoForAllPlayers([&sender, save](Player* player)
             {
                 if (save)
                 {

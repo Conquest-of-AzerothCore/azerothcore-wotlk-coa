@@ -36,6 +36,7 @@
 #include "LocalLevelScaling.h"
 #include "Log.h"
 #include "LootMgr.h"
+#include "Map.h"
 #include "ObjectMgr.h"
 #include "Opcodes.h"
 #include "Pet.h"
@@ -346,6 +347,8 @@ void Creature::AddToWorld()
         Motion_Initialize();
 
         GetMap()->GetObjectsStore().Insert<Creature>(GetGUID(), this);
+        if (GetMap()->IsScriptedPrivateInstance())
+            m_LootMode = 0;
         if (m_spawnId)
         {
             GetMap()->GetCreatureBySpawnIdStore().insert(std::make_pair(m_spawnId, this));
@@ -1358,6 +1361,36 @@ Group* Creature::GetLootRecipientGroup() const
     if (!m_lootRecipientGroup)
         return nullptr;
     return sGroupMgr->GetGroupByGUID(m_lootRecipientGroup);
+}
+
+void Creature::SetLootMode(uint16 lootMode)
+{
+    if (Map const* map = FindMap(); map && map->IsScriptedPrivateInstance())
+    {
+        m_LootMode = 0;
+        return;
+    }
+    m_LootMode = lootMode;
+}
+
+void Creature::AddLootMode(uint16 lootMode)
+{
+    if (Map const* map = FindMap(); map && map->IsScriptedPrivateInstance())
+    {
+        m_LootMode = 0;
+        return;
+    }
+    m_LootMode |= lootMode;
+}
+
+void Creature::ResetLootMode()
+{
+    if (Map const* map = FindMap(); map && map->IsScriptedPrivateInstance())
+    {
+        m_LootMode = 0;
+        return;
+    }
+    m_LootMode = LOOT_MODE_DEFAULT;
 }
 
 void Creature::SetLootRecipient(Unit* unit, bool withGroup)

@@ -484,7 +484,7 @@ def write_fixture(directory: Path, spells: dict[int, dict], variables: dict[int,
         for name, value in fields.items():
             if name in ('Description[enUS]', 'ToolTip[enUS]'):
                 struct.pack_into('<I', row, offsets[name], strings.add(value))
-            elif name.startswith('EffectRealPointsPerLevel'):
+            elif name.startswith(('EffectRealPointsPerLevel', 'EffectDamageMultiplier')):
                 struct.pack_into('<f', row, offsets[name], value)
             else:
                 struct.pack_into('<i', row, offsets[name], value)
@@ -566,10 +566,14 @@ FIXTURE_SPELLS = {
          'EffectChainTarget[0]': 4},
     85: {'Description[enUS]': 'Heals for ${$m1+$bh*0.5}, ${$m1+$BH*0.5}, and ${$m1+$Bh*0.5}.',
          'EffectBasePoints[0]': 99, 'EffectDieSides[0]': 1},
-    86: {'Description[enUS]': 'Revives with $q1 mana, $87q2%, ${$q1/10} and $q; hits $x targets within $a yds '
-                              'and $87a yds, $n charges. $?a90[|cffffffff][|cffff3232]Coloured|r.',
+    86: {'Description[enUS]': 'Strikes for ${$m1+$POWER1*0.1}, ${$POWER1*.45} and ${$m1+$power1*0.1}.',
+         'EffectBasePoints[0]': 99, 'EffectDieSides[0]': 1},
+    87: {'Description[enUS]': 'Each bounce is reduced by ${($f1-1)*100* -1}%, then ${$86f1*10}, $f1 and ${$F1}.',
+         'EffectBasePoints[0]': 99, 'EffectDieSides[0]': 1, 'EffectDamageMultiplier[0]': 0.75},
+    88: {'Description[enUS]': 'Revives with $q1 mana, $89q2%, ${$q1/10} and $q; hits $x targets within $a yds '
+                              'and $89a yds, $n charges. $?a90[|cffffffff][|cffff3232]Coloured|r.',
          'EffectMiscValue[0]': 1030, 'EffectChainTarget[0]': 3, 'EffectRadiusIndex[0]': 7, 'ProcCharges': 2},
-    87: {'Description[enUS]': 'Helper.', 'EffectMiscValue[1]': 500, 'EffectRadiusIndex[0]': 7},
+    89: {'Description[enUS]': 'Helper.', 'EffectMiscValue[1]': 500, 'EffectRadiusIndex[0]': 7},
 }
 FIXTURE_VARIABLES = {
     1: '$bonus=${$m1*2+$PL}\r\n',
@@ -811,38 +815,70 @@ class FixtureTooltipTest(unittest.TestCase):
         ])
         self.assertEqual(readout.unreadable, ['${$m1+$Bh*0.5}'])
 
+    def test_power1_reads_the_caster_maximum_mana_only_when_supplied(self):
+        default_readout = read_tooltip(self.dbc, 86, FIXTURE_CASTER)
+        self.assertEqual(default_readout.values, [])
+        self.assertEqual(default_readout.unreadable,
+                         ['${$m1+$POWER1*0.1}', '${$POWER1*.45}', '${$m1+$power1*0.1}'])
+        readout = read_tooltip(self.dbc, 86, replace(FIXTURE_CASTER, max_mana=1000.0))
+        self.assertEqual(readout.values, [
+            Displayed('${$m1+$POWER1*0.1}', 200.0, 0, 'flat', 86),
+            Displayed('${$POWER1*.45}', 450.0, None, 'flat', None),
+        ])
+        self.assertEqual(readout.unreadable, ['${$m1+$power1*0.1}'])
+        richer = read_tooltip(self.dbc, 86, replace(FIXTURE_CASTER, max_mana=2000.0))
+        self.assertEqual([shown.value for shown in richer.values], [300.0, 900.0])
+
+    def test_damage_multiplier_reads_effect_damage_multiplier_only_for_an_opted_in_caster(self):
+        default_readout = read_tooltip(self.dbc, 87, FIXTURE_CASTER)
+        self.assertEqual(default_readout.values, [])
+        self.assertEqual(default_readout.unreadable, ['${($f1-1)*100* -1}', '${$86f1*10}', '$f1', '${$F1}'])
+        readout = read_tooltip(self.dbc, 87, replace(FIXTURE_CASTER, readers=frozenset({'f'})))
+        self.assertEqual(readout.values, [
+            Displayed('${($f1-1)*100* -1}', 25.0, None, 'percent', None),
+            Displayed('${$86f1*10}', 0.0, None, 'flat', None),
+        ])
+        self.assertEqual(readout.unreadable, ['$f1', '${$F1}'])
+
+    def test_damage_multiplier_follows_the_records(self):
+        spells = {**FIXTURE_SPELLS, 87: {**FIXTURE_SPELLS[87], 'EffectDamageMultiplier[0]': 0.5}}
+        with tempfile.TemporaryDirectory() as directory:
+            write_fixture(Path(directory), spells, FIXTURE_VARIABLES)
+            readout = read_tooltip(DataSet(Path(directory)), 87, replace(FIXTURE_CASTER, readers=frozenset({'f'})))
+        self.assertEqual(readout.values[0].value, 50.0)
+
 
     def test_client_token_reads_stay_unreadable_without_the_class_switches(self):
-        readout = read_tooltip(self.dbc, 86, FIXTURE_CASTER)
+        readout = read_tooltip(self.dbc, 88, FIXTURE_CASTER)
         self.assertEqual(readout.values, [])
         self.assertEqual(readout.unreadable, [
-            '$q1', '$87q2', '${$q1/10}', '$q', '$x', '$a', '$87a', '$n',
+            '$q1', '$89q2', '${$q1/10}', '$q', '$x', '$a', '$89a', '$n',
             '$?a90[|cffffffff][|cffff3232] [$?a90[|cffffffff][|cffff3232] uses an unhandled $? operator (only a '
             'single sN/SN atom is read)]'])
 
     def test_client_token_reads_follow_the_class_switches(self):
         reader = replace(FIXTURE_CASTER, token_reads=frozenset(TOKEN_READS))
-        readout = read_tooltip(self.dbc, 86, reader)
+        readout = read_tooltip(self.dbc, 88, reader)
         self.assertEqual(readout.values, [
             Displayed('$q1', 1030.0, None, 'misc_value', None),
-            Displayed('$87q2', 500.0, None, 'misc_value', None),
+            Displayed('$89q2', 500.0, None, 'misc_value', None),
             Displayed('${$q1/10}', 103.0, None, 'flat', None),
             Displayed('$q', 1030.0, None, 'misc_value', None),
             Displayed('$x', 3.0, None, 'count', None),
-            Displayed('$a', 8.0, 0, 'radius_yards', 86),
-            Displayed('$87a', 8.0, None, 'radius_yards', 87),
+            Displayed('$a', 8.0, 0, 'radius_yards', 88),
+            Displayed('$89a', 8.0, None, 'radius_yards', 89),
             Displayed('$n', 2.0, None, 'count', None),
         ])
         self.assertEqual(readout.unreadable, [])
 
     def test_each_client_token_read_is_its_own_switch(self):
         misc_only = replace(FIXTURE_CASTER, token_reads=frozenset({'misc_value'}))
-        readout = read_tooltip(self.dbc, 86, misc_only)
-        self.assertEqual([value.text for value in readout.values], ['$q1', '$87q2', '${$q1/10}'])
-        self.assertEqual(readout.unreadable[:5], ['$q', '$x', '$a', '$87a', '$n'])
+        readout = read_tooltip(self.dbc, 88, misc_only)
+        self.assertEqual([value.text for value in readout.values], ['$q1', '$89q2', '${$q1/10}'])
+        self.assertEqual(readout.unreadable[:5], ['$q', '$x', '$a', '$89a', '$n'])
         chain_only = replace(FIXTURE_CASTER, token_reads=frozenset({'chain_targets', 'first_effect'}))
-        readout = read_tooltip(self.dbc, 86, chain_only)
-        self.assertEqual([value.text for value in readout.values], ['$x', '$a', '$87a'])
+        readout = read_tooltip(self.dbc, 88, chain_only)
+        self.assertEqual([value.text for value in readout.values], ['$x', '$a', '$89a'])
 
     def test_a_conditional_with_a_number_in_a_branch_is_not_numberless(self):
         reader = replace(FIXTURE_CASTER, token_reads=frozenset({'numberless_conditionals'}))
@@ -851,6 +887,7 @@ class FixtureTooltipTest(unittest.TestCase):
         self.assertEqual(readout.values, [])
         self.assertEqual(len(readout.unreadable), 1)
         self.assertEqual(tooltip.read('Deals $?a90[|cffffffff][]damage.'), Readout([], []))
+
 
 class StreamedTextTests(unittest.TestCase):
     def updates(self, files: dict[str, str]) -> Path:

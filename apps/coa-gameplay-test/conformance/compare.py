@@ -171,7 +171,6 @@ PER_LEVEL_ROUNDING = 'per_level_rounding'
 PER_LEVEL_UNMODELLED = 'per-level truncation, engine computation not modelled'
 PER_LEVEL_TERM_TOLERANCE = 1e-3
 CRITICAL_DAMAGE_BASE = 1000
-DIRECT_CRIT_DAMAGE_AURA = 163
 DURATION_KIND = 'duration_ms'
 PASSIVE_METRIC = 'metric'
 STACKED_SAME = 'stacked_same'
@@ -3193,8 +3192,6 @@ def delta_readings(manifest: dict, run: Run, model: dict, before: float, value: 
     if relation == 'haste':
         return [DeltaReading('divides', before * 100 / (100 + value) - before, f'after = before / (1 {value:+g}%)')]
     if relation == 'crit_damage':
-        if model.get('aura') == DIRECT_CRIT_DAMAGE_AURA:
-            return [DeltaReading('whole', before * value / 100, f'the whole critical hit x (1 {value:+g}%)')]
         return [DeltaReading('bonus', (before - CRITICAL_DAMAGE_BASE) * value / 100,
                              f'the critical bonus above the fixed base {CRITICAL_DAMAGE_BASE} x (1 {value:+g}%)')]
     if relation == 'composition':
@@ -5646,7 +5643,7 @@ def crit_rate_hits_needed(control: tuple[float, float], treatment: tuple[float, 
     return math.ceil(Z_99 ** 2 * spread / (band / 100) ** 2)
 
 
-def behaviour_crit_rate_verdict(base: Verdict, run: Run, model: dict) -> Verdict:
+def crit_rate_run_counts(base: Verdict, run: Run, model: dict, part: str = '') -> dict | Verdict:
     counted = {}
     for arm, marks in model['reads'].items():
         found = []
@@ -5658,7 +5655,7 @@ def behaviour_crit_rate_verdict(base: Verdict, run: Run, model: dict) -> Verdict
             found.append(end - start)
         if found[0] < model['minimum_hits']:
             return replace(base, status='insufficient_trials',
-                           explanation=f'{arm}: {found[0]:g} landed hits, fewer than {model["minimum_hits"]}')
+                           explanation=f'{part}{arm}: {found[0]:g} landed hits, fewer than {model["minimum_hits"]}')
         counted[arm] = (found[0], found[1])
     for arm, labels in (model.get('knows') or {}).items():
         for spell, label in labels.items():
@@ -5667,8 +5664,32 @@ def behaviour_crit_rate_verdict(base: Verdict, run: Run, model: dict) -> Verdict
                 return replace(base, explanation=missing_measurement(run, label))
             if known != (spell in model['learned'][arm]):
                 return replace(base, status='unmeasured',
-                               explanation=f'{arm} arm: knows_spell {spell} reads {known:g}, against '
+                               explanation=f'{part}{arm} arm: knows_spell {spell} reads {known:g}, against '
                                            f'{int(spell in model["learned"][arm])} for its arm-learned spells')
+    return counted
+
+
+def behaviour_crit_rate_pooled_verdict(base: Verdict, runs: list[Run], model: dict) -> Verdict:
+    counted = {}
+    for index, run in enumerate(runs):
+        found = crit_rate_run_counts(base, run, model, f'part {index + 1}: ' if len(runs) > 1 else '')
+        if isinstance(found, Verdict):
+            return found
+        for arm, (hits, crits) in found.items():
+            summed = counted.get(arm, (0, 0))
+            counted[arm] = (summed[0] + hits, summed[1] + crits)
+    verdict = crit_rate_counted_verdict(base, counted, model)
+    if len(runs) == 1:
+        return verdict
+    return replace(verdict, explanation=f'{verdict.explanation}; {len(runs)} parts summed per arm before the judge',
+                   detail={**(verdict.detail or {}), 'parts': len(runs)})
+
+
+def behaviour_crit_rate_verdict(base: Verdict, run: Run, model: dict) -> Verdict:
+    return behaviour_crit_rate_pooled_verdict(base, [run], model)
+
+
+def crit_rate_counted_verdict(base: Verdict, counted: dict, model: dict) -> Verdict:
     control, treatment = counted['control'], counted['treatment']
     if 'treatment_share' in model:
         return crit_rate_share_verdict(base, control, treatment, float(model['treatment_share']))
@@ -6491,7 +6512,7 @@ def rule_only_labels(manifest: dict) -> set[str]:
     return {label for label, only in found.items() if only}
 
 
-POOLED_CHECKS = frozenset({BEHAVIOUR_HIT_RATIO, BEHAVIOUR_TAKEN_HIT})
+POOLED_CHECKS = frozenset({BEHAVIOUR_HIT_RATIO, BEHAVIOUR_TAKEN_HIT, BEHAVIOUR_CRIT_RATE})
 
 
 def pooled_parts(check: str, model: dict | None) -> bool:
@@ -6583,6 +6604,7 @@ def evaluate(manifest_path: Path, results_dir: Path, *, tooltips: TooltipSource 
         present = [run for _, run, _ in parts if run is not None]
         kind_pooled = kind_pooled_judge((expectation.model or {}).get('kind'))
         pooled_judge = (behaviour_hit_ratio_verdict if expectation.check == BEHAVIOUR_HIT_RATIO
+                        else behaviour_crit_rate_pooled_verdict if expectation.check == BEHAVIOUR_CRIT_RATE
                         else kind_pooled if kind_pooled
                         else behaviour_taken_rate_verdict)
         verdict = (pooled_judge(base, present, expectation.model)

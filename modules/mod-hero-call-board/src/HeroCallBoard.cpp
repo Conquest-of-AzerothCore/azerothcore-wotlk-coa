@@ -451,7 +451,8 @@ private:
     // The classic raids' last encounters have no usable dungeon encounter data here, so the final bosses are listed.
     static void CreditRaidLeader(Player* killer, Creature* killed)
     {
-        if (!enabled.load() || !killed->GetMap()->IsRaid()
+        Map const* map = killed ? killed->FindMap() : nullptr;
+        if (!enabled.load() || !map || !map->IsRaid() || map->IsScriptedPrivateInstance()
             || std::find(FinalRaidBosses.begin(), FinalRaidBosses.end(), killed->GetEntry()) == FinalRaidBosses.end())
             return;
 

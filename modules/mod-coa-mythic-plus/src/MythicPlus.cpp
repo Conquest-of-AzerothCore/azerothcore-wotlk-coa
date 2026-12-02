@@ -72,6 +72,7 @@
 #include "AscensionDungeonRelease.h"
 #include "AscensionSpecLoot.h"
 #include "CoADungeonCompletion.h"
+#include "CoADungeonTuning.h"
 #include "CoAEconomyLog.h"
 #include "SpellAuras.h"
 #include "SpellMgr.h"
@@ -755,10 +756,38 @@ namespace
         uint32 cacheCap = 0;
     };
 
+    int64 DaysFromCivil(int32 year, uint32 month, uint32 day)
+    {
+        year -= month <= 2;
+        int32 const era = (year >= 0 ? year : year - 399) / 400;
+        uint32 const yoe = uint32(year - era * 400);
+        uint32 const doy = (153 * (month + (month > 2 ? -3 : 9)) + 2) / 5 + day - 1;
+        uint32 const doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
+        return int64(era) * 146097 + int64(doe) - 719468;
+    }
+
+    uint32 CalendarWeekToCapWeek(uint32 calendarWeek)
+    {
+        uint32 const week = calendarWeek / 100;
+        int32 const year = 2000 + int32(calendarWeek % 100);
+        if (!week || week > 53)
+            return 0;
+        auto firstMonday = [](int32 isoYear)
+        {
+            int64 const january4 = DaysFromCivil(isoYear, 1, 4);
+            return january4 - (january4 + 3) % 7;
+        };
+        int64 const tuesday = firstMonday(year) + int64(week - 1) * 7 + 1;
+        if (tuesday >= firstMonday(year + 1))
+            return 0;
+        return uint32((tuesday - 5) / 7);
+    }
+
     uint32 CapStartWeek()
     {
         if (uint32 const configured = sConfigMgr->GetOption<uint32>("MythicPlus.Caps.StartWeek", 0))
-            return std::min(configured, CurrentWeek());
+            if (uint32 const week = CalendarWeekToCapWeek(configured))
+                return std::min(week, CurrentWeek());
         if (QueryResult result = CharacterDatabase.Query("SELECT MIN(week) FROM coa_mythic_weekly"))
             if (!(*result)[0].IsNull())
                 return std::min((*result)[0].Get<uint32>(), CurrentWeek());
@@ -1233,6 +1262,7 @@ namespace
         run.state = STATE_COUNTDOWN;
         run.countdownMs = COUNTDOWN_MS;
         Ascension::BattleResurrection::StartMythicPlusRun(map);
+        DungeonTuning::OnMythicPlusStart(map);
         ScaleForces(map->GetId(), uint32(map->GetDifficulty()), run);
 
 

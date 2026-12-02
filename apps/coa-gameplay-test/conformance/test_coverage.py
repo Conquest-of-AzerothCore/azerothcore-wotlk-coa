@@ -540,7 +540,8 @@ class EvidenceStatusTest(unittest.TestCase):
                 self.assertEqual(evidence_of([claim(words, label)], verdicts)[0], [DATA])
 
     def test_the_point_distance_rows_leave_the_unit_distance_rows_alone(self):
-        self.assertEqual(STATE_PROMISES['distance_2d'], r'location|hook\w*|pull\w*')
+        self.assertEqual(STATE_PROMISES['distance_2d'],
+                         r'location|hook\w*|pull\w*|knock(?:s|ed|ing)?(?: \w+){0,3} back|knockback\w*')
 
     def test_teleport_coordinates_and_viewpoint_entry_are_promised_states(self):
         for metric in ('position_y', 'position_z'):
@@ -908,6 +909,24 @@ class EvidenceStatusTest(unittest.TestCase):
         self.assertEqual(evidence_of([claim('Raise an Abomination', label)], [learned])[0], [DATA])
         with mock.patch.dict(METRIC_EVIDENCE, {'distance_2d': READBACK}):
             self.assertEqual(evidence_of(clause, [learned])[0], [DATA])
+
+    def test_a_distance_is_a_state_read_where_the_clause_promises_a_knock_back(self):
+        label = '800501 behaviour_metric_delta knock_late'
+        learned = judged(label, BEHAVIOUR_METRIC_DELTA, 'distance_2d', contrast=LEARNED_CONTRAST)
+        for words in ('After $d, you knock back all nearby enemies a great distance.',
+                      'Knocks enemies back a great distance', 'dealing 10 Physical damage and knocking them back.',
+                      'Your next Bolt will knock your enemy back.', 'Your Bolt gains a knockback.'):
+            with self.subTest(words=words):
+                self.assertEqual(evidence_of([claim(words, label)], [learned])[0], [BEHAVIOUR])
+        for words in ('Knock an enemy out, incapacitating them for $706762d',
+                      'Reduces the cooldown of Knockout by 5 sec.',
+                      'and knocking them off their mounts, making them unable to mount again for $d.',
+                      'that knocks all enemies to the side'):
+            with self.subTest(words=words):
+                self.assertEqual(evidence_of([claim(words, label)], [learned])[0], [DATA])
+        condition = judged(label, BEHAVIOUR_METRIC_DELTA, 'distance_2d', contrast='condition')
+        self.assertEqual(evidence_of([claim('After $d, you knock back all nearby enemies.', label)], [condition])[0],
+                         [DATA])
 
     def test_a_minion_maximum_health_is_a_state_read_where_the_clause_promises_it(self):
         label = '1 behaviour_metric_delta'

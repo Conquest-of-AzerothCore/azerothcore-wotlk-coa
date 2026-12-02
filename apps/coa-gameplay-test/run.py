@@ -35,7 +35,10 @@ HOURS_PER_DAY = 24
 NATIVE_QUEST_LOG_SIZE = 25
 MAX_QUEST_LOG_SIZE = 64
 DUNGEON_DIFFICULTY_PERCENT = (5, 1100)
-DUNGEON_DIFFICULTY_FIELDS = {'health', 'physical_damage', 'magic_damage'}
+DUNGEON_DIFFICULTY_FIELDS = {
+    'health', 'physical_damage', 'magic_damage',
+    'boss_health', 'boss_physical_damage', 'boss_magic_damage',
+}
 MINUTES_PER_HOUR = 60
 MINUTES_PER_DAY = HOURS_PER_DAY * MINUTES_PER_HOUR
 TIMELINE_METRICS = {'timeline_count', 'timeline_first_ms', 'timeline_interval_min_ms', 'timeline_interval_max_ms',
@@ -421,6 +424,7 @@ ACTIONS = {
     'select_nearby': ({'actor', 'entry'}, {'actor', 'entry', 'radius'}),
     'minion_kill': ({'actor', 'minion', 'target'}, {'actor', 'minion', 'target'}),
     'summon': ({'actor', 'as', 'entry'}, {'actor', 'as', 'entry', 'distance', 'ai_action', 'unowned'}),
+    'bind_nearby': ({'actor', 'as', 'entry'}, {'actor', 'as', 'entry', 'radius'}),
     'loot_nearby': ({'actor', 'entry'}, {'actor', 'entry'}),
     'loot_creature': ({'actor', 'target'}, {'actor', 'target'}),
     'loot_slot': ({'actor'}, {'actor', 'slot', 'item'}),
@@ -696,20 +700,30 @@ def validate(scenario, clock=REAL_CLOCK):
             number(item, 'vanity_ownership.starter_items', 1, 2**32 - 1, True)
     if 'dungeon_difficulty' in scenario:
         difficulty = scenario['dungeon_difficulty']
-        keys(difficulty, {'heroic'}, {'heroic'}, 'dungeon_difficulty')
-        keys(difficulty['heroic'], set(), DUNGEON_DIFFICULTY_FIELDS | {'maps'}, 'dungeon_difficulty.heroic')
-        for name, value in difficulty['heroic'].items():
-            if name != 'maps':
-                number(value, f'dungeon_difficulty.heroic.{name}', *DUNGEON_DIFFICULTY_PERCENT)
-        maps = difficulty['heroic'].get('maps', {})
-        require(isinstance(maps, dict), 'dungeon_difficulty.heroic.maps: expected an object')
-        for map_id, overrides in maps.items():
-            where = f'dungeon_difficulty.heroic.maps.{map_id}'
-            require(map_id.isascii() and map_id.isdigit() and 0 < int(map_id) < 2**32,
-                    f'{where}: the key must be a map id')
-            keys(overrides, set(), DUNGEON_DIFFICULTY_FIELDS, where)
-            for name, value in overrides.items():
-                number(value, f'{where}.{name}', *DUNGEON_DIFFICULTY_PERCENT)
+        keys(difficulty, set(), {'heroic', 'mythic'}, 'dungeon_difficulty')
+        require(bool(difficulty), 'dungeon_difficulty: expected heroic and/or mythic')
+        for tier_name, tier in difficulty.items():
+            tier_where = f'dungeon_difficulty.{tier_name}'
+            allowed = DUNGEON_DIFFICULTY_FIELDS | {'maps', 'trash_spell_cap'}
+            if tier_name == 'mythic':
+                allowed = allowed | {'apply_to_mythic_plus'}
+            keys(tier, set(), allowed, tier_where)
+            for name, value in tier.items():
+                if name in DUNGEON_DIFFICULTY_FIELDS:
+                    number(value, f'{tier_where}.{name}', *DUNGEON_DIFFICULTY_PERCENT)
+                elif name == 'trash_spell_cap':
+                    number(value, f'{tier_where}.trash_spell_cap', 0, 2**31 - 1, True)
+                elif name == 'apply_to_mythic_plus':
+                    require(type(value) is bool, f'{tier_where}.apply_to_mythic_plus must be boolean')
+            maps = tier.get('maps', {})
+            require(isinstance(maps, dict), f'{tier_where}.maps: expected an object')
+            for map_id, overrides in maps.items():
+                where = f'{tier_where}.maps.{map_id}'
+                require(map_id.isascii() and map_id.isdigit() and 0 < int(map_id) < 2**32,
+                        f'{where}: the key must be a map id')
+                keys(overrides, set(), DUNGEON_DIFFICULTY_FIELDS, where)
+                for name, value in overrides.items():
+                    number(value, f'{where}.{name}', *DUNGEON_DIFFICULTY_PERCENT)
     if 'two_side' in scenario:
         two_side = scenario['two_side']
         keys(two_side, set(), {'trade', 'mail', 'group', 'auction'}, 'two_side')
@@ -865,7 +879,7 @@ def validate(scenario, clock=REAL_CLOCK):
             require(step['kind'] in SYSTEM_MAIL_KINDS,
                     f'{where}: system_mail kind must be one of {sorted(SYSTEM_MAIL_KINDS)}')
             number(step['item'], f'{where}.item', 1, 2**32 - 1, True)
-        if action == 'summon':
+        if action in {'summon', 'bind_nearby'}:
             require(isinstance(step['as'], str) and step['as'] not in actor_ids, f'{where}: duplicate summon id')
             actor_ids.add(step['as'])
         if 'actor' in step:
@@ -1070,11 +1084,11 @@ def validate(scenario, clock=REAL_CLOCK):
                 require(step['radius'] > 0, f'{where}: radius must be positive')
             require(not encounter_started, f'{where}: a scenario allows only one encounter_start')
             encounter_started = True
-        if action == 'attack_nearby':
+        if action in {'attack_nearby', 'bind_nearby'}:
             if 'radius' in step:
                 number(step['radius'], f'{where}.radius', 0, MAX_NEAREST_CREATURE_RADIUS)
                 require(step['radius'] > 0, f'{where}: radius must be positive')
-            if 'all' in step:
+            if action == 'attack_nearby' and 'all' in step:
                 require(type(step['all']) is bool, f'{where}: all must be boolean')
         if action == 'lfg_join':
             require(type(step['dungeons']) is list and 0 < len(step['dungeons']) <= 50,

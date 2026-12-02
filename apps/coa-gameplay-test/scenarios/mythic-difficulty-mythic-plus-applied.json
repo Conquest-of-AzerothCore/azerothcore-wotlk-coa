@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "name": "Mythic dungeon difficulty: Mythic+ scales on top when apply_to_mythic_plus is true",
+  "contract": [
+    "With dungeon_difficulty.mythic set to health 150, physical damage 200, magic damage 50, boss_health 200,",
+    "boss_magic_damage 50 and apply_to_mythic_plus true, Scarlet Myrmidon (4295, Mythic 107002) in Mythic Scarlet",
+    "Monastery (map 189) starts at 160503 health and 2000 melee before the keystone. Once the +10 Cathedral keystone",
+    "(1233407, x2.802495 health, x2.07 damage) starts, both the already-spawned Myrmidon and a newly summoned unowned",
+    "Myrmidon scale to 160503 * 2.802495 ~= 449808, melee becomes 2000 * 2.07 = 4140, unowned Mograine (3976,",
+    "Mythic 453800) spawns at 453800 * 1.5 * 2.0 * 2.802495 ~= 3815316, deals int32(1000 * 0.5 * 0.5) * 2.07 = 517",
+    "with Fireball (133), and Life Steal (80027) stays 1000 because both hooks exclude IsHealthShare."
+  ],
+  "timeout_ms": 120000,
+  "dungeon_difficulty": {
+    "mythic": {
+      "health": 150,
+      "physical_damage": 200,
+      "magic_damage": 50,
+      "boss_health": 200,
+      "boss_magic_damage": 50,
+      "apply_to_mythic_plus": true
+    }
+  },
+  "location": { "map": 0, "x": -8914.0, "y": -133.0, "z": 80.6 },
+  "players": [
+    { "id": "hero", "race": 1, "class": 1, "level": 60 }
+  ],
+  "steps": [
+    { "action": "console", "command": "mythic week 39" },
+    { "action": "wait", "ms": 1000 },
+    { "action": "set_phase", "actor": "hero", "value": 1 },
+    { "action": "set_health", "actor": "hero", "value": 5000000, "maximum": 5000000 },
+    { "action": "ascension_dungeon_difficulty_packet", "actor": "hero", "value": 2 },
+    { "action": "wait", "ms": 250 },
+    { "action": "teleport", "actor": "hero", "map": 189, "x": 855.683, "y": 1321.5, "z": 18.6709 },
+    { "action": "wait", "ms": 1500 },
+    { "action": "assert", "label": "CONTROL: Mythic Scarlet Monastery", "actor": "hero",
+      "metric": "map_difficulty", "equals": 2 },
+    { "action": "bind_nearby", "actor": "hero", "entry": 4295, "as": "existing_trash", "radius": 60 },
+    { "action": "assert", "label": "Before keystone: existing trash has 150% Mythic health", "actor": "existing_trash",
+      "metric": "max_health", "equals": 160503 },
+    { "action": "assert", "label": "Before keystone: existing trash has 200% Mythic melee", "actor": "hero",
+      "metric": "script_melee_damage_taken", "target": "existing_trash", "equals": 2000 },
+    { "action": "add_item", "actor": "hero", "item": 1233407, "count": 1 },
+    { "action": "use_item", "actor": "hero", "item": 1233407, "spell": 161 },
+    { "action": "client_packet", "actor": "hero", "opcode": 1319 },
+    { "action": "wait", "ms": 11000 },
+    { "action": "assert", "label": "CONTROL: keystone run is active", "actor": "hero",
+      "metric": "server_packets", "opcode": 2312, "min": 1, "within_ms": 2000 },
+    { "action": "summon", "actor": "hero", "entry": 4295, "as": "spawned_trash", "distance": 30, "unowned": true },
+    { "action": "summon", "actor": "hero", "entry": 3976, "as": "mograine", "distance": 35, "unowned": true },
+    { "action": "wait", "ms": 300 },
+    { "action": "assert", "label": "Existing trash scales Mythic x +10 health (~449808)", "actor": "existing_trash",
+      "metric": "max_health", "min": 448000, "max": 451000 },
+    { "action": "assert", "label": "Existing trash scales Mythic x +10 melee (4140)", "actor": "hero",
+      "metric": "script_melee_damage_taken", "target": "existing_trash", "equals": 4140 },
+    { "action": "assert", "label": "Newly spawned trash during run scales Mythic x +10 health (~449808)",
+      "actor": "spawned_trash", "metric": "max_health", "min": 448000, "max": 451000 },
+    { "action": "assert", "label": "Mograine scales Mythic 150% x boss 200% x +10 health (~3815316)", "actor": "mograine",
+      "metric": "max_health", "min": 3810000, "max": 3820000 },
+    { "action": "assert", "label": "Mograine Fireball scales Mythic 50% x boss 50% x +10 207% (517)", "actor": "hero",
+      "metric": "script_spell_damage_taken", "spell": 133, "target": "mograine", "equals": 517 },
+    { "action": "assert", "label": "Life Steal (80027) stays 1000 (IsHealthShare)", "actor": "hero",
+      "metric": "script_spell_damage_taken", "spell": 80027, "target": "mograine", "equals": 1000 },
+    { "action": "console", "command": "mythic week" }
+  ]
+}

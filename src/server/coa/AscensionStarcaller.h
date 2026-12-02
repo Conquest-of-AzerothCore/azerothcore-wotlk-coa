@@ -21,7 +21,6 @@ struct StarcallerState
     double spentPercent = 0;
     uint32 secondMoon = 0, cascade = 0;
     bool event = false, refreshing = false;
-    float chargeDistance = 0, chargeX = 0, chargeY = 0;
     uint32 chargeAura = 0;
     bool chargeReady = false;
     uint64 stagger = 0;
@@ -48,7 +47,7 @@ void Stars(Player* player, Unit* target, uint32 count = 1);
 bool Consume(Player* player, Unit* target);
 void StartConsume(Player* player, Unit* target);
 void Refresh(Player* player);
-bool Chance(Player* player, uint32 id, uint32 cooldown = 0, float bonus = 0);
+bool Chance(Player* player, uint32 id, uint32 cooldown = 0);
 std::list<Unit*> Nearby(Unit* center, float range);
 void Reduce(Player* player, uint32 root, int32 milliseconds);
 void ReduceHealing(Player* player, uint32 percent);

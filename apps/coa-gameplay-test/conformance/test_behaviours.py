@@ -14349,9 +14349,21 @@ from test_periodic_dispel_party import PartyPulseTests  # noqa: E402,F401
 from test_fixed_count_swing import FixedCountSwingTests  # noqa: E402,F401
 from test_cost_gate_relocate import CostGateRelocateBeforeAttemptTests  # noqa: E402,F401
 from test_cost_gate_aura_removal import CostGateCooldownOnEventTests  # noqa: E402,F401
+from test_cost_gate_cast_end import CostGateCooldownFromCastEndTests  # noqa: E402,F401
+from test_cost_gate_excluding_aura import CostGateExcludingAuraTests  # noqa: E402,F401
+from test_dispel_count_group import DispelCountGroupTests  # noqa: E402,F401
+from test_cast_applies_aura_ranged_slot import CastAppliesAuraRangedSlotTests  # noqa: E402,F401
+from test_cast_applies_aura_target_auras import CastAppliesAuraTargetAurasTests  # noqa: E402,F401
+from test_hit_ratio_weapon_crit import HitRatioWeaponCritTests  # noqa: E402,F401
+from test_cooldown_trial_stop_attack import CooldownTrialStopAttackTests  # noqa: E402,F401
+from test_crit_rate_cast_spell import CritRateCastSpellTests  # noqa: E402,F401
 from test_crit_rate_refresh import CritRateRefreshTests  # noqa: E402,F401
 from test_crit_rate_target_state import CritRateTargetStateTests  # noqa: E402,F401
+from test_crit_rate_parts import CritRatePartsTests  # noqa: E402,F401
+from test_spell_extremum_evidence import SpellExtremumEvidenceTests, SpellExtremumStrikeTests  # noqa: E402,F401
+from test_crit_rate_observed_target_auras import CritRateObservedTargetAurasTests  # noqa: E402,F401
 from test_p5_link_labels import P5LinkLabelTests  # noqa: E402,F401
+from test_value_read_effects import ValueReadEffectsTests  # noqa: E402,F401
 from test_opt_in_fixture_fields import CastAppliesAuraDummyDistanceTests  # noqa: E402,F401
 from test_required_aura_kept_stacks import (HitRatioKeepsArmStacksTests,  # noqa: E402,F401
                                             RequiredAuraKeepsEntryStacksTests, StacksSetSinceLastCastTests)
@@ -14359,6 +14371,7 @@ from test_weapon_flat_order import PercentThenNormalizedFlatTests  # noqa: E402,
 from test_hit_ratio_pooled_pilot import (PooledPilotSizeTests, TreatmentAmountJudgeTests,  # noqa: E402,F401
                                          TreatmentAmountReadTests)
 from test_hit_ratio_mean_ratio import MeanRatioGenerationTests, MeanRatioJudgeTests  # noqa: E402,F401
+from test_restart_auras import RestartAurasTests  # noqa: E402,F401
 
 
 UNBROKEN = 707407
@@ -14775,7 +14788,7 @@ def hound_entry(**changes) -> dict:
     return {**entry, **changes}
 
 
-def owned_aura_readings(model: dict, control_hit: float = 880.0, treatment_hit: float = 1320.0) -> dict:
+def owned_aura_readings(model: dict, control_hit: float = 880.0, treatment_hit: float = 1100.0) -> dict:
     values = {}
     for arm, hit in (('control', control_hit), ('treatment', treatment_hit)):
         for mark, (total_label, count_label) in enumerate(model['reads'][arm]):
@@ -14808,12 +14821,13 @@ class HitRatioOwnedAurasTests(unittest.TestCase):
         scenario, _ = behaviour_scenario(load_class_file(15), entry)
         self.assertFalse([step for step in scenario['steps'] if 'owned_entry' in step])
 
-    def test_crit_hits_at_one_and_a_half_times_the_control_are_ok(self):
+    def test_crit_hits_at_one_and_a_quarter_times_the_control_are_ok(self):
         self.assertEqual(self.judged().status, 'ok')
 
     def test_hounds_without_the_crit_damage_aura_alert(self):
         self.assertEqual(self.judged(treatment_hit=880.0).status, 'alert')
         self.assertEqual(self.judged(treatment_hit=880.0 * 7 / 6).status, 'alert')
+        self.assertEqual(self.judged(treatment_hit=1320.0).status, 'alert')
 
     def test_a_fixture_on_another_creature_or_without_a_caster_entry_is_refused(self):
         for changes in ({'owned_auras': [[984954, 1, 50224]]}, {'owned_auras': [[984954, 0, OWNED_AURA_PET]]},

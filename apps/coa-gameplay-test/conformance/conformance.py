@@ -241,12 +241,50 @@ def refreshed_skill_stats(scenario: dict | None, entry: dict, class_file: dict) 
                         f'(refresh_stats), so ratings that depend on the weapon skill follow the set skill.'}
 
 
+AURA_RECIPIENT_FIELDS = ('pet', 'owned_entry', 'target', 'caster')
+
+
+def aura_removal(step: dict) -> dict:
+    return {'action': 'set_aura', 'actor': step['actor'], 'spell': step['spell'], 'stacks': 0,
+            **{key: step[key] for key in AURA_RECIPIENT_FIELDS if key in step}}
+
+
+def same_aura_fixture(step: dict, other: dict) -> bool:
+    return (other['action'] == 'set_aura'
+            and all(other.get(key) == step.get(key) for key in ('actor', 'spell') + AURA_RECIPIENT_FIELDS))
+
+
+def restarted_auras(scenario: dict | None, entry: dict) -> dict | None:
+    auras = entry.get('restart_auras')
+    if auras is None or scenario is None:
+        return scenario
+    if (type(auras) is not list or not auras or len(set(auras)) != len(auras)
+            or any(type(aura) is not int or aura <= 0 for aura in auras)):
+        raise ValueError(f'{entry["spell"]} restart_auras is a list of distinct aura spell ids, not {auras!r}')
+    steps = []
+    for step in scenario['steps']:
+        if step['action'] == 'set_aura' and step['spell'] in auras and step['stacks'] > 0 and not (
+                steps and same_aura_fixture(step, steps[-1])):
+            steps.append(aura_removal(step))
+        steps.append(step)
+    restarted = {step['spell'] for step in scenario['steps']
+                 if step['action'] == 'set_aura' and step['stacks'] > 0 and step['spell'] in auras}
+    if restarted != set(auras):
+        raise ValueError(f'{entry["spell"]} restart_auras {sorted(set(auras) - restarted)} has no aura fixture '
+                         f'step to restart')
+    names = ', '.join(str(aura) for aura in auras)
+    return {**scenario, 'steps': steps,
+            'contract': f'{scenario["contract"]} Every fixture set of aura {names} removes that aura first '
+                        f'(restart_auras), so each set starts its full duration instead of keeping the running '
+                        f'timer of an aura still present.'}
+
+
 def add_behaviour(writer: ManifestWriter, entry: dict):
     class_file = (writer.class_file if option_weapon_set(entry)
                   else for_entry(writer.class_file, entry['spell'], entry.get('weapon_set')))
     scenario, expectations = behaviour_scenario(class_file, entry)
     require_generated_metric_evidence(expectations)
-    scenario = refreshed_skill_stats(worn_weapon_set(scenario, entry), entry, class_file)
+    scenario = restarted_auras(refreshed_skill_stats(worn_weapon_set(scenario, entry), entry, class_file), entry)
     key = scenario_key(class_file['name'], 'behaviour', entry['spell'], entry.get('kind', ''),
                         entry.get('variant', ''))
     parts = int(entry.get('parts', 1))

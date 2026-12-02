@@ -13481,7 +13481,11 @@
       "variant": "crit_dmg_1stack",
       "label_suffix": "crit_dmg_1stack",
       "quote": "Each stack of Earthshaping now increases your critical damage dealt by $s1%.",
-      "expected": 1.05,
+      "expected": 1.016667,
+      "band_points": 1.0,
+      "control_excluded": {
+        "residual": 0.0001
+      },
       "observe_spell": 582532,
       "learn": [
         582532
@@ -13521,7 +13525,7 @@
       },
       "trials": 20,
       "void_on_cast_failure": true,
-      "expected_source": "$s1 = 5% (Spell.dbc 680439 Effect[0] aura 107 SPELLMOD_EFFECT2 BasePoints 4 + DieSides 1 = 5 on helper 532562 Effect[1] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, synchronized per Earthshaping stack in AscensionPrimalistEarthshaping.cpp:39-62, 124-155). Unit::SpellCriticalDamageBonus (Unit.cpp:10676-10715) applies AddPct(crit_bonus, crit_mod) to the whole critical hit (1.5x base), so 1 stack multiplies crit damage by 1.05x. Forced spell crit on instant Seismic Spike 582532 at +20000 SP with 1 stack of 680441 in both arms. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+      "expected_source": "$s1 = 5% (Spell.dbc 680439 Effect[0] aura 107 SPELLMOD_EFFECT2 BasePoints 4 + DieSides 1 = 5 on helper 532562 Effect[1] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, synchronized per Earthshaping stack in AscensionPrimalistEarthshaping.cpp:39-62, 124-155). Live Ascension CoA combat logs behind ADR 1441 establish bonus-only scaling on the 50% magic critical bonus, so 1 stack (+5%) raises total crit damage from 1.50x to 1.525x -> 1.525 / 1.50 = 1.016667x. Forced spell crit on instant Seismic Spike 582532 at +20000 SP with 1 stack of 680441 in both arms. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
     },
     {
       "spell": 680439,
@@ -13530,7 +13534,7 @@
       "variant": "crit_dmg_4stacks",
       "label_suffix": "crit_dmg_4stacks",
       "quote": "Each stack of Earthshaping now increases your critical damage dealt by $s1%.",
-      "expected": 1.2,
+      "expected": 1.066667,
       "observe_spell": 582532,
       "learn": [
         582532
@@ -13570,7 +13574,7 @@
       },
       "trials": 20,
       "void_on_cast_failure": true,
-      "expected_source": "$s1 = 5% per stack x 4 Earthshaping stacks = +20% critical damage (1.20x whole critical hit via 532562 Effect[1] aura 163 and Unit.cpp:10695-10704 at +20000 SP; proves linear stack scaling). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+      "expected_source": "$s1 = 5% per stack x 4 Earthshaping stacks = +20% via 532562 Effect[1] aura 163; live Ascension CoA combat logs behind ADR 1441 establish bonus-only scaling on the 50% magic critical bonus, raising total crit damage from 1.50x to 1.60x -> 1.60 / 1.50 = 1.066667x at +20000 SP (proves linear stack scaling). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
     },
     {
       "spell": 680444,

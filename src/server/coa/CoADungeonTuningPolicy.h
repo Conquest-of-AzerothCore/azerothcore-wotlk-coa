@@ -26,6 +26,11 @@ inline float ClampPercent(float percent)
     return std::clamp(percent, MinimumPercent, MaximumPercent);
 }
 
+inline std::int32_t ClampTrashSpellCap(std::int32_t cap)
+{
+    return cap > 0 ? cap : 0;
+}
+
 inline bool IsFinitePercent(float percent)
 {
     return std::isfinite(percent);
