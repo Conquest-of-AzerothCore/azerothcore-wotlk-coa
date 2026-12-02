@@ -616,6 +616,218 @@
       "critical": false,
       "void_on_cast_failure": true,
       "expected_source": "Client aura 704195 Demonfire Hidden Effect[1] SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_DAMAGE BasePoints 49 + 1 = +50% per stack on the Flames of Xoroth family mask (docs/coa/knight-of-xoroth-completion.md: 'Flames +50% damage per stack'; scenario knight-of-xoroth-demonfire-spender-scaling.json). The tooltip gives no number. Non-critical hits of Flames of Xoroth 573448 with 1 and 6 Demonfire: expected mean ratio (1 + 6 x 0.5) / (1 + 0.5) = 2.6667."
+    },
+    {
+      "spell": 578119,
+      "name": "Meatsaw (strikes up to 5 nearby enemies: the primary and 4 more)",
+      "kind": "fixed_count",
+      "variant": "targets",
+      "label_suffix": "targets",
+      "quote": "Quickly swing a massive blade at up to $i nearby enemies,",
+      "expected": 4,
+      "radius": 6,
+      "radius_reason": "Meatsaw 578119 Effect[0] and Effect[1] use TARGET_SRC_CASTER (22) with TARGET_UNIT_SRC_AREA_ENEMY (15) and EffectRadiusIndex 193 (SpellRadius RadiusMax 6.0 yd); MaxAffectedTargets 5.",
+      "metric": "spell_damage_count",
+      "cast_spell": 578119,
+      "cast_target": "caster",
+      "repeats": 1,
+      "cast_power": 1000,
+      "observe_source": "Meatsaw 578119 MaxAffectedTargets 5 with six enemies inside the 6 yd radius: five are struck, the primary and four more."
+    },
+    {
+      "spell": 520294,
+      "name": "Juggernaut (damage taken -30%)",
+      "kind": "taken_hit",
+      "variant": "damage_taken",
+      "label_suffix": "damage_taken",
+      "quote": "reducing all damage taken by $s1%",
+      "judge": "damage_ratio",
+      "expected": 0.7,
+      "strike_spell": 41394,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 10,
+      "strikes": 1,
+      "settle_ms": 200,
+      "arms": [
+        {
+          "name": "control",
+          "auras": [
+            [
+              800999,
+              1
+            ]
+          ]
+        },
+        {
+          "name": "treatment",
+          "auras": [
+            [
+              800999,
+              1
+            ]
+          ],
+          "casts": [
+            [
+              520294,
+              "caster"
+            ]
+          ]
+        }
+      ],
+      "observe_source": "Juggernaut 520294 Effect[0] SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN (87) MiscValue 127 (all schools), EffectBasePoints -31 + 1 = -30; physical strike 41394 at the caster with and without the cast."
+    },
+    {
+      "spell": 520295,
+      "name": "Burning Rage (usable while stunned)",
+      "kind": "metric_delta",
+      "variant": "usable_stunned",
+      "label_suffix": "usable_stunned",
+      "quote": "Usable while incapacitated, banished, or polymorphed.",
+      "expected": 1,
+      "before_expected": 0,
+      "trigger_spell": 520295,
+      "target": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 1000,
+      "after_auras": [
+        [
+          853,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_trigger_reads": [
+        {
+          "spell": 853,
+          "expected": 1,
+          "actor": "caster"
+        }
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 520295
+      },
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Burning Rage 520295 AttributesEx5 262152 (ALLOW_WHILE_STUNNED | ALLOW_WHILE_CONFUSED); cast with aura 853 on the caster, which must be present at the cast."
+    },
+    {
+      "spell": 520295,
+      "name": "Burning Rage (usable while incapacitated)",
+      "kind": "metric_delta",
+      "variant": "usable_incapacitated",
+      "label_suffix": "usable_incapacitated",
+      "quote": "Usable while incapacitated, banished, or polymorphed.",
+      "expected": 1,
+      "before_expected": 0,
+      "trigger_spell": 520295,
+      "target": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 1000,
+      "after_auras": [
+        [
+          6770,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_trigger_reads": [
+        {
+          "spell": 6770,
+          "expected": 1,
+          "actor": "caster"
+        }
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 520295
+      },
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Burning Rage 520295 AttributesEx5 262152 (ALLOW_WHILE_STUNNED | ALLOW_WHILE_CONFUSED) and Effect[0] immunity to Mechanic 30 (MECHANIC_SAPPED, the incapacitate mechanic); cast with Sap 6770 (Mechanic 30, aura 12) on the caster."
+    },
+    {
+      "spell": 520295,
+      "name": "Burning Rage (usable while banished)",
+      "kind": "metric_delta",
+      "variant": "usable_banished",
+      "label_suffix": "usable_banished",
+      "quote": "Usable while incapacitated, banished, or polymorphed.",
+      "expected": 1,
+      "before_expected": 0,
+      "trigger_spell": 520295,
+      "target": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 1000,
+      "after_auras": [
+        [
+          710,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_trigger_reads": [
+        {
+          "spell": 710,
+          "expected": 1,
+          "actor": "caster"
+        }
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 520295
+      },
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Burning Rage 520295 AttributesEx5 262152 (ALLOW_WHILE_STUNNED | ALLOW_WHILE_CONFUSED); cast with aura 710 on the caster, which must be present at the cast."
+    },
+    {
+      "spell": 520295,
+      "name": "Burning Rage (usable while polymorphed)",
+      "kind": "metric_delta",
+      "variant": "usable_polymorphed",
+      "label_suffix": "usable_polymorphed",
+      "quote": "Usable while incapacitated, banished, or polymorphed.",
+      "expected": 1,
+      "before_expected": 0,
+      "trigger_spell": 520295,
+      "target": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 1000,
+      "after_auras": [
+        [
+          118,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_trigger_reads": [
+        {
+          "spell": 118,
+          "expected": 1,
+          "actor": "caster"
+        }
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 520295
+      },
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Burning Rage 520295 AttributesEx5 262152 (ALLOW_WHILE_STUNNED | ALLOW_WHILE_CONFUSED); cast with aura 118 on the caster, which must be present at the cast."
     }
   ],
   "player_observations": [],
