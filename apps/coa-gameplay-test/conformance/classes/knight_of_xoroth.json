@@ -5175,7 +5175,7 @@
       "wait_ms": 500,
       "expire_ms": 10000,
       "void_on_cast_failure": true,
-      "observe_source": "560828 Effect[0] aura 112 BasePoints 99 + 1 = 100% (doubles) on Black Shield 805679; the damage the shield 805680 absorbs from seven Light of the Naaru 41394 hit (1100 Holy each, 7700 in all, above the largest shield 5160) cast by the striker 200 ms after the cast, with the caster at 800 of 2714 health when the shield is computed and 20000 after it, read per phase before and after a real learn: ratio 2.0.",
+      "observe_source": "560828 Effect[0] aura 112 BasePoints 99 + 1 = 100% (doubles) on Black Shield 805679; the damage the shield 805680 absorbs from seven Light of the Naaru 41394 hits (1100 Holy each, 7700 in all, above the largest shield 5160) cast by the striker 200 ms after the cast, with the caster at 800 of 2714 health when the shield is computed and 20000 after it, read per phase before and after a real learn: ratio 2.0.",
       "trigger_spell": 805679,
       "gate_spell": 560828,
       "learn": [
@@ -5225,7 +5225,7 @@
       "wait_ms": 500,
       "expire_ms": 10000,
       "void_on_cast_failure": true,
-      "observe_source": "560828 Effect[0] aura 112 BasePoints 99 + 1 = 100% (doubles) on Black Shield 805679; the damage the shield 805680 absorbs from seven Light of the Naaru 41394 hit (1100 Holy each, 7700 in all, above the largest shield 5160) cast by the striker 200 ms after the cast, with the caster at 1357 of 2714 health when the shield is computed and 20000 after it, read per phase before and after a real learn: ratio 1.0.",
+      "observe_source": "560828 Effect[0] aura 112 BasePoints 99 + 1 = 100% (doubles) on Black Shield 805679; the damage the shield 805680 absorbs from seven Light of the Naaru 41394 hits (1100 Holy each, 7700 in all, above the largest shield 5160) cast by the striker 200 ms after the cast, with the caster at 1357 of 2714 health when the shield is computed and 20000 after it, read per phase before and after a real learn: ratio 1.0.",
       "trigger_spell": 805679,
       "gate_spell": 560828,
       "learn": [
@@ -5349,6 +5349,55 @@
         "wait_ms": 200,
         "after_trigger_ms": 300
       }
+    },
+    {
+      "kind": "cost_gate",
+      "spell": 707028,
+      "name": "Demonfire Command (Implosion cooldown -10 sec)",
+      "variant": "cooldown_gate",
+      "label_suffix": "cooldown_gate",
+      "quote": "Reduces the cooldown of Implosion by $/1000;s1 sec.",
+      "gated_spell": 524897,
+      "resource": "cooldown",
+      "reduction": 10000,
+      "margin_ms": 500,
+      "target": "caster",
+      "cast_auras": [
+        {
+          "spell": 524897,
+          "auras": [
+            500906
+          ],
+          "reason": "Implosion 524897 has CasterAuraSpell 500906 (Demonfire); one stack is a precondition of every cast, not the subject"
+        }
+      ],
+      "observe_source": "707028 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER SPELLMOD_COOLDOWN (misc 11) BasePoints -10001 + 1 = -10000 ms ($/1000;s1 = 10 sec), class mask word 0 = 268435456 = SpellFamilyFlags[0] of Implosion 524897 (RecoveryTime 40000 ms, Spell.dbc). Arms timed from a priming cast: an attempt 30500 ms later without the passive (refused), 30500 ms later with it (goes through), 29500 ms later with it (refused)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804014,
+      "name": "Hellwrath (Demon's Blood grows to 15 stacks from real melee hits)",
+      "variant": "stacks_real",
+      "label_suffix": "stacks_real",
+      "quote": "Your Demon's Blood can now stack $s1 additional times",
+      "trigger_spell": 804014,
+      "gate_spell": 804014,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "attack_swings": 17,
+      "learn": [
+        800997
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 800999
+      },
+      "before_expected": 10,
+      "expected": 15,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 61000,
+      "observe_source": "804014 Effect[0] aura 107 SPELLMOD_MAX_AURA_STACKS (misc 31) BasePoints 4 + 1 = 5 ($s1) on Demon's Blood 800999 (StackAmount 10) (Spell.dbc). Bloodied Blade 800997 (100% proc, melee Physical damage dealt, AscensionXorothEvents.cpp case 800997) adds one stack of 800999 per swing (AscensionXoroth.cpp Blood, capped by ApplySpellMod SPELLMOD_MAX_AURA_STACKS): 17 auto-attack swings at the dummy read 10 stacks without 804014 and 15 with it, the 60 s aura expiring between the phases."
     }
   ],
   "player_observations": [],
