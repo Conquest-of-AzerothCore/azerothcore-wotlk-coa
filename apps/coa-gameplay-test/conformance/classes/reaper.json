@@ -2095,7 +2095,7 @@
       },
       "trials": 117,
       "void_on_cast_failure": true,
-      "expected_source": "504560 Effect[0] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, MiscValue 127 (all schools), BasePoints 9 + 1 = 10 ($s1). Unit::SpellCriticalDamageBonus scales only the 100% melee crit bonus (1000 on 1000 base) by +10%, so a crit does 2.10x instead of 2.00x: ratio 1.05. Forced melee crits of Reap 573303, critical hits only, without and with 504560 learned; a same-spell ratio run under M-r1-10.",
+      "expected_source": "504560 Effect[0] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, MiscValue 127 (all schools), BasePoints 9 + 1 = 10 ($s1). Live Ascension CoA combat logs behind ADR 1441 establish bonus-only scaling on the 100% melee crit bonus (applied for forced melee crits of Reap 573303 in Unit::CalculateSpellDamageTaken's melee branch), so +10% raises a crit from 2.00x to 2.10x: ratio 1.05. Forced melee crits of Reap 573303, critical hits only, without and with 504560 learned; a same-spell ratio run under M-r1-10.",
       "min_trials": 117,
       "parts": 2
     },
@@ -2118,7 +2118,7 @@
       },
       "trials": 133,
       "void_on_cast_failure": true,
-      "expected_source": "504880 Effect[0] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, MiscValue 127 (all schools), BasePoints 19 + 1 = 20 ($s1). Unit::SpellCriticalDamageBonus scales only the 100% melee crit bonus (1000 on 1000 base) by +20%, so a crit does 2.20x instead of 2.00x: ratio 1.10. Forced melee crits of Reap 573303, critical hits only, without and with 504880 learned; a same-spell ratio run under M-r1-10.",
+      "expected_source": "504880 Effect[0] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, MiscValue 127 (all schools), BasePoints 19 + 1 = 20 ($s1). Live Ascension CoA combat logs behind ADR 1441 establish bonus-only scaling on the 100% melee crit bonus (applied for forced melee crits of Reap 573303 in Unit::CalculateSpellDamageTaken's melee branch), so +20% raises a crit from 2.00x to 2.20x: ratio 1.10. Forced melee crits of Reap 573303, critical hits only, without and with 504880 learned; a same-spell ratio run under M-r1-10.",
       "min_trials": 133,
       "parts": 2
     },
