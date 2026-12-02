@@ -182,12 +182,12 @@ void Replace(Player* player, uint32 root, uint32 replacement)
         if (player->HasSpell(pair.first) && Named(sSpellMgr->GetSpellInfo(pair.first), root))
             player->SetTemporarySpellReplacement(pair.first, replacement);
 }
-bool Chance(Player* player, uint32 id, uint32 cooldown, float bonus)
+bool Chance(Player* player, uint32 id, uint32 cooldown)
 {
     SpellInfo const* info = sSpellMgr->GetSpellInfo(id);
     if (!player->HasAura(id) || !info || State(player).timers.HasTimeUntilEvent(id))
         return false;
-    float chance = float(info->ProcChance) + bonus;
+    float chance = float(info->ProcChance);
     player->ApplySpellMod(id, SPELLMOD_CHANCE_OF_SUCCESS, chance);
     if (!roll_chance_f(std::clamp(chance, 0.0f, 100.0f)))
         return false;
@@ -264,10 +264,9 @@ void MarkedHeal(Player* player)
 }
 void Aspect(Player* player, Unit* target, uint32 damage, bool forced)
 {
-    float bonus = player->HasAura(806739) ? float(Amount(806739)) : 0.0f;
     for (uint32 id : {801128, 805356, 801123, 800510, 803887, 803888})
     {
-        if (!player->HasAura(id) || (!forced && !Chance(player, id, 0, id == 801128 ? bonus : 0)))
+        if (!player->HasAura(id) || (!forced && !Chance(player, id)))
             continue;
         Stars(player, target);
         if (id == 801128)
