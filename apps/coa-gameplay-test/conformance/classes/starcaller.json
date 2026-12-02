@@ -23011,11 +23011,11 @@
         "critical": false
       },
       "before_expected": 38.49,
-      "name": "Aspect Mastery (20% effectiveness of the Aspect of the Stars strike, DBC literal value, ruling Q-w-1 pending)",
+      "name": "Aspect Mastery (20% effectiveness of the Aspect of the Stars strike, DBC masks as the engine applies them, G-44 text-align)",
       "variant": "strike_effectiveness",
       "label_suffix": "strike_effectiveness",
       "expected": 63,
-      "observe_source": "572416 has two aura 108 SPELL_AURA_ADD_PCT_MODIFIER effects of 20%: Effect[0] SPELLMOD_ALL_EFFECTS (misc 8) on class mask word 2 = 2048 and Effect[1] SPELLMOD_DAMAGE (misc 0) on mask (128, 134217728, 0). Aspect of the Stars 803888 (flags[2] 2048) and its strike 800507 (flags (0, 134217728, 2048)) match both masks. Aspect() casts Copy(800507, Amount(803888, 1, player)) (AscensionStarcaller.cpp:292), and Amount is CalcValue(caster) with the caster's spell mods; the cast of 800507 applies ALL_EFFECTS again in its own CalcValue and SPELLMOD_DAMAGE once. By the DBC masks the value is therefore a = trunc(31 x 1.2) = 37, b = trunc((a + 7.49) x 1.2) = 53, damage = trunc(b x 1.2) = 63 (attack power term 0.07 x 107 = 7.49; read 63 and 49 in both runs of the lot W pass 2 proves r04 and r05), against 38.49 without the passive and the tooltip's 20% of that, 46.19. The expected value is the DBC literal one, kept as evidence only: the claim is not linked in the ledger until ruling Q-w-1 settles whether the tooltip or the DBC masks decide. Auto swings at the dummy with the Aspect aura on the caster in both phases and the roll forced, the passive learned between the phases; the reading is the per-hit maximum of the non-critical strikes (spell_damage_max with critical false, so neither the number of strikes nor a critical strike moves it); 823764 and Thundering Strikes 16255 at -100% as in the strike_damage entry.",
+      "observe_source": "572416 has two aura 108 SPELL_AURA_ADD_PCT_MODIFIER effects of 20%: Effect[0] SPELLMOD_ALL_EFFECTS (misc 8) on class mask word 2 = 2048 and Effect[1] SPELLMOD_DAMAGE (misc 0) on mask (128, 134217728, 0). Aspect of the Stars 803888 (flags[2] 2048) and its strike 800507 (flags (0, 134217728, 2048)) match both masks. Aspect() casts Copy(800507, Amount(803888, 1, player)) (AscensionStarcaller.cpp:292), and Amount is CalcValue(caster) with the caster's spell mods; the cast of 800507 applies ALL_EFFECTS again in its own CalcValue and SPELLMOD_DAMAGE once. By the DBC masks the value is therefore a = trunc(31 x 1.2) = 37, b = trunc((a + 7.49) x 1.2) = 53, damage = trunc(b x 1.2) = 63 (attack power term 0.07 x 107 = 7.49; read 63 and 49 in both runs of the lot W pass 2 proves r04 and r05), against 38.49 without the passive and the tooltip's 20% of that, 46.19. The expected value is the DBC value as the stock engine applies it (mentor M14-1, G-44: the aura 231 amount takes ALL_EFFECTS in CalcValue, the triggered 800507 takes it again, SPELLMOD_DAMAGE once); the tooltip reading is 46.19. Auto swings at the dummy with the Aspect aura on the caster in both phases and the roll forced, the passive learned between the phases; the reading is the per-hit maximum of the non-critical strikes (spell_damage_max with critical false, so neither the number of strikes nor a critical strike moves it); 823764 and Thundering Strikes 16255 at -100% as in the strike_damage entry.",
       "learn": [
         803888
       ],
@@ -23070,11 +23070,11 @@
         "critical": false
       },
       "before_expected": 38.49,
-      "name": "Aspect Mastery (10% effectiveness of the Aspect of the Stars strike, DBC literal value, ruling Q-w-1 pending)",
+      "name": "Aspect Mastery (10% effectiveness of the Aspect of the Stars strike, DBC masks as the engine applies them, G-44 text-align)",
       "variant": "strike_effectiveness",
       "label_suffix": "strike_effectiveness",
       "expected": 49,
-      "observe_source": "704389 has two aura 108 SPELL_AURA_ADD_PCT_MODIFIER effects of 10%: Effect[0] SPELLMOD_ALL_EFFECTS (misc 8) on class mask word 2 = 2048 and Effect[1] SPELLMOD_DAMAGE (misc 0) on mask (128, 134217728, 0). Aspect of the Stars 803888 (flags[2] 2048) and its strike 800507 (flags (0, 134217728, 2048)) match both masks. Aspect() casts Copy(800507, Amount(803888, 1, player)) (AscensionStarcaller.cpp:292), and Amount is CalcValue(caster) with the caster's spell mods; the cast of 800507 applies ALL_EFFECTS again in its own CalcValue and SPELLMOD_DAMAGE once. By the DBC masks the value is therefore a = trunc(31 x 1.1) = 34, b = trunc((a + 7.49) x 1.1) = 45, damage = trunc(b x 1.1) = 49 (attack power term 0.07 x 107 = 7.49; read 63 and 49 in both runs of the lot W pass 2 proves r04 and r05), against 38.49 without the passive and the tooltip's 10% of that, 42.34. The expected value is the DBC literal one, kept as evidence only: the claim is not linked in the ledger until ruling Q-w-1 settles whether the tooltip or the DBC masks decide. Auto swings at the dummy with the Aspect aura on the caster in both phases and the roll forced, the passive learned between the phases; the reading is the per-hit maximum of the non-critical strikes (spell_damage_max with critical false, so neither the number of strikes nor a critical strike moves it); 823764 and Thundering Strikes 16255 at -100% as in the strike_damage entry.",
+      "observe_source": "704389 has two aura 108 SPELL_AURA_ADD_PCT_MODIFIER effects of 10%: Effect[0] SPELLMOD_ALL_EFFECTS (misc 8) on class mask word 2 = 2048 and Effect[1] SPELLMOD_DAMAGE (misc 0) on mask (128, 134217728, 0). Aspect of the Stars 803888 (flags[2] 2048) and its strike 800507 (flags (0, 134217728, 2048)) match both masks. Aspect() casts Copy(800507, Amount(803888, 1, player)) (AscensionStarcaller.cpp:292), and Amount is CalcValue(caster) with the caster's spell mods; the cast of 800507 applies ALL_EFFECTS again in its own CalcValue and SPELLMOD_DAMAGE once. By the DBC masks the value is therefore a = trunc(31 x 1.1) = 34, b = trunc((a + 7.49) x 1.1) = 45, damage = trunc(b x 1.1) = 49 (attack power term 0.07 x 107 = 7.49; read 63 and 49 in both runs of the lot W pass 2 proves r04 and r05), against 38.49 without the passive and the tooltip's 10% of that, 42.34. The expected value is the DBC value as the stock engine applies it (mentor M14-1, G-44: the aura 231 amount takes ALL_EFFECTS in CalcValue, the triggered 800507 takes it again, SPELLMOD_DAMAGE once); the tooltip reading is 42.34. Auto swings at the dummy with the Aspect aura on the caster in both phases and the roll forced, the passive learned between the phases; the reading is the per-hit maximum of the non-critical strikes (spell_damage_max with critical false, so neither the number of strikes nor a critical strike moves it); 823764 and Thundering Strikes 16255 at -100% as in the strike_damage entry.",
       "learn": [
         803888
       ],
@@ -24741,6 +24741,948 @@
       "label_suffix": "radius_out_distance",
       "expected": 46,
       "observe_source": "Precondition of radius_out: the 2D distance from ally2 to the caster, read in both phases (ally_offsets moves it 46 yd along x)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 801145,
+      "name": "Astral Blessing (a damaging critical strike cuts the cooldown of Warden's Blade by 1 s)",
+      "variant": "cooldown_cut",
+      "label_suffix": "cooldown_cut",
+      "quote": "Damaging critical strikes now reduce the cooldown of Warden's Blade by $/1000;680778s1 sec.",
+      "trigger_spell": 805508,
+      "gate_spell": 801145,
+      "target": "dummy",
+      "force_crit": "melee",
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 805508
+      },
+      "before_expected": 18900,
+      "expected": 17900,
+      "expected_gain": -1000,
+      "tolerance": 150,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "weapon_set": "Warden",
+      "void_on_cast_failure": true,
+      "cast_power": 2000,
+      "observe_source": "AscensionStarcallerEvents.cpp:105-107,198-199 (case 801145): a damaging critical hit while 801145 is on the caster calls Reduce(player, 805508, 1000), ModifySpellCooldown(-1000) on the known Warden's Blade. Warden's Blade 805508 (RecoveryTime 20000, DmgClass melee) is cast at the dummy with melee_crit_rating forced, so its own hit is the one damaging critical strike of the cast; the entry reads its remaining cooldown 1000 ms after the cast, before and after a real learn of 801145 (mentor M14-2: no forcing beyond the rating). Read 18900 ms without the passive and 17900 with it (tolerance 150 for the clock jitter of the read, as 704790)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 801145,
+      "name": "Astral Blessing (a damaging critical strike modifies the cooldown of Warden's Blade once)",
+      "variant": "cooldown_cut_event",
+      "label_suffix": "cooldown_cut_event",
+      "quote": "Damaging critical strikes now reduce the cooldown of Warden's Blade by $/1000;680778s1 sec.",
+      "trigger_spell": 805508,
+      "gate_spell": 801145,
+      "target": "dummy",
+      "force_crit": "melee",
+      "metric": "spell_cooldown_modify_count",
+      "fields": {
+        "spell": 805508
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "weapon_set": "Warden",
+      "void_on_cast_failure": true,
+      "cast_power": 2000,
+      "observe_source": "AscensionStarcallerEvents.cpp:105-107,198-199 (case 801145): a damaging critical hit while 801145 is on the caster calls Reduce(player, 805508, 1000), ModifySpellCooldown(-1000) on the known Warden's Blade. Warden's Blade 805508 (RecoveryTime 20000, DmgClass melee) is cast at the dummy with melee_crit_rating forced, so its own hit is the one damaging critical strike of the cast; the entry reads its remaining cooldown 1000 ms after the cast, before and after a real learn of 801145 (mentor M14-2: no forcing beyond the rating). Same cast as cooldown_cut: the SMSG_MODIFY_COOLDOWN packets for 805508 read 0 without the passive and 1 with it (one damaging critical strike, one cut).",
+      "phase_since": true
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 681545,
+      "name": "Fan of Knives (Consuming a Scattered Star cuts its cooldown by 2 s: still refused 250 ms before the cut end)",
+      "variant": "star_cd_bound",
+      "label_suffix": "star_cd_bound",
+      "quote": "Consuming a Scattered Star reduces the remaining cooldown of Fan of Knives by $/1000;504024s2 sec.",
+      "trigger_spell": 681545,
+      "gate_spell": 681545,
+      "learn": [
+        681565
+      ],
+      "weapon_set": "Warden",
+      "target": "dummy",
+      "phase_auras": [
+        [
+          804378,
+          0,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 681565,
+          "target": "dummy",
+          "delay_ms": 1500
+        },
+        {
+          "spell": 681545,
+          "target": "dummy",
+          "delay_ms": 11250,
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 681545
+      },
+      "before_expected": 67,
+      "expected": 67,
+      "tolerance": 0,
+      "wait_ms": 250,
+      "expire_ms": 3000,
+      "cast_power": 2000,
+      "observe_source": "AscensionStarcaller.cpp:229-241 Consume(): a star on the target is consumed by Umbral Blade 681565 (TargetAuraSpell 804378), 804995 is cast and every Effect 165 of the helpers 804994, 504024, 706573 calls Reduce(player, MiscValue, -CalcValue x effectiveness): 504024 Effect[1] MiscValue 680703 (Fan of Knives chain) BasePoints -2001 = -2000, so 2000 ms with 807659, 805524 and 574348 absent. Fan of Knives 681545 (RecoveryTime 15000) is cast at the dummy and applies its own star; Umbral Blade is cast 1500 ms later in the treatment phase only (after_trigger_casts), and Fan of Knives is attempted again with its cooldown running: the cooldown ends 13000 ms after the first cast with the cut. The recast 12750 ms after the first cast (1500 + 11250) is refused as not ready (67) with and without the consume: the cut is below 2250 ms."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 681545,
+      "name": "Fan of Knives (Consuming a Scattered Star cuts its cooldown by 2 s: open 250 ms after the cut end)",
+      "variant": "star_cd_open",
+      "label_suffix": "star_cd_open",
+      "quote": "Consuming a Scattered Star reduces the remaining cooldown of Fan of Knives by $/1000;504024s2 sec.",
+      "trigger_spell": 681545,
+      "gate_spell": 681545,
+      "learn": [
+        681565
+      ],
+      "weapon_set": "Warden",
+      "target": "dummy",
+      "phase_auras": [
+        [
+          804378,
+          0,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 681565,
+          "target": "dummy",
+          "delay_ms": 1500
+        },
+        {
+          "spell": 681545,
+          "target": "dummy",
+          "delay_ms": 11750,
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 681545
+      },
+      "before_expected": 67,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 250,
+      "expire_ms": 3000,
+      "cast_power": 2000,
+      "observe_source": "AscensionStarcaller.cpp:229-241 Consume(): a star on the target is consumed by Umbral Blade 681565 (TargetAuraSpell 804378), 804995 is cast and every Effect 165 of the helpers 804994, 504024, 706573 calls Reduce(player, MiscValue, -CalcValue x effectiveness): 504024 Effect[1] MiscValue 680703 (Fan of Knives chain) BasePoints -2001 = -2000, so 2000 ms with 807659, 805524 and 574348 absent. Fan of Knives 681545 (RecoveryTime 15000) is cast at the dummy and applies its own star; Umbral Blade is cast 1500 ms later in the treatment phase only (after_trigger_casts), and Fan of Knives is attempted again with its cooldown running: the cooldown ends 13000 ms after the first cast with the cut. The recast 13250 ms after the first cast (1500 + 11750) goes through with the consume (0) and is refused without it (67, 11750 ms after the cast): the cut is above 1750 ms."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 681565,
+      "name": "Umbral Blade (the second enemy takes 20% less damage)",
+      "variant": "falloff_two",
+      "label_suffix": "falloff_two",
+      "quote": "Each additional enemy beyond the first takes ${($f1-1)*100* -1}% less damage.",
+      "trigger_spell": 681565,
+      "weapon_set": "Warden",
+      "target": "dummy",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 238.3,
+      "cast_power": 2000,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 574165,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 23829.3,
+      "wait_ms": 2500,
+      "area_dummies": [
+        3
+      ],
+      "area_sum": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "observe_source": "681565 EffectDamageMultiplier[0] 0.8 and 574165 EffectDamageMultiplier[0] 0.8 with EffectChainTarget 8 (the tooltip $f1 = 0.8: 20% less per additional enemy): the stock chain multiplies each jump by the multiplier (Spell.cpp chain damage multiplier), so the jumps read 1, 0.8, 0.64 of the first hit (G-44, mentor M14-3). The first hit is the damage_sp read of the same cast on one dummy at 20000 spell power (13238.5, tolerance 1%); here 2 dummies stand at 3 yd and the total of 574165 over all of them is judged: 1.80 x 13238.5 = 23829.3, against 23829.3 if every extra enemy took a flat 20% less and 23167.4 if a jump took 25% less. Only the cast dummy carries the star the cast needs (TargetAuraSpell 804378); crits are off (16255 at -100%) and 823764 prevents resists."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 681565,
+      "name": "Umbral Blade (each further enemy takes 20% less than the one before)",
+      "variant": "falloff_three",
+      "label_suffix": "falloff_three",
+      "quote": "Each additional enemy beyond the first takes ${($f1-1)*100* -1}% less damage.",
+      "trigger_spell": 681565,
+      "weapon_set": "Warden",
+      "target": "dummy",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 323.0,
+      "cast_power": 2000,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 574165,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 32301.9,
+      "wait_ms": 2500,
+      "area_dummies": [
+        3,
+        3
+      ],
+      "area_sum": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "observe_source": "681565 EffectDamageMultiplier[0] 0.8 and 574165 EffectDamageMultiplier[0] 0.8 with EffectChainTarget 8 (the tooltip $f1 = 0.8: 20% less per additional enemy): the stock chain multiplies each jump by the multiplier (Spell.cpp chain damage multiplier), so the jumps read 1, 0.8, 0.64 of the first hit (G-44, mentor M14-3). The first hit is the damage_sp read of the same cast on one dummy at 20000 spell power (13238.5, tolerance 1%); here 3 dummies stand at 3 yd and the total of 574165 over all of them is judged: 2.44 x 13238.5 = 32301.9, against 34420.1 if every extra enemy took a flat 20% less and 30614.0 if a jump took 25% less. Only the cast dummy carries the star the cast needs (TargetAuraSpell 804378); crits are off (16255 at -100%) and 823764 prevents resists."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 680777,
+      "name": "Moontouched Weapons (each Aspect of the Warden copy gains 0.01 per point of maximum mana)",
+      "variant": "power1_hit",
+      "label_suffix": "power1_hit",
+      "quote": "Increases the damage of Aspect of the Warden by ${$POWER1*0.01}, scaling with maximum mana.",
+      "weapon_set": "Sentinel fixed",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_power": 2000,
+      "measure_actor": "caster",
+      "trigger_spell": 75,
+      "gate_spell": 302569,
+      "forced_roll": 801128,
+      "wait_ms": 4000,
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 801129,
+        "target": "dummy",
+        "critical": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          801128,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "after_auras": [
+        [
+          10040,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 100,
+      "expected": 200.0,
+      "expected_gain": 100.0,
+      "tolerance": 5.0,
+      "learn": [
+        680777
+      ],
+      "observe_source": "AscensionStarcaller.cpp:272-282 Aspect(): with 680777 on the caster the Aspect of the Warden copies (801129, three per proc) carry the damage of the triggering hit plus maximum mana / 100. Fixture weapon chosen for determinism (the Sentinel fixed bow, 106.607-106.607, mentor M11-2): the triggering Auto Shot hit is one number, so the per-hit maximum of 801129 (critical false, 16255 at -100%%, 823764) differs between the phases only by the bonus. QA Test +10000 HP/MP 10040 (+10000 maximum mana, read back exactly in lot S) is applied in the after phase only: +0.01 x 10000 = +100 per copy with the passive learned in both phases, +0 without it. The Aspect aura 801128 is set on the caster and its roll forced (the +1000% chance modifier)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 680777,
+      "name": "Moontouched Weapons (without the passive the copies do not gain)",
+      "variant": "power1_control",
+      "label_suffix": "power1_control",
+      "quote": "Increases the damage of Aspect of the Warden by ${$POWER1*0.01}, scaling with maximum mana.",
+      "weapon_set": "Sentinel fixed",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_power": 2000,
+      "measure_actor": "caster",
+      "trigger_spell": 75,
+      "gate_spell": 302569,
+      "forced_roll": 801128,
+      "wait_ms": 4000,
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 801129,
+        "target": "dummy",
+        "critical": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          801128,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "after_auras": [
+        [
+          10040,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 100,
+      "expected": 100.0,
+      "expected_gain": 0.0,
+      "tolerance": 3.0,
+      "learn": [],
+      "observe_source": "AscensionStarcaller.cpp:272-282 Aspect(): with 680777 on the caster the Aspect of the Warden copies (801129, three per proc) carry the damage of the triggering hit plus maximum mana / 100. Fixture weapon chosen for determinism (the Sentinel fixed bow, 106.607-106.607, mentor M11-2): the triggering Auto Shot hit is one number, so the per-hit maximum of 801129 (critical false, 16255 at -100%%, 823764) differs between the phases only by the bonus. QA Test +10000 HP/MP 10040 (+10000 maximum mana, read back exactly in lot S) is applied in the after phase only: +0.01 x 10000 = +100 per copy with the passive learned in both phases, +0 without it. The Aspect aura 801128 is set on the caster and its roll forced (the +1000% chance modifier)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 805437,
+      "name": "Pulverizing Blade (a stack applied at 300 more Intellect adds 10% of it to the Starsunder hit)",
+      "variant": "int_stack",
+      "label_suffix": "int_stack",
+      "quote": "@s:704171:0@",
+      "weapon_set": "Warden fixed",
+      "target": "dummy",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "cast_power": 2000,
+      "wait_ms": 2500,
+      "trigger_spell": 802473,
+      "gate_spell": 302569,
+      "measure_actor": "caster",
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 802473,
+        "target": "dummy",
+        "critical": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          805436,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          60234,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "after_auras": [
+        [
+          805436,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          60234,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 100,
+      "expected": 127,
+      "expected_gain": 27,
+      "tolerance": 1.5,
+      "observe_source": "The flat modifier of Pulverizing 805436 (Effect[0] aura 107 SPELLMOD_EFFECT1 on Starsunder, class mask word 1 131072; AscensionStarcallerContracts.cpp:354-357 adds 10%% of the caster's Intellect to its amount, computed when the stack is applied). Fixture weapon chosen for determinism, not the spec weapon: War Staff 2535 is replaced by Aroy Arcane Staff r1 600071 (staff, 40-40, 3000 ms, no stats), so the weapon roll of the Starsunder hit is one number. Greatness 60234 (+300 Intellect, DBC BasePoints 299 + 1) is on the caster at the read in both phases, so the maximum-mana term of Starsunder (0.042 x maximum mana) is the same: in the before phase the stack is set first (Intellect 105: amount 10) and Greatness after it, in the after phase Greatness first and the stack after it (Intellect 405: amount 40). The after hit gains 30 more flat damage in the weapon part, which enters before the 90%% weapon percent effect (SpellEffects.cpp:4743-4762, weapon_percent_before_flat empty) and, the strike being an Arcane spell, no armor: 30 x 0.9 = 27. Thundering Strikes 16255 at -100%% and 823764 keep the hit plain."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 680215,
+      "name": "Lunar Charge (no Shooting Star stack, no distance: the base hit)",
+      "variant": "charge_stacks_0",
+      "label_suffix": "charge_stacks_0",
+      "quote": "After using Shooting Star, your next Celestial Strike, Starsunder or auto attack ends the effect to deal ${$805006m1*$<scalingbp>+$SP*0.2875+$AP*0.05} Arcane damage, increased based on distance travelled.",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "cast_power": 2000,
+      "wait_ms": 1000,
+      "trigger_spell": 805006,
+      "gate_spell": 680215,
+      "attack_swings": 2,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          502297,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          502297,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804996,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 805006,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 464.0,
+      "after_at_least": 447,
+      "after_at_most": 481,
+      "observe_source": "AscensionStarcallerAuras.cpp:57-65,124-128 and AscensionStarcallerEvents.cpp:257-264: a Shooting Star aura (the Named 800505 chain, 502297 here) on the caster records its start; removing it calls FinishCharge (distance moved, 0 for a caster that stands still, factor 1 + 0/100, AscensionStarcallerContracts.cpp:354-355) and, with 680215 known, arms the charge; the next automatic attack casts 805006 at the target. 805006 Effect[0] BasePoints 449 + 1..30 (DieSides 30) times the scaling base of level 60 (0.98743, AscensionScalingBase.cpp) = 444.3 to 473.0, plus StarcallerCoefficients {805006: spell power 0.2875, attack power 0.05} (AscensionStarcallerData.h:127) at 107 attack power = 5.35. The DBC carries the distance clause in the aura 804996 that 502297 triggers every 200 ms (Effect[1] PERIODIC_TRIGGER_SPELL, 6000 ms): Effect[1] ADD_PCT_MODIFIER +15 (BasePoints 14 + 1) on SPELLMOD_DAMAGE of the family 32 flag 0x01000000, which only 805006 carries, StackAmount 120, so n stacks give 1 + 0.15 n (mentor M15-1). Each phase sets Shooting Star and removes it at once (a sprint of 0 ms: the 200 ms tick never runs, the distance is 0) and then sets 804996 to exactly the arm's stack count (0 removes it), so no stack carries over from an earlier phase (the pass 3 reads of 6 to 7.5 times the formula came from stacks left by the sprints of both phases). 823764 and Thundering Strikes 16255 at -100% keep every hit plain; the reading is the per-hit maximum of the non-critical hits of 805006 on the dummy, 0 without 680215 and a value inside the stated range with it."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 680215,
+      "name": "Lunar Charge (no stack, 20000 spell power: 0.2875 per spell power point)",
+      "variant": "charge_stacks_0_sp",
+      "label_suffix": "charge_stacks_0_sp",
+      "quote": "After using Shooting Star, your next Celestial Strike, Starsunder or auto attack ends the effect to deal ${$805006m1*$<scalingbp>+$SP*0.2875+$AP*0.05} Arcane damage, increased based on distance travelled.",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "cast_power": 2000,
+      "wait_ms": 1000,
+      "trigger_spell": 805006,
+      "gate_spell": 680215,
+      "attack_swings": 2,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          502297,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          502297,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804996,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 805006,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 6214.0,
+      "after_at_least": 6197,
+      "after_at_most": 6231,
+      "observe_source": "AscensionStarcallerAuras.cpp:57-65,124-128 and AscensionStarcallerEvents.cpp:257-264: a Shooting Star aura (the Named 800505 chain, 502297 here) on the caster records its start; removing it calls FinishCharge (distance moved, 0 for a caster that stands still, factor 1 + 0/100, AscensionStarcallerContracts.cpp:354-355) and, with 680215 known, arms the charge; the next automatic attack casts 805006 at the target. 805006 Effect[0] BasePoints 449 + 1..30 (DieSides 30) times the scaling base of level 60 (0.98743, AscensionScalingBase.cpp) = 444.3 to 473.0, plus StarcallerCoefficients {805006: spell power 0.2875, attack power 0.05} (AscensionStarcallerData.h:127) at 107 attack power = 5.35. The DBC carries the distance clause in the aura 804996 that 502297 triggers every 200 ms (Effect[1] PERIODIC_TRIGGER_SPELL, 6000 ms): Effect[1] ADD_PCT_MODIFIER +15 (BasePoints 14 + 1) on SPELLMOD_DAMAGE of the family 32 flag 0x01000000, which only 805006 carries, StackAmount 120, so n stacks give 1 + 0.15 n (mentor M15-1). Each phase sets Shooting Star and removes it at once (a sprint of 0 ms: the 200 ms tick never runs, the distance is 0) and then sets 804996 to exactly the arm's stack count (0 removes it), so no stack carries over from an earlier phase (the pass 3 reads of 6 to 7.5 times the formula came from stacks left by the sprints of both phases). 823764 and Thundering Strikes 16255 at -100% keep every hit plain; the reading is the per-hit maximum of the non-critical hits of 805006 on the dummy, 0 without 680215 and a value inside the stated range with it.",
+      "player_spell_power": 20000
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 680215,
+      "name": "Lunar Charge (ten Shooting Star stacks: +150% damage)",
+      "variant": "charge_stacks_10_sp",
+      "label_suffix": "charge_stacks_10_sp",
+      "quote": "After using Shooting Star, your next Celestial Strike, Starsunder or auto attack ends the effect to deal ${$805006m1*$<scalingbp>+$SP*0.2875+$AP*0.05} Arcane damage, increased based on distance travelled.",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "cast_power": 2000,
+      "wait_ms": 1000,
+      "trigger_spell": 805006,
+      "gate_spell": 680215,
+      "attack_swings": 2,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          502297,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          502297,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804996,
+          10,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 805006,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 15535.0,
+      "after_at_least": 15497,
+      "after_at_most": 15573,
+      "observe_source": "AscensionStarcallerAuras.cpp:57-65,124-128 and AscensionStarcallerEvents.cpp:257-264: a Shooting Star aura (the Named 800505 chain, 502297 here) on the caster records its start; removing it calls FinishCharge (distance moved, 0 for a caster that stands still, factor 1 + 0/100, AscensionStarcallerContracts.cpp:354-355) and, with 680215 known, arms the charge; the next automatic attack casts 805006 at the target. 805006 Effect[0] BasePoints 449 + 1..30 (DieSides 30) times the scaling base of level 60 (0.98743, AscensionScalingBase.cpp) = 444.3 to 473.0, plus StarcallerCoefficients {805006: spell power 0.2875, attack power 0.05} (AscensionStarcallerData.h:127) at 107 attack power = 5.35. The DBC carries the distance clause in the aura 804996 that 502297 triggers every 200 ms (Effect[1] PERIODIC_TRIGGER_SPELL, 6000 ms): Effect[1] ADD_PCT_MODIFIER +15 (BasePoints 14 + 1) on SPELLMOD_DAMAGE of the family 32 flag 0x01000000, which only 805006 carries, StackAmount 120, so n stacks give 1 + 0.15 n (mentor M15-1). Each phase sets Shooting Star and removes it at once (a sprint of 0 ms: the 200 ms tick never runs, the distance is 0) and then sets 804996 to exactly the arm's stack count (0 removes it), so no stack carries over from an earlier phase (the pass 3 reads of 6 to 7.5 times the formula came from stacks left by the sprints of both phases). 823764 and Thundering Strikes 16255 at -100% keep every hit plain; the reading is the per-hit maximum of the non-critical hits of 805006 on the dummy, 0 without 680215 and a value inside the stated range with it.",
+      "player_spell_power": 20000
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 803888,
+      "target": "dummy",
+      "void_on_cast_failure": true,
+      "tolerance": 0,
+      "cast_power": 2000,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "trigger_spell": 800507,
+      "gate_spell": 803888,
+      "gate_cast": true,
+      "attack_swings": 1,
+      "forced_roll": 803888,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "name": "Aspect of the Stars (a proc applies one Scattered Star)",
+      "variant": "star_applied",
+      "label_suffix": "star_applied",
+      "quote": "@s:804378:0@",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804378,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "The Aspect aura is cast by the harness (gate_cast), its chance forced (forced_roll, +1000% on the chance modifier), one auto attack swing at the dummy: the strike of the Aspect applies the Scattered Star 804378 owned by the caster to the dummy. Stacks of 804378 on the dummy read 0 in the control phase (no Aspect cast) and 1 after one proc."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 801128,
+      "target": "dummy",
+      "void_on_cast_failure": true,
+      "tolerance": 0,
+      "cast_power": 2000,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "trigger_spell": 801129,
+      "gate_spell": 801128,
+      "gate_cast": true,
+      "attack_swings": 1,
+      "forced_roll": 801128,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "name": "Aspect of the Warden (a proc applies one Scattered Star)",
+      "variant": "star_applied",
+      "label_suffix": "star_applied",
+      "quote": "@s:804378:0@",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804378,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "The Aspect aura is cast by the harness (gate_cast), its chance forced (forced_roll, +1000% on the chance modifier), one auto attack swing at the dummy: the strike of the Aspect applies the Scattered Star 804378 owned by the caster to the dummy. Stacks of 804378 on the dummy read 0 in the control phase (no Aspect cast) and 1 after one proc."
+    },
+    {
+      "spell": 802437,
+      "name": "Celestial Cleave (one mana energize per enemy struck: 3 events for 3 enemies)",
+      "variant": "mana_events",
+      "quote": "Regenerates $805989s2% maximum mana for each enemy struck.",
+      "trigger_spell": 802437,
+      "measure_actor": "caster",
+      "area_dummies": [
+        3,
+        3
+      ],
+      "metric": "spell_energize_count",
+      "fields": {
+        "spell": 805989
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "disable_regeneration": true,
+      "phase_power": [
+        0,
+        1000,
+        1000
+      ],
+      "before_expected": 0,
+      "expected": 3,
+      "observe_source": "805989 Effect[1] SPELL_EFFECT_ENERGIZE_PCT (BasePoints 1 + 1 = 2%) once per enemy struck: three dummies in the cone, three energize events of 805989 (G4, mentor M15-2: the number of gains beside the total of 153 = 3 x 51).",
+      "kind": "metric_delta",
+      "label_suffix": "mana_events",
+      "target": "dummy",
+      "tolerance": 0,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false
+    },
+    {
+      "trigger_spell": 806816,
+      "target": "dummy",
+      "weapon_set": "Warden",
+      "cast_power": 2000,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "wait_ms": 1500,
+      "tolerance": 0,
+      "kind": "metric_delta",
+      "spell": 805512,
+      "name": "Warden's Blade (Aspect of the Moonwell regenerates the mana once)",
+      "variant": "moonwell_events",
+      "label_suffix": "moonwell_events",
+      "quote": "Regenerates $s1% of your maximum mana.",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          574360,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_energize_count",
+      "fields": {
+        "spell": 805512
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "805512 has the single Effect[0] SPELL_EFFECT_ENERGIZE_PCT (BasePoints 29 + 1 = 30%): one energize event per Warden's Blade cast (G4, mentor M15-2: the number of gains beside the total of 769)."
+    },
+    {
+      "trigger_spell": 806816,
+      "target": "dummy",
+      "weapon_set": "Warden",
+      "cast_power": 2000,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "wait_ms": 1500,
+      "tolerance": 0,
+      "kind": "metric_delta",
+      "spell": 807816,
+      "name": "Warden's Blade (Aspect of the Huntress gives the caster the drained mana once)",
+      "variant": "huntress_events",
+      "label_suffix": "huntress_events",
+      "quote": "Drains 10% maximum mana from the target.",
+      "measure_actor": "caster",
+      "target_entry": 26222,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          805356,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_energize_count",
+      "fields": {
+        "spell": 807816
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "The drained mana is given to the caster by one energize of 807816 (AscensionStarcallerAbilities.cpp Warden()): one event per Warden's Blade cast (G4, mentor M15-2: the number of gains beside the total of 622)."
+    },
+    {
+      "kind": "flat_chance_rate",
+      "spell": 680771,
+      "name": "Highest Order (Warden's Blade trigger chance +60%)",
+      "variant": "certain_rate",
+      "label_suffix": "certain_rate",
+      "quote": "and increases the chance to trigger Warden's Blade by $s2%.",
+      "chance_pct": 100,
+      "bonus_pct": 60,
+      "talents": [
+        805439,
+        680771
+      ],
+      "trigger_spell": 800506,
+      "trigger_target": "dummy",
+      "cast_wait_ms": 1400,
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 800506,
+        "target": "dummy",
+        "also_spells": [
+          805508
+        ],
+        "critical": true
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 805508
+      },
+      "setup": {
+        "spell": 805439,
+        "target": "caster",
+        "power": 2000,
+        "every": 1
+      },
+      "setup_wait_ms": 1500,
+      "cycles": 200,
+      "unlearned_cycles": 80,
+      "trials_per_cycle": 0.6,
+      "parts": 4,
+      "streams": 1,
+      "observe_source": "680771 Effect[1] aura 107 SPELLMOD_CHANCE_OF_SUCCESS (misc 18) +60 ($s2) on Shadowsong's Mandate 805439 (ProcChance 40): 40 + 60 = 100, so every damaging critical strike triggers Warden's Blade 805508 (AscensionStarcallerEvents.cpp case 805439: damage && crit && Chance(player, id), then Cast(player, target, Highest(player, 805508))). M14-2 route (row 188): natural crits (no crit rating fixture), so the Warden's Blade chain ends on its first non-critical hit; a trial is a critical hit of Sentinel Glaive 800506 or Warden's Blade 805508 at the dummy (trial critical filter + also_spells, ADR 1467 provisional), an event a cast of 805508. Certain chance judged on the pooled trials: one critical trial without its Blade alerts; the Wilson 99% lower bound must reach 0.97 (G-19 band of +60), so at least 215 critical trials with none missing. Control: both talents unlearned (no event, as the 805439 entry's control); the 805439 entry (row 434, 40%) is the arm without 680771. trials_per_cycle 0.25 is a placeholder for c/(1-c) at the natural crit chance c: run the pilot, then set trials from sizing.trials (M7-3) with at least 215 in the treatment. Lot W: the unlearned control needs critical trials of its own and a Warden without Shadowsong's Mandate has a critical chance near 0 (the +15% of 805439 is what makes the hits critical), so both arms carry melee_crit_rating 300 (player_ratings): the control then has trials and no event, the treatment is the same fixture plus the learned talents. Pilot (prove r19 / r20, 4 parts of 300 cycles): 841 and 848 critical trials, 0.70 per cycle, all with their Blade; the control 91 and 94 trials with no event; trials_per_cycle 0.6 is the conservative value of that pilot (M7-3).",
+      "player_ratings": {
+        "melee_crit_rating": 300
+      }
     }
   ],
   "player_observations": [],
@@ -24859,6 +25801,21 @@
         "normalized_speed": 2.8,
         "skill_line": 45
       }
+    },
+    "Warden fixed": {
+      "main_hand": {
+        "item": 600071,
+        "slot": 15,
+        "subclass": 10,
+        "min_damage": 40.0,
+        "max_damage": 40.0,
+        "speed_ms": 3000,
+        "inventory_type": 17,
+        "normalized_speed": 3.3,
+        "skill_line": 136
+      },
+      "off_hand": null,
+      "ranged": null
     }
   },
   "default_weapon_set": "Moon Guard",
