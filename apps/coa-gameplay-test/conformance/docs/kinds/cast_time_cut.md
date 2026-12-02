@@ -5,7 +5,11 @@ A cut of a spell's cast time, read as behaviour from the cast itself. `cast_spel
 arm learns `treatment_learn` first and, before every cast, makes the real `treatment_casts`
 (`[{"spell", "target", "wait_ms"}]`, each waited out like a `hit_ratio` cast plus `wait_ms`) and sets
 `treatment_auras` (`[[spell, stacks]]`) on the caster; at least one of the three is required. `cast_power` (optional)
-sets the power before each cast, else the cast pays its own cost.
+sets the power before each cast, else the cast pays its own cost. `target_auras` (`[[spell, stacks]]`, optional, ADR
+1460, provisional) has the caster set those auras on the dummy (owned by the caster) right before every cast of
+`cast_spell` in both arms, so a cast that needs a state on its target is not refused; the cast must target the dummy.
+Starfire Shot 804469 is refused without a Scattered Star 804378 on its target, so Marksman 680801 (Starfire Shot cast
+time -0.5 sec) sets `[[804378, 1]]`.
 
 Each cast start is stamped in game time right before the cast step, then the caster's `casting` state and the game
 time are polled every millisecond over the arm's window (`windows: [[low, high], [low, high]]`, control then
