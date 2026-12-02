@@ -317,7 +317,7 @@ Evidence stamps for the final server binary:
 ### 3.2 SQL files
 
 All 6 files are new (`A`) in `data/sql/updates/pending_db_world/` against `origin/main`; none edits an existing file.
-The PR needs the maintainer's `sql-change-authorized` label. Authorization recorded: standing SQL authorization O-3
+Authorization recorded: standing SQL authorization O-3
 (proc/binding/link rows for fixes meeting guide section 7; new pending files only) and owner rulings O-10, O-14, O-15,
 and O-25 for the two client-text files.
 
@@ -688,5 +688,4 @@ with its digest file committed in `apps/coa-gameplay-test/conformance/snapshots/
   files naming Venomancer) and all 11 finished-class `snapshots.py check` runs (`13, 14, 15, 19, 21, 23, 25, 27, 29,
   30, 31`). Two unfinished-class test fixtures (`tools/test_source.py` and `test_rerun.py`) were switched from
   Venomancer (29) to Tinker (28).
-- PR carries the `sql-change-authorized` label request for the 6 pending SQL files (`rev_20261201_29` to `_32`, `_40`,
-  and `rev_20261202_40`). Owner ruling O-26 approved pushing and opening the PR.
+- The 6 SQL files are new pending files (`rev_20261201_29` to `_32`, `_40`, and `rev_20261202_40`). Owner ruling O-26 approved pushing and opening the PR.
