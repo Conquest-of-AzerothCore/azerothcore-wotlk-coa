@@ -365,6 +365,257 @@
       "void_on_cast_failure": true,
       "observe_source": "Flesh Hook 501490 Effect[2] 30 Energize Rage BasePoints 99 (+1 = 100 raw = 10 Rage); the tooltip token $/10;800605s3 reads 800605 Effect[2] (BasePoints 99). Read as the caster's energize log of 501490 on the Rage power.",
       "dummy_distance": 12
+    },
+    {
+      "spell": 801042,
+      "kind": "metric_delta",
+      "trigger_spell": 801042,
+      "target": "caster",
+      "cast_in_before": false,
+      "setup_target": "corpse",
+      "setup_only_after": true,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 801042,
+        "power": 1
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "name": "Flay Corpse (generates 20 Rage)",
+      "variant": "rage",
+      "label_suffix": "rage",
+      "quote": "Consume the target corpse, generating 20 Rage",
+      "setup_casts": [
+        501505
+      ],
+      "corpse": {
+        "entry": 6,
+        "health": 50,
+        "distance": 3
+      },
+      "expected": 200,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            801042,
+            12
+          ]
+        ]
+      },
+      "observe_source": "Flay Corpse 801042: AscensionXorothAbilities.cpp:677-689 sends EnergizeBySpell(player, 801042, 200, POWER_RAGE) once per flayed corpse of a Humanoid, Beast or Demon in range, out of combat (OnSpellCheckCast :279-293); the energize is read as the caster's energize log of 801042 on Rage. Corpse: a creature killed by a real Void Zone 501505 (Sever) cast; the control phase has no corpse.",
+      "setup_wait_ms": 12000
+    },
+    {
+      "spell": 801042,
+      "kind": "metric_delta",
+      "trigger_spell": 801042,
+      "target": "caster",
+      "cast_in_before": false,
+      "setup_target": "corpse",
+      "setup_only_after": true,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 801042,
+        "power": 1
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "name": "Flay Corpse (an Elemental corpse is not flayed)",
+      "variant": "elemental",
+      "label_suffix": "elemental",
+      "quote": "Only usable on Humanoids, Beasts, or Demons.",
+      "setup_casts": [
+        501505
+      ],
+      "corpse": {
+        "entry": 2022,
+        "health": 50,
+        "distance": 3
+      },
+      "expected": 0,
+      "observe_source": "Flay Corpse 801042: AscensionXorothAbilities.cpp:677-689 sends EnergizeBySpell(player, 801042, 200, POWER_RAGE) once per flayed corpse of a Humanoid, Beast or Demon in range, out of combat (OnSpellCheckCast :279-293); the energize is read as the caster's energize log of 801042 on Rage. Corpse: a creature killed by a real Void Zone 501505 (Sever) cast; the control phase has no corpse. Control arm: the Humanoid corpse of variant rage reads 200; an Elemental corpse (entry 2022) reads 0.",
+      "setup_wait_ms": 12000,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            801042,
+            12
+          ]
+        ]
+      }
+    },
+    {
+      "spell": 801042,
+      "kind": "metric_delta",
+      "trigger_spell": 801042,
+      "target": "caster",
+      "cast_in_before": false,
+      "setup_only_after": true,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 801042,
+        "power": 1
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "name": "Flay Corpse (a corpse is flayed once)",
+      "variant": "once",
+      "label_suffix": "once",
+      "quote": "Once a corpse has been flayed, it cannot be flayed again.",
+      "setup_casts": [
+        501505,
+        801042
+      ],
+      "setup_cast_targets": [
+        "corpse",
+        "caster"
+      ],
+      "trigger_reset_after_setup": true,
+      "setup_wait_ms": 12000,
+      "corpse": {
+        "entry": 6,
+        "health": 50,
+        "distance": 3
+      },
+      "expected": 200,
+      "observe_source": "Flay Corpse 801042: AscensionXorothAbilities.cpp:677-689 sends EnergizeBySpell(player, 801042, 200, POWER_RAGE) once per flayed corpse of a Humanoid, Beast or Demon in range, out of combat (OnSpellCheckCast :279-293); the energize is read as the caster's energize log of 801042 on Rage. Corpse: a creature killed by a real Void Zone 501505 (Sever) cast; the control phase has no corpse. Two Flay Corpse casts at one corpse (the first a setup cast, the second the trigger after its cooldown is cleared) read 200, not 400.",
+      "void_on_cast_failure": {
+        "except": [
+          [
+            801042,
+            12
+          ]
+        ]
+      }
+    },
+    {
+      "spell": 800169,
+      "kind": "metric_delta",
+      "name": "Snarl (taunts the target)",
+      "variant": "taunt",
+      "label_suffix": "taunt",
+      "quote": "Taunts an enemy target to attack you.",
+      "trigger_spell": 800169,
+      "target": "dummy",
+      "cast_in_before": false,
+      "measure_actor": "dummy",
+      "cast_power": 1000,
+      "metric": "aura",
+      "fields": {
+        "spell": 800169
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Snarl 800169 Effect[0] SPELL_EFFECT_ATTACK_ME, Effect[1] aura 11 (taunt): the aura 800169 is on the dummy after a real cast and absent before."
+    },
+    {
+      "spell": 800997,
+      "kind": "metric_delta",
+      "name": "Bloodied Blade (a stack of Demon's Blood per melee Physical hit)",
+      "variant": "blood_per_hit",
+      "label_suffix": "blood_per_hit",
+      "quote": "Melee Physical damage dealt now generates a stack of Demon's Blood.",
+      "trigger_spell": 501505,
+      "gate_spell": 800997,
+      "target": "dummy",
+      "cast_power": 300,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 800999
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "Bloodied Blade 800997 proc (AscensionXorothEvents.cpp:100, :174): a melee, non-periodic Physical hit casts Demon's Blood 800999 once (Effect[0] of 800999 is the stack). One real Sever 501505 (a melee Physical weapon hit) lands once: 0 stacks in the before phase without the passive, 1 with it. A swing-driven design read 4 then 3 stacks for the same three attack intervals (the auto-attack timer is not deterministic), so a cast with one hit is read."
+    },
+    {
+      "spell": 803900,
+      "kind": "hit_ratio",
+      "name": "Skulltaker (damage per Demonfire consumed, 6 against 1)",
+      "variant": "demonfire",
+      "label_suffix": "demonfire",
+      "quote": "Deals increased damage per Demonfire consumed.",
+      "expected": 1.8333,
+      "observe_spell": 803900,
+      "cast_power": 1000,
+      "control": {
+        "auras": [
+          [
+            500906,
+            1
+          ],
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            500906,
+            6
+          ],
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "void_on_cast_failure": true,
+      "expected_source": "Ascension changelog record 66622 (2025-12-22, realm 4): 'Skulltaker and Warbringer benefit from Demonfire reduced to 20/18% from 35/25% per stack'; docs/coa/knight-of-xoroth-completion.md and apps/coa-gameplay-test/scenarios/knight-of-xoroth-demonfire-spender-scaling.json cite the same record; no later archived record changes it. The tooltip gives no number. Non-critical hits of Skulltaker 803900 at the dummy with 1 Demonfire (control) and 6 Demonfire (treatment) set before every trial: expected mean ratio (1 + 6 x 0.20) / (1 + 0.20) = 1.8333."
+    },
+    {
+      "spell": 573448,
+      "kind": "hit_ratio",
+      "name": "Flames of Xoroth (damage per Demonfire consumed, 6 against 1)",
+      "variant": "demonfire",
+      "label_suffix": "demonfire",
+      "quote": "Deals increased damage per Demonfire consumed.",
+      "expected": 2.6667,
+      "observe_spell": 573448,
+      "cast_power": 1000,
+      "control": {
+        "auras": [
+          [
+            500906,
+            1
+          ],
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            500906,
+            6
+          ],
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "void_on_cast_failure": true,
+      "expected_source": "Client aura 704195 Demonfire Hidden Effect[1] SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_DAMAGE BasePoints 49 + 1 = +50% per stack on the Flames of Xoroth family mask (docs/coa/knight-of-xoroth-completion.md: 'Flames +50% damage per stack'; scenario knight-of-xoroth-demonfire-spender-scaling.json). The tooltip gives no number. Non-critical hits of Flames of Xoroth 573448 with 1 and 6 Demonfire: expected mean ratio (1 + 6 x 0.5) / (1 + 0.5) = 2.6667."
     }
   ],
   "player_observations": [],
