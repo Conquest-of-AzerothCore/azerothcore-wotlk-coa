@@ -7919,6 +7919,198 @@
         "expected": 0.5
       },
       "expected_source": "560633 tooltip: 'unleash your active Pestilence at half of their effectiveness'. Unleash Death 801055 is cast by Unleash(player, center, strength) (AscensionXoroth.cpp:278-318): the strength is 1 for Brimstone Bludgeon 520005 (AscensionXorothAbilities.cpp:581-582), 0.5 for a Demonfire spender at 6 Demonfire with Pestilence Unbound 560633 (AscensionXorothAbilities.cpp:543-544), and is multiplied by 1 + Amount(704954)/100 when 704954 is known (AscensionXoroth.cpp:302-303); the effect values of 801055 are multiplied by that strength (AscensionXorothContracts.cpp:594-595). Primary ratio: the half-strength unleash of a Skulltaker 800168 cast at 6 Demonfire without and with 704954 (1.30). mean_ratio: the control arm per-hit mean of Unleash Death 801055 after that spender over the control arm mean after a Brimstone Bludgeon (full strength): 0.5."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "dummy",
+      "expire_ms": 500,
+      "spell": 680199,
+      "gate_spell": 680199,
+      "measure_actor": "caster",
+      "void_on_cast_failure": true,
+      "name": "Gorged (Gore heals 50% of the damage it deals over 3 sec)",
+      "variant": "gore_heal",
+      "label_suffix": "gore_heal",
+      "quote": "now heals you for 50% of the damage dealt over 3 sec",
+      "trigger_spell": 680944,
+      "wait_ms": 3600,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 681206
+      },
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 680944
+        },
+        "increments": true
+      },
+      "caster_health_pct": 30,
+      "disable_regeneration": true,
+      "before_expected": 0,
+      "expected": 0.5,
+      "tolerance": 0.01,
+      "observe_source": "680199 tooltip: Gore heals 50% of the damage dealt over 3 sec. AscensionXorothAbilities.cpp:427-431 casts the periodic heal 681206 (amplitude 1000 ms) with a sixth of the hit's damage per tick. The heal of 681206 on the caster over the damage of Gore 680944, both as increases over the after phase, with the caster held at 30% health so that no heal is lost to the maximum: 0.5 after the learn, 0 before."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "dummy",
+      "expire_ms": 500,
+      "spell": 680199,
+      "gate_spell": 680199,
+      "measure_actor": "caster",
+      "void_on_cast_failure": true,
+      "name": "Gorged (Gore grants a stack of Gorged)",
+      "variant": "stack_gain",
+      "label_suffix": "stack_gain",
+      "quote": "and grants a stack of Gorged",
+      "trigger_spell": 680944,
+      "wait_ms": 500,
+      "cast_in_before": false,
+      "trigger_only_after": true,
+      "gate_timing": "start",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 680203,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "observe_source": "680199 tooltip: Gore grants a stack of Gorged. AscensionXorothAbilities.cpp:427-430 casts Gorged 680203 (StackAmount 3) on the caster for each Gore; one real Gore with 680199 known leaves 1 stack, none before."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "dummy",
+      "expire_ms": 500,
+      "spell": 680199,
+      "gate_spell": 680199,
+      "measure_actor": "caster",
+      "void_on_cast_failure": true,
+      "name": "Gorged (Sever with 3 stacks leeches 200% of its damage)",
+      "variant": "leech_3",
+      "label_suffix": "leech_3",
+      "quote": "will consume the stacks to leech an additional 200%",
+      "trigger_spell": 501505,
+      "wait_ms": 700,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 680204
+      },
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 501505
+        },
+        "increments": true
+      },
+      "after_auras": [
+        [
+          680203,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "caster_health_pct": 30,
+      "disable_regeneration": true,
+      "before_expected": 0,
+      "expected": 2.0,
+      "tolerance": 0.01,
+      "observe_source": "680199 tooltip: with 3 stacks the next Sever consumes them to leech an additional 200% of the damage dealt by it. AscensionXorothAbilities.cpp:432-440 casts the leech 680204 (SPELL_EFFECT_HEALTH_LEECH, ValueMultiplier 1) with twice the hit's damage on each enemy within 10 yd of the target (at most 5), which heals the caster by the leeched amount, and removes Gorged 680203. The heal of 680204 on the caster over the damage of Sever 501505, both as increases over the after phase: 3 stacks of Gorged on the caster give 2.0 (one dummy within 10 yd); the plain Sever before the learn gives 0."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "dummy",
+      "expire_ms": 500,
+      "spell": 680199,
+      "gate_spell": 680199,
+      "measure_actor": "caster",
+      "void_on_cast_failure": true,
+      "name": "Gorged (Sever with 2 stacks leeches nothing)",
+      "variant": "leech_2",
+      "label_suffix": "leech_2",
+      "quote": "will consume the stacks to leech an additional 200%",
+      "trigger_spell": 501505,
+      "wait_ms": 700,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 680204
+      },
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 501505
+        },
+        "increments": true
+      },
+      "after_auras": [
+        [
+          680203,
+          2,
+          "caster",
+          "caster"
+        ]
+      ],
+      "caster_health_pct": 30,
+      "disable_regeneration": true,
+      "before_expected": 0,
+      "expected": 0.0,
+      "tolerance": 0.01,
+      "observe_source": "680199 tooltip: with 3 stacks the next Sever consumes them to leech an additional 200% of the damage dealt by it. AscensionXorothAbilities.cpp:432-440 casts the leech 680204 (SPELL_EFFECT_HEALTH_LEECH, ValueMultiplier 1) with twice the hit's damage on each enemy within 10 yd of the target (at most 5), which heals the caster by the leeched amount, and removes Gorged 680203. The heal of 680204 on the caster over the damage of Sever 501505, both as increases over the after phase: 2 stacks give no leech (0); the plain Sever before the learn gives 0."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "dummy",
+      "expire_ms": 500,
+      "spell": 680199,
+      "gate_spell": 680199,
+      "measure_actor": "caster",
+      "void_on_cast_failure": true,
+      "name": "Gorged (Sever strikes an additional time after 1 sec)",
+      "variant": "extra_strike",
+      "label_suffix": "extra_strike",
+      "quote": "now strikes an additional time after 1 sec",
+      "trigger_spell": 501505,
+      "wait_ms": 1700,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 501505
+      },
+      "before_expected": 1,
+      "expected": 3,
+      "tolerance": 0,
+      "observe_source": "680199 tooltip: Sever strikes an additional time after 1 sec. AscensionXorothAbilities.cpp:622-632 schedules a second cast of Sever 1 s after the first with 680199 known. The cumulative damage count of 501505 on the caster is 1 after one real Sever without 680199 and 3 after the next Sever with it (the strike and its repeat)."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "dummy",
+      "expire_ms": 2500,
+      "spell": 680199,
+      "gate_spell": 680199,
+      "measure_actor": "caster",
+      "void_on_cast_failure": true,
+      "name": "Gorged (Sever has a 2 sec increased cooldown)",
+      "variant": "cooldown",
+      "label_suffix": "cooldown",
+      "quote": "increased cooldown",
+      "trigger_spell": 501505,
+      "wait_ms": 300,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 501505
+      },
+      "before_expected": 3700,
+      "expected": 5700,
+      "expected_gain": 2000,
+      "tolerance": 400,
+      "observe_source": "680199 tooltip: Sever has a 2 sec increased cooldown. Sever 501505 has RecoveryTime 4000 ms (Spell.dbc); AscensionXorothAbilities.cpp:616-617 adds 2000 ms to it with 680199 known. The remaining cooldown read 300 ms after a real Sever is about 3700 ms before the learn and 5700 after (the repeat strike comes 1 s after the cast, after the reading)."
     }
   ],
   "player_observations": [],
