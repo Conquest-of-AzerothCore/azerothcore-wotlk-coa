@@ -9,7 +9,11 @@
   {
     "spell": 92132,
     "clause": "You now gain Intellect equal to your Strength and your maximum health now additionally scales with 10% of your maximum mana.",
-    "labels": [],
+    "labels": [
+      "92132 behaviour_metric_delta intellect",
+      "92132 behaviour_metric_delta max_health",
+      "92132 behaviour_metric_delta max_mana"
+    ],
     "kind": "claim"
   },
   {
@@ -79,7 +83,8 @@
     "spell": 300250,
     "clause": "Increases your parry chance by $s1%",
     "labels": [
-      "300250 effect_value e0 #0"
+      "300250 effect_value e0 #0",
+      "300250 behaviour_metric_delta parry"
     ],
     "kind": "claim"
   },
@@ -87,7 +92,8 @@
     "spell": 300250,
     "clause": "and block value by $s2%.",
     "labels": [
-      "300250 effect_value e1 #1"
+      "300250 effect_value e1 #1",
+      "300250 behaviour_metric_delta block_value"
     ],
     "kind": "claim"
   },
@@ -95,9 +101,11 @@
     "spell": 300251,
     "clause": "Increases your maximum mana by $s1%.",
     "labels": [
-      "300251 effect_value e0 #0"
+      "300251 effect_value e0 #0",
+      "300251 e0 max_power 0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "The data label 300251 effect_value e0 #0 is ok in the C0 compare (not rejudged in this prove): the integrator confirms it at the re-audit.  The data label 300251 e0 max_power 0 is ok in the C0 compare (not rejudged in this prove): the integrator confirms it at the re-audit."
   },
   {
     "spell": 300252,
@@ -123,38 +131,53 @@
     "spell": 300256,
     "clause": "Increases your movement speed by $301328s1% at night.",
     "labels": [
-      "300256 effect_value 301328e0 #0"
+      "300256 effect_value 301328e0 #0",
+      "300256 behaviour_metric_delta night_speed",
+      "300256 behaviour_metric_delta day_control"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "The data label 300256 effect_value 301328e0 #0 is ok in the C0 compare (not rejudged in this prove): the integrator confirms it at the re-audit."
   },
   {
     "spell": 300258,
     "clause": "Increases your Armor by $s1% of your Intellect",
     "labels": [
-      "300258 effect_value e0 #0"
+      "300258 effect_value e0 #0",
+      "300258 behaviour_metric_delta armor_int"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "The data label 300258 effect_value e0 #0 is ok in the C0 compare (not rejudged in this prove): the integrator confirms it at the re-audit."
   },
   {
     "spell": 300258,
     "clause": "and reduces the duration of stuns and disarms against you by $s3%.",
     "labels": [
-      "300258 effect_value e2 #1"
+      "300258 effect_value e2 #1",
+      "300258 behaviour_duration_ratio stun",
+      "300258 behaviour_expiry stun",
+      "300258 behaviour_duration_ratio disarm",
+      "300258 behaviour_expiry disarm"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "The data label 300258 effect_value e2 #1 is ok in the C0 compare (not rejudged in this prove): the integrator confirms it at the re-audit."
   },
   {
     "spell": 300259,
     "clause": "Reduces all Magic damage taken by $s1%.",
     "labels": [
-      "300259 effect_value e0 #0"
+      "300259 effect_value e0 #0",
+      "300259 behaviour_hit_ratio magic_taken",
+      "300259 behaviour_hit_ratio physical_unchanged"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "The data label 300259 effect_value e0 #0 is ok in the C0 compare (not rejudged in this prove): the integrator confirms it at the re-audit."
   },
   {
     "spell": 300262,
     "clause": "Your Aspect of the Cosmos now stacks 1 additional time.",
-    "labels": [],
+    "labels": [
+      "300262 behaviour_metric_delta slow_stacks"
+    ],
     "kind": "claim"
   },
   {
@@ -198,23 +221,34 @@
     "spell": 300989,
     "clause": "Increases the damage of Lunar Lance by $s1%.",
     "labels": [
-      "300989 effect_value e0 #0"
+      "300989 effect_value e0 #0",
+      "300989 behaviour_hit_ratio lance_damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "The data label 300989 effect_value e0 #0 is ok in the C0 compare (not rejudged in this prove): the integrator confirms it at the re-audit."
   },
   {
     "spell": 300992,
     "clause": "Blocking enemy attacks now applies Scattered Stars to the attacker.",
-    "labels": [],
+    "labels": [
+      "300992 behaviour_metric_delta block_star"
+    ],
     "kind": "claim"
   },
   {
     "spell": 300994,
     "clause": "Reduces the Energy cost of Celestial Strike and Moon Arrow by $s1.",
     "labels": [
-      "300994 effect_value e0 #0"
+      "300994 effect_value e0 #0",
+      "300994 cost_gate 502292 celestial_strike without",
+      "300994 cost_gate 502292 celestial_strike with",
+      "300994 cost_gate 502292 celestial_strike beyond",
+      "300994 cost_gate 803925 moon_arrow without",
+      "300994 cost_gate 803925 moon_arrow with",
+      "300994 cost_gate 803925 moon_arrow beyond"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "The data label 300994 effect_value e0 #0 is ok in the C0 compare (not rejudged in this prove): the integrator confirms it at the re-audit."
   },
   {
     "spell": 300995,
@@ -304,9 +338,11 @@
     "spell": 503583,
     "clause": "Reduces the mana cost of your Aegis spells by $s2%.",
     "labels": [
-      "503583 effect_value e1 #0"
+      "503583 effect_value e1 #0",
+      "503583 behaviour_metric_delta aegis_cost"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "The data label 503583 effect_value e1 #0 is ok in the C0 compare (not rejudged in this prove): the integrator confirms it at the re-audit."
   },
   {
     "spell": 503584,
@@ -329,7 +365,10 @@
     "spell": 503637,
     "clause": "Reduces the cooldown of Blanket of Stars by $/1000;s1 sec.",
     "labels": [
-      "503637 effect_value e0 #0"
+      "503637 effect_value e0 #0",
+      "503637 cost_gate 804381 without",
+      "503637 cost_gate 804381 with",
+      "503637 cost_gate 804381 beyond"
     ],
     "kind": "claim"
   },
@@ -447,9 +486,11 @@
     "spell": 504694,
     "clause": "Increases the critical strike chance and critical damage of consumed Scattered Stars by $s1%.",
     "labels": [
-      "504694 effect_value e0 #0"
+      "504694 effect_value e0 #0",
+      "504694 behaviour_hit_ratio star_crit_damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Critical damage half proven: a critical Scattered Star hit 804995 is 1.1 times larger with 504694 (hit_ratio star_crit_damage). The critical strike chance half (Effect[1] SPELLMOD_CRITICAL_CHANCE +10) has no behaviour arm: crit_rate refuses another cast spell and a prepared target, and no rate arm can observe 804995. The data label 504694 effect_value e0 #0 is ok in the C0 compare (not rejudged in this prove): the integrator confirms it at the re-audit."
   },
   {
     "spell": 504786,
@@ -642,14 +683,18 @@
   {
     "spell": 536216,
     "clause": "Critical strikes with Starsunder or Starsweep now guarantee you to parry the next attack against you.",
-    "labels": [],
+    "labels": [
+      "536216 behaviour_metric_delta crit_aura",
+      "536216 behaviour_metric_delta parry_guaranteed"
+    ],
     "kind": "claim"
   },
   {
     "spell": 536216,
     "clause": "In addition, reduces the mana cost of Starsunder by $s2%.",
     "labels": [
-      "536216 effect_value e1 #0"
+      "536216 effect_value e1 #0",
+      "536216 behaviour_metric_delta cost"
     ],
     "kind": "claim"
   },
@@ -657,7 +702,8 @@
     "spell": 560319,
     "clause": "Increases your chance to dodge by $s1%.",
     "labels": [
-      "560319 effect_value e0 #0"
+      "560319 effect_value e0 #0",
+      "560319 behaviour_metric_delta dodge"
     ],
     "kind": "claim"
   },
@@ -666,7 +712,8 @@
     "clause": "Critical strikes now increase the target's spell damage taken by $572181s1% for $572181d.",
     "labels": [
       "560440 effect_value 572181e0 #0",
-      "560440 spell_duration 572181 #1"
+      "560440 spell_duration 572181 #1",
+      "560440 behaviour_metric_delta crit_debuff"
     ],
     "kind": "claim"
   },
@@ -674,14 +721,18 @@
     "spell": 560501,
     "clause": "Avoiding melee attacks will call down a Moonflare at the attacker, dealing ${$560500m1*$<scalingbp>} Arcane damage.",
     "labels": [
-      "560501 effect_value 560500e0 #0"
+      "560501 effect_value 560500e0 #0",
+      "560501 behaviour_metric_delta parry_flare"
     ],
     "kind": "claim"
   },
   {
     "spell": 560501,
     "clause": "Can occur only once per second.",
-    "labels": [],
+    "labels": [
+      "560501 behaviour_metric_delta flare_icd",
+      "560501 behaviour_metric_delta flare_spaced"
+    ],
     "kind": "claim"
   },
   {
@@ -713,9 +764,11 @@
     "spell": 560662,
     "clause": "Your Lunar Lance now Burns the target for additional Spellfire damage over $/1000;s1 sec.",
     "labels": [
-      "560662 effect_value e0 #0"
+      "560662 effect_value e0 #0",
+      "560662 behaviour_metric_delta lance_burn"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "The data label 560662 effect_value e0 #0 is ok in the C0 compare (not rejudged in this prove): the integrator confirms it at the re-audit."
   },
   {
     "spell": 560721,
@@ -745,8 +798,11 @@
   {
     "spell": 560951,
     "clause": "Casting Vial of Moonwell Water now additionally heals you equal to 25% of your current mana.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "560951 behaviour_metric_delta vial_heal"
+    ],
+    "kind": "claim",
+    "reason": "Moonwell Tides: the first counted pair without a forced crit read 559 in one run and 373 in the other (a flip). 559 = 373 + 186, the half of 373 that Unit::SpellCriticalHealingBonus adds to a critical spell heal (DmgClass 0 heal of 574327, damage / 2), so the cause is the heal critical-striking, not the mana or the heal timing. The entry now forces the spell crit (spell_crit_rating 100000) in both phases: 558 expected (372 plain x 1.5), 559 read in the four runs of the discovery and counted pairs."
   },
   {
     "spell": 560956,
@@ -824,7 +880,8 @@
     "spell": 561222,
     "clause": "Increases your Arcane damage by $s1%",
     "labels": [
-      "561222 effect_value e0 #0"
+      "561222 effect_value e0 #0",
+      "561222 behaviour_metric_delta damage"
     ],
     "kind": "claim"
   },
@@ -832,7 +889,9 @@
     "spell": 561222,
     "clause": "and your hit chance by $s2%.",
     "labels": [
-      "561222 effect_value e1 #1"
+      "561222 effect_value e1 #1",
+      "561222 behaviour_metric_delta spell_hit",
+      "561222 behaviour_metric_delta melee_hit"
     ],
     "kind": "claim"
   },
@@ -906,7 +965,8 @@
     "spell": 570221,
     "clause": "Drains $570243S1% Maximum Mana",
     "labels": [
-      "570221 effect_value 570243e0 #0"
+      "570221 effect_value 570243e0 #0",
+      "570221 behaviour_metric_delta drain_mana"
     ],
     "kind": "claim"
   },
@@ -916,7 +976,8 @@
     "labels": [
       "570221 effect_value e0 #1",
       "570221 aura_amount e0 #1",
-      "570221 aura_duration_ms #2"
+      "570221 aura_duration_ms #2",
+      "570221 behaviour_metric_delta ap_drop"
     ],
     "kind": "claim"
   },
@@ -932,9 +993,14 @@
     "spell": 570231,
     "clause": "Reversing a spell in this way drains ${$806233m1+$806233ppl1+$SP*.2} of the attacker's mana.",
     "labels": [
-      "570231 effect_value 806233e0 #1"
+      "570231 behaviour_metric_delta reflect_drain",
+      "570231 behaviour_metric_delta reflect_drain_base"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Mentor decision C-27 (Q-E-2): the C0 alert (600 read against 1050 expected) is an incorrect test: the value scenario reads CalcValue (150 + 15 x 30 = 600) and cannot see the spell power term added at the hit. A real reflected cast (a passive mana creature casts Arcane Volley 101423 at the caster 500 ms after Reverse Magic, the reflect script casts Reverse Magic 806233 back) drains exactly 600 at no spell power and exactly 1000 at 2000 spell power (600 + 0.2 x 2000), in both runs of the counted pair. The reading replaces the value label (dropped_labels).",
+    "dropped_labels": [
+      "570231 effect_value 806233e0 #1"
+    ]
   },
   {
     "spell": 572221,
@@ -948,7 +1014,8 @@
     "spell": 572416,
     "clause": "Increases the effectiveness of your Aspects by $s1%",
     "labels": [
-      "572416 effect_value e0 #0"
+      "572416 effect_value e0 #0",
+      "572416 behaviour_metric_delta effectiveness"
     ],
     "kind": "claim"
   },
@@ -956,7 +1023,8 @@
     "spell": 572416,
     "clause": "and their chance to trigger by $s3%.",
     "labels": [
-      "572416 effect_value e2 #1"
+      "572416 effect_value e2 #1",
+      "572416 behaviour_metric_delta chance"
     ],
     "kind": "claim"
   },
@@ -1003,7 +1071,8 @@
     "labels": [
       "573345 effect_value e0 #0",
       "573345 aura_amount e0 #0",
-      "573345 aura_duration_ms #1"
+      "573345 aura_duration_ms #1",
+      "573345 behaviour_metric_delta resist"
     ],
     "kind": "claim"
   },
@@ -1013,14 +1082,17 @@
     "labels": [
       "573348 effect_value e0 #0",
       "573348 aura_amount e0 #0",
-      "573348 aura_duration_ms #1"
+      "573348 aura_duration_ms #1",
+      "573348 behaviour_metric_delta resist"
     ],
     "kind": "claim"
   },
   {
     "spell": 573711,
     "clause": "Matches auto shot range to their abilities.",
-    "labels": [],
+    "labels": [
+      "573711 behaviour_metric_delta auto_shot_40"
+    ],
     "kind": "claim"
   },
   {
@@ -1098,14 +1170,19 @@
   {
     "spell": 574349,
     "clause": "You now gain Asteroid Belt.",
-    "labels": [],
+    "labels": [
+      "574349 behaviour_metric_delta grant"
+    ],
     "kind": "claim"
   },
   {
     "spell": 574349,
     "clause": "In addition, your hit rating is increased by $s2% of your Intellect",
     "labels": [
-      "574349 effect_value e1 #0"
+      "574349 effect_value e1 #0",
+      "574349 behaviour_metric_delta hit_melee",
+      "574349 behaviour_metric_delta hit_ranged",
+      "574349 behaviour_metric_delta hit_spell"
     ],
     "kind": "claim"
   },
@@ -1113,21 +1190,31 @@
     "spell": 574349,
     "clause": "and your expertise is increased by $s3.",
     "labels": [
-      "574349 effect_value e2 #1"
+      "574349 effect_value e2 #1",
+      "574349 behaviour_metric_delta expertise"
     ],
     "kind": "claim"
   },
   {
     "spell": 574349,
     "clause": "Block rating, parry rating, and block value increased based on your current mana.",
-    "labels": [],
+    "labels": [
+      "574349 behaviour_metric_delta parry_full_mana",
+      "574349 behaviour_metric_delta block_full_mana",
+      "574349 behaviour_metric_delta blockvalue_full_mana",
+      "574349 behaviour_metric_delta parry_half_mana",
+      "574349 behaviour_metric_delta block_half_mana",
+      "574349 behaviour_metric_delta blockvalue_half_mana"
+    ],
     "kind": "claim"
   },
   {
     "spell": 574350,
     "clause": "Increases your hit and critical strike chance by $s2%.",
     "labels": [
-      "574350 effect_value e1 #0"
+      "574350 effect_value e1 #0",
+      "574350 behaviour_metric_delta hit",
+      "574350 behaviour_metric_delta crit"
     ],
     "kind": "claim"
   },
@@ -1141,7 +1228,9 @@
   {
     "spell": 574351,
     "clause": "You are protected by the Light of Elune.",
-    "labels": [],
+    "labels": [
+      "574351 behaviour_metric_delta absorb"
+    ],
     "kind": "claim"
   },
   {
@@ -1149,7 +1238,10 @@
     "clause": "You absorb and convert $s3% of the damage to mana from attacks that deal more than $s2% of your maximum health.",
     "labels": [
       "574351 effect_value e2 #0",
-      "574351 effect_value e1 #1"
+      "574351 effect_value e1 #1",
+      "574351 behaviour_metric_delta absorb",
+      "574351 behaviour_metric_delta mana",
+      "574351 behaviour_metric_delta small_hit"
     ],
     "kind": "claim"
   },
@@ -1300,7 +1392,9 @@
   {
     "spell": 680212,
     "clause": "Your Warden's Blade now launches an additional 2 blades at the target,",
-    "labels": [],
+    "labels": [
+      "680212 behaviour_metric_delta blades"
+    ],
     "kind": "claim"
   },
   {
@@ -1466,7 +1560,10 @@
     "spell": 680233,
     "clause": "Increases your critical strike rating by $s1% of your Intellect",
     "labels": [
-      "680233 effect_value e0 #0"
+      "680233 effect_value e0 #0",
+      "680233 behaviour_metric_delta crit_melee",
+      "680233 behaviour_metric_delta crit_ranged",
+      "680233 behaviour_metric_delta crit_spell"
     ],
     "kind": "claim"
   },
@@ -1474,7 +1571,8 @@
     "spell": 680233,
     "clause": "and your expertise by $s2% of your Intellect.",
     "labels": [
-      "680233 effect_value e1 #1"
+      "680233 effect_value e1 #1",
+      "680233 behaviour_metric_delta expertise_rating"
     ],
     "kind": "claim"
   },
@@ -1491,7 +1589,9 @@
   {
     "spell": 681545,
     "clause": "$?s680708[Applies 2 Scattered Star Per Hit][Applies 1 Scattered Star Per Hit]",
-    "labels": [],
+    "labels": [
+      "681545 behaviour_metric_delta apply_star"
+    ],
     "kind": "claim"
   },
   {
@@ -1513,14 +1613,17 @@
   {
     "spell": 681545,
     "clause": "Can be consumed by spells to deal additional Arcane Damage.",
-    "labels": [],
+    "labels": [
+      "681545 behaviour_metric_delta consumable"
+    ],
     "kind": "claim"
   },
   {
     "spell": 681545,
     "clause": "$?s704797[ and increases your Arcane Damage dealt by $704797s1%.][] Lasts $d,",
     "labels": [
-      "681545 spell_duration 804378 #2"
+      "681545 spell_duration 804378 #2",
+      "681545 behaviour_metric_delta star_duration"
     ],
     "kind": "claim"
   },
@@ -1528,14 +1631,17 @@
     "spell": 681545,
     "clause": "stacking $u times.",
     "labels": [
-      "681545 max_stacks 804378 #3"
+      "681545 max_stacks 804378 #3",
+      "681545 behaviour_metric_delta star_cap"
     ],
     "kind": "claim"
   },
   {
     "spell": 681565,
     "clause": "Consumes Scattered Stars",
-    "labels": [],
+    "labels": [
+      "681565 behaviour_metric_delta consumes_stars"
+    ],
     "kind": "claim"
   },
   {
@@ -1558,7 +1664,8 @@
     "spell": 680705,
     "clause": "Send forth bonds of justice to an enemy, tethering them to you for $d.",
     "labels": [
-      "680705 aura_duration_ms #0"
+      "680705 aura_duration_ms #0",
+      "680705 behaviour_metric_delta duration"
     ],
     "kind": "claim"
   },
@@ -1573,28 +1680,34 @@
   {
     "spell": 680708,
     "clause": "Your Fan of Knives now applies an additional stack of Scattered Stars to each enemy struck.",
-    "labels": [],
+    "labels": [
+      "680708 behaviour_metric_delta extra_star"
+    ],
     "kind": "claim"
   },
   {
     "spell": 680709,
     "clause": "Increases critical strike chance of all party and raid members by $s1%.",
     "labels": [
-      "680709 effect_value e0 #0"
+      "680709 effect_value e0 #0",
+      "680709 behaviour_party_stat_ratio"
     ],
     "kind": "claim"
   },
   {
     "spell": 680709,
     "clause": "Does not stack with similar effects.",
-    "labels": [],
+    "labels": [
+      "680709 behaviour_group_stack_cap"
+    ],
     "kind": "claim"
   },
   {
     "spell": 680711,
     "clause": "Fan of Knives now marks enemies with Vengeance for $680710d.",
     "labels": [
-      "680711 spell_duration 680710 #0"
+      "680711 spell_duration 680710 #0",
+      "680711 behaviour_metric_delta vengeance_duration"
     ],
     "kind": "claim"
   },
@@ -1602,7 +1715,8 @@
     "spell": 680711,
     "clause": "Successfully marking an enemy increases the range of your next Astral Blade by $680713s1 yards.",
     "labels": [
-      "680711 effect_value 680713e0 #1"
+      "680711 effect_value 680713e0 #1",
+      "680711 behaviour_metric_delta vengeance_range"
     ],
     "kind": "claim"
   },
@@ -1610,7 +1724,8 @@
     "spell": 680711,
     "clause": "Casting Astral Blade on a marked enemy causes it to deal $680710s1% more damage.",
     "labels": [
-      "680711 effect_value 680710e0 #2"
+      "680711 effect_value 680710e0 #2",
+      "680711 behaviour_metric_delta vengeance_damage"
     ],
     "kind": "claim"
   },
@@ -1624,20 +1739,25 @@
   {
     "spell": 680725,
     "clause": "Critically striking with Starsunder now applies an additional stack of Scattered Stars.",
-    "labels": [],
+    "labels": [
+      "680725 behaviour_metric_delta crit_star"
+    ],
     "kind": "claim"
   },
   {
     "spell": 680725,
     "clause": "Can be consumed by spells to deal additional Arcane Damage.",
-    "labels": [],
+    "labels": [
+      "680725 behaviour_metric_delta consumable"
+    ],
     "kind": "claim"
   },
   {
     "spell": 680725,
     "clause": "$?s704797[ and increases your Arcane Damage dealt by $704797s1%.][] Lasts $d,",
     "labels": [
-      "680725 spell_duration 804378 #0"
+      "680725 spell_duration 804378 #0",
+      "680725 behaviour_metric_delta star_duration"
     ],
     "kind": "claim"
   },
@@ -1645,7 +1765,8 @@
     "spell": 680725,
     "clause": "stacking $u times.",
     "labels": [
-      "680725 max_stacks 804378 #1"
+      "680725 max_stacks 804378 #1",
+      "680725 behaviour_metric_delta star_cap"
     ],
     "kind": "claim"
   },
@@ -1653,23 +1774,31 @@
     "spell": 680737,
     "clause": "Increases the range of Warden's Blade by $s1 yds.",
     "labels": [
-      "680737 effect_value e0 #0"
+      "680737 effect_value e0 #0",
+      "680737 behaviour_metric_delta blade_20",
+      "680737 behaviour_metric_delta blade_36"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "The data label 680737 effect_value e0 #0 is ok in the C0 compare (not rejudged in this prove): the integrator confirms it at the re-audit."
   },
   {
     "spell": 680738,
     "clause": "Reduces the cooldown of Warden's Blade by $/1000;s1 sec.",
     "labels": [
-      "680738 effect_value e0 #0"
+      "680738 effect_value e0 #0",
+      "680738 cost_gate 806816 without",
+      "680738 cost_gate 806816 with",
+      "680738 cost_gate 806816 beyond"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "The data label 680738 effect_value e0 #0 is ok in the C0 compare (not rejudged in this prove): the integrator confirms it at the re-audit."
   },
   {
     "spell": 680742,
     "clause": "Each time you spend a cumulative $572063u% of your maximum mana,",
     "labels": [
-      "680742 max_stacks 572063 #0"
+      "680742 max_stacks 572063 #0",
+      "680742 behaviour_metric_delta no_heal_after_three"
     ],
     "kind": "claim"
   },
@@ -1677,7 +1806,8 @@
     "spell": 680742,
     "clause": "you heal for $572033s1% of your maximum health.",
     "labels": [
-      "680742 effect_value 572033e0 #1"
+      "680742 effect_value 572033e0 #1",
+      "680742 behaviour_metric_delta heal_after_four"
     ],
     "kind": "claim"
   },
@@ -1692,7 +1822,8 @@
     "spell": 680748,
     "clause": "Increases your Stamina by $s3%",
     "labels": [
-      "680748 effect_value e2 #0"
+      "680748 effect_value e2 #0",
+      "680748 behaviour_metric_delta stamina"
     ],
     "kind": "claim"
   },
@@ -1700,7 +1831,8 @@
     "spell": 680748,
     "clause": "and increases your spell damage by $s2% of your attack power.",
     "labels": [
-      "680748 effect_value e1 #1"
+      "680748 effect_value e1 #1",
+      "680748 behaviour_metric_delta sp_ap"
     ],
     "kind": "claim"
   },
@@ -1709,7 +1841,8 @@
     "clause": "Become the chosen of the moon, reducing all Physical damage taken by $s1%",
     "labels": [
       "680755 effect_value e0 #0",
-      "680755 aura_amount e0 #0"
+      "680755 aura_amount e0 #0",
+      "680755 behaviour_metric_delta physical_reduction"
     ],
     "kind": "claim"
   },
@@ -1718,15 +1851,21 @@
     "clause": "and taunting all enemies within $680756a yds for $d.",
     "labels": [
       "680755 aura_duration_ms #1",
-      "680755 effect_value #2"
+      "680755 behaviour_metric_delta taunt_radius",
+      "680755 behaviour_metric_delta taunt_outside"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "The data label (680755 effect_value #2: unreadable) has no readable reading or is unmodelled in C0; the behaviour entries of this row measure the clause itself.",
+    "dropped_labels": [
+      "680755 effect_value #2"
+    ]
   },
   {
     "spell": 680757,
     "clause": "Increases your parry chance by $s1%",
     "labels": [
-      "680757 effect_value e0 #0"
+      "680757 effect_value e0 #0",
+      "680757 behaviour_metric_delta parry"
     ],
     "kind": "claim"
   },
@@ -1734,7 +1873,8 @@
     "spell": 680757,
     "clause": "and block value by $s2%.",
     "labels": [
-      "680757 effect_value e1 #1"
+      "680757 effect_value e1 #1",
+      "680757 behaviour_metric_delta block_value"
     ],
     "kind": "claim"
   },
@@ -1742,15 +1882,19 @@
     "spell": 680758,
     "clause": "Increases your Intellect and Strength by $s1%.",
     "labels": [
-      "680758 effect_value e0 #0"
+      "680758 effect_value e0 #0",
+      "680758 behaviour_metric_delta intellect",
+      "680758 behaviour_metric_delta strength"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "The data label 680758 effect_value e0 #0 is ok in the C0 compare (not rejudged in this prove): the integrator confirms it at the re-audit."
   },
   {
     "spell": 680770,
     "clause": "Reduces the cooldown of Fan of Knives by $/1000;s1 sec.",
     "labels": [
-      "680770 effect_value e0 #0"
+      "680770 effect_value e0 #0",
+      "680770 behaviour_metric_delta cooldown"
     ],
     "kind": "claim"
   },
@@ -1758,7 +1902,8 @@
     "spell": 680771,
     "clause": "Reduces the cooldown of Shadowsong's Mandate by $s1%",
     "labels": [
-      "680771 effect_value e0 #0"
+      "680771 effect_value e0 #0",
+      "680771 behaviour_metric_delta cooldown"
     ],
     "kind": "claim"
   },
@@ -1766,7 +1911,8 @@
     "spell": 680771,
     "clause": "and increases the chance to trigger Warden's Blade by $s2%.",
     "labels": [
-      "680771 effect_value e1 #1"
+      "680771 effect_value e1 #1",
+      "680771 behaviour_metric_delta trigger_chance"
     ],
     "kind": "claim"
   },
@@ -1774,7 +1920,8 @@
     "spell": 680773,
     "clause": "Increases the damage dealt by consuming Scattered Stars by $s1%.",
     "labels": [
-      "680773 effect_value e0 #0"
+      "680773 effect_value e0 #0",
+      "680773 behaviour_metric_delta star_damage"
     ],
     "kind": "claim"
   },
@@ -1793,7 +1940,8 @@
     "spell": 680775,
     "clause": "Increases your Arcane critical damage dealt by $s1%.",
     "labels": [
-      "680775 effect_value e0 #0"
+      "680775 effect_value e0 #0",
+      "680775 behaviour_metric_delta crit_damage"
     ],
     "kind": "claim"
   },
@@ -1817,14 +1965,18 @@
     "spell": 680784,
     "clause": "Increases your attack speed by $s2% and causes critical strikes with melee attacks to apply a Scattered Star.",
     "labels": [
-      "680784 effect_value e1 #0"
+      "680784 effect_value e1 #0",
+      "680784 behaviour_metric_delta attack_speed",
+      "680784 behaviour_metric_delta crit_star"
     ],
     "kind": "claim"
   },
   {
     "spell": 680786,
     "clause": "Reduces your damage taken by an amount equal to 1.5% of your maximum mana.",
-    "labels": [],
+    "labels": [
+      "680786 behaviour_metric_delta absorb"
+    ],
     "kind": "claim"
   },
   {
@@ -1838,16 +1990,22 @@
   {
     "spell": 680789,
     "clause": "While below 35% health,",
-    "labels": [],
+    "labels": [
+      "680789 behaviour_hit_ratio below_35",
+      "680789 behaviour_hit_ratio above_35"
+    ],
     "kind": "claim"
   },
   {
     "spell": 680789,
     "clause": "your damage taken is reduced by $680790s1%.",
     "labels": [
-      "680789 effect_value 680790e0 #0"
+      "680789 effect_value 680790e0 #0",
+      "680789 behaviour_hit_ratio below_35",
+      "680789 behaviour_hit_ratio above_35"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "The data label 680789 effect_value 680790e0 #0 is ok in the C0 compare (not rejudged in this prove): the integrator confirms it at the re-audit."
   },
   {
     "spell": 680791,
@@ -1861,7 +2019,8 @@
     "spell": 680791,
     "clause": "and their chance to critically strike by $s2%.",
     "labels": [
-      "680791 effect_value e1 #1"
+      "680791 effect_value e1 #1",
+      "680791 behaviour_metric_delta crit_gain"
     ],
     "kind": "claim"
   },
@@ -1950,7 +2109,10 @@
     "labels": [
       "680822 effect_value e1 #0",
       "680822 aura_amount e1 #0",
-      "680822 aura_duration_ms #1"
+      "680822 aura_duration_ms #1",
+      "680822 behaviour_metric_delta intellect",
+      "680822 behaviour_metric_delta duration",
+      "680822 behaviour_metric_delta teleport"
     ],
     "kind": "claim"
   },
@@ -1968,7 +2130,10 @@
     "labels": [
       "680822 effect_value 531757e1 #3",
       "680822 aura_amplitude_ms #4",
-      "680822 spell_duration 531757 #5"
+      "680822 spell_duration 531757 #5",
+      "680822 behaviour_metric_delta strike_dot",
+      "680822 behaviour_metric_delta strike_tick",
+      "680822 behaviour_metric_delta strike_duration"
     ],
     "kind": "claim"
   },
@@ -2046,7 +2211,8 @@
     "spell": 704389,
     "clause": "Increases the effectiveness of your Aspects by $s1%",
     "labels": [
-      "704389 effect_value e0 #0"
+      "704389 effect_value e0 #0",
+      "704389 behaviour_metric_delta effectiveness"
     ],
     "kind": "claim"
   },
@@ -2054,7 +2220,8 @@
     "spell": 704389,
     "clause": "and their chance to trigger by $s3%.",
     "labels": [
-      "704389 effect_value e2 #1"
+      "704389 effect_value e2 #1",
+      "704389 behaviour_metric_delta chance"
     ],
     "kind": "claim"
   },
@@ -2062,7 +2229,10 @@
     "spell": 704603,
     "clause": "Increases the damage of Astral Blade, Starsunder, and Warden's Blade by $s1%.",
     "labels": [
-      "704603 effect_value e0 #0"
+      "704603 effect_value e0 #0",
+      "704603 behaviour_metric_delta astral_blade",
+      "704603 behaviour_metric_delta starsunder",
+      "704603 behaviour_metric_delta wardens_blade"
     ],
     "kind": "claim"
   },
@@ -2070,15 +2240,21 @@
     "spell": 704604,
     "clause": "Increases your Intellect and Strength by $s1%.",
     "labels": [
-      "704604 effect_value e0 #0"
+      "704604 effect_value e0 #0",
+      "704604 behaviour_metric_delta intellect",
+      "704604 behaviour_metric_delta strength"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "The data label 704604 effect_value e0 #0 is ok in the C0 compare (not rejudged in this prove): the integrator confirms it at the re-audit."
   },
   {
     "spell": 704605,
     "clause": "Increases the damage of Astral Blade, Starsunder, and Warden's Blade by $s1%.",
     "labels": [
-      "704605 effect_value e0 #0"
+      "704605 effect_value e0 #0",
+      "704605 behaviour_metric_delta astral_blade",
+      "704605 behaviour_metric_delta starsunder",
+      "704605 behaviour_metric_delta wardens_blade"
     ],
     "kind": "claim"
   },
@@ -2295,17 +2471,22 @@
     "spell": 704774,
     "clause": "Reduces Arcane damage taken by $s1%.",
     "labels": [
-      "704774 effect_value e0 #0"
+      "704774 effect_value e0 #0",
+      "704774 behaviour_hit_ratio arcane_taken",
+      "704774 behaviour_hit_ratio holy_unchanged"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "The data label 704774 effect_value e0 #0 is ok in the C0 compare (not rejudged in this prove): the integrator confirms it at the re-audit."
   },
   {
     "spell": 704775,
     "clause": "Increases the movement speed granted by Shooting Star by $s1%.",
     "labels": [
-      "704775 effect_value e0 #0"
+      "704775 effect_value e0 #0",
+      "704775 behaviour_metric_delta run_speed"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "The data label 704775 effect_value e0 #0 is ok in the C0 compare (not rejudged in this prove): the integrator confirms it at the re-audit."
   },
   {
     "spell": 704776,
@@ -2341,17 +2522,23 @@
     "spell": 704777,
     "clause": "@ext:Shares a cooldown with other Aegis spells.:ext@",
     "labels": [
-      "704777 effect_value #2"
+      "704777 behaviour_metric_delta shared_cooldown",
+      "704777 behaviour_metric_delta shared_refused"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "dropped_labels": [
+      "704777 effect_value #2"
+    ]
   },
   {
     "spell": 704778,
     "clause": "Increases your haste by $s1%.",
     "labels": [
-      "704778 effect_value e0 #0"
+      "704778 effect_value e0 #0",
+      "704778 behaviour_metric_delta melee_haste"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "The data label 704778 effect_value e0 #0 is ok in the C0 compare (not rejudged in this prove): the integrator confirms it at the re-audit."
   },
   {
     "spell": 704783,
@@ -2367,7 +2554,9 @@
     "spell": 704784,
     "clause": "Sentinel Glaive now restores $805543s2% of your maximum mana and applies a Scattered Star to the enemy.",
     "labels": [
-      "704784 effect_value 805543e1 #0"
+      "704784 effect_value 805543e1 #0",
+      "704784 behaviour_metric_delta glaive_mana",
+      "704784 behaviour_metric_delta glaive_star"
     ],
     "kind": "claim"
   },
@@ -2375,7 +2564,8 @@
     "spell": 704785,
     "clause": "Reduces damage taken by all party and raid members by $s1%.",
     "labels": [
-      "704785 effect_value e0 #0"
+      "704785 effect_value e0 #0",
+      "704785 behaviour_metric_delta reduction"
     ],
     "kind": "claim"
   },
@@ -2383,7 +2573,8 @@
     "spell": 704785,
     "clause": "In addition, you delay $s3% of direct magical damage taken,",
     "labels": [
-      "704785 effect_value e2 #1"
+      "704785 effect_value e2 #1",
+      "704785 behaviour_metric_delta delay"
     ],
     "kind": "claim"
   },
@@ -2391,21 +2582,25 @@
     "spell": 704785,
     "clause": "instead taking it over $954791d.",
     "labels": [
-      "704785 spell_duration 954791 #2"
+      "704785 spell_duration 954791 #2",
+      "704785 behaviour_metric_delta delay_ticks"
     ],
     "kind": "claim"
   },
   {
     "spell": 704785,
     "clause": "Does not stack with similar effects.",
-    "labels": [],
+    "labels": [
+      "704785 behaviour_group_stack_cap"
+    ],
     "kind": "claim"
   },
   {
     "spell": 704786,
     "clause": "Reduces the cooldown of Sentinel Glaive by $/1000;s1 sec.",
     "labels": [
-      "704786 effect_value e0 #0"
+      "704786 effect_value e0 #0",
+      "704786 behaviour_metric_delta cooldown"
     ],
     "kind": "claim"
   },
@@ -2420,14 +2615,19 @@
   {
     "spell": 704787,
     "clause": "doubled while below 50% health.",
-    "labels": [],
+    "labels": [
+      "704787 behaviour_metric_delta doubled_low",
+      "704787 behaviour_metric_delta not_doubled_full"
+    ],
     "kind": "claim"
   },
   {
     "spell": 704788,
     "clause": "Increases the critical strike chance of your Starburst by $s1%.",
     "labels": [
-      "704788 effect_value e0 #0"
+      "704788 effect_value e0 #0",
+      "704788 behaviour_metric_delta crit_gain",
+      "704788 behaviour_metric_delta other_spell"
     ],
     "kind": "claim"
   },
@@ -2435,7 +2635,8 @@
     "spell": 704789,
     "clause": "Increases the duration of Astral Blade by $/1000;s1 sec.",
     "labels": [
-      "704789 effect_value e0 #0"
+      "704789 effect_value e0 #0",
+      "704789 behaviour_metric_delta duration"
     ],
     "kind": "claim"
   },
@@ -2443,7 +2644,8 @@
     "spell": 704790,
     "clause": "Reduces the cooldown of Warden's Blade by $s1%.",
     "labels": [
-      "704790 effect_value e0 #0"
+      "704790 effect_value e0 #0",
+      "704790 behaviour_metric_delta cooldown"
     ],
     "kind": "claim"
   },
@@ -2451,7 +2653,8 @@
     "spell": 704792,
     "clause": "Increases your Energy regeneration by $s1%.",
     "labels": [
-      "704792 effect_value e0 #0"
+      "704792 effect_value e0 #0",
+      "704792 behaviour_metric_delta energy_regen"
     ],
     "kind": "claim"
   },
@@ -2459,7 +2662,8 @@
     "spell": 704793,
     "clause": "Increases the effectiveness of Eclipse of Fury  by $s1%.",
     "labels": [
-      "704793 effect_value e0 #0"
+      "704793 effect_value e0 #0",
+      "704793 behaviour_metric_delta effectiveness"
     ],
     "kind": "claim"
   },
@@ -2475,7 +2679,8 @@
     "spell": 704794,
     "clause": "and allows it to affect $s1 additional enemies.",
     "labels": [
-      "704794 effect_value e0 #1"
+      "704794 effect_value e0 #1",
+      "704794 behaviour_metric_delta extra_targets"
     ],
     "kind": "claim"
   },
@@ -2483,7 +2688,8 @@
     "spell": 704795,
     "clause": "Your successful blocks now have a $s1% chance to critically block for twice the normal amount.",
     "labels": [
-      "704795 effect_value e0 #0"
+      "704795 effect_value e0 #0",
+      "704795 behaviour_metric_delta crit_block"
     ],
     "kind": "claim"
   },
@@ -2491,7 +2697,8 @@
     "spell": 704798,
     "clause": "Increases your melee haste by $s3%",
     "labels": [
-      "704798 effect_value e2 #0"
+      "704798 effect_value e2 #0",
+      "704798 behaviour_metric_delta haste"
     ],
     "kind": "claim"
   },
@@ -2499,7 +2706,8 @@
     "spell": 704798,
     "clause": "and movement speed by $s2%.",
     "labels": [
-      "704798 effect_value e1 #1"
+      "704798 effect_value e1 #1",
+      "704798 behaviour_metric_delta speed"
     ],
     "kind": "claim"
   },
@@ -2513,9 +2721,11 @@
     "spell": 706229,
     "clause": "Increases your haste by $s1%.",
     "labels": [
-      "706229 effect_value e0 #0"
+      "706229 effect_value e0 #0",
+      "706229 behaviour_metric_delta melee_haste"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "The data label 706229 effect_value e0 #0 is ok in the C0 compare (not rejudged in this prove): the integrator confirms it at the re-audit."
   },
   {
     "spell": 706230,
@@ -2549,7 +2759,8 @@
     "spell": 706235,
     "clause": "Increases your Arcane damage by $s1%",
     "labels": [
-      "706235 effect_value e0 #0"
+      "706235 effect_value e0 #0",
+      "706235 behaviour_metric_delta damage"
     ],
     "kind": "claim"
   },
@@ -2557,7 +2768,9 @@
     "spell": 706235,
     "clause": "and your hit chance by $s2%.",
     "labels": [
-      "706235 effect_value e1 #1"
+      "706235 effect_value e1 #1",
+      "706235 behaviour_metric_delta spell_hit",
+      "706235 behaviour_metric_delta melee_hit"
     ],
     "kind": "claim"
   },
@@ -2574,14 +2787,18 @@
     "clause": "Lunar Lance and Umbral Blade increase the enemy damage taken from Scattered Stars by $805566s1% for $805566d.",
     "labels": [
       "706574 effect_value 805566e0 #0",
-      "706574 spell_duration 805566 #1"
+      "706574 spell_duration 805566 #1",
+      "706574 behaviour_metric_delta star_taken",
+      "706574 behaviour_metric_delta star_taken_duration"
     ],
     "kind": "claim"
   },
   {
     "spell": 706575,
     "clause": "Your damaging critical strikes now grant you a stack of Star Pupil.",
-    "labels": [],
+    "labels": [
+      "706575 behaviour_metric_delta crit_stack"
+    ],
     "kind": "claim"
   },
   {
@@ -2589,7 +2806,9 @@
     "clause": "Reduces the cast time of Moonwell Splash by $s1% for $680821d,",
     "labels": [
       "706575 effect_value 680821e0 #0",
-      "706575 spell_duration 680821 #1"
+      "706575 spell_duration 680821 #1",
+      "706575 behaviour_metric_delta crit_duration",
+      "706575 behaviour_metric_delta cast_time"
     ],
     "kind": "claim"
   },
@@ -2626,7 +2845,9 @@
   {
     "spell": 707635,
     "clause": "Critical strikes with Astral Blade now strike 2 additional times,",
-    "labels": [],
+    "labels": [
+      "707635 behaviour_metric_delta extra_strikes"
+    ],
     "kind": "claim"
   },
   {
@@ -2649,7 +2870,8 @@
     "spell": 707636,
     "clause": "Reduces the cooldown of Astral Blade by $/1000;s1 sec.",
     "labels": [
-      "707636 effect_value e0 #0"
+      "707636 effect_value e0 #0",
+      "707636 behaviour_metric_delta cooldown"
     ],
     "kind": "claim"
   },
@@ -2739,7 +2961,8 @@
     "spell": 707894,
     "clause": "and allows it to affect $s1 additional enemies.",
     "labels": [
-      "707894 effect_value e0 #1"
+      "707894 effect_value e0 #1",
+      "707894 behaviour_metric_delta extra_targets"
     ],
     "kind": "claim"
   },
@@ -2834,9 +3057,14 @@
     "clause": "and regenerate $562714s1% of your maximum mana plus $562714m2.",
     "labels": [
       "502292 effect_value 562714e0 #2",
+      "502292 behaviour_metric_delta mana_regen",
+      "502292 behaviour_metric_delta mana_regen_events"
+    ],
+    "kind": "claim",
+    "dropped_labels": [
       "502292 effect_value 562714e1 #3"
     ],
-    "kind": "claim"
+    "reason": "Status 2 text-align (C-26, G-44 DBC before tooltip text): the data label 502292 effect_value 562714e1 #3 alerts because $562714m2 is shown unsigned from the Spell.dbc points 20 while the server delivers 20 + (60 - 1) = 79 at level 60 (562714 Effect[1] BasePoints 19 + DieSides 1, RealPointsPerLevel 1.0, SpellEffectInfo::CalcValue; lane F ADR 0005). The behaviour labels mana_regen (335 = 256 + 79) and mana_regen_events (2 events, the percent part and the flat part) measure the delivered amount, as live (coa-history, Skzz 502292 at 60: 1173 + 79, mentor M4-1). The client rendering of $562714m2 is not checked (text-align.md)."
   },
   {
     "spell": 302569,
@@ -2922,7 +3150,14 @@
   {
     "spell": 502297,
     "clause": "While active, you cannot be slowed and cannot stop moving.",
-    "labels": [],
+    "labels": [
+      "502297 immunity slow 502297 cast",
+      "502297 immunity slow 502297 applied",
+      "502297 immunity slow 12323 without",
+      "502297 immunity slow 12323 with",
+      "502297 immunity slow 12323 control",
+      "502297 immunity slow 502297 expired"
+    ],
     "kind": "claim"
   },
   {
@@ -2931,14 +3166,18 @@
     "labels": [
       "800506 effect_value e1 #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Status 2 align_to_server (mentor M6-2, G-44): the description names a maximum-mana term without a coefficient; the server row {800506, effect 1, mana 0.03} (AscensionStarcallerData.h:89) adds 0.03 x 2564 = 76.9, so the expected value is 280.4 (271.9 to 288.9) and the 44 reads of the value compare average 279.045. The label 800506 effect_value e1 #0 keeps alerting against the $m2 mean 203.5: the claim counts at status 2 through the ruling, not through this label. Server coefficient, no live source (coa-history has no event of 800506); reopened as an owner question if Starburst Q-sc-1 goes to option A (text-align.md)."
   },
   {
     "spell": 800506,
     "clause": "increased further based on your maximum mana, and increasing their resource costs by $800559s1% for $800559d.",
     "labels": [
       "800506 effect_value 800559e0 #1",
-      "800506 spell_duration 800559 #2"
+      "800506 spell_duration 800559 #2",
+      "800506 behaviour_metric_delta cost_amount",
+      "800506 behaviour_metric_delta cost_amount_far",
+      "800506 behaviour_metric_delta cost_duration"
     ],
     "kind": "claim"
   },
@@ -2946,15 +3185,17 @@
     "spell": 800508,
     "clause": "Your Scattered Stars can now stack $s1 additional times.",
     "labels": [
-      "800508 effect_value e0 #0"
+      "800508 effect_value e0 #0",
+      "800508 behaviour_metric_delta star_stacks"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "The data label 800508 effect_value e0 #0 is ok in the C0 compare (not rejudged in this prove): the integrator confirms it at the re-audit."
   },
   {
     "spell": 803888,
     "clause": "Melee and ranged auto attacks now have a $h% chance to apply Scattered Stars",
     "labels": [
-      "803888 effect_value #0"
+      "803888 behaviour_metric_delta aspect_stars_rate"
     ],
     "kind": "claim",
     "text_source": {
@@ -2966,14 +3207,18 @@
       "ruling": null,
       "spell": 803888,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "reason": "Data labels not ok in the compare run, replaced by the behaviour labels: 803888 effect_value #0 (unmodelled).",
+    "dropped_labels": [
+      "803888 effect_value #0"
+    ]
   },
   {
     "spell": 803888,
     "clause": "and deal ${$m2+0+0.1*$spa+0.07*$AP} Arcane damage.",
     "labels": [
-      "803888 effect_value e1 #1",
-      "803888 aura_amount e1 #1"
+      "803888 behaviour_metric_delta strike_damage",
+      "803888 behaviour_metric_delta strike_damage_ap"
     ],
     "kind": "claim",
     "text_source": {
@@ -3007,7 +3252,8 @@
     "spell": 803888,
     "clause": "$?s704797[ and increases your Arcane Damage dealt by $704797s1%.][] Lasts $d,",
     "labels": [
-      "803888 spell_duration 804378 #2"
+      "803888 spell_duration 804378 #2",
+      "803888 behaviour_metric_delta star_duration"
     ],
     "kind": "claim",
     "text_source": {
@@ -3025,7 +3271,8 @@
     "spell": 803888,
     "clause": "stacking $u times.",
     "labels": [
-      "803888 max_stacks 804378 #3"
+      "803888 max_stacks 804378 #3",
+      "803888 behaviour_metric_delta star_cap"
     ],
     "kind": "claim",
     "text_source": {
@@ -3043,7 +3290,8 @@
     "spell": 803888,
     "clause": "@ext:Shares a cooldown with other Aspects.:ext@",
     "labels": [
-      "803888 effect_value #4"
+      "803888 behaviour_metric_delta shared_cooldown",
+      "803888 behaviour_metric_delta shared_refused"
     ],
     "kind": "claim",
     "text_source": {
@@ -3055,7 +3303,11 @@
       "ruling": null,
       "spell": 803888,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "reason": "Data labels not ok in the compare run, replaced by the behaviour labels: 803888 effect_value #4 (unmodelled).",
+    "dropped_labels": [
+      "803888 effect_value #4"
+    ]
   },
   {
     "spell": 801123,
@@ -3101,15 +3353,20 @@
     "spell": 801123,
     "clause": "@ext:Shares a cooldown with other Aspects.:ext@",
     "labels": [
-      "801123 effect_value #6"
+      "801123 behaviour_metric_delta shared_cooldown",
+      "801123 behaviour_metric_delta shared_refused"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "dropped_labels": [
+      "801123 effect_value #6"
+    ]
   },
   {
     "spell": 801126,
     "clause": "Drains $807032s1% Maximum Mana",
     "labels": [
-      "801126 effect_value 807032e0 #0"
+      "801126 effect_value 807032e0 #0",
+      "801126 behaviour_metric_delta drain_mana"
     ],
     "kind": "claim"
   },
@@ -3119,7 +3376,8 @@
     "labels": [
       "801126 effect_value e0 #1",
       "801126 aura_amount e0 #1",
-      "801126 aura_duration_ms #2"
+      "801126 aura_duration_ms #2",
+      "801126 behaviour_metric_delta aegis_reduction"
     ],
     "kind": "claim"
   },
@@ -3127,22 +3385,30 @@
     "spell": 801126,
     "clause": "@ext:Shares a cooldown with other Aegis spells.:ext@",
     "labels": [
-      "801126 effect_value #3"
+      "801126 behaviour_metric_delta shared_cooldown",
+      "801126 behaviour_metric_delta shared_refused"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "The data label (801126 effect_value #3: unmodelled) has no readable reading or is unmodelled in C0; the behaviour entries of this row measure the clause itself.",
+    "dropped_labels": [
+      "801126 effect_value #3"
+    ]
   },
   {
     "spell": 802473,
     "clause": "Drains $805673s1% Maximum Mana",
     "labels": [
-      "802473 effect_value 805673e0 #0"
+      "802473 effect_value 805673e0 #0",
+      "802473 behaviour_metric_delta drain_mana"
     ],
     "kind": "claim"
   },
   {
     "spell": 802473,
     "clause": "Applies 1 Scattered Star",
-    "labels": [],
+    "labels": [
+      "802473 behaviour_metric_delta apply_star"
+    ],
     "kind": "claim"
   },
   {
@@ -3157,14 +3423,17 @@
   {
     "spell": 802473,
     "clause": "Can be consumed by spells to deal additional Arcane Damage.",
-    "labels": [],
+    "labels": [
+      "802473 behaviour_metric_delta consumable"
+    ],
     "kind": "claim"
   },
   {
     "spell": 802473,
     "clause": "$?s704797[ and increases your Arcane Damage dealt by $704797s1%.][] Lasts $d,",
     "labels": [
-      "802473 spell_duration 804378 #3"
+      "802473 spell_duration 804378 #3",
+      "802473 behaviour_metric_delta star_duration"
     ],
     "kind": "claim"
   },
@@ -3172,7 +3441,8 @@
     "spell": 802473,
     "clause": "stacking $u times.",
     "labels": [
-      "802473 max_stacks 804378 #4"
+      "802473 max_stacks 804378 #4",
+      "802473 behaviour_metric_delta star_cap"
     ],
     "kind": "claim"
   },
@@ -3180,11 +3450,15 @@
     "spell": 801128,
     "clause": "Melee and ranged auto attacks have a $h% chance to strike 3 additional times for $s1% of the damage as Arcane damage and apply Scattered Stars.",
     "labels": [
-      "801128 effect_value #0",
       "801128 effect_value e0 #1",
-      "801128 aura_amount e0 #1"
+      "801128 aura_amount e0 #1",
+      "801128 behaviour_metric_delta aspect_warden_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Data labels not ok in the compare run, replaced by the behaviour labels: 801128 effect_value #0 (unmodelled).",
+    "dropped_labels": [
+      "801128 effect_value #0"
+    ]
   },
   {
     "spell": 801128,
@@ -3196,7 +3470,8 @@
     "spell": 801128,
     "clause": "$?s704797[ and increases your Arcane Damage dealt by $704797s1%.][] Lasts $d,",
     "labels": [
-      "801128 spell_duration 804378 #2"
+      "801128 spell_duration 804378 #2",
+      "801128 behaviour_metric_delta star_duration"
     ],
     "kind": "claim"
   },
@@ -3204,7 +3479,8 @@
     "spell": 801128,
     "clause": "stacking $u times.",
     "labels": [
-      "801128 max_stacks 804378 #3"
+      "801128 max_stacks 804378 #3",
+      "801128 behaviour_metric_delta star_cap"
     ],
     "kind": "claim"
   },
@@ -3212,9 +3488,14 @@
     "spell": 801128,
     "clause": "@ext:Shares a cooldown with other Aspects.\r\n\r\nThis damage cannot critically strike.:ext@",
     "labels": [
-      "801128 effect_value #4"
+      "801128 behaviour_metric_delta shared_cooldown",
+      "801128 behaviour_metric_delta shared_refused"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Data labels not ok in the compare run, replaced by the behaviour labels: 801128 effect_value #4 (unmodelled).",
+    "dropped_labels": [
+      "801128 effect_value #4"
+    ]
   },
   {
     "spell": 502339,
@@ -3283,9 +3564,15 @@
     "spell": 801143,
     "clause": "Dealing damage with Scattered Stars now has a $h% chance to reset the cooldown of Astral Blade and make your next Astral Blade free of cost.",
     "labels": [
-      "801143 effect_value #0"
+      "801143 behaviour_metric_delta stellar_amp_rate",
+      "801143 behaviour_metric_delta free_cost",
+      "801143 behaviour_metric_delta reset_cooldown"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Data labels not ok in the compare run, replaced by the behaviour labels: 801143 effect_value #0 (unmodelled).",
+    "dropped_labels": [
+      "801143 effect_value #0"
+    ]
   },
   {
     "spell": 801145,
@@ -3325,7 +3612,8 @@
     "labels": [
       "801155 effect_value e0 #0",
       "801155 aura_amount e0 #0",
-      "801155 aura_duration_ms #1"
+      "801155 aura_duration_ms #1",
+      "801155 behaviour_metric_delta convert"
     ],
     "kind": "claim"
   },
@@ -3333,16 +3621,21 @@
     "spell": 802437,
     "clause": "Cleave up to $i nearby enemies in front of you for $s1% Weapon Damage as Arcane Damage.",
     "labels": [
-      "802437 effect_value #0",
-      "802437 effect_value e0 #1"
+      "802437 effect_value e0 #1",
+      "802437 behaviour_metric_delta targets"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "The data label (802437 effect_value #0: unmodelled) has no readable reading or is unmodelled in C0; the behaviour entries of this row measure the clause itself.",
+    "dropped_labels": [
+      "802437 effect_value #0"
+    ]
   },
   {
     "spell": 802437,
     "clause": "Regenerates $805989s2% maximum mana for each enemy struck.",
     "labels": [
-      "802437 effect_value 805989e1 #2"
+      "802437 effect_value 805989e1 #2",
+      "802437 behaviour_metric_delta mana_per_enemy"
     ],
     "kind": "claim"
   },
@@ -3350,9 +3643,11 @@
     "spell": 801226,
     "clause": "Allows Lunar Phase to stack $s1 additional times.",
     "labels": [
-      "801226 effect_value e0 #0"
+      "801226 effect_value e0 #0",
+      "801226 behaviour_metric_delta phase_cap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "The data label 801226 effect_value e0 #0 is ok in the C0 compare (not rejudged in this prove): the integrator confirms it at the re-audit."
   },
   {
     "spell": 801231,
@@ -3480,9 +3775,12 @@
     "spell": 801976,
     "clause": "Reduces the duration of harmful magic effects on you by $s1%.",
     "labels": [
-      "801976 effect_value e0 #0"
+      "801976 effect_value e0 #0",
+      "801976 behaviour_duration_ratio magic",
+      "801976 behaviour_expiry magic"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "The data label 801976 effect_value e0 #0 is ok in the C0 compare (not rejudged in this prove): the integrator confirms it at the re-audit."
   },
   {
     "spell": 804469,
@@ -3647,31 +3945,42 @@
   {
     "spell": 801996,
     "clause": "Applies 1 Scattered Star Per Hit",
-    "labels": [],
+    "labels": [
+      "801996 behaviour_metric_delta apply_star"
+    ],
     "kind": "claim"
   },
   {
     "spell": 801996,
     "clause": "Smash up to $i enemies,",
     "labels": [
-      "801996 effect_value #0"
+      "801996 behaviour_metric_delta targets"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "The data label (801996 effect_value #0: unmodelled) has no readable reading or is unmodelled in C0; the behaviour entries of this row measure the clause itself.",
+    "dropped_labels": [
+      "801996 effect_value #0"
+    ]
   },
   {
     "spell": 801996,
     "clause": "dealing ${$m1+$spa*0.3+$AP*0.15+0} Arcane damage,",
     "labels": [
-      "801996 effect_value e0 #1"
+      "801996 behaviour_metric_delta strike_damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "The tooltip formula ${$m1+$spa*0.3+$AP*0.15+0} reads 18.05 at 107 attack power and no spell power; the server value is 82: 2 + 0.15 x attack power 16.05 + 0.5 x block value 13 (AscensionStarcallerContracts.cpp:349-350) + 0.02 x maximum mana 51.3 (AscensionStarcallerData.h:100). The prose of the next clause names block value and maximum mana without a coefficient: judged by behaviour (82 within 2.0 of 82.3), status 2 text-align candidate, see questions.md Q-D1.",
+    "dropped_labels": [
+      "801996 effect_value e0 #1"
+    ]
   },
   {
     "spell": 801996,
     "clause": "scaling with block value and maximum mana and reducing their attack speed by $704796s1% for $704796d.",
     "labels": [
       "801996 effect_value 704796e0 #2",
-      "801996 spell_duration 704796 #3"
+      "801996 spell_duration 704796 #3",
+      "801996 behaviour_metric_delta slow"
     ],
     "kind": "claim"
   },
@@ -3679,7 +3988,8 @@
     "spell": 801996,
     "clause": "Consuming a Scattered Star reduces the remaining cooldown of Starburst by $/1000;804994s3 sec.",
     "labels": [
-      "801996 effect_value 804994e2 #4"
+      "801996 effect_value 804994e2 #4",
+      "801996 behaviour_metric_delta star_cooldown"
     ],
     "kind": "claim"
   },
@@ -3726,10 +4036,14 @@
     "spell": 802680,
     "clause": "Consuming Scattered Stars now has a $h% chance to transform Celestial Strike into Moonblade for $802681d.",
     "labels": [
-      "802680 effect_value #0",
-      "802680 spell_duration 802681 #1"
+      "802680 spell_duration 802681 #1",
+      "802680 behaviour_metric_delta transform_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "The data label (802680 effect_value #0: unmodelled) has no readable reading or is unmodelled in C0; the behaviour entries of this row measure the clause itself.",
+    "dropped_labels": [
+      "802680 effect_value #0"
+    ]
   },
   {
     "spell": 802680,
@@ -3743,7 +4057,9 @@
   {
     "spell": 802680,
     "clause": "and regenerating 15% missing mana.",
-    "labels": [],
+    "labels": [
+      "802680 behaviour_metric_delta moonblade_mana"
+    ],
     "kind": "claim"
   },
   {
@@ -3767,7 +4083,9 @@
     "clause": "increasing your block chance and block value by $s1%.",
     "labels": [
       "804381 effect_value e0 #1",
-      "804381 aura_amount e0 #1"
+      "804381 aura_amount e0 #1",
+      "804381 behaviour_metric_delta blanket_block",
+      "804381 behaviour_metric_delta blanket_value"
     ],
     "kind": "claim"
   },
@@ -3783,7 +4101,8 @@
     "spell": 804386,
     "clause": "Taunt an enemy to attack you for $d.",
     "labels": [
-      "804386 aura_duration_ms #0"
+      "804386 aura_duration_ms #0",
+      "804386 behaviour_metric_delta taunt"
     ],
     "kind": "claim"
   },
@@ -3806,7 +4125,11 @@
   {
     "spell": 804652,
     "clause": "Usable while stunned, feared, or polymorphed.",
-    "labels": [],
+    "labels": [
+      "804652 cast_state control",
+      "804652 cast_state state",
+      "804652 cast_state allowed"
+    ],
     "kind": "claim"
   },
   {
@@ -3915,27 +4238,35 @@
     "spell": 805433,
     "clause": "Grants you a shield for an amount equal to your maximum mana for $d.",
     "labels": [
-      "805433 aura_duration_ms #0"
+      "805433 aura_duration_ms #0",
+      "805433 behaviour_metric_delta shield"
     ],
     "kind": "claim"
   },
   {
     "spell": 805433,
     "clause": "Usable while stunned.",
-    "labels": [],
+    "labels": [
+      "805433 cast_state state",
+      "805433 cast_state control",
+      "805433 cast_state allowed"
+    ],
     "kind": "claim"
   },
   {
     "spell": 805437,
     "clause": "Casting Warden's Blade now grants you Pulverizing Blade.",
-    "labels": [],
+    "labels": [
+      "805437 behaviour_metric_delta grant"
+    ],
     "kind": "claim"
   },
   {
     "spell": 805437,
     "clause": "Next 5 Starsunders within $d deal increasing damage,",
     "labels": [
-      "805437 spell_duration 704171 #0"
+      "805437 spell_duration 704171 #0",
+      "805437 behaviour_metric_delta duration"
     ],
     "kind": "claim"
   },
@@ -3959,7 +4290,9 @@
     "labels": [
       "805439 effect_value e0 #0",
       "805439 aura_amount e0 #0",
-      "805439 aura_duration_ms #1"
+      "805439 aura_duration_ms #1",
+      "805439 behaviour_metric_delta crit",
+      "805439 behaviour_metric_delta duration"
     ],
     "kind": "claim"
   },
@@ -3975,7 +4308,8 @@
     "spell": 805503,
     "clause": "Increases the damage of Lunar Lance by $s1%.",
     "labels": [
-      "805503 effect_value e0 #0"
+      "805503 effect_value e0 #0",
+      "805503 behaviour_metric_delta lance_damage"
     ],
     "kind": "claim"
   },
@@ -3984,7 +4318,9 @@
     "clause": "Blocking or parrying an attack now increases your damage dealt by $807660s1% for $807660d.",
     "labels": [
       "805505 effect_value 807660e0 #0",
-      "805505 spell_duration 807660 #1"
+      "805505 spell_duration 807660 #1",
+      "805505 behaviour_metric_delta parry_duelist",
+      "805505 behaviour_metric_delta block_duelist"
     ],
     "kind": "claim"
   },
@@ -4017,9 +4353,11 @@
     "spell": 806816,
     "clause": "Increases the damage of your Lunar Lance by $s1%.",
     "labels": [
-      "806816 effect_value 805510e0 #4"
+      "806816 effect_value 805510e0 #4",
+      "805510 behaviour_hit_ratio lance_damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "The clause is the tooltip of Star Sear 805510, the aura Warden's Blade casts under Aspect of the Stars (AscensionStarcallerAbilities.cpp:132); the behaviour entry is keyed to 805510 because the quote must sit in the tooltip of the entry spell, and reads the +25 percent on Lunar Lance with 805510 set in the treatment arm. The Warden's Blade cast that grants it is not part of this read."
   },
   {
     "spell": 806816,
@@ -4071,7 +4409,8 @@
     "spell": 805524,
     "clause": "Your Scattered Stars can now stack $s2 additional times",
     "labels": [
-      "805524 effect_value e1 #0"
+      "805524 effect_value e1 #0",
+      "805524 behaviour_metric_delta extra_stacks"
     ],
     "kind": "claim"
   },
@@ -4079,15 +4418,20 @@
     "spell": 805524,
     "clause": "and the effectiveness of consuming Scattered Stars is increased by $s1%.",
     "labels": [
-      "805524 effect_value e0 #1"
+      "805524 effect_value e0 #1",
+      "805524 behaviour_metric_delta mana_per_star"
     ],
     "kind": "claim"
   },
   {
     "spell": 805527,
     "clause": "Gives Celestial Strike a chance to proc Scattered Stars.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "805527 behaviour_metric_delta moon_arrow_40",
+      "805527 behaviour_metric_delta moon_arrow_52"
+    ],
+    "kind": "claim",
+    "reason": "Mentor ruling M-1-A2 (G-44): the expectation is the range effect (Effect[1], SPELLMOD_RANGE +15 yd on Moon Arrow, Starfire Shot, Trueshot, Huntress Shot, Starfire Barrage); the text clause \"Gives Celestial Strike a chance to proc Scattered Stars.\" is not delivered by the server or contradicted by live logs and is judged status 2 text-align (no server change). Moon Arrow 803925 at 40 yd: out of range 97 before, through 0 after; at 52 yd (45 plus the combat reaches) still 97."
   },
   {
     "spell": 805546,
@@ -4102,7 +4446,10 @@
     "clause": "Damage dealt will end the effect.",
     "labels": [
       "805546 behaviour_metric_delta holds",
-      "805546 behaviour_metric_delta damage_ends"
+      "805546 behaviour_metric_delta damage_ends",
+      "805546 behaviour_metric_delta absorbed_ends",
+      "805546 behaviour_metric_delta absorbed_tick",
+      "805546 behaviour_metric_delta absorbed_no_damage"
     ],
     "kind": "claim"
   },
@@ -4111,29 +4458,40 @@
     "clause": "While sleeping, you drain ${$805547m1+$805547ppl1} mana from them every $805547t1 sec.",
     "labels": [
       "805546 effect_value 805547e0 #1",
-      "805546 aura_amplitude_ms #2"
+      "805546 aura_amplitude_ms #2",
+      "805546 behaviour_metric_delta drain_early",
+      "805546 behaviour_metric_delta drain_tick1",
+      "805546 behaviour_metric_delta sleep_after_tick1",
+      "805546 behaviour_metric_delta drain_tick2"
     ],
     "kind": "claim"
   },
   {
     "spell": 806811,
     "clause": "Consumes Scattered Stars",
-    "labels": [],
+    "labels": [
+      "806811 behaviour_metric_delta consumes"
+    ],
     "kind": "claim"
   },
   {
     "spell": 806811,
     "clause": "Sweep an enemy and all nearby enemies with your astral blade, dealing ${$m1+0+$AP*0.3+$SP*0.35)} Arcane damage.",
     "labels": [
-      "806811 effect_value e0 #0"
+      "806811 behaviour_metric_delta strike_damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "G-44, DBC before text: the tooltip token $m1 reads the roll 226..229 without the EffectRealPointsPerLevel 1.0 x 2 levels above BaseLevel 58 the server applies (228..231 plus 32.1 from attack power 107 x 0.3, mean 261.6, measured 263 by a real hit and 262 by CalcValue): status 2 text-align.",
+    "dropped_labels": [
+      "806811 effect_value e0 #0"
+    ]
   },
   {
     "spell": 806811,
     "clause": "Every Scattered Star consumed reduces the cooldown of this spell by $/1000;706573s3 sec.",
     "labels": [
-      "806811 effect_value 706573e2 #1"
+      "806811 effect_value 706573e2 #1",
+      "806811 behaviour_metric_delta cooldown_cut"
     ],
     "kind": "claim"
   },
@@ -4141,15 +4499,20 @@
     "spell": 806811,
     "clause": "Deals ${$804995m1+$SP*0.182183} Arcane Damage",
     "labels": [
-      "806811 effect_value 804995e0 #2"
+      "806811 behaviour_metric_delta star_damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Mentor ruling M-2 (G-44): Scattered Star 804995 keeps its DBC per-level points (6 + roll + 1.13283 x 59 = 73 or 74 at level 60, spell power 0), not the tooltip $804995m1 reading 7.5; measured 74 on a real consumed star (lot A p29, lot B b17 same value): status 2 text-align.",
+    "dropped_labels": [
+      "806811 effect_value 804995e0 #2"
+    ]
   },
   {
     "spell": 806811,
     "clause": "and restores $804994s2% maximum mana for each Scattered Star.",
     "labels": [
-      "806811 effect_value 804994e1 #3"
+      "806811 effect_value 804994e1 #3",
+      "806811 behaviour_metric_delta mana_per_star"
     ],
     "kind": "claim"
   },
@@ -4157,7 +4520,8 @@
     "spell": 805563,
     "clause": "Drains $805564s1% Maximum Mana",
     "labels": [
-      "805563 effect_value 805564e0 #0"
+      "805563 effect_value 805564e0 #0",
+      "805563 behaviour_metric_delta drain_mana"
     ],
     "kind": "claim"
   },
@@ -4175,7 +4539,9 @@
     "labels": [
       "805563 effect_value e1 #2",
       "805563 aura_amount e1 #2",
-      "805563 aura_duration_ms #3"
+      "805563 aura_duration_ms #3",
+      "805563 behaviour_metric_delta debuff_amount",
+      "805563 behaviour_metric_delta debuff_duration"
     ],
     "kind": "claim"
   },
@@ -4196,7 +4562,8 @@
     "spell": 805828,
     "clause": "You gain Intellect equal to $s1% of your Strength and your weapon damage is increased by your Spell Power.",
     "labels": [
-      "805828 effect_value e0 #0"
+      "805828 effect_value e0 #0",
+      "805828 behaviour_metric_delta intellect"
     ],
     "kind": "claim"
   },
@@ -4236,16 +4603,22 @@
     "spell": 806155,
     "clause": "@ext:Shares a cooldown with other Aegis spells.:ext@",
     "labels": [
-      "806155 effect_value #4"
+      "806155 behaviour_metric_delta shared_cooldown",
+      "806155 behaviour_metric_delta shared_refused"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "dropped_labels": [
+      "806155 effect_value #4"
+    ]
   },
   {
     "spell": 806738,
     "clause": "Your Warden's Blade now increases the chance to trigger Aspect of the Warden by $806739s1% for $806739d.",
     "labels": [
       "806738 effect_value 806739e0 #0",
-      "806738 spell_duration 806739 #1"
+      "806738 spell_duration 806739 #1",
+      "806738 behaviour_metric_delta blades_duration",
+      "806738 behaviour_metric_delta blades_chance"
     ],
     "kind": "claim"
   },
@@ -4253,9 +4626,14 @@
     "spell": 807160,
     "clause": "Your Astral Blade now has a $h% chance to reset its own cooldown and refund its maximum mana cost.",
     "labels": [
-      "807160 effect_value #0"
+      "807160 behaviour_metric_delta reset_rate",
+      "807160 behaviour_metric_delta refund"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Data labels not ok in the compare run, replaced by the behaviour labels: 807160 effect_value #0 (unmodelled).",
+    "dropped_labels": [
+      "807160 effect_value #0"
+    ]
   },
   {
     "spell": 807659,
@@ -4268,7 +4646,8 @@
     "spell": 807659,
     "clause": "Parrying an attack now regenerates $805506s2 of your Energy",
     "labels": [
-      "807659 effect_value 805506e1 #0"
+      "807659 effect_value 805506e1 #0",
+      "807659 behaviour_metric_delta parry_energy"
     ],
     "kind": "claim"
   },
@@ -4276,21 +4655,27 @@
     "spell": 807659,
     "clause": "and deals $805506s1% Weapon Damage to the attacker.",
     "labels": [
-      "807659 effect_value 805506e0 #1"
+      "807659 effect_value 805506e0 #1",
+      "807659 behaviour_metric_delta parry_damage"
     ],
     "kind": "claim"
   },
   {
     "spell": 807659,
     "clause": "Can only occur once per sec.",
-    "labels": [],
+    "labels": [
+      "807659 behaviour_metric_delta parry_icd",
+      "807659 behaviour_metric_delta parry_spaced"
+    ],
     "kind": "claim"
   },
   {
     "spell": 807659,
     "clause": "In addition, increases the effectiveness of consuming Scattered Stars by $s1%.",
     "labels": [
-      "807659 effect_value e0 #2"
+      "807659 effect_value e0 #2",
+      "807659 behaviour_metric_delta stars_mana",
+      "807659 behaviour_metric_delta stars_damage"
     ],
     "kind": "claim"
   },
@@ -4299,7 +4684,9 @@
     "clause": "Your presence intimidates enemies, increasing your threat generated by $s1%, doubled for Arcane spells and abilities.",
     "labels": [
       "807731 effect_value e0 #0",
-      "807731 aura_amount e0 #0"
+      "807731 aura_amount e0 #0",
+      "807731 behaviour_metric_delta threat_physical",
+      "807731 behaviour_metric_delta threat_arcane"
     ],
     "kind": "claim"
   },
