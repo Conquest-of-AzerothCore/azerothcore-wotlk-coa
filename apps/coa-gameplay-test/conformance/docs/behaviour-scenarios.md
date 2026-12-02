@@ -1067,6 +1067,11 @@ observed spell whose hits are its own periodic ticks (Blade of Faith 803880, eve
 `ally_distance` (ADR 0207) groups the ally with the caster and moves it that far before the trials, for an aura that
 reaches party members within a radius; the ally must be the caster or the target (Fortified Body 300515: a self heal
 of the ally at 30 yd and at 45 yd).
+`force_crit: "weapon"` (hit_ratio only, ADR 1456, provisional) sets both `melee_crit_rating` and `ranged_crit_rating`: a
+DmgClass 2 or 3 spell rolls the crit of its attack type (`Unit::SpellDoneCritChance`), and the Spell constructor picks
+`RANGED_ATTACK` only for a ranged weapon spell, so a DmgClass 3 spell without the ranged slot (Lunar Lance 801132) may
+roll the melee crit. `spell_crit_rating` does not reach either: Tyrande's Guidance 706572 read 0 critical hits of Lunar
+Lance and Starfire Shot 804469 under `force_crit: "spell"` (lot S prove d05).
 An arm `casts` item may be `{spell, target?, power?}` instead of a spell id (ADR 1226, provisional): the caster makes
 that cast at `target` (`caster`, `dummy`, or `ally` when the ally is the scenario's caster or target; default the
 dummy), with its power set to `power` right before it when stated, so a percentage cost does not drain the pool over
@@ -1228,6 +1233,14 @@ modelled). The arms, their levels and readings are unchanged. It refuses an inst
 `resets`, `after_casts`, a `strike`, `charges` or a cooldown that starts on aura removal. Moonmancer 680810 (Starcall
 302569, 2000 ms cast, 12000 ms cooldown, -50%) needs it: timed from the cast start, the `with` attempt came 4500 ms
 into the 6000 ms reduced cooldown and was refused.
+
+`clear_excluding_aura` (`true`, cooldown gates only, ADR 1451, provisional) removes the caster's aura named by the
+gated spell's `ExcludeCasterAuraSpell` (harness `set_aura` at 0 stacks) right before every cast of the gated spell,
+the priming casts and the judged attempts, so a spell whose own aura forbids its recast meets only its cooldown. The
+waits, arms, readings and judge are unchanged. It refuses a power gate, a gated spell without `ExcludeCasterAuraSpell`
+and a cooldown that starts on aura removal. Star-Charged 500608 needs it on the Aspects (Aspect of the Moonwell
+574360, Aspect of the Warden 801128: infinite own aura, `SPELL_ATTR0_NO_AURA_CANCEL`); without it the `with` and
+`beyond` attempts read 22 (`SPELL_FAILED_CASTER_AURASTATE`).
 
 `location` (`{"map", "x", "y", "z", "o"[, "ignore_access"]}`, the `metric_delta` `location` module's shape, ADR 1405,
 provisional) starts the scenario at that position, so the dummy stands along x from it. `Spell::CheckCast` refuses a
@@ -1513,6 +1526,16 @@ An arm may state `learns` (spells learned before the arm and unlearned after it,
 be set with `set_aura`) and `cast: false` (the arm waits and reads the same way without casting, and expects no
 removal: a no-cast control). The control arm is an arm without auras or learns, or a no-cast arm (ADR 1198).
 
+ADR 1452 (provisional): when an `Effect[n]` 38 (SPELL_EFFECT_DISPEL) of `cast_spell` has a party or raid implicit target
+(4, 20, 33, 34, 35, 37, 56, 57, 58, 61), the ally is grouped with the caster before any fixture is set, since
+`TARGET_CHECK_PARTY`/`TARGET_CHECK_RAID` skip a unit outside the caster's group (Spell.cpp `IsInRaidWith`). `group`
+(`true`) also groups for a dispel the tool cannot see (a triggered one); `group: false` is refused for a party or raid
+dispel. `matched_wait` (`true`) makes a no-cast arm wait as long as a cast arm, the cast's own waits included. Every
+entry is refused when a fixture's SpellDuration is not longer than the longest arm's read window (its cast waits plus
+`wait_ms`) plus 500 ms: a fixture expiring there reads as a removal. Prayer of Elune 575334
+(TARGET_UNIT_CASTER_AREA_RAID 56) read one "removal" per cast without grouping: Hammer of Justice 853 (3000 ms) expiring
+in its 6200 ms window.
+
 ### Threat-tick periods
 
 A `threat_tick_ratio` entry may set `ticks` (default 1) and `label_suffix`: the wait then lets that many periodic ticks
@@ -1600,6 +1623,16 @@ is placed midway between that floor and the tight upper bound (`expiry.anchored_
 807330's 2500 ms silence is read 126 ms before and 74 ms after the end.
 Heartseeking Bolt 807284 (3000 ms cast) reads its 807316 debuff on the dummy 3200 ms after the cast starts (it
 lands at the cast end, about 2950 ms); its expiry's applied poll waits 2000 ms plus that cast time.
+A cast spell with a cast time and `SPELL_ATTR0_USES_RANGED_SLOT` takes 500 ms more (`SpellInfo::CalcCastTime`).
+`ranged_slot_cast: true` (ADR 1453, provisional, opt-in) adds those 500 ms to the `read_after_ms` bound and states the
+full cast time in the contract; it is refused without a `read_after_ms` or for a cast spell without the attribute or a
+cast time. Huntress Shot 680589 (2500 ms), Moon Arrow 803925 (2000 ms) and Starfire Shot 804469 (3000 ms) land after
+their plain bound. It is opt-in because `CalcCastTime` skips the 500 ms for some CoA shots (Witch Hunter shots by rank
+chain: Heartseeking Bolt 807284 lands at about 2950 ms), which the DBC alone cannot tell.
+`target_auras` (`[[aura, stacks], ...]`, ADR 1454, provisional) has the caster set those auras on the dummy (owned by
+the caster) right before every cast of the cast spell, after the absent read, in the read and in the expiry pair; the
+cast must target the dummy. On The Hunt 504006 puts 680811 on the dummy only when Starfire Shot 804469 hits a target
+with a Scattered Star 804378, so its 8 s entry sets `[[804378, 1]]`.
 A clause whose ledger entry lists the `behaviour_expiry` label is behaviour-proven by it; an `unmeasured` or `alert`
 pair leaves the clause unproven.
 
