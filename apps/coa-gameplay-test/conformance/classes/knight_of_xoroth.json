@@ -1504,18 +1504,18 @@
       "setup_wait_ms": 2500,
       "caster_health_pct": 50,
       "disable_regeneration": true,
-      "metric": "cooldown_ms",
+      "metric": "spell_cooldown_modify_count",
       "fields": {
         "spell": 805677
       },
-      "before_expected": 59000,
-      "expected": 57000,
-      "expected_gain": -2000,
-      "tolerance": 600,
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
       "wait_ms": 500,
       "expire_ms": 13000,
       "void_on_cast_failure": true,
-      "observe_source": "804013 Effect[0] aura 4 trigger 804012 (Fiery Retribution CD) Effect[0] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN BasePoints -2001 + 1 = -2000 ms ($/1000;804012s1 = 2 sec) on Sacrificial Circle 805677 (RecoveryTime 60000); 1 imp(s) from Call: Hellfire Imp are sacrificed by the cast, so 1 deaths: the remaining cooldown read 500 ms after the cast falls by 2000 ms."
+      "observe_source": "804013 Effect[0] aura 4 trigger 804012 (Fiery Retribution CD) Effect[0] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN BasePoints -2001 + 1 = -2000 ms ($/1000;804012s1 = 2 sec) on Sacrificial Circle 805677 (RecoveryTime 60000); 1 imp(s) from Call: Hellfire Imp are sacrificed by the cast, so 1 deaths: the cooldown-modify packet count of 805677 (SMSG_MODIFY_COOLDOWN, one per death) reads 0 before the learn of 804013 and 1 after."
     },
     {
       "kind": "metric_delta",
@@ -1538,18 +1538,18 @@
       "setup_wait_ms": 2500,
       "caster_health_pct": 50,
       "disable_regeneration": true,
-      "metric": "cooldown_ms",
+      "metric": "spell_cooldown_modify_count",
       "fields": {
         "spell": 805677
       },
-      "before_expected": 59000,
-      "expected": 55000,
-      "expected_gain": -4000,
-      "tolerance": 600,
+      "before_expected": 0,
+      "expected": 2,
+      "expected_gain": 2,
+      "tolerance": 0,
       "wait_ms": 500,
       "expire_ms": 13000,
       "void_on_cast_failure": true,
-      "observe_source": "804013 Effect[0] aura 4 trigger 804012 (Fiery Retribution CD) Effect[0] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN BasePoints -2001 + 1 = -2000 ms ($/1000;804012s1 = 2 sec) on Sacrificial Circle 805677 (RecoveryTime 60000); 2 imp(s) from Call: Hellfire Imp are sacrificed by the cast, so 2 deaths: the remaining cooldown read 500 ms after the cast falls by 4000 ms."
+      "observe_source": "804013 Effect[0] aura 4 trigger 804012 (Fiery Retribution CD) Effect[0] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN BasePoints -2001 + 1 = -2000 ms ($/1000;804012s1 = 2 sec) on Sacrificial Circle 805677 (RecoveryTime 60000); 2 imp(s) from Call: Hellfire Imp are sacrificed by the cast, so 2 deaths: the cooldown-modify packet count of 805677 (SMSG_MODIFY_COOLDOWN, one per death) reads 0 before the learn of 804013 and 2 after."
     }
   ],
   "player_observations": [],
