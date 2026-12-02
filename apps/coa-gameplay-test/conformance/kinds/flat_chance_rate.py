@@ -643,7 +643,7 @@ def flat_chance_scenario(class_file: dict, spec: FlatChanceSpec) -> tuple[dict, 
         'players': [{**player_fixture(armed), **dict(spec.player_ratings)}],
         'creatures': [dummy],
         'steps': steps}
-    scenario = stream_scenario(scenario, armed, spec.isolation, streams)
+    scenario = stream_scenario(scenario, spec.isolation, streams)
     if spec.out_of_combat_control:
         scenario['players'] = [{**player, 'security': COMMAND_SECURITY} for player in scenario['players']]
         scenario['contract'] += (f'; out_of_combat_control: {list(spec.talents)} are learned before the control '

@@ -65,7 +65,9 @@ The restored charges of a cycle are its end read less its start read plus `spend
 charge spell (it is learned, not cast). Without the key the layout rules are unchanged.
 
 `player_ratings` (a map of the player fixture's rating fields, such as `ranged_crit_rating`, to non-negative integers)
-sets those ratings on the caster for both arms of every part, for a chance that a rating raises. With it,
+sets those ratings on the caster for both arms of every part, for a chance that a rating raises; with `streams`,
+every stream's caster carries them, with the class file's `ratings` (ADR
+[1465](../../../../../docs/adr/1465-every-stream-caster-keeps-the-entry-ratings.md), provisional). With it,
 `rating_bonus` (`{"rating": CombatRating, "expected_pct": n, "tolerance": n}`) reads `combat_rating_bonus` of that
 rating once per part, after the learns; a part whose bonus is missing or off the stated percentage points by more
 than the tolerance makes the verdict `unmeasured` (the fixture is not the stated arm). The entry's `chance_pct` is
