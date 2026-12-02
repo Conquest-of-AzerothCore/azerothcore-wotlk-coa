@@ -47,14 +47,30 @@ uint8 AccessOf(TeamId team)
     return team == TEAM_ALLIANCE ? TOWN_ACCESS_ALLIANCE : TOWN_ACCESS_HORDE;
 }
 
+FactionTemplateEntry const* PlayerFactionOf(Races race)
+{
+    ChrRacesEntry const* raceEntry = sChrRacesStore.LookupEntry(race);
+    return raceEntry ? sFactionTemplateStore.LookupEntry(raceEntry->FactionID) : nullptr;
+}
+
+bool Serves(FactionTemplateEntry const* master, FactionTemplateEntry const* player)
+{
+    return player && !master->IsHostileTo(*player) && !player->IsHostileTo(*master);
+}
+
 uint8 AccessFor(FactionTemplateEntry const* faction)
 {
     uint8 access = 0;
-    if (!faction->IsHostileToAlliancePlayers())
+    if (Serves(faction, PlayerFactionOf(RACE_HUMAN)))
         access |= TOWN_ACCESS_ALLIANCE;
-    if (!faction->IsHostileToHordePlayers())
+    if (Serves(faction, PlayerFactionOf(RACE_ORC)))
         access |= TOWN_ACCESS_HORDE;
     return access;
+}
+
+uint32 EffectiveNpcFlags(CreatureTemplate const* creature, CreatureData const& data)
+{
+    return data.npcflag ? data.npcflag : creature->npcflag;
 }
 
 uint32 OwnAreaTeam(Player const* player)
@@ -81,7 +97,7 @@ void IndexFlightMasterTowns()
     {
         CreatureTemplate const* creature = sObjectMgr->GetCreatureTemplate(data.id);
         MapEntry const* map = sMapStore.LookupEntry(data.mapid);
-        if (!creature || !((creature->npcflag | data.npcflag) & UNIT_NPC_FLAG_FLIGHTMASTER) || !map
+        if (!creature || !(EffectiveNpcFlags(creature, data) & UNIT_NPC_FLAG_FLIGHTMASTER) || !map
             || map->Instanceable())
             continue;
 
