@@ -4644,9 +4644,9 @@
       "cast_power": 200,
       "force_crit": "melee",
       "critical": true,
-      "trials": 320,
+      "trials": 104,
       "parts": 4,
-      "min_trials": 320,
+      "min_trials": 104,
       "control": {
         "auras": [
           [
@@ -4797,7 +4797,7 @@
       "weapon_set": "War",
       "target": "dummy",
       "critical": false,
-      "trials": 150,
+      "trials": 166,
       "parts": 5,
       "control": {
         "auras": [
@@ -4865,7 +4865,7 @@
       "weapon_set": "War",
       "target": "dummy",
       "critical": false,
-      "trials": 150,
+      "trials": 104,
       "parts": 5,
       "void_on_cast_failure": true,
       "control": {
