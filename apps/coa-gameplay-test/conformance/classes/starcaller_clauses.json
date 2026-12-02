@@ -3213,8 +3213,8 @@
     "spell": 803888,
     "clause": "and deal ${$m2+0+0.1*$spa+0.07*$AP} Arcane damage.",
     "labels": [
-      "803888 effect_value e1 #1",
-      "803888 aura_amount e1 #1"
+      "803888 behaviour_metric_delta strike_damage",
+      "803888 behaviour_metric_delta strike_damage_ap"
     ],
     "kind": "claim",
     "text_source": {
