@@ -6,10 +6,10 @@
     "the PR author's ruling (2026-12-02): outside a duel, a PvE Mode player can neither attack nor be attacked by",
     "any player, PvP flagged or not, and trying gives no PvP flag. In Winterspring at #14299's reported position",
     "(neutral zone, no FFA, no town) a PvE Orc and a War Mode Human with PvP on cannot attack each other in",
-    "either direction, nor can the Orc and a PvE Human who toggled PvP on. The Orc's attack request on the Human",
-    "lands no swing and leaves it unflagged. Control: two War Mode players of opposite factions can still attack",
-    "each other, and once the PvE Orc's duel with a War Mode Orc starts they can attack each other. Pets and AoE",
-    "are covered by the same owner check but are untested here."
+    "either direction, nor can the Orc and a PvE Human who toggled PvP on. The Orc's Hamstring 1715 on the Human",
+    "is refused with SPELL_FAILED_BAD_TARGETS (12), lands no aura and leaves it unflagged. Control: two War Mode",
+    "players of opposite factions can still attack each other, and once the PvE Orc's duel with a War Mode Orc",
+    "starts they can attack each other. Pets and AoE are covered by the same owner check but are untested here."
   ],
   "timeout_ms": 120000,
   "location": {
@@ -231,14 +231,43 @@
       "equals": 0
     },
     {
-      "action": "attack",
-      "label": "The PvE Orc tries to attack the War Mode Human anyway",
+      "action": "learn",
       "actor": "pve",
+      "spell": 1715
+    },
+    {
+      "action": "set_power",
+      "actor": "pve",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "The PvE Orc tries Hamstring on the War Mode Human anyway",
+      "actor": "pve",
+      "spell": 1715,
       "target": "war"
     },
     {
+      "action": "assert",
+      "label": "DISCRIMINATING: Hamstring is refused as an invalid target",
+      "actor": "pve",
+      "metric": "cast_failure",
+      "spell": 1715,
+      "equals": 12,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the War Mode Human has no Hamstring",
+      "actor": "war",
+      "metric": "aura",
+      "spell": 1715,
+      "equals": 0
+    },
+    {
       "action": "wait",
-      "label": "Give a swing and the PvP flag time to happen",
+      "label": "Give any PvP flag time to happen",
       "ms": 3000
     },
     {
@@ -246,13 +275,6 @@
       "label": "DISCRIMINATING: the PvE Orc is still not PvP flagged",
       "actor": "pve",
       "metric": "pvp_flagged",
-      "equals": 0
-    },
-    {
-      "action": "assert",
-      "label": "DISCRIMINATING: the PvE Orc landed no melee swing",
-      "actor": "pve",
-      "metric": "melee_damage_count",
       "equals": 0
     },
     {
