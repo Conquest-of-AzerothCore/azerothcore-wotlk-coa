@@ -263,6 +263,23 @@ struct npc_ascension_cultist_summon : public ScriptedAI
     {
         ClearThoughtseize();
     }
+    Unit* PresenceTarget(Player* player)
+    {
+        auto eligible = [this, player](Unit* unit)
+        {
+            return unit && unit->IsAlive() && player->IsValidAttackTarget(unit) && player->IsInCombatWith(unit) &&
+                me->IsWithinLOSInMap(unit);
+        };
+        for (Unit* unit : { player->GetVictim(), player->GetSelectedUnit() })
+            if (eligible(unit) && me->IsWithinMeleeRange(unit))
+                return unit;
+        Unit* closest = nullptr;
+        for (Unit* unit : Nearby(me, 30.0f))
+            if (eligible(unit) && me->IsWithinMeleeRange(unit) &&
+                (!closest || me->GetExactDist(unit) < me->GetExactDist(closest)))
+                closest = unit;
+        return closest;
+    }
     Unit* Target(Player* player, float keepRange = 40.0f, float searchRange = 30.0f)
     {
         auto valid = [this, player, keepRange](Unit* unit, bool commanded = false)
@@ -374,6 +391,8 @@ struct npc_ascension_cultist_summon : public ScriptedAI
             me->SetByteValue(UNIT_FIELD_BYTES_2, 1, pvp);
         if (me->GetEntry() == 501464)
             UpdateThoughtseize(player);
+        if (me->GetEntry() == 500464)
+            DoMeleeAttackIfReady();
         timers.Update(diff);
         if (!timers.ExecuteEvent())
             return;
@@ -399,7 +418,9 @@ struct npc_ascension_cultist_summon : public ScriptedAI
             ApplyThoughtseize(player);
             return;
         }
-        Unit* target = Target(player);
+        Unit* target = presence ? PresenceTarget(player) : nullptr;
+        if (!target)
+            target = Target(player);
         if (!target)
             return;
         Face(target);
@@ -414,7 +435,7 @@ struct npc_ascension_cultist_summon : public ScriptedAI
         else if (entry == CthunTentacle && !me->HasUnitState(UNIT_STATE_CASTING))
             me->CastSpell(target, MentalAssault, false);
         else if (entry == 500464)
-            ApplyThoughtseize(player);
+            AttackStart(target);
         else if (entry == 397771)
         {
             AttackStart(target);

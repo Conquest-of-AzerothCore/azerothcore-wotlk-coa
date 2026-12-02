@@ -1,12 +1,14 @@
 {
   "schema": 1,
-  "name": "Dragon Leap refuses climbs above 3 yd and rank 1 uses the later ranks' arc",
+  "name": "Dragon Leap refuses climbs above 8 yd in battlegrounds only and rank 1 uses the later ranks' arc",
   "contract": [
-    "Owner ruling 2026-11-29: Dragon Leap 806611 and its ranks are refused, everywhere, when the chosen point is more than 3 yd above the caster, because players climbed unreachable hills in Warsong Gulch.",
-    "Owner ruling 2026-11-29: rank 1 jumps with the arc of ranks 2-6 (807615 effect 1 MiscValue 55, MiscValueB 155: 5.5 yd minimum height) instead of its own 100 (10 yd).",
-    "SPELL_FAILED_NOPATH is 56."
+    "Owner ruling 2026-12-01: Dragon Leap 806611 and its ranks are refused, in battlegrounds only, when the",
+    "chosen point is more than 8 yd above the caster, because players climbed unreachable hills in Warsong Gulch.",
+    "Elsewhere the leap is unchanged. The climb cast here is the reported one. SPELL_FAILED_NOPATH is 56.",
+    "Owner ruling 2026-12-01: every rank jumps with the arc of ranks 2-6 (807615 effect 1 MiscValue 55: 5.8 yd minimum",
+    "height), on every map, instead of rank 1's own 100 (10 yd)."
   ],
-  "timeout_ms": 90000,
+  "timeout_ms": 300000,
   "location": {
     "map": 0,
     "x": -8917.41,
@@ -20,49 +22,24 @@
       "race": 1,
       "class": 24,
       "level": 80
+    },
+    {
+      "id": "horde",
+      "race": 2,
+      "class": 24,
+      "level": 80
     }
   ],
   "steps": [
     {
       "action": "wait",
-      "label": "Let spawn AI and level scaling settle",
-      "ms": 5000
+      "ms": 5000,
+      "label": "Let spawn AI and level scaling settle"
     },
     {
       "action": "learn",
       "actor": "pyro",
       "spell": 806611
-    },
-    {
-      "action": "cast",
-      "label": "Rank 1: leap 3.5 yd uphill",
-      "actor": "pyro",
-      "spell": 806611,
-      "destination": {
-        "x": -8912.41,
-        "y": -115.853,
-        "z": 85.8711
-      }
-    },
-    {
-      "action": "wait",
-      "ms": 300
-    },
-    {
-      "action": "assert",
-      "label": "Rank 1: a climb above 3 yd is refused with no path",
-      "actor": "pyro",
-      "metric": "cast_failure",
-      "spell": 806611,
-      "equals": 56
-    },
-    {
-      "action": "assert",
-      "label": "Rank 1: the refused leap starts no cooldown",
-      "actor": "pyro",
-      "metric": "cooldown_ms",
-      "spell": 806611,
-      "equals": 0
     },
     {
       "action": "snapshot",
@@ -99,12 +76,305 @@
       "ms": 2000
     },
     {
+      "action": "teleport",
+      "label": "Back to the start",
+      "actor": "pyro",
+      "map": 0,
+      "x": -8917.41,
+      "y": -115.853,
+      "z": 82.3711,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "pyro",
+      "spell": 806611
+    },
+    {
+      "action": "cast",
+      "label": "Rank 1 outside battlegrounds: leap 9.5 yd uphill",
+      "actor": "pyro",
+      "spell": 806611,
+      "destination": {
+        "x": -8912.41,
+        "y": -115.853,
+        "z": 91.8711
+      }
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
       "action": "assert",
-      "label": "Rank 1: a level leap is accepted",
+      "label": "Outside battlegrounds a climb above 8 yd is accepted",
       "actor": "pyro",
       "metric": "cast_failure",
       "spell": 806611,
       "equals": 0
+    },
+    {
+      "action": "client_packet",
+      "label": "pyro queues for Warsong Gulch",
+      "actor": "pyro",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "label": "horde queues for Warsong Gulch",
+      "actor": "horde",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "ms": 5000,
+      "label": "Let the battleground form"
+    },
+    {
+      "action": "client_packet",
+      "label": "The Pyromancer enters the battleground",
+      "actor": "pyro",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "pyro"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the player enters Warsong Gulch",
+      "actor": "pyro",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the player is in a battleground",
+      "actor": "pyro",
+      "metric": "battleground_team",
+      "min": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the match has started, so players are no longer sent back to the base",
+      "actor": "pyro",
+      "metric": "battleground_status",
+      "equals": 3,
+      "within_ms": 150000
+    },
+    {
+      "action": "teleport",
+      "label": "Stand at the reported take-off point",
+      "actor": "pyro",
+      "map": 489,
+      "x": 1069.7069,
+      "y": 1394.6947,
+      "z": 324.4029,
+      "o": 3.11
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "pyro",
+      "spell": 806611
+    },
+    {
+      "action": "assert",
+      "label": "SETUP 1: position_x is the take-off point",
+      "actor": "pyro",
+      "metric": "position_x",
+      "min": 1069.21,
+      "max": 1070.21
+    },
+    {
+      "action": "assert",
+      "label": "SETUP 1: position_z is the take-off point",
+      "actor": "pyro",
+      "metric": "position_z",
+      "min": 323.9,
+      "max": 324.9
+    },
+    {
+      "action": "cast",
+      "label": "Rank 1: the reported 15 yd climb",
+      "actor": "pyro",
+      "spell": 806611,
+      "destination": {
+        "x": 1053.8438,
+        "y": 1395.1776,
+        "z": 339.599
+      }
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Rank 1: in a battleground the climb is refused with no path",
+      "actor": "pyro",
+      "metric": "cast_failure",
+      "spell": 806611,
+      "equals": 56
+    },
+    {
+      "action": "assert",
+      "label": "Rank 1: the refused leap starts no cooldown",
+      "actor": "pyro",
+      "metric": "cooldown_ms",
+      "spell": 806611,
+      "equals": 0
+    },
+    {
+      "action": "cast",
+      "label": "Rank 1: level leap",
+      "actor": "pyro",
+      "spell": 806611,
+      "destination": {
+        "x": 1079.7069,
+        "y": 1394.6947,
+        "z": 324.4029
+      }
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Rank 1: a level leap is accepted in a battleground",
+      "actor": "pyro",
+      "metric": "cast_failure",
+      "spell": 806611,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "teleport",
+      "label": "Back to the take-off point",
+      "actor": "pyro",
+      "map": 489,
+      "x": 1069.7069,
+      "y": 1394.6947,
+      "z": 324.4029,
+      "o": 3.11
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "pyro",
+      "spell": 806611
+    },
+    {
+      "action": "cast",
+      "label": "Rank 1: climb of 9 yd",
+      "actor": "pyro",
+      "spell": 806611,
+      "destination": {
+        "x": 1079.7069,
+        "y": 1394.6947,
+        "z": 333.4029
+      }
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Rank 1: a climb above 8 yd is refused in a battleground",
+      "actor": "pyro",
+      "metric": "cast_failure",
+      "spell": 806611,
+      "equals": 56
+    },
+    {
+      "action": "cast",
+      "label": "Rank 1: climb of 7 yd",
+      "actor": "pyro",
+      "spell": 806611,
+      "destination": {
+        "x": 1079.7069,
+        "y": 1394.6947,
+        "z": 331.4029
+      }
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Rank 1: a climb under 8 yd is accepted in a battleground",
+      "actor": "pyro",
+      "metric": "cast_failure",
+      "spell": 806611,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "ms": 2000
     },
     {
       "action": "learn",
@@ -116,19 +386,49 @@
       "ms": 2000
     },
     {
+      "action": "teleport",
+      "label": "Stand at the reported take-off point",
+      "actor": "pyro",
+      "map": 489,
+      "x": 1069.7069,
+      "y": 1394.6947,
+      "z": 324.4029,
+      "o": 3.11
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
       "action": "reset_cooldown",
       "actor": "pyro",
       "spell": 807619
     },
     {
+      "action": "assert",
+      "label": "SETUP 2: position_x is the take-off point",
+      "actor": "pyro",
+      "metric": "position_x",
+      "min": 1069.21,
+      "max": 1070.21
+    },
+    {
+      "action": "assert",
+      "label": "SETUP 2: position_z is the take-off point",
+      "actor": "pyro",
+      "metric": "position_z",
+      "min": 323.9,
+      "max": 324.9
+    },
+    {
       "action": "cast",
-      "label": "Rank 6: leap 3.5 yd uphill from the landing spot",
+      "label": "Rank 6: the reported 15 yd climb",
       "actor": "pyro",
       "spell": 807619,
       "destination": {
-        "x": -8902.41,
-        "y": -115.853,
-        "z": 86.8711
+        "x": 1053.8438,
+        "y": 1395.1776,
+        "z": 339.599
       }
     },
     {
@@ -137,7 +437,7 @@
     },
     {
       "action": "assert",
-      "label": "Rank 6: a climb above 3 yd is refused with no path",
+      "label": "Rank 6: in a battleground the climb is refused with no path",
       "actor": "pyro",
       "metric": "cast_failure",
       "spell": 807619,
@@ -153,13 +453,13 @@
     },
     {
       "action": "cast",
-      "label": "Rank 6: level leap back",
+      "label": "Rank 6: level leap",
       "actor": "pyro",
       "spell": 807619,
       "destination": {
-        "x": -8912.41,
-        "y": -115.853,
-        "z": 82.3711
+        "x": 1079.7069,
+        "y": 1394.6947,
+        "z": 324.4029
       }
     },
     {
@@ -168,35 +468,7 @@
     },
     {
       "action": "assert",
-      "label": "Rank 6: a level leap is accepted",
-      "actor": "pyro",
-      "metric": "cast_failure",
-      "spell": 807619,
-      "equals": 0
-    },
-    {
-      "action": "reset_cooldown",
-      "actor": "pyro",
-      "spell": 807619
-    },
-    {
-      "action": "cast",
-      "label": "Rank 6: climb of about 2 yd",
-      "actor": "pyro",
-      "spell": 807619,
-      "destination": {
-        "x": -8909.41,
-        "y": -115.853,
-        "z": 84.3711
-      }
-    },
-    {
-      "action": "wait",
-      "ms": 2000
-    },
-    {
-      "action": "assert",
-      "label": "Rank 6: a climb under 3 yd is accepted",
+      "label": "Rank 6: a level leap is accepted in a battleground",
       "actor": "pyro",
       "metric": "cast_failure",
       "spell": 807619,
