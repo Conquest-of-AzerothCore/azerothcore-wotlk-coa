@@ -33,6 +33,7 @@
 #include "CoACreatureScaling.h"
 #include "CoADungeonTuning.h"
 #include "CoAEconomyLog.h"
+#include "CoAFishingEvents.h"
 #include "CoAPtrCharacterCopy.h"
 #include "Config.h"
 #include "Creature.h"
@@ -5154,6 +5155,10 @@ private:
         }
         if (metric == "loot_received")
             return _actors.at(step.get<std::string>("actor")).lootReceived;
+        if (metric == "loot_source_entry")
+            return player->GetLootGUID().GetEntry();
+        if (metric == "fishing_event_armed")
+            return CoAFishingEvents::IsArmed(player->GetGUID());
         if (metric == "voidportal_group")
             return double(Ascension::VoidPortal::ActiveGroupForTest());
         if (metric == "spawn_display")
@@ -5643,7 +5648,7 @@ private:
             }
             return offered;
         }
-        if (metric == "loot_count" || metric == "loot_entry" || metric == "loot_gold" ||
+        if (metric == "loot_count" || metric == "loot_entry" || metric == "loot_gold" || metric == "loot_unlooted_count" ||
             metric == "loot_required_level" || metric == "loot_item_level" || metric == "loot_base_entry" ||
             metric == "loot_item_armor" || metric == "loot_gear_item_level")
         {
@@ -5668,6 +5673,8 @@ private:
                 return 0;
             if (metric == "loot_gold")
                 return window->gold;
+            if (metric == "loot_unlooted_count")
+                return window->unlootedCount;
             uint32 count = 0;
             auto const wanted = step.get_optional<uint32>("item");
             for (LootItem const& item : window->items)

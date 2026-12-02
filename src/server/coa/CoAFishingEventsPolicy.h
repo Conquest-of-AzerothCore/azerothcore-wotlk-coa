@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <limits>
 #include <mutex>
 #include <optional>
 #include <unordered_map>
@@ -29,6 +30,13 @@ struct EventRow
 inline bool IsValidEventType(std::uint32_t value)
 {
     return value <= static_cast<std::uint32_t>(EventType::RarePool);
+}
+
+inline constexpr std::uint32_t MaxDurationSeconds = std::numeric_limits<std::uint32_t>::max() / 1000;
+
+inline bool IsValidDuration(EventType type, std::uint32_t seconds)
+{
+    return type == EventType::GiantFish || (seconds && seconds <= MaxDurationSeconds);
 }
 
 inline std::vector<EventRow> const* SelectRows(std::unordered_map<std::uint32_t, std::vector<EventRow>> const& rows,
@@ -119,6 +127,12 @@ public:
         EventRow const row = found->second;
         _armed.erase(found);
         return row;
+    }
+
+    bool IsArmed(std::uint64_t player) const
+    {
+        std::lock_guard lock(_lock);
+        return _armed.contains(player);
     }
 
     bool IsReady(std::uint64_t player, std::uint64_t now, std::uint32_t cooldownSeconds) const

@@ -16,6 +16,7 @@ void Load();
 [[nodiscard]] bool IsGiantFishAllowed(uint32 areaId, uint32 zoneId, uint32 itemId);
 void OnOpenWaterCatch(Player* player, GameObject* bobber, int32 zoneSkill);
 void Arm(ObjectGuid player, CoAFishingEventsPolicy::EventRow row);
+[[nodiscard]] bool IsArmed(ObjectGuid player);
 }
 
 #endif

@@ -36,6 +36,8 @@ using namespace Acore::ChatCommands;
 using CoAFishingEventsPolicy::EventRow;
 using CoAFishingEventsPolicy::EventType;
 
+static_assert(CoAFishingEventsPolicy::MaxDurationSeconds == 4294967);
+
 namespace
 {
     std::shared_mutex EventsLock;
@@ -83,6 +85,7 @@ namespace
         }
 
         bobber->loot.clear();
+        bobber->loot.lootOwnerGUID = player->GetGUID();
         bobber->loot.AddItem(LootStoreItem(row.entry, 0, 100.0f, false, LOOT_MODE_DEFAULT, 0, 1, 1));
         bobber->SetLootState(GO_ACTIVATED);
         chat.PSendSysMessage("You hooked a giant fish: {}!", item->Name1);
@@ -154,41 +157,44 @@ namespace
         return area ? area->zone : 0;
     }
 
-    char const* InvalidReason(uint32 zoneOrArea, uint32 type, uint32 entry, uint32 weight, uint32 durationSeconds)
+    char const* TemplateProblem(EventType type, uint32 entry)
     {
-        if (!CoAFishingEventsPolicy::IsValidEventType(type))
-            return "unknown event_type";
-        if (!weight)
-            return "weight 0";
-
-        switch (static_cast<EventType>(type))
+        switch (type)
         {
             case EventType::GiantFish:
-            {
-                if (!sObjectMgr->GetItemTemplate(entry))
-                    return "item does not exist";
-                uint32 const parent = ParentZone(zoneOrArea);
-                uint32 const lootOwner = CoAFishingEventsPolicy::ResolveLootOwner(zoneOrArea, parent,
-                    LootTemplates_Fishing.HaveLootFor(zoneOrArea), parent && LootTemplates_Fishing.HaveLootFor(parent));
-                if (!FishingLootContains(lootOwner, entry))
-                    return "item is not in this zone's fishing loot";
-                return nullptr;
-            }
+                return sObjectMgr->GetItemTemplate(entry) ? nullptr : "item does not exist";
             case EventType::HostilePull:
-                if (!sObjectMgr->GetCreatureTemplate(entry))
-                    return "creature does not exist";
-                return durationSeconds ? nullptr : "duration_s 0";
+                return sObjectMgr->GetCreatureTemplate(entry) ? nullptr : "creature does not exist";
             case EventType::RarePool:
             {
                 GameObjectTemplate const* pool = sObjectMgr->GetGameObjectTemplate(entry);
                 if (!pool)
                     return "gameobject does not exist";
-                if (pool->type != GAMEOBJECT_TYPE_FISHINGHOLE)
-                    return "gameobject is not a fishing hole";
-                return durationSeconds ? nullptr : "duration_s 0";
+                return pool->type == GAMEOBJECT_TYPE_FISHINGHOLE ? nullptr : "gameobject is not a fishing hole";
             }
         }
         return "unknown event_type";
+    }
+
+    char const* InvalidReason(uint32 zoneOrArea, uint32 typeValue, uint32 entry, uint32 weight, uint32 durationSeconds)
+    {
+        if (!CoAFishingEventsPolicy::IsValidEventType(typeValue))
+            return "unknown event_type";
+        if (!weight)
+            return "weight 0";
+
+        EventType const type = static_cast<EventType>(typeValue);
+        if (char const* problem = TemplateProblem(type, entry))
+            return problem;
+        if (!CoAFishingEventsPolicy::IsValidDuration(type, durationSeconds))
+            return "duration_s must be 1 to 4294967 seconds";
+        if (type != EventType::GiantFish)
+            return nullptr;
+
+        uint32 const parent = ParentZone(zoneOrArea);
+        uint32 const lootOwner = CoAFishingEventsPolicy::ResolveLootOwner(zoneOrArea, parent,
+            LootTemplates_Fishing.HaveLootFor(zoneOrArea), parent && LootTemplates_Fishing.HaveLootFor(parent));
+        return FishingLootContains(lootOwner, entry) ? nullptr : "item is not in this zone's fishing loot";
     }
 
     class CoAFishingEventsWorldScript final : public WorldScript
@@ -230,20 +236,6 @@ namespace
         return std::nullopt;
     }
 
-    bool TemplateExists(EventType type, uint32 entry)
-    {
-        switch (type)
-        {
-            case EventType::GiantFish:
-                return sObjectMgr->GetItemTemplate(entry) != nullptr;
-            case EventType::HostilePull:
-                return sObjectMgr->GetCreatureTemplate(entry) != nullptr;
-            case EventType::RarePool:
-                return sObjectMgr->GetGameObjectTemplate(entry) != nullptr;
-        }
-        return false;
-    }
-
     class CoAFishingEventsCommands final : public CommandScript
     {
     public:
@@ -273,15 +265,16 @@ namespace
             }
 
             uint32 const duration = durationSeconds.value_or(0);
-            if (*type != EventType::GiantFish && !duration)
+            if (!CoAFishingEventsPolicy::IsValidDuration(*type, duration))
             {
-                handler->SendErrorMessage("Hostile and pool events need a duration in seconds.", false);
+                handler->SendErrorMessage("Hostile and pool events need a duration of 1 to {} seconds.",
+                    CoAFishingEventsPolicy::MaxDurationSeconds);
                 return false;
             }
 
-            if (!TemplateExists(*type, entry))
+            if (char const* problem = TemplateProblem(*type, entry))
             {
-                handler->SendErrorMessage("No template exists for entry {}.", entry);
+                handler->SendErrorMessage("Entry {}: {}.", entry, problem);
                 return false;
             }
 
@@ -362,6 +355,11 @@ void CoAFishingEvents::OnOpenWaterCatch(Player* player, GameObject* bobber, int3
 void CoAFishingEvents::Arm(ObjectGuid player, EventRow row)
 {
     PlayerState.Arm(player.GetRawValue(), row);
+}
+
+bool CoAFishingEvents::IsArmed(ObjectGuid player)
+{
+    return PlayerState.IsArmed(player.GetRawValue());
 }
 
 void AddSC_CoAFishingEvents()

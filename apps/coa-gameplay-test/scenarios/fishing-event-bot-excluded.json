@@ -43,6 +43,13 @@
       "command": ".fishingevent force hostile 735 60"
     },
     {
+      "action": "assert",
+      "label": "CONTROL: the forced event is armed for the bot's next catch",
+      "actor": "angler",
+      "metric": "fishing_event_armed",
+      "equals": 1
+    },
+    {
       "action": "hook_fish",
       "actor": "angler"
     },
@@ -77,6 +84,13 @@
       "metric": "nearby_creature_count",
       "entry": 735,
       "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the bot's catch never took its armed event",
+      "actor": "angler",
+      "metric": "fishing_event_armed",
+      "equals": 1
     }
   ]
 }

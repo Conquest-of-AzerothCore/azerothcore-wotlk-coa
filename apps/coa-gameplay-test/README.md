@@ -1007,6 +1007,10 @@ and closes its current loot window. `collect_loot` takes `actor`, collects slot 
 quantity reached inventory and records the item/count. It supports ordinary container loot, not quest-only slots.
 `loot_count` and `loot_entry` report the actor's current uncollected item slots and first entry; `loot_received`
 reports the inventory increase from its last successful `collect_loot`. Closed windows return zero slots/entry.
+`loot_unlooted_count` reads the open window's count of items still to collect, the value that decides when the
+loot counts as looted. `loot_source_entry` names the entry of the creature or gameobject whose loot the actor has open
+(0 without one). `fishing_event_armed` is 1 while the actor has a `.fishingevent force` event waiting for its next
+open-water catch.
 The `loot_*` item metrics accept an optional `item` that keeps only the slots holding that item or a level-scaled
 copy of it (entries 4400001 and up). `loot_item_armor` reads the first such slot's armor, and `loot_base_entry`
 names the authored item a copy was made from. `carried_item_level`, `carried_item_required_level` and `carried_item_armor`
