@@ -70,6 +70,14 @@
       "command": "coa cursed expect Harnessa nuisance active 901868"
     },
     {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "aura",
+      "spell": 901860,
+      "equals": 1,
+      "label": "the rebuild keeps Whispers' Visions helper 901860"
+    },
+    {
       "action": "set_aura",
       "actor": "hero",
       "spell": 901860,

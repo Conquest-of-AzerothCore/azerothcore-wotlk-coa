@@ -3,8 +3,8 @@
   "name": "Cursed!: a level-up during a gap keeps that gap's length",
   "contract": [
     "A gap keeps the length it started with. Minor Feebleness 901808 ends at level 39, starting a 20 s gap;",
-    "reaching level 40 (15 s) 5 s into it does not shorten it: the nuisance track is still in its gap 17 s",
-    "after the curse ended and has announced the next curse by 21 s."
+    "reaching level 40 (15 s) 2 s into it does not shorten or restart it: a restarted 15 s gap would announce",
+    "at 17 s, so the nuisance track is still in its gap at 18 s and has announced the next curse by 21 s."
   ],
   "timeout_ms": 300000,
   "location": {
@@ -90,7 +90,7 @@
     },
     {
       "action": "wait",
-      "ms": 5000
+      "ms": 2000
     },
     {
       "action": "set_level",
@@ -99,7 +99,7 @@
     },
     {
       "action": "wait",
-      "ms": 12000
+      "ms": 16000
     },
     {
       "action": "console",
@@ -107,7 +107,7 @@
     },
     {
       "action": "wait",
-      "ms": 4000
+      "ms": 3000
     },
     {
       "action": "console",

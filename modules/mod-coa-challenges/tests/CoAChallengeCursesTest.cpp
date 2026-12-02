@@ -127,7 +127,7 @@ TEST(CoACurses, CapSumsBothOtherTracks)
     EXPECT_TRUE(CapAllows(starvation, uint32_t(overgrowth.damagePct)));
     EXPECT_FALSE(CapAllows(overgrowth, 100u));
     EXPECT_TRUE(CapAllows(overgrowth, 99u));
-    EXPECT_FALSE(CapAllows(starvation, 255u + 12u));
+    EXPECT_FALSE(CapAllows(starvation, 256u));
 }
 
 TEST(CoACurses, CapBlocksOnlyStarvationWithHemophilia)

@@ -883,6 +883,7 @@ namespace CoAChallenges
         CoACurses::Phase actual = CoACurses::Phase::Gap;
         CoACurses::Curse const* curse = nullptr;
         bool requested = false;
+        uint32 forced = 0;
         {
             std::lock_guard<std::mutex> lock(CursesMutex);
             if (CursedState* state = FindState(player))
@@ -891,6 +892,7 @@ namespace CoAChallenges
                 CoACurses::LaneClock const& clock = state->lanes[LaneIndex(*track)];
                 actual = clock.phase;
                 curse = clock.curse;
+                forced = state->forced[LaneIndex(*track)];
                 requested = clock.proofCounter && clock.proofSequence == state->probes.sequence;
             }
         }
@@ -903,6 +905,8 @@ namespace CoAChallenges
         bool matches = actual == wanted;
         if (matches && detail && (*detail == "requested" || *detail == "unrequested"))
             matches = requested == (*detail == "requested");
+        else if (matches && detail && *detail == "unforced")
+            matches = forced == 0;
         else if (matches && detail)
         {
             static std::array<std::pair<char const*, CoACurses::Tier>, 4> const TIERS = {{

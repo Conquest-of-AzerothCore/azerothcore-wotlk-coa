@@ -71,7 +71,7 @@
     },
     {
       "action": "console",
-      "command": "coa cursed expect Harnessa hindrance gap"
+      "command": "coa cursed expect Harnessa hindrance gap unforced"
     },
     {
       "action": "set_level",
@@ -84,7 +84,7 @@
     },
     {
       "action": "console",
-      "command": "coa cursed expect Harnessa hindrance gap"
+      "command": "coa cursed expect Harnessa hindrance gap unforced"
     },
     {
       "action": "assert",
