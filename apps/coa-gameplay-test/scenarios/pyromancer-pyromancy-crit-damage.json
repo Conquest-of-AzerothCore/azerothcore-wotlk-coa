@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Pyromancer: Pyromancy doubles critical damage bonus (#1190)",
-  "contract": "#1190: Pyromancy 704831 is a family 30 passive, e1 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS (163) misc 126 (all schools but physical), BasePoints 99 = +100%. Aura 163 has a no-op handler and is read in Unit::SpellCriticalDamageBonus (Unit.cpp:9943) via GetTotalAuraModifierByMiscMask, then AddPct(crit_bonus, crit_mod) (Unit.cpp:9952). Explode 800792 is Fire (mask 0x4), DmgClass 1 (magic), so the core crit bonus on a 1000 base is 1500 and +100% makes it 3000, a delta of +1500. spell_critical_damage calculates a critical hit from a fixed base of 1000 through that function. The +1500 assumes a clean character with no other crit-damage source (group report caveat); the assertion is a delta against a snapshot taken before learning the passive.",
+  "contract": "#1190: Pyromancy 704831 is a family 30 passive, e0 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS (163) misc 126 (all schools but physical), miscB 2 (Magic DmgClass), BasePoints 99 = +100%. Aura 163 has a no-op handler and is read in Unit::SpellCriticalDamageBonus via GetTotalCritDamageBonusAuraModifier(schoolMask, dmgClass), then AddPct(crit_bonus, crit_mod) scales only the critical bonus portion. Explode 800792 is Fire (mask 0x4), DmgClass 1 (magic), so on a 1000 base the baseline crit total is 1500 (bonus 500) and +100% doubles the bonus to 1000 for a total of 2000, a delta of +500. spell_critical_damage calculates a critical hit from a fixed base of 1000 through that function.",
   "timeout_ms": 90000,
   "players": [
     {
@@ -42,14 +42,14 @@
     },
     {
       "action": "assert",
-      "label": "Pyromancy adds 1500 to the critical hit of a 1000 base",
+      "label": "Pyromancy adds 500 to the critical hit of a 1000 base",
       "actor": "p",
       "metric": "spell_critical_damage",
       "spell": 800792,
       "target": "d",
       "relative_to": "crit0",
-      "min": 1495,
-      "max": 1505
+      "min": 495,
+      "max": 505
     },
     {
       "action": "unlearn",

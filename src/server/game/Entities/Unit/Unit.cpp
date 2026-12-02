@@ -1813,7 +1813,6 @@ void Unit::CalculateSpellDamageTaken(SpellNonMeleeDamage* damageInfo, int32 dama
 
                     // Calculate crit bonus (100% for melee/ranged spells)
                     int32 crit_bonus = damage;
-                    crit_bonus += damage;
 
                     // Apply SPELL_AURA_MOD_ATTACKER_RANGED_CRIT_DAMAGE or SPELL_AURA_MOD_ATTACKER_MELEE_CRIT_DAMAGE
                     float crit_mod = 0.0f;
@@ -1823,22 +1822,28 @@ void Unit::CalculateSpellDamageTaken(SpellNonMeleeDamage* damageInfo, int32 dama
                         crit_mod += victim->GetTotalAuraModifier(SPELL_AURA_MOD_ATTACKER_MELEE_CRIT_DAMAGE);
 
                     // Increase crit damage from SPELL_AURA_MOD_CRIT_DAMAGE_BONUS
-                    crit_mod += GetTotalAuraModifierByMiscMask(SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, spellInfo->GetSchoolMask());
+                    crit_mod += GetTotalCritDamageBonusAuraModifier(
+                        spellInfo->GetSchoolMask(), SpellDmgClass(spellInfo->DmgClass));
                     // Increase crit damage from SPELL_AURA_MOD_CRIT_PERCENT_VERSUS
                     crit_mod += GetTotalAuraModifierByMiscMask(SPELL_AURA_MOD_CRIT_PERCENT_VERSUS, crTypeMask);
                     crit_mod += GetAscensionConditionalCombatModifier(
                         victim, spellInfo, ASCENSION_CONDITIONAL_CRIT_DAMAGE);
 
                     if (crit_bonus != 0 && crit_mod != 0.0f)
+                    {
                         AddPct(crit_bonus, crit_mod);
-
-                    crit_bonus -= damage;
+                        if (crit_bonus < 0)
+                            crit_bonus = 0;
+                    }
 
                     // adds additional damage to critBonus (from talents)
                     if (Player* modOwner = GetSpellModOwner())
                         modOwner->ApplySpellMod(spellInfo->Id, SPELLMOD_CRIT_DAMAGE_BONUS, crit_bonus);
 
-                    damage = crit_bonus + damage;
+                    if (crit_bonus < 0)
+                        crit_bonus = 0;
+
+                    damage += crit_bonus;
                 }
 
                 // Spell weapon based damage CAN BE crit & blocked at same time
@@ -2105,9 +2110,13 @@ void Unit::CalculateMeleeDamage(Unit* victim, CalcDamageInfo* damageInfo, Weapon
                 damageInfo->HitInfo        |= HITINFO_CRITICALHIT;
                 damageInfo->TargetState     = VICTIMSTATE_HIT;
                 // Crit bonus calc
+                uint32 const crTypeMask = damageInfo->target->GetCreatureTypeMask();
+                SpellDmgClass const dmgClass = (damageInfo->attackType == RANGED_ATTACK)
+                    ? SPELL_DAMAGE_CLASS_RANGED
+                    : SPELL_DAMAGE_CLASS_MELEE;
                 for (uint8 i = 0; i < MAX_ITEM_PROTO_DAMAGES; ++i)
                 {
-                    damageInfo->damages[i].damage *= 2;
+                    int32 crit_bonus = int32(damageInfo->damages[i].damage);
 
                     float mod = 0.0f;
                     // Apply SPELL_AURA_MOD_ATTACKER_RANGED_CRIT_DAMAGE or SPELL_AURA_MOD_ATTACKER_MELEE_CRIT_DAMAGE
@@ -2118,21 +2127,23 @@ void Unit::CalculateMeleeDamage(Unit* victim, CalcDamageInfo* damageInfo, Weapon
                     else
                     {
                         mod += damageInfo->target->GetTotalAuraModifier(SPELL_AURA_MOD_ATTACKER_MELEE_CRIT_DAMAGE);
-
-                        // Increase crit damage from SPELL_AURA_MOD_CRIT_DAMAGE_BONUS
-                        mod += (GetTotalAuraMultiplierByMiscMask(SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, damageInfo->damages[i].damageSchoolMask) - 1.0f) * 100;
                     }
 
-                    uint32 crTypeMask = damageInfo->target->GetCreatureTypeMask();
+                    // Increase crit damage from SPELL_AURA_MOD_CRIT_DAMAGE_BONUS
+                    mod += GetTotalCritDamageBonusAuraModifier(damageInfo->damages[i].damageSchoolMask, dmgClass);
 
                     // Increase crit damage from SPELL_AURA_MOD_CRIT_PERCENT_VERSUS
                     mod += GetTotalAuraModifierByMiscMask(SPELL_AURA_MOD_CRIT_PERCENT_VERSUS, crTypeMask);
                     mod += GetAscensionConditionalCombatModifier(
                         damageInfo->target, nullptr, ASCENSION_CONDITIONAL_CRIT_DAMAGE);
-                    if (mod != 0)
+                    if (crit_bonus != 0 && mod != 0.0f)
                     {
-                        AddPct(damageInfo->damages[i].damage, mod);
+                        AddPct(crit_bonus, mod);
+                        if (crit_bonus < 0)
+                            crit_bonus = 0;
                     }
+
+                    damageInfo->damages[i].damage += uint32(crit_bonus);
                 }
                 break;
             }
@@ -7279,6 +7290,19 @@ int32 Unit::GetTotalAuraModifierByMiscMask(AuraType auraType, uint32 miscMask) c
     });
 }
 
+int32 Unit::GetTotalCritDamageBonusAuraModifier(uint32 schoolMask, SpellDmgClass dmgClass) const
+{
+    uint32 const dmgClassMask = uint32(dmgClass) < 32 ? (1u << uint32(dmgClass)) : 0u;
+    return GetTotalAuraModifier(SPELL_AURA_MOD_CRIT_DAMAGE_BONUS,
+        [schoolMask, dmgClassMask](AuraEffect const* aurEff) -> bool
+    {
+        if ((aurEff->GetMiscValue() & schoolMask) == 0)
+            return false;
+        int32 const miscB = aurEff->GetMiscValueB();
+        return miscB == 0 || (uint32(miscB) & dmgClassMask) != 0;
+    });
+}
+
 float Unit::GetTotalAuraMultiplierByMiscMask(AuraType auraType, uint32 miscMask) const
 {
     return GetTotalAuraMultiplier(auraType, [miscMask](AuraEffect const* aurEff) -> bool
@@ -10749,23 +10773,24 @@ float Unit::SpellTakenCritChance(Unit const* caster, SpellInfo const* spellProto
 uint32 Unit::SpellCriticalDamageBonus(Unit const* caster, SpellInfo const* spellProto, uint32 damage, Unit const* victim)
 {
     // Calculate critical bonus
-    int32 crit_bonus = damage;
+    int32 crit_bonus = 0;
     float crit_mod = 0.0f;
 
     switch (spellProto->DmgClass)
     {
         case SPELL_DAMAGE_CLASS_MELEE:                      // for melee based spells is 100%
         case SPELL_DAMAGE_CLASS_RANGED:
-            crit_bonus += damage;
+            crit_bonus = damage;
             break;
         default:
-            crit_bonus += damage / 2;                       // for spells is 50%
+            crit_bonus = damage / 2;                        // for spells is 50%
             break;
     }
 
     if (caster)
     {
-        crit_mod += caster->GetTotalAuraModifierByMiscMask(SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, spellProto->GetSchoolMask());
+        crit_mod += caster->GetTotalCritDamageBonusAuraModifier(
+            spellProto->GetSchoolMask(), SpellDmgClass(spellProto->DmgClass));
 
         if (victim)
             crit_mod += caster->GetTotalAuraModifierByMiscMask(SPELL_AURA_MOD_CRIT_PERCENT_VERSUS, victim->GetCreatureTypeMask());
@@ -10774,18 +10799,21 @@ uint32 Unit::SpellCriticalDamageBonus(Unit const* caster, SpellInfo const* spell
             victim, spellProto, ASCENSION_CONDITIONAL_CRIT_DAMAGE);
 
         if (crit_bonus != 0 && crit_mod != 0.0f)
+        {
             AddPct(crit_bonus, crit_mod);
-
-        crit_bonus -= damage;
+            if (crit_bonus < 0)
+                crit_bonus = 0;
+        }
 
         // adds additional damage to critBonus (from talents)
         if (Player* modOwner = caster->GetSpellModOwner())
             modOwner->ApplySpellMod(spellProto->Id, SPELLMOD_CRIT_DAMAGE_BONUS, crit_bonus);
 
-        crit_bonus += damage;
+        if (crit_bonus < 0)
+            crit_bonus = 0;
     }
 
-    return crit_bonus;
+    return damage + crit_bonus;
 }
 
 uint32 Unit::SpellCriticalHealingBonus(Unit const* caster, SpellInfo const* spellProto, uint32 damage, Unit const* victim)

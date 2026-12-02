@@ -12,8 +12,8 @@
     "via GetTotalAuraModifierByMiscMask); no occurrence of 705556/705557 exists in src/server/coa/. Expected:",
     "rank1 adds exactly 2000ms to Frigid Fusion's duration modifier; rank2 raises the caster's spell critical",
     "damage bonus against a target: Unit::SpellCriticalDamageBonus on a magic-class (DmgClass 1) 1000 base",
-    "normally returns 1500 (damage + damage/2); rank2's +100% SPELL_AURA_MOD_CRIT_DAMAGE_BONUS doubles that",
-    "bonus, so the function returns 3000 - a 2x ratio over the unmodified baseline."
+    "normally returns 1500 (damage + damage/2); rank2's +100% SPELL_AURA_MOD_CRIT_DAMAGE_BONUS doubles only the",
+    "critical bonus (500 -> 1000), so the function returns 2000 - a 4/3 (1.3333) ratio over the unmodified baseline."
   ],
   "timeout_ms": 60000,
   "location": {"map": 0, "x": -8949.95, "y": -132.493, "z": 83.5312, "o": 0},
@@ -35,8 +35,8 @@
     {"action": "learn", "actor": "rm", "spell": 705557},
     {"action": "assert", "label": "CONTRACT: rank 2 is active", "actor": "rm", "metric": "aura",
       "spell": 705557, "equals": 1, "within_ms": 1500},
-    {"action": "assert", "label": "CONTRACT: +100% doubles the crit damage bonus to 3000", "actor": "rm",
+    {"action": "assert", "label": "CONTRACT: +100% doubles the crit bonus (1500 -> 2000)", "actor": "rm",
       "metric": "spell_critical_damage", "spell": 800732, "target": "dummy", "ratio_to": "crit_base",
-      "min": 1.99, "max": 2.01}
+      "min": 1.325, "max": 1.342}
   ]
 }

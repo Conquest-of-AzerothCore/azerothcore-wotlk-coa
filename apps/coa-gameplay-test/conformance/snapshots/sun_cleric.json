@@ -5,7 +5,7 @@
     "all": {
       "arguments": [],
       "files": {
-        "manifest.json": "7778efcbd36d94a44b69821d5b73cbaa648026d5fc91a9569df21ee4b13713d0",
+        "manifest.json": "ea54f55f1a92fd525e26d595695a474f1aa8f4369c3027594142b47239a00f94",
         "scenarios/conformance-sun-cleric-behaviour-300314-hit-ratio-damage-part-1.json": "65ea01a75c0b9d8622b863d4add915c3e81dbd6c2e4910122f73dda87ba3c657",
         "scenarios/conformance-sun-cleric-behaviour-300314-hit-ratio-damage-part-2.json": "b9a3799fa8c8d7dd8c206e9f04f42886379a55a1a108fd0737943fed1abd631c",
         "scenarios/conformance-sun-cleric-behaviour-300314-hit-ratio-damage-part-3.json": "0de8b16f218bf2674a2659f0856f7983b6a9af857a59e1ee7dfe216f13f9766a",
@@ -320,7 +320,7 @@
         "scenarios/conformance-sun-cleric-behaviour-300865-metric-delta-cost-spent-live.json": "8f8552b0f944053cb2417738539a994147ff50cfc4e77526ef39257b11778875",
         "scenarios/conformance-sun-cleric-behaviour-300865-metric-delta-devotion-exclusivity.json": "3f2c095f52da64e229975007fcfe27f4ae90c827d83a5cf2bb440bd689fcd47b",
         "scenarios/conformance-sun-cleric-behaviour-300865-metric-delta-mp5-ally.json": "2768df0292cc6c4c227bcd30a0f7f783b37c0067d0563813188a9da0d9e34b40",
-        "scenarios/conformance-sun-cleric-behaviour-300943-hit-ratio-crit-damage.json": "e289c9d67fae545fdd5a16e2e9f93276e796ddc39471a4f08dca7c6f9a173246",
+        "scenarios/conformance-sun-cleric-behaviour-300943-hit-ratio-crit-damage.json": "3d89146cfbe7ed242ef032cfdf7ccf05485af85dbc46097b655470c0df8d453d",
         "scenarios/conformance-sun-cleric-behaviour-300943-metric-delta-d245-ally.json": "ebec9baa2e13f66c3994027a1bcaa25073c7a0ea8c3040edb7de8dddb2ec2a16",
         "scenarios/conformance-sun-cleric-behaviour-300943-metric-delta-d245-self.json": "dd06d89e07c2c0c7833dcab2e387f6f147edd34c69cd6e41668fdb12b51e0a01",
         "scenarios/conformance-sun-cleric-behaviour-300943-metric-delta-duration-gone.json": "4efd7e27f6e340270dfec12323161ede998bb43ab3c431e7cbf0b37cbfaf00cb",

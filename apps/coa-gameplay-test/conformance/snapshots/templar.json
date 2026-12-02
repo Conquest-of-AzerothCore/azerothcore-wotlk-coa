@@ -5,7 +5,7 @@
     "all": {
       "arguments": [],
       "files": {
-        "manifest.json": "8b85f1c51775b1c60c72f5a930858febf60418fbd5816b764b100cec83854099",
+        "manifest.json": "13ef71e756b13267f672296f94dfd7c77d0624e6f8af97586a0fbe72d7d2628d",
         "scenarios/conformance-templar-behaviour-1397742-cast-applies-aura.json": "9878c434a2c4a03168049ae1b0631fe4da7f4a7016373eb7ad717654c112e8eb",
         "scenarios/conformance-templar-behaviour-1397742-metric-delta-combat.json": "74d6b75cd9da102bca64f091f38724d5931a9215bb711e28ec7086a3082735e5",
         "scenarios/conformance-templar-behaviour-1397742-metric-delta-copies-end.json": "234a64a7fb1e6e3013e3351f99708882be4b9006ae63d465877113e3ec407c1a",
@@ -877,8 +877,8 @@
         "scenarios/conformance-templar-behaviour-705268-hit-ratio-fortitude.json": "027e2b5f267aceee0e0da581e2531078ba524ad1044d2e79efe04b151eabe12b",
         "scenarios/conformance-templar-behaviour-705268-ratio.json": "c20ec72cc162873cb8dff75be93ff696566c5664cc6cc778fe6c4ec2056323b7",
         "scenarios/conformance-templar-behaviour-705271-duration-ratio.json": "87f8f0dc86faea77df8dab284f2b235ab9cbba46bcfc21cc81f52d4b0f5e7c3b",
-        "scenarios/conformance-templar-behaviour-705272-hit-ratio-ability.json": "82e288e5db8fa4f7a5bf5eb761aeece2092259ea5421ce56d5cc8eeefbd28e37",
-        "scenarios/conformance-templar-behaviour-705272-hit-ratio-spell.json": "991dc0e125da6f459bdc1409fb2d02df505c08894ad327e712f11e10a999c551",
+        "scenarios/conformance-templar-behaviour-705272-hit-ratio-ability.json": "25fbf07be9bf670925a21a997cb0ef48f7a6fe6c78555b60fbad01beff5fb610",
+        "scenarios/conformance-templar-behaviour-705272-hit-ratio-spell.json": "7da60094f915b827a3c20bb572f0354e1fe3232682bb34d650c2887cd5450cca",
         "scenarios/conformance-templar-behaviour-705274-cast-applies-aura.json": "9fcbad315bd3128458409a2a1cbaf71e9b12376a4bf1b583691c185205945819",
         "scenarios/conformance-templar-behaviour-705274-metric-delta.json": "efa7d224fdbbc339ceeeeb5f44db48a5e9c210cd8043acae9cdf26e1ecaf4529",
         "scenarios/conformance-templar-behaviour-705276-hit-ratio-blade-sermon.json": "15b3cd18d281abe70356a506d7a6f90790754d46f5d3e215a1ee8e9a82c5e903",
@@ -2346,7 +2346,7 @@
         "--stack"
       ],
       "files": {
-        "manifest.json": "8a4a9cfe47795b4da93b5335110128e0ddef47b9e5962506dc04b1895f9de7ca",
+        "manifest.json": "46991f54e48c85a5ebd74bf742b53375c144b7251d1f23600a72078a5b7a8ef2",
         "scenarios/conformance-templar-stack-c0-base-pass-1.json": "f40650558452d311fbd0562a6584b53feb26bbf843b0fb944773c0a0ac7838d3",
         "scenarios/conformance-templar-stack-c0-base-pass-2.json": "e28bb9e77b8f8c8513dcb2270d1c3f9da99d32bb500d96cf2bbd44d2a2d8eb1e",
         "scenarios/conformance-templar-stack-c0-base-pass-3.json": "d96dc44c82164d1e5607c51b60237a0e4c68b1a779cf61d8e0189e76af15f818",

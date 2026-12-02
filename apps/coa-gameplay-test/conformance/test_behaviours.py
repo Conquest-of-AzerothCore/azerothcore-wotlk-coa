@@ -14647,7 +14647,7 @@ def hound_entry(**changes) -> dict:
     return {**entry, **changes}
 
 
-def owned_aura_readings(model: dict, control_hit: float = 880.0, treatment_hit: float = 1320.0) -> dict:
+def owned_aura_readings(model: dict, control_hit: float = 880.0, treatment_hit: float = 1100.0) -> dict:
     values = {}
     for arm, hit in (('control', control_hit), ('treatment', treatment_hit)):
         for mark, (total_label, count_label) in enumerate(model['reads'][arm]):
@@ -14680,12 +14680,13 @@ class HitRatioOwnedAurasTests(unittest.TestCase):
         scenario, _ = behaviour_scenario(load_class_file(15), entry)
         self.assertFalse([step for step in scenario['steps'] if 'owned_entry' in step])
 
-    def test_crit_hits_at_one_and_a_half_times_the_control_are_ok(self):
+    def test_crit_hits_at_one_and_a_quarter_times_the_control_are_ok(self):
         self.assertEqual(self.judged().status, 'ok')
 
     def test_hounds_without_the_crit_damage_aura_alert(self):
         self.assertEqual(self.judged(treatment_hit=880.0).status, 'alert')
         self.assertEqual(self.judged(treatment_hit=880.0 * 7 / 6).status, 'alert')
+        self.assertEqual(self.judged(treatment_hit=1320.0).status, 'alert')
 
     def test_a_fixture_on_another_creature_or_without_a_caster_entry_is_refused(self):
         for changes in ({'owned_auras': [[984954, 1, 50224]]}, {'owned_auras': [[984954, 0, OWNED_AURA_PET]]},
