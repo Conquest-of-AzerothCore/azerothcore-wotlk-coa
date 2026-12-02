@@ -12296,6 +12296,286 @@
       "observe_source": "New Moon 800394 is set on the caster in both phases, the mana is set to 2000 before each Hand of Elune cast and 704343 is learned between them: the cost is 20 percent of 2564 = 512.8 without the passive (reads 1488 after), and 10 percent less is 461.5 (2000 - 461.5 = 1538.5 if the percent applies to the cost) or 256.4 (1743.6 if it is ten points of the 20 percent share). ",
       "gate_spell": 704343,
       "cast_in_before": true
+    },
+    {
+      "spell": 300249,
+      "name": "Rapid Cycle (Lunar Phase gives 4% ranged haste per stack)",
+      "kind": "metric_delta",
+      "variant": "ranged_haste",
+      "label_suffix": "ranged_haste",
+      "quote": "Lunar Phase now increases your ranged haste by $s1% per stack.",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "wait_ms": 500,
+      "tolerance": 0.004,
+      "observe_source": "Rapid Cycle 300249 Effect[0] aura 107 ADD_FLAT_MODIFIER misc 12 (SPELLMOD_EFFECT2) BasePoints 3 + 1 = 4 on class mask Lunar Phase 802985 (SpellFamilyFlags[1] 1): Lunar Phase's Effect[1] MOD_RANGED_HASTE gains 4 percent per stack. Lunar Phase is set to 4 stacks in both phases and the ranged attack time is read with the Sentinel ranged weapon: 16 percent haste is a ratio of 1 / 1.16 = 0.8621.",
+      "weapon_set": "Sentinel",
+      "trigger_spell": 60235,
+      "gate_spell": 300249,
+      "target": "caster",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          802985,
+          4,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 2
+      },
+      "before_expected": 1000.0,
+      "expected": 862.1,
+      "expected_ratio": 0.8621
+    },
+    {
+      "spell": 800292,
+      "name": "Mu'sha's Blessing (swimming speed +50%)",
+      "kind": "metric_delta",
+      "variant": "swim_speed",
+      "label_suffix": "swim_speed",
+      "quote": "Increases your swimming speed by $s2%",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "wait_ms": 1500,
+      "tolerance": 0.005,
+      "observe_source": "Mu'sha's Blessing 800292 Effect[1] aura 58 MOD_INCREASE_SWIM_SPEED BasePoints 49 + 1 = 50 percent: the passive aura is applied when the spell is learned: the swim speed rate of the caster is 1 before 800292 is learned (between the phases) and 1.5 after it.",
+      "trigger_spell": 60235,
+      "gate_spell": 800292,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "swim_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.5,
+      "expected_ratio": 1.5
+    },
+    {
+      "spell": 301225,
+      "name": "Celestial Mind (an ally gains 31 Intellect)",
+      "kind": "metric_delta",
+      "variant": "intellect_ally",
+      "label_suffix": "intellect_ally",
+      "quote": "Enhance an ally with a blessing from Elune, increasing their Intellect by $s1",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "wait_ms": 1500,
+      "tolerance": 0.01,
+      "observe_source": "Celestial Mind 301225 Effect[0] aura 29 MOD_STAT misc 3 (Intellect) BasePoints 30 + 1 = 31 on TARGET_UNIT_TARGET_ALLY: cast at a grouped ally, whose Intellect is read before and after the cast (stat 3).",
+      "trigger_spell": 301225,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "stat",
+      "fields": {
+        "stat": 3
+      },
+      "before_expected": 100.0,
+      "expected": 131.0,
+      "expected_gain": 31.0
+    },
+    {
+      "spell": 680301,
+      "name": "Greater Celestial Mind (nearby allies gain 31 Intellect)",
+      "kind": "metric_delta",
+      "variant": "intellect_allies",
+      "label_suffix": "intellect_allies",
+      "quote": "Empowers your allies with galactic vigor, increasing their Intellect by $s1",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "wait_ms": 1500,
+      "tolerance": 0.01,
+      "observe_source": "Greater Celestial Mind 680301 Effect[0] aura 29 MOD_STAT misc 3 BasePoints 30 + 1 = 31 on TARGET 56 (TARGET_UNIT_CASTER_AREA_RAID, RadiusIndex 12, 100 yd): cast at the caster, the Intellect of a grouped ally is read before and after.",
+      "trigger_spell": 680301,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "stat",
+      "fields": {
+        "stat": 3
+      },
+      "before_expected": 100.0,
+      "expected": 131.0,
+      "expected_gain": 31.0
+    },
+    {
+      "spell": 801134,
+      "name": "Cosmic Shift (the stealth lasts 10 seconds)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Shift the target ally out of the physical plane, granting improved stealth for $d.",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "wait_ms": 9300,
+      "tolerance": 0,
+      "observe_source": "Cosmic Shift 801134 DurationIndex 1 = 10000 ms (Spell.dbc, SpellDuration.dbc): the aura 801134 on the caster is present 9.2 s after the cast and absent 10.7 s after it, both inside the game-time bands.",
+      "trigger_spell": 801134,
+      "gate_spell": 801134,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 801134
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "expiry_wait_ms": 1600,
+      "game_time": {
+        "after": [
+          9150,
+          9650
+        ],
+        "expired": [
+          10700,
+          11090
+        ]
+      },
+      "cast_in_before": false
+    },
+    {
+      "spell": 801231,
+      "name": "Celestial Form (lasts 15 seconds)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Ascend into a celestial form for $d,",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "wait_ms": 14300,
+      "tolerance": 0,
+      "observe_source": "Celestial Form 801231 DurationIndex 8 = 15000 ms: the aura 801231 on the caster is present 14.2 s after the cast and absent 15.7 s after it.",
+      "trigger_spell": 801231,
+      "gate_spell": 801231,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 801231
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "expiry_wait_ms": 1600,
+      "game_time": {
+        "after": [
+          14150,
+          14650
+        ],
+        "expired": [
+          15700,
+          16090
+        ]
+      }
+    },
+    {
+      "spell": 801231,
+      "name": "Celestial Form (critical strike chance +10%)",
+      "kind": "metric_delta",
+      "variant": "crit_chance",
+      "label_suffix": "crit_chance",
+      "quote": "increasing your critical strike chance by $s1%.",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "wait_ms": 1500,
+      "tolerance": 0.01,
+      "observe_source": "Celestial Form 801231 Effect[0] aura 290 MOD_CRIT_PCT BasePoints 9 + 1 = 10 percent: the spell crit chance of the caster (school 6) is read before the cast and during the form.",
+      "trigger_spell": 801231,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_crit_chance",
+      "fields": {
+        "school": 6
+      },
+      "before_expected": 0.0,
+      "expected": 10.0,
+      "expected_gain": 10.0
+    },
+    {
+      "spell": 805546,
+      "name": "Moonlit Slumber (the sleep lasts 30 seconds)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Put an enemy to sleep for $d",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "wait_ms": 29300,
+      "tolerance": 0,
+      "observe_source": "Moonlit Slumber 805546 DurationIndex 9 = 30000 ms: the sleep aura 805546 on the dummy (Moon Priest caster) is present 29.1 s after the cast and absent 30.7 s after it; the damage-free dummy keeps the sleep to its end.",
+      "trigger_spell": 805546,
+      "gate_spell": 805546,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 805546,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "expiry_wait_ms": 1600,
+      "game_time": {
+        "after": [
+          29150,
+          29650
+        ],
+        "expired": [
+          30700,
+          31090
+        ]
+      },
+      "target_entry": 11795,
+      "dummy_distance": 3
+    },
+    {
+      "spell": 800393,
+      "name": "Cycle of the Moon (Full Moon: critical strike chance +10%)",
+      "kind": "metric_delta",
+      "variant": "full_moon_crit",
+      "label_suffix": "full_moon_crit",
+      "quote": "Increases your critical strike chance by $s2%.",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "wait_ms": 1500,
+      "tolerance": 0.01,
+      "observe_source": "Full Moon 800393 Effect[1] aura 290 MOD_CRIT_PCT BasePoints 9 + 1 = 10 percent. 500206 is learned between the phases; the Full Moon aura is set on the caster at the start of the after phase only (after_auras) and the spell crit chance (school 6) is read: 10 more than the first read.",
+      "trigger_spell": 60235,
+      "gate_spell": 500206,
+      "target": "caster",
+      "measure_actor": "caster",
+      "after_auras": [
+        [
+          800393,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_crit_chance",
+      "fields": {
+        "school": 6
+      },
+      "before_expected": 0.0,
+      "expected": 10.0,
+      "expected_gain": 10.0
     }
   ],
   "player_observations": [],
