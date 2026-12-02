@@ -8357,6 +8357,46 @@
       "observe_source": "573066 Effect[0] aura 253 SPELL_AURA_MOD_BLOCK_CRIT_CHANCE BasePoints 29 + 1 = 30% ($s1) (Spell.dbc; Unit::isBlockCritical). The Defiance shield 2451 (block value 77) is verified in slot 16; ten stationary strikers (entry 36 rooted with haste and attack power fixtures, every hit above twice the block value, with the four attack power auras 35785, 35786, 35868 and 35866 on top of the root and haste fixtures) hit the caster in a control window without the passive and in treatment windows with it: the share of blocks that block for twice the amount is judged against 30%, and every critical block blocks exactly twice the normal amount."
     },
     {
+      "kind": "critical_block_rate",
+      "spell": 573066,
+      "name": "Demonic Bulwark (36% critical block rate with two Hellfire Imps active)",
+      "variant": "crit_block_rate_imps",
+      "label_suffix": "crit_block_rate_imps",
+      "quote": "Chance to trigger is increased by $805916s3% for each Hellfire Imp you have active.",
+      "gate_spell": 573066,
+      "expected_pct": 36,
+      "shield_item": 2451,
+      "striker_entry": 36,
+      "strikers": 10,
+      "striker_auras": [
+        42716,
+        62531,
+        2116852,
+        35785,
+        35786,
+        35868,
+        35866
+      ],
+      "window_ms": 6000,
+      "control_windows": 1,
+      "treatment_windows": 30,
+      "parts": 8,
+      "setup_wait_ms": 1000,
+      "setup_casts": {
+        "spells": [
+          804883,
+          804883
+        ],
+        "wait_ms": 1600,
+        "creature": {
+          "entry": 50301,
+          "count": 2
+        },
+        "gap_ms": 3000
+      },
+      "observe_source": "573066 Effect[0] aura 253 SPELL_AURA_MOD_BLOCK_CRIT_CHANCE BasePoints 29 + 1 = 30% ($s1); Hellfire Imp 805916 Effect[2] BasePoints 2 + 1 = 3% ($805916s3) per imp: the aura amount is 30 + 3 x the caster's live Hellfire Imps (AscensionXorothContracts.cpp:588-589 at application, AscensionXoroth.cpp:212-213 every 250 ms refresh). Two Call: Hellfire Imp 804883 casts (one imp each, entry 50301, 12 s lifetime, SpellDuration 29) before every 6 s window, 3 s after the previous window so the earlier imps are gone; the imp count reads 2 before and after every window. Same striker fixture as crit_block_rate: the share of critical blocks is judged against 30 + 2 x 3 = 36%, 0 critical blocks before the learn, every critical block exactly twice the normal amount."
+    },
+    {
       "kind": "metric_delta",
       "weapon_set": "Hellfire",
       "target": "dummy",
