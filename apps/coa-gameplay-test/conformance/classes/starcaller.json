@@ -18592,12 +18592,6 @@
           1,
           "caster",
           "caster"
-        ],
-        [
-          10030,
-          1,
-          "caster",
-          "caster"
         ]
       ],
       "phase_aura_amounts": [
@@ -18612,15 +18606,16 @@
         "spell": 575038,
         "target": "caster"
       },
-      "before_expected": 800.0,
-      "expected": 880.0,
+      "before_expected": 12000.0,
+      "expected": 13200.0,
       "expected_ratio": 1.1,
       "tolerance": 0.02,
       "phase_since": true,
       "wait_ms": 3500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Thundering Strikes 16255 is held at -100 percent crit (phase_aura_amounts) so no heal is critical (Ranger 524600 shape). QA Test +1000 SP 10030 adds 1000 spell power and healing power to the caster in both phases (Effect[0] aura 345 misc 127, Effect[1] aura 135 misc 126, 999 + 1). Teachings of Elune 704759 Effect[0] aura 108 ADD_PCT_MODIFIER misc 0 (SPELLMOD_DAMAGE, healing) BasePoints 9 + 1 = 10 percent, EffectSpellClassMask (537001984, 262144, 0) = the Hand of Elune / Moonflow / Silverstream family flags ($s1). The passive is learned between the two phases; the same real cast of the heal is read in both (spell_heal_total of the heal on the caster), so the ratio of the two reads is the heal change; the roll of the heal (Hand 300..311) is under half a percent of it. "
+      "observe_source": "Thundering Strikes 16255 is held at -100 percent crit (phase_aura_amounts) so no heal is critical (Ranger 524600 shape). The caster's spell power fixture is 20000 (player_spell_power), which the server counts as 20000 healing power too (the Enchanted Stream 504003 crit_heal_moonflow precedent), so the bonus term (0.696 x 20000, AscensionStarcallerData.h:64) dwarfs the roll of the heal: Moonflow 575038 Effect[0] HEAL has EffectDieSides 75, which at 1000 spell power (QA Test 10030, the first design) was about 5 percent of the heal and moved the ratio by up to about 0.045 (P-1 read 1.0931 and 1.0997 against 1.1 +- 0.02, the sister 707554 entry flipped on the same shape); at 20000 it is about 0.5 percent. Teachings of Elune 704759 Effect[0] aura 108 ADD_PCT_MODIFIER misc 0 (SPELLMOD_DAMAGE, healing) BasePoints 9 + 1 = 10 percent, EffectSpellClassMask (537001984, 262144, 0) = the Hand of Elune / Moonflow / Silverstream family flags ($s1). The passive is learned between the two phases; the same real cast of the heal is read in both (spell_heal_total of the heal on the caster), so the ratio of the two reads is the heal change. ",
+      "player_spell_power": 20000
     },
     {
       "spell": 707554,
@@ -28200,7 +28195,7 @@
       "before_expected": 6229,
       "expected": 5739,
       "wait_ms": 1700,
-      "observe_source": "Aspect of the Huntress 805356 Effect[0] aura 354 ASCENSION_PROC_PERCENT_EVENT BasePoints 24 + 1 = 25 ($s1), Effect[1] aura 42 PROC_TRIGGER_SPELL 804378, Effect[2] MOD_DAMAGE_PERCENT_DONE -25 ($s3); Aspect() (AscensionStarcaller.cpp:263-285) issues Copy(805357, damage / 4) on an auto attack proc, 805357 being a SPELL_EFFECT_POWER_DRAIN on TARGET_UNIT_TARGET_ENEMY. The target is Twilight Cryomancer 26222 (6229 mana). Same configuration as drain_swing, whose Auto Shot hit deals 1960: the drain is floor(1960 / 4) = 490, so the target reads 6229 before and 5739 after, within the creature regeneration of the wait."
+      "observe_source": "Aspect of the Huntress 805356 Effect[0] aura 354 ASCENSION_PROC_PERCENT_EVENT BasePoints 24 + 1 = 25 ($s1), Effect[1] aura 42 PROC_TRIGGER_SPELL 804378, Effect[2] MOD_DAMAGE_PERCENT_DONE -25 ($s3); Aspect() (AscensionStarcaller.cpp:263-285) issues Copy(805357, damage / 4) on an auto attack proc, 805357 being a SPELL_EFFECT_POWER_DRAIN on TARGET_UNIT_TARGET_ENEMY. The target is Twilight Cryomancer 26222 (6229 mana). Same configuration as drain_swing, whose Auto Shot hit deals 1960: the drain is floor(1960 / 4) = 490, so the target reads 6229 before and 5739 after, within the creature regeneration of the wait. The 1700 ms wait cannot hold a second drain: 805357 travels to the dummy at Spell.dbc Speed 30 (about 667 ms for 20 yd), so the drain of the first hit (500 ms of Auto Shot flight, Speed 40) lands at about 1167 ms, and the drain of a second hit would land 1167 ms after a second shot, which fires one ranged attack time after the first; the drain_swing reads (one hit in 13 of 14 reads at 1700 ms, so the second shot fires after about 1200 ms) put it near 2400 ms."
     },
     {
       "kind": "metric_delta",
@@ -28249,8 +28244,8 @@
       "player_ranged_attack_power": 20000,
       "before_expected": 0,
       "expected": 1,
-      "wait_ms": 1700,
-      "observe_source": "Aspect of the Huntress 805356 Effect[0] aura 354 ASCENSION_PROC_PERCENT_EVENT BasePoints 24 + 1 = 25 ($s1), Effect[1] aura 42 PROC_TRIGGER_SPELL 804378, Effect[2] MOD_DAMAGE_PERCENT_DONE -25 ($s3); Aspect() (AscensionStarcaller.cpp:263-285) issues Copy(805357, damage / 4) on an auto attack proc, 805357 being a SPELL_EFFECT_POWER_DRAIN on TARGET_UNIT_TARGET_ENEMY. Same configuration as drain_swing: exactly one cast of 805357 for the one forced Auto Shot proc."
+      "wait_ms": 1000,
+      "observe_source": "Aspect of the Huntress 805356 Effect[0] aura 354 ASCENSION_PROC_PERCENT_EVENT BasePoints 24 + 1 = 25 ($s1), Effect[1] aura 42 PROC_TRIGGER_SPELL 804378, Effect[2] MOD_DAMAGE_PERCENT_DONE -25 ($s3); Aspect() (AscensionStarcaller.cpp:263-285) issues Copy(805357, damage / 4) on an auto attack proc, 805357 being a SPELL_EFFECT_POWER_DRAIN on TARGET_UNIT_TARGET_ENEMY. Same configuration as drain_swing: exactly one cast of 805357 for the one forced Auto Shot proc. The read comes 1000 ms after the cast, not 1700 ms: the first Auto Shot fires at the first update after the cast (Unit::_UpdateAutoRepeatSpell has no first-shot delay for 75) and hits the dummy 20 yd away after 500 ms of flight (Spell.dbc 75 Speed 40), which is when 805357 is cast; a second shot can hit before 1700 ms (P-1 run 2 of drain_swing read two 1960 hits within the 1700 ms wait), so its 805357 cast would count twice, but it cannot hit before 1000 ms unless the ranged attack time is under 500 ms, which would put at least three hits into every 1700 ms drain_swing read (13 of 14 reads held one)."
     },
     {
       "kind": "metric_delta",
