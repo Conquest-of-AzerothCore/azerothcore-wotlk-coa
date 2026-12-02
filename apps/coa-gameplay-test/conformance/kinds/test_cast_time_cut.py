@@ -77,5 +77,65 @@ class CastTimeCutTests(unittest.TestCase):
                 self.built(**changes)
 
 
+STARFIRE_SHOT = 804469
+STAR = {'action': 'set_aura', 'actor': 'caster', 'spell': 804378, 'stacks': 1, 'target': 'dummy', 'caster': 'caster'}
+MARKSMAN = {
+    'spell': 680801, 'kind': 'cast_time_cut', 'name': 'Marksman (Starfire Shot cast time -0.5 sec)',
+    'label_suffix': 'starfire_cast', 'quote': 'Reduces the cast time of Starfire Shot by', 'cast_spell': STARFIRE_SHOT,
+    'cast_target': 'dummy', 'cast_power': 2000, 'dummy_distance': 20, 'expected_pct': 14.2857,
+    'windows': [[3300, 3700], [2800, 3200]], 'repeats': 2, 'treatment_learn': [680801],
+    'target_auras': [[804378, 1]]}
+STARFIRE_LOWS = {'control': 3300, 'treatment': 2800}
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class CastTimeCutTargetAurasTests(unittest.TestCase):
+    def built(self, **changes):
+        return behaviour_scenario(load_class_file(26), {**MARKSMAN, **changes})
+
+    def judged(self, ends: dict) -> str:
+        _, [expectation] = self.built()
+        values = {}
+        for arm, samples in expectation.model['samples'].items():
+            for index, phase in enumerate(samples):
+                start = 100000.0 * (index + 1) + (50000.0 if arm == 'treatment' else 0.0)
+                values[phase['start']] = start
+                for poll, (time_label, casting_label) in enumerate(phase['polls']):
+                    at = start + STARFIRE_LOWS[arm] + poll
+                    values[time_label], values[casting_label] = at, 1.0 if at - start < ends[arm][index] else 0.0
+        return judge_behaviour(base_verdict(expectation), FakeRun(values), expectation).status
+
+    def test_the_star_is_set_on_the_dummy_right_before_every_cast_in_both_arms(self):
+        scenario, _ = self.built()
+        steps = run.validate(scenario, run.SIMULATED_CLOCK)['steps']
+        casts = [index for index, step in enumerate(steps)
+                 if step['action'] == 'cast' and step['spell'] == STARFIRE_SHOT]
+        self.assertEqual(len(casts), 4)
+        for index in casts:
+            star = max(position for position in range(index) if steps[position] == STAR)
+            self.assertFalse(any(step['action'] == 'cast' for step in steps[star + 1:index]))
+            self.assertTrue(steps[index - 1]['label'].endswith(' start'))
+        self.assertIn('sets [[804378, 1]] (spell, stacks) on the dummy right before every cast of 804469',
+                      scenario['contract'])
+
+    def test_mutant_without_the_key_the_scenario_has_no_star_and_is_otherwise_the_same(self):
+        plain, plain_expectations = self.built(target_auras=[])
+        starred, starred_expectations = self.built()
+        self.assertNotIn(STAR, plain['steps'])
+        self.assertEqual(plain['steps'], [step for step in starred['steps'] if step != STAR])
+        self.assertEqual(plain_expectations, starred_expectations)
+
+    def test_seeded_half_a_second_off_3500_is_ok_and_an_uncut_cast_alerts(self):
+        self.assertEqual(self.judged({'control': [3500, 3501], 'treatment': [3000, 3001]}), 'ok')
+        self.assertEqual(self.judged({'control': [3500, 3501], 'treatment': [3150, 3151]}), 'alert')
+
+    def test_target_auras_need_the_dummy_and_whole_pairs(self):
+        for raw in ([804378], [[804378, 0]], [[804378, True]], 'star', [[804378, 1, 2]]):
+            with self.subTest(raw=raw), self.assertRaises(ValueError):
+                self.built(target_auras=raw)
+        with self.assertRaisesRegex(ValueError, 'needs the dummy as its target'):
+            self.built(cast_target='caster')
+
+
 if __name__ == '__main__':
     unittest.main()
