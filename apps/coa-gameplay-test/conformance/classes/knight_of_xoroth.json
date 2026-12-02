@@ -5588,6 +5588,34 @@
       "expire_ms": 2000,
       "void_on_cast_failure": true,
       "observe_source": "706564 Effect[0] aura 69 SPELL_AURA_SCHOOL_ABSORB (misc 127) BasePoints 19 + 1 = 20 ($s1); aura_ascension_xoroth_block (AscensionXorothAuras.cpp:185-193) sets the amount to 20% of a blocked hit's damage. Speed Slash 2118233 (Physical, melee class) cast by the passive striker at the caster with the block chance forced to 100%: the absorbed amount is 20% of the blocked damage and the landed damage the other 80%, so absorbed over landed reads 0.25, and 0 before the learn."
+    },
+    {
+      "kind": "critical_block_rate",
+      "spell": 573066,
+      "name": "Demonic Bulwark (30% critical block rate)",
+      "variant": "crit_block_rate",
+      "label_suffix": "crit_block_rate",
+      "quote": "Your successful blocks now have a $s1% chance to critically block for twice the normal amount.",
+      "gate_spell": 573066,
+      "expected_pct": 30,
+      "shield_item": 2451,
+      "striker_entry": 36,
+      "strikers": 10,
+      "striker_auras": [
+        42716,
+        62531,
+        2116852,
+        35785,
+        35786,
+        35868,
+        35866
+      ],
+      "window_ms": 10000,
+      "control_windows": 1,
+      "treatment_windows": 15,
+      "parts": 8,
+      "setup_wait_ms": 1000,
+      "observe_source": "573066 Effect[0] aura 253 SPELL_AURA_MOD_BLOCK_CRIT_CHANCE BasePoints 29 + 1 = 30% ($s1) (Spell.dbc; Unit::isBlockCritical). The Defiance shield 2451 (block value 77) is verified in slot 16; ten stationary strikers (entry 36 rooted with haste and attack power fixtures, every hit above twice the block value, with the four attack power auras 35785, 35786, 35868 and 35866 on top of the root and haste fixtures) hit the caster in a control window without the passive and in treatment windows with it: the share of blocks that block for twice the amount is judged against 30%, and every critical block blocks exactly twice the normal amount."
     }
   ],
   "player_observations": [],
