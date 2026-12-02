@@ -2383,6 +2383,24 @@ class WitchHunterExtraMetricsEvidenceTest(unittest.TestCase):
             self.assertEqual(evidence_of([claim('Deals 50 Fire damage while in this form.', label)], [read])[0], [DATA])
 
 
+class CreatureTypeEvidenceTest(unittest.TestCase):
+    def test_a_learned_creature_type_read_proves_a_demon_clause(self):
+        label = '804345 behaviour_metric_delta demon_type'
+        self.assertEqual(METRIC_EVIDENCE['creature_type'], STATE)
+        learned = judged(label, BEHAVIOUR_METRIC_DELTA, 'creature_type', contrast=LEARNED_CONTRAST)
+        for words in ('You are a demon.', 'Your creature type becomes Demon.', 'You count as one of the demons.'):
+            with self.subTest(words=words):
+                self.assertEqual(evidence_of([claim(words, label)], [learned])[0], [BEHAVIOUR])
+        for words in ('Your Demonfire now deals $s1% more damage.', 'Increases your Demonic Rage by 1.',
+                      'Embrace your inner demonic power.'):
+            with self.subTest(words=words):
+                self.assertEqual(evidence_of([claim(words, label)], [learned])[0], [DATA])
+        unlearned = judged(label, BEHAVIOUR_METRIC_DELTA, 'creature_type')
+        self.assertEqual(evidence_of([claim('You are a demon.', label)], [unlearned])[0], [DATA])
+        unclassed = {key: kind for key, kind in METRIC_EVIDENCE.items() if key != 'creature_type'}
+        with mock.patch.dict(METRIC_EVIDENCE, unclassed, clear=True), self.assertRaises(EvidenceError):
+            evidence_of([claim('You are a demon.', label)], [learned])
+
 
 class GeneratedMetricEvidenceTests(unittest.TestCase):
     def expectation(self, check: str, **model) -> Expectation:

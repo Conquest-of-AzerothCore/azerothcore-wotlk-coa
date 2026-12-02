@@ -8750,6 +8750,28 @@
       "observe_source": "800999 Effect[0] aura 118 MOD_HEALING_PCT, EffectBasePoints 0 + 1 = 1 ($s1) per stack, ten stacks. SpellHealingBonusTaken of a 1000 Greater Heal 2050 on the caster reads 1000 without the aura and 1100 with ten stacks set after the trigger cast."
     },
     {
+      "spell": 804345,
+      "kind": "metric_delta",
+      "name": "Demon's Blood (the Knight's creature type is Demon while it is known)",
+      "variant": "demon_type",
+      "label_suffix": "demon_type",
+      "quote": "You are a demon.",
+      "trigger_spell": 60235,
+      "gate_spell": 804345,
+      "target": "caster",
+      "unlearn_before": [
+        804345
+      ],
+      "metric": "creature_type",
+      "fields": {},
+      "before_expected": 7,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Unit::GetCreatureType (Unit.cpp:13496-13497): a class 17 player with the aura of Demon's Blood 804345 reads CREATURE_TYPE_DEMON (3), otherwise CREATURE_TYPE_HUMANOID (7) without a shapeshift form. 804345 is a class starting spell (level 6): it is unlearned at the start of the before phase and learned again between the phases; the caster's creature type reads 7 without it and 3 with it."
+    },
+    {
       "spell": 704991,
       "kind": "metric_delta",
       "weapon_set": "War",

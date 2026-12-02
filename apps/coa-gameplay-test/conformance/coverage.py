@@ -490,7 +490,7 @@ METRIC_EVIDENCE = {
     'map_id': READBACK,
     **dict.fromkeys(('healing_power', 'swim_speed_rate', 'skill_bonus', 'mana_regen_interrupted',
                      'position_y', 'position_z', 'viewpoint_entry', 'stealth_detection', 'reputation_gain',
-                     'pet_entry', 'pet_health', 'reaction_to'), STATE),
+                     'pet_entry', 'pet_health', 'reaction_to', 'creature_type'), STATE),
     'combat_rating_bonus': STATE,
 }
 CRIT_WORDS = r'critical strike chance|chance to critically'
@@ -564,6 +564,7 @@ STATE_PROMISES = {
     'pet_entry': r'hound|pet|summon\w*|dismiss\w*|bring\w* back|tame\w*',
     'pet_health': r'dead|resurrect\w*|reviv\w*|bring\w* back|health',
     'reaction_to': r'neutral|hostile|friendly|aggressive|reaction',
+    'creature_type': r'demons?|creature type',
 }
 EVENT_PROMISES = {'spell_go_count': r'unleash\w*|cast\w*'}
 CONTRAST_CHECKS = frozenset({PASSIVE_DELTA, BEHAVIOUR_METRIC_DELTA, BEHAVIOUR_PARTY_STAT_RATIO})

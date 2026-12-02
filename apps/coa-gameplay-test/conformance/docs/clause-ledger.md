@@ -333,6 +333,8 @@ not in the table fails the whole run (`EvidenceError`, no default):
   "knock back", "knockback", ADR 1469; "drag", "drags", "dragged", "dragging", ADR 1477).
   `point_distance_2d` (the distance from a unit to a fixed point) is one as well, for a clause that promises a leap
   or a range ("leap", "range", "yd", ADR 0708).
+  `creature_type` (`Unit::GetCreatureType` of the read actor) is a state read for a clause that promises the type
+  ("demon", "demons", "creature type", ADR 1478).
   A stat read as a
   proxy for another effect stays data. A conformant verdict with `detail['data_only']` (a `passive_delta` the integer floor alone accepted, or
   whose integer stat did not move; ADR 0124) is data whatever its metric.
