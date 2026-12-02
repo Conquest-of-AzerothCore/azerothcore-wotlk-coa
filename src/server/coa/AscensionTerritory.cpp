@@ -80,7 +80,9 @@ void IndexFlightMasterTowns()
     for (auto const& [spawnId, data] : sObjectMgr->GetAllCreatureData())
     {
         CreatureTemplate const* creature = sObjectMgr->GetCreatureTemplate(data.id);
-        if (!creature || !((creature->npcflag | data.npcflag) & UNIT_NPC_FLAG_FLIGHTMASTER))
+        MapEntry const* map = sMapStore.LookupEntry(data.mapid);
+        if (!creature || !((creature->npcflag | data.npcflag) & UNIT_NPC_FLAG_FLIGHTMASTER) || !map
+            || map->Instanceable())
             continue;
 
         FactionTemplateEntry const* faction = sFactionTemplateStore.LookupEntry(creature->faction);
