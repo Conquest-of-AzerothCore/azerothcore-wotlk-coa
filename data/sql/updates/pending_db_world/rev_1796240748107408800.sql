@@ -217,12 +217,9 @@ INSERT INTO `conditions` (`SourceTypeOrReferenceId`, `SourceGroup`, `SourceEntry
 (24, 0, 321284, 0, 0, 1, 0, 48518, 0, 0, 0, 0, 0, '', 'Noon''s Shade Relic: wearer has Eclipse (Lunar)'),
 (24, 0, 321284, 0, 1, 1, 0, 1148518, 0, 0, 0, 0, 0, '', 'Noon''s Shade Relic: wearer has Lunar Eclipse');
 
--- Script bindings: only Mystic Druid Idol needs one; the others drop the binding the first version added
-DELETE FROM `spell_script_names` WHERE `spell_id` IN (304190, 313343, 317343, 321343, 304200, 313365, 317365, 321365,
-  201118, 312386, 316386, 320386, 201070, 312316, 316316, 320316, 304192, 313347, 317347, 321347, 201136, 312413,
-  316413, 320413, 201011, 312235, 316235, 320235, 202112, 312668, 316668, 320668, 304178, 313316, 317316, 321316,
-  201151, 312437, 316437, 320437, 202140, 312737, 316737, 320737, 304204, 313372, 317372, 321372, 304108, 313173,
-  317173, 321173, 304163, 313284, 317284, 321284);
+-- Script bindings: Mystic Druid Idol procs only from instant casts
+DELETE FROM `spell_script_names` WHERE `ScriptName` = 'aura_worldforged_instant_cast_proc' AND `spell_id` IN (304108,
+  313173, 317173, 321173);
 INSERT INTO `spell_script_names` (`spell_id`, `ScriptName`) VALUES
 (304108, 'aura_worldforged_instant_cast_proc'),
 (313173, 'aura_worldforged_instant_cast_proc'),

@@ -12,7 +12,8 @@ INSERT INTO `spell_proc` (`SpellId`, `SchoolMask`, `SpellFamilyName`, `SpellFami
 (317918, 0, 0, 0, 0, 0, 87040, 3, 2, 0, 0, 0, 0, 0, 0, 0),
 (321918, 0, 0, 0, 0, 0, 87040, 3, 2, 0, 0, 0, 0, 0, 0, 0);
 
-DELETE FROM `spell_script_names` WHERE `spell_id` IN (901981, 313918, 317918, 321918);
+DELETE FROM `spell_script_names` WHERE `ScriptName` = 'aura_worldforged_corrupted_essence' AND `spell_id` IN (901981,
+  313918, 317918, 321918);
 INSERT INTO `spell_script_names` (`spell_id`, `ScriptName`) VALUES
 (901981, 'aura_worldforged_corrupted_essence'),
 (313918, 'aura_worldforged_corrupted_essence'),

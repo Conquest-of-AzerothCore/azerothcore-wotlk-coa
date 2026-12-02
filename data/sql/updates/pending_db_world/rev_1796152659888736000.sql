@@ -99,8 +99,11 @@ INSERT INTO `spell_bonus_data` (`entry`, `direct_bonus`, `dot_bonus`, `ap_bonus`
 (320421, 0.049, 0, 0.034, 0, 'Aion of Desolation Phantom Scythe (320421)');
 
 -- Script bindings
-DELETE FROM `spell_script_names` WHERE `spell_id` IN (202044, 312558, 316558, 320558, 304031, 313026, 317026, 321026,
-  201144, 312425, 316425, 320425, 202076, 312606, 316606, 320606, 202118, 312678, 316678, 320678, 312475);
+DELETE FROM `spell_script_names` WHERE `ScriptName` = 'aura_worldforged_proc_from_spell' AND `spell_id` IN (202044,
+  312558, 316558, 320558, 304031, 313026, 317026, 321026, 201144, 312425, 316425, 320425);
+DELETE FROM `spell_script_names` WHERE `ScriptName` = 'aura_worldforged_chill_mark_proc' AND `spell_id` IN (202118,
+  312678, 316678, 320678);
+DELETE FROM `spell_script_names` WHERE `spell_id` = 312475 AND `ScriptName` = 'aura_worldforged_whetstone_tier';
 INSERT INTO `spell_script_names` (`spell_id`, `ScriptName`) VALUES
 (202044, 'aura_worldforged_proc_from_spell'),
 (312558, 'aura_worldforged_proc_from_spell'),
