@@ -291,6 +291,3628 @@
   "behaviours": [
     {
       "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 680589,
+      "name": "Huntress Shot (applies 1 Scattered Star)",
+      "variant": "apply_star",
+      "label_suffix": "apply_star",
+      "quote": "Applies 1 Scattered Star",
+      "trigger_spell": 680589,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804378,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 4000,
+      "observe_source": "AscensionStarcallerAbilities.cpp:280-281 Stars(player, target, 1) on a hit of a Huntress Shot 680220-family spell; Scattered Stars 804378 on the target owned by the caster. 0 stars uncast, 1 after one real Huntress Shot 680589."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 680589,
+      "name": "Huntress Shot (drains 20% maximum mana)",
+      "variant": "drain_mana",
+      "label_suffix": "drain_mana",
+      "quote": "Drains $805553s1% Maximum Mana",
+      "trigger_spell": 680589,
+      "measure_actor": "caster",
+      "disable_regeneration": true,
+      "cast_power": 2000,
+      "cast_in_before": false,
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 2564,
+      "expected": 1488,
+      "wait_ms": 5000,
+      "observe_source": "StarcallerCosts 680589 20 (AscensionStarcallerData.h): the cost is 20% of maximum mana; Reference character maximum mana 2564 (max_power read in the same fixture, prove p05). floor(512.8) = 512. Mana set to 2000 with regeneration off for the cast; the uncast before phase reads the full pool 2564, the after phase 2000 - 512 = 1488 after one real cast."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 804469,
+      "name": "Starfire Shot (consumes Scattered Stars)",
+      "variant": "consumes_stars",
+      "label_suffix": "consumes_stars",
+      "quote": "Consumes Scattered Stars",
+      "trigger_spell": 804469,
+      "measure_actor": "dummy",
+      "phase_auras": [
+        [
+          804378,
+          3,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804378,
+        "caster": "caster"
+      },
+      "before_expected": 3,
+      "expected": 0,
+      "wait_ms": 5000,
+      "cast_in_before": false,
+      "observe_source": "Starfire Shot 804469 starts Consume Scattered Stars 804716. Consume Scattered Stars 804716 ticks every 500 ms and each tick removes one star of 804378 (AscensionStarcallerAuras.cpp:155-157). Three stars set on the dummy as a precondition fixture; read 3 uncast, 0 after the real cast."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 804469,
+      "name": "Starfire Shot (restores 8% maximum mana per star)",
+      "variant": "mana_per_star",
+      "label_suffix": "mana_per_star",
+      "quote": "Consumes Scattered Stars",
+      "trigger_spell": 804469,
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          804378,
+          3,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 804994,
+        "power": 0
+      },
+      "before_expected": 0,
+      "expected": 615,
+      "wait_ms": 5000,
+      "cast_in_before": false,
+      "observe_source": "Starfire Shot 804469 starts Consume Scattered Stars 804716. Clause \"restores $804994s2% maximum mana for each Scattered Star\" (embedded @s:804716:0@); quote shortened to a tooltip substring. Consume() energizes floor(maxMana x 0.08f) per star under 804994 (AscensionStarcaller.cpp:233); Reference character maximum mana 2564 (max_power read in the same fixture, prove p05). floor(2564 x 0.08f) = 205, three stars = 615."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 502339,
+      "name": "Lunar Lance (consumes Scattered Stars)",
+      "variant": "consumes_stars",
+      "label_suffix": "consumes_stars",
+      "quote": "Consumes Scattered Stars",
+      "trigger_spell": 502339,
+      "measure_actor": "dummy",
+      "phase_auras": [
+        [
+          804378,
+          3,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804378,
+        "caster": "caster"
+      },
+      "before_expected": 3,
+      "expected": 0,
+      "wait_ms": 5000,
+      "cast_in_before": false,
+      "observe_source": "Lunar Lance 502339 carries the Consume clause of the tooltip. Consume Scattered Stars 804716 ticks every 500 ms and each tick removes one star of 804378 (AscensionStarcallerAuras.cpp:155-157). Three stars set on the dummy as a precondition fixture; read 3 uncast, 0 after the real cast."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 502339,
+      "name": "Lunar Lance (restores 8% maximum mana per star)",
+      "variant": "mana_per_star",
+      "label_suffix": "mana_per_star",
+      "quote": "Consumes Scattered Stars",
+      "trigger_spell": 502339,
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          804378,
+          3,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 804994,
+        "power": 0
+      },
+      "before_expected": 0,
+      "expected": 615,
+      "wait_ms": 5000,
+      "cast_in_before": false,
+      "observe_source": "Lunar Lance 502339 carries the Consume clause of the tooltip. Clause \"restores $804994s2% maximum mana for each Scattered Star\" (embedded @s:804716:0@); quote shortened to a tooltip substring. Consume() energizes floor(maxMana x 0.08f) per star under 804994 (AscensionStarcaller.cpp:233); Reference character maximum mana 2564 (max_power read in the same fixture, prove p05). floor(2564 x 0.08f) = 205, three stars = 615."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 520739,
+      "name": "Trueshot (consumes Scattered Stars)",
+      "variant": "consumes_stars",
+      "label_suffix": "consumes_stars",
+      "quote": "Consumes Scattered Stars",
+      "trigger_spell": 520739,
+      "measure_actor": "dummy",
+      "phase_auras": [
+        [
+          804378,
+          3,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804378,
+        "caster": "caster"
+      },
+      "before_expected": 3,
+      "expected": 0,
+      "wait_ms": 5000,
+      "cast_in_before": false,
+      "observe_source": "Trueshot 520739 carries the Consume clause of the tooltip. Consume Scattered Stars 804716 ticks every 500 ms and each tick removes one star of 804378 (AscensionStarcallerAuras.cpp:155-157). Three stars set on the dummy as a precondition fixture; read 3 uncast, 0 after the real cast."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 520739,
+      "name": "Trueshot (restores 8% maximum mana per star)",
+      "variant": "mana_per_star",
+      "label_suffix": "mana_per_star",
+      "quote": "Consumes Scattered Stars",
+      "trigger_spell": 520739,
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          804378,
+          3,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 804994,
+        "power": 0
+      },
+      "before_expected": 0,
+      "expected": 615,
+      "wait_ms": 5000,
+      "cast_in_before": false,
+      "observe_source": "Trueshot 520739 carries the Consume clause of the tooltip. Clause \"restores $804994s2% maximum mana for each Scattered Star\" (embedded @s:804716:0@); quote shortened to a tooltip substring. Consume() energizes floor(maxMana x 0.08f) per star under 804994 (AscensionStarcaller.cpp:233); Reference character maximum mana 2564 (max_power read in the same fixture, prove p05). floor(2564 x 0.08f) = 205, three stars = 615."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 520739,
+      "name": "Trueshot (drains 20% maximum mana)",
+      "variant": "drain_mana",
+      "label_suffix": "drain_mana",
+      "quote": "Drains $521450s1% Maximum Mana",
+      "trigger_spell": 520739,
+      "measure_actor": "caster",
+      "disable_regeneration": true,
+      "cast_power": 2000,
+      "cast_in_before": false,
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 2564,
+      "expected": 1693,
+      "wait_ms": 5000,
+      "phase_auras": [
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "observe_source": "Trueshot refuses a target without a Scattered Star (SPELL_FAILED_TARGET_AURASTATE 111 in prove p08), so one star is set on the dummy as a precondition fixture; its single Consume tick restores floor(2564 x 0.08f) = 205, read after 5000 ms: 2000 - 512 + 205 = 1693. StarcallerCosts 520739 20 (AscensionStarcallerData.h): the cost is 20% of maximum mana; Reference character maximum mana 2564 (max_power read in the same fixture, prove p05). floor(512.8) = 512. Mana set to 2000 with regeneration off for the cast; the uncast before phase reads the full pool 2564, the after phase 2000 - 512 = 1488 after one real cast."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 92133,
+      "name": "Huntress Training (melee haste rating)",
+      "variant": "haste_melee",
+      "label_suffix": "haste_melee",
+      "quote": "Increases your haste rating by 8% of your Intellect.",
+      "trigger_spell": 60229,
+      "gate_spell": 92133,
+      "target": "caster",
+      "metric": "combat_rating",
+      "fields": {
+        "rating": 17
+      },
+      "before_expected": 0,
+      "expected": 8,
+      "expected_gain": 8,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "92133 Effect[0] aura 220 SPELL_AURA_MOD_RATING_FROM_STAT, EffectMiscValue 917504 = rating bits 17 to 19 (haste melee, ranged, spell); BasePoints 9 in the DBC, 7 (8%) set by the server contract (AscensionStarcallerContracts.cpp:135-136), the tooltip says 8%. Reference character Intellect 105 (reference_stats stat 3). 8% = 8.4: gain 8 on rating 17, tolerance 1 for the rating rounding."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 92133,
+      "name": "Huntress Training (ranged haste rating)",
+      "variant": "haste_ranged",
+      "label_suffix": "haste_ranged",
+      "quote": "Increases your haste rating by 8% of your Intellect.",
+      "trigger_spell": 60229,
+      "gate_spell": 92133,
+      "target": "caster",
+      "metric": "combat_rating",
+      "fields": {
+        "rating": 18
+      },
+      "before_expected": 0,
+      "expected": 8,
+      "expected_gain": 8,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "92133 Effect[0] aura 220 SPELL_AURA_MOD_RATING_FROM_STAT, EffectMiscValue 917504 = rating bits 17 to 19 (haste melee, ranged, spell); BasePoints 9 in the DBC, 7 (8%) set by the server contract (AscensionStarcallerContracts.cpp:135-136), the tooltip says 8%. Reference character Intellect 105 (reference_stats stat 3). 8% = 8.4: gain 8 on rating 18, tolerance 1 for the rating rounding."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 92133,
+      "name": "Huntress Training (spell haste rating)",
+      "variant": "haste_spell",
+      "label_suffix": "haste_spell",
+      "quote": "Increases your haste rating by 8% of your Intellect.",
+      "trigger_spell": 60229,
+      "gate_spell": 92133,
+      "target": "caster",
+      "metric": "combat_rating",
+      "fields": {
+        "rating": 19
+      },
+      "before_expected": 0,
+      "expected": 8,
+      "expected_gain": 8,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "92133 Effect[0] aura 220 SPELL_AURA_MOD_RATING_FROM_STAT, EffectMiscValue 917504 = rating bits 17 to 19 (haste melee, ranged, spell); BasePoints 9 in the DBC, 7 (8%) set by the server contract (AscensionStarcallerContracts.cpp:135-136), the tooltip says 8%. Reference character Intellect 105 (reference_stats stat 3). 8% = 8.4: gain 8 on rating 19, tolerance 1 for the rating rounding."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 681330,
+      "name": "Astral Archer (ranged critical strike rating)",
+      "variant": "crit_rating_ranged",
+      "label_suffix": "crit_rating_ranged",
+      "quote": "Increases your ranged critical strike rating by $s1% of your Intellect.",
+      "trigger_spell": 60229,
+      "gate_spell": 681330,
+      "target": "caster",
+      "metric": "combat_rating",
+      "fields": {
+        "rating": 9
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "expected_gain": 10,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "681330 Effect[0] aura 220, EffectMiscValue 512 = rating bit 9 (CR_CRIT_RANGED), BasePoints 9 + 1 = 10% ($s1). Reference character Intellect 105 (reference_stats stat 3). 10% = 10.5: gain 10, tolerance 1."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 800474,
+      "name": "Explosive Moonlight (ranged hit rating)",
+      "variant": "hit_ranged",
+      "label_suffix": "hit_ranged",
+      "quote": "and your hit rating by $s2% of your Intellect.",
+      "trigger_spell": 60229,
+      "gate_spell": 800474,
+      "target": "caster",
+      "metric": "combat_rating",
+      "fields": {
+        "rating": 6
+      },
+      "before_expected": 10000,
+      "expected": 10003,
+      "expected_gain": 3,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "800474 Effect[1] aura 220, EffectMiscValue 192 = rating bits 6 and 7 (hit ranged, hit spell), BasePoints 2 + 1 = 3% ($s2). Reference character Intellect 105 (reference_stats stat 3). 3% = 3.15: gain 3 on rating 6, tolerance 1; the reference hit ratings read 10000 (class file ratings) before."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 800474,
+      "name": "Explosive Moonlight (spell hit rating)",
+      "variant": "hit_spell",
+      "label_suffix": "hit_spell",
+      "quote": "and your hit rating by $s2% of your Intellect.",
+      "trigger_spell": 60229,
+      "gate_spell": 800474,
+      "target": "caster",
+      "metric": "combat_rating",
+      "fields": {
+        "rating": 7
+      },
+      "before_expected": 10000,
+      "expected": 10003,
+      "expected_gain": 3,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "800474 Effect[1] aura 220, EffectMiscValue 192 = rating bits 6 and 7 (hit ranged, hit spell), BasePoints 2 + 1 = 3% ($s2). Reference character Intellect 105 (reference_stats stat 3). 3% = 3.15: gain 3 on rating 7, tolerance 1; the reference hit ratings read 10000 (class file ratings) before."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 704783,
+      "name": "Eye of Elune (melee critical strike chance)",
+      "variant": "crit_melee",
+      "label_suffix": "crit_melee",
+      "quote": "Increases your critical strike chance by $s1%.",
+      "trigger_spell": 60229,
+      "gate_spell": 704783,
+      "target": "caster",
+      "metric": "melee_crit_chance",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 5,
+      "expected_gain": 5,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "704783 Effect[0] aura 290 SPELL_AURA_MOD_CRIT_PCT, BasePoints 4 + 1 = 5% ($s1), no school or slot limit: the melee read.",
+      "crit_field_refresh": true
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 704783,
+      "name": "Eye of Elune (spell critical strike chance, Arcane)",
+      "variant": "crit_spell",
+      "label_suffix": "crit_spell",
+      "quote": "Increases your critical strike chance by $s1%.",
+      "trigger_spell": 60229,
+      "gate_spell": 704783,
+      "target": "caster",
+      "metric": "spell_crit_chance",
+      "fields": {
+        "school": 6
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "expected_gain": 5,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "704783 Effect[0] aura 290 SPELL_AURA_MOD_CRIT_PCT, BasePoints 4 + 1 = 5%: the Arcane spell read (school 6)."
+    },
+    {
+      "kind": "cost_gate",
+      "spell": 801146,
+      "name": "Night Hunter (Huntress Saber cooldown -60 sec)",
+      "quote": "Reduces the cooldown of Huntress Saber by $/1000;s1 sec.",
+      "gated_spell": 524643,
+      "resource": "cooldown",
+      "reduction": 60000,
+      "target": "dummy",
+      "weapon_set": "Sentinel",
+      "dummy_distance": 20,
+      "observe_source": "801146 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER SPELLMOD_COOLDOWN (misc 11) BasePoints -60001 + 1 = -60000 ms ($/1000;s1 = 60 sec). Huntress Saber 524643 RecoveryTime 180000 ms, so the reduced cooldown is 120000 ms. Arms timed from a priming cast: an attempt 120500 ms later without the passive (refused), 120500 ms later with it (goes through), 119500 ms later with it (refused).",
+      "margin_ms": 500
+    },
+    {
+      "kind": "cost_gate",
+      "spell": 680810,
+      "name": "Moonmancer (Starcall cooldown -50%)",
+      "quote": "Reduces the cooldown of Starcall by $s1%.",
+      "gated_spell": 302569,
+      "resource": "cooldown",
+      "reduction": 6000,
+      "target": "dummy",
+      "weapon_set": "Sentinel",
+      "dummy_distance": 20,
+      "margin_ms": 500,
+      "cooldown_from_cast_end": true,
+      "observe_source": "Lot T tool proof (T-q1): Starcall 302569 CastingTimeIndex 5 = 2000 ms, CategoryRecoveryTime 12000 ms; 680810 Effect[0] SPELLMOD_COOLDOWN -50% = 6000 ms. Timed from the cast end: attempts 8500 ms after the cast start without (refused) and with (through), 7500 ms with (refused)."
+    },
+    {
+      "kind": "pushback_reduction",
+      "spell": 680801,
+      "name": "Tyrande's Vigilance (pushback reduction 75%)",
+      "variant": "pushback",
+      "label_suffix": "pushback",
+      "quote": "Reduces the pushback suffered from damaging attacks while casting ranged abilities by $s2%.",
+      "cast_spell": 803925,
+      "cast_power": 100,
+      "reducer_spell": 680801,
+      "reducer_learn": true,
+      "reducer_wait_ms": 500,
+      "strike_spell": 41394,
+      "strike_at_ms": 1000,
+      "windows": [
+        [
+          2440,
+          2480
+        ],
+        [
+          2930,
+          2970
+        ],
+        [
+          2440,
+          2480
+        ],
+        [
+          2540,
+          2600
+        ]
+      ],
+      "expected_pct": 75,
+      "repeats": 10,
+      "dummy_distance": 20,
+      "observe_source": "Lot T tool proof (T-q2): lot A's p19 entry plus dummy_distance 20 (Moon Arrow 803925 was refused with 128 at 3 yd)."
+    },
+    {
+      "kind": "pushback_reduction",
+      "spell": 680801,
+      "name": "Tyrande's Vigilance (pushback reduction 75%, Starfire Shot)",
+      "variant": "pushback_starfire",
+      "label_suffix": "pushback_starfire",
+      "quote": "Reduces the pushback suffered from damaging attacks while casting ranged abilities by $s2%.",
+      "cast_spell": 804469,
+      "cast_power": 0,
+      "reducer_spell": 680801,
+      "reducer_learn": true,
+      "reducer_wait_ms": 500,
+      "strike_spell": 41394,
+      "strike_at_ms": 1000,
+      "windows": [
+        [
+          3440,
+          3480
+        ],
+        [
+          3930,
+          3970
+        ],
+        [
+          2940,
+          2980
+        ],
+        [
+          3040,
+          3100
+        ]
+      ],
+      "expected_pct": 75,
+      "repeats": 10,
+      "dummy_distance": 20,
+      "observe_source": "Lot T tool proof (T-q2): Starfire Shot 804469 (3000 + 500 ms ranged-slot cast, 3000 ms with 680801) needs Scattered Stars 804378 on its target (AscensionStarcallerAbilities.cpp:170-171, refused 111 in p16); the dummy holds one before each cast.",
+      "target_auras": [
+        [
+          804378,
+          1
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 561206,
+      "name": "Celestial Prowess (crit_lance)",
+      "variant": "crit_lance",
+      "label_suffix": "crit_lance",
+      "quote": "Increases the critical strike chance of Lunar Lance and Starfire Shot by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 561206,
+      "target": "caster",
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 502339,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "expected_gain": 5,
+      "tolerance": 0.0001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "561206 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER SPELLMOD_CRIT_CHANCE (misc 7), BasePoints 4 + 1 = 5% ($s1), class mask words 2048, 33554432, 256 shared by Lunar Lance and Starfire Shot. Reads the spell-done crit chance of 502339 against the dummy before and after learning the passive; Maw Knight 805204 precedent shape."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 561206,
+      "name": "Celestial Prowess (crit_starfire)",
+      "variant": "crit_starfire",
+      "label_suffix": "crit_starfire",
+      "quote": "Increases the critical strike chance of Lunar Lance and Starfire Shot by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 561206,
+      "target": "caster",
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 804469,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "expected_gain": 5,
+      "tolerance": 0.0001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "561206 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER SPELLMOD_CRIT_CHANCE (misc 7), BasePoints 4 + 1 = 5% ($s1), class mask words 2048, 33554432, 256 shared by Lunar Lance and Starfire Shot. Reads the spell-done crit chance of 804469 against the dummy before and after learning the passive; Maw Knight 805204 precedent shape."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 561344,
+      "name": "Celestial Prowess (crit_lance)",
+      "variant": "crit_lance",
+      "label_suffix": "crit_lance",
+      "quote": "Increases the critical strike chance of Lunar Lance and Starfire Shot by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 561344,
+      "target": "caster",
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 502339,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "expected_gain": 10,
+      "tolerance": 0.0001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "561344 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER SPELLMOD_CRIT_CHANCE (misc 7), BasePoints 9 + 1 = 10% ($s1), class mask words 2048, 33554432, 256 shared by Lunar Lance and Starfire Shot. Reads the spell-done crit chance of 502339 against the dummy before and after learning the passive; Maw Knight 805204 precedent shape."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 561344,
+      "name": "Celestial Prowess (crit_starfire)",
+      "variant": "crit_starfire",
+      "label_suffix": "crit_starfire",
+      "quote": "Increases the critical strike chance of Lunar Lance and Starfire Shot by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 561344,
+      "target": "caster",
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 804469,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "expected_gain": 10,
+      "tolerance": 0.0001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "561344 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER SPELLMOD_CRIT_CHANCE (misc 7), BasePoints 9 + 1 = 10% ($s1), class mask words 2048, 33554432, 256 shared by Lunar Lance and Starfire Shot. Reads the spell-done crit chance of 804469 against the dummy before and after learning the passive; Maw Knight 805204 precedent shape."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 801975,
+      "name": "Drawstring of Elune (Huntress Shot applies 2 Scattered Stars)",
+      "variant": "apply_extra_star",
+      "label_suffix": "apply_extra_star",
+      "quote": "Huntress Shot and Starcall now apply an additional stack of Scattered Stars",
+      "trigger_spell": 680589,
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "measure_actor": "dummy",
+      "setup_casts": [
+        801975
+      ],
+      "setup_wait_ms": 1500,
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804378,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionStarcallerAbilities.cpp:344-345 Stars(player, target) again when Huntress Shot (680220 family) or 800497 hits while 801975 is on the caster. Control: apply_star (680589) reads 1 star without it. Real casts of Drawstring of Elune 801975 (self buff, 20 s) then Huntress Shot 680589: 2 stars."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 680801,
+      "name": "Tyrande's Vigilance (Starfire Shot cast time -0.5 sec)",
+      "variant": "cast_time",
+      "label_suffix": "cast_time",
+      "quote": "Reduces the cast time of Starfire Shot by $/1000;S1 sec.",
+      "trigger_spell": 60235,
+      "gate_spell": 680801,
+      "target": "caster",
+      "weapon_set": "Sentinel",
+      "metric": "spell_cast_time_ms",
+      "fields": {
+        "spell": 804469
+      },
+      "before_expected": 3500,
+      "expected": 3000,
+      "expected_gain": -500,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "680801 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER SPELLMOD_CASTING_TIME (misc 10) BasePoints -501 + 1 = -500 ms ($/1000;S1 = 0.5 sec), EffectSpellClassMask[0] 2048 = SpellFamilyFlags[0] of Starfire Shot 804469 (CastingTimeIndex 14 = 3000 ms, SpellCastTimes.dbc) plus the 500 ms that SpellInfo::CalcCastTime adds to a ranged-slot spell (SPELL_ATTR0_USES_RANGED_SLOT, SpellInfo.cpp:3151-3152) before the modifiers apply. Reads the live cast time of 804469 before and after a real learn of 680801: 3000 + 500 = 3500 and 3000 ms (prove p15 read 3500 and 3000). The reference character has no haste rating."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 524638,
+      "name": "Ishnu-alah (Huntress Shot cast time -10%)",
+      "variant": "cast_time_huntress_shot",
+      "label_suffix": "cast_time_huntress_shot",
+      "quote": "In addition, the cast time of Moon Arrow and Huntress Shot is reduced by $s2%.",
+      "trigger_spell": 60235,
+      "gate_spell": 524638,
+      "target": "caster",
+      "weapon_set": "Sentinel",
+      "metric": "spell_cast_time_ms",
+      "fields": {
+        "spell": 680589
+      },
+      "before_expected": 3000,
+      "expected": 2700,
+      "expected_gain": -300,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "524638 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_CASTING_TIME (misc 10) BasePoints -11 + 1 = -10% ($s2), EffectSpellClassMask[3..5] = (0, 4, 512), the families of Moon Arrow (flags 0,4,0) and Huntress Shot 680589 (CastingTimeIndex 19 = 2500 ms) plus the 500 ms of a ranged-slot spell (SpellInfo.cpp:3151-3152, added before the modifiers): 3000 x 0.9 = 2700 ms (prove p15 read 3000 and 2700). Reads the live cast time before and after a real learn of 524638. The reference character has no haste rating."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 524638,
+      "name": "Ishnu-alah (Moon Arrow cast time -10%)",
+      "variant": "cast_time_moon_arrow",
+      "label_suffix": "cast_time_moon_arrow",
+      "quote": "In addition, the cast time of Moon Arrow and Huntress Shot is reduced by $s2%.",
+      "trigger_spell": 60235,
+      "gate_spell": 524638,
+      "target": "caster",
+      "weapon_set": "Sentinel",
+      "metric": "spell_cast_time_ms",
+      "fields": {
+        "spell": 803925
+      },
+      "before_expected": 2500,
+      "expected": 2250,
+      "expected_gain": -250,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "524638 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_CASTING_TIME (misc 10) BasePoints -11 + 1 = -10% ($s2), EffectSpellClassMask[3..5] = (0, 4, 512); Moon Arrow 803925 (SpellFamilyFlags 0,4,0; CastingTimeIndex 5 = 2000 ms) plus the 500 ms of a ranged-slot spell (SpellInfo.cpp:3151-3152): 2500 x 0.9 = 2250 ms (prove p15 read 2500 and 2250). Reads the live cast time before and after a real learn of 524638. The reference character has no haste rating."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 800474,
+      "name": "Explosive Moonlight (ranged attack power from Intellect)",
+      "variant": "rap_from_int",
+      "label_suffix": "rap_from_int",
+      "quote": "Increases your ranged attack power by $s1% of your Intellect",
+      "trigger_spell": 60229,
+      "gate_spell": 800474,
+      "target": "caster",
+      "metric": "ranged_attack_power",
+      "fields": {},
+      "before_expected": 46,
+      "expected": 77.5,
+      "expected_gain": 31.5,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "800474 Effect[0] aura 212 SPELL_AURA_MOD_RANGED_ATTACK_POWER_OF_STAT_PERCENT, EffectMiscValue 3 (Intellect), BasePoints 29 + 1 = 30% ($s1). Reference character Intellect 105 (reference_stats stat 3). 30% = 31.5: gain 31.5, tolerance 1 for the integer rounding of the attack power."
+    },
+    {
+      "spell": 707639,
+      "kind": "flat_chance_rate",
+      "variant": "starfire_power_rate",
+      "label_suffix": "starfire_power_rate",
+      "name": "Starfire Power (Starfire Shot grants Drawstring of Elune 20% of the time)",
+      "quote": "Casting Starfire Shot now has a $h% chance to grant you Drawstring of Elune",
+      "chance_pct": 20,
+      "trigger_spell": 804469,
+      "trigger_target": "dummy",
+      "dummy_distance": 20,
+      "learn": [
+        302569
+      ],
+      "cast_wait_ms": 4500,
+      "trial": {
+        "metric": "spell_cast_count",
+        "spell": 804469
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 807673
+      },
+      "cycles": 222,
+      "unlearned_cycles": 2,
+      "trials_per_cycle": 1,
+      "parts": 12,
+      "streams": 7,
+      "isolation": {
+        "reach_yd": 10.0,
+        "source": "Starcall 302569 is a 10 yd area spell (SpellRadius 13) around its target and the Unleashed Wisp 504002 a 5 yd area (SpellRadius 8); Starfire Shot 804469 and the Scattered Star 804995 are single target; every cast is at the stream's own dummy by id and the streams are ungrouped."
+      },
+      "observe_source": "Starfire Shot 804469 needs a Scattered Star on its target (TargetAuraSpell 804378), so each cycle starts with a real Starcall 302569 (2000 ms, 10 percent-cost fixture power 2000, cooldown reset by the harness) that applies one star through Stars() on its hit (AscensionStarcallerAbilities.cpp:280-281, Named 800497 chain). 707639 ProcChance 20 ($h); the roll is OnSpellCast of a direct Starfire Shot while 801975 is absent (AscensionStarcallerAbilities.cpp:379-381, Chance(player, 707639)) and a success casts 807673 on the caster. A success grants Drawstring of Elune for 5 s ($807673s1), during which the roll is skipped (HasAura 801975); consecutive Starfire Shot completions are at least 2300 + 4500 ms apart, beyond that window, so every cast is one roll. The trial is the Starfire Shot cast count, the event the cast count of 807673. Control: the talent unlearned for two cycles per stream and part.",
+      "setup": {
+        "spell": 302569,
+        "target": "dummy",
+        "power": 2000,
+        "every": 1
+      },
+      "setup_wait_ms": 2300
+    },
+    {
+      "spell": 706230,
+      "kind": "flat_chance_rate",
+      "variant": "unleashed_wisps_rate",
+      "label_suffix": "unleashed_wisps_rate",
+      "name": "Unleashed Wisps (Scattered Star damage launches a Wisp 30% of the time)",
+      "quote": "Dealing damage with Scattered Stars has a $h% chance to launch a Wisp at your target,",
+      "chance_pct": 30,
+      "trigger_spell": 804469,
+      "trigger_target": "dummy",
+      "dummy_distance": 20,
+      "learn": [
+        302569
+      ],
+      "cast_wait_ms": 4500,
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 804995,
+        "target": "dummy"
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 504002
+      },
+      "cycles": 292,
+      "unlearned_cycles": 2,
+      "trials_per_cycle": 1,
+      "parts": 12,
+      "streams": 7,
+      "isolation": {
+        "reach_yd": 10.0,
+        "source": "Starcall 302569 is a 10 yd area spell (SpellRadius 13) around its target and the Unleashed Wisp 504002 a 5 yd area (SpellRadius 8); Starfire Shot 804469 and the Scattered Star 804995 are single target; every cast is at the stream's own dummy by id and the streams are ungrouped."
+      },
+      "observe_source": "Starfire Shot 804469 needs a Scattered Star on its target (TargetAuraSpell 804378), so each cycle starts with a real Starcall 302569 (2000 ms, 10 percent-cost fixture power 2000, cooldown reset by the harness) that applies one star through Stars() on its hit (AscensionStarcallerAbilities.cpp:280-281, Named 800497 chain). 706230 ProcChance 30 ($h); every damage event of Scattered Star 804995 rolls Chance(player, 706230) (AscensionStarcallerEvents.cpp:92, 706230 case) and a success casts the Unleashed Wisp 504002 at the target (Events.cpp:244-246). The one star Starcall applies is consumed by the Starfire Shot's Consume Scattered Stars 804716 (a tick every 500 ms), so one cycle is one star damage event. The trial is the damage count of 804995 on the dummy, the event the cast count of 504002. Control: the talent unlearned for two cycles per stream and part.",
+      "setup": {
+        "spell": 302569,
+        "target": "dummy",
+        "power": 2000,
+        "every": 1
+      },
+      "setup_wait_ms": 2300
+    },
+    {
+      "spell": 561022,
+      "kind": "flat_chance_rate",
+      "variant": "hunters_sight_rate",
+      "label_suffix": "hunters_sight_rate",
+      "name": "Hunter's Sight (Arcane damage makes the next Huntress Shot free 5% of the time)",
+      "quote": "In addition, Arcane damage dealt now has a $h% chance to cause your next Huntress Shot to consume no mana",
+      "chance_pct": 5,
+      "trigger_spell": 302569,
+      "trigger_target": "dummy",
+      "dummy_distance": 20,
+      "learn": [],
+      "cast_wait_ms": 2300,
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 302569,
+        "target": "dummy"
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 561046
+      },
+      "cycles": 66,
+      "unlearned_cycles": 2,
+      "trials_per_cycle": 1,
+      "parts": 12,
+      "streams": 7,
+      "isolation": {
+        "reach_yd": 10.0,
+        "source": "Starcall 302569 is a 10 yd area spell (SpellRadius 13) around its target and is the only cast: every cast is at the stream's own dummy by id and the streams are ungrouped."
+      },
+      "observe_source": "561022 ProcChance 5 ($h); every outgoing Arcane damage event rolls Chance(player, 561022) (AscensionStarcallerEvents.cpp:101-102) and a success casts the self aura Hunter's Sight 561046 (Events.cpp:195-196). Starcall 302569 (SchoolMask 64, Arcane) is the only damage source of a cycle (no Starfire Shot, so no star is consumed and no Scattered Star damage rolls): the trial is its damage count on the dummy, the event the cast count of 561046. Starcall costs 11 percent of the mana pool, the power is refilled to 2000 before every cast and the cooldown reset by the harness. Control: the talent unlearned for two cycles per stream and part.",
+      "cast_power": 2000
+    },
+    {
+      "spell": 704740,
+      "kind": "flat_chance_rate",
+      "variant": "sentinels_focus_rate",
+      "label_suffix": "sentinels_focus_rate",
+      "name": "Sentinel's Focus (Starfire Shot fires a free Huntress Shot 50% of the time)",
+      "quote": "Starfire Shot now has a $h% chance to fire a free Huntress Shot at the target.",
+      "chance_pct": 50,
+      "trigger_spell": 804469,
+      "trigger_target": "dummy",
+      "dummy_distance": 20,
+      "learn": [
+        302569
+      ],
+      "cast_wait_ms": 4500,
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 804469,
+        "target": "dummy"
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 680220
+      },
+      "cycles": 222,
+      "unlearned_cycles": 2,
+      "trials_per_cycle": 1,
+      "parts": 12,
+      "streams": 7,
+      "isolation": {
+        "reach_yd": 10.0,
+        "source": "Starcall 302569 is a 10 yd area spell (SpellRadius 13) around its target; Starfire Shot 804469 and the free Huntress Shot are single target; every cast is at the stream's own dummy by id and the streams are ungrouped."
+      },
+      "observe_source": "Starfire Shot 804469 needs a Scattered Star on its target (TargetAuraSpell 804378), so each cycle starts with a real Starcall 302569 (2000 ms, 10 percent-cost fixture power 2000, cooldown reset by the harness) that applies one star through Stars() on its hit (AscensionStarcallerAbilities.cpp:280-281, Named 800497 chain). 704740 ProcChance 50 ($h); a landed Starfire Shot hit rolls Chance(player, 704740) once (AscensionStarcallerAbilities.cpp:309-313) and a success casts Highest(player, 680220) at the target, a Huntress Shot. The trial is the Starfire Shot damage count on the dummy, the event the cast count of the Huntress Shot root 680220 (the only Huntress Shot the caster knows, so Highest returns the root; the setup is Starcall, never a Huntress Shot). Control: the talent unlearned for two cycles per stream and part.",
+      "setup": {
+        "spell": 302569,
+        "target": "dummy",
+        "power": 2000,
+        "every": 1
+      },
+      "setup_wait_ms": 2300
+    },
+    {
+      "spell": 805356,
+      "kind": "flat_chance_rate",
+      "variant": "aspect_huntress_rate",
+      "label_suffix": "aspect_huntress_rate",
+      "name": "Aspect of the Huntress (auto attacks proc 35% of the time)",
+      "quote": "Melee and ranged auto attacks now have a $h% chance to drain the target's mana equal to $s1% of the damage dealt",
+      "chance_pct": 35,
+      "trigger_spell": 75,
+      "trigger_target": "dummy",
+      "dummy_distance": 20,
+      "learn": [
+        302569
+      ],
+      "cast_wait_ms": 2600,
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 75,
+        "target": "dummy"
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 805357
+      },
+      "cycles": 316,
+      "unlearned_cycles": 2,
+      "trials_per_cycle": 1,
+      "parts": 12,
+      "streams": 7,
+      "isolation": {
+        "reach_yd": 10.0,
+        "source": "Auto Shot 75 is a single-target ranged attack at the stream's own dummy by id; the control arm casts Starcall 302569 once per stream and part (a 10 yd area) instead of the Aspect; the streams are ungrouped."
+      },
+      "observe_source": "805356 ProcChance 35 ($h); every damage event of a ranged or melee auto attack rolls Chance(player, 805356) while the Aspect aura is on the caster (AscensionStarcallerEvents.cpp:73-77, Aspect() at AscensionStarcaller.cpp:262-285) and a success casts Copy 805357 at the target. The Aspect (DurationIndex 21, infinite) is cast once per arm (every 100000 cycles) with the power refilled; the control arm casts Starcall instead because the Aspect is not learned. The trial is the Auto Shot damage count on the dummy, the event the cast count of 805357. Control: the Aspect unlearned for two cycles per stream and part.",
+      "setup": {
+        "spell": 805356,
+        "target": "dummy",
+        "power": 2000,
+        "every": 100000
+      },
+      "setup_wait_ms": 2300,
+      "cast_power": 0,
+      "unlearned": {
+        "setup": {
+          "spell": 302569,
+          "target": "dummy",
+          "power": 2000,
+          "every": 100000
+        }
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0.5,
+      "spell": 804469,
+      "name": "Starfire Shot (Scattered Star damage)",
+      "variant": "star_damage",
+      "label_suffix": "star_damage",
+      "quote": "@s:804716:0@",
+      "trigger_spell": 804469,
+      "cast_power": 2000,
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 804995,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 73.5,
+      "wait_ms": 5000,
+      "cast_in_before": false,
+      "observe_source": "Starfire Shot 804469 starts Consume Scattered Stars 804716. Scattered Star 804995 Effect[0] SCHOOL_DAMAGE EffectBasePoints 6, EffectDieSides 2, EffectRealPointsPerLevel 1.13283, BaseLevel 1, SpellLevel 1, MaxLevel 0 (SpellEffectInfo::CalcValue, SpellInfo.cpp:478-518): 6 + int(59 x 1.13283) = 72 at level 60, plus the roll of 1 or 2, so 73 or 74 (mean 73.5); the tooltip's $804995m1 reads 7.5 without the per-level points. Mentor ruling M-2 (G-44): judged against the DBC value, status 2 text-align; the client text is aligned in a separate change. Coefficient 0.182183 (spell_bonus_data and AscensionStarcallerData.h:122 agree with the tooltip, G-44 exception): CalculateLevelPenalty is 1.0 (SpellLevel 1 >= MaxLevel 0, Unit.cpp:3710-3711), reference spell power 0, so no spell power term. One star on the dummy is consumed by the cast (Consume Scattered Stars 804716 ticks every 500 ms, AscensionStarcallerAuras.cpp:155-157): one 804995 hit. 823764 removes resists; Thundering Strikes 16255 held at -100 percent crit so the hit is never critical (Ranger 524600 shape). Live check (coa-history spell 804995, 2026-12-01): 4031 player SPELL_DAMAGE events, min 20, max 521, no level or spell power per event, so no slope fit is possible and none contradicts the DBC value."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 1.0,
+      "spell": 804469,
+      "name": "Starfire Shot (Scattered Star damage with +1000 spell power)",
+      "variant": "star_damage_sp",
+      "label_suffix": "star_damage_sp",
+      "quote": "@s:804716:0@",
+      "trigger_spell": 804469,
+      "cast_power": 2000,
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          10030,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 804995,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 255.68,
+      "wait_ms": 5000,
+      "cast_in_before": false,
+      "observe_source": "Starfire Shot 804469 starts Consume Scattered Stars 804716. Scattered Star 804995 Effect[0] SCHOOL_DAMAGE EffectBasePoints 6, EffectDieSides 2, EffectRealPointsPerLevel 1.13283, BaseLevel 1, SpellLevel 1, MaxLevel 0 (SpellEffectInfo::CalcValue, SpellInfo.cpp:478-518): 6 + int(59 x 1.13283) = 72 at level 60, plus the roll of 1 or 2, so 73 or 74 (mean 73.5); the tooltip's $804995m1 reads 7.5 without the per-level points. Mentor ruling M-2 (G-44): judged against the DBC value, status 2 text-align; the client text is aligned in a separate change. Coefficient 0.182183 (spell_bonus_data and AscensionStarcallerData.h:122 agree with the tooltip, G-44 exception): CalculateLevelPenalty is 1.0 (SpellLevel 1 >= MaxLevel 0, Unit.cpp:3710-3711), reference spell power 0, so +1000 spell power (QA Test 10030, aura 345, misc 127 covers Arcane) adds 182.18: 255.18 or 256.18. One star on the dummy is consumed by the cast (Consume Scattered Stars 804716 ticks every 500 ms, AscensionStarcallerAuras.cpp:155-157): one 804995 hit. 823764 removes resists; Thundering Strikes 16255 held at -100 percent crit so the hit is never critical (Ranger 524600 shape). Live check (coa-history spell 804995, 2026-12-01): 4031 player SPELL_DAMAGE events, min 20, max 521, no level or spell power per event, so no slope fit is possible and none contradicts the DBC value."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0.5,
+      "spell": 502339,
+      "name": "Lunar Lance (Scattered Star damage)",
+      "variant": "star_damage",
+      "label_suffix": "star_damage",
+      "quote": "@s:804716:0@",
+      "trigger_spell": 502339,
+      "cast_power": 2000,
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 804995,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 73.5,
+      "wait_ms": 5000,
+      "cast_in_before": false,
+      "observe_source": "Lunar Lance 502339 carries the Deals clause of the tooltip. Scattered Star 804995 Effect[0] SCHOOL_DAMAGE EffectBasePoints 6, EffectDieSides 2, EffectRealPointsPerLevel 1.13283, BaseLevel 1, SpellLevel 1, MaxLevel 0 (SpellEffectInfo::CalcValue, SpellInfo.cpp:478-518): 6 + int(59 x 1.13283) = 72 at level 60, plus the roll of 1 or 2, so 73 or 74 (mean 73.5); the tooltip's $804995m1 reads 7.5 without the per-level points. Mentor ruling M-2 (G-44): judged against the DBC value, status 2 text-align; the client text is aligned in a separate change. Coefficient 0.182183 (spell_bonus_data and AscensionStarcallerData.h:122 agree with the tooltip, G-44 exception): CalculateLevelPenalty is 1.0 (SpellLevel 1 >= MaxLevel 0, Unit.cpp:3710-3711), reference spell power 0, so no spell power term. One star on the dummy is consumed by the cast (Consume Scattered Stars 804716 ticks every 500 ms, AscensionStarcallerAuras.cpp:155-157): one 804995 hit. 823764 removes resists; Thundering Strikes 16255 held at -100 percent crit so the hit is never critical (Ranger 524600 shape). Live check (coa-history spell 804995, 2026-12-01): 4031 player SPELL_DAMAGE events, min 20, max 521, no level or spell power per event, so no slope fit is possible and none contradicts the DBC value."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 1.0,
+      "spell": 502339,
+      "name": "Lunar Lance (Scattered Star damage with +1000 spell power)",
+      "variant": "star_damage_sp",
+      "label_suffix": "star_damage_sp",
+      "quote": "@s:804716:0@",
+      "trigger_spell": 502339,
+      "cast_power": 2000,
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          10030,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 804995,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 255.68,
+      "wait_ms": 5000,
+      "cast_in_before": false,
+      "observe_source": "Lunar Lance 502339 carries the Deals clause of the tooltip. Scattered Star 804995 Effect[0] SCHOOL_DAMAGE EffectBasePoints 6, EffectDieSides 2, EffectRealPointsPerLevel 1.13283, BaseLevel 1, SpellLevel 1, MaxLevel 0 (SpellEffectInfo::CalcValue, SpellInfo.cpp:478-518): 6 + int(59 x 1.13283) = 72 at level 60, plus the roll of 1 or 2, so 73 or 74 (mean 73.5); the tooltip's $804995m1 reads 7.5 without the per-level points. Mentor ruling M-2 (G-44): judged against the DBC value, status 2 text-align; the client text is aligned in a separate change. Coefficient 0.182183 (spell_bonus_data and AscensionStarcallerData.h:122 agree with the tooltip, G-44 exception): CalculateLevelPenalty is 1.0 (SpellLevel 1 >= MaxLevel 0, Unit.cpp:3710-3711), reference spell power 0, so +1000 spell power (QA Test 10030, aura 345, misc 127 covers Arcane) adds 182.18: 255.18 or 256.18. One star on the dummy is consumed by the cast (Consume Scattered Stars 804716 ticks every 500 ms, AscensionStarcallerAuras.cpp:155-157): one 804995 hit. 823764 removes resists; Thundering Strikes 16255 held at -100 percent crit so the hit is never critical (Ranger 524600 shape). Live check (coa-history spell 804995, 2026-12-01): 4031 player SPELL_DAMAGE events, min 20, max 521, no level or spell power per event, so no slope fit is possible and none contradicts the DBC value."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0.5,
+      "spell": 520739,
+      "name": "Trueshot (Scattered Star damage)",
+      "variant": "star_damage",
+      "label_suffix": "star_damage",
+      "quote": "@s:804716:0@",
+      "trigger_spell": 520739,
+      "cast_power": 2000,
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 804995,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 73.5,
+      "wait_ms": 5000,
+      "cast_in_before": false,
+      "observe_source": "Trueshot 520739 carries the Deals clause of the tooltip. Scattered Star 804995 Effect[0] SCHOOL_DAMAGE EffectBasePoints 6, EffectDieSides 2, EffectRealPointsPerLevel 1.13283, BaseLevel 1, SpellLevel 1, MaxLevel 0 (SpellEffectInfo::CalcValue, SpellInfo.cpp:478-518): 6 + int(59 x 1.13283) = 72 at level 60, plus the roll of 1 or 2, so 73 or 74 (mean 73.5); the tooltip's $804995m1 reads 7.5 without the per-level points. Mentor ruling M-2 (G-44): judged against the DBC value, status 2 text-align; the client text is aligned in a separate change. Coefficient 0.182183 (spell_bonus_data and AscensionStarcallerData.h:122 agree with the tooltip, G-44 exception): CalculateLevelPenalty is 1.0 (SpellLevel 1 >= MaxLevel 0, Unit.cpp:3710-3711), reference spell power 0, so no spell power term. One star on the dummy is consumed by the cast (Consume Scattered Stars 804716 ticks every 500 ms, AscensionStarcallerAuras.cpp:155-157): one 804995 hit. 823764 removes resists; Thundering Strikes 16255 held at -100 percent crit so the hit is never critical (Ranger 524600 shape). Live check (coa-history spell 804995, 2026-12-01): 4031 player SPELL_DAMAGE events, min 20, max 521, no level or spell power per event, so no slope fit is possible and none contradicts the DBC value."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 1.0,
+      "spell": 520739,
+      "name": "Trueshot (Scattered Star damage with +1000 spell power)",
+      "variant": "star_damage_sp",
+      "label_suffix": "star_damage_sp",
+      "quote": "@s:804716:0@",
+      "trigger_spell": 520739,
+      "cast_power": 2000,
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          10030,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 804995,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 255.68,
+      "wait_ms": 5000,
+      "cast_in_before": false,
+      "observe_source": "Trueshot 520739 carries the Deals clause of the tooltip. Scattered Star 804995 Effect[0] SCHOOL_DAMAGE EffectBasePoints 6, EffectDieSides 2, EffectRealPointsPerLevel 1.13283, BaseLevel 1, SpellLevel 1, MaxLevel 0 (SpellEffectInfo::CalcValue, SpellInfo.cpp:478-518): 6 + int(59 x 1.13283) = 72 at level 60, plus the roll of 1 or 2, so 73 or 74 (mean 73.5); the tooltip's $804995m1 reads 7.5 without the per-level points. Mentor ruling M-2 (G-44): judged against the DBC value, status 2 text-align; the client text is aligned in a separate change. Coefficient 0.182183 (spell_bonus_data and AscensionStarcallerData.h:122 agree with the tooltip, G-44 exception): CalculateLevelPenalty is 1.0 (SpellLevel 1 >= MaxLevel 0, Unit.cpp:3710-3711), reference spell power 0, so +1000 spell power (QA Test 10030, aura 345, misc 127 covers Arcane) adds 182.18: 255.18 or 256.18. One star on the dummy is consumed by the cast (Consume Scattered Stars 804716 ticks every 500 ms, AscensionStarcallerAuras.cpp:155-157): one 804995 hit. 823764 removes resists; Thundering Strikes 16255 held at -100 percent crit so the hit is never critical (Ranger 524600 shape). Live check (coa-history spell 804995, 2026-12-01): 4031 player SPELL_DAMAGE events, min 20, max 521, no level or spell power per event, so no slope fit is possible and none contradicts the DBC value."
+    },
+    {
+      "spell": 561022,
+      "kind": "hit_ratio",
+      "name": "Hunter's Sight (Huntress Shot deals 25% increased damage)",
+      "variant": "damage_bonus",
+      "label_suffix": "damage_bonus",
+      "quote": "and deal 25% increased damage.",
+      "observe_spell": 680589,
+      "cast_power": 2000,
+      "weapon_set": "Sentinel",
+      "dummy_distance": 20,
+      "cast_wait_ms": 3500,
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            561046,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 33,
+      "parts": 8,
+      "expected": 1.25,
+      "expected_source": "Hunter's Sight 561022 casts Hunter's Sight 561046 (AscensionStarcallerEvents.cpp:195-196), the aura of the tooltip's next Huntress Shot: 561046 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectBasePoints 24 + 1 = 25% (the tooltip's 25% increased damage), EffectSpellClassMask[5] = 512, the family of Huntress Shot 680589, Effect[0] aura 107 the cost modifier of the first clause. The hits of Huntress Shot 680589 at the dummy 20 yd away, non-critical, without the aura (control) and with 561046 set by the harness in the treatment arm only: mean ratio 1.25. 823764 removes resists in both arms. Reference search 2026-12-02: coa-history spell 561046 and \"Hunter's Sight\": 0 events in 186 logs, so the DBC value is the expectation."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 680589,
+      "name": "Huntress Shot (Lunar Eclipse applies 2 additional Scattered Stars)",
+      "variant": "lunar_extra_stars",
+      "label_suffix": "lunar_extra_stars",
+      "quote": "Lunar Eclipse: Applies 2 additional Scattered Stars.",
+      "trigger_spell": 680589,
+      "measure_actor": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804378,
+        "caster": "caster"
+      },
+      "setup_casts": [
+        800386
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1500,
+      "phase_auras": [
+        [
+          802985,
+          4,
+          "caster",
+          "caster"
+        ]
+      ],
+      "gate_spell": 92134,
+      "cast_in_before": false,
+      "before_expected": 0,
+      "expected": 3,
+      "wait_ms": 4000,
+      "observe_source": "S4 fixture (lot B, P/c1/lot-b/s4-fixture.md): Lunar Phase 802985 set to 4 stacks (AscensionStarcallerAbilities.cpp:165 refuses Lunar Eclipse under 4), Lunar Eclipse 800386 cast for real on the caster 1500 ms before the shot; Snapshot (Abilities.cpp:75-83) gives the cast the script value 800386 only when Lunar() (AscensionStarcaller.cpp:45) takes the spell. Huntress Shot 680589 is Lunar only with Moon Priest 92134 on the caster, which is learned between the phases: Stars(player, target, 1) on the hit (Abilities.cpp:280-281) plus Stars(player, target, 2) with the Eclipse script value (Abilities.cpp:282-283) = 3 stars of 804378 on the dummy owned by the caster. Uncast before reads 0; the plain apply_star entry (no Eclipse) reads 1."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 500205,
+      "name": "Lo'sho Amplification (Starfire Shot applies the Lunar Eclipse burn)",
+      "variant": "starfire_lunar_burn",
+      "label_suffix": "starfire_lunar_burn",
+      "quote": "Your Starfire Shot now has a Lunar Eclipse effect.",
+      "trigger_spell": 804469,
+      "measure_actor": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 561122,
+        "caster": "caster"
+      },
+      "setup_casts": [
+        800386
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1500,
+      "phase_auras": [
+        [
+          802985,
+          4,
+          "caster",
+          "caster"
+        ],
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "gate_spell": 500205,
+      "cast_in_before": false,
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 5000,
+      "observe_source": "S4 fixture (lot B, P/c1/lot-b/s4-fixture.md): Lunar Phase 802985 set to 4 stacks (AscensionStarcallerAbilities.cpp:165 refuses Lunar Eclipse under 4), Lunar Eclipse 800386 cast for real on the caster 1500 ms before the shot; Snapshot (Abilities.cpp:75-83) gives the cast the script value 800386 only when Lunar() (AscensionStarcaller.cpp:45) takes the spell. Starfire Shot 804469 (family 801978) is Lunar only with Lo'sho Amplification 500205 (Lunar(), AscensionStarcaller.cpp:46-48), learned between the phases; it needs a Scattered Star 804378 on the target (OnSpellCheckCast, Abilities.cpp:169-171), so one star is set on the dummy as the precondition fixture. With the Eclipse script value the hit casts Starfire 561122 on the target (Abilities.cpp:284-285): the aura 561122 on the dummy owned by the caster, uncast before 0, after one real cast 1. "
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 804469,
+      "name": "Starfire Shot (Lunar Eclipse burn with Lo'sho Amplification)",
+      "variant": "lunar_burn",
+      "label_suffix": "lunar_burn",
+      "quote": "Burns the target, dealing",
+      "trigger_spell": 804469,
+      "measure_actor": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 561122,
+        "caster": "caster"
+      },
+      "setup_casts": [
+        800386
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1500,
+      "phase_auras": [
+        [
+          802985,
+          4,
+          "caster",
+          "caster"
+        ],
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "gate_spell": 500205,
+      "cast_in_before": false,
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 5000,
+      "observe_source": "S4 fixture (lot B, P/c1/lot-b/s4-fixture.md): Lunar Phase 802985 set to 4 stacks (AscensionStarcallerAbilities.cpp:165 refuses Lunar Eclipse under 4), Lunar Eclipse 800386 cast for real on the caster 1500 ms before the shot; Snapshot (Abilities.cpp:75-83) gives the cast the script value 800386 only when Lunar() (AscensionStarcaller.cpp:45) takes the spell. Starfire Shot 804469 (family 801978) is Lunar only with Lo'sho Amplification 500205 (Lunar(), AscensionStarcaller.cpp:46-48), learned between the phases; it needs a Scattered Star 804378 on the target (OnSpellCheckCast, Abilities.cpp:169-171), so one star is set on the dummy as the precondition fixture. With the Eclipse script value the hit casts Starfire 561122 on the target (Abilities.cpp:284-285): the aura 561122 on the dummy owned by the caster, uncast before 0, after one real cast 1. "
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "caster",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 500205,
+      "name": "Lo'sho Amplification (control: Stealth works without the burn)",
+      "variant": "stealth_control",
+      "label_suffix": "stealth_control",
+      "quote": "Enemies affected by your",
+      "trigger_spell": 1784,
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 1784
+      },
+      "gate_spell": 500205,
+      "cast_in_before": false,
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1500,
+      "observe_source": "561122 Effects 1 and 2 are SPELL_AURA_DISPEL_IMMUNITY with misc 5 and 6 (stealth and invisibility dispel types, Spell.dbc 561122); Unit::IsImmunedToSpell refuses a spell whose Dispel type is in the unit's dispel immunities (Unit.cpp:11451-11456) and Stealth 1784 has Dispel 5. The affected unit is the caster here: the harness sets the aura 561122 on it (precondition fixture; the real application on an enemy by a Lunar Starfire Shot is the starfire_lunar_burn entry) and casts Stealth 1784 on it. Control: without 561122 the cast of Stealth gives the aura 1784 (uncast before 0, after 1)."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "caster",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 500205,
+      "name": "Lo'sho Amplification (enemies affected by Starfire cannot stealth)",
+      "variant": "no_stealth",
+      "label_suffix": "no_stealth",
+      "quote": "Enemies affected by your",
+      "trigger_spell": 1784,
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 1784
+      },
+      "gate_spell": 500205,
+      "phase_auras": [
+        [
+          561122,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 1500,
+      "observe_source": "561122 Effects 1 and 2 are SPELL_AURA_DISPEL_IMMUNITY with misc 5 and 6 (stealth and invisibility dispel types, Spell.dbc 561122); Unit::IsImmunedToSpell refuses a spell whose Dispel type is in the unit's dispel immunities (Unit.cpp:11451-11456) and Stealth 1784 has Dispel 5. The affected unit is the caster here: the harness sets the aura 561122 on it (precondition fixture; the real application on an enemy by a Lunar Starfire Shot is the starfire_lunar_burn entry) and casts Stealth 1784 on it. With 561122 on the unit the cast of Stealth leaves no aura 1784 (0, against 1 in the control)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 680589,
+      "name": "Huntress Shot (Arcane damage with maximum mana and spell power)",
+      "variant": "power1_total",
+      "label_suffix": "power1_total",
+      "quote": "increased further based on your maximum mana",
+      "trigger_spell": 60229,
+      "gate_spell": 680589,
+      "target": "caster",
+      "metric": "spell_effect_value",
+      "fields": {
+        "spell": 680589,
+        "effect": 0
+      },
+      "before_expected": 100.714,
+      "expected": 100.714,
+      "expected_gain": 0,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "The generated value label 680589 effect_value e1 #2 reads effect 1 (NORMALIZED_WEAPON_DMG, BasePoints 0 + die 1 = 1, the token $m2) and so reads 1 against the formula total 99.714; the server puts the Arcane damage on effect 0 (SCHOOL_DAMAGE, BasePoints 1 + die 1 = 2) and adds the coefficients of StarcallerCoefficients {680589, effect 0, spell power 0.25, maximum mana 0.0385} in starcaller_scaling::ModifySpellEffectBaseValue (AscensionStarcallerData.h:78, AscensionStarcallerContracts.cpp:318-335). Reference character maximum mana 2564 (max_power read in the value scenario of the same spell, prove pw1). Expected 2 + 0.0385 x 2564 = 100.714 at spell power 0, read from effect 0 of 680589 (the tooltip's own formula gives 1 + 98.714 = 99.714: $m2 is the weapon-damage effect's 1 where the Arcane effect holds 2, within the tolerance of 1)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804469,
+      "name": "Starfire Shot (Arcane damage with maximum mana)",
+      "variant": "power1_total",
+      "label_suffix": "power1_total",
+      "quote": "scaling further based on your maximum mana",
+      "trigger_spell": 60229,
+      "gate_spell": 804469,
+      "target": "caster",
+      "metric": "spell_effect_value",
+      "fields": {
+        "spell": 804469,
+        "effect": 0
+      },
+      "before_expected": 358.76,
+      "expected": 358.76,
+      "expected_gain": 0,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "The generated value label 804469 effect_value 801977e0 #1 reads spell 801977 effect 0 alone (128) against the formula total 358.76; the server sets effect 0 of the Starfire Shot family to 801977 effect 0 (Amount(801977, EFFECT_0), AscensionStarcallerContracts.cpp:323-324) and the maximum-mana coefficient 0.09 is added on top of it. Reference character maximum mana 2564 (max_power read in the value scenario of the same spell, prove pw1). Expected 128 + 0.09 x 2564 = 358.76 (the tooltip's total, 801977 effect 0 read at level 60 = 128 in prove pw1), read from effect 0 of 804469."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 520739,
+      "name": "Trueshot (Ranged Weapon Damage plus maximum mana and spell power)",
+      "variant": "power1_total",
+      "label_suffix": "power1_total",
+      "quote": "dealing Ranged Weapon Damage plus",
+      "trigger_spell": 60229,
+      "gate_spell": 520739,
+      "target": "caster",
+      "metric": "spell_effect_value",
+      "fields": {
+        "spell": 562322,
+        "effect": 1
+      },
+      "before_expected": 173.92,
+      "expected": 173.92,
+      "expected_gain": 0,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "The tooltip $562322m2 is the base value 95 of effect 1 (NORMALIZED_WEAPON_DMG of 562322, BasePoints 94 + die 1) and has no per-level term; the server value also takes the DBC per-level points (EffectRealPointsPerLevel 0.3, BaseLevel 26, SpellLevel 26, MaxLevel 34: level 60 clamps to 34, 8 levels x 0.3 = 2.4, truncated to 2, SpellInfo.cpp:487-499), so the effect is 97 before the coefficients (StarcallerCoefficients, maximum mana 0.03). Reference character maximum mana 2564 (max_power read in the value scenario of the same spell, prove pw1). Expected 97 + 0.03 x 2564 = 173.92 at spell power 0 (the tooltip formula alone gives 171.92). Status 2 text-align by G-44 (DBC before tooltip text): the server follows the DBC."
+    },
+    {
+      "spell": 803617,
+      "name": "Celestial Awakening (resurrects a dead ally with 820 health and 1030 mana; refused in combat)",
+      "kind": "peaceful_resurrect",
+      "variant": "peaceful",
+      "label_suffix": "peaceful",
+      "quote": "Brings a dead ally back to life with $s1 Health",
+      "ally_class": 26,
+      "claims": [
+        {
+          "claim": "health",
+          "quote": "Brings a dead ally back to life with $s1 Health"
+        },
+        {
+          "claim": "mana",
+          "quote": "and $q1 Mana."
+        },
+        {
+          "claim": "refusal",
+          "quote": "Cannot be cast when in combat."
+        }
+      ],
+      "observe_source": "Spell.dbc 803617 Celestial Awakening Rank 6 Effect[0] SPELL_EFFECT_RESURRECT_NEW (113) EffectBasePoints 819 + DieSides 1 = 820 health ($s1), EffectMiscValue 1030 mana ($q1), Attributes SPELL_ATTR0_NOT_IN_COMBAT_ONLY_PEACEFUL. peaceful_resurrect proves the unoffered control, the out-of-combat resurrect to 820 health and 1030 mana on a Starcaller ally (class 26), and the in-combat refusal with SPELL_FAILED_AFFECTING_COMBAT (1). Cultist 803599 is the same shape. combat_cast 805546 Moonlit Slumber (instant hostile Moon Priest spell) puts the caster in combat at the dummy, because the swing of the Moon Guard default weapon did not reach combat in the first run (combat_fighting 0).",
+      "combat_cast": 805546
+    },
+    {
+      "spell": 803635,
+      "name": "Tidal Rebirth (usable in combat)",
+      "kind": "cast_combat",
+      "quote": "This spell is usable in combat.",
+      "observe_source": "Spell.dbc 803635 Tidal Rebirth Rank 3 Effect[0] SPELL_EFFECT_RESURRECT_NEW (113); Attributes carry no SPELL_ATTR0_NOT_IN_COMBAT_ONLY_PEACEFUL (NOT_SHAPESHIFTED only), so the stock refusal SPELL_FAILED_AFFECTING_COMBAT never applies. The caster attacks the dummy (combat reads 1) and casts 803635 at the dead ally while fighting: cast_failure reads 0. Necromancer 803605 is the same shape."
+    },
+    {
+      "spell": 803635,
+      "name": "Tidal Rebirth (revive with 820 health and 1030 mana)",
+      "kind": "cast_combat",
+      "variant": "revive",
+      "label_suffix": "revive",
+      "quote": "Instantly brings a dead ally back to life with $s1 health",
+      "cast_spell": 803635,
+      "resurrect": true,
+      "resurrect_amounts": true,
+      "observe_source": "Spell.dbc 803635 Effect[0] 113 SPELL_EFFECT_RESURRECT_NEW, EffectBasePoints 819 + DieSides 1 = 820 health ($s1), EffectMiscValue 1030 mana ($q1). The dead ally answers CMSG_RESURRECT_RESPONSE 348 before any cast and stays dead (control); after the cast made in combat it answers again and must be alive, with health and mana read with its regeneration off. Necromancer 803605 is the same shape (ADR 0537)."
+    },
+    {
+      "spell": 570124,
+      "name": "Grace of the Moon (a grouped ally walks on water)",
+      "kind": "aura_presence",
+      "quote": "Grant the grace of the moon to nearby allies, allowing them to walk on water.",
+      "metric": "water_walk",
+      "fields": {},
+      "target": "ally",
+      "wait_ms": 1500
+    },
+    {
+      "spell": 570124,
+      "name": "Grace of the Moon (aura stays without damage)",
+      "kind": "metric_delta",
+      "variant": "stays",
+      "label_suffix": "stays",
+      "quote": "Damage taken will cancel this effect.",
+      "trigger_spell": 570124,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 570124
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 570124 Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_PARTY (35) SPELL_AURA_WATER_WALK, DurationIndex 30, AuraInterruptFlags 2 (damage taken). Control arm of cancels: the cast alone leaves the aura on the caster, read 2500 ms later, uncast before."
+    },
+    {
+      "spell": 570124,
+      "name": "Grace of the Moon (damage taken cancels it)",
+      "kind": "metric_delta",
+      "variant": "cancels",
+      "label_suffix": "cancels",
+      "quote": "Damage taken will cancel this effect.",
+      "trigger_spell": 570124,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "after_trigger_auras": [
+        [
+          704256,
+          1,
+          "caster",
+          "dummy"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 570124
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 570124 AuraInterruptFlags 2 (SPELL_AURA_INTERRUPT_FLAG_TAKE_DAMAGE). Darkrend Scythe 704256 (Effect[0] aura 3 periodic damage every 2000 ms) is set on the caster by the dummy right after the cast (after_trigger_auras, ADR 1407): the first tick lands inside the 2500 ms wait and the aura is gone; control stays: the same cast without the damage keeps it. Reaper Ghost 705427 is the same shape."
+    },
+    {
+      "spell": 801134,
+      "name": "Cosmic Shift (stealth kept through damage taken)",
+      "kind": "metric_delta",
+      "variant": "kept",
+      "label_suffix": "kept",
+      "quote": "Does not break on damage taken.",
+      "trigger_spell": 801134,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "after_trigger_auras": [
+        [
+          704256,
+          1,
+          "caster",
+          "dummy"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 801134
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 801134 Effect[0] aura 16 MOD_STEALTH on the target ally (self cast), AuraInterruptFlags 0xC020004 (no damage bit 0x2), DurationIndex 1. Darkrend Scythe 704256 (periodic damage every 2000 ms) is set on the caster by the dummy right after the cast; the aura is read 2500 ms later after a tick: present. Control: the same damage ends Grace of the Moon 570124 (AuraInterruptFlags 2), entry variant control, and the uncast before reads 0. Reaper Ghost 705427 is the same shape."
+    },
+    {
+      "spell": 801134,
+      "name": "Cosmic Shift (control: the same damage ends a damage-cancelled aura)",
+      "kind": "metric_delta",
+      "variant": "control",
+      "label_suffix": "control",
+      "quote": "Does not break on damage taken.",
+      "trigger_spell": 570124,
+      "gate_spell": 801134,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "after_trigger_auras": [
+        [
+          704256,
+          1,
+          "caster",
+          "dummy"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 570124
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Control of kept in the same pair: the same Darkrend Scythe damage taken ends Grace of the Moon 570124 (AuraInterruptFlags 2, damage taken), so the fixture damage does cancel an aura that carries the damage bit; Cosmic Shift 801134 learned between the phases as the gate."
+    },
+    {
+      "spell": 805546,
+      "name": "Moonlit Slumber (the sleep holds without damage)",
+      "kind": "metric_delta",
+      "variant": "holds",
+      "label_suffix": "holds",
+      "quote": "Damage dealt will end the effect.",
+      "trigger_spell": 805546,
+      "target": "dummy",
+      "dummy_distance": 3,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 805546,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionStarcallerContracts.cpp:182 adds AURA_INTERRUPT_FLAG_TAKE_DAMAGE to 805546 (Spell.dbc AuraInterruptFlags 0, Effect[0] aura 12 MOD_STUN, DurationIndex 9 = 30000 ms). Control: the same cast with no damage keeps the sleep on the dummy 2500 ms later; uncast before reads 0."
+    },
+    {
+      "spell": 805546,
+      "name": "Moonlit Slumber (damage dealt ends it)",
+      "kind": "metric_delta",
+      "variant": "damage_ends",
+      "label_suffix": "damage_ends",
+      "quote": "Damage dealt will end the effect.",
+      "trigger_spell": 805546,
+      "target": "dummy",
+      "dummy_distance": 3,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 805546,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "after_trigger_auras": [
+        [
+          704256,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "observe_source": "AscensionStarcallerContracts.cpp:182 adds AURA_INTERRUPT_FLAG_TAKE_DAMAGE to 805546 (Spell.dbc AuraInterruptFlags 0, Effect[0] aura 12 MOD_STUN, DurationIndex 9 = 30000 ms). Darkrend Scythe 704256 (periodic damage every 2000 ms) is set on the dummy by the caster right after the cast; the sleep aura is gone 2500 ms later, after a tick."
+    },
+    {
+      "spell": 801990,
+      "name": "Hand of Elune (the 2000 ms cast is not refused while moving)",
+      "kind": "metric_delta",
+      "variant": "moving_cast",
+      "label_suffix": "moving_cast",
+      "quote": "Usable while moving.",
+      "trigger_spell": 801990,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 801990
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "moving_before_trigger": {
+        "flag": "forward"
+      },
+      "observe_source": "Hand of Elune 801990: CastingTimeIndex 5, InterruptFlags 42 (pushback, no movement bit 0x1). Spell::prepare (Spell.cpp:3645-3657) refuses a player cast that has a cast time and the movement interrupt flag while the caster moves. The caster holds the forward movement flag (moving_before_trigger) from before the cast to the read: cast_failure 0 in both phases. Control entry moving_control: Prayer of Elune 575334 (InterruptFlags 15, movement bit set) is refused with SPELL_FAILED_MOVING (51) under the same flag. Witch Doctor 572383 is the same shape."
+    },
+    {
+      "spell": 801990,
+      "name": "Hand of Elune (control: a spell with the movement interrupt bit is refused while moving)",
+      "kind": "metric_delta",
+      "variant": "moving_control",
+      "label_suffix": "moving_control",
+      "quote": "Usable while moving.",
+      "trigger_spell": 575334,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 575334
+      },
+      "before_expected": 51,
+      "expected": 51,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "moving_before_trigger": {
+        "flag": "forward"
+      },
+      "observe_source": "Control arm of moving_cast: Prayer of Elune 575334 (CastingTimeIndex 5, InterruptFlags 15, movement bit 0x1 set) under the same forward movement flag is refused at Spell::prepare with SPELL_FAILED_MOVING (51) in both phases, so the flag does make the caster count as moving."
+    },
+    {
+      "spell": 707637,
+      "name": "Last Prayer (Stellar Convergence resets Prayer of Elune)",
+      "kind": "cost_gate",
+      "variant": "reset",
+      "label_suffix": "reset",
+      "quote": "Casting Stellar Convergence now resets the cooldown of Prayer of Elune.",
+      "gated_spell": 801987,
+      "resource": "cooldown",
+      "reduction": 30000,
+      "resets": true,
+      "target": "caster",
+      "after_casts": [
+        [
+          572784,
+          "caster"
+        ]
+      ],
+      "after_wait_ms": 2600,
+      "margin_ms": 1600,
+      "cast_power": 2000,
+      "observe_source": "AscensionStarcallerAbilities.cpp:415-416: with Last Prayer 707637 held, a cast of Stellar Convergence 572784 calls Reduce(player, 801987, INT32_MAX). Prayer of Elune 801987 (RecoveryTime 30000, CategoryRecoveryTime 30000) is cast as the priming cast, Stellar Convergence 2000 ms later in both arms, Prayer of Elune is attempted 500 ms after that: refused without the passive (control), through with it. Reaper 561102 is the same shape."
+    },
+    {
+      "spell": 560539,
+      "name": "Flow of Waters (group stack cap with Chilling Presence)",
+      "kind": "group_stack_cap",
+      "quote": "Does not stack with similar effects.",
+      "effect": 0,
+      "partner": 300958,
+      "partner_effect": 0,
+      "relation": "additive",
+      "tolerance": 0.0001,
+      "metric": "melee_crit_chance_refreshed",
+      "fields": {},
+      "observe_source": "spell_group 2000181 (stack rule 3 SPELL_GROUP_STACK_RULE_EXCLUSIVE_SAME_EFFECT, pending_db_world/rev_20260908_05_guardian_completion.sql:308-331) lists Flow of Waters 560539 and Chilling Presence 300958; both Effect[0] aura 290 SPELL_AURA_MOD_CRIT_PCT BasePoints 2 (+3%). Reaper Soulsight 300565 is the same shape: the crit chance reads the baseline plus 3 points, not 6."
+    },
+    {
+      "spell": 504786,
+      "name": "Moon Gazing (a critical hit gives a Lunar Phase stack)",
+      "kind": "metric_delta",
+      "variant": "crit_stack",
+      "label_suffix": "crit_stack",
+      "quote": "Your critical strikes now generate a stack of Lunar Phase.",
+      "trigger_spell": 680589,
+      "gate_spell": 504786,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "weapon_set": "Sentinel",
+      "force_crit": "ranged",
+      "phase_auras": [
+        [
+          524781,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          524781,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 2000,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 802985
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionStarcallerEvents.cpp:87 (case 504786: crit and Chance 1000, an outgoing damage or effective heal) gives GainPhase, which needs the Lunar Phase driver 524781 (set by phase_auras, periodic trigger every 4000 ms, so the read at 3000 ms precedes its first tick). A forced ranged crit on Huntress Shot 680589 (Sentinel weapon set) at the dummy: Lunar Phase 802985 reads 0 stacks without the passive (before) and 1 with it. The driver is removed and set again at the start of each phase so its 4000 ms tick of the before phase cannot fall into the after phase (a first read gave 2 stacks: 1 tick + 1 crit). Spell.dbc 504786 ProcChance 100."
+    },
+    {
+      "spell": 800386,
+      "name": "Lunar Eclipse (usable while casting)",
+      "kind": "metric_delta",
+      "variant": "while_casting",
+      "label_suffix": "while_casting",
+      "quote": "Can be used while casting or channeling another spell.",
+      "trigger_spell": 801990,
+      "target": "caster",
+      "learn": [
+        801990,
+        800386
+      ],
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          802985,
+          4,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 2000,
+      "after_trigger_casts": [
+        {
+          "spell": 800386,
+          "target": "caster",
+          "delay_ms": 1500,
+          "in_before": false,
+          "reset_cooldown": true
+        }
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "cast_failure",
+            "fields": {
+              "spell": 800386
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Lunar Eclipse 800386 is not refused while casting (cast_failure 0)"
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 800386
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 800386 AttributesEx4 SPELL_ATTR4_ALLOW_CAST_WHILE_CASTING, StartRecoveryTime 1000. Lunar Phase 802985 is set to 4 stacks (LunarPhaseThreshold 4, AscensionStarcallerAbilities.cpp:165 refuses the cast under 4). 1500 ms into a 2000 ms Hand of Elune 801990 cast (after its 1250 ms global cooldown) Lunar Eclipse is cast: cast_failure 0 and the aura 800386 reads 1 (uncast before: 0). Cultist Sanity Tap 802575 is the same shape."
+    },
+    {
+      "spell": 800386,
+      "name": "Lunar Eclipse (usable while channeling)",
+      "kind": "metric_delta",
+      "variant": "while_channeling",
+      "label_suffix": "while_channeling",
+      "quote": "Can be used while casting or channeling another spell.",
+      "trigger_spell": 12051,
+      "target": "caster",
+      "learn": [
+        12051,
+        800386
+      ],
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          802985,
+          4,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 2000,
+      "after_trigger_casts": [
+        {
+          "spell": 800386,
+          "target": "caster",
+          "delay_ms": 1500,
+          "in_before": false,
+          "reset_cooldown": true
+        }
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "cast_failure",
+            "fields": {
+              "spell": 800386
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Lunar Eclipse 800386 is not refused while channeling (cast_failure 0)"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "casting",
+            "fields": {},
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "The Evocation channel is still active after the mid-channel cast"
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 800386
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 800386 AttributesEx4 SPELL_ATTR4_ALLOW_CAST_WHILE_CASTING. Lunar Phase 802985 is set to 4 stacks. 1500 ms into an 8000 ms Evocation 12051 channel (a stock channel, the Starcaller has none) Lunar Eclipse is cast: cast_failure 0, the channel is still active (casting 1) and the aura 800386 reads 1 (uncast before: 0). Cultist Sanity Tap 802575 while_channeling is the same shape."
+    },
+    {
+      "spell": 504001,
+      "name": "Elune's Grace (Moonwell Splash cast on an ally also heals the caster)",
+      "kind": "metric_delta",
+      "variant": "splash_self",
+      "label_suffix": "splash_self",
+      "quote": "In addition, Moonwell Splash now always heals you when you cast it on an ally.",
+      "trigger_spell": 800370,
+      "gate_spell": 504001,
+      "target": "ally",
+      "measure_actor": "caster",
+      "caster_health_pct": 50,
+      "ally_arm": {
+        "allies": 1
+      },
+      "cast_power": 2000,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 800370,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 3200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionStarcallerAbilities.cpp:199-200: with Elune's Grace 504001 held, a Moonwell Splash 800370 cast at a unit other than the caster adds the caster as a target (AddUnitTargetForScript). Moonwell Splash (CastingTimeIndex 19, Effect[0] heal on TARGET_UNIT_TARGET_ALLY) is cast at the grouped ally with the caster held at 50% health: heals of 800370 on the caster count 0 without the passive (before) and 1 with it."
+    },
+    {
+      "spell": 707638,
+      "name": "Celestial Mind (the Lunar Phase driver ticks 1 sec faster)",
+      "kind": "metric_delta",
+      "variant": "faster",
+      "label_suffix": "faster",
+      "quote": "You now passively gain 1 stack of Lunar Phase 1 sec faster.",
+      "trigger_spell": 800370,
+      "gate_spell": 707638,
+      "target": "caster",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          524781,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          524781,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 2000,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 802985
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 3400,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 707638 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 19 (SPELLMOD_ACTIVATION_TIME, the period) on class mask 8192, BasePoints -26 + 1 = -25%: the Lunar Phase driver 524781 (Effect[0] periodic trigger every 4000 ms, gaining 1 stack of 802985 per tick, AscensionStarcallerAuras.cpp:153) ticks every 3000 ms. The driver is removed and set again at the start of each phase, after the passive is learned in the second one; the stacks of 802985 are read 3400 ms after the harmless Moonwell Splash cast: 0 without the passive (the first tick is at 4000 ms), 1 with it (tick at 3000 ms)."
+    },
+    {
+      "spell": 804735,
+      "name": "Rippling Moonwater (Moonwater heals when the holder deals damage)",
+      "kind": "metric_delta",
+      "variant": "consumed",
+      "label_suffix": "consumed",
+      "quote": "Dealing damage will consume a stack to heal you.",
+      "gate_spell": 804733,
+      "caster_health_pct": 50,
+      "cast_power": 2000,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 804736,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "measure_actor": "caster",
+      "trigger_spell": 680589,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "weapon_set": "Sentinel",
+      "setup_casts": [
+        801990
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 2600,
+      "wait_ms": 5000,
+      "observe_source": "AscensionStarcallerEvents.cpp:233-246: with Rippling Moonwater 804733 held, a heal applies Moonwater 804735 on its target (StackAmount 5); the aura procs when its holder deals damage and Moonwater 804736 (Effect[0] heal) heals the holder, consuming a stack. The caster is held at 50% health, healed by Hand of Elune 801990 (self), then hits the dummy with Huntress Shot 680589 (Sentinel set, 20 yd): the heals of 804736 on the caster count 0 without the passive (before) and 1 with it. The hit of Huntress Shot is the damage dealt."
+    },
+    {
+      "spell": 804735,
+      "name": "Rippling Moonwater (Moonwater control: no damage dealt, no heal)",
+      "kind": "metric_delta",
+      "variant": "no_damage",
+      "label_suffix": "no_damage",
+      "quote": "Dealing damage will consume a stack to heal you.",
+      "gate_spell": 804733,
+      "caster_health_pct": 50,
+      "cast_power": 2000,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 804736,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "measure_actor": "caster",
+      "trigger_spell": 801990,
+      "target": "caster",
+      "wait_ms": 3200,
+      "observe_source": "AscensionStarcallerEvents.cpp:233-246: with Rippling Moonwater 804733 held, a heal applies Moonwater 804735 on its target (StackAmount 5); the aura procs when its holder deals damage and Moonwater 804736 (Effect[0] heal) heals the holder, consuming a stack. The caster is held at 50% health, healed by Hand of Elune 801990 (self), then reads the heals of 804736 on the caster with no damage dealt: 0 with the passive, so the heal needs the damage (control of consumed). The hit of Huntress Shot is the damage dealt."
+    },
+    {
+      "spell": 574360,
+      "name": "Aspect of the Moonwell (shared cooldown read on the other Aspect)",
+      "kind": "metric_delta",
+      "variant": "shared_cooldown",
+      "label_suffix": "shared_cooldown",
+      "quote": "@ext:Shares a cooldown with other Aspects.:ext@",
+      "trigger_spell": 574360,
+      "learn": [
+        574360,
+        802203
+      ],
+      "target": "caster",
+      "cast_in_before": false,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "cast_power": 2000,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 802203
+      },
+      "before_expected": 0,
+      "expected": 9500,
+      "tolerance": 1500,
+      "void_on_cast_failure": true,
+      "observe_source": "574360 and 802203 both carry Category 235 with CategoryRecoveryTime 10000 (Spell.dbc). One cast of 574360 is followed 500 ms later by a read of the remaining cooldown of 802203, which was never cast: 0 before the cast (control) and 10000 less the elapsed time after it, expected 9500 within 1500. Sun Cleric 806159 is the same shape."
+    },
+    {
+      "spell": 574360,
+      "name": "Aspect of the Moonwell (cast refused after the other Aspect)",
+      "kind": "metric_delta",
+      "variant": "shared_refused",
+      "label_suffix": "shared_refused",
+      "quote": "@ext:Shares a cooldown with other Aspects.:ext@",
+      "trigger_spell": 802203,
+      "learn": [
+        574360,
+        802203
+      ],
+      "target": "caster",
+      "cast_power": 2000,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 802203
+      },
+      "before_expected": 0,
+      "expected": 67,
+      "setup_casts": [
+        574360
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "observe_source": "574360 and 802203 both carry Category 235 with CategoryRecoveryTime 10000 (Spell.dbc). Without any cast of 574360 the cast of 802203 goes through (cast_failure 0, the control); 574360 is cast for real and 1600 ms later, past the 1000 ms global cooldown category, 802203 is refused with SPELL_FAILED_NOT_READY (67). Sun Cleric 806159 is the same shape."
+    },
+    {
+      "spell": 802203,
+      "name": "Aspect of the Goddess (shared cooldown read on the other Aspect)",
+      "kind": "metric_delta",
+      "variant": "shared_cooldown",
+      "label_suffix": "shared_cooldown",
+      "quote": "@ext:Shares a cooldown with other Aspects.:ext@",
+      "trigger_spell": 802203,
+      "learn": [
+        802203,
+        574360
+      ],
+      "target": "caster",
+      "cast_in_before": false,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "cast_power": 2000,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 574360
+      },
+      "before_expected": 0,
+      "expected": 9500,
+      "tolerance": 1500,
+      "void_on_cast_failure": true,
+      "observe_source": "802203 and 574360 both carry Category 235 with CategoryRecoveryTime 10000 (Spell.dbc). One cast of 802203 is followed 500 ms later by a read of the remaining cooldown of 574360, which was never cast: 0 before the cast (control) and 10000 less the elapsed time after it, expected 9500 within 1500. Sun Cleric 806159 is the same shape."
+    },
+    {
+      "spell": 802203,
+      "name": "Aspect of the Goddess (cast refused after the other Aspect)",
+      "kind": "metric_delta",
+      "variant": "shared_refused",
+      "label_suffix": "shared_refused",
+      "quote": "@ext:Shares a cooldown with other Aspects.:ext@",
+      "trigger_spell": 574360,
+      "learn": [
+        802203,
+        574360
+      ],
+      "target": "caster",
+      "cast_power": 2000,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 574360
+      },
+      "before_expected": 0,
+      "expected": 67,
+      "setup_casts": [
+        802203
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "observe_source": "802203 and 574360 both carry Category 235 with CategoryRecoveryTime 10000 (Spell.dbc). Without any cast of 802203 the cast of 574360 goes through (cast_failure 0, the control); 802203 is cast for real and 1600 ms later, past the 1000 ms global cooldown category, 574360 is refused with SPELL_FAILED_NOT_READY (67). Sun Cleric 806159 is the same shape."
+    },
+    {
+      "spell": 92134,
+      "name": "Moon Priest (Huntress Shot applies 2 additional Scattered Stars under Lunar Eclipse)",
+      "kind": "metric_delta",
+      "variant": "extra_stars",
+      "label_suffix": "extra_stars",
+      "quote": "Huntress Shot: Applies 2 additional Scattered Stars.",
+      "trigger_spell": 680589,
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "measure_actor": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804378,
+        "caster": "caster"
+      },
+      "tolerance": 0,
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "setup_casts": [
+        800386
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1500,
+      "phase_auras": [
+        [
+          802985,
+          4,
+          "caster",
+          "caster"
+        ]
+      ],
+      "gate_spell": 92134,
+      "cast_in_before": false,
+      "before_expected": 0,
+      "expected": 3,
+      "observe_source": "S4 fixture: Lunar Phase 802985 set to 4 stacks (AscensionStarcallerAbilities.cpp:165 refuses Lunar Eclipse under 4), Lunar Eclipse 800386 cast for real on the caster, 1500 ms later a real Huntress Shot 680589 (Sentinel weapon set) at the dummy; Scattered Stars 804378 on the dummy owned by the caster. Stars(player, target, 1) on every hit (Abilities.cpp:280-281), Stars(player, target, 2) when the cast carries the Lunar Eclipse script value (Abilities.cpp:282-283), which Snapshot (Abilities.cpp:75-83) sets only when Lunar() (AscensionStarcaller.cpp:45) takes the spell: Huntress Shot with 92134 on the caster. Before: nothing cast, 0 stars. After: Moon Priest 92134 learned, Lunar Eclipse then Huntress Shot: 3 stars (1 + 2 additional). Control without the passive: without_passive reads 1."
+    },
+    {
+      "spell": 92134,
+      "name": "Moon Priest (Huntress Shot has no Lunar Eclipse effect without the passive)",
+      "kind": "metric_delta",
+      "variant": "without_passive",
+      "label_suffix": "without_passive",
+      "quote": "Your Huntress Shot now has a Lunar Eclipse effect.",
+      "trigger_spell": 680589,
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "measure_actor": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804378,
+        "caster": "caster"
+      },
+      "tolerance": 0,
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "setup_casts": [
+        800386
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1500,
+      "phase_auras": [
+        [
+          802985,
+          4,
+          "caster",
+          "caster"
+        ]
+      ],
+      "gate_spell": 800386,
+      "cast_in_before": false,
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "S4 fixture: Lunar Phase 802985 set to 4 stacks (AscensionStarcallerAbilities.cpp:165 refuses Lunar Eclipse under 4), Lunar Eclipse 800386 cast for real on the caster, 1500 ms later a real Huntress Shot 680589 (Sentinel weapon set) at the dummy; Scattered Stars 804378 on the dummy owned by the caster. Stars(player, target, 1) on every hit (Abilities.cpp:280-281), Stars(player, target, 2) when the cast carries the Lunar Eclipse script value (Abilities.cpp:282-283), which Snapshot (Abilities.cpp:75-83) sets only when Lunar() (AscensionStarcaller.cpp:45) takes the spell: Huntress Shot with 92134 on the caster. Control arm of extra_stars: Lunar Eclipse active but Moon Priest 92134 not learned, one real Huntress Shot: 1 star only (Huntress Shot is not a Lunar spell without 92134)."
+    },
+    {
+      "spell": 800386,
+      "name": "Lunar Eclipse (the next Lunar Phase spell triggers its Lunar effect)",
+      "kind": "metric_delta",
+      "variant": "activates_lunar",
+      "label_suffix": "activates_lunar",
+      "quote": "Activate this to cause your next Lunar Phase spell to trigger its Lunar effect.",
+      "trigger_spell": 680589,
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "measure_actor": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804378,
+        "caster": "caster"
+      },
+      "tolerance": 0,
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "setup_casts": [
+        800386
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1500,
+      "phase_auras": [
+        [
+          802985,
+          4,
+          "caster",
+          "caster"
+        ]
+      ],
+      "gate_spell": 92134,
+      "setup_only_after": true,
+      "before_expected": 1,
+      "expected": 4,
+      "observe_source": "S4 fixture: Lunar Phase 802985 set to 4 stacks (AscensionStarcallerAbilities.cpp:165 refuses Lunar Eclipse under 4), Lunar Eclipse 800386 cast for real on the caster, 1500 ms later a real Huntress Shot 680589 (Sentinel weapon set) at the dummy; Scattered Stars 804378 on the dummy owned by the caster. Stars(player, target, 1) on every hit (Abilities.cpp:280-281), Stars(player, target, 2) when the cast carries the Lunar Eclipse script value (Abilities.cpp:282-283), which Snapshot (Abilities.cpp:75-83) sets only when Lunar() (AscensionStarcaller.cpp:45) takes the spell: Huntress Shot with 92134 on the caster. Moon Priest 92134 is learned throughout. Before phase: no Lunar Eclipse, one Huntress Shot: 1 star. After phase: Lunar Eclipse cast then a second Huntress Shot: the star left by the first (30 s duration) plus 1 + 2 additional = 4, the stack cap of 804378 (StackAmount 4); a shot without the Lunar effect would read 2."
+    },
+    {
+      "spell": 503779,
+      "name": "Lunar Swiftness (Moon Arrow cuts the cast time of the next Hand of Elune by 20%)",
+      "kind": "metric_delta",
+      "variant": "cast_time_cut",
+      "label_suffix": "cast_time_cut",
+      "quote": "Moon Arrow now reduces the cast time of the next Hand of Elune",
+      "trigger_spell": 803925,
+      "gate_spell": 503779,
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "measure_actor": "caster",
+      "metric": "spell_cast_time_ms",
+      "fields": {
+        "spell": 801990
+      },
+      "before_expected": 2000,
+      "expected": 1600,
+      "expected_gain": -400,
+      "tolerance": 1,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionStarcallerAbilities.cpp:301-304 casts 503780 on the caster when a Moon Arrow (801972 family) hits and 503779 is on it; 503780 Effect[0] aura 108 SPELLMOD_CASTING_TIME BasePoints -21 + 1 = -20%, EffectSpellClassMask[3] = 0 and [4] = 262144 = SpellFamilyFlags[1] of Hand of Elune 801990 (CastingTimeIndex 5 = 2000 ms, not a ranged-slot spell so no +500 ms), duration 15000 ms. A real Moon Arrow 803925 (Sentinel weapon set) at the dummy, then the live cast time of Hand of Elune 801990 is read: 2000 ms without 503779 (before), 1600 ms with it."
+    },
+    {
+      "spell": 805546,
+      "name": "Moonlit Slumber (no mana drained before the first 3 s tick)",
+      "kind": "metric_delta",
+      "variant": "drain_early",
+      "label_suffix": "drain_early",
+      "quote": "While sleeping, you drain ${$805547m1+$805547ppl1} mana from them every $805547t1 sec.",
+      "trigger_spell": 805546,
+      "target": "dummy",
+      "target_entry": 11795,
+      "dummy_distance": 3,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 2434,
+      "expected": 2434,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "805547 Effect[0] aura 64 SPELL_AURA_PERIODIC_MANA_LEECH EffectAmplitude 3000 ms; 805546 applies it through AscensionStarcallerAuras.cpp:36-37. Mylentha Riverbend 11795 (2434 maximum mana). Read 2500 ms after a real cast: no tick yet, 2434."
+    },
+    {
+      "spell": 805546,
+      "name": "Moonlit Slumber (drains 98 mana at the first tick)",
+      "kind": "metric_delta",
+      "variant": "drain_tick1",
+      "label_suffix": "drain_tick1",
+      "quote": "While sleeping, you drain ${$805547m1+$805547ppl1} mana from them every $805547t1 sec.",
+      "trigger_spell": 805546,
+      "target": "dummy",
+      "target_entry": 11795,
+      "dummy_distance": 3,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 2434,
+      "expected": 2336,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "805547m1 + 805547ppl1 = 98 at the reference level (C0 effect_value 805546 805547e0 ok). Read 3500 ms after a real cast: one tick of 98, 2434 - 98 = 2336."
+    },
+    {
+      "spell": 504786,
+      "name": "Moon Gazing (gaining mana generates no threat)",
+      "kind": "metric_delta",
+      "variant": "mana_no_threat",
+      "label_suffix": "mana_no_threat",
+      "quote": "In addition, gaining mana no longer generates threat.",
+      "trigger_spell": 12051,
+      "gate_spell": 504786,
+      "target": "caster",
+      "select_dummy": true,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "setup_casts": [
+        41394
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 1500,
+      "setup_only_before": true,
+      "metric": "threat",
+      "fields": {
+        "target": "caster"
+      },
+      "before_expected": 500,
+      "expected": 520,
+      "expected_gain": 20,
+      "tolerance": 3,
+      "cast_power": 500,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "power",
+            "fields": {
+              "power": 0
+            },
+            "before_expected": 2564,
+            "expected": 895,
+            "tolerance": 40,
+            "source": "Evocation 12051 energizes the caster: the uncast before reads the full pool 2564, the cast phase sets 500 and one 15% tick (385 of 2564) leaves about 895 by 2500 ms"
+          }
+        ]
+      },
+      "observe_source": "Unit.cpp:9425 and SpellAuraEffects.cpp:7161/7195 skip the energize threat of a unit with 504786 (Unit::GainsManaWithoutThreat). Setup, before phase only: Light of the Naaru 41394 at the dummy, so the dummy holds the caster on its threat list (the reading, about 1000, varies by 10% between runs, so the gain is judged). After phase: Evocation 12051 self-cast with the mana pool at 500, one 15% energize tick by 2500 ms (385 mana, threat 0.5 per point = 192) plus the flat 20 threat of the cast itself. With Moon Gazing learned the dummy threat on the caster rises by 20 only (the cast's flat threat), the energize adds none."
+    },
+    {
+      "spell": 504786,
+      "name": "Moon Gazing (control: without the passive the energize generates threat)",
+      "kind": "metric_delta",
+      "variant": "mana_threat_control",
+      "label_suffix": "mana_threat_control",
+      "quote": "In addition, gaining mana no longer generates threat.",
+      "trigger_spell": 12051,
+      "gate_spell": 800386,
+      "target": "caster",
+      "select_dummy": true,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "setup_casts": [
+        41394
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 1500,
+      "setup_only_before": true,
+      "metric": "threat",
+      "fields": {
+        "target": "caster"
+      },
+      "before_expected": 500,
+      "expected": 712,
+      "expected_gain": 212,
+      "tolerance": 25,
+      "cast_power": 500,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "power",
+            "fields": {
+              "power": 0
+            },
+            "before_expected": 2564,
+            "expected": 895,
+            "tolerance": 40,
+            "source": "Evocation 12051 energizes the caster: the uncast before reads the full pool 2564, the cast phase sets 500 and one 15% tick (385 of 2564) leaves about 895 by 2500 ms"
+          }
+        ]
+      },
+      "observe_source": "Unit.cpp:9425 and SpellAuraEffects.cpp:7161/7195 skip the energize threat of a unit with 504786 (Unit::GainsManaWithoutThreat). Setup, before phase only: Light of the Naaru 41394 at the dummy, so the dummy holds the caster on its threat list (the reading, about 1000, varies by 10% between runs, so the gain is judged). After phase: Evocation 12051 self-cast with the mana pool at 500, one 15% energize tick by 2500 ms (385 mana, threat 0.5 per point = 192) plus the flat 20 threat of the cast itself. Control, Moon Gazing not learned (800386 learned as a no-op gate): the same cast raises it by 212 = 20 + 192."
+    },
+    {
+      "spell": 704343,
+      "name": "Full Cycle (Hand of Elune heals 10% more in the Full Moon phase)",
+      "kind": "metric_delta",
+      "variant": "full_moon_heal",
+      "label_suffix": "full_moon_heal",
+      "quote": "Hand of Elune gains the following Full Moon and New Moon effects.",
+      "trigger_spell": 801990,
+      "gate_spell": 704343,
+      "target": "caster",
+      "phase_auras": [
+        [
+          800393,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_modifier",
+      "fields": {
+        "spell": 801990,
+        "op": 0,
+        "base": 1000
+      },
+      "before_expected": 1000,
+      "expected": 1100,
+      "tolerance": 0.5,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "704343 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 23 (SPELLMOD_EFFECT3) +10 on class mask (0, 512, 0) = Full Moon Hidden 800391 (SpellFamilyFlags[1] 512), whose Effect[2] is an ADD_PCT_MODIFIER on SPELLMOD_DAMAGE (healing) for mask (0, 262144, 0) = Hand of Elune 801990 at 0%; 800393 Full Moon casts 800391 on apply (AscensionStarcallerAuras.cpp:50-51). Full Moon 800393 set on the caster in both phases, 704343 learned between them: the caster's SPELLMOD_DAMAGE on a base of 1000 for Hand of Elune reads 1000 without 704343 and 1100 with it (Full Moon: Healing increased by $s1% = 10)."
+    },
+    {
+      "spell": 704343,
+      "name": "Full Cycle (Hand of Elune costs 10% less in the New Moon phase)",
+      "kind": "metric_delta",
+      "variant": "new_moon_cost",
+      "label_suffix": "new_moon_cost",
+      "quote": "Hand of Elune gains the following Full Moon and New Moon effects.",
+      "trigger_spell": 801990,
+      "gate_spell": 704343,
+      "target": "caster",
+      "phase_auras": [
+        [
+          800394,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_modifier",
+      "fields": {
+        "spell": 801990,
+        "op": 14,
+        "base": 1000
+      },
+      "before_expected": 1000,
+      "expected": 900,
+      "tolerance": 0.5,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "704343 Effect[2] aura 107 ADD_FLAT_MODIFIER MiscValue 12 (SPELLMOD_EFFECT2) -10 (BasePoints -11 + 1, $s3) on class mask (4194304, 0, 0) = New Moon 800394 (SpellFamilyFlags[0] 4194304); the server rewrites 800394 Effect[1] to SPELLMOD_COST on mask (0, 0x40000, 0) = Hand of Elune (AscensionStarcallerContracts.cpp:153-156). New Moon 800394 set on the caster in both phases, 704343 learned between them: the caster's SPELLMOD_COST on a base of 1000 for Hand of Elune reads 1000 without 704343 and 900 with it."
+    },
+    {
+      "spell": 575038,
+      "name": "Moonflow (Scattered Star damage in Lunar Eclipse)",
+      "kind": "metric_delta",
+      "variant": "star_damage",
+      "label_suffix": "star_damage",
+      "quote": "@s:804716:0@",
+      "trigger_spell": 575038,
+      "target": "caster",
+      "measure_actor": "caster",
+      "select_dummy": true,
+      "dummy_distance": 20,
+      "phase_auras": [
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          802985,
+          4,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "setup_casts": [
+        41394,
+        800386
+      ],
+      "setup_cast_targets": [
+        "dummy",
+        "caster"
+      ],
+      "setup_wait_ms": 1500,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 804995,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 73.5,
+      "tolerance": 1.0,
+      "wait_ms": 5000,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "observe_source": "Moonflow 575038 (rank of 575030) cast inside Lunar Eclipse: Lunar Eclipse 800386 cast for real on the caster (S4 fixture, Lunar Phase 802985 set to 4 stacks because AscensionStarcallerAbilities.cpp:165 refuses it under 4), the spell script value 800386 makes the cast consume the Scattered Star of every enemy in combat within 30 yd (Abilities.cpp:396-405 StartConsume, AscensionStarcallerAuras.cpp:155-157 ticks Consume 804716 which calls Consume() AscensionStarcaller.cpp:221-233). Light of the Naaru 41394 cast at the dummy first puts the dummy in combat with the caster (claim 54 recipe). One Scattered Star 804378 on the dummy owned by the caster (set_aura); 823764 removes resists and Thundering Strikes 16255 is held at -100 percent crit so the hit is never critical (Ranger 524600 shape). Scattered Star 804995 Effect[0] SCHOOL_DAMAGE EffectBasePoints 6, EffectDieSides 2, EffectRealPointsPerLevel 1.13283, BaseLevel 1, SpellLevel 1, MaxLevel 0 (SpellEffectInfo::CalcValue, SpellInfo.cpp:478-518): 6 + int(59 x 1.13283) = 72 at level 60, plus the roll of 1 or 2, so 73 or 74 (mean 73.5); the tooltip's $804995m1 reads 7.5 without the per-level points. Mentor ruling M-2 (G-44): judged against the DBC value, status 2 text-align; the client text is aligned in a separate change. Coefficient 0.182183 (spell_bonus_data and AscensionStarcallerData.h:122 agree with the tooltip, G-44 exception): CalculateLevelPenalty is 1.0 (SpellLevel 1 >= MaxLevel 0), reference spell power 0, so no spell power term. Live check (coa-history spell 804995, 2026-12-01, lot A): 4031 player SPELL_DAMAGE events, min 20, max 521, no level or spell power per event, so no slope fit is possible and none contradicts the DBC value. "
+    },
+    {
+      "spell": 574360,
+      "name": "Aspect of the Moonwell (Scattered Star damage without the Aspect cast, the embedded consume line)",
+      "kind": "metric_delta",
+      "variant": "star_damage",
+      "label_suffix": "star_damage",
+      "quote": "@s:804716:0@",
+      "trigger_spell": 575038,
+      "target": "caster",
+      "measure_actor": "caster",
+      "select_dummy": true,
+      "dummy_distance": 20,
+      "phase_auras": [
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          802985,
+          4,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "setup_casts": [
+        41394,
+        800386
+      ],
+      "setup_cast_targets": [
+        "dummy",
+        "caster"
+      ],
+      "setup_wait_ms": 1500,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 804995,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 73.5,
+      "tolerance": 1.0,
+      "wait_ms": 5000,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "observe_source": "Moonflow 575038 (rank of 575030) cast inside Lunar Eclipse: Lunar Eclipse 800386 cast for real on the caster (S4 fixture, Lunar Phase 802985 set to 4 stacks because AscensionStarcallerAbilities.cpp:165 refuses it under 4), the spell script value 800386 makes the cast consume the Scattered Star of every enemy in combat within 30 yd (Abilities.cpp:396-405 StartConsume, AscensionStarcallerAuras.cpp:155-157 ticks Consume 804716 which calls Consume() AscensionStarcaller.cpp:221-233). Light of the Naaru 41394 cast at the dummy first puts the dummy in combat with the caster (claim 54 recipe). One Scattered Star 804378 on the dummy owned by the caster (set_aura); 823764 removes resists and Thundering Strikes 16255 is held at -100 percent crit so the hit is never critical (Ranger 524600 shape). Scattered Star 804995 Effect[0] SCHOOL_DAMAGE EffectBasePoints 6, EffectDieSides 2, EffectRealPointsPerLevel 1.13283, BaseLevel 1, SpellLevel 1, MaxLevel 0 (SpellEffectInfo::CalcValue, SpellInfo.cpp:478-518): 6 + int(59 x 1.13283) = 72 at level 60, plus the roll of 1 or 2, so 73 or 74 (mean 73.5); the tooltip's $804995m1 reads 7.5 without the per-level points. Mentor ruling M-2 (G-44): judged against the DBC value, status 2 text-align; the client text is aligned in a separate change. Coefficient 0.182183 (spell_bonus_data and AscensionStarcallerData.h:122 agree with the tooltip, G-44 exception): CalculateLevelPenalty is 1.0 (SpellLevel 1 >= MaxLevel 0), reference spell power 0, so no spell power term. Live check (coa-history spell 804995, 2026-12-01, lot A): 4031 player SPELL_DAMAGE events, min 20, max 521, no level or spell power per event, so no slope fit is possible and none contradicts the DBC value. Control arm of the Aspect entries: 574360 is not cast, so the hit is the base value (the clause of 574360 embeds the consume line of 804716)."
+    },
+    {
+      "spell": 574360,
+      "name": "Aspect of the Moonwell (doubles the Scattered Star damage)",
+      "kind": "metric_delta",
+      "variant": "aspect_damage",
+      "label_suffix": "aspect_damage",
+      "quote": "@s:804716:0@",
+      "trigger_spell": 575038,
+      "target": "caster",
+      "measure_actor": "caster",
+      "select_dummy": true,
+      "dummy_distance": 20,
+      "phase_auras": [
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          802985,
+          4,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "setup_casts": [
+        41394,
+        574360,
+        800386
+      ],
+      "setup_cast_targets": [
+        "dummy",
+        "caster",
+        "caster"
+      ],
+      "setup_wait_ms": 1500,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 804995,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 147.0,
+      "tolerance": 1.5,
+      "wait_ms": 5000,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "observe_source": "Moonflow 575038 (rank of 575030) cast inside Lunar Eclipse: Lunar Eclipse 800386 cast for real on the caster (S4 fixture, Lunar Phase 802985 set to 4 stacks because AscensionStarcallerAbilities.cpp:165 refuses it under 4), the spell script value 800386 makes the cast consume the Scattered Star of every enemy in combat within 30 yd (Abilities.cpp:396-405 StartConsume, AscensionStarcallerAuras.cpp:155-157 ticks Consume 804716 which calls Consume() AscensionStarcaller.cpp:221-233). Light of the Naaru 41394 cast at the dummy first puts the dummy in combat with the caster (claim 54 recipe). One Scattered Star 804378 on the dummy owned by the caster (set_aura); 823764 removes resists and Thundering Strikes 16255 is held at -100 percent crit so the hit is never critical (Ranger 524600 shape). Scattered Star 804995 Effect[0] SCHOOL_DAMAGE EffectBasePoints 6, EffectDieSides 2, EffectRealPointsPerLevel 1.13283, BaseLevel 1, SpellLevel 1, MaxLevel 0 (SpellEffectInfo::CalcValue, SpellInfo.cpp:478-518): 6 + int(59 x 1.13283) = 72 at level 60, plus the roll of 1 or 2, so 73 or 74 (mean 73.5); the tooltip's $804995m1 reads 7.5 without the per-level points. Mentor ruling M-2 (G-44): judged against the DBC value, status 2 text-align; the client text is aligned in a separate change. Coefficient 0.182183 (spell_bonus_data and AscensionStarcallerData.h:122 agree with the tooltip, G-44 exception): CalculateLevelPenalty is 1.0 (SpellLevel 1 >= MaxLevel 0), reference spell power 0, so no spell power term. Live check (coa-history spell 804995, 2026-12-01, lot A): 4031 player SPELL_DAMAGE events, min 20, max 521, no level or spell power per event, so no slope fit is possible and none contradicts the DBC value. Aspect of the Moonwell 574360 cast for real on the caster before Lunar Eclipse: Abilities.cpp:236-237 multiplies the 804995 hit by 2 while 574360 is active, so 146 or 148 (mean 147)."
+    },
+    {
+      "spell": 574360,
+      "name": "Aspect of the Moonwell (mana per Scattered Star without the Aspect, control)",
+      "kind": "metric_delta",
+      "variant": "base_mana",
+      "label_suffix": "base_mana",
+      "quote": "@s:804716:0@",
+      "trigger_spell": 575038,
+      "target": "caster",
+      "measure_actor": "caster",
+      "select_dummy": true,
+      "dummy_distance": 20,
+      "phase_auras": [
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          802985,
+          4,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "setup_casts": [
+        41394,
+        800386
+      ],
+      "setup_cast_targets": [
+        "dummy",
+        "caster"
+      ],
+      "setup_wait_ms": 1500,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 804994,
+        "power": 0
+      },
+      "before_expected": 0,
+      "expected": 205,
+      "tolerance": 0,
+      "wait_ms": 5000,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "observe_source": "Moonflow 575038 (rank of 575030) cast inside Lunar Eclipse: Lunar Eclipse 800386 cast for real on the caster (S4 fixture, Lunar Phase 802985 set to 4 stacks because AscensionStarcallerAbilities.cpp:165 refuses it under 4), the spell script value 800386 makes the cast consume the Scattered Star of every enemy in combat within 30 yd (Abilities.cpp:396-405 StartConsume, AscensionStarcallerAuras.cpp:155-157 ticks Consume 804716 which calls Consume() AscensionStarcaller.cpp:221-233). Light of the Naaru 41394 cast at the dummy first puts the dummy in combat with the caster (claim 54 recipe). One Scattered Star 804378 on the dummy owned by the caster (set_aura); 823764 removes resists and Thundering Strikes 16255 is held at -100 percent crit so the hit is never critical (Ranger 524600 shape). Consume() energizes uint32(max mana x .08f) under 804994 per star (AscensionStarcaller.cpp:233): the reference character's maximum mana is 2564 (max_power read in the lot A S1 fixture and the claim 54 arm), floor(2564 x 0.08f) = 205."
+    },
+    {
+      "spell": 574360,
+      "name": "Aspect of the Moonwell (doubles the mana gained per Scattered Star)",
+      "kind": "metric_delta",
+      "variant": "aspect_mana",
+      "label_suffix": "aspect_mana",
+      "quote": "@s:804716:0@",
+      "trigger_spell": 575038,
+      "target": "caster",
+      "measure_actor": "caster",
+      "select_dummy": true,
+      "dummy_distance": 20,
+      "phase_auras": [
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          802985,
+          4,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "setup_casts": [
+        41394,
+        574360,
+        800386
+      ],
+      "setup_cast_targets": [
+        "dummy",
+        "caster",
+        "caster"
+      ],
+      "setup_wait_ms": 1500,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 804994,
+        "power": 0
+      },
+      "before_expected": 0,
+      "expected": 410,
+      "tolerance": 0,
+      "wait_ms": 5000,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "observe_source": "Moonflow 575038 (rank of 575030) cast inside Lunar Eclipse: Lunar Eclipse 800386 cast for real on the caster (S4 fixture, Lunar Phase 802985 set to 4 stacks because AscensionStarcallerAbilities.cpp:165 refuses it under 4), the spell script value 800386 makes the cast consume the Scattered Star of every enemy in combat within 30 yd (Abilities.cpp:396-405 StartConsume, AscensionStarcallerAuras.cpp:155-157 ticks Consume 804716 which calls Consume() AscensionStarcaller.cpp:221-233). Light of the Naaru 41394 cast at the dummy first puts the dummy in combat with the caster (claim 54 recipe). One Scattered Star 804378 on the dummy owned by the caster (set_aura); 823764 removes resists and Thundering Strikes 16255 is held at -100 percent crit so the hit is never critical (Ranger 524600 shape). AscensionStarcaller.cpp:233 multiplies by 2 while 574360 is active: uint32(2564 x .08f x 2) = 410."
+    },
+    {
+      "spell": 575334,
+      "name": "Prayer of Elune (heal without bonus healing)",
+      "kind": "metric_delta",
+      "variant": "heal_base",
+      "label_suffix": "heal_base",
+      "quote": "Say a prayer to Elune, healing up to $i allies within $a1 yds",
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 575334,
+      "target": "caster",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 575334,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 521.0,
+      "tolerance": 41.0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "observe_source": "Thundering Strikes 16255 is held at -100 percent crit (phase_aura_amounts) so no heal is critical (Ranger 524600 shape, lot A star_damage). Prayer of Elune 575334 Effect[0] SPELL_EFFECT_HEAL BasePoints 497, DieSides 47, RealPointsPerLevel 4.88558 over BaseLevel 60 (level 60: no level term): 498..544, mean 521 (the reader value of 575334 effect_value e0 #2 read 521.09 over 45 reads); coefficient row {575334, 0, healing 0.275697} equals the tooltip $bh*0.275697; the last factor (100+$887014ppl3)/100 reads 1 (the e0 #2 verdict matches 521). One real cast on the caster alone: one heal of the mean 521."
+    },
+    {
+      "spell": 575334,
+      "name": "Prayer of Elune (heal with +1000 bonus healing)",
+      "kind": "metric_delta",
+      "variant": "heal_bh",
+      "label_suffix": "heal_bh",
+      "quote": "Say a prayer to Elune, healing up to $i allies within $a1 yds",
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 575334,
+      "target": "caster",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          10030,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 575334,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 796.7,
+      "tolerance": 41.0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "observe_source": "Thundering Strikes 16255 is held at -100 percent crit (phase_aura_amounts) so no heal is critical (Ranger 524600 shape, lot A star_damage). QA Test +1000 SP 10030 (Effect[0] aura 345 ASCENSION_MOD_SPELL_POWER_FLAT misc 127, Effect[1] aura 135 MOD_HEALING_DONE misc 126, both 999 + 1 = 1000) adds 1000 healing power to the caster; ModifySpellEffectBaseValue adds row.healing x HealingPower(arcane) inside CalcValue (AscensionStarcallerContracts.cpp:325-336, coefficient row in AscensionStarcallerData.h). Prayer of Elune 575334 Effect[0] SPELL_EFFECT_HEAL BasePoints 497, DieSides 47, RealPointsPerLevel 4.88558 over BaseLevel 60 (level 60: no level term): 498..544, mean 521 (the reader value of 575334 effect_value e0 #2 read 521.09 over 45 reads); coefficient row {575334, 0, healing 0.275697} equals the tooltip $bh*0.275697; the last factor (100+$887014ppl3)/100 reads 1 (the e0 #2 verdict matches 521). 521 + 0.275697 x 1000 = 796.7."
+    },
+    {
+      "spell": 575038,
+      "name": "Moonflow (heal without bonus healing)",
+      "kind": "metric_delta",
+      "variant": "heal_base",
+      "label_suffix": "heal_base",
+      "quote": "Send forth moonwell waters to all nearby party and raid members, healing them for",
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 575038,
+      "target": "caster",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 575038,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 833.0,
+      "tolerance": 66.0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "observe_source": "Thundering Strikes 16255 is held at -100 percent crit (phase_aura_amounts) so no heal is critical (Ranger 524600 shape, lot A star_damage). Moonflow 575038 Effect[0] SPELL_EFFECT_HEAL BasePoints 795, DieSides 75, RealPointsPerLevel 2.436 over BaseLevel 60: 796..870, mean 833 (sigma 21.7); coefficient row {575038, 0, healing 0.696} equals the tooltip $BH*0.696. The tooltip formula has a stray ) (ADR 0994) and cannot be read by the reader, so the two terms are judged by these heals. "
+    },
+    {
+      "spell": 575038,
+      "name": "Moonflow (heal with +1000 bonus healing)",
+      "kind": "metric_delta",
+      "variant": "heal_bh",
+      "label_suffix": "heal_bh",
+      "quote": "Send forth moonwell waters to all nearby party and raid members, healing them for",
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 575038,
+      "target": "caster",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          10030,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 575038,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1529.0,
+      "tolerance": 66.0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "observe_source": "Thundering Strikes 16255 is held at -100 percent crit (phase_aura_amounts) so no heal is critical (Ranger 524600 shape, lot A star_damage). QA Test +1000 SP 10030 (Effect[0] aura 345 ASCENSION_MOD_SPELL_POWER_FLAT misc 127, Effect[1] aura 135 MOD_HEALING_DONE misc 126, both 999 + 1 = 1000) adds 1000 healing power to the caster; ModifySpellEffectBaseValue adds row.healing x HealingPower(arcane) inside CalcValue (AscensionStarcallerContracts.cpp:325-336, coefficient row in AscensionStarcallerData.h). Moonflow 575038 Effect[0] SPELL_EFFECT_HEAL BasePoints 795, DieSides 75, RealPointsPerLevel 2.436 over BaseLevel 60: 796..870, mean 833 (sigma 21.7); coefficient row {575038, 0, healing 0.696} equals the tooltip $BH*0.696. The tooltip formula has a stray ) (ADR 0994) and cannot be read by the reader, so the two terms are judged by these heals. 833 + 0.696 x 1000 = 1529."
+    },
+    {
+      "spell": 575334,
+      "name": "Prayer of Elune (heals at most 12 allies)",
+      "kind": "metric_delta",
+      "variant": "raid_cap",
+      "label_suffix": "raid_cap",
+      "quote": "Say a prayer to Elune, healing up to $i allies within $a1 yds",
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 575334,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "health",
+      "fields": {},
+      "before_expected": 15768,
+      "expected": 22020,
+      "expected_gain": 6252,
+      "tolerance": 250,
+      "caster_health": [
+        1000,
+        5000
+      ],
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 13,
+        "sum_all_players": true,
+        "ally_health": [
+          1000,
+          5000
+        ],
+        "control_wait": true,
+        "reach_source": "575334 Effect[0] TargetA 56 TARGET_UNIT_CASTER_AREA_RAID, EffectRadiusIndex 23 (40 yd, $a1): the raid area selection reaches every grouped player within 40 yd, subgroups 2..4 included, and keeps at most MaxAffectedTargets (12)"
+      },
+      "observe_source": "$i = 12 (Spell.dbc 575334 MaxAffectedTargets = 12). A 14-player schema-2 raid (caster + ally..ally13, two above the cap, the Sacred Grove 800180 raid_cap_12 shape), every player set to 1000 of 5000 health, the summed health read after the same interval with and without the cast (control_wait): the uncast control reads 15768 (14000 + the natural regeneration of 14 players, 1768, identical in both diagnostic runs), the cast phase gains 12 x 521 = 6252 (498..544 per target, never critical: Thundering Strikes 16255 held at -100 percent crit; sigma of the sum 47) on top of the same regeneration. The tolerance 250 excludes 11 targets (5731) and 13 (6773) by 521 each; a diagnostic with per-target heal counts (14 reads of spell_heal_count on the caster, one per player) read 12 healed and two not (ally5, ally12)."
+    },
+    {
+      "spell": 801990,
+      "name": "Hand of Elune (heal scales with maximum mana)",
+      "kind": "metric_delta",
+      "variant": "heal_base",
+      "label_suffix": "heal_base",
+      "quote": "Envelop an ally in Elune's grace, healing them",
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 801990,
+      "target": "caster",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 801990,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 690.1,
+      "tolerance": 15.0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "observe_source": "Thundering Strikes 16255 is held at -100 percent crit (phase_aura_amounts) so no heal is critical (Ranger 524600 shape, lot A star_damage). Hand of Elune 801990 Effect[0] SPELL_EFFECT_HEAL BasePoints 299, DieSides 12: 300..311, mean 305.5; the Starcaller coefficient row {801990, 0, mana 0.15, healing 0.476} adds 0.15 x maximum mana (2564, max_power of the reference character) = 384.6 and 0.476 x healing power (AscensionStarcallerContracts.cpp:325-336); the tooltip's $m1*$<scalingbp> reads 305.5 x scalingbp(60) (0.9873 in the tooltip tests, unverified against the client) = 301.6, 4 points under the server mean, inside the tolerance. ",
+      "learn": [
+        801990
+      ]
+    },
+    {
+      "spell": 801990,
+      "name": "Hand of Elune (heal with +1000 spell power)",
+      "kind": "metric_delta",
+      "variant": "heal_bh",
+      "label_suffix": "heal_bh",
+      "quote": "Envelop an ally in Elune's grace, healing them",
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 801990,
+      "target": "caster",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          10030,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 801990,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1166.1,
+      "tolerance": 15.0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "observe_source": "Thundering Strikes 16255 is held at -100 percent crit (phase_aura_amounts) so no heal is critical (Ranger 524600 shape, lot A star_damage). QA Test +1000 SP 10030 (Effect[0] aura 345 ASCENSION_MOD_SPELL_POWER_FLAT misc 127, Effect[1] aura 135 MOD_HEALING_DONE misc 126, both 999 + 1 = 1000) adds 1000 healing power to the caster; ModifySpellEffectBaseValue adds row.healing x HealingPower(arcane) inside CalcValue (AscensionStarcallerContracts.cpp:325-336, coefficient row in AscensionStarcallerData.h). Hand of Elune 801990 Effect[0] SPELL_EFFECT_HEAL BasePoints 299, DieSides 12: 300..311, mean 305.5; the Starcaller coefficient row {801990, 0, mana 0.15, healing 0.476} adds 0.15 x maximum mana (2564, max_power of the reference character) = 384.6 and 0.476 x healing power (AscensionStarcallerContracts.cpp:325-336); the tooltip's $m1*$<scalingbp> reads 305.5 x scalingbp(60) (0.9873 in the tooltip tests, unverified against the client) = 301.6, 4 points under the server mean, inside the tolerance. ",
+      "learn": [
+        801990
+      ]
+    },
+    {
+      "spell": 300237,
+      "name": "Elune's Favor (Hand of Elune heals 50 percent more over 10 seconds)",
+      "kind": "metric_delta",
+      "variant": "favor_hand",
+      "label_suffix": "favor_hand",
+      "quote": "Hand of Elune and Touch of Moonlight now heal for an additional",
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 801990,
+      "target": "caster",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 524703,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 345.05,
+      "tolerance": 20.0,
+      "wait_ms": 14500,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "observe_source": "Thundering Strikes 16255 is held at -100 percent crit (phase_aura_amounts) so no heal is critical (Ranger 524600 shape, lot A star_damage). Elune's Favor 300237 Effect[0] aura 354 (EffectTriggerSpell 524703) is the passive; Hand of Elune and Touch of Moonlight casts (Any(info, {801990, 574328}), AscensionStarcallerAbilities.cpp:358-361) Copy(player, target, 524703, healing / 10): the periodic heal 524703 (PERIODIC_HEAL, EffectAmplitude 2000, DurationIndex 1 = 10000 ms, so five ticks) carries healing / 10 per tick, which is 5 x 10 = 50 percent of the heal over 10 seconds, the tooltip's ($524703d*1000/$524703t1)*$m1 = (10000/2000) x 10 = 50. 524703 has no coefficient (SPELL_ATTR3_IGNORE_CASTER_MODIFIERS, SPELL_ATTR6_IGNORE_CASTER_DAMAGE_MODIFIERS). The caster is held at 1000 of 5000 health so the whole heal is effective (the copy is made from the healing of the hit result, OnSpellHitResult at AscensionStarcallerAbilities.cpp:267). Hand of Elune heals 690.1 on average (heal_base entry of 801990), five ticks of floor(heal / 10) = 69: 345.",
+      "gate_spell": 300237,
+      "learn": [
+        801990
+      ],
+      "caster_health": [
+        1000,
+        5000
+      ]
+    },
+    {
+      "spell": 300237,
+      "name": "Elune's Favor (Touch of Moonlight heals 50 percent more over 10 seconds)",
+      "kind": "metric_delta",
+      "variant": "favor_touch",
+      "label_suffix": "favor_touch",
+      "quote": "Hand of Elune and Touch of Moonlight now heal for an additional",
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 574328,
+      "target": "caster",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 524703,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 120.85,
+      "tolerance": 15.0,
+      "wait_ms": 14500,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "observe_source": "Thundering Strikes 16255 is held at -100 percent crit (phase_aura_amounts) so no heal is critical (Ranger 524600 shape, lot A star_damage). Elune's Favor 300237 Effect[0] aura 354 (EffectTriggerSpell 524703) is the passive; Hand of Elune and Touch of Moonlight casts (Any(info, {801990, 574328}), AscensionStarcallerAbilities.cpp:358-361) Copy(player, target, 524703, healing / 10): the periodic heal 524703 (PERIODIC_HEAL, EffectAmplitude 2000, DurationIndex 1 = 10000 ms, so five ticks) carries healing / 10 per tick, which is 5 x 10 = 50 percent of the heal over 10 seconds, the tooltip's ($524703d*1000/$524703t1)*$m1 = (10000/2000) x 10 = 50. 524703 has no coefficient (SPELL_ATTR3_IGNORE_CASTER_MODIFIERS, SPELL_ATTR6_IGNORE_CASTER_DAMAGE_MODIFIERS). The caster is held at 1000 of 5000 health so the whole heal is effective (the copy is made from the healing of the hit result, OnSpellHitResult at AscensionStarcallerAbilities.cpp:267). Touch of Moonlight 574328 Effect[0] BasePoints 30, DieSides 3 (31..33, mean 32) + 0.08 x 2564 maximum mana (205.1) + 0.1 x ranged attack power 46 (4.6) = 241.7 on average (coefficient row {574328, 0, rap 0.1, mana 0.08, healing 0.2}); five ticks of floor(heal / 10) = 24: 120.",
+      "gate_spell": 300237,
+      "learn": [
+        574328
+      ],
+      "caster_health": [
+        1000,
+        5000
+      ]
+    },
+    {
+      "spell": 802203,
+      "name": "Aspect of the Goddess (consuming a Scattered Star heals the allies around the target)",
+      "kind": "metric_delta",
+      "variant": "heal_base",
+      "label_suffix": "heal_base",
+      "quote": "consuming Scattered Stars now heals up to",
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 575038,
+      "target": "caster",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          802985,
+          4,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 801401,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 80.47,
+      "tolerance": 2.0,
+      "wait_ms": 5000,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "observe_source": "Thundering Strikes 16255 is held at -100 percent crit (phase_aura_amounts) so no heal is critical (Ranger 524600 shape, lot A star_damage). Aspect of the Goddess 802203 cast for real on the caster, then Lunar Eclipse 800386 (S4 fixture, Lunar Phase 802985 set to 4 stacks), then Moonflow 575038 consumes the Scattered Star set on the dummy (Light of the Naaru 41394 at the dummy first puts it in combat with the caster; claim 54 recipe); Consume() (AscensionStarcaller.cpp:221-258) then casts Aspect of the Goddess' heal 801401 on every valid ally within 15 yd of the dummy that is the player or in its raid, up to MaxAffectedTargets 5 (801401 retargeted to TARGET_UNIT_TARGET_ALLY, Contracts.cpp:126-132). The dummy stands 10 yd from the caster, so the caster itself is the one candidate. 801401 Effect[0] SPELL_EFFECT_HEAL BasePoints 30, DieSides 2 (31..32, mean 31.5), RealPointsPerLevel 0.85 over BaseLevel 11 (49 levels: 41.65): 73.15 on average, the reader's value for 802203 effect_value 801401e0 #2, times 1.1: Aspect of the Goddess 802203 Effect[0] aura 136 MOD_HEALING_DONE_PERCENT +10 (BasePoints 9 + 1, 'your healing done is increased by $s1%') applies to the heal while the Aspect is cast, so the expectation is 73.15 x 1.1 = 80.47 and (73.15 + 0.149749 x 1000) x 1.1 = 245.1 with +1000 healing. ",
+      "select_dummy": true,
+      "dummy_distance": 10,
+      "setup_casts": [
+        41394,
+        802203,
+        800386
+      ],
+      "setup_cast_targets": [
+        "dummy",
+        "caster",
+        "caster"
+      ],
+      "setup_wait_ms": 1500
+    },
+    {
+      "spell": 802203,
+      "name": "Aspect of the Goddess (the consume heal with +1000 spell power)",
+      "kind": "metric_delta",
+      "variant": "heal_bh",
+      "label_suffix": "heal_bh",
+      "quote": "consuming Scattered Stars now heals up to",
+      "weapon_set": "Moon Priest",
+      "trigger_spell": 575038,
+      "target": "caster",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          10030,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          802985,
+          4,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 801401,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 245.1,
+      "tolerance": 3.0,
+      "wait_ms": 5000,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "observe_source": "Thundering Strikes 16255 is held at -100 percent crit (phase_aura_amounts) so no heal is critical (Ranger 524600 shape, lot A star_damage). QA Test +1000 SP 10030 (Effect[0] aura 345 ASCENSION_MOD_SPELL_POWER_FLAT misc 127, Effect[1] aura 135 MOD_HEALING_DONE misc 126, both 999 + 1 = 1000) adds 1000 healing power to the caster; ModifySpellEffectBaseValue adds row.healing x HealingPower(arcane) inside CalcValue (AscensionStarcallerContracts.cpp:325-336, coefficient row in AscensionStarcallerData.h). Aspect of the Goddess 802203 cast for real on the caster, then Lunar Eclipse 800386 (S4 fixture, Lunar Phase 802985 set to 4 stacks), then Moonflow 575038 consumes the Scattered Star set on the dummy (Light of the Naaru 41394 at the dummy first puts it in combat with the caster; claim 54 recipe); Consume() (AscensionStarcaller.cpp:221-258) then casts Aspect of the Goddess' heal 801401 on every valid ally within 15 yd of the dummy that is the player or in its raid, up to MaxAffectedTargets 5 (801401 retargeted to TARGET_UNIT_TARGET_ALLY, Contracts.cpp:126-132). The dummy stands 10 yd from the caster, so the caster itself is the one candidate. 801401 Effect[0] SPELL_EFFECT_HEAL BasePoints 30, DieSides 2 (31..32, mean 31.5), RealPointsPerLevel 0.85 over BaseLevel 11 (49 levels: 41.65): 73.15 on average, the reader's value for 802203 effect_value 801401e0 #2, times 1.1: Aspect of the Goddess 802203 Effect[0] aura 136 MOD_HEALING_DONE_PERCENT +10 (BasePoints 9 + 1, 'your healing done is increased by $s1%') applies to the heal while the Aspect is cast, so the expectation is 73.15 x 1.1 = 80.47 and (73.15 + 0.149749 x 1000) x 1.1 = 245.1 with +1000 healing. ",
+      "select_dummy": true,
+      "dummy_distance": 10,
+      "setup_casts": [
+        41394,
+        802203,
+        800386
+      ],
+      "setup_cast_targets": [
+        "dummy",
+        "caster",
+        "caster"
+      ],
+      "setup_wait_ms": 1500
+    },
+    {
+      "kind": "metric_delta",
       "spell": 300250,
       "name": "Moonstone Hilt 300250 (parry chance)",
       "variant": "parry",
