@@ -4119,7 +4119,7 @@
       "variant": "crit_damage",
       "label_suffix": "crit_damage",
       "quote": "Increases your critical damage dealt by $s1%",
-      "expected": 1.5,
+      "expected": 1.166667,
       "observe_spell": 502182,
       "learn": [
         502182
@@ -4151,7 +4151,7 @@
       },
       "trials": 20,
       "void_on_cast_failure": true,
-      "observe_source": "563123 Effect[0] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, MiscValue 126 (all magic schools), BasePoints 49 + 1 = 50 ($s1; Spell.dbc). Native aura 163 semantics (Unit::SpellCriticalDamageBonus, Unit.cpp:10673, applied at Unit.cpp:10692-10701; Templar 705272 / Sun Cleric 300943 precedent): scales the whole critical hit by 1.50x. Forced spell crits of Horrorbolt 502182 with +20000 SP and 823764 in both arms; treatment learns 563123. Expected ratio 1.50. Reference search 2026-11-24: coa-history (186 indexed logs, positive control 502182 Horrorbolt: 27 casts): 0 events (passive); coabuildhub spells_master_index.json checked; installed server Spell.dbc governs. coabuildhub 563123 matches (+50% crit damage, +30% Intellect as SP)."
+      "observe_source": "563123 Effect[0] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, MiscValue 126 (all magic schools), MiscValueB 2 (Magic DmgClass), BasePoints 49 + 1 = 50 ($s1; Spell.dbc). Unit::SpellCriticalDamageBonus scales only the 50% magic critical bonus (500 on 1000 base): 1.75x / 1.50x = 1.1667. Forced spell crits of Horrorbolt 502182 (DmgClass 1 magic) with +20000 SP and 823764 in both arms; treatment learns 563123. Expected ratio 1.166667. Reference search 2026-11-24: coa-history (186 indexed logs, positive control 502182 Horrorbolt: 27 casts): 0 events (passive); coabuildhub spells_master_index.json checked; installed server Spell.dbc governs. coabuildhub 563123 matches (+50% crit damage, +30% Intellect as SP)."
     },
     {
       "spell": 563123,
@@ -6829,7 +6829,7 @@
       "variant": "crit_damage",
       "label_suffix": "crit_damage",
       "quote": "Your Shadow of the Void now also increases your critical damage dealt by $s1%.",
-      "expected": 1.1,
+      "expected": 1.033333,
       "observe_spell": 502182,
       "learn": [
         502182,
@@ -6885,7 +6885,7 @@
       "critical": true,
       "trials": 20,
       "void_on_cast_failure": true,
-      "observe_source": "805117 Effect[0] aura 107 bp 9 + die 1 = +10% ($s1 = 10; Spell.dbc). AscensionCultistContracts.cpp:117 and AscensionCultistAuras.cpp:132 set 300277 Effect[2] SPELL_AURA_MOD_CRIT_DAMAGE_BONUS (all schools) to Amount(805117) = +10 when 805117 is held (0 otherwise). Unit::SpellCriticalDamageBonus (Unit.cpp:10686-10701) multiplies total critical damage (1.5x) by 1 + crit_mod/100 = 1.10 (1.65x / 1.50x = 1.10). Both arms trigger 300277 for real via Malevolence 502241 with 574318 and 500706=41 (precondition fixtures) and observe forced-crit Horrorbolt 502182 at +20000 SP with 823764; treatment learns 805117. Reference search 2026-11-24: coa-history spell 805117: 0 events; coabuildhub spells_master_index.json entry 805117 matches installed Spell.dbc verbatim."
+      "observe_source": "805117 Effect[0] aura 107 bp 9 + die 1 = +10% ($s1 = 10; Spell.dbc). AscensionCultistContracts.cpp:117 and AscensionCultistAuras.cpp:132 set 300277 Effect[2] SPELL_AURA_MOD_CRIT_DAMAGE_BONUS (all schools) to Amount(805117) = +10 when 805117 is held (0 otherwise). Unit::SpellCriticalDamageBonus scales only the 50% magic critical bonus (500 on 1000 base) by +10% -> 1.55x / 1.50x = 1.033333. Both arms trigger 300277 for real via Malevolence 502241 with 574318 and 500706=41 (precondition fixtures) and observe forced-crit Horrorbolt 502182 at +20000 SP with 823764; treatment learns 805117. Reference search 2026-11-24: coa-history spell 805117: 0 events; coabuildhub spells_master_index.json entry 805117 matches installed Spell.dbc verbatim."
     },
     {
       "spell": 681326,
@@ -36998,7 +36998,7 @@
       "variant": "tentacle_crit_damage",
       "label_suffix": "tentacle_crit_damage",
       "quote": "Increases the critical strike chance and critical damage of your Tentacles by $s1%.",
-      "expected": 1.1,
+      "expected": 1.05,
       "observe_spell": 802046,
       "cast_spell": 500110,
       "caster_entry": 50096,
@@ -37046,7 +37046,7 @@
           1
         ]
       ],
-      "expected_source": "802728 Effect[1] SPELL_EFFECT_ASCENSION_APPLY_AURA_TO_SUMMONS (190, EffectApplyAreaAura) aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS MiscValue 127 (all schools including Physical), BasePoints 9 + DieSides 1 = +10% ($s1 = 10; Unit.cpp:10675-10715 multiplies total melee-class spell critical damage by 1.10; Spell.dbc). Uses synchronously commanded Tentacle of Y'shaarj (warmup 802044 -> entry 50096, slam 802046 Physical DmgClass 2 BasePoints 0 DieSides 1 + 1.0 * Stamina, zero roll variance; fires strictly once per Gaze of C'Thun 500110 via Command -> DoAction(1) with zero autonomous periodic ticks after its initial 100 ms summon slam, eliminating the 1-tick total/count read tearing observed against autonomous 50272's 1500 ms channel). Warmup 802044 waits 1600 ms before the baseline read so any initial summon slam completes before marks[0] and 802728's area aura (UPDATE_TARGET_MAP_INTERVAL 500 ms) applies to 50096 before trial 1. Precondition Eternal Grasp R2 704879 (learned in both arms; duration +50% only, 30000 ms -> 45000 ms, no damage or crit effect) keeps 50096 alive through the 20-trial pilot (20 * 1800 ms + 1600 ms + 2000 ms = 39600 ms < 45000 ms). Precondition target_auras Vulnerable 213 (aura 197 +10000% crit taken) forces every 802046 slam to crit in both arms; cast_unit_auras 823764 prevents 500110 full resist; Insanity 500706 is cleared to 0 each trial. Expected critical damage ratio 1.10 (excludes 1.0 and 1.20). Reference search 2026-11-25: coa-history 802728: 0 events; coabuildhub 802728 matches verbatim."
+      "expected_source": "802728 Effect[1] SPELL_EFFECT_ASCENSION_APPLY_AURA_TO_SUMMONS (190, EffectApplyAreaAura) aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS MiscValue 127 (all schools including Physical), BasePoints 9 + DieSides 1 = +10% ($s1 = 10; Unit::SpellCriticalDamageBonus scales only the 100% melee critical bonus of slam 802046, DmgClass 2, by +10% -> 2.10x / 2.00x = 1.05; Spell.dbc). Uses synchronously commanded Tentacle of Y'shaarj (warmup 802044 -> entry 50096, slam 802046 Physical DmgClass 2 BasePoints 0 DieSides 1 + 1.0 * Stamina, zero roll variance; fires strictly once per Gaze of C'Thun 500110 via Command -> DoAction(1) with zero autonomous periodic ticks after its initial 100 ms summon slam, eliminating the 1-tick total/count read tearing observed against autonomous 50272's 1500 ms channel). Warmup 802044 waits 1600 ms before the baseline read so any initial summon slam completes before marks[0] and 802728's area aura (UPDATE_TARGET_MAP_INTERVAL 500 ms) applies to 50096 before trial 1. Precondition Eternal Grasp R2 704879 (learned in both arms; duration +50% only, 30000 ms -> 45000 ms, no damage or crit effect) keeps 50096 alive through the 20-trial pilot (20 * 1800 ms + 1600 ms + 2000 ms = 39600 ms < 45000 ms). Precondition target_auras Vulnerable 213 (aura 197 +10000% crit taken) forces every 802046 slam to crit in both arms; cast_unit_auras 823764 prevents 500110 full resist; Insanity 500706 is cleared to 0 each trial. Expected critical damage ratio 1.05 (excludes 1.0 and 1.10). Reference search 2026-11-25: coa-history 802728: 0 events; coabuildhub 802728 matches verbatim."
     },
     {
       "spell": 807128,

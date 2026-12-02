@@ -2237,13 +2237,17 @@ class PassiveDeltaTest(unittest.TestCase):
             self.assertIn('passive aura 706431 absent after learn', verdicts[entry.label].explanation)
             self.assertIn('EquippedItemClass -1', verdicts[entry.label].explanation)
 
-    def test_crit_damage_direct_aura_gives_only_the_whole_reading(self):
+    def test_crit_damage_direct_aura_gives_only_the_bonus_reading(self):
         entry = passive_expectation(CHIVALRIC, 0, 'spell_critical_damage', 'crit_damage', '$s1', 15.0, RECKONING,
                                     fields={'target': 'dummy'}, aura=163)
-        verdict = self.single(entry, '2000', '2300', [Displayed('$s1', 15.0, 0, 'percent')], name='Chivalric')
-        self.assertEqual((verdict.status, verdict.expected), ('ok', 300.0))
-        alert = self.single(entry, '2000', '2150', [Displayed('$s1', 15.0, 0, 'percent')], name='Chivalric')
+        verdict = self.single(entry, '2000', '2150', [Displayed('$s1', 15.0, 0, 'percent')], name='Chivalric')
+        self.assertEqual((verdict.status, verdict.expected), ('ok', 150.0))
+        alert = self.single(entry, '2000', '2300', [Displayed('$s1', 15.0, 0, 'percent')], name='Chivalric')
         self.assertEqual(alert.status, 'alert')
+        magic = self.single(entry, '1500', '1575', [Displayed('$s1', 15.0, 0, 'percent')], name='Chivalric')
+        self.assertEqual((magic.status, magic.expected), ('ok', 75.0))
+        magic_alert = self.single(entry, '1500', '1725', [Displayed('$s1', 15.0, 0, 'percent')], name='Chivalric')
+        self.assertEqual(magic_alert.status, 'alert')
 
     def test_crit_damage_spell_modifier_consumer_gives_only_the_bonus_reading(self):
         entry = passive_expectation(UPHEAVE, 0, 'spell_critical_damage', 'crit_damage', '$s1', 20.0, RECKONING,

@@ -2084,7 +2084,7 @@
       "label_suffix": "crit_damage",
       "quote": "Increases your critical stike damage by $s1%.",
       "observe_spell": 573303,
-      "expected": 1.1,
+      "expected": 1.05,
       "critical": true,
       "force_crit": "melee",
       "control": {},
@@ -2095,7 +2095,7 @@
       },
       "trials": 117,
       "void_on_cast_failure": true,
-      "expected_source": "504560 Effect[0] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, MiscValue 127 (all schools), BasePoints 9 + 1 = 10 ($s1). Unit::SpellCriticalDamageBonus (Unit.cpp) applies AddPct(crit_bonus, 10) to the whole crit total (2x of a melee hit), so a crit does 2.2x instead of 2.0x: whole-hit ratio 1.1 (Felsworn Elemental Bane 704607 crit_damage shape). Forced melee crits of Reap 573303, critical hits only, without and with 504560 learned; a same-spell ratio run under M-r1-10.",
+      "expected_source": "504560 Effect[0] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, MiscValue 127 (all schools), BasePoints 9 + 1 = 10 ($s1). Live Ascension CoA combat logs behind ADR 1441 establish bonus-only scaling on the 100% melee crit bonus (applied for forced melee crits of Reap 573303 in Unit::CalculateSpellDamageTaken's melee branch), so +10% raises a crit from 2.00x to 2.10x: ratio 1.05. Forced melee crits of Reap 573303, critical hits only, without and with 504560 learned; a same-spell ratio run under M-r1-10.",
       "min_trials": 117,
       "parts": 2
     },
@@ -2107,7 +2107,7 @@
       "label_suffix": "crit_damage",
       "quote": "Increases your critical stike damage by $s1%.",
       "observe_spell": 573303,
-      "expected": 1.2,
+      "expected": 1.1,
       "critical": true,
       "force_crit": "melee",
       "control": {},
@@ -2118,7 +2118,7 @@
       },
       "trials": 133,
       "void_on_cast_failure": true,
-      "expected_source": "504880 Effect[0] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, MiscValue 127 (all schools), BasePoints 19 + 1 = 20 ($s1). Unit::SpellCriticalDamageBonus (Unit.cpp) applies AddPct(crit_bonus, 20) to the whole crit total (2x of a melee hit), so a crit does 2.4x instead of 2.0x: whole-hit ratio 1.2 (Felsworn Elemental Bane 704607 crit_damage shape). Forced melee crits of Reap 573303, critical hits only, without and with 504880 learned; a same-spell ratio run under M-r1-10.",
+      "expected_source": "504880 Effect[0] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, MiscValue 127 (all schools), BasePoints 19 + 1 = 20 ($s1). Live Ascension CoA combat logs behind ADR 1441 establish bonus-only scaling on the 100% melee crit bonus (applied for forced melee crits of Reap 573303 in Unit::CalculateSpellDamageTaken's melee branch), so +20% raises a crit from 2.00x to 2.20x: ratio 1.10. Forced melee crits of Reap 573303, critical hits only, without and with 504880 learned; a same-spell ratio run under M-r1-10.",
       "min_trials": 133,
       "parts": 2
     },
@@ -4470,7 +4470,7 @@
       "variant": "crit_damage",
       "label_suffix": "crit_damage",
       "quote": "Your Reliquary of the Lost is now guaranteed to critically strike for $s2% increased damage on enemies below 20% health.",
-      "expected": 1.25,
+      "expected": 1.083333,
       "observe_spell": 500627,
       "cast_spell": 500631,
       "cast_wait_ms": 5600,
@@ -4507,7 +4507,7 @@
       },
       "trials": 12,
       "void_on_cast_failure": true,
-      "expected_source": "706785 Effect[1] aura 112 MiscValue 20001 MiscValueB 2 becomes ASCENSION_STATE_MASKED_CRIT_DAMAGE 21007 (AscensionConditionalCombatData.h:80), BasePoints 24 + 1 = 25 ($s2), Soul Bolt 500627 mask; Unit::SpellCriticalDamageBonus adds it to crit_mod and applies AddPct to the whole crit total (Unit.cpp:10764-10776): a magic crit of 1.5x becomes 1.875x, whole-hit ratio 1.25. Reliquary of the Lost 500631 (CasterAuraSpell Reaped Soul 500363, set before every cast) launches its bolts over 5000 ms (AscensionReaperReliquary.cpp:12-35); critical Soul Bolt hits at the dummy held at 15% health, spell crits forced in both arms, 823764 against partial resists."
+      "expected_source": "706785 Effect[1] aura 112 MiscValue 20001 MiscValueB 2 becomes ASCENSION_STATE_MASKED_CRIT_DAMAGE 21007 (AscensionConditionalCombatData.h:80), BasePoints 24 + 1 = 25 ($s2), Soul Bolt 500627 mask; Unit::SpellCriticalDamageBonus scales only the 50% magic critical bonus by +25%, so a magic crit of 1.50x becomes 1.625x (ratio 1.625 / 1.50 = 1.083333). Reliquary of the Lost 500631 (CasterAuraSpell Reaped Soul 500363, set before every cast) launches its bolts over 5000 ms (AscensionReaperReliquary.cpp:12-35); critical Soul Bolt hits at the dummy held at 15% health, spell crits forced in both arms, 823764 against partial resists."
     },
     {
       "spell": 803995,
