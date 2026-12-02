@@ -29689,6 +29689,123 @@
       "wait_ms": 500,
       "expire_ms": 1000,
       "observe_source": "Hunter's Sight 561022 with Aspect of the Huntress 805356 (owner ruling Q-sc-2 A, 2026-12-02: the server keeps +3 hit): Refresh() runs every 250 ms and holds Coalesce Mana 561096 with amounts {3, 3} while the player has both 561022 and 805356 (AscensionStarcaller.cpp:338); AscensionStarcallerContracts.cpp:207-221 gives 561096 SPELL_AURA_MOD_HIT_CHANCE and SPELL_AURA_MOD_SPELL_HIT_CHANCE, BasePoints 2 + DieSides 1 = +3. Both phases set Aspect of the Huntress 805356 and run with melee_hit_rating 0 (this entry only, so the 10000 reference rating does not hide the hit chance); the talent is learned between the phases and the expire wait of 1000 ms covers four Refresh ticks. Reading: m_modMeleeHitChance (melee_hit_chance) after one swing interval of each phase: 0 without the talent (rating 0, no other hit source) and +3 with it, which also proves that no other hit source survives the override (Asteroid Belt Intellect hit rating included). Tolerance 0.01."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 806816,
+      "quote": "Attack with celestial fervor, dealing $s2% Weapon Damage",
+      "trigger_spell": 806816,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "weapon_set": "Warden fixed",
+      "cast_power": 2000,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "wait_ms": 1500,
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "name": "Warden's Blade (200% Weapon Damage on the creature dummy: (40 + 107 / 14 x 3.3 + 1) x 2 reduced by its armor 528)",
+      "variant": "weapon_damage",
+      "label_suffix": "weapon_damage",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 806816,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 121,
+      "tolerance": 1,
+      "observe_source": "Warden's Blade 806816 Effect[0] SPELL_EFFECT_NORMALIZED_WEAPON_DMG (BasePoints 0 + DieSides 1 = 1 flat), Effect[1] SPELL_EFFECT_WEAPON_PERCENT_DAMAGE BasePoints 199 + 1 = 200 ($s2), SchoolMask 1 (physical), no Aspect on the caster so no triggered effect. Fixture weapon chosen for determinism (the Warden fixed staff 600071, 40-40, speed 3000 ms, normalized speed 3.3, as the Pulverizing int_stack entry): the roll is one number. Thundering Strikes 16255 at -100 percent crit: no critical. Expected: weapon roll 40 + attack power 107 / 14 x 3.3 = 65.2 (65), plus the flat 1, times 200 percent = 132 (hits.py script_flat_then_percent_model order: percent after the flat), times 1 - armor_reduction(528, 60, 60) = 0.91241 (mitigation.py: armor / (85 x level + 400), then ratio / (1 + ratio)) = 120.4, 121 (the engine rounds the armor-reduced amount up); nothing is cast in the before phase: 0."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 806816,
+      "quote": "Attack with celestial fervor, dealing $s2% Weapon Damage",
+      "trigger_spell": 806816,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "weapon_set": "Warden fixed",
+      "cast_power": 2000,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "wait_ms": 500,
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "name": "Warden's Blade (precondition: attack power 107 with the fixed staff)",
+      "variant": "weapon_damage_ap",
+      "label_suffix": "weapon_damage_ap",
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 107,
+      "expected": 107,
+      "tolerance": 1,
+      "observe_source": "Precondition read of weapon_damage: the caster's attack power with the fixed staff and the no-crit aura (reference stats 107)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 806816,
+      "quote": "Attack with celestial fervor, dealing $s2% Weapon Damage",
+      "trigger_spell": 806816,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "weapon_set": "Warden fixed",
+      "cast_power": 2000,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "wait_ms": 500,
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "name": "Warden's Blade (precondition: armor 528 of the creature dummy)",
+      "variant": "weapon_damage_armor",
+      "label_suffix": "weapon_damage_armor",
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 528,
+      "expected": 528,
+      "tolerance": 1,
+      "observe_source": "Precondition read of weapon_damage: the armor of the creature dummy (entry 36), 528 (mitigation.REFERENCE_TARGET)."
     }
   ],
   "player_observations": [],
