@@ -1,12 +1,11 @@
 -- Vaults of the Inquisition: the ladder below the drop in the Darkcandle Galleries had a Rope that took a player back
 -- up (#14522). It uses the Rope template 2300696 (Ascension's rope display, no spawn yet); positions taken in game.
--- The rope model hangs below its origin, so the spawn sits above the floor for the rope to reach it.
 -- Using it casts Ascension's Rope 1 (992706, jump to a database position) on the player.
 UPDATE `gameobject_template` SET `AIName` = 'SmartGameObjectAI', `size` = 0.85 WHERE `entry` = 2300696;
 
 DELETE FROM `gameobject` WHERE `guid` = 9360052;
 INSERT INTO `gameobject` (`guid`, `id`, `map`, `zoneId`, `areaId`, `spawnMask`, `phaseMask`, `position_x`, `position_y`, `position_z`, `orientation`, `rotation0`, `rotation1`, `rotation2`, `rotation3`, `spawntimesecs`, `animprogress`, `state`) VALUES
-(9360052, 2300696, 936, 0, 0, 7, 1, -6798.786, -5968.289, 160.2, 4.333, 0, 0, 0.827754, -0.561091, 0, 255, 1);
+(9360052, 2300696, 936, 0, 0, 7, 1, -6798.79, -5968.29, 153.1, 4.333, 0, 0, 0.827754, -0.561091, 0, 255, 1);
 
 DELETE FROM `spell_target_position` WHERE `ID` = 992706 AND `EffectIndex` = 0;
 INSERT INTO `spell_target_position` (`ID`, `EffectIndex`, `MapID`, `PositionX`, `PositionY`, `PositionZ`, `Orientation`) VALUES
