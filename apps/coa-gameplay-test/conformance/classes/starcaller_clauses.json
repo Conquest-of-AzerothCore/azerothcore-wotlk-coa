@@ -113,10 +113,20 @@
     "clause": "Every 10th Scattered Star consumed now launches a comet at an enemy dealing ${$520422m1+$520422ppl1+$spa*0.3} Arcane damage to $520422i enemies within $520422a3 yds.",
     "labels": [
       "300252 effect_value 520422e0 #0",
-      "300252 effect_value #1",
-      "300252 effect_radius 520422e2 #2"
+      "300252 behaviour_metric_delta comet_dmg_sp0",
+      "300252 behaviour_metric_delta comet_dmg_sp",
+      "300252 behaviour_metric_delta comet_primary",
+      "300252 behaviour_metric_delta comet_in4",
+      "300252 behaviour_metric_delta comet_out8",
+      "300252 behaviour_metric_delta comet_dist4",
+      "300252 behaviour_metric_delta comet_dist8"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Counted pair k2 of lot X pass 3 (two runs, exit 0, no flip, server build of the lot branch, behaviour labels ok in both): behaviour_metric_delta comet_dmg_sp0 (ok): 504.0 / 504.0 against 504.0; behaviour_metric_delta comet_dmg_sp (ok): 6504.0 / 6504.0 against 6504.0; behaviour_metric_delta comet_primary (ok): 1.0 / 1.0 against 1.0; behaviour_metric_delta comet_in4 (ok): 1.0 / 1.0 against 1.0; behaviour_metric_delta comet_out8 (ok): 0.0 / 0.0 against 0.0; behaviour_metric_delta comet_dist4 (ok): 4.0 / 4.0 against 4.0; behaviour_metric_delta comet_dist8 (ok): 8.0 / 8.0 against 8.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit. Row note: Cycle 3: the value label of the formula token is unmodelled; comet_dmg_sp0 / comet_dmg_sp read the comet damage 504 at 0 and 6504 at 20000 spell power (500 + 2 x 2 levels, slope 0.3). The radius label reads an effect the class contract removes (value scenario fails); a real cast of the comet 520422 hits the target and an enemy 4 yd from it, not an enemy 8 yd from it (radius 5 yd: SpellRadius 8 = 5, $520422a3; the first note said 8 yd, that is the index; the edge adds the target reach: hit at 6 yd, not at 7). Live tiers differ from the server: fix-notes/second-moon-two-damage-tiers-live.md.",
+    "dropped_labels": [
+      "300252 effect_radius 520422e2 #2",
+      "300252 effect_value #1"
+    ]
   },
   {
     "spell": 301225,
@@ -279,9 +289,11 @@
     "spell": 301236,
     "clause": "Increases the movement slowing effect of Aspect of the Cosmos by $s1% per stack.",
     "labels": [
-      "301236 effect_value e0 #0"
+      "301236 effect_value e0 #0",
+      "301236 behaviour_metric_delta cosmos_slow"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "cosmos_slow: six forced swings leave 2 stacks of the Cosmos slow 801124 (-20% each) on the dummy: its run speed rate reads 0.6 x its own base rate 1.14286 (creature_template speed_run default) without Moon Runner and 0.5 x 1.14286 with it (-25% per stack: 301236 Effect[0] SPELLMOD_EFFECT2 -5). Cycle 2 pass 4, counted pair p01 (two runs, exit 0, no flip, lot build): behaviour_metric_delta cosmos_slow: 0.5714300274848938 / 0.5714300274848938 against 0.571429."
   },
   {
     "spell": 500205,
@@ -620,17 +632,23 @@
     "spell": 520481,
     "clause": "dealing ${$805548m1*$<scalingbp>+$spa*0.081429+$RAP*0.03} Arcane damage.",
     "labels": [
-      "520481 effect_value 805548e0 #2"
+      "520481 effect_value 805548e0 #2",
+      "520481 behaviour_metric_delta explosion_sp",
+      "520481 behaviour_metric_delta explosion_rap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "explosion_sp: the explosion 805548 (cast by a Huntress Shot while 520481 is on the caster) gains 0.081429 x 20000 = 1628.58 with +20000 spell power; explosion_rap: it gains 0.03 x 1000 = 30 with +1000 ranged attack power (StarcallerCoefficients {805548, 0, 0.081429, 0, 0.03}); the before reading is the explosion at the reference stats (31). Cycle 2 pass 4, counted pair p01 (two runs, exit 0, no flip, lot build): behaviour_metric_delta explosion_sp: 1628.0 / 1628.0 against 1628.58; behaviour_metric_delta explosion_rap: 30.0 / 30.0 against 30.0."
   },
   {
     "spell": 520481,
     "clause": "Damage dealt by Starcall reduces the cooldown of this ability by $/1000;524640s1 sec.",
     "labels": [
-      "520481 effect_value 524640e0 #3"
+      "520481 effect_value 524640e0 #3",
+      "520481 behaviour_metric_delta cooldown_cut",
+      "520481 behaviour_metric_delta cooldown_cut_control"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "cooldown_cut: a real Arrows In The Night, a real Starcall at the dummy 1500 ms later, and a second Arrows In The Night 58500 ms after the first (cooldown left running) goes through: 60000 - 2000 (524640 Effect[0], BasePoints -2001 + 1) = 58000 ms; cooldown_cut_control: with no Starcall the same attempt is refused SPELL_FAILED_NOT_READY (67). Cycle 2 pass 4, counted pair p01 (two runs, exit 0, no flip, lot build): behaviour_metric_delta cooldown_cut: 0.0 / 0.0 against 0.0; behaviour_metric_delta cooldown_cut_control: 67.0 / 67.0 against 67.0."
   },
   {
     "spell": 520482,
@@ -712,9 +730,11 @@
     "clause": "and restores $804994s2% maximum mana for each Scattered Star.",
     "labels": [
       "520739 effect_value 804994e1 #3",
-      "520739 behaviour_metric_delta mana_per_star"
+      "520739 behaviour_metric_delta mana_per_star",
+      "520739 behaviour_metric_delta mana_per_star_count"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "M-15 G4: the number of gains per cast of the 8 percent generator. mana_per_star_count: one real Trueshot cast with three stars set on the dummy: three energize events of 804994 (one per star, 205 each, total 615); the total (mana_per_star, 615) was already counted. Consume() energizes once per consumed star (AscensionStarcaller.cpp:233). Cycle 2 pass 5, counted pair r01 (two runs, exit 0, no flip, lot build): behaviour_metric_delta mana_per_star_count: 3.0 / 3.0 against 3.0."
   },
   {
     "spell": 520869,
@@ -733,10 +753,11 @@
     "clause": "Moon Arrow restores an additional $s1% of your maximum mana.",
     "labels": [
       "524638 effect_value e0 #0",
-      "524638 behaviour_metric_delta mana_extra"
+      "524638 behaviour_metric_delta mana_extra",
+      "524638 behaviour_metric_delta mana_extra_count"
     ],
     "kind": "claim",
-    "reason": "Moon Arrow with 524638 energizes 358 mana through 804096 (14% of the 2564 reference maximum mana, 358.96) against 256 without (10%, the mana_pct entry of 803925): 4 more percent. Cycle 2 pass 2, counted pair g05 (two runs, no flip, server build of the lot branch, behaviour labels ok in both): behaviour_metric_delta mana_extra: 358.0 / 358.0 against 358.0."
+    "reason": "M-15 G4: mana_extra_count reads one energize event of 804096 for the Moon Arrow cast under Ishnu-alah (the additional 4 percent raises that event, 358 in total, mana_extra). Cycle 2 pass 5, counted pair r01 (two runs, exit 0, no flip, lot build): behaviour_metric_delta mana_extra_count: 1.0 / 1.0 against 1.0."
   },
   {
     "spell": 524638,
@@ -782,8 +803,12 @@
   {
     "spell": 524643,
     "clause": "While on the saber, casting does not dismount you and you may cast offensive spells while moving.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "524643 behaviour_metric_delta saber_moving_cast",
+      "524643 behaviour_metric_delta saber_mount_control"
+    ],
+    "kind": "claim",
+    "reason": "saber_moving_cast: Starfire Shot (3000 ms cast) started while moving is refused SPELL_FAILED_MOVING (51) without the saber and accepted (0) after a real Huntress Saber, whose aura 704772 is still on the caster after the cast; saber_mount_control: an ordinary mount (458) refuses an instant Lunar Lance with SPELL_FAILED_NOT_MOUNTED (64) in both phases. Cycle 2 pass 4, counted pair p01 (two runs, exit 0, no flip, lot build): behaviour_metric_delta saber_moving_cast: 0.0 / 0.0 against 0.0; behaviour_metric_delta saber_mount_control: 64.0 / 64.0 against 64.0."
   },
   {
     "spell": 536216,
@@ -1030,11 +1055,14 @@
     "clause": "Fire a star-infused arrow hitting enemies in a line, dealing $s3% Ranged Weapon Damage plus ${$POWER1*.45} Arcane damage, scaling with maximum mana and applying Scattered Stars to them.",
     "labels": [
       "563725 effect_value e2 #0",
-      "563725 effect_value #1",
-      "563725 behaviour_metric_delta power1_hit"
+      "563725 behaviour_metric_delta power1_hit",
+      "563725 behaviour_metric_delta apply_star"
     ],
     "kind": "claim",
-    "reason": "power1_hit: a real Arrow of the Goddess hit with the fixed-damage bow gains 4601 with +10000 maximum mana against 0.45 x 10000 = 4500, +2.2%: inside the 5% band (G-19). The $s3% weapon part is not read by this entry. Cycle 2 pass 3, counted pair k02 (two runs, no flip, server build of the lot branch, behaviour labels ok in both): behaviour_metric_delta power1_hit: 4601.0 / 4601.0 against 4500.0."
+    "reason": "M-15 S1: apply_star (a real Arrow of the Goddess at the dummy reads 0 Scattered Stars before and 1 after) is linked to the clause: the arrow's star application half. power1_hit (the POWER1 term, +2.2 percent inside the 5 percent band) stays the pass 3 label. The $s3% (400 percent) Ranged Weapon Damage part is read by no behaviour label: it has the data label e2 only. Pass 5 also repaired the data readback 563725 behaviour_cast_applies_aura star_duration (it alerted at 0 ms because the read came before the 2000 ms ranged-slot cast ended): the entry now carries ranged_slot_cast with read_after_ms 2800 (T4-1 shape), both runs ok (29838 ms) with the expiry pair. Cycle 2 pass 5, counted pair r01 (two runs, exit 0, no flip, lot build): behaviour_metric_delta apply_star: 1.0 / 1.0 against 1.0.",
+    "dropped_labels": [
+      "563725 effect_value #1"
+    ]
   },
   {
     "spell": 563725,
@@ -1155,9 +1183,13 @@
     "clause": "Increases the effectiveness of your Aspects by $s1%",
     "labels": [
       "572416 effect_value e0 #0",
-      "572416 behaviour_metric_delta effectiveness"
+      "572416 behaviour_metric_delta strike_effectiveness"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Status 2, G-44 text-align (mentor M14-1, Q-w-1 option a): the strike of Aspect of the Stars reads 63 per hit in all four runs of lot W pass 2 (control 38 without the passive), the DBC value as the stock engine applies it: aura 231 amount 31 takes SPELLMOD_ALL_EFFECTS in CalcValue, the triggered 800507 takes it again in its own CalcValue, SPELLMOD_DAMAGE applies once (31 -> 37 -> trunc((37 + 7.49) x 1.2) = 53 -> 63); the tooltip text would give 46.19. The spell_modifier read of effectiveness (1200 / 1100) is a read-back of the first modifier alone and is replaced by the strike read. Client text follow-up in text-align.md.",
+    "dropped_labels": [
+      "572416 behaviour_metric_delta effectiveness"
+    ]
   },
   {
     "spell": 572416,
@@ -1312,10 +1344,11 @@
     "labels": [
       "574348 effect_value e1 #0",
       "574348 behaviour_metric_delta mana_effectiveness",
-      "574348 behaviour_hit_ratio star_damage_effectiveness"
+      "574348 behaviour_hit_ratio star_damage_effectiveness",
+      "574348 behaviour_metric_delta mana_effectiveness_count"
     ],
     "kind": "claim",
-    "reason": "Counted pair f01 (two runs, no flip, server build of the lot branch, behaviour labels ok in both): mana_effectiveness: 492.0 / 492.0 against 492.0; star_damage_effectiveness: 39.448579735975066 / 39.507227273742764 against 39.99999999999999. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit. "
+    "reason": "M-15 G4: mana_effectiveness_count reads the energize events of 804994 of the entry's two casts (cumulative, one star each): 1 before the learn (205) and 2 after (205 + 287), the second cast giving one event of 287 = 205 x 1.4. The totals (205 then 492) and the damage ratio (star_damage_effectiveness) are the pass 1 labels. Cycle 2 pass 5, counted pair r01 (two runs, exit 0, no flip, lot build): behaviour_metric_delta mana_effectiveness_count: 2.0 / 2.0 against 2.0."
   },
   {
     "spell": 574349,
@@ -1587,9 +1620,13 @@
     "spell": 680215,
     "clause": "After using Shooting Star, your next Celestial Strike, Starsunder or auto attack ends the effect to deal ${$805006m1*$<scalingbp>+$SP*0.2875+$AP*0.05} Arcane damage, increased based on distance travelled.",
     "labels": [
-      "680215 effect_value 805006e0 #0"
+      "680215 effect_value 805006e0 #0",
+      "680215 behaviour_metric_delta charge_stacks_0",
+      "680215 behaviour_metric_delta charge_stacks_0_sp",
+      "680215 behaviour_metric_delta charge_stacks_10_sp"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Mentor M15-1: the 7.4x reads of pass 3 were a fixture effect (the Shooting Star damage aura 804996, +15% per stack, stayed up from the sprints of both phases). The DBC delivers \"increased based on distance travelled\" in 804996 (502297 Effect[1] triggers it every 200 ms; 804996 Effect[1] ADD_PCT_MODIFIER +15 per stack on 805006 only, StackAmount 120). Counted arms at distance 0 with the stacks set exactly: the base hit (450 to 479 times the level 60 scaling base plus 0.05 attack power), the 0.2875 spell power slope at 20000 spell power, and 10 stacks = 2.5 times the hit. The extra 1 + distance / 100 factor of the class code has no DBC or text source and goes to the owner (Q-sc-6); the data label stays as the $m1 read."
   },
   {
     "spell": 680589,
@@ -1804,7 +1841,9 @@
     "spell": 681545,
     "clause": "Consuming a Scattered Star reduces the remaining cooldown of Fan of Knives by $/1000;504024s2 sec.",
     "labels": [
-      "681545 effect_value 504024e1 #1"
+      "681545 effect_value 504024e1 #1",
+      "681545 behaviour_metric_delta star_cd_bound",
+      "681545 behaviour_metric_delta star_cd_open"
     ],
     "kind": "claim",
     "no_behaviour_route": {
@@ -1819,7 +1858,8 @@
           "report": ".agents/plans/starcaller-conformance/c2/lot-w/progress.md (Pass 2): second design, read in docs/behaviour-scenarios.md (Cost-gate scenarios, after_casts) and not run: an after cast that is not the entry's own spell is learned at the start and cast in the without arm, so the control and the treatment cannot differ by the dummy's star; cooldown_ms reads are read-backs (data)."
         }
       ]
-    }
+    },
+    "reason": "Second design (mentor M14-2, not a cost_gate): the consume by a real Umbral Blade after a real Fan of Knives, read as cast_failure attempts of Fan of Knives bracketing the cut cooldown end (2000 +- 250 ms of 15000), the treatment phase only casting the Umbral Blade (the shape of the Starburst star_cd_open / star_cd_bound of lot X)."
   },
   {
     "spell": 681545,
@@ -1871,9 +1911,14 @@
     "spell": 681565,
     "clause": "Each additional enemy beyond the first takes ${($f1-1)*100* -1}% less damage.",
     "labels": [
-      "681565 effect_value #1"
+      "681565 behaviour_metric_delta falloff_two",
+      "681565 behaviour_metric_delta falloff_three"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "The data label (681565 effect_value #1: unmodelled, the ${($f1-1)*100* -1} token has no reading in C0) is dropped; the behaviour entries measure the clause itself. Counted chain reads (M14-3, G-44: the DBC multiplier 0.8 per jump as the engine applies it): the total of 574165 over two and over three dummies at 20000 spell power against 1.8 and 2.44 times the one-dummy hit of damage_sp.",
+    "dropped_labels": [
+      "681565 effect_value #1"
+    ]
   },
   {
     "spell": 680705,
@@ -2135,7 +2180,8 @@
     "clause": "and increases the chance to trigger Warden's Blade by $s2%.",
     "labels": [
       "680771 effect_value e1 #1",
-      "680771 behaviour_metric_delta trigger_chance"
+      "680771 behaviour_metric_delta trigger_chance",
+      "680771 behaviour_metric_delta certain_rate"
     ],
     "kind": "claim",
     "no_behaviour_route": {
@@ -2150,7 +2196,8 @@
           "report": ".agents/plans/starcaller-conformance/c2/lot-w/progress.md (Pass 2): second design, on paper: the chain-aware flat_chance_rate read that proved the 40% base (claim 434) cannot state 100%, and a ratio of Warden's Blade casts to critical events (ratio_to_metric reads one metric, the denominator is a sum of two streams) has no kind; tool request: flat_chance_rate with a certain chance (every trial must produce its events)."
         }
       ]
-    }
+    },
+    "reason": "Row 188 (T7-4, ADR 1467): the stated +60 on the 40% base of Shadowsong's Mandate is a certain proc, read as every critical strike (trial: a critical hit of Sentinel Glaive 800506 or of the Warden's Blade 805508 it triggers) having its Warden's Blade cast 805508: all trials with their event, pooled Wilson 99% lower bound above 0.97 (G-19 band of the +60), natural criticals at melee_crit_rating 300 (no forced crit: it would chain), control without the talents: trials and no event. The 40% base is row 434 (mandate_rate)."
   },
   {
     "spell": 680773,
@@ -2193,9 +2240,14 @@
     "spell": 680777,
     "clause": "Increases the damage of Aspect of the Warden by ${$POWER1*0.01}, scaling with maximum mana.",
     "labels": [
-      "680777 effect_value #0"
+      "680777 behaviour_metric_delta power1_hit",
+      "680777 behaviour_metric_delta power1_control"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "The data label (680777 effect_value #0: unmodelled, $POWER1 has no reading in C0) is dropped; the behaviour entries measure the clause itself. Counted pair (M14-3): +10000 maximum mana (QA Test 10040) against the base maximum mana on a fixed-damage bow Auto Shot, per-hit maximum of the Aspect of the Warden copy 801129: +100 with the passive and +0 without it.",
+    "dropped_labels": [
+      "680777 effect_value #0"
+    ]
   },
   {
     "spell": 680779,
@@ -2487,9 +2539,13 @@
     "clause": "Increases the effectiveness of your Aspects by $s1%",
     "labels": [
       "704389 effect_value e0 #0",
-      "704389 behaviour_metric_delta effectiveness"
+      "704389 behaviour_metric_delta strike_effectiveness"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Status 2, G-44 text-align (mentor M14-1, Q-w-1 option a): the strike of Aspect of the Stars reads 49 per hit in all four runs of lot W pass 2 (control 38 without the passive), the DBC value as the stock engine applies it: aura 231 amount 31 takes SPELLMOD_ALL_EFFECTS in CalcValue, the triggered 800507 takes it again in its own CalcValue, SPELLMOD_DAMAGE applies once (31 -> 34 -> 45 -> 49); the tooltip text would give 42.34. The spell_modifier read of effectiveness (1200 / 1100) is a read-back of the first modifier alone and is replaced by the strike read. Client text follow-up in text-align.md.",
+    "dropped_labels": [
+      "704389 behaviour_metric_delta effectiveness"
+    ]
   },
   {
     "spell": 704389,
@@ -2567,39 +2623,57 @@
   {
     "spell": 704739,
     "clause": "Every 3rd Starfire Shot transforms your next Starfire Shot into Starfire Barrage.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "704739 behaviour_metric_delta barrage_counter"
+    ],
+    "kind": "claim",
+    "reason": "barrage_counter: three real Starfire Shots 804469 (a star on the dummy before the first, a real Starcall before each of the next two); the temporary replacement of the learned rank reads 802682 (Starfire Barrage) only with 704739 learned and the rank itself in the control phase (Replace() sets it on every learned spell named like 801978). Cycle 2 pass 4, counted pair p01 (two runs, exit 0, no flip, lot build): behaviour_metric_delta barrage_counter: 802682.0 / 802682.0 against 802682.0."
   },
   {
     "spell": 704739,
     "clause": "Fire an enchanted arrow, dealing $s2% Ranged Weapon Damage plus ${$803264m1+$spa*0.4} Arcane damage on impact,",
     "labels": [
       "704739 effect_value 802682e1 #0",
-      "704739 effect_value 803264e0 #1"
+      "704739 effect_value 803264e0 #1",
+      "704739 behaviour_metric_delta barrage_impact_sp"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "barrage_impact_sp: the impact hit of a real Starfire Barrage with the fixed-damage bow gains 0.4 x 20000 = 8000 with +20000 spell power (StarcallerCoefficients {802682, 0, 0.4}); it reads about +2.2% above that, the same steady excess as the maximum-mana reads (mentor M13-3), inside the 5% band (G-19). Cycle 2 pass 4, counted pair p01 (two runs, exit 0, no flip, lot build): behaviour_metric_delta barrage_impact_sp: 8180.0 / 8180.0 against 8000.0."
   },
   {
     "spell": 704739,
     "clause": "and an additional ${$803264m1+$spa*.075} Arcane damage that applies a Scattered Star every $803264T1 sec for $803264d.",
     "labels": [
       "704739 effect_value 803264e0 #2",
-      "704739 aura_amplitude_ms #3",
-      "704739 spell_duration 803264 #4"
+      "704739 spell_duration 803264 #4",
+      "704739 behaviour_metric_delta barrage_dot",
+      "704739 behaviour_metric_delta barrage_dot_sp",
+      "704739 behaviour_metric_delta barrage_star_count"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "M-15 S4: the stars applied by the periodic part. barrage_star_count: one real Starfire Barrage reads 0 applications of Scattered Stars 804378 on the dummy before and exactly 6 after, one per 500 ms tick of 803264 over its 3000 ms (Stars() on every tick, AscensionStarcallerMechanics.cpp:33-39), none from the impact. The six ticks (barrage_dot) and the spell power part (barrage_dot_sp, +1500) are the pass 4 labels. Cycle 2 pass 5, counted pair r01 (two runs, exit 0, no flip, lot build): behaviour_metric_delta barrage_star_count: 6.0 / 6.0 against 6.0.",
+    "dropped_labels": [
+      "704739 aura_amplitude_ms #3"
+    ]
   },
   {
     "spell": 704739,
     "clause": "Scales with modifiers to Starfire Shot.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "706572 behaviour_hit_ratio crit_barrage"
+    ],
+    "kind": "claim",
+    "reason": "M-15 / row 230. Starfire Barrage 802682 carries SpellFamilyFlags 2048 / 512 / 0 and Starfire Shot 2048 / 0 / 0: every Starfire Shot modifier whose class mask holds 2048 reaches it (scan of Spell.dbc, family 32, auras 107 / 108 on word 0 bit 2048: Celestial Prowess 561206 / 561344 critical chance, Tyrande's Vigilance 680801 cast time, Tyrande's Guidance 706572 critical damage, the range passives 801975 / 805527 / 807965; no plain damage percent modifier exists). crit_barrage reads the critical damage one: forced weapon critical hits of Starfire Barrage with Barrage 572319 on the caster and 706572 learned against without it, +7.38 percent / +7.7 percent against the stated +7.5 percent of the engine reading of Q-r1b-1 (the reading judged for Starfire Shot by crit_starfire, 706572 clause). One representative modifier of the family is measured; the cast time and critical chance ones are not read on Barrage. Cycle 2 pass 5, counted pair r01 (two runs, exit 0, no flip, lot build): behaviour_hit_ratio crit_barrage: 7.381036228375226 / 7.434748220405996 against 7.499999999999996."
   },
   {
     "spell": 704739,
     "clause": "Usable while moving.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "704739 behaviour_metric_delta barrage_moving",
+      "704739 behaviour_metric_delta barrage_moving_control"
+    ],
+    "kind": "claim",
+    "reason": "barrage_moving: a real Starfire Barrage (572319 on the caster) starts while the caster moves forward with no failure (0); barrage_moving_control: Starfire Shot 804469 started the same way is refused SPELL_FAILED_MOVING (51). Cycle 2 pass 4, counted pair p01 (two runs, exit 0, no flip, lot build): behaviour_metric_delta barrage_moving: 0.0 / 0.0 against 0.0; behaviour_metric_delta barrage_moving_control: 51.0 / 51.0 against 51.0."
   },
   {
     "spell": 704740,
@@ -2741,9 +2815,13 @@
     "spell": 704765,
     "clause": "Every 8th Scattered Star you consume increases the damage of your next Starcall by $707425s1%.",
     "labels": [
-      "704765 effect_value 707425e0 #0"
+      "704765 effect_value 707425e0 #0",
+      "704765 behaviour_metric_delta cascade_aura",
+      "704765 behaviour_metric_delta cascade_seven",
+      "704765 behaviour_metric_delta cascade_damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "cascade_aura: a real Lunar Lance consumes 4 stars, four real Starcalls apply 4 more and a second Lunar Lance consumes them: the 8th consumed star puts Cascade 707425 on the caster (0 after 7 stars: cascade_seven, and 0 without 704765); cascade_damage: with 707425 on the caster a Starcall hit gains 0.5 x 7104.5 = 3570 (+20000 spell power in both phases, die range 3482..3658): the +50% of 707425 Effect[0]. Cycle 2 pass 4, counted pair p01 (two runs, exit 0, no flip, lot build): behaviour_metric_delta cascade_aura: 1.0 / 1.0 against 1.0; behaviour_metric_delta cascade_seven: 0.0 / 0.0 against 0.0; behaviour_metric_delta cascade_damage: 3606.0 / 3514.0 against 3570.0."
   },
   {
     "spell": 704766,
@@ -2781,9 +2859,12 @@
     "spell": 704771,
     "clause": "Increases the range of Starshatter by $s1 yds.",
     "labels": [
-      "704771 effect_value e0 #0"
+      "704771 effect_value e0 #0",
+      "704771 behaviour_metric_delta range_extended",
+      "704771 behaviour_metric_delta range_capped"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "range_extended: the aura script aura_ascension_starcaller_shattered_stars casts one more explosion 707725 (a persistent area of radius 4 yd) at the 25 yd length of Starshatter (801135 Effect[0] SpellRadius 212) plus the talent's 10 yd, on the last tick; a dummy 35 yd away takes a Scattered Star only with 704771 (0 stars without, 1 with), range_capped: a dummy 42 yd away (beyond 35 + 4 yd) takes none with or without it. The regular explosions reach 25 + 4 = 29 yd. Cycle 2 pass 4, counted pair p01 (two runs, exit 0, no flip, lot build): behaviour_metric_delta range_extended: 1.0 / 1.0 against 1.0; behaviour_metric_delta range_capped: 0.0 / 0.0 against 0.0."
   },
   {
     "spell": 704774,
@@ -3088,9 +3169,11 @@
     "spell": 706230,
     "clause": "dealing ${$504002m1*$<scalingbp>+$spa*0.135} Arcane damage to nearby enemies.",
     "labels": [
-      "706230 effect_value 504002e0 #1"
+      "706230 effect_value 504002e0 #1",
+      "706230 behaviour_metric_delta wisp_sp"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "wisp_sp: with the roll of 706230 forced, a real Starfire Shot consumes a star, the star hit launches the Unleashed Wisp 504002, and the Wisp gains 0.135 x 20000 = 2700 with +20000 spell power (StarcallerCoefficients {504002, 0, 0.135}). Cycle 2 pass 4, counted pair p01 (two runs, exit 0, no flip, lot build): behaviour_metric_delta wisp_sp: 2700.0 / 2700.0 against 2700.0."
   },
   {
     "spell": 706232,
@@ -3286,8 +3369,14 @@
   {
     "spell": 707639,
     "clause": "Huntress Shot and Starcall apply an additional stack of Scattered Stars and your ranged ability attack range is increased to 50 yds.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "707639 behaviour_metric_delta extra_star_huntress",
+      "707639 behaviour_metric_delta extra_star_starcall",
+      "707639 behaviour_metric_delta range_extended",
+      "707639 behaviour_metric_delta range_capped"
+    ],
+    "kind": "claim",
+    "reason": "M-15 S5. The clause is the text of Drawstring of Elune 803573 / 801975 (the aura Starfire Power 707639 grants through 807673 on a Starfire Shot proc, 20 percent, judged by starfire_power_rate). 801975 is set on the caster as the precondition fixture (a harness set_aura), the grant chain itself being the starfire_power_rate row. extra_star_huntress: one real Huntress Shot 680589 reads 0 Scattered Stars before (no cast) and 2 after with the aura (the 1 star of the plain hit, proven by apply_star of 680589, plus the additional one: AscensionStarcallerAbilities.cpp:320-321 calls Stars() once more for a hit of the 680220 / 800497 families). extra_star_starcall: the same with Starcall 302569 (2 stars, the plain one proven by star_cap_below of 302569). Range: Huntress Shot has RangeIndex 113 (Hunter Range 30 yd) plus 15 yd of Starcaller Range Passive 805527 (learned at login, AscensionStarcaller.cpp:369); 801975 Effect[1] aura 107 SPELLMOD_RANGE BasePoints 4 + 1 = +5 yd on the class mask of the ranged abilities. range_extended: at 50 yd the cast is refused (97) without the aura and goes through (0) with it; range_capped: at 55 yd it stays refused (97) with the aura, the extension is no larger than stated. Bracket probe (discovery q03): at 47 yd no refusal either way, at 49 and 51 yd refused without and accepted with, at 53 yd refused both ways. Cycle 2 pass 5, counted pair r01 (two runs, exit 0, no flip, lot build): behaviour_metric_delta extra_star_huntress: 2.0 / 2.0 against 2.0; behaviour_metric_delta extra_star_starcall: 2.0 / 2.0 against 2.0; behaviour_metric_delta range_extended: 0.0 / 0.0 against 0.0; behaviour_metric_delta range_capped: 97.0 / 97.0 against 97.0."
   },
   {
     "spell": 707751,
@@ -3300,9 +3389,11 @@
     "spell": 707751,
     "clause": "Increases the critical strike chance and critical damage of Starfire Shot and Trueshot by $s1% against Burning targets.",
     "labels": [
-      "707751 effect_value e0 #0"
+      "707751 effect_value e0 #0",
+      "707751 behaviour_crit_rate burning_starfire_crit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Mentor ruling M13-2: the +18.8 points of passes 2 and 3 were a fixture error, not a server defect. set_aura does not restart a running Immolate, and Immolate 348 lasts 15000 ms against a cycle of at least 6100 ms, so every third cast launched without Burning (2/3 x 25 = 16.7 plus noise). target_auras [[348, 0], [348, 1], [804378, 1]] removes and re-adds Immolate before every cast; Heroic Entrance 949398 stays in both arms so neither share is clamped. Starfire Shot reads +24.69 points in both runs (40000 hits per arm, 99% interval +23.81 to +25.55) against the stated +25 +- 2; the crit chance half of the clause counts. The critical damage half (x1.25 on a critical hit, BurningBonus in OnSpellCalculatedTarget) is measured on the Lunar Lance by 561062 burning_crit_damage (+23.9%) and is not measured for Starfire Shot and Trueshot. Cycle 2 pass 4, counted pair m04 (two runs, exit 0, no flip, lot build): behaviour_crit_rate burning_starfire_crit: 24.685000000000006 / 24.527500000000003 against 25."
   },
   {
     "spell": 707893,
@@ -3452,17 +3543,22 @@
     "spell": 302569,
     "clause": "Blast the target enemy and all enemies near them with lunar fire that deals ${$m1+0+$spa*0.33} Arcane damage, applying Scattered Stars.",
     "labels": [
-      "302569 effect_value e0 #0"
+      "302569 effect_value e0 #0",
+      "302569 behaviour_metric_delta damage_sp"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "damage_sp: a differential read of a real Starcall hit with +20000 spell power (QA Test 10030, amount 20000) against the hit at the reference stats: the gain is 0.33 x 20000 = 6600 (StarcallerCoefficients {302569, 0, 0.33}); the base value and its roll 1..71 cancel (tolerance 140). Cycle 2 pass 4, counted pair p01 (two runs, exit 0, no flip, lot build): behaviour_metric_delta damage_sp: 6562.0 / 6600.0 against 6600.0."
   },
   {
     "spell": 302569,
     "clause": "Consuming a Scattered Star reduces the remaining cooldown by $/1000;504024S1 sec.",
     "labels": [
-      "302569 effect_value 504024e0 #1"
+      "302569 effect_value 504024e0 #1",
+      "302569 behaviour_metric_delta cooldown_cut",
+      "302569 behaviour_metric_delta cooldown_cut_control"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "cooldown_cut: a real Starcall at the dummy, a real Starfire Shot 2600 ms later consumes the star it applied (one star hit 804995), and a second Starcall 13000 ms after the first cast started (cooldown left running) goes through; cooldown_cut_control: with no star consumed the second Starcall at the same time is refused SPELL_FAILED_NOT_READY (67). The cooldown (CategoryRecoveryTime 12000 ms) starts when the 2000 ms cast ends, so it ends at 14000 ms, or 12500 ms after the 1500 ms cut of 504024 Effect[0] (BasePoints -1501 + 1). Cycle 2 pass 4, counted pair p01 (two runs, exit 0, no flip, lot build): behaviour_metric_delta cooldown_cut: 0.0 / 0.0 against 0.0; behaviour_metric_delta cooldown_cut_control: 67.0 / 67.0 against 67.0."
   },
   {
     "spell": 302569,
@@ -3499,17 +3595,27 @@
     "clause": "Seize the tide of the cosmos, slowing the movement speed of all nearby enemies by $802773s1% for $d.",
     "labels": [
       "800501 effect_value 802773e0 #0",
-      "800501 aura_duration_ms #1"
+      "800501 aura_duration_ms #1",
+      "800501 behaviour_metric_delta slow_rate",
+      "800501 behaviour_metric_delta slow_present",
+      "800501 behaviour_metric_delta slow_gone",
+      "800501 behaviour_metric_delta slow_speed"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "M-15 extra-spell row 319. slow_rate: a hostile creature 3 yd from the caster reads run speed rate 1.14286 before (the creature_template default) and 0.57143 one second after a real Stellar Drift 800501, half of it: 802773 Effect[0] aura 33 BasePoints -51 + 1 = -50 percent ($802773s1). slow_present / slow_gone: the slow 802773 is on the creature 2500 ms after the cast and gone 3600 ms after it, bracketing the 3000 ms of $d (DurationIndex 27). The data labels (50 percent, 3000 ms) are unchanged. Cycle 2 pass 5, counted pair r01 (two runs, exit 0, no flip, lot build): behaviour_metric_delta slow_rate: 0.5714300274848938 / 0.5714300274848938 against 0.571429; behaviour_metric_delta slow_present: 1.0 / 1.0 against 1.0; behaviour_metric_delta slow_gone: 0.0 / 0.0 against 0.0. Lot X pass 3 (counted pair k1, two runs, exit 0, no flip, build of the lot branch, labels ok in both) reads the same clause with its own entries, kept beside lot S's: Counted pair k1 of lot X pass 3 (two runs, exit 0, no flip, server build of the lot branch, behaviour labels ok in both): behaviour_metric_delta slow_speed (ok): 0.5 / 0.5 against 0.5; behaviour_metric_delta slow_present (ok): 1.0 / 1.0 against 1.0; behaviour_metric_delta slow_gone (ok): 0.0 / 0.0 against 0.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit. Row note: Cycle 3: run_speed_rate of the creature dummy 4 yd from the caster 1.14286 -> 0.57143 (ratio 0.5 = 1 - 50%), the slow aura 802773 present at 2500 ms and gone at 3600 ms (DurationIndex 27 = 3000 ms). On the merged class file the entries slow_present, slow_gone and knock_early are lot S's versions (the later commit; the creature stands 3 yd from the caster and knock_early counts casts of 800500), so the lot X figures quoted for those three labels belong to its replaced entries; slow_speed and knock_late are lot X's entries."
   },
   {
     "spell": 800501,
     "clause": "After $d, you knock back all nearby enemies a great distance.",
     "labels": [
-      "800501 aura_duration_ms #2"
+      "800501 aura_duration_ms #2",
+      "800501 behaviour_metric_delta knock_early",
+      "800501 behaviour_metric_delta knock_cast",
+      "800501 behaviour_metric_delta knock_distance",
+      "800501 behaviour_metric_delta knock_late"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "M-15 extra-spell row 320. knock_early / knock_cast: the knockback spell 800500 (SPELL_EFFECT_KNOCK_BACK, cast by the periodic tick of Effect[0], amplitude 3000 ms) is cast 0 times 2500 ms after a real cast of Stellar Drift and exactly once 3600 ms after it, so after the 3000 ms of $d. knock_distance: the 2D distance between the caster and the creature reads 3 before and 27.88 yd 6000 ms after, at least 18 against the derived arc of about 24.9 yd (speedXY 24, speedZ 10 from MiscValue 240) plus the 3 yd start. The distance read is a state metric whose promise words do not name a knockback, so it is evidence alongside the counted cast-count pair (tool gap 20: distance_2d promise words are location, hook and pull). Cycle 2 pass 5, counted pair r01 (two runs, exit 0, no flip, lot build): behaviour_metric_delta knock_early: 0.0 / 0.0 against 0.0; behaviour_metric_delta knock_cast: 1.0 / 1.0 against 1.0; behaviour_metric_delta knock_distance: 27.8818359375 / 27.8818359375 against 27.9. Lot X pass 3 (counted pair k1, two runs, exit 0, no flip, build of the lot branch, labels ok in both) reads the same clause with its own entries, kept beside lot S's: Counted pair k1 of lot X pass 3 (two runs, exit 0, no flip, server build of the lot branch, behaviour labels ok in both): behaviour_metric_delta knock_early (ok): 4.0 / 4.0 against 4.0; behaviour_metric_delta knock_late (ok): 18.671875 / 18.4091796875 against 8.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit. Row note: TOOL GAP (T item): distance_2d is promised only by location|hook|pull (coverage.py STATE_PROMISES), so the knock_early / knock_late reads of this clause stay data class: adding knock\\w* to that pattern (a T item) turns them into behaviour. The reads are ok. Row note: the dummy is still 4 yd away at 2500 ms and 18.5 yd away at 3600 ms after the cast (no distance is stated: displacement past the 8 yd area counts), against 4 yd without the cast. Row note:  On the merged class file the entries slow_present, slow_gone and knock_early are lot S's versions (the later commit; the creature stands 3 yd from the caster and knock_early counts casts of 800500), so the lot X figures quoted for those three labels belong to its replaced entries; slow_speed and knock_late are lot X's entries."
   },
   {
     "spell": 800504,
@@ -3593,7 +3699,8 @@
     "spell": 803888,
     "clause": "Melee and ranged auto attacks now have a $h% chance to apply Scattered Stars",
     "labels": [
-      "803888 behaviour_metric_delta aspect_stars_rate"
+      "803888 behaviour_metric_delta aspect_stars_rate",
+      "803888 behaviour_metric_delta star_applied"
     ],
     "kind": "claim",
     "text_source": {
@@ -3871,7 +3978,8 @@
     "labels": [
       "801128 effect_value e0 #1",
       "801128 aura_amount e0 #1",
-      "801128 behaviour_metric_delta aspect_warden_rate"
+      "801128 behaviour_metric_delta aspect_warden_rate",
+      "801128 behaviour_metric_delta star_applied"
     ],
     "kind": "claim",
     "reason": "Data labels not ok in the compare run, replaced by the behaviour labels: 801128 effect_value #0 (unmodelled).",
@@ -3930,9 +4038,12 @@
     "spell": 502339,
     "clause": "Unleash a lunar lance on an enemy, dealing ${$m1+0.35*$spa+0.21*$AP} Spellfire damage$?s560662[ plus Burning them for ${$m2+0.1*$spa+0.05*$AP} every $t2 seconds for $d][].",
     "labels": [
-      "502339 effect_value e0 #0"
+      "502339 effect_value e0 #0",
+      "502339 behaviour_metric_delta damage_sp",
+      "502339 behaviour_metric_delta damage_ap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "damage_sp: a differential read of a real hit with +20000 spell power (QA Test 10030, amount set to 20000) against the hit at the reference stats: the gain is the coefficient 0.35 x 20000 = 7000 (StarcallerCoefficients {502339, 0, 0.35, 0.21}); the base value, its roll and the attack power term cancel. damage_ap: one real hit with the caster holding 20000 more attack power (harness fixture; the amount override of an attack power aura does not take effect, so the fixture is the scenario player) reads 458.5 (BasePoints 437 + a roll 1..42) + 0.21 x 20107 = 4680.97. The Burning half of the clause (the 0.1 / 0.05 periodic part) is not judged here. Cycle 2 pass 4, counted pair p01 (two runs, exit 0, no flip, lot build): behaviour_metric_delta damage_sp: 6997.0 / 6990.0 against 7000.0; behaviour_metric_delta damage_ap: 4661.0 / 4667.0 against 4680.97."
   },
   {
     "spell": 502339,
@@ -3952,9 +4063,11 @@
     "clause": "and restores $804994s2% maximum mana for each Scattered Star.",
     "labels": [
       "502339 effect_value 804994e1 #2",
-      "502339 behaviour_metric_delta mana_per_star"
+      "502339 behaviour_metric_delta mana_per_star",
+      "502339 behaviour_metric_delta mana_per_star_count"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "M-15 G4: the number of gains per cast of the 8 percent generator. mana_per_star_count: one real Lunar Lance cast with three stars set on the dummy: three energize events of 804994 (one per star, 205 each, total 615); the total (mana_per_star, 615) was already counted. Consume() energizes once per consumed star (AscensionStarcaller.cpp:233). Cycle 2 pass 5, counted pair r01 (two runs, exit 0, no flip, lot build): behaviour_metric_delta mana_per_star_count: 3.0 / 3.0 against 3.0."
   },
   {
     "spell": 801134,
@@ -3979,10 +4092,12 @@
     "clause": "Call down the power of the stars, sending forth Elune’s astral light in a line outward from you, stunning enemies struck for $712461d and applying a Scattered Star.",
     "labels": [
       "801135 spell_duration 712461 #0",
-      "801135 behaviour_expiry stun_duration"
+      "801135 behaviour_metric_delta stun_present",
+      "801135 behaviour_metric_delta stun_gone",
+      "801135 behaviour_metric_delta apply_star"
     ],
     "kind": "claim",
-    "reason": "Counted pair fb2 of lot X (two runs, no flip, exit 0, server build of the lot branch, behaviour labels ok in both): behaviour_expiry stun_duration: 1.0 / 1.0 against 1.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit. Row note: The aura is read on the dummy by the expiry pair of the cast (the stun lands from the line of 707724 ticks); the readback label behaviour_cast_applies_aura stun_duration alerts in the pair (a tool bound, the first read happens before the line reaches the dummy) and is not cited."
+    "reason": "Counted pair k1 of lot X pass 3 (two runs, exit 0, no flip, server build of the lot branch, behaviour labels ok in both): behaviour_metric_delta stun_present (ok): 1.0 / 1.0 against 1.0; behaviour_metric_delta stun_gone (ok): 0.0 / 0.0 against 0.0; behaviour_metric_delta apply_star (ok): 1.0 / 1.0 against 1.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit. Row note: Cycle 3: the stun aura 712461 on the dummy present at 4300 ms and gone at 6000 ms after the cast; one Scattered Star on the dummy after one real cast. The cast_applies_aura entry stun_duration (readback alert, the stun lands after the read band; its expiry labels were cited) is removed and replaced by the presence pair."
   },
   {
     "spell": 801143,
@@ -4009,7 +4124,9 @@
     "spell": 801145,
     "clause": "Damaging critical strikes now reduce the cooldown of Warden's Blade by $/1000;680778s1 sec.",
     "labels": [
-      "801145 effect_value 680778e0 #0"
+      "801145 effect_value 680778e0 #0",
+      "801145 behaviour_metric_delta cooldown_cut",
+      "801145 behaviour_metric_delta cooldown_cut_event"
     ],
     "kind": "claim",
     "no_behaviour_route": {
@@ -4024,7 +4141,8 @@
           "report": ".agents/plans/starcaller-conformance/c2/lot-w/progress.md (Pass 2): second design, read and not run: cooldown_tick_cut and cooldown_cut_series judge periodic cuts by an aura (not an event cut), cooldown_clear_time is a minion event cut of a Necromancer shape; none takes a forced critical strike of the caster."
         }
       ]
-    }
+    },
+    "reason": "Second design (mentor M14-2): metric_delta with a forced melee crit rating, the cast of Warden's Blade itself being the damaging critical strike, read as its remaining cooldown (cooldown_cut) and as the cooldown modify event count (cooldown_cut_event); no cost_gate. no_behaviour_route dropped."
   },
   {
     "spell": 801145,
@@ -4075,7 +4193,8 @@
     "clause": "Regenerates $805989s2% maximum mana for each enemy struck.",
     "labels": [
       "802437 effect_value 805989e1 #2",
-      "802437 behaviour_metric_delta mana_per_enemy"
+      "802437 behaviour_metric_delta mana_per_enemy",
+      "802437 behaviour_metric_delta mana_events"
     ],
     "kind": "claim"
   },
@@ -4174,10 +4293,14 @@
     "clause": "The target gains $s2% increased Mana regeneration for $d.",
     "labels": [
       "803617 effect_value e1 #1",
-      "803617 aura_amount e1 #1",
-      "803617 aura_duration_ms #2"
+      "803617 aura_duration_ms #2",
+      "803617 behaviour_cast_combat peaceful aura"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Counted pair k1 of lot X pass 3 (two runs, exit 0, no flip, server build of the lot branch, behaviour labels ok in both): behaviour_cast_combat peaceful aura (ok): 200.0 / 200.0 against 200.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit. Row note: TOOL GAP (T item): the peaceful_resurrect aura claim does not judge the remaining duration (ADR 1446), so the unmodelled duration label stays: a T item, a duration read of the aura after the accepted resurrection. Row note: Cycle 3 (cause found): the value scenario reads aura_amount on the ally before it accepts the resurrection (measured 0 on a dead ally); the peaceful_resurrect aura claim reads the aura and its amount after the accepted resurrection: 200 against 200 (BasePoints 199 + 1). The remaining duration is not judged by that kind (ADR 1446), so the unmodelled duration label stays.",
+    "dropped_labels": [
+      "803617 aura_amount e1 #1"
+    ]
   },
   {
     "spell": 803617,
@@ -4191,9 +4314,13 @@
     "spell": 803925,
     "clause": "Fire an enchanted arrow, dealing ${$m1+0+$SP*0.33+$RAP*0.48+$INT*0.15} Physical damage",
     "labels": [
-      "803925 effect_value e0 #0"
+      "803925 effect_value e0 #0",
+      "803925 behaviour_metric_delta damage_sp",
+      "803925 behaviour_metric_delta damage_rap",
+      "803925 behaviour_metric_delta damage_int"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Ratio of one real hit after to before (the dummy's armor reduces the physical hit by the same factor in both phases, 219 against 239.83 unmitigated, and cancels): damage_sp +20000 spell power (QA Test 10030, amount 20000) 28.52, damage_rap +1000 ranged attack power (QA Test 10031) 3.0014, damage_int +1100 Intellect (QA Test 300103, read back 105 to 1205 by an ally arm) 1.688, each = (239.83 + coefficient x gain) / 239.83 with 239.83 = 202 (BasePoints 201 + 1) + 0.48 x 46 + 0.15 x 105 (StarcallerCoefficients {803925, 0, 0.33, 0, 0.48, 0.15}). Cycle 2 pass 4, counted pair p01 (two runs, exit 0, no flip, lot build): behaviour_metric_delta damage_sp: 28.493150684931507 / 28.493150684931507 against 28.5195; behaviour_metric_delta damage_rap: 3.0 / 3.0 against 3.0014; behaviour_metric_delta damage_int: 1.6849315068493151 / 1.6849315068493151 against 1.688."
   },
   {
     "spell": 803925,
@@ -4202,18 +4329,26 @@
       "803925 effect_value e1 #1",
       "803925 effect_value e2 #2",
       "803925 behaviour_metric_delta mana_pct",
-      "803925 behaviour_metric_delta mana_flat"
+      "803925 behaviour_metric_delta mana_flat",
+      "803925 behaviour_metric_delta mana_pct_count",
+      "803925 behaviour_metric_delta mana_flat_count"
     ],
     "kind": "claim",
-    "reason": "Moon Arrow triggers 804096 (ENERGIZE_PCT, 9 + 1 = 10 percent: 256 of the 2564 reference maximum mana, mana_pct) and 804155 (ENERGIZE, 80 + 1 = 81, mana_flat); the energizes are read per triggered spell. The two data labels were ok in the I-5 audit. Cycle 2 pass 2, counted pair g03 (two runs, no flip, server build of the lot branch, behaviour labels ok in both): behaviour_metric_delta mana_pct: 256.0 / 256.0 against 256.0; behaviour_metric_delta mana_flat: 81.0 / 81.0 against 81.0."
+    "reason": "M-15 G4: mana_pct_count and mana_flat_count read one energize event each per Moon Arrow cast (804096 for the 10 percent, 804155 for the flat 81); the totals (256 and 81) were already counted. Cycle 2 pass 5, counted pair r01 (two runs, exit 0, no flip, lot build): behaviour_metric_delta mana_pct_count: 1.0 / 1.0 against 1.0; behaviour_metric_delta mana_flat_count: 1.0 / 1.0 against 1.0."
   },
   {
     "spell": 803925,
     "clause": "@ext:Scales with ranged attack power, spell power and Intellect.:ext@",
     "labels": [
-      "803925 effect_value #3"
+      "803925 behaviour_metric_delta damage_sp",
+      "803925 behaviour_metric_delta damage_rap",
+      "803925 behaviour_metric_delta damage_int"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "The generated value label 803925 effect_value #3 reads an extension line (@ext) with no number in its text and is unmodelled (no verdict in any run), so it is dropped. The behaviour labels damage_sp, damage_rap and damage_int judge the three scalings the line names (see row 380). Cycle 2 pass 4, counted pair p01 (two runs, exit 0, no flip, lot build): behaviour_metric_delta damage_sp: 28.493150684931507 / 28.493150684931507 against 28.5195; behaviour_metric_delta damage_rap: 3.0 / 3.0 against 3.0014; behaviour_metric_delta damage_int: 1.6849315068493151 / 1.6849315068493151 against 1.688.",
+    "dropped_labels": [
+      "803925 effect_value #3"
+    ]
   },
   {
     "spell": 801975,
@@ -4325,7 +4460,8 @@
     "clause": "and restores $804994s2% maximum mana for each Scattered Star.",
     "labels": [
       "804469 effect_value 804994e1 #3",
-      "804469 behaviour_metric_delta mana_per_star"
+      "804469 behaviour_metric_delta mana_per_star",
+      "804469 behaviour_metric_delta mana_per_star_count"
     ],
     "kind": "claim",
     "text_source": {
@@ -4337,7 +4473,8 @@
       "ruling": null,
       "spell": 804469,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "reason": "M-15 G4: the number of gains per cast of the 8 percent generator. mana_per_star_count: one real Starfire Shot cast with three stars set on the dummy: three energize events of 804994 (one per star, 205 each, total 615); the total (mana_per_star, 615) was already counted. Consume() energizes once per consumed star (AscensionStarcaller.cpp:233). Cycle 2 pass 5, counted pair r01 (two runs, exit 0, no flip, lot build): behaviour_metric_delta mana_per_star_count: 3.0 / 3.0 against 3.0."
   },
   {
     "spell": 575334,
@@ -4666,24 +4803,33 @@
     "clause": "All allied players standing within the well receive $s1% more healing,",
     "labels": [
       "804739 effect_value e0 #1",
-      "804739 aura_amount e0 #1"
+      "804739 aura_amount e0 #1",
+      "804739 behaviour_metric_delta heal_in_zone"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Counted pair k1 of lot X pass 3 (two runs, exit 0, no flip, server build of the lot branch, behaviour labels ok in both): behaviour_metric_delta heal_in_zone (ok): 5301.0 / 5300.0 against 5302.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit. Row note: Cycle 3: heal_in_zone reads Touch of Moonlight 574328 on the caster inside the zone cast at its own position: 5301 / 5302 against 4242 (heal_formula, outside the zone) x 1.25."
   },
   {
     "spell": 804739,
     "clause": "and their mana regeneration is increased by $s3%.",
     "labels": [
       "804739 effect_value e2 #2",
-      "804739 aura_amount e2 #2"
+      "804739 aura_amount e2 #2",
+      "804739 behaviour_metric_delta regen_in_zone"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Counted pair k1 of lot X pass 3 (two runs, exit 0, no flip, server build of the lot branch, behaviour labels ok in both): behaviour_metric_delta regen_in_zone (ok): 2.0 / 2.0 against 2.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit. Row note: Cycle 3: regen_in_zone reads mana_regen (UNIT_FIELD_POWER_REGEN_FLAT_MODIFIER, the spirit regeneration multiplied by aura 110) of the caster: 4.43821 before the cast, 8.87642 inside the zone (ratio 2.0)."
   },
   {
     "spell": 804739,
     "clause": "$?s500206[\r\n\r\nFull Moon: This is instant.\r\n\r\nNew Moon: Triggers a $/1000;800385s1 sec reduced cooldown.][]",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "804739 behaviour_metric_delta full_moon_instant",
+      "804739 behaviour_metric_delta full_moon_control",
+      "804739 behaviour_metric_delta new_moon_cooldown"
+    ],
+    "kind": "claim",
+    "reason": "Counted pair k1 of lot X pass 3 (two runs, exit 0, no flip, server build of the lot branch; alerting: 804739 behaviour_metric_delta new_moon_cooldown): behaviour_metric_delta full_moon_instant (ok): 1.0 / 1.0 against 1.0; behaviour_metric_delta full_moon_control (ok): 0.0 / 0.0 against 0.0; behaviour_metric_delta new_moon_cooldown (alert): 119394.0 / 119402.0 against 89400.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit. Row note: Cycle 3: Full Moon half proven (zone present 600 ms after the cast with Full Moon, absent without it: the 2000 ms cast). New Moon half: the remaining cooldown reads 119397 / 119409 ms after a cast with New Moon 800394 against the 90000 ms the tooltip states (120 s less 30 s of 800385): nothing applies 800385, defect candidate, fix-notes/moonwell-new-moon-cooldown-not-applied.md; the label alerts and is cited as evidence. cooldown_ms is a readback."
   },
   {
     "spell": 805356,
@@ -4691,10 +4837,13 @@
     "labels": [
       "805356 behaviour_metric_delta aspect_huntress_rate",
       "805356 effect_value e0 #1",
-      "805356 aura_amount e0 #1"
+      "805356 aura_amount e0 #1",
+      "805356 behaviour_metric_delta drain_swing",
+      "805356 behaviour_metric_delta drain_amount",
+      "805356 behaviour_metric_delta drain_count"
     ],
     "kind": "claim",
-    "reason": "effect_value #0 is unmodelled for the $h token; the chance is proven by the flat_chance_rate entry aspect_huntress_rate (a counted pair, between-part 99% interval inside the G-19 band, 28854 trials per run, residual flip probability at most 4e-4 per pair; the control without the talent read 0 events in 168 casts). The event is the cast of 805357 (Effect[0] SPELL_EFFECT_POWER_DRAIN) that Aspect() issues with damage / 4 (AscensionStarcaller.cpp:284); the dummy has no mana pool, so the drained amount is not read, only its data labels (25%, ok in the C0 compare, confirmed by the integrator at the re-audit).",
+    "reason": "M-15 G1: the drained amount is read on a mana-bearing target. Twilight Cryomancer 26222 (6229 mana) is hit by one Auto Shot 75 of the caster holding the fixed-damage bow 18482 (106.607-106.607), ranged attack power 20000 (fixture), 823764 and Thundering Strikes 16255 at -100 percent, the Aspect set on the caster with its roll forced (+1000 percent). drain_swing: that one hit deals 1960 after the Aspect's own -25 percent (the same in both runs: no crit, no resist, ranged hit rating 10000). drain_amount: the target's mana reads 6229 before and 5739 after, a drain of 490 = floor(1960 / 4), the 25 percent of the damage dealt ($s1 = 24 + 1; Aspect() issues Copy(805357, damage / 4), AscensionStarcaller.cpp:284), read exactly in both runs (tolerance 25 for the creature's regeneration): the wait of 1700 ms ends before the creature's mana regeneration shows (a wait of 2700 ms read 5756, +17, discovery q01). drain_count: exactly one cast of 805357, the POWER_DRAIN spell, for the one forced proc. The caster gains no mana (805357 states no gain in its text or DBC). The 25 percent of drain_swing is the measured damage of the sister entry in the same configuration, not an independent derivation: the claim is judged by the two entries together (tool gap 19: same_arm_ratio takes a positive gain of the entry's own reading, a drain is a loss). The chance half is proven by aspect_huntress_rate (a counted pair of an earlier pass: 28854 trials per run, between-part 99 percent interval inside the G-19 band), the data labels (25 percent) are unchanged. Cycle 2 pass 5, counted pair r01 (two runs, exit 0, no flip, lot build): behaviour_metric_delta drain_swing: 1960.0 / 1960.0 against 1960.0; behaviour_metric_delta drain_amount: 5739.0 / 5739.0 against 5739.0; behaviour_metric_delta drain_count: 1.0 / 1.0 against 1.0.",
     "dropped_labels": [
       "805356 effect_value #0"
     ]
@@ -4705,24 +4854,30 @@
     "labels": [
       "805356 effect_value e2 #2",
       "805356 aura_amount e2 #2",
-      "805356 behaviour_hit_ratio damage_reduction"
+      "805356 behaviour_hit_ratio damage_reduction",
+      "805356 behaviour_metric_delta star_applied"
     ],
     "kind": "claim",
-    "reason": "A non-critical Huntress Shot deals 0.7497 of its damage with the Aspect on the caster (-25.03%, 99% interval -25.48% to -24.57%, 420 trials per arm) against the stated -25% ($s3 = -26 + 1). Cycle 2 pass 2, counted pair g06 (two runs, no flip, server build of the lot branch, behaviour labels ok in both): behaviour_hit_ratio damage_reduction: -25.199125833077463 / -24.890267348641494 against -25.0."
+    "reason": "M-15 S3: star_applied reads the application half of the clause: the Aspect set by a real cast, its roll forced (+1000 percent), one auto attack swing at the dummy: Scattered Stars 804378 owned by the caster read 0 before the Aspect and 1 after one proc (Aspect() calls Stars(player, target) once per proc, AscensionStarcaller.cpp:263-285; the Aspect's Effect[1] aura 42 names 804378). The cap of 4 is star_cap (rate 805356 clause 'stacking $u times'), the reduction half stays on damage_reduction (-25.03 percent, pass 2). Cycle 2 pass 5, counted pair r01 (two runs, exit 0, no flip, lot build): behaviour_metric_delta star_applied: 1.0 / 1.0 against 1.0."
   },
   {
     "spell": 805356,
     "clause": "Can be consumed by spells to deal additional Arcane Damage.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "805356 behaviour_metric_delta consumable"
+    ],
+    "kind": "claim",
+    "reason": "consumable: a real Aspect of the Huntress with its roll forced, six auto attacks at the dummy in melee reach (the Aspect needs melee or ranged auto attacks; a dummy 20 yd away takes none), then a real Lunar Lance 502339 (refused without a star) consumes the stars the Aspect applied: 804995 star hits on the dummy (one per star), none in the phase without the Aspect. Cycle 2 pass 4, counted pair p01 (two runs, exit 0, no flip, lot build): behaviour_metric_delta consumable: 4.0 / 4.0 against 1.0."
   },
   {
     "spell": 805356,
     "clause": "$?s704797[ and increases your Arcane Damage dealt by $704797s1%.][] Lasts $d,",
     "labels": [
-      "805356 spell_duration 804378 #3"
+      "805356 spell_duration 804378 #3",
+      "805356 behaviour_metric_delta star_duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "star_duration: a real Aspect with its roll forced and three swings at the dummy apply three stars; the star is polled until it is gone and its expiry is bracketed from the last application (stamped game time) inside the G-19 band of 30000 ms ($804378d, DurationIndex 9). Cycle 2 pass 4, counted pair p01 (two runs, exit 0, no flip, lot build): behaviour_metric_delta star_duration: 30131.0 / 30122.0 against 30000.0."
   },
   {
     "spell": 805356,
@@ -4787,8 +4942,11 @@
   {
     "spell": 805437,
     "clause": "scaling with 10% of Intellect,",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "805437 behaviour_metric_delta int_stack"
+    ],
+    "kind": "claim",
+    "reason": "Counted read (M14-3): a Pulverizing stack applied at +300 Intellect (amount 40) against one applied at the base Intellect (amount 10) on the same Starsunder hit with Greatness on in both phases (the maximum-mana term cancels): +27 = 30 x 90% weapon percent, no armor (Arcane strike), fixed-damage staff fixture."
   },
   {
     "spell": 805437,
@@ -4857,7 +5015,8 @@
     "clause": "Regenerates $s1% of your maximum mana.",
     "labels": [
       "806816 effect_value 805512e0 #1",
-      "805512 behaviour_metric_delta moonwell_mana"
+      "805512 behaviour_metric_delta moonwell_mana",
+      "805512 behaviour_metric_delta moonwell_events"
     ],
     "kind": "claim",
     "reason": "Counted pair fb2 of lot X (two runs, no flip, exit 0, server build of the lot branch, behaviour labels ok in both): behaviour_metric_delta moonwell_mana: 769.0 / 769.0 against 769.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit. Row note: Counted pair fb2 of lot X (two runs, no flip, exit 0, server build of the lot branch, behaviour labels ok in both): behaviour_metric_delta moonwell_mana: 769.0 / 769.0 against 769.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit."
@@ -4888,10 +5047,11 @@
     "clause": "Throw a magic net trap at an enemy, rooting them for $d (8 sec vs players).",
     "labels": [
       "806816 spell_duration 807195 #5",
-      "807195 behaviour_expiry trap_duration"
+      "807195 behaviour_metric_delta trap_present",
+      "807195 behaviour_metric_delta trap_gone"
     ],
     "kind": "claim",
-    "reason": "Counted pair g9 of lot X (two runs, no flip, exit 0, server build of the lot branch, behaviour labels ok in both): behaviour_expiry trap_duration: 1.0 / 1.0 against 1.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit. Row note: The expiry pair reads the 40000 ms root on a creature (DurationIndex 64); the stated '8 sec vs players' is the OnCalcMaxDuration cap for player-controlled targets (AscensionStarcallerAbilities.cpp) and is not read: it needs an enemy player fixture."
+    "reason": "Counted pair k1 of lot X pass 3 (two runs, exit 0, no flip, server build of the lot branch, behaviour labels ok in both): behaviour_metric_delta trap_present (ok): 1.0 / 1.0 against 1.0; behaviour_metric_delta trap_gone (ok): 0.0 / 0.0 against 0.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit. Row note: Cycle 3: the root 807195 on the dummy present at 38000 ms and gone at 42500 ms after the cast of Warden's Blade with Aspect of the Cosmos. The cast_applies_aura entry trap_duration (readback alert) is removed and replaced by the presence pair."
   },
   {
     "spell": 806816,
@@ -4907,7 +5067,8 @@
     "clause": "Drains 10% maximum mana from the target.",
     "labels": [
       "807816 behaviour_metric_delta huntress_drain",
-      "807816 behaviour_metric_delta huntress_gain"
+      "807816 behaviour_metric_delta huntress_gain",
+      "807816 behaviour_metric_delta huntress_events"
     ],
     "kind": "claim",
     "reason": "Counted pair fb2 of lot X (two runs, no flip, exit 0, server build of the lot branch, behaviour labels ok in both): behaviour_metric_delta huntress_drain: 5624.0 / 5624.0 against 5607.0; behaviour_metric_delta huntress_gain: 622.0 / 622.0 against 622.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit. Row note: Counted pair fb2 of lot X (two runs, no flip, exit 0, server build of the lot branch, behaviour labels ok in both): behaviour_metric_delta huntress_drain: 5624.0 / 5624.0 against 5607.0; behaviour_metric_delta huntress_gain: 622.0 / 622.0 against 622.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit."
@@ -5282,5 +5443,17 @@
     ],
     "kind": "claim",
     "reason": "Counted pair fa of lot X (two runs, no flip, exit 0, server build of the lot branch, behaviour labels ok in both): behaviour_expiry aegis_plus6: 2.0 / 2.0 against 2.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit. Row note: Counted pair fa of lot X (two runs, no flip, exit 0, server build of the lot branch, behaviour labels ok in both): behaviour_expiry aegis_plus6: 2.0 / 2.0 against 2.0. The original data labels of the row are ok in the C0 compare (not rejudged here): the integrator confirms them at the re-audit."
+  },
+  {
+    "spell": 524781,
+    "clause": "Passively gain 1 stack of Lunar Phase every $706301t1 sec.",
+    "kind": "claim",
+    "labels": [
+      "524781 behaviour_metric_delta tick_before_4s",
+      "524781 behaviour_metric_delta tick_first",
+      "524781 behaviour_metric_delta tick_second",
+      "524781 behaviour_metric_delta driver_granted"
+    ],
+    "reason": "Cycle 3 (M15-2): clause of the code-granted Lunar Phase driver 524781 (holders of 800386, AscensionStarcaller.cpp Refresh); 706301 amplitude 4000 ms. Stacks of Lunar Phase 802985 per phase: 0 at 3400 ms, 1 at 4400 ms, 2 at 8400 ms; the driver is present after learning 800386."
   }
 ]
