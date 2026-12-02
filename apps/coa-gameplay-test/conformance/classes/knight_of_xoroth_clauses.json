@@ -25,15 +25,23 @@
     "spell": 92101,
     "clause": "Teaches you Summon: Greater Imp and increases your expertise by $s3.",
     "labels": [
-      "92101 effect_value e2 #0"
+      "92101 behaviour_metric_delta expertise"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p39"
   },
   {
     "spell": 92101,
     "clause": "Summon a Greater Imp to aid you in combat.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "92101 behaviour_metric_delta imp_summon"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p39"
   },
   {
     "spell": 92101,
@@ -97,10 +105,14 @@
     "spell": 300375,
     "clause": "and it now increases the targets chance to be critically struck by $681268s1% for $681268d.",
     "labels": [
-      "300375 effect_value 681268e0 #1",
-      "300375 spell_duration 681268 #2"
+      "300375 behaviour_metric_delta crit_taken_aura",
+      "300375 behaviour_metric_delta crit_taken_amount",
+      "300375 behaviour_metric_delta crit_taken_duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p18"
   },
   {
     "spell": 300376,
@@ -208,17 +220,23 @@
     "spell": 300393,
     "clause": "Increases the damage of the Unleash effect of Pestilence of Apocalypse by $s1%",
     "labels": [
-      "300393 effect_value e0 #0"
+      "300393 behaviour_hit_ratio unleash_damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p31"
   },
   {
     "spell": 300393,
     "clause": "and its duration is increased by $/1000;s3 sec.",
     "labels": [
-      "300393 effect_value e2 #1"
+      "300393 behaviour_metric_delta unleash_duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p31"
   },
   {
     "spell": 300395,
@@ -239,8 +257,13 @@
   {
     "spell": 300398,
     "clause": "Using a Pestilence now applies a Lesser Pestilence to your pet.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "300398 behaviour_metric_delta lesser_applied"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p39"
   },
   {
     "spell": 300398,
@@ -252,9 +275,12 @@
     "spell": 300398,
     "clause": "Increases the Imps Fire Damage dealt by $s1%",
     "labels": [
-      "300398 effect_value 806962e0 #0"
+      "300398 behaviour_metric_delta lesser_damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p39"
   },
   {
     "spell": 300398,
@@ -346,9 +372,13 @@
     "spell": 301302,
     "clause": "Gore the target with your spiked shield, causing ${$m2+0+$AP*.35} High Threat Fire Damage, scaling with your block value$?s300388[, and applying Torn Flesh to them][].",
     "labels": [
-      "301302 effect_value 804353e1 #0"
+      "301302 behaviour_hit_ratio ap_slope"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "t3b-2",
+    "pending": "attack-power term proven (ap_slope, measured coefficient 0.3492 and 0.3464 against 0.35); the block-value term waits for owner question Q-kx-1: 301302 behaviour_hit_ratio block_slope measured 1.0041 and 0.9979 per point, the server's 1:1, ok in both runs but not counted before the ruling; the Torn Flesh branch ($?s300388) belongs to the Bulwark of Xoroth claim"
   },
   {
     "spell": 301356,
@@ -370,9 +400,14 @@
     "spell": 301357,
     "clause": "All Fire damage dealt is increased by $s1% to enemies above 80% health.",
     "labels": [
-      "301357 effect_value e0 #0"
+      "301357 behaviour_hit_ratio above80",
+      "301357 behaviour_hit_ratio above80_both",
+      "301357 behaviour_hit_ratio below80"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p16"
   },
   {
     "spell": 301358,
@@ -497,10 +532,14 @@
     "spell": 500551,
     "clause": "Critical strikes with Skulltaker now increases the haste of your Greater Imp by $500552s1% for $500552d.",
     "labels": [
-      "500551 effect_value 500552e0 #0",
-      "500551 spell_duration 500552 #1"
+      "500551 behaviour_metric_delta imp_haste_stacks",
+      "500551 behaviour_metric_delta imp_haste_amount",
+      "500551 behaviour_metric_delta imp_haste_duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p27"
   },
   {
     "spell": 500578,
@@ -999,20 +1038,40 @@
     "spell": 680300,
     "clause": "Mark nearby party and raid members with the power of Korth'azz, increasing their Strength by $s2",
     "labels": [
-      "680300 effect_value e1 #0",
-      "680300 aura_amount e1 #0"
+      "680300 aura_amount e1 #0",
+      "680300 behaviour_metric_delta stat0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": [
+      "p01"
+    ],
+    "dropped_labels": [
+      "680300 effect_value e1 #0"
+    ],
+    "reason": "effect_value is not measured by the generator for this multi-effect aura (not_measured in the C0 compare); the stated value is read by the behaviour entries of this claim on a real cast, and the aura_amount label is ok in the C0 compare."
   },
   {
     "spell": 680300,
     "clause": "and Fire Resistance by $s1 for $d.",
     "labels": [
-      "680300 effect_value e0 #1",
       "680300 aura_amount e0 #1",
-      "680300 aura_duration_ms #2"
+      "680300 aura_duration_ms #2",
+      "680300 behaviour_metric_delta resist",
+      "680300 behaviour_cast_applies_aura duration",
+      "680300 behaviour_expiry duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": [
+      "p01"
+    ],
+    "dropped_labels": [
+      "680300 effect_value e0 #1"
+    ],
+    "reason": "effect_value is not measured by the generator for this multi-effect aura (not_measured in the C0 compare); the stated value is read by the behaviour entries of this claim on a real cast, and the aura_amount label is ok in the C0 compare."
   },
   {
     "spell": 680723,
@@ -1034,9 +1093,13 @@
     "spell": 680900,
     "clause": "Melt now increases the damage your target takes from Flames of Xoroth and Skulltaker by $s1%.",
     "labels": [
-      "680900 effect_value e0 #0"
+      "680900 behaviour_hit_ratio melt_skulltaker",
+      "680900 behaviour_hit_ratio melt_flames"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p32"
   },
   {
     "spell": 680991,
@@ -1218,10 +1281,15 @@
     "spell": 704958,
     "clause": "Seeking Flame now spreads Hellmaw and Melt from the target to up to $300397i enemies within $300397a1 yds.",
     "labels": [
-      "704958 effect_value #0",
+      "704958 behaviour_metric_delta spread_hellmaw",
+      "704958 behaviour_metric_delta spread_melt",
       "704958 effect_radius 300397e0 #1"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p30",
+    "reason": "Kept data labels 704958 effect_radius 300397e0 #1 are ok in the C0 compare and not rejudged here: the integrator confirms them at the re-audit."
   },
   {
     "spell": 704959,
@@ -1270,8 +1338,13 @@
   {
     "spell": 704961,
     "clause": "Unleashing a Pestilence now causes your Greater Imp to unleash it's Pestilence.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "704961 behaviour_metric_delta imp_unleash"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p30"
   },
   {
     "spell": 704961,
@@ -1519,9 +1592,12 @@
     "spell": 704997,
     "clause": "Your Infernal Strikes against enemies affected by your$?s704993[ Hellmaw or][] Flames of Xoroth now blasts nearby enemies for ${$801037m1*$<scalingbp>+$spfi*0.1+$AP*0.05} Fire damage.",
     "labels": [
-      "704997 effect_value 801037e0 #0"
+      "704997 behaviour_metric_delta blast_cast"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p30"
   },
   {
     "spell": 704999,
@@ -1532,18 +1608,18 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p04",
-    "dropped_labels": [
-      "704999 effect_value e0 #0"
-    ]
+    "source_prove": "p16"
   },
   {
     "spell": 704999,
     "clause": "and reduces the Rage cost of Infernal Strike by $/10;s2.",
     "labels": [
-      "704999 effect_value e1 #1"
+      "704999 behaviour_metric_delta rage_cost"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p16"
   },
   {
     "spell": 705000,
@@ -1636,8 +1712,17 @@
   {
     "spell": 706295,
     "clause": "Your Xorothian Warsteed is now instant cast and prevents roots and slows for 2 sec when cast,",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "706295 behaviour_metric_delta cast_time",
+      "706295 behaviour_metric_delta removes_root",
+      "706295 behaviour_metric_delta removes_slow"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": [
+      "p15"
+    ]
   },
   {
     "spell": 706295,
@@ -1835,20 +1920,40 @@
     "spell": 707345,
     "clause": "Mark an ally with the power of Korth’azz, increasing Strength by $s2",
     "labels": [
-      "707345 effect_value e1 #0",
-      "707345 aura_amount e1 #0"
+      "707345 aura_amount e1 #0",
+      "707345 behaviour_metric_delta stat0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": [
+      "p01"
+    ],
+    "dropped_labels": [
+      "707345 effect_value e1 #0"
+    ],
+    "reason": "effect_value is not measured by the generator for this multi-effect aura (not_measured in the C0 compare); the stated value is read by the behaviour entries of this claim on a real cast, and the aura_amount label is ok in the C0 compare."
   },
   {
     "spell": 707345,
     "clause": "and Fire Resistance by $s1 for $d.",
     "labels": [
-      "707345 effect_value e0 #1",
       "707345 aura_amount e0 #1",
-      "707345 aura_duration_ms #2"
+      "707345 aura_duration_ms #2",
+      "707345 behaviour_metric_delta resist",
+      "707345 behaviour_cast_applies_aura duration",
+      "707345 behaviour_expiry duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": [
+      "p01"
+    ],
+    "dropped_labels": [
+      "707345 effect_value e0 #1"
+    ],
+    "reason": "effect_value is not measured by the generator for this multi-effect aura (not_measured in the C0 compare); the stated value is read by the behaviour entries of this claim on a real cast, and the aura_amount label is ok in the C0 compare."
   },
   {
     "spell": 706590,
@@ -1871,8 +1976,13 @@
   {
     "spell": 706755,
     "clause": "Transforms your Call: Hellfire Imp into Impcaller.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "706755 behaviour_metric_delta transform"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "t3a-1"
   },
   {
     "spell": 706755,
@@ -1918,9 +2028,16 @@
     "spell": 706758,
     "clause": "Sacrificial Circle now grants you a damage absorption shield equal to 15% of the total health of each destroyed imp for $/1000;s1 sec.",
     "labels": [
-      "706758 effect_value e0 #0"
+      "706758 behaviour_metric_delta shield_imp"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "t3c-1",
+    "pending": "the 15% part is proven (shield_imp); the duration token $/1000;s1 keeps its data readback 706758 effect_value e0 #0 (dropped from this row for the prove manifest)",
+    "dropped_labels": [
+      "706758 effect_value e0 #0"
+    ]
   },
   {
     "spell": 707028,
@@ -2019,20 +2136,40 @@
     "spell": 707696,
     "clause": "Mark an ally with the power of Blaumeux, increasing their spell power by $s1",
     "labels": [
-      "707696 effect_value e0 #0",
-      "707696 aura_amount e0 #0"
+      "707696 aura_amount e0 #0",
+      "707696 behaviour_metric_delta spell_power"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": [
+      "p02"
+    ],
+    "dropped_labels": [
+      "707696 effect_value e0 #0"
+    ],
+    "reason": "effect_value is not measured by the generator for this multi-effect aura (not_measured in the C0 compare); the stated value is read by the behaviour entries of this claim on a real cast, and the aura_amount label is ok in the C0 compare."
   },
   {
     "spell": 707696,
     "clause": "and Shadow Resist by $s2 for $d.",
     "labels": [
-      "707696 effect_value e1 #1",
       "707696 aura_amount e1 #1",
-      "707696 aura_duration_ms #2"
+      "707696 aura_duration_ms #2",
+      "707696 behaviour_metric_delta resist",
+      "707696 behaviour_cast_applies_aura duration",
+      "707696 behaviour_expiry duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": [
+      "p02"
+    ],
+    "dropped_labels": [
+      "707696 effect_value e1 #1"
+    ],
+    "reason": "effect_value is not measured by the generator for this multi-effect aura (not_measured in the C0 compare); the stated value is read by the behaviour entries of this claim on a real cast, and the aura_amount label is ok in the C0 compare."
   },
   {
     "spell": 707745,
@@ -2162,10 +2299,19 @@
     "spell": 712460,
     "clause": "Mark nearby party and raid members with the power of Blaumeux, increasing their spell power by $s1.",
     "labels": [
-      "712460 effect_value e0 #0",
-      "712460 aura_amount e0 #0"
+      "712460 aura_amount e0 #0",
+      "712460 behaviour_metric_delta spell_power"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": [
+      "p02"
+    ],
+    "dropped_labels": [
+      "712460 effect_value e0 #0"
+    ],
+    "reason": "effect_value is not measured by the generator for this multi-effect aura (not_measured in the C0 compare); the stated value is read by the behaviour entries of this claim on a real cast, and the aura_amount label is ok in the C0 compare."
   },
   {
     "spell": 503365,
@@ -2452,8 +2598,16 @@
   {
     "spell": 801053,
     "clause": "$?s801002[\n\nUnleash: Interrupts all enemy casts within $802857a2 yds, preventing any spell from that school of magic from being cast for $802857d.][]",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "801053 effect_radius 802857e1 #2",
+      "801053 spell_duration 802857 #3"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": [
+      "u1"
+    ]
   },
   {
     "spell": 801054,
@@ -2467,8 +2621,18 @@
   {
     "spell": 801054,
     "clause": "$?s801002[\n\nUnleash: Deals ${$801055m1+$801055ppl1+$AP*0.75} Shadowflame Damage to enemies within $802858a1 yds and absorbs ${$801055m2+$801055ppl2+$STR*.25+$AP*.4} healing done to them for $801055d.][]",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "801054 effect_value 801055e0 #1",
+      "801054 effect_radius 802858e0 #2",
+      "801054 effect_value 801055e1 #3",
+      "801054 spell_duration 801055 #4"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": [
+      "u1"
+    ]
   },
   {
     "spell": 573448,
@@ -2575,35 +2739,46 @@
     "spell": 802342,
     "clause": "Create a hellstorm, dealing ${$801004m1+$spfi*0.25+$AP*0.08} Fire damage to up to $801004i nearby enemies.",
     "labels": [
-      "802342 effect_value 801004e0 #0",
-      "802342 effect_value #1"
+      "802342 behaviour_metric_delta hit_damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p35"
   },
   {
     "spell": 802342,
     "clause": "Embers then flare every $801017t1 sec for $801017d,",
     "labels": [
-      "802342 aura_amplitude_ms #2",
-      "802342 spell_duration 801017 #3"
+      "802342 behaviour_metric_delta ember_interval",
+      "802342 behaviour_metric_delta ember_duration_d1"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p35"
   },
   {
     "spell": 802342,
     "clause": "dealing ${$801018m1+$spfi*0.05+$AP*0.05} Fire damage.",
     "labels": [
-      "802342 effect_value 801018e0 #4"
+      "802342 behaviour_metric_delta ember_damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p35"
   },
   {
     "spell": 802342,
     "clause": "Duration is increased by $500906s1% for each stack of Demonfire consumed.",
     "labels": [
-      "802342 effect_value 500906e0 #5"
+      "802342 behaviour_metric_delta ember_duration_d3"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p35"
   },
   {
     "spell": 802344,
@@ -2624,8 +2799,17 @@
   {
     "spell": 802344,
     "clause": "$?s801002[\n\nUnleash: Reduces enemies' movement speed within $801052a1 yds by $801052s1% for $801052d.][]",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "802344 effect_radius 801052e0 #2",
+      "802344 effect_value 801052e0 #3",
+      "802344 spell_duration 801052 #4"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": [
+      "u1"
+    ]
   },
   {
     "spell": 802345,
@@ -2643,18 +2827,24 @@
     "spell": 802602,
     "clause": "Transforms your Greater Imp into a Doomguard for $d.",
     "labels": [
-      "802602 aura_duration_ms #0"
+      "802602 behaviour_metric_delta doom_aura",
+      "802602 behaviour_metric_delta doom_duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p27"
   },
   {
     "spell": 802602,
     "clause": "While transformed, your Doomguard deals $s2% more damage,",
     "labels": [
-      "802602 effect_value e1 #1",
-      "802602 aura_amount e1 #1"
+      "802602 behaviour_metric_delta doom_damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p27"
   },
   {
     "spell": 802602,
@@ -2676,15 +2866,23 @@
     "spell": 802610,
     "clause": "Your Skulltaker used with 6 stacks of Demonfire now reduces the cooldown of Doom by $/1000;802611s1 seconds.",
     "labels": [
-      "802610 effect_value 802611e0 #0"
+      "802610 behaviour_metric_delta doom_cooldown"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p32"
   },
   {
     "spell": 802610,
     "clause": "In addition, while Doom is active, your Doomguard will now copy your Skulltaker, dealing reduced damage.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "802610 behaviour_metric_delta doom_copy"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p32"
   },
   {
     "spell": 802615,
@@ -2695,11 +2893,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p13",
-    "dropped_labels": [
-      "802615 spell_duration 802617 #0",
-      "802615 effect_value 802617e0 #1"
-    ]
+    "source_prove": "p19"
   },
   {
     "spell": 802615,
@@ -2716,15 +2910,20 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p13"
+    "source_prove": "p19"
   },
   {
     "spell": 802615,
     "clause": "causing your next Infernal Strike within $802618d to be guaranteed to critically strike.",
     "labels": [
+      "802615 behaviour_metric_delta rage_crit",
       "802615 spell_duration 802618 #2"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p19",
+    "reason": "Kept data labels 802615 spell_duration 802618 #2 are ok in the C0 compare and not rejudged here: the integrator confirms them at the re-audit."
   },
   {
     "spell": 802619,
@@ -2785,38 +2984,78 @@
     "spell": 803670,
     "clause": "Mark an ally with the guile of Rivendare increasing their Stamina by $s1",
     "labels": [
-      "803670 effect_value e0 #0",
-      "803670 aura_amount e0 #0"
+      "803670 aura_amount e0 #0",
+      "803670 behaviour_metric_delta stat2"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": [
+      "p02"
+    ],
+    "dropped_labels": [
+      "803670 effect_value e0 #0"
+    ],
+    "reason": "effect_value is not measured by the generator for this multi-effect aura (not_measured in the C0 compare); the stated value is read by the behaviour entries of this claim on a real cast, and the aura_amount label is ok in the C0 compare."
   },
   {
     "spell": 803670,
     "clause": "and Frost Resistance by $s2 for $d.",
     "labels": [
-      "803670 effect_value e1 #1",
       "803670 aura_amount e1 #1",
-      "803670 aura_duration_ms #2"
+      "803670 aura_duration_ms #2",
+      "803670 behaviour_metric_delta resist",
+      "803670 behaviour_cast_applies_aura duration",
+      "803670 behaviour_expiry duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": [
+      "p02"
+    ],
+    "dropped_labels": [
+      "803670 effect_value e1 #1"
+    ],
+    "reason": "effect_value is not measured by the generator for this multi-effect aura (not_measured in the C0 compare); the stated value is read by the behaviour entries of this claim on a real cast, and the aura_amount label is ok in the C0 compare."
   },
   {
     "spell": 803671,
     "clause": "Empower an ally with the mark of Zeliek, reducing their resource costs by $s2%",
     "labels": [
-      "803671 effect_value e1 #0",
-      "803671 aura_amount e1 #0"
+      "803671 aura_amount e1 #0",
+      "803671 behaviour_metric_delta cost"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": [
+      "p03"
+    ],
+    "dropped_labels": [
+      "803671 effect_value e1 #0"
+    ],
+    "reason": "effect_value is not measured by the generator for this multi-effect aura (not_measured in the C0 compare); the stated value is read by the behaviour entries of this claim on a real cast, and the aura_amount label is ok in the C0 compare."
   },
   {
     "spell": 803671,
     "clause": "and increasing their Arcane Resistance by $s3.",
     "labels": [
-      "803671 effect_value e2 #1",
-      "803671 aura_amount e2 #1"
+      "803671 aura_amount e2 #1",
+      "803671 behaviour_metric_delta resist",
+      "803671 behaviour_cast_applies_aura duration",
+      "803671 behaviour_expiry duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": [
+      "p03"
+    ],
+    "dropped_labels": [
+      "803671 effect_value e2 #1"
+    ],
+    "reason": "effect_value is not measured by the generator for this multi-effect aura (not_measured in the C0 compare); the stated value is read by the behaviour entries of this claim on a real cast, and the aura_amount label is ok in the C0 compare."
   },
   {
     "spell": 803671,
@@ -2830,38 +3069,78 @@
     "spell": 803730,
     "clause": "Mark nearby party and raid members with the guile of Rivendare increasing their Stamina by $s1",
     "labels": [
-      "803730 effect_value e0 #0",
-      "803730 aura_amount e0 #0"
+      "803730 aura_amount e0 #0",
+      "803730 behaviour_metric_delta stat2"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": [
+      "p02"
+    ],
+    "dropped_labels": [
+      "803730 effect_value e0 #0"
+    ],
+    "reason": "effect_value is not measured by the generator for this multi-effect aura (not_measured in the C0 compare); the stated value is read by the behaviour entries of this claim on a real cast, and the aura_amount label is ok in the C0 compare."
   },
   {
     "spell": 803730,
     "clause": "and Frost Resistance by $s2 for $d.",
     "labels": [
-      "803730 effect_value e1 #1",
       "803730 aura_amount e1 #1",
-      "803730 aura_duration_ms #2"
+      "803730 aura_duration_ms #2",
+      "803730 behaviour_metric_delta resist",
+      "803730 behaviour_cast_applies_aura duration",
+      "803730 behaviour_expiry duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": [
+      "p02"
+    ],
+    "dropped_labels": [
+      "803730 effect_value e1 #1"
+    ],
+    "reason": "effect_value is not measured by the generator for this multi-effect aura (not_measured in the C0 compare); the stated value is read by the behaviour entries of this claim on a real cast, and the aura_amount label is ok in the C0 compare."
   },
   {
     "spell": 803731,
     "clause": "Empowers nearby party and raid members with the mark of Zeliek, reducing their resource costs by $s2%",
     "labels": [
-      "803731 effect_value e1 #0",
-      "803731 aura_amount e1 #0"
+      "803731 aura_amount e1 #0",
+      "803731 behaviour_metric_delta cost"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": [
+      "p04"
+    ],
+    "dropped_labels": [
+      "803731 effect_value e1 #0"
+    ],
+    "reason": "effect_value is not measured by the generator for this multi-effect aura (not_measured in the C0 compare); the stated value is read by the behaviour entries of this claim on a real cast, and the aura_amount label is ok in the C0 compare."
   },
   {
     "spell": 803731,
     "clause": "and increasing their Arcane Resistance by $s3.",
     "labels": [
-      "803731 effect_value e2 #1",
-      "803731 aura_amount e2 #1"
+      "803731 aura_amount e2 #1",
+      "803731 behaviour_metric_delta resist",
+      "803731 behaviour_cast_applies_aura duration",
+      "803731 behaviour_expiry duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": [
+      "p04"
+    ],
+    "dropped_labels": [
+      "803731 effect_value e2 #1"
+    ],
+    "reason": "effect_value is not measured by the generator for this multi-effect aura (not_measured in the C0 compare); the stated value is read by the behaviour entries of this claim on a real cast, and the aura_amount label is ok in the C0 compare."
   },
   {
     "spell": 803731,
@@ -2884,14 +3163,31 @@
   {
     "spell": 803889,
     "clause": "Duration and effectiveness increased by 20% per Demonfire consumed.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "803889 behaviour_metric_delta duration_per_demonfire",
+      "803889 behaviour_metric_delta amount_per_demonfire",
+      "803889 behaviour_metric_delta speed_per_demonfire"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": [
+      "p11"
+    ]
   },
   {
     "spell": 803889,
     "clause": "Usable while mounted.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "803889 behaviour_metric_delta mounted",
+      "803889 behaviour_metric_delta mounted_control"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": [
+      "p11"
+    ]
   },
   {
     "spell": 804013,
@@ -3139,14 +3435,31 @@
   {
     "spell": 804703,
     "clause": "and 5 times at level 40.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "804703 behaviour_metric_delta path_cap_l40",
+      "804703 behaviour_metric_delta path_cap_60"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": [
+      "p09"
+    ]
   },
   {
     "spell": 804703,
     "clause": "Can be used in combat and is castable while moving.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "804703 behaviour_metric_delta moving_cast",
+      "804703 behaviour_metric_delta moving_control",
+      "804703 behaviour_metric_delta combat_cast"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": [
+      "p09"
+    ]
   },
   {
     "spell": 804703,
@@ -3227,8 +3540,15 @@
   {
     "spell": 804785,
     "clause": "Cannot be used in combat.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "804785 behaviour_metric_delta combat"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": [
+      "p05"
+    ]
   },
   {
     "spell": 804786,
@@ -3491,8 +3811,13 @@
   {
     "spell": 805677,
     "clause": "plus an additional amount equal to 25% of each of your Hellfire Imp's maximum health.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "805677 behaviour_metric_delta heal_imp"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "t3c-1"
   },
   {
     "spell": 805677,
@@ -3559,24 +3884,24 @@
     "spell": 805693,
     "clause": "Casting Skulltaker with 6 Demonfire stacks now causes your next Hellmaw within $520021d to tick $520021s1% faster",
     "labels": [
-      "805693 behaviour_metric_delta steel_aura"
+      "805693 behaviour_metric_delta steel_aura",
+      "805693 behaviour_metric_delta steel_tick"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p13",
-    "dropped_labels": [
-      "805693 spell_duration 520021 #0",
-      "805693 effect_value 520021e0 #1"
-    ]
+    "source_prove": "p20"
   },
   {
     "spell": 805693,
     "clause": "and cost $520021s2% less Rage.",
     "labels": [
-      "805693 effect_value 520021e1 #2"
+      "805693 behaviour_metric_delta steel_cost"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p20"
   },
   {
     "spell": 805695,
@@ -3645,8 +3970,13 @@
   {
     "spell": 805706,
     "clause": "When you spend at least 4 Demonfire stacks you now refresh the duration of your Unleash Apocalypse on the target.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "805706 behaviour_metric_delta unleash_refresh"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p31"
   },
   {
     "spell": 805793,
@@ -3693,14 +4023,28 @@
   {
     "spell": 807247,
     "clause": "2 Charges,",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "807247 behaviour_charge_recharge"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": [
+      "p13"
+    ]
   },
   {
     "spell": 807247,
     "clause": "60 sec recharge",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "807247 behaviour_charge_recharge"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": [
+      "p13"
+    ]
   },
   {
     "spell": 807247,
@@ -3781,17 +4125,27 @@
     "spell": 807671,
     "clause": "Damage dealt by Seeking Flame is increased by $s1% on enemies affected by Pestilence of Apocalypse.",
     "labels": [
-      "807671 effect_value e0 #0"
+      "807671 behaviour_hit_ratio pestilence"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p17",
+    "reason": "Pass 2 (M-3-A3): the Demonfire count is read when the damage is taken, after Seeking Flame generated its 2 Demonfire (Spell.cpp:2751 then 2913), so the stated +20% is measured as 1 + (20 + 2 x 10)/100 = 1.40 with 0 stacks and 1.70 with 3 stacks. Discriminating arms at 4 and 6 stacks both read 1.80 (1 + (20 + 6 x 10)/100), not 2.00: the 807671 term is 20, not 40. Not a defect; the pass-1 fix note is withdrawn."
   },
   {
     "spell": 807671,
     "clause": "Damage dealt is increased by an additional $707630s1% for each Demonfire you have active.",
     "labels": [
-      "807671 effect_value 707630e0 #1"
+      "807671 behaviour_hit_ratio per_demonfire",
+      "807671 behaviour_hit_ratio per_demonfire_4",
+      "807671 behaviour_hit_ratio per_demonfire_6"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p17",
+    "reason": "Pass 2 (M-3-A3): the Demonfire count is read when the damage is taken, after Seeking Flame generated its 2 Demonfire (Spell.cpp:2751 then 2913), so the stated +20% is measured as 1 + (20 + 2 x 10)/100 = 1.40 with 0 stacks and 1.70 with 3 stacks. Discriminating arms at 4 and 6 stacks both read 1.80 (1 + (20 + 6 x 10)/100), not 2.00: the 807671 term is 20, not 40. Not a defect; the pass-1 fix note is withdrawn."
   },
   {
     "spell": 807730,
