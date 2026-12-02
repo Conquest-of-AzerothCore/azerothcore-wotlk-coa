@@ -11214,6 +11214,105 @@
       "cast_in_before": false,
       "void_on_cast_failure": true,
       "observe_source": "Silverstream 575051 Effect[0] SPELL_EFFECT_HEAL BasePoints 595, EffectDieSides 12 (a roll of 1 to 12, mean 6.5), EffectRealPointsPerLevel 2.58194, BaseLevel 56, MaxLevel 60 (SpellEffectInfo::CalcValue, SpellInfo.cpp:478-518): 595 + int(4 x 2.58194) = 605, plus the roll, so 606 to 617 (mean 611.5), the tooltip's $m1. The $BH term is the bonus healing of the caster at the hit: 0.87 (AscensionStarcallerData.h:68-70, row 575051, equal to the tooltip's $BH*.87). QA Test +1000 SP 10030 (aura 135 MOD_HEALING_DONE +1000 and aura 345) gives 1000 bonus healing: 611.5 + 0.87 x 1000 = 1481.5, a spread of 5.5 either way from the die. Thundering Strikes 16255 held at -100 percent crit so the heal is never critical (the 802203 heal_bh shape). The caster is the only ally, so the chain heals it once (the first heal; the bounce reduction f1 is not read). Read 1485 and 1481 in the discovery pair."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 803888,
+      "quote": "and deal ${$m2+0+0.1*$spa+0.07*$AP} Arcane damage.",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 1,
+      "cast_power": 2000,
+      "wait_ms": 1000,
+      "trigger_spell": 800507,
+      "gate_spell": 803888,
+      "gate_cast": true,
+      "attack_swings": 1,
+      "forced_roll": 803888,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 800507,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "name": "Aspect of the Stars (the melee strike deals the formula damage)",
+      "variant": "strike_damage",
+      "label_suffix": "strike_damage",
+      "expected": 38.49,
+      "observe_source": "Aspect of the Stars 803888 Effect[1] aura 231 BasePoints 30, DieSides 1: $m2 = 31. AscensionStarcaller.cpp Aspect(): a successful roll casts Copy(player, target, 800507, Amount(803888, 1, player)), and starcaller_scaling adds the StarcallerCoefficients row {800507, effect 0, spell power 0.10, attack power 0.07} (AscensionStarcallerData.h). One melee swing at the dummy with the Aspect cast at the caster and the roll forced by the +1000% chance modifier of the forced_roll fixture; 823764 on the caster (no resist) and Thundering Strikes 16255 at -100% (no critical strike) in both phases. The damage of 800507 on the dummy is 0 for the swing without the Aspect and 31 + 0.10 x 0 + 0.07 x 107 = 38.49 with it (reference attack power 107, Arcane spell power 0)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 803888,
+      "quote": "and deal ${$m2+0+0.1*$spa+0.07*$AP} Arcane damage.",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 1,
+      "cast_power": 2000,
+      "wait_ms": 1000,
+      "trigger_spell": 800507,
+      "gate_spell": 803888,
+      "gate_cast": true,
+      "attack_swings": 1,
+      "forced_roll": 803888,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 800507,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "name": "Aspect of the Stars (the strike gains 0.07 per attack power)",
+      "variant": "strike_damage_ap",
+      "label_suffix": "strike_damage_ap",
+      "expected": 108.49,
+      "player_attack_power": 1000,
+      "observe_source": "Aspect of the Stars 803888 Effect[1] aura 231 BasePoints 30, DieSides 1: $m2 = 31. AscensionStarcaller.cpp Aspect(): a successful roll casts Copy(player, target, 800507, Amount(803888, 1, player)), and starcaller_scaling adds the StarcallerCoefficients row {800507, effect 0, spell power 0.10, attack power 0.07} (AscensionStarcallerData.h). One melee swing at the dummy with the Aspect cast at the caster and the roll forced by the +1000% chance modifier of the forced_roll fixture; 823764 on the caster (no resist) and Thundering Strikes 16255 at -100% (no critical strike) in both phases. The damage of 800507 on the dummy is 0 for the swing without the Aspect and, with the caster holding 1000 more attack power (player_attack_power fixture), 31 + 0.07 x 1107 = 108.49 with it: 70 more than strike_damage at the reference attack power 107."
     }
   ],
   "player_observations": [],
