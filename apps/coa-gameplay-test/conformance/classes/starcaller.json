@@ -5871,9 +5871,9 @@
         ]
       ],
       "before_expected": 0,
-      "expected": 82.3,
+      "expected": 159.25,
       "tolerance": 2.0,
-      "observe_source": "801996 Effect[0] BasePoints 1 + die 1 = 2 + Attack Power 107 x 0.15 = 16.05 + Spell Power 0 x 0.3 + block value 26 x 0.5 (AscensionStarcallerContracts.cpp:349-350) + maximum mana 2564 x 0.02 = 51.28 (AscensionStarcallerData.h:100) = 82.3. The tooltip names block value and maximum mana in its prose without a coefficient: status 2 text-align candidate, see questions.md.",
+      "observe_source": "Owner rulings Q-sc-1 A and Q-sc-7 A (2026-12-02, ADR 0021): Starburst keeps 0.5 x block value (AscensionStarcallerContracts.cpp, 801996 effect 0) and takes 0.05 x maximum mana (AscensionStarcallerData.h, 801996 row), the live fit of logs 11 and 158 (M17-1); 0.3 spell power and 0.15 attack power are the DBC tooltip terms. Fixture \"Moon Guard\" (level 60, attack power 107, spell power 0, Strength 71, shield 1: block value uint((1 + 71 x 0.5 - 10) x 1) = 26, maximum mana 2564, no Asteroid Belt 801148), Thundering Strikes 16255 at -100% crit and 823764 against resists in both phases. 801996 Effect[0] BasePoints 1 + die 1 = 2 + attack power 107 x 0.15 = 16.05 + spell power 0 x 0.3 + block value 26 x 0.5 = 13 + maximum mana 2564 x 0.05 = 128.2 = 159.25. The tooltip shows only 2 + 0.3 SP + 0.15 AP and names block value and maximum mana without a coefficient: status 2 text-align.",
       "kind": "metric_delta",
       "label_suffix": "strike_damage",
       "target": "dummy",
@@ -29954,6 +29954,114 @@
       "expected": 3,
       "wait_ms": 3600,
       "observe_source": "Control of once_per_sec: the limit ends. Two Huntress Shots 680589 at the dummy (20 yd, forced ranged crit, one enemy, cast time 2500 ms), the second cast 2800 ms after the first, so the two critical hits land about 2.8 s apart; Lunar Phase removed and the driver 524781 set again at the start of each phase, read 6400 ms after it (one driver tick at 4000 ms in each phase). Lunar Phase 802985 reads 1 without Moon Gazing (the tick) and 3 with it (the tick and one stack per critical hit): the second critical hit falls after the 1000 ms timer of the first (AscensionStarcaller.cpp:185-196)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 801996,
+      "name": "Starburst (a hit gains 0.05 per point of maximum mana)",
+      "variant": "power1_hit",
+      "label_suffix": "power1_hit",
+      "quote": "scaling with block value and maximum mana",
+      "trigger_spell": 801996,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "void_on_cast_failure": true,
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "after_auras": [
+        [
+          10040,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 801996,
+        "target": "dummy"
+      },
+      "before_expected": 159.25,
+      "expected": 659.25,
+      "expected_gain": 500.0,
+      "tolerance": 25.0,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "observe_source": "Owner rulings Q-sc-1 A and Q-sc-7 A (2026-12-02, ADR 0021): Starburst keeps 0.5 x block value (AscensionStarcallerContracts.cpp, 801996 effect 0) and takes 0.05 x maximum mana (AscensionStarcallerData.h, 801996 row), the live fit of logs 11 and 158 (M17-1); 0.3 spell power and 0.15 attack power are the DBC tooltip terms. Fixture \"Moon Guard\" (level 60, attack power 107, spell power 0, Strength 71, shield 1: block value uint((1 + 71 x 0.5 - 10) x 1) = 26, maximum mana 2564, no Asteroid Belt 801148), Thundering Strikes 16255 at -100% crit and 823764 against resists in both phases. QA Test +10000 HP/MP 10040 (Effect[1] aura 35 MOD_INCREASE_ENERGY, mana, BasePoints 9999 + 1; Effect[0] aura 34 +10000 health) in the after phase only: +10000 maximum mana and no stat, so block value, spell power and attack power cancel between the phases. Gain 0.05 x 10000 = 500 (0.02 before the ruling: 200), judged in the 5% band of G-19 (tolerance 25)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 801996,
+      "name": "Starburst (a hit gains 0.5 per point of block value)",
+      "variant": "block_value",
+      "label_suffix": "block_value",
+      "quote": "scaling with block value and maximum mana",
+      "trigger_spell": 801996,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "void_on_cast_failure": true,
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "after_auras": [
+        [
+          804381,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 801996,
+        "target": "dummy"
+      },
+      "before_expected": 159.25,
+      "expected": 172.75,
+      "expected_gain": 13.5,
+      "tolerance": 1.5,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "observe_source": "Owner rulings Q-sc-1 A and Q-sc-7 A (2026-12-02, ADR 0021): Starburst keeps 0.5 x block value (AscensionStarcallerContracts.cpp, 801996 effect 0) and takes 0.05 x maximum mana (AscensionStarcallerData.h, 801996 row), the live fit of logs 11 and 158 (M17-1); 0.3 spell power and 0.15 attack power are the DBC tooltip terms. Fixture \"Moon Guard\" (level 60, attack power 107, spell power 0, Strength 71, shield 1: block value uint((1 + 71 x 0.5 - 10) x 1) = 26, maximum mana 2564, no Asteroid Belt 801148), Thundering Strikes 16255 at -100% crit and 823764 against resists in both phases. Blanket of Stars 804381 (Effect[0] aura 51 MOD_BLOCK_PERCENT +100, Effect[1] aura 150 MOD_SHIELD_BLOCKVALUE_PCT +100) in the after phase only, the live check of the term (log 11: 333 -> 384 and 287 -> 329 under it): block value (1 + 35.5 - 10) x 2 = 53 against 26 (Player::GetShieldBlockValue), gain 0.5 x 27 = 13.5; without the term the gain would be 0."
     }
   ],
   "player_observations": [],
