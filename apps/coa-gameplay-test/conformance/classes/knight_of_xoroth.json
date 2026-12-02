@@ -8394,6 +8394,148 @@
       },
       "expected": 1.7627,
       "expected_source": "Ascension changelog record 66622 (2025-12-22, realm 4): 'Skulltaker and Warbringer benefit from Demonfire reduced to 20/18% from 35/25% per stack' (the record that backs the Skulltaker entry 803900 demonfire; the tooltip of 570727/802586 states no figure, mentor ruling M-4-B3 reads claim 87 as directional: damage rises with every Demonfire consumed). Non-critical Warbringer 802586 hits at the dummy with 1 Demonfire (control) and 6 Demonfire (treatment) set before every trial: (1 + 6 x 0.18) / 1.18 = 1.7627. The arms 1, 3 and 6 rise strictly."
+    },
+    {
+      "spell": 681449,
+      "name": "Bringer of Destruction (demonfire)",
+      "kind": "taken_hit",
+      "variant": "demonfire",
+      "label_suffix": "demonfire",
+      "judge": "counts",
+      "quote": "Critical damage taken now grants you 1",
+      "strike_spell": 21140,
+      "striker_race": 2,
+      "striker_force_crit": "melee",
+      "trials": 10,
+      "settle_ms": 3500,
+      "caster_health_pct": 100,
+      "caster_max_health": 20000,
+      "count_reads": {
+        "hits": {
+          "metric": "spell_damage_count",
+          "spell": 21140,
+          "caster": "striker",
+          "target": "caster"
+        },
+        "crits": {
+          "metric": "spell_damage_count",
+          "spell": 21140,
+          "caster": "striker",
+          "target": "caster",
+          "critical": true
+        },
+        "demonfire": {
+          "metric": "aura_apply_count",
+          "spell": 500906,
+          "actor": "caster"
+        },
+        "rage": {
+          "metric": "spell_energize_total",
+          "spell": 521452,
+          "actor": "caster"
+        }
+      },
+      "count_total": [
+        "hits"
+      ],
+      "arms": [
+        {
+          "name": "control",
+          "unlearn": [
+            681449
+          ],
+          "strikes": 1,
+          "counts": {
+            "crits": 1,
+            "demonfire": 0,
+            "rage": 0
+          }
+        },
+        {
+          "name": "treatment",
+          "learn": [
+            681449
+          ],
+          "strikes": 1,
+          "counts": {
+            "crits": 1,
+            "demonfire": 1,
+            "rage": 50
+          }
+        }
+      ],
+      "observe_source": "681449 Effect[0] aura 42 PROC_TRIGGER_SPELL 524912 (Demonfire +1), Effect[1] aura 42 PROC_TRIGGER_SPELL 521452 (Energize Rage, BasePoints 49 + 1 = 50 tenths = 5 Rage, $/10;521452s1); AscensionXorothEvents.cpp:65 rolls Chance(player, 681449, 3000) on critical damage taken. An orc player striker with 100000 melee crit rating casts Fatal Wound 21140 (Physical, 240 damage) at the caster (20000 health) every trial, the caster holding the passive (treatment, learned) or not (control, unlearned); trials are spaced 3500 ms apart so the 3 s limit never holds a trial. Every critical strike taken grants 1 Demonfire (aura applications of 500906 on the caster), none in the control."
+    },
+    {
+      "spell": 681449,
+      "name": "Bringer of Destruction (once_per_3s)",
+      "kind": "taken_hit",
+      "variant": "once_per_3s",
+      "label_suffix": "once_per_3s",
+      "judge": "counts",
+      "quote": "Can only occur once every 3 sec",
+      "strike_spell": 21140,
+      "striker_race": 2,
+      "striker_force_crit": "melee",
+      "trials": 10,
+      "settle_ms": 3500,
+      "caster_health_pct": 100,
+      "caster_max_health": 20000,
+      "count_reads": {
+        "hits": {
+          "metric": "spell_damage_count",
+          "spell": 21140,
+          "caster": "striker",
+          "target": "caster"
+        },
+        "crits": {
+          "metric": "spell_damage_count",
+          "spell": 21140,
+          "caster": "striker",
+          "target": "caster",
+          "critical": true
+        },
+        "demonfire": {
+          "metric": "aura_apply_count",
+          "spell": 500906,
+          "actor": "caster"
+        },
+        "rage": {
+          "metric": "spell_energize_total",
+          "spell": 521452,
+          "actor": "caster"
+        }
+      },
+      "count_total": [
+        "hits"
+      ],
+      "arms": [
+        {
+          "name": "control",
+          "unlearn": [
+            681449
+          ],
+          "strikes": 2,
+          "counts": {
+            "crits": 2,
+            "demonfire": 0,
+            "rage": 0
+          }
+        },
+        {
+          "name": "treatment",
+          "learn": [
+            681449
+          ],
+          "strikes": 2,
+          "counts": {
+            "crits": 2,
+            "demonfire": 1,
+            "rage": 50
+          }
+        }
+      ],
+      "observe_source": "681449 Effect[0] aura 42 PROC_TRIGGER_SPELL 524912 (Demonfire +1), Effect[1] aura 42 PROC_TRIGGER_SPELL 521452 (Energize Rage, BasePoints 49 + 1 = 50 tenths = 5 Rage, $/10;521452s1); AscensionXorothEvents.cpp:65 rolls Chance(player, 681449, 3000) on critical damage taken. An orc player striker with 100000 melee crit rating casts Fatal Wound 21140 (Physical, 240 damage) at the caster (20000 health) every trial, the caster holding the passive (treatment, learned) or not (control, unlearned); trials are spaced 3500 ms apart so the 3 s limit never holds a trial. Two critical strikes taken within a trial (the strikes are 300 ms apart) grant only 1 Demonfire and 5 Rage, none in the control."
     }
   ],
   "player_observations": [],
