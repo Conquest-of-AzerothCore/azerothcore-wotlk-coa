@@ -312,6 +312,9 @@ class xoroth_casts : public AllSpellScript
             duration = int32(duration * State(player).unleash);
         if (player->HasAura(704980) && Mark(aura->GetSpellInfo()))
             duration = int32(duration * (1 + Amount(704980, 1) / 100.0f));
+        if (id == 801067 || id == 804168)
+            if (Unit* target = aura->GetOwner()->ToUnit(); target && target->IsControlledByPlayer())
+                duration = (id == 801067 ? 6 : 8) * IN_MILLISECONDS;
     }
     void OnSpellBeforeEffects(Spell* spell, Unit* caster, SpellInfo const* info) override
     {
