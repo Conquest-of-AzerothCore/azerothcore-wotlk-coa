@@ -1074,11 +1074,15 @@
       {
         "claim": "to extend the duration of Rotfang by $/1000;504795s1 sec.",
         "labels": [
-          "504375 effect_value 504795e0 #2"
+          "504375 behaviour_metric_delta rotfang_extend"
         ]
       }
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "dropped_labels": [
+      "504375 effect_value 504795e0 #2"
+    ],
+    "reason": "FX10 (O-21, Venomancer ADR 0031): \"504375 behaviour_metric_delta rotfang_extend\" (forced_roll 504375, counted pair 2/2 ok) proves that two critical Venom Fangs extend the 24 s Rotfang by 1 s each to 26 s (present at 25.81-25.95 s and gone at 26.11-26.25 s after Rotfang; the start read takes no cast); the data label \"504375 effect_value 504795e0 #2\" is dropped for this behaviour label. Claim 0 ($h% chance) keeps its data label because a forced roll does not prove the 40% probability."
   },
   {
     "spell": 504393,
@@ -1808,7 +1812,8 @@
       {
         "claim": "and increases their Nature Damage taken from you by $s3%",
         "labels": [
-          "573307 effect_value 804979e2 #1"
+          "573307 behaviour_metric_delta nature_taken",
+          "573307 behaviour_metric_delta no_sporelord"
         ]
       },
       {
@@ -1820,9 +1825,10 @@
     ],
     "kind": "claim",
     "dropped_labels": [
-      "573307 spell_duration 804979 #2"
+      "573307 spell_duration 804979 #2",
+      "573307 effect_value 804979e2 #1"
     ],
-    "reason": "T2: \"573307 behaviour_metric_delta lethargy_duration\" (last_application_expiry, counted pair 2/2 ok) times the 804979 removal from its last Wilt refresh (7831 to 8055 ms against 8000); the readback label \"573307 spell_duration 804979 #2\" of the part \"for $d\" is dropped for this behaviour label."
+    "reason": "T2: \"573307 behaviour_metric_delta lethargy_duration\" (last_application_expiry, counted pair 2/2 ok) times the 804979 removal from its last Wilt refresh (7831 to 8055 ms against 8000); the readback label \"573307 spell_duration 804979 #2\" of the part \"for $d\" is dropped for this behaviour label. FX10 (O-22, Venomancer ADR 0032): Lethargy 804979 no longer triggers Sporelord 804990; \"573307 behaviour_metric_delta nature_taken\" (counted pair 2/2 ok: 28198 and 28153 vs 28158 +- 45) and \"573307 behaviour_metric_delta no_sporelord\" (counted pair 2/2 ok: 0 stacks of 804990 on caster) prove the +5% Nature damage taken without Sporelord; the data label \"573307 effect_value 804979e2 #1\" is dropped for these behaviour labels."
   },
   {
     "spell": 573307,
@@ -2578,7 +2584,8 @@
       {
         "claim": "to summon 1 Scarab to aid you in combat",
         "labels": [
-          "704264 behaviour_metric_delta scarab_summon"
+          "704264 behaviour_metric_delta scarab_summon",
+          "704264 behaviour_metric_delta scarab_melee"
         ]
       }
     ],

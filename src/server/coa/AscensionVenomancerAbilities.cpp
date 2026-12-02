@@ -69,8 +69,13 @@ public:
             result = SPELL_FAILED_CANT_DO_THAT_RIGHT_NOW;
         if (info->SpellFamilyName != 35)
             return;
-        if (Spender(info) && !Count(player,Brood))
-            result = SPELL_FAILED_NO_POWER;
+        if (result == SPELL_CAST_OK && Spender(info))
+        {
+            if (!player->HasAura(Spider))
+                result = SPELL_FAILED_ONLY_SHAPESHIFT;
+            else if (!Count(player,Brood))
+                result = SPELL_FAILED_NO_POWER;
+        }
         if (info->Id == 504705 && (!player->HasAura(807600) || Count(player,807244) < 2))
             result = SPELL_FAILED_CANT_DO_THAT_RIGHT_NOW;
         Unit* target = spell->m_targets.GetUnitTarget();

@@ -37,3 +37,6 @@ never renumbered once published. Decisions that bind every class stay in `docs/a
 | [0028](0028-venomancer-class-rolls-apply-chance-of-success-modifiers.md) | Venomancer class rolls apply chance-of-success modifiers | accepted |
 | [0029](0029-venomancer-blightcap-ingestion-venom-bolt-applies-blightcaps.md) | With Blightcap Ingestion, Venom Bolt applies Blightcaps | accepted |
 | [0030](0030-venomancer-lethargy-also-applies-from-miasma.md) | Lethargy also applies from Miasma | accepted |
+| [0031](0031-venomancer-roll-helper-for-neurotoxins-and-spider-lord.md) | Venomancer Roll helper for Deadly Neurotoxins and Spider Lord melee | accepted |
+| [0032](0032-venomancer-lethargy-drops-sporelord-trigger.md) | Lethargy no longer triggers Sporelord | accepted |
+| [0033](0033-venomancer-brood-mark-spenders-require-spider-form.md) | Brood Mark spenders require Spider Form | accepted |
