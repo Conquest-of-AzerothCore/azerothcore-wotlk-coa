@@ -284,7 +284,7 @@ class starcaller_spells : public AllSpellScript
             if (Named(info, 801978) && spell->GetScriptValue(800386) && player->HasAura(500205))
                 Cast(player, target, 561122);
             if (Named(info, 800496))
-                Mana(player, player->GetMaxPower(POWER_MANA) / 10 + 20, 562714);
+                Cast(player, player, 562714);
             if (Named(info, 801181))
                 Mana(player, player->GetMaxPower(POWER_MANA) / 50, 805989);
             if (Named(info, 805508))

@@ -550,6 +550,54 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "805547m1 + 805547ppl1 = 98 at the reference level (C0 effect_value 805546 805547e0 ok), EffectAmplitude 3000 ms, DurationIndex 9 = 30000 ms. Mylentha Riverbend 11795 (2434 maximum mana) regenerates 17 mana per 2000 ms regeneration tick once below maximum (lot B diagnostic reads 4500-9500 ms). Read 6500 ms after a real cast: two ticks of 98, 2434 - 196 = 2238, plus the regeneration since the first drain at 3000 ms (2 ticks in lane F pair f1, 2272; one more is allowed for read jitter): 2238 to 2289. One drain tick only reads at least 2336."
+    },
+    {
+      "spell": 502292,
+      "name": "Celestial Strike (regenerates 10% of maximum mana plus 79)",
+      "kind": "metric_delta",
+      "variant": "mana_regen",
+      "label_suffix": "mana_regen",
+      "quote": "and regenerate $562714s1% of your maximum mana plus $562714m2.",
+      "trigger_spell": 502292,
+      "target": "dummy",
+      "cast_in_before": false,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 562714,
+        "power": 0
+      },
+      "before_expected": 0,
+      "expected": 335,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "weapon_set": "Warden",
+      "void_on_cast_failure": true,
+      "observe_source": "562714 Celestial Strike (Base Regen): Effect[0] 137 ENERGIZE_PCT mana BasePoints 9 + 1 = 10% of maximum mana; Effect[1] 30 ENERGIZE mana BasePoints 19 + DieSides 1, RealPointsPerLevel 1.0, BaseLevel = SpellLevel 1, MaxLevel 0: 20 + (60 - 1) = 79 at level 60 (SpellEffectInfo::CalcValue). Live (coa-history, Skzz 502292 at 60, 2026-08-23): two 562714 SPELL_ENERGIZE events per cast, 1173 + 79 (mentor M4-1). Reference max mana 2564: floor(2564 x 10 / 100) = 256, + 79 = 335. One real Celestial Strike 502292 at the dummy after the learn; the uncast before phase reads 0 (control). Total of the caster's 562714 mana energize events: 0 before, 335 after."
+    },
+    {
+      "spell": 502292,
+      "name": "Celestial Strike (two mana energize events per cast)",
+      "kind": "metric_delta",
+      "variant": "mana_regen_events",
+      "label_suffix": "mana_regen_events",
+      "quote": "and regenerate $562714s1% of your maximum mana plus $562714m2.",
+      "trigger_spell": 502292,
+      "target": "dummy",
+      "cast_in_before": false,
+      "metric": "spell_energize_count",
+      "fields": {
+        "spell": 562714,
+        "power": 0
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "weapon_set": "Warden",
+      "void_on_cast_failure": true,
+      "observe_source": "562714 Celestial Strike (Base Regen): Effect[0] 137 ENERGIZE_PCT mana BasePoints 9 + 1 = 10% of maximum mana; Effect[1] 30 ENERGIZE mana BasePoints 19 + DieSides 1, RealPointsPerLevel 1.0, BaseLevel = SpellLevel 1, MaxLevel 0: 20 + (60 - 1) = 79 at level 60 (SpellEffectInfo::CalcValue). Live (coa-history, Skzz 502292 at 60, 2026-08-23): two 562714 SPELL_ENERGIZE events per cast, 1173 + 79 (mentor M4-1). Reference max mana 2564: floor(2564 x 10 / 100) = 256, + 79 = 335. One real Celestial Strike 502292 at the dummy after the learn; the uncast before phase reads 0 (control). Count of the caster's 562714 mana energize events: 0 before, 2 after (the percent part and the flat part, as live)."
     }
   ],
   "player_observations": [],
