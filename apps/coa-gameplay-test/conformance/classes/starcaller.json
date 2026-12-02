@@ -12778,6 +12778,352 @@
       ],
       "read_after_ms": 2200,
       "observe_source": "504005 DurationIndex 29 = 12000 ms ($504005d), applied to the target by a Moon Arrow hit while 504004 is on the caster (Abilities.cpp, Named 801972 with 504004: Cast(player, target, 504005)); 504004 is set on the caster as the precondition fixture; a real Moon Arrow 803925 at the dummy; the debuff is read absent before the cast and the expiry pair times it from the cast."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 1,
+      "spell": 500205,
+      "name": "Lo'sho Amplification (the burn deals 720 over its duration)",
+      "variant": "burn_total",
+      "label_suffix": "burn_total",
+      "quote": "Your Starfire Shot now has a Lunar Eclipse effect.",
+      "trigger_spell": 804469,
+      "measure_actor": "caster",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 561122,
+        "target": "dummy"
+      },
+      "setup_casts": [
+        800386
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1500,
+      "phase_auras": [
+        [
+          802985,
+          4,
+          "caster",
+          "caster"
+        ],
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "gate_spell": 500205,
+      "cast_in_before": false,
+      "before_expected": 0,
+      "expected": 720,
+      "wait_ms": 11000,
+      "observe_source": "The 561122 burn of ADR 0004 (DurationIndex 32 = 6000 ms, Effect[0] aura 3 PERIODIC_DAMAGE BasePoints 119 + 1 = 120 every 1000 ms: 6 ticks, 720 in all, $561122o1 and $561122d) as the lunar_burn entry puts it on the dummy: S4 fixture (Lunar Phase 4 stacks, a real Lunar Eclipse 800386), Lo'sho Amplification 500205 learned, a star on the dummy as the precondition fixture, a real Starfire Shot 804469; 823764 removes resists. Damage of 561122 on the dummy read after the burn has run out (11000 ms after the cast start; the aura lands at about 3500 ms and ends 6000 ms later): 0 uncast before, 720 after."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 500205,
+      "name": "Lo'sho Amplification (the burn is still on the target 5.5 sec in)",
+      "variant": "burn_present",
+      "label_suffix": "burn_present",
+      "quote": "Your Starfire Shot now has a Lunar Eclipse effect.",
+      "trigger_spell": 804469,
+      "measure_actor": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 561122,
+        "caster": "caster"
+      },
+      "setup_casts": [
+        800386
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1500,
+      "phase_auras": [
+        [
+          802985,
+          4,
+          "caster",
+          "caster"
+        ],
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "gate_spell": 500205,
+      "cast_in_before": false,
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 9000,
+      "observe_source": "The 561122 burn of ADR 0004 (DurationIndex 32 = 6000 ms, Effect[0] aura 3 PERIODIC_DAMAGE BasePoints 119 + 1 = 120 every 1000 ms: 6 ticks, 720 in all, $561122o1 and $561122d) as the lunar_burn entry puts it on the dummy: S4 fixture (Lunar Phase 4 stacks, a real Lunar Eclipse 800386), Lo'sho Amplification 500205 learned, a star on the dummy as the precondition fixture, a real Starfire Shot 804469; 823764 removes resists. Aura 561122 on the dummy 9000 ms after the cast start (about 5.5 s old): present."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 500205,
+      "name": "Lo'sho Amplification (the burn has ended after 6 sec)",
+      "variant": "burn_gone",
+      "label_suffix": "burn_gone",
+      "quote": "Your Starfire Shot now has a Lunar Eclipse effect.",
+      "trigger_spell": 804469,
+      "measure_actor": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 561122,
+        "caster": "caster"
+      },
+      "setup_casts": [
+        800386
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1500,
+      "phase_auras": [
+        [
+          802985,
+          4,
+          "caster",
+          "caster"
+        ],
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "gate_spell": 500205,
+      "cast_in_before": false,
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 10500,
+      "observe_source": "The 561122 burn of ADR 0004 (DurationIndex 32 = 6000 ms, Effect[0] aura 3 PERIODIC_DAMAGE BasePoints 119 + 1 = 120 every 1000 ms: 6 ticks, 720 in all, $561122o1 and $561122d) as the lunar_burn entry puts it on the dummy: S4 fixture (Lunar Phase 4 stacks, a real Lunar Eclipse 800386), Lo'sho Amplification 500205 learned, a star on the dummy as the precondition fixture, a real Starfire Shot 804469; 823764 removes resists. Aura 561122 on the dummy 10500 ms after the cast start (about 7 s old): gone, so it lasted between 5.5 and 7 s (the 10 s override would still hold it)."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 1,
+      "spell": 804469,
+      "name": "Starfire Shot (the burn deals 720 over its duration)",
+      "variant": "burn_total",
+      "label_suffix": "burn_total",
+      "quote": "Burns the target, dealing",
+      "trigger_spell": 804469,
+      "measure_actor": "caster",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 561122,
+        "target": "dummy"
+      },
+      "setup_casts": [
+        800386
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1500,
+      "phase_auras": [
+        [
+          802985,
+          4,
+          "caster",
+          "caster"
+        ],
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "gate_spell": 500205,
+      "cast_in_before": false,
+      "before_expected": 0,
+      "expected": 720,
+      "wait_ms": 11000,
+      "observe_source": "The 561122 burn of ADR 0004 (DurationIndex 32 = 6000 ms, Effect[0] aura 3 PERIODIC_DAMAGE BasePoints 119 + 1 = 120 every 1000 ms: 6 ticks, 720 in all, $561122o1 and $561122d) as the lunar_burn entry puts it on the dummy: S4 fixture (Lunar Phase 4 stacks, a real Lunar Eclipse 800386), Lo'sho Amplification 500205 learned, a star on the dummy as the precondition fixture, a real Starfire Shot 804469; 823764 removes resists. Damage of 561122 on the dummy read after the burn has run out (11000 ms after the cast start; the aura lands at about 3500 ms and ends 6000 ms later): 0 uncast before, 720 after."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 804469,
+      "name": "Starfire Shot (the burn is still on the target 5.5 sec in)",
+      "variant": "burn_present",
+      "label_suffix": "burn_present",
+      "quote": "Burns the target, dealing",
+      "trigger_spell": 804469,
+      "measure_actor": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 561122,
+        "caster": "caster"
+      },
+      "setup_casts": [
+        800386
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1500,
+      "phase_auras": [
+        [
+          802985,
+          4,
+          "caster",
+          "caster"
+        ],
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "gate_spell": 500205,
+      "cast_in_before": false,
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 9000,
+      "observe_source": "The 561122 burn of ADR 0004 (DurationIndex 32 = 6000 ms, Effect[0] aura 3 PERIODIC_DAMAGE BasePoints 119 + 1 = 120 every 1000 ms: 6 ticks, 720 in all, $561122o1 and $561122d) as the lunar_burn entry puts it on the dummy: S4 fixture (Lunar Phase 4 stacks, a real Lunar Eclipse 800386), Lo'sho Amplification 500205 learned, a star on the dummy as the precondition fixture, a real Starfire Shot 804469; 823764 removes resists. Aura 561122 on the dummy 9000 ms after the cast start (about 5.5 s old): present."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 804469,
+      "name": "Starfire Shot (the burn has ended after 6 sec)",
+      "variant": "burn_gone",
+      "label_suffix": "burn_gone",
+      "quote": "Burns the target, dealing",
+      "trigger_spell": 804469,
+      "measure_actor": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 561122,
+        "caster": "caster"
+      },
+      "setup_casts": [
+        800386
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1500,
+      "phase_auras": [
+        [
+          802985,
+          4,
+          "caster",
+          "caster"
+        ],
+        [
+          804378,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "gate_spell": 500205,
+      "cast_in_before": false,
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 10500,
+      "observe_source": "The 561122 burn of ADR 0004 (DurationIndex 32 = 6000 ms, Effect[0] aura 3 PERIODIC_DAMAGE BasePoints 119 + 1 = 120 every 1000 ms: 6 ticks, 720 in all, $561122o1 and $561122d) as the lunar_burn entry puts it on the dummy: S4 fixture (Lunar Phase 4 stacks, a real Lunar Eclipse 800386), Lo'sho Amplification 500205 learned, a star on the dummy as the precondition fixture, a real Starfire Shot 804469; 823764 removes resists. Aura 561122 on the dummy 10500 ms after the cast start (about 7 s old): gone, so it lasted between 5.5 and 7 s (the 10 s override would still hold it)."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "caster",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 804469,
+      "name": "Starfire Shot (Lunar Eclipse burn) (control: Stealth works without the burn)",
+      "variant": "stealth_control",
+      "label_suffix": "stealth_control",
+      "quote": "Enemies affected by your",
+      "trigger_spell": 1784,
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 1784
+      },
+      "gate_spell": 500205,
+      "cast_in_before": false,
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1500,
+      "observe_source": "561122 Effects 1 and 2 are SPELL_AURA_DISPEL_IMMUNITY with misc 5 and 6 (stealth and invisibility dispel types, Spell.dbc 561122); Unit::IsImmunedToSpell refuses a spell whose Dispel type is in the unit's dispel immunities (Unit.cpp:11451-11456) and Stealth 1784 has Dispel 5. The affected unit is the caster here: the harness sets the aura 561122 on it (precondition fixture; the real application on an enemy by a Lunar Starfire Shot is the starfire_lunar_burn entry) and casts Stealth 1784 on it. Control: without 561122 the cast of Stealth gives the aura 1784 (uncast before 0, after 1). The same entry on the Starfire Shot clause of the Lunar Eclipse paragraph (804469 behind $?s500205)."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel",
+      "target": "caster",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "spell": 804469,
+      "name": "Starfire Shot (Lunar Eclipse burn) (enemies affected by Starfire cannot stealth)",
+      "variant": "no_stealth",
+      "label_suffix": "no_stealth",
+      "quote": "Enemies affected by your",
+      "trigger_spell": 1784,
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 1784
+      },
+      "gate_spell": 500205,
+      "phase_auras": [
+        [
+          561122,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 1500,
+      "observe_source": "561122 Effects 1 and 2 are SPELL_AURA_DISPEL_IMMUNITY with misc 5 and 6 (stealth and invisibility dispel types, Spell.dbc 561122); Unit::IsImmunedToSpell refuses a spell whose Dispel type is in the unit's dispel immunities (Unit.cpp:11451-11456) and Stealth 1784 has Dispel 5. The affected unit is the caster here: the harness sets the aura 561122 on it (precondition fixture; the real application on an enemy by a Lunar Starfire Shot is the starfire_lunar_burn entry) and casts Stealth 1784 on it. With 561122 on the unit the cast of Stealth leaves no aura 1784 (0, against 1 in the control). The same entry on the Starfire Shot clause of the Lunar Eclipse paragraph (804469 behind $?s500205)."
     }
   ],
   "player_observations": [],
