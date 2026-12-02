@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "name": "Cursed!: a pool spell that another unit cast does not occupy a lane",
+  "name": "Cursed!: a pool spell that another unit cast does not occupy a track",
   "contract": [
-    "Issue #10788. Lanes are busy only for curses the trial cast on the player. Curse of Sloth 901801",
-    "applied by another player before the trial starts is seen when the lanes are built and ignored:",
-    "the minor lane starts in a gap and lands a forced Shortening 901844 beside the foreign Sloth."
+    "Issue #10788. Tracks are busy only for curses the trial cast on the player. Curse of Sloth 901801",
+    "applied by another player before the trial starts is seen when the tracks are built and ignored: at",
+    "level 10 the hindrance track starts in a gap and lands a forced Weakness 901802 beside the foreign Sloth."
   ],
   "timeout_ms": 300000,
   "location": {
@@ -59,6 +59,11 @@
       "label": "the trial applies Cursed! 943601"
     },
     {
+      "action": "set_level",
+      "actor": "hero",
+      "value": 10
+    },
+    {
       "action": "wait",
       "ms": 500
     },
@@ -76,27 +81,27 @@
     },
     {
       "action": "console",
-      "command": "coa cursed expect Harnessa minor gap"
+      "command": "coa cursed expect Harnessa hindrance gap"
     },
     {
       "action": "console",
-      "command": "coa cursed force Harnessa 901844"
+      "command": "coa cursed force Harnessa 901802"
     },
     {
       "action": "wait",
-      "ms": 1000
+      "ms": 5500
     },
     {
       "action": "console",
-      "command": "coa cursed reply Harnessa minor"
+      "command": "coa cursed reply Harnessa hindrance"
     },
     {
       "action": "assert",
       "actor": "hero",
       "metric": "aura",
-      "spell": 901844,
+      "spell": 901802,
       "equals": 1,
-      "label": "Shortening lands beside the foreign Sloth",
+      "label": "Weakness lands beside the foreign Sloth",
       "within_ms": 6000
     },
     {
@@ -105,7 +110,7 @@
       "metric": "aura",
       "spell": 901801,
       "equals": 1,
-      "label": "the foreign Sloth is still on the player beside Shortening"
+      "label": "the foreign Sloth is still on the player beside Weakness"
     }
   ]
 }

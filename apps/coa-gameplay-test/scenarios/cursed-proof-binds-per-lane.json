@@ -2,9 +2,9 @@
   "schema": 1,
   "name": "Cursed!: each lane's curse needs the reply to its own proof request",
   "contract": [
-    "Issue #10788. Narcolepsy 901841 (major, forced first) and Weakness 901802 (minor, forced 5 s later)",
+    "Issue #10788. Narcolepsy 901841 (major, forced first) and Weakness 901802 (hindrance, forced 5 s later)",
     "send their reminders about 10 s after the first force. The unrelated reply answers a real time-sync",
-    "request that no lane bound; with only that reply both stay held past their 15 s deadlines. The minor",
+    "request that no lane bound; with only that reply both stay held past their 15 s deadlines. The hindrance",
     "reply then releases only Weakness and the major reply only Narcolepsy. The reverse order is checked",
     "in cursed-proof-binds-per-lane-major-first; the 5 s window in cursed-lethal-reminder-proof."
   ],
@@ -102,7 +102,7 @@
     },
     {
       "action": "console",
-      "command": "coa cursed reply Harnessa minor"
+      "command": "coa cursed reply Harnessa hindrance"
     },
     {
       "action": "assert",
@@ -110,7 +110,7 @@
       "metric": "aura",
       "spell": 901802,
       "equals": 1,
-      "label": "the minor reply releases Weakness",
+      "label": "the hindrance reply releases Weakness",
       "within_ms": 1000
     },
     {
@@ -119,7 +119,7 @@
       "metric": "aura",
       "spell": 901841,
       "equals": 0,
-      "label": "the minor reply does not release Narcolepsy"
+      "label": "the hindrance reply does not release Narcolepsy"
     },
     {
       "action": "wait",

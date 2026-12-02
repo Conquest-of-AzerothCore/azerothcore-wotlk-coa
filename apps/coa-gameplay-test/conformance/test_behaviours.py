@@ -14223,10 +14223,17 @@ from test_cost_gate_relocate import CostGateRelocateBeforeAttemptTests  # noqa: 
 from test_cost_gate_aura_removal import CostGateCooldownOnEventTests  # noqa: E402,F401
 from test_cost_gate_cast_end import CostGateCooldownFromCastEndTests  # noqa: E402,F401
 from test_cost_gate_excluding_aura import CostGateExcludingAuraTests  # noqa: E402,F401
+from test_dispel_count_group import DispelCountGroupTests  # noqa: E402,F401
+from test_cast_applies_aura_ranged_slot import CastAppliesAuraRangedSlotTests  # noqa: E402,F401
+from test_cast_applies_aura_target_auras import CastAppliesAuraTargetAurasTests  # noqa: E402,F401
+from test_hit_ratio_weapon_crit import HitRatioWeaponCritTests  # noqa: E402,F401
 from test_cooldown_trial_stop_attack import CooldownTrialStopAttackTests  # noqa: E402,F401
 from test_crit_rate_cast_spell import CritRateCastSpellTests  # noqa: E402,F401
 from test_crit_rate_refresh import CritRateRefreshTests  # noqa: E402,F401
 from test_crit_rate_target_state import CritRateTargetStateTests  # noqa: E402,F401
+from test_crit_rate_parts import CritRatePartsTests  # noqa: E402,F401
+from test_spell_extremum_evidence import SpellExtremumEvidenceTests, SpellExtremumStrikeTests  # noqa: E402,F401
+from test_crit_rate_observed_target_auras import CritRateObservedTargetAurasTests  # noqa: E402,F401
 from test_p5_link_labels import P5LinkLabelTests  # noqa: E402,F401
 from test_value_read_effects import ValueReadEffectsTests  # noqa: E402,F401
 from test_opt_in_fixture_fields import CastAppliesAuraDummyDistanceTests  # noqa: E402,F401

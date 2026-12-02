@@ -49,6 +49,21 @@ recovery would count as an event). The judge makes a part `unmeasured` when a cy
 maximum minus `spend` or a cycle has more trials than open slots, and alerts when a cycle restores more charges than
 it had trials. An entry without `charge_slots` is unchanged.
 
+`charge_slots.target_auras` (`[[aura, stacks], ...]`, ADR 1455, provisional) has the caster set those auras on the dummy
+right before each spending cast, for a spell refused without a state on its target: Trueshot 520590 needs a Scattered
+Star 804378 on the dummy (`SPELL_FAILED_TARGET_AURASTATE` 111 otherwise), while the layout's one `setup` keeps the star
+for the trigger spell. Without the key the charge step is unchanged.
+
+`charge_slots.own_trials: true` (ADR 1463, provisional) is for a spending cast whose own hit is a trial of the same
+chance: a Trueshot with a Scattered Star on its target deals the star hit 804995, which may refresh the charge it just
+spent before a `start` read placed after the spends (lot S runs read 2 charges where 1 was expected). The layout then
+has no `trigger` and puts the `charges` step after the `start` read; the harness `restore_charges` moves to right
+before that read, so the window opens at the maximum and holds the `spend` casts, each with its own trial
+(`trials_per_cycle` up to `spend`). Each spend opens the slot its own hit may refill, so no trial meets a full bar.
+The restored charges of a cycle are its end read less its start read plus `spend`; the judge makes a part
+`unmeasured` when a start read is not the maximum, and the other checks are unchanged. `trigger_spell` names the
+charge spell (it is learned, not cast). Without the key the layout rules are unchanged.
+
 `player_ratings` (a map of the player fixture's rating fields, such as `ranged_crit_rating`, to non-negative integers)
 sets those ratings on the caster for both arms of every part, for a chance that a rating raises. With it,
 `rating_bonus` (`{"rating": CombatRating, "expected_pct": n, "tolerance": n}`) reads `combat_rating_bonus` of that
