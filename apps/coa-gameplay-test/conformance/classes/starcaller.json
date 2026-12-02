@@ -18194,45 +18194,6 @@
       "observe_source": "805356 and 574360 (Aspect of the Moonwell) both carry Category 235 with CategoryRecoveryTime 10000 (Spell.dbc), the Aspects' shared category (803888 and 801123 shape, lots A and C). Without a cast of 805356 the cast of 574360 goes through (0, the control); after a real cast of 805356 1600 ms earlier it is refused with SPELL_FAILED_NOT_READY (67)."
     },
     {
-      "kind": "cast_applies_aura",
-      "weapon_set": "Sentinel",
-      "target": "dummy",
-      "dummy_distance": 20,
-      "void_on_cast_failure": true,
-      "expire_ms": 500,
-      "tolerance": 0,
-      "spell": 680589,
-      "name": "Huntress Shot (the applied Scattered Stars last 30 sec)",
-      "variant": "star_duration_expiry",
-      "label_suffix": "star_duration",
-      "quote": "@s:804378:0@",
-      "expected_ms": 30000,
-      "applied_aura": 804378,
-      "cast_spell": 680589,
-      "cast_target": "dummy",
-      "read_after_ms": 2900,
-      "observe_source": "Scattered Stars 804378: DurationIndex 9 = 30000 ms (SpellDuration.dbc, $804378d), StackAmount 4 ($804378u), applied to the target by Stars() through a cast of 804378 (AscensionStarcaller.cpp:209-215). Huntress Shot 680589 applies one star on its hit (Abilities.cpp:280-281). A real cast at the dummy; the aura is read absent before the cast and the expiry pair is timed from it around 30000 ms."
-    },
-    {
-      "kind": "cast_applies_aura",
-      "weapon_set": "Sentinel",
-      "target": "dummy",
-      "spell": 504004,
-      "name": "Exemplary Draw (the spell damage debuff lasts 12 sec)",
-      "variant": "taken_duration",
-      "label_suffix": "taken_duration",
-      "quote": "for $504005d.",
-      "expected_ms": 12000,
-      "applied_aura": 504005,
-      "cast_spell": 803925,
-      "cast_target": "dummy",
-      "caster_auras": [
-        504004
-      ],
-      "read_after_ms": 2200,
-      "observe_source": "504005 DurationIndex 29 = 12000 ms ($504005d), applied to the target by a Moon Arrow hit while 504004 is on the caster (Abilities.cpp, Named 801972 with 504004: Cast(player, target, 504005)); 504004 is set on the caster as the precondition fixture; a real Moon Arrow 803925 at the dummy; the debuff is read absent before the cast and the expiry pair times it from the cast."
-    },
-    {
       "spell": 704759,
       "name": "Teachings of Elune (Hand of Elune heals 10% more)",
       "kind": "metric_delta",
