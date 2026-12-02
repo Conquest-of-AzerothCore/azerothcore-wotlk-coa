@@ -11853,6 +11853,166 @@
       "radius": 10.0,
       "repeats": 5,
       "radius_reason": "Chainwhip 503365 is a melee-class chain (EffectChainTarget 1): Spell::SearchChainTargets takes a jump radius of 10 yd for SPELL_DAMAGE_CLASS_MELEE (Spell.cpp:2210-2213). Effect[1] of 704185 aura 107 SPELLMOD_JUMP_TARGETS (misc 17) BasePoints 1 + 1 = 2 ($s2) adds the targets. The extra dummies stand within 10 yd of the primary."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 803185,
+      "weapon_set": "War",
+      "trigger_spell": 803185,
+      "target": "dummy",
+      "dummy_distance": 8.0,
+      "cast_power": 1000,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "name": "Chains of Malice (the stun lasts 5 s)",
+      "variant": "stun_lasts",
+      "label_suffix": "stun_lasts",
+      "quote": "stunning them and dragging them with you for $d.",
+      "measure_actor": "dummy",
+      "gate_spell": 803185,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 803185
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 4550,
+      "expiry_wait_ms": 900,
+      "game_time": {
+        "after": [
+          4400,
+          4950
+        ],
+        "expired": [
+          5300,
+          5850
+        ]
+      },
+      "observe_source": "Chains of Malice 803185 DurationIndex 28 = 5000 ms ($d), Effect[2] aura 12 SPELL_AURA_MOD_STUN. The aura 803185 on the dummy 8 yd from the Knight: present at 4550 ms and gone at 5450 ms of game time (band 10 percent: from 4500 to 5500); the uncast before phase reads 0."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 706566,
+      "weapon_set": "War",
+      "trigger_spell": 801063,
+      "gate_spell": 706566,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "name": "Suffusion of Essence (Suffuse lasts 5 s per Demonfire: 15 s with 3)",
+      "variant": "suffuse_plus",
+      "label_suffix": "suffuse_plus",
+      "quote": "Increases the duration of Suffuse by $/1000;s1 sec for each Demonfire consumed.",
+      "phase_auras": [
+        [
+          500906,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 801064
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 14550,
+      "expiry_wait_ms": 900,
+      "game_time": {
+        "after": [
+          14400,
+          14950
+        ],
+        "expired": [
+          15300,
+          15850
+        ]
+      },
+      "observe_source": "Suffuse 801063 with three Demonfire lasts 3 x 3000 ms = 9000 ms (the suffuse_lasts entry); 706566 Effect[0] aura 107 SPELLMOD_DURATION (misc 23) BasePoints 1999 + 1 = 2000 ms ($/1000;s1) per Demonfire adds 3 x 2000 ms: 801064 lasts 15000 ms. Present at 14550 ms, gone at 15450 ms of game time (band 10 percent: from 13500 to 16500); the uncast before phase reads 0."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 803185,
+      "weapon_set": "War",
+      "trigger_spell": 803185,
+      "target": "dummy",
+      "dummy_distance": 8.0,
+      "cast_power": 1000,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "name": "Chains of Malice (the damage ticks every 1 sec: 3 ticks in 2550 ms)",
+      "variant": "ticks_2550",
+      "label_suffix": "ticks_2550",
+      "quote": "Every $t1 sec,",
+      "measure_actor": "caster",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 803185,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "wait_ms": 2550,
+      "observe_source": "Chains of Malice 803185 Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectAmplitude 1000 ms ($t1 = 1 sec). The damage events of 803185 on the dummy 2550 ms after the cast, read at two times 1000 ms apart: the count rises by one per second (a 2000 ms period would add one per two seconds, a 500 ms period two per second); the uncast before phase reads 0."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 803185,
+      "weapon_set": "War",
+      "trigger_spell": 803185,
+      "target": "dummy",
+      "dummy_distance": 8.0,
+      "cast_power": 1000,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "name": "Chains of Malice (the damage ticks every 1 sec: 4 ticks in 3550 ms)",
+      "variant": "ticks_3550",
+      "label_suffix": "ticks_3550",
+      "quote": "Every $t1 sec,",
+      "measure_actor": "caster",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 803185,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 4,
+      "wait_ms": 3550,
+      "observe_source": "Chains of Malice 803185 Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectAmplitude 1000 ms ($t1 = 1 sec). The damage events of 803185 on the dummy 3550 ms after the cast, read at two times 1000 ms apart: the count rises by one per second (a 2000 ms period would add one per two seconds, a 500 ms period two per second); the uncast before phase reads 0."
     }
   ],
   "player_observations": [],
