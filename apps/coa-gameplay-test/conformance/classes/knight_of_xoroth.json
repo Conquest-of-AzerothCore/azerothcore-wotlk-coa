@@ -257,6 +257,11 @@
       "spell": 704980,
       "effect": 1,
       "reason": "AscensionXorothContracts.cpp:497-498 sets Darkrider Effects[1].Effect = 0; AscensionXorothAbilities.cpp:313-314 still reads its points (Amount(704980, 1), Mark duration). The value scenario stopped reading $s2 (Spell effect does not exist, M-2-2)"
+    },
+    {
+      "spell": 802855,
+      "effect": 2,
+      "reason": "AscensionXorothContracts.cpp:230-231 zeroes Pestilence of War leech spell 802855 Effects[2] (HEAL_PCT, BasePoints 4 + 1 = 5); AscensionXoroth.cpp:313-318 heals .05f * strength of max health. The tooltip reads $802855s3 (5), the value scenario stopped reading it (Spell effect does not exist, M-4-C1)"
     }
   ],
   "foreign_aura_grants": [],
@@ -9123,6 +9128,620 @@
       "expected": 8.0,
       "tolerance": 0.5,
       "observe_source": "Same cast on Claw Tentacle 15725, whose creature_immunities row -160 has the STUN (2048), ROOT (64) and GRIP (32) mechanic bits set: it stays at 8 yd. The fixture is immune to all three mechanics at once, so the read does not separate which of stun, root or grip immunity blocks the drag; the claim names stun and root."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "dummy",
+      "trigger_spell": 801002,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "spell": 801054,
+      "name": "Pestilence of Death (Unleash Pestilence casts Unleash Death on the enemies in range)",
+      "variant": "unleash_death",
+      "label_suffix": "unleash_death",
+      "quote": "Unleash: Deals",
+      "gate_spell": 801054,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 801055
+      },
+      "phase_auras": [
+        [
+          801054,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionXoroth.cpp:285-290, 278-306: Unleash(player, player) casts the unleash spell of the active Pestilence (Pestilence of Death 801054 -> Unleash Death 801055) at every enemy within 10 yd. Unleash Pestilence 801002 cast with Pestilence of Death set on the caster: the cast count of 801055 is 1 with the dummy in range, 0 before (801002 cast without the Pestilence)."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "dummy",
+      "trigger_spell": 801002,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "spell": 801053,
+      "name": "Pestilence of Conquest (Unleash Pestilence casts Unleash Conquest on the enemies in range)",
+      "variant": "unleash_conquest",
+      "label_suffix": "unleash_conquest",
+      "quote": "Unleash: Interrupts all enemy casts",
+      "gate_spell": 801053,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 802857
+      },
+      "phase_auras": [
+        [
+          801053,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionXoroth.cpp:285-290: Unleash(player, player) casts Unleash Conquest 802857 (Effect[1] SPELL_EFFECT_INTERRUPT_CAST) for the active Pestilence 801053 at every enemy within 10 yd. Unleash Pestilence 801002 cast with 801053 set on the caster: 1 cast of 802857 with the dummy in range, 0 before."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "dummy",
+      "trigger_spell": 801002,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "spell": 802344,
+      "name": "Pestilence of Famine (Unleash Pestilence slows the enemies in range with Atrophy)",
+      "variant": "unleash_famine",
+      "label_suffix": "unleash_famine",
+      "quote": "Unleash: Reduces enemies",
+      "gate_spell": 802344,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 801052,
+        "caster": "caster"
+      },
+      "phase_auras": [
+        [
+          802344,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionXoroth.cpp:285-290: Unleash(player, player) casts Unleash Famine 802856 (SPELL_EFFECT_TRIGGER_SPELL, DieSides 7) for the active Pestilence 802344 at every enemy within 10 yd, which applies Atrophy 801052 (SPELL_EFFECT_APPLY_AURA). Unleash Pestilence 801002 cast with 802344 set on the caster: the aura 801052 of the caster on the dummy is present after, absent before."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "dummy",
+      "trigger_spell": 801002,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "spell": 804786,
+      "name": "Pestilence of Apocalypse (Unleash Pestilence applies Unleash Apocalypse to the enemies in range)",
+      "variant": "unleash_apocalypse",
+      "label_suffix": "unleash_apocalypse",
+      "quote": "Unleash: Deal",
+      "gate_spell": 804786,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 560817,
+        "caster": "caster"
+      },
+      "phase_auras": [
+        [
+          804786,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionXoroth.cpp:285-290: Unleash(player, player) casts Unleash Apocalypse 560817 (SPELL_EFFECT_SCHOOL_DAMAGE and a periodic SPELL_EFFECT_APPLY_AURA) for the active Pestilence 804786 at every enemy within 10 yd. Unleash Pestilence 801002 cast with 804786 set on the caster: the aura 560817 of the caster on the dummy is present after, absent before."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "dummy",
+      "trigger_spell": 801002,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "spell": 802345,
+      "name": "Pestilence of War (Unleash Pestilence casts Unleash War, leeching health, on the enemies in range)",
+      "variant": "unleash_war",
+      "label_suffix": "unleash_war",
+      "quote": "Unleash: Leeches",
+      "gate_spell": 802345,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 802855
+      },
+      "phase_auras": [
+        [
+          802345,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionXoroth.cpp:285-290: Unleash(player, player) casts Unleash War 802855 (Effect[0] SPELL_EFFECT_HEALTH_LEECH) for the active Pestilence 802345 at every enemy within 10 yd. Unleash Pestilence 801002 cast with 802345 set on the caster: 1 cast of 802855 with the dummy in range, 0 before."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "caster",
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "metric": "spell_heal_total",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "void_on_cast_failure": true,
+      "before_expected": 0,
+      "tolerance": 0.002,
+      "caster_health_pct": 50,
+      "disable_regeneration": true,
+      "ratio_to_metric": {
+        "metric": "max_health",
+        "fields": {}
+      },
+      "spell": 802345,
+      "name": "Pestilence of War (Unleash Pestilence restores 5% of the maximum health)",
+      "variant": "unleash_war_heal",
+      "label_suffix": "unleash_war_heal",
+      "quote": "restores $802855s3% of your maximum health",
+      "trigger_spell": 801002,
+      "gate_spell": 802345,
+      "fields": {
+        "spell": 802855
+      },
+      "expected": 0.05,
+      "phase_auras": [
+        [
+          802345,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "AscensionXoroth.cpp:314-318: with Pestilence of War 802345 active, Unleash heals the caster with HealBySpell(802855) for uint32(maxHealth * .05f * strength), strength 1 on a direct Unleash Pestilence 801002 cast (Spell.dbc 802855 Effect[2] SPELL_EFFECT_HEAL_PCT, BasePoints 4 + 1 = 5, $802855s3). No enemy is in range, so no leech heal of 802855 mixes in: the heals of 802855 over the maximum health read before the cast, caster at 50 percent health."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "dummy",
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "metric": "spell_heal_total",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "void_on_cast_failure": true,
+      "before_expected": 0,
+      "tolerance": 0.002,
+      "caster_health_pct": 50,
+      "disable_regeneration": true,
+      "ratio_to_metric": {
+        "metric": "max_health",
+        "fields": {}
+      },
+      "spell": 802345,
+      "name": "Pestilence of War (each Demonfire spent heals 1% of the maximum health)",
+      "variant": "demonfire_heal",
+      "label_suffix": "demonfire_heal",
+      "quote": "causing each Demonfire spent to heal for",
+      "trigger_spell": 800168,
+      "gate_spell": 802345,
+      "fields": {
+        "spell": 800168
+      },
+      "expected": 0.04,
+      "phase_auras": [
+        [
+          802345,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500906,
+          4,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "AscensionXorothAbilities.cpp:543-552: a Demonfire spender (Skulltaker 800168) with Pestilence of War 802345 active heals the caster for maxHealth * fire * 0.01 (0.015 with 704182), fire being the Demonfire spent. Skulltaker cast with 4 Demonfire: the heals of 800168 over the maximum health, caster at 50 percent health."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "dummy",
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "metric": "spell_heal_total",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "void_on_cast_failure": true,
+      "before_expected": 0,
+      "tolerance": 0.002,
+      "caster_health_pct": 50,
+      "disable_regeneration": true,
+      "ratio_to_metric": {
+        "metric": "max_health",
+        "fields": {}
+      },
+      "spell": 802345,
+      "name": "Pestilence of War (with Harbinger of Pestilence 704182 each Demonfire spent heals 1.5%)",
+      "variant": "demonfire_heal_704182",
+      "label_suffix": "demonfire_heal_704182",
+      "quote": "heal for $?s704182[1.5%][1%] of your maximum health",
+      "trigger_spell": 800168,
+      "gate_spell": 802345,
+      "fields": {
+        "spell": 800168
+      },
+      "expected": 0.06,
+      "phase_auras": [
+        [
+          802345,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500906,
+          4,
+          "caster",
+          "caster"
+        ],
+        [
+          704182,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "AscensionXorothAbilities.cpp:543-552: the same Skulltaker cast with 4 Demonfire and the aura 704182 set on the caster heals maxHealth * 4 * 0.015."
+    },
+    {
+      "spell": 804703,
+      "name": "Warsteed (Path of Hellfire caps at 3 stacks at level 30)",
+      "kind": "metric_delta",
+      "variant": "path_cap_l30",
+      "label_suffix": "path_cap_l30",
+      "quote": "stacking up to 2 times. This increases to 3 times at level 30 and 5 times at level 40.",
+      "trigger_spell": 804703,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804787
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 20000,
+      "expire_ms": 500,
+      "observe_source": "Warsteed 804703 Effect[2] aura 23 periodic, EffectAmplitude 3000 ms ($t3); the stacks of Path of Hellfire 804787 are read after 20000 ms of idling on the mount (the caster neither deals nor takes damage).",
+      "caster_level": 30
+    },
+    {
+      "spell": 804703,
+      "name": "Warsteed (Path of Hellfire caps at 2 stacks below level 30)",
+      "kind": "metric_delta",
+      "variant": "path_cap_l20",
+      "label_suffix": "path_cap_l20",
+      "quote": "stacking up to 2 times. This increases to 3 times at level 30 and 5 times at level 40.",
+      "trigger_spell": 804703,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804787
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 20000,
+      "expire_ms": 500,
+      "observe_source": "Warsteed 804703 Effect[2] aura 23 periodic, EffectAmplitude 3000 ms ($t3); the stacks of Path of Hellfire 804787 are read after 20000 ms of idling on the mount (the caster neither deals nor takes damage).",
+      "caster_level": 20
+    },
+    {
+      "spell": 803889,
+      "name": "Hellrider (1 Demonfire: lasts 12 s)",
+      "kind": "metric_delta",
+      "variant": "duration_1_demonfire",
+      "label_suffix": "duration_1_demonfire",
+      "quote": "Increases your melee haste, movement speed, and mounted movement speed by $s1% for $d.",
+      "trigger_spell": 803889,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 803889
+      },
+      "before_expected": 0,
+      "expected": 12000,
+      "tolerance": 300,
+      "wait_ms": 100,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          500906,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Hellrider 803889 is a Demonfire spender: AscensionXorothAbilities.cpp:273-274 refuses it with SPELL_FAILED_NO_POWER without a Demonfire 500906 stack, so the lowest cast spends 1 stack (+20% per Demonfire, AscensionXorothAuras.cpp:41-42 and AscensionXorothAbilities.cpp:306-307). Hellrider DurationIndex 1 = 10000 ms; 1 Demonfire gives x1.2 = 12000 ms, read right after the cast."
+    },
+    {
+      "spell": 803889,
+      "name": "Hellrider (1 Demonfire: effect 0 reads 12 percent)",
+      "kind": "metric_delta",
+      "variant": "amount_1_demonfire",
+      "label_suffix": "amount_1_demonfire",
+      "quote": "Increases your melee haste, movement speed, and mounted movement speed by $s1% for $d.",
+      "trigger_spell": 803889,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 803889,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": 12,
+      "tolerance": 0.5,
+      "wait_ms": 100,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          500906,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Hellrider 803889 is a Demonfire spender: AscensionXorothAbilities.cpp:273-274 refuses it with SPELL_FAILED_NO_POWER without a Demonfire 500906 stack, so the lowest cast spends 1 stack (+20% per Demonfire, AscensionXorothAuras.cpp:41-42 and AscensionXorothAbilities.cpp:306-307). Hellrider Effect[0] aura 31 BasePoints 9 + 1 = 10 percent; 1 Demonfire gives x1.2 = 12."
+    },
+    {
+      "spell": 803889,
+      "name": "Hellrider (1 Demonfire: run speed rate 1.12)",
+      "kind": "metric_delta",
+      "variant": "speed_1_demonfire",
+      "label_suffix": "speed_1_demonfire",
+      "quote": "Increases your melee haste, movement speed, and mounted movement speed by $s1% for $d.",
+      "trigger_spell": 803889,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.12,
+      "tolerance": 0.005,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          500906,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Hellrider 803889 is a Demonfire spender: AscensionXorothAbilities.cpp:273-274 refuses it with SPELL_FAILED_NO_POWER without a Demonfire 500906 stack, so the lowest cast spends 1 stack (+20% per Demonfire, AscensionXorothAuras.cpp:41-42 and AscensionXorothAbilities.cpp:306-307). Hellrider Effect[0] aura 31 SPELL_AURA_MOD_INCREASE_SPEED 10 percent x1.2 = 12 percent: the run speed rate of the unmounted caster reads 1.12."
+    },
+    {
+      "spell": 804683,
+      "kind": "metric_delta",
+      "trigger_spell": 804683,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "before_expected": 0,
+      "expire_ms": 500,
+      "observe_source": "Hell's Forge 804683 (CastingTimeIndex 7 = 10000 ms, DurationIndex 4 = 120000 ms, RecoveryTime 1200000) Effect[0] and Effect[1] SPELL_EFFECT_TRANS_DOOR of gameobjects 132847 (Hell's Forge, type 8 spell focus) and 391505 (Hell's Anvil, type 8). owned_gameobject_count of 132847 on the caster: 0 in the uncast control phase, 1 after the cast (11000 ms: the 10000 ms cast and a second).",
+      "variant": "forge_created",
+      "label_suffix": "forge_created",
+      "name": "Hell's Forge (one cast creates the Forge)",
+      "quote": "Create a Blacksmithing Forge and an Anvil at your location for $d.",
+      "metric": "owned_gameobject_count",
+      "fields": {
+        "entry": 132847
+      },
+      "expected": 1,
+      "wait_ms": 11000,
+      "weapon_set": "War"
+    },
+    {
+      "spell": 804683,
+      "kind": "metric_delta",
+      "trigger_spell": 804683,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "before_expected": 0,
+      "expire_ms": 500,
+      "observe_source": "Hell's Forge 804683 (CastingTimeIndex 7 = 10000 ms, DurationIndex 4 = 120000 ms, RecoveryTime 1200000) Effect[0] and Effect[1] SPELL_EFFECT_TRANS_DOOR of gameobjects 132847 (Hell's Forge, type 8 spell focus) and 391505 (Hell's Anvil, type 8). owned_gameobject_count of 391505 on the caster: 0 in the uncast control phase, 1 after the cast.",
+      "variant": "anvil_created",
+      "label_suffix": "anvil_created",
+      "name": "Hell's Forge (one cast creates the Anvil)",
+      "quote": "Create a Blacksmithing Forge and an Anvil at your location for $d.",
+      "metric": "owned_gameobject_count",
+      "fields": {
+        "entry": 391505
+      },
+      "expected": 1,
+      "wait_ms": 11000,
+      "weapon_set": "War"
+    },
+    {
+      "spell": 804683,
+      "kind": "metric_delta",
+      "trigger_spell": 804683,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "before_expected": 0,
+      "expire_ms": 500,
+      "observe_source": "Hell's Forge 804683 (CastingTimeIndex 7 = 10000 ms, DurationIndex 4 = 120000 ms, RecoveryTime 1200000) Effect[0] and Effect[1] SPELL_EFFECT_TRANS_DOOR of gameobjects 132847 (Hell's Forge, type 8 spell focus) and 391505 (Hell's Anvil, type 8). Read 125500 ms after the cast start (115500 ms after the object appears at the 10000 ms cast end) and again 10000 ms later: present, then gone, so the despawn lies inside 120000 ms +-6000 (5%, G-19), both reads stamped in game time.",
+      "variant": "forge_lasts",
+      "label_suffix": "forge_lasts",
+      "name": "Hell's Forge (the Forge stands 115 sec after it appears and is gone 125 sec after)",
+      "quote": "Create a Blacksmithing Forge and an Anvil at your location for $d.",
+      "metric": "owned_gameobject_count",
+      "fields": {
+        "entry": 132847
+      },
+      "expected": 1,
+      "wait_ms": 125500,
+      "weapon_set": "War",
+      "after_expiry_expected": 0,
+      "expiry_wait_ms": 10000,
+      "game_time": {
+        "after": [
+          121500,
+          130000
+        ],
+        "expired": [
+          131000,
+          140000
+        ]
+      }
+    },
+    {
+      "spell": 804774,
+      "kind": "metric_delta",
+      "trigger_spell": 804774,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "before_expected": 0,
+      "expire_ms": 500,
+      "observe_source": "Dreadsteed Portal 804774 (CastingTimeIndex 7 = 10000 ms, DurationIndex 3 = 60000 ms, RecoveryTime 1800000) Effect[0] SPELL_EFFECT_SUMMON of creature 50268 (AscensionXorothAbilities.cpp:695). owned_creature_count of entry 50268 on the caster: 0 in the uncast control phase, 1 after the cast (11000 ms).",
+      "variant": "portal_created",
+      "label_suffix": "portal_created",
+      "name": "Dreadsteed Portal (one cast summons the Portal)",
+      "quote": "Summon a Dreadsteed Portal for $d.",
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 50268
+      },
+      "expected": 1,
+      "wait_ms": 11000,
+      "weapon_set": "War"
+    },
+    {
+      "spell": 804774,
+      "kind": "metric_delta",
+      "trigger_spell": 804774,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "before_expected": 0,
+      "expire_ms": 500,
+      "observe_source": "Dreadsteed Portal 804774 (CastingTimeIndex 7 = 10000 ms, DurationIndex 3 = 60000 ms, RecoveryTime 1800000) Effect[0] SPELL_EFFECT_SUMMON of creature 50268 (AscensionXorothAbilities.cpp:695). Read 65500 ms after the cast start (55500 ms after the creature appears at the 10000 ms cast end) and again 10000 ms later: present, then gone, so the despawn lies inside 60000 ms +-3000 (5%, G-19).",
+      "variant": "portal_lasts",
+      "label_suffix": "portal_lasts",
+      "name": "Dreadsteed Portal (the Portal stands 55 sec after it appears and is gone 65 sec after)",
+      "quote": "Summon a Dreadsteed Portal for $d.",
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 50268
+      },
+      "expected": 1,
+      "wait_ms": 65500,
+      "weapon_set": "War",
+      "after_expiry_expected": 0,
+      "expiry_wait_ms": 10000,
+      "game_time": {
+        "after": [
+          61500,
+          70000
+        ],
+        "expired": [
+          71000,
+          80000
+        ]
+      }
+    },
+    {
+      "spell": 807247,
+      "name": "Hellbound Charge (movement speed +70% while riding)",
+      "kind": "metric_delta",
+      "variant": "speed_amount",
+      "label_suffix": "speed_amount",
+      "quote": "Briefly jump atop your",
+      "trigger_spell": 807247,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 807248,
+        "effect": 1
+      },
+      "before_expected": 0,
+      "expected": 70,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cancel_auras": [
+        807248
+      ],
+      "observe_source": "Hellbound Charge 807247 Effect[0] SPELL_AURA_DUMMY; AscensionXorothAbilities.cpp:578-579 adds Hellbound Charge ride 807248 (Effect[1] aura 32 MOD_INCREASE_MOUNTED_SPEED BasePoints 69 + 1 = 70, $807248s2). The amount of effect 1 of 807248 on the caster is read right after a real cast."
     }
   ],
   "player_observations": [],
@@ -9211,6 +9830,21 @@
         "normalized_speed": null,
         "skill_line": 433
       },
+      "ranged": null
+    },
+    "LowLevel": {
+      "main_hand": {
+        "item": 52876,
+        "slot": 15,
+        "subclass": 1,
+        "min_damage": 4.59,
+        "max_damage": 7.65,
+        "speed_ms": 3400,
+        "inventory_type": 17,
+        "normalized_speed": 3.3,
+        "skill_line": 172
+      },
+      "off_hand": null,
       "ranged": null
     }
   },
@@ -9369,6 +10003,7 @@
     "807898": "Defiance",
     "807899": "Hellfire",
     "807900": "War",
-    "807913": "War"
+    "807913": "War",
+    "804703": "LowLevel"
   }
 }
