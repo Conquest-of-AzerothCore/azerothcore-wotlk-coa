@@ -2,35 +2,106 @@
 
 #include "AscensionTerritory.h"
 #include "DBCStores.h"
+#include "Log.h"
+#include "MapMgr.h"
+#include "ObjectMgr.h"
 #include "Player.h"
+#include "ScriptMgr.h"
+#include <unordered_map>
 
 namespace
 {
-bool InTerritoryOf(Player const* player, uint32 areaTeam)
+enum TownAccess : uint8
 {
-    AreaTableEntry const* zone = sAreaTableStore.LookupEntry(player->GetZoneId());
-    if (!zone || zone->team != areaTeam)
-        return false;
+    TOWN_ACCESS_ALLIANCE = 0x1,
+    TOWN_ACCESS_HORDE = 0x2
+};
 
-    if (zone->flags & AREA_FLAG_CAPITAL)
-        return true;
+constexpr uint32 AREA_NIGHTHAVEN = 2361;
 
-    AreaTableEntry const* area = sAreaTableStore.LookupEntry(player->GetAreaId());
-    return area && area->zone && (area->flags & AREA_FLAG_TOWN);
+std::unordered_map<uint32, uint8> FlightMasterTowns;
+
+uint8 AccessOf(TeamId team)
+{
+    return team == TEAM_ALLIANCE ? TOWN_ACCESS_ALLIANCE : TOWN_ACCESS_HORDE;
+}
+
+uint8 AccessFor(FactionTemplateEntry const* faction)
+{
+    uint8 access = 0;
+    if (!faction->IsHostileToAlliancePlayers())
+        access |= TOWN_ACCESS_ALLIANCE;
+    if (!faction->IsHostileToHordePlayers())
+        access |= TOWN_ACCESS_HORDE;
+    return access;
 }
 
 uint32 OwnAreaTeam(Player const* player)
 {
     return player->GetTeamId(true) == TEAM_ALLIANCE ? AREATEAM_ALLY : AREATEAM_HORDE;
 }
+
+bool InCapitalOf(Player const* player, uint32 areaTeam)
+{
+    AreaTableEntry const* zone = sAreaTableStore.LookupEntry(player->GetZoneId());
+    return zone && zone->team == areaTeam && (zone->flags & AREA_FLAG_CAPITAL);
+}
+
+uint8 TownAccessAt(Player const* player)
+{
+    auto const town = FlightMasterTowns.find(player->GetAreaId());
+    return town == FlightMasterTowns.end() ? 0 : town->second;
+}
+
+void IndexFlightMasterTowns()
+{
+    FlightMasterTowns.clear();
+    for (auto const& [spawnId, data] : sObjectMgr->GetAllCreatureData())
+    {
+        CreatureTemplate const* creature = sObjectMgr->GetCreatureTemplate(data.id);
+        if (!creature || !((creature->npcflag | data.npcflag) & UNIT_NPC_FLAG_FLIGHTMASTER))
+            continue;
+
+        FactionTemplateEntry const* faction = sFactionTemplateStore.LookupEntry(creature->faction);
+        AreaTableEntry const* area = sAreaTableStore.LookupEntry(
+            sMapMgr->GetAreaId(PHASEMASK_NORMAL, data.mapid, data.posX, data.posY, data.posZ));
+        if (!faction || !area || !area->zone)
+            continue;
+
+        FlightMasterTowns[area->ID] |= AccessFor(faction);
+    }
+
+    FlightMasterTowns[AREA_NIGHTHAVEN] |= TOWN_ACCESS_ALLIANCE | TOWN_ACCESS_HORDE;
+    LOG_INFO("server.loading", ">> Indexed {} flight master towns for Entering Town", FlightMasterTowns.size());
+}
+
+class AscensionTerritoryWorld final : public WorldScript
+{
+public:
+    AscensionTerritoryWorld() : WorldScript("AscensionTerritoryWorld", {WORLDHOOK_ON_STARTUP}) { }
+
+    void OnStartup() override
+    {
+        IndexFlightMasterTowns();
+    }
+};
 }
 
 bool AscensionTerritory::InEnemyTerritory(Player const* player)
 {
-    return InTerritoryOf(player, OwnAreaTeam(player) == AREATEAM_ALLY ? AREATEAM_HORDE : AREATEAM_ALLY);
+    uint8 const own = AccessOf(player->GetTeamId(true));
+    uint8 const enemy = own == TOWN_ACCESS_ALLIANCE ? TOWN_ACCESS_HORDE : TOWN_ACCESS_ALLIANCE;
+    uint8 const access = TownAccessAt(player);
+    return InCapitalOf(player, OwnAreaTeam(player) == AREATEAM_ALLY ? AREATEAM_HORDE : AREATEAM_ALLY)
+        || ((access & enemy) && !(access & own));
 }
 
-bool AscensionTerritory::InOwnTerritory(Player const* player)
+bool AscensionTerritory::InSafeTown(Player const* player)
 {
-    return InTerritoryOf(player, OwnAreaTeam(player));
+    return InCapitalOf(player, OwnAreaTeam(player)) || (TownAccessAt(player) & AccessOf(player->GetTeamId(true)));
+}
+
+void AddSC_AscensionTerritory()
+{
+    new AscensionTerritoryWorld();
 }

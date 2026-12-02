@@ -1,19 +1,24 @@
 {
   "schema": 1,
-  "name": "Entering Town: own capitals and towns unflag War Mode and High-Risk after 5 s",
+  "name": "Entering Town: own capitals and flight-master towns unflag War Mode and High-Risk after 5 s",
   "contract": [
     "Entering Town 999119 (\"You are entering a safe zone. If you are not attacked before this duration ends, your",
     "PvP Flag will be removed.\") and the PR author's rulings (2026-12-02; the DBC gives no duration, 5 s is the",
-    "ruling): a PvP flagged War Mode 1004119 or High-Risk 1004019 player in a capital or AREA_FLAG_TOWN subzone",
-    "of their own faction's zone gets Entering Town for 5 s, refreshed by any player damage, and loses the PvP",
-    "flag when it runs out; Criminal: Blood On Your Hands 9930873 (and Crow's Spite 1005000, untested here) keeps",
-    "it off until it ends; leaving re-flags both rulesets at once. Five Orcs enter Orgrimmar: War Mode and High-",
-    "Risk get the aura, the Criminal and an unflagged PvE Orc do not. The War Mode Orc is unflagged 5 s later and",
-    "a War Mode Human there can no longer attack it, while the Human's hits keep the High-Risk Orc's aura and",
-    "flag until 5 s after the Human leaves. The Human's Rend 772 on a fifth War Mode Orc keeps that Orc's aura",
-    "and flag through every tick after the Human has left (DoT damage resets it too), and the flag goes once the",
-    "bleed ends. Removing Criminal starts the aura and unflags. Stepping into Durotar re-flags War Mode, and",
-    "Razor Hill (area 362, Durotar Horde) gives the High-Risk Orc the aura and unflags it again."
+    "ruling): a PvP flagged War Mode 1004119 or High-Risk 1004019 player in their own capital, or in a town",
+    "subzone with a flight master their faction can use (neutral towns count for both factions), gets Entering",
+    "Town for 5 s, refreshed by any player damage. When it runs out the player sees \"PvP combat toggled off\",",
+    "loses the PvP flag, and the town counts as a no-PvP area for them (no free-for-all) until they leave;",
+    "Criminal: Blood On Your Hands 9930873 (and Crow's Spite 1005000, untested here) keeps it off until it ends;",
+    "leaving re-flags both rulesets at once. Five Orcs enter Orgrimmar: War Mode and High-Risk get the aura, the",
+    "Criminal and an unflagged PvE Orc do not. The War Mode Orc is unflagged 5 s later and a War Mode Human there",
+    "can no longer attack it, while the Human's hits keep the High-Risk Orc's aura and flag until 5 s after the",
+    "Human leaves. The Human's Rend 772 on a fifth War Mode Orc keeps that Orc's aura and flag through every tick",
+    "after the Human has left (DoT damage resets it too), and the flag goes once the bleed ends. Removing",
+    "Criminal starts the aura and unflags. Stepping into Durotar re-flags War Mode, and the Crossroads (area 380,",
+    "Horde flight master Devrak) gives the High-Risk Orc the aura and unflags it again. In Gadgetzan (area 976,",
+    "flight masters for both factions) a Mercenary Orc and the War Mode Human both get the aura; when it runs out",
+    "the Mercenary is neither free-for-all nor flagged and the Human cannot attack it, and in open Tanaris the",
+    "Mercenary is both again."
   ],
   "timeout_ms": 150000,
   "location": {
@@ -50,6 +55,12 @@
     },
     {
       "id": "dotted",
+      "race": 2,
+      "class": 1,
+      "level": 80
+    },
+    {
+      "id": "merc",
       "race": 2,
       "class": 1,
       "level": 80
@@ -178,6 +189,24 @@
       "stacks": 0
     },
     {
+      "action": "set_aura",
+      "actor": "merc",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "merc",
+      "spell": 1004119,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "merc",
+      "spell": 1004019,
+      "stacks": 1
+    },
+    {
       "action": "pvp",
       "actor": "war",
       "enabled": true
@@ -203,9 +232,20 @@
       "enabled": true
     },
     {
+      "action": "pvp",
+      "actor": "merc",
+      "enabled": true
+    },
+    {
       "action": "set_aura",
       "actor": "criminal",
       "spell": 9930873,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "merc",
+      "spell": 9930874,
       "stacks": 1
     },
     {
@@ -524,15 +564,15 @@
       "action": "teleport",
       "actor": "risk",
       "map": 1,
-      "x": 326.81,
-      "y": -4706.65,
-      "z": 15.3665,
+      "x": -452.84,
+      "y": -2650.76,
+      "z": 95.5209,
       "o": 0,
-      "label": "The High-Risk Orc goes to Razor Hill, a town in Horde Durotar"
+      "label": "The High-Risk Orc goes to the Crossroads, a Horde flight-master town"
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: and a town of its own faction starts Entering Town",
+      "label": "DISCRIMINATING: a town of its own faction starts Entering Town",
       "actor": "risk",
       "metric": "aura",
       "equals": 1,
@@ -546,6 +586,108 @@
       "metric": "pvp_flagged",
       "equals": 0,
       "within_ms": 7000
+    },
+    {
+      "action": "teleport",
+      "actor": "merc",
+      "map": 1,
+      "x": -7177.15,
+      "y": -3785.34,
+      "z": 8.36981,
+      "o": 0,
+      "label": "A Mercenary Orc and the War Mode Human enter neutral Gadgetzan"
+    },
+    {
+      "action": "teleport",
+      "actor": "foe",
+      "map": 1,
+      "x": -7177.15,
+      "y": -3785.34,
+      "z": 8.36981,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Mercenary arrives free-for-all",
+      "actor": "merc",
+      "metric": "free_for_all_pvp",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: a neutral town starts Entering Town for the Mercenary",
+      "actor": "merc",
+      "metric": "aura",
+      "equals": 1,
+      "spell": 999119,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: and for the Alliance War Mode Human",
+      "actor": "foe",
+      "metric": "aura",
+      "equals": 1,
+      "spell": 999119,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: when it runs out the Mercenary is no longer free-for-all",
+      "actor": "merc",
+      "metric": "free_for_all_pvp",
+      "equals": 0,
+      "within_ms": 7000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: nor PvP flagged",
+      "actor": "merc",
+      "metric": "pvp_flagged",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Human is unflagged too",
+      "actor": "foe",
+      "metric": "pvp_flagged",
+      "equals": 0,
+      "within_ms": 7000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: so the Human cannot attack the Mercenary in Gadgetzan",
+      "actor": "foe",
+      "metric": "can_attack",
+      "equals": 0,
+      "target": "merc"
+    },
+    {
+      "action": "teleport",
+      "actor": "merc",
+      "map": 1,
+      "x": -7931.2,
+      "y": -3414.28,
+      "z": 80.7365,
+      "o": 0,
+      "label": "The Mercenary leaves for open Tanaris"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: outside the town it is free-for-all again",
+      "actor": "merc",
+      "metric": "free_for_all_pvp",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: and PvP flagged",
+      "actor": "merc",
+      "metric": "pvp_flagged",
+      "equals": 1,
+      "within_ms": 3000
     }
   ]
 }

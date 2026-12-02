@@ -485,6 +485,12 @@ bool AscensionMercenary::Active(Player const* player)
     return ActiveMercenary(player);
 }
 
+void AscensionMercenary::RefreshFreeForAll(Player* player)
+{
+    if (ActiveMercenary(player))
+        SetMercenaryFreeForAll(player);
+}
+
 bool AscensionMercenary::StruckFirst(Player const* attacker, Player const* mercenary)
 {
     Retaliation const* state = attacker->CustomData.Get<Retaliation>(RetaliationKey);

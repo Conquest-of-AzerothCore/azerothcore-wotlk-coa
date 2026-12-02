@@ -9,6 +9,7 @@ namespace AscensionMercenary
 {
 bool Active(Player const* player);
 bool StruckFirst(Player const* attacker, Player const* mercenary);
+void RefreshFreeForAll(Player* player);
 }
 
 #endif

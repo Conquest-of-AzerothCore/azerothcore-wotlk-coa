@@ -8,7 +8,7 @@ class Player;
 namespace AscensionTerritory
 {
 bool InEnemyTerritory(Player const* player);
-bool InOwnTerritory(Player const* player);
+bool InSafeTown(Player const* player);
 }
 
 #endif

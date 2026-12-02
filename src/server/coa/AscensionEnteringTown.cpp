@@ -1,7 +1,11 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
+#include "AscensionMercenary.h"
 #include "AscensionRulesets.h"
 #include "AscensionTerritory.h"
+#include "Chat.h"
+#include "DBCStores.h"
+#include "DataMap.h"
 #include "ObjectAccessor.h"
 #include "Player.h"
 #include "ScriptMgr.h"
@@ -20,6 +24,13 @@ enum EnteringTownSpells : uint32
 };
 
 constexpr int32 EnteringTownDurationMs = 5000;
+constexpr char const* PvPToggledOffMessage = "PvP combat toggled off";
+constexpr char const* SafeTownKey = "ascension_entering_town_safe";
+
+struct SafeTown final : DataMap::Base
+{
+    bool Safe = false;
+};
 
 bool InPvPRuleset(Player const* player)
 {
@@ -32,10 +43,39 @@ bool IsSyncAura(uint32 spellId)
         || spellId == SPELL_WAR_MODE || spellId == SPELL_PVE;
 }
 
-bool InSafeTown(Player const* player)
+bool EligibleForEnteringTown(Player const* player)
 {
     return InPvPRuleset(player) && !player->HasAura(SPELL_CRIMINAL) && !player->HasAura(SPELL_CROWS_SPITE)
-        && !AscensionRulesets::InTeamBattle(player) && AscensionTerritory::InOwnTerritory(player);
+        && !AscensionRulesets::InTeamBattle(player) && AscensionTerritory::InSafeTown(player);
+}
+
+bool NaturalNoPvPArea(Player const* player)
+{
+    AreaTableEntry const* area = sAreaTableStore.LookupEntry(player->GetAreaId());
+    AreaTableEntry const* zone = sAreaTableStore.LookupEntry(player->GetZoneId());
+    return (area && area->IsSanctuary()) || (zone && (zone->flags & AREA_FLAG_CAPITAL));
+}
+
+void MakeSafe(Player* player)
+{
+    player->CustomData.GetDefault<SafeTown>(SafeTownKey)->Safe = true;
+    player->RemovePlayerFlag(PLAYER_FLAGS_IN_PVP);
+    player->UpdatePvP(false);
+    player->pvpInfo.IsInNoPvPArea = true;
+    player->UpdateFFAPvPState();
+    player->ForceValuesUpdateAtIndex(UNIT_FIELD_BYTES_2);
+    ChatHandler(player->GetSession()).SendNotification(PvPToggledOffMessage);
+}
+
+void EndSafe(Player* player)
+{
+    SafeTown* state = player->CustomData.Get<SafeTown>(SafeTownKey);
+    if (!state || !state->Safe)
+        return;
+    state->Safe = false;
+    player->pvpInfo.IsInNoPvPArea = NaturalNoPvPArea(player);
+    AscensionMercenary::RefreshFreeForAll(player);
+    player->ForceValuesUpdateAtIndex(UNIT_FIELD_BYTES_2);
 }
 
 void Reflag(Player* player)
@@ -57,8 +97,9 @@ void StartEnteringTown(Player* player)
 
 void SyncEnteringTown(Player* player)
 {
-    if (!InSafeTown(player))
+    if (!EligibleForEnteringTown(player))
     {
+        EndSafe(player);
         player->RemoveAurasDueToSpell(SPELL_ENTERING_TOWN);
         if (InPvPRuleset(player) && (!player->IsPvP() || !player->HasPlayerFlag(PLAYER_FLAGS_IN_PVP)))
             Reflag(player);
@@ -81,10 +122,8 @@ void SyncAfterUpdate(Player* player)
 
 void LeaveTownFlag(Player* player)
 {
-    if (!InSafeTown(player))
-        return;
-    player->RemovePlayerFlag(PLAYER_FLAGS_IN_PVP);
-    player->UpdatePvP(false);
+    if (EligibleForEnteringTown(player))
+        MakeSafe(player);
 }
 
 class AscensionEnteringTownUnit final : public UnitScript
