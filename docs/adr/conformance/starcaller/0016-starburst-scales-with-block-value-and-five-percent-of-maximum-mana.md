@@ -1,4 +1,4 @@
-# 0021. Starburst scales with block value and 5% of maximum mana
+# 0016. Starburst scales with block value and 5% of maximum mana
 
 - Status: accepted (owner rulings Starcaller Q-sc-1 and Q-sc-7, 2026-12-02)
 - Date: 2026-12-02
