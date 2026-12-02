@@ -5669,6 +5669,150 @@
       ],
       "setup_target": "caster",
       "setup_wait_ms": 10500
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "caster",
+      "trigger_spell": 801002,
+      "wait_ms": 500,
+      "expire_ms": 2500,
+      "spell": 704961,
+      "name": "Pestilence of the Imp (the Greater Imp unleashes with the player)",
+      "variant": "imp_unleash",
+      "label_suffix": "imp_unleash",
+      "quote": "Unleashing a Pestilence now causes your Greater Imp to unleash it's Pestilence.",
+      "gate_spell": 704961,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 560817
+      },
+      "before_expected": 1,
+      "expected": 3,
+      "tolerance": 0,
+      "observe_source": "AscensionXorothAbilities.cpp:588-592: casting Unleash Pestilence 801002 casts Unleash Apocalypse 560817 from each enemy within 10 yd of the player and, with 704961 known, again around the Greater Imp (pet entry 510100). Pestilence of Apocalypse 804786 is cast first. The counter is cumulative over the scenario: the before phase (704961 unknown) makes one cast of 560817 on the dummy, the after phase makes two more (the player's and the imp's), 3 in total.",
+      "learn": [
+        92101,
+        520661,
+        804786
+      ],
+      "setup_casts": [
+        520661,
+        804786
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 10500,
+      "phase_auras": [
+        [
+          92101,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "select_dummy": true,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            520661,
+            7
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "trigger_spell": 560668,
+      "wait_ms": 500,
+      "expire_ms": 2500,
+      "spell": 704958,
+      "name": "Indiscriminate (Seeking Flame spreads Hellmaw to a nearby enemy)",
+      "variant": "spread_hellmaw",
+      "label_suffix": "spread_hellmaw",
+      "quote": "Seeking Flame now spreads Hellmaw and Melt from the target to up to $300397i enemies within $300397a1 yds.",
+      "gate_spell": 704958,
+      "metric": "aura",
+      "fields": {
+        "spell": 573336,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "observe_source": "AscensionXoroth.cpp:322-353 (Spread): Seeking Flame 560668 hit with 704958 known copies the caster's Hellmaw (name 806965 family, here 573336) from the target onto up to 3 enemies within 10 yd. A second dummy stands 4 yd from the first; Hellmaw is cast on the first dummy as setup, Seeking Flame at the first dummy is the trigger; the second dummy is read for the aura 573336 cast by the player, absent without 704958.",
+      "measure_actor": "area1",
+      "area_dummies": [
+        4.0
+      ],
+      "setup_casts": [
+        573336
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 1700,
+      "void_on_cast_failure": true
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "trigger_spell": 560668,
+      "wait_ms": 500,
+      "expire_ms": 2500,
+      "spell": 704958,
+      "name": "Indiscriminate (Seeking Flame spreads Melt to a nearby enemy)",
+      "variant": "spread_melt",
+      "label_suffix": "spread_melt",
+      "quote": "Seeking Flame now spreads Hellmaw and Melt from the target to up to $300397i enemies within $300397a1 yds.",
+      "gate_spell": 704958,
+      "metric": "aura",
+      "fields": {
+        "spell": 803334,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "observe_source": "AscensionXoroth.cpp:322-353 (Spread): Seeking Flame 560668 hit with 704958 known copies the caster's Melt 803334 from the target onto up to 3 enemies within 10 yd. A second dummy stands 4 yd from the first; Melt is cast on the first dummy as setup, Seeking Flame is the trigger; the second dummy is read for the aura 803334 cast by the player, absent without 704958.",
+      "measure_actor": "area1",
+      "area_dummies": [
+        4.0
+      ],
+      "setup_casts": [
+        803334
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 1700,
+      "void_on_cast_failure": true
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "trigger_spell": 801016,
+      "wait_ms": 500,
+      "expire_ms": 2500,
+      "spell": 704997,
+      "name": "Unbound Inferno (Infernal Strike blasts around a target marked by Flames of Xoroth)",
+      "variant": "blast_cast",
+      "label_suffix": "blast_cast",
+      "quote": "Flames of Xoroth now blasts nearby enemies",
+      "gate_spell": 704997,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 801037
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "observe_source": "AscensionXorothAbilities.cpp:457-471: an Infernal Strike 801016 at an enemy carrying the caster's Flames of Xoroth 801059 aura with 704997 known casts Unbound Inferno 801037 (SCHOOL_DAMAGE, Fire). Flames of Xoroth is cast at the dummy as setup (8 s aura), Infernal Strike is the trigger; the cumulative cast count of 801037 reads 0 in the before phase (704997 unknown) and 1 after.",
+      "setup_casts": [
+        801059
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 1700,
+      "void_on_cast_failure": true
     }
   ],
   "player_observations": [],
