@@ -2,14 +2,19 @@
 
 #include "AscensionRulesets.h"
 #include "DBCStores.h"
+#include "Map.h"
 #include "ObjectAccessor.h"
 #include "Player.h"
 #include "ScriptMgr.h"
+#include "Spell.h"
+#include "SpellInfo.h"
 
 namespace
 {
 enum PveProtectionSpells : uint32
 {
+    SPELL_HIGH_RISK = 1004019,
+    SPELL_WAR_MODE = 1004119,
     SPELL_PVE = 9931032
 };
 
@@ -39,6 +44,22 @@ bool IsPveProtected(Player const* player)
 Player const* OwnerPlayer(Unit const* unit)
 {
     return unit ? unit->GetCharmerOrOwnerPlayerOrPlayerItself() : nullptr;
+}
+
+bool InPvPRuleset(Player const* player)
+{
+    return player->HasAura(SPELL_HIGH_RISK) || (player->HasAura(SPELL_WAR_MODE) && !player->HasAura(SPELL_PVE));
+}
+
+bool AssistBlocked(Unit const* assister, Unit const* target)
+{
+    Player const* assisterPlayer = OwnerPlayer(assister);
+    Player const* targetPlayer = OwnerPlayer(target);
+    if (!assisterPlayer || !targetPlayer || assisterPlayer == targetPlayer)
+        return false;
+
+    Map const* map = assisterPlayer->FindMap();
+    return map && !map->Instanceable() && IsPveProtected(assisterPlayer) && InPvPRuleset(targetPlayer);
 }
 
 bool Dueling(Player const* first, Player const* second)
@@ -77,7 +98,13 @@ void SyncTerritoryPvPAfterUpdate(Player* player)
 class AscensionPveProtectionUnit final : public UnitScript
 {
 public:
-    AscensionPveProtectionUnit() : UnitScript("AscensionPveProtectionUnit", true, {UNITHOOK_CAN_UNIT_ATTACK}) { }
+    AscensionPveProtectionUnit() : UnitScript("AscensionPveProtectionUnit", true,
+        {UNITHOOK_CAN_UNIT_ATTACK, UNITHOOK_CAN_UNIT_ASSIST}) { }
+
+    bool CanUnitAssist(Unit const* assister, Unit const* target, SpellInfo const*) override
+    {
+        return !AssistBlocked(assister, target);
+    }
 
     bool CanUnitAttack(Unit const* attacker, Unit const* target, SpellInfo const*) override
     {
@@ -86,6 +113,21 @@ public:
         if (!attackerPlayer || !targetPlayer || attackerPlayer == targetPlayer || Dueling(attackerPlayer, targetPlayer))
             return true;
         return !IsPveProtected(attackerPlayer) && !IsPveProtected(targetPlayer);
+    }
+};
+
+class AscensionPveProtectionSpells final : public AllSpellScript
+{
+public:
+    AscensionPveProtectionSpells()
+        : AllSpellScript("AscensionPveProtectionSpells", {ALLSPELLHOOK_ON_SPELL_CHECK_CAST}) { }
+
+    void OnSpellCheckCast(Spell* spell, bool, SpellCastResult& result) override
+    {
+        Unit* target = spell->m_targets.GetUnitTarget();
+        if (result == SPELL_CAST_OK && target && spell->GetSpellInfo()->IsPositive()
+            && AssistBlocked(spell->GetCaster(), target))
+            result = SPELL_FAILED_BAD_TARGETS;
     }
 };
 
@@ -110,5 +152,6 @@ public:
 void AddSC_AscensionPveProtection()
 {
     new AscensionPveProtectionUnit();
+    new AscensionPveProtectionSpells();
     new AscensionPveProtectionPlayer();
 }
