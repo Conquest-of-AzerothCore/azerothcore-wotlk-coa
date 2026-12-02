@@ -30150,6 +30150,131 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "cast_in_before": false
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel fixed",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "cast_power": 2000,
+      "phase_power": [
+        0,
+        2000,
+        2000
+      ],
+      "measure_actor": "caster",
+      "expire_ms": 500,
+      "metric": "spell_damage_max",
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "before_expected": 100,
+      "spell": 563725,
+      "name": "Arrow of the Goddess (a real hit gains 400 percent of each point of ranged weapon damage)",
+      "variant": "weapon_percent_hit",
+      "label_suffix": "weapon_percent_hit",
+      "quote": "dealing $s3% Ranged Weapon Damage",
+      "trigger_spell": 563725,
+      "fields": {
+        "spell": 563725,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 4000,
+      "expected": 4100.0,
+      "tolerance": 200.0,
+      "observe_source": "Arrow of the Goddess 563725 effect 2 (the $s3% of the clause): WEAPON_PERCENT_DAMAGE, 400 percent of the ranged weapon damage. Fixture weapon chosen for determinism: the Sentinel main hand and Ogre Toothpick Shooter 18482 (bow, 106.607-106.607, speed 3000), so the weapon part is one number (Unit::CalculateDamage ends in urand(min, max)). Thundering Strikes 16255 held at -100 percent crit and 823764 (no resist) in both phases, so each hit is a plain hit; spell_damage_max of the spell on the dummy. Lever on the weapon damage (ADR 0018, owner ruling Q-sc-3): the caster has Lunar Combatant 805828 (learn), which adds one point of weapon damage per point of Arcane spell power to each usable weapon, ranged included (Player::CalculateMinMaxDamage, CanUseAttackType(attType)); QA Test +1000 SP 10030 (Effect[0] aura 345 ASCENSION_MOD_SPELL_POWER_FLAT, all schools) is applied in the after phase only, so the ranged weapon damage W grows by exactly 1000 and nothing else moves (Intellect and maximum mana are the same in both phases). The hit is 400 percent x W plus the flat maximum-mana term, so the gain of the hit is 4 x 1000 = 4000.0; the flat part, the attack power part and every multiplier of the hit cancel between the phases. Tolerance 5 percent of the gain (G-19); 300 percent would gain 3000 and 500 percent 5000, so the band separates them.",
+      "learn": [
+        805828
+      ],
+      "after_auras": [
+        [
+          10030,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expected_gain": 4000.0
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Sentinel fixed",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "void_on_cast_failure": true,
+      "cast_power": 2000,
+      "phase_power": [
+        0,
+        2000,
+        2000
+      ],
+      "measure_actor": "caster",
+      "expire_ms": 500,
+      "metric": "spell_damage_max",
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "before_expected": 100,
+      "spell": 563725,
+      "name": "Arrow of the Goddess (control: without Lunar Combatant the same spell power adds nothing to the hit)",
+      "variant": "weapon_percent_control",
+      "label_suffix": "weapon_percent_control",
+      "quote": "dealing $s3% Ranged Weapon Damage",
+      "trigger_spell": 563725,
+      "fields": {
+        "spell": 563725,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 4000,
+      "expected": 100,
+      "tolerance": 40,
+      "observe_source": "Arrow of the Goddess 563725 effect 2 (the $s3% of the clause): WEAPON_PERCENT_DAMAGE, 400 percent of the ranged weapon damage. Fixture weapon chosen for determinism: the Sentinel main hand and Ogre Toothpick Shooter 18482 (bow, 106.607-106.607, speed 3000), so the weapon part is one number (Unit::CalculateDamage ends in urand(min, max)). Thundering Strikes 16255 held at -100 percent crit and 823764 (no resist) in both phases, so each hit is a plain hit; spell_damage_max of the spell on the dummy. Lever on the weapon damage (ADR 0018, owner ruling Q-sc-3): the caster has Lunar Combatant 805828 (learn), which adds one point of weapon damage per point of Arcane spell power to each usable weapon, ranged included (Player::CalculateMinMaxDamage, CanUseAttackType(attType)); QA Test +1000 SP 10030 (Effect[0] aura 345 ASCENSION_MOD_SPELL_POWER_FLAT, all schools) is applied in the after phase only, so the ranged weapon damage W grows by exactly 1000 and nothing else moves (Intellect and maximum mana are the same in both phases). The hit is 400 percent x W plus the flat maximum-mana term, so the gain of the hit is 4 x 1000 = 4000.0; the flat part, the attack power part and every multiplier of the hit cancel between the phases. Control: Lunar Combatant 805828 is not learned, so the +1000 SP reaches the arrow only through a spell power term of its own, which the clause does not state and the coefficient table (StarcallerCoefficients {563725, 0, maximum mana 0.45}) does not hold: the gain must read 0 (tolerance 40), which shows that the gain of weapon_percent_hit is the weapon route.",
+      "after_auras": [
+        [
+          10030,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expected_gain": 0
     }
   ],
   "player_observations": [],
