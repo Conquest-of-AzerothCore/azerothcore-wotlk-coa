@@ -29003,6 +29003,63 @@
           }
         ]
       }
+    },
+    {
+      "spell": 524642,
+      "name": "Star-Guided Arrows (Trueshot charge rate)",
+      "kind": "flat_chance_rate",
+      "weapon_set": "Sentinel",
+      "label_suffix": "trueshot_charge_rate",
+      "quote": "chance to refresh a charge of Trueshot",
+      "chance_pct": 25,
+      "trigger_spell": 520739,
+      "trigger_target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 2000,
+      "layout": [
+        {
+          "do": "start"
+        },
+        {
+          "do": "charges",
+          "wait_ms": 1500
+        },
+        {
+          "do": "end"
+        }
+      ],
+      "charge_slots": {
+        "spell": 520739,
+        "spend": 1,
+        "power": 2000,
+        "target_auras": [
+          [
+            804378,
+            1
+          ]
+        ],
+        "own_trials": true
+      },
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 804995,
+        "target": "dummy"
+      },
+      "event": {
+        "metric": "spell_charges",
+        "spell": 520739
+      },
+      "cycles": 145,
+      "unlearned_cycles": 2,
+      "trials_per_cycle": 1,
+      "parts": 20,
+      "variant": "trueshot_charge_rate",
+      "expected_source": "524642 ProcChance 25 ($h): every damage event of the Scattered Star hit 804995 rolls Chance(player, 524642) (AscensionStarcallerEvents.cpp:89-92, shared condition with 706230) and a success calls RestoreSpellCharge(Highest(player, 520590)) (Events.cpp:168-170); Highest returns the learned rank 520739 and every rank shares the pool 520590 (M16-1). Trueshot 520739 has 2 charges with an 18000 ms recovery (SpellCharges.dbc, category 66). own_trials (ADR 1463): each cycle restores the charges, reads 2, spends ONE Trueshot on a dummy carrying a caster-owned Scattered Star (target_auras sets it right before the cast) and waits 1500 ms; the cast's own star hit 804995 is the trial and the restored charge count is the end read less the start read plus 1 (the window of 3900 ms stays under the 18000 ms recovery). Pilot (t01, one stream, a two-spend layout): the second Trueshot of every cycle is refused SPELL_FAILED_TARGET_AURASTATE (111), 175 refusals in 175 cycles, and the one landed Trueshot deals 2 star hits; cause not established (hypothesis: the star of the first cast is still present when the second star is set, so the set does not add one); the entry therefore spends once per cycle (t02, one stream, 300 trials): 1 star hit per cycle, no refused cast, 0 events in 50 control casts and 77 in 300 treatment casts (25.7 percent). Sized by the rule of the kind for 20 parts (Student t): 20295 trials, planned 145 x 7 x 20 = 20300; 20 parts keep each scenario under the 10000 step limit.",
+      "streams": 7,
+      "isolation": {
+        "reach_yd": 8.0,
+        "source": "Trueshot 520739 triggers 562322, whose damage effect lands at the destination of its target in an 8 yd area (EffectRadiusIndex 14, SpellRadius 8 yd, SpellRadius.dbc) and whose Effect[2] 572315 starts the star consumption on every unit it hits (Hit(), AscensionStarcallerAbilities.cpp); the Scattered Star hit 804995 is single target (EffectImplicitTargetA 6). Every cast is at the stream's own dummy by id, the streams are ungrouped and 100 / 6 yd apart."
+      }
     }
   ],
   "player_observations": [],
