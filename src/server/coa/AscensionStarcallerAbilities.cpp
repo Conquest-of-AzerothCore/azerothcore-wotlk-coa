@@ -238,7 +238,7 @@ class starcaller_spells : public AllSpellScript
         if ((info->Id == 804995 || info->Id == 801401) && player->HasAura(805524))
             factor *= 1.5f;
         if (info->Id == 804995 && player->HasAura(574360))
-            factor *= 2;
+            factor *= 1.0f + Amount(574360, EFFECT_0, player) / 100.0f;
         if (hit.crit && info->Id == 804995 && player->HasAura(504694))
             factor *= 1.1f;
         if (hit.crit && player->HasAura(504003) && Any(info, {801990, 575030}))
@@ -400,7 +400,8 @@ class starcaller_spells : public AllSpellScript
             if (Named(info, 575030))
             {
                 Reduce(player, 575030, INT32_MAX);
-                for (Unit* enemy : Nearby(player, 30))
+                float const radius = sSpellMgr->AssertSpellInfo(680803)->Effects[EFFECT_0].CalcRadius(player);
+                for (Unit* enemy : Nearby(player, radius))
                     if (player->IsValidAttackTarget(enemy) && player->IsInCombatWith(enemy))
                         StartConsume(player, enemy);
             }
