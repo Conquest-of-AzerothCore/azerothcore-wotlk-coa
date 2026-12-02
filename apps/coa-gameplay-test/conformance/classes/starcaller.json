@@ -22259,11 +22259,11 @@
         "critical": false
       },
       "before_expected": 38.49,
-      "name": "Aspect Mastery (20% effectiveness of the Aspect of the Stars strike, DBC literal value, ruling Q-w-1 pending)",
+      "name": "Aspect Mastery (20% effectiveness of the Aspect of the Stars strike, DBC masks as the engine applies them, G-44 text-align)",
       "variant": "strike_effectiveness",
       "label_suffix": "strike_effectiveness",
       "expected": 63,
-      "observe_source": "572416 has two aura 108 SPELL_AURA_ADD_PCT_MODIFIER effects of 20%: Effect[0] SPELLMOD_ALL_EFFECTS (misc 8) on class mask word 2 = 2048 and Effect[1] SPELLMOD_DAMAGE (misc 0) on mask (128, 134217728, 0). Aspect of the Stars 803888 (flags[2] 2048) and its strike 800507 (flags (0, 134217728, 2048)) match both masks. Aspect() casts Copy(800507, Amount(803888, 1, player)) (AscensionStarcaller.cpp:292), and Amount is CalcValue(caster) with the caster's spell mods; the cast of 800507 applies ALL_EFFECTS again in its own CalcValue and SPELLMOD_DAMAGE once. By the DBC masks the value is therefore a = trunc(31 x 1.2) = 37, b = trunc((a + 7.49) x 1.2) = 53, damage = trunc(b x 1.2) = 63 (attack power term 0.07 x 107 = 7.49; read 63 and 49 in both runs of the lot W pass 2 proves r04 and r05), against 38.49 without the passive and the tooltip's 20% of that, 46.19. The expected value is the DBC literal one, kept as evidence only: the claim is not linked in the ledger until ruling Q-w-1 settles whether the tooltip or the DBC masks decide. Auto swings at the dummy with the Aspect aura on the caster in both phases and the roll forced, the passive learned between the phases; the reading is the per-hit maximum of the non-critical strikes (spell_damage_max with critical false, so neither the number of strikes nor a critical strike moves it); 823764 and Thundering Strikes 16255 at -100% as in the strike_damage entry.",
+      "observe_source": "572416 has two aura 108 SPELL_AURA_ADD_PCT_MODIFIER effects of 20%: Effect[0] SPELLMOD_ALL_EFFECTS (misc 8) on class mask word 2 = 2048 and Effect[1] SPELLMOD_DAMAGE (misc 0) on mask (128, 134217728, 0). Aspect of the Stars 803888 (flags[2] 2048) and its strike 800507 (flags (0, 134217728, 2048)) match both masks. Aspect() casts Copy(800507, Amount(803888, 1, player)) (AscensionStarcaller.cpp:292), and Amount is CalcValue(caster) with the caster's spell mods; the cast of 800507 applies ALL_EFFECTS again in its own CalcValue and SPELLMOD_DAMAGE once. By the DBC masks the value is therefore a = trunc(31 x 1.2) = 37, b = trunc((a + 7.49) x 1.2) = 53, damage = trunc(b x 1.2) = 63 (attack power term 0.07 x 107 = 7.49; read 63 and 49 in both runs of the lot W pass 2 proves r04 and r05), against 38.49 without the passive and the tooltip's 20% of that, 46.19. The expected value is the DBC value as the stock engine applies it (mentor M14-1, G-44: the aura 231 amount takes ALL_EFFECTS in CalcValue, the triggered 800507 takes it again, SPELLMOD_DAMAGE once); the tooltip reading is 46.19. Auto swings at the dummy with the Aspect aura on the caster in both phases and the roll forced, the passive learned between the phases; the reading is the per-hit maximum of the non-critical strikes (spell_damage_max with critical false, so neither the number of strikes nor a critical strike moves it); 823764 and Thundering Strikes 16255 at -100% as in the strike_damage entry.",
       "learn": [
         803888
       ],
@@ -22318,11 +22318,11 @@
         "critical": false
       },
       "before_expected": 38.49,
-      "name": "Aspect Mastery (10% effectiveness of the Aspect of the Stars strike, DBC literal value, ruling Q-w-1 pending)",
+      "name": "Aspect Mastery (10% effectiveness of the Aspect of the Stars strike, DBC masks as the engine applies them, G-44 text-align)",
       "variant": "strike_effectiveness",
       "label_suffix": "strike_effectiveness",
       "expected": 49,
-      "observe_source": "704389 has two aura 108 SPELL_AURA_ADD_PCT_MODIFIER effects of 10%: Effect[0] SPELLMOD_ALL_EFFECTS (misc 8) on class mask word 2 = 2048 and Effect[1] SPELLMOD_DAMAGE (misc 0) on mask (128, 134217728, 0). Aspect of the Stars 803888 (flags[2] 2048) and its strike 800507 (flags (0, 134217728, 2048)) match both masks. Aspect() casts Copy(800507, Amount(803888, 1, player)) (AscensionStarcaller.cpp:292), and Amount is CalcValue(caster) with the caster's spell mods; the cast of 800507 applies ALL_EFFECTS again in its own CalcValue and SPELLMOD_DAMAGE once. By the DBC masks the value is therefore a = trunc(31 x 1.1) = 34, b = trunc((a + 7.49) x 1.1) = 45, damage = trunc(b x 1.1) = 49 (attack power term 0.07 x 107 = 7.49; read 63 and 49 in both runs of the lot W pass 2 proves r04 and r05), against 38.49 without the passive and the tooltip's 10% of that, 42.34. The expected value is the DBC literal one, kept as evidence only: the claim is not linked in the ledger until ruling Q-w-1 settles whether the tooltip or the DBC masks decide. Auto swings at the dummy with the Aspect aura on the caster in both phases and the roll forced, the passive learned between the phases; the reading is the per-hit maximum of the non-critical strikes (spell_damage_max with critical false, so neither the number of strikes nor a critical strike moves it); 823764 and Thundering Strikes 16255 at -100% as in the strike_damage entry.",
+      "observe_source": "704389 has two aura 108 SPELL_AURA_ADD_PCT_MODIFIER effects of 10%: Effect[0] SPELLMOD_ALL_EFFECTS (misc 8) on class mask word 2 = 2048 and Effect[1] SPELLMOD_DAMAGE (misc 0) on mask (128, 134217728, 0). Aspect of the Stars 803888 (flags[2] 2048) and its strike 800507 (flags (0, 134217728, 2048)) match both masks. Aspect() casts Copy(800507, Amount(803888, 1, player)) (AscensionStarcaller.cpp:292), and Amount is CalcValue(caster) with the caster's spell mods; the cast of 800507 applies ALL_EFFECTS again in its own CalcValue and SPELLMOD_DAMAGE once. By the DBC masks the value is therefore a = trunc(31 x 1.1) = 34, b = trunc((a + 7.49) x 1.1) = 45, damage = trunc(b x 1.1) = 49 (attack power term 0.07 x 107 = 7.49; read 63 and 49 in both runs of the lot W pass 2 proves r04 and r05), against 38.49 without the passive and the tooltip's 10% of that, 42.34. The expected value is the DBC value as the stock engine applies it (mentor M14-1, G-44: the aura 231 amount takes ALL_EFFECTS in CalcValue, the triggered 800507 takes it again, SPELLMOD_DAMAGE once); the tooltip reading is 42.34. Auto swings at the dummy with the Aspect aura on the caster in both phases and the roll forced, the passive learned between the phases; the reading is the per-hit maximum of the non-critical strikes (spell_damage_max with critical false, so neither the number of strikes nor a critical strike moves it); 823764 and Thundering Strikes 16255 at -100% as in the strike_damage entry.",
       "learn": [
         803888
       ],
@@ -22379,6 +22379,154 @@
       "cast_power": 2000,
       "void_on_cast_failure": true,
       "observe_source": "802797 DurationIndex 8 = 15000 ms ($d). The persistent area aura 802797 (aura 41 on the enemies of the area) is read on the enemy dummy 20 yd away: absent without the cast, absent 15850 ms after it (5% and 100 ms after the stated end)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 801145,
+      "name": "Astral Blessing (a damaging critical strike cuts the cooldown of Warden's Blade by 1 s)",
+      "variant": "cooldown_cut",
+      "label_suffix": "cooldown_cut",
+      "quote": "Damaging critical strikes now reduce the cooldown of Warden's Blade by $/1000;680778s1 sec.",
+      "trigger_spell": 805508,
+      "gate_spell": 801145,
+      "target": "dummy",
+      "force_crit": "melee",
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 805508
+      },
+      "before_expected": 18900,
+      "expected": 17900,
+      "expected_gain": -1000,
+      "tolerance": 150,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "weapon_set": "Warden",
+      "void_on_cast_failure": true,
+      "cast_power": 2000,
+      "observe_source": "AscensionStarcallerEvents.cpp:105-107,198-199 (case 801145): a damaging critical hit while 801145 is on the caster calls Reduce(player, 805508, 1000), ModifySpellCooldown(-1000) on the known Warden's Blade. Warden's Blade 805508 (RecoveryTime 20000, DmgClass melee) is cast at the dummy with melee_crit_rating forced, so its own hit is the one damaging critical strike of the cast; the entry reads its remaining cooldown 1000 ms after the cast, before and after a real learn of 801145 (mentor M14-2: no forcing beyond the rating). Read 18900 ms without the passive and 17900 with it (tolerance 150 for the clock jitter of the read, as 704790)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 801145,
+      "name": "Astral Blessing (a damaging critical strike modifies the cooldown of Warden's Blade once)",
+      "variant": "cooldown_cut_event",
+      "label_suffix": "cooldown_cut_event",
+      "quote": "Damaging critical strikes now reduce the cooldown of Warden's Blade by $/1000;680778s1 sec.",
+      "trigger_spell": 805508,
+      "gate_spell": 801145,
+      "target": "dummy",
+      "force_crit": "melee",
+      "metric": "spell_cooldown_modify_count",
+      "fields": {
+        "spell": 805508
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "weapon_set": "Warden",
+      "void_on_cast_failure": true,
+      "cast_power": 2000,
+      "observe_source": "AscensionStarcallerEvents.cpp:105-107,198-199 (case 801145): a damaging critical hit while 801145 is on the caster calls Reduce(player, 805508, 1000), ModifySpellCooldown(-1000) on the known Warden's Blade. Warden's Blade 805508 (RecoveryTime 20000, DmgClass melee) is cast at the dummy with melee_crit_rating forced, so its own hit is the one damaging critical strike of the cast; the entry reads its remaining cooldown 1000 ms after the cast, before and after a real learn of 801145 (mentor M14-2: no forcing beyond the rating). Same cast as cooldown_cut: the SMSG_MODIFY_COOLDOWN packets for 805508 read 0 without the passive and 1 with it (one damaging critical strike, one cut).",
+      "phase_since": true
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 681545,
+      "name": "Fan of Knives (Consuming a Scattered Star cuts its cooldown by 2 s: still refused 250 ms before the cut end)",
+      "variant": "star_cd_bound",
+      "label_suffix": "star_cd_bound",
+      "quote": "Consuming a Scattered Star reduces the remaining cooldown of Fan of Knives by $/1000;504024s2 sec.",
+      "trigger_spell": 681545,
+      "gate_spell": 681545,
+      "learn": [
+        681565
+      ],
+      "weapon_set": "Warden",
+      "target": "dummy",
+      "phase_auras": [
+        [
+          804378,
+          0,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 681565,
+          "target": "dummy",
+          "delay_ms": 1500
+        },
+        {
+          "spell": 681545,
+          "target": "dummy",
+          "delay_ms": 11250,
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 681545
+      },
+      "before_expected": 67,
+      "expected": 67,
+      "tolerance": 0,
+      "wait_ms": 250,
+      "expire_ms": 3000,
+      "cast_power": 2000,
+      "observe_source": "AscensionStarcaller.cpp:229-241 Consume(): a star on the target is consumed by Umbral Blade 681565 (TargetAuraSpell 804378), 804995 is cast and every Effect 165 of the helpers 804994, 504024, 706573 calls Reduce(player, MiscValue, -CalcValue x effectiveness): 504024 Effect[1] MiscValue 680703 (Fan of Knives chain) BasePoints -2001 = -2000, so 2000 ms with 807659, 805524 and 574348 absent. Fan of Knives 681545 (RecoveryTime 15000) is cast at the dummy and applies its own star; Umbral Blade is cast 1500 ms later in the treatment phase only (after_trigger_casts), and Fan of Knives is attempted again with its cooldown running: the cooldown ends 13000 ms after the first cast with the cut. The recast 12750 ms after the first cast (1500 + 11250) is refused as not ready (67) with and without the consume: the cut is below 2250 ms."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 681545,
+      "name": "Fan of Knives (Consuming a Scattered Star cuts its cooldown by 2 s: open 250 ms after the cut end)",
+      "variant": "star_cd_open",
+      "label_suffix": "star_cd_open",
+      "quote": "Consuming a Scattered Star reduces the remaining cooldown of Fan of Knives by $/1000;504024s2 sec.",
+      "trigger_spell": 681545,
+      "gate_spell": 681545,
+      "learn": [
+        681565
+      ],
+      "weapon_set": "Warden",
+      "target": "dummy",
+      "phase_auras": [
+        [
+          804378,
+          0,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 681565,
+          "target": "dummy",
+          "delay_ms": 1500
+        },
+        {
+          "spell": 681545,
+          "target": "dummy",
+          "delay_ms": 11750,
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 681545
+      },
+      "before_expected": 67,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 250,
+      "expire_ms": 3000,
+      "cast_power": 2000,
+      "observe_source": "AscensionStarcaller.cpp:229-241 Consume(): a star on the target is consumed by Umbral Blade 681565 (TargetAuraSpell 804378), 804995 is cast and every Effect 165 of the helpers 804994, 504024, 706573 calls Reduce(player, MiscValue, -CalcValue x effectiveness): 504024 Effect[1] MiscValue 680703 (Fan of Knives chain) BasePoints -2001 = -2000, so 2000 ms with 807659, 805524 and 574348 absent. Fan of Knives 681545 (RecoveryTime 15000) is cast at the dummy and applies its own star; Umbral Blade is cast 1500 ms later in the treatment phase only (after_trigger_casts), and Fan of Knives is attempted again with its cooldown running: the cooldown ends 13000 ms after the first cast with the cut. The recast 13250 ms after the first cast (1500 + 11750) goes through with the consume (0) and is refused without it (67, 11750 ms after the cast): the cut is above 1750 ms."
     }
   ],
   "player_observations": [],
