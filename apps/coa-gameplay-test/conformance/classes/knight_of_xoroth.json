@@ -8536,6 +8536,96 @@
         }
       ],
       "observe_source": "681449 Effect[0] aura 42 PROC_TRIGGER_SPELL 524912 (Demonfire +1), Effect[1] aura 42 PROC_TRIGGER_SPELL 521452 (Energize Rage, BasePoints 49 + 1 = 50 tenths = 5 Rage, $/10;521452s1); AscensionXorothEvents.cpp:65 rolls Chance(player, 681449, 3000) on critical damage taken. An orc player striker with 100000 melee crit rating casts Fatal Wound 21140 (Physical, 240 damage) at the caster (20000 health) every trial, the caster holding the passive (treatment, learned) or not (control, unlearned); trials are spaced 3500 ms apart so the 3 s limit never holds a trial. Two critical strikes taken within a trial (the strikes are 300 ms apart) grant only 1 Demonfire and 5 Rage, none in the control."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "dummy",
+      "spell": 707631,
+      "name": "Hellborn (5%: a stack of Demon's Blood unleashes the active Pestilence)",
+      "variant": "unleash_rate",
+      "label_suffix": "unleash_rate",
+      "quote": "unleash your active",
+      "gate_spell": 707631,
+      "trigger_spell": 801055,
+      "attack_swings": 450,
+      "learn": [
+        800997
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          801054,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "force_crit": "melee",
+      "measure_actor": "caster",
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 801055
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "after_at_least": 3,
+      "after_at_most": 50,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "707631 ProcChance 5 ($h): AscensionXoroth.cpp:157-165 and 170-171: Blood() (called for every stack of Demon's Blood 800999 the Bloodied Blade 800997 proc grants on melee Physical damage, AscensionXorothEvents.cpp:179-183) rolls Chance(player, 707631), the DBC ProcChance, and unleashes the active Pestilence at half strength. 450 swing intervals of auto attacks at the dummy with 800997 learned and Pestilence of Death 801054 set, before the learn (0 casts of Unleash Death 801055) and after it: at about 400 landed hits the expected 5% gives 20 casts; the judge accepts 3 to 50 (a Poisson tail below 1e-5 at both ends), so the existence and the order of the rate are proven, not its percentage points (the data label proves the 5 of the $h token)."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "dummy",
+      "spell": 707840,
+      "name": "Hellborn (10%: a stack of Demon's Blood unleashes the active Pestilence)",
+      "variant": "unleash_rate",
+      "label_suffix": "unleash_rate",
+      "quote": "unleash your active",
+      "gate_spell": 707840,
+      "trigger_spell": 801055,
+      "attack_swings": 450,
+      "learn": [
+        800997
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          801054,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "force_crit": "melee",
+      "measure_actor": "caster",
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 801055
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "after_at_least": 3,
+      "after_at_most": 50,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "707840 ProcChance 10 ($h): AscensionXoroth.cpp:157-165 and 170-171: Blood() (called for every stack of Demon's Blood 800999 the Bloodied Blade 800997 proc grants on melee Physical damage, AscensionXorothEvents.cpp:179-183) rolls Chance(player, 707840), the DBC ProcChance, and unleashes the active Pestilence at half strength. 450 swing intervals of auto attacks at the dummy with 800997 learned and Pestilence of Death 801054 set, before the learn (0 casts of Unleash Death 801055) and after it: at about 400 landed hits the expected 10% gives 40 casts; the judge accepts 3 to 50 (a Poisson tail below 1e-5 at both ends), so the existence and the order of the rate are proven, not its percentage points (the data label proves the 10 of the $h token)."
     }
   ],
   "player_observations": [],
