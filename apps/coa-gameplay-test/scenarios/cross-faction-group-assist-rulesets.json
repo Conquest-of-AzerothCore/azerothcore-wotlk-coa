@@ -7,7 +7,8 @@
     "assist the opposite faction, and Mercenaries can assist other Mercenaries regardless of faction or PvP Mode,",
     "which the PR author narrowed to Mercenaries in the same group. By the PR author's ruling this applies in the",
     "open world only: dungeons, raids, battlegrounds and team battles stay unrestricted, and same-faction members",
-    "are unaffected. A grouped PvE Human priest and PvE Undead priest heal each other. A High-Risk Human priest,",
+    "are unaffected. A grouped PvE Human priest and PvE Undead priest heal each other, but a War Mode Undead",
+    "priest in their group cannot heal the PvE Human (refused with 12, nothing healed). A High-Risk Human priest,",
     "a High-Risk Undead priest and a second High-Risk Human priest group in Elwynn. The Human's and the Undead's",
     "Lesser Heal 2050 on each other are refused with SPELL_FAILED_BAD_TARGETS (12) and heal nothing, while the",
     "second Human's heal on the Human lands. In the Deadmines the Human's heal on the Undead lands. Back in",
@@ -49,6 +50,12 @@
     },
     {
       "id": "pve_undead",
+      "race": 5,
+      "class": 5,
+      "level": 60
+    },
+    {
+      "id": "war_undead",
       "race": 5,
       "class": 5,
       "level": 60
@@ -115,6 +122,40 @@
     {
       "action": "set_power",
       "actor": "pve_undead",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "set_aura",
+      "actor": "war_undead",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "war_undead",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "war_undead",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "pvp",
+      "actor": "war_undead",
+      "enabled": true
+    },
+    {
+      "action": "learn",
+      "actor": "war_undead",
+      "spell": 2050
+    },
+    {
+      "action": "set_power",
+      "actor": "war_undead",
       "power": 0,
       "value": 2500
     },
@@ -360,6 +401,48 @@
       "target": "pve_human",
       "equals": 1,
       "within_ms": 5000
+    },
+    {
+      "action": "group",
+      "actor": "pve_human",
+      "target": "war_undead"
+    },
+    {
+      "action": "set_health",
+      "actor": "pve_human",
+      "maximum": 100000,
+      "value": 50000
+    },
+    {
+      "action": "cast",
+      "label": "A grouped War Mode Undead priest tries to heal the PvE Human",
+      "actor": "war_undead",
+      "spell": 2050,
+      "target": "pve_human",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: a War Mode player cannot assist an opposite-faction PvE player",
+      "actor": "war_undead",
+      "metric": "cast_failure",
+      "spell": 2050,
+      "equals": 12,
+      "within_ms": 1000
+    },
+    {
+      "action": "wait",
+      "label": "Give a heal time to land",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: no heal reaches the PvE Human",
+      "actor": "war_undead",
+      "metric": "spell_heal_count",
+      "spell": 2050,
+      "target": "pve_human",
+      "equals": 0
     },
     {
       "action": "teleport",
