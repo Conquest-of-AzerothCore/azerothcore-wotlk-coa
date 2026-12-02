@@ -9,31 +9,49 @@
 #include <map>
 #include <optional>
 
+class Map;
+
 namespace DungeonTuning
 {
-struct HeroicPercentages
+struct TierPercentages
 {
     float health = 100.0f;
     float physicalDamage = 100.0f;
     float magicDamage = 100.0f;
 };
 
-struct HeroicMapPercentages
+struct TierMapPercentages
 {
     std::optional<float> health;
     std::optional<float> physicalDamage;
     std::optional<float> magicDamage;
 };
 
+struct TierSettings
+{
+    TierPercentages global;
+    std::map<std::uint32_t, TierMapPercentages> maps;
+    TierPercentages boss;
+    std::map<std::uint32_t, TierMapPercentages> bossMaps;
+};
+
+struct DifficultyOverrides
+{
+    TierSettings heroic;
+    TierSettings mythic;
+    bool applyToMythicPlus = true;
+};
+
 class TestOverride
 {
 public:
-    explicit TestOverride(HeroicPercentages const& heroic,
-        std::map<std::uint32_t, HeroicMapPercentages> const& maps = {});
+    explicit TestOverride(DifficultyOverrides const& overrides);
     ~TestOverride();
     TestOverride(TestOverride const&) = delete;
     TestOverride& operator=(TestOverride const&) = delete;
 };
+
+void OnMythicPlusStart(Map* map);
 }
 
 #endif

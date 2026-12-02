@@ -48,7 +48,22 @@ class aura_ascension_surge_of_might : public AuraScript
             (!event.GetSpellInfo() || event.GetSpellInfo()->Id != SurgeOfMightDamage);
     }
 
-    void Register() override { DoCheckProc += AuraCheckProcFn(aura_ascension_surge_of_might::Check); }
+    void Proc(AuraEffect const* effect, ProcEventInfo& event)
+    {
+        PreventDefaultAction();
+        Unit* ally = GetTarget();
+        Unit* victim = event.GetActionTarget();
+        if (ally && victim && victim->IsAlive() && effect->GetAmount() > 0)
+            ally->CastCustomSpell(SurgeOfMightDamage, SPELLVALUE_BASE_POINT0,
+                effect->GetAmount(), victim, TRIGGERED_FULL_MASK, nullptr, effect, ally->GetGUID());
+    }
+
+    void Register() override
+    {
+        DoCheckProc += AuraCheckProcFn(aura_ascension_surge_of_might::Check);
+        OnEffectProc += AuraEffectProcFn(aura_ascension_surge_of_might::Proc, EFFECT_0,
+            SPELL_AURA_PROC_TRIGGER_SPELL_WITH_VALUE);
+    }
 };
 }
 

@@ -136,8 +136,8 @@ public:
         if (!item || item->GetEntry() != FireLordCacheEntry)
             return;
 
-        Map* map = player->GetMap();
-        if (!map || map->GetId() != MoltenCoreMapId)
+        Map* map = player->FindMap();
+        if (!map || map->GetId() != MoltenCoreMapId || map->IsScriptedPrivateInstance())
             return;
 
         CharacterDatabase.Execute(
