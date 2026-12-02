@@ -25221,6 +25221,212 @@
       "expected_gain": 27,
       "tolerance": 1.5,
       "observe_source": "The flat modifier of Pulverizing 805436 (Effect[0] aura 107 SPELLMOD_EFFECT1 on Starsunder, class mask word 1 131072; AscensionStarcallerContracts.cpp:354-357 adds 10%% of the caster's Intellect to its amount, computed when the stack is applied). Fixture weapon chosen for determinism, not the spec weapon: War Staff 2535 is replaced by Aroy Arcane Staff r1 600071 (staff, 40-40, 3000 ms, no stats), so the weapon roll of the Starsunder hit is one number. Greatness 60234 (+300 Intellect, DBC BasePoints 299 + 1) is on the caster at the read in both phases, so the maximum-mana term of Starsunder (0.042 x maximum mana) is the same: in the before phase the stack is set first (Intellect 105: amount 10) and Greatness after it, in the after phase Greatness first and the stack after it (Intellect 405: amount 40). The after hit gains 30 more flat damage in the weapon part, which enters before the 90%% weapon percent effect (SpellEffects.cpp:4743-4762, weapon_percent_before_flat empty) and, the strike being an Arcane spell, no armor: 30 x 0.9 = 27. Thundering Strikes 16255 at -100%% and 823764 keep the hit plain."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 680215,
+      "name": "Lunar Charge (no Shooting Star stack, no distance: the base hit)",
+      "variant": "charge_stacks_0",
+      "label_suffix": "charge_stacks_0",
+      "quote": "After using Shooting Star, your next Celestial Strike, Starsunder or auto attack ends the effect to deal ${$805006m1*$<scalingbp>+$SP*0.2875+$AP*0.05} Arcane damage, increased based on distance travelled.",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "cast_power": 2000,
+      "wait_ms": 1000,
+      "trigger_spell": 805006,
+      "gate_spell": 680215,
+      "attack_swings": 2,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          502297,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          502297,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804996,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 805006,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 464.0,
+      "after_at_least": 447,
+      "after_at_most": 481,
+      "observe_source": "AscensionStarcallerAuras.cpp:57-65,124-128 and AscensionStarcallerEvents.cpp:257-264: a Shooting Star aura (the Named 800505 chain, 502297 here) on the caster records its start; removing it calls FinishCharge (distance moved, 0 for a caster that stands still, factor 1 + 0/100, AscensionStarcallerContracts.cpp:354-355) and, with 680215 known, arms the charge; the next automatic attack casts 805006 at the target. 805006 Effect[0] BasePoints 449 + 1..30 (DieSides 30) times the scaling base of level 60 (0.98743, AscensionScalingBase.cpp) = 444.3 to 473.0, plus StarcallerCoefficients {805006: spell power 0.2875, attack power 0.05} (AscensionStarcallerData.h:127) at 107 attack power = 5.35. The DBC carries the distance clause in the aura 804996 that 502297 triggers every 200 ms (Effect[1] PERIODIC_TRIGGER_SPELL, 6000 ms): Effect[1] ADD_PCT_MODIFIER +15 (BasePoints 14 + 1) on SPELLMOD_DAMAGE of the family 32 flag 0x01000000, which only 805006 carries, StackAmount 120, so n stacks give 1 + 0.15 n (mentor M15-1). Each phase sets Shooting Star and removes it at once (a sprint of 0 ms: the 200 ms tick never runs, the distance is 0) and then sets 804996 to exactly the arm's stack count (0 removes it), so no stack carries over from an earlier phase (the pass 3 reads of 6 to 7.5 times the formula came from stacks left by the sprints of both phases). 823764 and Thundering Strikes 16255 at -100% keep every hit plain; the reading is the per-hit maximum of the non-critical hits of 805006 on the dummy, 0 without 680215 and a value inside the stated range with it."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 680215,
+      "name": "Lunar Charge (no stack, 20000 spell power: 0.2875 per spell power point)",
+      "variant": "charge_stacks_0_sp",
+      "label_suffix": "charge_stacks_0_sp",
+      "quote": "After using Shooting Star, your next Celestial Strike, Starsunder or auto attack ends the effect to deal ${$805006m1*$<scalingbp>+$SP*0.2875+$AP*0.05} Arcane damage, increased based on distance travelled.",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "cast_power": 2000,
+      "wait_ms": 1000,
+      "trigger_spell": 805006,
+      "gate_spell": 680215,
+      "attack_swings": 2,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          502297,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          502297,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804996,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 805006,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 6214.0,
+      "after_at_least": 6197,
+      "after_at_most": 6231,
+      "observe_source": "AscensionStarcallerAuras.cpp:57-65,124-128 and AscensionStarcallerEvents.cpp:257-264: a Shooting Star aura (the Named 800505 chain, 502297 here) on the caster records its start; removing it calls FinishCharge (distance moved, 0 for a caster that stands still, factor 1 + 0/100, AscensionStarcallerContracts.cpp:354-355) and, with 680215 known, arms the charge; the next automatic attack casts 805006 at the target. 805006 Effect[0] BasePoints 449 + 1..30 (DieSides 30) times the scaling base of level 60 (0.98743, AscensionScalingBase.cpp) = 444.3 to 473.0, plus StarcallerCoefficients {805006: spell power 0.2875, attack power 0.05} (AscensionStarcallerData.h:127) at 107 attack power = 5.35. The DBC carries the distance clause in the aura 804996 that 502297 triggers every 200 ms (Effect[1] PERIODIC_TRIGGER_SPELL, 6000 ms): Effect[1] ADD_PCT_MODIFIER +15 (BasePoints 14 + 1) on SPELLMOD_DAMAGE of the family 32 flag 0x01000000, which only 805006 carries, StackAmount 120, so n stacks give 1 + 0.15 n (mentor M15-1). Each phase sets Shooting Star and removes it at once (a sprint of 0 ms: the 200 ms tick never runs, the distance is 0) and then sets 804996 to exactly the arm's stack count (0 removes it), so no stack carries over from an earlier phase (the pass 3 reads of 6 to 7.5 times the formula came from stacks left by the sprints of both phases). 823764 and Thundering Strikes 16255 at -100% keep every hit plain; the reading is the per-hit maximum of the non-critical hits of 805006 on the dummy, 0 without 680215 and a value inside the stated range with it.",
+      "player_spell_power": 20000
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 680215,
+      "name": "Lunar Charge (ten Shooting Star stacks: +150% damage)",
+      "variant": "charge_stacks_10_sp",
+      "label_suffix": "charge_stacks_10_sp",
+      "quote": "After using Shooting Star, your next Celestial Strike, Starsunder or auto attack ends the effect to deal ${$805006m1*$<scalingbp>+$SP*0.2875+$AP*0.05} Arcane damage, increased based on distance travelled.",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "cast_power": 2000,
+      "wait_ms": 1000,
+      "trigger_spell": 805006,
+      "gate_spell": 680215,
+      "attack_swings": 2,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          502297,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          502297,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          804996,
+          10,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 805006,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 15535.0,
+      "after_at_least": 15497,
+      "after_at_most": 15573,
+      "observe_source": "AscensionStarcallerAuras.cpp:57-65,124-128 and AscensionStarcallerEvents.cpp:257-264: a Shooting Star aura (the Named 800505 chain, 502297 here) on the caster records its start; removing it calls FinishCharge (distance moved, 0 for a caster that stands still, factor 1 + 0/100, AscensionStarcallerContracts.cpp:354-355) and, with 680215 known, arms the charge; the next automatic attack casts 805006 at the target. 805006 Effect[0] BasePoints 449 + 1..30 (DieSides 30) times the scaling base of level 60 (0.98743, AscensionScalingBase.cpp) = 444.3 to 473.0, plus StarcallerCoefficients {805006: spell power 0.2875, attack power 0.05} (AscensionStarcallerData.h:127) at 107 attack power = 5.35. The DBC carries the distance clause in the aura 804996 that 502297 triggers every 200 ms (Effect[1] PERIODIC_TRIGGER_SPELL, 6000 ms): Effect[1] ADD_PCT_MODIFIER +15 (BasePoints 14 + 1) on SPELLMOD_DAMAGE of the family 32 flag 0x01000000, which only 805006 carries, StackAmount 120, so n stacks give 1 + 0.15 n (mentor M15-1). Each phase sets Shooting Star and removes it at once (a sprint of 0 ms: the 200 ms tick never runs, the distance is 0) and then sets 804996 to exactly the arm's stack count (0 removes it), so no stack carries over from an earlier phase (the pass 3 reads of 6 to 7.5 times the formula came from stacks left by the sprints of both phases). 823764 and Thundering Strikes 16255 at -100% keep every hit plain; the reading is the per-hit maximum of the non-critical hits of 805006 on the dummy, 0 without 680215 and a value inside the stated range with it.",
+      "player_spell_power": 20000
     }
   ],
   "player_observations": [],
