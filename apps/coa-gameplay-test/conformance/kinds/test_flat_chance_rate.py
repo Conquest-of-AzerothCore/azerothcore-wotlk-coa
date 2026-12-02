@@ -1,6 +1,7 @@
 import unittest
 
-from behaviours import behaviour_scenario
+from behaviours import LEARNED_CONTRAST, behaviour_scenario
+from compare import CONTRAST
 from kinds.flat_chance_rate import POOLED_JUDGE, flat_chance_verdict
 from kinds.stack_chance_rate import STREAM_LOCATION, arm_trials_needed
 from profile import DBC_DIR, load_class_file
@@ -710,7 +711,7 @@ class FlatChanceOwnTrialsTests(unittest.TestCase):
         self.assertEqual(expectation.model['charges'], {'spell': TRUESHOT, 'maximum': 2, 'spend': 2,
                                                          'own_trials': True})
         self.assertIn('their own hits are the trials', scenario['contract'])
-        self.assertIn('a start read off 2 or more trials', scenario['contract'])
+        self.assertIn('a start read off 2, a refused spending cast', scenario['contract'])
 
     def test_seeded_restores_count_from_the_full_start_and_a_restore_without_a_trial_alerts(self):
         restored = {('treatment', index): (2, 2, 1) for index in range(0, 300, 2)}
@@ -725,6 +726,22 @@ class FlatChanceOwnTrialsTests(unittest.TestCase):
         verdict = self.judged({('treatment', 3): (1, 2, 0)})
         self.assertEqual(verdict.status, 'unmeasured')
         self.assertIn('not the 2 restored before the spends', verdict.explanation)
+
+    def test_a_refused_spend_is_unmeasured_where_its_kept_charge_read_as_a_restore(self):
+        _, [expectation] = self.built()
+        kept = {(arm, index): (2, 2, 1) for arm, cycles in (('unlearned', 50), ('treatment', 300))
+                for index in range(cycles)}
+        observed = own_trials_run(expectation, kept)
+        self.assertEqual(flat_chance_verdict(base_verdict(expectation), observed, expectation.model).status, 'alert')
+        observed.cast_failures = {TRUESHOT: [111] * 350}
+        verdict = flat_chance_verdict(base_verdict(expectation), observed, expectation.model)
+        self.assertEqual(verdict.status, 'unmeasured')
+        self.assertIn('350 spending cast(s) of 520590 refused (350 x SPELL_FAILED_TARGET_AURASTATE (111))',
+                      verdict.explanation)
+        clean = own_trials_run(expectation, {})
+        clean.cast_failures = {TRUESHOT: [0, 0], 804469: [111]}
+        self.assertNotEqual(flat_chance_verdict(base_verdict(expectation), clean, expectation.model).status,
+                            'unmeasured')
 
     def test_mutant_without_own_trials_the_same_layout_is_refused_and_a_trigger_is_refused_with_it(self):
         slots = {key: value for key, value in OWN_TRIALS['charge_slots'].items() if key != 'own_trials'}
@@ -830,6 +847,93 @@ class FlatChanceSummedTrialTests(unittest.TestCase):
     def test_a_missing_summed_read_is_unmeasured(self):
         self.assertEqual(self.pooled({'unlearned': (50, 0, 0), 'treatment': (3000, 2000, 2000)}, summed=False).status,
                          'unmeasured')
+
+
+HIGHEST_ORDER = {
+    **{key: value for key, value in MANDATE.items() if key != 'player_ratings'},
+    'spell': 680771, 'name': "Highest Order (Warden's Blade trigger chance +60%)", 'label_suffix': 'certain_rate',
+    'quote': "and increases the chance to trigger Warden's Blade by $s2%.", 'chance_pct': 100, 'bonus_pct': 60,
+    'talents': [805439, 680771], 'pilot': False, 'cycles': 400, 'unlearned_cycles': 90, 'trials_per_cycle': 0.6,
+    'parts': 1,
+    'trial': {**MANDATE['trial'], 'critical': True}}
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class FlatChanceCertainTests(unittest.TestCase):
+    def built(self, **changes):
+        entry = {key: value for key, value in {**HIGHEST_ORDER, **changes}.items() if value is not None}
+        return behaviour_scenario(load_class_file(26), entry)
+
+    def judged(self, parts: list[tuple[float, float, float]]):
+        _, [expectation] = self.built()
+        runs = [summed_run(expectation, {'unlearned': (40, 10, 0), 'treatment': part}) for part in parts]
+        return POOLED_JUDGE(base_verdict(expectation), runs, expectation.model)
+
+    def test_every_trial_read_counts_critical_hits_and_the_arm_needs_215_trials(self):
+        scenario, [expectation] = self.built()
+        run.validate(scenario, run.SIMULATED_CLOCK)
+        reads = [step for step in scenario['steps'] if 'certain_rate' in step.get('label', '')
+                 and step.get('metric') in ('spell_damage_count', 'spell_cast_count')]
+        self.assertEqual([(step['spell'], step.get('critical')) for step in reads],
+                         [(GLAIVE, True), (BLADE, True), (BLADE, None)] * 4)
+        treatment = expectation.model['arms'][1]
+        self.assertEqual((treatment['expected'], treatment['certain_band'], treatment['minimum']), (1.0, 0.03, 215))
+        self.assertNotIn('certain_band', expectation.model['arms'][0])
+        self.assertIn('(critical hits only)', scenario['contract'])
+        self.assertIn('a certain chance: every trial must produce its event', scenario['contract'])
+        self.assertIn('must reach 0.9700, the G-19 band of the stated +60%', scenario['contract'])
+        self.assertEqual([step['spell'] for step in scenario['steps'] if step['action'] == 'learn'][-2:],
+                         [805439, 680771])
+
+    def test_seeded_every_critical_trial_with_its_event_passes_and_the_fewest_trials_are_insufficient(self):
+        verdict = self.judged([(150, 65, 215)])
+        self.assertEqual(verdict.status, 'ok')
+        self.assertGreaterEqual(verdict.low, 0.97)
+        self.assertEqual(verdict.detail[CONTRAST], LEARNED_CONTRAST)
+        self.assertEqual(self.judged([(150, 64, 214)]).status, 'insufficient_trials')
+
+    def test_parts_pool_their_trials_into_one_wilson_interval(self):
+        self.assertEqual(self.judged([(40, 20, 60)] * 4).status, 'ok')
+        self.assertEqual(self.judged([(40, 20, 60)] * 3 + [(40, 20, 59)]).status, 'alert')
+
+    def test_mutant_a_95_percent_chance_alerts_and_a_single_miss_alerts(self):
+        mutant = self.judged([(800, 200, 950)])
+        self.assertEqual(mutant.status, 'alert')
+        self.assertIn('50 trial(s) without their event', mutant.explanation)
+        self.assertEqual(self.judged([(150, 65, 214)]).status, 'alert')
+
+    def test_an_event_without_the_talents_alerts(self):
+        _, [expectation] = self.built()
+        verdict = POOLED_JUDGE(base_verdict(expectation), [summed_run(
+            expectation, {'unlearned': (40, 10, 3), 'treatment': (150, 65, 215)})], expectation.model)
+        self.assertEqual(verdict.status, 'alert')
+
+    def test_an_entry_below_certainty_is_unchanged(self):
+        scenario, [expectation] = behaviour_scenario(load_class_file(26), MANDATE)
+        self.assertNotIn('certain_band', expectation.model['arms'][1])
+        self.assertNotIn('a certain chance', scenario['contract'])
+        self.assertNotIn('critical hits only', scenario['contract'])
+        self.assertFalse([step for step in scenario['steps'] if 'critical' in step])
+
+    def test_refused_certain_and_critical_inputs(self):
+        trial = HIGHEST_ORDER['trial']
+        refused = {
+            'certain without its bonus': {'bonus_pct': None},
+            'a bonus below certainty': {'chance_pct': 40, 'pilot': True, 'cycles': 600},
+            'a zero bonus': {'bonus_pct': 0},
+            'a bonus above 100': {'bonus_pct': 150},
+            'a text bonus': {'bonus_pct': '60'},
+            'above certainty': {'chance_pct': 101},
+            'fewer planned trials than 215': {'cycles': 358},
+            'critical on the event': {'event': {**MANDATE['event'], 'critical': True}},
+            'critical on a cast count trial': {'trial': {'metric': 'spell_cast_count', 'spell': GLAIVE,
+                                                         'critical': True}},
+            'a non-boolean critical': {'trial': {**trial, 'critical': 1}},
+        }
+        for why, changes in refused.items():
+            with self.subTest(why), self.assertRaises(ValueError):
+                self.built(**changes)
+        self.built(cycles=359)
 
 
 if __name__ == '__main__':
