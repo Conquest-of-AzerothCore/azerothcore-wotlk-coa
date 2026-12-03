@@ -72,6 +72,12 @@ A `procs` entry of the class file describes one proc aura:
 | `applied_by` | `{"spell", "source"}`: the aura is not learned but granted by a cast of `spell` (an Oath), so the |
 | | scenario sets it (`set_aura`, 1 stack) instead of learning it, and the chance is the aura's own `$<aura>s1` |
 | | percent token in the tooltip of `spell`, which `tooltip` then copies (ADR 0151) |
+| `chance_reduction` | `true` for a `taken_hit` entry whose `chance_token` is the aura's own percent token that |
+| | reduces the chance of an event every trial gives without the aura (Bloodrider 704964 `$s1` = -25: Losing |
+| | Momentum 805746 on every strike): the expected event rate is 100 - \|value\| (75%), sized and judged like any |
+| | rate; `baseline: true` is required and its arm must read exactly one event per trial (an empty arm is |
+| | `unmeasured`, another count alerts); refused with `applied_by`, `chance_modifiers`, stack events or more |
+| | than one event per proc (ADR 1489, provisional) |
 | `question` | the log query of an `ambiguous_tooltip` entry ([questions](generate-and-compare.md#open-conformance-checks)) |
 
 The trigger comes from the tooltip text only. When the text does not say what triggers the proc, the entry is
@@ -377,7 +383,11 @@ introduces, and out of scope for a `baseline_co_learn` fixture to close.
 A `procs` entry may take the minion trigger action of
 [trigger entries](trigger-entries.md#minion-trigger-entries-adr-0340-adr-0342-adr-0343) with a `trial_metric` of
 `pet_melee_crits` or `owned_creature_damage_count`; the minion is raised before the passive is learned. `event_actor: "minion"` reads the proc spell cast by the minion; `aura_on_minion` reads a summons-only
-passive on the minion. `baseline: true` swings the minion before the learn for `max(20, ceil(log 0.01 / log(1 -
+passive on the minion. `presence_read: {"entry", "spell"}` (ADR 1491, provisional) replaces that read, with
+`aura_on_minion` on a minion trigger only, by `owned_creature_count` of `entry` holding `spell` cast by the caster at
+the end of each part: the minion aura that runs the proc when the passive itself never reaches a summon outside
+`m_Controlled` (Hellfire Reprimand 706565: Hellfire Imp 50301 holding 800443); a part without it is not counted.
+`baseline: true` swings the minion before the learn for `max(20, ceil(log 0.01 / log(1 -
 p)))` attempts at the stated chance `p` (90 at 5%, 44 at 10%, 21 at 20%): any event there is an alert, and those
 trials and events are left out of the rate. Minion entries are keyed by their summon spell, so two rigs of one aura
 keep separate labels (`<aura> proc_rate <proc spell> <summon>`). `extra_dummies` places more dummies at the given
@@ -507,6 +517,8 @@ source fails the part instead of being judged. Trials per attempt are the strike
 `count_misses: true` in the trigger (ADR 1210, provisional; mentor D-175) adds the swings that missed the caster (`melee_missed_taken`, read beside the dodged and parried swings and held in the baseline) to the trials, for a handler that rolls on a miss as well. Each counted part must then read as many attacks taken (`melee_attacks_taken`) as dodged, parried and missed swings, the guards having ruled out landed and blocked ones; otherwise the rate is `unmeasured` (void). Absent, the trials are the dodged and parried swings only.
 
 `block: true` in the trigger (ADR 1481, provisional) makes blocked swings the trials, for a handler that rolls on a block. `dodge` and `parry` must be 0; `count_misses` and `miss_exclusion` are refused. Before every engage and swing interval `set_combat_avoidance` also sets the caster's block chance to 100%, so every swing that does not miss is blocked. The trials are `melee_blocks_taken_count` with `block_kind` `all`: full blocks (victim state 5) and partial blocks (a landed swing with a blocked amount) alike. The guards hold the dodged (state 2) and parried (state 3) swings and the caster's own auto attacks at 0 since the engage; the missed swings are read for an attack balance only (attacks taken must equal blocked plus missed swings, otherwise the part is `unmeasured`). The label ends in `avoided blocked` (`92104 proc_rate avoided blocked`), so a dodge and parry entry of the same aura keeps its label. An internal cooldown stays refused, as for every avoided trigger. Absent, nothing changes.
+
+`striker_spell_trials: {"spell": <spell>, "source": "..."}` on an avoided entry (ADR 1490, provisional; mentor M-8-D2) adds every striker's hits of `spell` at the caster to the trials, for a striker spell that rolls the same handler outside the swing packets (Fierce Blow 975011, `CoA.FierceBlow`, which replaces a striker swing every 6-9.5 s and cannot be dodged or parried). Each striker's `spell_log_count` of the spell at the caster is read after the held baseline (before the learn) and at the end of the part, added to the reading's trials and its baseline subtracted like the swings. With `block: true` every added hit must be a fully blocked damage event: `spell_damage_count` of the spell from the strikers' entry (`caster_entry`) must equal the logs and `spell_damage_max` must be 0, otherwise the rate is `unmeasured`. Without `block` every log is a trial (a "when attacked" handler that rolls on a landed hit). Refused off an avoided trigger, with stack events or without a `source`. The internal cooldown stays refused, so an ICD entry gets no added trials. Absent, nothing changes.
 
 `learn: [<spell>, ...]` in the trigger (ADR 1261, provisional) lists precondition spells the caster learns before the engage in every part, for an avoidance the reference character lacks (Vengeance Is Mine 804822: Nether Disciple 560576 lets the caster parry, so a parry 100 entry reads the parry leg). The spells must be distinct positive ids other than the passive. An entry with a learn list is its own roll: its label ends in `learn <spell>` (`804822 proc_rate avoided learn 560576`) and it does not rename the entry without one. Absent, nothing changes.
 

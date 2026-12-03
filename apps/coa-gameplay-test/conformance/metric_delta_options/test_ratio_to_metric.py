@@ -74,6 +74,49 @@ class RatioToMetricTests(unittest.TestCase):
                                ratio_entry(ratio_to_metric={'metric': 'mana_regen', 'increments': 1}))
 
 
+SPLIT, KEPT = 804168, 28601
+
+
+def event_ratio_entry(**ratio) -> dict:
+    return ratio_entry(metric='spell_damage_total', fields={'spell': SPLIT}, expected=0.25,
+                       ratio_to_metric={'metric': 'spell_damage_total', 'fields': {'spell': KEPT}, **ratio})
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class ZeroBaseBeforeTests(unittest.TestCase):
+    def judged(self, before_value, after_value, after_base, **ratio) -> str:
+        _, [expectation] = behaviour_scenario(load_fixture_class_file(23), event_ratio_entry(increments=True, **ratio))
+        before, after = expectation.model['before_label'], expectation.model['after_label']
+        reads = {before: before_value, f'{before} ratio base': 0, after: after_value, f'{after} ratio base': after_base}
+        return judge_behaviour(base_verdict(expectation), FakeRun(reads), expectation).status
+
+    def test_a_zero_base_before_reading_is_judged_as_its_event_total(self):
+        self.assertEqual(self.judged(0, 140, 560, zero_base_before=True), 'ok')
+
+    def test_the_after_reading_stays_the_ratio_of_the_increments(self):
+        self.assertEqual(self.judged(0, 140, 700, zero_base_before=True), 'alert')
+
+    def test_mutant_events_without_the_spell_alert(self):
+        self.assertEqual(self.judged(50, 190, 560, zero_base_before=True), 'alert')
+
+    def test_without_the_key_the_zero_base_before_reading_is_not_judged_ok(self):
+        self.assertNotEqual(self.judged(0, 140, 560), 'ok')
+
+    def test_the_key_and_its_contract_reach_the_scenario(self):
+        scenario, [expectation] = behaviour_scenario(load_fixture_class_file(23),
+                                                     event_ratio_entry(increments=True, zero_base_before=True))
+        self.assertEqual(expectation.model['ratio_to_metric']['zero_base_before'], expectation.model['before_label'])
+        self.assertIn('base reads 0 is judged as its spell_damage_total total', scenario['contract'])
+
+    def test_the_key_needs_increments_and_an_event_total(self):
+        for entry in (event_ratio_entry(zero_base_before=True),
+                      event_ratio_entry(increments=True, zero_base_before=1),
+                      ratio_entry(ratio_to_metric={'metric': 'mana_regen', 'increments': True,
+                                                   'zero_base_before': True})):
+            with self.subTest(entry=entry['ratio_to_metric']), self.assertRaises(ValueError):
+                behaviour_scenario(load_fixture_class_file(23), entry)
+
+
 KNIGHT, CIRCLE, IMP_ENTRY = 17, 805677, 50301
 
 

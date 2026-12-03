@@ -61,8 +61,9 @@ from proc_critical import control_verdict as critical_control_verdict
 from proc_target_state import missing as target_state_missing
 from proc_stacks import (STACK_EVENTS, baseline_held as stack_baseline_held, capped as stack_capped,
                          part_offset as stack_part_offset)
-from procs import (AMBIGUOUS_TOOLTIP, CAST, CHANCE_KIND, DELTA_CHECK, DELTA_SANITY_FACTOR, PER_TRIGGER, PERCENT_KIND,
-                   PROC_CHECK, PROC_ENERGIZE_CHECK, chance_of, rate_band, residual_note, wilson_interval)
+from procs import (AMBIGUOUS_TOOLTIP, CAST, CHANCE_KIND, CHANCE_REDUCTION, DELTA_CHECK, DELTA_SANITY_FACTOR,
+                   PER_TRIGGER, PERCENT_KIND, PROC_CHECK, PROC_ENERGIZE_CHECK, STRIKER_SPELL_TRIALS, chance_of,
+                   event_chance, rate_band, residual_note, wilson_interval)
 from profile import (DBC_DIR, WEAPON_REQUIREMENT_FIELDS, armed, caster_stats_from, known_aura_label, probe_aura_label,
                      require_server_sha, server_requirement)
 from questions import (DATA_ISSUE, READINGS_QUESTION, SERVER_BEHAVIOUR, TEXT_QUESTION, TOOLTIP_VALUE, asked, cleaned,
@@ -1526,6 +1527,8 @@ def stated_chance(manifest: dict, run: Run, expectation: Expectation, tooltips: 
     if chance is None:
         return replace(base, measured=measured, explanation=f'the tooltip of {shown} no longer shows '
                                                             f'the chance token {expectation.displayed}')
+    if expectation.model.get(CHANCE_REDUCTION):
+        chance = event_chance(chance)
     for spell, token in expectation.model.get('chance_modifiers', ()):
         tooltip = expectation.model.get('chance_modifier_tooltips', {}).get(str(spell), spell)
         points = chance_of(tooltips.read(tooltip, caster).values, token, PERCENT_KIND)
@@ -1646,6 +1649,34 @@ def own_summons_judgement(base: Verdict, model: dict, own_summons: int, baseline
     return None
 
 
+def reduction_baseline_judgement(base: Verdict, baseline_trials: float | None,
+                                 baseline_events: float | None) -> Verdict | None:
+    if baseline_trials is None or baseline_trials <= 0:
+        return replace(base, status='unmeasured', expected=1.0,
+                       explanation='the baseline arm was not counted or held no trial, so the one event per trial '
+                                   'that the reduced chance applies to was not measured')
+    if baseline_events != baseline_trials:
+        return replace(base, measured=baseline_events / baseline_trials, expected=1.0,
+                       explanation=f'{baseline_events:g} events in {baseline_trials:g} baseline trials without the '
+                                   f'passive, not the one event per trial that the reduced chance applies to')
+    return None
+
+
+def striker_spell_unblocked(model: dict, values: dict[str, float]) -> str | None:
+    added = model.get(STRIKER_SPELL_TRIALS)
+    guard = added['guard'] if added else {}
+    if not guard:
+        return None
+    logs = sum(values[label] for label in added['logs'])
+    count, highest = values.get(guard['spell_damage_count']), values.get(guard['spell_damage_max'])
+    if count is None or highest is None:
+        return f'no {added["spell"]} block guard reads'
+    if count != logs or highest > 0:
+        return (f'{count:g} damage events of {added["spell"]} for {logs:g} logs, the highest {highest:g}: not every '
+                f'added trial was a fully blocked hit')
+    return None
+
+
 def heal_spoiled(guards: dict[str, str], run: Run) -> str:
     overheal = run.values[guards['ally total']] - run.values[guards['ally effective']]
     caster = run.values[guards['caster effective']]
@@ -1707,7 +1738,7 @@ def judge_proc(manifest: dict, parts: list[ProcPart], tooltips: TooltipSource) -
     totals = dict.fromkeys(wanted[1:], 0.0)
     events = 0.0
     counted, without_aura, unmeasured, reasons, ungranted, spoiled = [], [], [], [], [], []
-    imbalanced, stateless = [], []
+    imbalanced, stateless, unblocked = [], [], []
     granted = 0
     per_part: list[tuple[dict[str, float], float]] = []
     baseline_trials = baseline_events = None
@@ -1739,6 +1770,8 @@ def judge_proc(manifest: dict, parts: list[ProcPart], tooltips: TooltipSource) -
                               f'so a capped gain was not read)')
         elif heal_guards and heal_spoiled(heal_guards, run):
             spoiled.append(f'{run.key} ({heal_spoiled(heal_guards, run)})')
+        elif striker_spell_unblocked(part.model, run.values):
+            unblocked.append(f'{run.key} ({striker_spell_unblocked(part.model, run.values)})')
         elif target_state_missing(part.model, run.values):
             stateless.append(f'{run.key} ({target_state_missing(part.model, run.values)})')
         elif balance and attack_imbalance(balance, run.values):
@@ -1781,6 +1814,10 @@ def judge_proc(manifest: dict, parts: list[ProcPart], tooltips: TooltipSource) -
                        explanation=f'not every heal of the trigger was an effective heal on the ally in '
                                    f'{", ".join(spoiled)}: the trials would hold heals that never roll, so the proc '
                                    f'rate is not judged')
+    if unblocked:
+        return replace(base, status='unmeasured', expected=0.0,
+                       explanation=f'the added striker spell trials were not all fully blocked hits in '
+                                   f'{", ".join(unblocked)}, so the proc rate is not judged')
     if stateless:
         return replace(base, status='unmeasured', expected=0.0,
                        explanation=f'the dummy did not hold the trigger\'s health state through the trials in '
@@ -1816,6 +1853,12 @@ def judge_proc(manifest: dict, parts: list[ProcPart], tooltips: TooltipSource) -
         if unexplained:
             return unexplained
         baseline_events = 0.0
+    reduction = model.get(CHANCE_REDUCTION, False)
+    if reduction:
+        unexplained = reduction_baseline_judgement(base, baseline_trials, baseline_events)
+        if unexplained:
+            return unexplained
+        baseline_events = 0.0
     if no_hit and baseline_trials is not None and not baseline_events and baseline_trials <= 0:
         return replace(base, status='insufficient_trials', measured=0.0, expected=0.0,
                        explanation='no landed hit of the added spells in the baseline arm, so its no-event control '
@@ -1830,7 +1873,10 @@ def judge_proc(manifest: dict, parts: list[ProcPart], tooltips: TooltipSource) -
     trials = sum(totals[label] for label in readings[0]['labels']) if no_hit else totals[labels['trials']]
     notes = f'{len(counted)} of {model["parts"]} parts'
     if without_aura:
-        notes += f'; aura {expectation.spell_id} absent in {", ".join(without_aura)}'
+        presence = model.get('presence_read')
+        absent = (f'minion {presence["entry"]} without {presence["spell"]}' if presence
+                  else f'aura {expectation.spell_id} absent')
+        notes += f'; {absent} in {", ".join(without_aura)}'
     if unmeasured:
         notes += f'; no proc measurements in {", ".join(unmeasured)}'
     if reasons:
@@ -1886,6 +1932,9 @@ def judge_proc(manifest: dict, parts: list[ProcPart], tooltips: TooltipSource) -
     elif own_summons:
         readings_text += (f'; exactly {own_summons} events per completed cast in the {baseline_trials:g} baseline '
                           f'casts without the passive, {own_summons} per completed cast subtracted from the events')
+    elif reduction:
+        readings_text += (f'; exactly one event per trial in the {baseline_trials:g} baseline trials without the '
+                          f'passive')
     elif baseline_trials is not None:
         readings_text += f'; no event in {baseline_trials:g} baseline trials without the passive'
     lead = 'the readings of the trials disagree; ' if len(statuses) > 1 else ''

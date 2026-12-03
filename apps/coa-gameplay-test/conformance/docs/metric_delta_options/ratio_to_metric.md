@@ -26,3 +26,10 @@ unit the base reads does not outlive the trigger cast (an owned creature sacrifi
 unchanged. Refused with `increments`, and when no judged reading follows a trigger cast. Knight of Xoroth: Sacrificial
 Circle 805677 `heal_imp` (the 706753 heal from the imp entry 50301 over the imp's `owned_creature_max_health`, 0.25)
 and Soul Furnace 706758 `shield_imp` (the 706759 effect 2 absorb amount over it, 0.15).
+
+`zero_base_before` (ADR 1493, provisional, default false): with `increments` and an event-total measured metric
+(`coverage.metric_evidence()` class `event`), a before reading whose base reads 0 is judged as the measured total
+itself instead of missing: no event without the spell is the control, and any event there alerts against
+`before_expected`. A missing base still leaves it missing; the after reading is unchanged. Refused without
+`increments` or on a state metric. Knight of Xoroth: Hellbound Leash 804168 `redirect_damage` (the 804168 split over
+the 28601 damage the demon keeps: 0 before, with no Leash and no self cast, and 20 / 80 = 0.25 after).
