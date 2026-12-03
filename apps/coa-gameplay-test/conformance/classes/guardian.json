@@ -5795,6 +5795,765 @@
       "ally_arm": {
         "allies": 1
       }
+    },
+    {
+      "spell": 500260,
+      "name": "Standard of Recovery (the Standard lasts 300 seconds)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Throw down a Standard of Recovery for $d,",
+      "trigger_spell": 500260,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 50053
+      },
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 100,
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 299000,
+      "expiry_wait_ms": 2000,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          298800,
+          299700
+        ],
+        "expired": [
+          300800,
+          301700
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Standard of Recovery 500260 Effect[0] SPELL_EFFECT_SUMMON of creature 50053 (Spell.dbc), implemented by spell_ascension_guardian_standard (AscensionGuardianStandards.cpp Summon: TEMPSUMMON_TIMED_DESPAWN of the spell duration, DurationIndex 608 = 300000 ms). The caster's owned creatures of entry 50053 read 0 before the cast, 1 at 299000 ms and 0 at 301000 ms (game time stamped)."
+    },
+    {
+      "spell": 500260,
+      "name": "Standard of Recovery (replaces the placed Standard of Rallying: one Standard at a time)",
+      "kind": "metric_delta",
+      "variant": "only_one",
+      "label_suffix": "only_one",
+      "quote": "Only 1 Standard can be active at a time.",
+      "trigger_spell": 500260,
+      "setup_casts": [
+        500263
+      ],
+      "setup_wait_ms": 5200,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 100,
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 50053
+      },
+      "fields_sum": {
+        "entry": 50055
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Standard of Recovery 500260 Effect[0] SPELL_EFFECT_SUMMON of creature 50053 (Spell.dbc), implemented by spell_ascension_guardian_standard (AscensionGuardianStandards.cpp Summon: TEMPSUMMON_TIMED_DESPAWN of the spell duration, DurationIndex 608 = 300000 ms). The caster casts 500263 (Standard of Rallying, creature 50055) then 500260; ReplaceStandard removes the older Standard (AscensionGuardianStandards.cpp ReplaceStandard, activeStandards one entry per owner). Owned creatures of entry 50053 plus entry 50055 read 1 (2 would be two Standards). Precondition read after the setup cast: Active Standards 808006 (owner area aura of the Standard creature) is on the caster. Precondition read after the setup cast: Active Standards 808006 (owner area aura of the Standard creature) is on the caster.",
+      "after_setup_reads": [
+        {
+          "spell": 808006,
+          "expected": 1
+        }
+      ]
+    },
+    {
+      "spell": 500263,
+      "name": "Standard of Rallying (the Standard lasts 300 seconds)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Throw down a Standard of Rallying for $d,",
+      "trigger_spell": 500263,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 50055
+      },
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 100,
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 299000,
+      "expiry_wait_ms": 2000,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          298800,
+          299700
+        ],
+        "expired": [
+          300800,
+          301700
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Standard of Rallying 500263 Effect[0] SPELL_EFFECT_SUMMON of creature 50055 (Spell.dbc), implemented by spell_ascension_guardian_standard (AscensionGuardianStandards.cpp Summon: TEMPSUMMON_TIMED_DESPAWN of the spell duration, DurationIndex 608 = 300000 ms). The caster's owned creatures of entry 50055 read 0 before the cast, 1 at 299000 ms and 0 at 301000 ms (game time stamped)."
+    },
+    {
+      "spell": 500263,
+      "name": "Standard of Rallying (replaces the placed Standard of Spellwarding: one Standard at a time)",
+      "kind": "metric_delta",
+      "variant": "only_one",
+      "label_suffix": "only_one",
+      "quote": "Only 1 Standard can be active at a time.",
+      "trigger_spell": 500263,
+      "setup_casts": [
+        500547
+      ],
+      "setup_wait_ms": 5200,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 100,
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 50055
+      },
+      "fields_sum": {
+        "entry": 220871
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Standard of Rallying 500263 Effect[0] SPELL_EFFECT_SUMMON of creature 50055 (Spell.dbc), implemented by spell_ascension_guardian_standard (AscensionGuardianStandards.cpp Summon: TEMPSUMMON_TIMED_DESPAWN of the spell duration, DurationIndex 608 = 300000 ms). The caster casts 500547 (Standard of Spellwarding, creature 220871) then 500263; ReplaceStandard removes the older Standard (AscensionGuardianStandards.cpp ReplaceStandard, activeStandards one entry per owner). Owned creatures of entry 50055 plus entry 220871 read 1 (2 would be two Standards). Precondition read after the setup cast: Active Standards 808006 (owner area aura of the Standard creature) is on the caster. Precondition read after the setup cast: Active Standards 808006 (owner area aura of the Standard creature) is on the caster.",
+      "after_setup_reads": [
+        {
+          "spell": 808006,
+          "expected": 1
+        }
+      ]
+    },
+    {
+      "spell": 500547,
+      "name": "Standard of Spellwarding (the Standard lasts 300 seconds)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Throw down a Standard of Spellwarding for $d,",
+      "trigger_spell": 500547,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 220871
+      },
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 100,
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 299000,
+      "expiry_wait_ms": 2000,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          298800,
+          299700
+        ],
+        "expired": [
+          300800,
+          301700
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Standard of Spellwarding 500547 Effect[0] SPELL_EFFECT_SUMMON of creature 220871 (Spell.dbc), implemented by spell_ascension_guardian_standard (AscensionGuardianStandards.cpp Summon: TEMPSUMMON_TIMED_DESPAWN of the spell duration, DurationIndex 608 = 300000 ms). The caster's owned creatures of entry 220871 read 0 before the cast, 1 at 299000 ms and 0 at 301000 ms (game time stamped)."
+    },
+    {
+      "spell": 500547,
+      "name": "Standard of Spellwarding (replaces the placed Standard of Might: one Standard at a time)",
+      "kind": "metric_delta",
+      "variant": "only_one",
+      "label_suffix": "only_one",
+      "quote": "Only 1 Standard can be active at a time.",
+      "trigger_spell": 500547,
+      "setup_casts": [
+        706805
+      ],
+      "setup_wait_ms": 5200,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 100,
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 220871
+      },
+      "fields_sum": {
+        "entry": 50153
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Standard of Spellwarding 500547 Effect[0] SPELL_EFFECT_SUMMON of creature 220871 (Spell.dbc), implemented by spell_ascension_guardian_standard (AscensionGuardianStandards.cpp Summon: TEMPSUMMON_TIMED_DESPAWN of the spell duration, DurationIndex 608 = 300000 ms). The caster casts 706805 (Standard of Might, creature 50153) then 500547; ReplaceStandard removes the older Standard (AscensionGuardianStandards.cpp ReplaceStandard, activeStandards one entry per owner). Owned creatures of entry 220871 plus entry 50153 read 1 (2 would be two Standards). Precondition read after the setup cast: Active Standards 808006 (owner area aura of the Standard creature) is on the caster. Precondition read after the setup cast: Active Standards 808006 (owner area aura of the Standard creature) is on the caster.",
+      "after_setup_reads": [
+        {
+          "spell": 808006,
+          "expected": 1
+        }
+      ]
+    },
+    {
+      "spell": 706805,
+      "name": "Standard of Might (the Standard lasts 300 seconds)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Throw down a Standard of Might for $d,",
+      "trigger_spell": 706805,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 50153
+      },
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 100,
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 299000,
+      "expiry_wait_ms": 2000,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          298800,
+          299700
+        ],
+        "expired": [
+          300800,
+          301700
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Standard of Might 706805 Effect[0] SPELL_EFFECT_SUMMON of creature 50153 (Spell.dbc), implemented by spell_ascension_guardian_standard (AscensionGuardianStandards.cpp Summon: TEMPSUMMON_TIMED_DESPAWN of the spell duration, DurationIndex 608 = 300000 ms). The caster's owned creatures of entry 50153 read 0 before the cast, 1 at 299000 ms and 0 at 301000 ms (game time stamped)."
+    },
+    {
+      "spell": 706805,
+      "name": "Standard of Might (replaces the placed Standard of Supremacy: one Standard at a time)",
+      "kind": "metric_delta",
+      "variant": "only_one",
+      "label_suffix": "only_one",
+      "quote": "Only 1 Standard can be active at a time.",
+      "trigger_spell": 706805,
+      "setup_casts": [
+        800346
+      ],
+      "setup_wait_ms": 5200,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 100,
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 50153
+      },
+      "fields_sum": {
+        "entry": 60065
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Standard of Might 706805 Effect[0] SPELL_EFFECT_SUMMON of creature 50153 (Spell.dbc), implemented by spell_ascension_guardian_standard (AscensionGuardianStandards.cpp Summon: TEMPSUMMON_TIMED_DESPAWN of the spell duration, DurationIndex 608 = 300000 ms). The caster casts 800346 (Standard of Supremacy, creature 60065) then 706805; ReplaceStandard removes the older Standard (AscensionGuardianStandards.cpp ReplaceStandard, activeStandards one entry per owner). Owned creatures of entry 50153 plus entry 60065 read 1 (2 would be two Standards). Precondition read after the setup cast: Active Standards 808006 (owner area aura of the Standard creature) is on the caster. Precondition read after the setup cast: Active Standards 808006 (owner area aura of the Standard creature) is on the caster.",
+      "after_setup_reads": [
+        {
+          "spell": 808006,
+          "expected": 1
+        }
+      ]
+    },
+    {
+      "spell": 803936,
+      "name": "Standard of Valiance (the Standard lasts 20 seconds)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Throw down a Standard of Valiance for $d,",
+      "trigger_spell": 803936,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 60062
+      },
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 100,
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 19000,
+      "expiry_wait_ms": 2000,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          18800,
+          19700
+        ],
+        "expired": [
+          20800,
+          21700
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Standard of Valiance 803936 Effect[0] SPELL_EFFECT_SUMMON of creature 60062 (Spell.dbc), implemented by spell_ascension_guardian_standard (AscensionGuardianStandards.cpp Summon: TEMPSUMMON_TIMED_DESPAWN of the spell duration, DurationIndex 18 = 20000 ms). The caster's owned creatures of entry 60062 read 0 before the cast, 1 at 19000 ms and 0 at 21000 ms (game time stamped)."
+    },
+    {
+      "spell": 803936,
+      "name": "Standard of Valiance (replaces the placed Standard of Recovery: one Standard at a time)",
+      "kind": "metric_delta",
+      "variant": "only_one",
+      "label_suffix": "only_one",
+      "quote": "Only 1 Standard can be active at a time.",
+      "trigger_spell": 803936,
+      "setup_casts": [
+        500260
+      ],
+      "setup_wait_ms": 5200,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 100,
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 60062
+      },
+      "fields_sum": {
+        "entry": 50053
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Standard of Valiance 803936 Effect[0] SPELL_EFFECT_SUMMON of creature 60062 (Spell.dbc), implemented by spell_ascension_guardian_standard (AscensionGuardianStandards.cpp Summon: TEMPSUMMON_TIMED_DESPAWN of the spell duration, DurationIndex 608 = 20000 ms). The caster casts 500260 (Standard of Recovery, creature 50053) then 803936; ReplaceStandard removes the older Standard (AscensionGuardianStandards.cpp ReplaceStandard, activeStandards one entry per owner). Owned creatures of entry 60062 plus entry 50053 read 1 (2 would be two Standards). Precondition read after the setup cast: Active Standards 808006 (owner area aura of the Standard creature) is on the caster. Precondition read after the setup cast: Active Standards 808006 (owner area aura of the Standard creature) is on the caster.",
+      "after_setup_reads": [
+        {
+          "spell": 808006,
+          "expected": 1
+        }
+      ]
+    },
+    {
+      "spell": 800346,
+      "name": "Standard of Supremacy (the Standard lasts 300 seconds)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Throw down a Standard of Supremacy for $d,",
+      "trigger_spell": 800346,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 60065
+      },
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 100,
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 299000,
+      "expiry_wait_ms": 2000,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          298800,
+          299700
+        ],
+        "expired": [
+          300800,
+          301700
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Standard of Supremacy 800346 Effect[0] SPELL_EFFECT_SUMMON of creature 60065 (Spell.dbc), implemented by spell_ascension_guardian_standard (AscensionGuardianStandards.cpp Summon: TEMPSUMMON_TIMED_DESPAWN of the spell duration, DurationIndex 608 = 300000 ms). The caster's owned creatures of entry 60065 read 0 before the cast, 1 at 299000 ms and 0 at 301000 ms (game time stamped)."
+    },
+    {
+      "spell": 800346,
+      "name": "Standard of Supremacy (replaces the placed Standard of Valiance: one Standard at a time)",
+      "kind": "metric_delta",
+      "variant": "only_one",
+      "label_suffix": "only_one",
+      "quote": "Only 1 Standard can be active at a time.",
+      "trigger_spell": 800346,
+      "setup_casts": [
+        803936
+      ],
+      "setup_wait_ms": 5200,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 100,
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 60065
+      },
+      "fields_sum": {
+        "entry": 60062
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Standard of Supremacy 800346 Effect[0] SPELL_EFFECT_SUMMON of creature 60065 (Spell.dbc), implemented by spell_ascension_guardian_standard (AscensionGuardianStandards.cpp Summon: TEMPSUMMON_TIMED_DESPAWN of the spell duration, DurationIndex 608 = 300000 ms). The caster casts 803936 (Standard of Valiance, creature 60062) then 800346; ReplaceStandard removes the older Standard (AscensionGuardianStandards.cpp ReplaceStandard, activeStandards one entry per owner). Owned creatures of entry 60065 plus entry 60062 read 1 (2 would be two Standards). Precondition read after the setup cast: Active Standards 808006 (owner area aura of the Standard creature) is on the caster. Precondition read after the setup cast: Active Standards 808006 (owner area aura of the Standard creature) is on the caster.",
+      "after_setup_reads": [
+        {
+          "spell": 808006,
+          "expected": 1
+        }
+      ]
+    },
+    {
+      "spell": 500260,
+      "name": "Standard of Recovery (the field aura 500266 is on the caster)",
+      "kind": "metric_delta",
+      "variant": "field_aura",
+      "label_suffix": "field_aura",
+      "quote": "scaling with your Strength, and increasing all healing they receive by $500266s2%.",
+      "target": "caster",
+      "cast_power": 100,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "trigger_spell": 500260,
+      "metric": "aura",
+      "fields": {
+        "spell": 500266
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "cast_in_before": false,
+      "observe_source": "500260 field aura 500266 Effect[1] SPELL_AURA_ASCENSION_MOD_HEALING_RECEIVED_PCT BasePoints 5 + 1 = 5% ($500266s2), AREA_AURA_FRIEND radius index 217. The caster standing at the Standard holds 500266 1500 ms after the cast, 0 before (presence only; the amount is not measured)."
+    },
+    {
+      "spell": 500263,
+      "name": "Standard of Rallying (the field aura 500265 is on the caster)",
+      "kind": "metric_delta",
+      "variant": "damage_aura",
+      "label_suffix": "damage_aura",
+      "quote": "reducing damage taken by $500265s1%",
+      "target": "caster",
+      "cast_power": 100,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "trigger_spell": 500263,
+      "metric": "aura",
+      "fields": {
+        "spell": 500265
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "cast_in_before": false,
+      "observe_source": "500263 field aura 500265 Effect[0] SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN BasePoints -4 + 1 = -3% ($500265s1), APPLY_AREA_AURA_FRIEND radius index 217. The caster standing at the Standard holds 500265 1500 ms after the cast, 0 before (presence only; the amount is not measured)."
+    },
+    {
+      "spell": 500263,
+      "name": "Standard of Rallying (the field aura 500265 also shortens stun durations)",
+      "kind": "metric_delta",
+      "variant": "stun_aura",
+      "label_suffix": "stun_aura",
+      "quote": "and the duration of stun effects on them by $500265s3% on all allies within $500265a1 yds.",
+      "target": "caster",
+      "cast_power": 100,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "trigger_spell": 500263,
+      "metric": "aura",
+      "fields": {
+        "spell": 500265
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "cast_in_before": false,
+      "observe_source": "500263 field aura 500265 Effect[2] SPELL_AURA_MECHANIC_DURATION_MOD MiscValue 12 BasePoints -31 + 1 = -30% ($500265s3), same aura as the damage-taken effect. The caster holds 500265 1500 ms after the cast, 0 before (presence only; the stun duration itself is not measured)."
+    },
+    {
+      "spell": 800346,
+      "name": "Standard of Supremacy (the field aura 500299 is on the caster)",
+      "kind": "metric_delta",
+      "variant": "field_aura",
+      "label_suffix": "field_aura",
+      "quote": "increasing the critical damage of Physical attacks by party members within $500299a1 yds by $500299s1%.",
+      "target": "caster",
+      "cast_power": 100,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "trigger_spell": 800346,
+      "metric": "aura",
+      "fields": {
+        "spell": 500299
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "cast_in_before": false,
+      "observe_source": "800346 field aura 500299 Effect[0] SPELL_AURA_MOD_CRIT_DAMAGE_BONUS MiscValue 1 BasePoints 9 + 1 = 10% ($500299s1), APPLY_AREA_AURA_PARTY radius index 217. The caster standing at the Standard holds 500299 1500 ms after the cast, 0 before (presence only; the critical damage itself is not measured)."
+    },
+    {
+      "spell": 500547,
+      "name": "Standard of Spellwarding (enemy spell haste -20%)",
+      "kind": "metric_delta",
+      "variant": "enemy_haste",
+      "label_suffix": "enemy_haste",
+      "quote": "reducing the spell haste of enemies within $500548a1 yds by $500548s1%.",
+      "target": "enemy",
+      "cast_power": 100,
+      "tolerance": 0.005,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "trigger_spell": 500547,
+      "measure_actor": "enemy",
+      "enemy_player_race": 2,
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 1.2,
+      "cast_in_before": false,
+      "observe_source": "500547 field aura 500548 Effect[0] SPELL_AURA_MOD_CASTING_SPEED_NOT_STACK BasePoints -21 + 1 = -20% ($500548s1), APPLY_AREA_AURA_ENEMY radius index 202 (Spell.dbc). The Standard is cast at the Orc enemy player; Unit::ApplyCastTimePercentMod (Unit.cpp:15155) with val -20 multiplies UNIT_MOD_CAST_SPEED by 1.2 (cast times +20%). The cast speed multiplier of the enemy reads 1 before and 1.2 two seconds after the cast."
+    },
+    {
+      "spell": 706805,
+      "name": "Standard of Might (base health +10%)",
+      "kind": "metric_delta",
+      "variant": "base_health",
+      "label_suffix": "base_health",
+      "quote": "increasing the base health of allies within $500602a1 yds by $500602s1%",
+      "target": "caster",
+      "cast_power": 100,
+      "tolerance": 1,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "trigger_spell": 706805,
+      "metric": "max_health",
+      "fields": {},
+      "before_expected": 2734,
+      "expected": 2907.4,
+      "cast_in_before": false,
+      "observe_source": "706805 field aura 500602 Effect[0] SPELL_AURA_MOD_BASE_HEALTH_PCT BasePoints 9 + 1 = 10% ($500602s1), APPLY_AREA_AURA_FRIEND radius index 217. Max health = (player_class_stats BaseHP 1734 at level 60 + stamina part 20 + (118 - 20) x 10 = 1000) with BASE_PCT +10% on the base part: 1734 x 1.1 + 1000 = 2907.4 against 2734. Read on the caster before and 1500 ms after a real cast."
+    },
+    {
+      "spell": 803936,
+      "name": "Standard of Valiance (three damage ticks on the dummy within 4.5 s: at the application, 2 s, 4 s)",
+      "kind": "metric_delta",
+      "variant": "ticks",
+      "label_suffix": "ticks",
+      "quote": "nearby enemies within the area take ${$501543m3+$501543ppl3+$AP*0.04} Physical damage every $501543T3 sec",
+      "target": "dummy",
+      "cast_power": 100,
+      "tolerance": 0,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "trigger_spell": 803936,
+      "measure_actor": "caster",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 800335,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "cast_in_before": false,
+      "observe_source": "803936 field aura 501543 Effect[2] SPELL_AURA_PERIODIC_TRIGGER_SPELL_WITH_VALUE EffectAmplitude 2000 ($501543T3) BasePoints 56 + 1 + AP x 0.04 (aura_ascension_guardian_valiance.Tick casts 800335). 501543 carries SPELL_ATTR5_EXTRA_INITIAL_PERIOD (AttributesEx5 1536): an extra tick at the application, then 2000 and 4000 ms. Damage count of 800335 on the dummy 4500 ms after the cast: 3."
+    },
+    {
+      "spell": 803936,
+      "name": "Standard of Valiance (enemy movement speed -40%)",
+      "kind": "metric_delta",
+      "variant": "slow",
+      "label_suffix": "slow",
+      "quote": "and their movement speed is slowed by $800629s1%.",
+      "target": "enemy",
+      "cast_power": 100,
+      "tolerance": 0.01,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "trigger_spell": 803936,
+      "measure_actor": "enemy",
+      "enemy_player_race": 2,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 0.6,
+      "cast_in_before": false,
+      "observe_source": "803936 field aura 501543 Effect[1] SPELL_AURA_PERIODIC_TRIGGER_SPELL every 500 ms of 800629 (Effect[0] SPELL_AURA_MOD_DECREASE_SPEED BasePoints -41 + 1 = -40% ($800629s1), DurationIndex 514 = 2200 ms). The run speed rate of the Orc enemy player standing at the Standard reads 1 before and 0.6 two seconds after the cast."
+    },
+    {
+      "spell": 802296,
+      "name": "Pit Fighter (the Valiance slow becomes 55%)",
+      "kind": "metric_delta",
+      "variant": "slow",
+      "label_suffix": "slow",
+      "quote": "Increases the movement speed slow of your Standard of Valiance by $s2%.",
+      "target": "enemy",
+      "cast_power": 100,
+      "tolerance": 0.01,
+      "wait_ms": 2000,
+      "expire_ms": 2500,
+      "void_on_cast_failure": true,
+      "trigger_spell": 803936,
+      "gate_spell": 802296,
+      "measure_actor": "enemy",
+      "enemy_player_race": 2,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 0.6,
+      "expected": 0.45,
+      "observe_source": "802296 Effect[1] SPELL_AURA_ADD_FLAT_MODIFIER misc 12 (SPELLMOD_EFFECT2? see M) BasePoints -16 + 1 = -15 ($s2), mask {0,0,0,0,32} = Standard of Valiance chain. The run speed rate of the enemy at the Standard of Valiance reads 0.6 without and 0.45 with 802296."
+    },
+    {
+      "spell": 300543,
+      "name": "Make Room! I'm Here. (Standard of Valiance lasts 30 s instead of 20 s)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Increases the duration of Standard of Valiance and $?s92107[Ballad of the Dragonslayer][Broad Sweep] by $s1%.",
+      "target": "caster",
+      "cast_power": 100,
+      "tolerance": 0,
+      "wait_ms": 25000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "trigger_spell": 803936,
+      "gate_spell": 300543,
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 60062
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "300543 Effect[0] SPELL_AURA_ADD_PCT_MODIFIER misc 1 (SPELLMOD_DURATION) BasePoints 49 + 1 = 50% ($s1), mask[0] 16 (Standard of Valiance); the Summon script applies owner->ApplySpellMod SPELLMOD_DURATION to the Standard duration (AscensionGuardianStandards.cpp Summon): 20000 ms -> 30000 ms. The owned Standard of Valiance creature 60062 is gone 25 s after a cast without the talent (0) and present with it (1)."
+    },
+    {
+      "spell": 806134,
+      "name": "Standard Bearer (Honor +20% effectiveness)",
+      "kind": "metric_delta",
+      "variant": "honor",
+      "label_suffix": "honor",
+      "quote": "and increases the effectiveness of your Honor by $s2%.",
+      "target": "caster",
+      "cast_power": 100,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "trigger_spell": 301232,
+      "gate_spell": 806134,
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 0
+      },
+      "before_expected": 201,
+      "expected": 216.4,
+      "observe_source": "806134 Effect[1] SPELL_AURA_ADD_PCT_MODIFIER misc 8 (SPELLMOD_EFFECT1) BasePoints 19 + 1 = 20% ($s2), mask[3] 536870912 = Honor. Strength of the caster after a real cast of Honor 301232 (+77: 124 -> 201), with and without 806134: +20% of 77 = 15.4."
+    },
+    {
+      "spell": 300542,
+      "name": "Press the Line! (Line Formation costs 30 more Energy, 20 -> 50)",
+      "kind": "metric_delta",
+      "variant": "cost",
+      "label_suffix": "cost",
+      "quote": "but its cost is increased by $s2 Energy.",
+      "target": "caster",
+      "cast_power": 100,
+      "tolerance": 0,
+      "wait_ms": 200,
+      "expire_ms": 1600,
+      "void_on_cast_failure": true,
+      "trigger_spell": 803130,
+      "gate_spell": 300542,
+      "disable_regeneration": true,
+      "metric": "power",
+      "fields": {
+        "power": 3
+      },
+      "before_expected": 80,
+      "expected": 50,
+      "observe_source": "300542 Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER misc 14 (SPELLMOD_COST) BasePoints 29 + 1 = +30 ($s2), mask word 5 = Line Formation 803130 (ManaCost 20 per The Green Tower 560410 cost_803130 entry, Spell.dbc). The caster's Energy (100 set before each cast, regeneration off) after a real cast of Line Formation, before and after a real learn of 300542: 80 without, 50 with."
+    },
+    {
+      "spell": 503532,
+      "name": "Myrmidon (Glorious Arena costs no Energy, 30 -> 0)",
+      "kind": "metric_delta",
+      "variant": "cost",
+      "label_suffix": "cost",
+      "quote": "Removes the Energy cost of Glorious Arena and increases its damage dealt by $s2%.",
+      "target": "caster",
+      "cast_power": 100,
+      "tolerance": 0,
+      "wait_ms": 200,
+      "expire_ms": 1600,
+      "void_on_cast_failure": true,
+      "trigger_spell": 300983,
+      "gate_spell": 503532,
+      "disable_regeneration": true,
+      "metric": "power",
+      "fields": {
+        "power": 3
+      },
+      "before_expected": 70,
+      "expected": 100,
+      "observe_source": "503532 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER misc 14 (SPELLMOD_COST) BasePoints -101 + 1 = -100% ($s1), mask word 4 (0x80000000? see Spell.dbc) = Glorious Arena 300983 (ManaCost 30, Spell.dbc). The caster's Energy (100 set before each cast, regeneration off) after a real cast of Glorious Arena, before and after a real learn of 503532: 70 without, 100 with."
+    },
+    {
+      "spell": 504148,
+      "name": "Knightly Demeanor (attack power +1 per 50 Armor)",
+      "kind": "metric_delta",
+      "variant": "armor_ap",
+      "label_suffix": "armor_ap",
+      "quote": "Your attack power is increased by 1 for every $s1 Armor you have.",
+      "target": "caster",
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "trigger_spell": 60235,
+      "gate_spell": 504148,
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 408,
+      "expected": 436,
+      "observe_source": "504148 Effect[0] SPELL_AURA_MOD_ATTACK_POWER_OF_ARMOR BasePoints 49 + 1 = 50 ($s1) (Spell.dbc). The caster's attack power (reference 408) before and after a real learn of 504148: +1 per 50 of the reference Armor (1403 in the Vanguard set per lot V pass 1: 28)."
     }
   ],
   "player_observations": [],
