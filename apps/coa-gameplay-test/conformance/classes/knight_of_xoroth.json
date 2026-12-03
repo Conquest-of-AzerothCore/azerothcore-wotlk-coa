@@ -28921,6 +28921,342 @@
         ]
       ],
       "observe_source": "Hellfire Stirrups 804785 Effect[0] adds its 75 percent ($s1) to the Warsteed's own 20 percent (card option 'Warsteed +20%, Stirrups +95% for 5 sec', owner Q-kx-4 a, 2026-12-03): the stored aura-32 amount is 95 and the mounted run speed rate reads 1.95 with the Stirrups aura on the caster, 1.2 with the Warsteed aura alone (before phase). The Warsteed is learned, so the mount-speed rule would rewrite it to the riding-skill speed (100) without the Knight's own amount."
+    },
+    {
+      "kind": "hit_ratio",
+      "observe_spell": 800444,
+      "cast_spell": 501505,
+      "caster_entry": 50301,
+      "cast_wait_ms": 12500,
+      "weapon_set": "Hellfire",
+      "critical": false,
+      "trials": 16,
+      "cast_unit_auras": [
+        [
+          823764,
+          1
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "spell": 706565,
+      "name": "Hellfire Reprimand (the imps' Firebolt deals 0.4 x Strength, no fixed base)",
+      "variant": "firebolt_strength",
+      "label_suffix": "firebolt_strength",
+      "quote": "launch a firebolt dealing ${$800444m1*$800444ppl1+$STR*.4} Fire damage",
+      "expected": 2.0,
+      "control": {
+        "learn": [
+          706565
+        ],
+        "casts": [
+          804883
+        ]
+      },
+      "treatment": {
+        "learn": [
+          706565
+        ],
+        "auras": [
+          [
+            339000,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            339000,
+            0,
+            128
+          ]
+        ],
+        "casts": [
+          804883
+        ]
+      },
+      "expected_source": "Owner ruling Q-kx-13 a (2026-12-03): Firebolt 800444 deals Strength only. 800444 Effect[0] SCHOOL_DAMAGE BasePoints 57 + 1 = 58 with $800444ppl1 = 0, so the tooltip's ${$800444m1*$800444ppl1+$STR*.4} is 0.4 x Strength; AscensionXorothContracts.cpp ModifySpellEffectBaseValue drops the 58 and adds 0.4 x the owner's Strength (AscensionXorothData.h coefficient row, class ADR 0020). Real Firebolt 800444 hits of the Hellfire Imp 50301 (the Hellfire Reprimand 706565 proc, learned in both arms) at the dummy, non-critical, 823764 on the imp: control at the reference Strength 128 (0.4 x 128 = 51.2, a 51 hit; no Fire factor in this fixture: no 804879, no 807669, target health above 80% without Hellfire Embers), treatment with QA Test +100 Strength 339000 set to +128 on the caster (Strength 256: 0.4 x 256 = 102.4, a 102 hit). Every Fire factor of the hit multiplies both arms alike, so the mean hit ratio is 102 / 51 = 2.0; the former 58 + 0.4 x Strength gives (58 + 102.4) / 109.2 = 1.47."
+    },
+    {
+      "spell": 801063,
+      "kind": "metric_delta",
+      "quote": "While active, damage taken is reduced by $706566s1%.",
+      "trigger_spell": 801063,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          500906,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Suffuse (damage taken -10%: 801064 effect 1 reads -10)",
+      "variant": "reduction_amount",
+      "label_suffix": "reduction_amount",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 801064,
+        "effect": 1
+      },
+      "expected": -10,
+      "tolerance": 0,
+      "observe_source": "Owner value Q-kx-8 c (2026-12-03): no source, to be adjusted later. Suffuse 801064 Effect[1] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN MiscValue 127, BasePoints -1 + DieSides 1 = 0 in Spell.dbc; AscensionXorothContracts.cpp sets BasePoints -11 so CalcValue gives -10 (class ADR 0019). Read as the aura amount of effect 1 after a real Suffuse 801063 cast with 3 Demonfire; 0 before the cast."
+    },
+    {
+      "spell": 801063,
+      "name": "Suffuse (damage taken reduced by 10% while 801064 is active)",
+      "kind": "taken_hit",
+      "variant": "damage_taken",
+      "label_suffix": "damage_taken",
+      "quote": "While active, damage taken is reduced by $706566s1%.",
+      "judge": "damage_ratio",
+      "expected": 0.9,
+      "strike_spell": 41394,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 10,
+      "strikes": 1,
+      "settle_ms": 200,
+      "arms": [
+        {
+          "name": "control",
+          "auras": []
+        },
+        {
+          "name": "treatment",
+          "auras": [
+            [
+              801064,
+              1
+            ]
+          ]
+        }
+      ],
+      "observe_source": "Owner value Q-kx-8 c (2026-12-03): no source, to be adjusted later (the tooltip token $706566s1 names 706566's +2000 ms duration, not a percent). Suffuse 801064 Effect[1] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN MiscValue 127 (all schools), made -10 by AscensionXorothContracts.cpp (class ADR 0019). Light of the Naaru 41394 (1100 Holy, a creature spell) at the caster without and with 801064 on the caster: non-critical strike ratio 0.90 (control arm 1.0 by construction)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 805678,
+      "name": "Demonic Grit (control: the imp's damage taken without Grit)",
+      "variant": "grit_taken_control",
+      "label_suffix": "grit_taken_control",
+      "quote": "and reducing their damage taken by by $s2%.",
+      "trigger_spell": 804883,
+      "target": "dummy",
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 300,
+        "after_trigger_ms": 1500,
+        "owned_entry": 50301,
+        "reaction": 0
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 41394,
+        "caster": "striker",
+        "target_entry": 50301
+      },
+      "before_expected": 0,
+      "expected": 1100,
+      "tolerance": 1,
+      "wait_ms": 300,
+      "expire_ms": 13000,
+      "void_on_cast_failure": true,
+      "observe_source": "Each phase casts Call: Hellfire Imp 804883 at the dummy; in the after phase only (owned-creature strike, ADR 0530), 1500 ms after the call, a passive striker casts Light of the Naaru 41394 (1100 Holy, a creature spell) once at the caster's Hellfire Imp 50301, and the strike's damage on the imp (spell_damage_total of 41394 by the striker at entry 50301) is read 300 ms later; 0 in the unstruck before phase. Control of grit_taken: the gate learned between the phases is 804883, already known (a no-op), so the imp takes the strike without Demonic Grit. This is the reading grit_taken (x0.90) and the rank 2 grit_taken (x0.80) are judged against. The strike lands for 1100 on the imp without Grit (pilot f9a-pilot1), the base of Light of the Naaru with no other modifier on the imp.",
+      "gate_spell": 804883
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 805678,
+      "name": "Demonic Grit (summons take 10% less damage)",
+      "variant": "grit_taken",
+      "label_suffix": "grit_taken",
+      "quote": "and reducing their damage taken by by $s2%.",
+      "trigger_spell": 804883,
+      "target": "dummy",
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 300,
+        "after_trigger_ms": 1500,
+        "owned_entry": 50301,
+        "reaction": 0
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 41394,
+        "caster": "striker",
+        "target_entry": 50301
+      },
+      "before_expected": 0,
+      "expected": 990,
+      "tolerance": 1,
+      "wait_ms": 300,
+      "expire_ms": 13000,
+      "void_on_cast_failure": true,
+      "observe_source": "Each phase casts Call: Hellfire Imp 804883 at the dummy; in the after phase only (owned-creature strike, ADR 0530), 1500 ms after the call, a passive striker casts Light of the Naaru 41394 (1100 Holy, a creature spell) once at the caster's Hellfire Imp 50301, and the strike's damage on the imp (spell_damage_total of 41394 by the striker at entry 50301) is read 300 ms later; 0 in the unstruck before phase. Owner ruling Q-kx-3 b (2026-12-03) follows the tooltip: summons' damage taken reduced by $s2% = 10% (805678 Effect[1] BasePoints 9 + 1; the DBC aura 79 is damage done, which the owner rejected). The Xoroth Factor finds Grit with GetOwnedAura on the owner (807898 then 805678) and multiplies the imp's damage taken by 1 - 10/100 (AscensionXorothContracts.cpp, class ADR 0018). 805678 learned between the phases: the strike reads 0.90 x the control's 1100 = 990."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 807898,
+      "name": "Demonic Grit rank 2 (summons take 20% less damage)",
+      "variant": "grit_taken",
+      "label_suffix": "grit_taken",
+      "quote": "and reducing their damage taken by by $s2%.",
+      "trigger_spell": 804883,
+      "target": "dummy",
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 300,
+        "after_trigger_ms": 1500,
+        "owned_entry": 50301,
+        "reaction": 0
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 41394,
+        "caster": "striker",
+        "target_entry": 50301
+      },
+      "before_expected": 0,
+      "expected": 880,
+      "tolerance": 1,
+      "wait_ms": 300,
+      "expire_ms": 13000,
+      "void_on_cast_failure": true,
+      "observe_source": "Each phase casts Call: Hellfire Imp 804883 at the dummy; in the after phase only (owned-creature strike, ADR 0530), 1500 ms after the call, a passive striker casts Light of the Naaru 41394 (1100 Holy, a creature spell) once at the caster's Hellfire Imp 50301, and the strike's damage on the imp (spell_damage_total of 41394 by the striker at entry 50301) is read 300 ms later; 0 in the unstruck before phase. Owner ruling Q-kx-3 b (2026-12-03) follows the tooltip: summons' damage taken reduced by $s2% = 20% (807898 Effect[1] BasePoints 19 + 1). The Xoroth Factor finds Grit with GetOwnedAura on the owner (807898 first) and multiplies the imp's damage taken by 1 - 20/100 (AscensionXorothContracts.cpp, class ADR 0018). 807898 learned between the phases: the strike reads 0.80 x the control's 1100 = 880."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 300375,
+      "observe_spell": 501505,
+      "learn": [
+        501505,
+        300375
+      ],
+      "cast_power": 1000,
+      "weapon_set": "War",
+      "target": "dummy",
+      "critical": false,
+      "trials": 20,
+      "void_on_cast_failure": true,
+      "fixture": {
+        "attack_power": 20000
+      },
+      "expected": 1.3,
+      "quote": "Increases the damage of $?s800710[Brimstone Bludgeon][Sever] by $s1% against Burning targets",
+      "name": "Seething Strikes (Sever +30% against a target Burning from the Knight's own Fire DoT)",
+      "variant": "burning_own",
+      "label_suffix": "burning_own",
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            589,
+            0,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            589,
+            0,
+            1
+          ],
+          [
+            805701,
+            0,
+            1
+          ]
+        ]
+      },
+      "expected_source": "Owner ruling Q-kx-2 a (2026-12-03): a target is Burning when it holds any harmful Fire aura with SPELL_AURA_PERIODIC_DAMAGE or PERIODIC_LEECH, from any caster (class ADR 0017). 300375 Effect[0] BasePoints 29 + 1 = 30% ($s1), dummied by the contract; the Xoroth Factor multiplies Sever by 1 + 30/100 when Burning(target). Seething Strikes learned in both arms; non-critical Sever 501505 hits at the dummy at +20000 attack power; both arms hold Shadow Word: Pain 589 (a non-Fire periodic damage aura) on the dummy, the treatment adds the Knight's own Smolder 805701 (Fire, aura 3), both set by the caster before every trial: ratio 1.30."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 300375,
+      "observe_spell": 501505,
+      "learn": [
+        501505,
+        300375
+      ],
+      "cast_power": 1000,
+      "weapon_set": "War",
+      "target": "dummy",
+      "critical": false,
+      "trials": 20,
+      "void_on_cast_failure": true,
+      "fixture": {
+        "attack_power": 20000
+      },
+      "expected": 1.3,
+      "quote": "Increases the damage of $?s800710[Brimstone Bludgeon][Sever] by $s1% against Burning targets",
+      "name": "Seething Strikes (Sever +30% against a target Burning from a Fire DoT the Knight did not cast)",
+      "variant": "burning_foreign",
+      "label_suffix": "burning_foreign",
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            589,
+            0,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            589,
+            0,
+            1
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 53496,
+            "target": "dummy"
+          }
+        ]
+      },
+      "expected_source": "Owner ruling Q-kx-2 a (2026-12-03): Burning means any harmful Fire periodic aura from any caster (class ADR 0017). Seething Strikes 300375 learned in both arms; non-critical Sever 501505 hits at the dummy at +20000 attack power; both arms hold Shadow Word: Pain 589 (non-Fire periodic) on the dummy; in the treatment arm the caster casts Darting Flames 53496 (no cost, Fire area on enemies within 45 yd of the caster) before every trial, whose Effect[1] SPELL_EFFECT_FORCE_CAST makes the struck dummy cast Flickering Flames 53504 (Fire, aura 3, TARGET_UNIT_CASTER, 24 s) on itself (Spell::EffectForceCast): a Fire periodic aura whose caster is the dummy, not the Knight. Expected ratio 1.30 (300375 $s1 = 30)."
     }
   ],
   "value_links": [

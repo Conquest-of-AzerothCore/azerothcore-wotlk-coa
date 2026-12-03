@@ -95,6 +95,17 @@ bool Sever(SpellInfo const* info)
 {
     return Named(info, 500904) || Named(info, 520005);
 }
+bool Burning(Unit const* unit)
+{
+    if (!unit)
+        return false;
+    for (auto const& pair : unit->GetAppliedAuras())
+        if (SpellInfo const* info = pair.second->GetBase()->GetSpellInfo();
+            !pair.second->IsPositive() && (info->GetSchoolMask() & SPELL_SCHOOL_MASK_FIRE) &&
+            (info->HasAura(SPELL_AURA_PERIODIC_DAMAGE) || info->HasAura(SPELL_AURA_PERIODIC_LEECH)))
+            return true;
+    return false;
+}
 bool Infernal(SpellInfo const* info)
 {
     return Named(info, 801016) || Named(info, 804353);

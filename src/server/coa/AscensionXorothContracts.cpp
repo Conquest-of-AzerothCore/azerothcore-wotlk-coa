@@ -206,7 +206,10 @@ void ApplyContracts(SpellInfo* info)
     if (id == 800702)
         dummy(0);
     if (id == 801064)
+    {
         info->DurationEntry = sSpellDurationStore.LookupEntry(1);
+        info->Effects[1].BasePoints = -11;
+    }
     if (id == 802342)
         info->Effects[1].Effect = 0;
     if (id == 803334)
@@ -565,6 +568,8 @@ class xoroth_scaling : public UnitScript
             double level = caster->GetLevel();
             value *= float(0.0267291844060354 + 0.0048541098014737 * level + 0.0001859597762293 * level * level);
         }
+        if (info->Id == 800444 && index == EFFECT_0)
+            value = 0;
         for (auto const& row : XorothCoefficients)
             if (row.spell == info->Id && row.effect == index)
             {
@@ -606,9 +611,13 @@ class xoroth_scaling : public UnitScript
         float defense = 1;
         if (target && (target->GetEntry() == 50301 || target->GetEntry() == 50375))
             if (Player* master = Owner(target->GetOwner()))
-                if (Aura* grit = master->GetAuraOfRankedSpell(805678))
-                    if (!target->HasAura(grit->GetId(), master->GetGUID()))
-                        defense *= 1 - Amount(grit->GetId(), 1) / 100.0f;
+                for (uint32 grit : {807898u, 805678u})
+                    if (master->GetOwnedAura(grit, master->GetGUID()))
+                    {
+                        if (!target->HasAura(grit, master->GetGUID()))
+                            defense *= 1 - std::abs(Amount(grit, 1)) / 100.0f;
+                        break;
+                    }
         if (!player || !target || !info || Derived(info))
             return defense;
         float factor = defense;
@@ -635,7 +644,7 @@ class xoroth_scaling : public UnitScript
             if (player->HasAura(807671) && target->HasAura(804801, player->GetGUID()))
                 factor *= 1 + (Amount(807671) + 10 * Count(player, 500906)) / 100.0f;
         }
-        if (!pet && Sever(info) && player->HasAura(300375) && target->HasAuraState(AuraStateType(30), info, player))
+        if (!pet && Sever(info) && player->HasAura(300375) && Burning(target))
             factor *= 1 + Amount(300375) / 100.0f;
         if (!pet && Spender(info) && player->HasAura(520290))
             factor *= 1 + Amount(520290) / 100.0f;
