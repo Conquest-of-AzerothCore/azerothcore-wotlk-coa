@@ -26368,6 +26368,48 @@
         ]
       },
       "expected_source": "807669 Effect[0] SPELL_EFFECT_ASCENSION_APPLY_AURA_TO_SUMMONS, BasePoints 29 + 1 = +30% ($s1) (Spell.dbc). The learned passive is an aura owned by the player that UnitAura::FillTargetMap never applies to its owner, so the Xoroth Factor reads it with GetOwnedAura (class ADR 0013). Both arms learn 807669 and Hellfire Reprimand 706565; the imp's Firebolt 800444 hits the dummy held at 90% health (treatment) or 50% (control): ratio 1.30."
+    },
+    {
+      "kind": "hit_ratio",
+      "observe_spell": 800444,
+      "cast_spell": 501505,
+      "caster_entry": 50301,
+      "cast_wait_ms": 12500,
+      "weapon_set": "Hellfire",
+      "critical": false,
+      "trials": 40,
+      "cast_unit_auras": [
+        [
+          823764,
+          1
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "spell": 804879,
+      "name": "Legion's Presence (Hellfire Imps deal 150% more Fire damage)",
+      "variant": "imp_fire",
+      "label_suffix": "imp_fire",
+      "quote": "is increased by $s2%",
+      "expected": 2.75,
+      "parts": 2,
+      "control": {
+        "learn": [
+          706565
+        ],
+        "casts": [
+          804883
+        ]
+      },
+      "treatment": {
+        "learn": [
+          706565
+        ],
+        "casts": [
+          804879,
+          804883
+        ]
+      },
+      "expected_source": "804879 Effect[1] SPELL_EFFECT_ASCENSION_APPLY_AURA_TO_SUMMONS, BasePoints 149 + 1 = +150% ($s2): x2.5, applied by the Xoroth Factor because the map-summoned Hellfire Imp 50301 never receives Effect[1] (it is not in the player's m_Controlled). Effect[0] APPLY_AREA_AURA_RAID, made +10% damage done (all schools) by the class contract, reaches the imp as a raid member of its owner: x1.10. Expected 2.5 x 1.10 = 2.75 (class ADR 0014). Each trial: (treatment) Legion's Presence 804879 first, so every imp hit falls inside its 15 s, then a real Call: Hellfire Imp 804883 at the dummy, then Sever 501505 to engage (prove f7-02 cast it after the summon and caught imp hits of 109 landed before the cast); Firebolt 800444 is the imp's Hellfire Reprimand 706565 proc."
     }
   ],
   "value_links": [

@@ -608,9 +608,12 @@ class xoroth_scaling : public UnitScript
         if (!player || !target || !info || Derived(info))
             return defense;
         float factor = defense;
-        if (pet && caster->GetEntry() == 50301 && player->HasAura(804879) &&
-            !caster->HasAura(804879, player->GetGUID()))
-            factor *= 2.5f;
+        if (pet && caster->GetEntry() == 50301 && player->HasAura(804879))
+        {
+            AuraApplication const* presence = caster->GetAuraApplication(804879, player->GetGUID());
+            if (!presence || !presence->HasEffect(EFFECT_1))
+                factor *= 2.5f;
+        }
         if ((info->SchoolMask & SPELL_SCHOOL_MASK_FIRE) && target->GetHealthPct() > 80)
         {
             if (!pet)
