@@ -369,7 +369,8 @@ INSERT INTO `spell_proc` (`SpellId`, `SchoolMask`, `SpellFamilyName`, `SpellFami
 (320379, 4, 0, 0, 0, 0, 65536, 1, 2, 2, 0, 0, 0, 0, 2000, 0);
 
 -- E1 Periodic damage
--- Darkflight Totem - base 10% (DBC 25%) with an 8 sec cooldown
+-- Darkflight Totem - base 10% (DBC 25%) with an 8 sec cooldown. Totems cannot be equipped on CoA, so the base row
+-- keeps its first-pass values instead of the tiers' 5 sec cooldown; revisit if totems become wearable.
 DELETE FROM `spell_proc` WHERE `SpellId` IN (201131, 312406, 316406, 320406);
 INSERT INTO `spell_proc` (`SpellId`, `SchoolMask`, `SpellFamilyName`, `SpellFamilyMask0`, `SpellFamilyMask1`,
   `SpellFamilyMask2`, `ProcFlags`, `SpellTypeMask`, `SpellPhaseMask`, `HitMask`, `AttributesMask`,

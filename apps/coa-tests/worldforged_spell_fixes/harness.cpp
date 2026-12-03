@@ -178,9 +178,22 @@ void CheckAttackPower()
         assert(rangedSlot.EquippedItemSubClassMask == THISTLEFUR_SUBCLASS_MASK);
     }
 
+    SpellInfo fieryCharge = Spell(201063, SPELLFAMILY_HUNTER, SPELL_DAMAGE_CLASS_RANGED, true);
+    assert(SelectedAttackPower(&fieryCharge) == RANGED_ATTACK);
+    Fix(fieryCharge);
+    assert(fieryCharge.DmgClass == SPELL_DAMAGE_CLASS_MELEE && SelectedAttackPower(&fieryCharge) == BASE_ATTACK);
+    for (uint32 id : { 312303u, 316303u, 320303u })
+    {
+        SpellInfo tier = Spell(id, SPELLFAMILY_HUNTER, SPELL_DAMAGE_CLASS_MELEE, true);
+        Fix(tier);
+        assert(tier.DmgClass == SPELL_DAMAGE_CLASS_MELEE && SelectedAttackPower(&tier) == BASE_ATTACK);
+    }
+    SpellInfo otherCharge = Spell(201063, SPELLFAMILY_GENERIC, SPELL_DAMAGE_CLASS_RANGED, true);
+    Fix(otherCharge);
+    assert(otherCharge.DmgClass == SPELL_DAMAGE_CLASS_RANGED);
+
     Expected const nativeRanged[] = {
         { { 304238, 313428, 317428, 321428 }, SPELLFAMILY_GENERIC, SPELL_DAMAGE_CLASS_RANGED, true },
-        { { 201063 }, SPELLFAMILY_HUNTER, SPELL_DAMAGE_CLASS_RANGED, true },
     };
     for (Expected const& group : nativeRanged)
         for (uint32 id : group.ids)
@@ -317,7 +330,7 @@ int main()
     CheckAttackPower();
     CheckSpellValues();
     std::cout << "PASS: Worldforged arrows, Scalding Shells, Arcane Bolt and Sorrow Bolt are switched to ranged AP; "
-                 "Fiery Charge and Blessed Shell keep their native ranged AP; Thistlefur cloak thorns use melee AP; "
+                 "Blessed Shell keeps its native ranged AP; Thistlefur cloak thorns and Fiery Charge use melee AP; "
                  "Branch of Mourning ticks 70/78/85, Moltenflow tiers heal 73-98/84-113/97-130, Eldara tiers last "
                  "12 sec, baby murlocs last 10/15/20/25 sec, Corrupted Mana grants 200/252/288/328 mana, Arcane Bolt "
                  "deals 30/76/98/112\n";

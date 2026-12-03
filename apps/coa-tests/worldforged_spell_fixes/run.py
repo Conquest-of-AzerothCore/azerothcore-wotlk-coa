@@ -23,13 +23,14 @@ RANGED = {**{spell: (GENERIC, MELEE) for spell in (304243, 313439, 317439, 32143
           **{spell: (GENERIC, RANGED_CLASS) for spell in (304070, 313102, 317102, 321102, 304113, 313186, 317186,
                                                           321186, 202024, 312521, 316521, 320521)},
           **{spell: (GENERIC, NONE) for spell in (901964, 313894, 317894, 321894, 313289, 317289, 321289)}}
-NATIVE_RANGED = {**{spell: (GENERIC, RANGED_CLASS) for spell in (304238, 313428, 317428, 321428)},
-                 201063: (HUNTER, RANGED_CLASS)}
+NATIVE_RANGED = {spell: (GENERIC, RANGED_CLASS) for spell in (304238, 313428, 317428, 321428)}
+FIERY_CHARGE = {201063: (HUNTER, RANGED_CLASS)}
+FIERY_CHARGE_TIERS = {spell: (HUNTER, MELEE) for spell in (312303, 316303, 320303)}
 CLOAK_THORNS = {spell: (GENERIC, RANGED_CLASS) for spell in (303065, 312881, 316881, 320881)}
 EQUIPPED_ITEM_CLASS = 68
 TOOLTIP_SOURCE = {313289: 313288, 317289: 317288, 321289: 321288, 304113: 304116, 313186: 313185, 317186: 317185,
                   321186: 321185, 201063: 201062}
-RANGED_DESPITE_AP_TOOLTIP = {304243, 313439, 317439, 321439, 304113, 304238, 201063}
+RANGED_DESPITE_AP_TOOLTIP = {304243, 313439, 317439, 321439, 304113, 304238}
 DESCRIPTION = 170
 ATTRIBUTES = 4
 DURATION_INDEX = 40
@@ -83,7 +84,10 @@ def tooltip_attack_power(text):
 
 
 def check_attack_power(rows):
-    for spell, (family, damage_class) in {**RANGED, **NATIVE_RANGED, **CLOAK_THORNS}.items():
+    for spell, (family, damage_class) in FIERY_CHARGE_TIERS.items():
+        ints, _, _ = rows[spell]
+        assert (ints[SPELL_FAMILY_NAME], ints[DAMAGE_CLASS]) == (family, damage_class), spell
+    for spell, (family, damage_class) in {**RANGED, **NATIVE_RANGED, **CLOAK_THORNS, **FIERY_CHARGE}.items():
         ints, _, _ = rows[spell]
         assert (ints[SPELL_FAMILY_NAME], ints[DAMAGE_CLASS]) == (family, damage_class), spell
         ranged_weapon = ((ints[SPELL_FAMILY_NAME] == HUNTER and not ints[SPELL_FAMILY_FLAGS_1] & 0x10000000)
@@ -98,7 +102,7 @@ def check_attack_power(rows):
         if spell in RANGED_DESPITE_AP_TOOLTIP:
             assert tokens == {"AP"}, (spell, tokens)
         elif tokens:
-            assert tokens == ({"AP"} if spell in CLOAK_THORNS else {"RAP"}), (spell, tokens)
+            assert tokens == ({"AP"} if spell in CLOAK_THORNS or spell in FIERY_CHARGE else {"RAP"}), (spell, tokens)
 
 
 def check_spell_values(rows, durations):
@@ -148,7 +152,8 @@ def check_spell_values(rows, durations):
 def check_dbc(directory):
     durations = {key: ints[1]
                  for key, (ints, _, _) in records(directory / "SpellDuration.dbc", range(1 << 16)).items()}
-    wanted = (set(RANGED) | set(NATIVE_RANGED) | set(CLOAK_THORNS) | set(TOOLTIP_SOURCE.values()) | set(BRANCH)
+    wanted = (set(RANGED) | set(NATIVE_RANGED) | set(CLOAK_THORNS) | set(FIERY_CHARGE) | set(FIERY_CHARGE_TIERS)
+              | set(TOOLTIP_SOURCE.values()) | set(BRANCH)
               | set(ELDARA) | set(MANA) | set(MOLTENFLOW) | set(MURLOC) | set(ARCANE_BOLT) | {MOLTENFLOW_BASE})
     rows = records(directory / "Spell.dbc", wanted)
     assert set(rows) == wanted, sorted(wanted - set(rows))

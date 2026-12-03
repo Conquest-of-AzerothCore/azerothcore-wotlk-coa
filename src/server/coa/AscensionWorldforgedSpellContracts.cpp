@@ -14,6 +14,7 @@ constexpr uint32 RangedProcsOutsideRangedSlot[] = { 304070, 313102, 317102, 3211
     202024, 312521, 316521, 320521 };
 constexpr uint32 RangedProcsWithoutDamageClass[] = { 901964, 313894, 317894, 321894, 313289, 317289, 321289 };
 constexpr uint32 ThistlefurFurShroudThorns[] = { 303065, 312881, 316881, 320881 };
+constexpr uint32 ScorchedGreatbladeFieryCharge = 201063;
 
 struct TickRaise
 {
@@ -100,6 +101,13 @@ void UseMeleeStatsForCloakThorns(SpellInfo* spellInfo)
         spellInfo->EquippedItemSubClassMask = 0;
 }
 
+void MatchFieryChargeTiers(SpellInfo* spellInfo)
+{
+    if (spellInfo->Id == ScorchedGreatbladeFieryCharge && spellInfo->SpellFamilyName == SPELLFAMILY_HUNTER &&
+        spellInfo->DmgClass == SPELL_DAMAGE_CLASS_RANGED)
+        spellInfo->DmgClass = SPELL_DAMAGE_CLASS_MELEE;
+}
+
 void RaiseBranchOfMourningTick(SpellInfo* spellInfo)
 {
     TickRaise const* tick = Find(BranchOfMourningTicks, spellInfo->Id);
@@ -172,6 +180,7 @@ void ApplyWorldforgedItemSpellContracts(SpellInfo* spellInfo)
 
     UseRangedAttackPower(spellInfo);
     UseMeleeStatsForCloakThorns(spellInfo);
+    MatchFieryChargeTiers(spellInfo);
     RaiseBranchOfMourningTick(spellInfo);
     RaiseShenDralarArcaneBolt(spellInfo);
     RaiseMoltenflowTomeHeal(spellInfo);

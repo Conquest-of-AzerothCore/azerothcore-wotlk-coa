@@ -29,6 +29,3 @@ INSERT INTO `spell_bonus_data` (`entry`, `direct_bonus`, `dot_bonus`, `ap_bonus`
 (313894, 0, 0, 0.041, 0, 'Shen''Dralar Longbow Arcane Bolt (T1) - 4.1% RAP'),
 (317894, 0, 0, 0.041, 0, 'Shen''Dralar Longbow Arcane Bolt (T2) - 4.1% RAP'),
 (321894, 0, 0, 0.041, 0, 'Shen''Dralar Longbow Arcane Bolt (T3) - 4.1% RAP');
--- The item level damage script is gone; remove its binding where an earlier version of this file added it
-DELETE FROM `spell_script_names` WHERE `ScriptName` = 'spell_worldforged_item_level_damage' AND `spell_id` IN (901964,
-  313894, 317894, 321894);
