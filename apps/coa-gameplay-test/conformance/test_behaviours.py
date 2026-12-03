@@ -15329,5 +15329,12 @@ class TargetCastsDispelTests(unittest.TestCase):
             self.assertEqual(steps[cast + 1], {'action': 'wait', 'ms': 500})
 
 
+def load_tests(loader, tests, pattern):
+    from importlib import import_module
+    for name in ('test_script_hit_target_entry',):
+        tests.addTests(loader.loadTestsFromModule(import_module(name)))
+    return tests
+
+
 if __name__ == '__main__':
     unittest.main()
