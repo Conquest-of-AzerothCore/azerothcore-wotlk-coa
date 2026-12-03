@@ -2761,6 +2761,7 @@ void Spell::DoAllEffectOnTarget(TargetInfo* target)
             if (missInfo2 != SPELL_MISS_MISS)
                 m_caster->SendSpellMiss(spellHitTarget, m_spellInfo->Id, missInfo2);
             m_damage = 0;
+            m_healing = 0;
             spellHitTarget = nullptr;
 
             // Xinef: if missInfo2 is MISS_EVADE, override base missinfo data
