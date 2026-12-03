@@ -13802,6 +13802,533 @@
         ]
       ],
       "observe_source": "Hellfire Trample 804704 Effect[0] CHARGE_DEST, RadiusIndex 212 = 25 yd (SpellRadius 212: RadiusMin = RadiusMax = 25, $a1): the caster's 2D displacement from its position before the cast to its position after the charge, dummy 40 yd ahead so it is not struck or blocking."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804787,
+      "name": "Path of Hellfire (1 stack: mounted run speed 1.44)",
+      "variant": "path_speed_1",
+      "label_suffix": "path_speed_1",
+      "quote": "Mounted speed increased by $s1%.",
+      "trigger_spell": 804702,
+      "target": "dummy",
+      "cast_in_before": false,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.2,
+      "expected": 1.44,
+      "tolerance": 0.005,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Unit::UpdateSpeed MOVE_RUN while mounted (Unit.cpp:12576-12600): the mounted base +20% (804703 Effect[0] aura 32 BasePoints 19 + 1) and Path of Hellfire 804787 Effect[0] aura 172 SPELL_AURA_MOD_MOUNTED_SPEED_NOT_STACK BasePoints 19 + 1 = 20 ($s1) per stack as non_stack_bonus, speed = max(non_stack, stack) then AddPct(main). 1 stack: 1.2 x 1.2 = 1.44.",
+      "phase_auras": [
+        [
+          804703,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          804787,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804787,
+      "name": "Path of Hellfire (5 stacks: mounted run speed 2.4)",
+      "variant": "path_speed_5",
+      "label_suffix": "path_speed_5",
+      "quote": "Mounted speed increased by $s1%.",
+      "trigger_spell": 804702,
+      "target": "dummy",
+      "cast_in_before": false,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.2,
+      "expected": 2.4,
+      "tolerance": 0.005,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Unit::UpdateSpeed MOVE_RUN while mounted (Unit.cpp:12576-12600): the mounted base +20% (804703 Effect[0] aura 32 BasePoints 19 + 1) and Path of Hellfire 804787 Effect[0] aura 172 SPELL_AURA_MOD_MOUNTED_SPEED_NOT_STACK BasePoints 19 + 1 = 20 ($s1) per stack as non_stack_bonus, speed = max(non_stack, stack) then AddPct(main). 5 stacks: 1.2 x (1 + 5 x 0.2) = 2.4.",
+      "phase_auras": [
+        [
+          804703,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          804787,
+          5,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804787,
+      "name": "Path of Hellfire (damage taken starts Losing Momentum)",
+      "variant": "momentum_aura",
+      "label_suffix": "momentum_aura",
+      "quote": "When you take damage, you begin",
+      "trigger_spell": 804702,
+      "target": "dummy",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 805746
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "The striker (the harness fixture creature) casts Light of the Naaru 41394 at the caster (a 1100 Holy hit); AscensionXorothContracts.cpp:661-671 OnDamage casts Losing Momentum 805746 (DurationIndex 39 = 2000 ms) on the caster when it has the Warsteed aura 804703, Path of Hellfire stacks, no Stirrups 804785 and no Losing Momentum already; AscensionXorothAuras.cpp:148-149 removes every Path stack when 805746 expires. The caster stands on the mount aura 804703 and 5 Path stacks set by the entry (the cap at level 60). Read 1000 ms after the trigger: Losing Momentum present (control phase, not struck: absent).",
+      "phase_auras": [
+        [
+          804703,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804787,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "strike": {
+        "spell": 41394,
+        "health": 20000,
+        "max_health": 20000,
+        "count": 1,
+        "wait_ms": 200
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804787,
+      "name": "Path of Hellfire (the stacks are still there 1.3 s after the hit)",
+      "variant": "momentum_delay",
+      "label_suffix": "momentum_delay",
+      "quote": "When you take damage, you begin",
+      "trigger_spell": 804702,
+      "target": "dummy",
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804787
+      },
+      "before_expected": 5,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "The striker (the harness fixture creature) casts Light of the Naaru 41394 at the caster (a 1100 Holy hit); AscensionXorothContracts.cpp:661-671 OnDamage casts Losing Momentum 805746 (DurationIndex 39 = 2000 ms) on the caster when it has the Warsteed aura 804703, Path of Hellfire stacks, no Stirrups 804785 and no Losing Momentum already; AscensionXorothAuras.cpp:148-149 removes every Path stack when 805746 expires. The caster stands on the mount aura 804703 and 5 Path stacks set by the entry (the cap at level 60). Stacks still 5 about 1.3 s after the hit (Losing Momentum lasts 2.0 s).",
+      "phase_auras": [
+        [
+          804703,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804787,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "strike": {
+        "spell": 41394,
+        "health": 20000,
+        "max_health": 20000,
+        "count": 1,
+        "wait_ms": 200
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804787,
+      "name": "Path of Hellfire (all stacks are removed after the 2 sec delay)",
+      "variant": "momentum_removes",
+      "label_suffix": "momentum_removes",
+      "quote": "When you take damage, you begin",
+      "trigger_spell": 804702,
+      "target": "dummy",
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804787
+      },
+      "before_expected": 5,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2400,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "The striker (the harness fixture creature) casts Light of the Naaru 41394 at the caster (a 1100 Holy hit); AscensionXorothContracts.cpp:661-671 OnDamage casts Losing Momentum 805746 (DurationIndex 39 = 2000 ms) on the caster when it has the Warsteed aura 804703, Path of Hellfire stacks, no Stirrups 804785 and no Losing Momentum already; AscensionXorothAuras.cpp:148-149 removes every Path stack when 805746 expires. The caster stands on the mount aura 804703 and 5 Path stacks set by the entry (the cap at level 60). Control phase not struck: 5. Treatment: 0 about 2.6 s after the hit (805746 expired at 2.0 s; the next stack needs 3 s without damage).",
+      "phase_auras": [
+        [
+          804703,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804787,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "strike": {
+        "spell": 41394,
+        "health": 20000,
+        "max_health": 20000,
+        "count": 1,
+        "wait_ms": 200
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804785,
+      "name": "Hellfire Stirrups (the Path stacks are kept while it is active)",
+      "variant": "stirrups_keeps_path",
+      "label_suffix": "stirrups_keeps_path",
+      "quote": "While active, you cannot lose your",
+      "trigger_spell": 804702,
+      "target": "dummy",
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804787
+      },
+      "before_expected": 5,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 2400,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "The striker (the harness fixture creature) casts Light of the Naaru 41394 at the caster (a 1100 Holy hit); AscensionXorothContracts.cpp:661-671 OnDamage casts Losing Momentum 805746 (DurationIndex 39 = 2000 ms) on the caster when it has the Warsteed aura 804703, Path of Hellfire stacks, no Stirrups 804785 and no Losing Momentum already; AscensionXorothAuras.cpp:148-149 removes every Path stack when 805746 expires. The caster stands on the mount aura 804703 and 5 Path stacks set by the entry (the cap at level 60). Treatment: Stirrups 804785 set on the caster, AscensionXorothContracts.cpp:668 skips Losing Momentum while it is active: 5 stacks 2.6 s after the hit. The same timeline without Stirrups is momentum_removes (0 stacks).",
+      "phase_auras": [
+        [
+          804703,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804787,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          804785,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "strike": {
+        "spell": 41394,
+        "health": 20000,
+        "max_health": 20000,
+        "count": 1,
+        "wait_ms": 200
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804787,
+      "name": "Path of Hellfire (Losing Momentum lasts 2 sec: present at 1.3 s, gone by 2.6 s)",
+      "variant": "momentum_window",
+      "label_suffix": "momentum_window",
+      "quote": "When you take damage, you begin",
+      "trigger_spell": 804702,
+      "target": "dummy",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 805746
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "The striker casts Light of the Naaru 41394 at the caster 100 ms after the Stomp (a 1100 Holy hit, treatment phase only); AscensionXorothContracts.cpp:661-671 OnDamage casts Losing Momentum 805746 (DurationIndex 39 = 2000 ms) on the caster that has the Warsteed aura 804703, 5 Path stacks (set by the entry), no Stirrups 804785 and no Losing Momentum. No Bloodrider: present about 1.3 s after the hit, gone about 2.6 s after it (DurationIndex 39 = 2000 ms).",
+      "phase_auras": [
+        [
+          804703,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804787,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "gate_spell": 804703,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "after_trigger_strike": {
+        "spell": 41394,
+        "delay_ms": 100,
+        "count": 1,
+        "wait_ms": 100
+      },
+      "after_expiry_expected": 0,
+      "expiry_wait_ms": 1400,
+      "game_time": {
+        "after": [
+          1250,
+          1750
+        ],
+        "expired": [
+          2600,
+          2990
+        ]
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804703,
+      "name": "Warsteed (no Path of Hellfire stack while damage is taken every 1.5 s)",
+      "variant": "path_damage_gate",
+      "label_suffix": "path_damage_gate",
+      "quote": "Generate Path of Hellfire if you haven't dealt or taken damage for $t3 sec,",
+      "trigger_spell": 804703,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804787
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 8000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Warsteed 804703 Effect[2] aura 23 periodic, EffectAmplitude 3000 ms: the Path stack is only generated when 3 s passed since damage dealt or taken (AscensionXorothContracts.cpp:661-667 OnDamage reschedules the 3 s timer for the target of a hit). A real Warsteed cast (CastingTimeIndex 16 = 1500 ms, ticks at about 4.5 s and 7.5 s after the cast start); the striker hits the caster 1.7, 3.2 and 4.7 s after it, so no tick finds 3 quiet seconds: 0 stacks at the read 8 s after the cast. Control entry path_idle_gen: the same cast and wait without the hits read 1.",
+      "after_trigger_strike": {
+        "spell": 41394,
+        "delay_ms": 1700,
+        "count": 3,
+        "wait_ms": 1500
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804703,
+      "name": "Warsteed (one Path of Hellfire stack after 8 sec without damage)",
+      "variant": "path_idle_gen",
+      "label_suffix": "path_idle_gen",
+      "quote": "Generate Path of Hellfire if you haven't dealt or taken damage for $t3 sec,",
+      "trigger_spell": 804703,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804787
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 8000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Warsteed 804703 Effect[2] aura 23 periodic, EffectAmplitude 3000 ms: AscensionXorothAuras.cpp:95-107 casts Path of Hellfire 804787 at each tick when no damage was dealt or taken. A real Warsteed cast (1500 ms cast, ticks at about 4.5 s and 7.5 s after the cast start): 1 stack at the read 8 s after the cast (the first stack at the second tick: AscensionXorothAuras.cpp:89-90 schedules the 3 s idle timer when the aura is applied, so the first tick at 3 s finds it pending, the second at 6 s generates; path_damage_gate is the same timeline with hits: 0)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 704964,
+      "name": "Bloodrider (Losing Momentum lasts 3 sec instead of 2)",
+      "variant": "bloodrider_duration",
+      "label_suffix": "bloodrider_duration",
+      "quote": "and increases the duration of",
+      "trigger_spell": 804702,
+      "target": "dummy",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 805746
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2400,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "The striker casts Light of the Naaru 41394 at the caster 100 ms after the Stomp (a 1100 Holy hit, treatment phase only); AscensionXorothContracts.cpp:661-671 OnDamage casts Losing Momentum 805746 (DurationIndex 39 = 2000 ms) on the caster that has the Warsteed aura 804703, 5 Path stacks (set by the entry), no Stirrups 804785 and no Losing Momentum. Bloodrider 704964 is learned at the start: AscensionXorothAbilities.cpp:309-310 multiplies the 805746 duration by 1 + Amount(704964, 1) / 100 = 1.5 (Effect[1] BasePoints 49 + 1 = 50, $s2): 3000 ms. Present about 2.5 s after the hit (momentum_window: gone by 2.6 s without it), gone about 3.5 s after it.",
+      "phase_auras": [
+        [
+          804703,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804787,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "gate_spell": 704964,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "after_trigger_strike": {
+        "spell": 41394,
+        "delay_ms": 100,
+        "count": 1,
+        "wait_ms": 100
+      },
+      "after_expiry_expected": 0,
+      "expiry_wait_ms": 1100,
+      "game_time": {
+        "after": [
+          2450,
+          2950
+        ],
+        "expired": [
+          3500,
+          3890
+        ]
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804788,
+      "name": "Hellfire Advance (no Path of Hellfire stack: launch speed 25.4)",
+      "variant": "advance_speed_0",
+      "label_suffix": "advance_speed_0",
+      "quote": "Distance scales with",
+      "trigger_spell": 804788,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "server_packet_float",
+      "fields": {
+        "opcode": 239,
+        "from_end": true,
+        "index": 1
+      },
+      "before_expected": -1,
+      "expected": 25.4,
+      "tolerance": 0.05,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Hellfire Advance 804788 Effect[0] LEAP_BACK MiscValue 254, BasePoints 85 + 1 (AscensionXorothAbilities.cpp:741-749): Unit::JumpTo sends SMSG_MOVE_KNOCK_BACK (opcode 239; payload packed guid, sequence, vcos, vsin, speedXY, -speedZ, so from_end index 1 = speedXY, 0 = -speedZ) with speedXY = 254 / 10 x (1 + Path of Hellfire 804787 Effect[2] amount / 100) = 25.4 x factor, stored by the socketless harness session. A read of a packet that never came is -1. The mount 804703 is set, so the cast needs no real mount. No stack: factor 1.",
+      "cast_power": 0,
+      "phase_auras": [
+        [
+          804703,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804788,
+      "name": "Hellfire Advance (2 Path of Hellfire stacks: launch speed scaled)",
+      "variant": "advance_speed_2",
+      "label_suffix": "advance_speed_2",
+      "quote": "Distance scales with",
+      "trigger_spell": 804788,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "server_packet_float",
+      "fields": {
+        "opcode": 239,
+        "from_end": true,
+        "index": 1
+      },
+      "before_expected": -1,
+      "expected": 40.64,
+      "tolerance": 0.05,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Hellfire Advance 804788 Effect[0] LEAP_BACK MiscValue 254, BasePoints 85 + 1 (AscensionXorothAbilities.cpp:741-749): Unit::JumpTo sends SMSG_MOVE_KNOCK_BACK (opcode 239; payload packed guid, sequence, vcos, vsin, speedXY, -speedZ, so from_end index 1 = speedXY, 0 = -speedZ) with speedXY = 254 / 10 x (1 + Path of Hellfire 804787 Effect[2] amount / 100) = 25.4 x factor, stored by the socketless harness session. A read of a packet that never came is -1. The mount 804703 is set, so the cast needs no real mount. 2 stacks: Path e2 base 29 + 1 = 30 per stack = 60%: 25.4 x 1.6 = 40.64.",
+      "cast_power": 0,
+      "phase_auras": [
+        [
+          804703,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804787,
+          2,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804788,
+      "name": "Hellfire Advance (5 Path of Hellfire stacks: launch speed scaled)",
+      "variant": "advance_speed_5",
+      "label_suffix": "advance_speed_5",
+      "quote": "Distance scales with",
+      "trigger_spell": 804788,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "server_packet_float",
+      "fields": {
+        "opcode": 239,
+        "from_end": true,
+        "index": 1
+      },
+      "before_expected": -1,
+      "expected": 63.5,
+      "tolerance": 0.05,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Hellfire Advance 804788 Effect[0] LEAP_BACK MiscValue 254, BasePoints 85 + 1 (AscensionXorothAbilities.cpp:741-749): Unit::JumpTo sends SMSG_MOVE_KNOCK_BACK (opcode 239; payload packed guid, sequence, vcos, vsin, speedXY, -speedZ, so from_end index 1 = speedXY, 0 = -speedZ) with speedXY = 254 / 10 x (1 + Path of Hellfire 804787 Effect[2] amount / 100) = 25.4 x factor, stored by the socketless harness session. A read of a packet that never came is -1. The mount 804703 is set, so the cast needs no real mount. 5 stacks: 150%: 25.4 x 2.5 = 63.5.",
+      "cast_power": 0,
+      "phase_auras": [
+        [
+          804703,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804787,
+          5,
+          "caster",
+          "caster"
+        ]
+      ]
     }
   ],
   "player_observations": [],
