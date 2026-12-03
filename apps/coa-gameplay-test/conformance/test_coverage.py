@@ -521,11 +521,12 @@ class EvidenceStatusTest(unittest.TestCase):
         label = '804054 behaviour_metric_delta speed_inside'
         verdicts = [judged(label, BEHAVIOUR_METRIC_DELTA, 'run_speed_rate', contrast=OWN_CAST_CONTRAST)]
         for words in ('Mark an enemy target and increase your speed by 40% while within 20 yds of them.',
-                      'Increases your speed while in Ghost Form by 40%.', 'Increases your movement speed by 40%.'):
+                      'Increases your speed while in Ghost Form by 40%.', 'Increases your movement speed by 40%.',
+                      'Mounted speed increased by 30%.', 'Increases the mount speed of Xorothian Warsteed by 20%.'):
             with self.subTest(words=words):
                 self.assertEqual(evidence_of([claim(words, label)], verdicts)[0], [BEHAVIOUR])
         for words in ('Increases your attack speed by 40%.', 'Increases your casting speed by 40%.',
-                      'Increases the speed of your Scythes by 40%.'):
+                      'Increases the speed of your Scythes by 40%.', 'Summons a mount.'):
             with self.subTest(words=words):
                 self.assertEqual(evidence_of([claim(words, label)], verdicts)[0], [DATA])
 

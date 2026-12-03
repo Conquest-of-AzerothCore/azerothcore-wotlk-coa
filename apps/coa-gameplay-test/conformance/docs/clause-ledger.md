@@ -311,8 +311,9 @@ not in the table fails the whole run (`EvidenceError`, no default):
   chance with the attacker's conditional rules, the same way (ADR 0800), and `spell_hit_bonus_taken`, the target's
   `SPELL_AURA_MOD_ATTACKER_SPELL_HIT_CHANCE` modifier queried by `Unit::MagicSpellHitResult`, with the hit-chance words
   ("hit chance", "chance to hit", "chance for allies to hit", "chance for spells to hit", ADR 1434) and a real learned
-  contrast (ADR 1290). `run_speed_rate` takes "movement speed", "run speed", "slow..." and a bare speed raised or
-  lowered on a unit, "increase(s) / reduce(s) your / their / its speed" (ADR 1429); "attack speed", "casting speed" and
+  contrast (ADR 1290). `run_speed_rate` takes "movement speed", "run speed", "mount speed", "mounted speed" (ADR
+  1485), "slow..." and a bare speed raised or lowered on a unit, "increase(s) / reduce(s) your / their / its speed"
+  (ADR 1429); "attack speed", "casting speed" and
   "the speed of" keep their own rows or none. `spell_done_crit_chance_scripted`, the done
   chance passed through the CoA crit hook (`ScriptMgr::OnSpellCritChance`), takes the same row and crit words plus a
   partner gate (`coverage.PARTNERED_CONTRASTS`, ADR 1188): its learned verdict is behaviour only when the ledger row's

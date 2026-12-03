@@ -178,5 +178,55 @@ class JudgedSpellTests(unittest.TestCase):
         self.assertEqual(expectation.model['ally_interact'], {'lockout_aura': 802148})
 
 
+MOUNT = {
+    'spell': 804774, 'name': 'Dreadsteed Portal (a grouped ally mounts a Dreadsteed at the portal)',
+    'kind': 'metric_delta', 'variant': 'ally_mount', 'label_suffix': 'ally_mount',
+    'quote': 'Allies can interact with the portal to mount a Dreadsteed.', 'trigger_spell': 804774,
+    'target': 'caster', 'cast_in_before': True, 'measure_actor': 'ally', 'metric': 'aura', 'fields': {'spell': 23161},
+    'before_expected': 0, 'expected': 1, 'tolerance': 0, 'wait_ms': 1500, 'expire_ms': 500,
+    'ally_arm': {'allies': 1}, 'ally_offsets': {'ally': 3}, 'ally_interact': {'entry': 50268, 'aura': 23161}}
+PORTAL_CAST_MS = 10000
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class AuraReadTests(unittest.TestCase):
+    def test_the_aura_form_parses_alone_with_the_entry(self):
+        self.assertEqual(ally_interact.parse({'entry': 50268, 'aura': 23161}),
+                         ally_interact.AllyInteract(50268, aura=23161))
+        for raw in ({'entry': 1, 'aura': 0}, {'entry': 1, 'aura': True}, {'entry': 1, 'aura': 2, 'bearing': 0},
+                    {'entry': 1, 'aura': 2, 'lockout_aura': 3, 'return_yd': 5}):
+            with self.subTest(raw=raw), self.assertRaises(ValueError):
+                ally_interact.parse(raw)
+
+    def test_the_ally_interacts_ungrouped_before_and_grouped_after_the_cast_time(self):
+        scenario, [expectation] = behaviour_scenario(load_class_file(17), MOUNT)
+        run.validate(scenario)
+        steps = scenario['steps']
+        actions = [(step['action'], step.get('label')) for step in steps
+                   if step['action'] in ('leave_group', 'group', 'cast', 'gossip_hello')]
+        self.assertEqual(actions[1:], [('leave_group', None), ('cast', None),
+                                       ('gossip_hello', ally_interact.UNGROUPED_LABEL), ('group', None),
+                                       ('cast', None), ('gossip_hello', ally_interact.GROUPED_LABEL)])
+        gates = [step['ms'] for step in steps if step.get('label') == ally_interact.GATE_LABEL]
+        self.assertEqual(gates, [PORTAL_CAST_MS + ally_interact.SETTLE_MS] * 2)
+        self.assertEqual(expectation.model['ally_interact'], {'aura': 23161, 'control': 'ungrouped'})
+        self.assertIn('ungrouped control', scenario['contract'])
+
+    def test_the_aura_form_needs_both_phase_casts_and_the_aura_reading(self):
+        for change in ({'cast_in_before': False}, {'metric': 'position_x', 'fields': {}},
+                       {'fields': {'spell': 23162}}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                behaviour_scenario(load_class_file(17), changed(MOUNT, **change))
+
+    def test_a_mount_only_when_grouped_passes_and_a_mount_without_the_group_or_none_alerts(self):
+        _, [expectation] = behaviour_scenario(load_class_file(17), MOUNT)
+        before, after = expectation.model['before_label'], expectation.model['after_label']
+        for counts, status in (((0.0, 1.0), 'ok'), ((1.0, 1.0), 'alert'), ((0.0, 0.0), 'alert')):
+            verdict = judge_behaviour(base_verdict(expectation), FakeRun({before: counts[0], after: counts[1]}),
+                                      expectation)
+            with self.subTest(counts=counts):
+                self.assertEqual(verdict.status, status, verdict.explanation)
+
+
 if __name__ == '__main__':
     unittest.main()
