@@ -26324,11 +26324,38 @@
       "expected_gain": 60,
       "tolerance": 0.05,
       "observe_source": "707839 Effect[0] aura 107 ADD_FLAT_MODIFIER SPELLMOD_CRITICAL_CHANCE (misc 7), BasePoints 59 + 1 = +60% ($s1; Spell.dbc). Scripted spell-done crit chance of Gore 680944 against the dummy before and after the learn: +60 expected. No contract rewrites 707839 (grep of src/server/coa)."
+    },
+    {
+      "spell": 573448,
+      "name": "Flames of Xoroth (burns every enemy in the cone: ten enemies struck, no cap at 6)",
+      "kind": "fixed_count",
+      "variant": "targets",
+      "label_suffix": "targets",
+      "quote": "enemies in front of you",
+      "expected": 9,
+      "uncapped": true,
+      "radius": 12,
+      "radius_reason": "Flames of Xoroth 573448 Effect[0] uses TARGET_UNIT_CONE_ENEMY (24) with EffectRadiusIndex 32 (SpellRadius RadiusMax 12.0 yd, server DBC set), MaxAffectedTargets 0 on 573448 and on every rank (801059, 802411-802415); the 6 of the tooltip's $801003i is the cap of the visual helper 801003 (AscensionXorothAbilities.cpp:27, 565), not of the hit.",
+      "metric": "spell_damage_count",
+      "cast_spell": 573448,
+      "repeats": 1,
+      "cast_power": 1000,
+      "auras": [
+        [
+          500906,
+          1
+        ]
+      ],
+      "behind_yd": 3.0,
+      "layout": "caster",
+      "weapon_set": "War",
+      "observe_source": "Mentor ruling M-10-A4 (live over DBC over tooltip text, the server follows the DBC): the raw combat logs of Ascension live (coa-log-history ids 178, 179, 20, 21, 87) show per-cast distinct targets struck of 5, 7, 8, 9, 10, 11, 12 and 19, so live struck more than 6 enemies; 573448 has MaxAffectedTargets 0. Ten enemies stand in the cone (the primary and nine more, all inside 12 yd), Flames of Xoroth 573448 is cast once at the primary with Demonfire 500906 set before the cast, and every one of the ten must be struck; one dummy 5 yd beyond the radius and one 3 yd behind the caster must stay unhit."
     }
   ],
   "value_links": [
     {"label": "706565 effect_value 578318e0 #2", "checked_by": ["706565 behaviour_metric_delta reprimand_ap"], "arithmetic": "${-($578318m1+$578318ppl1)} at level 60: 578318 Effect[0] aura 344 SPELL_AURA_ASCENSION_MOD_ATTACK_POWER_FLAT, BasePoints -16 + int((60 - BaseLevel 10) x -3.5) = -191, plus the DieSides 1 roll = -190 (SpellInfo.cpp CalcValue; server DBC set). The leading minus of the tooltip token negates that negative amount for display, so the stated 'reducing enemy attack power by 190' is the amount -190; the reprimand_ap entry measures it on the dummy's attack power: 839 before, 649 after, a gain of -190 (ADR 0645)"},
-    {"label": "801065 effect_value 801019e0 #1", "checked_by": ["801065 behaviour_hit_ratio enrage_damage"], "arithmetic": "$801019s1 = 801019 Effect[0] BasePoints 9 + DieSides 1 = 10 (server DBC set), aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE misc 127 (all schools), the +10% the Bulwark proc's Enrage applies (AscensionXorothEvents.cpp:186); the enrage_damage entry measures it as the Seeking Flame 560668 damage ratio of an arm with 801019 set over an arm without, expected 1.10, the class tuning 887005 cancelling in the ratio (ADR 0610)"}
+    {"label": "801065 effect_value 801019e0 #1", "checked_by": ["801065 behaviour_hit_ratio enrage_damage"], "arithmetic": "$801019s1 = 801019 Effect[0] BasePoints 9 + DieSides 1 = 10 (server DBC set), aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE misc 127 (all schools), the +10% the Bulwark proc's Enrage applies (AscensionXorothEvents.cpp:186); the enrage_damage entry measures it as the Seeking Flame 560668 damage ratio of an arm with 801019 set over an arm without, expected 1.10, the class tuning 887005 cancelling in the ratio (ADR 0610)"},
+    {"label": "573448 effect_value #0", "checked_by": ["573448 targets behaviour_fixed_count"], "arithmetic": "$801003i of 'Burn up to $801003i enemies' is MaxAffectedTargets 6 of the visual helper 801003 (AscensionXorothAbilities.cpp:27, 565); Flames of Xoroth 573448 and every rank (801059, 802411-802415) carry MaxAffectedTargets 0 in the server DBC set. Mentor ruling M-10-A4 (owner rule live over DBC over tooltip text, the server follows the DBC): live struck more than 6 enemies per cast (distinct targets of 5 to 19 in the raw combat logs), so the stated 6 is text to align, not a cap; the fixed_count entry targets measures that all ten enemies of the cone are struck, the beyond-radius and the behind-the-caster dummies unhit (ADR 0610)"}
   ],
   "player_observations": [],
   "player_tooltip_readings": [],
