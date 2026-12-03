@@ -2725,6 +2725,159 @@
       "state_aura": 56,
       "control_spell": 801774,
       "blocked_result": 108
+    },
+    {
+      "spell": 801774,
+      "name": "Hero's March (auto attacks trigger Sound of War)",
+      "kind": "metric_delta",
+      "variant": "sow_swings",
+      "label_suffix": "sow_swings",
+      "quote": "Beat the drums of war, causing your auto attacks to trigger a Sound of War",
+      "attack_swings": 5,
+      "gate_spell": 801774,
+      "gate_cast": true,
+      "trigger_spell": 572612,
+      "target": "dummy",
+      "metric": "spell_go_count",
+      "fields": {
+        "spell": 572612
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "after_at_least": 5,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "801774 Hero's March Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL of 572612 (ProcChance 100) and Effect[1] aura 138 SPELL_AURA_MOD_MELEE_HASTE BasePoints 14 + 1 = 15% ($s2), DurationIndex 8 = 15000 ms; the 801774 proc on an auto attack casts 572612 (AscensionGuardianEvents.cpp:204-207). Five reference swing intervals (11500 ms) of auto attacks at the dummy: 0 casts of 572612 uncast, at least 5 (one per auto attack, 2300 ms main hand, faster under the haste) after a real cast of 801774."
+    },
+    {
+      "spell": 801774,
+      "name": "Hero's March (haste +15%)",
+      "kind": "metric_delta",
+      "variant": "haste",
+      "label_suffix": "haste",
+      "quote": "and increasing your haste by $s2% for $d.",
+      "trigger_spell": 801774,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 2300,
+      "expected": 2000.0,
+      "expected_gain": -300.0,
+      "tolerance": 2,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "801774 Hero's March Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL of 572612 (ProcChance 100) and Effect[1] aura 138 SPELL_AURA_MOD_MELEE_HASTE BasePoints 14 + 1 = 15% ($s2), DurationIndex 8 = 15000 ms; the 801774 proc on an auto attack casts 572612 (AscensionGuardianEvents.cpp:204-207). Inspiration main hand 2027 speed 2300 ms reads 2300 uncast and 2300 / 1.15 = 2000 500 ms after the cast."
+    },
+    {
+      "spell": 801774,
+      "name": "Hero's March (does not work with Into The Fray)",
+      "kind": "metric_delta",
+      "variant": "itf_excluded",
+      "label_suffix": "itf_excluded",
+      "quote": "Beat the drums of war, causing your auto attacks to trigger a Sound of War",
+      "attack_swings": 5,
+      "gate_spell": 801774,
+      "gate_cast": true,
+      "trigger_spell": 572612,
+      "target": "dummy",
+      "phase_auras": [
+        [
+          704525,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 707904
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "801774 Hero's March Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL of 572612 (ProcChance 100) and Effect[1] aura 138 SPELL_AURA_MOD_MELEE_HASTE BasePoints 14 + 1 = 15% ($s2), DurationIndex 8 = 15000 ms; the 801774 proc on an auto attack casts 572612 (AscensionGuardianEvents.cpp:204-207). Into The Fray 704525 is held by harness set_aura in both phases (a Sound of War triggered by 801774 must not cast the extra attack grant 707904: AscensionGuardianResources.cpp:108-110 excludes sources 801774, 803524, 803956 and 570759). The same swings make Sound of War casts (the sow_swings variant, at least 5 in the same layout); the cast count of 707904 reads 0 in both phases."
+    },
+    {
+      "spell": 803956,
+      "name": "Song of Battle (a Sound of War every 1.5 sec)",
+      "kind": "metric_delta",
+      "variant": "ticks",
+      "label_suffix": "ticks",
+      "quote": "Every $T1 sec you emanate Sounds of War,",
+      "trigger_spell": 803956,
+      "target": "dummy",
+      "cast_in_before": false,
+      "metric": "spell_go_count",
+      "fields": {
+        "spell": 572612
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "expected_gain": 3,
+      "tolerance": 0,
+      "wait_ms": 5000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "803956 Song of Battle Effect[0] aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL of 572612, EffectAmplitude 1500 ms ($T1), DurationIndex 8 = 15000 ms; on a natural expiry 572329 is cast (AscensionGuardianCompletion.cpp:179-181), Effect[0] aura 12 SPELL_AURA_MOD_STUN with TARGET_UNIT_SRC_AREA_ENEMY radius index 14, DurationIndex 35 = 4000 ms. 5000 ms after the cast the ticks at 1500, 3000 and 4500 ms have cast 572612 (3), 0 before the cast."
+    },
+    {
+      "spell": 803956,
+      "name": "Song of Battle (stuns the enemies when it expires)",
+      "kind": "metric_delta",
+      "variant": "stun_expiry",
+      "label_suffix": "stun_expiry",
+      "quote": "Upon expiration, stun all enemies within $572329a1 yds for $572329d.",
+      "trigger_spell": 803956,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "stunned",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 16000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "803956 Song of Battle Effect[0] aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL of 572612, EffectAmplitude 1500 ms ($T1), DurationIndex 8 = 15000 ms; on a natural expiry 572329 is cast (AscensionGuardianCompletion.cpp:179-181), Effect[0] aura 12 SPELL_AURA_MOD_STUN with TARGET_UNIT_SRC_AREA_ENEMY radius index 14, DurationIndex 35 = 4000 ms. The dummy 3 yd away reads stunned 0 before the cast and 1 at 16000 ms (the song expired at 15000 ms, the stun lasts until 19000 ms)."
+    },
+    {
+      "spell": 803956,
+      "name": "Song of Battle (does not work with Into The Fray)",
+      "kind": "metric_delta",
+      "variant": "itf_excluded",
+      "label_suffix": "itf_excluded",
+      "quote": "Every $T1 sec you emanate Sounds of War,",
+      "trigger_spell": 803956,
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          704525,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 707904
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 5000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "803956 Song of Battle Effect[0] aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL of 572612, EffectAmplitude 1500 ms ($T1), DurationIndex 8 = 15000 ms; on a natural expiry 572329 is cast (AscensionGuardianCompletion.cpp:179-181), Effect[0] aura 12 SPELL_AURA_MOD_STUN with TARGET_UNIT_SRC_AREA_ENEMY radius index 14, DurationIndex 35 = 4000 ms. Into The Fray 704525 held by harness set_aura; its 707904 grant is excluded for a Sound of War triggered by 803956 (AscensionGuardianResources.cpp:108-110). 5000 ms after the cast 3 Sounds of War were cast (ticks variant) and the 707904 cast count reads 0."
     }
   ],
   "player_observations": [],
