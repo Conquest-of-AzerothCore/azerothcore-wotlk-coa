@@ -1,5 +1,6 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
+#include "AscensionInvalidAttacks.h"
 #include "AscensionMercenary.h"
 #include "AscensionRulesets.h"
 #include "AscensionTerritory.h"
@@ -26,10 +27,16 @@ enum EnteringTownSpells : uint32
 constexpr int32 EnteringTownDurationMs = 5000;
 constexpr char const* PvPToggledOffMessage = "PvP combat toggled off";
 constexpr char const* SafeTownKey = "ascension_entering_town_safe";
+constexpr char const* CurrentTownKey = "ascension_entering_town_current";
 
 struct SafeTown final : DataMap::Base
 {
     bool Safe = false;
+};
+
+struct CurrentTown final : DataMap::Base
+{
+    uint32 Id = 0;
 };
 
 bool InPvPRuleset(Player const* player)
@@ -64,6 +71,7 @@ void MakeSafe(Player* player)
     player->pvpInfo.IsInNoPvPArea = true;
     player->UpdateFFAPvPState();
     player->ForceValuesUpdateAtIndex(UNIT_FIELD_BYTES_2);
+    AscensionInvalidAttacks::Stop(player);
     ChatHandler(player->GetSession()).SendNotification(PvPToggledOffMessage);
 }
 
@@ -95,12 +103,6 @@ void StartEnteringTown(Player* player)
     }
 }
 
-enum class SyncReason
-{
-    Arrival,
-    StateChange
-};
-
 void KeepSafe(Player* player)
 {
     SafeTown const* state = player->CustomData.Get<SafeTown>(SafeTownKey);
@@ -111,14 +113,30 @@ void KeepSafe(Player* player)
     player->ForceValuesUpdateAtIndex(UNIT_FIELD_BYTES_2);
 }
 
+uint32 TownId(Player const* player)
+{
+    AreaTableEntry const* zone = sAreaTableStore.LookupEntry(player->GetZoneId());
+    return zone && (zone->flags & AREA_FLAG_CAPITAL) ? player->GetZoneId() : player->GetAreaId();
+}
+
+bool Arrived(Player* player)
+{
+    CurrentTown* current = player->CustomData.GetDefault<CurrentTown>(CurrentTownKey);
+    uint32 const town = TownId(player);
+    bool const arrived = current->Id != town;
+    current->Id = town;
+    return arrived;
+}
+
 bool InSanctuary(Player const* player)
 {
     AreaTableEntry const* area = sAreaTableStore.LookupEntry(player->GetAreaId());
     return area && area->IsSanctuary();
 }
 
-void SyncEnteringTown(Player* player, SyncReason reason)
+void SyncEnteringTown(Player* player)
 {
+    bool const arrived = Arrived(player);
     if (InSanctuary(player))
     {
         EndSafe(player);
@@ -142,17 +160,17 @@ void SyncEnteringTown(Player* player, SyncReason reason)
     }
 
     if (!player->HasAura(SPELL_ENTERING_TOWN)
-        && (reason == SyncReason::Arrival || !player->GetCombatManager().HasPvPCombat()))
+        && (arrived || !player->GetCombatManager().HasPvPCombat()))
         StartEnteringTown(player);
 }
 
-void SyncAfterUpdate(Player* player, SyncReason reason = SyncReason::StateChange)
+void SyncAfterUpdate(Player* player)
 {
     ObjectGuid const guid = player->GetGUID();
-    player->m_Events.AddEventAtOffset([guid, reason]()
+    player->m_Events.AddEventAtOffset([guid]()
     {
         if (Player* player = ObjectAccessor::FindPlayer(guid); player && player->IsInWorld())
-            SyncEnteringTown(player, reason);
+            SyncEnteringTown(player);
     }, 0ms);
 }
 
@@ -212,7 +230,7 @@ public:
 
     void OnPlayerUpdateArea(Player* player, uint32, uint32) override
     {
-        SyncAfterUpdate(player, SyncReason::Arrival);
+        SyncAfterUpdate(player);
     }
 
     void OnPlayerPVPFlagChange(Player* player, bool state) override
