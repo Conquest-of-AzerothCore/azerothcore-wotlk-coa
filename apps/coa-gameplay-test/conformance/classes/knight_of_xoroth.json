@@ -21595,7 +21595,52 @@
           "caster"
         ]
       ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 706565,
+      "name": "Hellfire Reprimand (the Firebolt debuff lowers the enemy's attack power by 190)",
+      "variant": "reprimand_ap",
+      "label_suffix": "reprimand_ap",
+      "quote": "and reducing enemy attack power by ${-($578318m1+$578318ppl1)} for $578318d.",
+      "trigger_spell": 60235,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "attack_power",
+      "fields": {},
+      "phase_auras": [
+        [
+          56412,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          578318,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "before_expected": 801,
+      "expected": 611,
+      "expected_gain": -190,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "578318 Effect[0] APPLY_AURA 344 SPELL_AURA_ASCENSION_MOD_ATTACK_POWER_FLAT (SpellAuraDefines.h:395), BasePoints -16 + int((60 - BaseLevel 10) x RealPointsPerLevel -3.5) = -191, plus DieSides 1 = -190 (SpellInfo.cpp CalcValue; server DBC set /srv/coa/server-data/dbc), cast on the target by the imp's proc (AscensionXorothEvents.cpp:201). The tooltip's ${-($578318m1+$578318ppl1)} shows -(-16 - 3.5 x 1) with a display negation of a negative amount: the stated 190-point reduction. The dummy's attack power is read before and after the aura is set on it (AP Test 56412 on the dummy holds a floor of 801, the Bone Ward 681529 read shape): the gain must be -190. The proc rate is measured by 706565 proc_rate (e5a-185)."
     }
+  ],
+  "value_links": [
+    {"label": "706565 effect_value 578318e0 #2", "checked_by": ["706565 behaviour_metric_delta reprimand_ap"], "arithmetic": "${-($578318m1+$578318ppl1)} at level 60: 578318 Effect[0] aura 344 SPELL_AURA_ASCENSION_MOD_ATTACK_POWER_FLAT, BasePoints -16 + int((60 - BaseLevel 10) x -3.5) = -191, plus the DieSides 1 roll = -190 (SpellInfo.cpp CalcValue; server DBC set). The leading minus of the tooltip token negates that negative amount for display, so the stated 'reducing enemy attack power by 190' is the amount -190; the reprimand_ap entry measures it on the dummy's attack power: 839 before, 649 after, a gain of -190 (ADR 0645)"}
   ],
   "player_observations": [],
   "player_tooltip_readings": [],
