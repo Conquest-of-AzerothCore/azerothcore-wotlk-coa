@@ -1406,6 +1406,20 @@
       "trials": 20,
       "void_on_cast_failure": true,
       "observe_source": "806140 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 0 (damage), BasePoints 14 + 1 = 15% ($s1; Spell.dbc). The damage of Ballad of the Conqueror 574340 (rank 9, Inspiration Ballads set with 505344, M-1-A1) per non-critical hit, control arm without 806140 against treatment arm after a real learn; spell penetration 823764 on the caster."
+    },
+    {
+      "spell": 501548,
+      "name": "Battle Rush (requires Assault Formation)",
+      "kind": "caster_aura_gate",
+      "quote": "Requires Assault Formation",
+      "observe_source": "Spell.dbc 501548 Battle Rush has CasterAuraSpell 803417 (Assault Formation); caster_aura_gate attempts 501548 (SpellRange 95 8-25 yd) at the dummy 16.5 yd away without Assault Formation (refused with SPELL_FAILED_CASTER_AURASTATE) and with it set (accepted)."
+    },
+    {
+      "spell": 803895,
+      "name": "Guard (requires Tower Formation)",
+      "kind": "caster_aura_gate",
+      "quote": "Requires Tower Formation",
+      "observe_source": "Spell.dbc 803895 Guard has CasterAuraSpell 800317 (Tower Formation); caster_aura_gate attempts 803895 (TARGET_UNIT_TARGET_ALLY, SpellRange 95 8-25 yd) at a friendly player 16.5 yd away without Tower Formation (refused with SPELL_FAILED_CASTER_AURASTATE) and with it set (accepted)."
     }
   ],
   "player_observations": [],
