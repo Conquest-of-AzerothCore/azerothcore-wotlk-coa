@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "name": "Bathran's Hair plant bundles in the Ruins of Ordil'Aran stand on the ground (#14433)",
+  "contract": [
+    "#14433 found the Plant Bundles of Bathran's Hair (gameobject 17282) sunk into the ground, so their quest sparkle",
+    "was hidden. Stock guids 47995, 47998 and 47999 stood 1.006, 0.611 and 0.596 yd under the ground measured from",
+    "the server map and the client ADT; the model is about 1.14 yd tall. Expected: each of the three rests on the",
+    "ground (-0.2 to 0.35 yd) at its corrected height."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 1,
+    "x": 3820.0,
+    "y": -110.0,
+    "z": 4.5,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 4,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: bundle 47995 rests on the ground instead of 1.006 yd under it",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "min": -0.2,
+      "max": 0.35,
+      "guid": 47995,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: bundle 47998 rests on the ground instead of 0.611 yd under it",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "min": -0.2,
+      "max": 0.35,
+      "guid": 47998,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: bundle 47999 rests on the ground instead of 0.596 yd under it",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "min": -0.2,
+      "max": 0.35,
+      "guid": 47999,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "label": "bundle 47995 stands at its corrected height",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "x": 3866.55,
+      "y": -83.8646,
+      "z": 7.677,
+      "max": 0.05,
+      "guid": 47995,
+      "spawn_type": "gameobject"
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "schema": 1,
+  "name": "A used Stone of Binding returns with its Servant of Razelikh (#14439)",
+  "contract": [
+    "#14439: a Servant of Razelikh (7668) stops at 1 HP and dies only when its Stone of Binding (141812) shatters it.",
+    "A used stone despawned for 900 s while the servant returns after 300 s (rev_20260923_62_vanilla_respawn_timers),",
+    "so a returned servant could not be killed for 600 s. Expected: after the stone is used and the servant dies, the",
+    "stone (guid 42437) respawns within the servant's 300 s."
+  ],
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -11718.2,
+    "y": -3322.4,
+    "z": 16.6,
+    "o": 0.9
+  },
+  "players": [
+    {
+      "id": "a",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "creatures": [
+    {
+      "id": "giver",
+      "owner": "a",
+      "entry": 7572,
+      "distance": 3,
+      "faction": 35,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "a",
+      "quest": 2801
+    },
+    {
+      "action": "reward_quest",
+      "label": "SETUP: the prerequisite Commander Ka'zal is done",
+      "actor": "a",
+      "quest": 2801
+    },
+    {
+      "action": "quest_accept",
+      "actor": "a",
+      "quest": 2681,
+      "entry": 7572
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: a is on The Stones That Bind Us",
+      "actor": "a",
+      "metric": "quest_status",
+      "quest": 2681,
+      "equals": 3,
+      "within_ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "label": "SETUP: Divine Shield keeps the servant from interrupting a's use of the stone",
+      "actor": "a",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "set_phase",
+      "actor": "a",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the stone has no saved respawn yet",
+      "actor": "a",
+      "metric": "spawn_respawn_remaining",
+      "spawn": 42437,
+      "spawn_type": "gameobject",
+      "equals": 0
+    },
+    {
+      "action": "set_health_pct",
+      "label": "the nearest servant drops below 5 %, which frees its stone",
+      "actor": "a",
+      "entry": 7668,
+      "pct": 4
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "cast",
+      "actor": "a",
+      "spell": 8386,
+      "target_gameobject": 141812
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the stone accepts the use (no cast failure)",
+      "actor": "a",
+      "metric": "cast_failure",
+      "spell": 8386,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "label": "let the cast finish and the stone shatter the servant",
+      "ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "the stone shatters the servant for quest credit",
+      "actor": "a",
+      "metric": "quest_objective_count",
+      "quest": 2681,
+      "index": 0,
+      "equals": 1,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the used stone returns within the servant's 300 s, not after 900 s",
+      "actor": "a",
+      "metric": "spawn_respawn_remaining",
+      "spawn": 42437,
+      "spawn_type": "gameobject",
+      "min": 200,
+      "max": 300,
+      "within_ms": 5000
+    }
+  ]
+}
