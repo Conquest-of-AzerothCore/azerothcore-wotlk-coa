@@ -20,9 +20,11 @@
     "PvE Mode.\" With the cleric on Kalimdor, so the aura's caster can't be resolved, a fresh Renew it put on the War",
     "Mode player in open Swamp of Sorrows, raised to 5000 a tick, still heals nothing. After the War Mode player",
     "relogs with that Renew still running, the restored aura still heals nothing: its caster GUID names the cleric,",
-    "whose current protection is known across maps."
+    "whose current protection is known across maps. A PvE Witch Doctor (class 13, spell power 10000) flagged in",
+    "Stonard heals the War Mode player there with Loa's Brew 501198, a missile (speed 55); a second Brew launched",
+    "just before the Witch Doctor steps out into open Swamp of Sorrows heals nothing on arrival."
   ],
-  "timeout_ms": 150000,
+  "timeout_ms": 210000,
   "location": {
     "map": 0,
     "x": -9617.06,
@@ -41,7 +43,8 @@
       "id": "war",
       "race": 1,
       "class": 27,
-      "level": 80
+      "level": 80,
+      "allow_regeneration": false
     },
     {
       "id": "risk",
@@ -60,6 +63,13 @@
       "race": 1,
       "class": 1,
       "level": 80
+    },
+    {
+      "id": "doctor",
+      "race": 1,
+      "class": 13,
+      "level": 80,
+      "spell_power": 10000
     }
   ],
   "steps": [
@@ -506,6 +516,150 @@
       "spell": 1243,
       "equals": 1,
       "within_ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "doctor",
+      "spell": 9931032,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "doctor",
+      "spell": 1004119,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "doctor",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "learn",
+      "actor": "doctor",
+      "spell": 501198
+    },
+    {
+      "action": "teleport",
+      "label": "A PvE Witch Doctor stands 38 yards from the War Mode player in Stonard",
+      "actor": "doctor",
+      "map": 0,
+      "x": -10408.9,
+      "y": -3261.91,
+      "z": 25.0,
+      "o": 3.14
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: in the enemy town the Witch Doctor is PvP flagged",
+      "actor": "doctor",
+      "metric": "pvp_flagged",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "wait",
+      "label": "Let it land",
+      "ms": 2000
+    },
+    {
+      "action": "set_health",
+      "actor": "war",
+      "value": 1000
+    },
+    {
+      "action": "snapshot",
+      "actor": "war",
+      "metric": "health",
+      "save_as": "war_before_brew"
+    },
+    {
+      "action": "cast",
+      "label": "The flagged Witch Doctor's Loa's Brew, a healing missile, hits the War Mode player",
+      "actor": "doctor",
+      "spell": 501198,
+      "target": "war"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: in the enemy town Loa's Brew heals the War Mode player",
+      "actor": "war",
+      "metric": "health",
+      "relative_to": "war_before_brew",
+      "min": 1000,
+      "within_ms": 6000
+    },
+    {
+      "action": "set_health",
+      "actor": "war",
+      "value": 1000
+    },
+    {
+      "action": "snapshot",
+      "actor": "war",
+      "metric": "health",
+      "save_as": "war_before_second_brew"
+    },
+    {
+      "action": "wait",
+      "label": "Let the global cooldown pass",
+      "ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "doctor",
+      "metric": "spell_go_count",
+      "spell": 501198,
+      "save_as": "brews"
+    },
+    {
+      "action": "cast",
+      "label": "The Witch Doctor casts another Loa's Brew at the War Mode player",
+      "actor": "doctor",
+      "spell": 501198,
+      "target": "war"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Brew is launched",
+      "actor": "doctor",
+      "metric": "spell_go_count",
+      "spell": 501198,
+      "relative_to": "brews",
+      "min": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "teleport",
+      "label": "While it flies the Witch Doctor steps out into open Swamp of Sorrows",
+      "actor": "doctor",
+      "map": 0,
+      "x": -10345.4,
+      "y": -2773.42,
+      "z": 21.99,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: outside the town the Witch Doctor is protected and unflagged",
+      "actor": "doctor",
+      "metric": "pvp_flagged",
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "wait",
+      "label": "Let the Brew arrive",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Brew that arrives after the Witch Doctor is protected again heals nothing",
+      "actor": "war",
+      "metric": "health",
+      "relative_to": "war_before_second_brew",
+      "max": 0
     },
     {
       "action": "set_health",

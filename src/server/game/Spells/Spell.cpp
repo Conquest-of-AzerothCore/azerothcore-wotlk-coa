@@ -3141,6 +3141,9 @@ SpellMissInfo Spell::DoSpellHitOnUnit(Unit* unit, uint32 effectMask, bool scaleA
 
             if (!m_spellInfo->IsPositive() && !sScriptMgr->CanUnitAttack(m_caster, unit, m_spellInfo))
                 return SPELL_MISS_EVADE;
+
+            if (m_spellInfo->IsPositive() && !sScriptMgr->CanUnitAssist(m_caster, unit, m_spellInfo))
+                return SPELL_MISS_EVADE;
         }
 
         if (m_caster->_IsValidAttackTarget(unit, m_spellInfo) && /*Intervene Trigger*/ m_spellInfo->Id != 59667)
