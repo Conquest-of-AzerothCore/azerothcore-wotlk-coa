@@ -3715,75 +3715,6 @@
       ]
     },
     {
-      "spell": 802744,
-      "name": "Reprisal (2 charges, one spent per cast)",
-      "kind": "metric_delta",
-      "variant": "charges",
-      "label_suffix": "charges",
-      "quote": "2 Charges,",
-      "observe_source": "802744 Reprisal tooltip '2 Charges, 6 sec recharge'; native spell charges read by harness metric spell_charges. 504885 set by harness set_aura before the cast. 2 charges before the cast, 1 after one cast.",
-      "fields": {
-        "spell": 802744
-      },
-      "tolerance": 0,
-      "wait_ms": 500,
-      "expire_ms": 500,
-      "void_on_cast_failure": true,
-      "trigger_spell": 802744,
-      "target": "dummy",
-      "cast_in_before": false,
-      "setup_actor_aura": 504885,
-      "metric": "spell_charges",
-      "before_expected": 2,
-      "expected": 1
-    },
-    {
-      "spell": 802744,
-      "name": "Reprisal (the spent charge is not back at 5.5 s)",
-      "kind": "metric_delta",
-      "variant": "recharge_held",
-      "label_suffix": "recharge_held",
-      "quote": "6 sec recharge",
-      "observe_source": "802744 Reprisal tooltip '2 Charges, 6 sec recharge'; native spell charges read by harness metric spell_charges. 504885 set by harness set_aura before the cast. 1 charge 5500 ms after the cast.",
-      "fields": {
-        "spell": 802744
-      },
-      "tolerance": 0,
-      "wait_ms": 5500,
-      "expire_ms": 500,
-      "void_on_cast_failure": true,
-      "trigger_spell": 802744,
-      "target": "dummy",
-      "cast_in_before": false,
-      "setup_actor_aura": 504885,
-      "metric": "spell_charges",
-      "before_expected": 2,
-      "expected": 1
-    },
-    {
-      "spell": 802744,
-      "name": "Reprisal (the spent charge is back at 6.5 s)",
-      "kind": "metric_delta",
-      "variant": "recharge_done",
-      "label_suffix": "recharge_done",
-      "quote": "6 sec recharge",
-      "observe_source": "802744 Reprisal tooltip '2 Charges, 6 sec recharge'; native spell charges read by harness metric spell_charges. 504885 set by harness set_aura before the cast. 2 charges 6500 ms after the cast.",
-      "fields": {
-        "spell": 802744
-      },
-      "tolerance": 0,
-      "wait_ms": 6500,
-      "expire_ms": 500,
-      "void_on_cast_failure": true,
-      "trigger_spell": 802744,
-      "target": "dummy",
-      "cast_in_before": false,
-      "setup_actor_aura": 504885,
-      "metric": "spell_charges",
-      "before_expected": 2,
-      "expected": 2
-    },
-    {
       "spell": 504182,
       "name": "Broad Sweep (reduces the target's attack power by 226)",
       "kind": "metric_delta",
@@ -3892,6 +3823,324 @@
       "kind": "caster_aura_gate",
       "quote": "Only usable after blocking an attack.",
       "observe_source": "Spell.dbc 802744 Reprisal has CasterAuraSpell 504885 (Reprisal Ready, granted by a block); caster_aura_gate attempts 802744 without 504885 (refused with SPELL_FAILED_CASTER_AURASTATE) and with it set (accepted). The block-grant half is held (fix-notes/reprisal-802744-ready.md)."
+    },
+    {
+      "spell": 802744,
+      "name": "Reprisal (2 charges, 6 sec recharge)",
+      "kind": "charge_recharge",
+      "quote": "2 Charges, 6 sec recharge",
+      "max_charges": 2,
+      "recharge_ms": 6000,
+      "target": "dummy",
+      "observe_source": "802744 tooltip first line '2 Charges, 6 sec recharge' (native spell charges, Spell.dbc/SpellCharges); charge_recharge casts it twice with the Reprisal Ready aura 504885 required by CasterAuraSpell, refuses the third and times the recharge."
+    },
+    {
+      "kind": "radius_edge",
+      "spell": 300983,
+      "name": "Glorious Arena (the ring radius is 10 yd)",
+      "variant": "radius",
+      "label_suffix": "radius",
+      "quote": "Create a $a1 yd ring beneath you for $d.",
+      "gate_spell": 300983,
+      "cast_spell": 300983,
+      "cast_at": "caster",
+      "hit_spell": 524610,
+      "hit_metric": "aura",
+      "power": 100,
+      "radius": 10,
+      "dummy_reach": 1.275,
+      "primary_yd": 0.1,
+      "repeats": 1,
+      "settle_ms": 1500,
+      "reach_source": "the dummy entry 36 combat reach 1.275 yd (creature_model_info CombatReach of display 367, Templar 1161 aggro_redirect edge run 20261112-053731); the judge reads each reach again and refuses a layout that does not bracket the edge",
+      "observe_source": "300983 Glorious Arena Effect[0] SPELL_EFFECT_PERSISTENT_AREA_AURA aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL of 524610 (Peril), Amplitude 1000 ($T1), RadiusIndex 13 = 10 yd, DurationIndex 8 = 15000 ms, EffectBasePoints -1, ATTR5 EXTRA_INITIAL_PERIOD (Spell.dbc); Peril 524610 StackAmount 5, DurationIndex 8; Help! 524609 Effect[0] aura 12 SPELL_AURA_MOD_STUN, DurationIndex 28 = 5000 ms. Dummies 0.5 yd inside and 0.5 yd beyond the 10 yd radius plus the dummy's combat reach: Peril read on each after the ring's first ticks."
+    },
+    {
+      "spell": 300983,
+      "name": "Glorious Arena (Peril stacks on the dummy inside the ring after 500 ms)",
+      "kind": "metric_delta",
+      "variant": "peril_500",
+      "label_suffix": "peril_500",
+      "quote": "Enemies who stand inside will gain Peril every $T1 sec.",
+      "observe_source": "300983 Glorious Arena Effect[0] SPELL_EFFECT_PERSISTENT_AREA_AURA aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL of 524610 (Peril), Amplitude 1000 ($T1), RadiusIndex 13 = 10 yd, DurationIndex 8 = 15000 ms, EffectBasePoints -1, ATTR5 EXTRA_INITIAL_PERIOD (Spell.dbc); Peril 524610 StackAmount 5, DurationIndex 8; Help! 524609 Effect[0] aura 12 SPELL_AURA_MOD_STUN, DurationIndex 28 = 5000 ms. aura_stacks of 524610 from the caster on the dummy 3 yd from the caster, 500 ms after the cast.",
+      "fields": {
+        "spell": 524610,
+        "caster": "caster"
+      },
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "metric": "aura_stacks",
+      "before_expected": 0,
+      "expected": 1,
+      "trigger_spell": 300983,
+      "target": "caster",
+      "dummy_distance": 3,
+      "measure_actor": "dummy",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 300983,
+      "name": "Glorious Arena (Peril stacks on the dummy inside the ring after 2500 ms)",
+      "kind": "metric_delta",
+      "variant": "peril_2500",
+      "label_suffix": "peril_2500",
+      "quote": "Enemies who stand inside will gain Peril every $T1 sec.",
+      "observe_source": "300983 Glorious Arena Effect[0] SPELL_EFFECT_PERSISTENT_AREA_AURA aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL of 524610 (Peril), Amplitude 1000 ($T1), RadiusIndex 13 = 10 yd, DurationIndex 8 = 15000 ms, EffectBasePoints -1, ATTR5 EXTRA_INITIAL_PERIOD (Spell.dbc); Peril 524610 StackAmount 5, DurationIndex 8; Help! 524609 Effect[0] aura 12 SPELL_AURA_MOD_STUN, DurationIndex 28 = 5000 ms. aura_stacks of 524610 from the caster on the dummy 3 yd from the caster, 2500 ms after the cast.",
+      "fields": {
+        "spell": 524610,
+        "caster": "caster"
+      },
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "metric": "aura_stacks",
+      "before_expected": 0,
+      "expected": 3,
+      "trigger_spell": 300983,
+      "target": "caster",
+      "dummy_distance": 3,
+      "measure_actor": "dummy",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 300983,
+      "name": "Glorious Arena (Peril stacks on the dummy inside the ring after 3500 ms)",
+      "kind": "metric_delta",
+      "variant": "peril_3500",
+      "label_suffix": "peril_3500",
+      "quote": "Enemies who stand inside will gain Peril every $T1 sec.",
+      "observe_source": "300983 Glorious Arena Effect[0] SPELL_EFFECT_PERSISTENT_AREA_AURA aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL of 524610 (Peril), Amplitude 1000 ($T1), RadiusIndex 13 = 10 yd, DurationIndex 8 = 15000 ms, EffectBasePoints -1, ATTR5 EXTRA_INITIAL_PERIOD (Spell.dbc); Peril 524610 StackAmount 5, DurationIndex 8; Help! 524609 Effect[0] aura 12 SPELL_AURA_MOD_STUN, DurationIndex 28 = 5000 ms. aura_stacks of 524610 from the caster on the dummy 3 yd from the caster, 3500 ms after the cast.",
+      "fields": {
+        "spell": 524610,
+        "caster": "caster"
+      },
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "metric": "aura_stacks",
+      "before_expected": 0,
+      "expected": 4,
+      "trigger_spell": 300983,
+      "target": "caster",
+      "dummy_distance": 3,
+      "measure_actor": "dummy",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 300983,
+      "name": "Glorious Arena (the dummy is stunned 3500 ms after the cast)",
+      "kind": "metric_delta",
+      "variant": "stun_3500",
+      "label_suffix": "stun_3500",
+      "quote": "@s:524610:0@",
+      "observe_source": "300983 Glorious Arena Effect[0] SPELL_EFFECT_PERSISTENT_AREA_AURA aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL of 524610 (Peril), Amplitude 1000 ($T1), RadiusIndex 13 = 10 yd, DurationIndex 8 = 15000 ms, EffectBasePoints -1, ATTR5 EXTRA_INITIAL_PERIOD (Spell.dbc); Peril 524610 StackAmount 5, DurationIndex 8; Help! 524609 Effect[0] aura 12 SPELL_AURA_MOD_STUN, DurationIndex 28 = 5000 ms. stunned on the dummy 3500 ms after the cast (5 stacks of Peril after four ticks).",
+      "fields": {},
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "metric": "stunned",
+      "before_expected": 0,
+      "expected": 0,
+      "trigger_spell": 300983,
+      "target": "caster",
+      "dummy_distance": 3,
+      "measure_actor": "dummy",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 300983,
+      "name": "Glorious Arena (the dummy is stunned 4500 ms after the cast)",
+      "kind": "metric_delta",
+      "variant": "stun_4500",
+      "label_suffix": "stun_4500",
+      "quote": "@s:524610:0@",
+      "observe_source": "300983 Glorious Arena Effect[0] SPELL_EFFECT_PERSISTENT_AREA_AURA aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL of 524610 (Peril), Amplitude 1000 ($T1), RadiusIndex 13 = 10 yd, DurationIndex 8 = 15000 ms, EffectBasePoints -1, ATTR5 EXTRA_INITIAL_PERIOD (Spell.dbc); Peril 524610 StackAmount 5, DurationIndex 8; Help! 524609 Effect[0] aura 12 SPELL_AURA_MOD_STUN, DurationIndex 28 = 5000 ms. stunned on the dummy 4500 ms after the cast (5 stacks of Peril after four ticks).",
+      "fields": {},
+      "tolerance": 0,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "metric": "stunned",
+      "before_expected": 0,
+      "expected": 1,
+      "trigger_spell": 300983,
+      "target": "caster",
+      "dummy_distance": 3,
+      "measure_actor": "dummy",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 300983,
+      "name": "Glorious Arena (the five stacks are consumed)",
+      "kind": "metric_delta",
+      "variant": "stacks_consumed",
+      "label_suffix": "stacks_consumed",
+      "quote": "@s:524610:0@",
+      "observe_source": "300983 Glorious Arena Effect[0] SPELL_EFFECT_PERSISTENT_AREA_AURA aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL of 524610 (Peril), Amplitude 1000 ($T1), RadiusIndex 13 = 10 yd, DurationIndex 8 = 15000 ms, EffectBasePoints -1, ATTR5 EXTRA_INITIAL_PERIOD (Spell.dbc); Peril 524610 StackAmount 5, DurationIndex 8; Help! 524609 Effect[0] aura 12 SPELL_AURA_MOD_STUN, DurationIndex 28 = 5000 ms. aura_stacks of 524610 on the dummy 4500 ms after the cast.",
+      "fields": {
+        "spell": 524610,
+        "caster": "caster"
+      },
+      "tolerance": 0,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "metric": "aura_stacks",
+      "before_expected": 0,
+      "expected": 0,
+      "trigger_spell": 300983,
+      "target": "caster",
+      "dummy_distance": 3,
+      "measure_actor": "dummy",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 300983,
+      "name": "Glorious Arena (three Peril stacks add 3 x 0.1 attack power damage)",
+      "kind": "metric_delta",
+      "variant": "damage_three",
+      "label_suffix": "damage_three",
+      "quote": "@s:524610:0@",
+      "observe_source": "524610 Peril tooltip (pulled into 300983): each stack is consumed by Pulverize 573292 for an additional AP x 0.1 Physical damage and a 10% cut ($524608s3) of the remaining Glorious Arena cooldown. Glorious Arena is cast for real at the caster, the dummy 3 yd away gains Peril from its ticks (3 stacks 2500 ms after the cast, the Peril entries), then a real Pulverize hits the dummy. spell_damage_total of 524608 (the additional hit) caster -> dummy: 0 before, 0.1 x AP 408 x 3 stacks = 122 before armor (dummy armor 528: x 0.9124), within 106..118 after (die roll +1..3).",
+      "fields": {
+        "spell": 524608,
+        "target": "dummy"
+      },
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "metric": "spell_damage_total",
+      "before_expected": 0,
+      "expected": 112,
+      "after_at_least": 106,
+      "after_at_most": 118,
+      "trigger_spell": 573292,
+      "target": "dummy",
+      "cast_in_before": false,
+      "setup_only_after": true,
+      "setup_casts": [
+        300983
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 2500,
+      "cast_power": 100,
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 300983,
+      "name": "Glorious Arena (three Peril stacks cut the remaining cooldown by 30%)",
+      "kind": "metric_delta",
+      "variant": "cooldown_cut",
+      "label_suffix": "cooldown_cut",
+      "quote": "@s:524610:0@",
+      "observe_source": "524610 Peril tooltip (pulled into 300983): each stack is consumed by Pulverize 573292 for an additional AP x 0.1 Physical damage and a 10% cut ($524608s3) of the remaining Glorious Arena cooldown. Glorious Arena is cast for real at the caster, the dummy 3 yd away gains Peril from its ticks (3 stacks 2500 ms after the cast, the Peril entries), then a real Pulverize hits the dummy. SMSG_MODIFY_COOLDOWN (opcode 1169) diff for 300983 from the Pulverize: 3 stacks x 10% of the remaining 60000 ms minus about 2.6 s = 16800..18000 ms (the packet carries it as a negative u32).",
+      "fields": {
+        "opcode": 1169,
+        "row": 300983,
+        "index": 3
+      },
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "metric": "server_packet_u32",
+      "before_expected": -1,
+      "expected": 4294949896,
+      "after_at_least": 4294949296,
+      "after_at_most": 4294950496,
+      "trigger_spell": 573292,
+      "target": "dummy",
+      "cast_in_before": false,
+      "setup_only_after": true,
+      "setup_casts": [
+        300983
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 2500,
+      "cast_power": 100,
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
     }
   ],
   "player_observations": [],
