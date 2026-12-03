@@ -279,7 +279,368 @@
   "talent_modifiers": [],
   "rotation": [],
   "stack": [],
-  "behaviours": [],
+  "behaviours": [
+    {
+      "spell": 572145,
+      "name": "Spear Throw (requires Assault Formation)",
+      "kind": "caster_aura_gate",
+      "quote": "Requires Assault Formation",
+      "observe_source": "Spell.dbc (/srv/coa/server-data/dbc, sha 4e4ed9ba) 572145 Spear Throw has CasterAuraSpell 803417 (Assault Formation); caster_aura_gate attempts 572145 without Assault Formation (refused with SPELL_FAILED_CASTER_AURASTATE) and with it set by harness set_aura (accepted). Gladiator weapon set from spell_weapon_sets."
+    },
+    {
+      "spell": 504530,
+      "name": "Myrmidon (Broad Sweep +25%)",
+      "kind": "hit_ratio",
+      "variant": "broad_sweep",
+      "label_suffix": "broad_sweep",
+      "quote": "Increases the damage of Ram and Broad Sweep by $s1%.",
+      "expected": 1.25,
+      "observe_spell": 504182,
+      "cast_power": 100,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          504530
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "expected_source": "504530 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, misc 0 (SPELLMOD_DAMAGE), BasePoints 24 + 1 = 25% ($s1), EffectSpellClassMask word 0 16 = SpellFamilyFlags[0] 16 of Broad Sweep rank 504182 (level 60 rank, Effect[0] weapon percent 125+1). Non-critical hits of 504182 at the dummy without and with 504530 learned; 823764 removes resists in both arms."
+    },
+    {
+      "spell": 504530,
+      "name": "Myrmidon (Ram +25%)",
+      "kind": "hit_ratio",
+      "variant": "ram",
+      "label_suffix": "ram",
+      "quote": "Increases the damage of Ram and Broad Sweep by $s1%.",
+      "expected": 1.25,
+      "observe_spell": 573211,
+      "cast_power": 100,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          504530
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "expected_source": "504530 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, misc 0 (SPELLMOD_DAMAGE), BasePoints 24 + 1 = 25% ($s1), EffectSpellClassMask word 1 128 = bit 0x80 of SpellFamilyFlags[1] 268435584 of Ram 573211. Non-critical hits of 573211 at the dummy without and with 504530 learned; 823764 removes resists in both arms."
+    },
+    {
+      "spell": 705329,
+      "name": "Crashing Force (Centurion Strike +20%)",
+      "kind": "hit_ratio",
+      "variant": "centurion",
+      "label_suffix": "centurion",
+      "quote": "Increases the damage of your Centurion Strike and Reprisal by $s1%.",
+      "expected": 1.2,
+      "observe_spell": 802738,
+      "cast_power": 100,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          705329
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "expected_source": "705329 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, misc 0, BasePoints 19 + 1 = 20% ($s1), EffectSpellClassMask word 2 2048 = SpellFamilyFlags[2] 2048 of Centurion Strike 802738 (word 1 1073741824 = Reprisal 800316). Non-critical hits of 802738 at the dummy without and with 705329 learned; 823764 removes resists in both arms."
+    },
+    {
+      "spell": 705329,
+      "name": "Crashing Force (Reprisal +20%)",
+      "kind": "hit_ratio",
+      "variant": "reprisal",
+      "label_suffix": "reprisal",
+      "quote": "Increases the damage of your Centurion Strike and Reprisal by $s1%.",
+      "expected": 1.2,
+      "observe_spell": 800316,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            504885,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            504885,
+            1
+          ]
+        ],
+        "learn": [
+          705329
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "expected_source": "705329 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, misc 0, BasePoints 19 + 1 = 20% ($s1), EffectSpellClassMask word 1 1073741824 = SpellFamilyFlags[1] 1073741824 of Reprisal 800316 (CasterAuraSpell 504885 Reprisal Ready, set on the caster by harness set_aura in both arms before every trial: a precondition fixture, not the claim's subject). Non-critical hits of 800316 at the dummy without and with 705329 learned; 823764 removes resists in both arms.",
+      "restore_charges": true
+    },
+    {
+      "spell": 300545,
+      "name": "Built Different (Strength)",
+      "kind": "metric_delta",
+      "variant": "strength",
+      "label_suffix": "strength",
+      "quote": "Increases your Strength and Stamina by $s1%.",
+      "trigger_spell": 804247,
+      "gate_spell": 300545,
+      "target": "caster",
+      "metric": "stat",
+      "fields": {
+        "stat": 0
+      },
+      "before_expected": 124,
+      "expected": 128.96,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "300545 Built Different Effect[0] aura 137 SPELL_AURA_MOD_TOTAL_STAT_PERCENTAGE (MiscValue 0, Strength), BasePoints 3 + 1 = 4 ($s1). Strength read before and after the passive is learned; reference stat 0 124 (class file reference_stats), expected 124 x 1.04 = 128.96, tolerance 1 for integer rounding."
+    },
+    {
+      "spell": 300545,
+      "name": "Built Different (Stamina)",
+      "kind": "metric_delta",
+      "variant": "stamina",
+      "label_suffix": "stamina",
+      "quote": "Increases your Strength and Stamina by $s1%.",
+      "trigger_spell": 804247,
+      "gate_spell": 300545,
+      "target": "caster",
+      "metric": "stat",
+      "fields": {
+        "stat": 2
+      },
+      "before_expected": 118,
+      "expected": 122.72,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "300545 Built Different Effect[1] aura 137 SPELL_AURA_MOD_TOTAL_STAT_PERCENTAGE (MiscValue 2, Stamina), BasePoints 3 + 1 = 4 ($s1). Stamina read before and after the passive is learned; reference stat 2 118, expected 118 x 1.04 = 122.72, tolerance 1."
+    },
+    {
+      "spell": 301355,
+      "name": "Might r2 (attack power +10%)",
+      "kind": "metric_delta",
+      "variant": "attack_power",
+      "label_suffix": "attack_power",
+      "quote": "Increases your attack power by $s1%.",
+      "trigger_spell": 804247,
+      "gate_spell": 301355,
+      "target": "caster",
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 408,
+      "expected": 448.8,
+      "tolerance": 1.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "301355 Might Effect[0] aura 166 SPELL_AURA_MOD_ATTACK_POWER_PCT, BasePoints 9 + 1 = 10 ($s1). Melee attack power read before and after the passive is learned; reference attack power 408 (class file reference_stats), expected 408 x 1.10 = 448.8, tolerance 1.5."
+    },
+    {
+      "spell": 300538,
+      "name": "Might r1 (attack power +5%)",
+      "kind": "metric_delta",
+      "variant": "attack_power",
+      "label_suffix": "attack_power",
+      "quote": "Increases your attack power by $s1%.",
+      "trigger_spell": 804247,
+      "gate_spell": 300538,
+      "target": "caster",
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 408,
+      "expected": 428.4,
+      "tolerance": 1.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "300538 Might Effect[0] aura 166 SPELL_AURA_MOD_ATTACK_POWER_PCT, BasePoints 4 + 1 = 5 ($s1). Melee attack power read before and after the passive is learned; reference attack power 408, expected 408 x 1.05 = 428.4, tolerance 1.5."
+    },
+    {
+      "spell": 705338,
+      "name": "Retiarius (maximum Energy)",
+      "kind": "metric_delta",
+      "variant": "max_energy",
+      "label_suffix": "max_energy",
+      "quote": "Increases your maximum Energy by $s1.",
+      "trigger_spell": 804247,
+      "gate_spell": 705338,
+      "target": "caster",
+      "metric": "max_power",
+      "fields": {
+        "power": 3
+      },
+      "before_expected": 100,
+      "expected": 125,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "705338 Retiarius Effect[0] aura 35 SPELL_AURA_MOD_INCREASE_ENERGY (MiscValue 3, Energy), BasePoints 24 + 1 = 25 ($s1). Maximum Energy (power 3) read before and after the passive is learned; expected 100 + 25.",
+      "expected_gain": 25
+    },
+    {
+      "spell": 802297,
+      "name": "Sword Training (melee haste +10%)",
+      "kind": "metric_delta",
+      "variant": "melee_haste",
+      "label_suffix": "melee_haste",
+      "quote": "While a sword is equipped, your melee haste is increased by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 802297,
+      "target": "caster",
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 2300,
+      "expected": 2090.9091,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "802297 Sword Training Effect[0] aura 138 SPELL_AURA_MOD_MELEE_HASTE, BasePoints 9 + 1 = 10% ($s1), EquippedItemClass 2 subclass mask 128 (sword). The Gladiator set's sword 2027 (Scimitar, subclass 7, 2300 ms) is worn; the main-hand attack time is read before and after a real learn: 2300 / 1.1 = 2090.9091, tolerance 1 ms. Greatness 60235 is the timed self-cast of both phases."
+    },
+    {
+      "spell": 803831,
+      "name": "Sword Training (melee haste +20%)",
+      "kind": "metric_delta",
+      "variant": "melee_haste",
+      "label_suffix": "melee_haste",
+      "quote": "While a sword is equipped, your melee haste is increased by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 803831,
+      "target": "caster",
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 2300,
+      "expected": 1916.6667,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "803831 Sword Training Effect[0] aura 138 SPELL_AURA_MOD_MELEE_HASTE, BasePoints 19 + 1 = 20% ($s1), EquippedItemClass 2 subclass mask 128 (sword). The Gladiator set's sword 2027 (Scimitar, subclass 7, 2300 ms) is worn; the main-hand attack time is read before and after a real learn: 2300 / 1.2 = 1916.6667, tolerance 1 ms. Greatness 60235 is the timed self-cast of both phases."
+    },
+    {
+      "spell": 807891,
+      "name": "Sword Training (melee haste +30%)",
+      "kind": "metric_delta",
+      "variant": "melee_haste",
+      "label_suffix": "melee_haste",
+      "quote": "While a sword is equipped, your melee haste is increased by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 807891,
+      "target": "caster",
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 2300,
+      "expected": 1769.2308,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "807891 Sword Training Effect[0] aura 138 SPELL_AURA_MOD_MELEE_HASTE, BasePoints 29 + 1 = 30% ($s1), EquippedItemClass 2 subclass mask 128 (sword). The Gladiator set's sword 2027 (Scimitar, subclass 7, 2300 ms) is worn; the main-hand attack time is read before and after a real learn: 2300 / 1.3 = 1769.2308, tolerance 1 ms. Greatness 60235 is the timed self-cast of both phases."
+    },
+    {
+      "spell": 707633,
+      "name": "Experienced Combatant (attack power from Strength)",
+      "kind": "metric_delta",
+      "variant": "attack_power",
+      "label_suffix": "attack_power",
+      "quote": "Increases your attack power by $s1% of your Strength.",
+      "trigger_spell": 60235,
+      "gate_spell": 707633,
+      "target": "caster",
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 408,
+      "expected": 457.6,
+      "tolerance": 1.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "707633 Experienced Combatant Effect[0] aura 268 SPELL_AURA_MOD_ATTACK_POWER_OF_STAT_PERCENT (MiscValue 0 Strength), BasePoints 39 + 1 = 40 ($s1). Melee attack power read before and after a real learn; reference attack power 408 and Strength 124 (class file reference_stats), gain 0.40 x 124 = 49.6, tolerance 1.5."
+    },
+    {
+      "spell": 712367,
+      "name": "Overwhelming Presence (Agility +10%)",
+      "kind": "metric_delta",
+      "variant": "agility",
+      "label_suffix": "agility",
+      "quote": "In addition, increases your Agility by $s2%.",
+      "trigger_spell": 60235,
+      "gate_spell": 712367,
+      "target": "caster",
+      "metric": "stat",
+      "fields": {
+        "stat": 1
+      },
+      "before_expected": 80,
+      "expected": 88,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "712367 Overwhelming Presence Effect[1] aura 137 SPELL_AURA_MOD_TOTAL_STAT_PERCENTAGE (MiscValue 1, Agility), BasePoints 9 + 1 = 10 ($s2). Agility read before and after a real learn; reference stat 1 80, expected 80 x 1.10 = 88, tolerance 1."
+    }
+  ],
   "player_observations": [],
   "player_tooltip_readings": [],
   "hit_notes": [],
