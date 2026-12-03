@@ -24263,6 +24263,27 @@
         ]
       ],
       "observe_source": "501490 Flesh Hook (rank 4, SpellLevel 54): Effect[0] SCHOOL_DAMAGE BasePoints 110, DieSides 23 (a roll k of 1 to 23), RealPointsPerLevel 0.7857: 110 + int((60 - 54) x 0.7857) = 114 + k (SpellInfo.cpp:480-517); the tooltip's $AP*0.37125 is the attack power term the server adds (C0 effect_value e0 #0: 280.64 against 280.0 = 126 + 0.37125 x 416 - 0.5 for the truncation of CalcValue), and CalcValue truncates the sum. The caster's damage-done factor 0.8 (class tuning aura 887005, ADR 0009), then the dummy's armor 528 at level 60 (Unit.cpp:1790, mitigation.armor_reduction = 0.08759); a roll k gives int(114 + k + 0.37125 x AP) x 0.8 x 0.91241, one unit either way for the integer steps. Spell hit rating 10000 and a -100% critical modifier 16255 on the caster (spell penetration 823764): a hit that lands, not critical. One real cast at the dummy 12 yd away (a second hook is refused by its minimum range, SPELL_FAILED_TOO_CLOSE, and by the Gripped debuff 800067 for 5000 ms: pilots e5b-10 and e5b-11 read one hit per phase), the damage event of 501490 on the dummy read once and judged inside the range of the die (the Darkflock 562025 shape). Attack power 3416: the hit lies in [1008, 1027]; a server without the 0.8 factor, without the attack power term or without the level and base points lies outside."
+    },
+    {
+      "spell": 704997,
+      "name": "Unbound Inferno (the blast of an Infernal Strike on an enemy marked by Flames of Xoroth)",
+      "kind": "script_hit",
+      "quote": "now blasts nearby enemies for ${$801037m1*$<scalingbp>+$spfi*0.1+$AP*0.05} Fire damage.",
+      "hit_spell": 801037,
+      "casts": [
+        [
+          573448,
+          "dummy"
+        ],
+        [
+          801016,
+          "dummy"
+        ]
+      ],
+      "cast_power": 1000,
+      "settle_ms": 800,
+      "trials": 40,
+      "minimum_hits": 20
     }
   ],
   "player_observations": [],
