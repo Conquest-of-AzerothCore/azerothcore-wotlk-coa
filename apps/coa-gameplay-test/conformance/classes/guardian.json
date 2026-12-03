@@ -5256,6 +5256,129 @@
       "blocked_result": 108
     },
     {
+      "spell": 803963,
+      "kind": "metric_delta",
+      "variant": "breaks_stun",
+      "label_suffix": "breaks_stun",
+      "name": "Liberation (breaks an ally free of a stun)",
+      "quote": "Instantly breaks an ally free of any stun, fear, or polymorph effects",
+      "trigger_spell": 803963,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1,
+        "ally_auras": [
+          [
+            56,
+            1,
+            "ally",
+            "ally"
+          ]
+        ],
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 803963
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "the cast landed on the ally: 803963 TARGET_UNIT_TARGET_ALLY applies its mechanic immunity auras to it, absent before the cast"
+          }
+        ]
+      },
+      "metric": "stunned",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 0,
+      "expected_gain": -1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "803963 Effect[0..2] aura 77 SPELL_AURA_MECHANIC_IMMUNITY MiscValue 12 (stun), 5 (fear), 17 (polymorph), TARGET_UNIT_TARGET_ALLY; applying a mechanic immunity removes the auras of that mechanic. The ally carries the harness stun aura 56 (a precondition, set in both phases) and reads stunned 1 uncast, 0 after the cast."
+    },
+    {
+      "spell": 803963,
+      "kind": "metric_delta",
+      "variant": "dispels_ally",
+      "label_suffix": "dispels_ally",
+      "name": "Liberation (dispels a harmful magic effect from the ally)",
+      "quote": "Dispels $807140s3 harmful magic effects from the ally.",
+      "trigger_spell": 803963,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1,
+        "ally_auras": [
+          [
+            116,
+            1,
+            "ally",
+            "ally"
+          ]
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 116
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "expected_gain": -1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "803963 Description: Dispels 807140 s3 harmful magic effects from the ally; 807140 Effect[2] SPELL_EFFECT_DISPEL MiscValue 1 (magic) TARGET_UNIT_TARGET_ALLY, BasePoints 1 (+1 = 2). The ally carries Frostbolt 116, a harmful magic slow (Dispel 1, Magic) set by the harness in both phases (precondition); it reads 1 uncast and 0 after Liberation."
+    },
+    {
+      "spell": 803963,
+      "name": "Liberation (dispels exactly two harmful magic effects from the ally)",
+      "kind": "dispel_count",
+      "label_suffix": "dispel_two_magic",
+      "quote": "Dispels $807140s3 harmful magic effects from the ally.",
+      "cast_spell": 803963,
+      "debuffs": [
+        [
+          1,
+          [
+            116,
+            589,
+            1130
+          ]
+        ]
+      ],
+      "trials": 3,
+      "arms": [
+        {
+          "name": "no_cast",
+          "cast": false,
+          "expected": [
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "name": "cast",
+          "expected": [
+            [
+              1,
+              2
+            ]
+          ]
+        }
+      ]
+    },
+    {
       "spell": 801774,
       "name": "Hero's March (auto attacks trigger Sound of War)",
       "kind": "metric_delta",
