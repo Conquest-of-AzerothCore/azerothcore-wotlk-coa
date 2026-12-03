@@ -4834,10 +4834,13 @@ def cost_gate_scenario(class_file: dict, spec: CostGateSpec) -> tuple[dict, list
                          {'action': 'wait', 'ms': SINGLE_TARGET_GCD_WAIT_MS}])
         return steps
 
-    if spec.charges is not None and (spec.charges < 1 or spec.resource != 'cooldown' or not spec.talent_aura
+    if spec.charges is not None and (spec.charges < 1 or not spec.talent_aura
                                      or spec.resets or lengthens(spec) or spec.setup_casts or spec.after_casts):
-        raise ValueError(f'{spec.spell} cost_gate charges chain a cooldown gate of a talent aura with no setup or '
-                         f'after casts')
+        raise ValueError(f'{spec.spell} cost_gate charges chain a gate of a talent aura with no setup or after casts')
+    if spec.charges is not None and spec.resource == 'power' and (
+            not spec.talent_aura_each_arm or spec.next_arm or spec.unset_arm or spec.aura_duration_ms is not None):
+        raise ValueError(f'{spec.spell} cost_gate power charges need talent_aura_each_arm and no next, unset or '
+                         f'duration arm, so the chain alone spends the aura')
     if spec.target_health_pct is not None and (spec.target != TARGET or not 0 < spec.target_health_pct < 100):
         raise ValueError(f'{spec.spell} cost_gate holds a target health of {spec.target_health_pct}, which needs the '
                          f'dummy as its target and a percent between 0 and 100')
@@ -4984,7 +4987,27 @@ def cost_gate_scenario(class_file: dict, spec: CostGateSpec) -> tuple[dict, list
         expectations.append(Expectation(label, BEHAVIOUR_CAST_CONDITION, spec.spell, spec.gated_spell, None,
                                         str(arm.result), rule,
                                         {**model, 'arm': arm.name, 'level': arm.level, 'held_ms': arm.held_ms}))
-        if spec.charges and arm.name == 'with':
+        if spec.charges and arm.name == 'with' and spec.resource == 'power':
+            power_level = [{'action': 'set_power', 'actor': CASTER, 'power': facts.power_type,
+                            'value': int(arm.level)}]
+            for cast in range(2, spec.charges + 2):
+                chained = cost_gate_label(spec, f'cast_{cast}')
+                if cast == spec.charges + 1:
+                    spent = cost_gate_label(spec, f'cast_{spec.charges} aura')
+                    steps.append(measurement(spent, CASTER, 'aura', spell=spec.talent_aura))
+                    expectations.append(Expectation(spent, BEHAVIOUR_CAST_CONDITION, spec.spell, spec.talent_aura,
+                                                    None, str(STATE_ABSENT), rule,
+                                                    {**model, 'arm': f'cast_{spec.charges}', 'reading': 'aura'}))
+                steps += ([{'action': 'wait', 'label': f'{chained} global cooldown',
+                            'ms': SINGLE_TARGET_GCD_WAIT_MS + spec.arm_wait_ms}]
+                          + ([{'action': 'reset_cooldown', 'actor': CASTER, 'spell': spec.gated_spell}]
+                             if facts.recast_ms > 0 else [])
+                          + attempt(chained, power_level))
+                result = NO_CAST_FAILURE if cast <= spec.charges else COST_GATE_RESOURCES[spec.resource]
+                expectations.append(Expectation(chained, BEHAVIOUR_CAST_CONDITION, spec.spell, spec.gated_spell,
+                                                None, str(result), rule,
+                                                {**model, 'arm': f'cast_{cast}', 'level': arm.level, 'held_ms': 0}))
+        elif spec.charges and arm.name == 'with':
             for cast in range(3, spec.charges + 3):
                 chained = cost_gate_label(spec, f'cast_{cast}')
                 steps += ([{'action': 'wait', 'label': f'{chained} cooldown wait', 'ms': cooldown_wait(arm)}]
@@ -5035,7 +5058,13 @@ def cost_gate_scenario(class_file: dict, spec: CostGateSpec) -> tuple[dict, list
                     + (f' After the with arm, {spec.gated_spell} is attempted again at the same wait after each cast, '
                        f'without a fresh {spec.talent_aura}: casts 3 to {spec.charges + 1} go through and cast '
                        f'{spec.charges + 2} is refused, since only the first {spec.charges} casts are reduced.'
-                       if spec.charges else '')
+                       if spec.charges and spec.resource != 'power' else '')
+                    + (f' After the with arm, whose attempt is cast 1, {spec.gated_spell} is attempted again at the '
+                       f'same {spec.reduction:g}-less power after each global cooldown, without a fresh '
+                       f'{spec.talent_aura}: casts up to {spec.charges} go through, {spec.talent_aura} is read absent '
+                       f'after cast {spec.charges} and cast {spec.charges + 1} is refused, since only '
+                       f'{spec.charges} casts are reduced.'
+                       if spec.charges and spec.resource == 'power' else '')
                     + (f' The reduction is negative, a longer cooldown: without {spec.spell} the cast goes through '
                        f'{spec.margin_ms} ms after the base cooldown, with it it is refused there, goes through '
                        f'{spec.margin_ms} ms after the lengthened cooldown and is refused {spec.margin_ms} ms before '

@@ -1188,6 +1188,11 @@ gated spell with a target health aura state (Titanstrike 806521, below 20%, unde
 `charges` (ADR 0211, a cooldown gate of a `talent_aura`) attempts the gated spell again after the `with` arm, at the
 same wait and without a fresh aura or a cooldown reset: casts 3 to `charges + 1` go through and cast `charges + 2` is
 refused (labels `... cast_<n>`; Testament of Strength's next 3 Titanstrikes).
+On a power gate (ADR 1538; `talent_aura_each_arm`, no next, unset or duration arm) the `with` arm's attempt is cast
+1; the gated spell is attempted again at the same reduced power after each global cooldown, its cooldown reset,
+without a fresh aura: casts 2 to `charges` go through, the talent aura is read absent after cast `charges` (label
+`... cast_<charges> aura`) and cast `charges + 1` is refused 85 (Heroism 707822, ProcCharges 2: the next 2 Pulverizes
+or Broad Sweeps are free).
 
 A cooldown gate may wait up to the accelerated cap (`hits.MAX_ACCELERATED_SCENARIO_MS`, ADR 0152), as expiry
 scenarios may; a power gate keeps the ten-minute budget. Eternally Devoted 573452 gates Libram of Tenacity 801461's

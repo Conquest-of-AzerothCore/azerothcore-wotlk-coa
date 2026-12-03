@@ -3206,7 +3206,9 @@
       "reduction": 50,
       "target": "dummy",
       "talent_aura": 707822,
-      "talent_aura_each_arm": true
+      "talent_aura_each_arm": true,
+      "charges": 2,
+      "observe_source": "707822 Heroism (SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_COST -101%, ProcCharges 2, Spell.dbc) set on the caster before each arm; 504182 attempted at 0 Energy: refused 85 without the aura, through with it (cast 1). charges 2 (ADR 1538): cast 2 at 0 Energy without a fresh aura goes through, 707822 is read absent after it, cast 3 is refused 85, so exactly the next 2 casts are free."
     },
     {
       "spell": 705323,
@@ -3219,7 +3221,9 @@
       "reduction": 45,
       "target": "dummy",
       "talent_aura": 707822,
-      "talent_aura_each_arm": true
+      "talent_aura_each_arm": true,
+      "charges": 2,
+      "observe_source": "707822 Heroism (SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_COST -101%, ProcCharges 2, Spell.dbc) set on the caster before each arm; 800311 attempted at 0 Energy: refused 85 without the aura, through with it (cast 1). charges 2 (ADR 1538): cast 2 at 0 Energy without a fresh aura goes through, 707822 is read absent after it, cast 3 is refused 85, so exactly the next 2 casts are free."
     },
     {
       "kind": "metric_delta",
